@@ -214,7 +214,7 @@ fn native_mana_fixtures_replay_and_record_exact_production() {
     ] {
         let case: Case = serde_json::from_str(source).unwrap();
         let record = rules::execute(&case, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         rules::verify(&record, &defs).unwrap();
         assert_eq!(record, rules::execute(&case, &defs).unwrap());
         let index = case.assertions[0].checkpoint;

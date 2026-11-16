@@ -304,7 +304,7 @@ fn shared_cases_reexecute_and_reject_changed_reveal_or_choice_metadata() {
         let record = rules::execute(&case, &defs).unwrap();
         rules::verify(&record, &defs).unwrap();
         assert_eq!(record, rules::execute(&case, &defs).unwrap());
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         if name == "seizeSelf" {
             let mut raw = serde_json::to_value(&record).unwrap();
             let pending = raw["checkpoints"]

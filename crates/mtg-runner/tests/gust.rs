@@ -71,7 +71,7 @@ fn gust_and_witch_cases_replay_and_reject_tampered_life_choices_and_control() {
             serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
         assert_eq!(case, saved);
         let record = mtg_replay::rules::execute(&case, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         assert_eq!(record, mtg_replay::rules::execute(&case, &defs).unwrap());
         mtg_replay::rules::verify(&record, &defs).unwrap();
         let mut old = record.clone();

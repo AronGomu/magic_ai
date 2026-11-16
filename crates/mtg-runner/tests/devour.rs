@@ -9,7 +9,7 @@ fn devour_cases_repeat_replay_and_reject_choice_counter_and_actor_tampering() {
     assert_eq!(cases.len(), 8);
     for case in cases {
         let record = mtg_replay::rules::execute(&case, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         mtg_replay::rules::verify(&record, &defs).unwrap();
         assert_eq!(record, mtg_replay::rules::execute(&case, &defs).unwrap());
         if let Some(i) = record

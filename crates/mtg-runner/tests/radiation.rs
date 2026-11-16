@@ -10,7 +10,7 @@ fn radiation_cases_replay_and_reject_public_counter_and_source_less_trigger_tamp
     let mut triggers = 0;
     for case in cases {
         let record = mtg_replay::rules::execute(&case, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         mtg_replay::rules::verify(&record, &defs).unwrap();
         assert_eq!(record, mtg_replay::rules::execute(&case, &defs).unwrap());
         let i = record

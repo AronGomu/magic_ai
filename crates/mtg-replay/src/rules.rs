@@ -10,7 +10,7 @@ use mtg_core::{
 };
 use serde::{Deserialize, Serialize};
 
-pub const SCHEMA_VERSION: u32 = 41;
+pub const SCHEMA_VERSION: u32 = 42;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Decision {
@@ -331,8 +331,10 @@ fn check(case: &Case, index: usize, game: &Game<'_>) -> Result<(), String> {
     Ok(())
 }
 pub fn verify(recording: &Recording, definitions: &Definitions) -> Result<(), String> {
-    if recording.schema != SCHEMA_VERSION
-        || recording.engine_source_hash != engine_source_hash()
+    if recording.schema != SCHEMA_VERSION {
+        return Err(format!("incompatible rules recording schema {}; expected {} (schema-41 evidence requires its frozen verifier)", recording.schema, SCHEMA_VERSION));
+    }
+    if recording.engine_source_hash != engine_source_hash()
         || recording.content_hash != hash(definitions).map_err(|e| e.to_string())?
     {
         return Err("incompatible rules recording version, engine source, or content".into());
@@ -485,7 +487,7 @@ mod tests {
     fn replay_checks_priority_prompt_and_boundary_has_no_prompt() {
         let defs = mtg_cards::damage_scenario_definitions();
         let mut recording = execute(&case(), &defs).unwrap();
-        assert_eq!(recording.schema, 41);
+        assert_eq!(recording.schema, SCHEMA_VERSION);
         assert!(
             recording
                 .checkpoints
@@ -834,7 +836,7 @@ mod surveil_tests {
         case.assertions[0].hand_sizes = Some([1, 0]);
         let record = execute(&case, &defs).unwrap();
         verify(&record, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, SCHEMA_VERSION);
         assert_eq!(
             record.checkpoints[1]
                 .trigger_prompt
@@ -942,7 +944,7 @@ mod bauble_tests {
             let case: Case = serde_json::from_str(json).unwrap();
             let record = execute(&case, &defs).unwrap();
             verify(&record, &defs).unwrap();
-            assert_eq!(record.schema, 41);
+            assert_eq!(record.schema, SCHEMA_VERSION);
             let mut changed = record.clone();
             changed.schema = 13;
             assert!(verify(&changed, &defs).is_err());
@@ -1049,7 +1051,7 @@ mod cutter_tests {
             let case: Case = serde_json::from_str(json).unwrap();
             let record = execute(&case, &defs).unwrap();
             verify(&record, &defs).unwrap();
-            assert_eq!(record.schema, 41);
+            assert_eq!(record.schema, SCHEMA_VERSION);
             let mut changed = record.clone();
             changed.checkpoints[6].observations[0]
                 .turn
@@ -1109,7 +1111,7 @@ mod talent_tests {
             let case: Case = serde_json::from_str(input).unwrap();
             let record = execute(&case, &defs).unwrap();
             verify(&record, &defs).unwrap();
-            assert_eq!(record.schema, 41);
+            assert_eq!(record.schema, SCHEMA_VERSION);
             let mut altered = record.clone();
             let last = altered.checkpoints.last_mut().unwrap();
             last.observations[0]

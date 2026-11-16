@@ -21,7 +21,7 @@ fn negation_reference_fixtures_replay_and_repeat_canonically() {
         let record = rules::execute(&case, &defs).unwrap();
         rules::verify(&record, &defs).unwrap();
         assert_eq!(record, rules::execute(&case, &defs).unwrap());
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
     }
 }
 #[test]

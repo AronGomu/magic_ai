@@ -27,7 +27,7 @@ fn price_cases_reexecute_with_identical_checkpoints_and_reject_tampering() {
         let case: Case = serde_json::from_str(source).unwrap();
         let record = rules::execute(&case, &defs).unwrap();
         rules::verify(&record, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         assert_eq!(
             serde_json::to_vec(&record).unwrap(),
             serde_json::to_vec(&rules::execute(&case, &defs).unwrap()).unwrap()
