@@ -1,0 +1,315 @@
+{
+  "scope": "discovery and retained pinned sources only; no original execution claimed",
+  "cases": [
+    {
+      "engine": "xmage",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/oneshot/library/SurveilTest.java",
+      "retained": "data/r02/originals/xmage/SurveilTest.java",
+      "sha256": "e883dbf58d92378319fccb337f71d6b0ae4f75a4ebec05b5684ce49d6fa56e72",
+      "methods": [
+        {
+          "method": "Surveil2_YardYard",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "Surveil2_YardTop",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "Surveil2_TopYard",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "Surveil2_TopTop",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "Surveil2_TopTop_otherorder",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "SurveilX_one_Yard",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "SurveilX_two_Yard",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        }
+      ],
+      "disabled_annotations": []
+    },
+    {
+      "engine": "xmage",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source": "Mage.Tests/src/test/java/org/mage/test/cards/single/znr/YasharnImplacableEarthTest.java",
+      "retained": "data/r02/originals/xmage/YasharnImplacableEarthTest.java",
+      "sha256": "30a467b08fa406e98b9b67395232c582be7a5052fcdf58c985d89190ec56d4cb",
+      "methods": [
+        {
+          "method": "cantPayLifeToCast",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "cantPayLifeToActivate",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "cantSacrificeNonlandToCast",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "cantSacrificeNonlandtoActive",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "canSacrificeLandToCast",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "canSacrificeLandToActivate",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "cantSacToMondrakWithArtifacts",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "canSacrificeTriggeredAbility",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "canPayLifeForTriggeredAbility",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "canSacWithGrist",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        }
+      ],
+      "disabled_annotations": []
+    },
+    {
+      "engine": "forge",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source": "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloGraveyardLandsTest.java",
+      "retained": "data/r02/originals/forge/FlatMonteCarloGraveyardLandsTest.java",
+      "sha256": "7e6fd664bb4d3561317e6c5fc17d88b88646aa154dda9de733d80e95e432a09f",
+      "methods": [
+        {
+          "method": "dredgeDeckIsStillReadAsDredge",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "dredgeChoiceTakesTheBiggestDredgeThatTheLibraryCanAfford",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "narcomoebaFlipsFromTheLibraryAndIsNotAGraveyardCardBridgeIs",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "dredgeDeckThrowsAwayItsDredgerAndKeepsTheLand",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "dredgeDeckWithABridgeInHandPutsFuelFirstUntilTheEngineRuns",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "dredgeTermLikesACardThatWorksFromTheGraveyardMoreThanOneThatDoesNot",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "dredgeDecksAreNotAskedToChooseWhenThereIsNothingToChoose",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "darkDepthsDeckIsReadAsACombo",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "aLoneHexmageNextToAStrayDarkDepthsIsNotAComboDeck",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "darkDepthsProgressGrowsFromLandToHexmageToMaritLage",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "aDarkDepthsWithoutIceCountersIsNotCountedAsProgress",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "thespiansStageCopiesDarkDepthsInsteadOfPayingForIceCounters",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "aHexmageOnTheTableIsSacrificedForDarkDepths",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "aHexmageInHandAlsoStopsTheAiFromPayingForIceCounters",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "withNothingToTakeTheCountersOffTheIceIsLeftToTheNormalRules",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "theStageWaitsForTheTwoManaItCosts",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "aHandWithDarkDepthsTheStageAndTwoSourcesIsKept",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "theLondonMulliganKeepsDarkDepthsAndTheStage",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "cropRotationWaitsForSomethingToTakeTheCountersOff",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "cropRotationWaitsWhenTheStageCouldNotBePaidForAfterwards",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "landsDeckIsRecognisedAsLands",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "landsArchetypeCanBeForcedFromTheProfile",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "anOrdinaryDeckWithTwentyFourLandsIsNotALandsDeck",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "aLandHeavyHandIsKeptByALandsDeckButNotByAnAggroDeck",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "cascadeWaitsForTheGraveyardAndTheDeckIsReadAsLivingEnd",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "aDeckWithoutLivingEndHasNoOpinionAboutPlays",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "theMulliganDecisionDoesNotPrintActivatorWarnings",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "legacyLandsIsALandsDeckThatKeepsItsDarkDepthsCombo",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "cropRotationIsAPieceOfTheDarkDepthsCombo",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "cropRotationFetchesDarkDepthsThenTheStage",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "darkDepthsWaitsForTwoSourcesAndThenIsPlayedBeforeAnotherLand",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "aCropRotationInHandIsWorthSomethingWhileDarkDepthsIsInTheLibrary",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "dredgeOutletsAreReadFromTheCard",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "aDredgeHandWithAnOutletAndSomethingToThrowAwayIsKept",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "aDredgeOneLanderWithACastableLootingIsKeptButNotWithoutOne",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "printWhatEachDeckIsRead",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "aReanimatorHandWithTheSpellAndTheFatSpellsOrALootingIsKept",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "aFetchLandIsALandDropForTheKeepRule",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        },
+        {
+          "method": "aLivingEndHandWithCyclersAndLandsIsKept",
+          "status": "pending-native-build-slot",
+          "translation": "not equivalent to R02; original companion/AI mechanics retained"
+        }
+      ],
+      "disabled_annotations": []
+    }
+  ]
+}

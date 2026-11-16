@@ -1,0 +1,144 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "mireFallsMill",
+  "source": {
+    "engine": "project",
+    "revision": "MagicCompRules-20261106",
+    "file": "rules 603.2-603.3 and 701.25",
+    "method": "R02 CARD02/CARD28 name-specific search and ordered intermediate states",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Bloodstained Mire",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Thundering Falls",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Library"
+      }
+    ]
+  },
+  "random_outcomes": [
+    0,
+    0
+  ],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "ActivateFetch": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "SearchLand": {
+              "card": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "Surveil": {
+              "graveyard": [
+                4
+              ],
+              "top": []
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 1,
+      "life": [
+        19,
+        20
+      ],
+      "stack_size": 1,
+      "library_sizes": [
+        4,
+        0
+      ],
+      "progress": "Active"
+    },
+    {
+      "checkpoint": 4,
+      "life": [
+        19,
+        20
+      ],
+      "stack_size": 1,
+      "library_sizes": [
+        3,
+        0
+      ],
+      "progress": "Active"
+    },
+    {
+      "checkpoint": 7,
+      "life": [
+        19,
+        20
+      ],
+      "stack_size": 0,
+      "library_sizes": [
+        2,
+        0
+      ],
+      "progress": "Active"
+    }
+  ]
+}
