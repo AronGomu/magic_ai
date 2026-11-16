@@ -4,13 +4,13 @@
 
 Exercise one existing choice through the engine, bot, live client and replay so workers have an executable shared contract and explicit integration ownership.
 
-Execution lane: Integration. Status: implemented tests/tooling/docs; parent compilation and execution pending. Baseline checks passed; acceptance is not yet claimed.
+Execution lane: Integration. Status: accepted for the bounded contract after parent source review and integrated native checks. No qualification promotion.
 
 ## Acceptance criteria
 
 - [x] Document prompt/observation/recording compatibility and ownership of shared schemas and registration. See [P03 contract](../../docs/P03.md).
-- [ ] A representative legal choice works through bot and human inputs and reproduces in replay.
-- [ ] Invalid or stale input leaves state unchanged and inspector visibility does not alter bot observations.
+- [x] A representative legal choice works through bot and human inputs and reproduces in replay.
+- [x] Invalid or stale input leaves state unchanged and inspector visibility does not alter bot observations.
 - [x] Record migration rules for future prompt/schema changes and ticket-local evidence publication. See [P03 contract](../../docs/P03.md#migration-and-evidence-publication).
 
 ## Blocked by
@@ -63,3 +63,22 @@ no-subagent instruction. No GUI/manual acceptance, full suite, new qualification
 seal, card/deck certification or M1–M7 acceptance is claimed. Main-project
 `artifacts/` and `.tmp/` were read-only. Parent owns integration; local commit only,
 no remote, PR or merge.
+
+## Integrated native acceptance — P02B wave
+
+P03 commit `9641a8dde88cf1096b090eb4ec4ccf1defad7d8a` was preserved as the
+separate cherry-pick `4019e93c` after P02B implementation commit `68a91a3`.
+The P02B worker exclusively held the native build slot and executed the requested
+runner suites serially: decision_contract (1), session (4), policy_routing (1),
+then desktop live (3). **Nine passed, zero failed/ignored.** Both newly retained
+live recordings replay-verify and match byte-for-byte after rejected input and
+inspection. No test fixes were needed. Formatting and strict workspace Clippy
+also passed on the combined source. The parent reported source review.
+
+The two behavioral criteria are now checked on demonstrated pass. Exact argv,
+environment, input/test/executable hashes and retained recording/log hashes are
+in the separate [integrated receipt](../../docs/p03-integrated-validation.json).
+The original receipt and worker failures above remain historical evidence.
+P02B acceptance and its known historical Python invariant failure are documented
+separately; this is not a full-workspace rerun after P03, manual GUI acceptance,
+card/deck qualification or release gate promotion.
