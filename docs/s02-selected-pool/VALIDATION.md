@@ -1,5 +1,9 @@
 # S02 selected pool: proposed, acceptance open
 
+**Historical stage.** Current selected membership, completed semantic/matrix
+review, acceptance boundary and reproduction are in [FREEZE.md](FREEZE.md).
+Earlier outputs and failures described below remain preserved.
+
 **Historical first-pass report.** The transport diagnosis, scope interpretation,
 legality results and missing-reference counts below are superseded by
 [the recovery implementation](RECOVERY.md). Original outputs/failures remain

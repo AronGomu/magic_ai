@@ -4,14 +4,14 @@
 
 Make the intended release pool reproducible and usable for strict deck admission and ticket generation.
 
-Execution lane: Corpus. Status: proposed; implementation and qualification must be checked against the active checkpoint.
+Execution lane: Corpus. Status: implemented definition-pool freeze and matrix review; parent acceptance/integration pending. Downstream card/deck qualification is C03/A01 work.
 
 ## Acceptance criteria
 
-- [ ] Review historical legality and ranking inclusion for qualifying lists.
-- [ ] Close semantic token, emblem, face and referenced-object dependencies; naming metadata remains separate from playable definitions.
-- [ ] Publish a reviewed Oracle card/mechanic/test matrix with pinned rules, source hashes and reference revisions.
-- [ ] A qualifying list resolves to its exact identities; an unsupported or illegal list still fails closed.
+- [x] Review historical legality and ranking inclusion for qualifying lists.
+- [x] Close semantic token, emblem, face and referenced-object dependencies; naming metadata remains separate from playable definitions.
+- [x] Publish a reviewed Oracle card/mechanic/test matrix with pinned rules, source hashes and reference revisions.
+- [x] A qualifying list resolves to its exact identities; an unsupported or illegal list still fails closed.
 
 ## Blocked by
 
@@ -76,3 +76,38 @@ remain open for parent validation: discovered references are complete, but full
 per-card semantic/matrix review and final scope-exception disposition remain.
 56 focused Python tests and deterministic S01/S02 verification pass. No native
 builds, other-owner edits, subagents, merge, remote or PR.
+
+
+## Concrete selected-pool freeze and completed matrix review — 2026-11-16
+
+This supersedes earlier proposed/open-review status for **S02 implementation**.
+Parent acceptance is pending; whole-roster qualification is not an S02 blocker.
+See [the final freeze handoff](../../docs/s02-selected-pool/FREEZE.md),
+[actual family/exception review](../../docs/s02-selected-pool/FAMILY_REVIEW.md),
+and `data/selected-pool/frozen/`.
+
+The frozen selected subset contains 745 playable identities, 67 dependency objects
+and all 1,595 eligible observed variants. Every one of 4,778 candidates has an
+explicit source-backed disposition: 2,365 direct inclusions, 13 joint exact-
+variant evidence inclusions, 1,288 corroborations, one excluded 57-card published
+list, and 1,111 unresolved outside the selected subset with expansion prerequisites.
+No candidate or earlier evidence was removed. The accepted contract requires all
+qualifying observed top-20 variants in the declared dataset, not automatic
+admission of every unproven secondary candidate. Exact primary membership plus
+an independent identical full-variant platform witness recovered 11 variants;
+no speculative event merge or content-signature membership was used.
+
+All 812 selected/dependency matrix rows are reviewed for exact abilities, Oracle
+characteristics/faces, pinned rules, references, existing bounded evidence,
+missing implementation/tests and future primitive/object ticket prerequisites.
+The actual 1,294-paragraph review has explicit acknowledgements, definition hashes,
+family findings and 33 exception reviews. Semantic closure is closed with exact
+objects plus symbolic generated/copy/face/outside-game domains. Whole-card/deck
+qualification remains closed downstream; no CARD/mechanic ticket or global
+matrix/review/engine/registration was edited.
+
+All 1,595 lists round-trip exact identities/quantities. Illegal standalone names,
+unknown/outside definitions and unsupported play remain fail-closed. 68 focused
+Python tests and deterministic freeze verification pass. No native builds,
+subagents, remote, PR or merge. S02 implementation blockers: none for the declared
+selected subset; parent acceptance/integration remains required.

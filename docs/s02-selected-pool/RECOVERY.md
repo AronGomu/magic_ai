@@ -1,5 +1,9 @@
 # S02 recovery implementation — parent review still pending
 
+**Historical stage.** Current selected membership, completed semantic/matrix
+review, acceptance boundary and reproduction are in [FREEZE.md](FREEZE.md).
+Earlier outputs and failures described below remain preserved.
+
 This supersedes the initial S02 findings in `VALIDATION.md` and the original
 `data/selected-pool/proposed/` outputs. Those original outputs and failure bodies
 remain unchanged. Current output is **`data/selected-pool/recovered-proposal/`**.
