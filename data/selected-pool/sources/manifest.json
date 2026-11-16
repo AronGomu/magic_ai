@@ -1,0 +1,30 @@
+[
+  {
+    "path": "october-12.html",
+    "url": "https://magic.wizards.com/en/news/announcements/banned-and-restricted-october-12-2026",
+    "status": 200,
+    "sha256": "75539c1adad4fef5d65c630f29bc3e6686bfd05f6cfd412554667000385fc0dd",
+    "captured_on_utc": "2026-11-16",
+    "capture_time_precision": "date only; exact fetch start not recorded",
+    "effective_date": "2026-10-12",
+    "reviewed_legacy_change": "No changes; next scheduled announcement November 30, 2026"
+  },
+  {
+    "path": "august-10.html",
+    "url": "https://magic.wizards.com/en/news/announcements/banned-and-restricted-august-10-2026",
+    "status": 200,
+    "sha256": "15d33cf8419109acf3cc4411fc75f539d2e47925def267ffbb21e056646182ae",
+    "captured_on_utc": "2026-11-16",
+    "capture_time_precision": "date only; exact fetch start not recorded",
+    "effective_date": "2026-08-10",
+    "reviewed_legacy_change": "The Fantasticar banned"
+  },
+  {
+    "path": "banned-current.html",
+    "url": "https://magic.wizards.com/en/banned-restricted-list",
+    "status": 200,
+    "sha256": "6ff94f69d3cea8ff2b5a0e834e90ff5224b119081ddddb9090d77f90f194093e",
+    "captured_on_utc": "2026-11-16",
+    "capture_time_precision": "date only; exact fetch start not recorded"
+  }
+]

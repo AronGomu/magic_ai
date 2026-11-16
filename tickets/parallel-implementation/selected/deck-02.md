@@ -1,0 +1,80 @@
+# C03 deck qualification — Azorius Tempo
+
+Status: proposed. All 27 frozen exact main/sideboard variants; 61 playable identities.
+
+Exact variant IDs, quantities and provenance witnesses are bound in [backlog.json](../../../docs/coverage/c03/backlog.json), `decks.Azorius Tempo` and `variants`. Publisher aliases do not establish membership.
+
+## Acceptance criteria
+
+- [ ] Qualify every listed variant with its exact registered sideboard; verify copy/size/legality, companion construction and designation, outside-game restrictions and fail-closed admission. Scope eligibility alone cannot enable play.
+- [ ] Publish a simple archetype plan using legal shared decisions, mulligans, priority/combat/stack/trigger choices, sideboard swaps and win/loss handling; prove no unsupported interaction is hidden by policy.
+- [ ] Exercise paired starting seats, complete matches and sideboarding against qualified opponents; fixed seeds/worker counts and interruption/resume reproduce complete traces and both permitted observations. Retain all disabled/failing cases and technical incidents.
+- [ ] Attach ticket-local pinned builds/sources/Oracle/rules and card/interaction evidence, reviewed native comparisons and explicit whole-deck acceptance; successful seeds alone do not certify a deck.
+
+## Blocked by
+
+- [b02-recover-featured-match-campaigns-with-qualified-deck-admission](../b02-recover-featured-match-campaigns-with-qualified-deck-admission.md)
+- [card04-qualify-brainstorm-for-the-featured-izzet-matchup](../card04-qualify-brainstorm-for-the-featured-izzet-matchup.md)
+- [card05-qualify-consign-to-memory-for-the-featured-izzet-matchup](../card05-qualify-consign-to-memory-for-the-featured-izzet-matchup.md)
+- [card07-qualify-daze-for-the-featured-izzet-matchup](../card07-qualify-daze-for-the-featured-izzet-matchup.md)
+- [card09-qualify-flooded-strand-for-the-featured-izzet-matchup](../card09-qualify-flooded-strand-for-the-featured-izzet-matchup.md)
+- [card11-qualify-force-of-negation-for-the-featured-izzet-matchup](../card11-qualify-force-of-negation-for-the-featured-izzet-matchup.md)
+- [card12-qualify-force-of-will-for-the-featured-izzet-matchup](../card12-qualify-force-of-will-for-the-featured-izzet-matchup.md)
+- [card14-qualify-hydroblast-for-the-featured-izzet-matchup](../card14-qualify-hydroblast-for-the-featured-izzet-matchup.md)
+- [card15-qualify-island-for-the-featured-izzet-matchup](../card15-qualify-island-for-the-featured-izzet-matchup.md)
+- [card16-qualify-karakas-for-the-featured-izzet-matchup](../card16-qualify-karakas-for-the-featured-izzet-matchup.md)
+- [card19-qualify-misty-rainforest-for-the-featured-izzet-matchup](../card19-qualify-misty-rainforest-for-the-featured-izzet-matchup.md)
+- [card21-qualify-polluted-delta-for-the-featured-izzet-matchup](../card21-qualify-polluted-delta-for-the-featured-izzet-matchup.md)
+- [card22-qualify-ponder-for-the-featured-izzet-matchup](../card22-qualify-ponder-for-the-featured-izzet-matchup.md)
+- [card26-qualify-scalding-tarn-for-the-featured-izzet-matchup](../card26-qualify-scalding-tarn-for-the-featured-izzet-matchup.md)
+- [card32-qualify-wasteland-for-the-featured-izzet-matchup](../card32-qualify-wasteland-for-the-featured-izzet-matchup.md)
+- [p03-verify-shared-decision-contracts-across-headless-and-live-play](../p03-verify-shared-decision-contracts-across-headless-and-live-play.md)
+- [q02-qualify-the-first-complete-deterministic-featured-matchup](../q02-qualify-the-first-complete-deterministic-featured-matchup.md)
+- [r01-resolve-retained-cross-engine-rule-disagreements](../r01-resolve-retained-cross-engine-rule-disagreements.md)
+- [card-02418479-9455-417f-a6a1-004356faff37](card-02418479-9455-417f-a6a1-004356faff37.md)
+- [card-032b8a0d-491a-4a12-ab9f-689010054d5b](card-032b8a0d-491a-4a12-ab9f-689010054d5b.md)
+- [card-0355249a-8e4e-41db-9cea-1b901faffbe6](card-0355249a-8e4e-41db-9cea-1b901faffbe6.md)
+- [card-087f9ad7-e74f-40e2-8102-1ed2925d0418](card-087f9ad7-e74f-40e2-8102-1ed2925d0418.md)
+- [card-12c63a45-7eb2-4262-b571-3358182f5610](card-12c63a45-7eb2-4262-b571-3358182f5610.md)
+- [card-17b60106-a4c7-410a-8ac3-ec8e74e29a7c](card-17b60106-a4c7-410a-8ac3-ec8e74e29a7c.md)
+- [card-1ed9e351-0000-4b75-8ecb-d15bd88df68a](card-1ed9e351-0000-4b75-8ecb-d15bd88df68a.md)
+- [card-21efa6f2-3e7c-4576-b5a3-0b75b2843442](card-21efa6f2-3e7c-4576-b5a3-0b75b2843442.md)
+- [card-29737a60-3ebd-40d9-b935-c4f54b90d45d](card-29737a60-3ebd-40d9-b935-c4f54b90d45d.md)
+- [card-2ab88c99-aaa0-4a91-9225-0bbfba04b6bc](card-2ab88c99-aaa0-4a91-9225-0bbfba04b6bc.md)
+- [card-2bb2eda7-3b38-4c56-870f-c3218a1056f5](card-2bb2eda7-3b38-4c56-870f-c3218a1056f5.md)
+- [card-2cb98ca9-d7bb-416b-a17e-ee5f8e4d78f2](card-2cb98ca9-d7bb-416b-a17e-ee5f8e4d78f2.md)
+- [card-2e467fab-e808-44d3-99bf-e3621baeb7cb](card-2e467fab-e808-44d3-99bf-e3621baeb7cb.md)
+- [card-2f83ca86-e23d-40f7-8085-6928d8cfef9b](card-2f83ca86-e23d-40f7-8085-6928d8cfef9b.md)
+- [card-38877c68-b69b-4ee1-8e8f-5137a184a8f7](card-38877c68-b69b-4ee1-8e8f-5137a184a8f7.md)
+- [card-3bfa088c-9a47-4123-aee5-4de44e355bef](card-3bfa088c-9a47-4123-aee5-4de44e355bef.md)
+- [card-4262a726-d1da-4bdc-ab14-73212aa83f9c](card-4262a726-d1da-4bdc-ab14-73212aa83f9c.md)
+- [card-48390b8d-db41-48a5-9bac-316660ab7252](card-48390b8d-db41-48a5-9bac-316660ab7252.md)
+- [card-4b22be3a-8ce1-47d1-b82e-6c3ccfb0548b](card-4b22be3a-8ce1-47d1-b82e-6c3ccfb0548b.md)
+- [card-522dd417-364b-44ab-8ca9-fb55db5f26a6](card-522dd417-364b-44ab-8ca9-fb55db5f26a6.md)
+- [card-58582fac-4c42-4a1c-9ab1-4a892b500da4](card-58582fac-4c42-4a1c-9ab1-4a892b500da4.md)
+- [card-5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0](card-5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0.md)
+- [card-5d86a59a-ba1f-45f7-b829-dca6f9f3e624](card-5d86a59a-ba1f-45f7-b829-dca6f9f3e624.md)
+- [card-65e1558c-6b09-4ddc-b520-f19f4fb972af](card-65e1558c-6b09-4ddc-b520-f19f4fb972af.md)
+- [card-6edd2a36-3d65-4bf9-bd82-b6d03a7e8fea](card-6edd2a36-3d65-4bf9-bd82-b6d03a7e8fea.md)
+- [card-6f8a4998-35c7-4e30-a9e7-7d4ec933238a](card-6f8a4998-35c7-4e30-a9e7-7d4ec933238a.md)
+- [card-7f993ac7-c2cd-413c-a106-2c051a77ebf6](card-7f993ac7-c2cd-413c-a106-2c051a77ebf6.md)
+- [card-81ba3a33-0e04-4f68-9a42-1dd717733b57](card-81ba3a33-0e04-4f68-9a42-1dd717733b57.md)
+- [card-84910453-e5dc-4bff-8554-86a5f4ab2746](card-84910453-e5dc-4bff-8554-86a5f4ab2746.md)
+- [card-86bf58f2-7f25-4e10-b797-25e0e8e67769](card-86bf58f2-7f25-4e10-b797-25e0e8e67769.md)
+- [card-8a76a9b9-3127-45fe-b20f-a8f643276281](card-8a76a9b9-3127-45fe-b20f-a8f643276281.md)
+- [card-93723b12-db34-4047-885e-8606415b1553](card-93723b12-db34-4047-885e-8606415b1553.md)
+- [card-a5d02339-9f6d-486e-87d8-5ec2274cf680](card-a5d02339-9f6d-486e-87d8-5ec2274cf680.md)
+- [card-ab26fbe2-e808-48b9-8d0d-3fbb6c3d554f](card-ab26fbe2-e808-48b9-8d0d-3fbb6c3d554f.md)
+- [card-ae7604bb-4818-45a3-960c-cf3d83f15964](card-ae7604bb-4818-45a3-960c-cf3d83f15964.md)
+- [card-b1544f21-7e98-461b-aed5-e748b0168c52](card-b1544f21-7e98-461b-aed5-e748b0168c52.md)
+- [card-b1a0e129-27f0-4a09-b00d-497e18777306](card-b1a0e129-27f0-4a09-b00d-497e18777306.md)
+- [card-b1bc8e58-ea4f-46a9-b833-d780cf6758b3](card-b1bc8e58-ea4f-46a9-b833-d780cf6758b3.md)
+- [card-b3b00911-ece7-4484-bc36-f211ce72b6cc](card-b3b00911-ece7-4484-bc36-f211ce72b6cc.md)
+- [card-bc71ebf6-2056-41f7-be35-b2e5c34afa99](card-bc71ebf6-2056-41f7-be35-b2e5c34afa99.md)
+- [card-bcc6eece-75ea-494c-b33a-d4477d504e0b](card-bcc6eece-75ea-494c-b33a-d4477d504e0b.md)
+- [card-c5acf2a5-40f4-433d-a74d-1cb56c521464](card-c5acf2a5-40f4-433d-a74d-1cb56c521464.md)
+- [card-ccfb8b4d-651c-418a-aa19-cb23105b3f2f](card-ccfb8b4d-651c-418a-aa19-cb23105b3f2f.md)
+- [card-dab520d0-20b4-4273-ba6b-eb07f85ea433](card-dab520d0-20b4-4273-ba6b-eb07f85ea433.md)
+- [card-ec1f6188-2516-46ac-8a03-7b7285b23a62](card-ec1f6188-2516-46ac-8a03-7b7285b23a62.md)
+- [card-f1266a1b-bae6-4ded-b4d5-7586a5b6c5d0](card-f1266a1b-bae6-4ded-b4d5-7586a5b6c5d0.md)
+- [card-fd50d76c-7654-47b9-a5b6-d075874e4357](card-fd50d76c-7654-47b9-a5b6-d075874e4357.md)

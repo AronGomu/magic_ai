@@ -1,0 +1,818 @@
+# Selected release backlog
+
+Generated from the frozen subset only. All work remains subject to active checkpoint and native/decision/whole-card gates.
+
+- [Abhorrent Oculus](card-b1a0e129-27f0-4a09-b00d-497e18777306.md) — `b1a0e129-27f0-4a09-b00d-497e18777306` (playable).
+- [Abrade](../card01-qualify-abrade-for-the-featured-izzet-matchup.md) — `f9db72dc-9a5b-48a4-a86e-7464d9a2166a` (playable).
+- [Abrupt Decay](card-1c747fe2-289e-492a-a846-aa77707e2dc3.md) — `1c747fe2-289e-492a-a846-aa77707e2dc3` (playable).
+- [Absolute Grace](card-41785f7b-3d02-4b7f-86ff-b381f626142e.md) — `41785f7b-3d02-4b7f-86ff-b381f626142e` (playable).
+- [Abundant Countryside](card-e3eb6f90-ccfc-41e7-bff6-0b378226bc7e.md) — `e3eb6f90-ccfc-41e7-bff6-0b378226bc7e` (playable).
+- [Acererak the Archlich](card-31b4e85d-89fc-4712-8f05-7ec097b1d3b6.md) — `31b4e85d-89fc-4712-8f05-7ec097b1d3b6` (playable).
+- [Ad Nauseam](card-981b0e21-e5e6-4a1e-bfde-679d56623f7f.md) — `981b0e21-e5e6-4a1e-bfde-679d56623f7f` (playable).
+- [Aerith Gainsborough](card-dd9a6f6b-f9b7-4292-bc80-b7da326de032.md) — `dd9a6f6b-f9b7-4292-bc80-b7da326de032` (playable).
+- [Aether Spellbomb](card-4b033a0a-c1ae-44d7-9662-72cbbfda024b.md) — `4b033a0a-c1ae-44d7-9662-72cbbfda024b` (playable).
+- [Aether Vial](card-fc148e1e-dff0-448e-9f16-625341754356.md) — `fc148e1e-dff0-448e-9f16-625341754356` (playable).
+- [Agate Instigator](card-e1a2bd31-b800-47cd-8866-1b849a601b09.md) — `e1a2bd31-b800-47cd-8866-1b849a601b09` (playable).
+- [Agatha's Soul Cauldron](card-c259e16f-2a44-4552-8678-815f757a02e8.md) — `c259e16f-2a44-4552-8678-815f757a02e8` (playable).
+- [Agent of Treachery](card-4cd82c7a-86df-4d29-b578-c009208c0d4b.md) — `4cd82c7a-86df-4d29-b578-c009208c0d4b` (playable).
+- [Ajani Resolute](card-0d60c095-4c6c-4618-8ef3-508f3d454efa.md) — `0d60c095-4c6c-4618-8ef3-508f3d454efa` (playable).
+- [Ajani, Nacatl Pariah // Ajani, Nacatl Avenger](card-2588f348-d7a3-46c8-9ace-dca53ed5ef99.md) — `2588f348-d7a3-46c8-9ace-dca53ed5ef99` (playable).
+- [All Is Dust](card-14693689-d087-43b6-9c3f-63ab0648fc20.md) — `14693689-d087-43b6-9c3f-63ab0648fc20` (playable).
+- [Allosaurus Shepherd](card-98295bdc-db58-4e1f-ad4c-63092aea207e.md) — `98295bdc-db58-4e1f-ad4c-63092aea207e` (playable).
+- [Alpha Deathclaw](card-0a7d0d1f-a5ac-4db9-860c-9fcbe3fd9e71.md) — `0a7d0d1f-a5ac-4db9-860c-9fcbe3fd9e71` (playable).
+- [Alpine Moon](card-8b46b50c-f824-4c4e-86de-38065c6f9a64.md) — `8b46b50c-f824-4c4e-86de-38065c6f9a64` (playable).
+- [Aluren](card-44e02e70-07ab-4795-8037-55185bd11d54.md) — `44e02e70-07ab-4795-8037-55185bd11d54` (playable).
+- [Amped Raptor](card-3ed14ea7-ee62-4604-af3b-deafb00108c3.md) — `3ed14ea7-ee62-4604-af3b-deafb00108c3` (playable).
+- [Ancient Tomb](card-23467047-6dba-4498-b783-1ebc4f74b8c2.md) — `23467047-6dba-4498-b783-1ebc4f74b8c2` (playable).
+- [Animate Dead](card-c0d8fef4-65f4-4769-982d-b397d2b7e977.md) — `c0d8fef4-65f4-4769-982d-b397d2b7e977` (playable).
+- [Apex Altisaur](card-fc467fe5-85ab-4c95-8d21-49096778b107.md) — `fc467fe5-85ab-4c95-8d21-49096778b107` (playable).
+- [Aphetto Alchemist](card-867aa0b7-b814-4d33-a677-f6368c8e93c0.md) — `867aa0b7-b814-4d33-a677-f6368c8e93c0` (playable).
+- [Approach of the Second Sun](card-e4125377-34c0-4b54-bdf8-4e88f5d24565.md) — `e4125377-34c0-4b54-bdf8-4e88f5d24565` (playable).
+- [Archive Arbiter](card-36cb3d18-019c-464d-b591-8c87e1b81f31.md) — `36cb3d18-019c-464d-b591-8c87e1b81f31` (playable).
+- [Archive Trap](card-d412b175-2365-4b2c-a8f5-3e4e9d06280d.md) — `d412b175-2365-4b2c-a8f5-3e4e9d06280d` (playable).
+- [Archon of Cruelty](card-aa1a6646-c1e6-4bff-9092-43ee3e137914.md) — `aa1a6646-c1e6-4bff-9092-43ee3e137914` (playable).
+- [Archon of Emeria](card-ceef2d5a-77ea-4e56-9806-fd1a2d5be400.md) — `ceef2d5a-77ea-4e56-9806-fd1a2d5be400` (playable).
+- [Archon of Valor's Reach](card-baff00b8-b109-4e31-942b-38aeb1e45ab2.md) — `baff00b8-b109-4e31-942b-38aeb1e45ab2` (playable).
+- [Arena of Glory](card-63dfe794-5f56-41ec-9883-5523b41cc3e0.md) — `63dfe794-5f56-41ec-9883-5523b41cc3e0` (playable).
+- [Argentum Masticore](card-3ceee5c2-321c-49ec-ba49-1fac7f6ee2cc.md) — `3ceee5c2-321c-49ec-ba49-1fac7f6ee2cc` (playable).
+- [Arid Mesa](card-c5acf2a5-40f4-433d-a74d-1cb56c521464.md) — `c5acf2a5-40f4-433d-a74d-1cb56c521464` (playable).
+- [Ashaya, Soul of the Wild](card-162572f2-1757-42e9-bd97-e6bd9a762c0e.md) — `162572f2-1757-42e9-bd97-e6bd9a762c0e` (playable).
+- [Ashen Rider](card-455f66eb-3e33-4b51-9ec1-32288bdd3a68.md) — `455f66eb-3e33-4b51-9ec1-32288bdd3a68` (playable).
+- [Ashes to Ashes](card-944a52d9-bb14-43c5-8d05-2afaf023dc9f.md) — `944a52d9-bb14-43c5-8d05-2afaf023dc9f` (playable).
+- [Ashiok, Dream Render](card-93723b12-db34-4047-885e-8606415b1553.md) — `93723b12-db34-4047-885e-8606415b1553` (playable).
+- [Assassin's Trophy](card-ac10d218-f9a6-4058-9cda-a15ca1b0b7b5.md) — `ac10d218-f9a6-4058-9cda-a15ca1b0b7b5` (playable).
+- [Atraxa, Grand Unifier](card-abbcb153-0763-44c6-964f-b4ff0eb64257.md) — `abbcb153-0763-44c6-964f-b4ff0eb64257` (playable).
+- [Atraxa, Praetors' Voice](card-7e6b9b59-cd68-4e3c-827b-38833c92d6eb.md) — `7e6b9b59-cd68-4e3c-827b-38833c92d6eb` (playable).
+- [Authority of the Consuls](card-55f3c721-e13a-406e-bc8e-d6cdc91ac477.md) — `55f3c721-e13a-406e-bc8e-d6cdc91ac477` (playable).
+- [Avengers Disassembled](card-34493cf5-7586-48ef-806d-57273b2ab034.md) — `34493cf5-7586-48ef-806d-57273b2ab034` (playable).
+- [Ba Sing Se](card-de1ae205-ca5b-4d26-8194-ca85f1406e53.md) — `de1ae205-ca5b-4d26-8194-ca85f1406e53` (playable).
+- [Back to Basics](card-05c2dec2-d2f7-4036-b91f-4fccba10a8bb.md) — `05c2dec2-d2f7-4036-b91f-4fccba10a8bb` (playable).
+- [Badgermole Cub](card-2b0afb89-0944-4861-b9c3-e909e2ac215e.md) — `2b0afb89-0944-4861-b9c3-e909e2ac215e` (playable).
+- [Badlands](card-13ff3222-91cb-4796-a34e-899ed817694c.md) — `13ff3222-91cb-4796-a34e-899ed817694c` (playable).
+- [Bag of Holding](card-63c04040-e109-494e-baa6-c639a6c9a996.md) — `63c04040-e109-494e-baa6-c639a6c9a996` (playable).
+- [Baleful Strix](card-37688720-03de-4eca-a82d-a0afe8d58adc.md) — `37688720-03de-4eca-a82d-a0afe8d58adc` (playable).
+- [Bamboozle](card-a1eccd85-d243-4d27-bf49-d3ac816159e4.md) — `a1eccd85-d243-4d27-bf49-d3ac816159e4` (playable).
+- [Bane of Progress](card-51f9a6cc-8eb2-44ed-a2d9-913ac514ad67.md) — `51f9a6cc-8eb2-44ed-a2d9-913ac514ad67` (playable).
+- [Barrowgoyf](card-74c0164c-130f-4572-9066-626c77f6e2ff.md) — `74c0164c-130f-4572-9066-626c77f6e2ff` (playable).
+- [Basalt Monolith](card-6b8cf2a0-b045-4d91-9d91-c602d40c6237.md) — `6b8cf2a0-b045-4d91-9d91-c602d40c6237` (playable).
+- [Basilisk Collar](card-f5f4dd28-f4ae-4d39-b9b8-6ebfd63c93fe.md) — `f5f4dd28-f4ae-4d39-b9b8-6ebfd63c93fe` (playable).
+- [Batterskull](card-d12e5ce0-5705-4c35-9a93-b883db52c80c.md) — `d12e5ce0-5705-4c35-9a93-b883db52c80c` (playable).
+- [Bayou](card-b76d1ae6-ad1d-4bac-b4c3-2e03e0e84d9b.md) — `b76d1ae6-ad1d-4bac-b4c3-2e03e0e84d9b` (playable).
+- [Belladonna Took](card-011da9c5-aa8a-4fa0-b1f2-62b9f3760476.md) — `011da9c5-aa8a-4fa0-b1f2-62b9f3760476` (playable).
+- [Bello, Bard of the Brambles](card-fb773114-6161-46a3-ab30-1853958fbcb0.md) — `fb773114-6161-46a3-ab30-1853958fbcb0` (playable).
+- [Beseech the Mirror](card-cbbe535b-12d6-4e6c-8b26-9220f06a1604.md) — `cbbe535b-12d6-4e6c-8b26-9220f06a1604` (playable).
+- [Bilbo, Thief in the Night](card-72a9a85d-7cfc-4b3c-82db-9d35be6c0982.md) — `72a9a85d-7cfc-4b3c-82db-9d35be6c0982` (playable).
+- [Birchlore Rangers](card-667c5676-7a18-4fa9-b965-b26797538e23.md) — `667c5676-7a18-4fa9-b965-b26797538e23` (playable).
+- [Birds of Paradise](card-d3a0b660-358c-41bd-9cd2-41fbf3491b1a.md) — `d3a0b660-358c-41bd-9cd2-41fbf3491b1a` (playable).
+- [Birthing Ritual](card-37a5ab64-12e4-4aad-9a09-46a26fe9953b.md) — `37a5ab64-12e4-4aad-9a09-46a26fe9953b` (playable).
+- [Bitter Triumph](card-776341cb-d2ec-423f-9250-92dc8bd8d503.md) — `776341cb-d2ec-423f-9250-92dc8bd8d503` (playable).
+- [Blast Zone](card-393a254f-be31-431a-9341-a51286f8cbce.md) — `393a254f-be31-431a-9341-a51286f8cbce` (playable).
+- [Blessed Spirits](card-5fb899c1-3a2f-4b5e-a82d-fece51bdf786.md) — `5fb899c1-3a2f-4b5e-a82d-fece51bdf786` (playable).
+- [Blightsteel Colossus](card-e80772e2-8623-4094-81a2-70828b2b151c.md) — `e80772e2-8623-4094-81a2-70828b2b151c` (playable).
+- [Blinding Drone](card-c924e240-02a0-46b5-b004-d5c42db277ec.md) — `c924e240-02a0-46b5-b004-d5c42db277ec` (playable).
+- [Blood Crypt](card-43985bbc-a0f6-4812-984e-392bc8562633.md) — `43985bbc-a0f6-4812-984e-392bc8562633` (playable).
+- [Blood Moon](card-94fac5fe-97d5-4c12-a80c-8efff9d853ae.md) — `94fac5fe-97d5-4c12-a80c-8efff9d853ae` (playable).
+- [Bloodchief's Thirst](card-4236851b-5366-43a1-bde4-f525b4fbcbce.md) — `4236851b-5366-43a1-bde4-f525b4fbcbce` (playable).
+- [Bloodstained Mire](../card02-qualify-bloodstained-mire-for-the-featured-izzet-matchup.md) — `fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57` (playable).
+- [Blue Elemental Blast](card-65e1558c-6b09-4ddc-b520-f19f4fb972af.md) — `65e1558c-6b09-4ddc-b520-f19f4fb972af` (playable).
+- [Boggart Trawler // Boggart Bog](card-727f3201-1cfc-4ab2-9dfe-be4f7251f42f.md) — `727f3201-1cfc-4ab2-9dfe-be4f7251f42f` (playable).
+- [Bojuka Bog](card-04b7362d-0490-4cb0-b5d7-2a7732f659ce.md) — `04b7362d-0490-4cb0-b5d7-2a7732f659ce` (playable).
+- [Bone Shards](card-6e760cfe-45b9-4a3f-b2e2-4ca6ec2bd13a.md) — `6e760cfe-45b9-4a3f-b2e2-4ca6ec2bd13a` (playable).
+- [Boomerang Basics](../card03-qualify-boomerang-basics-for-the-featured-izzet-matchup.md) — `acd881eb-f3b4-4174-9fc2-e3c7c213886b` (playable).
+- [Borborygmos Enraged](card-b7505737-1fc8-4ee8-8b1d-5dde73b6a76d.md) — `b7505737-1fc8-4ee8-8b1d-5dde73b6a76d` (playable).
+- [Boseiju, Who Endures](card-bf1341dd-41a3-49f6-87ec-63170dde4324.md) — `bf1341dd-41a3-49f6-87ec-63170dde4324` (playable).
+- [Boseiju, Who Shelters All](card-36937483-30cb-449a-8028-75017a124922.md) — `36937483-30cb-449a-8028-75017a124922` (playable).
+- [Brainstorm](../card04-qualify-brainstorm-for-the-featured-izzet-matchup.md) — `36cd2364-d113-47d1-b2c4-b088d9eb88dd` (playable).
+- [Branch of Vitu-Ghazi](card-7a30316b-dcd5-4a4b-b959-eecde7ca92e7.md) — `7a30316b-dcd5-4a4b-b959-eecde7ca92e7` (playable).
+- [Brazen Borrower // Petty Theft](card-c7b044c3-3cfa-407e-bf20-2875e8e04b7b.md) — `c7b044c3-3cfa-407e-bf20-2875e8e04b7b` (playable).
+- [Breeding Pool](card-20283c4a-f1f0-42f0-bc08-6da87474426b.md) — `20283c4a-f1f0-42f0-bc08-6da87474426b` (playable).
+- [Broadside Bombardiers](card-e0c00a74-bdf8-4fee-8042-42c5878e9e3c.md) — `e0c00a74-bdf8-4fee-8042-42c5878e9e3c` (playable).
+- [Brotherhood's End](card-fe7bf8ca-88ae-4c6d-8d71-ef170a87c0d0.md) — `fe7bf8ca-88ae-4c6d-8d71-ef170a87c0d0` (playable).
+- [Burning Wish](card-13a884b5-8970-4d71-9082-a8b6c8db9a01.md) — `13a884b5-8970-4d71-9082-a8b6c8db9a01` (playable).
+- [Cabal Ritual](card-5b5bf1fa-6502-4790-b66b-f0f8504ebc7c.md) — `5b5bf1fa-6502-4790-b66b-f0f8504ebc7c` (playable).
+- [Cabal Therapy](card-018107d1-ebf7-4657-bc91-c8374af55cc5.md) — `018107d1-ebf7-4657-bc91-c8374af55cc5` (playable).
+- [Canoptek Scarab Swarm](card-5b7f6cc3-8d4e-42e5-a908-7ebe3bccaf1e.md) — `5b7f6cc3-8d4e-42e5-a908-7ebe3bccaf1e` (playable).
+- [Carnivorous Cultivator // Enroot](card-db655c5a-06f6-42bc-8180-d9ca1c1d939a.md) — `db655c5a-06f6-42bc-8180-d9ca1c1d939a` (playable).
+- [Carpet of Flowers](card-2ffc6372-f63b-4f32-8dd0-2d7938aeb412.md) — `2ffc6372-f63b-4f32-8dd0-2d7938aeb412` (playable).
+- [Cascading Cataracts](card-d98b4250-3492-4864-9c4c-42db09b3ccd4.md) — `d98b4250-3492-4864-9c4c-42db09b3ccd4` (playable).
+- [Cast into the Fire](card-b24ed296-e17d-4e36-8a86-a370868b0136.md) — `b24ed296-e17d-4e36-8a86-a370868b0136` (playable).
+- [Cathar Commando](card-774dce79-67e0-4820-8013-c7a7347993ce.md) — `774dce79-67e0-4820-8013-c7a7347993ce` (playable).
+- [Cave-In](card-7d937265-02f5-4f2c-9fef-c5930e13b3be.md) — `7d937265-02f5-4f2c-9fef-c5930e13b3be` (playable).
+- [Cavern of Souls](card-89ca686a-7c72-4d8f-9290-e89635624a83.md) — `89ca686a-7c72-4d8f-9290-e89635624a83` (playable).
+- [Celestial Purge](card-ec1f6188-2516-46ac-8a03-7b7285b23a62.md) — `ec1f6188-2516-46ac-8a03-7b7285b23a62` (playable).
+- [Chain Lightning](card-8785f42f-87b9-4a0a-89ce-ea423649ba9c.md) — `8785f42f-87b9-4a0a-89ce-ea423649ba9c` (playable).
+- [Chain of Vapor](card-2167ac25-d042-4b48-b770-8b94acc1a965.md) — `2167ac25-d042-4b48-b770-8b94acc1a965` (playable).
+- [Chains of Mephistopheles](card-eae87919-6322-4bd2-ae9c-b1ce25d686da.md) — `eae87919-6322-4bd2-ae9c-b1ce25d686da` (playable).
+- [Chalice of the Void](card-74027ba4-a6ba-4696-baf1-60ef0b27ee0a.md) — `74027ba4-a6ba-4696-baf1-60ef0b27ee0a` (playable).
+- [Chandra, Chill of Compliance](card-c3dfa1e2-6785-49a0-a194-fb842a8eb63c.md) — `c3dfa1e2-6785-49a0-a194-fb842a8eb63c` (playable).
+- [Chaos Defiler](card-eba7ef08-f444-4d23-92b8-29d2ac08b156.md) — `eba7ef08-f444-4d23-92b8-29d2ac08b156` (playable).
+- [Charismatic Conqueror](card-3dcc35f3-74dc-46a8-8aa9-3411189f0547.md) — `3dcc35f3-74dc-46a8-8aa9-3411189f0547` (playable).
+- [Chart a Course](card-05878e49-93ad-4144-9c50-a0bb86126c2e.md) — `05878e49-93ad-4144-9c50-a0bb86126c2e` (playable).
+- [Choke](card-057fa60b-10b0-4612-be0d-157076c82241.md) — `057fa60b-10b0-4612-be0d-157076c82241` (playable).
+- [Chomping Changeling](card-d740dbd9-8e90-4121-8d53-c6ddf5178d58.md) — `d740dbd9-8e90-4121-8d53-c6ddf5178d58` (playable).
+- [Chromatic Star](card-fedbd40b-e3a5-449c-a8a3-b42e9da191a9.md) — `fedbd40b-e3a5-449c-a8a3-b42e9da191a9` (playable).
+- [Chrome Mox](card-ec3d4466-547c-4e02-b1b5-a156ec4637e9.md) — `ec3d4466-547c-4e02-b1b5-a156ec4637e9` (playable).
+- [City of Brass](card-f25351e3-539b-4bbc-b92d-6480acf4d722.md) — `f25351e3-539b-4bbc-b92d-6480acf4d722` (playable).
+- [City of Traitors](card-f161111d-9747-47b3-bb10-3c8bded32e21.md) — `f161111d-9747-47b3-bb10-3c8bded32e21` (playable).
+- [Cityscape Leveler](card-d4d65797-2b92-4265-9169-133120c86c7f.md) — `d4d65797-2b92-4265-9169-133120c86c7f` (playable).
+- [Clarion Conqueror](card-f1266a1b-bae6-4ded-b4d5-7586a5b6c5d0.md) — `f1266a1b-bae6-4ded-b4d5-7586a5b6c5d0` (playable).
+- [Cling to Dust](card-9c44e556-4c7a-48bf-a108-c584f69c2cfa.md) — `9c44e556-4c7a-48bf-a108-c584f69c2cfa` (playable).
+- [Cloak and Dagger](card-73ca14bb-0586-4716-8d4c-738a93950ed5.md) — `73ca14bb-0586-4716-8d4c-738a93950ed5` (playable).
+- [Cloak and Dagger, Entwined](card-64132f93-66ac-4794-8c07-a88f9ed0e22b.md) — `64132f93-66ac-4794-8c07-a88f9ed0e22b` (playable).
+- [Collective Brutality](card-22a78443-db21-4656-b38a-e3e3186fd94b.md) — `22a78443-db21-4656-b38a-e3e3186fd94b` (playable).
+- [Collector Ouphe](card-0c4bc9ea-a5fd-4f44-96a1-5448eee228c4.md) — `0c4bc9ea-a5fd-4f44-96a1-5448eee228c4` (playable).
+- [Comet, Stellar Pup](card-e7c67480-1816-4071-9eab-a1d1b535a344.md) — `e7c67480-1816-4071-9eab-a1d1b535a344` (playable).
+- [Commandeer](card-ad7d854b-d303-40eb-acd6-03a8023e05e7.md) — `ad7d854b-d303-40eb-acd6-03a8023e05e7` (playable).
+- [Commercial District](card-b33656ae-3473-4223-845f-f9147f87678b.md) — `b33656ae-3473-4223-845f-f9147f87678b` (playable).
+- [Confusion in the Ranks](card-e477abb9-9b99-48a8-8c09-07b120b72540.md) — `e477abb9-9b99-48a8-8c09-07b120b72540` (playable).
+- [Conjurer's Bauble](card-4fd493b3-63f9-4633-8f88-8755e489da32.md) — `4fd493b3-63f9-4633-8f88-8755e489da32` (playable).
+- [Consider](card-4c9bcba6-87b5-4fb3-97ee-6fe5b739337d.md) — `4c9bcba6-87b5-4fb3-97ee-6fe5b739337d` (playable).
+- [Consign to Memory](../card05-qualify-consign-to-memory-for-the-featured-izzet-matchup.md) — `16c39265-72d9-4c86-a961-8dd38ff9adcd` (playable).
+- [Consult the Star Charts](card-e921839f-9d91-41a9-bc89-016af3c757aa.md) — `e921839f-9d91-41a9-bc89-016af3c757aa` (playable).
+- [Containment Priest](card-8a76a9b9-3127-45fe-b20f-a8f643276281.md) — `8a76a9b9-3127-45fe-b20f-a8f643276281` (playable).
+- [Cori-Steel Cutter](../card06-qualify-cori-steel-cutter-for-the-featured-izzet-matchup.md) — `46b1a169-bc32-47bf-b379-fa0c3d13878f` (playable).
+- [Council of Reeds](card-33fa949c-f29e-4a98-9381-ecfa9e5c3f6d.md) — `33fa949c-f29e-4a98-9381-ecfa9e5c3f6d` (playable).
+- [Counterbalance](card-088dfd02-c0e0-41d1-9923-efe023fb2ad1.md) — `088dfd02-c0e0-41d1-9923-efe023fb2ad1` (playable).
+- [Counterspell](card-cc187110-1148-4090-bbb8-e205694a39f5.md) — `cc187110-1148-4090-bbb8-e205694a39f5` (playable).
+- [Court of Cunning](card-2ab88c99-aaa0-4a91-9225-0bbfba04b6bc.md) — `2ab88c99-aaa0-4a91-9225-0bbfba04b6bc` (playable).
+- [Craterhoof Behemoth](card-8c52bd39-0586-48ca-b263-17210cf9feb6.md) — `8c52bd39-0586-48ca-b263-17210cf9feb6` (playable).
+- [Crop Rotation](card-28b46183-c62f-47b1-9fee-3ba148202cab.md) — `28b46183-c62f-47b1-9fee-3ba148202cab` (playable).
+- [Crucible of Worlds](card-33c722cf-b4bf-431f-aefd-ee96241a7fbf.md) — `33c722cf-b4bf-431f-aefd-ee96241a7fbf` (playable).
+- [Cryogen Relic](card-106e9c0d-67a2-4db7-97d9-03e1ea1b40b5.md) — `106e9c0d-67a2-4db7-97d9-03e1ea1b40b5` (playable).
+- [Crystal Vein](card-616d6013-24f4-4999-9bf3-5b0764e52fa6.md) — `616d6013-24f4-4999-9bf3-5b0764e52fa6` (playable).
+- [Cunning Wish](card-bdf80a55-b524-4d17-9be8-a0005403a0e7.md) — `bdf80a55-b524-4d17-9be8-a0005403a0e7` (playable).
+- [Cursed Totem](card-6225a704-430a-4f56-ad87-0e8d87f285f5.md) — `6225a704-430a-4f56-ad87-0e8d87f285f5` (playable).
+- [Cyclonic Rift](card-d75b9c82-1b49-4c3e-a1b5-aeef57d6644b.md) — `d75b9c82-1b49-4c3e-a1b5-aeef57d6644b` (playable).
+- [Dalkovan Encampment](card-33a90122-7280-4481-9b97-5879194cae40.md) — `33a90122-7280-4481-9b97-5879194cae40` (playable).
+- [Damping Sphere](card-fd50d76c-7654-47b9-a5b6-d075874e4357.md) — `fd50d76c-7654-47b9-a5b6-d075874e4357` (playable).
+- [Dark Confidant](card-2068185c-1b50-47d0-aa3f-bf505d199428.md) — `2068185c-1b50-47d0-aa3f-bf505d199428` (playable).
+- [Dark Depths](card-c9b82110-7dfd-4617-9399-9510be449043.md) — `c9b82110-7dfd-4617-9399-9510be449043` (playable).
+- [Dark Matter Manipulator](card-6a3862f0-8dfc-4ac9-8eb9-faefcad685d4.md) — `6a3862f0-8dfc-4ac9-8eb9-faefcad685d4` (playable).
+- [Dark Ritual](card-53f7c868-b03e-4fc2-8dcf-a75bbfa3272b.md) — `53f7c868-b03e-4fc2-8dcf-a75bbfa3272b` (playable).
+- [Darksteel Angel](card-d0259f7d-9bd7-4722-8fb9-439768308516.md) — `d0259f7d-9bd7-4722-8fb9-439768308516` (playable).
+- [Dauthi Voidwalker](card-f1c2dbe2-fbe0-4058-bdf1-91d1b1832786.md) — `f1c2dbe2-fbe0-4058-bdf1-91d1b1832786` (playable).
+- [Dawn's Truce](card-37c06f89-db36-4937-9404-2b07cd22e1a6.md) — `37c06f89-db36-4937-9404-2b07cd22e1a6` (playable).
+- [Day of Black Sun](card-dc857129-533c-41d1-8e8b-1c0443030d69.md) — `dc857129-533c-41d1-8e8b-1c0443030d69` (playable).
+- [Day's Undoing](card-810a6cf5-e9f4-48e1-8e06-3e0af85633ce.md) — `810a6cf5-e9f4-48e1-8e06-3e0af85633ce` (playable).
+- [Daze](../card07-qualify-daze-for-the-featured-izzet-matchup.md) — `70486bee-6ee7-41ea-b834-8caf4699302b` (playable).
+- [Deadly Dispute](card-457af74a-02b3-4659-846d-63e482667f34.md) — `457af74a-02b3-4659-846d-63e482667f34` (playable).
+- [Deafening Silence](card-6284ef01-d17d-4584-aecb-1b841ae638e5.md) — `6284ef01-d17d-4584-aecb-1b841ae638e5` (playable).
+- [Death Wish](card-ff0ca1a4-da67-407c-a5c0-998a35eb7d8d.md) — `ff0ca1a4-da67-407c-a5c0-998a35eb7d8d` (playable).
+- [Debt to the Deathless](card-6130f22d-7901-4f9f-b777-27bb0dacc063.md) — `6130f22d-7901-4f9f-b777-27bb0dacc063` (playable).
+- [Deep Analysis](card-579cbd92-797f-4cdf-91ed-fca7a523eae5.md) — `579cbd92-797f-4cdf-91ed-fca7a523eae5` (playable).
+- [Defense Grid](card-22ba474e-f6e6-450d-a4cf-0739f0b51079.md) — `22ba474e-f6e6-450d-a4cf-0739f0b51079` (playable).
+- [Delney, Streetwise Lookout](card-245d0ccf-87b6-460a-8b99-9e2079f2d375.md) — `245d0ccf-87b6-460a-8b99-9e2079f2d375` (playable).
+- [Delver of Secrets // Insectile Aberration](card-edd531b9-f615-4399-8c8c-1c5e18c4acbf.md) — `edd531b9-f615-4399-8c8c-1c5e18c4acbf` (playable).
+- [Devastation Tide](card-4245ee98-2d4c-49d1-8d07-80760cae2bf9.md) — `4245ee98-2d4c-49d1-8d07-80760cae2bf9` (playable).
+- [Devourer of Destiny](card-89215e6d-ebe7-4eb0-9999-11ee2e6eb1d2.md) — `89215e6d-ebe7-4eb0-9999-11ee2e6eb1d2` (playable).
+- [Dismember](card-fd74f8eb-0253-42dd-8277-186d4934da38.md) — `fd74f8eb-0253-42dd-8277-186d4934da38` (playable).
+- [Displacer Kitten](card-09ef446c-a13d-49d9-a94c-cd5f5a2d440b.md) — `09ef446c-a13d-49d9-a94c-cd5f5a2d440b` (playable).
+- [Disruptor Flute](card-d6c46906-1339-4440-8cd0-2bb9890d4975.md) — `d6c46906-1339-4440-8cd0-2bb9890d4975` (playable).
+- [Diversion Unit](card-4d739edc-4e02-4b35-a2a0-e9685c6e2889.md) — `4d739edc-4e02-4b35-a2a0-e9685c6e2889` (playable).
+- [Doctor Doom, Unrivaled](card-cb3dd50b-ce78-4727-b174-06f99fc5ec74.md) — `cb3dd50b-ce78-4727-b174-06f99fc5ec74` (playable).
+- [Doomsday](card-721eb5a2-d7cf-4db0-8013-ef3f596c52a5.md) — `721eb5a2-d7cf-4db0-8013-ef3f596c52a5` (playable).
+- [Doorkeeper Thrull](card-0eaea4fd-a377-4541-9bdd-14921034a975.md) — `0eaea4fd-a377-4541-9bdd-14921034a975` (playable).
+- [Dragon's Rage Channeler](../card08-qualify-dragon-s-rage-channeler-for-the-featured-izzet-matchup.md) — `0c016ccc-a341-4b76-87ba-69c639d2746d` (playable).
+- [Dread of Night](card-b431a73b-cf4c-4154-810f-82b7c6099e66.md) — `b431a73b-cf4c-4154-810f-82b7c6099e66` (playable).
+- [Dress Down](card-c1cbbda0-e02b-4b9c-8669-ea87ca629520.md) — `c1cbbda0-e02b-4b9c-8669-ea87ca629520` (playable).
+- [Drop of Honey](card-383e9005-5869-4d1d-917d-30e5f214fbd9.md) — `383e9005-5869-4d1d-917d-30e5f214fbd9` (playable).
+- [Drown in the Loch](card-0f264e5b-264e-4e97-9a8d-8ae1d6a286ce.md) — `0f264e5b-264e-4e97-9a8d-8ae1d6a286ce` (playable).
+- [Dryad Arbor](card-e996cd67-739c-40f4-b276-0042acf26c71.md) — `e996cd67-739c-40f4-b276-0042acf26c71` (playable).
+- [Duress](card-33d405ea-7a9a-4970-b70f-9c05d90dd6f0.md) — `33d405ea-7a9a-4970-b70f-9c05d90dd6f0` (playable).
+- [Echo of Eons](card-23d3e5fe-3f82-44cf-91a1-6646a12a0255.md) — `23d3e5fe-3f82-44cf-91a1-6646a12a0255` (playable).
+- [Echoes of Eternity](card-23a79523-4be0-4d17-80aa-5ea024cb3463.md) — `23a79523-4be0-4d17-80aa-5ea024cb3463` (playable).
+- [Echoing Truth](card-ef100544-3e6d-4661-a1d1-8b02e58c059c.md) — `ef100544-3e6d-4661-a1d1-8b02e58c059c` (playable).
+- [Edge of Autumn](card-42d86827-6459-42fc-86b6-6eb055604c36.md) — `42d86827-6459-42fc-86b6-6eb055604c36` (playable).
+- [Eiganjo, Seat of the Empire](card-7edb3d15-4f70-4ebe-8c5e-caf6a225076d.md) — `7edb3d15-4f70-4ebe-8c5e-caf6a225076d` (playable).
+- [Eladamri, Korvecdal](card-9aff3d55-e25d-4f06-a783-c3aa9eb9fd50.md) — `9aff3d55-e25d-4f06-a783-c3aa9eb9fd50` (playable).
+- [Eldrazi Confluence](card-01160cb5-6d83-4317-9522-74083b3a83bb.md) — `01160cb5-6d83-4317-9522-74083b3a83bb` (playable).
+- [Eldrazi Linebreaker](card-db432387-58d3-4473-9442-b5b586dbea38.md) — `db432387-58d3-4473-9442-b5b586dbea38` (playable).
+- [Eldrazi Obligator](card-d09402cb-cf64-493e-a82d-244b31700710.md) — `d09402cb-cf64-493e-a82d-244b31700710` (playable).
+- [Eldrazi Temple](card-7fab8d65-af51-47d3-8f10-2676bf6e8ba3.md) — `7fab8d65-af51-47d3-8f10-2676bf6e8ba3` (playable).
+- [Elegant Parlor](card-9ea747cf-5d04-4aa7-bdc3-8145860cd1ba.md) — `9ea747cf-5d04-4aa7-bdc3-8145860cd1ba` (playable).
+- [Elemental Eruption](card-8629fdef-dbbe-4a97-a7e1-6b1646f4ca0b.md) — `8629fdef-dbbe-4a97-a7e1-6b1646f4ca0b` (playable).
+- [Elephant Grass](card-53cc4b93-538d-4193-8bbb-5b73d3ce9d79.md) — `53cc4b93-538d-4193-8bbb-5b73d3ce9d79` (playable).
+- [Elvish Mystic](card-3f3b2c10-21f8-4e13-be83-4ef3fa36e123.md) — `3f3b2c10-21f8-4e13-be83-4ef3fa36e123` (playable).
+- [Elvish Piper](card-872ef617-7cdb-4a7a-85f5-efc9e12bece5.md) — `872ef617-7cdb-4a7a-85f5-efc9e12bece5` (playable).
+- [Elvish Reclaimer](card-94f01534-7bb3-4b1e-8f77-e84156408686.md) — `94f01534-7bb3-4b1e-8f77-e84156408686` (playable).
+- [Elvish Visionary](card-c6a3a882-a127-4590-93d7-679ef4313efe.md) — `c6a3a882-a127-4590-93d7-679ef4313efe` (playable).
+- [Elvish Warmaster](card-bda83ef4-e345-495d-878c-4da171f997ba.md) — `bda83ef4-e345-495d-878c-4da171f997ba` (playable).
+- [Emeritus of Ideation // Ancestral Recall](card-24a29be4-5bc2-469b-b2ce-2fb305c3facb.md) — `24a29be4-5bc2-469b-b2ce-2fb305c3facb` (playable).
+- [Emperor of Bones](card-cb70a360-898e-443a-b053-38e35ea2baa2.md) — `cb70a360-898e-443a-b053-38e35ea2baa2` (playable).
+- [Empty the Warrens](card-3a59c882-8bb8-49ba-862f-125020dd5bec.md) — `3a59c882-8bb8-49ba-862f-125020dd5bec` (playable).
+- [Emrakul, the Aeons Torn](card-900ca697-ad38-4b2b-bc74-2ff7eb6ea951.md) — `900ca697-ad38-4b2b-bc74-2ff7eb6ea951` (playable).
+- [Emrakul, the Exigent Doom](card-4421ab7d-6d9b-4edd-b5a0-53a8ed84da6f.md) — `4421ab7d-6d9b-4edd-b5a0-53a8ed84da6f` (playable).
+- [Emrakul, the Promised End](card-4e7a8817-1a66-45c3-ade9-eac79b40b89f.md) — `4e7a8817-1a66-45c3-ade9-eac79b40b89f` (playable).
+- [Emry, Lurker of the Loch](card-da3e7d3d-2ca0-40c3-9602-fca37c92f507.md) — `da3e7d3d-2ca0-40c3-9602-fca37c92f507` (playable).
+- [End of the Hunt](card-74b8182e-54be-444a-97b1-84fc5fd3c290.md) — `74b8182e-54be-444a-97b1-84fc5fd3c290` (playable).
+- [Endbringer](card-db1ea6e0-4076-49dd-92f7-7e6d7eb65a27.md) — `db1ea6e0-4076-49dd-92f7-7e6d7eb65a27` (playable).
+- [Endless One](card-7a51780a-fa28-4ee0-94c7-4330800ca9cb.md) — `7a51780a-fa28-4ee0-94c7-4330800ca9cb` (playable).
+- [Endurance](card-c85d824b-c190-4d04-ab99-918ad0e6516c.md) — `c85d824b-c190-4d04-ab99-918ad0e6516c` (playable).
+- [Enduring Scalelord](card-270a21c1-4c44-46ef-8c4f-e08484f360e1.md) — `270a21c1-4c44-46ef-8c4f-e08484f360e1` (playable).
+- [Engineered Explosives](card-95fd897e-9086-42c4-8e0d-61bb02333c5f.md) — `95fd897e-9086-42c4-8e0d-61bb02333c5f` (playable).
+- [Enlightened Confidant](card-a139eb7f-3853-490c-a839-35d0e5aed7b5.md) — `a139eb7f-3853-490c-a839-35d0e5aed7b5` (playable).
+- [Enlightened Tutor](card-c5229c17-b7be-4b05-b683-f2277edc4849.md) — `c5229c17-b7be-4b05-b683-f2277edc4849` (playable).
+- [Ensnaring Bridge](card-dade5835-ccaf-45e3-b9a3-46017e0384b3.md) — `dade5835-ccaf-45e3-b9a3-46017e0384b3` (playable).
+- [Entreat the Angels](card-b349f018-c20b-48b0-9e65-d5fd56b24b88.md) — `b349f018-c20b-48b0-9e65-d5fd56b24b88` (playable).
+- [Erode](card-2e467fab-e808-44d3-99bf-e3621baeb7cb.md) — `2e467fab-e808-44d3-99bf-e3621baeb7cb` (playable).
+- [Ethereal Forager](card-a3f3a5b5-b931-4961-828c-501a33e5a0a0.md) — `a3f3a5b5-b931-4961-828c-501a33e5a0a0` (playable).
+- [Exorcise](card-58916455-844c-4d97-908f-8205bdc117c0.md) — `58916455-844c-4d97-908f-8205bdc117c0` (playable).
+- [Expedition Map](card-8fcf50cd-e6d0-4516-850f-d42ee75dcc3a.md) — `8fcf50cd-e6d0-4516-850f-d42ee75dcc3a` (playable).
+- [Exploration](card-0c2841bb-038c-4fbf-8360-bc0a1522b58d.md) — `0c2841bb-038c-4fbf-8360-bc0a1522b58d` (playable).
+- [Extinguisher Battleship](card-cce3dcc3-57bb-4b95-8b70-337c67bb3c4e.md) — `cce3dcc3-57bb-4b95-8b70-337c67bb3c4e` (playable).
+- [Extrapolate the Impossible](card-1f47c869-f4a9-43b0-aec0-8da4e3a3fec5.md) — `1f47c869-f4a9-43b0-aec0-8da4e3a3fec5` (playable).
+- [Eye of Ugin](card-10d13ff6-c4d0-4753-8939-a8a90f0e92bb.md) — `10d13ff6-c4d0-4753-8939-a8a90f0e92bb` (playable).
+- [Faerie Macabre](card-c7d8beb6-472c-4758-9876-e8cbf98f4f72.md) — `c7d8beb6-472c-4758-9876-e8cbf98f4f72` (playable).
+- [Faithless Looting](card-3d6fa57a-aa53-4b5c-b8af-a7612c823117.md) — `3d6fa57a-aa53-4b5c-b8af-a7612c823117` (playable).
+- [Fatal Push](card-16437a83-be52-44cd-a768-a767c9347eb2.md) — `16437a83-be52-44cd-a768-a767c9347eb2` (playable).
+- [Feed the Swarm](card-5825997b-10d7-4a36-972c-a80ddd90b8ed.md) — `5825997b-10d7-4a36-972c-a80ddd90b8ed` (playable).
+- [Field of Ruin](card-f825c98f-a327-440b-8c0d-ebe02e23bfb7.md) — `f825c98f-a327-440b-8c0d-ebe02e23bfb7` (playable).
+- [Field of the Dead](card-aa959340-c869-4caa-92c7-572bd8d23eef.md) — `aa959340-c869-4caa-92c7-572bd8d23eef` (playable).
+- [Fiery Islet](card-026f4a4b-eedd-44e1-9d37-ca4fb8d6db98.md) — `026f4a4b-eedd-44e1-9d37-ca4fb8d6db98` (playable).
+- [Fire Magic](card-c87db803-3490-41bc-af7a-78f99bcd77c8.md) — `c87db803-3490-41bc-af7a-78f99bcd77c8` (playable).
+- [Fireblast](card-9dd7f27a-e862-47d7-9158-034cf4d353b8.md) — `9dd7f27a-e862-47d7-9158-034cf4d353b8` (playable).
+- [Firemind's Foresight](card-bf5765e0-def0-4ddf-9cd7-083feae71660.md) — `bf5765e0-def0-4ddf-9cd7-083feae71660` (playable).
+- [Firespout](card-eb2524ae-899a-4f91-9feb-0716cf689db3.md) — `eb2524ae-899a-4f91-9feb-0716cf689db3` (playable).
+- [Flagstones of Trokair](card-f73979bb-91a5-4388-b70b-0cd7a4e14291.md) — `f73979bb-91a5-4388-b70b-0cd7a4e14291` (playable).
+- [Flame of Anor](card-ecd49d85-9c8c-4cc9-9a83-072ecd433677.md) — `ecd49d85-9c8c-4cc9-9a83-072ecd433677` (playable).
+- [Flare of Malice](card-4ce156f8-6b0b-41ce-9e8f-b2735c757406.md) — `4ce156f8-6b0b-41ce-9e8f-b2735c757406` (playable).
+- [Flashback](card-02070488-9203-4304-9392-a111d20218c5.md) — `02070488-9203-4304-9392-a111d20218c5` (playable).
+- [Flickering Hound](card-162421d2-8761-437f-bed9-578b61c96f1f.md) — `162421d2-8761-437f-bed9-578b61c96f1f` (playable).
+- [Flickerwisp](card-b23a3d30-6b8e-4aad-890f-db0c3af43ace.md) — `b23a3d30-6b8e-4aad-890f-db0c3af43ace` (playable).
+- [Flooded Strand](../card09-qualify-flooded-strand-for-the-featured-izzet-matchup.md) — `f3c7af78-a77d-4134-82a2-a5ce84285a84` (playable).
+- [Flow State](../card10-qualify-flow-state-for-the-featured-izzet-matchup.md) — `e7194bca-0cf4-4a86-8b84-d2f9219a08b3` (playable).
+- [Flusterstorm](card-86bf58f2-7f25-4e10-b797-25e0e8e67769.md) — `86bf58f2-7f25-4e10-b797-25e0e8e67769` (playable).
+- [Force of Despair](card-0f2d038e-6dab-4352-9ba7-ed9e063bb304.md) — `0f2d038e-6dab-4352-9ba7-ed9e063bb304` (playable).
+- [Force of Negation](../card11-qualify-force-of-negation-for-the-featured-izzet-matchup.md) — `ac2173f9-f223-440a-9231-fd98762bdc6f` (playable).
+- [Force of Vigor](card-5f627e45-deee-4a4f-8128-57b0d8ebc553.md) — `5f627e45-deee-4a4f-8128-57b0d8ebc553` (playable).
+- [Force of Will](../card12-qualify-force-of-will-for-the-featured-izzet-matchup.md) — `956381ba-6d37-4a8a-846c-bad79222dbee` (playable).
+- [Forest](card-b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6.md) — `b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6` (playable).
+- [Formidable Speaker](card-5bd06f9e-9a42-455d-ad26-24bc04e51c7c.md) — `5bd06f9e-9a42-455d-ad26-24bc04e51c7c` (playable).
+- [Forsaken Monument](card-7777fab1-df3f-467f-b9e2-46dd2bd2166e.md) — `7777fab1-df3f-467f-b9e2-46dd2bd2166e` (playable).
+- [Forth Eorlingas!](card-35807c14-4647-482f-9ba1-6d640fd5e8d8.md) — `35807c14-4647-482f-9ba1-6d640fd5e8d8` (playable).
+- [Frenzied Baloth](card-6a4ef075-9254-4d36-9572-622833fae54e.md) — `6a4ef075-9254-4d36-9572-622833fae54e` (playable).
+- [From the Ashes](card-3e229329-65e4-4240-959a-b97b26908c0e.md) — `3e229329-65e4-4240-959a-b97b26908c0e` (playable).
+- [Fury](card-fbf9f8c5-849f-45d5-8129-5fc683c21a04.md) — `fbf9f8c5-849f-45d5-8129-5fc683c21a04` (playable).
+- [Fyndhorn Elves](card-df317532-7d36-40fd-938f-e972749c8792.md) — `df317532-7d36-40fd-938f-e972749c8792` (playable).
+- [Gaddock Teeg](card-98dd6d43-cc56-4656-9e0c-240d0679b404.md) — `98dd6d43-cc56-4656-9e0c-240d0679b404` (playable).
+- [Gaea's Cradle](card-7c427c3d-ecd8-45ef-bebd-8f10f4a311db.md) — `7c427c3d-ecd8-45ef-bebd-8f10f4a311db` (playable).
+- [Gaea's Will](card-87efff06-b6cb-4a8f-937b-e50e367fd896.md) — `87efff06-b6cb-4a8f-937b-e50e367fd896` (playable).
+- [Galvanic Blast](card-d211c03a-03cd-40c5-b7c8-ada352fd01a6.md) — `d211c03a-03cd-40c5-b7c8-ada352fd01a6` (playable).
+- [Galvanic Discharge](card-ef0f06f1-3991-4897-bf62-d4cab7ec79a0.md) — `ef0f06f1-3991-4897-bf62-d4cab7ec79a0` (playable).
+- [Galvanic Relay](card-973c684c-a396-4e40-8aaa-365bc64a6f9a.md) — `973c684c-a396-4e40-8aaa-365bc64a6f9a` (playable).
+- [Gamble](card-a54f0869-94c8-42af-9080-166efb9486a4.md) — `a54f0869-94c8-42af-9080-166efb9486a4` (playable).
+- [Gandalf, Goblins' Bane // Flameshape](card-f48f2a9b-4ba5-4984-8180-3950889bba65.md) — `f48f2a9b-4ba5-4984-8180-3950889bba65` (playable).
+- [Geier Reach Sanitarium](card-7b9fafe7-d26a-4ed5-b4c4-ce13763770b5.md) — `7b9fafe7-d26a-4ed5-b4c4-ce13763770b5` (playable).
+- [Geist of Saint Traft](card-4304035c-c3e4-4a19-aa1f-92a83d8aed1f.md) — `4304035c-c3e4-4a19-aa1f-92a83d8aed1f` (playable).
+- [Gemstone Caverns](card-c0adbddc-b070-4c5f-afe0-0474c72a9251.md) — `c0adbddc-b070-4c5f-afe0-0474c72a9251` (playable).
+- [Gemstone Mine](card-0c828f10-4775-492f-9224-1e2814ad2cad.md) — `0c828f10-4775-492f-9224-1e2814ad2cad` (playable).
+- [Get Lost](card-522dd417-364b-44ab-8ca9-fb55db5f26a6.md) — `522dd417-364b-44ab-8ca9-fb55db5f26a6` (playable).
+- [Ghost Quarter](card-2ec4288e-34c6-4831-a2c0-ba1ca1d9d1dc.md) — `2ec4288e-34c6-4831-a2c0-ba1ca1d9d1dc` (playable).
+- [Ghost Vacuum](card-4ef583ab-e0a0-4e4b-bd65-af766038b1fd.md) — `4ef583ab-e0a0-4e4b-bd65-af766038b1fd` (playable).
+- [Giant's Boulder](card-80433c2c-5196-42e0-b9fa-d7b12783f5fd.md) — `80433c2c-5196-42e0-b9fa-d7b12783f5fd` (playable).
+- [Gilded Drake](../card13-qualify-gilded-drake-for-the-featured-izzet-matchup.md) — `7f06c098-6482-4bf3-a9a1-110d6d5b5703` (playable).
+- [Glacial Chasm](card-73e7a2ad-d11c-4867-b97d-f971809da778.md) — `73e7a2ad-d11c-4867-b97d-f971809da778` (playable).
+- [Glaring Fleshraker](card-0ffce5e0-6b1d-4d1a-9318-1a1a219df532.md) — `0ffce5e0-6b1d-4d1a-9318-1a1a219df532` (playable).
+- [Glimpse of Nature](card-5fae52ed-1b84-406e-951d-b0d329dc48a7.md) — `5fae52ed-1b84-406e-951d-b0d329dc48a7` (playable).
+- [Glistening Deluge](card-706833f7-af50-45bf-8f1d-d3a5a31cf2c8.md) — `706833f7-af50-45bf-8f1d-d3a5a31cf2c8` (playable).
+- [Goblin Bombardment](card-edad60c6-80de-4033-af1b-a703ac332983.md) — `edad60c6-80de-4033-af1b-a703ac332983` (playable).
+- [Goblin Engineer](card-c1d6cce8-085f-42cb-8b0c-b6fbbf88b16a.md) — `c1d6cce8-085f-42cb-8b0c-b6fbbf88b16a` (playable).
+- [Goblin Game](card-4a10c945-ad8b-47b6-8cbd-7b4e2612a9b0.md) — `4a10c945-ad8b-47b6-8cbd-7b4e2612a9b0` (playable).
+- [Goblin Welder](card-9fc28e1f-f4ea-4bf8-9442-a36dba3b3b29.md) — `9fc28e1f-f4ea-4bf8-9442-a36dba3b3b29` (playable).
+- [Godless Shrine](card-73864fcc-1bde-4bc0-831e-2b93e546e417.md) — `73864fcc-1bde-4bc0-831e-2b93e546e417` (playable).
+- [Golos, Tireless Pilgrim](card-efe9c3e0-7315-408e-9903-9d25a681039b.md) — `efe9c3e0-7315-408e-9903-9d25a681039b` (playable).
+- [Goryo's Vengeance](card-3ea3c681-f0ad-45a2-bc25-2813efd8d560.md) — `3ea3c681-f0ad-45a2-bc25-2813efd8d560` (playable).
+- [Grafdigger's Cage](card-753cb2b2-24ce-484f-a2d0-be6fd2c67ebd.md) — `753cb2b2-24ce-484f-a2d0-be6fd2c67ebd` (playable).
+- [Grapeshot](card-ebd2d760-5ad8-4027-b124-171822f3edfe.md) — `ebd2d760-5ad8-4027-b124-171822f3edfe` (playable).
+- [Great Furnace](card-f4819061-b0b5-48ab-af7b-6525c3d2eab7.md) — `f4819061-b0b5-48ab-af7b-6525c3d2eab7` (playable).
+- [Green Sun's Zenith](card-0d96b60b-a060-48ee-bb83-93f1c4a10669.md) — `0d96b60b-a060-48ee-bb83-93f1c4a10669` (playable).
+- [Grim Monolith](card-229d6627-1292-4ae1-8849-b0f956fa6540.md) — `229d6627-1292-4ae1-8849-b0f956fa6540` (playable).
+- [Grinding Station](card-0fcd476f-4db8-4293-9388-1678a0043c9e.md) — `0fcd476f-4db8-4293-9388-1678a0043c9e` (playable).
+- [Griselbrand](card-f759d112-76db-4091-a22b-b9f19ab6fa5f.md) — `f759d112-76db-4091-a22b-b9f19ab6fa5f` (playable).
+- [Grist, the Hunger Tide](card-0efb0d7e-dea0-4817-a243-15066e9ef333.md) — `0efb0d7e-dea0-4817-a243-15066e9ef333` (playable).
+- [Grove of the Burnwillows](card-d33c3fbb-8306-4c2d-b0dd-88f12639da94.md) — `d33c3fbb-8306-4c2d-b0dd-88f12639da94` (playable).
+- [Guide of Souls](card-b304ac72-7f40-40de-b8d6-6392909b6029.md) — `b304ac72-7f40-40de-b8d6-6392909b6029` (playable).
+- [Guttersnipe](card-c6bdaf76-6a03-4695-9c4b-f040e73435af.md) — `c6bdaf76-6a03-4695-9c4b-f040e73435af` (playable).
+- [Hallowed Fountain](card-f1750962-a87c-49f6-b731-02ae971ac6ea.md) — `f1750962-a87c-49f6-b731-02ae971ac6ea` (playable).
+- [Harbinger of the Seas](card-84910453-e5dc-4bff-8554-86a5f4ab2746.md) — `84910453-e5dc-4bff-8554-86a5f4ab2746` (playable).
+- [Harvester of Misery](card-a0d3bb63-2977-41b2-bcc3-2488e6696cb8.md) — `a0d3bb63-2977-41b2-bcc3-2488e6696cb8` (playable).
+- [Hawkeye's Bow](card-83798eb8-b14f-4620-bce2-1a6804a24dc7.md) — `83798eb8-b14f-4620-bce2-1a6804a24dc7` (playable).
+- [Haywire Mite](card-749d2994-44e7-40d3-8630-7bebed239e9e.md) — `749d2994-44e7-40d3-8630-7bebed239e9e` (playable).
+- [Hedge Maze](card-ca4b6689-04ee-4227-9bdc-cb5a9590c745.md) — `ca4b6689-04ee-4227-9bdc-cb5a9590c745` (playable).
+- [Helm of Obedience](card-16cadebf-c484-41f8-9e38-5c2c528f5b54.md) — `16cadebf-c484-41f8-9e38-5c2c528f5b54` (playable).
+- [Heritage Druid](card-0b7f9c71-6f3c-4056-9bed-04b9f2296f3b.md) — `0b7f9c71-6f3c-4056-9bed-04b9f2296f3b` (playable).
+- [Hexing Squelcher](card-96c2d71e-0fc9-42aa-bc6b-6d0ae3f66f8b.md) — `96c2d71e-0fc9-42aa-bc6b-6d0ae3f66f8b` (playable).
+- [Hidden Grotto](card-382d18a2-438e-4ae7-a83f-1658ef1f9b07.md) — `382d18a2-438e-4ae7-a83f-1658ef1f9b07` (playable).
+- [Hide on the Ceiling](card-376fa374-ead1-4728-ab8b-aca230b72031.md) — `376fa374-ead1-4728-ab8b-aca230b72031` (playable).
+- [Hideous Taskmaster](card-8f48c43e-fa70-4c4f-bb88-be0526303453.md) — `8f48c43e-fa70-4c4f-bb88-be0526303453` (playable).
+- [High Noon](card-3c8cbf0f-0288-4b5e-bd4f-0f208670b6b5.md) — `3c8cbf0f-0288-4b5e-bd4f-0f208670b6b5` (playable).
+- [Hogaak, Arisen Necropolis](card-97acd977-164d-49d5-b3a1-72e0d75c9016.md) — `97acd977-164d-49d5-b3a1-72e0d75c9016` (playable).
+- [Hooting Mandrills](card-70e35385-6129-4bd1-861c-df04469566b7.md) — `70e35385-6129-4bd1-861c-df04469566b7` (playable).
+- [Hope-Ender Coatl](card-57cf576b-5a03-4c60-a531-544df2638323.md) — `57cf576b-5a03-4c60-a531-544df2638323` (playable).
+- [Horizon Canopy](card-262a5d83-506c-4781-9bc9-1a2b5d83955c.md) — `262a5d83-506c-4781-9bc9-1a2b5d83955c` (playable).
+- [Hullbreacher](card-2f533667-e29b-4bec-897a-e7a9eee08314.md) — `2f533667-e29b-4bec-897a-e7a9eee08314` (playable).
+- [Humility](card-ed7bdb3e-5c51-4547-9266-76a791e0b2b0.md) — `ed7bdb3e-5c51-4547-9266-76a791e0b2b0` (playable).
+- [Hurkyl's Recall](card-ed1e5d24-c8a8-48fe-a88f-1003ad432477.md) — `ed1e5d24-c8a8-48fe-a88f-1003ad432477` (playable).
+- [Hydroblast](../card14-qualify-hydroblast-for-the-featured-izzet-matchup.md) — `b94c0336-2ca8-4bb1-bb1f-e9babd1826ad` (playable).
+- [Icetill Explorer](card-109cdefd-e8cc-4ac7-b6ba-2cfdef8d780f.md) — `109cdefd-e8cc-4ac7-b6ba-2cfdef8d780f` (playable).
+- [Ill-Timed Explosion](card-6e3b3a3f-e32f-4c72-a9fb-dd1e877876b6.md) — `6e3b3a3f-e32f-4c72-a9fb-dd1e877876b6` (playable).
+- [Impulse](card-f6bd2902-7f8b-419e-bbc7-bcab0c1b7e01.md) — `f6bd2902-7f8b-419e-bbc7-bcab0c1b7e01` (playable).
+- [Infernal Contract](card-4372205f-45e6-49c7-b1fd-13a41e20d4de.md) — `4372205f-45e6-49c7-b1fd-13a41e20d4de` (playable).
+- [Infernal Tutor](card-68a203a3-2283-4e29-b177-b3be43f76899.md) — `68a203a3-2283-4e29-b177-b3be43f76899` (playable).
+- [Inquisition of Kozilek](card-395611fa-aec2-4c9e-92c3-70cf95cc00f4.md) — `395611fa-aec2-4c9e-92c3-70cf95cc00f4` (playable).
+- [Inti, Seneschal of the Sun](card-176f5ba8-6e7b-4234-a298-b6164f51656f.md) — `176f5ba8-6e7b-4234-a298-b6164f51656f` (playable).
+- [Into the Flood Maw](card-8cb36a67-9206-4665-a03f-64f52ba559c4.md) — `8cb36a67-9206-4665-a03f-64f52ba559c4` (playable).
+- [Intuition](card-3c9faba7-f2d3-4978-be94-020dc8003dc0.md) — `3c9faba7-f2d3-4978-be94-020dc8003dc0` (playable).
+- [Invasion Submersible](card-97369152-3b85-4cf1-aeb9-b3a8f1c37611.md) — `97369152-3b85-4cf1-aeb9-b3a8f1c37611` (playable).
+- [Invasive Surgery](card-545f56c6-b10f-4868-8aa8-ea3154980854.md) — `545f56c6-b10f-4868-8aa8-ea3154980854` (playable).
+- [Inventors' Fair](card-91d4a5fe-fd6d-4b14-a63f-61b4d0ecd9c4.md) — `91d4a5fe-fd6d-4b14-a63f-61b4d0ecd9c4` (playable).
+- [Island](../card15-qualify-island-for-the-featured-izzet-matchup.md) — `b2c6aa39-2d2a-459c-a555-fb48ba993373` (playable).
+- [It That Heralds the End](card-c14ac951-329d-452b-be75-5c72166cd9c7.md) — `c14ac951-329d-452b-be75-5c72166cd9c7` (playable).
+- [Izzet Charm](card-a07698f6-5ad5-49a3-9da2-f82d407f5cd7.md) — `a07698f6-5ad5-49a3-9da2-f82d407f5cd7` (playable).
+- [Jace, Wielder of Mysteries](card-5277a68e-1ceb-4b40-8e10-3d0564f5d7be.md) — `5277a68e-1ceb-4b40-8e10-3d0564f5d7be` (playable).
+- [Jace, the Mind Sculptor](card-7f77a84e-5a4b-4834-aefa-3cecc175ae8e.md) — `7f77a84e-5a4b-4834-aefa-3cecc175ae8e` (playable).
+- [Jegantha, the Wellspring](card-f0587c55-06c1-4930-a62e-668f37464ce9.md) — `f0587c55-06c1-4930-a62e-668f37464ce9` (playable).
+- [Jolted Awake](card-4306a9e5-6845-4fd4-96ad-8888147612aa.md) — `4306a9e5-6845-4fd4-96ad-8888147612aa` (playable).
+- [Kaheera, the Orphanguard](card-35428c77-9731-4d4d-8f75-e939a491cf86.md) — `35428c77-9731-4d4d-8f75-e939a491cf86` (playable).
+- [Kaito, Bane of Nightmares](card-fa43077b-5d8b-4fb1-8dda-2a9185e6715e.md) — `fa43077b-5d8b-4fb1-8dda-2a9185e6715e` (playable).
+- [Kappa Cannoneer](card-7fffbe7f-ad78-4bb6-a611-c37e495c6ee0.md) — `7fffbe7f-ad78-4bb6-a611-c37e495c6ee0` (playable).
+- [Karakas](../card16-qualify-karakas-for-the-featured-izzet-matchup.md) — `59119143-c0fa-49dd-adf0-e2fd3029c48b` (playable).
+- [Karn Liberated](card-0ca233f4-1b7f-4807-ab6e-2b1f5439b3db.md) — `0ca233f4-1b7f-4807-ab6e-2b1f5439b3db` (playable).
+- [Karn's Sylex](card-c5e817f9-a003-45b5-8e16-1746e6096166.md) — `c5e817f9-a003-45b5-8e16-1746e6096166` (playable).
+- [Karn, Argent Defender](card-aecc621f-67da-41a7-9d47-05ded302ae35.md) — `aecc621f-67da-41a7-9d47-05ded302ae35` (playable).
+- [Karn, Scion of Urza](card-060209fa-4b7d-4e08-bf8b-8759bba5641b.md) — `060209fa-4b7d-4e08-bf8b-8759bba5641b` (playable).
+- [Karn, the Great Creator](card-a20dd48d-d344-4db1-b0e9-a2b71c3cc9d1.md) — `a20dd48d-d344-4db1-b0e9-a2b71c3cc9d1` (playable).
+- [Kaya, Orzhov Usurper](card-7dd4a1a1-d5f4-4ac7-a9f6-34af411f070b.md) — `7dd4a1a1-d5f4-4ac7-a9f6-34af411f070b` (playable).
+- [Keen-Eared Sentry](card-a5575201-0d73-43c4-9290-940bbaefc61b.md) — `a5575201-0d73-43c4-9290-940bbaefc61b` (playable).
+- [Keen-Eyed Curator](card-46ce3698-e4e6-44e9-8b99-2b12a703e91e.md) — `46ce3698-e4e6-44e9-8b99-2b12a703e91e` (playable).
+- [Koma, World-Eater](card-1ebf2142-f171-40cd-8143-15f50084b707.md) — `1ebf2142-f171-40cd-8143-15f50084b707` (playable).
+- [Kozilek's Command](card-2f2c549d-0293-4b9d-b9a8-ff392800f3a5.md) — `2f2c549d-0293-4b9d-b9a8-ff392800f3a5` (playable).
+- [Kozilek's Return](card-6caafe5a-884d-49e8-a62a-7bf609f0ce53.md) — `6caafe5a-884d-49e8-a62a-7bf609f0ce53` (playable).
+- [Krang, Master Mind](card-52562194-4a97-40d2-aa73-7827f7834f2f.md) — `52562194-4a97-40d2-aa73-7827f7834f2f` (playable).
+- [Kraul Harpooner](card-332b6ed7-90de-46c0-85ad-1ad708b2c1e1.md) — `332b6ed7-90de-46c0-85ad-1ad708b2c1e1` (playable).
+- [Lava Dart](card-e48891e3-30a2-4fc8-a858-cec33c6e4ab5.md) — `e48891e3-30a2-4fc8-a858-cec33c6e4ab5` (playable).
+- [Lavaspur Boots](card-63bfb9ca-d9d5-4c17-be39-82eb115bc20c.md) — `63bfb9ca-d9d5-4c17-be39-82eb115bc20c` (playable).
+- [Lavinia, Azorius Renegade](card-81ba3a33-0e04-4f68-9a42-1dd717733b57.md) — `81ba3a33-0e04-4f68-9a42-1dd717733b57` (playable).
+- [Lazav, the Multifarious](card-c14bcef2-6d49-4430-86d0-e5a87ba442d9.md) — `c14bcef2-6d49-4430-86d0-e5a87ba442d9` (playable).
+- [Lazotep Quarry](card-0d2fa39a-9cac-4a1f-bb1e-b6162e6d5169.md) — `0d2fa39a-9cac-4a1f-bb1e-b6162e6d5169` (playable).
+- [Leaf-Crowned Visionary](card-ef693b9f-11e3-49bf-8387-b8f480b9007a.md) — `ef693b9f-11e3-49bf-8387-b8f480b9007a` (playable).
+- [Legion Extruder](card-c77dc11e-d95d-4e7e-bb24-d971c179e9b0.md) — `c77dc11e-d95d-4e7e-bb24-d971c179e9b0` (playable).
+- [Legolas's Quick Reflexes](card-59154c04-6bc5-4b95-af1f-6de5fed05649.md) — `59154c04-6bc5-4b95-af1f-6de5fed05649` (playable).
+- [Leovold, Emissary of Trest](card-d5d91377-fd66-4dbe-a092-07f2ea379ca7.md) — `d5d91377-fd66-4dbe-a092-07f2ea379ca7` (playable).
+- [Leyline Binding](card-b49642f6-20bd-468d-9dac-e578f9ac3091.md) — `b49642f6-20bd-468d-9dac-e578f9ac3091` (playable).
+- [Leyline of Sanctity](card-492e0e6c-8c27-4376-938b-f8a8b6205810.md) — `492e0e6c-8c27-4376-938b-f8a8b6205810` (playable).
+- [Leyline of the Guildpact](card-6b2e6a51-b9e6-4848-b7d7-98f02f2b897f.md) — `6b2e6a51-b9e6-4848-b7d7-98f02f2b897f` (playable).
+- [Leyline of the Void](card-f4e32fc1-1b8d-441e-8e76-71f19f98e925.md) — `f4e32fc1-1b8d-441e-8e76-71f19f98e925` (playable).
+- [Lich's Relic](card-0540eaca-0e03-4831-955a-192ae2b87d35.md) — `0540eaca-0e03-4831-955a-192ae2b87d35` (playable).
+- [Life from the Loam](card-ac8fba34-512c-4f24-999a-ab72f1ce4acb.md) — `ac8fba34-512c-4f24-999a-ab72f1ce4acb` (playable).
+- [Light of Day](card-cd854e00-c9da-4593-8402-4bae637f5185.md) — `cd854e00-c9da-4593-8402-4bae637f5185` (playable).
+- [Lightning Bolt](../card17-qualify-lightning-bolt-for-the-featured-izzet-matchup.md) — `4457ed35-7c10-48c8-9776-456485fdf070` (playable).
+- [Liliana's Defeat](card-7c8b38b3-b808-4ad8-b4e5-39e216063ff6.md) — `7c8b38b3-b808-4ad8-b4e5-39e216063ff6` (playable).
+- [Lim-Dûl's Vault](card-3f8e7a45-4c6e-4ee6-93d0-b7de9715ec97.md) — `3f8e7a45-4c6e-4ee6-93d0-b7de9715ec97` (playable).
+- [Lion Sash](card-50330e48-db74-4c5f-a0bc-f9a8607e8f31.md) — `50330e48-db74-4c5f-a0bc-f9a8607e8f31` (playable).
+- [Lion's Eye Diamond](card-ee6099b0-fb1f-42f1-b862-7708c6e36d05.md) — `ee6099b0-fb1f-42f1-b862-7708c6e36d05` (playable).
+- [Liquimetal Coating](card-f4bdc551-c2eb-4a34-a3e3-b4a017c925af.md) — `f4bdc551-c2eb-4a34-a3e3-b4a017c925af` (playable).
+- [Llanowar Elves](card-68954295-54e3-4303-a6bc-fc4547a4e3a3.md) — `68954295-54e3-4303-a6bc-fc4547a4e3a3` (playable).
+- [Loki, God of Mischief](card-c112852f-61d5-4b94-b864-c7d0b5333b29.md) — `c112852f-61d5-4b94-b864-c7d0b5333b29` (playable).
+- [Long Goodbye](card-9d63ba8a-a5cd-4fdb-bba3-95612be0077c.md) — `9d63ba8a-a5cd-4fdb-bba3-95612be0077c` (playable).
+- [Loran of the Third Path](card-b3d81980-76f2-44e2-b1c9-01e30c726312.md) — `b3d81980-76f2-44e2-b1c9-01e30c726312` (playable).
+- [Lorehold Charm](card-a5729f11-6cde-4830-b882-ab4c5251c1a9.md) — `a5729f11-6cde-4830-b882-ab4c5251c1a9` (playable).
+- [Lost in the Maze](card-3a024389-91a1-460c-b4e8-3f212d2b8400.md) — `3a024389-91a1-460c-b4e8-3f212d2b8400` (playable).
+- [Lotus Petal](card-32e5339e-9e4f-46f8-b305-f9d6d3ba8bb5.md) — `32e5339e-9e4f-46f8-b305-f9d6d3ba8bb5` (playable).
+- [Lush Portico](card-d51831b1-7394-456e-a1de-6787a59f5932.md) — `d51831b1-7394-456e-a1de-6787a59f5932` (playable).
+- [Lórien Revealed](card-66f28905-c7fc-4ada-8fa0-199626d9bedb.md) — `66f28905-c7fc-4ada-8fa0-199626d9bedb` (playable).
+- [Magus of the Moon](card-6800d01c-345d-4932-a2a4-8df0fb1902f2.md) — `6800d01c-345d-4932-a2a4-8df0fb1902f2` (playable).
+- [Malevolent Rumble](card-d30d8968-ec24-4155-97e2-28efd52c8810.md) — `d30d8968-ec24-4155-97e2-28efd52c8810` (playable).
+- [Manabond](card-482006a0-bb2a-4533-891b-2195da5e0f01.md) — `482006a0-bb2a-4533-891b-2195da5e0f01` (playable).
+- [Manifold Key](card-370c37f7-2484-40e8-8fd9-c10cf6f5d5f2.md) — `370c37f7-2484-40e8-8fd9-c10cf6f5d5f2` (playable).
+- [March of Otherworldly Light](card-ed06e421-480c-40c8-8c3e-1e466e5327b2.md) — `ed06e421-480c-40c8-8c3e-1e466e5327b2` (playable).
+- [Marsh Flats](card-dab520d0-20b4-4273-ba6b-eb07f85ea433.md) — `dab520d0-20b4-4273-ba6b-eb07f85ea433` (playable).
+- [Marwyn, the Preserver](card-eb03f6c1-c94f-4f09-b2e9-a55ce5533653.md) — `eb03f6c1-c94f-4f09-b2e9-a55ce5533653` (playable).
+- [Masked Vandal](card-210940f1-3c11-4877-bbfc-2429c03f98ee.md) — `210940f1-3c11-4877-bbfc-2429c03f98ee` (playable).
+- [Massacre](card-ce1866e9-28de-4bcc-9999-11958e6c13a6.md) — `ce1866e9-28de-4bcc-9999-11958e6c13a6` (playable).
+- [Matter Reshaper](card-38538aff-b6f9-4c30-992e-7fd78da3c44a.md) — `38538aff-b6f9-4c30-992e-7fd78da3c44a` (playable).
+- [Maze of Ith](card-38a12bd7-4394-44a8-91a0-6a4ff7fa4f71.md) — `38a12bd7-4394-44a8-91a0-6a4ff7fa4f71` (playable).
+- [Maze of Shadows](card-b7b51ab1-403e-4640-8827-b04965aa6760.md) — `b7b51ab1-403e-4640-8827-b04965aa6760` (playable).
+- [Meddling Mage](card-a5d02339-9f6d-486e-87d8-5ec2274cf680.md) — `a5d02339-9f6d-486e-87d8-5ec2274cf680` (playable).
+- [Meekstone](card-5ba73182-30a7-4bad-9cb6-c0feecc2db33.md) — `5ba73182-30a7-4bad-9cb6-c0feecc2db33` (playable).
+- [Melded Moxite](card-86e0e718-82b5-4c99-9837-1b4d8729a27e.md) — `86e0e718-82b5-4c99-9837-1b4d8729a27e` (playable).
+- [Meltdown](card-8fd85a54-f0c7-4e9f-a4b4-b9b513b98d95.md) — `8fd85a54-f0c7-4e9f-a4b4-b9b513b98d95` (playable).
+- [Memory's Journey](card-75e9ac31-5993-4039-93b2-9380ced2499a.md) — `75e9ac31-5993-4039-93b2-9380ced2499a` (playable).
+- [Metallic Rebuke](card-c4920e95-a6fc-4373-a0d6-244f51851364.md) — `c4920e95-a6fc-4373-a0d6-244f51851364` (playable).
+- [Metamorphosis Fanatic](card-017aa9b3-a8ea-4588-9c50-e914a7d8e4ee.md) — `017aa9b3-a8ea-4588-9c50-e914a7d8e4ee` (playable).
+- [Meteor Sword](card-181965fb-e685-4b1f-9bd6-3a33bed933b2.md) — `181965fb-e685-4b1f-9bd6-3a33bed933b2` (playable).
+- [Meticulous Archive](card-ccfb8b4d-651c-418a-aa19-cb23105b3f2f.md) — `ccfb8b4d-651c-418a-aa19-cb23105b3f2f` (playable).
+- [Mindbreak Trap](card-48712d36-5c13-4ded-87a4-68106da4a5cd.md) — `48712d36-5c13-4ded-87a4-68106da4a5cd` (playable).
+- [Minor Misstep](card-d91b3c6f-f8a1-4859-90ca-22cd79517552.md) — `d91b3c6f-f8a1-4859-90ca-22cd79517552` (playable).
+- [Minsc & Boo, Timeless Heroes](card-3a310554-3f69-4158-bb94-9d6965c7125a.md) — `3a310554-3f69-4158-bb94-9d6965c7125a` (playable).
+- [Misdirection](card-c39e5fb0-6de3-4105-ad3c-0ecb8951a1d5.md) — `c39e5fb0-6de3-4105-ad3c-0ecb8951a1d5` (playable).
+- [Mishra's Bauble](../card18-qualify-mishra-s-bauble-for-the-featured-izzet-matchup.md) — `63afc3d1-7653-476e-838f-fc18d4a62a21` (playable).
+- [Mishra's Research Desk](card-95ac482c-c6ad-49b4-937e-460241ae355f.md) — `95ac482c-c6ad-49b4-937e-460241ae355f` (playable).
+- [Mistrise Village](card-339f5334-b65a-445a-a016-20e997e0b4bb.md) — `339f5334-b65a-445a-a016-20e997e0b4bb` (playable).
+- [Misty Rainforest](../card19-qualify-misty-rainforest-for-the-featured-izzet-matchup.md) — `09dd85aa-47bc-4713-a9b9-8b52ff2285ed` (playable).
+- [Mockingbird](card-b9df2cdf-397c-458d-89cf-911568737ffa.md) — `b9df2cdf-397c-458d-89cf-911568737ffa` (playable).
+- [Mole Man, Moloid Master](card-34994475-b914-44f6-8ca1-c2747b6d5956.md) — `34994475-b914-44f6-8ca1-c2747b6d5956` (playable).
+- [Monastery Mentor](card-3979067a-9c68-443d-a85f-d9f07be880b9.md) — `3979067a-9c68-443d-a85f-d9f07be880b9` (playable).
+- [Moonshadow](card-a3635b3f-839c-4fe5-83a5-7c70e8630184.md) — `a3635b3f-839c-4fe5-83a5-7c70e8630184` (playable).
+- [Most Decrepit Old Bird // Speak Secrets](card-34d34f2c-06ff-4acf-8f2f-ff867774b777.md) — `34d34f2c-06ff-4acf-8f2f-ff867774b777` (playable).
+- [Mother of Runes](card-60433b48-d27f-413c-905c-43839b1943f1.md) — `60433b48-d27f-413c-905c-43839b1943f1` (playable).
+- [Mountain](../card20-qualify-mountain-for-the-featured-izzet-matchup.md) — `a3fb7228-e76b-4e96-a40e-20b5fed75685` (playable).
+- [Mox Diamond](card-f3c5978a-70fa-431f-933b-b954bd0db0ea.md) — `f3c5978a-70fa-431f-933b-b954bd0db0ea` (playable).
+- [Mox Opal](card-de2440de-e948-4811-903c-0bbe376ff64d.md) — `de2440de-e948-4811-903c-0bbe376ff64d` (playable).
+- [Murderous Cut](card-c0ce7d5a-68fd-41f3-b5ba-a1a178cee9ec.md) — `c0ce7d5a-68fd-41f3-b5ba-a1a178cee9ec` (playable).
+- [Murktide Regent](card-7f993ac7-c2cd-413c-a106-2c051a77ebf6.md) — `7f993ac7-c2cd-413c-a106-2c051a77ebf6` (playable).
+- [Mycosynth Lattice](card-ae1f2ab5-c6a5-4d49-a746-3cb4668bf805.md) — `ae1f2ab5-c6a5-4d49-a746-3cb4668bf805` (playable).
+- [Mystic Forge](card-994bc16d-fdc6-475c-96df-beeb4d5aa03e.md) — `994bc16d-fdc6-475c-96df-beeb4d5aa03e` (playable).
+- [Mystic Sanctuary](card-17b60106-a4c7-410a-8ac3-ec8e74e29a7c.md) — `17b60106-a4c7-410a-8ac3-ec8e74e29a7c` (playable).
+- [Mystical Dispute](card-48390b8d-db41-48a5-9bac-316660ab7252.md) — `48390b8d-db41-48a5-9bac-316660ab7252` (playable).
+- [Narset, Parter of Veils](card-ab26fbe2-e808-48b9-8d0d-3fbb6c3d554f.md) — `ab26fbe2-e808-48b9-8d0d-3fbb6c3d554f` (playable).
+- [Natural Order](card-8c1fe337-375a-4add-93b6-0ac39ed72b4f.md) — `8c1fe337-375a-4add-93b6-0ac39ed72b4f` (playable).
+- [Nature's Claim](card-6d4e558e-9109-4918-a082-fdcbaffd516b.md) — `6d4e558e-9109-4918-a082-fdcbaffd516b` (playable).
+- [Nethergoyf](card-040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9.md) — `040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9` (playable).
+- [Nettle Sentinel](card-5c367b7d-3cb4-45db-b836-dad953efce15.md) — `5c367b7d-3cb4-45db-b836-dad953efce15` (playable).
+- [Night Nurse, Healer of Heroes](card-e3559565-0512-4525-addb-bf27903bcd13.md) — `e3559565-0512-4525-addb-bf27903bcd13` (playable).
+- [Nihil Spellbomb](card-b713e49f-1b13-42d1-91f2-cc7a579e7614.md) — `b713e49f-1b13-42d1-91f2-cc7a579e7614` (playable).
+- [Nimble Obstructionist](card-750d846e-2774-4296-8d9f-5207477d842d.md) — `750d846e-2774-4296-8d9f-5207477d842d` (playable).
+- [Noxious Revival](card-97cabeda-9fe3-490d-99b4-4c8d87c17157.md) — `97cabeda-9fe3-490d-99b4-4c8d87c17157` (playable).
+- [Null Rod](card-2f83ca86-e23d-40f7-8085-6928d8cfef9b.md) — `2f83ca86-e23d-40f7-8085-6928d8cfef9b` (playable).
+- [Nulldrifter](card-ef8d9c3a-5860-45bf-8205-14e2df9a6fc8.md) — `ef8d9c3a-5860-45bf-8205-14e2df9a6fc8` (playable).
+- [Nurturing Peatland](card-8ed932ff-986c-4592-ad70-53b3fac80d69.md) — `8ed932ff-986c-4592-ad70-53b3fac80d69` (playable).
+- [Oblivion Sower](card-d39b9f64-dc9b-413f-8d05-e21ef46d6756.md) — `d39b9f64-dc9b-413f-8d05-e21ef46d6756` (playable).
+- [Ocelot Pride](card-b4ce2c8f-a19c-461e-8a2e-0ec2bd3ebca3.md) — `b4ce2c8f-a19c-461e-8a2e-0ec2bd3ebca3` (playable).
+- [Omniscience](card-730e39e6-c61d-48b5-8827-bfd952bf1be7.md) — `730e39e6-c61d-48b5-8827-bfd952bf1be7` (playable).
+- [Once Upon a Time](card-d00ade82-caab-43c6-9756-6e9e6edfc519.md) — `d00ade82-caab-43c6-9756-6e9e6edfc519` (playable).
+- [Opposition Agent](card-1f438b8f-fe23-4f3b-ab2e-f6c33676c462.md) — `1f438b8f-fe23-4f3b-ab2e-f6c33676c462` (playable).
+- [Orbs of Warding](card-c420d9c8-dc54-46b8-bd22-39c21019c3d7.md) — `c420d9c8-dc54-46b8-bd22-39c21019c3d7` (playable).
+- [Orcish Bowmasters](card-ea5103f5-27e0-4eb1-902c-7f34652d6bf3.md) — `ea5103f5-27e0-4eb1-902c-7f34652d6bf3` (playable).
+- [Orim's Chant](card-26d3a818-7faf-443a-a6bd-9773edaedf17.md) — `26d3a818-7faf-443a-a6bd-9773edaedf17` (playable).
+- [Otawara, Soaring City](card-e9b6a394-691c-425a-9307-76d8edc7375e.md) — `e9b6a394-691c-425a-9307-76d8edc7375e` (playable).
+- [Outland Liberator // Frenzied Trapbreaker](card-9545f126-062f-4410-a362-e16255a128d6.md) — `9545f126-062f-4410-a362-e16255a128d6` (playable).
+- [Overlord of the Balemurk](card-652e87af-7cf0-407f-9fb7-1a630fb8dd47.md) — `652e87af-7cf0-407f-9fb7-1a630fb8dd47` (playable).
+- [Pact of Negation](card-f3e213a4-ba5a-468a-93b3-c0a34e1bd725.md) — `f3e213a4-ba5a-468a-93b3-c0a34e1bd725` (playable).
+- [Palantír of Orthanc](card-7798a4d9-1c1d-48e6-b9a2-ecd6aec1efa7.md) — `7798a4d9-1c1d-48e6-b9a2-ecd6aec1efa7` (playable).
+- [Paradox Engine](card-d38937a6-ab1c-4de8-a278-d81a6ce0d921.md) — `d38937a6-ab1c-4de8-a278-d81a6ce0d921` (playable).
+- [Path to Exile](card-d683d985-9888-4d21-8b5f-69e69ce4a03b.md) — `d683d985-9888-4d21-8b5f-69e69ce4a03b` (playable).
+- [Peer into the Abyss](card-21fa2442-6eac-4dce-a9cc-76f0053fdb8f.md) — `21fa2442-6eac-4dce-a9cc-76f0053fdb8f` (playable).
+- [Pendelhaven](card-f70e72e1-9abe-485b-9fea-e8b35352f5b3.md) — `f70e72e1-9abe-485b-9fea-e8b35352f5b3` (playable).
+- [Perilous Snare](card-cff7499a-44b0-4a2a-b96c-ed2cafb1a90d.md) — `cff7499a-44b0-4a2a-b96c-ed2cafb1a90d` (playable).
+- [Perilous Vault](card-7acd7ef5-0e26-436d-962a-1a391f81c2e8.md) — `7acd7ef5-0e26-436d-962a-1a391f81c2e8` (playable).
+- [Pernicious Deed](card-62e44e0d-eda0-4275-8367-49dab9a087c3.md) — `62e44e0d-eda0-4275-8367-49dab9a087c3` (playable).
+- [Personal Tutor](card-90f54959-2c9b-4b8a-84c9-d6893eb43553.md) — `90f54959-2c9b-4b8a-84c9-d6893eb43553` (playable).
+- [Pest Control](card-072db429-3838-42ba-89b6-e26cbce22af9.md) — `072db429-3838-42ba-89b6-e26cbce22af9` (playable).
+- [Petrified Hamlet](card-78a2972c-14f4-41f3-99f9-167948bdd73a.md) — `78a2972c-14f4-41f3-99f9-167948bdd73a` (playable).
+- [Phelia, Exuberant Shepherd](card-5d86a59a-ba1f-45f7-b829-dca6f9f3e624.md) — `5d86a59a-ba1f-45f7-b829-dca6f9f3e624` (playable).
+- [Phlage, Titan of Fire's Fury](card-3407eb6e-b74d-4159-a801-d7163937953c.md) — `3407eb6e-b74d-4159-a801-d7163937953c` (playable).
+- [Phyrexian Dragon Engine](card-022b42a6-ee0f-4080-b973-c1b68938c3be.md) — `022b42a6-ee0f-4080-b973-c1b68938c3be` (playable).
+- [Phyrexian Metamorph](card-340bbe8b-e987-4c3e-ab4e-9dee63e57d4f.md) — `340bbe8b-e987-4c3e-ab4e-9dee63e57d4f` (playable).
+- [Pia, Aether Ascetic](card-6519dc16-4960-4220-aaa8-7e4279743714.md) — `6519dc16-4960-4220-aaa8-7e4279743714` (playable).
+- [Pick Your Poison](card-9af4a832-d634-47aa-91ed-79d44fe08864.md) — `9af4a832-d634-47aa-91ed-79d44fe08864` (playable).
+- [Pinnacle Emissary](card-522e8db5-857e-492f-afed-d60cd2ce3dcd.md) — `522e8db5-857e-492f-afed-d60cd2ce3dcd` (playable).
+- [Piracy Charm](card-dffde884-15bc-4985-90e2-a0888ef4cb48.md) — `dffde884-15bc-4985-90e2-a0888ef4cb48` (playable).
+- [Pithing Needle](card-a188fe7e-68de-4c7c-806c-bfe8fc7b44bf.md) — `a188fe7e-68de-4c7c-806c-bfe8fc7b44bf` (playable).
+- [Plague Engineer](card-df130616-8efe-42ed-a7f0-b58bef3f11c4.md) — `df130616-8efe-42ed-a7f0-b58bef3f11c4` (playable).
+- [Plains](card-bc71ebf6-2056-41f7-be35-b2e5c34afa99.md) — `bc71ebf6-2056-41f7-be35-b2e5c34afa99` (playable).
+- [Planar Nexus](card-26005003-afcb-4c32-a760-be950246ff0f.md) — `26005003-afcb-4c32-a760-be950246ff0f` (playable).
+- [Plateau](card-c7a15ca4-085f-4d92-8387-c3711c04c8fa.md) — `c7a15ca4-085f-4d92-8387-c3711c04c8fa` (playable).
+- [Polluted Delta](../card21-qualify-polluted-delta-for-the-featured-izzet-matchup.md) — `ef86989d-ce80-4e55-aece-7d11710eeffa` (playable).
+- [Ponder](../card22-qualify-ponder-for-the-featured-izzet-matchup.md) — `02090581-61aa-4348-ad57-451be8ee91c2` (playable).
+- [Porphyry Nodes](card-7cfeb732-8a35-4a1f-a417-11db4c1499fd.md) — `7cfeb732-8a35-4a1f-a417-11db4c1499fd` (playable).
+- [Portable Hole](card-5e57a8cd-f4f0-40b2-84a0-e002751c0d40.md) — `5e57a8cd-f4f0-40b2-84a0-e002751c0d40` (playable).
+- [Portent of Calamity](card-0d49187a-1c37-4c3a-afc2-fac2bbc6b29a.md) — `0d49187a-1c37-4c3a-afc2-fac2bbc6b29a` (playable).
+- [Postmortem Lunge](card-aacd1aae-1bf0-43e4-99f4-c6d738af812c.md) — `aacd1aae-1bf0-43e4-99f4-c6d738af812c` (playable).
+- [Powder Keg](card-ca1144c2-49a3-49b4-9085-3094141769ea.md) — `ca1144c2-49a3-49b4-9085-3094141769ea` (playable).
+- [Pre-War Formalwear](card-c5782f70-05c6-4df9-812d-7ecbe2dbaaff.md) — `c5782f70-05c6-4df9-812d-7ecbe2dbaaff` (playable).
+- [Preordain](card-ac641490-ca14-48d7-8cc4-b69ce984befa.md) — `ac641490-ca14-48d7-8cc4-b69ce984befa` (playable).
+- [Price of Freedom](card-5e6faa98-cf55-430d-87ce-8085f68aa20a.md) — `5e6faa98-cf55-430d-87ce-8085f68aa20a` (playable).
+- [Price of Progress](../card23-qualify-price-of-progress-for-the-featured-izzet-matchup.md) — `e9da499c-fa43-4e94-8395-5c030ff39502` (playable).
+- [Prismari Charm](card-c3c25a2c-f71c-4cb7-9117-0bcda9248bfd.md) — `c3c25a2c-f71c-4cb7-9117-0bcda9248bfd` (playable).
+- [Prismatic Ending](card-2cb98ca9-d7bb-416b-a17e-ee5f8e4d78f2.md) — `2cb98ca9-d7bb-416b-a17e-ee5f8e4d78f2` (playable).
+- [Prismatic Vista](card-032b8a0d-491a-4a12-ab9f-689010054d5b.md) — `032b8a0d-491a-4a12-ab9f-689010054d5b` (playable).
+- [Progenitus](card-2d7e00b6-12f0-4b03-82a6-50e3d1b5395e.md) — `2d7e00b6-12f0-4b03-82a6-50e3d1b5395e` (playable).
+- [Pulverize](card-d403d1f3-5a92-4f4c-aff2-cff6a0b3b1ec.md) — `d403d1f3-5a92-4f4c-aff2-cff6a0b3b1ec` (playable).
+- [Punishing Fire](card-1890ef1b-38e5-432d-b040-f33cea7814e7.md) — `1890ef1b-38e5-432d-b040-f33cea7814e7` (playable).
+- [Pyrite Spellbomb](card-2c10cae2-951a-4f4f-94e4-8713b58d07dd.md) — `2c10cae2-951a-4f4f-94e4-8713b58d07dd` (playable).
+- [Pyroblast](../card24-qualify-pyroblast-for-the-featured-izzet-matchup.md) — `ecc435e2-deb1-420a-a79f-01dd08747314` (playable).
+- [Pyroclasm](card-e4bcd4ea-e7cd-4471-8f3b-18bb51d3d70c.md) — `e4bcd4ea-e7cd-4471-8f3b-18bb51d3d70c` (playable).
+- [Pyrokinesis](../card25-qualify-pyrokinesis-for-the-featured-izzet-matchup.md) — `d001febc-d511-4e65-a631-91dc9415056b` (playable).
+- [Quantum Riddler](card-58582fac-4c42-4a1c-9ab1-4a892b500da4.md) — `58582fac-4c42-4a1c-9ab1-4a892b500da4` (playable).
+- [Questing Druid // Seek the Beast](card-555df32f-f8e9-49af-bc4a-1194ea325a97.md) — `555df32f-f8e9-49af-bc4a-1194ea325a97` (playable).
+- [Quirion Ranger](card-3ecaefc8-ead2-47a3-a7ea-b030faab65a7.md) — `3ecaefc8-ead2-47a3-a7ea-b030faab65a7` (playable).
+- [Raph & Mikey, Troublemakers](card-82563a5f-cae4-4ece-876c-0df245d2dc58.md) — `82563a5f-cae4-4ece-876c-0df245d2dc58` (playable).
+- [Ratchet Bomb](card-255d752a-8251-4e4c-99d6-4a1648de1474.md) — `255d752a-8251-4e4c-99d6-4a1648de1474` (playable).
+- [Raucous Theater](card-04e5e84f-8fd4-43ab-8f9d-5b24646f7ae5.md) — `04e5e84f-8fd4-43ab-8f9d-5b24646f7ae5` (playable).
+- [Ray of Revelation](card-4620bfa8-7198-44ae-a162-51a19ca0f555.md) — `4620bfa8-7198-44ae-a162-51a19ca0f555` (playable).
+- [Reality Smasher](card-17c651c7-da4e-45e9-9a64-fad3e873123d.md) — `17c651c7-da4e-45e9-9a64-fad3e873123d` (playable).
+- [Reanimate](card-a044474a-cd72-4e9d-bd8d-a08f2de9cdc0.md) — `a044474a-cd72-4e9d-bd8d-a08f2de9cdc0` (playable).
+- [Reckless Pyrosurfer](card-65c35934-796c-4495-a6b5-eea654dfcd55.md) — `65c35934-796c-4495-a6b5-eea654dfcd55` (playable).
+- [Reclamation Sage](card-032ec6e2-6cc3-4a97-9cc7-3233f5e11904.md) — `032ec6e2-6cc3-4a97-9cc7-3233f5e11904` (playable).
+- [Recruiter of the Guard](card-d521a329-a53a-4962-810a-2abed80df260.md) — `d521a329-a53a-4962-810a-2abed80df260` (playable).
+- [Red Elemental Blast](card-bb329a5c-b9f9-4973-a53f-090024146325.md) — `bb329a5c-b9f9-4973-a53f-090024146325` (playable).
+- [Redirect Lightning](card-c62b5c22-e058-436f-9575-a01cb2112829.md) — `c62b5c22-e058-436f-9575-a01cb2112829` (playable).
+- [Release the Ants](card-b420e429-9dec-4993-a45f-3458795e5cbe.md) — `b420e429-9dec-4993-a45f-3458795e5cbe` (playable).
+- [Relic of Progenitus](card-6a9c3401-570c-41cb-a605-75dfa57d6ab7.md) — `6a9c3401-570c-41cb-a605-75dfa57d6ab7` (playable).
+- [Renegade Rallier](card-6fa07b6c-f01a-4416-b0fc-986b0fc4e412.md) — `6fa07b6c-f01a-4416-b0fc-986b0fc4e412` (playable).
+- [Requiting Hex](card-eda16b31-33db-4ad2-901a-80fbe6273733.md) — `eda16b31-33db-4ad2-901a-80fbe6273733` (playable).
+- [Rest in Peace](card-087f9ad7-e74f-40e2-8102-1ed2925d0418.md) — `087f9ad7-e74f-40e2-8102-1ed2925d0418` (playable).
+- [Retrofitter Foundry](card-aaadfe41-b2be-4183-b45e-a70e53a59d2e.md) — `aaadfe41-b2be-4183-b45e-a70e53a59d2e` (playable).
+- [Reverent Silence](card-e670d1c9-5e28-4df8-aad9-d08d19dc74e9.md) — `e670d1c9-5e28-4df8-aad9-d08d19dc74e9` (playable).
+- [Riftstone Portal](card-8d7e05ba-5406-4d5e-bb8f-a4a6f3b0eaa7.md) — `8d7e05ba-5406-4d5e-bb8f-a4a6f3b0eaa7` (playable).
+- [Rip Apart](card-cbdbf18f-0180-4ade-a79e-1e644dd42d6f.md) — `cbdbf18f-0180-4ade-a79e-1e644dd42d6f` (playable).
+- [Rishadan Port](card-f3e8dc56-2810-474e-a6a7-9c3555f94ae9.md) — `f3e8dc56-2810-474e-a6a7-9c3555f94ae9` (playable).
+- [Rough // Tumble](card-5e2bf834-7f92-4da5-beac-0dad817dc233.md) — `5e2bf834-7f92-4da5-beac-0dad817dc233` (playable).
+- [Ruination](card-59dbc873-72d9-4e7b-9442-2c7b8e8523e1.md) — `59dbc873-72d9-4e7b-9442-2c7b8e8523e1` (playable).
+- [Runehorn Hellkite](card-a3f2c946-409f-4093-b4db-c954d3480a72.md) — `a3f2c946-409f-4093-b4db-c954d3480a72` (playable).
+- [Rushing River](card-6e2a695d-305a-4bbe-b302-11fdc5c2a451.md) — `6e2a695d-305a-4bbe-b302-11fdc5c2a451` (playable).
+- [Sacred Foundry](card-45181cb8-2090-4471-ba90-e5a8f04d525f.md) — `45181cb8-2090-4471-ba90-e5a8f04d525f` (playable).
+- [Sailors' Bane](card-5d22ab00-b454-4407-93d7-65b47f56cbaa.md) — `5d22ab00-b454-4407-93d7-65b47f56cbaa` (playable).
+- [Samut, Hazoret's Champion](card-add02a36-8811-438b-a8e1-f5c8a8146b4e.md) — `add02a36-8811-438b-a8e1-f5c8a8146b4e` (playable).
+- [Samut, Tyrant of Naktamun](card-a275f7ac-7dae-4422-875a-f34f24b6f28a.md) — `a275f7ac-7dae-4422-875a-f34f24b6f28a` (playable).
+- [Sanctifier en-Vec](card-810d3afe-c644-444f-a4d9-88b323f0b581.md) — `810d3afe-c644-444f-a4d9-88b323f0b581` (playable).
+- [Sanctum of Ugin](card-72cb5dcd-9b24-435c-921a-3766108374c4.md) — `72cb5dcd-9b24-435c-921a-3766108374c4` (playable).
+- [Sand Scout](card-ca9f9017-c952-4e89-b284-02396e6be0af.md) — `ca9f9017-c952-4e89-b284-02396e6be0af` (playable).
+- [Savannah](card-703243f0-8cb3-420f-958f-5fd4bde30293.md) — `703243f0-8cb3-420f-958f-5fd4bde30293` (playable).
+- [Scalding Tarn](../card26-qualify-scalding-tarn-for-the-featured-izzet-matchup.md) — `cb027150-848c-4a66-88ad-e20222304dd8` (playable).
+- [Scavenger Grounds](card-5ece7d03-9ee7-4953-a06e-9d8e41874903.md) — `5ece7d03-9ee7-4953-a06e-9d8e41874903` (playable).
+- [Scion of Draco](card-fd547632-a29a-4dad-a9da-155882391815.md) — `fd547632-a29a-4dad-a9da-155882391815` (playable).
+- [Scrubland](card-c8d95ca8-7d12-4072-aeaf-e20f248c7e39.md) — `c8d95ca8-7d12-4072-aeaf-e20f248c7e39` (playable).
+- [Sear](card-23b11fdc-61b5-4f5e-ad80-f81b729fc91d.md) — `23b11fdc-61b5-4f5e-ad80-f81b729fc91d` (playable).
+- [Seat of the Synod](card-39451b4d-cd7a-40da-b457-cb51b609173f.md) — `39451b4d-cd7a-40da-b457-cb51b609173f` (playable).
+- [Secluded Courtyard](card-79ba18fd-f184-43c1-86df-56ee18ce806c.md) — `79ba18fd-f184-43c1-86df-56ee18ce806c` (playable).
+- [Sejiri Steppe](card-3dfbf95e-a91b-429c-96e2-95ac777e7027.md) — `3dfbf95e-a91b-429c-96e2-95ac777e7027` (playable).
+- [Serenity](card-f4f751c0-02dc-45a2-a4b0-980592509944.md) — `f4f751c0-02dc-45a2-a4b0-980592509944` (playable).
+- [Sewer-veillance Cam](card-25c83d45-581f-48ba-b6bb-feb66e8a65c7.md) — `25c83d45-581f-48ba-b6bb-feb66e8a65c7` (playable).
+- [Shadowspear](card-8b27326f-e7b8-4a4d-b589-df459246d19a.md) — `8b27326f-e7b8-4a4d-b589-df459246d19a` (playable).
+- [Shadowy Backstreet](card-216a2a92-9ca3-4ca3-8af7-686c13b04290.md) — `216a2a92-9ca3-4ca3-8af7-686c13b04290` (playable).
+- [Shallow Grave](card-9843d8a6-bcbf-40c2-8c41-316e97db9c62.md) — `9843d8a6-bcbf-40c2-8c41-316e97db9c62` (playable).
+- [Sheltered Thicket](card-db8d8643-3d0b-4f20-bf53-f4cd26a0e8df.md) — `db8d8643-3d0b-4f20-bf53-f4cd26a0e8df` (playable).
+- [Sheoldred's Edict](card-217062f5-96f1-454c-9507-17f34ef37070.md) — `217062f5-96f1-454c-9507-17f34ef37070` (playable).
+- [Sheoldred, the Apocalypse](card-34f34409-326d-4994-a0ea-1a69aa278f03.md) — `34f34409-326d-4994-a0ea-1a69aa278f03` (playable).
+- [Shifting Ceratops](card-6cac6f76-f3c6-4b00-a468-166b07853401.md) — `6cac6f76-f3c6-4b00-a468-166b07853401` (playable).
+- [Shifting Woodland](card-7c2a4fe5-43e8-4e20-bef2-0278d18afc4b.md) — `7c2a4fe5-43e8-4e20-bef2-0278d18afc4b` (playable).
+- [Shivan Reef](card-0fe16212-66c3-4e45-a641-7391e9b2e304.md) — `0fe16212-66c3-4e45-a641-7391e9b2e304` (playable).
+- [Shoot the Sheriff](card-2038138e-2e52-41e4-90fc-443fa054c5c0.md) — `2038138e-2e52-41e4-90fc-443fa054c5c0` (playable).
+- [Show and Tell](card-b83a3ba0-249e-4c39-bbf0-cb005413f7d2.md) — `b83a3ba0-249e-4c39-bbf0-cb005413f7d2` (playable).
+- [Shredder's Technique](card-d92714c0-4e22-47f9-a4d4-405894e734d0.md) — `d92714c0-4e22-47f9-a4d4-405894e734d0` (playable).
+- [Shriekmaw](card-717bbb9d-0a5b-4979-a24b-9d54aac7657a.md) — `717bbb9d-0a5b-4979-a24b-9d54aac7657a` (playable).
+- [Silence](card-8aed54cb-d1bb-45ad-adbe-38e55d84ff31.md) — `8aed54cb-d1bb-45ad-adbe-38e55d84ff31` (playable).
+- [Silent Clearing](card-fd45063f-c83c-431c-9104-f139c497ec0d.md) — `fd45063f-c83c-431c-9104-f139c497ec0d` (playable).
+- [Silent Gravestone](card-803815c5-12be-48b3-a101-f416c1ef9b7b.md) — `803815c5-12be-48b3-a101-f416c1ef9b7b` (playable).
+- [Simian Simulacrum](card-77eb44ca-53e9-4924-b19f-31732f14ef14.md) — `77eb44ca-53e9-4924-b19f-31732f14ef14` (playable).
+- [Simian Spirit Guide](card-44e0ffa3-8915-4c1f-8f1a-4aeea1365f07.md) — `44e0ffa3-8915-4c1f-8f1a-4aeea1365f07` (playable).
+- [Sink into Stupor // Soporific Springs](card-bcc6eece-75ea-494c-b33a-d4477d504e0b.md) — `bcc6eece-75ea-494c-b33a-d4477d504e0b` (playable).
+- [Sire of Insanity](card-b55d8cd6-037d-4d7c-90ec-51249d34b02e.md) — `b55d8cd6-037d-4d7c-90ec-51249d34b02e` (playable).
+- [Sire of Seven Deaths](card-a15547d0-bbcb-41ee-a9ae-8325a9e7fe1f.md) — `a15547d0-bbcb-41ee-a9ae-8325a9e7fe1f` (playable).
+- [Six](card-dbcbdf37-c40f-4068-b4a7-a849cab1056c.md) — `dbcbdf37-c40f-4068-b4a7-a849cab1056c` (playable).
+- [Skateboard](card-decfde5e-ea53-4b15-8f69-51da7ef39d15.md) — `decfde5e-ea53-4b15-8f69-51da7ef39d15` (playable).
+- [Skyclave Apparition](card-d90af00a-d322-4265-9954-7b1e80702e18.md) — `d90af00a-d322-4265-9954-7b1e80702e18` (playable).
+- [Skysovereign, Consul Flagship](card-50b14338-9318-4327-a1dd-c0ef38903cc4.md) — `50b14338-9318-4327-a1dd-c0ef38903cc4` (playable).
+- [Smuggler's Copter](card-49136bdc-bc50-49a2-999a-1ef9c16ea130.md) — `49136bdc-bc50-49a2-999a-1ef9c16ea130` (playable).
+- [Snapcaster Mage](card-2bb2eda7-3b38-4c56-870f-c3218a1056f5.md) — `2bb2eda7-3b38-4c56-870f-c3218a1056f5` (playable).
+- [Sneak Attack](card-e7aee670-e6ac-4b3a-b3d1-7b7013db8f3d.md) — `e7aee670-e6ac-4b3a-b3d1-7b7013db8f3d` (playable).
+- [Snow-Covered Forest](card-5f0d3be8-e63e-4ade-ae58-6b0c14f2ce6d.md) — `5f0d3be8-e63e-4ade-ae58-6b0c14f2ce6d` (playable).
+- [Snow-Covered Island](card-5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0.md) — `5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0` (playable).
+- [Snow-Covered Mountain](card-ca9f660b-e07d-4f42-a46e-abd0ca72510c.md) — `ca9f660b-e07d-4f42-a46e-abd0ca72510c` (playable).
+- [Snow-Covered Plains](card-ac8cc74d-e43b-4118-bba0-dfa8b9c04d45.md) — `ac8cc74d-e43b-4118-bba0-dfa8b9c04d45` (playable).
+- [Snow-Covered Swamp](card-d8239a86-7184-4005-ba1e-2dddcd756c47.md) — `d8239a86-7184-4005-ba1e-2dddcd756c47` (playable).
+- [Snow-Covered Wastes](card-46a07b53-ff58-4bd6-80dd-ded2eb0e29a3.md) — `46a07b53-ff58-4bd6-80dd-ded2eb0e29a3` (playable).
+- [Snuff Out](card-324824cb-f938-401c-b9b5-d8908b431ef0.md) — `324824cb-f938-401c-b9b5-d8908b431ef0` (playable).
+- [Solitary Cell](card-66a22b35-3dc0-4a74-8474-e73293403de6.md) — `66a22b35-3dc0-4a74-8474-e73293403de6` (playable).
+- [Solitude](card-dcb9c2a7-ae54-4ddc-a567-640bf4bf4366.md) — `dcb9c2a7-ae54-4ddc-a567-640bf4bf4366` (playable).
+- [Song of Creation](card-75b73eb2-dafd-43db-9e96-7e1995d9849f.md) — `75b73eb2-dafd-43db-9e96-7e1995d9849f` (playable).
+- [Sorcerous Spyglass](card-b2187f45-80ae-4ac4-9f83-5eb7a00978e2.md) — `b2187f45-80ae-4ac4-9f83-5eb7a00978e2` (playable).
+- [Soul-Guide Lantern](card-1b5e6560-ff2e-4475-96cb-63f64c8a86db.md) — `1b5e6560-ff2e-4475-96cb-63f64c8a86db` (playable).
+- [Spatial Contortion](card-7346337e-ac12-4dd2-826d-77ec0013e74f.md) — `7346337e-ac12-4dd2-826d-77ec0013e74f` (playable).
+- [Spell Pierce](card-d64b0848-0193-4025-ba62-63ecd8fb9f50.md) — `d64b0848-0193-4025-ba62-63ecd8fb9f50` (playable).
+- [Spell Snare](card-38877c68-b69b-4ee1-8e8f-5137a184a8f7.md) — `38877c68-b69b-4ee1-8e8f-5137a184a8f7` (playable).
+- [Spellskite](card-e0aa6ce0-ca31-433b-ac6c-32b8675cdb71.md) — `e0aa6ce0-ca31-433b-ac6c-32b8675cdb71` (playable).
+- [Sphere of Annihilation](card-b96399f9-c0ba-4507-be13-65cf716b7757.md) — `b96399f9-c0ba-4507-be13-65cf716b7757` (playable).
+- [Sphere of Resistance](card-09c96077-3804-4f12-a613-5bebc5e0413f.md) — `09c96077-3804-4f12-a613-5bebc5e0413f` (playable).
+- [Spider-Punk](card-03bf7a90-78c1-4e83-8553-e22d85e49876.md) — `03bf7a90-78c1-4e83-8553-e22d85e49876` (playable).
+- [Spider-Woman, Stunning Savior](card-be2b9c6d-4ecb-49ec-b276-4aa93c5dfc00.md) — `be2b9c6d-4ecb-49ec-b276-4aa93c5dfc00` (playable).
+- [Spoils of the Vault](card-ef86f861-1fdf-4be0-9497-8adc064af3de.md) — `ef86f861-1fdf-4be0-9497-8adc064af3de` (playable).
+- [Stadium Headliner](card-d8cfa20a-343e-4661-9f5a-a8265f6917a8.md) — `d8cfa20a-343e-4661-9f5a-a8265f6917a8` (playable).
+- [Staff of the Storyteller](card-0c4e2c90-c17b-42cc-b4d7-cf75970fbe90.md) — `0c4e2c90-c17b-42cc-b4d7-cf75970fbe90` (playable).
+- [Static Prison](card-b1bc8e58-ea4f-46a9-b833-d780cf6758b3.md) — `b1bc8e58-ea4f-46a9-b833-d780cf6758b3` (playable).
+- [Steam Vents](card-17039058-822d-409f-938c-b727a366ba63.md) — `17039058-822d-409f-938c-b727a366ba63` (playable).
+- [Stern Scolding](card-3bc8a406-3ae7-4f56-a33c-b4a2c115b917.md) — `3bc8a406-3ae7-4f56-a33c-b4a2c115b917` (playable).
+- [Stifle](card-b3b00911-ece7-4484-bc36-f211ce72b6cc.md) — `b3b00911-ece7-4484-bc36-f211ce72b6cc` (playable).
+- [Stitcher's Supplier](card-7fd61a18-6e4f-40c5-aa00-3d101ec1ec82.md) — `7fd61a18-6e4f-40c5-aa00-3d101ec1ec82` (playable).
+- [Stock Up](card-2251e34e-4ce8-4452-9dc6-d8cce8583996.md) — `2251e34e-4ce8-4452-9dc6-d8cce8583996` (playable).
+- [Stonecoil Serpent](card-78124cd1-2658-43f3-a339-0755d84154d2.md) — `78124cd1-2658-43f3-a339-0755d84154d2` (playable).
+- [Stoneforge Mystic](card-358789f9-7d87-411d-919e-d597da665cbd.md) — `358789f9-7d87-411d-919e-d597da665cbd` (playable).
+- [Stony Silence](card-12c63a45-7eb2-4262-b571-3358182f5610.md) — `12c63a45-7eb2-4262-b571-3358182f5610` (playable).
+- [Stormchaser's Talent](../card27-qualify-stormchaser-s-talent-for-the-featured-izzet-matchup.md) — `00c1788d-c52f-4839-9cd8-11fb86c418b6` (playable).
+- [Stormscale Scion](card-cf37426d-b0ad-42c3-81be-79701aa4e0cf.md) — `cf37426d-b0ad-42c3-81be-79701aa4e0cf` (playable).
+- [Strategic Betrayal](card-0127c13f-7b0f-44c3-8b35-97f306c5f239.md) — `0127c13f-7b0f-44c3-8b35-97f306c5f239` (playable).
+- [Street Wraith](card-bd7867f4-4f58-49c2-9c24-a124dfdb506d.md) — `bd7867f4-4f58-49c2-9c24-a124dfdb506d` (playable).
+- [Stronghold Gambit](card-797bb53d-b111-41fe-95d7-64cb0f833b22.md) — `797bb53d-b111-41fe-95d7-64cb0f833b22` (playable).
+- [Submerge](card-99427ebe-c00d-4206-84ca-9764f6e952c6.md) — `99427ebe-c00d-4206-84ca-9764f6e952c6` (playable).
+- [Subtlety](card-377179d5-ac83-4d34-b5b1-f3d8caa60f79.md) — `377179d5-ac83-4d34-b5b1-f3d8caa60f79` (playable).
+- [Sudden Demise](card-b34b5b3f-7f17-4292-814e-634408a5d7a5.md) — `b34b5b3f-7f17-4292-814e-634408a5d7a5` (playable).
+- [Sudden Edict](card-b95f704d-96b9-437e-8c49-aba874139e12.md) — `b95f704d-96b9-437e-8c49-aba874139e12` (playable).
+- [Sudden Impact](card-2bf65e7d-6d31-4ad6-93cd-623612d3175d.md) — `2bf65e7d-6d31-4ad6-93cd-623612d3175d` (playable).
+- [Summon: Bahamut](card-fe9f6825-597b-4d80-ab7c-f4ee4e824b6f.md) — `fe9f6825-597b-4d80-ab7c-f4ee4e824b6f` (playable).
+- [Sunbaked Canyon](card-f97fd068-b83a-4621-bf8c-cc96e880ce90.md) — `f97fd068-b83a-4621-bf8c-cc96e880ce90` (playable).
+- [Suplex](card-2d1bbeda-2e81-4aaa-9494-094ec3dd6c3b.md) — `2d1bbeda-2e81-4aaa-9494-094ec3dd6c3b` (playable).
+- [Supreme Verdict](card-0230de18-8d15-4cfa-9d42-7ccddd9f9570.md) — `0230de18-8d15-4cfa-9d42-7ccddd9f9570` (playable).
+- [Surgical Extraction](card-3bfa088c-9a47-4123-aee5-4de44e355bef.md) — `3bfa088c-9a47-4123-aee5-4de44e355bef` (playable).
+- [Suspend](card-fef9425d-82d5-470b-9cbc-8c03a001099e.md) — `fef9425d-82d5-470b-9cbc-8c03a001099e` (playable).
+- [Swamp](card-56719f6a-1a6c-4c0a-8d21-18f7d7350b68.md) — `56719f6a-1a6c-4c0a-8d21-18f7d7350b68` (playable).
+- [Swan Song](card-8ddfc283-c9b4-41a5-af88-cf0068e986cc.md) — `8ddfc283-c9b4-41a5-af88-cf0068e986cc` (playable).
+- [Sword of Sinew and Steel](card-ccab4509-f189-4610-9597-547e7f6b0775.md) — `ccab4509-f189-4610-9597-547e7f6b0775` (playable).
+- [Swords to Plowshares](card-b1544f21-7e98-461b-aed5-e748b0168c52.md) — `b1544f21-7e98-461b-aed5-e748b0168c52` (playable).
+- [Sylvan Library](card-92eed395-62ca-4293-882b-8565c40daab5.md) — `92eed395-62ca-4293-882b-8565c40daab5` (playable).
+- [Sylvan Safekeeper](card-bddf8f4a-3149-4dd6-a9e5-7747e7e45a1c.md) — `bddf8f4a-3149-4dd6-a9e5-7747e7e45a1c` (playable).
+- [Taiga](card-22e3cf1d-3559-4ce1-954c-8dc815342979.md) — `22e3cf1d-3559-4ce1-954c-8dc815342979` (playable).
+- [Talon Gates of Madara](card-8c45bf9d-a017-43bf-9e32-67810a8a217b.md) — `8c45bf9d-a017-43bf-9e32-67810a8a217b` (playable).
+- [Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar](card-1ed9e351-0000-4b75-8ecb-d15bd88df68a.md) — `1ed9e351-0000-4b75-8ecb-d15bd88df68a` (playable).
+- [Tasigur, the Golden Fang](card-837e3fde-241f-4826-ad04-f146fdcf2278.md) — `837e3fde-241f-4826-ad04-f146fdcf2278` (playable).
+- [Teferi, Time Raveler](card-ae7604bb-4818-45a3-960c-cf3d83f15964.md) — `ae7604bb-4818-45a3-960c-cf3d83f15964` (playable).
+- [Temporary Lockdown](card-b21c99b3-b975-4428-9c9a-326ded2fa8dc.md) — `b21c99b3-b975-4428-9c9a-326ded2fa8dc` (playable).
+- [Temur Sabertooth](card-8bf8e846-9d10-4dbc-a379-df37bb9fb6d4.md) — `8bf8e846-9d10-4dbc-a379-df37bb9fb6d4` (playable).
+- [Tendrils of Agony](card-78db3190-59bc-4033-95bc-32d8ed872b6a.md) — `78db3190-59bc-4033-95bc-32d8ed872b6a` (playable).
+- [Terastodon](card-17975a20-2c13-4325-be1e-0bcda5063a2d.md) — `17975a20-2c13-4325-be1e-0bcda5063a2d` (playable).
+- [Terminus](card-3dd196b6-a85a-4e3e-bb57-ec34241f8117.md) — `3dd196b6-a85a-4e3e-bb57-ec34241f8117` (playable).
+- [Tezzeret, Cruel Captain](card-0eb11b2d-a397-48da-a0f3-9f0f83f42282.md) — `0eb11b2d-a397-48da-a0f3-9f0f83f42282` (playable).
+- [Thalia, Guardian of Thraben](card-9b7f1d05-707c-4ed3-9f0e-8ced1232c2ee.md) — `9b7f1d05-707c-4ed3-9f0e-8ced1232c2ee` (playable).
+- [Thassa's Oracle](card-1de1b591-a73f-4974-b507-8c63e07a0868.md) — `1de1b591-a73f-4974-b507-8c63e07a0868` (playable).
+- [The Echoverse Fulcrum](card-c04197ad-d2f3-499f-b863-bed0c869519c.md) — `c04197ad-d2f3-499f-b863-bed0c869519c` (playable).
+- [The Filigree Sylex](card-38347ab3-ae43-4d10-b665-8520ace0eb76.md) — `38347ab3-ae43-4d10-b665-8520ace0eb76` (playable).
+- [The One Ring](card-3aa83ed2-f48b-4ce6-a614-2c54ddf50538.md) — `3aa83ed2-f48b-4ce6-a614-2c54ddf50538` (playable).
+- [The Stone Brain](card-b28dcb41-5e47-4719-892f-da009a5d50b4.md) — `b28dcb41-5e47-4719-892f-da009a5d50b4` (playable).
+- [The Tabernacle at Pendrell Vale](card-69b409b3-fa16-4c79-8b46-215a7036ed46.md) — `69b409b3-fa16-4c79-8b46-215a7036ed46` (playable).
+- [The Theorist, Jace Beleren](card-89a6e876-0b00-4671-9652-766fd7ef9bf2.md) — `89a6e876-0b00-4671-9652-766fd7ef9bf2` (playable).
+- [The Wandering Emperor](card-0c7f18d5-36cb-4bc6-a358-443b97666215.md) — `0c7f18d5-36cb-4bc6-a358-443b97666215` (playable).
+- [Theorist's Proxy](card-0089acfe-da66-4dd7-b1e5-4d7407f58257.md) — `0089acfe-da66-4dd7-b1e5-4d7407f58257` (playable).
+- [Thespian's Stage](card-b01e698b-608a-4fc7-8073-b01d044743ec.md) — `b01e698b-608a-4fc7-8073-b01d044743ec` (playable).
+- [Thief of Existence](card-7abbd5af-a04b-476d-aee5-2b2f5114b019.md) — `7abbd5af-a04b-476d-aee5-2b2f5114b019` (playable).
+- [This Town Ain't Big Enough](card-2550c2ae-834d-46e7-9ab4-d7bf7bfa6a78.md) — `2550c2ae-834d-46e7-9ab4-d7bf7bfa6a78` (playable).
+- [Thorn of Amethyst](card-0c6c5336-9233-4ab1-9d55-79f20be7ea57.md) — `0c6c5336-9233-4ab1-9d55-79f20be7ea57` (playable).
+- [Thought Monitor](card-9deded8b-cec4-4ede-a50b-131404d456d4.md) — `9deded8b-cec4-4ede-a50b-131404d456d4` (playable).
+- [Thought Scour](card-83101ba8-a569-4827-8c53-9ca0dfcd59a7.md) — `83101ba8-a569-4827-8c53-9ca0dfcd59a7` (playable).
+- [Thought-Knot Seer](card-cef7396d-2168-4282-bf38-670ca9eebd91.md) — `cef7396d-2168-4282-bf38-670ca9eebd91` (playable).
+- [Thoughtcast](card-cce9bbff-82dc-4b2f-addd-d6715588de20.md) — `cce9bbff-82dc-4b2f-addd-d6715588de20` (playable).
+- [Thoughtseize](card-edd8d1e8-be43-4c38-bb3a-83081fbaf0b5.md) — `edd8d1e8-be43-4c38-bb3a-83081fbaf0b5` (playable).
+- [Thraben Charm](card-7eccd10d-f224-4467-af25-f2b768993f9f.md) — `7eccd10d-f224-4467-af25-f2b768993f9f` (playable).
+- [Through the Breach](card-c207aaee-0b67-4520-ad02-2c289228be2a.md) — `c207aaee-0b67-4520-ad02-2c289228be2a` (playable).
+- [Thrun, the Last Troll](card-1149e5ac-554a-41b1-84ae-bac42579c1aa.md) — `1149e5ac-554a-41b1-84ae-bac42579c1aa` (playable).
+- [Thundering Falls](../card28-qualify-thundering-falls-for-the-featured-izzet-matchup.md) — `d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e` (playable).
+- [Thundertrap Trainer](card-d0be5969-0442-4557-a5fc-bee56e1835c2.md) — `d0be5969-0442-4557-a5fc-bee56e1835c2` (playable).
+- [Tishana's Tidebinder](card-2993dc7d-723d-4a9b-94bd-4bb02a9f7243.md) — `2993dc7d-723d-4a9b-94bd-4bb02a9f7243` (playable).
+- [Tocasia's Dig Site](card-a91f93fd-e428-4a36-b1b3-604b47a34287.md) — `a91f93fd-e428-4a36-b1b3-604b47a34287` (playable).
+- [Tormod's Crypt](card-1573f7f9-672c-421a-b1ac-3d0d8aea59ca.md) — `1573f7f9-672c-421a-b1ac-3d0d8aea59ca` (playable).
+- [Torpor Orb](../card29-qualify-torpor-orb-for-the-featured-izzet-matchup.md) — `97326cad-b13c-4e52-82ce-850a39e5ff08` (playable).
+- [Torsten, Founder of Benalia](card-3b1c6c1e-e298-4f45-8ab7-e0bb5358e11f.md) — `3b1c6c1e-e298-4f45-8ab7-e0bb5358e11f` (playable).
+- [Toxic Deluge](card-afaef788-34d1-460b-b884-9d7ae6ddeb18.md) — `afaef788-34d1-460b-b884-9d7ae6ddeb18` (playable).
+- [Trailblazer's Torch](card-1cdac498-3c94-48d6-b94c-1d98697370ea.md) — `1cdac498-3c94-48d6-b94c-1d98697370ea` (playable).
+- [Tranquil Thicket](card-9f8fe514-77ed-41b4-a6f3-c6f095bb97be.md) — `9f8fe514-77ed-41b4-a6f3-c6f095bb97be` (playable).
+- [Transmute Artifact](card-dbe792f9-22be-4972-b418-99a6190c4421.md) — `dbe792f9-22be-4972-b418-99a6190c4421` (playable).
+- [Treasure Vault](card-3c43efd6-b1a8-452c-ae20-9a936c3340ab.md) — `3c43efd6-b1a8-452c-ae20-9a936c3340ab` (playable).
+- [Trickbind](card-0c2abd2a-ca98-45d2-8dd1-984d2c0c266a.md) — `0c2abd2a-ca98-45d2-8dd1-984d2c0c266a` (playable).
+- [Trinisphere](card-69d994f2-b8f6-425f-9655-977c2144d40c.md) — `69d994f2-b8f6-425f-9655-977c2144d40c` (playable).
+- [Triumph of Saint Katherine](card-6f8a4998-35c7-4e30-a9e7-7d4ec933238a.md) — `6f8a4998-35c7-4e30-a9e7-7d4ec933238a` (playable).
+- [Tropical Island](card-74b7fe23-5d3a-4092-8d78-7c0eba8f6f73.md) — `74b7fe23-5d3a-4092-8d78-7c0eba8f6f73` (playable).
+- [True-Name Nemesis](card-112322ad-8f66-4cd4-98a1-f425d61a69ce.md) — `112322ad-8f66-4cd4-98a1-f425d61a69ce` (playable).
+- [Tundra](card-02418479-9455-417f-a6a1-004356faff37.md) — `02418479-9455-417f-a6a1-004356faff37` (playable).
+- [Tune the Narrative](card-4262a726-d1da-4bdc-ab14-73212aa83f9c.md) — `4262a726-d1da-4bdc-ab14-73212aa83f9c` (playable).
+- [Twinshot Sniper](card-b72fd535-0051-4f59-9d99-75895f751006.md) — `b72fd535-0051-4f59-9d99-75895f751006` (playable).
+- [Ugin, Eye of the Storms](card-5c58353a-fd60-4528-bf0d-669626cda0b2.md) — `5c58353a-fd60-4528-bf0d-669626cda0b2` (playable).
+- [Ugin, the Ineffable](card-18bdc181-9592-4147-81fb-7f83ce137f70.md) — `18bdc181-9592-4147-81fb-7f83ce137f70` (playable).
+- [Ulalek, Fused Atrocity](card-9f6828e3-39d9-45d9-9bf1-0e3737a0321e.md) — `9f6828e3-39d9-45d9-9bf1-0e3737a0321e` (playable).
+- [Unable to Scream](card-3d240726-5214-4493-8537-29bf65db1e4b.md) — `3d240726-5214-4493-8537-29bf65db1e4b` (playable).
+- [Unclaimed Territory](card-584b15f2-6ae9-413a-8b8d-9244dbea4878.md) — `584b15f2-6ae9-413a-8b8d-9244dbea4878` (playable).
+- [Undercity Sewers](card-08d80efc-9542-4ba2-824c-c8615d8d07f2.md) — `08d80efc-9542-4ba2-824c-c8615d8d07f2` (playable).
+- [Underground Mortuary](card-840119bf-e60f-4ff7-9c9b-d420d09df545.md) — `840119bf-e60f-4ff7-9c9b-d420d09df545` (playable).
+- [Underground Sea](card-4b22be3a-8ce1-47d1-b82e-6c3ccfb0548b.md) — `4b22be3a-8ce1-47d1-b82e-6c3ccfb0548b` (playable).
+- [Unearth](card-4e0b647a-6e1a-421b-bca9-8d5e346bda80.md) — `4e0b647a-6e1a-421b-bca9-8d5e346bda80` (playable).
+- [Unholy Heat](../card30-qualify-unholy-heat-for-the-featured-izzet-matchup.md) — `b23cba46-6ed2-442d-bc39-7c4933f6b083` (playable).
+- [Unlicensed Hearse](card-c640654c-487e-4a2c-aced-126ed835b78f.md) — `c640654c-487e-4a2c-aced-126ed835b78f` (playable).
+- [Unmarked Grave](card-134dfb35-0c32-4143-aa63-7701f406b59e.md) — `134dfb35-0c32-4143-aa63-7701f406b59e` (playable).
+- [Unmask](card-1a3a274d-41da-47db-ad41-5720f36a7963.md) — `1a3a274d-41da-47db-ad41-5720f36a7963` (playable).
+- [Untimely Malfunction](card-2c49d24a-98a4-43c2-bb59-1ef13d4214c2.md) — `2c49d24a-98a4-43c2-bb59-1ef13d4214c2` (playable).
+- [Up the Beanstalk](card-050f5733-7c0b-4991-9a6c-7ea12ccf0ca9.md) — `050f5733-7c0b-4991-9a6c-7ea12ccf0ca9` (playable).
+- [Ureni, the Song Unending](card-1c995c80-3301-409b-822b-9297aa260823.md) — `1c995c80-3301-409b-822b-9297aa260823` (playable).
+- [Uro, Titan of Nature's Wrath](card-ee302659-59ed-4eef-babe-451b9ccf7f14.md) — `ee302659-59ed-4eef-babe-451b9ccf7f14` (playable).
+- [Urza's Bauble](card-17dbbca3-ac1c-4d4e-9618-3e66ac3ccd24.md) — `17dbbca3-ac1c-4d4e-9618-3e66ac3ccd24` (playable).
+- [Urza's Mine](card-33e85a8a-86df-4cdc-a9cc-8cbabe92c3c0.md) — `33e85a8a-86df-4cdc-a9cc-8cbabe92c3c0` (playable).
+- [Urza's Power Plant](card-e11966cd-2ee3-4df4-b099-abf42dcdf0db.md) — `e11966cd-2ee3-4df4-b099-abf42dcdf0db` (playable).
+- [Urza's Saga](card-4c6a0c30-b547-4eff-8ff4-0ca25803c076.md) — `4c6a0c30-b547-4eff-8ff4-0ca25803c076` (playable).
+- [Urza's Tower](card-32fbb638-ab14-4e8b-a07a-d4c44e3496f2.md) — `32fbb638-ab14-4e8b-a07a-d4c44e3496f2` (playable).
+- [Urza's Workshop](card-71099427-e110-488f-ab29-7867241fc7f0.md) — `71099427-e110-488f-ab29-7867241fc7f0` (playable).
+- [Utter Insignificance](card-44074791-da32-498b-879f-22192b94a9b0.md) — `44074791-da32-498b-879f-22192b94a9b0` (playable).
+- [Valgavoth, Terror Eater](card-cae3ec72-436d-4086-9dcb-17b3d92ad5c4.md) — `cae3ec72-436d-4086-9dcb-17b3d92ad5c4` (playable).
+- [Vault of Whispers](card-09496421-74e4-466a-9546-56f2a0c8eef4.md) — `09496421-74e4-466a-9546-56f2a0c8eef4` (playable).
+- [Veil of Summer](../veil-implement-and-qualify-veil-of-summer.md) — `002965be-a36f-4a09-9ce0-c6535bca1703` (playable).
+- [Vendilion Clique](card-244d4807-0802-41bc-9460-55ac38a28a72.md) — `244d4807-0802-41bc-9460-55ac38a28a72` (playable).
+- [Verdant Catacombs](card-67d60b24-d429-4ded-90d9-06e49f28c396.md) — `67d60b24-d429-4ded-90d9-06e49f28c396` (playable).
+- [Vesuvan Drifter](card-727ef984-1643-4a09-8283-a665508e85dd.md) — `727ef984-1643-4a09-8283-a665508e85dd` (playable).
+- [Vexing Shusher](card-a20a7cf8-2075-47ad-9229-36264b112e61.md) — `a20a7cf8-2075-47ad-9229-36264b112e61` (playable).
+- [Vibrance](card-52867cdd-8bf2-4cae-bb8d-0f16a18a455b.md) — `52867cdd-8bf2-4cae-bb8d-0f16a18a455b` (playable).
+- [Vision Charm](card-c56d2c5b-c3e3-4236-bc38-286e250aa4f7.md) — `c56d2c5b-c3e3-4236-bc38-286e250aa4f7` (playable).
+- [Voice of Resurgence](card-5cbbb3f3-63a4-4983-81ea-8c405b10e63f.md) — `5cbbb3f3-63a4-4983-81ea-8c405b10e63f` (playable).
+- [Voice of Victory](card-b12cbda1-ac09-49eb-96b3-a4df27bc37ea.md) — `b12cbda1-ac09-49eb-96b3-a4df27bc37ea` (playable).
+- [Void Mirror](card-08aaafc7-5fc0-4c28-a361-2a22536ec080.md) — `08aaafc7-5fc0-4c28-a361-2a22536ec080` (playable).
+- [Volatile Stormdrake](card-08d64b16-9221-4532-890c-d5cdbf181e28.md) — `08d64b16-9221-4532-890c-d5cdbf181e28` (playable).
+- [Volcanic Island](../card31-qualify-volcanic-island-for-the-featured-izzet-matchup.md) — `c718911c-c955-4eb9-9e16-be4bd49a4e4e` (playable).
+- [Voltaic Key](card-09aeea91-b1dc-443f-a509-4758f052c0a7.md) — `09aeea91-b1dc-443f-a509-4758f052c0a7` (playable).
+- [Vraska's Final Mercy](card-7799413d-e313-4a05-ad28-f4c926c26d28.md) — `7799413d-e313-4a05-ad28-f4c926c26d28` (playable).
+- [Wail of the Forgotten](card-030b5408-f216-43e4-8593-f78d22821876.md) — `030b5408-f216-43e4-8593-f78d22821876` (playable).
+- [Walk-In Closet // Forgotten Cellar](card-52e77cc3-f8e9-4a20-811b-fe1e46a96ad7.md) — `52e77cc3-f8e9-4a20-811b-fe1e46a96ad7` (playable).
+- [Walking Ballista](card-4b515bb0-f275-4400-8032-3173b799ab40.md) — `4b515bb0-f275-4400-8032-3173b799ab40` (playable).
+- [Wandering Archaic // Explore the Vastlands](card-6556c4c0-b10d-4208-821b-0c0a49abd188.md) — `6556c4c0-b10d-4208-821b-0c0a49abd188` (playable).
+- [Warping Wail](card-c8b9fa02-0a0c-4a87-9a00-3c1c7e2f4bfd.md) — `c8b9fa02-0a0c-4a87-9a00-3c1c7e2f4bfd` (playable).
+- [Wasteland](../card32-qualify-wasteland-for-the-featured-izzet-matchup.md) — `09a70ae8-3859-4a09-901d-dce063fa3b5f` (playable).
+- [Wastes](card-05d24b0c-904a-46b6-b42a-96a4d91a0dd4.md) — `05d24b0c-904a-46b6-b42a-96a4d91a0dd4` (playable).
+- [Wastescape Battlemage](card-3cc6475d-aae9-4592-a26b-0fbb4269759d.md) — `3cc6475d-aae9-4592-a26b-0fbb4269759d` (playable).
+- [Waterlogged Grove](card-70fa2eba-565e-4fed-adc9-7f5d9fcbf1fa.md) — `70fa2eba-565e-4fed-adc9-7f5d9fcbf1fa` (playable).
+- [Watery Grave](card-fc9ec820-4245-4a96-b009-5308a818ca58.md) — `fc9ec820-4245-4a96-b009-5308a818ca58` (playable).
+- [Wear // Tear](card-9842734c-1eac-4509-a731-4c22017ae586.md) — `9842734c-1eac-4509-a731-4c22017ae586` (playable).
+- [Weather the Storm](card-3a091f7b-efc9-4aaa-9da8-157ef8099a36.md) — `3a091f7b-efc9-4aaa-9da8-157ef8099a36` (playable).
+- [Weathered Runestone](card-4386ae4e-560a-4251-942c-0f84ba7448fa.md) — `4386ae4e-560a-4251-942c-0f84ba7448fa` (playable).
+- [Weatherlight](card-73b3682f-396a-4ebe-aaac-6ce3ee36283a.md) — `73b3682f-396a-4ebe-aaac-6ce3ee36283a` (playable).
+- [Wheel of Sun and Moon](card-6b6e4ee2-52e6-452b-af15-c90eab5fc746.md) — `6b6e4ee2-52e6-452b-af15-c90eab5fc746` (playable).
+- [White Orchid Phantom](card-6edd2a36-3d65-4bf9-bd82-b6d03a7e8fea.md) — `6edd2a36-3d65-4bf9-bd82-b6d03a7e8fea` (playable).
+- [Windswept Heath](card-29737a60-3ebd-40d9-b935-c4f54b90d45d.md) — `29737a60-3ebd-40d9-b935-c4f54b90d45d` (playable).
+- [Wirewood Symbiote](card-67a52a74-9474-4f4e-8785-6ff54078a8ca.md) — `67a52a74-9474-4f4e-8785-6ff54078a8ca` (playable).
+- [Wishclaw Talisman](card-81c70ae7-3c18-4c9b-8505-e4db9e0e6518.md) — `81c70ae7-3c18-4c9b-8505-e4db9e0e6518` (playable).
+- [Wistfulness](card-e5e8fce4-c97a-4ae4-9583-003c565e3bd6.md) — `e5e8fce4-c97a-4ae4-9583-003c565e3bd6` (playable).
+- [Witch Enchanter // Witch-Blessed Meadow](card-0355249a-8e4e-41db-9cea-1b901faffbe6.md) — `0355249a-8e4e-41db-9cea-1b901faffbe6` (playable).
+- [Witherbloom Charm](card-ee1db746-f5c1-4dce-82eb-24b273cc9507.md) — `ee1db746-f5c1-4dce-82eb-24b273cc9507` (playable).
+- [Witherbloom Command](card-7cc81fb3-495c-47cd-8c56-96197d87e9e0.md) — `7cc81fb3-495c-47cd-8c56-96197d87e9e0` (playable).
+- [Wooded Foothills](card-6587a463-a108-4854-b6d1-944e89b8c8a4.md) — `6587a463-a108-4854-b6d1-944e89b8c8a4` (playable).
+- [Wrath of the Skies](card-21efa6f2-3e7c-4576-b5a3-0b75b2843442.md) — `21efa6f2-3e7c-4576-b5a3-0b75b2843442` (playable).
+- [Wurmcoil Engine](card-d1a60f44-7696-49ee-91fb-cab5b3102962.md) — `d1a60f44-7696-49ee-91fb-cab5b3102962` (playable).
+- [Xander's Lounge](card-8291543f-d086-48aa-b2b7-5481ca8c9198.md) — `8291543f-d086-48aa-b2b7-5481ca8c9198` (playable).
+- [Yavimaya, Cradle of Growth](card-8dd5f5af-d2d8-4356-8617-8381081b930c.md) — `8dd5f5af-d2d8-4356-8617-8381081b930c` (playable).
+- [Yggdrasil, Rebirth Engine](card-7617a6f7-c83b-4ee5-a681-c7e164456526.md) — `7617a6f7-c83b-4ee5-a681-c7e164456526` (playable).
+- [Yorion, Sky Nomad](card-e15504a7-2b67-4185-b916-172145f10b19.md) — `e15504a7-2b67-4185-b916-172145f10b19` (playable).
+- [Zagoth Triome](card-fdd46004-eaba-4024-8687-39b23dc6a58c.md) — `fdd46004-eaba-4024-8687-39b23dc6a58c` (playable).
+- [Zuran Orb](card-08cb8a30-9cb4-4517-bee5-8848aa60d1a2.md) — `08cb8a30-9cb4-4517-bee5-8848aa60d1a2` (playable).
+- [Agate Instigator](object-2c80aa40-e38f-4a57-9efb-30d90c59b66b.md) — `2c80aa40-e38f-4a57-9efb-30d90c59b66b` (nonplayable object).
+- [Ajani's Pridemate](object-9fcff433-c6f7-44c6-8279-04625703cb3e.md) — `9fcff433-c6f7-44c6-8279-04625703cb3e` (nonplayable object).
+- [Angel](object-40c64f08-ab2f-4933-8e0e-d1a1c729008f.md) — `40c64f08-ab2f-4933-8e0e-d1a1c729008f` (nonplayable object).
+- [Bird](object-ee6f463c-5dd3-4a1d-8543-7f7cf7f27f48.md) — `ee6f463c-5dd3-4a1d-8543-7f7cf7f27f48` (nonplayable object).
+- [Boo](object-53c0975a-a240-4889-a7cb-8bca6dfe5a1b.md) — `53c0975a-a240-4889-a7cb-8bca6dfe5a1b` (nonplayable object).
+- [Cat](object-5ae6251d-cef9-4fb7-bdcd-e870a062f042.md) — `5ae6251d-cef9-4fb7-bdcd-e870a062f042` (nonplayable object).
+- [Cat Warrior](object-a4dafac0-69cd-4e80-a6b9-ed334eee8afc.md) — `a4dafac0-69cd-4e80-a6b9-ed334eee8afc` (nonplayable object).
+- [City's Blessing](object-73d60ab9-1c38-4592-a5b5-ab84788bcc84.md) — `73d60ab9-1c38-4592-a5b5-ab84788bcc84` (nonplayable object).
+- [Clue](object-496e1083-c792-40a4-adf4-fec1d559cd5e.md) — `496e1083-c792-40a4-adf4-fec1d559cd5e` (nonplayable object).
+- [Construct](object-e63e34da-db53-4444-89f5-d4144b6deffc.md) — `e63e34da-db53-4444-89f5-d4144b6deffc` (nonplayable object).
+- [Construct](object-ee740c48-59cd-4fcc-b4a5-fe3dde1361d5.md) — `ee740c48-59cd-4fcc-b4a5-fe3dde1361d5` (nonplayable object).
+- [Copy](object-88c78601-87f0-45e7-b2e0-e7ffcfb1cb70.md) — `88c78601-87f0-45e7-b2e0-e7ffcfb1cb70` (nonplayable object).
+- [Council of Reeds](object-8b6c301f-ccbc-47e3-a03c-dc9f397555c3.md) — `8b6c301f-ccbc-47e3-a03c-dc9f397555c3` (nonplayable object).
+- [Dragon Elemental](object-396a7698-cfbf-4655-b0d0-b1265f4093a9.md) — `396a7698-cfbf-4655-b0d0-b1265f4093a9` (nonplayable object).
+- [Drone](object-1c68ec5e-2ffa-48b7-b369-4b6148d9dce4.md) — `1c68ec5e-2ffa-48b7-b369-4b6148d9dce4` (nonplayable object).
+- [Dungeon of the Mad Mage](object-30d0398c-bf5a-4b30-936f-afdb5a109b4b.md) — `30d0398c-bf5a-4b30-936f-afdb5a109b4b` (nonplayable object).
+- [Eldrazi Scion](object-0eb3cd4b-c34e-448c-a9ab-e7b0b4524833.md) — `0eb3cd4b-c34e-448c-a9ab-e7b0b4524833` (nonplayable object).
+- [Eldrazi Spawn](object-3aaf906a-e749-4e86-ac79-97650b92f271.md) — `3aaf906a-e749-4e86-ac79-97650b92f271` (nonplayable object).
+- [Elemental](object-9f790267-5be9-41aa-be69-f87a8ce5a29e.md) — `9f790267-5be9-41aa-be69-f87a8ce5a29e` (nonplayable object).
+- [Elephant](object-079c46cc-feb0-4998-8593-c8b739afdb82.md) — `079c46cc-feb0-4998-8593-c8b739afdb82` (nonplayable object).
+- [Elf Warrior](object-dac8a765-6845-4b57-bb79-4ec463436f92.md) — `dac8a765-6845-4b57-bb79-4ec463436f92` (nonplayable object).
+- [Fish](object-bdb03306-355c-41e5-96bc-f60483e59b2a.md) — `bdb03306-355c-41e5-96bc-f60483e59b2a` (nonplayable object).
+- [Goblin](object-4465eff4-5851-4721-a248-866c686c2ab8.md) — `4465eff4-5851-4721-a248-866c686c2ab8` (nonplayable object).
+- [Golem](object-9859c54d-695b-4bb1-940e-cfd1c3301e89.md) — `9859c54d-695b-4bb1-940e-cfd1c3301e89` (nonplayable object).
+- [Human Knight](object-1ee82580-9d1d-4908-8d58-99f7781b08f4.md) — `1ee82580-9d1d-4908-8d58-99f7781b08f4` (nonplayable object).
+- [Illusion](object-58a1e3c9-a718-4413-b14e-d8d6257567bf.md) — `58a1e3c9-a718-4413-b14e-d8d6257567bf` (nonplayable object).
+- [Illusion](object-ec406831-a1d0-4e41-bd09-f76d0ba206ae.md) — `ec406831-a1d0-4e41-bd09-f76d0ba206ae` (nonplayable object).
+- [Insect](object-5a083e51-d23c-4670-b046-60771a9b518e.md) — `5a083e51-d23c-4670-b046-60771a9b518e` (nonplayable object).
+- [Insect](object-ea029c48-d26e-40b1-acef-2ec47fb61101.md) — `ea029c48-d26e-40b1-acef-2ec47fb61101` (nonplayable object).
+- [Jace](object-a6a09b69-dd86-4fda-8971-b77a2a4abddb.md) — `a6a09b69-dd86-4fda-8971-b77a2a4abddb` (nonplayable object).
+- [Koma's Coil](object-3e8443aa-7c50-4776-8e8c-eea82c7da0f1.md) — `3e8443aa-7c50-4776-8e8c-eea82c7da0f1` (nonplayable object).
+- [Lost Mine of Phandelver](object-5c446a7f-0301-4343-b0df-146cf2db605b.md) — `5c446a7f-0301-4343-b0df-146cf2db605b` (nonplayable object).
+- [Manifest](object-f4f184ef-f456-47d8-9012-095629a5ea4d.md) — `f4f184ef-f456-47d8-9012-095629a5ea4d` (nonplayable object).
+- [Map](object-c050f054-1ccf-4819-bc30-a928aed60c56.md) — `c050f054-1ccf-4819-bc30-a928aed60c56` (nonplayable object).
+- [Marit Lage](object-48e9147e-59f7-4693-83d7-7f514be871bc.md) — `48e9147e-59f7-4693-83d7-7f514be871bc` (nonplayable object).
+- [Mishra, Claimed by Gix](object-26a623a1-60c9-47e3-af96-616e29551865.md) — `26a623a1-60c9-47e3-af96-616e29551865` (nonplayable object).
+- [Mishra, Lost to Phyrexia](object-3989308a-4c0f-493a-b38f-cb4f5019dfe7.md) — `3989308a-4c0f-493a-b38f-cb4f5019dfe7` (nonplayable object).
+- [Moloid](object-26457778-9e7e-4de8-b5a9-78990b1fca13.md) — `26457778-9e7e-4de8-b5a9-78990b1fca13` (nonplayable object).
+- [Monk](object-bfa57f61-3811-43da-b73e-90e3e5b0b2c2.md) — `bfa57f61-3811-43da-b73e-90e3e5b0b2c2` (nonplayable object).
+- [Morph](object-8f92f8d7-ec89-426f-86dc-fbc259eb5559.md) — `8f92f8d7-ec89-426f-86dc-fbc259eb5559` (nonplayable object).
+- [Orc Army](object-620159f8-eb7f-4756-a136-8ad9728adbad.md) — `620159f8-eb7f-4756-a136-8ad9728adbad` (nonplayable object).
+- [Otter](object-6c1bb10e-b083-4978-ab0a-6f6a6b5bcf2c.md) — `6c1bb10e-b083-4978-ab0a-6f6a6b5bcf2c` (nonplayable object).
+- [Phyrexian Germ](object-a1c2af93-83c0-4974-b4db-abf95981d4e3.md) — `a1c2af93-83c0-4974-b4db-abf95981d4e3` (nonplayable object).
+- [Powerstone](object-91da73fe-d028-43d7-bf75-f7ef30b45664.md) — `91da73fe-d028-43d7-bf75-f7ef30b45664` (nonplayable object).
+- [Robot](object-0e3afe6f-c2a1-4a06-b7f7-5bcbf57c3d2c.md) — `0e3afe6f-c2a1-4a06-b7f7-5bcbf57c3d2c` (nonplayable object).
+- [Samurai](object-acdaf04d-19ef-4132-a3b6-5a99f0b5165f.md) — `acdaf04d-19ef-4132-a3b6-5a99f0b5165f` (nonplayable object).
+- [Sand Warrior](object-7705873e-6fe6-4b25-965d-5f3df1680f66.md) — `7705873e-6fe6-4b25-965d-5f3df1680f66` (nonplayable object).
+- [Servo](object-b6ca7bd1-d72e-4260-8b52-997ee1377279.md) — `b6ca7bd1-d72e-4260-8b52-997ee1377279` (nonplayable object).
+- [Shapeshifter](object-fe8478ec-2af9-472b-b104-a71521a3559f.md) — `fe8478ec-2af9-472b-b104-a71521a3559f` (nonplayable object).
+- [Skeleton](object-8556740e-653e-4866-9e57-5e8da844113f.md) — `8556740e-653e-4866-9e57-5e8da844113f` (nonplayable object).
+- [Skeleton](object-8a1e5d1e-1fea-4b8a-b1b7-09c248e9bf50.md) — `8a1e5d1e-1fea-4b8a-b1b7-09c248e9bf50` (nonplayable object).
+- [Soldier](object-eac25f12-6459-438c-a09e-93e23d2cf80d.md) — `eac25f12-6459-438c-a09e-93e23d2cf80d` (nonplayable object).
+- [Spirit](object-399bc553-11f7-413c-83c5-4b022fc6b3de.md) — `399bc553-11f7-413c-83c5-4b022fc6b3de` (nonplayable object).
+- [Spirit](object-dc4e2134-f0c2-49aa-9ea3-ebf83af1445c.md) — `dc4e2134-f0c2-49aa-9ea3-ebf83af1445c` (nonplayable object).
+- [Squirrel](object-67f21c0c-2083-4eda-9dc3-cc8aee42289f.md) — `67f21c0c-2083-4eda-9dc3-cc8aee42289f` (nonplayable object).
+- [The Atropal](object-37ad0793-3b77-4da5-a9b3-9186204c627b.md) — `37ad0793-3b77-4da5-a9b3-9186204c627b` (nonplayable object).
+- [The Monarch](object-7c934091-1bc7-4458-acef-fdac62ec3df1.md) — `7c934091-1bc7-4458-acef-fdac62ec3df1` (nonplayable object).
+- [Thopter](object-7c0b6b53-4ddb-4bb5-8a26-0041b2006d3f.md) — `7c0b6b53-4ddb-4bb5-8a26-0041b2006d3f` (nonplayable object).
+- [Thundertrap Trainer](object-d226cc59-1991-4888-8912-2d1438bb99ee.md) — `d226cc59-1991-4888-8912-2d1438bb99ee` (nonplayable object).
+- [Tomb of Annihilation](object-d2ea2605-0ca0-4782-851d-e706bd0114e4.md) — `d2ea2605-0ca0-4782-851d-e706bd0114e4` (nonplayable object).
+- [Treasure](object-3c549374-6c37-42e0-8d88-a8555d46732d.md) — `3c549374-6c37-42e0-8d88-a8555d46732d` (nonplayable object).
+- [Undercity // The Initiative](object-36b61021-72f0-4c22-a41d-9b2f093d7ca8.md) — `36b61021-72f0-4c22-a41d-9b2f093d7ca8` (nonplayable object).
+- [Vampire](object-97af46cb-6209-4ae7-81cc-792894999937.md) — `97af46cb-6209-4ae7-81cc-792894999937` (nonplayable object).
+- [Warrior](object-7217090a-e420-4c17-ad47-f92cc3ae9190.md) — `7217090a-e420-4c17-ad47-f92cc3ae9190` (nonplayable object).
+- [Wurm](object-1b9ccdd7-4935-45e2-bb16-b09870dd965d.md) — `1b9ccdd7-4935-45e2-bb16-b09870dd965d` (nonplayable object).
+- [Wurm](object-5e3f41f7-9b42-437a-a9f9-f09250b083db.md) — `5e3f41f7-9b42-437a-a9f9-f09250b083db` (nonplayable object).
+- [Zombie](object-ddc8c973-c31e-463f-be45-f3fa7d632362.md) — `ddc8c973-c31e-463f-be45-f3fa7d632362` (nonplayable object).
+
+Mechanics and deck gates: [C03 report](../../../docs/coverage/c03/REPORT.md).

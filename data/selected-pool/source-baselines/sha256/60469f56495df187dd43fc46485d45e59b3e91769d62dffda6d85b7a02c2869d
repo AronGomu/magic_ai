@@ -1,0 +1,112 @@
+use mtg_cards::{cantrip_family, registration::*};
+use mtg_core::game::{Definition, Definitions, Mana};
+
+fn family(id: &str, names: &[&str]) -> DefinitionFamily {
+    DefinitionFamily::new(
+        id,
+        names
+            .iter()
+            .map(|name| ((*name).into(), Definition::BasicLand { mana: Mana::Blue })),
+    )
+    .unwrap()
+}
+
+#[test]
+fn ordering_is_independent_of_family_and_entry_input_order() {
+    let a = family("a", &["Z", "A"]);
+    let reversed = family("a", &["A", "Z"]);
+    let b = family("b", &["M"]);
+    let mut first = Definitions::default();
+    let mut second = Definitions::default();
+    register_families(&mut first, &[&b, &a]).unwrap();
+    register_families(&mut second, &[&reversed, &b]).unwrap();
+    assert_eq!(first, second);
+    assert_eq!(
+        serde_json::to_vec(&first).unwrap(),
+        serde_json::to_vec(&second).unwrap()
+    );
+    assert_eq!(
+        first.keys().map(String::as_str).collect::<Vec<_>>(),
+        ["A", "M", "Z"]
+    );
+    assert_eq!(a.id(), "a");
+    assert_eq!(
+        a.definitions()
+            .keys()
+            .map(String::as_str)
+            .collect::<Vec<_>>(),
+        ["A", "Z"]
+    );
+}
+
+#[test]
+fn duplicate_entries_ids_and_cross_family_names_are_rejected() {
+    let entries =
+        ["Z", "Z", "A", "A"].map(|name| (name.into(), Definition::BasicLand { mana: Mana::Red }));
+    assert_eq!(
+        DefinitionFamily::new("bad", entries).unwrap_err(),
+        RegistrationError::DuplicateCard("A".into())
+    );
+    let a = family("a", &["A"]);
+    let same_id = family("a", &["B"]);
+    let overlap = family("b", &["A"]);
+    let valid = family("0", &["New"]);
+    for families in [vec![&valid, &a, &same_id], vec![&overlap, &valid, &a]] {
+        let mut destination = mtg_cards::turn_scenario_definitions();
+        let before = destination.clone();
+        assert!(register_families(&mut destination, &families).is_err());
+        assert_eq!(destination, before);
+    }
+    let mut destination = Definitions::default();
+    assert_eq!(
+        register_families(&mut destination, &[&a, &same_id]),
+        Err(RegistrationError::DuplicateFamily("a".into()))
+    );
+    assert_eq!(
+        register_families(&mut destination, &[&overlap, &a]),
+        Err(RegistrationError::DuplicateCard("A".into()))
+    );
+    register_families(&mut destination, &[&a]).unwrap();
+    let before = destination.clone();
+    assert_eq!(
+        register_families(&mut destination, &[&valid, &a]),
+        Err(RegistrationError::DuplicateCard("A".into()))
+    );
+    assert_eq!(destination, before);
+}
+
+#[test]
+fn existing_auxiliary_metadata_survives_both_success_and_collision() {
+    let mut destination = mtg_cards::turn_scenario_definitions();
+    let before = destination.clone();
+    let collision = family("collision", &["Pashalik Mons"]);
+    assert!(register_families(&mut destination, &[&collision]).is_err());
+    assert_eq!(destination, before);
+    register_families(&mut destination, &[&family("new", &["New"])]).unwrap();
+    destination.remove("New");
+    assert_eq!(destination, before);
+}
+
+#[test]
+fn representative_family_reassembles_exact_legacy_content_without_promoting_admission() {
+    let legacy = mtg_cards::turn_scenario_definitions();
+    let mut composed = legacy.clone();
+    for (name, definition) in cantrip_family().definitions() {
+        assert_eq!(&legacy[name], definition);
+        composed.remove(name).unwrap();
+    }
+    register_families(&mut composed, &[cantrip_family()]).unwrap();
+    assert_eq!(composed, legacy); // Includes all auxiliary metadata and naming catalogue.
+    assert_eq!(
+        serde_json::to_vec(&composed).unwrap(),
+        serde_json::to_vec(&legacy).unwrap()
+    );
+    assert!(register_families(&mut composed, &[cantrip_family()]).is_err());
+    for card in ["Brainstorm", "Ponder", "Stock Up"] {
+        let deck = mtg_cards::Deck::parse(&format!("56 Island\n4 {card}")).unwrap();
+        assert!(
+            deck.validate_for_play(&mtg_cards::Catalog::default())
+                .is_err()
+        );
+    }
+}
