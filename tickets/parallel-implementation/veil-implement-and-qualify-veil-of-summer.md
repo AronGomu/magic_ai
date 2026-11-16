@@ -28,3 +28,29 @@ Oracle identity `002965be-a36f-4a09-9ce0-c6535bca1703`; Oracle evidence hash `52
 M01 owns source-aware targeting and fixed-object temporary hexproof; M02 owns turn-scoped uncounterability for existing/future spells. VEIL also needs history of caster and spell color at **cast time**, retained if the spell is countered or changes zones. `game/triggers.rs::spell_cast` currently tracks counts only. Reset history at the turn boundary. Check draw on resolution; apply the other effects regardless of drawing. Test blue/black/multicolor, other colors, own spells, prior turns and countered spells.
 
 Inspected pinned sources: XMage `Mage.Sets/src/mage/cards/v/VeilOfSummer.java`, `GainAbilityControlledEffect.java`, `CantBeCounteredControlledEffect.java`; Forge `forge-gui/res/cardsfolder/v/veil_of_summer.txt` and counter/pump/effect handlers. Fifteen original passes are recorded in `artifacts/veil-inspection/original-tests.json`; all Rust translations/shared comparisons remain pending. Forge deck/AI mentions are not direct Veil tests. Read [the resume checkpoint](RESUME_2026_11_16.md); do not rerun completed Maven executions for context. No whole-card support is claimed.
+
+<!-- C03 generated dependencies: begin -->
+## C03 frozen identity and dependency backlinks
+
+Oracle identity: `002965be-a36f-4a09-9ce0-c6535bca1703`. Definition hash: `f3833572144d5d1e89d5af98d6b57d0a97ea3b3209e22fb26248fbdfff792cd5`.
+
+Full pinned row (source binding, exact faces/clauses, rules/keyword hashes, source-list usage, bounded evidence/test bindings and unclosed per-ability obligations): [C03 identity record](../../docs/coverage/c03/backlog.json), key `identities.002965be-a36f-4a09-9ce0-c6535bca1703`.
+
+Semantic object references are definition relations, not extra deck membership. Object definitions are tested in isolation; consuming cards qualify the transitive interactions. Self/meld references remain in the semantic graph without circular readiness blockers.
+
+## Blocked by
+
+- [m01-enforce-color-based-targeting-restrictions-through-decisions-and-resolution](m01-enforce-color-based-targeting-restrictions-through-decisions-and-resolution.md)
+- [m02-enforce-turn-scoped-uncounterability-in-ordinary-spell-resolution](m02-enforce-turn-scoped-uncounterability-in-ordinary-spell-resolution.md)
+- [p01-reconcile-card-implementation-and-qualification-coverage](p01-reconcile-card-implementation-and-qualification-coverage.md)
+- [p02a-expand-deterministic-family-registration-alongside-current-registration](p02a-expand-deterministic-family-registration-alongside-current-registration.md)
+- [p03-verify-shared-decision-contracts-across-headless-and-live-play](p03-verify-shared-decision-contracts-across-headless-and-live-play.md)
+- [r01-resolve-retained-cross-engine-rule-disagreements](r01-resolve-retained-cross-engine-rule-disagreements.md)
+- [mechanic-combat-life-damage-and-counters](selected/mechanic-combat-life-damage-and-counters.md)
+- [mechanic-continuous-replacement-and-prohibition](selected/mechanic-continuous-replacement-and-prohibition.md)
+- [mechanic-costs-permissions-and-mana](selected/mechanic-costs-permissions-and-mana.md)
+- [mechanic-definitions-and-characteristics](selected/mechanic-definitions-and-characteristics.md)
+- [mechanic-triggers-activation-and-linkage](selected/mechanic-triggers-activation-and-linkage.md)
+- [mechanic-turn-control-random-and-game-end](selected/mechanic-turn-control-random-and-game-end.md)
+- [mechanic-zones-library-and-decisions](selected/mechanic-zones-library-and-decisions.md)
+<!-- C03 generated dependencies: end -->
