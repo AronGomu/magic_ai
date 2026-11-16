@@ -1,0 +1,20 @@
+.....E..
+======================================================================
+ERROR: test_output_refuses_existing_directory (test_captured_inventory.CapturedInventoryTests.test_output_refuses_existing_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/aron/.t3/worktrees/Magic_AI/t3-a3f11115-6e0bf6af213fb7c8/tools/test_captured_inventory.py", line 92, in test_output_refuses_existing_directory
+    main()
+    ~~~~^^
+  File "/home/aron/.t3/worktrees/Magic_AI/t3-a3f11115-6e0bf6af213fb7c8/tools/reconcile_captured_inventory.py", line 236, in main
+    outputs = {'inventory.json': encode(result), 'REPORT.md': report(result).encode()}
+                                                              ~~~~~~^^^^^^^^
+  File "/home/aron/.t3/worktrees/Magic_AI/t3-a3f11115-6e0bf6af213fb7c8/tools/reconcile_captured_inventory.py", line 220, in report
+    '## Disposition reasons\n\n' + '\n'.join(f'- {n}: {r}' for r, n in s['reason_counts'].items()) + '\n\n'
+                                                                       ~^^^^^^^^^^^^^^^^^
+KeyError: 'reason_counts'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+FAILED (errors=1)
