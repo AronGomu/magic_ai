@@ -242,19 +242,21 @@ pub fn turn_scenario_definitions() -> mtg_core::game::Definitions {
     let mut defs = damage_scenario_definitions();
     // Damage-only fixture creatures must not become castable turn definitions.
     defs.retain(|_, d| !matches!(d, mtg_core::game::Definition::CreatureFixture { .. }));
-    registration::register_families(&mut defs, &[cantrip_family()]).expect("disjoint family");
-    registration::register_families(&mut defs, &[graveyard_lands_family::family()])
-        .expect("disjoint family");
-    registration::register_families(&mut defs, &[spells_tokens_family::family()])
-        .expect("disjoint family");
-    registration::register_families(&mut defs, &[interaction_family::family()])
-        .expect("disjoint family");
-    registration::register_families(&mut defs, &[combat_family::family()])
-        .expect("disjoint family");
-    gust::add(&mut defs);
-    dauthi::add(&mut defs);
-    mill_watchers::add(&mut defs);
-    devour::add(&mut defs);
+    registration::register_families(
+        &mut defs,
+        &[
+            cantrip_family(),
+            graveyard_lands_family::family(),
+            spells_tokens_family::family(),
+            interaction_family::family(),
+            combat_family::family(),
+            gust::family(),
+            dauthi::family(),
+            mill_watchers::family(),
+            devour::family(),
+        ],
+    )
+    .expect("disjoint turn families");
     defs.set_nameable_cards(nameable_card_names().iter().cloned());
     defs
 }

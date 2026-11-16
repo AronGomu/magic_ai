@@ -71,8 +71,3 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             .expect("valid family metadata")
     })
 }
-
-// Compatibility entry point retained until P02C.
-pub(super) fn add(defs: &mut Definitions) {
-    crate::registration::register_families(defs, &[family()]).expect("disjoint family");
-}
