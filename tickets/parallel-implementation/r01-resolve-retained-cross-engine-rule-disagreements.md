@@ -16,3 +16,15 @@ Execution lane: Reference. Status: proposed; implementation and qualification mu
 ## Blocked by
 
 - [P00 — Establish a reproducible baseline for isolated agent work](p00-establish-a-reproducible-baseline-for-isolated-agent-work.md)
+
+## Integration result — 2026-11-16
+
+Accepted for the bounded retained-disagreement scope after parent source review,
+11 focused regression tests and an independent full native-evidence recheck.
+Integrated implementation: `552f0aa3b89830c233ac9f5822c16ee5ebb77cc1`; merge
+`557981f8`. See [implementation receipt](../../docs/r01/IMPLEMENTATION.md).
+Eight live scenario defects plus the separate Dauthi chooser are corrected in
+explicitly patched ticket-local reference copies. Seven terminal-container
+dispositions retain the exact raw mismatches and full agreement predicates.
+Pristine upstream outputs and the historical shared seal remain unchanged.
+This does not certify whole cards, decks or release acceptance.
