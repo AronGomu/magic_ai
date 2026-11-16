@@ -21,7 +21,7 @@ python3 tools/build_selected_pool.py --output /absolute/fresh-directory
 python3 tools/build_selected_pool.py --verify data/selected-pool/proposed
 PYTHONPATH=tools python3 -m unittest test_selected_pool test_captured_inventory test_card_matrix test_bulk_oracle test_oracle
 python3 tools/reconcile_captured_inventory.py --verify data/corpus/s01-reconciliation
-git diff --check
+git diff HEAD^ HEAD --check -- . ':!data/selected-pool/sources/*.html'
 ```
 
 Build/verification makes no network requests. Output refuses existing directories.
@@ -144,3 +144,8 @@ failure bodies are tracked under sources rather than discarded or retried over.
 Tracked validation logs mirror all ticket logs. No historical artifact or `.tmp`
 file was modified, no subagent/worktree/remote PR was created, and no main merge
 was performed.
+
+Raw captured HTML retains upstream trailing whitespace for byte/hash fidelity.
+The unrestricted diff whitespace check reports those source lines; the check
+excluding immutable HTML snapshots passes. Both results are preserved in the
+validation logs.
