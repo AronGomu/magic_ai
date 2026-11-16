@@ -28,3 +28,13 @@ Do not reset/clean/discard preserved work, worktrees or ignored artifacts. Some 
 
 Main artifacts contains ticket-local copies: p01-coverage-reconcile, p02a-registration-20261116, p02b, p03-integrated, p03-decision-contract, p02c, s01-reconciliation-validation, s02-completed-evidence, s02-source-repro, c03-backlog, r01-completed-evidence, m01, b01-policy, r02-pre-native, u02-pre-native-receipt. Latest M01 pause work may require a fresh separate copy. Original evidence/frozen binaries/archives remain intact. Evidence is ignored by Git; source commits are not backups of it.
 Retro proposals remain unapplied, mostly CI/check receipts/evidence-mount preflight. Final whole-backlog retro has not run because work is paused, not complete.
+
+## Final stop confirmation
+
+M01 worker stopped cleanly at `037c35fe9fc7a76db73bffa15031f8cf33ba3b92` on
+`t3/color-targeting-restrictions`; working tree clean, BUILD slot released, no
+worker-started commands remain running. No builds/tests/native runs/merges were
+started after the stop request. Native adapters/comparisons remain unimplemented.
+Read `docs/M01_RESUME_2026_11_16.md` in that worker checkout before resuming.
+A preserved copy and stop receipt are in `artifacts/m01-final-pause-20261116/`.
+Previous compiled-checkpoint passes do not validate the later native-preparation WIP.
