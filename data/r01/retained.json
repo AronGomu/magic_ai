@@ -1,0 +1,747 @@
+{
+  "baseline": {
+    "path": "artifacts/devour-native-combined.json",
+    "sha256": "b35fa91f07bb339070ac50478d6333bba416de9555c6058ffc56445af0d3d11b"
+  },
+  "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "cases": [
+    {
+      "scenario": "forcePaysLastLife",
+      "family": "force",
+      "group": "terminal",
+      "fixture": "fixtures/force/forcePaysLastLife.json",
+      "before": {
+        "family": "force",
+        "scenario": "forcePaysLastLife",
+        "path": "artifacts/devour-upgrade-regression/first/force/forcePaysLastLife.json",
+        "sha256": "a6b89f95678886f2008d0074983ed4b56c1c35ce6c0318bb76092297acfaa114",
+        "equal": false,
+        "matches": {
+          "xmage": true,
+          "forge": false
+        },
+        "differences": {
+          "xmage": [],
+          "forge": [
+            {
+              "path": "/stack_size",
+              "actual": 2,
+              "expected": 1
+            }
+          ]
+        },
+        "previous_native_basis": "artifacts/radiation-upgrade-regression/first/force/forcePaysLastLife.json",
+        "previous_native_basis_sha256": "6f63569e4212b551758940c332b13592766af9088bda544bedacf7f2dd0a270a"
+      },
+      "rules": [
+        "104.1",
+        "704.3",
+        "800.1"
+      ],
+      "fixture_sha256": "89140f76acab614dcfe8c5bb5483c9676fb4ff83234c45a7537d3231eef90017"
+    },
+    {
+      "scenario": "brainstormOne",
+      "family": "cantrips",
+      "group": "terminal",
+      "fixture": "fixtures/cantrips/brainstormOne.json",
+      "before": {
+        "family": "cantrips",
+        "scenario": "brainstormOne",
+        "path": "artifacts/devour-upgrade-regression/first/cantrips/brainstormOne.json",
+        "sha256": "c84a2e520538957f1811af238432db05dde2ef7e0dc1a7b5b2cb83c38b14bf38",
+        "equal": false,
+        "matches": {
+          "xmage": false,
+          "forge": true
+        },
+        "differences": {
+          "xmage": [
+            {
+              "path": "/library_sizes/0",
+              "actual": 1,
+              "expected": 0
+            },
+            {
+              "path": "/players/0/graveyard",
+              "actual": [
+                "Brainstorm"
+              ],
+              "expected": []
+            }
+          ],
+          "forge": []
+        },
+        "previous_native_basis": "artifacts/radiation-upgrade-regression/first/cantrips/brainstormOne.json",
+        "previous_native_basis_sha256": "e34a3d69aeaf517b2ed842fba8e602ff93cb36609ef952085ef0c1318e8edc20"
+      },
+      "rules": [
+        "104.1",
+        "704.3",
+        "800.1"
+      ],
+      "fixture_sha256": "4b095b71196b609fe57b7b81278eb7b3b999a1da84ca0d450a776ee3099f7a7b"
+    },
+    {
+      "scenario": "brainstormShort",
+      "family": "cantrips",
+      "group": "terminal",
+      "fixture": "fixtures/cantrips/brainstormShort.json",
+      "before": {
+        "family": "cantrips",
+        "scenario": "brainstormShort",
+        "path": "artifacts/devour-upgrade-regression/first/cantrips/brainstormShort.json",
+        "sha256": "5615d1dcd11ff1aca36b2260e37fc33716140d34cba529f77740b568757d0f70",
+        "equal": false,
+        "matches": {
+          "xmage": false,
+          "forge": true
+        },
+        "differences": {
+          "xmage": [
+            {
+              "path": "/library_sizes/0",
+              "actual": 2,
+              "expected": 0
+            },
+            {
+              "path": "/players/0/graveyard",
+              "actual": [
+                "Brainstorm"
+              ],
+              "expected": []
+            }
+          ],
+          "forge": []
+        },
+        "previous_native_basis": "artifacts/radiation-upgrade-regression/first/cantrips/brainstormShort.json",
+        "previous_native_basis_sha256": "24ab897944755961b349efa22e9efd198e445377cb9bafb3b3a68d10b65ca6b5"
+      },
+      "rules": [
+        "104.1",
+        "704.3",
+        "800.1"
+      ],
+      "fixture_sha256": "088efcae47e4532254c50f4705478ec8a1333e798eb1d4f41350046cf2285207"
+    },
+    {
+      "scenario": "ponderEmpty",
+      "family": "cantrips",
+      "group": "terminal",
+      "fixture": "fixtures/cantrips/ponderEmpty.json",
+      "before": {
+        "family": "cantrips",
+        "scenario": "ponderEmpty",
+        "path": "artifacts/devour-upgrade-regression/first/cantrips/ponderEmpty.json",
+        "sha256": "faa0ec7bd926f1b72b00a9d5164961bac8164ed6b611468b433620c2b0da49db",
+        "equal": false,
+        "matches": {
+          "xmage": false,
+          "forge": true
+        },
+        "differences": {
+          "xmage": [
+            {
+              "path": "/players/0/graveyard",
+              "actual": [
+                "Ponder"
+              ],
+              "expected": []
+            }
+          ],
+          "forge": []
+        },
+        "previous_native_basis": "artifacts/radiation-upgrade-regression/first/cantrips/ponderEmpty.json",
+        "previous_native_basis_sha256": "61384d7cbbfc70d918189478fbfc35dfe917098a3c374cd29c5ee54291238530"
+      },
+      "rules": [
+        "104.1",
+        "704.3",
+        "800.1"
+      ],
+      "fixture_sha256": "c49672a051cdd267e802d482be88e8777d672d2edf8326f3a3665daa72037956"
+    },
+    {
+      "scenario": "priceCasterLoses",
+      "family": "price",
+      "group": "terminal",
+      "fixture": "fixtures/price/priceCasterLoses.json",
+      "before": {
+        "family": "price",
+        "scenario": "priceCasterLoses",
+        "path": "artifacts/devour-upgrade-regression/first/price/priceCasterLoses.json",
+        "sha256": "01984ded8f5835bbc93a6cfd703a482bf77de9cb934dacb0a3a7285d33279a0e",
+        "equal": false,
+        "matches": {
+          "xmage": false,
+          "forge": true
+        },
+        "differences": {
+          "xmage": [
+            {
+              "path": "/players/0/graveyard",
+              "actual": [
+                "Price of Progress"
+              ],
+              "expected": []
+            }
+          ],
+          "forge": []
+        },
+        "previous_native_basis": "artifacts/radiation-upgrade-regression/first/price/priceCasterLoses.json",
+        "previous_native_basis_sha256": "ae58ced87152417015bd3e6b80786c74bc6f8d4162bebdd023566fd21644785e"
+      },
+      "rules": [
+        "104.1",
+        "704.3",
+        "800.1"
+      ],
+      "fixture_sha256": "cdd26f4a5ddaccae0acb58010510d72da576fc298c9c0f26453a119f5bbc5e61"
+    },
+    {
+      "scenario": "priceDraw",
+      "family": "price",
+      "group": "terminal",
+      "fixture": "fixtures/price/priceDraw.json",
+      "before": {
+        "family": "price",
+        "scenario": "priceDraw",
+        "path": "artifacts/devour-upgrade-regression/first/price/priceDraw.json",
+        "sha256": "777b62e0fc14bf1cf1e19a1b9cca48f0e5b88329e44efca009ee0c37bf1e7ce1",
+        "equal": false,
+        "matches": {
+          "xmage": false,
+          "forge": true
+        },
+        "differences": {
+          "xmage": [
+            {
+              "path": "/players/0/graveyard",
+              "actual": [
+                "Price of Progress"
+              ],
+              "expected": []
+            }
+          ],
+          "forge": []
+        },
+        "previous_native_basis": "artifacts/radiation-upgrade-regression/first/price/priceDraw.json",
+        "previous_native_basis_sha256": "d4d41fe043eb8d2c2e9d2cb11b87a11385eb794df7650fc8785bb3437c48ce18"
+      },
+      "rules": [
+        "104.1",
+        "704.3",
+        "800.1"
+      ],
+      "fixture_sha256": "056473e0a5c0a5a446c3461c4e19f6dc794ff588d271148fcd45ac23c05ba43b"
+    },
+    {
+      "scenario": "surgicalLastLife",
+      "family": "surgical",
+      "group": "terminal",
+      "fixture": "fixtures/surgical/surgicalLastLife.json",
+      "before": {
+        "family": "surgical",
+        "scenario": "surgicalLastLife",
+        "path": "artifacts/devour-upgrade-regression/first/surgical/surgicalLastLife.json",
+        "sha256": "32964242c465d2f23f1671f050f7590133a70c87946f2a317190460d829f5974",
+        "equal": false,
+        "matches": {
+          "xmage": false,
+          "forge": false
+        },
+        "differences": {
+          "xmage": [
+            {
+              "path": "/players/0/graveyard",
+              "actual": [
+                "Lightning Bolt"
+              ],
+              "expected": []
+            }
+          ],
+          "forge": [
+            {
+              "path": "/casts/0/stack_size",
+              "actual": 1,
+              "expected": 0
+            },
+            {
+              "path": "/stack_size",
+              "actual": 1,
+              "expected": 0
+            }
+          ]
+        },
+        "previous_native_basis": "artifacts/radiation-upgrade-regression/first/surgical/surgicalLastLife.json",
+        "previous_native_basis_sha256": "ce59506e40ae30d7b8c99e5c383c3a0b4630b33cd6da8b4928a3a029ca88876f"
+      },
+      "rules": [
+        "104.1",
+        "704.3",
+        "800.1"
+      ],
+      "fixture_sha256": "a379ed2856517c0056b981e8363f24fe2440abec8499abb1094c02a6f35a0b93"
+    },
+    {
+      "scenario": "surgicalPartial",
+      "family": "surgical",
+      "group": "surgical",
+      "fixture": "fixtures/surgical/surgicalPartial.json",
+      "before": {
+        "family": "surgical",
+        "scenario": "surgicalPartial",
+        "path": "artifacts/devour-upgrade-regression/first/surgical/surgicalPartial.json",
+        "sha256": "c0008c4bd9075fbc21047ed4df5a84b521b988e4a05f60e98ddf01410a9064ef",
+        "equal": false,
+        "matches": {
+          "xmage": true,
+          "forge": false
+        },
+        "differences": {
+          "xmage": [],
+          "forge": [
+            {
+              "path": "/players/1/exile",
+              "actual": [
+                "Lightning Bolt",
+                "Lightning Bolt"
+              ],
+              "expected": [
+                "Lightning Bolt",
+                "Lightning Bolt",
+                "Lightning Bolt",
+                "Lightning Bolt"
+              ]
+            },
+            {
+              "path": "/players/1/graveyard",
+              "actual": [
+                "Lightning Bolt",
+                "Lightning Bolt"
+              ],
+              "expected": []
+            },
+            {
+              "path": "/resolutions/0/players/1/exile",
+              "actual": [
+                "Lightning Bolt",
+                "Lightning Bolt"
+              ],
+              "expected": [
+                "Lightning Bolt",
+                "Lightning Bolt",
+                "Lightning Bolt",
+                "Lightning Bolt"
+              ]
+            },
+            {
+              "path": "/resolutions/0/players/1/graveyard",
+              "actual": [
+                "Lightning Bolt",
+                "Lightning Bolt"
+              ],
+              "expected": []
+            }
+          ]
+        },
+        "previous_native_basis": "artifacts/radiation-upgrade-regression/first/surgical/surgicalPartial.json",
+        "previous_native_basis_sha256": "c41cf4d767d05abf504de48befd15b9be194a8697375e878fe55f153b6e034ca"
+      },
+      "rules": [
+        "101.1",
+        "107.1c"
+      ],
+      "fixture_sha256": "9c980f6d98c0ab792a1e928c32e163e7b589171ddac97e8fce4b57fa027f23ac"
+    },
+    {
+      "scenario": "surgicalSelf",
+      "family": "surgical",
+      "group": "surgical",
+      "fixture": "fixtures/surgical/surgicalSelf.json",
+      "before": {
+        "family": "surgical",
+        "scenario": "surgicalSelf",
+        "path": "artifacts/devour-upgrade-regression/first/surgical/surgicalSelf.json",
+        "sha256": "5d2513c47da21dc6f3c373dd7dc5f9707a3eb1192789730087271cbeb52decfc",
+        "equal": false,
+        "matches": {
+          "xmage": true,
+          "forge": false
+        },
+        "differences": {
+          "xmage": [],
+          "forge": [
+            {
+              "path": "/players/0/exile",
+              "actual": [],
+              "expected": [
+                "Lightning Bolt",
+                "Lightning Bolt"
+              ]
+            },
+            {
+              "path": "/players/0/graveyard",
+              "actual": [
+                "Lightning Bolt",
+                "Lightning Bolt",
+                "Surgical Extraction"
+              ],
+              "expected": [
+                "Surgical Extraction"
+              ]
+            },
+            {
+              "path": "/resolutions/0/players/0/exile",
+              "actual": [],
+              "expected": [
+                "Lightning Bolt",
+                "Lightning Bolt"
+              ]
+            },
+            {
+              "path": "/resolutions/0/players/0/graveyard",
+              "actual": [
+                "Lightning Bolt",
+                "Lightning Bolt",
+                "Surgical Extraction"
+              ],
+              "expected": [
+                "Surgical Extraction"
+              ]
+            }
+          ]
+        },
+        "previous_native_basis": "artifacts/radiation-upgrade-regression/first/surgical/surgicalSelf.json",
+        "previous_native_basis_sha256": "efc5e974df5ec4404b83226dfb281833a816696c544d82e058bcd6bd6224183a"
+      },
+      "rules": [
+        "101.1",
+        "107.1c"
+      ],
+      "fixture_sha256": "2e6a951d3f40fa1aee12b641e241797959f1708fc148bbefa7b2b0f4235dd8fb"
+    },
+    {
+      "scenario": "surgicalSingleZero",
+      "family": "surgical",
+      "group": "surgical",
+      "fixture": "fixtures/surgical/surgicalSingleZero.json",
+      "before": {
+        "family": "surgical",
+        "scenario": "surgicalSingleZero",
+        "path": "artifacts/devour-upgrade-regression/first/surgical/surgicalSingleZero.json",
+        "sha256": "ef12483dd9ff562d919f0df027c05eab34f08bd478aed984620f516f475a73bf",
+        "equal": false,
+        "matches": {
+          "xmage": true,
+          "forge": false
+        },
+        "differences": {
+          "xmage": [],
+          "forge": [
+            {
+              "path": "/players/1/exile",
+              "actual": [],
+              "expected": [
+                "Lightning Bolt"
+              ]
+            },
+            {
+              "path": "/players/1/graveyard",
+              "actual": [
+                "Lightning Bolt"
+              ],
+              "expected": []
+            },
+            {
+              "path": "/resolutions/0/players/1/exile",
+              "actual": [],
+              "expected": [
+                "Lightning Bolt"
+              ]
+            },
+            {
+              "path": "/resolutions/0/players/1/graveyard",
+              "actual": [
+                "Lightning Bolt"
+              ],
+              "expected": []
+            }
+          ]
+        },
+        "previous_native_basis": "artifacts/radiation-upgrade-regression/first/surgical/surgicalSingleZero.json",
+        "previous_native_basis_sha256": "5ad806931e05d777482a3b07074e6dc83fad3cd4495506e6f06ca0b7b97bab05"
+      },
+      "rules": [
+        "101.1",
+        "107.1c"
+      ],
+      "fixture_sha256": "80b5f2c123b9e0e02bfe5b2a0c6000e7937bdfb5590432655e1f611d3476a1a0"
+    },
+    {
+      "scenario": "surgicalTargetGone",
+      "family": "surgical",
+      "group": "surgical",
+      "fixture": "fixtures/surgical/surgicalTargetGone.json",
+      "before": {
+        "family": "surgical",
+        "scenario": "surgicalTargetGone",
+        "path": "artifacts/devour-upgrade-regression/first/surgical/surgicalTargetGone.json",
+        "sha256": "a974ed6d012f750dd7a26205cc5f0adb87798b29ee4d46885507150de278809e",
+        "equal": false,
+        "matches": {
+          "xmage": true,
+          "forge": false
+        },
+        "differences": {
+          "xmage": [],
+          "forge": [
+            {
+              "path": "/players/1/exile",
+              "actual": [
+                "Lightning Bolt"
+              ],
+              "expected": [
+                "Lightning Bolt",
+                "Lightning Bolt"
+              ]
+            },
+            {
+              "path": "/players/1/graveyard",
+              "actual": [
+                "Lightning Bolt",
+                "Surgical Extraction"
+              ],
+              "expected": [
+                "Surgical Extraction"
+              ]
+            },
+            {
+              "path": "/resolutions/0/players/1/exile",
+              "actual": [
+                "Lightning Bolt"
+              ],
+              "expected": [
+                "Lightning Bolt",
+                "Lightning Bolt"
+              ]
+            },
+            {
+              "path": "/resolutions/0/players/1/graveyard",
+              "actual": [
+                "Lightning Bolt",
+                "Surgical Extraction"
+              ],
+              "expected": [
+                "Surgical Extraction"
+              ]
+            },
+            {
+              "path": "/resolutions/1/players/1/exile",
+              "actual": [
+                "Lightning Bolt"
+              ],
+              "expected": [
+                "Lightning Bolt",
+                "Lightning Bolt"
+              ]
+            },
+            {
+              "path": "/resolutions/1/players/1/graveyard",
+              "actual": [
+                "Lightning Bolt",
+                "Surgical Extraction"
+              ],
+              "expected": [
+                "Surgical Extraction"
+              ]
+            }
+          ]
+        },
+        "previous_native_basis": "artifacts/radiation-upgrade-regression/first/surgical/surgicalTargetGone.json",
+        "previous_native_basis_sha256": "4056b58aac8e863dfc3a2ee033cbcea772a88262c45e71362c497c7a3a3d6a15"
+      },
+      "rules": [
+        "101.1",
+        "107.1c"
+      ],
+      "fixture_sha256": "f57a5ae385e29ea4e4edf94d34631dcde1718e36166ff819273ad7be7d3ddca3"
+    },
+    {
+      "scenario": "surgicalZero",
+      "family": "surgical",
+      "group": "surgical",
+      "fixture": "fixtures/surgical/surgicalZero.json",
+      "before": {
+        "family": "surgical",
+        "scenario": "surgicalZero",
+        "path": "artifacts/devour-upgrade-regression/first/surgical/surgicalZero.json",
+        "sha256": "66a856a5d7e48ec5b34cd9fb3e6928842f0e1f11085c313952d1835cbc637e23",
+        "equal": false,
+        "matches": {
+          "xmage": true,
+          "forge": false
+        },
+        "differences": {
+          "xmage": [],
+          "forge": [
+            {
+              "path": "/players/1/exile",
+              "actual": [],
+              "expected": [
+                "Lightning Bolt",
+                "Lightning Bolt"
+              ]
+            },
+            {
+              "path": "/players/1/graveyard",
+              "actual": [
+                "Lightning Bolt",
+                "Lightning Bolt"
+              ],
+              "expected": []
+            },
+            {
+              "path": "/resolutions/0/players/1/exile",
+              "actual": [],
+              "expected": [
+                "Lightning Bolt",
+                "Lightning Bolt"
+              ]
+            },
+            {
+              "path": "/resolutions/0/players/1/graveyard",
+              "actual": [
+                "Lightning Bolt",
+                "Lightning Bolt"
+              ],
+              "expected": []
+            }
+          ]
+        },
+        "previous_native_basis": "artifacts/radiation-upgrade-regression/first/surgical/surgicalZero.json",
+        "previous_native_basis_sha256": "1580624978456d1ce386cb00cd45c99158e119de0c1adceefc2a8e8721667da5"
+      },
+      "rules": [
+        "101.1",
+        "107.1c"
+      ],
+      "fixture_sha256": "e31e860699cb0b4ff9c91a98fdba55809c7f69fd88982da9198ba0d6b8d82032"
+    },
+    {
+      "scenario": "supplierNewControllerLeylineController",
+      "family": "supplier-control",
+      "group": "supplier",
+      "fixture": "fixtures/supplier-control/supplierNewControllerLeylineController.json",
+      "before": {
+        "family": "supplier-control",
+        "scenario": "supplierNewControllerLeylineController",
+        "path": "artifacts/devour-upgrade-regression/first/supplier-control/supplierNewControllerLeylineController.json",
+        "sha256": "1736105d3a0358523edcac9f11a40f89b48f583ce888772bb80e521cf2f9bfee",
+        "equal": true,
+        "matches": {
+          "xmage": true,
+          "forge": false
+        },
+        "projection_matches": {
+          "xmage": true,
+          "forge": true
+        },
+        "differences": {
+          "xmage": [],
+          "forge": [
+            {
+              "path": "$.native_diagnostics.replacement_calls[1].actor",
+              "rust": "One",
+              "native": "Two"
+            }
+          ]
+        },
+        "previous_native_basis": "artifacts/radiation-upgrade-regression/first/supplier-control/supplierNewControllerLeylineController.json",
+        "previous_native_basis_sha256": "bdcaf46dc7b0eb2909398ae3ba2b41b25dfcb7cc6066cc914efd8737b89ba6ed"
+      },
+      "rules": [
+        "616.1"
+      ],
+      "fixture_sha256": "9a3f14755a24748621f20d380f876df57a82551a31a187a4fe9b1d1cd636e014"
+    },
+    {
+      "scenario": "supplierNewControllerRip",
+      "family": "supplier-control",
+      "group": "supplier",
+      "fixture": "fixtures/supplier-control/supplierNewControllerRip.json",
+      "before": {
+        "family": "supplier-control",
+        "scenario": "supplierNewControllerRip",
+        "path": "artifacts/devour-upgrade-regression/first/supplier-control/supplierNewControllerRip.json",
+        "sha256": "65a8b6b24ad4348808916be87878ed423b94b055a4ec755c9aae10b88ad4857b",
+        "equal": true,
+        "matches": {
+          "xmage": true,
+          "forge": false
+        },
+        "projection_matches": {
+          "xmage": true,
+          "forge": true
+        },
+        "differences": {
+          "xmage": [],
+          "forge": [
+            {
+              "path": "$.native_diagnostics.replacement_calls[1].actor",
+              "rust": "One",
+              "native": "Two"
+            }
+          ]
+        },
+        "previous_native_basis": "artifacts/radiation-upgrade-regression/first/supplier-control/supplierNewControllerRip.json",
+        "previous_native_basis_sha256": "1624e5111dba835bf1c676ee053882b673708e83224b877ca3f0256a5335b69f"
+      },
+      "rules": [
+        "616.1"
+      ],
+      "fixture_sha256": "deed290d582b5c8372c25bb4d152b7ba35554894b60f91ac38298ada5328d05b"
+    },
+    {
+      "scenario": "supplierNewControllerOverlap",
+      "family": "supplier-control-overlap",
+      "group": "supplier",
+      "fixture": "fixtures/supplier-control-overlap/supplierNewControllerOverlap.json",
+      "before": {
+        "family": "supplier-control-overlap",
+        "scenario": "supplierNewControllerOverlap",
+        "path": "artifacts/devour-upgrade-regression/first/supplier-control-overlap/supplierNewControllerOverlap.json",
+        "sha256": "db963dff5573495c537285d4a7ed788d0bd9731a731d9f1191834a982e7a29dd",
+        "equal": true,
+        "matches": {
+          "xmage": true,
+          "forge": false
+        },
+        "projection_matches": {
+          "xmage": true,
+          "forge": true
+        },
+        "differences": {
+          "xmage": [],
+          "forge": [
+            {
+              "path": "$.native_diagnostics.replacement_calls[1].actor",
+              "rust": "One",
+              "native": "Two"
+            }
+          ]
+        },
+        "previous_native_basis": "artifacts/radiation-upgrade-regression/first/supplier-control-overlap/supplierNewControllerOverlap.json",
+        "previous_native_basis_sha256": "acdc8c6c64edd301b2edac764deb5d2bd2acae2904dde150ce8e5dcfb718258a"
+      },
+      "rules": [
+        "616.1"
+      ],
+      "fixture_sha256": "b01203bb19b5ec66a46d3e11b3ee58a1203b347a0f39436f1e3118a96a980030"
+    }
+  ],
+  "separate_chooser": {
+    "path": "artifacts/dauthi-native-design/finding.json",
+    "sha256": "46cb750fc2fa854664e0bab9352a5cc2b78db236e4a9ffb47a70849d027d8898"
+  }
+}

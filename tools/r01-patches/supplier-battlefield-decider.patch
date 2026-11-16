@@ -1,0 +1,11 @@
+--- a/forge-game/src/main/java/forge/game/replacement/ReplacementHandler.java
++++ b/forge-game/src/main/java/forge/game/replacement/ReplacementHandler.java
+@@ -241,3 +241,7 @@
+         } else {
+-            decider = ((Card) affected).getController();
++            final Card battlefieldLKI = (Card) runParams.get(AbilityKey.CardLKI);
++            decider = event == ReplacementType.Moved
++                    && runParams.get(AbilityKey.Origin) == ZoneType.Battlefield
++                    && battlefieldLKI != null
++                    ? battlefieldLKI.getController() : ((Card) affected).getController();
+         }
