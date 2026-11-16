@@ -1,0 +1,11 @@
+--- a/Mage.Sets/src/mage/cards/d/DauthiVoidwalker.java
++++ b/Mage.Sets/src/mage/cards/d/DauthiVoidwalker.java
+@@ -138,7 +138,7 @@
+         if (player == null) {
+             return false;
+         }
+-        TargetCardInExile target = new TargetCardInExile(0, 1, filter);
++        TargetCardInExile target = new TargetCardInExile(1, 1, filter);
+         player.choose(outcome, target, source, game);
+         Card card = game.getCard(target.getFirstTarget());
+         if (card == null) {

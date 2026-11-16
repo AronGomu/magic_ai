@@ -1,0 +1,14 @@
+{
+  "dauthi-mandatory-choice.patch": {
+    "engine": "xmage",
+    "path": "Mage.Sets/src/mage/cards/d/DauthiVoidwalker.java",
+    "source_sha256": "ca45d16c88d171b70dbd710b75c3abae2d4b9dd79aa282496ae1a8e70557e295",
+    "status": "proposed-not-compiled-or-executed"
+  },
+  "supplier-battlefield-decider.patch": {
+    "engine": "forge",
+    "path": "forge-game/src/main/java/forge/game/replacement/ReplacementHandler.java",
+    "source_sha256": "a52411bde96e4fa4e395b69eb2b42f6bcac4779470505f6c9b04c6f9d3b8131f",
+    "status": "proposed-not-compiled-or-executed"
+  }
+}
