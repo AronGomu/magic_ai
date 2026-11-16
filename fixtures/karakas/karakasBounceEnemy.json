@@ -1,0 +1,67 @@
+{
+  "schema": 3,
+  "flow": "Turns",
+  "name": "karakasBounceEnemy",
+  "source": {
+    "engine": "Magic_AI project shared scenario",
+    "revision": "karakas-v1",
+    "file": "crates/mtg-cards/tests/karakas.rs",
+    "method": "karakasBounceEnemy",
+    "license": "MIT"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Karakas",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Isamaru, Hound of Konda",
+        "owner": "Two",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "ActivateLand": {
+          "source": 1,
+          "target": {
+            "Object": 2
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 3,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "hand_sizes": [
+        0,
+        1
+      ]
+    }
+  ]
+}

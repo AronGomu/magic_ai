@@ -1,0 +1,151 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "replaceRipDiscard",
+  "source": {
+    "engine": "project",
+    "revision": "replacement-native-v1",
+    "file": "crates/mtg-runner/tests/common/graveyard_replacements_native.rs",
+    "method": "replaceRipDiscard",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Rest in Peace",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Rest in Peace",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Swamp",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Thoughtseize",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Isamaru, Hound of Konda",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Ponder",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Swamp",
+        "owner": "Two",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 3,
+          "mana": "Black"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 4,
+          "target": {
+            "Player": "Two"
+          },
+          "payment": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "Discard": {
+              "card": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "ChooseReplacement": {
+          "effect": {
+            "source": 1,
+            "ability": 0
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "ChooseReplacement": {
+          "effect": {
+            "source": 2,
+            "ability": 0
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 7,
+      "life": [
+        18,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "PrecombatMain",
+      "creatures": [],
+      "hand_sizes": [
+        0,
+        2
+      ],
+      "library_sizes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

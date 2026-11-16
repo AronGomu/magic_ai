@@ -1,0 +1,6 @@
+{
+  "url": "https://api.scryfall.com/cards/named?exact=Guttersnipe",
+  "status": 200,
+  "captured_at": "2026-11-15T06:03:30.810872+00:00",
+  "sha256": "6249ec7e70626eb45c746063e981287141178684d461480c4427927f07b9574c"
+}

@@ -1,0 +1,6 @@
+{
+  "url": "https://api.scryfall.com/cards/named?exact=Savannah",
+  "status": 200,
+  "captured_at": "2026-11-15T06:04:45.448426+00:00",
+  "sha256": "8b6d134ce8a1e10aa7cd2f2d4cc345c50966092e1498fcc2e8331988b711f06b"
+}

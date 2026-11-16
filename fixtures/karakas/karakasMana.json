@@ -1,0 +1,60 @@
+{
+  "schema": 3,
+  "flow": "Turns",
+  "name": "karakasMana",
+  "source": {
+    "engine": "Magic_AI project shared scenario",
+    "revision": "karakas-v1",
+    "file": "crates/mtg-cards/tests/karakas.rs",
+    "method": "karakasMana",
+    "license": "MIT"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Karakas",
+        "owner": "One",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "PlayLand": {
+          "land": 1
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 2,
+          "mana": "White"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 2,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "hand_sizes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

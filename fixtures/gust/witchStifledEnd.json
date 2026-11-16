@@ -1,0 +1,179 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "witchStifledEnd",
+  "source": {
+    "engine": "project",
+    "revision": "fracturing-gust-v1",
+    "file": "crates/mtg-runner/tests/common/gust.rs",
+    "method": "witchStifledEnd",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Witch Hunt",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Stifle",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "Two",
+        "zone": "Library"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "DeclareAttackers": {
+          "attackers": []
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 3,
+          "mana": "Blue"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 2,
+          "target": {
+            "Object": 12
+          },
+          "payment": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 15,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": null,
+      "creatures": [],
+      "hand_sizes": null,
+      "library_sizes": null
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "url": "https://api.scryfall.com/cards/named?exact=Rough",
+  "status": 200,
+  "captured_at": "2026-11-15T06:04:38.000192+00:00",
+  "sha256": "ea23775bc3bf484edddb40356a948d41fad776a6f5bc65baea39bfbf83bd0613"
+}

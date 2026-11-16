@@ -1,0 +1,673 @@
+{
+  "schema": 1,
+  "source_sha256": "73a85837e7d056aa03bee9cc8f43968ea12c1f41ccfbe969fd08385127245c17",
+  "selection_policy": "First 20 exact archetype paths in captured DOM order; displayed-count ties retain that order. Acquisition-dataset counts do not rerank this selection.",
+  "ranking": [
+    {
+      "rank": 1,
+      "archetype": "Izzet Delver",
+      "path": "/archetype/legacy-izzet-delver",
+      "displayed_deck_count": 175,
+      "displayed_cards": [
+        "Delver of Secrets",
+        "Ponder",
+        "Mishra's Bauble"
+      ]
+    },
+    {
+      "rank": 2,
+      "archetype": "Hogaak Tempo",
+      "path": "/archetype/legacy-hogaak-tempo",
+      "displayed_deck_count": 172,
+      "displayed_cards": [
+        "Moonshadow",
+        "Dark Matter Manipulator",
+        "Hogaak, Arisen Necropolis"
+      ]
+    },
+    {
+      "rank": 3,
+      "archetype": "Dimir Tempo",
+      "path": "/archetype/legacy-dimir-tempo",
+      "displayed_deck_count": 156,
+      "displayed_cards": [
+        "Moonshadow",
+        "Nethergoyf",
+        "Mishra's Bauble"
+      ]
+    },
+    {
+      "rank": 4,
+      "archetype": "Doomsday",
+      "path": "/archetype/legacy-doomsday",
+      "displayed_deck_count": 136,
+      "displayed_cards": [
+        "Doomsday",
+        "Lotus Petal",
+        "Dark Ritual"
+      ]
+    },
+    {
+      "rank": 5,
+      "archetype": "Boros Energy",
+      "path": "/archetype/legacy-boros-energy",
+      "displayed_deck_count": 130,
+      "displayed_cards": [
+        "Ocelot Pride",
+        "Voice of Victory",
+        "Ajani, Nacatl Pariah"
+      ]
+    },
+    {
+      "rank": 6,
+      "archetype": "Lands",
+      "path": "/archetype/legacy-lands",
+      "displayed_deck_count": 128,
+      "displayed_cards": [
+        "Exploration",
+        "Mox Diamond",
+        "Crop Rotation"
+      ]
+    },
+    {
+      "rank": 7,
+      "archetype": "Beanstalk Control (Non-Yorion)",
+      "path": "/archetype/legacy-beanstalk-control-non-yorion",
+      "displayed_deck_count": 128,
+      "displayed_cards": [
+        "Tamiyo, Inquisitive Student",
+        "Up the Beanstalk",
+        "Ponder"
+      ]
+    },
+    {
+      "rank": 8,
+      "archetype": "Aluren",
+      "path": "/archetype/legacy-aluren",
+      "displayed_deck_count": 127,
+      "displayed_cards": [
+        "Aluren",
+        "Lotus Petal",
+        "Atraxa, Grand Unifier"
+      ]
+    },
+    {
+      "rank": 9,
+      "archetype": "Sneak and Show",
+      "path": "/archetype/legacy-sneak-and-show",
+      "displayed_deck_count": 118,
+      "displayed_cards": [
+        "Sneak Attack",
+        "Lotus Petal",
+        "Atraxa, Grand Unifier"
+      ]
+    },
+    {
+      "rank": 10,
+      "archetype": "Eldrazi",
+      "path": "/archetype/legacy-eldrazi",
+      "displayed_deck_count": 106,
+      "displayed_cards": [
+        "Lotus Petal",
+        "Chalice of the Void",
+        "Kozilek's Command"
+      ]
+    },
+    {
+      "rank": 11,
+      "archetype": "Mystic Forge Combo",
+      "path": "/archetype/legacy-mystic-forge-combo",
+      "displayed_deck_count": 96,
+      "displayed_cards": [
+        "Grim Monolith",
+        "The One Ring",
+        "Lotus Petal"
+      ]
+    },
+    {
+      "rank": 12,
+      "archetype": "Sewer-Cam Combo",
+      "path": "/archetype/legacy-sewer-cam-combo",
+      "displayed_deck_count": 96,
+      "displayed_cards": [
+        "Mox Opal",
+        "Lotus Petal",
+        "Goblin Welder"
+      ]
+    },
+    {
+      "rank": 13,
+      "archetype": "Death and Taxes (Yorion) - Black/White",
+      "path": "/archetype/legacy-death-and-taxes-yorion-black-white-468d6491-e6a9-46c8-b9fb-da35bfca78fa",
+      "displayed_deck_count": 92,
+      "displayed_cards": [
+        "Solitude",
+        "Stoneforge Mystic",
+        "Overlord of the Balemurk"
+      ]
+    },
+    {
+      "rank": 14,
+      "archetype": "Rakdos Reanimator",
+      "path": "/archetype/legacy-rakdos-reanimator",
+      "displayed_deck_count": 64,
+      "displayed_cards": [
+        "Shallow Grave",
+        "Lotus Petal",
+        "Atraxa, Grand Unifier"
+      ]
+    },
+    {
+      "rank": 15,
+      "archetype": "Tron",
+      "path": "/archetype/legacy-tron",
+      "displayed_deck_count": 55,
+      "displayed_cards": [
+        "Grim Monolith",
+        "Kozilek's Command",
+        "Karn, the Great Creator"
+      ]
+    },
+    {
+      "rank": 16,
+      "archetype": "The EPIC Storm",
+      "path": "/archetype/legacy-the-epic-storm",
+      "displayed_deck_count": 54,
+      "displayed_cards": [
+        "Burning Wish",
+        "Lion's Eye Diamond",
+        "Mox Opal"
+      ]
+    },
+    {
+      "rank": 17,
+      "archetype": "Elves",
+      "path": "/archetype/legacy-elves",
+      "displayed_deck_count": 49,
+      "displayed_cards": [
+        "Allosaurus Shepherd",
+        "Badgermole Cub",
+        "Green Sun's Zenith"
+      ]
+    },
+    {
+      "rank": 18,
+      "archetype": "Mardu Energy",
+      "path": "/archetype/legacy-mardu-energy",
+      "displayed_deck_count": 44,
+      "displayed_cards": [
+        "Ocelot Pride",
+        "Orcish Bowmasters",
+        "Voice of Victory"
+      ]
+    },
+    {
+      "rank": 19,
+      "archetype": "Jeskai Control",
+      "path": "/archetype/legacy-jeskai-control",
+      "displayed_deck_count": 42,
+      "displayed_cards": [
+        "Jace, the Mind Sculptor",
+        "Tamiyo, Inquisitive Student",
+        "Ponder"
+      ]
+    },
+    {
+      "rank": 20,
+      "archetype": "Azorius Tempo",
+      "path": "/archetype/legacy-azorius-tempo-9bd90024-e52f-4284-821d-f037ed910a44",
+      "displayed_deck_count": 36,
+      "displayed_cards": [
+        "Quantum Riddler",
+        "Tamiyo, Inquisitive Student",
+        "Phelia, Exuberant Shepherd"
+      ]
+    },
+    {
+      "rank": 21,
+      "archetype": "Omni-Tell",
+      "path": "/archetype/legacy-omni-tell",
+      "displayed_deck_count": 32,
+      "displayed_cards": [
+        "Omniscience",
+        "Show and Tell",
+        "Ponder"
+      ]
+    },
+    {
+      "rank": 22,
+      "archetype": "Red Stompy",
+      "path": "/archetype/legacy-red-stompy",
+      "displayed_deck_count": 31,
+      "displayed_cards": [
+        "Chrome Mox",
+        "The One Ring",
+        "Trinisphere"
+      ]
+    },
+    {
+      "rank": 23,
+      "archetype": "Jeskai Tempo",
+      "path": "/archetype/legacy-jeskai-tempo-7f301e99-6af3-4ead-a85a-5ebb92d56c0f",
+      "displayed_deck_count": 30,
+      "displayed_cards": [
+        "Quantum Riddler",
+        "Tamiyo, Inquisitive Student",
+        "Stifle"
+      ]
+    },
+    {
+      "rank": 24,
+      "archetype": "LED Dredge",
+      "path": "/archetype/legacy-led-dredge",
+      "displayed_deck_count": 28,
+      "displayed_cards": [
+        "Lion's Eye Diamond",
+        "Cabal Therapy",
+        "Stinkweed Imp"
+      ]
+    },
+    {
+      "rank": 25,
+      "archetype": "Cephalid Breakfast",
+      "path": "/archetype/legacy-cephalid-breakfast",
+      "displayed_deck_count": 25,
+      "displayed_cards": [
+        "Cephalid Illusionist",
+        "Ponder",
+        "Brainstorm"
+      ]
+    },
+    {
+      "rank": 26,
+      "archetype": "Selesnya Depths",
+      "path": "/archetype/legacy-selesnya-depths",
+      "displayed_deck_count": 21,
+      "displayed_cards": [
+        "Dark Depths",
+        "Green Sun's Zenith",
+        "Elvish Reclaimer"
+      ]
+    },
+    {
+      "rank": 27,
+      "archetype": "Painter",
+      "path": "/archetype/legacy-painter",
+      "displayed_deck_count": 19,
+      "displayed_cards": [
+        "Painter's Servant",
+        "Goblin Welder",
+        "Goblin Engineer"
+      ]
+    },
+    {
+      "rank": 28,
+      "archetype": "Creative Technique",
+      "path": "/archetype/legacy-creative-technique",
+      "displayed_deck_count": 18,
+      "displayed_cards": [
+        "Tibalt's Trickery",
+        "Apex Devastator",
+        "Trumpeting Carnosaur"
+      ]
+    },
+    {
+      "rank": 29,
+      "archetype": "Stiflenought",
+      "path": "/archetype/legacy-stiflenought",
+      "displayed_deck_count": 16,
+      "displayed_cards": [
+        "Phyrexian Dreadnought",
+        "Stifle",
+        "Ponder"
+      ]
+    },
+    {
+      "rank": 30,
+      "archetype": "Naya Initiative",
+      "path": "/archetype/legacy-naya-initiative",
+      "displayed_deck_count": 16,
+      "displayed_cards": [
+        "Lotus Petal",
+        "Trinisphere",
+        "Chalice of the Void"
+      ]
+    },
+    {
+      "rank": 31,
+      "archetype": "Beanstalk Control (Yorion)",
+      "path": "/archetype/legacy-beanstalk-control-yorion",
+      "displayed_deck_count": 16,
+      "displayed_cards": [
+        "Quantum Riddler",
+        "Lorien Revealed",
+        "Ponder"
+      ]
+    },
+    {
+      "rank": 32,
+      "archetype": "Affinity Stompy",
+      "path": "/archetype/legacy-affinity-stompy",
+      "displayed_deck_count": 16,
+      "displayed_cards": [
+        "Mox Opal",
+        "Lotus Petal",
+        "Urza's Bauble"
+      ]
+    },
+    {
+      "rank": 33,
+      "archetype": "Saga Storm",
+      "path": "/archetype/legacy-saga-storm-8f40fd61-e011-4e94-8cd2-4e63013604ce",
+      "displayed_deck_count": 16,
+      "displayed_cards": [
+        "Lion's Eye Diamond",
+        "Mox Opal",
+        "Chrome Mox"
+      ]
+    },
+    {
+      "rank": 34,
+      "archetype": "Cradle Control",
+      "path": "/archetype/legacy-cradle-control",
+      "displayed_deck_count": 15,
+      "displayed_cards": [
+        "Badgermole Cub",
+        "Green Sun's Zenith",
+        "Ignoble Hierarch"
+      ]
+    },
+    {
+      "rank": 35,
+      "archetype": "Esper Control",
+      "path": "/archetype/legacy-esper-control",
+      "displayed_deck_count": 14,
+      "displayed_cards": [
+        "Quantum Riddler",
+        "Tamiyo, Inquisitive Student",
+        "Thoughtseize"
+      ]
+    },
+    {
+      "rank": 36,
+      "archetype": "Maverick",
+      "path": "/archetype/legacy-maverick",
+      "displayed_deck_count": 13,
+      "displayed_cards": [
+        "Knight of the Reliquary",
+        "Green Sun's Zenith",
+        "Noble Hierarch"
+      ]
+    },
+    {
+      "rank": 37,
+      "archetype": "Oops! All Spells",
+      "path": "/archetype/legacy-oops-all-spells",
+      "displayed_deck_count": 13,
+      "displayed_cards": [
+        "Balustrade Spy",
+        "Lotus Petal",
+        "Agadeem's Awakening"
+      ]
+    },
+    {
+      "rank": 38,
+      "archetype": "Hogaak Moonshadow",
+      "path": "/archetype/legacy-hogaak-moonshadow",
+      "displayed_deck_count": 13,
+      "displayed_cards": [
+        "Moonshadow",
+        "Thoughtseize",
+        "Dark Matter Manipulator"
+      ]
+    },
+    {
+      "rank": 39,
+      "archetype": "Goblins",
+      "path": "/archetype/legacy-goblins",
+      "displayed_deck_count": 12,
+      "displayed_cards": [
+        "Goblin Lackey",
+        "Aether Vial",
+        "Goblin Matron"
+      ]
+    },
+    {
+      "rank": 40,
+      "archetype": "Azorius Control",
+      "path": "/archetype/legacy-azorius-control",
+      "displayed_deck_count": 12,
+      "displayed_cards": [
+        "Phelia, Exuberant Shepherd",
+        "Ponder",
+        "Swords to Plowshares"
+      ]
+    },
+    {
+      "rank": 41,
+      "archetype": "Beseech Storm",
+      "path": "/archetype/legacy-beseech-storm",
+      "displayed_deck_count": 12,
+      "displayed_cards": [
+        "Lion's Eye Diamond",
+        "Lotus Petal",
+        "Dark Ritual"
+      ]
+    },
+    {
+      "rank": 42,
+      "archetype": "Grixis Control",
+      "path": "/archetype/legacy-grixis-control",
+      "displayed_deck_count": 11,
+      "displayed_cards": [
+        "Orcish Bowmasters",
+        "Ponder",
+        "Lightning Bolt"
+      ]
+    },
+    {
+      "rank": 43,
+      "archetype": "Azorius Tempo",
+      "path": "/archetype/legacy-azorius-tempo",
+      "displayed_deck_count": 11,
+      "displayed_cards": [
+        "Tamiyo, Inquisitive Student",
+        "Phelia, Exuberant Shepherd",
+        "Daze"
+      ]
+    },
+    {
+      "rank": 44,
+      "archetype": "Reanimator",
+      "path": "/archetype/legacy-reanimator",
+      "displayed_deck_count": 10,
+      "displayed_cards": [
+        "Reanimate",
+        "Lotus Petal",
+        "Atraxa, Grand Unifier"
+      ]
+    },
+    {
+      "rank": 45,
+      "archetype": "Mono Black Midrange",
+      "path": "/archetype/legacy-mono-black-midrange",
+      "displayed_deck_count": 10,
+      "displayed_cards": [
+        "Orcish Bowmasters",
+        "Moonshadow",
+        "Nethergoyf"
+      ]
+    },
+    {
+      "rank": 46,
+      "archetype": "Death and Taxes (Yorion) - Mono White",
+      "path": "/archetype/legacy-death-and-taxes-yorion-mono-white-d867cd0f-702e-45a2-a765-734174ae83d3",
+      "displayed_deck_count": 9,
+      "displayed_cards": [
+        "Solitude",
+        "Stoneforge Mystic",
+        "Recruiter of the Guard"
+      ]
+    },
+    {
+      "rank": 47,
+      "archetype": "Burn",
+      "path": "/archetype/legacy-burn",
+      "displayed_deck_count": 8,
+      "displayed_cards": [
+        "Price of Progress",
+        "Boltwave",
+        "Goblin Guide"
+      ]
+    },
+    {
+      "rank": 48,
+      "archetype": "Nic Fit",
+      "path": "/archetype/legacy-nic-fit",
+      "displayed_deck_count": 8,
+      "displayed_cards": [
+        "Veteran Explorer",
+        "The One Ring",
+        "Cabal Therapy"
+      ]
+    },
+    {
+      "rank": 49,
+      "archetype": "Blue Artifacts",
+      "path": "/archetype/legacy-blue-artifacts",
+      "displayed_deck_count": 8,
+      "displayed_cards": [
+        "Lion's Eye Diamond",
+        "Mox Opal",
+        "Lotus Petal"
+      ]
+    },
+    {
+      "rank": 50,
+      "archetype": "Dimir Control",
+      "path": "/archetype/legacy-dimir-control",
+      "displayed_deck_count": 8,
+      "displayed_cards": [
+        "Orcish Bowmasters",
+        "Tamiyo, Inquisitive Student",
+        "Thoughtseize"
+      ]
+    },
+    {
+      "rank": 51,
+      "archetype": "Loam Pox",
+      "path": "/archetype/legacy-loam-pox",
+      "displayed_deck_count": 8,
+      "displayed_cards": [
+        "Orcish Bowmasters",
+        "Thoughtseize",
+        "Smallpox"
+      ]
+    },
+    {
+      "rank": 52,
+      "archetype": "Sultai Depths",
+      "path": "/archetype/legacy-sultai-depths",
+      "displayed_deck_count": 7,
+      "displayed_cards": [
+        "Lotus Petal",
+        "Crop Rotation",
+        "Elvish Spirit Guide"
+      ]
+    },
+    {
+      "rank": 53,
+      "archetype": "Necrodominance Combo",
+      "path": "/archetype/legacy-necrodominance-combo",
+      "displayed_deck_count": 7,
+      "displayed_cards": [
+        "Lotus Petal",
+        "Beseech the Mirror",
+        "Pact of Negation"
+      ]
+    },
+    {
+      "rank": 54,
+      "archetype": "Helm/Leyline Stompy",
+      "path": "/archetype/legacy-helm-leyline-stompy",
+      "displayed_deck_count": 7,
+      "displayed_cards": [
+        "Chrome Mox",
+        "Orcish Bowmasters",
+        "Thoughtseize"
+      ]
+    },
+    {
+      "rank": 55,
+      "archetype": "Death's Shadow",
+      "path": "/archetype/legacy-death-s-shadow",
+      "displayed_deck_count": 6,
+      "displayed_cards": [
+        "Death's Shadow",
+        "Thoughtseize",
+        "Ponder"
+      ]
+    },
+    {
+      "rank": 56,
+      "archetype": "Merfolk",
+      "path": "/archetype/legacy-merfolk",
+      "displayed_deck_count": 6,
+      "displayed_cards": [
+        "Lord of Atlantis",
+        "Aether Vial",
+        "Master of the Pearl Trident"
+      ]
+    },
+    {
+      "rank": 57,
+      "archetype": "Ninjas",
+      "path": "/archetype/legacy-ninjas",
+      "displayed_deck_count": 6,
+      "displayed_cards": [
+        "Yuriko, the Tiger's Shadow",
+        "Orcish Bowmasters",
+        "Tamiyo, Inquisitive Student"
+      ]
+    },
+    {
+      "rank": 58,
+      "archetype": "Mono-Black Pox",
+      "path": "/archetype/legacy-mono-black-pox",
+      "displayed_deck_count": 6,
+      "displayed_cards": [
+        "Sinkhole",
+        "Thoughtseize",
+        "Liliana of the Veil"
+      ]
+    },
+    {
+      "rank": 59,
+      "archetype": "Azorius Stoneblade",
+      "path": "/archetype/legacy-azorius-stoneblade",
+      "displayed_deck_count": 6,
+      "displayed_cards": [
+        "Quantum Riddler",
+        "Tamiyo, Inquisitive Student",
+        "Phelia, Exuberant Shepherd"
+      ]
+    },
+    {
+      "rank": 60,
+      "archetype": "Mono-White Initiative",
+      "path": "/archetype/legacy-mono-white-initiative",
+      "displayed_deck_count": 6,
+      "displayed_cards": [
+        "Chrome Mox",
+        "The One Ring",
+        "Lotus Petal"
+      ]
+    }
+  ],
+  "duplicate_names": {
+    "Azorius Tempo": [
+      "/archetype/legacy-azorius-tempo-9bd90024-e52f-4284-821d-f037ed910a44",
+      "/archetype/legacy-azorius-tempo"
+    ]
+  }
+}

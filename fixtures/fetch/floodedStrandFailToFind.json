@@ -1,0 +1,107 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "floodedStrandFailToFind",
+  "source": {
+    "engine": "official-rules",
+    "revision": "2026-11-06",
+    "file": "data/rules/MagicCompRules-20261106.txt",
+    "method": "113.7a, 118.3, 119.4, 602 and Search; pinned Flooded Strand Oracle text",
+    "license": "Rules referenced; project-owned scenario"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Flooded Strand",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Tundra",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Library"
+      }
+    ]
+  },
+  "random_outcomes": [
+    0,
+    0
+  ],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "ActivateFetch": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "SearchLand": {
+              "card": null
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 1,
+      "life": [
+        19,
+        20
+      ],
+      "stack_size": 1,
+      "progress": "Active",
+      "library_sizes": [
+        3,
+        0
+      ]
+    },
+    {
+      "checkpoint": 4,
+      "life": [
+        19,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "library_sizes": [
+        3,
+        0
+      ],
+      "hand_sizes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

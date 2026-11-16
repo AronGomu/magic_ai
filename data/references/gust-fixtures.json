@@ -1,0 +1,262 @@
+{
+  "scope": "19 local scenarios, including four direct Gust upstream translations and fifteen main-phase native comparisons; four Witch phase cases remain local-only.",
+  "local_verification": {
+    "path": "artifacts/gust-views/verification.json",
+    "sha256": "1c6768e43b9f937ed4b85021e25aef8f1bdfc6d9619e2e7be34d34ec6c57974f"
+  },
+  "native_comparison": {
+    "path": "artifacts/gust-comparison/first/comparison.json",
+    "sha256": "37a2b59232fd48c93c6c90752f1b13ab68590e25c24189f47ca06b5abd0addb8"
+  },
+  "cases": [
+    {
+      "scenario": "gustCountered",
+      "input": "fixtures/gust/gustCountered.json",
+      "sha256": "05302a2463618f34c5dd9b8b9357948f557fddf6e2f47651195c2be37d92e8ba",
+      "source": {
+        "engine": "project",
+        "revision": "fracturing-gust-v1",
+        "file": "crates/mtg-runner/tests/common/gust.rs",
+        "method": "gustCountered",
+        "license": "project"
+      },
+      "status": "matched both pinned native engines"
+    },
+    {
+      "scenario": "gustCreatureLeaves",
+      "input": "fixtures/gust/gustCreatureLeaves.json",
+      "sha256": "998496c436ffff392adb7702cf8bddee585b35a6778153a16ed9edf66cbd3dd4",
+      "source": {
+        "engine": "project",
+        "revision": "fracturing-gust-v1",
+        "file": "crates/mtg-runner/tests/common/gust.rs",
+        "method": "gustCreatureLeaves",
+        "license": "project"
+      },
+      "status": "matched both pinned native engines"
+    },
+    {
+      "scenario": "gustDeath",
+      "input": "fixtures/gust/gustDeath.json",
+      "sha256": "10df87116314326f54ddf0c33e8ebfd82d6b82fd82fd30fb40423dc9c27a22b0",
+      "source": {
+        "engine": "xmage",
+        "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+        "file": "Mage.Tests/src/test/java/org/mage/test/cards/single/shm/FracturingGustTest.java",
+        "method": "testWithTriggerdAbility",
+        "license": "MIT"
+      },
+      "status": "matched both pinned native engines"
+    },
+    {
+      "scenario": "gustEmpty",
+      "input": "fixtures/gust/gustEmpty.json",
+      "sha256": "0fa758b9928ef0068e0a85a1aeaddb8ca5427a2e821910ad073e1fe98c0931ca",
+      "source": {
+        "engine": "project",
+        "revision": "fracturing-gust-v1",
+        "file": "crates/mtg-runner/tests/common/gust.rs",
+        "method": "gustEmpty",
+        "license": "project"
+      },
+      "status": "matched both pinned native engines"
+    },
+    {
+      "scenario": "gustGreenWhite",
+      "input": "fixtures/gust/gustGreenWhite.json",
+      "sha256": "0fe3db64466acdc83f30d585c2376f03098623b99c5e1d1279576a03eb8467d4",
+      "source": {
+        "engine": "project",
+        "revision": "fracturing-gust-v1",
+        "file": "crates/mtg-runner/tests/common/gust.rs",
+        "method": "gustGreenWhite",
+        "license": "project"
+      },
+      "status": "matched both pinned native engines"
+    },
+    {
+      "scenario": "gustIndestructible",
+      "input": "fixtures/gust/gustIndestructible.json",
+      "sha256": "c651713cc6650e34c111219df2d5dbe7c90dc1dee8e9080276b02eb0655a0dfd",
+      "source": {
+        "engine": "xmage",
+        "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+        "file": "Mage.Tests/src/test/java/org/mage/test/cards/single/shm/FracturingGustTest.java",
+        "method": "testWithIndestructible",
+        "license": "MIT"
+      },
+      "status": "matched both pinned native engines"
+    },
+    {
+      "scenario": "gustMixed",
+      "input": "fixtures/gust/gustMixed.json",
+      "sha256": "37887deba51b42635458ce0f0ebb1e69aa5510e36509382cb862b69f1ea109da",
+      "source": {
+        "engine": "project",
+        "revision": "fracturing-gust-v1",
+        "file": "crates/mtg-runner/tests/common/gust.rs",
+        "method": "gustMixed",
+        "license": "project"
+      },
+      "status": "matched both pinned native engines"
+    },
+    {
+      "scenario": "gustOpposingGuardian",
+      "input": "fixtures/gust/gustOpposingGuardian.json",
+      "sha256": "aa8137d2b6c4f0ebb39bff5029bea3ca00f31a706085402f5ad81fc0ec6d47e4",
+      "source": {
+        "engine": "project",
+        "revision": "fracturing-gust-v1",
+        "file": "crates/mtg-runner/tests/common/gust.rs",
+        "method": "gustOpposingGuardian",
+        "license": "project"
+      },
+      "status": "matched both pinned native engines"
+    },
+    {
+      "scenario": "gustOverlap",
+      "input": "fixtures/gust/gustOverlap.json",
+      "sha256": "d938d11f52abce26cb72940ca37817677de619a7dacf2c337a237d21631cdeeb",
+      "source": {
+        "engine": "project",
+        "revision": "fracturing-gust-v1",
+        "file": "crates/mtg-runner/tests/common/gust.rs",
+        "method": "gustOverlap",
+        "license": "project"
+      },
+      "status": "matched both pinned native engines"
+    },
+    {
+      "scenario": "gustRip",
+      "input": "fixtures/gust/gustRip.json",
+      "sha256": "0e9916e31067ca7592ffe7d530739f05c098bc3f1e1c7aa1204b92e2abab4d4e",
+      "source": {
+        "engine": "xmage",
+        "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+        "file": "Mage.Tests/src/test/java/org/mage/test/cards/single/shm/FracturingGustTest.java",
+        "method": "testWithRestInPeace",
+        "license": "MIT"
+      },
+      "status": "matched both pinned native engines"
+    },
+    {
+      "scenario": "gustStatic",
+      "input": "fixtures/gust/gustStatic.json",
+      "sha256": "4ddc1149a7260aba21a67a37e8bd1063d0dc66443048c126ddbd51b3c8d6c987",
+      "source": {
+        "engine": "xmage",
+        "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+        "file": "Mage.Tests/src/test/java/org/mage/test/cards/single/shm/FracturingGustTest.java",
+        "method": "testWithStaticAbility",
+        "license": "MIT"
+      },
+      "status": "matched both pinned native engines"
+    },
+    {
+      "scenario": "gustStifledDeath",
+      "input": "fixtures/gust/gustStifledDeath.json",
+      "sha256": "d8a11d7439a65464fb776771972a414d3d90553b11a36f6952f672f095e7adf3",
+      "source": {
+        "engine": "project",
+        "revision": "fracturing-gust-v1",
+        "file": "crates/mtg-runner/tests/common/gust.rs",
+        "method": "gustStifledDeath",
+        "license": "project"
+      },
+      "status": "matched both pinned native engines"
+    },
+    {
+      "scenario": "gustTwoGuardians",
+      "input": "fixtures/gust/gustTwoGuardians.json",
+      "sha256": "ff479bf75a120266dff2c51027c586291aed628e4ad3db49938bffe317f1690f",
+      "source": {
+        "engine": "project",
+        "revision": "fracturing-gust-v1",
+        "file": "crates/mtg-runner/tests/common/gust.rs",
+        "method": "gustTwoGuardians",
+        "license": "project"
+      },
+      "status": "matched both pinned native engines"
+    },
+    {
+      "scenario": "gustWhite",
+      "input": "fixtures/gust/gustWhite.json",
+      "sha256": "0a7a49e6cc5f040b316e192a4679e04dd14168dbde59f2714077aca8e9ba5d63",
+      "source": {
+        "engine": "project",
+        "revision": "fracturing-gust-v1",
+        "file": "crates/mtg-runner/tests/common/gust.rs",
+        "method": "gustWhite",
+        "license": "project"
+      },
+      "status": "matched both pinned native engines"
+    },
+    {
+      "scenario": "gustWhiteGreen",
+      "input": "fixtures/gust/gustWhiteGreen.json",
+      "sha256": "4fb1b271f658a77ae89c2985ab6c9832edfc3d6e9ed3981757a4a326f6f2547b",
+      "source": {
+        "engine": "project",
+        "revision": "fracturing-gust-v1",
+        "file": "crates/mtg-runner/tests/common/gust.rs",
+        "method": "gustWhiteGreen",
+        "license": "project"
+      },
+      "status": "matched both pinned native engines"
+    },
+    {
+      "scenario": "witchCycle",
+      "input": "fixtures/gust/witchCycle.json",
+      "sha256": "112b317890a22e0f0fd0e61ad8be2a144448ae1379d8efb06dd614345bbdd9f1",
+      "source": {
+        "engine": "project",
+        "revision": "fracturing-gust-v1",
+        "file": "crates/mtg-runner/tests/common/gust.rs",
+        "method": "witchCycle",
+        "license": "project"
+      },
+      "status": "local ordinary replay only; native phase scheduling pending"
+    },
+    {
+      "scenario": "witchDestroyedEnd",
+      "input": "fixtures/gust/witchDestroyedEnd.json",
+      "sha256": "8d146e7a6761e0073ec3773b211ae0478647beac7921ab060fc93cda35a6844a",
+      "source": {
+        "engine": "project",
+        "revision": "fracturing-gust-v1",
+        "file": "crates/mtg-runner/tests/common/gust.rs",
+        "method": "witchDestroyedEnd",
+        "license": "project"
+      },
+      "status": "local ordinary replay only; native phase scheduling pending"
+    },
+    {
+      "scenario": "witchDestroyedUpkeep",
+      "input": "fixtures/gust/witchDestroyedUpkeep.json",
+      "sha256": "13205937d83303ac911e66d119d75e94ad22e70040c647d24426cf5a7164d30a",
+      "source": {
+        "engine": "project",
+        "revision": "fracturing-gust-v1",
+        "file": "crates/mtg-runner/tests/common/gust.rs",
+        "method": "witchDestroyedUpkeep",
+        "license": "project"
+      },
+      "status": "local ordinary replay only; native phase scheduling pending"
+    },
+    {
+      "scenario": "witchStifledEnd",
+      "input": "fixtures/gust/witchStifledEnd.json",
+      "sha256": "e118ee33b6b764512427a69375a8610701258bc00a57876f432ec6468e4d9add",
+      "source": {
+        "engine": "project",
+        "revision": "fracturing-gust-v1",
+        "file": "crates/mtg-runner/tests/common/gust.rs",
+        "method": "witchStifledEnd",
+        "license": "project"
+      },
+      "status": "local ordinary replay only; native phase scheduling pending"
+    }
+  ],
+  "whole_card_or_deck_certified": false,
+  "full_goal_complete": false
+}

@@ -1,0 +1,114 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "forcePaysLastLife",
+  "source": {
+    "engine": "official-rules",
+    "revision": "2026-11-06",
+    "file": "data/rules/MagicCompRules-20261106.txt",
+    "method": "105.2, 118.3, 118.9, 601.2a/h, 704.5a; pinned Force of Will Oracle text",
+    "license": "Rules referenced; project-owned scenario"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      1
+    ],
+    "objects": [
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Force of Will",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Brainstorm",
+        "owner": "Two",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 2,
+          "target": {
+            "Player": "Two"
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "CastAlternative": {
+          "spell": 3,
+          "target": {
+            "Object": 5
+          },
+          "alternative": {
+            "ExileCard": {
+              "card": 4
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 4,
+      "life": [
+        20,
+        0
+      ],
+      "stack_size": 2,
+      "progress": {
+        "Winner": "One"
+      }
+    },
+    {
+      "checkpoint": 4,
+      "life": [
+        20,
+        0
+      ],
+      "stack_size": 2,
+      "progress": {
+        "Winner": "One"
+      }
+    }
+  ]
+}

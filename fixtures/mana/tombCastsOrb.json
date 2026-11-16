@@ -1,0 +1,92 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "tombCastsOrb",
+  "source": {
+    "engine": "project",
+    "revision": "mana-v1",
+    "file": "tools/adapters/{xmage,forge}/MagicAiManaAdapterTest.java",
+    "method": "tombCastsOrb",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Ancient Tomb",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Torpor Orb",
+        "owner": "One",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 1,
+          "mana": "Colorless"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastSpell": {
+          "spell": 2,
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 1,
+      "stack_size": 0,
+      "life": [
+        18,
+        20
+      ],
+      "progress": "Active"
+    },
+    {
+      "checkpoint": 4,
+      "stack_size": 0,
+      "life": [
+        18,
+        20
+      ],
+      "hand_sizes": [
+        0,
+        0
+      ],
+      "progress": "Active"
+    }
+  ]
+}

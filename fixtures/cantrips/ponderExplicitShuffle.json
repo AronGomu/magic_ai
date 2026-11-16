@@ -1,0 +1,142 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "ponderExplicitShuffle",
+  "source": {
+    "engine": "oracle-and-official-rules",
+    "revision": "2026-11-14",
+    "file": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "method": "Ponder: 02090581-61aa-4348-ad57-451be8ee91c2; CR 608.2",
+    "license": "Oracle metadata referenced; project-owned scenario"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Ponder",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Grizzly Bears",
+        "owner": "One",
+        "zone": "Library"
+      }
+    ]
+  },
+  "random_outcomes": [
+    0,
+    0
+  ],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastSpell": {
+          "spell": 4,
+          "payment": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "Order": {
+              "cards": [
+                5,
+                6,
+                7
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "Shuffle": {
+              "shuffle": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 6,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "PrecombatMain",
+      "hand_sizes": [
+        1,
+        0
+      ],
+      "library_sizes": [
+        2,
+        0
+      ]
+    }
+  ]
+}

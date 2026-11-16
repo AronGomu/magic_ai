@@ -1,0 +1,6 @@
+{
+  "url": "https://api.scryfall.com/cards/named?exact=Ancient+Den",
+  "status": 200,
+  "captured_at": "2026-11-14T22:15:36.342542+00:00",
+  "sha256": "b1078eb4f0c0ef76ac6a3e02e63eb6369104ae6b6004026e4b1499dc4e6a7cf2"
+}

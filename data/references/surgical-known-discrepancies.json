@@ -1,0 +1,280 @@
+{
+  "scope": "Exact observed discrepancy signatures, retained without normalizing either engine output. Unexpected, removed or additional differences fail validation.",
+  "causes": {
+    "forge_compulsory_graveyard_exile": [
+      "surgicalZero",
+      "surgicalPartial",
+      "surgicalSelf",
+      "surgicalSingleZero",
+      "surgicalTargetGone"
+    ],
+    "last_life_terminal_cleanup": {
+      "surgicalLastLife": {
+        "xmage": "Losing player graveyard cleared after the cast checkpoint.",
+        "forge": "Losing player spell removed from the stack during state checks."
+      }
+    }
+  },
+  "cases": {
+    "surgicalAllBlack": {
+      "xmage": [],
+      "forge": []
+    },
+    "surgicalLastLife": {
+      "xmage": [
+        {
+          "path": "/players/0/graveyard",
+          "actual": [
+            "Lightning Bolt"
+          ],
+          "expected": []
+        }
+      ],
+      "forge": [
+        {
+          "path": "/casts/0/stack_size",
+          "actual": 1,
+          "expected": 0
+        },
+        {
+          "path": "/stack_size",
+          "actual": 1,
+          "expected": 0
+        }
+      ]
+    },
+    "surgicalNonbasic": {
+      "xmage": [],
+      "forge": []
+    },
+    "surgicalPartial": {
+      "xmage": [],
+      "forge": [
+        {
+          "path": "/players/1/exile",
+          "actual": [
+            "Lightning Bolt",
+            "Lightning Bolt"
+          ],
+          "expected": [
+            "Lightning Bolt",
+            "Lightning Bolt",
+            "Lightning Bolt",
+            "Lightning Bolt"
+          ]
+        },
+        {
+          "path": "/players/1/graveyard",
+          "actual": [
+            "Lightning Bolt",
+            "Lightning Bolt"
+          ],
+          "expected": []
+        },
+        {
+          "path": "/resolutions/0/players/1/exile",
+          "actual": [
+            "Lightning Bolt",
+            "Lightning Bolt"
+          ],
+          "expected": [
+            "Lightning Bolt",
+            "Lightning Bolt",
+            "Lightning Bolt",
+            "Lightning Bolt"
+          ]
+        },
+        {
+          "path": "/resolutions/0/players/1/graveyard",
+          "actual": [
+            "Lightning Bolt",
+            "Lightning Bolt"
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "surgicalSelf": {
+      "xmage": [],
+      "forge": [
+        {
+          "path": "/players/0/exile",
+          "actual": [],
+          "expected": [
+            "Lightning Bolt",
+            "Lightning Bolt"
+          ]
+        },
+        {
+          "path": "/players/0/graveyard",
+          "actual": [
+            "Lightning Bolt",
+            "Lightning Bolt",
+            "Surgical Extraction"
+          ],
+          "expected": [
+            "Surgical Extraction"
+          ]
+        },
+        {
+          "path": "/resolutions/0/players/0/exile",
+          "actual": [],
+          "expected": [
+            "Lightning Bolt",
+            "Lightning Bolt"
+          ]
+        },
+        {
+          "path": "/resolutions/0/players/0/graveyard",
+          "actual": [
+            "Lightning Bolt",
+            "Lightning Bolt",
+            "Surgical Extraction"
+          ],
+          "expected": [
+            "Surgical Extraction"
+          ]
+        }
+      ]
+    },
+    "surgicalSingleZero": {
+      "xmage": [],
+      "forge": [
+        {
+          "path": "/players/1/exile",
+          "actual": [],
+          "expected": [
+            "Lightning Bolt"
+          ]
+        },
+        {
+          "path": "/players/1/graveyard",
+          "actual": [
+            "Lightning Bolt"
+          ],
+          "expected": []
+        },
+        {
+          "path": "/resolutions/0/players/1/exile",
+          "actual": [],
+          "expected": [
+            "Lightning Bolt"
+          ]
+        },
+        {
+          "path": "/resolutions/0/players/1/graveyard",
+          "actual": [
+            "Lightning Bolt"
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "surgicalTargetGone": {
+      "xmage": [],
+      "forge": [
+        {
+          "path": "/players/1/exile",
+          "actual": [
+            "Lightning Bolt"
+          ],
+          "expected": [
+            "Lightning Bolt",
+            "Lightning Bolt"
+          ]
+        },
+        {
+          "path": "/players/1/graveyard",
+          "actual": [
+            "Lightning Bolt",
+            "Surgical Extraction"
+          ],
+          "expected": [
+            "Surgical Extraction"
+          ]
+        },
+        {
+          "path": "/resolutions/0/players/1/exile",
+          "actual": [
+            "Lightning Bolt"
+          ],
+          "expected": [
+            "Lightning Bolt",
+            "Lightning Bolt"
+          ]
+        },
+        {
+          "path": "/resolutions/0/players/1/graveyard",
+          "actual": [
+            "Lightning Bolt",
+            "Surgical Extraction"
+          ],
+          "expected": [
+            "Surgical Extraction"
+          ]
+        },
+        {
+          "path": "/resolutions/1/players/1/exile",
+          "actual": [
+            "Lightning Bolt"
+          ],
+          "expected": [
+            "Lightning Bolt",
+            "Lightning Bolt"
+          ]
+        },
+        {
+          "path": "/resolutions/1/players/1/graveyard",
+          "actual": [
+            "Lightning Bolt",
+            "Surgical Extraction"
+          ],
+          "expected": [
+            "Surgical Extraction"
+          ]
+        }
+      ]
+    },
+    "surgicalTax": {
+      "xmage": [],
+      "forge": []
+    },
+    "surgicalZero": {
+      "xmage": [],
+      "forge": [
+        {
+          "path": "/players/1/exile",
+          "actual": [],
+          "expected": [
+            "Lightning Bolt",
+            "Lightning Bolt"
+          ]
+        },
+        {
+          "path": "/players/1/graveyard",
+          "actual": [
+            "Lightning Bolt",
+            "Lightning Bolt"
+          ],
+          "expected": []
+        },
+        {
+          "path": "/resolutions/0/players/1/exile",
+          "actual": [],
+          "expected": [
+            "Lightning Bolt",
+            "Lightning Bolt"
+          ]
+        },
+        {
+          "path": "/resolutions/0/players/1/graveyard",
+          "actual": [
+            "Lightning Bolt",
+            "Lightning Bolt"
+          ],
+          "expected": []
+        }
+      ]
+    }
+  }
+}

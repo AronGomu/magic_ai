@@ -1,0 +1,9 @@
+/target/
+/runs/
+/.tmp/
+
+__pycache__/
+
+# Local immutable evidence is preserved and inventoried in docs/baselines/.
+# It includes frozen binaries and archives: never clean these directories.
+/artifacts/

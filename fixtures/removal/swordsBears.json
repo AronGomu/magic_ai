@@ -1,0 +1,93 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "swordsBears",
+  "source": {
+    "engine": "official-rules",
+    "revision": "2026-11-06",
+    "file": "data/rules/MagicCompRules-20261106.txt",
+    "method": "107.1b, 119.3, 400.7, 608.2b, 608.2h; pinned Swords to Plowshares Oracle text",
+    "license": "Rules referenced; project-owned scenario"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Plains",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Swords to Plowshares",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Grizzly Bears",
+        "owner": "Two",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 2,
+          "target": {
+            "Object": 3
+          },
+          "payment": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 2,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 1,
+      "progress": "Active"
+    },
+    {
+      "checkpoint": 4,
+      "life": [
+        20,
+        22
+      ],
+      "stack_size": 0,
+      "progress": "Active"
+    }
+  ]
+}

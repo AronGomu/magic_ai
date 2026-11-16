@@ -1,0 +1,257 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "pashalikNamedActivationDisabled",
+  "source": {
+    "engine": "project",
+    "revision": "pashalik-v1",
+    "file": "crates/mtg-runner/tests/common/pashalik.rs",
+    "method": "pashalikNamedActivationDisabled",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Pashalik Mons",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Disruptor Flute",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Goblin Token",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "Two",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 2,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 3,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastSpell": {
+          "spell": 8,
+          "payment": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "NameCard": {
+              "name": "Pashalik Mons"
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 4,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 5,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 6,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 7,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "TapLand": {
+          "source": 10,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "Cast": {
+          "spell": 11,
+          "target": {
+            "Object": 9
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "ChooseTriggerTarget": {
+          "ability": 17,
+          "target": {
+            "Player": "Two"
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 18,
+      "life": [
+        20,
+        19
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": null,
+      "creatures": [
+        {
+          "object": 1,
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        }
+      ],
+      "hand_sizes": [
+        0,
+        0
+      ],
+      "library_sizes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

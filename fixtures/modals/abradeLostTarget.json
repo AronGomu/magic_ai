@@ -1,0 +1,158 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "abradeLostTarget",
+  "source": {
+    "engine": "project",
+    "revision": "modals-v1",
+    "file": "tools/adapters/{xmage,forge}/MagicAiModalAdapterTest.java",
+    "method": "abradeLostTarget",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Abrade",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Grizzly Bears",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Plains",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Swords to Plowshares",
+        "owner": "Two",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 2
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 3
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastMode": {
+          "spell": 1,
+          "mode": 0,
+          "target": {
+            "Object": 4
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "TapForMana": {
+          "source": 5
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "Cast": {
+          "spell": 6,
+          "target": {
+            "Object": 4
+          },
+          "payment": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 3,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 1,
+      "progress": "Active"
+    },
+    {
+      "checkpoint": 10,
+      "life": [
+        20,
+        22
+      ],
+      "stack_size": 0,
+      "progress": "Active"
+    }
+  ]
+}

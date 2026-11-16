@@ -1,0 +1,6 @@
+{
+  "url": "https://api.scryfall.com/cards/named?exact=Sand+Scout",
+  "status": 200,
+  "captured_at": "2026-11-15T06:04:44.690990+00:00",
+  "sha256": "b8fce33ececd6c103220f26677c6b135f48540da9e509600670cf1212bfef1ea"
+}

@@ -1,0 +1,6 @@
+{
+  "url": "https://api.scryfall.com/cards/named?exact=Abrade",
+  "status": 200,
+  "captured_at": "2026-11-14T22:15:27.041932+00:00",
+  "sha256": "a0924f41777112c1d549de44fa0a981fcfc4f670e4912ceb678177de1a93d9e8"
+}

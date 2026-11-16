@@ -1,0 +1,26 @@
+{
+  "forge": {
+    "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "source": "https://github.com/Card-Forge/forge",
+    "baseline_evidence": "artifacts/reference-tests/forge-baseline-result.json",
+    "full_applicability_review_complete": false,
+    "opening_baseline_evidence": "artifacts/reference-tests/forge-opening-baseline-result.json"
+  },
+  "xmage": {
+    "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "source": "https://github.com/magefree/mage",
+    "baseline_evidence": "artifacts/reference-tests/xmage-lightning-bolt-result.json",
+    "full_applicability_review_complete": false,
+    "combat_baseline_evidence": "artifacts/reference-tests/xmage-combat-baseline-result.json",
+    "opening_baseline_evidence": "artifacts/reference-tests/xmage-opening-baseline-result.json",
+    "counterspell_baseline_evidence": "artifacts/reference-tests/xmage-counterspell-baseline-result.json",
+    "search_shuffle_baseline_evidence": "artifacts/reference-tests/xmage-search-shuffle-baseline-result.json",
+    "surveil_baseline_evidence": "artifacts/reference-tests/xmage-surveil-baseline-result.json",
+    "delirium_baseline_evidence": "artifacts/reference-tests/xmage-delirium-baseline-result.json",
+    "control_baseline_evidence": "artifacts/reference-tests/xmage-control-baseline-result.json",
+    "price_baseline_evidence": "artifacts/reference-tests/xmage-price-baseline-result.json",
+    "divided_baseline_evidence": "artifacts/reference-tests/xmage-divided-baseline-result.json",
+    "replicate_baseline_evidence": "artifacts/reference-tests/xmage-replicate-baseline-result.json",
+    "karakas_baseline_evidence": "artifacts/reference-tests/xmage-karakas-baseline-result.json"
+  }
+}

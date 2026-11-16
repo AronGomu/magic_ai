@@ -1,0 +1,14 @@
+{
+  "scope": "Controlled cast triggers and delirium, not full card certification",
+  "oracle_snapshot": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+  "oracle_snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+  "card": {
+    "name": "Dragon's Rage Channeler",
+    "oracle_id": "0c016ccc-a341-4b76-87ba-69c639d2746d",
+    "mana_cost": "{R}",
+    "type_line": "Creature \u2014 Human Shaman",
+    "oracle_text": "Whenever you cast a noncreature spell, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\nDelirium \u2014 As long as there are four or more card types among cards in your graveyard, this creature gets +2/+2, has flying, and attacks each combat if able.",
+    "power": "1",
+    "toughness": "1"
+  }
+}

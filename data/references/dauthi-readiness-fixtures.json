@@ -1,0 +1,779 @@
+{
+  "scope": "Three project-authored Dauthi tap-readiness scenarios, with nine readiness queries made at actual owner/controller priority boundaries. No haste-grant or control-change native qualification.",
+  "schema": 38,
+  "local_verification": "artifacts/dauthi-readiness-views/verification.json",
+  "comparison": "artifacts/dauthi-readiness-comparison/first/comparison.json",
+  "scenarios": [
+    {
+      "scenario": "dauthiReadyNew",
+      "input": "fixtures/dauthi-readiness/dauthiReadyNew.json",
+      "input_sha256": "211c820ca00b436dae1929be6a54488132609b153fd3a89482dae2bfcff0179b",
+      "recording": "artifacts/dauthi-readiness-views/dauthiReadyNew/recording.json",
+      "recording_sha256": "757f312d5c1969803c882f017b5c8ef6540c66b9dca7fab6e49dc9b5ca3aa4dd",
+      "checkpoints": 39,
+      "perspectives": [
+        {
+          "checkpoint": 0,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/000-one.json",
+          "sha256": "2e7812b706ba85e1d05f19e070147d0f416c9475ea83097f7c62cbca39c99219"
+        },
+        {
+          "checkpoint": 0,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/000-two.json",
+          "sha256": "7775495a6be68a4481f49c7591d008a1936a6fe64e66f635d97fe280c589170e"
+        },
+        {
+          "checkpoint": 1,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/001-one.json",
+          "sha256": "9f09b836f44112ce53524a65e97b9c0db3e1654b78ab48a3e1b68a5d5c026cb5"
+        },
+        {
+          "checkpoint": 1,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/001-two.json",
+          "sha256": "9237589d33a49189d471199e9ffddfb3bca834882bf4706ed246b50ccb0d866b"
+        },
+        {
+          "checkpoint": 2,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/002-one.json",
+          "sha256": "60480b7ac695c6893bf41fad33a893311fa9844f8761f1f0ce2996be78004ee0"
+        },
+        {
+          "checkpoint": 2,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/002-two.json",
+          "sha256": "95e2313a95cf0c06be0f57dd0571ae04805c6819e23e8f65576c7580f3b02763"
+        },
+        {
+          "checkpoint": 3,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/003-one.json",
+          "sha256": "b7d2e4f82ace097e19d0a0c1e50f007caaa5f83ba9039dd5aa9b46d0465b1da4"
+        },
+        {
+          "checkpoint": 3,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/003-two.json",
+          "sha256": "e527e3813b797f99ed0c168131ce24666536b711e4ceda14c6c8366aaf9fd511"
+        },
+        {
+          "checkpoint": 4,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/004-one.json",
+          "sha256": "9541c476dce7ba2c9edd910e27b9e77f6f5ed6419600b12cca4c4b7eb2e66209"
+        },
+        {
+          "checkpoint": 4,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/004-two.json",
+          "sha256": "4168fe8f153c8d300836da207c3ebe0c1275c4c1f30e705dedb7704720f98283"
+        },
+        {
+          "checkpoint": 5,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/005-one.json",
+          "sha256": "45b59ed30d118cf14faa08e4bbd645292d586ed7ed02ecf4e4afca6019cfbd5d"
+        },
+        {
+          "checkpoint": 5,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/005-two.json",
+          "sha256": "d655dd1853846902fdbc5c6621cc699692f503c2c226fdbff8099aeffe6285aa"
+        },
+        {
+          "checkpoint": 6,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/006-one.json",
+          "sha256": "cc971874e95a0dd111958568d7127a48f1f554d0b23dd40cc140d5e1b7f23840"
+        },
+        {
+          "checkpoint": 6,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/006-two.json",
+          "sha256": "712a04a969715e2f824d604c1659a1927d89537bd16a90f77c42f3e4c286d974"
+        },
+        {
+          "checkpoint": 7,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/007-one.json",
+          "sha256": "01be77c51140ca6311f1dd904abe59c62f049c1eaabac98a20b03d41ed04f3ee"
+        },
+        {
+          "checkpoint": 7,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/007-two.json",
+          "sha256": "04aefd1606c86f70d367dcb563837a3517fbddb0facf3114c922b996c331250b"
+        },
+        {
+          "checkpoint": 8,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/008-one.json",
+          "sha256": "983369e3791ae1bafcad3b9662492d51438c8f4981f02db06b52657833a5e474"
+        },
+        {
+          "checkpoint": 8,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/008-two.json",
+          "sha256": "c09a89ba1bb2e7ba46995390825034c0734a447b2ff39b0e7025b6efcb868806"
+        },
+        {
+          "checkpoint": 9,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/009-one.json",
+          "sha256": "a9ebe639490ddf75dc40e27dd587dc7d32598191ea7db7f58ec90150c1f64cfb"
+        },
+        {
+          "checkpoint": 9,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/009-two.json",
+          "sha256": "9a2ce1e228bf48e3499c6edd01ad0e23cf0e9cb525f4317e051ba1a02891e006"
+        },
+        {
+          "checkpoint": 10,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/010-one.json",
+          "sha256": "0f774b3b0f43a91b864303de3f48eb0b786662235eff89f8f60dc741a09566ee"
+        },
+        {
+          "checkpoint": 10,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/010-two.json",
+          "sha256": "5583e9678bce4aa81508df9ae8be24ccad80521e00d5853677e6968a3653b750"
+        },
+        {
+          "checkpoint": 11,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/011-one.json",
+          "sha256": "713ed32173a7dad0e5b67187a43ac28d4b0d1a7e2ec09b52f4ce71a00bdb7f7e"
+        },
+        {
+          "checkpoint": 11,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/011-two.json",
+          "sha256": "2c77027b3f7cea6360b54c8819dc0ab292cd85063df11f0ad9b96aefa08aaf90"
+        },
+        {
+          "checkpoint": 12,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/012-one.json",
+          "sha256": "5d1b9c2a94a90a4aaf78a497ae557e60151c124927943809cfc8854fe53a2186"
+        },
+        {
+          "checkpoint": 12,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/012-two.json",
+          "sha256": "cd97740bc70e81da4f184023d47c5936b5bc28700e0873d9b4d01a3893c225ce"
+        },
+        {
+          "checkpoint": 13,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/013-one.json",
+          "sha256": "31ee95be559c187aad19b8b99a97970d66b04440b6908653b3672d8d7366c5d3"
+        },
+        {
+          "checkpoint": 13,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/013-two.json",
+          "sha256": "7b805ff9bbe9717af5126bf1070618b785b6314510e43ba370533f7362925f15"
+        },
+        {
+          "checkpoint": 14,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/014-one.json",
+          "sha256": "16eed3a509cfd54f9fd5164e67f465285fa3f458237a3c6920b7b264e921f53c"
+        },
+        {
+          "checkpoint": 14,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/014-two.json",
+          "sha256": "b80a3671e6ee588a6051dc0b508b7579101f69bb99b4a4b2d1ad5d5e12cc3e73"
+        },
+        {
+          "checkpoint": 15,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/015-one.json",
+          "sha256": "cf1a65c934a9d4b9966f5567bb2d08e57e31041f7ea194c049a79192687dd6c9"
+        },
+        {
+          "checkpoint": 15,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/015-two.json",
+          "sha256": "e448906a02c88410eae2a0534cf51149dc6ab4d5ceecfa7384275b0b65e66db1"
+        },
+        {
+          "checkpoint": 16,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/016-one.json",
+          "sha256": "0038bb4ba2f151f5a80ba9cde500013313f5c841f597f3e169e91cd7b6d68edf"
+        },
+        {
+          "checkpoint": 16,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/016-two.json",
+          "sha256": "f1ba22eea210426dd168d89336526b5dc4311b0f8604715a138e353691cc4c08"
+        },
+        {
+          "checkpoint": 17,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/017-one.json",
+          "sha256": "0e9dfe4780f552bb88d3ce2d97c4541a3a5b57ac1267675e2f89b6d00ec39ab4"
+        },
+        {
+          "checkpoint": 17,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/017-two.json",
+          "sha256": "7f0c87fed7248938dfae429550d34406dc2ddee86759de0222a3fbe6725abfdc"
+        },
+        {
+          "checkpoint": 18,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/018-one.json",
+          "sha256": "d2a9e812426e261ea8dca5708b45868e7a242d4325309d0f5d2c3fead2e7d3c5"
+        },
+        {
+          "checkpoint": 18,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/018-two.json",
+          "sha256": "2fe71eb9f1380a65dcc4917221bf893968707dd1cd4b8b7ae4e649d901c6c39a"
+        },
+        {
+          "checkpoint": 19,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/019-one.json",
+          "sha256": "30967ed4680e8cd49f8aa45bfb742882c63de199a906c5d733e3502e5a4ce037"
+        },
+        {
+          "checkpoint": 19,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/019-two.json",
+          "sha256": "225469b7b3298a5bf85a8de93e615d54396506f1168aec80392b2936e57c8cc1"
+        },
+        {
+          "checkpoint": 20,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/020-one.json",
+          "sha256": "04aa3323fa3ad9867f719524c7475567ad994e1f60ace9b5f7948d48b26ea998"
+        },
+        {
+          "checkpoint": 20,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/020-two.json",
+          "sha256": "bd314493e64f6699560930301cdd749c1f02dfb87c0fd4cf260d66201e3c1af0"
+        },
+        {
+          "checkpoint": 21,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/021-one.json",
+          "sha256": "6fffd73c29e2a0105d407babf2c1ebc4ad6c4eced7ed4428d1f519f79674b1db"
+        },
+        {
+          "checkpoint": 21,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/021-two.json",
+          "sha256": "5044dac562f406c42df7e60664b2e80770bca5c9e64d563a72c5478ff0b10c72"
+        },
+        {
+          "checkpoint": 22,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/022-one.json",
+          "sha256": "89d75ddafdc4afa220d635495edc4ae2781f03f6582e3f0e700ee72e6fab6fde"
+        },
+        {
+          "checkpoint": 22,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/022-two.json",
+          "sha256": "6d716849d21e754f2a21f1ab92827ab6d43bd4cad626ffda6a13fe579b0977ab"
+        },
+        {
+          "checkpoint": 23,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/023-one.json",
+          "sha256": "fcb444afad139df6329335646969d65492508f4055ab431ad0c709e86a8207c7"
+        },
+        {
+          "checkpoint": 23,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/023-two.json",
+          "sha256": "fe219df5b10cc903aec59f4becb87ac7b8b56c3e132998cb85183057bb5e1933"
+        },
+        {
+          "checkpoint": 24,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/024-one.json",
+          "sha256": "ad4baf036df892e88164ca5d125f6c21b5f7572d807c45541c2bbf351759fb54"
+        },
+        {
+          "checkpoint": 24,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/024-two.json",
+          "sha256": "8e72438dfec8b63e3318e53851e7b6c9c1025187febcdcb180b596608bb80e2a"
+        },
+        {
+          "checkpoint": 25,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/025-one.json",
+          "sha256": "dd40bbd9998988453104cc24ceb5de5ec67ad9838e32ebe0469d2d29c2275b74"
+        },
+        {
+          "checkpoint": 25,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/025-two.json",
+          "sha256": "7b011626021afae2fedd6a800f5769843cdf3130c54495e5cd4e2b84155b7d42"
+        },
+        {
+          "checkpoint": 26,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/026-one.json",
+          "sha256": "b55d948c5421965802fdcc2fb1fea3e166be9876ced108173abbda85849fce53"
+        },
+        {
+          "checkpoint": 26,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/026-two.json",
+          "sha256": "d51609e13fd61c7fa1141b1053553080784d45a7cd82103e4d674b0dd02ad513"
+        },
+        {
+          "checkpoint": 27,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/027-one.json",
+          "sha256": "e0de4cb25dfaf6e3c7ea48f4df97b176967adc83f46f1a0dae5c0fb45472f06f"
+        },
+        {
+          "checkpoint": 27,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/027-two.json",
+          "sha256": "327e75ba195c8f52c81b3260f90132c09521405efe468aa01cd2c8c3c246e572"
+        },
+        {
+          "checkpoint": 28,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/028-one.json",
+          "sha256": "589dc309509e83917fe2edc73158b2bfbb459997bdd650c1858f38d747026ab6"
+        },
+        {
+          "checkpoint": 28,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/028-two.json",
+          "sha256": "fa64d0cd99036be07a3e9eab50e5e9de76e246dcccb6102d3798f2e69e54cfdb"
+        },
+        {
+          "checkpoint": 29,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/029-one.json",
+          "sha256": "77c23fbcc53da2b27a559b34831c3be3525051b60ec03caa8348b39456a25b69"
+        },
+        {
+          "checkpoint": 29,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/029-two.json",
+          "sha256": "6bad7df4850bcd7708e724c1116e61bffe670b5a9c161ee1cfd05b431cb86295"
+        },
+        {
+          "checkpoint": 30,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/030-one.json",
+          "sha256": "c81c9c924f03284c072a076bcab210ad338040126e477b1ecc509f516ea16414"
+        },
+        {
+          "checkpoint": 30,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/030-two.json",
+          "sha256": "6e301024f74fd5d64b3c54f4d3f0bd96080cd31e53618fe65523aee36ce562a9"
+        },
+        {
+          "checkpoint": 31,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/031-one.json",
+          "sha256": "e12d4ba5d8b0bf888dfc137e3bbf0d7cae1ecea20f89ba671a385f9cf48fb560"
+        },
+        {
+          "checkpoint": 31,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/031-two.json",
+          "sha256": "333573802aa728c5d21547c18a2125e7ca34ad2e3c873ac10ff01322a2785686"
+        },
+        {
+          "checkpoint": 32,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/032-one.json",
+          "sha256": "a165f469d425c76f0977bcc62d85848ef5bf8a5df837b88275d9fd3051e924d9"
+        },
+        {
+          "checkpoint": 32,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/032-two.json",
+          "sha256": "fb87c0439ec59c2cf2d4c9cc29d605a2146b4420099108369b3333c9da8b068c"
+        },
+        {
+          "checkpoint": 33,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/033-one.json",
+          "sha256": "17d91f51b6b1d429729002b945334467ef7698d629966418f709c99d77f01346"
+        },
+        {
+          "checkpoint": 33,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/033-two.json",
+          "sha256": "7a68d735e3bec44e209d1db91d8a01db0f68ee4ba9c54bf208a56f74287d9a6a"
+        },
+        {
+          "checkpoint": 34,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/034-one.json",
+          "sha256": "20b647d140c8b2473d2f580b92e5d694d9740477db112751af572fe51b38a7a5"
+        },
+        {
+          "checkpoint": 34,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/034-two.json",
+          "sha256": "e99f8106ff9536c1ff53665b179e4b6728bc1be2668a88c0d3cd95a608bb35a1"
+        },
+        {
+          "checkpoint": 35,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/035-one.json",
+          "sha256": "4265427e5e340e776b99ac59de22266f664889561b4b0109e2a0eed396dfc735"
+        },
+        {
+          "checkpoint": 35,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/035-two.json",
+          "sha256": "089e6af207c3b9009bb09afeea5b03456afbf0defe85cd51e65dc263a3d7f427"
+        },
+        {
+          "checkpoint": 36,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/036-one.json",
+          "sha256": "9ffa4cb8cf8a8cd4f0c2e80a9d87dee76402a4e431e368b770db0676e7632cc8"
+        },
+        {
+          "checkpoint": 36,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/036-two.json",
+          "sha256": "50d800a97855919fc5ef70cc91e719dab0b49cd29aaef2fc757500455ba1c5c3"
+        },
+        {
+          "checkpoint": 37,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/037-one.json",
+          "sha256": "0e8d2bdf71ede5abd4a88a4e60cdcf047f7c2241786f6020fee2e0b604667ae7"
+        },
+        {
+          "checkpoint": 37,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/037-two.json",
+          "sha256": "47c684f7539ec193278ab09d39a3873540b6db047fff687ee0059dc56b318c5a"
+        },
+        {
+          "checkpoint": 38,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/038-one.json",
+          "sha256": "741eef15908d77bb6f4fd30726214fefadb53034a466747cb39d3c42475ff081"
+        },
+        {
+          "checkpoint": 38,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyNew/038-two.json",
+          "sha256": "23279a3803cbef1f4337fe9488419b97a9612001820e80030e77ff807ef98204"
+        }
+      ]
+    },
+    {
+      "scenario": "dauthiReadyOffTurn",
+      "input": "fixtures/dauthi-readiness/dauthiReadyOffTurn.json",
+      "input_sha256": "417c06b1b145552c64e705e80b9a9ec23fef41ed3757c8f987767208ff9b6396",
+      "recording": "artifacts/dauthi-readiness-views/dauthiReadyOffTurn/recording.json",
+      "recording_sha256": "548f09a809d6c21a8e5009e9e703b07604b831357842fc226f3aa9cbd84863ea",
+      "checkpoints": 5,
+      "perspectives": [
+        {
+          "checkpoint": 0,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyOffTurn/000-one.json",
+          "sha256": "ecfdbf020229665581a7116ab032b61bbd0c388312c8a46fcce78ab73212b6bf"
+        },
+        {
+          "checkpoint": 0,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyOffTurn/000-two.json",
+          "sha256": "696373087bf1be4cf322d0cab659c285e2da9e194efd102622d7f40ae6085abb"
+        },
+        {
+          "checkpoint": 1,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyOffTurn/001-one.json",
+          "sha256": "4d6b81ca52005afc45470ce251021417984d49faab33f7f5e12e2a027bbdc629"
+        },
+        {
+          "checkpoint": 1,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyOffTurn/001-two.json",
+          "sha256": "0356c8ab773b298944ad94b27231abb47c26d1c47e12c0a9bfd5656168a0606c"
+        },
+        {
+          "checkpoint": 2,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyOffTurn/002-one.json",
+          "sha256": "7cd4cbc06fa7f1c4ab29b8a2d3306002c32fd20f88d7c1d892824caaf9e30847"
+        },
+        {
+          "checkpoint": 2,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyOffTurn/002-two.json",
+          "sha256": "bc7684f53b47d5d39a173bb383ec9bc825e8551d6d04870998e1613cfd16c0fd"
+        },
+        {
+          "checkpoint": 3,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyOffTurn/003-one.json",
+          "sha256": "bd939e46418a9b070260ba4f1b5990b1a757c8b031238149ea842d0bb30c2bb7"
+        },
+        {
+          "checkpoint": 3,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyOffTurn/003-two.json",
+          "sha256": "e71d0bffcc7b8ea25ce8d11c2e52f2bdbc72d28eefc92379bb79d7c8666ffbcc"
+        },
+        {
+          "checkpoint": 4,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyOffTurn/004-one.json",
+          "sha256": "0b473ae625c276675493a3a4f50f12348bb8247693166a58f1ed3f8d49049078"
+        },
+        {
+          "checkpoint": 4,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyOffTurn/004-two.json",
+          "sha256": "d4b3e8b5b35385b0103734e6272e88d416de1410dcb601f2e742adbb86f8e96e"
+        }
+      ]
+    },
+    {
+      "scenario": "dauthiReadyTapped",
+      "input": "fixtures/dauthi-readiness/dauthiReadyTapped.json",
+      "input_sha256": "12841f8e80380219b68753f1dd3d83acb1466beadba76e2c71277c5aebbbcda8",
+      "recording": "artifacts/dauthi-readiness-views/dauthiReadyTapped/recording.json",
+      "recording_sha256": "fa86c3a3625d9d0560a26d21e5835c4f2004f0683413d9c758fba4aa4ad4b20e",
+      "checkpoints": 17,
+      "perspectives": [
+        {
+          "checkpoint": 0,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/000-one.json",
+          "sha256": "648a61dcb3f8b3693511a187c628687d83667bf13da1d5f9f6886315426ca787"
+        },
+        {
+          "checkpoint": 0,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/000-two.json",
+          "sha256": "b5cb04c51e44a2f8401a751c8dc9528e5d8c5fd07ffc7c404192dd5561aab6e6"
+        },
+        {
+          "checkpoint": 1,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/001-one.json",
+          "sha256": "320feeb56d6e6e71c7539250bb0e4b109a738e7e5b81e79305eb254d8f9d8e26"
+        },
+        {
+          "checkpoint": 1,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/001-two.json",
+          "sha256": "a86ef7b7a8ec4487452f14e9a2382c483eff4a63a1c2c6e48f4c22646093b760"
+        },
+        {
+          "checkpoint": 2,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/002-one.json",
+          "sha256": "9792b5d96701b423d608d2065e2ca3bfcbf718e9a070e15e0545c8d095c224bb"
+        },
+        {
+          "checkpoint": 2,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/002-two.json",
+          "sha256": "98697a47ef1dbdcdefed45b667ba4c2c0043b32c16de7e46fe6a80339041ff71"
+        },
+        {
+          "checkpoint": 3,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/003-one.json",
+          "sha256": "88500b569a78f4df4f09414735c581af1b88723f5a4cc7bc55fa8da9ea107e0a"
+        },
+        {
+          "checkpoint": 3,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/003-two.json",
+          "sha256": "747e3706e32566ab57554275cb757bed6a54810529d38b0cf01fbfa522028de9"
+        },
+        {
+          "checkpoint": 4,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/004-one.json",
+          "sha256": "040c68a342c8853dd5d76cec756f7bc698b2ed0bf1010b2442e7e569c2602d45"
+        },
+        {
+          "checkpoint": 4,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/004-two.json",
+          "sha256": "3ac948a0f64af6425bc4e4a59491a9dee3f531c81ecf3abbf6684e9cf97d9bb9"
+        },
+        {
+          "checkpoint": 5,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/005-one.json",
+          "sha256": "38cc0ece3887699fc845a435281136ef206059c054c9760b7a2181210ef3e352"
+        },
+        {
+          "checkpoint": 5,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/005-two.json",
+          "sha256": "16e51185b77c11905f9271fc42787b858f7839e53738bdd06f18ca1c9f95ea13"
+        },
+        {
+          "checkpoint": 6,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/006-one.json",
+          "sha256": "390fc6799caa2f74003f2a0d0628f8014d7230deaab92b3948b00948552b8c56"
+        },
+        {
+          "checkpoint": 6,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/006-two.json",
+          "sha256": "cde6ef21dfecdd0c7f13202e48bd2e002dbd7cdc616ec8040f1ab22d1479f9ba"
+        },
+        {
+          "checkpoint": 7,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/007-one.json",
+          "sha256": "42cbc37df75791ec89e2e351b069f82d04355ec578880f05588ca169aa5a05bc"
+        },
+        {
+          "checkpoint": 7,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/007-two.json",
+          "sha256": "08d6309043a6000fa1b488c3138c21d59fc8f534ca72c35b86fd012ee827d908"
+        },
+        {
+          "checkpoint": 8,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/008-one.json",
+          "sha256": "23a4a06c69e9083427e5595b7f45cfeb8964ffc79feaec5e013892fc59f8ad1f"
+        },
+        {
+          "checkpoint": 8,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/008-two.json",
+          "sha256": "c216375ec3ec44932e53787861b03ee2180b341aede85dbb021a2cde7b27ad86"
+        },
+        {
+          "checkpoint": 9,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/009-one.json",
+          "sha256": "51665693a1892de5216d5360859d263bccbdaffb3e76998abae6c9419db4116e"
+        },
+        {
+          "checkpoint": 9,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/009-two.json",
+          "sha256": "e67f097953fe02e7a9c48fe55903bde04262f81e1e4a97e5e4920ce67b854e94"
+        },
+        {
+          "checkpoint": 10,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/010-one.json",
+          "sha256": "165ded96ace61ef95b1f24f54c81ef8efb35e16515428e6ee5bcbca3562a4a35"
+        },
+        {
+          "checkpoint": 10,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/010-two.json",
+          "sha256": "285c8f6104b7f12d3c179c40ab3b63c6c287663130aea762e03c7b0fd0ea536e"
+        },
+        {
+          "checkpoint": 11,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/011-one.json",
+          "sha256": "9faaadd4f0f0a9c40092e201568a6620296efda387873b9b0de30cb994e17759"
+        },
+        {
+          "checkpoint": 11,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/011-two.json",
+          "sha256": "a35a053cfefd8c740c2f3c3fa4d01d4a02c173ec3b5e345e3e9871d1f085c42b"
+        },
+        {
+          "checkpoint": 12,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/012-one.json",
+          "sha256": "727acbf44ec0553f476dce8903f34ecd4157b5082600d8a46e949be54f2e9144"
+        },
+        {
+          "checkpoint": 12,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/012-two.json",
+          "sha256": "7ae8f532011087373a72b704c491208aefecb16adc4ee9947463808e79682dc5"
+        },
+        {
+          "checkpoint": 13,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/013-one.json",
+          "sha256": "bbd0274062f76e4b395ce6205e25dea3969a6c9795567d90467da87a8beb7da8"
+        },
+        {
+          "checkpoint": 13,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/013-two.json",
+          "sha256": "8f077bb626cd73c0a55878d8f85ea78e7c42bff1b3c39d2ed4148a9a4c1176ae"
+        },
+        {
+          "checkpoint": 14,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/014-one.json",
+          "sha256": "e2fe74a27584a72ee02f57352c8be5a0d7767ba2ee8271f351b9f5306e176604"
+        },
+        {
+          "checkpoint": 14,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/014-two.json",
+          "sha256": "69659c22d22a052ed89ee6253800929fe808533d5a54c17dd1be97879df1e598"
+        },
+        {
+          "checkpoint": 15,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/015-one.json",
+          "sha256": "34b88a12e2f094bda33a50ea9f04eee8c02df80e9cf29e7ff558ba4812ab1544"
+        },
+        {
+          "checkpoint": 15,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/015-two.json",
+          "sha256": "03bc55049316b23a87d14c220cfe7ecf9e80bb1aaf49a89545408e2666006632"
+        },
+        {
+          "checkpoint": 16,
+          "player": "one",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/016-one.json",
+          "sha256": "be400a8247fc0b34fcedb285469f81963d92f468f98df3bbc206fc54e79309ed"
+        },
+        {
+          "checkpoint": 16,
+          "player": "two",
+          "path": "artifacts/dauthi-readiness-views/dauthiReadyTapped/016-two.json",
+          "sha256": "373f01bd79cfb76f38ad705cabc8d4c65d994fe98678cd7d77bdced9de02ac6c"
+        }
+      ]
+    }
+  ],
+  "new_native_comparison_count": 3,
+  "ordinary_player_perspectives": 122,
+  "native_comparison_complete": true,
+  "whole_card_or_deck_certified": false,
+  "full_goal_complete": false,
+  "remaining_boundaries": [
+    "haste grants",
+    "control changes"
+  ]
+}

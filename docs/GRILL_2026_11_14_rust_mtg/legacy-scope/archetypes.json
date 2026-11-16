@@ -1,0 +1,130 @@
+{
+  "source": "https://www.mtggoldfish.com/metagame/legacy/full?format=legacy",
+  "captured_date": "2026-11-14",
+  "period_days": 30,
+  "intended_start": "2026-10-16",
+  "intended_end": "2026-11-14",
+  "coverage": "Source-defined archetype ranking. Does not establish complete card union.",
+  "archetypes": [
+    {
+      "rank": 1,
+      "archetype": "Izzet Delver",
+      "path": "/archetype/legacy-izzet-delver",
+      "displayed_deck_count": 175
+    },
+    {
+      "rank": 2,
+      "archetype": "Hogaak Tempo",
+      "path": "/archetype/legacy-hogaak-tempo",
+      "displayed_deck_count": 172
+    },
+    {
+      "rank": 3,
+      "archetype": "Dimir Tempo",
+      "path": "/archetype/legacy-dimir-tempo",
+      "displayed_deck_count": 156
+    },
+    {
+      "rank": 4,
+      "archetype": "Doomsday",
+      "path": "/archetype/legacy-doomsday",
+      "displayed_deck_count": 136
+    },
+    {
+      "rank": 5,
+      "archetype": "Boros Energy",
+      "path": "/archetype/legacy-boros-energy",
+      "displayed_deck_count": 130
+    },
+    {
+      "rank": 6,
+      "archetype": "Lands",
+      "path": "/archetype/legacy-lands",
+      "displayed_deck_count": 128
+    },
+    {
+      "rank": 7,
+      "archetype": "Beanstalk Control (Non-Yorion)",
+      "path": "/archetype/legacy-beanstalk-control-non-yorion",
+      "displayed_deck_count": 128
+    },
+    {
+      "rank": 8,
+      "archetype": "Aluren",
+      "path": "/archetype/legacy-aluren",
+      "displayed_deck_count": 127
+    },
+    {
+      "rank": 9,
+      "archetype": "Sneak and Show",
+      "path": "/archetype/legacy-sneak-and-show",
+      "displayed_deck_count": 118
+    },
+    {
+      "rank": 10,
+      "archetype": "Eldrazi",
+      "path": "/archetype/legacy-eldrazi",
+      "displayed_deck_count": 106
+    },
+    {
+      "rank": 11,
+      "archetype": "Mystic Forge Combo",
+      "path": "/archetype/legacy-mystic-forge-combo",
+      "displayed_deck_count": 96
+    },
+    {
+      "rank": 12,
+      "archetype": "Sewer-Cam Combo",
+      "path": "/archetype/legacy-sewer-cam-combo",
+      "displayed_deck_count": 96
+    },
+    {
+      "rank": 13,
+      "archetype": "Death and Taxes (Yorion) - Black/White",
+      "path": "/archetype/legacy-death-and-taxes-yorion-black-white-468d6491-e6a9-46c8-b9fb-da35bfca78fa",
+      "displayed_deck_count": 92
+    },
+    {
+      "rank": 14,
+      "archetype": "Rakdos Reanimator",
+      "path": "/archetype/legacy-rakdos-reanimator",
+      "displayed_deck_count": 64
+    },
+    {
+      "rank": 15,
+      "archetype": "Tron",
+      "path": "/archetype/legacy-tron",
+      "displayed_deck_count": 55
+    },
+    {
+      "rank": 16,
+      "archetype": "The EPIC Storm",
+      "path": "/archetype/legacy-the-epic-storm",
+      "displayed_deck_count": 54
+    },
+    {
+      "rank": 17,
+      "archetype": "Elves",
+      "path": "/archetype/legacy-elves",
+      "displayed_deck_count": 49
+    },
+    {
+      "rank": 18,
+      "archetype": "Mardu Energy",
+      "path": "/archetype/legacy-mardu-energy",
+      "displayed_deck_count": 44
+    },
+    {
+      "rank": 19,
+      "archetype": "Jeskai Control",
+      "path": "/archetype/legacy-jeskai-control",
+      "displayed_deck_count": 42
+    },
+    {
+      "rank": 20,
+      "archetype": "Azorius Tempo",
+      "path": "/archetype/legacy-azorius-tempo-9bd90024-e52f-4284-821d-f037ed910a44",
+      "displayed_deck_count": 36
+    }
+  ]
+}

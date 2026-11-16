@@ -1,0 +1,52 @@
+{
+  "scope": "Controlled mechanics fixtures only; no release card support certification",
+  "oracle_snapshot": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+  "oracle_snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+  "cards": [
+    {
+      "name": "Anaba Bodyguard",
+      "oracle_id": "8c64db66-879e-46ad-9d11-8a95b6cf5d19",
+      "mana_cost": "{3}{R}",
+      "power": "2",
+      "toughness": "3",
+      "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)"
+    },
+    {
+      "name": "Child of Night",
+      "oracle_id": "c650a7bc-e350-44a0-a698-d4a233d66156",
+      "mana_cost": "{1}{B}",
+      "power": "2",
+      "toughness": "1",
+      "oracle_text": "Lifelink"
+    },
+    {
+      "name": "Craw Wurm",
+      "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+      "mana_cost": "{4}{G}{G}",
+      "power": "6",
+      "toughness": "4",
+      "oracle_text": ""
+    },
+    {
+      "name": "Dragon's Eye Sentry",
+      "oracle_id": "661b23fc-78cd-44f7-ba53-0cb89ccca41f",
+      "mana_cost": "{W}",
+      "power": "1",
+      "toughness": "3",
+      "oracle_text": "Defender, first strike"
+    },
+    {
+      "name": "Grizzly Bears",
+      "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+      "mana_cost": "{1}{G}",
+      "power": "2",
+      "toughness": "2",
+      "oracle_text": ""
+    }
+  ],
+  "upstream_scenario": "fixtures/combat/firstStrikeBoth.json",
+  "source": "Mage.Tests/src/test/java/org/mage/test/combat/FirstStrikeTest.java",
+  "source_method": "firstStrikeBoth",
+  "source_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+  "license": "MIT"
+}

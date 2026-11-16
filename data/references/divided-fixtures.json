@@ -1,0 +1,19 @@
+{
+  "scope": "Eleven project-owned Pyrokinesis scenarios executed through pinned engines; original amount/candidate requests and committed allocations captured. No complete-card certification.",
+  "inputs": [
+    "fixtures/divided/pyroAllGone.json",
+    "fixtures/divided/pyroCountered.json",
+    "fixtures/divided/pyroFour.json",
+    "fixtures/divided/pyroFriendly.json",
+    "fixtures/divided/pyroMana.json",
+    "fixtures/divided/pyroNoCandidates.json",
+    "fixtures/divided/pyroOneTarget.json",
+    "fixtures/divided/pyroOpponentTurn.json",
+    "fixtures/divided/pyroPartialGone.json",
+    "fixtures/divided/pyroSplit.json",
+    "fixtures/divided/pyroZeroTargets.json"
+  ],
+  "comparison": "artifacts/differential/divided-comparison.json",
+  "comparison_sha256": "8ff39cb5c242988ae14e66e78823e5906ea588dabe305e886152d89c40f1262a",
+  "manifest": "artifacts/divided-replays/manifest.json"
+}

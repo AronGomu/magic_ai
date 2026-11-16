@@ -1,0 +1,51 @@
+{
+  "scope": "Four existing local Witch Hunt fixtures now compared with both native engines; supersedes their local-only disposition at the Gust checkpoint.",
+  "local_verification": {
+    "path": "artifacts/gust-views/verification.json",
+    "sha256": "1c6768e43b9f937ed4b85021e25aef8f1bdfc6d9619e2e7be34d34ec6c57974f"
+  },
+  "native_comparison": {
+    "path": "artifacts/witch-phase-comparison/first/comparison.json",
+    "sha256": "76da294e77d9e460cd1db3ce55f4c169a77f5bc71a9ba848861eb43fa36a2abd"
+  },
+  "cases": [
+    {
+      "scenario": "witchCycle",
+      "input": "fixtures/gust/witchCycle.json",
+      "input_sha256": "112b317890a22e0f0fd0e61ad8be2a144448ae1379d8efb06dd614345bbdd9f1",
+      "recording": "artifacts/gust-views/witchCycle/recording.json",
+      "recording_sha256": "42698bf295d96aebebb89faecee2b7b7317ac19ac599eecd5e0de24b92d2d014",
+      "ordinary_perspectives": 78,
+      "disposition": "matches both pinned native engines at phase entry, trigger placement, cast, completed resolution and final checkpoints"
+    },
+    {
+      "scenario": "witchDestroyedEnd",
+      "input": "fixtures/gust/witchDestroyedEnd.json",
+      "input_sha256": "8d146e7a6761e0073ec3773b211ae0478647beac7921ab060fc93cda35a6844a",
+      "recording": "artifacts/gust-views/witchDestroyedEnd/recording.json",
+      "recording_sha256": "517ce6d2cdf31077bbd2e64387e5cfd002a15877b9fe2cec525bf336c9998692",
+      "ordinary_perspectives": 44,
+      "disposition": "matches both pinned native engines at phase entry, trigger placement, cast, completed resolution and final checkpoints"
+    },
+    {
+      "scenario": "witchDestroyedUpkeep",
+      "input": "fixtures/gust/witchDestroyedUpkeep.json",
+      "input_sha256": "13205937d83303ac911e66d119d75e94ad22e70040c647d24426cf5a7164d30a",
+      "recording": "artifacts/gust-views/witchDestroyedUpkeep/recording.json",
+      "recording_sha256": "fd27b6b40225f267ea75053320529cb62c31450cd3373e89c219f39e61c25077",
+      "ordinary_perspectives": 50,
+      "disposition": "matches both pinned native engines at phase entry, trigger placement, cast, completed resolution and final checkpoints"
+    },
+    {
+      "scenario": "witchStifledEnd",
+      "input": "fixtures/gust/witchStifledEnd.json",
+      "input_sha256": "e118ee33b6b764512427a69375a8610701258bc00a57876f432ec6468e4d9add",
+      "recording": "artifacts/gust-views/witchStifledEnd/recording.json",
+      "recording_sha256": "ae6db6e1ddbba84dcb2de8f38062e9f607b1b34e3f70b13adad383056d284129",
+      "ordinary_perspectives": 32,
+      "disposition": "matches both pinned native engines at phase entry, trigger placement, cast, completed resolution and final checkpoints"
+    }
+  ],
+  "whole_card_or_deck_certified": false,
+  "full_goal_complete": false
+}

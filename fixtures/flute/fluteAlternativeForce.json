@@ -1,0 +1,225 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "fluteAlternativeForce",
+  "source": {
+    "engine": "project",
+    "revision": "flute-v1",
+    "file": "crates/mtg-runner/tests/flute.rs",
+    "method": "fluteAlternativeForce",
+    "license": "project"
+  },
+  "setup": {
+    "active": "Two",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Disruptor Flute",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Ancient Tomb",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Force of Will",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Ponder",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Mountain",
+        "owner": "Two",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 2,
+          "mana": "Colorless"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastSpell": {
+          "spell": 1,
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "NameCard": {
+              "name": "Force of Will"
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "TapLand": {
+          "source": 9,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "Cast": {
+          "spell": 8,
+          "target": {
+            "Player": "One"
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 5,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 6,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 7,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastPaid": {
+          "spell": 3,
+          "target": {
+            "Object": 12
+          },
+          "payment": {
+            "AlternativeAndMana": {
+              "alternative": {
+                "ExileCard": {
+                  "card": 4
+                }
+              },
+              "payment": [
+                0,
+                0,
+                0,
+                3,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 15,
+      "stack_size": 0,
+      "life": [
+        17,
+        20
+      ],
+      "progress": "Active"
+    }
+  ]
+}

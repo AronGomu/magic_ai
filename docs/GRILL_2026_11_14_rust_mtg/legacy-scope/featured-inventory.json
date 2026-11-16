@@ -1,0 +1,3596 @@
+{
+  "captured_at": "2026-11-14T21:41:54.145966+00:00",
+  "status": "INCOMPLETE: featured lists only, NOT all observed variants",
+  "scope": {
+    "source": "https://www.mtggoldfish.com/metagame/legacy/full?format=legacy",
+    "captured_date": "2026-11-14",
+    "period_days": 30,
+    "intended_start": "2026-10-16",
+    "intended_end": "2026-11-14",
+    "coverage": "Source-defined archetype ranking. Does not establish complete card union.",
+    "archetypes": [
+      {
+        "rank": 1,
+        "archetype": "Izzet Delver",
+        "path": "/archetype/legacy-izzet-delver",
+        "displayed_deck_count": 175
+      },
+      {
+        "rank": 2,
+        "archetype": "Hogaak Tempo",
+        "path": "/archetype/legacy-hogaak-tempo",
+        "displayed_deck_count": 172
+      },
+      {
+        "rank": 3,
+        "archetype": "Dimir Tempo",
+        "path": "/archetype/legacy-dimir-tempo",
+        "displayed_deck_count": 156
+      },
+      {
+        "rank": 4,
+        "archetype": "Doomsday",
+        "path": "/archetype/legacy-doomsday",
+        "displayed_deck_count": 136
+      },
+      {
+        "rank": 5,
+        "archetype": "Boros Energy",
+        "path": "/archetype/legacy-boros-energy",
+        "displayed_deck_count": 130
+      },
+      {
+        "rank": 6,
+        "archetype": "Lands",
+        "path": "/archetype/legacy-lands",
+        "displayed_deck_count": 128
+      },
+      {
+        "rank": 7,
+        "archetype": "Beanstalk Control (Non-Yorion)",
+        "path": "/archetype/legacy-beanstalk-control-non-yorion",
+        "displayed_deck_count": 128
+      },
+      {
+        "rank": 8,
+        "archetype": "Aluren",
+        "path": "/archetype/legacy-aluren",
+        "displayed_deck_count": 127
+      },
+      {
+        "rank": 9,
+        "archetype": "Sneak and Show",
+        "path": "/archetype/legacy-sneak-and-show",
+        "displayed_deck_count": 118
+      },
+      {
+        "rank": 10,
+        "archetype": "Eldrazi",
+        "path": "/archetype/legacy-eldrazi",
+        "displayed_deck_count": 106
+      },
+      {
+        "rank": 11,
+        "archetype": "Mystic Forge Combo",
+        "path": "/archetype/legacy-mystic-forge-combo",
+        "displayed_deck_count": 96
+      },
+      {
+        "rank": 12,
+        "archetype": "Sewer-Cam Combo",
+        "path": "/archetype/legacy-sewer-cam-combo",
+        "displayed_deck_count": 96
+      },
+      {
+        "rank": 13,
+        "archetype": "Death and Taxes (Yorion) - Black/White",
+        "path": "/archetype/legacy-death-and-taxes-yorion-black-white-468d6491-e6a9-46c8-b9fb-da35bfca78fa",
+        "displayed_deck_count": 92
+      },
+      {
+        "rank": 14,
+        "archetype": "Rakdos Reanimator",
+        "path": "/archetype/legacy-rakdos-reanimator",
+        "displayed_deck_count": 64
+      },
+      {
+        "rank": 15,
+        "archetype": "Tron",
+        "path": "/archetype/legacy-tron",
+        "displayed_deck_count": 55
+      },
+      {
+        "rank": 16,
+        "archetype": "The EPIC Storm",
+        "path": "/archetype/legacy-the-epic-storm",
+        "displayed_deck_count": 54
+      },
+      {
+        "rank": 17,
+        "archetype": "Elves",
+        "path": "/archetype/legacy-elves",
+        "displayed_deck_count": 49
+      },
+      {
+        "rank": 18,
+        "archetype": "Mardu Energy",
+        "path": "/archetype/legacy-mardu-energy",
+        "displayed_deck_count": 44
+      },
+      {
+        "rank": 19,
+        "archetype": "Jeskai Control",
+        "path": "/archetype/legacy-jeskai-control",
+        "displayed_deck_count": 42
+      },
+      {
+        "rank": 20,
+        "archetype": "Azorius Tempo",
+        "path": "/archetype/legacy-azorius-tempo-9bd90024-e52f-4284-821d-f037ed910a44",
+        "displayed_deck_count": 36
+      }
+    ]
+  },
+  "decks": [
+    {
+      "rank": 1,
+      "archetype": "Izzet Delver",
+      "path": "/archetype/legacy-izzet-delver",
+      "displayed_deck_count": 175,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-izzet-delver?format=legacy",
+      "deck_id": "8027952",
+      "deck_date": "2026-10-31",
+      "cards": [
+        {
+          "quantity": 1,
+          "name": "Thundering Falls",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Dragon's Rage Channeler",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Flooded Strand",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Force of Will",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Stormchaser's Talent",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Lightning Bolt",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Scalding Tarn",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Misty Rainforest",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Boomerang Basics",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Ponder",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Wasteland",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Mountain",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Flow State",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Island",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Polluted Delta",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Mishra's Bauble",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Cori-Steel Cutter",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Brainstorm",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Unholy Heat",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Daze",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Volcanic Island",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Bloodstained Mire",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Pyrokinesis",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Torpor Orb",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Karakas",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Pyroblast",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Force of Negation",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Consign to Memory",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Gilded Drake",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Price of Progress",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Hydroblast",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Abrade",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Unholy Heat",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "0ec10d9b204f4bfb8edb6eeba6c9853591f92ba7b6e7862ab1d1bb43fb02e911"
+    },
+    {
+      "rank": 2,
+      "archetype": "Hogaak Tempo",
+      "path": "/archetype/legacy-hogaak-tempo",
+      "displayed_deck_count": 172,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-hogaak-tempo?format=legacy",
+      "deck_id": "8027954",
+      "deck_date": "2026-10-31",
+      "cards": [
+        {
+          "quantity": 4,
+          "name": "Stitcher's Supplier",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Swamp",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Thoughtseize",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Kaito, Bane of Nightmares",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Force of Will",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Underground Sea",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Mockingbird",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Dryad Arbor",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Misty Rainforest",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Ponder",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Wasteland",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Orcish Bowmasters",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Dark Matter Manipulator",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Undercity Sewers",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Moonshadow",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Verdant Catacombs",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Brazen Borrower",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Brainstorm",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Hogaak, Arisen Necropolis",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Daze",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Dauthi Voidwalker",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 4,
+          "name": "Fatal Push",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Karakas",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Force of Negation",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Consign to Memory",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Massacre",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Brazen Borrower",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "fd565cf3968f5105900209cbc6fe68810b1321a8bf7b6a7e227454aa7e3ec7a3"
+    },
+    {
+      "rank": 3,
+      "archetype": "Dimir Tempo",
+      "path": "/archetype/legacy-dimir-tempo",
+      "displayed_deck_count": 156,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-dimir-tempo?format=legacy",
+      "deck_id": "8027963",
+      "deck_date": "2026-10-31",
+      "cards": [
+        {
+          "quantity": 1,
+          "name": "Swamp",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Bilbo, Thief in the Night",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Kaito, Bane of Nightmares",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Thoughtseize",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Force of Will",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Fatal Push",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Underground Sea",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Misty Rainforest",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Ponder",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Scalding Tarn",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Wasteland",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Orcish Bowmasters",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Snuff Out",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Island",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Undercity Sewers",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Verdant Catacombs",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Moonshadow",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Brazen Borrower",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Mishra's Bauble",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Brainstorm",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Polluted Delta",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Nethergoyf",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Daze",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Marsh Flats",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Nihil Spellbomb",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Dauthi Voidwalker",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Hydroblast",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Karakas",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Barrowgoyf",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Consign to Memory",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Force of Negation",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Orcish Bowmasters",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Massacre",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Brazen Borrower",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "1021dfbb8905414c3833af969c13d998579f2cf4354f30a935f58f8041897e48"
+    },
+    {
+      "rank": 4,
+      "archetype": "Doomsday",
+      "path": "/archetype/legacy-doomsday",
+      "displayed_deck_count": 136,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-doomsday?format=legacy",
+      "deck_id": "8027957",
+      "deck_date": "2026-10-31",
+      "cards": [
+        {
+          "quantity": 1,
+          "name": "Swamp",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Flooded Strand",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Thoughtseize",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Edge of Autumn",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Misdirection",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Force of Will",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Personal Tutor",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Underground Sea",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Misty Rainforest",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Lotus Petal",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Scalding Tarn",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Ponder",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Thassa's Oracle",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Tamiyo, Inquisitive Student",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Consider",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Island",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Flow State",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Street Wraith",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Cavern of Souls",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Dark Ritual",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Verdant Catacombs",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Undercity Sewers",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Brainstorm",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Polluted Delta",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Lion's Eye Diamond",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Doomsday",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Daze",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Pact of Negation",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Fatal Push",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Murktide Regent",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Flusterstorm",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Flow State",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Force of Negation",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Duress",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Voice of Victory",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Leyline of the Void",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "5fefcafcd3d89d3604367b7821a4bf97a883421ebe5379faf2bd9a3f24d0d02b"
+    },
+    {
+      "rank": 5,
+      "archetype": "Boros Energy",
+      "path": "/archetype/legacy-boros-energy",
+      "displayed_deck_count": 130,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-boros-energy?format=legacy",
+      "deck_id": "8035546",
+      "deck_date": "2026-11-07",
+      "cards": [
+        {
+          "quantity": 4,
+          "name": "Amped Raptor",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Arid Mesa",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Elegant Parlor",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Forth Eorlingas!",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Goblin Bombardment",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Guide of Souls",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Hexing Squelcher",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Karakas",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Lazotep Quarry",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Marsh Flats",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Mountain",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Ocelot Pride",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Plains",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Plateau",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Sand Scout",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Static Prison",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Sunbaked Canyon",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Swords to Plowshares",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Voice of Victory",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Wasteland",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Ajani, Nacatl Pariah",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Clarion Conqueror",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Containment Priest",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Deafening Silence",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Disruptor Flute",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Null Rod",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Price of Progress",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Red Elemental Blast",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Rest in Peace",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Thraben Charm",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "0c13af0df146bbe9fc5e2162b0eef9464d3889892c48071390a3c48d4324dd20"
+    },
+    {
+      "rank": 6,
+      "archetype": "Lands",
+      "path": "/archetype/legacy-lands",
+      "displayed_deck_count": 128,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-lands?format=legacy",
+      "deck_id": "8027955",
+      "deck_date": "2026-10-31",
+      "cards": [
+        {
+          "quantity": 1,
+          "name": "Otawara, Soaring City",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Forest",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Exploration",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Disruptor Flute",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Icetill Explorer",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Karakas",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Wasteland",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Crop Rotation",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Ghost Quarter",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "The Tabernacle at Pendrell Vale",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Pithing Needle",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Ancient Tomb",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Maze of Ith",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Skateboard",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Life from the Loam",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Bojuka Bog",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Malevolent Rumble",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Dark Depths",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Carnivorous Cultivator",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Yavimaya, Cradle of Growth",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Thespian's Stage",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Mox Diamond",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Urza's Saga",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Boseiju, Who Endures",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Blast Zone",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Expedition Map",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Endurance",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Choke",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Disruptor Flute",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Cursed Totem",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Damping Sphere",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Dismember",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Torpor Orb",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Force of Vigor",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "b5f20e1cfb29fe87b1c1b8d943bc9fe6eaf3717d32990f365490f281ada5cd60"
+    },
+    {
+      "rank": 7,
+      "archetype": "Beanstalk Control (Non-Yorion)",
+      "path": "/archetype/legacy-beanstalk-control-non-yorion",
+      "displayed_deck_count": 128,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-beanstalk-control-non-yorion?format=legacy",
+      "deck_id": "8034568",
+      "deck_date": "2026-11-07",
+      "cards": [
+        {
+          "quantity": 4,
+          "name": "Brainstorm",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Force of Will",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Force of Negation",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Ponder",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Tamiyo, Inquisitive Student",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Swords to Plowshares",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Spell Snare",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Leyline Binding",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Up the Beanstalk",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Quantum Riddler",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Murktide Regent",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Misty Rainforest",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Plains",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Savannah",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Tundra",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Wasteland",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Xander's Lounge",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Flooded Strand",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Tropical Island",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Hedge Maze",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Island",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Containment Priest",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Wrath of the Skies",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Hydroblast",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Rest in Peace",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Life from the Loam",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Carpet of Flowers",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Consign to Memory",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Deafening Silence",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "b2a986c969dab2904fa3f0117c15fadf25f6892eeb00889266b0cd797e9b6bfa"
+    },
+    {
+      "rank": 8,
+      "archetype": "Aluren",
+      "path": "/archetype/legacy-aluren",
+      "displayed_deck_count": 127,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-aluren?format=legacy",
+      "deck_id": "8027953",
+      "deck_date": "2026-10-31",
+      "cards": [
+        {
+          "quantity": 4,
+          "name": "Acererak the Archlich",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Force of Will",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Flooded Strand",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "City of Traitors",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Savannah",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Misty Rainforest",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Hedge Maze",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Lotus Petal",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Ponder",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Aluren",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Island",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Tropical Island",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Atraxa, Grand Unifier",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Ancient Tomb",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Brainstorm",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Stock Up",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Veil of Summer",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Omniscience",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Show and Tell",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Boseiju, Who Endures",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Carpet of Flowers",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Forest",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Force of Negation",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Consign to Memory",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Dismember",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Hydroblast",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Boseiju, Who Endures",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Veil of Summer",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Keen-Eared Sentry",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "5150c0a95e678f3ab17530f953789af085699e63ca68626478025f80ba01268e"
+    },
+    {
+      "rank": 9,
+      "archetype": "Sneak and Show",
+      "path": "/archetype/legacy-sneak-and-show",
+      "displayed_deck_count": 118,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-sneak-and-show?format=legacy",
+      "deck_id": "8035557",
+      "deck_date": "2026-11-07",
+      "cards": [
+        {
+          "quantity": 4,
+          "name": "Atraxa, Grand Unifier",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Emrakul, the Aeons Torn",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Raph & Mikey, Troublemakers",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Chrome Mox",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Lotus Petal",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Force of Will",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Brainstorm",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Flusterstorm",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Spell Pierce",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Show and Tell",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Ponder",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Stock Up",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Sneak Attack",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Omniscience",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Scalding Tarn",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Flooded Strand",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Island",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Polluted Delta",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "City of Traitors",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Ancient Tomb",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Volcanic Island",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Mountain",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Misty Rainforest",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Thundering Falls",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Fury",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Abrade",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Brotherhood's End",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Hexing Squelcher",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Grafdigger's Cage",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Alpine Moon",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Pyroclasm",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Pyroblast",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Consign to Memory",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "3f66d348d5d6a99b8a0581c772c962f411e5e8afc79ec76e4d2b6c912acf2c9d"
+    },
+    {
+      "rank": 10,
+      "archetype": "Eldrazi",
+      "path": "/archetype/legacy-eldrazi",
+      "displayed_deck_count": 106,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-eldrazi?format=legacy",
+      "deck_id": "8035545",
+      "deck_date": "2026-11-07",
+      "cards": [
+        {
+          "quantity": 4,
+          "name": "Glaring Fleshraker",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Eldrazi Linebreaker",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Kozilek's Command",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Ancient Tomb",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Thought-Knot Seer",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Reality Smasher",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Eye of Ugin",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Eldrazi Temple",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Chalice of the Void",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Lotus Petal",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Cavern of Souls",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Secluded Courtyard",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Sire of Seven Deaths",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "City of Traitors",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Wastescape Battlemage",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "It That Heralds the End",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Wasteland",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Disruptor Flute",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Dismember",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Null Rod",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 4,
+          "name": "Leyline of the Void",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Eldrazi Confluence",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Warping Wail",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "40dbe1c8d8001417efa24b0cac26642d56a403c26b2f95f3f5337694423c9eca"
+    },
+    {
+      "rank": 11,
+      "archetype": "Mystic Forge Combo",
+      "path": "/archetype/legacy-mystic-forge-combo",
+      "displayed_deck_count": 96,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-mystic-forge-combo?format=legacy",
+      "deck_id": "8027961",
+      "deck_date": "2026-10-31",
+      "cards": [
+        {
+          "quantity": 1,
+          "name": "Portable Hole",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Ugin, Eye of the Storms",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Trinisphere",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Lotus Petal",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Manifold Key",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Pithing Needle",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Ancient Tomb",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Karn, the Great Creator",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Kozilek's Command",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "The One Ring",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Mox Opal",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Tezzeret, Cruel Captain",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Grim Monolith",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Glaring Fleshraker",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Mishra's Research Desk",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Mystic Forge",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Urza's Tower",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Planar Nexus",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Urza's Saga",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Urza's Workshop",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Voltaic Key",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Portable Hole",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Mycosynth Lattice",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Ensnaring Bridge",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Liquimetal Coating",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Disruptor Flute",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Mystic Forge",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Perilous Snare",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Paradox Engine",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Warping Wail",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Tormod's Crypt",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Leyline of the Void",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "fd0122e23952b1ab051a571e6673a14e7245f48c4486c195f559d651e54358a8"
+    },
+    {
+      "rank": 12,
+      "archetype": "Sewer-Cam Combo",
+      "path": "/archetype/legacy-sewer-cam-combo",
+      "displayed_deck_count": 96,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-sewer-cam-combo?format=legacy",
+      "deck_id": "8027950",
+      "deck_date": "2026-10-31",
+      "cards": [
+        {
+          "quantity": 1,
+          "name": "Legion Extruder",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Phyrexian Dragon Engine",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Agatha's Soul Cauldron",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Arid Mesa",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Arena of Glory",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Chromatic Star",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Lotus Petal",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Scalding Tarn",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Pyrite Spellbomb",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Mountain",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Goblin Welder",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Skateboard",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Mox Opal",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Wooded Foothills",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Emry, Lurker of the Loch",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Melded Moxite",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Seat of the Synod",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Mishra's Bauble",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Cori-Steel Cutter",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Kappa Cannoneer",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Lion's Eye Diamond",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Sewer-veillance Cam",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Goblin Engineer",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Volcanic Island",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Urza's Saga",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Bloodstained Mire",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Damping Sphere",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Disruptor Flute",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Pithing Needle",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Boomerang Basics",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Torpor Orb",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Flusterstorm",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Kappa Cannoneer",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Lost in the Maze",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Tormod's Crypt",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Abrade",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Haywire Mite",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "3f59eae31ac9302b1dc8b9e4a27311925466aaa28edcd090ea60bf3b9b2acd9a"
+    },
+    {
+      "rank": 13,
+      "archetype": "Death and Taxes (Yorion) - Black/White",
+      "path": "/archetype/legacy-death-and-taxes-yorion-black-white-468d6491-e6a9-46c8-b9fb-da35bfca78fa",
+      "displayed_deck_count": 92,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-death-and-taxes-yorion-black-white-468d6491-e6a9-46c8-b9fb-da35bfca78fa?format=legacy",
+      "deck_id": "8027962",
+      "deck_date": "2026-10-31",
+      "cards": [
+        {
+          "quantity": 1,
+          "name": "Flickerwisp",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Scrubland",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Swamp",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Lion Sash",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Phelia, Exuberant Shepherd",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Witch Enchanter",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Prismatic Vista",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Thoughtseize",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Arid Mesa",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Flagstones of Trokair",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Skyclave Apparition",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Swords to Plowshares",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Meteor Sword",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Karakas",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Wasteland",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Orcish Bowmasters",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Recruiter of the Guard",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Stoneforge Mystic",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Canoptek Scarab Swarm",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Shadowy Backstreet",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "White Orchid Phantom",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Cloak and Dagger, Entwined",
+          "zone": "main"
+        },
+        {
+          "quantity": 5,
+          "name": "Plains",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Solitude",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Boggart Trawler",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Aether Vial",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Overlord of the Balemurk",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Pre-War Formalwear",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Marsh Flats",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Surgical Extraction",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Disruptor Flute",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Faerie Macabre",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Deafening Silence",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Duress",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Wrath of the Skies",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Containment Priest",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Yorion, Sky Nomad",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "0e91a3e4b3cd76c753ddddd5b9bb155f45557171990ef09c9f7c7a46bc5d2200"
+    },
+    {
+      "rank": 14,
+      "archetype": "Rakdos Reanimator",
+      "path": "/archetype/legacy-rakdos-reanimator",
+      "displayed_deck_count": 64,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-rakdos-reanimator?format=legacy",
+      "deck_id": "8027959",
+      "deck_date": "2026-10-31",
+      "cards": [
+        {
+          "quantity": 4,
+          "name": "Reanimate",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Collective Brutality",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Swamp",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Thoughtseize",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Badlands",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Raph & Mikey, Troublemakers",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Underground Sea",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Griselbrand",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Lotus Petal",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Atraxa, Grand Unifier",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Dark Ritual",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Polluted Delta",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Undercity Sewers",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Verdant Catacombs",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Koma, World-Eater",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Faithless Looting",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Cabal Therapy",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Raucous Theater",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Animate Dead",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Shallow Grave",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Archon of Cruelty",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Unmask",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Bloodstained Mire",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Surgical Extraction",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 4,
+          "name": "Stronghold Gambit",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Hexing Squelcher",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 4,
+          "name": "Show and Tell",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Archon of Cruelty",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "07123f9d6b99b6b0f23c1cf75a32b3fe40ecea089ae5ce20f1f6b213b29888a7"
+    },
+    {
+      "rank": 15,
+      "archetype": "Tron",
+      "path": "/archetype/legacy-tron",
+      "displayed_deck_count": 55,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-tron?format=legacy",
+      "deck_id": "8035567",
+      "deck_date": "2026-11-07",
+      "cards": [
+        {
+          "quantity": 4,
+          "name": "Urza's Mine",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Urza's Tower",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Ugin, Eye of the Storms",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Kozilek's Command",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Stock Up",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Petrified Hamlet",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Sink into Stupor",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "The One Ring",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Planar Nexus",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Island",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Force of Negation",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Urza's Power Plant",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Karn, the Great Creator",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Force of Will",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Grim Monolith",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Giant's Boulder",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Flow State",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Eldrazi Confluence",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Ensnaring Bridge",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Invasion Submersible",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Mycosynth Lattice",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Extinguisher Battleship",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Rest in Peace",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Hexing Squelcher",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Toxic Deluge",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Tormod's Crypt",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "The One Ring",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Argentum Masticore",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Dismember",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Disruptor Flute",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "948ecc2c020b943735f9c0bcb9e013aecf98e49faea6b77c34a70d8362ab9e66"
+    },
+    {
+      "rank": 16,
+      "archetype": "The EPIC Storm",
+      "path": "/archetype/legacy-the-epic-storm",
+      "displayed_deck_count": 54,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-the-epic-storm?format=legacy",
+      "deck_id": "8035578",
+      "deck_date": "2026-11-07",
+      "cards": [
+        {
+          "quantity": 1,
+          "name": "Raucous Theater",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Badlands",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Taiga",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Underground Sea",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Urza's Saga",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Verdant Catacombs",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Scalding Tarn",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Lion's Eye Diamond",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Lotus Petal",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Chrome Mox",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Mox Opal",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Giant's Boulder",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Pyrite Spellbomb",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Dark Ritual",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Beseech the Mirror",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Echo of Eons",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Burning Wish",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Gamble",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Song of Creation",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Gaea's Will",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Tendrils of Agony",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Veil of Summer",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Thoughtseize",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Boseiju, Who Endures",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Hexing Squelcher",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Thoughtseize",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 4,
+          "name": "Boomerang Basics",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Empty the Warrens",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Haywire Mite",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Tendrils of Agony",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Peer into the Abyss",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Beseech the Mirror",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Echo of Eons",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "ebdada9e82494fc02f576a7303482332dca60729b2833904cd23c0fb39da770c"
+    },
+    {
+      "rank": 17,
+      "archetype": "Elves",
+      "path": "/archetype/legacy-elves",
+      "displayed_deck_count": 49,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-elves?format=legacy",
+      "deck_id": "8035551",
+      "deck_date": "2026-11-07",
+      "cards": [
+        {
+          "quantity": 3,
+          "name": "Allosaurus Shepherd",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Atraxa, Grand Unifier",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Badgermole Cub",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Bayou",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Boseiju, Who Endures",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Collector Ouphe",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Craterhoof Behemoth",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Dryad Arbor",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Eladamri, Korvecdal",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Forest",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Formidable Speaker",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Fyndhorn Elves",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Gaea's Cradle",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Green Sun's Zenith",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Llanowar Elves",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Misty Rainforest",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Natural Order",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Once Upon a Time",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Quirion Ranger",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Temur Sabertooth",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Verdant Catacombs",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Vibrance",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Windswept Heath",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Wirewood Symbiote",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Wooded Foothills",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Allosaurus Shepherd",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Assassin's Trophy",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Choke",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Endurance",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Force of Vigor",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Grist, the Hunger Tide",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 4,
+          "name": "Leyline of the Void",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Progenitus",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Reclamation Sage",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Snuff Out",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "c963519f3e52a4738ed0d6202996e8f5d4b14aa6b242748fb4be67a71477d9df"
+    },
+    {
+      "rank": 18,
+      "archetype": "Mardu Energy",
+      "path": "/archetype/legacy-mardu-energy",
+      "displayed_deck_count": 44,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-mardu-energy?format=legacy",
+      "deck_id": "8034131",
+      "deck_date": "2026-11-07",
+      "cards": [
+        {
+          "quantity": 4,
+          "name": "Arid Mesa",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Amped Raptor",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Ocelot Pride",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Badlands",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Cabal Therapy",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Elegant Parlor",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Goblin Bombardment",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Plateau",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Karakas",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Thoughtseize",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Wasteland",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Swords to Plowshares",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Orcish Bowmasters",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Scrubland",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Shadowy Backstreet",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Silent Clearing",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Static Prison",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Plains",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Voice of Victory",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Prismatic Ending",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Ajani, Nacatl Pariah",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Guide of Souls",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Marsh Flats",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Containment Priest",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Mindbreak Trap",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Deafening Silence",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Stony Silence",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 4,
+          "name": "Leyline of the Void",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Red Elemental Blast",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Clarion Conqueror",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "ff1c142c82ca7e1507bfa554904d7349ed525f43e00840e35856fa8afc392040"
+    },
+    {
+      "rank": 19,
+      "archetype": "Jeskai Control",
+      "path": "/archetype/legacy-jeskai-control",
+      "displayed_deck_count": 42,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-jeskai-control?format=legacy",
+      "deck_id": "8027966",
+      "deck_date": "2026-10-31",
+      "cards": [
+        {
+          "quantity": 2,
+          "name": "Forth Eorlingas!",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Tundra",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Flame of Anor",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Flooded Strand",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Force of Will",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Prismatic Vista",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Volcanic Island",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Back to Basics",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Swords to Plowshares",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Tamiyo, Inquisitive Student",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Snapcaster Mage",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Ponder",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Scalding Tarn",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Mystic Sanctuary",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Mountain",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Flow State",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Force of Negation",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Island",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Thundertrap Trainer",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Brainstorm",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Prismatic Ending",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Wrath of the Skies",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Lorien Revealed",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Plains",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Pyroblast",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Force of Negation",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Consign to Memory",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Flusterstorm",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Deafening Silence",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Wrath of the Skies",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Hydroblast",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Rest in Peace",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Erode",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Lavinia, Azorius Renegade",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "722293daeeec08ae8d25c90426ab2bf713501db98215b50436a8ec15f0cbcf8d"
+    },
+    {
+      "rank": 20,
+      "archetype": "Azorius Tempo",
+      "path": "/archetype/legacy-azorius-tempo-9bd90024-e52f-4284-821d-f037ed910a44",
+      "displayed_deck_count": 36,
+      "status": "featured_only",
+      "source": "https://www.mtggoldfish.com/archetype/legacy-azorius-tempo-9bd90024-e52f-4284-821d-f037ed910a44?format=legacy",
+      "deck_id": "8038090",
+      "deck_date": "2026-11-11",
+      "cards": [
+        {
+          "quantity": 4,
+          "name": "Swords to Plowshares",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Daze",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Flooded Strand",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Stifle",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Stifle",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Misty Rainforest",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Meticulous Archive",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Rest in Peace",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Quantum Riddler",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Ponder",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Plains",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Prismatic Ending",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Phelia, Exuberant Shepherd",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Island",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Scalding Tarn",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Island",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Force of Will",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Tamiyo, Inquisitive Student",
+          "zone": "main"
+        },
+        {
+          "quantity": 3,
+          "name": "Tundra",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Brainstorm",
+          "zone": "main"
+        },
+        {
+          "quantity": 4,
+          "name": "Wasteland",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Karakas",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Windswept Heath",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Teferi, Time Raveler",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Triumph of Saint Katherine",
+          "zone": "main"
+        },
+        {
+          "quantity": 1,
+          "name": "Daze",
+          "zone": "main"
+        },
+        {
+          "quantity": 2,
+          "name": "Containment Priest",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Harbinger of the Seas",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Erode",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Rest in Peace",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Harbinger of the Seas",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Lavinia, Azorius Renegade",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 2,
+          "name": "Hydroblast",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 3,
+          "name": "Wrath of the Skies",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Force of Negation",
+          "zone": "sideboard"
+        },
+        {
+          "quantity": 1,
+          "name": "Prismatic Ending",
+          "zone": "sideboard"
+        }
+      ],
+      "source_sha256": "18aff762f17ffb4fcfa5ff2ec3b39b30de67105d366f71e0778362571a7c3203"
+    }
+  ]
+}

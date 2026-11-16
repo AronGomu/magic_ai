@@ -1,0 +1,170 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "devourPartial",
+  "source": {
+    "engine": "project",
+    "revision": "schema-41",
+    "file": "crates/mtg-runner/tests/common/devour.rs",
+    "method": "devourPartial",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Zulaport Cutthroat",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Grizzly Bears",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Gluttonous Slime",
+        "owner": "One",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 3,
+          "mana": "Green"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 4,
+          "mana": "Green"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 5,
+          "mana": "Green"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastCreature": {
+          "spell": 6,
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "Devour": {
+              "creatures": [
+                1
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 11,
+      "life": [
+        21,
+        19
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "BeginningCombat",
+      "creatures": [
+        {
+          "object": 2,
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "object": 10,
+          "power": 3,
+          "toughness": 3,
+          "damage": 0
+        }
+      ],
+      "hand_sizes": [
+        0,
+        0
+      ],
+      "library_sizes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "url": "https://api.scryfall.com/cards/named?exact=Great+Furnace",
+  "status": 200,
+  "captured_at": "2026-11-15T06:03:25.639550+00:00",
+  "sha256": "d7334766799d409aa7e267d0d848517d701c159121c207b00c9eb91e5cacd07c"
+}

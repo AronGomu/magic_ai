@@ -1,0 +1,44 @@
+{
+  "scope": "Eight Thoughtseize cast/final and public reveal/choice scenarios. No complete-card/deck qualification.",
+  "inputs": {
+    "fixtures/thoughtseize/seizeArtifact.json": "61ba99e74af5c984fa4e640d4c9391442cd640180a215c00e19177a6e0948fe3",
+    "fixtures/thoughtseize/seizeChoosePonder.json": "d520a2ded55b922f503f0fc3ed36366d0365825e23d4d6b281eb9551887ee578",
+    "fixtures/thoughtseize/seizeCountered.json": "bfe7e575cfda6570122283f56a32f9285ac378817d196ec4d9f2e3a45b1ebf7a",
+    "fixtures/thoughtseize/seizeCreature.json": "afa300b8e2468e0e9084dfc63c1d9ceab7c11e710150dcc87e1ac1291455fe8e",
+    "fixtures/thoughtseize/seizeEmpty.json": "14067f6a3ae6a5e79f26989024b8d71eda259192f63f883e61e20422bb813589",
+    "fixtures/thoughtseize/seizeLands.json": "99779bbde0275b7540f111557755857be63ca9db73762e98999b99d9bad7f271",
+    "fixtures/thoughtseize/seizeOpponent.json": "f59b75e553330ff33488590a6257c36258c90b0fc5e51783a4b11e285873ea00",
+    "fixtures/thoughtseize/seizeSelf.json": "08dc70f0e1fa5955d63cafab906f1ccf9d762d2419e05cf85056a5682f5bcdb6"
+  },
+  "comparison": "artifacts/differential/thoughtseize-comparison.json",
+  "comparison_sha256": "cee3791027b279c02f867d14fff7d17a6d63cb4b33793eba641ad51a2d1a680e",
+  "reference_provenance": "artifacts/thoughtseize-reference-provenance.json",
+  "reference_provenance_sha256": "892d2164b3a4ed3bc8f9c32ad7253557fb255787acf0664d0b2b9a02ee99d979",
+  "rules_recording_schema": 27,
+  "recordings": {
+    "artifacts/differential/rust/seizeArtifact-38a76194ab4fdc89987e181a3e76eed40e9313f52e6658359070c6f44ec5376f.json": "38a76194ab4fdc89987e181a3e76eed40e9313f52e6658359070c6f44ec5376f",
+    "artifacts/differential/rust/seizeChoosePonder-c11c8957978cfa2159058016c774c9ad1e4b99169933fe65e40d242934b6fc07.json": "c11c8957978cfa2159058016c774c9ad1e4b99169933fe65e40d242934b6fc07",
+    "artifacts/differential/rust/seizeCountered-b89f7cc7120c958fde87747a79086b8ad75667055a8319f4a671bbe749497767.json": "b89f7cc7120c958fde87747a79086b8ad75667055a8319f4a671bbe749497767",
+    "artifacts/differential/rust/seizeCreature-1aad2db62c3dd282ff72fad27c0af566fbf0cee8bb87b8d20c2fa52fe7a4982f.json": "1aad2db62c3dd282ff72fad27c0af566fbf0cee8bb87b8d20c2fa52fe7a4982f",
+    "artifacts/differential/rust/seizeEmpty-507b1236df183d5dc19e237af103d93f7141a3fae885a4ac392240212a68e570.json": "507b1236df183d5dc19e237af103d93f7141a3fae885a4ac392240212a68e570",
+    "artifacts/differential/rust/seizeLands-ebbf1b4b8a1cbe9d2b802a892b34967b5e33d31f379f82ca6efe2f52a4d8516e.json": "ebbf1b4b8a1cbe9d2b802a892b34967b5e33d31f379f82ca6efe2f52a4d8516e",
+    "artifacts/differential/rust/seizeOpponent-5cb51439de4e9f8fc9d1cf4663a30255188e137e4911f579f0fde1e444eaa258.json": "5cb51439de4e9f8fc9d1cf4663a30255188e137e4911f579f0fde1e444eaa258",
+    "artifacts/differential/rust/seizeSelf-59844b158965541f7b832adc1e8b7f671b7deff78f76ac31d4d2f9f090edbb1c.json": "59844b158965541f7b832adc1e8b7f671b7deff78f76ac31d4d2f9f090edbb1c"
+  },
+  "fresh_native_tests": {
+    "xmage": 8,
+    "forge": 8
+  },
+  "original_tests": {
+    "xmage_before_implementation": 2,
+    "forge_before_implementation": 2,
+    "xmage_supplementary_after_implementation": 6
+  },
+  "additional_rust_coverage": "Either caster/target, illegal-choice and target/timing rejection, transaction rollback, ability source lifetime, lethal life-loss timing, policy routing, public reveal GUI with inspection independence, replay tamper detection.",
+  "unqualified": [
+    "discard replacements and triggers (including Loxodon Smiter and madness)",
+    "player targeting restrictions, life-loss replacements and continuous type changes",
+    "policy valuation, self-discard strategy and retained historical hand knowledge",
+    "complete selected-deck and manual-client qualification"
+  ]
+}

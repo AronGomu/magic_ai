@@ -1,0 +1,118 @@
+{
+  "scope": "Two upstream Zulaport translations and six devour boundaries match both pinned native engines within the recorded shared projection. Whole-card/deck qualification remains open.",
+  "original_test_receipt": {
+    "path": "artifacts/death-boundary-reference-original/xmage/receipt.json",
+    "sha256": "919fd4964ce2cb2a0cf99ce2d7f2b8e5b5122e2e55073a1c18be58c7de03bcba"
+  },
+  "original_fixtures": [
+    {
+      "path": "fixtures/devour/zulaportDies.json",
+      "sha256": "09e466c766ae8cf218f39f7f72b0745c6a3d5ded379052ce2b35f6bd9c838b27"
+    },
+    {
+      "path": "fixtures/devour/zulaportDevoured.json",
+      "sha256": "c98f4fd82fe7cc728d1af54badb47a3a5e19c12e3bc05679717bf62b2be0195f"
+    }
+  ],
+  "inspection": {
+    "path": "artifacts/devour-inspection/inspection.json",
+    "sha256": "441f903d418d44c6b09fc9768919473be12ea338d2183eaffec2dfddfbd36bc1"
+  },
+  "local_scenarios": [
+    {
+      "name": "devourDecline",
+      "fixture": {
+        "path": "fixtures/devour/devourDecline.json",
+        "sha256": "4533ae006d512e6ca93d252a5b23885cc4aefac0b796df727e68dfb69b0a9138"
+      },
+      "recording": {
+        "path": "artifacts/devour-views/devourDecline/recording.json",
+        "sha256": "7ea642cc27b25e853595151fc36236865c6bd4f1fb76ee1d8f32147f1534a95f"
+      }
+    },
+    {
+      "name": "devourExiled",
+      "fixture": {
+        "path": "fixtures/devour/devourExiled.json",
+        "sha256": "ff13dd0d88c1a96914760bb000fe9b2954187d8ae2019b18c2a8bd2e564220ce"
+      },
+      "recording": {
+        "path": "artifacts/devour-views/devourExiled/recording.json",
+        "sha256": "a3d16b645449d1ec6d37a54149c70d7eebb5e13dc96c2e44318150648deb3311"
+      }
+    },
+    {
+      "name": "devourFlash",
+      "fixture": {
+        "path": "fixtures/devour/devourFlash.json",
+        "sha256": "b1d75523b0a1ae966037e6b3ca1e3e611ab25812bab73721a92f46e491c51617"
+      },
+      "recording": {
+        "path": "artifacts/devour-views/devourFlash/recording.json",
+        "sha256": "9e116ec17969a0f886f5c7794a3aefe99fda95403ab312d323523812e01f9517"
+      }
+    },
+    {
+      "name": "devourNoGain",
+      "fixture": {
+        "path": "fixtures/devour/devourNoGain.json",
+        "sha256": "6b21530c8ada49add8e0550f8b5aadc69af10bda7d618bfdf17a1c4e59fd8968"
+      },
+      "recording": {
+        "path": "artifacts/devour-views/devourNoGain/recording.json",
+        "sha256": "723a8eb36e6b2a4bbe675c194a17b381069ac0bd637b166d9dbaedf9210db64c"
+      }
+    },
+    {
+      "name": "devourOverlap",
+      "fixture": {
+        "path": "fixtures/devour/devourOverlap.json",
+        "sha256": "d9d28898bb3c646b563185a77dc397ca39a62f6e5de7aa209bb599ef81633d58"
+      },
+      "recording": {
+        "path": "artifacts/devour-views/devourOverlap/recording.json",
+        "sha256": "fd3a2496a0245e71b44fc23b576a209582b0f5fa79537149b725685aff5233b2"
+      }
+    },
+    {
+      "name": "devourPartial",
+      "fixture": {
+        "path": "fixtures/devour/devourPartial.json",
+        "sha256": "857655ab4f99fc96ca386e320e6bffebbf0eff867167008d62e12d44a014d1ed"
+      },
+      "recording": {
+        "path": "artifacts/devour-views/devourPartial/recording.json",
+        "sha256": "1f920ecca5d26c5365a88ffc15180b3937544a13776fde3e063053db2439b038"
+      }
+    },
+    {
+      "name": "zulaportDevoured",
+      "fixture": {
+        "path": "fixtures/devour/zulaportDevoured.json",
+        "sha256": "c98f4fd82fe7cc728d1af54badb47a3a5e19c12e3bc05679717bf62b2be0195f"
+      },
+      "recording": {
+        "path": "artifacts/devour-views/zulaportDevoured/recording.json",
+        "sha256": "20be1657c964f9b1b3d894e46ab1b116b677725159d2e2c4b9e2eb7285013085"
+      }
+    },
+    {
+      "name": "zulaportDies",
+      "fixture": {
+        "path": "fixtures/devour/zulaportDies.json",
+        "sha256": "09e466c766ae8cf218f39f7f72b0745c6a3d5ded379052ce2b35f6bd9c838b27"
+      },
+      "recording": {
+        "path": "artifacts/devour-views/zulaportDies/recording.json",
+        "sha256": "1fb8f36bbcf7e806287fe6b02b0569b3790c779c53fa219fe102a15fe4a478c2"
+      }
+    }
+  ],
+  "native_comparison_complete": true,
+  "whole_card_or_deck_certified": false,
+  "native_comparison": {
+    "path": "artifacts/devour-comparison/first/comparison.json",
+    "sha256": "bacc7a3b27de609317577074710adbaeadb3ec10fcede3d3f075456f3520988f"
+  },
+  "original_shared_native_comparison": "matched both native engines within the shared projection"
+}

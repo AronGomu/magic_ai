@@ -1,0 +1,280 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "dauthiReadyNew",
+  "source": {
+    "engine": "magic-ai",
+    "revision": "schema-38",
+    "file": "crates/mtg-runner/tests/common/dauthi_readiness.rs",
+    "method": "dauthiReadyNew",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Dauthi Voidwalker",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Swamp",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Swamp",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "Two",
+        "zone": "Library"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 2,
+          "mana": "Black"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 3,
+          "mana": "Black"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastCreature": {
+          "spell": 1,
+          "payment": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "DeclareAttackers": {
+          "attackers": []
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "DeclareAttackers": {
+          "attackers": []
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "ActivateSacrifice": {
+          "source": 7,
+          "sacrifice": 7,
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 5,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": null,
+      "creatures": [
+        {
+          "object": 7,
+          "power": 3,
+          "toughness": 2,
+          "damage": 0
+        }
+      ],
+      "hand_sizes": null,
+      "library_sizes": null
+    },
+    {
+      "checkpoint": 38,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": null,
+      "creatures": [],
+      "hand_sizes": null,
+      "library_sizes": null
+    }
+  ]
+}

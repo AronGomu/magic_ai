@@ -1,0 +1,706 @@
+{
+  "scope": "Four project-authored Dauthi boundaries compared with both pinned native engines; not upstream method translations or whole-card qualification",
+  "schema": 38,
+  "local_verification": "artifacts/dauthi-boundary-views/verification.json",
+  "comparison": "artifacts/dauthi-boundary-comparison/first/comparison.json",
+  "scenarios": [
+    {
+      "scenario": "dauthiBoundaryEmpty",
+      "input": "fixtures/dauthi-boundary/dauthiBoundaryEmpty.json",
+      "input_sha256": "d7dbdb547613a3b03f8f4c19412231c1974c76bfb00676e1aaef285976aa4a00",
+      "recording": "artifacts/dauthi-boundary-views/dauthiBoundaryEmpty/recording.json",
+      "recording_sha256": "41844cd6c7d86ef13f547370f4c6d7308907347d487a3ffd9d0085533f54f5eb",
+      "checkpoints": 4,
+      "perspectives": [
+        {
+          "checkpoint": 0,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryEmpty/000-one.json",
+          "sha256": "dae2e5a271d444d4d3e2c3cea1e954d1c4fc65534f3287505cf993991e40179f"
+        },
+        {
+          "checkpoint": 0,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryEmpty/000-two.json",
+          "sha256": "62104d6509671440e07a22ed5199889bb9ecf54b5b28003062a7561c9f8eac1b"
+        },
+        {
+          "checkpoint": 1,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryEmpty/001-one.json",
+          "sha256": "4415f6fe2a7bebc4b83943653ebbb096a42487dc2d2d7aa743f0d10c1f06e568"
+        },
+        {
+          "checkpoint": 1,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryEmpty/001-two.json",
+          "sha256": "01fb716f61b0f3d76fbc8a7f122b35b2002dfa5bb38ec5ef5ee2a6c91f297bf8"
+        },
+        {
+          "checkpoint": 2,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryEmpty/002-one.json",
+          "sha256": "cc1e98699a97f2bcf091542cc8376eabc081c2ee7256275a61ff029e38dc7dbe"
+        },
+        {
+          "checkpoint": 2,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryEmpty/002-two.json",
+          "sha256": "07adfb6e23dad0801e6c6a69ea1ac14284febb6861d01bbbaa9e4f6943ce53e6"
+        },
+        {
+          "checkpoint": 3,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryEmpty/003-one.json",
+          "sha256": "8dc11d5cf8dac799dec8307994782a89a3f86dbe2d2e51aed87cc1adcb7ab4a3"
+        },
+        {
+          "checkpoint": 3,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryEmpty/003-two.json",
+          "sha256": "3537248f4eb456b6a4c6a35e7f4215ee841d5eaf3f3a0ee12080aee2bb0f9e7b"
+        }
+      ]
+    },
+    {
+      "scenario": "dauthiBoundaryExpires",
+      "input": "fixtures/dauthi-boundary/dauthiBoundaryExpires.json",
+      "input_sha256": "312c53d6ab3f105bee6aeb74adb0991f783522d59a25a0100422d495df904fd8",
+      "recording": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/recording.json",
+      "recording_sha256": "992ba2f5a37b8922e3d36701a51e8d9c696bfabae7f138985c7dfbdbc35c2793",
+      "checkpoints": 22,
+      "perspectives": [
+        {
+          "checkpoint": 0,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/000-one.json",
+          "sha256": "66bc39b27648adeccfb332962d25d20e8d3c79468ea5662f61ca3cfb3fee0be8"
+        },
+        {
+          "checkpoint": 0,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/000-two.json",
+          "sha256": "2800876683d53b14018b0fdae311c5c4d3bbaa06a262baeccabc52513bd91c2e"
+        },
+        {
+          "checkpoint": 1,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/001-one.json",
+          "sha256": "1851ae07449e11704d9545d64c5736c4e71e7930221bb7f4e30f605a6181e5d3"
+        },
+        {
+          "checkpoint": 1,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/001-two.json",
+          "sha256": "75a70cdd5f13f6340258c95890332e9a2186ecf0845c8a2e00614fc1e2e19458"
+        },
+        {
+          "checkpoint": 2,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/002-one.json",
+          "sha256": "ada7750716825485f217ba4733c9428ab246a1fcd1a0d08e9925281902cf18c3"
+        },
+        {
+          "checkpoint": 2,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/002-two.json",
+          "sha256": "eed830db2258feed270412dd18db57c292b1b8c48271116fcd2a5a1524ad6759"
+        },
+        {
+          "checkpoint": 3,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/003-one.json",
+          "sha256": "dcb14b899a5a8fc45ee468e2c74d5222c27e7e4e6bc842876df634f450451957"
+        },
+        {
+          "checkpoint": 3,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/003-two.json",
+          "sha256": "f98b6613965320cf9d80768b3252b2a4e73b627987591585789ad28a8b8be740"
+        },
+        {
+          "checkpoint": 4,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/004-one.json",
+          "sha256": "d4f092b7faffcb8101c77ad02c0fc02d32369b46288f7ea80cc6cfedb2ed81b9"
+        },
+        {
+          "checkpoint": 4,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/004-two.json",
+          "sha256": "8717c3ad2d152ce3450fb7768791b0d2c293da4607c23b4ad0836e15ad88dadd"
+        },
+        {
+          "checkpoint": 5,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/005-one.json",
+          "sha256": "eaf47d50f6f0af93945bdc3967afa917b0e7c74ddcf7b0baddd8e6619c6c7ee2"
+        },
+        {
+          "checkpoint": 5,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/005-two.json",
+          "sha256": "29fafced06467e0ab835c6b54c347063a5decf9d720e5136af07831be67819c6"
+        },
+        {
+          "checkpoint": 6,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/006-one.json",
+          "sha256": "300b1d24bd3efbdf2fa5243ac6f97220aa3f45fce4f360033e5219027d09ecae"
+        },
+        {
+          "checkpoint": 6,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/006-two.json",
+          "sha256": "b44c5abc5be64037fcaebd39a0aa922d4f9d5af3009c032b4c21c49bca77fb90"
+        },
+        {
+          "checkpoint": 7,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/007-one.json",
+          "sha256": "d041f31a44fce28e4ced5b375089dc7229df41370b6e67023be147fa279370b1"
+        },
+        {
+          "checkpoint": 7,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/007-two.json",
+          "sha256": "6b3c6b39c3cae45a7ef1fa9e1f39762bb0016ca1bcee5b77acb2654883f4e4ab"
+        },
+        {
+          "checkpoint": 8,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/008-one.json",
+          "sha256": "7e3f215c727a250c5946ffdd71f6921292114132c79b3d340e8fd645bdfd71c3"
+        },
+        {
+          "checkpoint": 8,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/008-two.json",
+          "sha256": "181b83799b20fd3f9761fe886c4c6f821d16615ac6739c1a024e13dc9ac01d83"
+        },
+        {
+          "checkpoint": 9,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/009-one.json",
+          "sha256": "95127845e7a4797e99af2006665d8b8fff808fade881de0f21b66de51451add0"
+        },
+        {
+          "checkpoint": 9,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/009-two.json",
+          "sha256": "c14ca8d44efa14fb5cb1d172dfdd3c8b7ad9164eba90cefffef8663d8e9940d3"
+        },
+        {
+          "checkpoint": 10,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/010-one.json",
+          "sha256": "039b42023d7bdf61de8fd082537d68a1a1395266d03817eb2cf30edfff46cbbb"
+        },
+        {
+          "checkpoint": 10,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/010-two.json",
+          "sha256": "b6b2b570a854db3ba5dccaa34d559951304995b4d586320c0cf8221332ec7e28"
+        },
+        {
+          "checkpoint": 11,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/011-one.json",
+          "sha256": "aee8316c97e3deafb4a994e797505a03b43f15e9711d1d6d092a892e7de0b890"
+        },
+        {
+          "checkpoint": 11,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/011-two.json",
+          "sha256": "29ba061ff6c98c37cdd0c208582fc61e13038a31b531665de35eddadd125b30a"
+        },
+        {
+          "checkpoint": 12,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/012-one.json",
+          "sha256": "45177151b1d3b1bc4bdb08e7cd7739a2c287cb988d6c9e7ceeae76109ae8589e"
+        },
+        {
+          "checkpoint": 12,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/012-two.json",
+          "sha256": "7e87c29a7729a27e8ffb860dac423073473681e0d0fd824b531a43b72da92698"
+        },
+        {
+          "checkpoint": 13,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/013-one.json",
+          "sha256": "d0047e5e00e728d7e09a73a74e097771634c5c12b5f7557fb0abee381259008a"
+        },
+        {
+          "checkpoint": 13,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/013-two.json",
+          "sha256": "b2a0414ad20e2bdbc57fed52d155fc1c6f6b29b15995c8dc43b41948bcf7452d"
+        },
+        {
+          "checkpoint": 14,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/014-one.json",
+          "sha256": "af96593e8c4cb4f6ccf7ec8fe8c1096976a3045bcd1e889285cae59061ce5fc3"
+        },
+        {
+          "checkpoint": 14,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/014-two.json",
+          "sha256": "21e0e319d0ace334d61d307e712ede56e946b3ad805f50ca4d697e3aa82f8286"
+        },
+        {
+          "checkpoint": 15,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/015-one.json",
+          "sha256": "f9af63ef8ddbc69213b17fc96f44117cfe925604593254fd1ad67a42e9ba6d5f"
+        },
+        {
+          "checkpoint": 15,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/015-two.json",
+          "sha256": "9cb466ea029dc5a446a3691ad06e13a3c2b9a2144d5e7ce65f90629ce773335f"
+        },
+        {
+          "checkpoint": 16,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/016-one.json",
+          "sha256": "e2298492e3fbe105d7ccf28b7eadeef4db36b3f8364d8c8ef03dfac01faaec22"
+        },
+        {
+          "checkpoint": 16,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/016-two.json",
+          "sha256": "0889c1f633237fb75e78b0cc71a07cfce8990da578d7be380d0902a4fcc5a93a"
+        },
+        {
+          "checkpoint": 17,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/017-one.json",
+          "sha256": "82726b7747f6ecb185cc3f725194076f8c5f84adf0d70121b7fac9b70dc3e328"
+        },
+        {
+          "checkpoint": 17,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/017-two.json",
+          "sha256": "459f514c4ae11c3f6ea40a281070019a64cfb4a42355bb13e6930a04af14823b"
+        },
+        {
+          "checkpoint": 18,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/018-one.json",
+          "sha256": "e48fa5410cb7c58a198272eaba967a30ecb9502bdd31b0b82f2473eda640587c"
+        },
+        {
+          "checkpoint": 18,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/018-two.json",
+          "sha256": "0e0bd2fe677ceb78421485a56c0292b0f63a0ec755bb34b2b36f88130b52127c"
+        },
+        {
+          "checkpoint": 19,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/019-one.json",
+          "sha256": "ffc5d1aafe02c07e65a769c77f2a5030a7d79eca0cd8a05283ba1e7ff26c1faf"
+        },
+        {
+          "checkpoint": 19,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/019-two.json",
+          "sha256": "170596d0d4703903b398007def99deddd1a37c223532d127a23b65f2375dd5ee"
+        },
+        {
+          "checkpoint": 20,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/020-one.json",
+          "sha256": "f0835d58620afb2cdc8339f210d7f432ec3ab4b67a2ed8a4fafe9f801d161b99"
+        },
+        {
+          "checkpoint": 20,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/020-two.json",
+          "sha256": "8e82516ff1a3378149fe9bb496ced52d05a799b86cdd004b61656282a9292366"
+        },
+        {
+          "checkpoint": 21,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/021-one.json",
+          "sha256": "8375999232e0d7a4d24049f5300e66c42c9d495d500d2341e7d6f34d6c2d9aca"
+        },
+        {
+          "checkpoint": 21,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryExpires/021-two.json",
+          "sha256": "92afa9badf2ce42a85aac45c90e525f118a218514c8c56e3dc13a928109bce9b"
+        }
+      ]
+    },
+    {
+      "scenario": "dauthiBoundaryReexiled",
+      "input": "fixtures/dauthi-boundary/dauthiBoundaryReexiled.json",
+      "input_sha256": "de21dbc6bd155270d60487505b79f6eae99dc360c70f20da9b806b211153bfdb",
+      "recording": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/recording.json",
+      "recording_sha256": "fa7ee0549ed516704396f589686bd7a35cdd98e794a6c710336eee1a309b607a",
+      "checkpoints": 17,
+      "perspectives": [
+        {
+          "checkpoint": 0,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/000-one.json",
+          "sha256": "2d9c1cd1c86325d9d5b2eb57f4019a5550589674b8438f7d4633e9539987dcb9"
+        },
+        {
+          "checkpoint": 0,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/000-two.json",
+          "sha256": "e7304ab0a8bba4df9c0bd8a0d9efc01cd65ba9bf4bb9f78071156dee8c472cdc"
+        },
+        {
+          "checkpoint": 1,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/001-one.json",
+          "sha256": "4a88787aca7bb821d0579a1c45c769929bb752cdc45f58686eaadb660db78256"
+        },
+        {
+          "checkpoint": 1,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/001-two.json",
+          "sha256": "daa7b428072beca96c3de9567237df1a1548a9e825321bdc2788b6e8198d8496"
+        },
+        {
+          "checkpoint": 2,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/002-one.json",
+          "sha256": "e6734ad084cd2ea94d82e629a940bcd9c439a6ac95096b5d65252169c010f613"
+        },
+        {
+          "checkpoint": 2,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/002-two.json",
+          "sha256": "ae633f3ef31e6ecdb28118a29d02f1840cf8aceb6a9aa0b60d4c79acd752eee5"
+        },
+        {
+          "checkpoint": 3,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/003-one.json",
+          "sha256": "a539d68cac78504bbe701c1bb294411e22c20a8f09c7a01611faec9cdbf69f13"
+        },
+        {
+          "checkpoint": 3,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/003-two.json",
+          "sha256": "651ba0b89e48c786cf5fafdc793f8da73edabdba9bbbda165bea82bc3effb2af"
+        },
+        {
+          "checkpoint": 4,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/004-one.json",
+          "sha256": "c5662e291210710a3c76c86693bb20627cd96b7cc5ab6b35165cfc3202bedbf4"
+        },
+        {
+          "checkpoint": 4,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/004-two.json",
+          "sha256": "97128a22d4f052fbf6317f5ed36150cb672a48da73d7a2c7754cff4598296211"
+        },
+        {
+          "checkpoint": 5,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/005-one.json",
+          "sha256": "4196265c423667d55a117c99c68fa8f71d0badf0686c377bccc9e93f5db9a0ef"
+        },
+        {
+          "checkpoint": 5,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/005-two.json",
+          "sha256": "35966e31813378ffedc6fbb1ed0ac531ea38c3244d312b9156183f5a53b35628"
+        },
+        {
+          "checkpoint": 6,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/006-one.json",
+          "sha256": "3441094cd570a24e0b2280160c90c470a2bd85294be8b7c998cca81aed7fa688"
+        },
+        {
+          "checkpoint": 6,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/006-two.json",
+          "sha256": "c720c52abdb8004c70a9231ad06b08baa3d9054d8cc83a0b592b275c32962659"
+        },
+        {
+          "checkpoint": 7,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/007-one.json",
+          "sha256": "00fd183b23f8a5a8ef101e8f6e7e924d3f8ed86439cf9418cfa2abbfb21dcd0e"
+        },
+        {
+          "checkpoint": 7,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/007-two.json",
+          "sha256": "0806e63d81096cb5ecd66612f6511d100c80bab8f5b7b7f3bfed7b63be567ff4"
+        },
+        {
+          "checkpoint": 8,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/008-one.json",
+          "sha256": "0396468da61c71da058e066879bbbe9250a7891f9192f799e7ca8ea539f20bf4"
+        },
+        {
+          "checkpoint": 8,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/008-two.json",
+          "sha256": "8a0a3f073beac9e7e2b7a5850e77895edf727d44182090a4148ae0c7a2af56df"
+        },
+        {
+          "checkpoint": 9,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/009-one.json",
+          "sha256": "1e553c155cdd0a84675c1ea6f4bde4f23562665073ae89bf2f5dca8d361095e1"
+        },
+        {
+          "checkpoint": 9,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/009-two.json",
+          "sha256": "0b8eeccedb5748549a7ea0e592406d13fa1d0fce46e664f19986f8533eb99f6f"
+        },
+        {
+          "checkpoint": 10,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/010-one.json",
+          "sha256": "c57810e8284d4f031730c37b3af647ed31e8af0397b6ebad98908836a169c25c"
+        },
+        {
+          "checkpoint": 10,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/010-two.json",
+          "sha256": "efe11443c96725394a364d48ab91ab387e40da46d24ec39383f219681ba81948"
+        },
+        {
+          "checkpoint": 11,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/011-one.json",
+          "sha256": "0ec147269c21b72d52315c1b00c2e49e19fbd2726ae295fd863b0efc6cb753b9"
+        },
+        {
+          "checkpoint": 11,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/011-two.json",
+          "sha256": "2437ca0096d77bc151224ed0122da477f08d393c7114ade90f470c6393576eea"
+        },
+        {
+          "checkpoint": 12,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/012-one.json",
+          "sha256": "b4717f703e5136a2db0943a87bb9c0287198419efd3c8a4dd36ef512ffa817ab"
+        },
+        {
+          "checkpoint": 12,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/012-two.json",
+          "sha256": "56d25b30b681e19fa11e039cc4e4b63cd71e9c4f0b998381181e235feabc5c22"
+        },
+        {
+          "checkpoint": 13,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/013-one.json",
+          "sha256": "6ff14a635fced9f0f43aec18b0ff3897bc11bf08a424fc288750044a4cc6494e"
+        },
+        {
+          "checkpoint": 13,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/013-two.json",
+          "sha256": "88a9dd0fdac8bdb08fd676b52cef5dedef30738652f8d301028d6aee6953aaf3"
+        },
+        {
+          "checkpoint": 14,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/014-one.json",
+          "sha256": "e1d91d9a570fa34ff3ff41fb770332e83258b3538d5af76bb0554a0e5eb980a4"
+        },
+        {
+          "checkpoint": 14,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/014-two.json",
+          "sha256": "1749b1d8d6f5b84403e83b2162b90d2895b13bac7358fce0a8b150a0c2710780"
+        },
+        {
+          "checkpoint": 15,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/015-one.json",
+          "sha256": "140e6bc9e4a9dda093d63dcb0c2f125440694b5f192cf998393114a6510c2c35"
+        },
+        {
+          "checkpoint": 15,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/015-two.json",
+          "sha256": "20d0e66c4b615cd2e56fcf400fabf26fd47b7bb14f6c687eb1998a4b9a990143"
+        },
+        {
+          "checkpoint": 16,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/016-one.json",
+          "sha256": "366d213d0c6784680fb5a858ef83e0ebdb7d26295b5cf23936bad1d17dc87c07"
+        },
+        {
+          "checkpoint": 16,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryReexiled/016-two.json",
+          "sha256": "2b1260e9f94d621c0156217ab9e5165faf4d962e4454f57ac176968fdbbb4bb8"
+        }
+      ]
+    },
+    {
+      "scenario": "dauthiBoundaryStifled",
+      "input": "fixtures/dauthi-boundary/dauthiBoundaryStifled.json",
+      "input_sha256": "24b04513d30b8525563c0b4a6ffe6a3a2c404495efbbd7cdbf5c31e971f992a3",
+      "recording": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/recording.json",
+      "recording_sha256": "b6df74333b39758bc4d98e91eeb9ddbaf72cb1de00687e158edaed1a1eaba002",
+      "checkpoints": 11,
+      "perspectives": [
+        {
+          "checkpoint": 0,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/000-one.json",
+          "sha256": "4a1460b5a7d15f4ea034dbec37678b69ee8b4f1b7ec7d31586646f67c25e36ca"
+        },
+        {
+          "checkpoint": 0,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/000-two.json",
+          "sha256": "f70da48de55e3e0373ebb9986652d5bb424bf09f51afdde21409369dd798af8a"
+        },
+        {
+          "checkpoint": 1,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/001-one.json",
+          "sha256": "31fccba6eacb5cedd521cc95a7422f4f1f4a42249c86477c90732705ef8886f8"
+        },
+        {
+          "checkpoint": 1,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/001-two.json",
+          "sha256": "4ab187ca97ce3d5747d3d5261ee29fa6b12f0e63652292fcc6f8ef40300b117d"
+        },
+        {
+          "checkpoint": 2,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/002-one.json",
+          "sha256": "8c1182e61fab5c5505461dead58589309fa266a840f3ecc2488ebe3d5fc7670a"
+        },
+        {
+          "checkpoint": 2,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/002-two.json",
+          "sha256": "247e0c9c3cf6a6920280097b895cf86055bda7318e5efd420843993a3ea7f6cd"
+        },
+        {
+          "checkpoint": 3,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/003-one.json",
+          "sha256": "27163648c56ba49fafd1b1f8f62d55af1ff422557a6fd8fe3fe6215e20dac329"
+        },
+        {
+          "checkpoint": 3,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/003-two.json",
+          "sha256": "90ea5627e915ac75aa01fda04478e7e4c0bae4cdce253ee6428aefa14c28619c"
+        },
+        {
+          "checkpoint": 4,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/004-one.json",
+          "sha256": "b23459a647e6a422142b892b2b07fb271b38874c383790b6309ea2e1c6db88fe"
+        },
+        {
+          "checkpoint": 4,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/004-two.json",
+          "sha256": "e0c4618515e596362b388919934677544b30fb5a2a7dde854d39568c633ff783"
+        },
+        {
+          "checkpoint": 5,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/005-one.json",
+          "sha256": "2bfd75ec2358cf4f2cb7572c2d3b82162ddc708c1a25da0b6eb9bd1acd9c6ed3"
+        },
+        {
+          "checkpoint": 5,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/005-two.json",
+          "sha256": "7a8c2ac1377d4c6926a8c528afc956378da08dc3255de2376099c5cd40acf036"
+        },
+        {
+          "checkpoint": 6,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/006-one.json",
+          "sha256": "948ceb1e7fee9f36263889b684e5631bea880015d70a9760cd2e1a65ef2b80d3"
+        },
+        {
+          "checkpoint": 6,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/006-two.json",
+          "sha256": "6d50dd7de4037cfae39164e21927dce50e331afb0851b4d5fdc170b5cb4398c7"
+        },
+        {
+          "checkpoint": 7,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/007-one.json",
+          "sha256": "1f5d759e7baf54afe58a3dadc2769c906b4c8b1d6df4d91f676e9cab4b05f90b"
+        },
+        {
+          "checkpoint": 7,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/007-two.json",
+          "sha256": "3a6923ccb5f5fcf8d5e90ae125973c3d2b0d777f697f317c043095e1d8b9cf91"
+        },
+        {
+          "checkpoint": 8,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/008-one.json",
+          "sha256": "0bc27a841de0bbddc4819604e3213dda08ff62ff7b49fccf5dfd0ccd89e9969f"
+        },
+        {
+          "checkpoint": 8,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/008-two.json",
+          "sha256": "7658e6b440b78c62196751e5759f6c001a628180e33dc8caf31e0c53e5e10521"
+        },
+        {
+          "checkpoint": 9,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/009-one.json",
+          "sha256": "be1686fcb216ed4991ab994c1a2fce42685acf316052ccc6353c961d52c20ed8"
+        },
+        {
+          "checkpoint": 9,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/009-two.json",
+          "sha256": "7c2b5df7d80e06ecf3742a3b3411a021f67dbcedff7a37a4b950ec956c140b99"
+        },
+        {
+          "checkpoint": 10,
+          "player": "one",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/010-one.json",
+          "sha256": "ab9088c07daef79d1a8988a620d1006cdb1a102a63c4454baf5df80ff5a5fbdc"
+        },
+        {
+          "checkpoint": 10,
+          "player": "two",
+          "path": "artifacts/dauthi-boundary-views/dauthiBoundaryStifled/010-two.json",
+          "sha256": "30530dce69f3e80bd552edafd74b6433c891866fc783493d8bf58eccda71f43a"
+        }
+      ]
+    }
+  ],
+  "new_native_comparison_count": 4,
+  "ordinary_player_perspectives": 108,
+  "native_comparison_complete": true,
+  "whole_card_or_deck_certified": false,
+  "full_goal_complete": false,
+  "remaining_boundaries": [
+    "competing graveyard replacements",
+    "simultaneous source departure",
+    "tap-readiness, control changes and off-turn activation"
+  ]
+}

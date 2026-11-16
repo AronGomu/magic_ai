@@ -1,0 +1,19 @@
+{
+  "scope": "Eleven project-owned Abrade/Pyroblast/Hydroblast cases executed through unmodified pinned XMage and Forge engines; controlled projection comparison, not whole-card certification",
+  "inputs": [
+    "fixtures/modals/abradeArtifact.json",
+    "fixtures/modals/abradeCreature.json",
+    "fixtures/modals/abradeLostTarget.json",
+    "fixtures/modals/hydroCounterRed.json",
+    "fixtures/modals/hydroCounterWrongColorCreature.json",
+    "fixtures/modals/hydroDestroyRed.json",
+    "fixtures/modals/hydroDestroyWrongColorArtifact.json",
+    "fixtures/modals/pyroCounterBlue.json",
+    "fixtures/modals/pyroCounterWrongColor.json",
+    "fixtures/modals/pyroDestroyBlue.json",
+    "fixtures/modals/pyroDestroyWrongColorLand.json"
+  ],
+  "comparison": "artifacts/differential/modals-comparison.json",
+  "comparison_sha256": "a4f29e942d38f9cc03f477d202a8c38c5f26a803eee568458c75334424a62e84",
+  "manifest": "artifacts/modals-replays/manifest.json"
+}

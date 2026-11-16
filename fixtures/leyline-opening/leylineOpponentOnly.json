@@ -1,0 +1,98 @@
+{
+  "schema": 5,
+  "flow": "Opening",
+  "name": "leylineOpponentOnly",
+  "source": {
+    "engine": "project",
+    "revision": "leyline-opening-v1",
+    "file": "crates/mtg-runner/tests/common/leyline_opening.rs",
+    "method": "leylineOpponentOnly",
+    "license": "project"
+  },
+  "setup": null,
+  "opening": {
+    "starting_player": "One",
+    "decks": [
+      [
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp"
+      ],
+      [
+        "Leyline of the Void",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp"
+      ]
+    ],
+    "random_outcomes": [
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "Mulligan": {
+          "take": false
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "Mulligan": {
+          "take": false
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "BeginOnBattlefield": {
+          "card": 22
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 3,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "Upkeep",
+      "creatures": [],
+      "hand_sizes": [
+        7,
+        6
+      ],
+      "library_sizes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

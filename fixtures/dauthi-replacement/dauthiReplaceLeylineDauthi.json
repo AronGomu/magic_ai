@@ -1,0 +1,119 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "dauthiReplaceLeylineDauthi",
+  "source": {
+    "engine": "magic-ai",
+    "revision": "schema-38",
+    "file": "crates/mtg-runner/tests/common/dauthi_replacement.rs",
+    "method": "dauthiReplaceLeylineDauthi",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Dauthi Voidwalker",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Leyline of the Void",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Balduvian Bears",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 5,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 4,
+          "target": {
+            "Object": 3
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "ChooseReplacement": {
+          "effect": {
+            "source": 1,
+            "ability": 0
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 5,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": null,
+      "creatures": [
+        {
+          "object": 1,
+          "power": 3,
+          "toughness": 2,
+          "damage": 0
+        }
+      ],
+      "hand_sizes": null,
+      "library_sizes": null
+    }
+  ]
+}

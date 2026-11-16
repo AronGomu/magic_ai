@@ -1,0 +1,115 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "bowOrbEntry",
+  "source": {
+    "engine": "project",
+    "revision": "bowmasters-local-v1",
+    "file": "crates/mtg-runner/tests/common/bowmasters.rs",
+    "method": "bowOrbEntry",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Orcish Bowmasters",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Swamp",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Swamp",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Torpor Orb",
+        "owner": "One",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 2,
+          "mana": "Black"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 3,
+          "mana": "Black"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastCreature": {
+          "spell": 1,
+          "payment": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 5,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "PrecombatMain",
+      "creatures": [
+        {
+          "object": 6,
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        }
+      ],
+      "hand_sizes": [
+        0,
+        0
+      ],
+      "library_sizes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

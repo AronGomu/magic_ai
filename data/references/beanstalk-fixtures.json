@@ -1,0 +1,42 @@
+{
+  "scope": "Eight controlled Up the Beanstalk entry/cast scenarios; not full card or deck qualification.",
+  "inputs": {
+    "fixtures/beanstalk/beanEntry.json": "943981420903842039e38f290d4271be97525b472b12dc76dd770b5ffc71aefd",
+    "fixtures/beanstalk/beanEntryOrb.json": "8d640cb05ccc57ae68aa434b6c4c894459e67cb05af394ff12de102d29fed7b9",
+    "fixtures/beanstalk/beanEntryThrull.json": "98a0fe3c56f6b7ec7a593bad137fb8ff16d3b163b9f0d318b06a3f37166c1c43",
+    "fixtures/beanstalk/beanForceAlternate.json": "d9e5a78589b483d6988c4bd52a9d0124e56b4e2f806ad0d9141d70246af7c704",
+    "fixtures/beanstalk/beanForcePaid.json": "ff293d07bc3daf93dc428551d297e77083f3f3787a1a2c0f9e919dc671e66cd7",
+    "fixtures/beanstalk/beanMultipleForce.json": "41cf9280c3f6cea0725605f8b74abca2a224e078089b98d0d09646b794786402",
+    "fixtures/beanstalk/beanNegationAlternate.json": "6cb81a8326e22c38a5ade97595a7bd6a9c5c7fb8fbd864807ce9d90c10f0048b",
+    "fixtures/beanstalk/beanOpponentForce.json": "7aaa3134d815479766f94ad07e20a109fbee6e606c5ba04fa0f89c2a244b8f8a"
+  },
+  "comparison": "artifacts/differential/beanstalk-comparison.json",
+  "comparison_sha256": "134f9fe9fc70f7718a68c81a2f9fd174cb1183270868f6196836ad8c2cd3f0ab",
+  "reference_provenance": "artifacts/beanstalk-reference-provenance.json",
+  "reference_provenance_sha256": "799184a30c8dc58b9900e6e480950808e3c33780e0cfe2fb599bc61a1aabe50b",
+  "rules_recording_schema": 25,
+  "recordings": {
+    "artifacts/differential/rust/beanEntry-5bd4d30b8a5ce7d722b4b42c553059d685babb5a4521f311c6b7c284ebf08b59.json": "5bd4d30b8a5ce7d722b4b42c553059d685babb5a4521f311c6b7c284ebf08b59",
+    "artifacts/differential/rust/beanEntryOrb-145c24399ffb3b5ca299abd9bba5cf3f83d0a47fbe055647ae39db6cac77e3b0.json": "145c24399ffb3b5ca299abd9bba5cf3f83d0a47fbe055647ae39db6cac77e3b0",
+    "artifacts/differential/rust/beanEntryThrull-78714cc1fe23b37e0ced3f54479330a8b12e812395221144759741a46c5d6ea0.json": "78714cc1fe23b37e0ced3f54479330a8b12e812395221144759741a46c5d6ea0",
+    "artifacts/differential/rust/beanForceAlternate-1309e618174605739d2c9c4ed70d94673d49645aac58c20a0b19e16659e27ad0.json": "1309e618174605739d2c9c4ed70d94673d49645aac58c20a0b19e16659e27ad0",
+    "artifacts/differential/rust/beanForcePaid-1de2bf4db0661a500044348326b8947f76e8ab70411af461833ef410cb113874.json": "1de2bf4db0661a500044348326b8947f76e8ab70411af461833ef410cb113874",
+    "artifacts/differential/rust/beanMultipleForce-42da75653b0dbdc688c1ccf3e3f266e1e95661b4b5fd382cc027b4fa3c1c0360.json": "42da75653b0dbdc688c1ccf3e3f266e1e95661b4b5fd382cc027b4fa3c1c0360",
+    "artifacts/differential/rust/beanNegationAlternate-93db1c5f853429c00fa2f24c46d52b5673cc1c90f55b54fd3ea3ea5eb3483248.json": "93db1c5f853429c00fa2f24c46d52b5673cc1c90f55b54fd3ea3ea5eb3483248",
+    "artifacts/differential/rust/beanOpponentForce-4c16c8f5866e265fe2022aa9e8716b88fee9124f83d04fc742b0c86a5b05e86c.json": "4c16c8f5866e265fe2022aa9e8716b88fee9124f83d04fc742b0c86a5b05e86c"
+  },
+  "fresh_native_tests": {
+    "xmage": 8,
+    "forge": 8
+  },
+  "original_forge_tests": 2,
+  "additional_rust_coverage": "Thresholds 0/4/5/6 across creature/sorcery and either controller; wide/colorless cost sum; alternative payment atomicity; replicate copies and five-mana payment for a mana-value-one spell; source removal and countering the triggering spell; policy funding and timing; deterministic replay and tamper rejection.",
+  "fixture_strategy": "Up the Beanstalk and all shared-scenario cards belong to the candidate corpus. Synthetic Rust-only spell costs and response effects test boundaries and source lifetime without certifying additional real cards.",
+  "unqualified": [
+    "variable, hybrid, Phyrexian and split-card mana costs",
+    "non-hand casting, cast copies, granted/removed abilities and continuous layers",
+    "Wurm untap/end-turn replacement chains and priority deferral from original Forge cases",
+    "policy sequencing before high-mana-value spells",
+    "full selected-deck qualification"
+  ]
+}

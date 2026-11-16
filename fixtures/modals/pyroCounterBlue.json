@@ -1,0 +1,129 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "pyroCounterBlue",
+  "source": {
+    "engine": "project",
+    "revision": "modals-v1",
+    "file": "tools/adapters/{xmage,forge}/MagicAiModalAdapterTest.java",
+    "method": "pyroCounterBlue",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Ponder",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Pyroblast",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Mountain",
+        "owner": "Two",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 2
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastSpell": {
+          "spell": 1,
+          "payment": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "TapForMana": {
+          "source": 4
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "CastMode": {
+          "spell": 3,
+          "mode": 0,
+          "target": {
+            "Object": 5
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 5,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 2,
+      "progress": "Active"
+    },
+    {
+      "checkpoint": 7,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "scope": "Eight Lotus Petal/Ancient Tomb activation and spending prefixes, including all five colors; no complete-card/deck qualification.",
+  "inputs": {
+    "fixtures/mana/petalBlack.json": "e6df9edda28ac395ebe89c4e7665125f38e0ed0da6b0b18a0691d2615f69e354",
+    "fixtures/mana/petalBlue.json": "cabb5dda60df4e587d719b2984f12a3918d3a47068e763874abaa31ecff66b26",
+    "fixtures/mana/petalCastsBolt.json": "f0bc0dbc2e55583c2bb0fde88bc3136fc996c8745ea341ad5ad5c06c85b336b9",
+    "fixtures/mana/petalGreen.json": "8e9364caa6780a8cd0ac73ed95a1d9793ab355f4c935a7e6004e238e60bfb916",
+    "fixtures/mana/petalRed.json": "84168429405cb7dfc423bfda223739a7e125de896053cf9c1e104185a860d23b",
+    "fixtures/mana/petalWhite.json": "5e5472e5f84aaed1832dc82f894db615b8698990c006c88d6afdf89dce9f6954",
+    "fixtures/mana/tombCastsOrb.json": "65f4eced155f9c00c58de078d2677a7e16311297f5974789052f45557335e11d",
+    "fixtures/mana/tombTwoColorless.json": "81d771749290fa320d2c35849a81bdcdd6b78175b160e46c745e2948a6ea0b3e"
+  },
+  "comparison": "artifacts/differential/mana-comparison.json",
+  "comparison_sha256": "047986ea53da5f06a73db5edd0844e4a91a36b428665bb1cf992130fe6434023",
+  "reference_provenance": "artifacts/mana-reference-provenance.json",
+  "reference_provenance_sha256": "65b6e53a307686c4356df55285fb8c442e675d2335f3bacbe36f6cc31de0ce02",
+  "rules_recording_schema": 26,
+  "recordings": {
+    "artifacts/differential/rust/petalBlack-7f7aba22728182a2af14e96210237eef2954209ef30403e60d556e58d4c40980.json": "7f7aba22728182a2af14e96210237eef2954209ef30403e60d556e58d4c40980",
+    "artifacts/differential/rust/petalBlue-9ddd0e6ed6b82127a7d581dac8931602ba28cfd4cd7993d135d9e07d2acedec0.json": "9ddd0e6ed6b82127a7d581dac8931602ba28cfd4cd7993d135d9e07d2acedec0",
+    "artifacts/differential/rust/petalCastsBolt-580b2805a40ed4af29f93bbc5959154d0260d61c62471f93cb09691b1247bfca.json": "580b2805a40ed4af29f93bbc5959154d0260d61c62471f93cb09691b1247bfca",
+    "artifacts/differential/rust/petalGreen-54fbbe1d510455302bac2f66a445b6b36268436ad4fc81df3847884dc39fa032.json": "54fbbe1d510455302bac2f66a445b6b36268436ad4fc81df3847884dc39fa032",
+    "artifacts/differential/rust/petalRed-0e61696f82fbf8fbb97f5a37d87e293ff6491c02adf00dfd1046a1f0eeae92d6.json": "0e61696f82fbf8fbb97f5a37d87e293ff6491c02adf00dfd1046a1f0eeae92d6",
+    "artifacts/differential/rust/petalWhite-bedb83f22499d1fdeb1cf04428c3bc69deea7ebe43826ea38015493ff8ad6230.json": "bedb83f22499d1fdeb1cf04428c3bc69deea7ebe43826ea38015493ff8ad6230",
+    "artifacts/differential/rust/tombCastsOrb-300cece08cead769c8bd9e5faedbf34599adf0938fad5a0b0fc0387b8fb9a3b9.json": "300cece08cead769c8bd9e5faedbf34599adf0938fad5a0b0fc0387b8fb9a3b9",
+    "artifacts/differential/rust/tombTwoColorless-266694e3ee33d267aaee3c6812d86a7455e54920fcae64572e5114bb83c2afbd.json": "266694e3ee33d267aaee3c6812d86a7455e54920fcae64572e5114bb83c2afbd"
+  },
+  "fresh_native_tests": {
+    "xmage": 8,
+    "forge": 8
+  },
+  "original_xmage_tests": 2,
+  "additional_rust_coverage": "Resolution-payment activation, lethal damage deferred until resolution end, immediate loss at priority, rollback on overflow/invalid color/tapped source, controller versus owner, policy funding and lethal-source rejection, exact replay/tamper rejection including amount/cost/damage metadata.",
+  "fixture_strategy": "All shared cards are selected-corpus cards. Rust-only synthetic ManaLand definitions isolate controller/owner, overflow and damage timing; no additional real-card qualification is implied.",
+  "unqualified": [
+    "mana activation during the casting/activation cost-payment process",
+    "mana replacement/prevention/restriction effects and source-based damage triggers",
+    "continuous ability/type changes and broader interactions",
+    "full selected-deck, policy and manual-client qualification"
+  ]
+}

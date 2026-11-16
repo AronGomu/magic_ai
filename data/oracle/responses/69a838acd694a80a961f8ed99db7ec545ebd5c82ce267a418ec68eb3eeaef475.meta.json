@@ -1,0 +1,6 @@
+{
+  "url": "https://api.scryfall.com/cards/named?exact=Hex+Magic",
+  "status": 200,
+  "captured_at": "2026-11-15T06:03:35.729252+00:00",
+  "sha256": "62f8a874e9cbf5eb32b5e4de94cb3b05855f6c7e79db462896f03f0c9ceb72a5"
+}

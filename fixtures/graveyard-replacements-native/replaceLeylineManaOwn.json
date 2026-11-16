@@ -1,0 +1,65 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "replaceLeylineManaOwn",
+  "source": {
+    "engine": "project",
+    "revision": "replacement-native-v1",
+    "file": "crates/mtg-runner/tests/common/graveyard_replacements_native.rs",
+    "method": "replaceLeylineManaOwn",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Leyline of the Void",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lotus Petal",
+        "owner": "One",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 2,
+          "mana": "Blue"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 1,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "PrecombatMain",
+      "creatures": [],
+      "hand_sizes": [
+        0,
+        0
+      ],
+      "library_sizes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

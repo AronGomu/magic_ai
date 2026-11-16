@@ -1,0 +1,49 @@
+{
+  "scope": "Compare ten frozen local Bowmasters scenarios with both pinned native engines. Completed-resolution/cast/final states, native legal target sets, counters, Army types and private/non-target choices. No whole-priority or native-AI qualification.",
+  "rules_recording_schema": 32,
+  "inputs": {
+    "fixtures/bowmasters/bowDamagedArmy.json": "ce4852c3ab6d93266d4ab6dfd54d2eceedc1767dc06d32866743efbe5aab954e",
+    "fixtures/bowmasters/bowEntry.json": "569b57f54566fc6bc8ce6732b11c31124c0987837700b9674e29eff94983289e",
+    "fixtures/bowmasters/bowMultipleArmies.json": "06fd11598123b2d0e27eec995e1b8c3832fb922621713333279bcb4d184e53c5",
+    "fixtures/bowmasters/bowOrbDraws.json": "6d617790a2e81842324309d1df9a888082b5f6b676a9b2608be74ab3ffda2e97",
+    "fixtures/bowmasters/bowOrbEntry.json": "10aa3abb1383e4410da683801b7995c5c459962b83decadfd091f53ba68e54e7",
+    "fixtures/bowmasters/bowOwnDraws.json": "c553ab2e543018886cfe7fcf8a8f1b114b427d145ccd1035faec6fc1a647f327",
+    "fixtures/bowmasters/bowSourceGoneAfterDraw.json": "2ac84d0088f53920a4657b357581c31329a9aacbb2bfa38249521e68f2165d12",
+    "fixtures/bowmasters/bowSourceGoneBeforeDraw.json": "a70968941e3ce231e45d1f76924109477383245076190ab3b74f9cbe7f692e31",
+    "fixtures/bowmasters/bowTargetGone.json": "2c3692373f6407807d660e89652b47614173d2e156a1945ffe530d502945eab6",
+    "fixtures/bowmasters/bowThreeDraws.json": "bae364212a5361e818051ea0e47377bdd8d3f2cb35733373728f75cef9acd3d2"
+  },
+  "recordings": {
+    "artifacts/bowmasters-local/bowDamagedArmy/recording.json": "e901b6de3b2b61af3e36240c557980b24c616b489435cf177878ac9c189b8556",
+    "artifacts/bowmasters-local/bowEntry/recording.json": "f8b0f823a31e021bf936678fb408d5b37d5e46c86c6b0c2c88291697458ce165",
+    "artifacts/bowmasters-local/bowMultipleArmies/recording.json": "81b96fc032d583509c343fa8d92fd1e50ded9dff92f614597efed825a23b3118",
+    "artifacts/bowmasters-local/bowOrbDraws/recording.json": "95c208a6b6393f549b62aad8f17985473f168b4d1093c0d3ca5430a60cc8509f",
+    "artifacts/bowmasters-local/bowOrbEntry/recording.json": "0f6bda6159b2685c3e023af2c4887724d3780a4433da6db5a763473edea4cb65",
+    "artifacts/bowmasters-local/bowOwnDraws/recording.json": "ea4d0655520b2ffb7cb9c80561e19af1f72e98894dc18cec53a70f74fa1e9593",
+    "artifacts/bowmasters-local/bowSourceGoneAfterDraw/recording.json": "ce44570b009b338d34b8a65ff4b76846a823f05f5035792ec39d68a2cbd442ea",
+    "artifacts/bowmasters-local/bowSourceGoneBeforeDraw/recording.json": "660b526deab33a6d58f4bc0a7442650ff9cacfb923175ac66ed086c5d4866ec2",
+    "artifacts/bowmasters-local/bowTargetGone/recording.json": "60ca6f30576ecd242dce45cb7668010d893315abcae80d7fcfcaccf565e10bb9",
+    "artifacts/bowmasters-local/bowThreeDraws/recording.json": "e93710cee22979fa570bf79788c4bd42f29f124d2cbf47566b234034656e8204"
+  },
+  "comparison": "artifacts/bowmasters-comparison/verified/comparison.json",
+  "comparison_sha256": "73f160dfe89d05eaf55eb910239547cd98007e51b6aa0d9c17b75116aa606cec",
+  "original_reference_inspection": "artifacts/bowmasters-reference-inspection.json",
+  "original_reference_inspection_sha256": "1bc2196ef2c0b584013deacc1aa1425d3715cf6cf6100666505ce8066a06ff40",
+  "fresh_native_tests": {
+    "xmage": 10,
+    "forge": 10
+  },
+  "exact_in_both": 10,
+  "explicit_discrepancy_scenarios": 0,
+  "remaining_shared_fixtures": [
+    "First successful draw in own draw step, preceding upkeep draws, and Bowmasters entering after the first draw",
+    "Existing non-Orc Army retaining its types and gaining Orc"
+  ],
+  "untranslated_original_behaviors": [
+    "Bolg sacrifice/reflexive excess damage and prevention",
+    "Multiple Consecrated Sphinx optional draw loops and ending-turn trigger removal",
+    "Minus-one counters, enters-with-counters and death/counter-trigger interactions",
+    "Forge Persist AI strategy is a reference AI test, not a Rust rules or policy translation."
+  ],
+  "whole_card_or_deck_certified": false
+}

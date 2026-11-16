@@ -1,0 +1,79 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "pyroNoCandidates",
+  "source": {
+    "engine": "project",
+    "revision": "divided-v1",
+    "file": "tools/adapters/{xmage,forge}/MagicAiDividedAdapterTest.java",
+    "method": "pyroNoCandidates",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Pyrokinesis",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "CastDividedDamage": {
+          "spell": 1,
+          "assignments": [],
+          "payment": {
+            "Alternative": {
+              "ExileCard": {
+                "card": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 1,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 1,
+      "progress": "Active"
+    },
+    {
+      "checkpoint": 3,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active"
+    }
+  ]
+}

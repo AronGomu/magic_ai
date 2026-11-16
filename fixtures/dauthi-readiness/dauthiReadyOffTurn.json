@@ -1,0 +1,74 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "dauthiReadyOffTurn",
+  "source": {
+    "engine": "magic-ai",
+    "revision": "schema-38",
+    "file": "crates/mtg-runner/tests/common/dauthi_readiness.rs",
+    "method": "dauthiReadyOffTurn",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Dauthi Voidwalker",
+        "owner": "Two",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "ActivateSacrifice": {
+          "source": 1,
+          "sacrifice": 1,
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 4,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": null,
+      "creatures": [],
+      "hand_sizes": null,
+      "library_sizes": null
+    }
+  ]
+}

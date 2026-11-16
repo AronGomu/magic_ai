@@ -1,0 +1,256 @@
+{
+  "scope": "Compare fourteen Pashalik scenarios with both pinned native engines. Cast/activation/completed-resolution/final zones, life, mana, creatures, tokens, permanent owners, distinct top-first spell/trigger/activated stack labels, sacrifice choices, card naming, target sets and replacement callbacks. Native initial library order is independently checked. No whole-priority, physical-copy identity, mill-watcher, opening-hand or native-AI qualification.",
+  "rules_recording_schema": 35,
+  "engine_source_hash": "4ac40981205a5ad214a77593a98b06f2b0fb020a0e44f5ed078ec81651cff100",
+  "content_hash": "8f8ce0331d7da9a8725ce81923ab9edd9d86d308051a21dd776a1a9bd2233a0b",
+  "inputs": {
+    "fixtures/pashalik/pashalikCastThenSacrifice.json": "73dc0779487fbb353d06b31ca844bebed7fd51e488dbba59bca51c26bba3bd9c",
+    "fixtures/pashalik/pashalikCounterActivation.json": "814ef0b9a586d14e0c366f9346185b52de102dfb1b5522459832f1af10155fd8",
+    "fixtures/pashalik/pashalikCounterDeath.json": "b1f2a59a4a1566ba3980b3d242b4b678ef3ca598135088758b91d2b73539ca8b",
+    "fixtures/pashalik/pashalikNamedActivationDisabled.json": "6cf3d7033fa14306feb37fa4fed556b44147bccdcc1c81421a56eeda88d6a94a",
+    "fixtures/pashalik/pashalikNonGoblinDies.json": "7c640fae3164dc0eb066a9152cac67186dd0d60cc46946c0d6bac961a51b47cb",
+    "fixtures/pashalik/pashalikOpponentGoblinDies.json": "32334d91b740ed51c21f6f79937d1526aaf0386ae1cb29e9f76c3be9b3d02874",
+    "fixtures/pashalik/pashalikOverlap.json": "3154b398a02a15405e6357d2127983fb2f45df0ffb093c3a803f5b3e5a918764",
+    "fixtures/pashalik/pashalikSelf.json": "18302a29461e36cf932a8875fae827a7f5aee98c1f693d42ba8762f0d2cab5fe",
+    "fixtures/pashalik/pashalikSelfLeyline.json": "02542cba6899b13298d48cb52d03b95218c9d5294851fc171ea2cdf5c5988787",
+    "fixtures/pashalik/pashalikSelfRip.json": "e129f5ac3bbf17f8c7b3afa7f5771b931f0fab6c07f98b5bb70fd453f7248984",
+    "fixtures/pashalik/pashalikSourceDies.json": "577e1753198039ca47e580843ff3f0423ddd54310689caf2bbcf1bed802fa6b5",
+    "fixtures/pashalik/pashalikToken.json": "2092e46aecba3e7d408895e5548a1a9f5b0990e5826163d8c4dc0464db44132c",
+    "fixtures/pashalik/pashalikTokenLeyline.json": "f0a8f6f1e1a1b78d28766713469bfaa6329ac10be86ca64761dad9f4661d0af4",
+    "fixtures/pashalik/pashalikTokenRip.json": "617cf8c3aad93acf6ef1c3dc7beb7ca45bd616af8224c79b6901bc4ebc73e54c"
+  },
+  "recordings": {
+    "artifacts/pashalik-views/pashalikCastThenSacrifice/recording.json": "3f9b2c6d008a44a27c95e1955c658d28c0a169451f0b7558d030175ee0c2fcb4",
+    "artifacts/pashalik-views/pashalikCounterActivation/recording.json": "e2d0fd16e67f35bf91cd0460c2d2e4de9c432bd5dbf25238b1d0bc6eb0e65b7f",
+    "artifacts/pashalik-views/pashalikCounterDeath/recording.json": "6f073b6ba1a7e2cf5fa750b63272f15ead61c0765364c88257214dbb33d9a4e4",
+    "artifacts/pashalik-views/pashalikNamedActivationDisabled/recording.json": "4ad65959bf29c4b6d63bac61bc818f3d5b798d5d7e95d5e241876a719db5c6eb",
+    "artifacts/pashalik-views/pashalikNonGoblinDies/recording.json": "16e27b6ec130d1159e9265cbdfd950f4a649493f732c1e18a5fcd67242e36a6a",
+    "artifacts/pashalik-views/pashalikOpponentGoblinDies/recording.json": "df349ec0575bafac129eb11d0fd31c671192a9951d2d95dd8010cb1503c33480",
+    "artifacts/pashalik-views/pashalikOverlap/recording.json": "a27c7fc885754d16d1fdc2f76c0e39132f2dc7444953dab943bf7e28468187f2",
+    "artifacts/pashalik-views/pashalikSelf/recording.json": "c5960ba108348d7985ac44cfded54fe5c32a43ea45a29a05458e007937981ae9",
+    "artifacts/pashalik-views/pashalikSelfLeyline/recording.json": "ef5dafaf33646c724ce0fd75e0cdf112bf5cf6b16d8b8acad8aad78d41e758d4",
+    "artifacts/pashalik-views/pashalikSelfRip/recording.json": "9831e3dfbe5f1db7991527f8b61b2c224fad367e6fef62a3f7876d2742f03140",
+    "artifacts/pashalik-views/pashalikSourceDies/recording.json": "2d26b6cc82830e455c1d56fd426ad8e549ac214d5be7a222a4f29c33b4d22594",
+    "artifacts/pashalik-views/pashalikToken/recording.json": "e251debdbc34481a17eea2d23402c9840507f4be7680d05b9af612e70fd2486a",
+    "artifacts/pashalik-views/pashalikTokenLeyline/recording.json": "88b13ee736d8701eb7c389d1bbc72625110f7283346e7312970126d7667c901d",
+    "artifacts/pashalik-views/pashalikTokenRip/recording.json": "c3f41283762181395d86bfdb9f79ed83c097d4de8fd1bdb00672234d594cbaf1"
+  },
+  "local_verification": {
+    "path": "artifacts/pashalik-views/verification.json",
+    "sha256": "2d9366440fe5caad0dcbcd45fbf19e1adfc6acc4d6b36a4a198ba97808566d7d"
+  },
+  "comparison": {
+    "path": "artifacts/pashalik-comparison/first/comparison.json",
+    "sha256": "b49b2870fbc6cdcda991b6d4c51b0d91cb61ab3d53a48d9daab079ccfbb28183"
+  },
+  "reference_design": {
+    "path": "artifacts/pashalik-design/implementation.json",
+    "sha256": "3d1aeba711f514c5d08a1864ce5386cdc905ee1fd4f06bec7cbf71c1156e3a1e"
+  },
+  "new_shared_native_comparison_complete": true,
+  "cases": {
+    "pashalikCastThenSacrifice": {
+      "native_xmage": "exact selected projection and callbacks",
+      "native_forge": "exact selected projection and callbacks",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/pashalik-native/xmage/second/results/pashalikCastThenSacrifice.json",
+          "sha256": "6575588f52a83567ceb9b0e675583ef04c28da8537f60223b18fe7ac60f760e3"
+        },
+        "forge": {
+          "path": "artifacts/pashalik-native/forge/third/results/pashalikCastThenSacrifice.json",
+          "sha256": "37a5e3e57a4da7975a38bca582dd2a735fe5a647698d7d7a945b3c1e35cbadfd"
+        }
+      }
+    },
+    "pashalikCounterActivation": {
+      "native_xmage": "exact selected projection and callbacks",
+      "native_forge": "exact selected projection and callbacks",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/pashalik-native/xmage/second/results/pashalikCounterActivation.json",
+          "sha256": "7414ca6d0e3dd808de937168246daf0144a3e032dae2a6d22d0dfbf145106fa2"
+        },
+        "forge": {
+          "path": "artifacts/pashalik-native/forge/third/results/pashalikCounterActivation.json",
+          "sha256": "dfcb12e195fb9c480e0a3745fc0df5eb7b1b07924cd7fa0cda172eab4a66c464"
+        }
+      }
+    },
+    "pashalikCounterDeath": {
+      "native_xmage": "exact selected projection and callbacks",
+      "native_forge": "exact selected projection and callbacks",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/pashalik-native/xmage/second/results/pashalikCounterDeath.json",
+          "sha256": "2258f4527911d101ea74c47c45bd7598c7bc48833959cf631a0e7b5be2513a31"
+        },
+        "forge": {
+          "path": "artifacts/pashalik-native/forge/third/results/pashalikCounterDeath.json",
+          "sha256": "fa245d5ab1c74710d8082cc5a29fe03632bb15f94d99745c8531bb80a03efa00"
+        }
+      }
+    },
+    "pashalikNamedActivationDisabled": {
+      "native_xmage": "exact selected projection and callbacks",
+      "native_forge": "exact selected projection and callbacks",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/pashalik-native/xmage/second/results/pashalikNamedActivationDisabled.json",
+          "sha256": "69b570e7dcb1cb848cb5c095fc3da13fb791c915e3bcffe134029b00f8c3d0a7"
+        },
+        "forge": {
+          "path": "artifacts/pashalik-native/forge/third/results/pashalikNamedActivationDisabled.json",
+          "sha256": "0504893c3f493190d4f7effbfede91257a1f672168713d9d3187a2a9e1f34116"
+        }
+      }
+    },
+    "pashalikNonGoblinDies": {
+      "native_xmage": "exact selected projection and callbacks",
+      "native_forge": "exact selected projection and callbacks",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/pashalik-native/xmage/second/results/pashalikNonGoblinDies.json",
+          "sha256": "fb594feaa997b588ce4653dc95575b77fa00a00d20e456d4e4e12e83e6470cd7"
+        },
+        "forge": {
+          "path": "artifacts/pashalik-native/forge/third/results/pashalikNonGoblinDies.json",
+          "sha256": "fb594feaa997b588ce4653dc95575b77fa00a00d20e456d4e4e12e83e6470cd7"
+        }
+      }
+    },
+    "pashalikOpponentGoblinDies": {
+      "native_xmage": "exact selected projection and callbacks",
+      "native_forge": "exact selected projection and callbacks",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/pashalik-native/xmage/second/results/pashalikOpponentGoblinDies.json",
+          "sha256": "8b92101fd0c24543fd3e24f2c44260c2876f4b45b0aff70df92444d59d49c35b"
+        },
+        "forge": {
+          "path": "artifacts/pashalik-native/forge/third/results/pashalikOpponentGoblinDies.json",
+          "sha256": "8b92101fd0c24543fd3e24f2c44260c2876f4b45b0aff70df92444d59d49c35b"
+        }
+      }
+    },
+    "pashalikOverlap": {
+      "native_xmage": "exact selected projection and callbacks",
+      "native_forge": "exact selected projection and callbacks",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/pashalik-native/xmage/second/results/pashalikOverlap.json",
+          "sha256": "8a3442c44dd9320c6b4912d5d27a8103aaf51247c7246321aad3525ebd85a7f0"
+        },
+        "forge": {
+          "path": "artifacts/pashalik-native/forge/third/results/pashalikOverlap.json",
+          "sha256": "8a3442c44dd9320c6b4912d5d27a8103aaf51247c7246321aad3525ebd85a7f0"
+        }
+      }
+    },
+    "pashalikSelf": {
+      "native_xmage": "exact selected projection and callbacks",
+      "native_forge": "exact selected projection and callbacks",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/pashalik-native/xmage/second/results/pashalikSelf.json",
+          "sha256": "d635dba78e49ab25dbaf722e2c21d869ec69fbb84abe0c1ad43f22abd6c92ddb"
+        },
+        "forge": {
+          "path": "artifacts/pashalik-native/forge/third/results/pashalikSelf.json",
+          "sha256": "2eac58ba3ae12f51ca2a02a7ca507bce916fb8e5bdb260eb7a853dc8d9c7668b"
+        }
+      }
+    },
+    "pashalikSelfLeyline": {
+      "native_xmage": "exact selected projection and callbacks",
+      "native_forge": "exact selected projection and callbacks",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/pashalik-native/xmage/second/results/pashalikSelfLeyline.json",
+          "sha256": "567ad21cacf4d6176c4deae89c8b824609a5a5534d51172df85edeab3ea489f3"
+        },
+        "forge": {
+          "path": "artifacts/pashalik-native/forge/third/results/pashalikSelfLeyline.json",
+          "sha256": "422b0f05b47ce9f53eedb4417e4326516d73ea7ee24b7692bb05fffb9d0bfd1a"
+        }
+      }
+    },
+    "pashalikSelfRip": {
+      "native_xmage": "exact selected projection and callbacks",
+      "native_forge": "exact selected projection and callbacks",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/pashalik-native/xmage/second/results/pashalikSelfRip.json",
+          "sha256": "ffe8b61e9fbd458911737f7027e9db6d5fd4d4d45f676341fab88fba56b28da1"
+        },
+        "forge": {
+          "path": "artifacts/pashalik-native/forge/third/results/pashalikSelfRip.json",
+          "sha256": "449e1fbdfb79e99c35d7fb1572c01a479247bf858470c8f47cd4d9d91155d933"
+        }
+      }
+    },
+    "pashalikSourceDies": {
+      "native_xmage": "exact selected projection and callbacks",
+      "native_forge": "exact selected projection and callbacks",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/pashalik-native/xmage/second/results/pashalikSourceDies.json",
+          "sha256": "a2e44fef4e523cbad7472b848b7eec40e414dfe8ff3d86135a3c335ca33d56cb"
+        },
+        "forge": {
+          "path": "artifacts/pashalik-native/forge/third/results/pashalikSourceDies.json",
+          "sha256": "9b7e1c61dba176f815e248494c6047ec5d09fb1836a7933fb0843ef1bac1c82d"
+        }
+      }
+    },
+    "pashalikToken": {
+      "native_xmage": "exact selected projection and callbacks",
+      "native_forge": "exact selected projection and callbacks",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/pashalik-native/xmage/second/results/pashalikToken.json",
+          "sha256": "d256e68c387d268f74c7641087e63b3dd4801708df042ec03a50dd1d1fdd2f3a"
+        },
+        "forge": {
+          "path": "artifacts/pashalik-native/forge/third/results/pashalikToken.json",
+          "sha256": "fe6318d3a9eeb12a0b905b1f41096caa4efa8eb83642ac51c7851daf6504da09"
+        }
+      }
+    },
+    "pashalikTokenLeyline": {
+      "native_xmage": "exact selected projection and callbacks",
+      "native_forge": "exact selected projection and callbacks",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/pashalik-native/xmage/second/results/pashalikTokenLeyline.json",
+          "sha256": "28e1ea2661a24a4344ab48f74c3b743bb9c1c17551b0a3176fc45bf6040bc2b7"
+        },
+        "forge": {
+          "path": "artifacts/pashalik-native/forge/third/results/pashalikTokenLeyline.json",
+          "sha256": "b464b29a45a1c8ce95b89c573f5816ba4d153d1bf378e38967814f9f8ac5f480"
+        }
+      }
+    },
+    "pashalikTokenRip": {
+      "native_xmage": "exact selected projection and callbacks",
+      "native_forge": "exact selected projection and callbacks",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/pashalik-native/xmage/second/results/pashalikTokenRip.json",
+          "sha256": "db05cd9a5aa192ea2fd25fd595cce19475a32de5e1e64af37e2958d5cc7b9fce"
+        },
+        "forge": {
+          "path": "artifacts/pashalik-native/forge/third/results/pashalikTokenRip.json",
+          "sha256": "4efa7dad1dacdddd09fc51c62f468443feb17bf15e875b0c5876f72ed21f3e2a"
+        }
+      }
+    }
+  },
+  "limits": [
+    "No whole-card/deck qualification or complete priority scheduling comparison.",
+    "General continuous type/ability changes, copied abilities and noncreature Kindred representation remain outside this slice.",
+    "Simultaneous departing watchers and replacement-source interactions remain pending."
+  ],
+  "whole_card_or_deck_certified": false,
+  "full_goal_complete": false
+}

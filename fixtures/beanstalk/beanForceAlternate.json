@@ -1,0 +1,146 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "beanForceAlternate",
+  "source": {
+    "engine": "project",
+    "revision": "beanstalk-v1",
+    "file": "tools/adapters/{xmage,forge}/MagicAiBeanstalkAdapterTest.java",
+    "method": "beanForceAlternate",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Force of Will",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Brainstorm",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Up the Beanstalk",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Library"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 2,
+          "target": {
+            "Player": "Two"
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "CastAlternative": {
+          "spell": 3,
+          "target": {
+            "Object": 7
+          },
+          "alternative": {
+            "ExileCard": {
+              "card": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 4,
+      "stack_size": 3,
+      "life": [
+        20,
+        19
+      ],
+      "progress": "Active"
+    },
+    {
+      "checkpoint": 8,
+      "stack_size": 0,
+      "life": [
+        20,
+        19
+      ],
+      "hand_sizes": [
+        0,
+        1
+      ],
+      "library_sizes": [
+        0,
+        0
+      ],
+      "progress": "Active"
+    }
+  ]
+}

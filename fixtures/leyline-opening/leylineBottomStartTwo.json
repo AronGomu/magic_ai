@@ -1,0 +1,130 @@
+{
+  "schema": 5,
+  "flow": "Opening",
+  "name": "leylineBottomStartTwo",
+  "source": {
+    "engine": "project",
+    "revision": "leyline-opening-v1",
+    "file": "crates/mtg-runner/tests/common/leyline_opening.rs",
+    "method": "leylineBottomStartTwo",
+    "license": "project"
+  },
+  "setup": null,
+  "opening": {
+    "starting_player": "Two",
+    "decks": [
+      [
+        "Leyline of the Void",
+        "Leyline of the Void",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp"
+      ],
+      [
+        "Leyline of the Void",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp"
+      ]
+    ],
+    "random_outcomes": [
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "Two",
+      "action": {
+        "Mulligan": {
+          "take": true
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Mulligan": {
+          "take": false
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "Bottom": {
+          "cards": [
+            36
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "Mulligan": {
+          "take": false
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "BeginOnBattlefield": {
+          "card": 22
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "BeginOnBattlefield": {
+          "card": null
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 6,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "Upkeep",
+      "creatures": [],
+      "hand_sizes": [
+        6,
+        6
+      ],
+      "library_sizes": [
+        0,
+        1
+      ]
+    }
+  ]
+}

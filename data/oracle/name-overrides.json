@@ -1,0 +1,18 @@
+{
+  "Lorien Revealed": {
+    "oracle_id": "66f28905-c7fc-4ada-8fa0-199626d9bedb",
+    "reason": "Published source omits the acute accent; bulk canonical name is Lórien Revealed."
+  },
+  "Pick Your Poison": {
+    "oracle_id": "9af4a832-d634-47aa-91ed-79d44fe08864",
+    "reason": "Legacy event list selects MKM Sorcery; same-name CMB2 playtest card is not Legacy legal. Both identities retained in bulk source."
+  },
+  "Lim-Dul's Vault": {
+    "oracle_id": "3f8e7a45-4c6e-4ee6-93d0-b7de9715ec97",
+    "reason": "Published primary source omits the diacritic; pinned bulk canonical name is Lim-Dûl's Vault. Exact deaccented name uniquely matches this Oracle identity."
+  },
+  "Palantir of Orthanc": {
+    "oracle_id": "7798a4d9-1c1d-48e6-b9a2-ecd6aec1efa7",
+    "reason": "Published primary source omits the diacritic; pinned bulk canonical name is Palantír of Orthanc. Exact deaccented name uniquely matches this Oracle identity."
+  }
+}

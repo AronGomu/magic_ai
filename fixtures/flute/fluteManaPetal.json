@@ -1,0 +1,105 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "fluteManaPetal",
+  "source": {
+    "engine": "project",
+    "revision": "flute-v1",
+    "file": "tools/adapters/{xmage,forge}/MagicAiFluteAdapterTest.java",
+    "method": "fluteManaPetal",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Disruptor Flute",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Ancient Tomb",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lotus Petal",
+        "owner": "One",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 2,
+          "mana": "Colorless"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastSpell": {
+          "spell": 1,
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "NameCard": {
+              "name": "Lotus Petal"
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 3,
+          "mana": "Blue"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 6,
+      "stack_size": 0,
+      "life": [
+        18,
+        20
+      ],
+      "progress": "Active"
+    }
+  ]
+}

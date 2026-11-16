@@ -1,0 +1,49 @@
+{
+  "schema": 2,
+  "name": "Zone changes create new object identities",
+  "actions": [
+    {
+      "action": "insert",
+      "card": "Island",
+      "owner": "One",
+      "zone": "Hand"
+    },
+    {
+      "action": "move",
+      "object": 1,
+      "zone": "Battlefield"
+    },
+    {
+      "action": "move",
+      "object": 2,
+      "zone": "Graveyard"
+    }
+  ],
+  "checks": [
+    {
+      "checkpoint": 1,
+      "expected": {
+        "assertion": "visible_hand",
+        "actor": "One",
+        "cards": [
+          "Island"
+        ]
+      }
+    },
+    {
+      "checkpoint": 2,
+      "expected": {
+        "assertion": "object_absent",
+        "object": 1
+      }
+    },
+    {
+      "checkpoint": 3,
+      "expected": {
+        "assertion": "object_in_zone",
+        "object": 3,
+        "zone": "Graveyard"
+      }
+    }
+  ]
+}

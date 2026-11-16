@@ -1,0 +1,33 @@
+{
+  "scope": "Eight Fatal Push scenarios; selected native public projections, battlefield object target candidates and selected targets. Player target candidates excluded. Full priority equivalence and complete qualification remain open.",
+  "rules_recording_schema": 29,
+  "inputs": {
+    "fixtures/revolt/pushBears.json": "ef54408e9472c045c1a533378811b885f4e6b80707fbb88f8bcdafbaef100e65",
+    "fixtures/revolt/pushFourNoRevolt.json": "b502ba47034eb5df14d587278eebeddc5c5b1385360b0096fde6f1338a92701c",
+    "fixtures/revolt/pushFourRevolt.json": "048aa8dee6740c519355939c4490cfd602b16481f493e04ad2a41cb55539022b",
+    "fixtures/revolt/pushFourRevoltResponse.json": "ca95961a9798f1802a52d6802f6e8ffac61f697a384dfe10c10a8f3d9d9b2296",
+    "fixtures/revolt/pushOpponentDeparture.json": "8a11060903dbec264c0eed5b79ca413fc48014039afb6b8541e887139db90151",
+    "fixtures/revolt/pushOwnBears.json": "07225231b9e43d81e7efc96fadd5a3eb84e7efea4b844ff8729c8086a61b75ce",
+    "fixtures/revolt/pushSixRevolt.json": "c4ee19ef40bdc81b7d6cd873b46c39712e3779b24b61a68fce81f179d3977fe2",
+    "fixtures/revolt/pushTargetGone.json": "ea203e131665748e7e29a9e590a8b981a9ca729348ef0915847d9f3f2e685ab8"
+  },
+  "recordings": {
+    "artifacts/differential/rust/pushBears-cf295e8b1d8339e0d2337dd80fac28efabd983874a394282a09397d85fd64963.json": "cf295e8b1d8339e0d2337dd80fac28efabd983874a394282a09397d85fd64963",
+    "artifacts/differential/rust/pushFourNoRevolt-a0e62852de5272e09ae95232ca75482e14940bfa29210de97a60c9a144389aca.json": "a0e62852de5272e09ae95232ca75482e14940bfa29210de97a60c9a144389aca",
+    "artifacts/differential/rust/pushFourRevolt-f17aef4144443d4b5fcf0b0e56839ad94d7695610cb802cbcb793e3c16a8070e.json": "f17aef4144443d4b5fcf0b0e56839ad94d7695610cb802cbcb793e3c16a8070e",
+    "artifacts/differential/rust/pushFourRevoltResponse-21d7c0a79449166fc60997087abb2685e19aaf2ab37d052d45fbc6e123a3e9c3.json": "21d7c0a79449166fc60997087abb2685e19aaf2ab37d052d45fbc6e123a3e9c3",
+    "artifacts/differential/rust/pushOpponentDeparture-99dc9a24777d82537ce97aabe7e1b5cbab0b97e14ee090c4fe7b5da0cb009f61.json": "99dc9a24777d82537ce97aabe7e1b5cbab0b97e14ee090c4fe7b5da0cb009f61",
+    "artifacts/differential/rust/pushOwnBears-e1ceb2c9876ac95f81a7fb4ac567338a957dc30818ec78eeb2e0ea1a7adf7bf7.json": "e1ceb2c9876ac95f81a7fb4ac567338a957dc30818ec78eeb2e0ea1a7adf7bf7",
+    "artifacts/differential/rust/pushSixRevolt-c9e2b4b3b6532227f1129c6c1007b0aab4d2519e6dce59842fe64b4178910425.json": "c9e2b4b3b6532227f1129c6c1007b0aab4d2519e6dce59842fe64b4178910425",
+    "artifacts/differential/rust/pushTargetGone-168075a03df1a7d27e8d656909bd085f0e29c79fac0dc886cfc493e81581b7be.json": "168075a03df1a7d27e8d656909bd085f0e29c79fac0dc886cfc493e81581b7be"
+  },
+  "comparison": "artifacts/differential/revolt-comparison.json",
+  "comparison_sha256": "e62857353f942762be0c5f58a8cc4cdcf37109697cfb3fa6d8e5df35cb3c6f83",
+  "reference_provenance": "artifacts/revolt-reference-provenance.json",
+  "reference_provenance_sha256": "07a7332f169df615422b8acfbc77c178186c9d0b78f534c88b3c3135164bfd8e",
+  "fresh_native_tests": {
+    "xmage": 8,
+    "forge": 8
+  },
+  "whole_card_or_deck_certified": false
+}

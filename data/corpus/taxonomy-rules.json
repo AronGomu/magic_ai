@@ -1,0 +1,792 @@
+{
+  "schema": 1,
+  "scope_policy": "The captured top-20 selection is retained. Content signatures reconcile differing source labels; unmatched and conflicting variants remain needs_review. No nearest-deck similarity determines membership.",
+  "rules": [
+    {
+      "id": "izzet-tempo",
+      "status": "selected",
+      "archetype": "Izzet Delver",
+      "main_all": [
+        "Brainstorm",
+        "Force of Will",
+        "Lightning Bolt"
+      ],
+      "main_any": [
+        [
+          "Daze",
+          "Delver of Secrets"
+        ],
+        [
+          "Dragon's Rage Channeler",
+          "Cori-Steel Cutter",
+          "Delver of Secrets"
+        ]
+      ],
+      "main_none": [
+        "Hogaak, Arisen Necropolis",
+        "Doomsday",
+        "Show and Tell",
+        "Up the Beanstalk",
+        "Reanimate"
+      ],
+      "colors_within": [
+        "U",
+        "R"
+      ],
+      "reason": "Blue-red cantrip/Force/Daze damage tempo core; Delver need not itself be present, as in the captured Cutter list.",
+      "archetype_path": "/archetype/legacy-izzet-delver"
+    },
+    {
+      "id": "hogaak-tempo",
+      "status": "selected",
+      "archetype": "Hogaak Tempo",
+      "main_all": [
+        "Hogaak, Arisen Necropolis",
+        "Brainstorm"
+      ],
+      "main_any": [
+        [
+          "Force of Will",
+          "Daze"
+        ],
+        [
+          "Dark Matter Manipulator",
+          "Moonshadow",
+          "Stitcher's Supplier"
+        ]
+      ],
+      "main_none": [],
+      "reason": "Hogaak creature/graveyard package with blue cantrip and free-counter tempo plan.",
+      "archetype_path": "/archetype/legacy-hogaak-tempo"
+    },
+    {
+      "id": "dimir-tempo",
+      "status": "selected",
+      "archetype": "Dimir Tempo",
+      "main_all": [
+        "Brainstorm",
+        "Force of Will"
+      ],
+      "main_any": [
+        [
+          "Nethergoyf",
+          "Moonshadow",
+          "Kaito, Bane of Nightmares",
+          "Delver of Secrets"
+        ],
+        [
+          "Daze",
+          "Thoughtseize"
+        ]
+      ],
+      "main_none": [
+        "Hogaak, Arisen Necropolis",
+        "Doomsday",
+        "Show and Tell",
+        "Up the Beanstalk",
+        "Griselbrand",
+        "Atraxa, Grand Unifier",
+        "Ingenious Infiltrator",
+        "Phyrexian Dreadnought"
+      ],
+      "colors_within": [
+        "U",
+        "B"
+      ],
+      "colors_include": [
+        "U",
+        "B"
+      ],
+      "reason": "Blue-black threat/disruption tempo shell, excluding identifiable combo, Ninja and Dreadnought packages.",
+      "archetype_path": "/archetype/legacy-dimir-tempo"
+    },
+    {
+      "id": "doomsday",
+      "status": "selected",
+      "archetype": "Doomsday",
+      "main_all": [
+        "Doomsday"
+      ],
+      "main_any": [],
+      "main_none": [],
+      "reason": "Doomsday is the defining main-deck engine; tempo/turbo labels remain variants.",
+      "archetype_path": "/archetype/legacy-doomsday"
+    },
+    {
+      "id": "boros-energy",
+      "status": "selected",
+      "archetype": "Boros Energy",
+      "main_all": [
+        "Guide of Souls",
+        "Ocelot Pride"
+      ],
+      "main_any": [
+        [
+          "Amped Raptor",
+          "Ajani, Nacatl Pariah"
+        ]
+      ],
+      "main_none": [],
+      "colors_within": [
+        "R",
+        "W"
+      ],
+      "colors_include": [
+        "R",
+        "W"
+      ],
+      "reason": "Energy creature core with only red/white main-deck spell colors; sideboard splashes do not change the assignment.",
+      "archetype_path": "/archetype/legacy-boros-energy"
+    },
+    {
+      "id": "lands",
+      "status": "selected",
+      "archetype": "Lands",
+      "main_all": [
+        "Exploration",
+        "Life from the Loam"
+      ],
+      "main_any": [],
+      "main_none": [],
+      "reason": "Exploration/Loam land engine distinguishes Lands from creature Depths and other Loam decks.",
+      "archetype_path": "/archetype/legacy-lands"
+    },
+    {
+      "id": "non-yorion-beanstalk",
+      "status": "selected",
+      "archetype": "Beanstalk Control (Non-Yorion)",
+      "main_all": [
+        "Up the Beanstalk",
+        "Brainstorm",
+        "Force of Will",
+        "Swords to Plowshares"
+      ],
+      "main_any": [],
+      "main_none": [],
+      "side_none": [
+        "Yorion, Sky Nomad"
+      ],
+      "reason": "Blue-white Beanstalk control core without a sideboard Yorion; color splashes are variants.",
+      "archetype_path": "/archetype/legacy-beanstalk-control-non-yorion"
+    },
+    {
+      "id": "aluren",
+      "status": "selected",
+      "archetype": "Aluren",
+      "main_all": [
+        "Aluren"
+      ],
+      "main_any": [],
+      "main_none": [],
+      "reason": "Aluren is the defining engine, including Show and Tell/Omniscience variants present in the original featured list.",
+      "archetype_path": "/archetype/legacy-aluren"
+    },
+    {
+      "id": "sneak-show",
+      "status": "selected",
+      "archetype": "Sneak and Show",
+      "main_all": [
+        "Sneak Attack",
+        "Show and Tell"
+      ],
+      "main_any": [],
+      "main_none": [
+        "Aluren"
+      ],
+      "reason": "Both named cheat-into-play engines are present; pure Omnitell remains separately reviewed.",
+      "archetype_path": "/archetype/legacy-sneak-and-show"
+    },
+    {
+      "id": "eldrazi",
+      "status": "selected",
+      "archetype": "Eldrazi",
+      "main_all": [
+        "Eldrazi Temple",
+        "Thought-Knot Seer"
+      ],
+      "main_any": [
+        [
+          "Glaring Fleshraker",
+          "Eldrazi Linebreaker",
+          "Reality Smasher"
+        ]
+      ],
+      "main_none": [],
+      "reason": "Temple/Thought-Knot Eldrazi creature shell; overlaps with other defining engines remain review cases.",
+      "archetype_path": "/archetype/legacy-eldrazi"
+    },
+    {
+      "id": "mystic-forge",
+      "status": "selected",
+      "archetype": "Mystic Forge Combo",
+      "main_all": [
+        "Grim Monolith"
+      ],
+      "main_any": [
+        [
+          "Manifold Key",
+          "Voltaic Key",
+          "Paradox Engine"
+        ]
+      ],
+      "main_none": [],
+      "anywhere_all": [
+        "Mystic Forge"
+      ],
+      "reason": "Monolith/untap artifact engine with main-deck or Karn-accessible Mystic Forge.",
+      "archetype_path": "/archetype/legacy-mystic-forge-combo"
+    },
+    {
+      "id": "sewer-cam",
+      "status": "selected",
+      "archetype": "Sewer-Cam Combo",
+      "main_all": [
+        "Sewer-veillance Cam"
+      ],
+      "main_any": [
+        [
+          "Goblin Welder",
+          "Goblin Engineer"
+        ]
+      ],
+      "main_none": [
+        "Grindstone"
+      ],
+      "reason": "Cam/Welder artifact engine; Painter/Grindstone hybrids are held for individual review.",
+      "archetype_path": "/archetype/legacy-sewer-cam-combo"
+    },
+    {
+      "id": "bw-yorion-taxes",
+      "status": "selected",
+      "archetype": "Death and Taxes (Yorion) - Black/White",
+      "main_all": [
+        "Aether Vial"
+      ],
+      "main_any": [
+        [
+          "Recruiter of the Guard",
+          "Stoneforge Mystic"
+        ],
+        [
+          "Phelia, Exuberant Shepherd",
+          "Solitude"
+        ]
+      ],
+      "main_none": [],
+      "main_min": 80,
+      "side_all": [
+        "Yorion, Sky Nomad"
+      ],
+      "colors_within": [
+        "W",
+        "B"
+      ],
+      "colors_include": [
+        "W",
+        "B"
+      ],
+      "reason": "80+ card black-white Vial creature shell with sideboard Yorion, matching the explicit selected subtype.",
+      "archetype_path": "/archetype/legacy-death-and-taxes-yorion-black-white-468d6491-e6a9-46c8-b9fb-da35bfca78fa"
+    },
+    {
+      "id": "rakdos-reanimator",
+      "status": "selected",
+      "archetype": "Rakdos Reanimator",
+      "main_all": [
+        "Reanimate",
+        "Faithless Looting",
+        "Dark Ritual"
+      ],
+      "main_any": [
+        [
+          "Griselbrand",
+          "Atraxa, Grand Unifier",
+          "Archon of Cruelty"
+        ]
+      ],
+      "main_none": [
+        "Brainstorm"
+      ],
+      "reason": "Ritual/Looting reanimation shell; large off-color reanimation targets and sideboard splashes do not create a new archetype.",
+      "archetype_path": "/archetype/legacy-rakdos-reanimator"
+    },
+    {
+      "id": "tron",
+      "status": "selected",
+      "archetype": "Tron",
+      "main_all": [
+        "Urza's Tower"
+      ],
+      "main_any": [
+        [
+          "Urza's Mine",
+          "Urza's Power Plant"
+        ]
+      ],
+      "main_none": [],
+      "reason": "Tower with Mine/Power Plant distinguishes Tron from Tower/Nexus-only Forge and Cloudpost decks.",
+      "archetype_path": "/archetype/legacy-tron"
+    },
+    {
+      "id": "epic-storm",
+      "status": "selected",
+      "archetype": "The EPIC Storm",
+      "main_all": [
+        "Burning Wish",
+        "Lion's Eye Diamond",
+        "Dark Ritual",
+        "Mox Opal"
+      ],
+      "main_any": [
+        [
+          "Echo of Eons",
+          "Gaea's Will",
+          "Song of Creation"
+        ]
+      ],
+      "main_none": [],
+      "reason": "Wish/LED/Opal/Ritual storm engine matching the captured TES lineage; red-only Gamble and Infernal Tutor ANT are distinct.",
+      "archetype_path": "/archetype/legacy-the-epic-storm"
+    },
+    {
+      "id": "elves",
+      "status": "selected",
+      "archetype": "Elves",
+      "main_all": [
+        "Quirion Ranger",
+        "Wirewood Symbiote",
+        "Gaea's Cradle"
+      ],
+      "main_any": [
+        [
+          "Natural Order",
+          "Glimpse of Nature"
+        ],
+        [
+          "Allosaurus Shepherd",
+          "Nettle Sentinel",
+          "Elvish Visionary"
+        ]
+      ],
+      "main_none": [],
+      "reason": "Ranger/Symbiote Elf engine distinguishes Elves from other Cradle creature toolboxes.",
+      "archetype_path": "/archetype/legacy-elves"
+    },
+    {
+      "id": "mardu-energy",
+      "status": "selected",
+      "archetype": "Mardu Energy",
+      "main_all": [
+        "Guide of Souls",
+        "Ocelot Pride"
+      ],
+      "main_any": [
+        [
+          "Amped Raptor",
+          "Ajani, Nacatl Pariah"
+        ]
+      ],
+      "main_none": [],
+      "colors_within": [
+        "R",
+        "W",
+        "B"
+      ],
+      "colors_include": [
+        "R",
+        "W",
+        "B"
+      ],
+      "reason": "Energy creature core with black, red and white main-deck spells; lands and sideboard cards are not used as spell-color evidence.",
+      "archetype_path": "/archetype/legacy-mardu-energy"
+    },
+    {
+      "id": "jeskai-control",
+      "status": "selected",
+      "archetype": "Jeskai Control",
+      "main_all": [
+        "Brainstorm",
+        "Force of Will",
+        "Swords to Plowshares"
+      ],
+      "main_any": [
+        [
+          "Wrath of the Skies",
+          "Snapcaster Mage",
+          "Flame of Anor",
+          "Narset, Parter of Veils",
+          "Teferi, Time Raveler",
+          "Jace, the Mind Sculptor"
+        ]
+      ],
+      "main_none": [
+        "Daze",
+        "Up the Beanstalk",
+        "Stoneforge Mystic",
+        "Hogaak, Arisen Necropolis",
+        "Guide of Souls",
+        "Doomsday",
+        "Show and Tell"
+      ],
+      "colors_within": [
+        "W",
+        "U",
+        "R"
+      ],
+      "colors_include": [
+        "W",
+        "U",
+        "R"
+      ],
+      "reason": "Jeskai cantrip/control shell with control payoffs; distinct Beanstalk, Stoneblade and combo cores are not silently merged.",
+      "archetype_path": "/archetype/legacy-jeskai-control"
+    },
+    {
+      "id": "azorius-tempo",
+      "status": "selected",
+      "archetype": "Azorius Tempo",
+      "main_all": [
+        "Brainstorm",
+        "Force of Will",
+        "Swords to Plowshares",
+        "Wasteland"
+      ],
+      "main_any": [
+        [
+          "Phelia, Exuberant Shepherd",
+          "Daze",
+          "Stifle"
+        ]
+      ],
+      "main_none": [
+        "Up the Beanstalk",
+        "Stoneforge Mystic",
+        "Doomsday",
+        "Show and Tell",
+        "Phyrexian Dreadnought"
+      ],
+      "colors_within": [
+        "W",
+        "U"
+      ],
+      "colors_include": [
+        "W",
+        "U"
+      ],
+      "reason": "Azorius Wasteland shell with Phelia, Daze or Stifle; literal Delver/Tempo labels are not required.",
+      "archetype_path": "/archetype/legacy-azorius-tempo-9bd90024-e52f-4284-821d-f037ed910a44"
+    },
+    {
+      "id": "outside-dredge",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Golgari Grave-Troll",
+        "Bridge from Below"
+      ],
+      "main_any": [],
+      "main_none": [],
+      "reason": "Dredge is outside the captured top 20."
+    },
+    {
+      "id": "outside-ant",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Infernal Tutor",
+        "Cabal Ritual",
+        "Ad Nauseam"
+      ],
+      "main_any": [],
+      "main_none": [
+        "Burning Wish"
+      ],
+      "reason": "Infernal Tutor ANT is distinct from the selected TES engine."
+    },
+    {
+      "id": "outside-burn",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Lava Spike",
+        "Goblin Guide"
+      ],
+      "main_any": [],
+      "main_none": [
+        "Force of Will"
+      ],
+      "reason": "Dedicated Burn is outside the captured top 20."
+    },
+    {
+      "id": "outside-breakfast",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Cephalid Illusionist"
+      ],
+      "main_any": [
+        [
+          "Nomads en-Kor",
+          "Shuko"
+        ]
+      ],
+      "main_none": [],
+      "reason": "Cephalid Breakfast is outside the captured top 20."
+    },
+    {
+      "id": "outside-technique",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Creative Technique"
+      ],
+      "main_any": [
+        [
+          "Throes of Chaos",
+          "Apex Devastator"
+        ]
+      ],
+      "main_none": [],
+      "reason": "Creative Technique cascade is outside the captured top 20."
+    },
+    {
+      "id": "outside-cradle-control",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Green Sun's Zenith"
+      ],
+      "main_any": [
+        [
+          "Wight of the Reliquary",
+          "Knight of the Reliquary",
+          "Grist, the Hunger Tide"
+        ]
+      ],
+      "main_none": [
+        "Wirewood Symbiote"
+      ],
+      "label_contains": [
+        "Cradle Control",
+        "Maverick",
+        "Zenith"
+      ],
+      "reason": "Source-identified non-Elf creature toolbox with GSZ and no Symbiote engine."
+    },
+    {
+      "id": "outside-ninjas",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Ingenious Infiltrator",
+        "Ornithopter"
+      ],
+      "main_any": [],
+      "main_none": [],
+      "reason": "Dedicated Ninja engine is separate from Dimir Tempo."
+    },
+    {
+      "id": "outside-high-tide",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "High Tide"
+      ],
+      "main_any": [
+        [
+          "Merchant Scroll",
+          "Turnabout"
+        ]
+      ],
+      "main_none": [],
+      "reason": "High Tide combo is outside the captured top 20."
+    },
+    {
+      "id": "outside-red-prison",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Chalice of the Void",
+        "Simian Spirit Guide"
+      ],
+      "main_any": [
+        [
+          "Blood Moon",
+          "Magus of the Moon"
+        ]
+      ],
+      "main_none": [
+        "Thought-Knot Seer"
+      ],
+      "reason": "Red prison/initiative Stompy, without the selected Eldrazi core."
+    },
+    {
+      "id": "outside-necro-combo",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Necrodominance"
+      ],
+      "main_any": [
+        [
+          "Borne Upon a Wind",
+          "Soul Spike"
+        ]
+      ],
+      "main_none": [],
+      "reason": "Necrodominance combo is outside the captured top 20."
+    },
+    {
+      "id": "outside-oops",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Dread Return",
+        "Narcomoeba"
+      ],
+      "main_any": [
+        [
+          "Balustrade Spy",
+          "Undercity Informer"
+        ]
+      ],
+      "main_none": [
+        "Doomsday"
+      ],
+      "reason": "Landless Spy/Informer combo is outside the captured top 20."
+    },
+    {
+      "id": "outside-painter",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Painter's Servant",
+        "Grindstone"
+      ],
+      "main_any": [],
+      "main_none": [
+        "Sewer-veillance Cam"
+      ],
+      "reason": "Painter without a Cam hybrid is a separate nonselected combo."
+    },
+    {
+      "id": "outside-post",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Cloudpost"
+      ],
+      "main_any": [],
+      "main_none": [
+        "Urza's Mine",
+        "Urza's Power Plant"
+      ],
+      "reason": "Cloudpost ramp without the Tron land package is outside the captured top 20."
+    },
+    {
+      "id": "outside-ruby-storm",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Ruby Medallion",
+        "Rite of Flame"
+      ],
+      "main_any": [],
+      "main_none": [],
+      "reason": "Ruby Storm is a distinct nonselected storm archetype."
+    },
+    {
+      "id": "outside-infect",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Invigorate"
+      ],
+      "main_any": [
+        [
+          "Glistener Elf",
+          "Blighted Agent"
+        ]
+      ],
+      "main_none": [],
+      "reason": "Infect is outside the captured top 20."
+    },
+    {
+      "id": "outside-pox",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Smallpox"
+      ],
+      "main_any": [],
+      "main_none": [],
+      "reason": "Smallpox/Pox is outside the captured top 20; any selected-engine overlap requires review."
+    },
+    {
+      "id": "outside-dreadnought",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Phyrexian Dreadnought"
+      ],
+      "main_any": [
+        [
+          "Stifle",
+          "Dress Down"
+        ]
+      ],
+      "main_none": [],
+      "reason": "Dreadnought engine is outside the captured top 20."
+    },
+    {
+      "id": "outside-depths",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Dark Depths"
+      ],
+      "main_any": [
+        [
+          "Vampire Hexmage",
+          "Elvish Reclaimer",
+          "Knight of the Reliquary"
+        ]
+      ],
+      "main_none": [
+        "Exploration"
+      ],
+      "label_contains": [
+        "Depths"
+      ],
+      "reason": "Source-identified Depths without the Exploration Lands engine is separate."
+    },
+    {
+      "id": "outside-smog",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Chain of Smog"
+      ],
+      "main_any": [
+        [
+          "Witherbloom Apprentice",
+          "Emeritus of Abundance"
+        ]
+      ],
+      "main_none": [],
+      "reason": "Chain of Smog combo is outside the captured top 20."
+    },
+    {
+      "id": "outside-living-end",
+      "status": "excluded",
+      "archetype": null,
+      "main_all": [
+        "Living End",
+        "Shardless Agent"
+      ],
+      "main_any": [],
+      "main_none": [],
+      "reason": "Living End cascade is outside the captured top 20."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "scope": "Actual exchanged Supplier ownership, last-controller death milling, and replacement-choice actors; five bounded native comparisons, not whole-card support.",
+  "schema": 34,
+  "engine_source_hash": "26a65e98b0ede5072b7a1244edba49c73f3dddca7489330030e0d5042921a846",
+  "content_hash": "b55616eff1b618c763af33b8f48131781b0d173971a597dac30652584aa1513f",
+  "comparison": {
+    "path": "artifacts/supplier-control-comparison/second/comparison.json",
+    "sha256": "05def97f6fe92d0e8144b1ae34c3e31f3c18f484b89b52e288a388d085c8bb7a"
+  },
+  "scenarios": [
+    {
+      "scenario": "supplierNewController",
+      "input": "fixtures/supplier-control/supplierNewController.json",
+      "input_sha256": "498e94cfef3f4995ce53fc4e1f75ba2e69efc5efaa1ec014b9420512aa064974",
+      "rust_recording": "artifacts/supplier-control-views/supplierNewController/recording.json",
+      "rust_recording_sha256": "5b94b4081066f88958ee44a79b732b5e13e3f44ab18d57311353c5a6b26a6e39",
+      "projection_matches": {
+        "xmage": true,
+        "forge": true
+      },
+      "matches_including_callbacks": {
+        "xmage": true,
+        "forge": true
+      },
+      "differences": {
+        "xmage": [],
+        "forge": []
+      }
+    },
+    {
+      "scenario": "supplierNewControllerLeylineController",
+      "input": "fixtures/supplier-control/supplierNewControllerLeylineController.json",
+      "input_sha256": "9a3f14755a24748621f20d380f876df57a82551a31a187a4fe9b1d1cd636e014",
+      "rust_recording": "artifacts/supplier-control-views/supplierNewControllerLeylineController/recording.json",
+      "rust_recording_sha256": "d75bcf6c9a2a0211ed0bc97361972f080b8a38d081e3c629b8f131a5dbf30207",
+      "projection_matches": {
+        "xmage": true,
+        "forge": true
+      },
+      "matches_including_callbacks": {
+        "xmage": true,
+        "forge": false
+      },
+      "differences": {
+        "xmage": [],
+        "forge": [
+          {
+            "path": "$.native_diagnostics.replacement_calls[1].actor",
+            "rust": "One",
+            "native": "Two"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "supplierNewControllerLeylineOwner",
+      "input": "fixtures/supplier-control/supplierNewControllerLeylineOwner.json",
+      "input_sha256": "0fb2211948bc885a6cc37ab794de9b99b5e78e7448ee241b463884d3407ea752",
+      "rust_recording": "artifacts/supplier-control-views/supplierNewControllerLeylineOwner/recording.json",
+      "rust_recording_sha256": "25d365f0fd09a961d9e8abdd19d53a999b258a2c72ce2225de387ace51a7d0e3",
+      "projection_matches": {
+        "xmage": true,
+        "forge": true
+      },
+      "matches_including_callbacks": {
+        "xmage": true,
+        "forge": true
+      },
+      "differences": {
+        "xmage": [],
+        "forge": []
+      }
+    },
+    {
+      "scenario": "supplierNewControllerRip",
+      "input": "fixtures/supplier-control/supplierNewControllerRip.json",
+      "input_sha256": "deed290d582b5c8372c25bb4d152b7ba35554894b60f91ac38298ada5328d05b",
+      "rust_recording": "artifacts/supplier-control-views/supplierNewControllerRip/recording.json",
+      "rust_recording_sha256": "1ccd8d4c39310c62d1ac30737af7ac93e782fff012c80bb5b951cd73042c8204",
+      "projection_matches": {
+        "xmage": true,
+        "forge": true
+      },
+      "matches_including_callbacks": {
+        "xmage": true,
+        "forge": false
+      },
+      "differences": {
+        "xmage": [],
+        "forge": [
+          {
+            "path": "$.native_diagnostics.replacement_calls[1].actor",
+            "rust": "One",
+            "native": "Two"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "supplierNewControllerOverlap",
+      "input": "fixtures/supplier-control-overlap/supplierNewControllerOverlap.json",
+      "input_sha256": "b01203bb19b5ec66a46d3e11b3ee58a1203b347a0f39436f1e3118a96a980030",
+      "rust_recording": "artifacts/supplier-control-overlap-views/supplierNewControllerOverlap/recording.json",
+      "rust_recording_sha256": "ac625e4fff0de52af5a081fde2dd8661713fcf74049f2a1e6feb56d7a42638b4",
+      "projection_matches": {
+        "xmage": true,
+        "forge": true
+      },
+      "matches_including_callbacks": {
+        "xmage": true,
+        "forge": false
+      },
+      "differences": {
+        "xmage": [],
+        "forge": [
+          {
+            "path": "$.native_diagnostics.replacement_calls[1].actor",
+            "rust": "One",
+            "native": "Two"
+          }
+        ]
+      }
+    }
+  ],
+  "exact_in_both_including_callbacks": 2,
+  "state_target_projection_matches_in_both": 5,
+  "full_goal_complete": false,
+  "whole_card_or_deck_certified": false
+}

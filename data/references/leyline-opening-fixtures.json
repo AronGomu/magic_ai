@@ -1,0 +1,82 @@
+{
+  "scope": "Compare eight Leyline opening scenarios with both pinned native engines. Per-player mulligan hands/decisions, bottom candidates/selections, ordered opening candidates/selections and final zones, life, mana, stack and library sizes. Seven-card composition-invariant fixtures; no shuffle-entropy, physical-copy order, hidden library identity, global mulligan callback scheduling, phase-boundary or native-AI qualification.",
+  "rules_recording_schema": 33,
+  "inputs": {
+    "fixtures/leyline-opening/leylineAbsent.json": "4b66b2fb0b52620eaeee10a0f6e934a8d9a6e0182a95475c86e562b698ce9784",
+    "fixtures/leyline-opening/leylineBothStartOne.json": "86fd4fd665abcb6ee024485085d401d71a8a137236699bbeeaaa28d8a33f094e",
+    "fixtures/leyline-opening/leylineBothStartTwo.json": "c27e9b46b94589005125ab6903153a7c064686a96ed154fec6b61468b749493d",
+    "fixtures/leyline-opening/leylineBottomStartOne.json": "18a5fa6c2124caa6228de5ed271d025d1615ceb82fbd4331c9ffa7fc0a5a098c",
+    "fixtures/leyline-opening/leylineBottomStartTwo.json": "0c1c7b07861805ea0f8ce50615941d84dc22c39f78e56bc09b855978291cc3dd",
+    "fixtures/leyline-opening/leylineDeclineAll.json": "bb5656291744344ce275d2abd3fbb8a7759d77ba8118751e9539f1bd357d4b44",
+    "fixtures/leyline-opening/leylineMulliganRetained.json": "df4e768659caf1dcb11113c41b825a6065970bf2c8d1a68b94e2d51f4bb2d23a",
+    "fixtures/leyline-opening/leylineOpponentOnly.json": "3f106685897dd7c2eaf272193fa2f08a81445052e4c675e7849262413a09f5a1"
+  },
+  "recordings": {
+    "artifacts/leyline-opening-shared-local/leylineAbsent/recording.json": "58911676ceaec8f5602f137c316c185fb89be6a7f4e78234a4794af614bf4e00",
+    "artifacts/leyline-opening-shared-local/leylineBothStartOne/recording.json": "59397d745b46faf36c64fcf13c9ed5b324ad36fc80d0109a22e167ee16b37b1f",
+    "artifacts/leyline-opening-shared-local/leylineBothStartTwo/recording.json": "a75e839732d0f23b329c33f7940e6f4465dc3c1dd422fcf67d9d4072e890e35c",
+    "artifacts/leyline-opening-shared-local/leylineBottomStartOne/recording.json": "ab49134c130c99e89f5a27aca98d86f618a8111ffb781fa0c482c85072227932",
+    "artifacts/leyline-opening-shared-local/leylineBottomStartTwo/recording.json": "9626daea5398e5da07467679ea83a22b28e411bf8a03dff113929c2f37eeb298",
+    "artifacts/leyline-opening-shared-local/leylineDeclineAll/recording.json": "92a4227650224637082ccf769a0427d5c4612d48ab29f4433c31139f3559295b",
+    "artifacts/leyline-opening-shared-local/leylineMulliganRetained/recording.json": "994ea7fdcf6f608cfde885136d61a57cf086c4bffd11567957f30b50afd623b5",
+    "artifacts/leyline-opening-shared-local/leylineOpponentOnly/recording.json": "68432dac1c0d33db2fb9933d3cb17b76dbbfc1722cfbe1694c9c0fe6e7b9cf9b"
+  },
+  "comparison": "artifacts/leyline-opening-comparison/first/comparison.json",
+  "comparison_sha256": "7ac3cc4a5964be729a2d068ecb9e94e2e79a2a7bf905d003f2962e9fafef61ff",
+  "original_reference_inspection": "artifacts/leyline-opening-reference-original/receipt.json",
+  "original_reference_inspection_sha256": "d0ac4bfdf4f7d8ccc8f0199b0ca73869231d7fd395752ab2a791e60423a8ef6e",
+  "fresh_native_tests": {
+    "xmage": 8,
+    "forge": 8
+  },
+  "original_native_tests": {
+    "xmage": 7,
+    "forge": 0
+  },
+  "exact_in_both": 8,
+  "explicit_discrepancy_scenarios": 0,
+  "fixture_design": [
+    "Seven-card libraries contain only Leyline and Swamp; every initial hand/redraw includes the entire library, so native shuffle ordering cannot change the available names. These are rules fixtures, not legal constructed decklists.",
+    "Both starting seats, multiple copies, all declined, opponent-only, no Leylines, bottomed Leyline excluded, retained Leyline eligible.",
+    "XMage real Game.start with London mulligans and OpeningHandAction; stop in overridden play before turns. Forge real GameAction.startGame; hook after first untap initialization before priority. Rust reaches first upkeep. Only selected phase-independent state is compared.",
+    "XMage asks each eligible copy separately; Forge offers one menu per player; preserve native diagnostics and compare aggregate per-player selections in actual starting-player order.",
+    "Per-player mulligan decisions/hands are compared; Forge redraws/bottoms a player before querying the other, while Rust/XMage collect declarations first. Global callback scheduling is excluded.",
+    "Native library identities remain in raw results but are excluded explicitly from the shared projection. Compare actual library sizes; never infer Rust hidden library identities from scripted bottom choices."
+  ],
+  "original_methods": {
+    "testLondonMulligan_NoMulligan": {
+      "executed": "passed",
+      "translation": "pending full method translation; shared fixtures independently authored"
+    },
+    "testLondonMulligan_OneMulligan": {
+      "executed": "passed",
+      "translation": "pending full method translation; shared fixtures independently authored"
+    },
+    "testLondonMulligan_TwoMulligan": {
+      "executed": "passed",
+      "translation": "pending full method translation; shared fixtures independently authored"
+    },
+    "testLondonMulligan_FreeMulligan_NoMulligan": {
+      "executed": "passed",
+      "translation": "pending full method translation; shared fixtures independently authored"
+    },
+    "testLondonMulligan_FreeMulligan_OneMulligan": {
+      "executed": "passed",
+      "translation": "pending full method translation; shared fixtures independently authored"
+    },
+    "testLondonMulligan_FreeMulligan_TwoMulligan": {
+      "executed": "passed",
+      "translation": "pending full method translation; shared fixtures independently authored"
+    },
+    "testLondonMulligan_AlwaysMulligan": {
+      "executed": "passed",
+      "translation": "pending full method translation; shared fixtures independently authored"
+    }
+  },
+  "untranslated_original_behaviors": [
+    "Original London tests use 40-card decks, preserved physical card identities, two or all mulligans and free mulligans. Those exact upstream methods are not translated by the eight shared fixtures.",
+    "Forge tracked-text search is bounded to desktop tests; OpeningHandTest is AI strategy, not a dedicated Leyline pregame rules suite.",
+    "Other opening abilities, native shuffle entropy/order, hidden physical-copy identities, full prompt/phase scheduling and full deck/card/M1\u2013M7 qualification."
+  ],
+  "whole_card_or_deck_certified": false
+}

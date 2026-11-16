@@ -1,0 +1,104 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "seizeSelf",
+  "source": {
+    "engine": "project",
+    "revision": "thoughtseize-v1",
+    "file": "tools/adapters/{xmage,forge}/MagicAiThoughtseizeAdapterTest.java",
+    "method": "seizeSelf",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Thoughtseize",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Swamp",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 2,
+          "mana": "Black"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 1,
+          "target": {
+            "Player": "One"
+          },
+          "payment": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "Discard": {
+              "card": 4
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 5,
+      "stack_size": 0,
+      "life": [
+        18,
+        20
+      ],
+      "progress": "Active"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "scope": "Seven controlled Thrull/Drake/Talent shared cases with original native rules; no complete-card or deck qualification.",
+  "inputs": {
+    "fixtures/flash/thrullDoesNotStopTalent.json": "6ba377f5b13a2bec2373eddb292614df1f24b352f005e360b841b00d47bf60c9",
+    "fixtures/flash/thrullFlashAfterEntry.json": "3becb07a09d38b5b9762fda358f88073bb00830ad2afeee35db5ecb35655ee2a",
+    "fixtures/flash/thrullFlashBeforeEntry.json": "aa690880307137ba626a8bb7d4aeefbc76dc0746572bcc9a5b8f8645de1e07eb",
+    "fixtures/flash/thrullRemovedAfterEntry.json": "6ddd2801c4d63706e411d98463e927a6ec02be4cf966b3d7f41bf45d998cd898",
+    "fixtures/flash/thrullRemovedBeforeEntry.json": "7460442338c61dfb52c9ca6dc40f73d302c13ae49155243c1f13c63b126fdd8a",
+    "fixtures/flash/thrullSuppressesOpponent.json": "6d88e91a6949ed3a3a83d62e455db836095d1d36682b8bf57c590de0ca8e52ce",
+    "fixtures/flash/thrullSuppressesOwn.json": "edeb9837ccfcce924ac3a621ef73cf6d996ed0b227ce98de2a7e2b2d1bd9b203"
+  },
+  "comparison": "artifacts/differential/flash-comparison.json",
+  "comparison_sha256": "781a539c3ee4a6cd112b580721d3a4eb9d19bb21fb68fb6835ca0d5d49d6f73e",
+  "reference_provenance": "artifacts/flash-reference-provenance.json",
+  "reference_provenance_sha256": "a6dfae0039ed534911eb6e6259a6c35b9965184bc7802b8aa932fdebd9c7824a",
+  "rules_recording_schema": 23,
+  "recordings": {
+    "artifacts/differential/rust/thrullDoesNotStopTalent-b495c2aca12cf1f66841c556e18afc78052d15da168bdeed7eca29a667087f4e.json": "b495c2aca12cf1f66841c556e18afc78052d15da168bdeed7eca29a667087f4e",
+    "artifacts/differential/rust/thrullFlashAfterEntry-50f71f113740d2e0cf90a2b413d2d0ab4a754033efd781801eba6706da9e512f.json": "50f71f113740d2e0cf90a2b413d2d0ab4a754033efd781801eba6706da9e512f",
+    "artifacts/differential/rust/thrullFlashBeforeEntry-f95f128ca92bd26b064044597b83208df74a849f2b4c027d1c5ed485f250aa40.json": "f95f128ca92bd26b064044597b83208df74a849f2b4c027d1c5ed485f250aa40",
+    "artifacts/differential/rust/thrullRemovedAfterEntry-7c7d89e825d6503507a852a181d532630e770215d508a44cb87432a1e1c8e6db.json": "7c7d89e825d6503507a852a181d532630e770215d508a44cb87432a1e1c8e6db",
+    "artifacts/differential/rust/thrullRemovedBeforeEntry-7446b3ffd9042511f7bb53cf22341b7ba62d5ce5834177c55038258421ea54b3.json": "7446b3ffd9042511f7bb53cf22341b7ba62d5ce5834177c55038258421ea54b3",
+    "artifacts/differential/rust/thrullSuppressesOpponent-d9c0a2a08d8422d146417109668a3151bb99ccccc08b8da2f5db377194879beb.json": "d9c0a2a08d8422d146417109668a3151bb99ccccc08b8da2f5db377194879beb",
+    "artifacts/differential/rust/thrullSuppressesOwn-138aeaf87a7e6e641c73ef4c4ffcdd9f16ae0d31d0ae101db053ee5147daad13.json": "138aeaf87a7e6e641c73ef4c4ffcdd9f16ae0d31d0ae101db053ee5147daad13"
+  },
+  "native_tests": {
+    "xmage": 7,
+    "forge": 7
+  },
+  "original_xmage_tests": 5,
+  "synthetic_rust_coverage": [
+    "artifact entry draws suppressed by Thrull, unaffected by Torpor Orb",
+    "128 entry type/source zone/controller/source-kind combinations",
+    "entering creature/token suppresses its own entry trigger",
+    "44 flash/normal cast timing checks across 11 priority-bearing steps and both players"
+  ],
+  "unqualified": [
+    "general entry watchers and simultaneous entry batches",
+    "granted/removed abilities and non-hand casting permissions",
+    "native artifact-entry suppression comparisons",
+    "full card and full deck qualification"
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "title": "Rust MTG \u2014 scope and acceptance",
+  "label": "Round 1 \u00b7 scope, correctness and throughput",
+  "intro": "Settled: Rust MTG engine, two-player Legacy, fixed Magic rules, massive local AI simulations, reuse XMage and Forge tests. Decide the boundaries before a concise implementation plan.",
+  "tree_html": "<ul><li>Card scope: definition and ranking source</li><li>Version one: runner, AI and manual play</li><li>Acceptance: correctness, replay and performance</li></ul>",
+  "visuals_html": "<svg viewBox=\"0 0 600 100\" role=\"img\" aria-labelledby=\"scope-title scope-desc\"><title id=\"scope-title\">Scope decisions precede implementation</title><desc id=\"scope-desc\">Deck snapshot defines card and rules scope; rules tests define acceptance; accepted engine supports the AI runner.</desc><g fill=\"none\" stroke=\"currentColor\"><rect x=\"5\" y=\"20\" width=\"175\" height=\"50\"/><path d=\"M180 45h30\"/><rect x=\"210\" y=\"20\" width=\"175\" height=\"50\"/><path d=\"M385 45h30\"/><rect x=\"415\" y=\"20\" width=\"175\" height=\"50\"/></g><g fill=\"currentColor\" font-size=\"15\" text-anchor=\"middle\"><text x=\"92\" y=\"50\">Deck / card snapshot</text><text x=\"297\" y=\"50\">Rules + test gates</text><text x=\"502\" y=\"50\">Engine + AI runner</text></g></svg>",
+  "questions": [
+    {
+      "q": "What exactly should the top-20 deck scope include?",
+      "why": "Twenty representative lists is a bounded card pool; every variant of twenty archetypes can be much larger.",
+      "choices": [
+        [
+          "20 archetypes, one real list each",
+          "Freeze one recent successful main deck and sideboard per archetype; implement their union plus tokens and referenced cards needed to execute them."
+        ],
+        [
+          "20 archetypes, all observed variants",
+          "Include every main-deck and sideboard card found in their lists during the selected window."
+        ],
+        [
+          "20 tournament decklists",
+          "Take twenty high-finishing lists even if several represent the same archetype."
+        ]
+      ]
+    },
+    {
+      "q": "Which metagame should determine the ranking?",
+      "why": "The top twenty changes with the event population and date window.",
+      "choices": [
+        [
+          "Recent 30 days, MTGO and paper",
+          "Rank by reported archetype frequency in a documented source; freeze the source, window and exact lists."
+        ],
+        [
+          "Recent 30 days, MTGO only",
+          "Use online tournament results to build a more homogeneous benchmark."
+        ],
+        [
+          "Recent 90 days, MTGO and paper",
+          "Use a broader snapshot with less short-term volatility."
+        ]
+      ]
+    },
+    {
+      "q": "What must be complete before you call version one usable?",
+      "why": "The engine, replay system and self-improvement campaign are separate deliverables.",
+      "choices": [
+        [
+          "Engine and gauntlet first",
+          "All selected lists playable, best-of-three and sideboarding supported, deterministic traces, baseline bots, manual inspection; campaign automation follows."
+        ],
+        [
+          "Complete improvement loop",
+          "Version one also includes loss analysis, coding-agent edits, candidate evaluation and promotion."
+        ],
+        [
+          "Engine correctness first",
+          "Version one ends at scripted scenarios and legal game execution; bots, gauntlets and manual inspection follow in the next milestone."
+        ]
+      ]
+    },
+    {
+      "q": "How capable must the first gameplay bot be?",
+      "why": "Strong Legacy play is a separate AI problem and can greatly expand the first release.",
+      "choices": [
+        [
+          "Legal generalist plus simple deck plans",
+          "Run meaningful basic games, with explicit limits on tactical strength; optimize and improve policies later."
+        ],
+        [
+          "Competitive across all selected archetypes",
+          "Require credible combo execution, interaction and sideboarding before accepting the first version."
+        ],
+        [
+          "Legal random policy only",
+          "Use it for engine stress tests; defer meaningful matchup evaluation until a stronger policy exists."
+        ]
+      ]
+    },
+    {
+      "q": "What manual-play experience is sufficient initially?",
+      "why": "You already require playing against the same AI and inspecting its choices; this sets the initial interface budget.",
+      "choices": [
+        [
+          "Minimal local graphical board",
+          "Basic battlefield, stack, hand, legal-choice controls, reveal-hand toggle and decision trace; no polished assets or animation."
+        ],
+        [
+          "Terminal interface",
+          "Text state and numbered choices, with private-information inspection and replay steps."
+        ],
+        [
+          "Polished desktop client",
+          "Card images, rich interaction and full replay navigation belong in the first release."
+        ]
+      ]
+    },
+    {
+      "q": "What evidence must pass before selected cards count as implemented?",
+      "why": "Existing test suites are useful but incomplete, and not all tests can be translated mechanically.",
+      "choices": [
+        [
+          "All applicable rules tests plus differential checks",
+          "Adapt relevant enabled rules scenarios from both repositories, triage disabled cases, compare engines, and add tests for gaps and discrepancies; official rules decide conflicts."
+        ],
+        [
+          "Curated critical scenarios first",
+          "Require a reviewed selection of Legacy interaction tests plus invariants; expand imported coverage after the first release."
+        ],
+        [
+          "Exhaustive interaction coverage",
+          "Aim to cover every interaction among selected cards before release; this may make version one impractically large."
+        ]
+      ]
+    },
+    {
+      "q": "How strong must reproducibility be?",
+      "why": "Counterfactual replay needs stable decisions; wall-clock-limited search can vary even with the same seed.",
+      "choices": [
+        [
+          "Same trace across workers and supported platforms",
+          "Pinned build, content, inputs and fixed search-work budgets must reproduce canonical decisions and state hashes regardless of worker assignment."
+        ],
+        [
+          "Same trace on one pinned machine",
+          "Initially promise reproducibility only on the same machine and runtime configuration."
+        ],
+        [
+          "Recorded playback only",
+          "Retain decisions for inspection, but defer deterministic re-execution and policy branching; this delays the Ascencio-style improvement method."
+        ]
+      ]
+    },
+    {
+      "q": "What performance result should gate the Rust engine?",
+      "why": "A fair comparison must hold decks, decisions or policy work, and evidence requirements constant.",
+      "choices": [
+        [
+          "Benchmark before setting a numerical gate",
+          "Require reproducible speed and memory measurements against warm Java with equivalent workloads, then agree on the target before major optimization."
+        ],
+        [
+          "A minimum speedup is required",
+          "Specify your required multiplier in notes; if it is missed, reassess the architecture rather than claiming success."
+        ],
+        [
+          "Correctness first, speed is not a release blocker",
+          "Publish games per second, memory and replay costs, but accept a correct first version even if Java remains faster."
+        ]
+      ]
+    }
+  ]
+}

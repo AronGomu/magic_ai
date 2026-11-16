@@ -1,0 +1,179 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "bowSourceGoneBeforeDraw",
+  "source": {
+    "engine": "project",
+    "revision": "bowmasters-local-v1",
+    "file": "crates/mtg-runner/tests/common/bowmasters.rs",
+    "method": "bowSourceGoneBeforeDraw",
+    "license": "project"
+  },
+  "setup": {
+    "active": "Two",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Orcish Bowmasters",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Brainstorm",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "Two",
+      "action": {
+        "TapLand": {
+          "source": 2,
+          "mana": "Blue"
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "CastSpell": {
+          "spell": 3,
+          "payment": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 8,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 9,
+          "target": {
+            "Object": 1
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "Order": {
+              "cards": [
+                14,
+                15
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 10,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "PrecombatMain",
+      "creatures": [],
+      "hand_sizes": [
+        0,
+        1
+      ],
+      "library_sizes": [
+        0,
+        3
+      ]
+    }
+  ]
+}

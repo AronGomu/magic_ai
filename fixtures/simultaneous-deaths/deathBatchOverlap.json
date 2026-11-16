@@ -1,0 +1,206 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "deathBatchOverlap",
+  "source": {
+    "engine": "project",
+    "revision": "simultaneous-deaths-v1",
+    "file": "crates/mtg-runner/tests/common/simultaneous_deaths.rs",
+    "method": "deathBatchOverlap",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Pashalik Mons",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Goblin Token",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Pyrokinesis",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Rest in Peace",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Leyline of the Void",
+        "owner": "Two",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "TapLand": {
+          "source": 3,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "TapLand": {
+          "source": 4,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "TapLand": {
+          "source": 5,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "TapLand": {
+          "source": 6,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "TapLand": {
+          "source": 7,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "TapLand": {
+          "source": 8,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "CastDividedDamage": {
+          "spell": 9,
+          "assignments": [
+            {
+              "target": 1,
+              "amount": 3
+            },
+            {
+              "target": 2,
+              "amount": 1
+            }
+          ],
+          "payment": {
+            "Mana": [
+              0,
+              0,
+              0,
+              6,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "ChooseReplacement": {
+          "effect": {
+            "source": 10,
+            "ability": 0
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 11,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": null,
+      "creatures": [],
+      "hand_sizes": [
+        0,
+        0
+      ],
+      "library_sizes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

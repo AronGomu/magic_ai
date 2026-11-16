@@ -1,0 +1,137 @@
+{
+  "schema": 3,
+  "flow": "Turns",
+  "name": "counterLightningBolt",
+  "source": {
+    "engine": "project",
+    "revision": "2026-11-15",
+    "file": "data/rules/MagicCompRules-20261106.txt",
+    "method": "701.5; Counterspell Oracle text",
+    "license": "Project-owned scenario"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Counterspell",
+        "owner": "Two",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 4,
+          "target": {
+            "Player": "Two"
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "TapForMana": {
+          "source": 2
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "TapForMana": {
+          "source": 3
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "Cast": {
+          "spell": 5,
+          "target": {
+            "Object": 6
+          },
+          "payment": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 8,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "hand_sizes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

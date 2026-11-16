@@ -1,0 +1,23 @@
+{
+  "scope": "Eight project-owned Consign scenarios through pinned engines. Original raw-container projection has seven exact matches; the versioned authoritative-zone projection has eight. No complete-card certification.",
+  "inputs": [
+    "fixtures/replicate/consignCopyCountered.json",
+    "fixtures/replicate/consignCopyKeep.json",
+    "fixtures/replicate/consignOriginalGone.json",
+    "fixtures/replicate/consignResolvingTrigger.json",
+    "fixtures/replicate/consignRetarget.json",
+    "fixtures/replicate/consignTrigger.json",
+    "fixtures/replicate/consignTwoCopies.json",
+    "fixtures/replicate/consignZero.json"
+  ],
+  "comparison": "artifacts/differential/replicate-comparison.json",
+  "comparison_sha256": "e675bbe940bbe5dc3c32b99e252cb56d9927f4c6055c7c089719d7f8a6b2a4b0",
+  "manifest": "artifacts/replicate-replays/manifest.json",
+  "authoritative_zone_projection": {
+    "variant": "authoritative-zones",
+    "comparison": "artifacts/differential/replicate-authoritative-zones-comparison.json",
+    "comparison_sha256": "483e1748d65d4325c55f3f53648ddbaaec93fe7ba925483fdebe2fce4ca7ede3",
+    "resolution": "artifacts/differential/replicate-zone-resolution.json",
+    "resolution_sha256": "dc05c530c7eaa53303893af66c2e87240bcc822af0bca59a913e83a71da73b64"
+  }
+}

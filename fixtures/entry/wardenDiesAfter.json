@@ -1,0 +1,158 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "wardenDiesAfter",
+  "source": {
+    "engine": "project",
+    "revision": "entry-v1",
+    "file": "tools/adapters/{xmage,forge}/MagicAiEntryAdapterTest.java",
+    "method": "wardenDiesAfter",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Grizzly Bears",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Essence Warden",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 2
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 3
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastCreature": {
+          "spell": 1,
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 6
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 5,
+          "target": {
+            "Object": 4
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 5,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 1,
+      "progress": "Active"
+    },
+    {
+      "checkpoint": 11,
+      "life": [
+        21,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active"
+    }
+  ]
+}

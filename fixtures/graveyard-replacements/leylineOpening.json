@@ -1,0 +1,114 @@
+{
+  "schema": 5,
+  "flow": "Opening",
+  "name": "leylineOpening",
+  "source": {
+    "engine": "project",
+    "revision": "zone-replacements-v1",
+    "file": "crates/mtg-runner/tests/graveyard_replacements.rs",
+    "method": "leylineOpening",
+    "license": "project"
+  },
+  "setup": null,
+  "opening": {
+    "starting_player": "One",
+    "decks": [
+      [
+        "Leyline of the Void",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp"
+      ],
+      [
+        "Leyline of the Void",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp",
+        "Swamp"
+      ]
+    ],
+    "random_outcomes": [
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "Mulligan": {
+          "take": false
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "Mulligan": {
+          "take": false
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "BeginOnBattlefield": {
+          "card": 19
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "BeginOnBattlefield": {
+          "card": null
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 4,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "Upkeep",
+      "creatures": [],
+      "hand_sizes": [
+        6,
+        7
+      ],
+      "library_sizes": [
+        2,
+        2
+      ]
+    }
+  ]
+}

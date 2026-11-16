@@ -1,0 +1,37 @@
+{
+  "scope": "Surgical controlled implementation: native targets, mana/life payments, owner searches, selected prefixes and explicit reference discrepancies; no whole-card/deck certification.",
+  "rules_recording_schema": 30,
+  "inputs": {
+    "fixtures/surgical/surgicalAllBlack.json": "2ee64181e8253296aa40a1bae64a3d1d107ac8499fe34894c88f124a467c4212",
+    "fixtures/surgical/surgicalLastLife.json": "a379ed2856517c0056b981e8363f24fe2440abec8499abb1094c02a6f35a0b93",
+    "fixtures/surgical/surgicalNonbasic.json": "4a9cc954a37f9b8055d48956e6e98012462b546134b834ff6b440064fa6967e0",
+    "fixtures/surgical/surgicalPartial.json": "9c980f6d98c0ab792a1e928c32e163e7b589171ddac97e8fce4b57fa027f23ac",
+    "fixtures/surgical/surgicalSelf.json": "2e6a951d3f40fa1aee12b641e241797959f1708fc148bbefa7b2b0f4235dd8fb",
+    "fixtures/surgical/surgicalSingleZero.json": "80b5f2c123b9e0e02bfe5b2a0c6000e7937bdfb5590432655e1f611d3476a1a0",
+    "fixtures/surgical/surgicalTargetGone.json": "f57a5ae385e29ea4e4edf94d34631dcde1718e36166ff819273ad7be7d3ddca3",
+    "fixtures/surgical/surgicalTax.json": "4994e029ba3d045bc9229d1cdd7264060ae08a53972ed00c9679a6c28f70c761",
+    "fixtures/surgical/surgicalZero.json": "e31e860699cb0b4ff9c91a98fdba55809c7f69fd88982da9198ba0d6b8d82032"
+  },
+  "recordings": {
+    "artifacts/surgical-local-replay/surgicalAllBlack/recording.json": "969e7cd686218f7bc05bd0afe94fbc2969d10f1e5b44319c71aa58bf975ea963",
+    "artifacts/surgical-local-replay/surgicalLastLife/recording.json": "434e9b2a49eb00b34843e1161f68ddd86a270e979c124607fb2b3f23aff191d3",
+    "artifacts/surgical-local-replay/surgicalNonbasic/recording.json": "042d764a74bc34031feccb7c8c1f1ace3a754967fa337224714ce525ac1e8153",
+    "artifacts/surgical-local-replay/surgicalPartial/recording.json": "ef5011c5fc17fca1d659303ee4c102c48a518751877646f068f0dd86d68d019c",
+    "artifacts/surgical-local-replay/surgicalSelf/recording.json": "c720767f80520940248662ebbef4e7d3a049cfe9a223ed64e4782689d3b4ee4e",
+    "artifacts/surgical-local-replay/surgicalSingleZero/recording.json": "5b5ed2ec39f536ffdbecbf29433ca39c4e184d498c1aed824cd4aed850eadc53",
+    "artifacts/surgical-local-replay/surgicalTargetGone/recording.json": "ea10e7293a7e951435bfa5352fe83e143e750fa49e5e61f76b9d809c42b40a1d",
+    "artifacts/surgical-local-replay/surgicalTax/recording.json": "ec50dae2d5d4f8713b161bd3ee6121b5979e4ff2f6da84bf0db376b95874bf2a",
+    "artifacts/surgical-local-replay/surgicalZero/recording.json": "35460392341ecfde9f620a0beff1aadfa1963b85089e5fedb1fbac1bb7b812bb"
+  },
+  "comparison": "artifacts/differential/surgical-comparison.json",
+  "comparison_sha256": "1170974013ef92e1c1e60a69aa15cd52bc37957e0a98ad3b1adb9134b1fae5e2",
+  "reference_provenance": "artifacts/surgical-reference-provenance.json",
+  "reference_provenance_sha256": "960d98d26a63dd477598ef9a5f4b2f8b3869505b3aa2aa4d6e52574336dba5f3",
+  "fresh_native_tests": {
+    "xmage": 9,
+    "forge": 9
+  },
+  "exact_in_both": 3,
+  "explicit_discrepancy_scenarios": 6,
+  "whole_card_or_deck_certified": false
+}

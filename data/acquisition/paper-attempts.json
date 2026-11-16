@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://mtgdecks.net/Legacy",
+    "status": 403,
+    "sha256": "d7b9f94a104a4db88930e38d9e0fd3be57b6fe4c9188c8c3c51f065a71541c41",
+    "bytes": 5685
+  },
+  {
+    "url": "https://www.mtgtop8.com/format?f=LE",
+    "status": 200,
+    "sha256": "9766d5c0906d518678760518e7c76c3a745e5299461ef040cdb867958a9c393e",
+    "bytes": 91793
+  },
+  {
+    "url": "https://mtgpal.gg/decks/legacy",
+    "status": 200,
+    "sha256": "201b9a099d96696877f4f65714a7faa04814a905f4badc876485bcf649aa7756",
+    "bytes": 199966
+  },
+  {
+    "url": "https://chronocore.topdeck.gg/metagame/magic-the-gathering/legacy",
+    "status": 200,
+    "sha256": "8c45c7becdc3f8ae96c9d92cfefa9af436a57e3539bb27e53cc438a2308bac53",
+    "bytes": 77866
+  },
+  {
+    "url": "https://magic.wizards.com/en/rules",
+    "status": 200,
+    "sha256": "384e48703b46d06dd7704a5c185258f4b99221e21ac4be161944131f65dcadf1",
+    "bytes": 150113
+  }
+]

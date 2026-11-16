@@ -1,0 +1,135 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "priceMixed",
+  "source": {
+    "engine": "project",
+    "revision": "price-v1",
+    "file": "tools/adapters/{xmage,forge}/MagicAiPriceAdapterTest.java",
+    "method": "priceMixed",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Price of Progress",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Wasteland",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Volcanic Island",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Flooded Strand",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Thundering Falls",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Grizzly Bears",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Volcanic Island",
+        "owner": "Two",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Wasteland",
+        "owner": "Two",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 2
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 3
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastSpell": {
+          "spell": 1,
+          "payment": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 3,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 1,
+      "progress": "Active"
+    },
+    {
+      "checkpoint": 5,
+      "life": [
+        18,
+        14
+      ],
+      "stack_size": 0,
+      "progress": "Active"
+    }
+  ]
+}

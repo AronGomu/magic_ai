@@ -1,0 +1,184 @@
+#![cfg(feature = "gui-tests")]
+use eframe::egui::{self, accesskit::Role};
+use egui_kittest::{Harness, kittest::Queryable};
+use mtg_desktop::{client::ClientApp, live::State, ui::configure};
+use std::{
+    path::PathBuf,
+    sync::atomic::{AtomicUsize, Ordering},
+    time::{Duration, Instant},
+};
+
+fn harness() -> Harness<'static, ClientApp> {
+    Harness::builder()
+        .with_size([1100.0, 960.0])
+        .with_context_setup(configure)
+        .build_ui_state(|ui, app: &mut ClientApp| app.show(ui), ClientApp::default())
+}
+fn click(h: &mut Harness<'_, ClientApp>, label: &str) {
+    h.get_by_label(label).click_accesskit();
+    h.run_steps(2);
+}
+fn text(h: &mut Harness<'_, ClientApp>, label: &str, value: &str) {
+    h.get_by_label(label).focus();
+    h.run_steps(2);
+    h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::A);
+    h.get_by_label(label).type_text(value);
+    h.run_steps(2);
+}
+fn wait(h: &mut Harness<'_, ClientApp>, ready: impl Fn(&ClientApp) -> bool) {
+    let deadline = Instant::now() + Duration::from_secs(10);
+    loop {
+        h.run_steps(2);
+        if ready(h.state()) {
+            break;
+        }
+        assert!(Instant::now() < deadline, "client did not settle");
+        std::thread::sleep(Duration::from_millis(2));
+    }
+    h.run_steps(2);
+}
+fn capture(h: &mut Harness<'_, ClientApp>, name: &str) {
+    let dir = std::env::var_os("MAGIC_IMPORT_GUI_ARTIFACTS")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| {
+            std::env::temp_dir().join(format!("magic-import-gui-{}", std::process::id()))
+        });
+    let dir = if dir.is_absolute() {
+        dir
+    } else {
+        PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../..")
+            .join(dir)
+    };
+    std::fs::create_dir_all(&dir).unwrap();
+    h.render()
+        .unwrap()
+        .save(dir.join(format!("{name}.png")))
+        .unwrap();
+}
+struct Files(PathBuf);
+impl Files {
+    fn new() -> Self {
+        static NEXT: AtomicUsize = AtomicUsize::new(0);
+        let p = std::env::temp_dir().join(format!(
+            "magic-import-ui-{}-{}",
+            std::process::id(),
+            NEXT.fetch_add(1, Ordering::Relaxed)
+        ));
+        std::fs::create_dir(&p).unwrap();
+        Self(p)
+    }
+    fn write(&self, name: &str, text: &str) -> String {
+        let p = self.0.join(name);
+        std::fs::write(&p, text).unwrap();
+        p.to_str().unwrap().into()
+    }
+}
+impl Drop for Files {
+    fn drop(&mut self) {
+        std::fs::remove_dir_all(&self.0).unwrap();
+    }
+}
+
+#[test]
+fn rejected_imports_report_card_errors_and_never_offer_start() {
+    let files = Files::new();
+    let deck = files.write("forest.txt", "60 Forest\n");
+    let catalog = files.write("catalog.json", r#"{"cards":{}}"#);
+    let mut h = harness();
+    capture(&mut h, "selection");
+    text(&mut h, "Your deck file", &deck);
+    text(&mut h, "Opponent deck file", &deck);
+    text(&mut h, "Card catalog", &catalog);
+    click(&mut h, "Load and validate");
+    wait(&mut h, |a| !a.is_loading());
+    assert!(h.query_by_label("Match not admitted").is_some());
+    assert!(
+        h.query_by_role_and_label(Role::Button, "Start match")
+            .is_none()
+    );
+    assert!(h.state().match_app().is_none());
+    capture(&mut h, "rejected");
+    text(&mut h, "Seed", "invalid");
+    click(&mut h, "Load and validate");
+    assert!(
+        h.query_by_label("Seed must be a whole number from 0 to 18446744073709551615.")
+            .is_some()
+    );
+}
+
+#[test]
+fn review_is_invalidated_by_edits_and_development_start_and_return_are_explicit() {
+    let mut h = harness();
+    click(&mut h, "Development fixture");
+    let p = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../fixtures/matches/forest-creatures.json");
+    text(&mut h, "Match fixture file", p.to_str().unwrap());
+    click(&mut h, "Load and validate");
+    wait(&mut h, |a| !a.is_loading());
+    assert!(h.query_by_label("Development fixture ready").is_some());
+    capture(&mut h, "development-review");
+    click(&mut h, "Player 2");
+    assert!(
+        h.query_by_role_and_label(Role::Button, "Start development match")
+            .is_none()
+    );
+    click(&mut h, "Load and validate");
+    wait(&mut h, |a| !a.is_loading());
+    h.set_size(egui::vec2(860.0, 800.0));
+    h.run_steps(2);
+    capture(&mut h, "selection-narrow");
+    click(&mut h, "Start development match");
+    wait(&mut h, |a| {
+        a.match_app()
+            .is_some_and(|p| p.update().state == State::Running)
+    });
+    assert!(h.query_by_label("Development match").is_some());
+    assert!(h.query_by_label("You are Player 2").is_some());
+    click(&mut h, "Choose another match");
+    wait(&mut h, |a| a.match_app().is_none());
+    assert!(h.query_by_label("Magic AI — Choose a match").is_some());
+    assert!(
+        h.query_by_role_and_label(Role::Button, "Start development match")
+            .is_none()
+    );
+}
+
+#[test]
+fn catalog_admitted_snapshot_starts_through_the_same_native_session() {
+    let files = Files::new();
+    let deck = files.write("forest.txt", "60 Forest\n");
+    // Synthetic test evidence only. No production support flags are changed.
+    let catalog=files.write("catalog.json",r#"{"cards":{"Forest":{"oracle_id":"synthetic-forest","legacy_legal":true,"copy_limit":null,"implementation":"validated"}}}"#);
+    let mut h = harness();
+    text(&mut h, "Your deck file", &deck);
+    text(&mut h, "Opponent deck file", &deck);
+    text(&mut h, "Card catalog", &catalog);
+    click(&mut h, "Load and validate");
+    wait(&mut h, |a| !a.is_loading());
+    assert!(h.query_by_label("Decks passed catalog admission").is_some());
+    std::fs::write(&deck, "invalid after review").unwrap();
+    click(&mut h, "Start match");
+    wait(&mut h, |a| {
+        a.match_app()
+            .is_some_and(|p| p.update().state == State::Running)
+    });
+    assert!(h.query_by_label("Catalog-validated match").is_some());
+    assert_eq!(
+        h.state()
+            .match_app()
+            .unwrap()
+            .update()
+            .frame
+            .as_ref()
+            .unwrap()
+            .match_view
+            .own_main["Forest"],
+        60
+    );
+    click(&mut h, "Choose another match");
+    wait(&mut h, |a| a.match_app().is_none());
+    click(&mut h, "Load and validate");
+    wait(&mut h, |a| !a.is_loading());
+    assert!(h.query_by_label("Match not admitted").is_some());
+}

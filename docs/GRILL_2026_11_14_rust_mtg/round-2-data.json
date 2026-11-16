@@ -1,0 +1,81 @@
+{
+  "title": "Rust MTG \u2014 desktop and release boundary",
+  "label": "Round 2 \u00b7 platforms, client, replay and decks",
+  "intro": "Accepted: all observed variants of the top 20 archetypes over 30 days, engine and gauntlet first, a basic strategic AI, polished desktop, strong test reuse and cross-platform deterministic traces.",
+  "tree_html": "<ul><li>Settled: Rust engine, Legacy card scope, rules tests, benchmarking</li><li>Active: supported platforms and polished desktop acceptance</li><li>Active: replay and deck-management release boundaries</li><li>Later: automate the self-improvement campaign</li></ul>",
+  "visuals_html": "<svg viewBox=\"0 0 600 100\" role=\"img\" aria-labelledby=\"t d\"><title id=\"t\">One engine for two clients</title><desc id=\"d\">The same deterministic engine serves headless gauntlets and desktop human play.</desc><g fill=\"none\" stroke=\"currentColor\"><rect x=\"5\" y=\"20\" width=\"170\" height=\"50\"/><path d=\"M175 45h35\"/><rect x=\"210\" y=\"20\" width=\"180\" height=\"50\"/><path d=\"M390 45h35\"/><rect x=\"425\" y=\"20\" width=\"170\" height=\"50\"/></g><g fill=\"currentColor\" text-anchor=\"middle\" font-size=\"15\"><text x=\"90\" y=\"50\">Headless gauntlet</text><text x=\"300\" y=\"50\">Shared Rust engine</text><text x=\"510\" y=\"50\">Desktop play</text></g></svg>",
+  "questions": [
+    {
+      "q": "Which platforms must version one support?",
+      "why": "This defines both desktop validation and the cross-platform reproducibility promise.",
+      "choices": [
+        [
+          "Linux, Windows and macOS",
+          "Ship and validate the desktop client on all three; compare canonical traces across their supported builds."
+        ],
+        [
+          "Linux only initially",
+          "Ship for your current environment; verify traces across worker counts and keep other platforms for later."
+        ],
+        [
+          "Linux and Windows",
+          "Validate the desktop client and identical traces on these two platforms first."
+        ]
+      ]
+    },
+    {
+      "q": "What must the polished desktop client include at launch?",
+      "why": "A concrete feature boundary prevents the interface from becoming a second open-ended project.",
+      "choices": [
+        [
+          "Focused solo-play client",
+          "Card art, readable battlefield and stack, polished targeting/payment controls, keyboard support, resizable layout, settings and decision inspection; no accounts, online multiplayer, story mode or elaborate animation."
+        ],
+        [
+          "Solo play plus campaign dashboard",
+          "Everything above, plus graphical gauntlet setup, progress, matchup results and version comparison; campaign self-improvement automation still follows later."
+        ],
+        [
+          "Arena-like presentation",
+          "Rich animation, effects and audio alongside polished gameplay controls; accept a substantially larger interface milestone."
+        ]
+      ]
+    },
+    {
+      "q": "How much replay functionality belongs in version one?",
+      "why": "Visual inspection and resuming execution from a decision are different capabilities.",
+      "choices": [
+        [
+          "Visual replay plus deterministic re-execution",
+          "Step forward/back, inspect either player\u2019s permitted view or both hands, see choices/reasons, and verify the recorded execution; alternative-policy branching follows with campaign automation."
+        ],
+        [
+          "Include alternative-policy branching",
+          "Also replay to a decision and compare original versus replacement continuations in version one."
+        ],
+        [
+          "Live inspection and machine traces only",
+          "Reveal the AI hand during play and retain deterministic execution evidence; defer a graphical replay viewer."
+        ]
+      ]
+    },
+    {
+      "q": "How should users prepare decks in version one?",
+      "why": "All selected cards will work, but editing and importing decks adds interface and validation requirements.",
+      "choices": [
+        [
+          "Import and edit within the selected card pool",
+          "Import lists, edit main/sideboard, save decks and validate Legacy legality; reject unsupported cards explicitly."
+        ],
+        [
+          "Import and select only",
+          "Import supported lists and select frozen gauntlet decks; defer the graphical deck editor."
+        ],
+        [
+          "Frozen gauntlet decks only",
+          "Play and benchmark the collected lists; no custom deck editing or imports at launch."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "status": "INCOMPLETE",
+  "captured_at": "2026-11-14T21:41:54.145966+00:00",
+  "ranking_source": "https://www.mtggoldfish.com/metagame/legacy/full?format=legacy",
+  "ranking_window": "Source default: last 30 days; exact rolling boundary not independently verified.",
+  "intended_corpus_dates": "2026-10-16 through 2026-11-14 inclusive, as available at capture; final day incomplete.",
+  "archetypes": 20,
+  "featured_lists_recovered": 20,
+  "distinct_published_card_names": 301,
+  "complete_all_variants": false,
+  "oracle_ids_normalized": false,
+  "token_and_referenced_object_closure_complete": false,
+  "blocker": "Individual deck and export URLs returned HTTP 403 access challenges. Archetype pages were accessible and supplied their featured lists.",
+  "remaining": [
+    "Enumerate and acquire all qualifying event lists for each selected archetype from an accessible export or source.",
+    "Deduplicate identical event entries; retain all distinct main/sideboard variants and provenance.",
+    "Validate date boundaries, event inclusion and source archetype taxonomy.",
+    "Normalize Oracle identities and all faces; expand required token/emblem and rules-object dependencies.",
+    "Pin Oracle text, Comprehensive Rules, Legacy legality, corpus hashes and upstream test revisions."
+  ],
+  "release_scope_rule": "Do not replace all-variants acceptance with these 20 featured lists. These are initial research fixtures only."
+}

@@ -1,0 +1,15 @@
+[package]
+name = "mtg-runner"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+mtg-core = { path = "../mtg-core" }
+mtg-cards = { path = "../mtg-cards" }
+mtg-policy = { path = "../mtg-policy" }
+mtg-replay = { path = "../mtg-replay" }

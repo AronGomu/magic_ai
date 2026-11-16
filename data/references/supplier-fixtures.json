@@ -1,0 +1,234 @@
+{
+  "scope": "Compare ten Supplier scenarios with both pinned native engines. Cast/completed-resolution/final zones, life, mana, creatures, permanent owners, top-first spell/trigger stack labels, target sets and replacement callbacks. Native initial library order is independently checked. No whole-priority, physical-copy identity, mill-watcher, opening-hand or native-AI qualification.",
+  "rules_recording_schema": 34,
+  "engine_source_hash": "26a65e98b0ede5072b7a1244edba49c73f3dddca7489330030e0d5042921a846",
+  "content_hash": "b55616eff1b618c763af33b8f48131781b0d173971a597dac30652584aa1513f",
+  "inputs": {
+    "fixtures/supplier/supplierCountered.json": "6416ec47f210d109da8ccb0bf9fe746dcbb1c5eaa9b62640776e900a496763ad",
+    "fixtures/supplier/supplierEmpty.json": "8edc9a5613e86e8bb25677718b77acebac787ec7d5a04e881ff70ce99f5b879c",
+    "fixtures/supplier/supplierEntryDeath.json": "4b5fbb455638effa44213d7017edfbd339aeeddb158cb2cffd1119eec2499fd6",
+    "fixtures/supplier/supplierLeylineOpponent.json": "b97a36691c604a2e1e24b4a47d4053c8be32d6b92be5ba92186eb4b7bad84d60",
+    "fixtures/supplier/supplierLeylineOwn.json": "c2e6d802a61191e956504c21075c91e66f947157e9472b2c965991ed73916331",
+    "fixtures/supplier/supplierOverlap.json": "3fc0ab57925f11018037a7fb9d77f1cc61dbf30bf3a9a23cc36185edf54fbca9",
+    "fixtures/supplier/supplierRip.json": "7a6c78dc40bdaa6dc523e682cc08cae270174cd0e1c3e727bb650037b1945324",
+    "fixtures/supplier/supplierShort.json": "7d0c2cec92c204761063e5013f2359ce6978b12a8c6d549c5112e186395361c8",
+    "fixtures/supplier/supplierSuppression.json": "d8e7a70a28160f821dbb1faa0bfe5e66aacfa1c849474792604b101bba3a7140",
+    "fixtures/supplier/supplierTriggerCountered.json": "13002358f8ef11e3f6e3301c2aedb3089e0910ed31e08074ff215111189b8dfb"
+  },
+  "recordings": {
+    "artifacts/death-events-local/supplierCountered/recording.json": "d79f2a05e695432eb71970d478ea53b2d2a927e6e9c92800d91f9e37b5ee5618",
+    "artifacts/death-events-local/supplierEmpty/recording.json": "4ea7f6b40996d5fc0007aad0a35da20bfba9a33ae84b1b8b3b6552df0b6cfb4d",
+    "artifacts/death-events-local/supplierEntryDeath/recording.json": "8aa6e6d89eb71a7e1b340987dd276b065b46098305722735038f2506042d0118",
+    "artifacts/death-events-local/supplierLeylineOpponent/recording.json": "3cc8b928a329c6bb9d979aed79a261086fc509ffe53448cc81214e58790868dc",
+    "artifacts/death-events-local/supplierLeylineOwn/recording.json": "979a68e2ebd14be5b21e4d31ab3d2a61e2f3acf9959183ad73fccc3bd9a574bb",
+    "artifacts/death-events-local/supplierOverlap/recording.json": "34624d6a3da80661cec495fa76676dce602f18323f8c002bfe64c26960738ce2",
+    "artifacts/death-events-local/supplierRip/recording.json": "a6b845f67f76314db0e3679097d3129c8762f979a1be54cd751ad4b05ea1b75c",
+    "artifacts/death-events-local/supplierShort/recording.json": "4c8c3d3187101fdf158b40033cf930b050e2b182fe8555484db34dde816526ad",
+    "artifacts/death-events-local/supplierSuppression/recording.json": "cd8e157fcbff187331a7c42aa69cff293a1348e0c578d38baf38ed11decca9d9",
+    "artifacts/death-events-local/supplierTriggerCountered/recording.json": "7fc142b71b7915d4837dfaf854bdd91c322523f36eb945f16f9ecc7d034a4d4f"
+  },
+  "local_verification": {
+    "path": "artifacts/death-events-local/verification.json",
+    "sha256": "f80ef0c2c2f738a07d82e2b0aceb99ede21a2502aba75c863910292e62faa5e6"
+  },
+  "original_reference_inspection": {
+    "path": "artifacts/death-events-design/implementation.json",
+    "sha256": "3e822791ce0aa68a760a2c3b079d511bb852ad7d62ef6b2486c168432322bb02"
+  },
+  "original_native_tests": {
+    "xmage": 4,
+    "forge": 0
+  },
+  "new_shared_native_comparison_complete": true,
+  "cases": {
+    "supplierCountered": {
+      "local_replay": "verified and byte-identical repeat",
+      "native_xmage": "exact selected projection",
+      "native_forge": "exact selected projection",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/supplier-native/xmage/first/results/supplierCountered.json",
+          "sha256": "1cfb6a6f25dcd7cfc5646ee0d3a557d73324556dd2e3e4a7782ec2e83b350b09"
+        },
+        "forge": {
+          "path": "artifacts/supplier-native/forge/first/results/supplierCountered.json",
+          "sha256": "1cfb6a6f25dcd7cfc5646ee0d3a557d73324556dd2e3e4a7782ec2e83b350b09"
+        }
+      }
+    },
+    "supplierEmpty": {
+      "local_replay": "verified and byte-identical repeat",
+      "native_xmage": "exact selected projection",
+      "native_forge": "exact selected projection",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/supplier-native/xmage/first/results/supplierEmpty.json",
+          "sha256": "aa4eadcf3ebab7810fc83c6ebff79d5330639bef5b01066252f76ec6c6f3f28b"
+        },
+        "forge": {
+          "path": "artifacts/supplier-native/forge/first/results/supplierEmpty.json",
+          "sha256": "aa4eadcf3ebab7810fc83c6ebff79d5330639bef5b01066252f76ec6c6f3f28b"
+        }
+      }
+    },
+    "supplierEntryDeath": {
+      "local_replay": "verified and byte-identical repeat",
+      "native_xmage": "exact selected projection",
+      "native_forge": "exact selected projection",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/supplier-native/xmage/first/results/supplierEntryDeath.json",
+          "sha256": "c948d5bc6b9c927b68bb5f30d4267a9a00f1576f00480a5cead9a27487ac52c1"
+        },
+        "forge": {
+          "path": "artifacts/supplier-native/forge/first/results/supplierEntryDeath.json",
+          "sha256": "c948d5bc6b9c927b68bb5f30d4267a9a00f1576f00480a5cead9a27487ac52c1"
+        }
+      }
+    },
+    "supplierLeylineOpponent": {
+      "local_replay": "verified and byte-identical repeat",
+      "native_xmage": "exact selected projection",
+      "native_forge": "exact selected projection",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/supplier-native/xmage/first/results/supplierLeylineOpponent.json",
+          "sha256": "0b16eaf5225d9defdace9a6ba19301f4589f3214cc1ba126d7140cf6c32eb401"
+        },
+        "forge": {
+          "path": "artifacts/supplier-native/forge/first/results/supplierLeylineOpponent.json",
+          "sha256": "204c82d18e515db619367401c30b509f512af6219c142d508f0d7da0f9c65e89"
+        }
+      }
+    },
+    "supplierLeylineOwn": {
+      "local_replay": "verified and byte-identical repeat",
+      "native_xmage": "exact selected projection",
+      "native_forge": "exact selected projection",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/supplier-native/xmage/first/results/supplierLeylineOwn.json",
+          "sha256": "f34ceac8ce0cd293ef38c949a15456ae0f0b692d3eec23cc85eb021724bbfa9f"
+        },
+        "forge": {
+          "path": "artifacts/supplier-native/forge/first/results/supplierLeylineOwn.json",
+          "sha256": "f23439890aa84eccca3a156e7e61cc9557dbe7b8f1f2ac451be873329666379f"
+        }
+      }
+    },
+    "supplierOverlap": {
+      "local_replay": "verified and byte-identical repeat",
+      "native_xmage": "exact selected projection",
+      "native_forge": "exact selected projection",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/supplier-native/xmage/first/results/supplierOverlap.json",
+          "sha256": "4f4b365e2c748cd8edf789e82153f20751b921f230ed05f7d7233dfaa7572e0d"
+        },
+        "forge": {
+          "path": "artifacts/supplier-native/forge/first/results/supplierOverlap.json",
+          "sha256": "77be6f4ecd4b7b6db98ce114824bcd4fc1719fe45c2457e0a67a394d4fde769b"
+        }
+      }
+    },
+    "supplierRip": {
+      "local_replay": "verified and byte-identical repeat",
+      "native_xmage": "exact selected projection",
+      "native_forge": "exact selected projection",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/supplier-native/xmage/first/results/supplierRip.json",
+          "sha256": "7b574cd8fef76defa732ddf5956741d820049cfc556c9893d42b97d408ca3fe1"
+        },
+        "forge": {
+          "path": "artifacts/supplier-native/forge/first/results/supplierRip.json",
+          "sha256": "d6b47bd9583f6e3def0fa0ac8c0679f119d885dbee3d59a3f424e0cea2e13541"
+        }
+      }
+    },
+    "supplierShort": {
+      "local_replay": "verified and byte-identical repeat",
+      "native_xmage": "exact selected projection",
+      "native_forge": "exact selected projection",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/supplier-native/xmage/first/results/supplierShort.json",
+          "sha256": "c669fa6cd284b8cca1ad33678356160a103b2695799d4d5259f31f8ab607ee90"
+        },
+        "forge": {
+          "path": "artifacts/supplier-native/forge/first/results/supplierShort.json",
+          "sha256": "c669fa6cd284b8cca1ad33678356160a103b2695799d4d5259f31f8ab607ee90"
+        }
+      }
+    },
+    "supplierSuppression": {
+      "local_replay": "verified and byte-identical repeat",
+      "native_xmage": "exact selected projection",
+      "native_forge": "exact selected projection",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/supplier-native/xmage/first/results/supplierSuppression.json",
+          "sha256": "c93868b63e5e3a263daa64f10ee8c3bd6f7a1699911e1cb248c2eccc850e307d"
+        },
+        "forge": {
+          "path": "artifacts/supplier-native/forge/first/results/supplierSuppression.json",
+          "sha256": "c93868b63e5e3a263daa64f10ee8c3bd6f7a1699911e1cb248c2eccc850e307d"
+        }
+      }
+    },
+    "supplierTriggerCountered": {
+      "local_replay": "verified and byte-identical repeat",
+      "native_xmage": "exact selected projection",
+      "native_forge": "exact selected projection",
+      "native_results": {
+        "xmage": {
+          "path": "artifacts/supplier-native/xmage/first/results/supplierTriggerCountered.json",
+          "sha256": "d0cda3bfa5046bc90efd85fbe78c34de524a8bbe685dbd3a62f26795189d95f8"
+        },
+        "forge": {
+          "path": "artifacts/supplier-native/forge/first/results/supplierTriggerCountered.json",
+          "sha256": "d0cda3bfa5046bc90efd85fbe78c34de524a8bbe685dbd3a62f26795189d95f8"
+        }
+      }
+    }
+  },
+  "remaining": [
+    "The ten original Supplier scenarios remain bounded evidence; subsequent watcher, control and replacement coverage is linked separately.",
+    "Three Forge affected-player replacement-choice discrepancies remain in Supplier control-change scenarios.",
+    "Cause-specific discard/sacrifice watchers, general one-or-more/deferred death effects, continuous layers and copied abilities remain open.",
+    "Whole-card/deck and full M1\u2013M7 qualification."
+  ],
+  "whole_card_or_deck_certified": false,
+  "comparison": {
+    "path": "artifacts/supplier-comparison/first/comparison.json",
+    "sha256": "cb0262e5bd417d59461a398267f0cb3589a406751376a83d9a1c3cd64cb15a57"
+  },
+  "native_tests": {
+    "xmage": 10,
+    "forge": 10
+  },
+  "exact_in_both": 10,
+  "explicit_discrepancy_scenarios": 0,
+  "subsequent_evidence": [
+    {
+      "path": "data/references/completed-mill-death-ledger.json",
+      "sha256": "50a4cf6dd0837446849d011b4a50b19a4b80161e9d9ec2dc9893f58e945e7c2b"
+    },
+    {
+      "path": "data/references/mill-watchers-fixtures.json",
+      "sha256": "0f4a3e8efa9ed33fe84f2d6e04a1218b0bb7b149ef78fe4632378918570d005b"
+    },
+    {
+      "path": "data/references/supplier-control-fixtures.json",
+      "sha256": "886bd7273f27667c9aa9fca3603f1ca707b400a67d4e5411ae4feaadce7b40e3"
+    },
+    {
+      "path": "data/references/simultaneous-deaths-fixtures.json",
+      "sha256": "2b006851be9d356e14e910ff9d51f99ec0a12e5c2b580aa4ba3351266247c4b3"
+    },
+    {
+      "path": "data/references/dauthi-replacement-fixtures.json",
+      "sha256": "f50f227e9437aab73720fd151fb2acf2d05277913dad3d4c952ca6c4184b17f8"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+[package]
+name = "mtg-desktop"
+default-run = "mtg-desktop"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+gui = ["dep:eframe"]
+gui-tests = ["gui", "dep:egui_kittest"]
+
+[[bin]]
+name = "mtg-play"
+path = "src/bin/play.rs"
+required-features = ["gui"]
+
+[[bin]]
+name = "mtg-replay-viewer"
+path = "src/bin/replay_viewer.rs"
+required-features = ["gui"]
+
+[[example]]
+name = "play_window_smoke"
+path = "examples/play_window_smoke.rs"
+required-features = ["gui-tests"]
+
+[[example]]
+name = "replay_window_smoke"
+path = "examples/replay_window_smoke.rs"
+required-features = ["gui-tests"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+mtg-core = { path = "../mtg-core" }
+mtg-policy = { path = "../mtg-policy" }
+mtg-replay = { path = "../mtg-replay" }
+mtg-cards = { path = "../mtg-cards" }
+mtg-runner = { path = "../mtg-runner" }
+eframe = { version = "=0.37.0", optional = true, default-features = false, features = ["default_fonts", "wayland", "x11", "wgpu", "accesskit"] }
+egui_kittest = { version = "=0.37.0", optional = true, features = ["wgpu", "snapshot"] }

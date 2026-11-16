@@ -1,0 +1,6 @@
+{
+  "url": "https://api.scryfall.com/cards/named?exact=Sear",
+  "status": 200,
+  "captured_at": "2026-11-15T06:04:47.815035+00:00",
+  "sha256": "1a808e7d2c505f9c00f98ae90769a4b3530b15ed0f29ce18abcd89197162a795"
+}

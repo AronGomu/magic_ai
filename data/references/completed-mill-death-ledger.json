@@ -1,0 +1,247 @@
+{
+  "scope": "Current dispositions for all seven previously pending methods in the three complete Glowing One, Infesting Radroach and Zulaport classes. Selected native projections and preserved schema-41 trajectories; no whole-card/deck certification.",
+  "supersedes_status_only": {
+    "path": "artifacts/mill-watchers-inspection/original-tests.json",
+    "sha256": "37cbc3e4f6e809edb7ef0db65d55b93ded32cd2873e1d38c3ec172ebfa811947"
+  },
+  "native_baseline": {
+    "path": "artifacts/devour-native-combined.json",
+    "sha256": "b35fa91f07bb339070ac50478d6333bba416de9555c6058ffc56445af0d3d11b"
+  },
+  "cases": [
+    {
+      "class": "org.mage.test.cards.single.pip.GlowingOneTest",
+      "method": "test_MillOpponent",
+      "original_result": "passed",
+      "receipt": {
+        "path": "artifacts/supplier-reference-original/xmage/receipt.json",
+        "sha256": "734b034ee7031080782ea6d7c7377ad87af881d85552c9c69ce19fe523823791"
+      },
+      "junit": {
+        "path": "artifacts/supplier-reference-original/xmage/TEST-org.mage.test.cards.single.pip.GlowingOneTest.xml",
+        "sha256": "eec2ecbaedd4dfaafe001930a4852cf8e73762c23199862600e08d2b1dea0d13"
+      },
+      "rust_translation": "verified locally and compared with both native engines",
+      "shared_native_comparison": "matched both native engines within the shared projection",
+      "family": "mill-watchers",
+      "scenario": "glowingMillOpponent",
+      "fixture": {
+        "path": "fixtures/mill-watchers/glowingMillOpponent.json",
+        "sha256": "7c9d232d35e20b65f70ede7af5efa7284e538b1ec0b273ef51d1fcfb9e111c90"
+      },
+      "native_comparison": {
+        "path": "artifacts/mill-watchers-comparison/second/comparison.json",
+        "sha256": "2ad97c8633a2c0a7c791e79e25be183a5aebc9e5a141e0ec4000c8f9aa227ba5"
+      },
+      "native_basis_recording": {
+        "path": "artifacts/mill-watchers-views/glowingMillOpponent/recording.json",
+        "sha256": "ea4236d6e669cec6d0f050e9c52832d97eecbfb8c9c4ed7afbd9bcdd44ab3332"
+      },
+      "current_recording": {
+        "path": "artifacts/devour-upgrade-regression/first/mill-watchers/glowingMillOpponent.json",
+        "sha256": "cb5b07cbbe7dff618b6ab6c3a719c227b2de801964689c45f108d5e8b6c0571e"
+      }
+    },
+    {
+      "class": "org.mage.test.cards.single.pip.GlowingOneTest",
+      "method": "test_MillSelf",
+      "original_result": "passed",
+      "receipt": {
+        "path": "artifacts/supplier-reference-original/xmage/receipt.json",
+        "sha256": "734b034ee7031080782ea6d7c7377ad87af881d85552c9c69ce19fe523823791"
+      },
+      "junit": {
+        "path": "artifacts/supplier-reference-original/xmage/TEST-org.mage.test.cards.single.pip.GlowingOneTest.xml",
+        "sha256": "eec2ecbaedd4dfaafe001930a4852cf8e73762c23199862600e08d2b1dea0d13"
+      },
+      "rust_translation": "verified locally and compared with both native engines",
+      "shared_native_comparison": "matched both native engines within the shared projection",
+      "family": "mill-watchers",
+      "scenario": "glowingMillSelf",
+      "fixture": {
+        "path": "fixtures/mill-watchers/glowingMillSelf.json",
+        "sha256": "9d86d5ee08aa90e04069df1c844081e49fcfa35b812b0779ca01c14acb64daad"
+      },
+      "native_comparison": {
+        "path": "artifacts/mill-watchers-comparison/second/comparison.json",
+        "sha256": "2ad97c8633a2c0a7c791e79e25be183a5aebc9e5a141e0ec4000c8f9aa227ba5"
+      },
+      "native_basis_recording": {
+        "path": "artifacts/mill-watchers-views/glowingMillSelf/recording.json",
+        "sha256": "db962a5113a0caa176f0362ccebc27e80c4da1376f775672933b3705c7b70557"
+      },
+      "current_recording": {
+        "path": "artifacts/devour-upgrade-regression/first/mill-watchers/glowingMillSelf.json",
+        "sha256": "0b0fc30e69ab269696549fb89fce18d37f581f82883bb1eae97cf3a87f188bbc"
+      }
+    },
+    {
+      "class": "org.mage.test.cards.single.pip.InfestingRadroachTest",
+      "method": "test_MillOpponent",
+      "original_result": "passed",
+      "receipt": {
+        "path": "artifacts/supplier-reference-original/xmage/receipt.json",
+        "sha256": "734b034ee7031080782ea6d7c7377ad87af881d85552c9c69ce19fe523823791"
+      },
+      "junit": {
+        "path": "artifacts/supplier-reference-original/xmage/TEST-org.mage.test.cards.single.pip.InfestingRadroachTest.xml",
+        "sha256": "0920455787c0694620759baf30859bcac77401ae5dba4453b61329c879649a6f"
+      },
+      "rust_translation": "verified locally and compared with both native engines",
+      "shared_native_comparison": "matched both native engines within the shared projection",
+      "family": "mill-watchers",
+      "scenario": "radroachMillOpponent",
+      "fixture": {
+        "path": "fixtures/mill-watchers/radroachMillOpponent.json",
+        "sha256": "41f02bd5cb536a458b3185edf6378c55f9916e39cf4436abad07f800d9fb05ed"
+      },
+      "native_comparison": {
+        "path": "artifacts/mill-watchers-comparison/second/comparison.json",
+        "sha256": "2ad97c8633a2c0a7c791e79e25be183a5aebc9e5a141e0ec4000c8f9aa227ba5"
+      },
+      "native_basis_recording": {
+        "path": "artifacts/mill-watchers-views/radroachMillOpponent/recording.json",
+        "sha256": "19df9ada0ea7636863674cfce3120e335f8e72ba4655cd3a391cd185e2280ea5"
+      },
+      "current_recording": {
+        "path": "artifacts/devour-upgrade-regression/first/mill-watchers/radroachMillOpponent.json",
+        "sha256": "59dfeb541fababf551956d320623a25d6888e9536c8d1844ba299b900042ea99"
+      }
+    },
+    {
+      "class": "org.mage.test.cards.single.pip.InfestingRadroachTest",
+      "method": "test_MillSelf",
+      "original_result": "passed",
+      "receipt": {
+        "path": "artifacts/supplier-reference-original/xmage/receipt.json",
+        "sha256": "734b034ee7031080782ea6d7c7377ad87af881d85552c9c69ce19fe523823791"
+      },
+      "junit": {
+        "path": "artifacts/supplier-reference-original/xmage/TEST-org.mage.test.cards.single.pip.InfestingRadroachTest.xml",
+        "sha256": "0920455787c0694620759baf30859bcac77401ae5dba4453b61329c879649a6f"
+      },
+      "rust_translation": "verified locally and compared with both native engines",
+      "shared_native_comparison": "matched both native engines within the shared projection",
+      "family": "mill-watchers",
+      "scenario": "radroachMillSelf",
+      "fixture": {
+        "path": "fixtures/mill-watchers/radroachMillSelf.json",
+        "sha256": "8e6096f5362262493e829af393c4a662d7b8ba5dfcbf2b67bc3c640ef2f31c64"
+      },
+      "native_comparison": {
+        "path": "artifacts/mill-watchers-comparison/second/comparison.json",
+        "sha256": "2ad97c8633a2c0a7c791e79e25be183a5aebc9e5a141e0ec4000c8f9aa227ba5"
+      },
+      "native_basis_recording": {
+        "path": "artifacts/mill-watchers-views/radroachMillSelf/recording.json",
+        "sha256": "1402484bab0875dfc50c31a1b4c1ae804b6b7b540e2571bf1779cc345bbe0f07"
+      },
+      "current_recording": {
+        "path": "artifacts/devour-upgrade-regression/first/mill-watchers/radroachMillSelf.json",
+        "sha256": "fb1f7083f2a767edaa862213db38b0185a341fc18105be92754febd427541cb1"
+      }
+    },
+    {
+      "class": "org.mage.test.cards.triggers.dies.ZulaportCutthroatTest",
+      "method": "testDiesAndControllerDamage",
+      "original_result": "passed",
+      "receipt": {
+        "path": "artifacts/death-boundary-reference-original/xmage/receipt.json",
+        "sha256": "919fd4964ce2cb2a0cf99ce2d7f2b8e5b5122e2e55073a1c18be58c7de03bcba"
+      },
+      "junit": {
+        "path": "artifacts/death-boundary-reference-original/xmage/TEST-org.mage.test.cards.triggers.dies.ZulaportCutthroatTest.xml",
+        "sha256": "e81a74560f2f7b0d296171df51412c4a6acf8ed2ceef39cf5ca5749f3219aefc"
+      },
+      "rust_translation": "verified locally and compared with both native engines",
+      "shared_native_comparison": "matched both native engines within the shared projection",
+      "family": "devour",
+      "scenario": "zulaportDies",
+      "fixture": {
+        "path": "fixtures/devour/zulaportDies.json",
+        "sha256": "09e466c766ae8cf218f39f7f72b0745c6a3d5ded379052ce2b35f6bd9c838b27"
+      },
+      "native_comparison": {
+        "path": "artifacts/devour-comparison/first/comparison.json",
+        "sha256": "bacc7a3b27de609317577074710adbaeadb3ec10fcede3d3f075456f3520988f"
+      },
+      "native_basis_recording": {
+        "path": "artifacts/devour-views/zulaportDies/recording.json",
+        "sha256": "1fb8f36bbcf7e806287fe6b02b0569b3790c779c53fa219fe102a15fe4a478c2"
+      },
+      "current_recording": {
+        "path": "artifacts/devour-views/zulaportDies/recording.json",
+        "sha256": "1fb8f36bbcf7e806287fe6b02b0569b3790c779c53fa219fe102a15fe4a478c2"
+      }
+    },
+    {
+      "class": "org.mage.test.cards.triggers.dies.ZulaportCutthroatTest",
+      "method": "testTriggersWhenDevoured",
+      "original_result": "passed",
+      "receipt": {
+        "path": "artifacts/death-boundary-reference-original/xmage/receipt.json",
+        "sha256": "919fd4964ce2cb2a0cf99ce2d7f2b8e5b5122e2e55073a1c18be58c7de03bcba"
+      },
+      "junit": {
+        "path": "artifacts/death-boundary-reference-original/xmage/TEST-org.mage.test.cards.triggers.dies.ZulaportCutthroatTest.xml",
+        "sha256": "e81a74560f2f7b0d296171df51412c4a6acf8ed2ceef39cf5ca5749f3219aefc"
+      },
+      "rust_translation": "verified locally and compared with both native engines",
+      "shared_native_comparison": "matched both native engines within the shared projection",
+      "family": "devour",
+      "scenario": "zulaportDevoured",
+      "fixture": {
+        "path": "fixtures/devour/zulaportDevoured.json",
+        "sha256": "c98f4fd82fe7cc728d1af54badb47a3a5e19c12e3bc05679717bf62b2be0195f"
+      },
+      "native_comparison": {
+        "path": "artifacts/devour-comparison/first/comparison.json",
+        "sha256": "bacc7a3b27de609317577074710adbaeadb3ec10fcede3d3f075456f3520988f"
+      },
+      "native_basis_recording": {
+        "path": "artifacts/devour-views/zulaportDevoured/recording.json",
+        "sha256": "20be1657c964f9b1b3d894e46ab1b116b677725159d2e2c4b9e2eb7285013085"
+      },
+      "current_recording": {
+        "path": "artifacts/devour-views/zulaportDevoured/recording.json",
+        "sha256": "20be1657c964f9b1b3d894e46ab1b116b677725159d2e2c4b9e2eb7285013085"
+      }
+    },
+    {
+      "class": "org.mage.test.cards.single.pip.InfestingRadroachTest",
+      "method": "test_Damage",
+      "original_result": "passed",
+      "receipt": {
+        "path": "artifacts/mill-combat-reference-original/xmage/receipt.json",
+        "sha256": "66d742d305050142127b786d3abbdc19a42d95b0add8fadd8446eb5c23f1658b"
+      },
+      "junit": {
+        "path": "artifacts/mill-combat-reference-original/xmage/TEST-org.mage.test.cards.single.pip.InfestingRadroachTest.xml",
+        "sha256": "529d8db73835961fc28123c9b7b99850e1defbcfbc6921cb2acb82c9bbbdbebe"
+      },
+      "rust_translation": "verified locally and compared with both native engines",
+      "shared_native_comparison": "matched both native engines within the shared projection",
+      "family": "radiation",
+      "scenario": "radroachDamage",
+      "fixture": {
+        "path": "fixtures/radiation/radroachDamage.json",
+        "sha256": "e65ab031cfe44e78f4163e61be1047bf859a8f64c93105831f642ed2fa870e8d"
+      },
+      "native_comparison": {
+        "path": "artifacts/radiation-comparison/first/comparison.json",
+        "sha256": "6c69cc93b9fce0670ec91ee4d891a406e6780ccb13e603b8859dd79f034b6364"
+      },
+      "native_basis_recording": {
+        "path": "artifacts/radiation-views/radroachDamage/recording.json",
+        "sha256": "8ce1419bc6ce94df8ab97102846b51c25e0e125da84a1b050d1c03aa997fb6fc"
+      },
+      "current_recording": {
+        "path": "artifacts/devour-upgrade-regression/first/radiation/radroachDamage.json",
+        "sha256": "0121afc3e7213dd1cf1e637c45226ea92c5d7e3423758af86b0d5daad538d796"
+      }
+    }
+  ],
+  "completed_original_translations": 7,
+  "whole_card_or_deck_certified": false,
+  "full_goal_complete": false
+}

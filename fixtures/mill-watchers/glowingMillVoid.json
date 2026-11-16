@@ -1,0 +1,229 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "glowingMillVoid",
+  "source": {
+    "engine": "project",
+    "revision": "schema-39",
+    "file": "crates/mtg-runner/tests/common/mill_watchers.rs",
+    "method": "glowingMillVoid",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Glowing One",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Swamp",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Stitcher's Supplier",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Taiga",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Taiga",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Goblin Piker",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Dauthi Voidwalker",
+        "owner": "One",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "DeclareAttackers": {
+          "attackers": []
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "TapLand": {
+          "source": 2,
+          "mana": "Black"
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "CastCreature": {
+          "spell": 8,
+          "payment": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 27,
+      "life": [
+        21,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "BeginningCombat",
+      "creatures": [
+        {
+          "object": 1,
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "object": 7,
+          "power": 3,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "object": 10,
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        }
+      ],
+      "hand_sizes": [
+        0,
+        0
+      ],
+      "library_sizes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

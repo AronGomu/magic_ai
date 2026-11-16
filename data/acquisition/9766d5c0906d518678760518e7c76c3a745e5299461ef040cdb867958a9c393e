@@ -1,0 +1,1223 @@
+
+	<!DOCTYPE HTML>
+	<html lang="en">
+	
+<head>
+<title>Legacy events and metagame @ mtgtop8.com</title>
+<link rel="icon" type="image/png" href="https://www.mtgtop8.com/graph/favicon.png">
+<link href="/styles.css" rel="stylesheet" type="text/css">
+
+<script type="text/javascript" src="https://cache.consentframework.com/js/pa/39346/c/PMQm4/stub"></script>
+<script type="text/javascript" src="https://choices.consentframework.com/js/pa/39346/c/PMQm4/cmp" async></script>
+
+	<script async="async" src="//cdn-a.yieldlove.com/v2/yieldlove.js?mtgtop8.com"></script>
+	<script async='async' src='https://securepubads.g.doubleclick.net/tag/js/gpt.js'></script>
+	<script>
+	var googletag = googletag || {};
+	googletag.cmd = googletag.cmd || [];
+	googletag.cmd.push(function() {
+	googletag.pubads().disableInitialLoad();
+	googletag.enableServices();
+	});
+	</script>
+<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-0Q2DH80JYF"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'G-0Q2DH80JYF');
+	</script>
+
+<script>
+
+var x
+var y
+
+function MAJCoords(evt){
+	x=evt.clientX
+	y=evt.clientY
+	return false;	
+}
+
+
+function AffOther(pref){
+	odel=document.getElementById("other_div");
+	var r = odel.getBoundingClientRect();
+
+	if (document.documentElement && document.documentElement.scrollTop) {theTop = document.documentElement.scrollTop;}
+	else if (document.body) {theTop = document.body.scrollTop;}
+	
+	if(document.getElementById("other_tooltip").style.visibility=="visible"){
+		document.getElementById("other_tooltip").style.visibility="hidden";
+	}
+	else {
+		document.getElementById("other_tooltip").style.width=(r.right-r.left+80)+"px";
+		document.getElementById("other_tooltip").style.left=(r.left-40)+"px";
+		document.getElementById("other_tooltip").style.top=(theTop+r.top+30)+"px";
+		document.getElementById("other_tooltip").style.visibility="visible";
+	}
+	
+}
+
+function EffOther(){document.getElementById('other_tooltip').style.visibility="hidden";}
+
+function AffMTGA(pref){
+	odel=document.getElementById("mtga_div");
+	var r = odel.getBoundingClientRect();
+
+	if (document.documentElement && document.documentElement.scrollTop) {theTop = document.documentElement.scrollTop;}
+	else if (document.body) {theTop = document.body.scrollTop;}
+	
+	if(document.getElementById("mtga_tooltip").style.visibility=="visible"){
+		document.getElementById("mtga_tooltip").style.visibility="hidden";
+	}
+	else {
+		document.getElementById("mtga_tooltip").style.width=(r.right-r.left+80)+"px";
+		document.getElementById("mtga_tooltip").style.left=(r.left-40)+"px";
+		document.getElementById("mtga_tooltip").style.top=(theTop+r.top+30)+"px";
+		document.getElementById("mtga_tooltip").style.visibility="visible";
+	}
+	
+}
+
+function EffMTGA(){document.getElementById("mtga_tooltip").style.visibility="hidden";}
+
+</script>
+</head>
+	<body >
+	<div align=center class=page>
+	<div style="max-width:1280px;" valign=top>
+<div id=other_tooltip style="visibility:hidden;width:200px;z-index:10;position: absolute;box-shadow: 0px 10px 10px #666666;padding:2px;background:white;border: 1px white solid;">
+
+	<div id=other_tooltip_content style="padding:3px;" align=center>
+	<div style="padding-bottom:15px;"><div  style="position:relative;"><a class=menu_item href=/format?f=PEA>PEASANT</a></div></div>
+	<div style="padding-bottom:15px;"><div  style="position:relative;"><a class=menu_item href=/format?f=BL>BLOCK</a></div></div>
+	<div style="padding-bottom:15px;"><div  style="position:relative;"><a class=menu_item href=/format?f=EX>EXTENDED</a></div></div>
+	<div style="padding-bottom:15px;"><div  style="position:relative;"><a class=menu_item href=/format?f=HIGH>HIGHLANDER</a></div></div>
+	<div style="padding-bottom:15px;"><div  style="position:relative;"><a class=menu_item href=/format?f=CHL>CANADIAN HIGHLANDER</a></div></div>
+	<div onclick="EffOther();" style="cursor:pointer;" class=S12>close</div>
+	</div>
+
+</div>
+<div id=mtga_tooltip style="visibility:hidden;width:200px;z-index:10;position: absolute;box-shadow: 0px 10px 10px #666666;padding:2px;background:white;border: 1px white solid;">
+
+	<div id=mtga_tooltip_content style="padding:3px;" align=center>
+	<div style="padding-bottom:15px;"><div  style="position:relative;"><a class=menu_item href=/format?f=EXP>EXPLORER</a></div></div>
+	<div style="padding-bottom:15px;"><div  style="position:relative;"><a class=menu_item href=/format?f=HI>HISTORIC</a></div></div>
+	<div style="padding-bottom:15px;"><div  style="position:relative;"><a class=menu_item href=/format?f=ALCH>ALCHEMY</a></div></div>
+	<div onclick="EffMTGA();" style="cursor:pointer;" class=S12>close</div>
+	</div>
+
+</div>
+<div style="display:flex;justify-content:space-evenly;align-items:center;flex-wrap:wrap;">
+  <div>
+    <div><a href=/index><img style="width:250px;" src=/graph/title.png></a></div>
+    <div class=G16 style="margin-top:5px;">netdecking with the stars</div>
+    
+  </div> 	
+  <div>
+    <div style="width:728px;height:90px;overflow:hidden;">
+<!-- Yieldlove AdTag - mtgtop8.com_d_728x90_1 -->
+<div id='div-gpt-ad-1407836193899-0'>
+  <script type='text/javascript'>
+    googletag.cmd.push(function() {
+      googletag.defineSlot('/53015287,22663084435/mtgtop8.com_d_728x90_1', [728, 90], 'div-gpt-ad-1407836193899-0').addService(googletag.pubads());
+      googletag.display('div-gpt-ad-1407836193899-0');
+    });
+  </script>
+</div></div></td>
+  </div>
+</div>
+
+<div style="position:relative;">
+<div style="margin:5px 0px 5px 0px;display:flex;justify-content:space-evenly;align-items:center;">
+<div  style="position:relative;width:160px;"><a class=menu_item href=/format?f=ST>STANDARD</a></div><div  style="position:relative;width:160px;"><a class=menu_item href=/format?f=PI>PIONEER</a></div><div  style="position:relative;width:160px;"><a class=menu_item href=/format?f=MO>MODERN</a></div><div style="position:relative;width:160px;"><a class=menu_item_chosen href=/format?f=LE>LEGACY<div class=c_tl></div><div class=c_tr></div><div class=c_bl></div><div class=c_br></div></a></div><div  style="position:relative;width:160px;"><a class=menu_item href=/format?f=VI>VINTAGE</a></div><div id=mtga_div onclick="AffMTGA('');" style="cursor:pointer;width:160px;"><a class=menu_item>MTG <img src=/graph/online/mtga.png>rena</a></div><div  style="position:relative;width:160px;"><a class=menu_item href=search>SEARCH</a></div>
+</div>
+<div style="margin:0px 0px 5px 0px;display:flex;justify-content:space-evenly;align-items:center;">
+<div  style="position:relative;width:160px;"><a class=menu_item href=/format?f=PAU>PAUPER</a></div><div  style="position:relative;width:160px;"><a class=menu_item href=/format?f=cEDH>cEDH</a></div><div  style="position:relative;width:160px;"><a class=menu_item_14 href=/format?f=EDH>DUEL COMMANDER</a></div><div  style="position:relative;width:160px;"><a class=menu_item href=/format?f=PREM>PREMODERN</a></div><div  style="position:relative;width:160px;"><a class=menu_item href=format_limited>LIMITED</a><img style="display:inline-block;height:18px;vertical-align:-12%;" src=/graph/symbols/fdn-c.png></div><div id=other_div onclick="AffOther('');" style="cursor:pointer;width:160px;"><a class=menu_item>OTHER</a></div><div  style="position:relative;width:160px;"><a class=menu_item href=submit>SUBMIT</a></div>
+</div>
+<div style="position:absolute;top:8px;right:180px;display:block;"><img src=/graph/star.png></div><div style="position:absolute;top:37px;right:180px;display:block;"><img src=/graph/star.png></div>
+</div>
+<table border=0 width=100%>
+  <tr>
+    <td valign=top width=40%>
+	<div class=w_title align=center>METAGAME BREAKDOWN<div class=c_tl></div><div class=c_tr></div><div class=c_bl></div><div class=c_br></div></div>
+	<div align=center>
+		<div style="position:relative;width:90%;margin:5px;">
+			<div style="background:#00528b;width:100%;padding:2px;"><div style="background:white;width:100%;" align=left onclick="ToggleMetaList();"><div style="padding:3px;" class=S14>Last 2 Weeks</div></div></div>
+			<div id=metas_list style="width:100%;max-height:0px;overflow:scroll;position:absolute;left:2px;transition:max-height 0.2s;">
+			  <div style="width:98%;border-width:0px 1px 1px 1px;border-color:#00528b;border-style:solid;" align=left><a href="?f=LE&meta=34&a="><div style="padding:3px;" class="S14 chosen_tr">Last 2 Weeks</div></a><a href="?f=LE&meta=39&a="><div style="padding:3px;" class="S14 hover_tr">Last 2 Months</div></a><a href="?f=LE&meta=303&a="><div style="padding:3px;" class="S14 hover_tr">Last 5 Days</div></a><a href="?f=LE&meta=188&a="><div style="padding:3px;" class="S14 hover_tr">Major Events Last 4 Months</div></a><a href="?f=LE&meta=72&a="><div style="padding:3px;" class="S14 hover_tr">Live Tournaments Last 2 Months</div></a><a href="?f=LE&meta=338&a="><div style="padding:3px;" class="S14 hover_tr">All 2026 Decks</div></a><a href="?f=LE&meta=316&a="><div style="padding:3px;" class="S14 hover_tr">All 2025 Decks</div></a><a href="?f=LE&meta=275&a="><div style="padding:3px;" class="S14 hover_tr">All 2024 Decks</div></a><a href="?f=LE&meta=245&a="><div style="padding:3px;" class="S14 hover_tr">All 2023 Decks</div></a><a href="?f=LE&meta=237&a="><div style="padding:3px;" class="S14 hover_tr">All 2022 Decks</div></a><a href="?f=LE&meta=219&a="><div style="padding:3px;" class="S14 hover_tr">All 2021 Decks</div></a><a href="?f=LE&meta=199&a="><div style="padding:3px;" class="S14 hover_tr">All 2020 Decks</div></a><a href="?f=LE&meta=182&a="><div style="padding:3px;" class="S14 hover_tr">All 2019 Decks</div></a><a href="?f=LE&meta=164&a="><div style="padding:3px;" class="S14 hover_tr">All 2018 Decks</div></a><a href="?f=LE&meta=143&a="><div style="padding:3px;" class="S14 hover_tr">All 2017 decks</div></a><a href="?f=LE&meta=117&a="><div style="padding:3px;" class="S14 hover_tr">All 2016 decks</div></a><a href="?f=LE&meta=100&a="><div style="padding:3px;" class="S14 hover_tr">All 2015 decks</div></a><a href="?f=LE&meta=81&a="><div style="padding:3px;" class="S14 hover_tr">All 2014 decks</div></a><a href="?f=LE&meta=80&a="><div style="padding:3px;" class="S14 hover_tr">All 2013 decks</div></a><a href="?f=LE&meta=6&a="><div style="padding:3px;" class="S14 hover_tr">All 2012 decks</div></a><a href="?f=LE&meta=61&a="><div style="padding:3px;" class="S14 hover_tr">All 2011 decks</div></a><a href="?f=LE&meta=27&a="><div style="padding:3px;" class="S14 hover_tr">Major Events decks (50+ players)</div></a><a href="?f=LE&meta=16&a="><div style="padding:3px;" class="S14 hover_tr">All decks</div></a></div>
+			</div>
+			<div style="position:absolute;z-index:11;top:5px;right:10px;" onclick="ToggleMetaList();"><img id=expand_img src=/graph/expand.png style="height:15px;"></div>
+		</div></div>
+	<div class=S14 align=center>641 decks</div>
+	
+	  
+		  <div class=meta_arch align=center style="margin:10px;">AGGRO 30%</div>
+		  
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/1852.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=1852&meta=34&f=LE>Boros Aggro</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>5 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/1606.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=1606&meta=34&f=LE>Dimir Tempo</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>5 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/553.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=553&meta=34&f=LE>Eldrazi Aggro</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>4 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/319.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=319&meta=34&f=LE>Death &amp; Taxes</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>4 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/213.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=213&meta=34&f=LE>UR Tempo</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>3 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/down_strong.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/2783.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=2783&meta=34&f=LE>Mardu Aggro</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>2 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/up_strong.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/1430.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=1430&meta=34&f=LE>Initiative Stompy</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>1 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/up_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/473.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=473&meta=34&f=LE>Artifacts Blue</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>1 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/up_strong.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/78.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=78&meta=34&f=LE>Dragon Stompy</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.9 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/down_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/237.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=237&meta=34&f=LE>Mono Black Aggro</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.8 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/128.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=128&meta=34&f=LE>Maverick</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.8 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/86.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=86&meta=34&f=LE>BUG Midrange</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.5 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/up_strong.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/18.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=18&meta=34&f=LE>Goblins</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.5 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/20.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=20&meta=34&f=LE>Burn</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.5 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/up_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/44.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=44&meta=34&f=LE>Bant Aggro</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.3 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/149.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=149&meta=34&f=LE>Delver (Other)</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.3 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/1444.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=1444&meta=34&f=LE>Cascade Crash</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.2 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/19.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=19&meta=34&f=LE>Merfolk</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.2 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/down_strong.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/772.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=772&meta=34&f=LE>Death&#039;s Shadow</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.2 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/down_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/915.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=915&meta=34&f=LE>Esper Vial</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.2 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/25.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=25&meta=34&f=LE>Zoo</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.2 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/898.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=898&meta=34&f=LE>Ninja</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.2 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/down_strong.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/23.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=23&meta=34&f=LE>Canadian Threshold</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.2 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/1722.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=1722&meta=34&f=LE>Rakdos Aggro</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.2 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/56.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=56&meta=34&f=LE>Other - Aggro</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.3 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/up_strong.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+		  <div class=meta_arch align=center style="margin:10px;">CONTROL 26%</div>
+		  
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/242.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=242&meta=34&f=LE>UWx Control</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>8 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/36.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=36&meta=34&f=LE>Lands</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>6 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/up_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/376.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=376&meta=34&f=LE>Cloudpost / Tron Ramp</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>4 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/883.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=883&meta=34&f=LE>Bant Control</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>3 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/down_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/79.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=79&meta=34&f=LE>Cradle Control</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>1 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/81.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=81&meta=34&f=LE>Artifacts Prison</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.6 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/172.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=172&meta=34&f=LE>Stoneblade</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.6 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/up_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/766.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=766&meta=34&f=LE>4/5c Control</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.6 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/down_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/217.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=217&meta=34&f=LE>Nic Fit </a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.5 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/up_strong.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/24.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=24&meta=34&f=LE>Loam</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.3 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/88.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=88&meta=34&f=LE>Pox</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.3 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/178.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=178&meta=34&f=LE>BUG Control</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.2 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+		  <div class=meta_arch align=center style="margin:10px;">COMBO 45%</div>
+		  
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/851.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=851&meta=34&f=LE>Hogaak</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>10 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/up_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/3100.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=3100&meta=34&f=LE>Welder Cam</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>5 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/up_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/161.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=161&meta=34&f=LE>Doomsday</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>4 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/33.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=33&meta=34&f=LE>Show and Tell</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>4 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/32.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=32&meta=34&f=LE>Reanimator</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>3 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/up_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/82.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=82&meta=34&f=LE>Aluren</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>3 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/1562.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=1562&meta=34&f=LE>Mystic Forge</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>3 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/38.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=38&meta=34&f=LE>Elves</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>3 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/35.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=35&meta=34&f=LE>Storm</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>2 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/21.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=21&meta=34&f=LE>Dredge</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.9 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/down_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/555.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=555&meta=34&f=LE>Dark Depths</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.8 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/385.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=385&meta=34&f=LE>Oops, All Spells!</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.8 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/up_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/96.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=96&meta=34&f=LE>Cephalid Breakfast</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.6 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/563.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=563&meta=34&f=LE>Ruby Storm</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.6 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/up_strong.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/87.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=87&meta=34&f=LE>Painter</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.5 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/down_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/1658.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=1658&meta=34&f=LE>Mississippi River</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.3 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/down_strong.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/1810.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=1810&meta=34&f=LE>Turbo Necro</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.3 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/down_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/1570.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=1570&meta=34&f=LE>Mono Black Combo</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.2 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/1718.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=1718&meta=34&f=LE>Thassa&#039;s Oracle</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.2 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/162.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=162&meta=34&f=LE>Hive Mind</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.2 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/down_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/1763.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=1763&meta=34&f=LE>Coveted Jewel</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.2 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14></div>
+				      </div>
+				    </div>
+				  </div>
+				</div>
+				<div style="display:inline-block;width:48%;" class=hover_tr>
+				  <div style="display:flex;">
+				    <div style="width:80px;height:40px;background:black;"><img src=/metas_thumbs/66.jpg></div>
+				    <div align=center style="width:100%;">
+				      <div class=S14><a href=archetype?a=66&meta=34&f=LE>Other - Combo</a></div>
+				      <div>
+				        
+				        <div style="display:inline-block;width:48%;" class=S14>0.2 %</div>
+				        <div style="display:inline-block;width:48%;" class=S14><img src=/graph/down_light.png></div>
+				      </div>
+				    </div>
+				  </div>
+				</div></td>
+    <td valign=top width=60%>
+     
+		<div class=w_title align=center>LAST MAJOR EVENTS<div class=c_tl></div><div class=c_tr></div><div class=c_bl></div><div class=c_br></div></div>
+		<table border=0 class=Stable width=98% align=center>
+		  
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/mtgo.png height=14 title="MTG Online"></td>
+		  <td width=70% class=S14><a href=event?e=93589&f=LE>MTGO RC Super Qualifier</a></td>
+		  <td width=13% align=center><img src=/graph/star.png><img src=/graph/star.png><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>08/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/paper.png height=17 title="Paper"></td>
+		  <td width=70% class=S14><a href=event?e=93493&f=LE>Bazaar of Boxes Series 20: Main Event | CardCon 2026 Edition</a> @ <a class=und href=event?e=93493&f=LE>Jaarbeurs Utrecht (Utrecht, Netherlands)</a></td>
+		  <td width=13% align=center><img src=/graph/star.png><img src=/graph/star.png><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>07/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/paper.png height=17 title="Paper"></td>
+		  <td width=70% class=S14><a href=event?e=93146&f=LE>North American Eternal Weekend - Legacy Championship</a> @ <a class=und href=event?e=93146&f=LE>Pastimes Events (Pittsburgh, PA)</a></td>
+		  <td width=13% align=center><img src=/graph/bigstar.png height=20></td>
+		  <td align=right width=12% class=S12>31/10/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/paper.png height=17 title="Paper"></td>
+		  <td width=70% class=S14><a href=event?e=93139&f=LE>Hanseatic Halloween</a> @ <a class=und href=event?e=93139&f=LE>Der Kartenladen (Hamburg, Germany)</a></td>
+		  <td width=13% align=center><img src=/graph/star.png><img src=/graph/star.png><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>31/10/26</td>
+		</tr>
+		</table>
+      
+		<div class=w_title align=center>LAST 20 EVENTS<div class=c_tl></div><div class=c_tr></div><div class=c_bl></div><div class=c_br></div></div>
+		<table border=0 class=Stable width=98% align=center>
+		  
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/paper.png height=17 title="Paper"></td>
+		  <td width=70% class=S14><a href=event?e=93748&f=LE>2026 League finals</a> @ <a class=und href=event?e=93748&f=LE>Outpost (Ghent, Belgium)</a> <span class=new>NEW</span></td>
+		  <td width=13% align=center><img src=/graph/star.png><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>14/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/paper.png height=17 title="Paper"></td>
+		  <td width=70% class=S14><a href=event?e=93744&f=LE>Open CDF - Les Mages d'Urza</a> @ <a class=und href=event?e=93744&f=LE>Dice & Drink (Talence, France)</a> <span class=new>NEW</span></td>
+		  <td width=13% align=center><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>13/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/mtgo.png height=14 title="MTG Online"></td>
+		  <td width=70% class=S14><a href=event?e=93745&f=LE>MTGO League</a> <span class=new>NEW</span></td>
+		  <td width=13% align=center><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>13/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/paper.png height=17 title="Paper"></td>
+		  <td width=70% class=S14><a href=event?e=93733&f=LE>Mont Weekly Event</a> @ <a class=und href=event?e=93733&f=LE>Mont CardShop (Campinas, Brazil)</a> <span class=new>NEW</span></td>
+		  <td width=13% align=center><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>13/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/paper.png height=17 title="Paper"></td>
+		  <td width=70% class=S14><a href=event?e=93743&f=LE>STHLM Weekly 26W43</a> @ <a class=und href=event?e=93743&f=LE>Alphaspel (Stockholm, Sweden)</a> <span class=new>NEW</span></td>
+		  <td width=13% align=center><img src=/graph/star.png><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>12/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/paper.png height=17 title="Paper"></td>
+		  <td width=70% class=S14><a href=event?e=93742&f=LE>MtGones league #7 Day 11</a> @ <a class=und href=event?e=93742&f=LE>Card'Era (Lyon, France)</a> <span class=new>NEW</span></td>
+		  <td width=13% align=center><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>12/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/mtgo.png height=14 title="MTG Online"></td>
+		  <td width=70% class=S14><a href=event?e=93716&f=LE>MTGO League</a> <span class=new>NEW</span></td>
+		  <td width=13% align=center><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>12/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/mtgo.png height=14 title="MTG Online"></td>
+		  <td width=70% class=S14><a href=event?e=93732&f=LE>MTGO Challenge 32</a> <span class=new>NEW</span></td>
+		  <td width=13% align=center><img src=/graph/star.png><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>11/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/paper.png height=17 title="Paper"></td>
+		  <td width=70% class=S14><a href=event?e=93710&f=LE>Haarlem Night 46</a> @ <a class=und href=event?e=93710&f=LE>Spellenhuis (Haarlem, Netherlands)</a> <span class=new>NEW</span></td>
+		  <td width=13% align=center><img src=/graph/star.png><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>11/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/other.png height=14 title="Online Other"></td>
+		  <td width=70% class=S14><a href=event?e=93694&f=LE>Wednesday Night Event - Terra</a> @ <a class=und href=event?e=93694&f=LE>Endstep</a> <span class=new>NEW</span></td>
+		  <td width=13% align=center><img src=/graph/star.png><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>11/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/mtgo.png height=14 title="MTG Online"></td>
+		  <td width=70% class=S14><a href=event?e=93693&f=LE>MTGO League</a> <span class=new>NEW</span></td>
+		  <td width=13% align=center><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>11/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/paper.png height=17 title="Paper"></td>
+		  <td width=70% class=S14><a href=event?e=93692&f=LE>39100 League - tappa 4</a> @ <a class=und href=event?e=93692&f=LE>Sherwood Open Spaces (Bolzano, Italy)</a> <span class=new>NEW</span></td>
+		  <td width=13% align=center><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>11/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/other.png height=14 title="Online Other"></td>
+		  <td width=70% class=S14><a href=event?e=93670&f=LE>Eternal Wednesday</a> @ <a class=und href=event?e=93670&f=LE>Endstep.cc</a></td>
+		  <td width=13% align=center><img src=/graph/star.png><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>11/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/mtgo.png height=14 title="MTG Online"></td>
+		  <td width=70% class=S14><a href=event?e=93638&f=LE>MTGO Challenge 32</a></td>
+		  <td width=13% align=center><img src=/graph/star.png><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>10/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/mtgo.png height=14 title="MTG Online"></td>
+		  <td width=70% class=S14><a href=event?e=93626&f=LE>MTGO League</a></td>
+		  <td width=13% align=center><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>10/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/paper.png height=17 title="Paper"></td>
+		  <td width=70% class=S14><a href=event?e=93618&f=LE>Charlotte League Season 4 Week 6</a> @ <a class=und href=event?e=93618&f=LE>Parker Banner Kent Wayne (Cornelius, NC)</a></td>
+		  <td width=13% align=center><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>10/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/paper.png height=17 title="Paper"></td>
+		  <td width=70% class=S14><a href=event?e=93634&f=LE>Event</a> @ <a class=und href=event?e=93634&f=LE>Najáda (Prague, Czech Republic)</a></td>
+		  <td width=13% align=center><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>09/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/mtgo.png height=14 title="MTG Online"></td>
+		  <td width=70% class=S14><a href=event?e=93585&f=LE>MTGO League</a></td>
+		  <td width=13% align=center><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>09/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/paper.png height=17 title="Paper"></td>
+		  <td width=70% class=S14><a href=event?e=93731&f=LE>$15 Entry Store Credit Prize</a> @ <a class=und href=event?e=93731&f=LE>Knight Ware Inc. (Studio City, CA)</a> <span class=new>NEW</span></td>
+		  <td width=13% align=center><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>08/11/26</td>
+		</tr>
+		<tr class=hover_tr>
+		  <td width=5% align=center><img src=/graph/online/paper.png height=17 title="Paper"></td>
+		  <td width=70% class=S14><a href=event?e=93637&f=LE>Deluxe Cup</a> @ <a class=und href=event?e=93637&f=LE>Hareruya (Japan)</a></td>
+		  <td width=13% align=center><img src=/graph/star.png><img src=/graph/star.png></td>
+		  <td align=right width=12% class=S12>08/11/26</td>
+		</tr>
+		</table>
+      <div style="display:flex;justify-content:center;margin:5px;"><div class=Nav_PN_no>Prev</div><div class=Nav_cur>1</div><div class=Nav_norm><a href=?f=LE&meta=34&cp=2>2</a></div><div class=Nav_norm><a href=?f=LE&meta=34&cp=3>3</a></div><div class=Nav_norm><a href=?f=LE&meta=34&cp=4>4</a></div><div class=Nav_norm><a href=?f=LE&meta=34&cp=2>Next</a></div></div>
+      
+		<div class=w_title align=center>MOST PLAYED CARDS<div class=c_tl></div><div class=c_tr></div><div class=c_bl></div><div class=c_br></div></div>
+		 
+		 <div align=center style="margin: 5px 0px 5px 0px;">
+		   <a target=_blank href=https://www.mtgpics.com/card?ref=tem339><div style="display:inline-block;vertical-align:bottom;padding:2px;position:relative;">
+				  <div class=most_perc align=center style="position:absolute;bottom:30px;left:60px;">52 %</div>
+				  <table width=147 height=205 border=0 cellspacing=0 cellpadding=0 style="border-radius:6px;background:black;border:1px black solid;">
+				  <tr><td align=center valign=middle><img style="display:block;width:134px;height:191px;" src=/pics/tem/339.jpg></td></tr>
+				</table>
+				</div></a><a target=_blank href=https://www.mtgpics.com/card?ref=all054><div style="display:inline-block;vertical-align:bottom;padding:2px;position:relative;">
+				  <div class=most_perc align=center style="position:absolute;bottom:30px;left:60px;">50 %</div>
+				  <table width=147 height=205 border=0 cellspacing=0 cellpadding=0 style="border-radius:6px;background:black;border:1px black solid;">
+				  <tr><td align=center valign=middle><img style="display:block;width:134px;height:191px;" src=/pics/all/054.jpg></td></tr>
+				</table>
+				</div></a><a target=_blank href=https://www.mtgpics.com/card?ref=ice037><div style="display:inline-block;vertical-align:bottom;padding:2px;position:relative;">
+				  <div class=most_perc align=center style="position:absolute;bottom:30px;left:60px;">45 %</div>
+				  <table width=147 height=205 border=0 cellspacing=0 cellpadding=0 style="border-radius:6px;background:black;border:1px black solid;">
+				  <tr><td align=center valign=middle><img style="display:block;width:134px;height:191px;" src=/pics/ice/037.jpg></td></tr>
+				</table>
+				</div></a><a target=_blank href=https://www.mtgpics.com/card?ref=lor079><div style="display:inline-block;vertical-align:bottom;padding:2px;position:relative;">
+				  <div class=most_perc align=center style="position:absolute;bottom:30px;left:60px;">43 %</div>
+				  <table width=147 height=205 border=0 cellspacing=0 cellpadding=0 style="border-radius:6px;background:black;border:1px black solid;">
+				  <tr><td align=center valign=middle><img style="display:block;width:134px;height:191px;" src=/pics/lor/079.jpg></td></tr>
+				</table>
+				</div></a><a target=_blank href=https://www.mtgpics.com/card?ref=zen220><div style="display:inline-block;vertical-align:bottom;padding:2px;position:relative;">
+				  <div class=most_perc align=center style="position:absolute;bottom:30px;left:60px;">41 %</div>
+				  <table width=147 height=205 border=0 cellspacing=0 cellpadding=0 style="border-radius:6px;background:black;border:1px black solid;">
+				  <tr><td align=center valign=middle><img style="display:block;width:134px;height:191px;" src=/pics/zen/220.jpg></td></tr>
+				</table>
+				</div></a><a target=_blank href=https://www.mtgpics.com/card?ref=ons316><div style="display:inline-block;vertical-align:bottom;padding:2px;position:relative;">
+				  <div class=most_perc align=center style="position:absolute;bottom:30px;left:60px;">35 %</div>
+				  <table width=147 height=205 border=0 cellspacing=0 cellpadding=0 style="border-radius:6px;background:black;border:1px black solid;">
+				  <tr><td align=center valign=middle><img style="display:block;width:134px;height:191px;" src=/pics/ons/316.jpg></td></tr>
+				</table>
+				</div></a><a target=_blank href=https://www.mtgpics.com/card?ref=tem165><div style="display:inline-block;vertical-align:bottom;padding:2px;position:relative;">
+				  <div class=most_perc align=center style="position:absolute;bottom:30px;left:60px;">35 %</div>
+				  <table width=147 height=205 border=0 cellspacing=0 cellpadding=0 style="border-radius:6px;background:black;border:1px black solid;">
+				  <tr><td align=center valign=middle><img style="display:block;width:134px;height:191px;" src=/pics/tem/165.jpg></td></tr>
+				</table>
+				</div></a><a target=_blank href=https://www.mtgpics.com/card?ref=ons321><div style="display:inline-block;vertical-align:bottom;padding:2px;position:relative;">
+				  <div class=most_perc align=center style="position:absolute;bottom:30px;left:60px;">32 %</div>
+				  <table width=147 height=205 border=0 cellspacing=0 cellpadding=0 style="border-radius:6px;background:black;border:1px black solid;">
+				  <tr><td align=center valign=middle><img style="display:block;width:134px;height:191px;" src=/pics/ons/321.jpg></td></tr>
+				</table>
+				</div></a><a target=_blank href=https://www.mtgpics.com/card?ref=leg145><div style="display:inline-block;vertical-align:bottom;padding:2px;position:relative;">
+				  <div class=most_perc align=center style="position:absolute;bottom:30px;left:60px;">30 %</div>
+				  <table width=147 height=205 border=0 cellspacing=0 cellpadding=0 style="border-radius:6px;background:black;border:1px black solid;">
+				  <tr><td align=center valign=middle><img style="display:block;width:134px;height:191px;" src=/pics/leg/145.jpg></td></tr>
+				</table>
+				</div></a><a target=_blank href=https://www.mtgpics.com/card?ref=tem007><div style="display:inline-block;vertical-align:bottom;padding:2px;position:relative;">
+				  <div class=most_perc align=center style="position:absolute;bottom:30px;left:60px;">29 %</div>
+				  <table width=147 height=205 border=0 cellspacing=0 cellpadding=0 style="border-radius:6px;background:black;border:1px black solid;">
+				  <tr><td align=center valign=middle><img style="display:block;width:134px;height:191px;" src=/pics/tem/007.jpg></td></tr>
+				</table>
+				</div></a>
+		   <div>
+			 <a href=topcards?f=LE&meta=34>Would you like to know more ?</a> (now with awesome filtering options.)
+		  </div>
+		</div>
+      
+	<div class=w_title align=center>RELATED LINKS<div class=c_tl></div><div class=c_tr></div><div class=c_bl></div><div class=c_br></div></div>
+	<div style="margin-top:5px;display:flex;justify-content:space-around;"><div class=S14><a target=_blank href=https://magic.wizards.com/en/game-info/gameplay/formats/legacy>Legacy Construction Rules</a></div><div align=center><div class=S14><a href=event?e=92558&f=LE>The Decks to Beat - October '26</a></div><div><select name=archive_d2b onchange="window.open(this.value,'_top')"><option value="">Decks to beat archives</option><option value="event?e=91368&f=LE">The Decks to Beat - September '26</option><option value="event?e=90085&f=LE">The Decks to Beat - August '26</option><option value="event?e=88977&f=LE">The Decks to Beat - July '26</option><option value="event?e=87173&f=LE">The Decks to Beat - June '26</option><option value="event?e=85752&f=LE">The Decks to Beat - May '26</option><option value="event?e=83899&f=LE">The Decks to Beat - April '26</option><option value="event?e=82350&f=LE">The Decks to Beat - March '26</option><option value="event?e=81030&f=LE">The Decks to Beat - February '26</option><option value="event?e=79302&f=LE">The Decks to Beat - January '26</option><option value="event?e=78244&f=LE">The Decks to Beat - December '25</option><option value="event?e=77047&f=LE">The Decks to Beat - November '25</option><option value="event?e=75789&f=LE">The Decks to Beat - October '25</option><option value="event?e=74321&f=LE">The Decks to Beat - September '25</option><option value="event?e=73033&f=LE">The Decks to Beat - August '25</option><option value="event?e=71698&f=LE">The Decks to Beat - July '25</option><option value="event?e=70434&f=LE">The Decks to Beat - June '25</option><option value="event?e=69162&f=LE">The Decks to Beat - May '25</option><option value="event?e=67832&f=LE">The Decks to Beat - April '25</option><option value="event?e=66713&f=LE">The Decks to Beat - March '25</option><option value="event?e=65386&f=LE">The Decks to Beat - February '25</option><option value="event?e=64093&f=LE">The Decks to Beat - January '25</option><option value="event?e=62983&f=LE">The Decks to Beat - December '24</option><option value="event?e=61834&f=LE">The Decks to Beat - November '24</option><option value="event?e=60896&f=LE">The Decks to Beat - October '24</option><option value="event?e=59860&f=LE">The Decks to Beat - September '24</option><option value="event?e=58927&f=LE">The Decks to Beat - August '24</option><option value="event?e=57814&f=LE">The Decks to Beat - July '24</option><option value="event?e=56831&f=LE">The Decks to Beat - June '24</option><option value="event?e=55811&f=LE">The Decks to Beat - May '24</option><option value="event?e=54989&f=LE">The Decks to Beat - April '24</option><option value="event?e=53796&f=LE">The Decks to Beat - March '24</option><option value="event?e=52792&f=LE">The Decks to Beat - February '24</option><option value="event?e=51387&f=LE">The Decks to Beat - January '24</option><option value="event?e=50766&f=LE">The Decks to Beat - December '23</option><option value="event?e=49906&f=LE">The Decks to Beat - November '23</option><option value="event?e=49032&f=LE">The Decks to Beat - October '23</option><option value="event?e=47881&f=LE">The Decks to Beat - September '23</option><option value="event?e=46849&f=LE">The Decks to Beat - August '23</option><option value="event?e=45438&f=LE">The Decks to Beat - June '23</option><option value="event?e=44563&f=LE">The Decks to Beat - May '23</option><option value="event?e=43764&f=LE">The Decks to Beat - April '23</option><option value="event?e=43013&f=LE">The Decks to Beat - March '23</option><option value="event?e=41719&f=LE">The Decks to Beat - February '23</option><option value="event?e=40996&f=LE">The Decks to Beat - January '23</option><option value="event?e=40231&f=LE">The Decks to Beat - December '22</option><option value="event?e=39651&f=LE">The Decks to Beat - November '22</option><option value="event?e=39092&f=LE">The Decks to Beat - October '22</option><option value="event?e=38577&f=LE">The Decks to Beat - September '22</option><option value="event?e=38036&f=LE">The Decks to Beat - August '22</option><option value="event?e=37025&f=LE">The Decks to Beat - June '22</option><option value="event?e=36449&f=LE">The Decks to Beat - May '22</option><option value="event?e=35890&f=LE">The Decks to Beat - April '22</option><option value="event?e=35413&f=LE">The Decks to Beat - March '22</option><option value="event?e=34818&f=LE">The Decks to Beat - February '22</option><option value="event?e=34356&f=LE">The Decks to Beat - January '22</option><option value="event?e=33974&f=LE">The Decks to Beat - December '21</option><option value="event?e=33469&f=LE">The Decks to Beat - November '21</option><option value="event?e=32956&f=LE">The Decks to Beat - October '21</option><option value="event?e=32591&f=LE">The Decks to Beat - September '21</option><option value="event?e=32061&f=LE">The Decks to Beat - August '21</option><option value="event?e=31724&f=LE">The Decks to Beat - July '21</option><option value="event?e=31235&f=LE">The Decks to Beat - June '21</option><option value="event?e=30843&f=LE">The Decks to Beat - May '21</option><option value="event?e=30357&f=LE">The Decks to Beat - April '21</option><option value="event?e=29800&f=LE">The Decks to Beat - March '21</option><option value="event?e=29355&f=LE">The Decks to Beat - February '21</option><option value="event?e=28986&f=LE">The Decks to Beat - January '21</option><option value="event?e=28648&f=LE">The Decks to Beat - December '20</option><option value="event?e=28306&f=LE">The Decks to Beat - November '20</option><option value="event?e=27907&f=LE">The Decks to Beat - October '20</option><option value="event?e=27525&f=LE">The Decks to Beat - September '20</option><option value="event?e=27057&f=LE">The Decks to Beat - August '20</option><option value="event?e=26641&f=LE">The Decks to Beat - July '20</option><option value="event?e=26227&f=LE">The Decks to Beat - June '20</option><option value="event?e=25851&f=LE">The Decks to Beat - May '20</option><option value="event?e=25445&f=LE">The Decks to Beat - April '20</option><option value="event?e=25037&f=LE">The Decks to Beat - March '20</option><option value="event?e=24771&f=LE">The Decks to Beat - February '20</option><option value="event?e=24419&f=LE">The Decks to Beat - January '20</option><option value="event?e=24075&f=LE">The Decks to Beat - December '19</option><option value="event?e=23759&f=LE">The Decks to Beat - November '19</option><option value="event?e=23488&f=LE">The Decks to Beat - October '19</option><option value="event?e=23215&f=LE">The Decks to Beat - September '19</option><option value="event?e=22855&f=LE">The Decks to Beat - August '19</option><option value="event?e=22585&f=LE">The Decks to Beat - July '19</option><option value="event?e=22276&f=LE">The Decks to Beat - June '19</option><option value="event?e=22035&f=LE">The Decks to Beat - May '19</option><option value="event?e=21740&f=LE">The Decks to Beat - April '19</option><option value="event?e=21463&f=LE">The Decks to Beat - March '19</option><option value="event?e=21181&f=LE">The Decks to Beat - February '19</option><option value="event?e=20986&f=LE">The Decks to Beat - January '19</option><option value="event?e=20783&f=LE">The Decks to Beat - December '18</option><option value="event?e=20546&f=LE">The Decks to Beat - November '18</option><option value="event?e=20377&f=LE">The Decks to Beat - October '18</option><option value="event?e=20116&f=LE">The Decks to Beat - September '18</option><option value="event?e=19896&f=LE">The Decks to Beat - August '18</option><option value="event?e=19693&f=LE">The Decks to Beat - July '18</option><option value="event?e=19474&f=LE">The Decks to Beat - June '18</option><option value="event?e=19279&f=LE">The Decks to Beat - May '18</option><option value="event?e=19038&f=LE">The Decks to Beat - April '18</option><option value="event?e=18804&f=LE">The Decks to Beat - March '18</option><option value="event?e=18547&f=LE">The Decks to Beat - February '18</option><option value="event?e=18196&f=LE">The Decks to Beat - January '18</option><option value="event?e=17899&f=LE">The Decks to Beat - December '17</option><option value="event?e=17638&f=LE">The Decks to Beat - November '17</option><option value="event?e=17328&f=LE">The Decks to Beat - October '17</option><option value="event?e=17019&f=LE">The Decks to Beat - September '17</option><option value="event?e=16638&f=LE">The Decks to Beat - August '17</option><option value="event?e=16282&f=LE">The Decks to Beat - July '17</option><option value="event?e=15953&f=LE">The Decks to Beat - June '17</option><option value="event?e=15612&f=LE">The Decks to Beat - May '17</option><option value="event?e=15313&f=LE">The Decks to Beat - April '17</option><option value="event?e=15043&f=LE">The Decks to Beat - March '17</option><option value="event?e=14772&f=LE">The Decks to Beat - February '17</option><option value="event?e=14524&f=LE">The Decks to Beat - January '17</option><option value="event?e=14249&f=LE">The Decks to Beat - December '16</option><option value="event?e=13729&f=LE">The Decks to Beat - October '16</option><option value="event?e=13521&f=LE">The Decks to Beat - September '16</option><option value="event?e=13290&f=LE">The Decks to Beat - August '16</option><option value="event?e=13056&f=LE">The Decks to Beat - July '16</option><option value="event?e=12790&f=LE">The Decks to Beat - June '16</option><option value="event?e=12464&f=LE">The Decks to Beat - May '16</option><option value="event?e=12147&f=LE">The Decks to Beat - April '16</option><option value="event?e=11913&f=LE">The Decks to Beat - March '16</option><option value="event?e=11602&f=LE">The Decks to Beat - February '16</option><option value="event?e=11363&f=LE">The Decks to Beat - January '16</option><option value="event?e=11117&f=LE">The Decks to Beat - December '15</option><option value="event?e=10937&f=LE">The Decks to Beat - November '15</option><option value="event?e=10667&f=LE">The Decks to Beat - October '15</option><option value="event?e=10491&f=LE">The Decks to Beat - September '15</option><option value="event?e=10294&f=LE">The Decks to Beat - August '15</option><option value="event?e=10111&f=LE">The Decks to Beat - July '15</option><option value="event?e=9924&f=LE">The Decks to Beat - June '15</option><option value="event?e=9741&f=LE">The Decks to Beat - May '15</option><option value="event?e=9559&f=LE">The Decks to Beat - April '15</option><option value="event?e=9402&f=LE">The Decks to Beat - March '15</option><option value="event?e=9115&f=LE">The Decks to Beat - February '15</option><option value="event?e=8964&f=LE">The Decks to Beat - January '15</option><option value="event?e=8772&f=LE">The Decks to Beat - December '14</option><option value="event?e=8515&f=LE">The Decks to Beat - November '14</option><option value="event?e=8324&f=LE">The Decks to Beat - October '14</option><option value="event?e=8209&f=LE">The Decks to Beat - September '14</option><option value="event?e=8028&f=LE">The Decks to Beat - August '14</option><option value="event?e=7878&f=LE">The Decks to Beat - July '14</option><option value="event?e=7618&f=LE">The Decks to Beat - June '14</option><option value="event?e=7370&f=LE">The Decks to Beat - May '14</option><option value="event?e=7141&f=LE">The Decks to Beat - April '14</option><option value="event?e=6884&f=LE">The Decks to Beat - March '14</option><option value="event?e=6673&f=LE">The Decks to Beat - February '14</option><option value="event?e=6490&f=LE">The Decks to Beat - January '14</option><option value="event?e=6261&f=LE">The Decks to Beat - December '13</option><option value="event?e=6012&f=LE">The Decks to Beat - November '13</option><option value="event?e=5824&f=LE">The Decks to Beat - October '13</option><option value="event?e=5673&f=LE">The Decks to Beat - September '13</option><option value="event?e=5451&f=LE">The Decks to Beat - August '13</option><option value="event?e=5272&f=LE">The Decks to Beat - July '13</option><option value="event?e=5126&f=LE">The Decks to Beat - June '13</option><option value="event?e=4988&f=LE">The Decks to Beat - May '13</option><option value="event?e=4799&f=LE">The Decks to Beat - April '13</option><option value="event?e=4560&f=LE">The Decks to Beat - March '13</option><option value="event?e=4406&f=LE">The Decks to Beat - February '13</option><option value="event?e=4207&f=LE">The Decks to Beat - January '13</option><option value="event?e=4009&f=LE">The Decks to Beat - December '12</option><option value="event?e=4012&f=LE">One Deck for 2012</option><option value="event?e=3834&f=LE">The Decks to Beat - November '12</option><option value="event?e=3607&f=LE">The Decks to Beat - October '12</option><option value="event?e=3410&f=LE">The Decks to Beat - September '12</option><option value="event?e=2798&f=LE">The Decks to Beat - July '12</option><option value="event?e=2749&f=LE">The Decks to Beat - May '12</option><option value="event?e=2672&f=LE">The Decks to Beat - April '12</option><option value="event?e=2553&f=LE">The Decks to Beat - February '12</option><option value="event?e=2467&f=LE">The Decks to Beat - January '12</option><option value="event?e=2360&f=LE">The Decks to Beat - December '11</option><option value="event?e=2270&f=LE">The Decks to Beat - November '11</option><option value="event?e=2169&f=LE">The Decks to Beat - October '11</option><option value="event?e=2034&f=LE">The Decks to Beat - September '11</option><option value="event?e=1930&f=LE">The Decks to Beat - August '11</option><option value="event?e=1864&f=LE">The Decks to Beat - July '11</option><option value="event?e=1698&f=LE">The Decks to Beat - June '11</option><option value="event?e=1601&f=LE">The Decks to Beat - May '11</option><option value="event?e=1451&f=LE">The Decks to Beat - April '11</option><option value="event?e=1217&f=LE">The Decks to Beat - March '11</option><option value="event?e=1044&f=LE">The Decks to Beat - February '11</option></select></div></div><div align=center><div class=S14><a href=event?e=93140&f=LE>The Rogue Corner - November '26</a></div><div><select name=archive_rogue onchange="window.open(this.value,'_top')"><option value="">Rogue corner archives</option><option value="event?e=91562&f=LE">The Rogue Corner - October '26</option><option value="event?e=90326&f=LE">The Rogue Corner - September '26</option><option value="event?e=89147&f=LE">The Rogue Corner - August '26</option><option value="event?e=87545&f=LE">The Rogue Corner - July '26</option><option value="event?e=85999&f=LE">The Rogue Corner - June '26</option><option value="event?e=84465&f=LE">The Rogue Corner - May '26</option><option value="event?e=83031&f=LE">The Rogue Corner - April '26</option><option value="event?e=81194&f=LE">The Rogue Corner - March '26</option><option value="event?e=78484&f=LE">The Rogue Corner - January '26</option><option value="event?e=77187&f=LE">The Rogue Corner - December '25</option><option value="event?e=75958&f=LE">The Rogue Corner - November '25</option><option value="event?e=74505&f=LE">The Rogue Corner - October '25</option><option value="event?e=73141&f=LE">The Rogue Corner - September '25</option><option value="event?e=72110&f=LE">The Rogue Corner - August '25</option><option value="event?e=70685&f=LE">The Rogue Corner - July '25</option><option value="event?e=69458&f=LE">The Rogue Corner - June '25</option><option value="event?e=68144&f=LE">The Rogue Corner - May '25</option><option value="event?e=66925&f=LE">The Rogue Corner - April '25</option><option value="event?e=65557&f=LE">The Rogue Corner - March '25</option><option value="event?e=64359&f=LE">The Rogue Corner - February '25</option><option value="event?e=63215&f=LE">The Rogue Corner - January '25</option><option value="event?e=62215&f=LE">The Rogue Corner - December '24</option><option value="event?e=61173&f=LE">The Rogue Corner - November '24</option><option value="event?e=60041&f=LE">The Rogue Corner - October '24</option><option value="event?e=59059&f=LE">The Rogue Corner - September '24</option><option value="event?e=58042&f=LE">The Rogue Corner - August '24</option><option value="event?e=56998&f=LE">The Rogue Corner - July'24</option><option value="event?e=56133&f=LE">The Rogue Corner - June'24</option><option value="event?e=55073&f=LE">The Rogue Corner - May'24</option><option value="event?e=53980&f=LE">The Rogue Corner - April '24</option><option value="event?e=52867&f=LE">The Rogue Corner - March '24</option><option value="event?e=51873&f=LE">The Rogue Corner - February '24</option><option value="event?e=50897&f=LE">The Rogue Corner - January '24</option><option value="event?e=50039&f=LE">The Rogue Corner - December '23</option><option value="event?e=49211&f=LE">The Rogue Corner - November '23</option><option value="event?e=48274&f=LE">The Rogue Corner - October '23</option><option value="event?e=47245&f=LE">The Rogue Corner - September '23</option><option value="event?e=46439&f=LE">The Rogue Corner - August '23</option><option value="event?e=45598&f=LE">The Rogue Corner - July '23</option><option value="event?e=44747&f=LE">The Rogue Corner - June '23</option><option value="event?e=43927&f=LE">The Rogue Corner - May '23</option><option value="event?e=43137&f=LE">The Rogue Corner - April '23</option><option value="event?e=42022&f=LE">The Rogue Corner - March '23</option><option value="event?e=41101&f=LE">The Rogue Corner - February '23</option><option value="event?e=40366&f=LE">The Rogue Corner - January '23</option><option value="event?e=39803&f=LE">The Rogue Corner - December '22</option><option value="event?e=39172&f=LE">The Rogue Corner - November '22</option><option value="event?e=38627&f=LE">The Rogue Corner - October '22</option><option value="event?e=38158&f=LE">The Rogue Corner - September '22</option><option value="event?e=37632&f=LE">The Rogue Corner - August '22</option><option value="event?e=37055&f=LE">The Rogue Corner - July '22</option><option value="event?e=36569&f=LE">The Rogue Corner - June '22</option><option value="event?e=36026&f=LE">The Rogue Corner - May '22</option><option value="event?e=35488&f=LE">The Rogue Corner - April '22</option><option value="event?e=34953&f=LE">The Rogue Corner - March '22</option><option value="event?e=34492&f=LE">The Rogue Corner - February '22</option><option value="event?e=34039&f=LE">The Rogue Corner - January '22</option><option value="event?e=33636&f=LE">The Rogue Corner - December '21</option><option value="event?e=33060&f=LE">The Rogue Corner - November '21</option><option value="event?e=32639&f=LE">The Rogue Corner - October '21</option><option value="event?e=32189&f=LE">The Rogue Corner - September '21</option><option value="event?e=31807&f=LE">The Rogue Corner - August '21</option><option value="event?e=31391&f=LE">The Rogue Corner - July '21</option><option value="event?e=31050&f=LE">The Rogue Corner - June '21</option><option value="event?e=30820&f=LE">The Rogue Corner - May '21</option><option value="event?e=30352&f=LE">The Rogue Corner - April '21</option><option value="event?e=29795&f=LE">The Rogue Corner - March '21</option><option value="event?e=29349&f=LE">The Rogue Corner - February '21</option><option value="event?e=28981&f=LE">The Rogue Corner - January '21</option><option value="event?e=28643&f=LE">The Rogue Corner - December '20</option><option value="event?e=28301&f=LE">The Rogue Corner - November '20</option><option value="event?e=27912&f=LE">The Rogue Corner - October '20</option><option value="event?e=27529&f=LE">The Rogue Corner - September '20</option><option value="event?e=27061&f=LE">The Rogue Corner - August '20</option><option value="event?e=26642&f=LE">The Rogue Corner - July '20</option><option value="event?e=26223&f=LE">The Rogue Corner - June '20</option><option value="event?e=25855&f=LE">The Rogue Corner - May '20</option><option value="event?e=25440&f=LE">The Rogue Corner - April '20</option><option value="event?e=25033&f=LE">The Rogue Corner - March '20</option><option value="event?e=24767&f=LE">The Rogue Corner - February '20</option><option value="event?e=24415&f=LE">The Rogue Corner - January '20</option><option value="event?e=24071&f=LE">The Rogue Corner - December '19</option><option value="event?e=23756&f=LE">The Rogue Corner - November '19</option><option value="event?e=23485&f=LE">The Rogue Corner - October '19</option><option value="event?e=23214&f=LE">The Rogue Corner - September '19</option><option value="event?e=22852&f=LE">The Rogue Corner - August '19</option><option value="event?e=22582&f=LE">The Rogue Corner - July '19</option><option value="event?e=22273&f=LE">The Rogue Corner - June '19</option><option value="event?e=22032&f=LE">The Rogue Corner - May '19</option><option value="event?e=21737&f=LE">The Rogue Corner - April '19</option><option value="event?e=21450&f=LE">The Rogue Corner - March '19</option><option value="event?e=21177&f=LE">The Rogue Corner - February '19</option><option value="event?e=20989&f=LE">The Rogue Corner - January '19</option><option value="event?e=20753&f=LE">The Rogue Corner - December '18</option><option value="event?e=20543&f=LE">The Rogue Corner - November '18</option><option value="event?e=20374&f=LE">The Rogue Corner - October '18</option><option value="event?e=20113&f=LE">The Rogue Corner - September '18</option><option value="event?e=19899&f=LE">The Rogue Corner - August '18</option><option value="event?e=19696&f=LE">The Rogue Corner - July '18</option><option value="event?e=19471&f=LE">The Rogue Corner - June '18</option><option value="event?e=19276&f=LE">The Rogue Corner - May '18</option><option value="event?e=19035&f=LE">The Rogue Corner - April '18</option><option value="event?e=18801&f=LE">The Rogue Corner - March '18</option><option value="event?e=18532&f=LE">The Rogue Corner - February '18</option><option value="event?e=18192&f=LE">The Rogue Corner - January '18</option><option value="event?e=17896&f=LE">The Rogue Corner - December '17</option><option value="event?e=17633&f=LE">The Rogue Corner - November '17</option><option value="event?e=17325&f=LE">The Rogue Corner - October '17</option><option value="event?e=17015&f=LE">The Rogue Corner - September '17</option><option value="event?e=16642&f=LE">The Rogue Corner - August '17</option><option value="event?e=16278&f=LE">The Rogue Corner - July '17</option><option value="event?e=15950&f=LE">The Rogue Corner - June '17</option><option value="event?e=15609&f=LE">The Rogue Corner - May '17</option><option value="event?e=15310&f=LE">The Rogue Corner - April '17</option><option value="event?e=15044&f=LE">The Rogue Corner - March '17</option><option value="event?e=14770&f=LE">The Rogue Corner - February '17</option><option value="event?e=14521&f=LE">The Rogue Corner - January '17</option><option value="event?e=14246&f=LE">The Rogue Corner - December '16</option><option value="event?e=13732&f=LE">The Rogue Corner - October '16</option><option value="event?e=13524&f=LE">The Rogue Corner - September '16</option><option value="event?e=13284&f=LE">The Rogue Corner - August '16</option><option value="event?e=13059&f=LE">The Rogue Corner - July '16</option><option value="event?e=12774&f=LE">The Rogue Corner - June '16</option><option value="event?e=12461&f=LE">The Rogue Corner - May '16</option><option value="event?e=12145&f=LE">The Rogue Corner - April '16</option><option value="event?e=11909&f=LE">The Rogue Corner - March '16</option><option value="event?e=11598&f=LE">The Rogue Corner - February '16</option><option value="event?e=79802&f=LE">The Rogue Corner - February '26</option><option value="event?e=11360&f=LE">The Rogue Corner - January '16</option><option value="event?e=11114&f=LE">The Rogue Corner - December '15</option><option value="event?e=10935&f=LE">The Rogue Corner - November '15</option><option value="event?e=10668&f=LE">The Rogue Corner - October '15</option><option value="event?e=10494&f=LE">The Rogue Corner - September '15</option><option value="event?e=10291&f=LE">The Rogue Corner - August '15</option><option value="event?e=10105&f=LE">The Rogue Corner - July '15</option><option value="event?e=9920&f=LE">The Rogue Corner - June '15</option><option value="event?e=9736&f=LE">The Rogue Corner - May '15</option><option value="event?e=9557&f=LE">The Rogue Corner - April '15</option><option value="event?e=9399&f=LE">The Rogue Corner - March '15</option><option value="event?e=9118&f=LE">The Rogue Corner - February '15</option><option value="event?e=8961&f=LE">The Rogue Corner - January '15</option><option value="event?e=8769&f=LE">The Rogue Corner - December '14</option><option value="event?e=8512&f=LE">The Rogue Corner - November '14</option><option value="event?e=8321&f=LE">The Rogue Corner - October '14</option><option value="event?e=8207&f=LE">The Rogue Corner - September '14</option><option value="event?e=8025&f=LE">The Rogue Corner - August '14</option><option value="event?e=7882&f=LE">The Rogue Corner - July '14</option><option value="event?e=7611&f=LE">The Rogue Corner - June '14</option><option value="event?e=7366&f=LE">The Rogue Corner - May '14</option><option value="event?e=7137&f=LE">The Rogue Corner - April '14</option><option value="event?e=6889&f=LE">The Rogue Corner - March '14</option><option value="event?e=6670&f=LE">The Rogue Corner - February '14</option><option value="event?e=6488&f=LE">The Rogue Corner - January '14</option><option value="event?e=6258&f=LE">The Rogue Corner - December '13</option><option value="event?e=6010&f=LE">The Rogue Corner - November '13</option><option value="event?e=5826&f=LE">The Rogue Corner - October '13</option><option value="event?e=5654&f=LE">The Rogue Corner - September '13</option><option value="event?e=5448&f=LE">The Rogue Corner - August '13</option><option value="event?e=5275&f=LE">The Rogue Corner - July '13</option><option value="event?e=5123&f=LE">The Rogue Corner - June '13</option><option value="event?e=4985&f=LE">The Rogue Corner - May '13</option><option value="event?e=4750&f=LE">The Rogue Corner - April '13</option><option value="event?e=4557&f=LE">The Rogue Corner - March '13</option><option value="event?e=4403&f=LE">The Rogue Corner - February '13</option><option value="event?e=4205&f=LE">The Rogue Corner - January '13</option><option value="event?e=4015&f=LE">The Rogue Corner - December '12</option><option value="event?e=3831&f=LE">The Rogue Corner - November '12</option><option value="event?e=3602&f=LE">The Rogue Corner - October '12</option><option value="event?e=3411&f=LE">The Rogue Corner - September '12</option><option value="event?e=3123&f=LE">The Rogue Corner - August '12</option><option value="event?e=2783&f=LE">The Rogue Corner - July '12</option><option value="event?e=2751&f=LE">The Rogue Corner - May '12</option><option value="event?e=2676&f=LE">The Rogue Corner - April '12</option><option value="event?e=2639&f=LE">The Rogue Corner - March '12</option><option value="event?e=2550&f=LE">The Rogue Corner - February '12</option><option value="event?e=2460&f=LE">The Rogue Corner - January '12</option><option value="event?e=2356&f=LE">The Rogue Corner - December '11</option><option value="event?e=2272&f=LE">The Rogue Corner - November '11</option><option value="event?e=2151&f=LE">The Rogue Corner - October '11</option><option value="event?e=2033&f=LE">The Rogue Corner - September '11</option><option value="event?e=1928&f=LE">The Rogue Corner - August '11</option><option value="event?e=1861&f=LE">The Rogue Corner - July '11</option><option value="event?e=1697&f=LE">The Rogue Corner - June '11</option><option value="event?e=1584&f=LE">The Rogue Corner - May '11</option><option value="event?e=1445&f=LE">The Rogue Corner - April '11</option><option value="event?e=1212&f=LE">The Rogue Corner - March '11</option><option value="event?e=1037&f=LE">The Rogue Corner - February '11</option><option value="event?e=1036&f=LE">The Rogue Corner - January '11</option><option value="event?e=686&f=LE">The Rogue Corner - December '10</option></select></div></div></div>
+    </td>
+  </tr>
+</table>
+<script>
+
+var checkflag = "true";
+
+
+
+function CheckAll() {
+	if (checkflag == "false") {
+		for (i=1;i<=5; i++) {document.compare_decks['deck_check['+i+']'].checked=true;}
+		checkflag="true";
+	}
+	else {
+		for (i=1;i<=5; i++)  {document.compare_decks['deck_check['+i+']'].checked=false;}
+		checkflag = "false";
+	}
+}
+
+function PageSubmit(id) {
+	document.format_form["cp"].value=id;
+	document.format_form.submit();
+}
+
+function PageSubmit_arch(id) {
+	document.nav_form["current_page"].value=id;
+	document.nav_form.submit();
+}
+
+function ToggleMetaList(){
+	if(document.getElementById("metas_list").style.maxHeight=="0px"){
+		document.getElementById("metas_list").style.maxHeight="600px";
+		document.getElementById("expand_img").src="/graph/shrink.png";
+	}
+	else{
+		document.getElementById("metas_list").style.maxHeight="0px";
+		document.getElementById("expand_img").src="/graph/expand.png";
+	}
+}
+
+function RequestContent(my_url,my_dest) {
+var xhr_object = null;
+
+if(window.XMLHttpRequest) // Firefox
+   xhr_object = new XMLHttpRequest();
+else if(window.ActiveXObject) // Internet Explorer
+   xhr_object = new ActiveXObject("Microsoft.XMLHTTP");
+
+
+xhr_object.open("POST", my_url, true);
+
+xhr_object.onreadystatechange = function() {
+   if(xhr_object.readyState == 4) document.getElementById(my_dest).innerHTML=xhr_object.responseText;
+}
+
+xhr_object.send(null);
+}
+
+	
+
+</script>
+<div class=w_title style="margin-top:20px;">
+<div align=center>
+<a class=white href=/privacy>Privacy Policy</a>
+
+<div style="padding:5px;" valign=top class=W10 align=center>
+The information presented on this site about Magic: The Gathering, both literal and graphical, is copyrighted by Wizards of the Coast.
+This website is not produced, endorsed, supported, or affiliated with Wizards of the Coast..
+<div class=c_tl></div><div class=c_tr></div><div class=c_bl></div><div class=c_br></div>
+</div>
+</div>
+</div></div>
+	</div></body>
+	</html>

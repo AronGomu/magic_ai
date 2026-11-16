@@ -1,0 +1,1949 @@
+{
+  "b2c6aa39-2d2a-459c-a555-fb48ba993373": {
+    "oracle_evidence_hash": "a8defdec42471a8eef259f84f535de69cbafb0254c7cc40083cd90c39ab45056",
+    "mechanics": [
+      "land_play_special_action",
+      "basic_land_subtype",
+      "tap_cost",
+      "intrinsic_mana_ability",
+      "mana_pool_step_emptying"
+    ],
+    "tests": [
+      "crates/mtg-core/tests/turns.rs",
+      "crates/mtg-cards/tests/damage.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "continuous type/ability changing effects",
+      "mana abilities during spell payment"
+    ]
+  },
+  "a3fb7228-e76b-4e96-a40e-20b5fed75685": {
+    "oracle_evidence_hash": "75d67bc6e3eb12d2054edb46b86c06089646140a13e66391297841fa401c82d8",
+    "mechanics": [
+      "land_play_special_action",
+      "basic_land_subtype",
+      "tap_cost",
+      "intrinsic_mana_ability",
+      "mana_pool_step_emptying"
+    ],
+    "tests": [
+      "crates/mtg-core/tests/turns.rs",
+      "crates/mtg-cards/tests/damage.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "continuous type/ability changing effects",
+      "mana abilities during spell payment"
+    ]
+  },
+  "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6": {
+    "oracle_evidence_hash": "5ef909b19d772792d2faa989fc27c9e2826556bc14693c4aee0152712b7cecf3",
+    "mechanics": [
+      "land_play_special_action",
+      "basic_land_subtype",
+      "tap_cost",
+      "intrinsic_mana_ability",
+      "mana_pool_step_emptying"
+    ],
+    "tests": [
+      "crates/mtg-core/tests/turns.rs",
+      "crates/mtg-cards/tests/damage.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "continuous type/ability changing effects",
+      "mana abilities during spell payment"
+    ]
+  },
+  "bc71ebf6-2056-41f7-be35-b2e5c34afa99": {
+    "oracle_evidence_hash": "4450531952d4078a6d930158e219361035a5509132451619db3795346607026c",
+    "mechanics": [
+      "land_play_special_action",
+      "basic_land_subtype",
+      "tap_cost",
+      "intrinsic_mana_ability",
+      "mana_pool_step_emptying"
+    ],
+    "tests": [
+      "crates/mtg-core/tests/turns.rs",
+      "crates/mtg-cards/tests/damage.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "continuous type/ability changing effects",
+      "mana abilities during spell payment"
+    ]
+  },
+  "56719f6a-1a6c-4c0a-8d21-18f7d7350b68": {
+    "oracle_evidence_hash": "909e191bf6558eaea789e04a07da60cf844325be61eb66c8baaa284a439debd6",
+    "mechanics": [
+      "land_play_special_action",
+      "basic_land_subtype",
+      "tap_cost",
+      "intrinsic_mana_ability",
+      "mana_pool_step_emptying"
+    ],
+    "tests": [
+      "crates/mtg-core/tests/turns.rs",
+      "crates/mtg-cards/tests/damage.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "continuous type/ability changing effects",
+      "mana abilities during spell payment"
+    ]
+  },
+  "36cd2364-d113-47d1-b2c4-b088d9eb88dd": {
+    "oracle_evidence_hash": "4ce875747c119eb974f3b2738f17ec9db67cf907fc93397df322b363ea515a67",
+    "mechanics": [
+      "instant_timing",
+      "draw_cards",
+      "private_hand_choice",
+      "ordered_hand_to_library_top",
+      "state_based_actions_after_resolution"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/cantrips.rs",
+      "crates/mtg-runner/tests/cantrips.rs",
+      "tools/adapters/xmage/MagicAiCantripAdapterTest.java",
+      "tools/adapters/forge/MagicAiCantripAdapterTest.java",
+      "tools/test_differential.py",
+      "artifacts/differential/cantrips-comparison.json",
+      "artifacts/differential/cantrips-terminal-diagnosis.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "draw replacement effects",
+      "full scoped interaction qualification; terminal XMage cleanup difference remains recorded"
+    ]
+  },
+  "02090581-61aa-4348-ad57-451be8ee91c2": {
+    "oracle_evidence_hash": "825884c6b448e01e6c724d537efb467a60e74993c1135b20d9512c4d02f18f2a",
+    "mechanics": [
+      "sorcery_timing",
+      "private_library_look",
+      "ordered_library_top",
+      "optional_shuffle",
+      "explicit_random_outcomes",
+      "draw_cards"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/cantrips.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/cantrips.rs",
+      "tools/adapters/xmage/MagicAiCantripAdapterTest.java",
+      "tools/adapters/forge/MagicAiCantripAdapterTest.java",
+      "tools/test_differential.py",
+      "artifacts/differential/cantrips-comparison.json",
+      "artifacts/differential/cantrips-terminal-diagnosis.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "draw replacement effects",
+      "full scoped interaction qualification; terminal XMage cleanup difference remains recorded"
+    ]
+  },
+  "2251e34e-4ce8-4452-9dc6-d8cce8583996": {
+    "oracle_evidence_hash": "11ebdb251b71ebba0ecd883776c92211b4e2d1321fc818a31b0dd508317a6ddd",
+    "mechanics": [
+      "sorcery_timing",
+      "private_library_look",
+      "library_to_hand",
+      "ordered_library_bottom"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/cantrips.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "shared Java resolution comparison"
+    ]
+  },
+  "cc187110-1148-4090-bbb8-e205694a39f5": {
+    "oracle_evidence_hash": "334e91015122ddffb27ab27faef235cf5741df137614805f3662ca95ccac9a54",
+    "mechanics": [
+      "instant_timing",
+      "stack_spell_target",
+      "target_recheck",
+      "counter_spell",
+      "stack_to_graveyard"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/cantrips.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "uncounterable spells",
+      "counter replacement effects"
+    ]
+  },
+  "4457ed35-7c10-48c8-9776-456485fdf070": {
+    "oracle_evidence_hash": "d51c4379f91595edf536df46fa4388f9ed7005f40b7a00c01d3389fbbf3bdafa",
+    "mechanics": [
+      "instant_timing",
+      "any_target",
+      "target_recheck",
+      "damage",
+      "lethal_damage_state_based_action"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/damage.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "planeswalker targets",
+      "battle targets",
+      "damage replacement and prevention"
+    ]
+  },
+  "f3c7af78-a77d-4134-82a2-a5ce84285a84": {
+    "oracle_evidence_hash": "b0baca6c78d3f0a1a87d5cb9a467fbb7ddac01e0077cac39c7cb5df230486321",
+    "mechanics": [
+      "activated_ability_stack",
+      "tap_life_sacrifice_cost",
+      "private_qualified_search",
+      "optional_failure_to_find",
+      "library_to_battlefield",
+      "mandatory_shuffle"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/fetchlands.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "tools/adapters/xmage/MagicAiFetchAdapterTest.java",
+      "tools/adapters/forge/MagicAiFetchAdapterTest.java",
+      "artifacts/differential/fetch-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "triggered abilities",
+      "search restrictions",
+      "replacement and entry effects",
+      "full legal-choice and random-outcome comparisons"
+    ]
+  },
+  "ef86989d-ce80-4e55-aece-7d11710eeffa": {
+    "oracle_evidence_hash": "93a048a14953cba360f275fef64d1805ecf687de4052a901e4e5304e93d0f4d2",
+    "mechanics": [
+      "activated_ability_stack",
+      "tap_life_sacrifice_cost",
+      "private_qualified_search",
+      "optional_failure_to_find",
+      "library_to_battlefield",
+      "mandatory_shuffle"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/fetchlands.rs",
+      "crates/mtg-replay/src/rules.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "triggered abilities",
+      "search restrictions",
+      "replacement and entry effects",
+      "shared Java differential comparison"
+    ]
+  },
+  "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57": {
+    "oracle_evidence_hash": "31ce9e909502445520ce609f39a9b0f069ce95072ed8437e382673656c13e9a1",
+    "mechanics": [
+      "activated_ability_stack",
+      "tap_life_sacrifice_cost",
+      "private_qualified_search",
+      "optional_failure_to_find",
+      "library_to_battlefield",
+      "mandatory_shuffle"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/fetchlands.rs",
+      "crates/mtg-replay/src/rules.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "triggered abilities",
+      "search restrictions",
+      "replacement and entry effects",
+      "shared Java differential comparison"
+    ]
+  },
+  "6587a463-a108-4854-b6d1-944e89b8c8a4": {
+    "oracle_evidence_hash": "ceb3c50b9d7345446ce7c988df02ad87289621ba53251838cf520414d9bb1dc5",
+    "mechanics": [
+      "activated_ability_stack",
+      "tap_life_sacrifice_cost",
+      "private_qualified_search",
+      "optional_failure_to_find",
+      "library_to_battlefield",
+      "mandatory_shuffle"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/fetchlands.rs",
+      "crates/mtg-replay/src/rules.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "triggered abilities",
+      "search restrictions",
+      "replacement and entry effects",
+      "shared Java differential comparison"
+    ]
+  },
+  "29737a60-3ebd-40d9-b935-c4f54b90d45d": {
+    "oracle_evidence_hash": "0943277b2fe99128a30b8c48dd3109be3960f6625aa24067540c9ac282446d7a",
+    "mechanics": [
+      "activated_ability_stack",
+      "tap_life_sacrifice_cost",
+      "private_qualified_search",
+      "optional_failure_to_find",
+      "library_to_battlefield",
+      "mandatory_shuffle"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/fetchlands.rs",
+      "crates/mtg-replay/src/rules.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "triggered abilities",
+      "search restrictions",
+      "replacement and entry effects",
+      "shared Java differential comparison"
+    ]
+  },
+  "dab520d0-20b4-4273-ba6b-eb07f85ea433": {
+    "oracle_evidence_hash": "ffce65dffbba485ec110ea69174e6d3617d0c1312185d72abb4f1945cdc5187d",
+    "mechanics": [
+      "activated_ability_stack",
+      "tap_life_sacrifice_cost",
+      "private_qualified_search",
+      "optional_failure_to_find",
+      "library_to_battlefield",
+      "mandatory_shuffle"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/fetchlands.rs",
+      "crates/mtg-replay/src/rules.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "triggered abilities",
+      "search restrictions",
+      "replacement and entry effects",
+      "shared Java differential comparison"
+    ]
+  },
+  "cb027150-848c-4a66-88ad-e20222304dd8": {
+    "oracle_evidence_hash": "2f21e68d2bc81425ca79b0082eaff99543982a7129b647a33373b2c79607970e",
+    "mechanics": [
+      "activated_ability_stack",
+      "tap_life_sacrifice_cost",
+      "private_qualified_search",
+      "optional_failure_to_find",
+      "library_to_battlefield",
+      "mandatory_shuffle"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/fetchlands.rs",
+      "crates/mtg-replay/src/rules.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "triggered abilities",
+      "search restrictions",
+      "replacement and entry effects",
+      "shared Java differential comparison"
+    ]
+  },
+  "67d60b24-d429-4ded-90d9-06e49f28c396": {
+    "oracle_evidence_hash": "82e2e215af5559ae70bd804e71fee98c51a1089b16469000edf9e9fa0f204126",
+    "mechanics": [
+      "activated_ability_stack",
+      "tap_life_sacrifice_cost",
+      "private_qualified_search",
+      "optional_failure_to_find",
+      "library_to_battlefield",
+      "mandatory_shuffle"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/fetchlands.rs",
+      "crates/mtg-replay/src/rules.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "triggered abilities",
+      "search restrictions",
+      "replacement and entry effects",
+      "shared Java differential comparison"
+    ]
+  },
+  "c5acf2a5-40f4-433d-a74d-1cb56c521464": {
+    "oracle_evidence_hash": "b3f85403dd39a491898004c08e22108efb7f5bb16d0bd8a6fe53f327ff5cdbcd",
+    "mechanics": [
+      "activated_ability_stack",
+      "tap_life_sacrifice_cost",
+      "private_qualified_search",
+      "optional_failure_to_find",
+      "library_to_battlefield",
+      "mandatory_shuffle"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/fetchlands.rs",
+      "crates/mtg-replay/src/rules.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "triggered abilities",
+      "search restrictions",
+      "replacement and entry effects",
+      "shared Java differential comparison"
+    ]
+  },
+  "09dd85aa-47bc-4713-a9b9-8b52ff2285ed": {
+    "oracle_evidence_hash": "23c4ad0be6443500e10751f1db7745d9f5ba0fc29cdc7086c7cbffbff85a6b7a",
+    "mechanics": [
+      "activated_ability_stack",
+      "tap_life_sacrifice_cost",
+      "private_qualified_search",
+      "optional_failure_to_find",
+      "library_to_battlefield",
+      "mandatory_shuffle"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/fetchlands.rs",
+      "crates/mtg-replay/src/rules.rs"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "triggered abilities",
+      "search restrictions",
+      "replacement and entry effects",
+      "shared Java differential comparison"
+    ]
+  },
+  "b3b00911-ece7-4484-bc36-f211ce72b6cc": {
+    "oracle_evidence_hash": "079d7cdb4905fde8f5728278fd6115084a456a487538cca1cac7a31990f3ef28",
+    "mechanics": [
+      "instant_timing",
+      "ability_target",
+      "target_recheck",
+      "counter_ability"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/fetchlands.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "tools/adapters/xmage/MagicAiFetchAdapterTest.java",
+      "tools/adapters/forge/MagicAiFetchAdapterTest.java",
+      "artifacts/differential/fetch-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "triggered ability targets",
+      "uncounterable abilities",
+      "full legal-choice and random-outcome comparisons"
+    ]
+  },
+  "09a70ae8-3859-4a09-901d-dce063fa3b5f": {
+    "oracle_evidence_hash": "1f7f34e8063a1683a3a20913c2f5ce9cecde2a8b9ae421b88efbc5c33c23ee03",
+    "mechanics": [
+      "land_play_special_action",
+      "colorless_mana_ability",
+      "tap_and_sacrifice_cost",
+      "targeted_activated_ability",
+      "nonbasic_land_target",
+      "destroy_permanent",
+      "resolution_target_revalidation"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/wasteland.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "fixtures/lands/wastelandDestroysDual.json",
+      "fixtures/lands/fetchRespondsToWasteland.json",
+      "fixtures/lands/stifleWasteland.json",
+      "tools/adapters/xmage/MagicAiLandAdapterTest.java",
+      "tools/adapters/forge/MagicAiLandAdapterTest.java",
+      "artifacts/differential/lands-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Rust rules/replay tests and three shared XMage/Forge activation/final projections",
+    "remaining_interactions": [
+      "continuous land type, supertype and ability changes",
+      "targeting restrictions, protection and ward",
+      "indestructible, regeneration and destruction replacement effects on lands",
+      "tap and sacrifice triggers",
+      "mana abilities during spell payment",
+      "complete intermediate legal-decision and stack-target comparisons"
+    ]
+  },
+  "b1544f21-7e98-461b-aed5-e748b0168c52": {
+    "oracle_evidence_hash": "19f9d429809a1cb6d281432c94b8c93e068cfbd59a1320e367b2018a30ec1d92",
+    "mechanics": [
+      "target_creature",
+      "exile_zone_transition",
+      "resolution_target_revalidation",
+      "last_known_power_and_controller",
+      "life_gain",
+      "nonpositive_effect_result_zero",
+      "combat_pruning"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/removal.rs",
+      "crates/mtg-core/src/game.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "fixtures/removal/swordsBears.json",
+      "fixtures/removal/swordsOwnWurm.json",
+      "fixtures/removal/swordsTargetDiesInResponse.json",
+      "tools/adapters/xmage/MagicAiRemovalAdapterTest.java",
+      "tools/adapters/forge/MagicAiRemovalAdapterTest.java",
+      "artifacts/differential/removal-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Rust rules/replay tests and three shared XMage/Forge after-cast/final projections",
+    "remaining_interactions": [
+      "continuous power/toughness and control-changing effects",
+      "targeting restrictions, protection and ward",
+      "exile replacement effects",
+      "life-gain replacement/prevention effects and triggers",
+      "tokens and face-down permanents",
+      "complete intermediate legal-decision and stack-target comparisons"
+    ]
+  },
+  "70486bee-6ee7-41ea-b834-8caf4699302b": {
+    "oracle_evidence_hash": "23727496615bf4b5040191f958c62c97d16e3c8d6f1ecc5cad25a211bdf872b4",
+    "mechanics": [
+      "alternative_return_land_cost",
+      "island_subtype_payment",
+      "return_to_owner_hand",
+      "counter_target_spell_unless_mana_paid",
+      "resolution_choice_actor",
+      "mana_abilities_during_resolution_payment",
+      "optional_tax_payment",
+      "target_revalidation"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/casting.rs",
+      "crates/mtg-cards/tests/daze.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "fixtures/daze/dazeDeclined.json",
+      "fixtures/daze/dazePaidWithLandMana.json",
+      "artifacts/daze-replays/manifest.json",
+      "tools/adapters/xmage/MagicAiDazeAdapterTest.java",
+      "tools/adapters/forge/MagicAiDazeAdapterTest.java",
+      "artifacts/differential/daze-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Rust rules/replay tests and two shared XMage/Forge after-alternative-cast, payment-request and final projections",
+    "remaining_interactions": [
+      "additional costs and cost increases/reductions with alternative costs",
+      "general mana abilities during casting",
+      "uncounterable spells and replacement effects",
+      "continuous land type/control changes",
+      "return-to-hand and mana-ability triggers",
+      "complete intermediate legal-decision comparisons"
+    ]
+  },
+  "956381ba-6d37-4a8a-846c-bad79222dbee": {
+    "oracle_evidence_hash": "31cdb1ac77a2b1fa1193701274779f9f38287c16236fd28e1b97bec3002fc931",
+    "mechanics": [
+      "alternative_life_and_exile_cost",
+      "blue_card_from_own_hand",
+      "casting_spell_exclusion",
+      "printed_color_from_mana_cost",
+      "life_payment_before_resolution",
+      "counter_target_spell",
+      "transactional_compound_cost"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/casting.rs",
+      "crates/mtg-cards/tests/force_of_will.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "fixtures/force/forceCountersBolt.json",
+      "fixtures/force/forceIsCountered.json",
+      "fixtures/force/forcePaysLastLife.json",
+      "artifacts/force-replays/manifest.json",
+      "tools/adapters/xmage/MagicAiForceAdapterTest.java",
+      "tools/adapters/forge/MagicAiForceAdapterTest.java",
+      "tools/test_differential.py",
+      "artifacts/differential/force-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Rust rules/replay tests and three pinned Java scenarios; two full projections match, last-life case differs only in Forge terminal stack cleanup",
+    "remaining_interactions": [
+      "color indicators, devoid and continuous color-changing effects",
+      "additional costs and cost increases/reductions",
+      "general mana abilities during casting",
+      "uncounterable spells and replacement effects",
+      "life-payment restrictions and life-loss triggers",
+      "exile replacement effects and triggers",
+      "complete intermediate legal-decision comparisons"
+    ]
+  },
+  "04e5e84f-8fd4-43ab-8f9d-5b24646f7ae5": {
+    "oracle_evidence_hash": "1241f5401265b1ec6e70503af4dbbb38de58d7a773728bed243acba805ce9b02",
+    "mechanics": [
+      "intrinsic_mana_from_basic_land_types",
+      "enters_tapped",
+      "entry_trigger_waits_for_priority",
+      "independent_trigger_stack_identity",
+      "private_surveil",
+      "optional_graveyard_and_top_order"
+    ],
+    "tests": [
+      "data/references/surveil-land-fixtures.json",
+      "crates/mtg-core/src/game/triggers.rs",
+      "crates/mtg-cards/tests/surveil_lands.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "artifacts/surveil-replays/manifest.json",
+      "tools/adapters/xmage/MagicAiSurveilAdapterTest.java",
+      "tools/adapters/forge/MagicAiSurveilAdapterTest.java",
+      "artifacts/differential/surveil-comparison.json",
+      "artifacts/reference-tests/xmage-surveil-baseline-result.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Rust rules/policy/replay tests; four Thundering Falls scenarios validate shared mechanics against both pinned Java engines",
+    "remaining_interactions": [
+      "direct Java differential fixtures for this land (shared Thundering Falls mechanics tested)",
+      "continuous type/ability changes and land animation",
+      "entry replacement effects and trigger suppression/multiplication",
+      "targeted, modal, intervening-if, delayed and reflexive triggers",
+      "surveil-event observers, replacement effects and additional-card effects",
+      "full scoped-deck interactions and legal-decision comparisons"
+    ]
+  },
+  "08d80efc-9542-4ba2-824c-c8615d8d07f2": {
+    "oracle_evidence_hash": "42f42be7f96e4cce9a3cdced335aeddbcba65825b639e4b5b1c8c8048d2a9e43",
+    "mechanics": [
+      "intrinsic_mana_from_basic_land_types",
+      "enters_tapped",
+      "entry_trigger_waits_for_priority",
+      "independent_trigger_stack_identity",
+      "private_surveil",
+      "optional_graveyard_and_top_order"
+    ],
+    "tests": [
+      "data/references/surveil-land-fixtures.json",
+      "crates/mtg-core/src/game/triggers.rs",
+      "crates/mtg-cards/tests/surveil_lands.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "artifacts/surveil-replays/manifest.json",
+      "tools/adapters/xmage/MagicAiSurveilAdapterTest.java",
+      "tools/adapters/forge/MagicAiSurveilAdapterTest.java",
+      "artifacts/differential/surveil-comparison.json",
+      "artifacts/reference-tests/xmage-surveil-baseline-result.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Rust rules/policy/replay tests; four Thundering Falls scenarios validate shared mechanics against both pinned Java engines",
+    "remaining_interactions": [
+      "direct Java differential fixtures for this land (shared Thundering Falls mechanics tested)",
+      "continuous type/ability changes and land animation",
+      "entry replacement effects and trigger suppression/multiplication",
+      "targeted, modal, intervening-if, delayed and reflexive triggers",
+      "surveil-event observers, replacement effects and additional-card effects",
+      "full scoped-deck interactions and legal-decision comparisons"
+    ]
+  },
+  "216a2a92-9ca3-4ca3-8af7-686c13b04290": {
+    "oracle_evidence_hash": "35458e0ee8906ea6a18e26f23ae590f9eae369e24cc1be13b66e179bebee8929",
+    "mechanics": [
+      "intrinsic_mana_from_basic_land_types",
+      "enters_tapped",
+      "entry_trigger_waits_for_priority",
+      "independent_trigger_stack_identity",
+      "private_surveil",
+      "optional_graveyard_and_top_order"
+    ],
+    "tests": [
+      "data/references/surveil-land-fixtures.json",
+      "crates/mtg-core/src/game/triggers.rs",
+      "crates/mtg-cards/tests/surveil_lands.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "artifacts/surveil-replays/manifest.json",
+      "tools/adapters/xmage/MagicAiSurveilAdapterTest.java",
+      "tools/adapters/forge/MagicAiSurveilAdapterTest.java",
+      "artifacts/differential/surveil-comparison.json",
+      "artifacts/reference-tests/xmage-surveil-baseline-result.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Rust rules/policy/replay tests; four Thundering Falls scenarios validate shared mechanics against both pinned Java engines",
+    "remaining_interactions": [
+      "direct Java differential fixtures for this land (shared Thundering Falls mechanics tested)",
+      "continuous type/ability changes and land animation",
+      "entry replacement effects and trigger suppression/multiplication",
+      "targeted, modal, intervening-if, delayed and reflexive triggers",
+      "surveil-event observers, replacement effects and additional-card effects",
+      "full scoped-deck interactions and legal-decision comparisons"
+    ]
+  },
+  "840119bf-e60f-4ff7-9c9b-d420d09df545": {
+    "oracle_evidence_hash": "7bb1f1fd9fa9d04132a7f81f15ccd89160eae6e726f7267a2b9903008821be5d",
+    "mechanics": [
+      "intrinsic_mana_from_basic_land_types",
+      "enters_tapped",
+      "entry_trigger_waits_for_priority",
+      "independent_trigger_stack_identity",
+      "private_surveil",
+      "optional_graveyard_and_top_order"
+    ],
+    "tests": [
+      "data/references/surveil-land-fixtures.json",
+      "crates/mtg-core/src/game/triggers.rs",
+      "crates/mtg-cards/tests/surveil_lands.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "artifacts/surveil-replays/manifest.json",
+      "tools/adapters/xmage/MagicAiSurveilAdapterTest.java",
+      "tools/adapters/forge/MagicAiSurveilAdapterTest.java",
+      "artifacts/differential/surveil-comparison.json",
+      "artifacts/reference-tests/xmage-surveil-baseline-result.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Rust rules/policy/replay tests; four Thundering Falls scenarios validate shared mechanics against both pinned Java engines",
+    "remaining_interactions": [
+      "direct Java differential fixtures for this land (shared Thundering Falls mechanics tested)",
+      "continuous type/ability changes and land animation",
+      "entry replacement effects and trigger suppression/multiplication",
+      "targeted, modal, intervening-if, delayed and reflexive triggers",
+      "surveil-event observers, replacement effects and additional-card effects",
+      "full scoped-deck interactions and legal-decision comparisons"
+    ]
+  },
+  "9ea747cf-5d04-4aa7-bdc3-8145860cd1ba": {
+    "oracle_evidence_hash": "1143da93dde146b844e27a9ee9252d254b6f5e4d457f2cd3ec190498575df033",
+    "mechanics": [
+      "intrinsic_mana_from_basic_land_types",
+      "enters_tapped",
+      "entry_trigger_waits_for_priority",
+      "independent_trigger_stack_identity",
+      "private_surveil",
+      "optional_graveyard_and_top_order"
+    ],
+    "tests": [
+      "data/references/surveil-land-fixtures.json",
+      "crates/mtg-core/src/game/triggers.rs",
+      "crates/mtg-cards/tests/surveil_lands.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "artifacts/surveil-replays/manifest.json",
+      "tools/adapters/xmage/MagicAiSurveilAdapterTest.java",
+      "tools/adapters/forge/MagicAiSurveilAdapterTest.java",
+      "artifacts/differential/surveil-comparison.json",
+      "artifacts/reference-tests/xmage-surveil-baseline-result.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Rust rules/policy/replay tests; four Thundering Falls scenarios validate shared mechanics against both pinned Java engines",
+    "remaining_interactions": [
+      "direct Java differential fixtures for this land (shared Thundering Falls mechanics tested)",
+      "continuous type/ability changes and land animation",
+      "entry replacement effects and trigger suppression/multiplication",
+      "targeted, modal, intervening-if, delayed and reflexive triggers",
+      "surveil-event observers, replacement effects and additional-card effects",
+      "full scoped-deck interactions and legal-decision comparisons"
+    ]
+  },
+  "b33656ae-3473-4223-845f-f9147f87678b": {
+    "oracle_evidence_hash": "a61a27c1812b4706d55c3d02a9d50437a1fbff0a5d226ce796b8c73621defc72",
+    "mechanics": [
+      "intrinsic_mana_from_basic_land_types",
+      "enters_tapped",
+      "entry_trigger_waits_for_priority",
+      "independent_trigger_stack_identity",
+      "private_surveil",
+      "optional_graveyard_and_top_order"
+    ],
+    "tests": [
+      "data/references/surveil-land-fixtures.json",
+      "crates/mtg-core/src/game/triggers.rs",
+      "crates/mtg-cards/tests/surveil_lands.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "artifacts/surveil-replays/manifest.json",
+      "tools/adapters/xmage/MagicAiSurveilAdapterTest.java",
+      "tools/adapters/forge/MagicAiSurveilAdapterTest.java",
+      "artifacts/differential/surveil-comparison.json",
+      "artifacts/reference-tests/xmage-surveil-baseline-result.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Rust rules/policy/replay tests; four Thundering Falls scenarios validate shared mechanics against both pinned Java engines",
+    "remaining_interactions": [
+      "direct Java differential fixtures for this land (shared Thundering Falls mechanics tested)",
+      "continuous type/ability changes and land animation",
+      "entry replacement effects and trigger suppression/multiplication",
+      "targeted, modal, intervening-if, delayed and reflexive triggers",
+      "surveil-event observers, replacement effects and additional-card effects",
+      "full scoped-deck interactions and legal-decision comparisons"
+    ]
+  },
+  "ca4b6689-04ee-4227-9bdc-cb5a9590c745": {
+    "oracle_evidence_hash": "0c00eb99d5c9949d0307c8a9edff61fc65d9744a6af668193f3db42c7bdf397b",
+    "mechanics": [
+      "intrinsic_mana_from_basic_land_types",
+      "enters_tapped",
+      "entry_trigger_waits_for_priority",
+      "independent_trigger_stack_identity",
+      "private_surveil",
+      "optional_graveyard_and_top_order"
+    ],
+    "tests": [
+      "data/references/surveil-land-fixtures.json",
+      "crates/mtg-core/src/game/triggers.rs",
+      "crates/mtg-cards/tests/surveil_lands.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "artifacts/surveil-replays/manifest.json",
+      "tools/adapters/xmage/MagicAiSurveilAdapterTest.java",
+      "tools/adapters/forge/MagicAiSurveilAdapterTest.java",
+      "artifacts/differential/surveil-comparison.json",
+      "artifacts/reference-tests/xmage-surveil-baseline-result.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Rust rules/policy/replay tests; four Thundering Falls scenarios validate shared mechanics against both pinned Java engines",
+    "remaining_interactions": [
+      "direct Java differential fixtures for this land (shared Thundering Falls mechanics tested)",
+      "continuous type/ability changes and land animation",
+      "entry replacement effects and trigger suppression/multiplication",
+      "targeted, modal, intervening-if, delayed and reflexive triggers",
+      "surveil-event observers, replacement effects and additional-card effects",
+      "full scoped-deck interactions and legal-decision comparisons"
+    ]
+  },
+  "ccfb8b4d-651c-418a-aa19-cb23105b3f2f": {
+    "oracle_evidence_hash": "37c56bbcdacaadd90f9c098800b9bc0242cb51b735d1b737020ffa8e4005a407",
+    "mechanics": [
+      "intrinsic_mana_from_basic_land_types",
+      "enters_tapped",
+      "entry_trigger_waits_for_priority",
+      "independent_trigger_stack_identity",
+      "private_surveil",
+      "optional_graveyard_and_top_order"
+    ],
+    "tests": [
+      "data/references/surveil-land-fixtures.json",
+      "crates/mtg-core/src/game/triggers.rs",
+      "crates/mtg-cards/tests/surveil_lands.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "artifacts/surveil-replays/manifest.json",
+      "tools/adapters/xmage/MagicAiSurveilAdapterTest.java",
+      "tools/adapters/forge/MagicAiSurveilAdapterTest.java",
+      "artifacts/differential/surveil-comparison.json",
+      "artifacts/reference-tests/xmage-surveil-baseline-result.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Rust rules/policy/replay tests; four Thundering Falls scenarios validate shared mechanics against both pinned Java engines",
+    "remaining_interactions": [
+      "direct Java differential fixtures for this land (shared Thundering Falls mechanics tested)",
+      "continuous type/ability changes and land animation",
+      "entry replacement effects and trigger suppression/multiplication",
+      "targeted, modal, intervening-if, delayed and reflexive triggers",
+      "surveil-event observers, replacement effects and additional-card effects",
+      "full scoped-deck interactions and legal-decision comparisons"
+    ]
+  },
+  "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e": {
+    "oracle_evidence_hash": "d7d58898d84dbe3107ad002253359cab12f908e8b0dba7d31fb170bd0a9b9e6d",
+    "mechanics": [
+      "intrinsic_mana_from_basic_land_types",
+      "enters_tapped",
+      "entry_trigger_waits_for_priority",
+      "independent_trigger_stack_identity",
+      "private_surveil",
+      "optional_graveyard_and_top_order"
+    ],
+    "tests": [
+      "data/references/surveil-land-fixtures.json",
+      "crates/mtg-core/src/game/triggers.rs",
+      "crates/mtg-cards/tests/surveil_lands.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "artifacts/surveil-replays/manifest.json",
+      "tools/adapters/xmage/MagicAiSurveilAdapterTest.java",
+      "tools/adapters/forge/MagicAiSurveilAdapterTest.java",
+      "artifacts/differential/surveil-comparison.json",
+      "artifacts/reference-tests/xmage-surveil-baseline-result.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Rust rules/policy/replay tests; four Thundering Falls scenarios validate shared mechanics against both pinned Java engines",
+    "remaining_interactions": [
+      "continuous type/ability changes and land animation",
+      "entry replacement effects and trigger suppression/multiplication",
+      "targeted, modal, intervening-if, delayed and reflexive triggers",
+      "surveil-event observers, replacement effects and additional-card effects",
+      "full scoped-deck interactions and legal-decision comparisons"
+    ]
+  },
+  "d51831b1-7394-456e-a1de-6787a59f5932": {
+    "oracle_evidence_hash": "b4fb1567fd42f488ab69474e951bb283b37adada2f2e0984a42c1d179271c44b",
+    "mechanics": [
+      "intrinsic_mana_from_basic_land_types",
+      "enters_tapped",
+      "entry_trigger_waits_for_priority",
+      "independent_trigger_stack_identity",
+      "private_surveil",
+      "optional_graveyard_and_top_order"
+    ],
+    "tests": [
+      "data/references/surveil-land-fixtures.json",
+      "crates/mtg-core/src/game/triggers.rs",
+      "crates/mtg-cards/tests/surveil_lands.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "artifacts/surveil-replays/manifest.json",
+      "tools/adapters/xmage/MagicAiSurveilAdapterTest.java",
+      "tools/adapters/forge/MagicAiSurveilAdapterTest.java",
+      "artifacts/differential/surveil-comparison.json",
+      "artifacts/reference-tests/xmage-surveil-baseline-result.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Rust rules/policy/replay tests; four Thundering Falls scenarios validate shared mechanics against both pinned Java engines",
+    "remaining_interactions": [
+      "direct Java differential fixtures for this land (shared Thundering Falls mechanics tested)",
+      "continuous type/ability changes and land animation",
+      "entry replacement effects and trigger suppression/multiplication",
+      "targeted, modal, intervening-if, delayed and reflexive triggers",
+      "surveil-event observers, replacement effects and additional-card effects",
+      "full scoped-deck interactions and legal-decision comparisons"
+    ]
+  },
+  "0c016ccc-a341-4b76-87ba-69c639d2746d": {
+    "oracle_evidence_hash": "2d57ecc67d6d7269dc73535773001bf5f59d91e9773ba003a60f2b15ddd40134",
+    "mechanics": [
+      "controller_noncreature_spell_cast_trigger",
+      "surveil_before_spell_resolution",
+      "controller_graveyard_distinct_card_type_condition",
+      "conditional_power_toughness_and_flying",
+      "attacks_each_combat_if_able",
+      "independent_trigger_identity",
+      "dynamic_characteristics_before_sbas"
+    ],
+    "tests": [
+      "data/references/channeler-fixture.json",
+      "crates/mtg-core/src/game/characteristics.rs",
+      "crates/mtg-core/src/game/triggers.rs",
+      "crates/mtg-cards/tests/channeler.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "artifacts/channeler-replays/manifest.json",
+      "artifacts/reference-tests/xmage-delirium-baseline-result.json",
+      "tools/adapters/xmage/MagicAiChannelerAdapterTest.java",
+      "tools/adapters/forge/MagicAiChannelerAdapterTest.java",
+      "artifacts/differential/channeler-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Rust rules, policy and replay tests; three shared Channeler scenarios agree with pinned XMage and Forge, including trigger checkpoints, private surveil request and combat legality; original XMage delirium baseline passes",
+    "remaining_interactions": [
+      "general continuous layers, dependencies, type and control changes",
+      "ability removal and trigger suppression/multiplication",
+      "copied spells and non-hand casting permissions",
+      "general graveyard exile/replacement effects",
+      "attack costs and interacting attack restrictions/requirements",
+      "full scoped matchup and legal decision coverage"
+    ]
+  },
+  "b23cba46-6ed2-442d-bc39-7c4933f6b083": {
+    "oracle_evidence_hash": "41380a3bbbf2141b1f0663d30cd82b043f339c80c3391b347ff21a14bffe839a",
+    "mechanics": [
+      "creature_target_damage",
+      "resolution_time_conditional_damage",
+      "controller_graveyard_distinct_card_type_condition",
+      "cast_trigger_before_spell_resolution",
+      "target_revalidation"
+    ],
+    "tests": [
+      "data/references/unholy-heat-fixture.json",
+      "crates/mtg-cards/tests/unholy_heat.rs",
+      "crates/mtg-core/src/game/characteristics.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "artifacts/heat-replays/manifest.json",
+      "artifacts/differential/heat-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Six Rust card tests, core resolution/rollback, replay and policy checks; three shared creature-target scenarios agree with XMage and Forge",
+    "remaining_interactions": [
+      "planeswalker objects, targeting and loyalty damage",
+      "general damage replacement/prevention and source damage modifiers",
+      "continuous type changes and graveyard replacement effects",
+      "full scoped matchup and legal decision coverage"
+    ]
+  },
+  "63afc3d1-7653-476e-838f-fc18d4a62a21": {
+    "oracle_evidence_hash": "cbf9db3c78db46972c433de8f4900e0f3d5488c6368af52117ba2b2ab3759047",
+    "mechanics": [
+      "artifact_spell_cast_and_permanent_resolution",
+      "tap_and_sacrifice_activation_cost",
+      "player_target_private_library_look",
+      "next_turn_upkeep_delayed_draw",
+      "independent_delayed_trigger_identity",
+      "apnap_delayed_trigger_order"
+    ],
+    "tests": [
+      "data/references/bauble-fixture.json",
+      "crates/mtg-cards/tests/bauble.rs",
+      "crates/mtg-core/src/game/artifacts.rs",
+      "crates/mtg-core/src/game/triggers.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "artifacts/bauble-replays/manifest.json",
+      "tools/adapters/xmage/MagicAiBaubleAdapterTest.java",
+      "tools/adapters/forge/MagicAiBaubleAdapterTest.java",
+      "artifacts/differential/bauble-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Eight Rust card tests, two atomicity tests, replay and controlled self-play; four shared scenarios agree with pinned XMage and Forge including private callbacks, costs and delayed-upkeep timing",
+    "remaining_interactions": [
+      "general target-player protection and target legality changes",
+      "artifact animation and summoning-sickness interactions",
+      "extra/skipped upkeeps and turn replacement",
+      "draw replacement/prevention and event observers",
+      "full scoped matchup and legal decision coverage"
+    ]
+  },
+  "acd881eb-f3b4-4174-9fc2-e3c7c213886b": {
+    "oracle_evidence_hash": "43fa9e22e28d4958642f3cb03ea37fcd68b0828899acd09ba124f13b0de36652",
+    "mechanics": [
+      "targeted_sorcery_timing",
+      "nonland_permanent_target",
+      "return_to_owner_hand",
+      "pre_zone_change_controller_condition",
+      "conditional_draw",
+      "target_revalidation"
+    ],
+    "tests": [
+      "data/references/lesson-fixtures.json",
+      "crates/mtg-cards/tests/boomerang_basics.rs",
+      "crates/mtg-core/src/game.rs",
+      "crates/mtg-core/src/game/resolution.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "artifacts/lesson-replays/manifest.json",
+      "tools/adapters/xmage/MagicAiLessonAdapterTest.java",
+      "tools/adapters/forge/MagicAiLessonAdapterTest.java",
+      "artifacts/differential/lessons-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Five Rust card tests plus core transaction, replay and policy coverage; three shared scenarios agree with pinned XMage and Forge, including intermediate states and actual private selection callbacks where applicable",
+    "remaining_interactions": [
+      "general permanent types and token zone changes",
+      "target protection and zone-change replacement",
+      "draw replacement/prevention",
+      "full scoped matchup and legal decision coverage"
+    ]
+  },
+  "e7194bca-0cf4-4a86-8b84-d2f9219a08b3": {
+    "oracle_evidence_hash": "c556423d6b9bd55c01510b0c0227b76556d16590a5d8c6bd1f38a7763b66df77",
+    "mechanics": [
+      "resolution_time_graveyard_type_condition",
+      "private_library_look",
+      "put_selected_cards_into_hand",
+      "ordered_bottom_library_partition"
+    ],
+    "tests": [
+      "data/references/lesson-fixtures.json",
+      "crates/mtg-cards/tests/flow_state.rs",
+      "crates/mtg-core/src/game.rs",
+      "crates/mtg-core/src/game/resolution.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "artifacts/lesson-replays/manifest.json",
+      "tools/adapters/xmage/MagicAiLessonAdapterTest.java",
+      "tools/adapters/forge/MagicAiLessonAdapterTest.java",
+      "artifacts/differential/lessons-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Five Rust card tests plus core transaction, replay and policy coverage; three shared scenarios agree with pinned XMage and Forge, including intermediate states and actual private selection callbacks where applicable",
+    "remaining_interactions": [
+      "continuous graveyard type changes",
+      "replacement effects on library/hand zone changes",
+      "full scoped matchup and legal decision coverage"
+    ]
+  },
+  "46b1a169-bc32-47bf-b379-fa0c3d13878f": {
+    "oracle_evidence_hash": "5cf386c88e7d864eb3935fcf8e87e2e08f549e2b1c68fca1864c02771cc48ddc",
+    "mechanics": [
+      "equipment_spell_and_sorcery_equip_ability",
+      "equipment_attachment_stat_and_keyword_modifiers",
+      "second_spell_each_turn_cast_trigger",
+      "token_creation_and_optional_source_attachment",
+      "noncreature_cast_prowess_trigger",
+      "temporary_stats_until_cleanup",
+      "token_zone_change_and_cessation"
+    ],
+    "tests": [
+      "data/references/cutter-fixture.json",
+      "crates/mtg-cards/tests/cutter.rs",
+      "crates/mtg-core/src/game/equipment.rs",
+      "crates/mtg-core/src/game/triggers.rs",
+      "crates/mtg-core/src/game/characteristics.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "artifacts/cutter-replays/manifest.json",
+      "tools/adapters/xmage/MagicAiCutterAdapterTest.java",
+      "tools/adapters/forge/MagicAiCutterAdapterTest.java",
+      "artifacts/differential/cutter-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Ten Rust card tests, five core transaction/cleanup tests, six replay fixtures and two reproducible self-play scenarios; six shared scenarios agree with pinned XMage and Forge including counts, token/attachment state and flurry/prowess boundaries",
+    "remaining_interactions": [
+      "general continuous layers and Equipment animation",
+      "token copying, creation replacement and zone-change event observers",
+      "protection and attachment restrictions",
+      "additional combat/type changes and full scoped matchup coverage"
+    ]
+  },
+  "00c1788d-c52f-4839-9cd8-11fb86c418b6": {
+    "oracle_evidence_hash": "807ab9fd9cbfb5c7f8beae782dd057436697a0a3c496a91e1bd0721f0734f561",
+    "mechanics": [
+      "enchantment_cast_sorcery_timing",
+      "class_level_activated_ability",
+      "targeted_level_trigger",
+      "own_graveyard_instant_sorcery_return",
+      "entry_token_creation",
+      "instant_or_sorcery_cast_trigger",
+      "prowess",
+      "token_lifecycle"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/classes.rs",
+      "crates/mtg-cards/tests/talent.rs",
+      "crates/mtg-replay/src/rules.rs",
+      "crates/mtg-runner/tests/self_play.rs",
+      "fixtures/talent",
+      "tools/adapters/xmage/MagicAiTalentAdapterTest.java",
+      "tools/adapters/forge/MagicAiTalentAdapterTest.java",
+      "artifacts/differential/talent-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Six independent XMage/Forge scenarios agree on selected public states, Class-level checkpoints and original target requests; Rust mechanics/replay/policy tests pass",
+    "remaining_interactions": [
+      "copying and Class type/ability changes",
+      "target restrictions and replacement effects",
+      "full deck interaction and qualification"
+    ]
+  },
+  "ac2173f9-f223-440a-9231-fd98762bdc6f": {
+    "oracle_evidence_hash": "6c9b004b8272d50badc838e9e7f58375750f60362c63ebdb84bde4c5a65ff9b4",
+    "mechanics": [
+      "alternate_exile_cost_outside_own_turn",
+      "blue_card_from_own_hand",
+      "casting_spell_exclusion",
+      "noncreature_spell_target",
+      "countered_spell_to_exile",
+      "transactional_cost_and_target_validation"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/force_of_negation.rs",
+      "crates/mtg-runner/tests/negation.rs",
+      "crates/mtg-core/src/game/casting.rs",
+      "tools/adapters/xmage/MagicAiNegationAdapterTest.java",
+      "tools/adapters/forge/MagicAiNegationAdapterTest.java",
+      "tools/test_differential.py",
+      "artifacts/negation-replays/manifest.json",
+      "artifacts/differential/negation-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Rust rules/replay/policy tests and five pinned Java scenarios; full card validation pending",
+    "remaining_interactions": [
+      "color indicators, devoid and continuous color-changing effects",
+      "additional costs and cost increases/reductions",
+      "general mana abilities during casting",
+      "uncounterable spells and replacement effects",
+      "spell copies and characteristic changes on the stack",
+      "exile replacement effects and triggers",
+      "complete intermediate legal-decision comparisons"
+    ]
+  },
+  "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad": {
+    "oracle_evidence_hash": "6717c7f235cd55481705b372ea4ecf900f2434f42028e044e3e321d5546ae595",
+    "mechanics": [
+      "modal_casting",
+      "any_spell_or_permanent_target",
+      "resolution_color_condition",
+      "conditional_counter_or_destroy"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/modals.rs",
+      "crates/mtg-runner/tests/modals.rs",
+      "fixtures/modals",
+      "tools/adapters/xmage/MagicAiModalAdapterTest.java",
+      "tools/adapters/forge/MagicAiModalAdapterTest.java",
+      "tools/test_differential.py",
+      "artifacts/differential/modals-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Eleven exact XMage/Forge/Rust modal projections including original mode callbacks; Rust rules, policy and replay tests; whole-card certification pending",
+    "remaining_interactions": [
+      "continuous color/type changes and dependencies",
+      "general targeting restrictions, protection and hexproof",
+      "replacement effects, prevention and regeneration",
+      "cost modification and mana abilities during casting",
+      "uncounterable spells and spell copies",
+      "complete deck interaction qualification"
+    ]
+  },
+  "ecc435e2-deb1-420a-a79f-01dd08747314": {
+    "oracle_evidence_hash": "dc320253adbdd3808c62831ac062013fbd43e5f66e0dec88a0fb29a85c5f04c7",
+    "mechanics": [
+      "modal_casting",
+      "any_spell_or_permanent_target",
+      "resolution_color_condition",
+      "conditional_counter_or_destroy"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/modals.rs",
+      "crates/mtg-runner/tests/modals.rs",
+      "fixtures/modals",
+      "tools/adapters/xmage/MagicAiModalAdapterTest.java",
+      "tools/adapters/forge/MagicAiModalAdapterTest.java",
+      "tools/test_differential.py",
+      "artifacts/differential/modals-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Eleven exact XMage/Forge/Rust modal projections including original mode callbacks; Rust rules, policy and replay tests; whole-card certification pending",
+    "remaining_interactions": [
+      "continuous color/type changes and dependencies",
+      "general targeting restrictions, protection and hexproof",
+      "replacement effects, prevention and regeneration",
+      "cost modification and mana abilities during casting",
+      "uncounterable spells and spell copies",
+      "complete deck interaction qualification"
+    ]
+  },
+  "f9db72dc-9a5b-48a4-a86e-7464d9a2166a": {
+    "oracle_evidence_hash": "deab8afeb65da7c7dd793339c600c712bfa3add50a60e91a8142fa294e8c7422",
+    "mechanics": [
+      "modal_casting",
+      "mode_specific_targets",
+      "transactional_cast_validation",
+      "damage_to_creature",
+      "destroy_artifact"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/modals.rs",
+      "crates/mtg-runner/tests/modals.rs",
+      "fixtures/modals",
+      "tools/adapters/xmage/MagicAiModalAdapterTest.java",
+      "tools/adapters/forge/MagicAiModalAdapterTest.java",
+      "tools/test_differential.py",
+      "artifacts/differential/modals-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Eleven exact XMage/Forge/Rust modal projections including original mode callbacks; Rust rules, policy and replay tests; whole-card certification pending",
+    "remaining_interactions": [
+      "continuous color/type changes and dependencies",
+      "general targeting restrictions, protection and hexproof",
+      "replacement effects, prevention and regeneration",
+      "cost modification and mana abilities during casting",
+      "uncounterable spells and spell copies",
+      "complete deck interaction qualification"
+    ]
+  },
+  "7f06c098-6482-4bf3-a9a1-110d6d5b5703": {
+    "oracle_evidence_hash": "5f7abf56d8f4c5dad59aabf0820b1f8d429216fd30f89f743ba9feda2f054c53",
+    "mechanics": [
+      "optional_entry_target",
+      "control_exchange",
+      "sacrifice_on_failed_exchange",
+      "resolution_despite_illegal_target",
+      "continuous_control_readiness"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/control.rs",
+      "crates/mtg-cards/tests/control.rs",
+      "crates/mtg-runner/tests/control.rs",
+      "fixtures/control",
+      "tools/adapters/xmage/MagicAiControlAdapterTest.java",
+      "tools/adapters/forge/MagicAiControlAdapterTest.java",
+      "artifacts/reference-tests/xmage-control-baseline-result.json",
+      "artifacts/differential/control-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Eleven exact shared XMage/Forge/Rust projections and original target callbacks; Rust rules/replay/policy tests pass; whole-card qualification pending",
+    "remaining_interactions": [
+      "permanent/spell copies and timestamp-dependent control layers",
+      "upstream-disabled Gilded Drake copy exchange case (mage issue 8742)",
+      "continuous type/ability changes and general control restrictions",
+      "protection, hexproof, replacement and death-trigger interactions",
+      "creature-entry watchers on other permanents and simultaneous entry events",
+      "full deck interaction and qualification"
+    ]
+  },
+  "97326cad-b13c-4e52-82ce-850a39e5ff08": {
+    "oracle_evidence_hash": "bc5128114c9c0e5f3bf6c61ca34f1a9ce6192ee598d3edc85aabac2a4e26625e",
+    "mechanics": [
+      "creature_entry_trigger_suppression",
+      "entry_event_timing",
+      "token_entry_suppression"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/control.rs",
+      "crates/mtg-cards/tests/control.rs",
+      "crates/mtg-runner/tests/control.rs",
+      "fixtures/control",
+      "tools/adapters/xmage/MagicAiControlAdapterTest.java",
+      "tools/adapters/forge/MagicAiControlAdapterTest.java",
+      "artifacts/reference-tests/xmage-control-baseline-result.json",
+      "artifacts/differential/control-comparison.json",
+      "crates/mtg-core/src/game/entries/tests.rs",
+      "fixtures/entry"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Eleven exact shared XMage/Forge/Rust projections and original target callbacks; Rust rules/replay/policy tests pass; whole-card qualification pending",
+    "remaining_interactions": [
+      "permanent/spell copies and timestamp-dependent control layers",
+      "continuous type/ability changes and general control restrictions",
+      "protection, hexproof, replacement and death-trigger interactions",
+      "full deck interaction and qualification",
+      "one-or-more/intervening-if entry watchers and noncreature watcher sources; per-permanent creature watchers now covered"
+    ]
+  },
+  "e9da499c-fa43-4e94-8395-5c030ff39502": {
+    "oracle_evidence_hash": "b4ed0ebfcfbdd6cd742e0c08ff20f6bd0323a8e34e81d22664145295e53573ab",
+    "mechanics": [
+      "untargeted_instant",
+      "nonbasic_land_supertype_distinction",
+      "resolution_time_controlled_permanent_count",
+      "simultaneous_player_damage",
+      "simultaneous_loss_state_based_actions"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/resolution.rs",
+      "crates/mtg-cards/tests/price.rs",
+      "crates/mtg-runner/tests/price.rs",
+      "fixtures/price",
+      "tools/adapters/xmage/MagicAiPriceAdapterTest.java",
+      "tools/adapters/forge/MagicAiPriceAdapterTest.java",
+      "tools/test_differential.py"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "damage prevention/replacement effects and damage-source properties",
+      "damage-event triggers including Satyr Firedancer",
+      "continuous land type/supertype/control layers",
+      "whole-card and complete-deck qualification"
+    ]
+  },
+  "d001febc-d511-4e65-a631-91dc9415056b": {
+    "oracle_evidence_hash": "dd71dcf89b9ae6b0c63450f37472fe2897f91aa7fe4e930db374b99c00fd0447",
+    "mechanics": [
+      "divided_creature_damage",
+      "zero_to_four_unique_targets",
+      "cast_time_damage_allocation",
+      "partial_target_legality",
+      "alternate_red_card_exile_cost",
+      "normal_instant_payment",
+      "simultaneous_creature_damage"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/divided.rs",
+      "crates/mtg-cards/tests/divided.rs",
+      "crates/mtg-runner/tests/divided.rs",
+      "fixtures/divided",
+      "tools/adapters/xmage/MagicAiDividedAdapterTest.java",
+      "tools/adapters/forge/MagicAiDividedAdapterTest.java",
+      "tools/test_differential.py"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "prevention/replacement and damage-source properties",
+      "hexproof/shroud/protection/ward and target-changing effects",
+      "spell copies preserving original division",
+      "damage-event/lifelink triggers and upstream disabled multi-damage cases",
+      "full-card and full-sideboard qualification"
+    ]
+  },
+  "16c39265-72d9-4c86-a961-8dd38ff9adcd": {
+    "oracle_evidence_hash": "c9ad53e15574f2365efe706b90cb5b1e06c2c7f37f9a804aad18e043e530370f",
+    "mechanics": [
+      "triggered_or_colorless_spell_target",
+      "repeatable_mana_additional_cost",
+      "cast_trigger_ordering",
+      "spell_copy_identity",
+      "last_known_cast_decisions",
+      "optional_new_copy_targets",
+      "resolving_stack_visibility",
+      "spell_copy_state_based_actions"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/replicate.rs",
+      "crates/mtg-cards/tests/replicate.rs",
+      "crates/mtg-runner/tests/replicate.rs",
+      "fixtures/replicate",
+      "tools/adapters/xmage/MagicAiReplicateAdapterTest.java",
+      "tools/adapters/forge/MagicAiReplicateAdapterTest.java",
+      "tools/test_differential.py"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "multiple/granted replicate instances and nonmana costs",
+      "casting copies of cards and permanent spell copies",
+      "continuous color changes, protection and target-changing effects",
+      "upstream stale exile-container mismatch retained in diagnosis",
+      "full-card and complete-deck qualification"
+    ]
+  },
+  "59119143-c0fa-49dd-adf0-e2fd3029c48b": {
+    "oracle_evidence_hash": "b64adfac60142ac7b4150c852644248754c2271cc1839771d421a90434c4e045",
+    "mechanics": [
+      "printed_legendary_supertype",
+      "tap_mana_ability",
+      "tap_only_targeted_land_ability",
+      "legendary_creature_target",
+      "owner_hand_zone_change",
+      "apnap_simultaneous_legend_rule_choices",
+      "state_based_actions_before_triggers"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/karakas.rs",
+      "crates/mtg-core/src/game/legends.rs",
+      "crates/mtg-runner/tests/karakas.rs",
+      "fixtures/karakas",
+      "tools/adapters/xmage/MagicAiKarakasAdapterTest.java",
+      "tools/adapters/forge/MagicAiKarakasAdapterTest.java",
+      "tools/test_differential.py"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "unverified",
+    "remaining_interactions": [
+      "continuous name/supertype/type changes and permanent copies",
+      "activation restrictions, protection and shroud/hexproof interactions",
+      "complete-deck sideboard strategy and rules qualification"
+    ]
+  },
+  "0eaea4fd-a377-4541-9bdd-14921034a975": {
+    "oracle_evidence_hash": "534e7c12d867807472e555d7668d68d48f764369398496630642cb64bd34d9e3",
+    "mechanics": [
+      "printed_creature_flash",
+      "flying",
+      "artifact_and_creature_entry_trigger_suppression",
+      "entry_event_timing"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/turns.rs",
+      "crates/mtg-core/src/game/triggers.rs",
+      "crates/mtg-runner/tests/flash.rs",
+      "fixtures/flash",
+      "tools/test_flash.py",
+      "artifacts/differential/flash-comparison.json",
+      "crates/mtg-core/src/game/entries/tests.rs",
+      "fixtures/entry"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Seven exact shared XMage/Forge/Rust projections; whole-card qualification pending",
+    "remaining_interactions": [
+      "continuous type/ability changing effects, granted flash and casting from non-hand zones",
+      "native differential coverage of artifact-entry suppression (currently synthetic Rust regression coverage)",
+      "replacement effects, copies and full deck interaction qualification",
+      "one-or-more/intervening-if entry watchers and noncreature watcher sources; per-permanent creature watchers now covered"
+    ]
+  },
+  "6ca2a89e-7032-4864-b4e9-66f3178f90ab": {
+    "oracle_evidence_hash": "bb683c17cfd8accd75d5100934192187a883aef936dbdbd719f1dea90430478b",
+    "mechanics": [
+      "other_permanent_entry_watchers",
+      "per_permanent_trigger_multiplicity",
+      "simultaneous_entry_detection",
+      "gain_life",
+      "apnap_trigger_ordering"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/entries/tests.rs",
+      "crates/mtg-runner/tests/entry.rs",
+      "fixtures/entry",
+      "tools/test_entry.py",
+      "artifacts/entry-reference-provenance.json",
+      "artifacts/differential/entry-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Eleven shared native scenarios pass; complete card qualification pending",
+    "remaining_interactions": [
+      "replacement/prevention effects for entry and life gain",
+      "continuous ability/type changes and copies",
+      "complete deck interactions and qualification"
+    ]
+  },
+  "050f5733-7c0b-4991-9a6c-7ea12ccf0ca9": {
+    "oracle_evidence_hash": "7a72cf977995c153042fad12aefc983282351e71ed3c6e707a1d05700bd79f75",
+    "mechanics": [
+      "ordinary_enchantment",
+      "enchantment_entry_trigger",
+      "controller_spell_cast_trigger",
+      "printed_mana_value_threshold",
+      "alternative_cost_preserves_mana_value",
+      "APNAP_trigger_order",
+      "draw_card"
+    ],
+    "tests": [
+      "crates/mtg-runner/tests/beanstalk.rs",
+      "fixtures/beanstalk",
+      "artifacts/beanstalk-reference-provenance.json",
+      "artifacts/differential/beanstalk-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "8 shared scenarios match pinned XMage and Forge; full interactions unverified",
+    "remaining_interactions": [
+      "variable, hybrid, Phyrexian and split-card mana costs",
+      "non-hand casting, cast copies, granted/removed abilities and continuous layers",
+      "Wurm untap/end-turn replacement chains and priority deferral from original Forge cases",
+      "policy sequencing before high-mana-value spells",
+      "full selected-deck qualification"
+    ]
+  },
+  "23467047-6dba-4498-b783-1ebc4f74b8c2": {
+    "oracle_evidence_hash": "ed213d8121a0d17e7a2d6d8f9af5509a16b38162734d00486ee45d17269a01f1",
+    "mechanics": [
+      "immediate_mana_ability",
+      "tap_cost",
+      "chosen_color_and_amount",
+      "mana_during_resolving_payment",
+      "damage_controller_after_production"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/mana/tests.rs",
+      "crates/mtg-runner/tests/mana.rs",
+      "fixtures/mana",
+      "artifacts/mana-reference-provenance.json",
+      "artifacts/differential/mana-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "8 shared scenarios match pinned XMage and Forge; full interactions unverified",
+    "remaining_interactions": [
+      "mana activation during the casting/activation cost-payment process",
+      "mana replacement/prevention/restriction effects and source-based damage triggers",
+      "continuous ability/type changes and broader interactions",
+      "full selected-deck, policy and manual-client qualification"
+    ]
+  },
+  "32e5339e-9e4f-46f8-b305-f9d6d3ba8bb5": {
+    "oracle_evidence_hash": "c01f964f6318e1e2e822300a63a66762e06723fd9f553308ea19878539c6be87",
+    "mechanics": [
+      "immediate_mana_ability",
+      "tap_cost",
+      "chosen_color_and_amount",
+      "mana_during_resolving_payment",
+      "sacrifice_source_cost"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/mana/tests.rs",
+      "crates/mtg-runner/tests/mana.rs",
+      "fixtures/mana",
+      "artifacts/mana-reference-provenance.json",
+      "artifacts/differential/mana-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "8 shared scenarios match pinned XMage and Forge; full interactions unverified",
+    "remaining_interactions": [
+      "mana activation during the casting/activation cost-payment process",
+      "mana replacement/prevention/restriction effects and source-based damage triggers",
+      "continuous ability/type changes and broader interactions",
+      "full selected-deck, policy and manual-client qualification"
+    ]
+  },
+  "edd8d1e8-be43-4c38-bb3a-83081fbaf0b5": {
+    "oracle_evidence_hash": "26523d58b4b08719a04bf79db00dc25cb87115ed72c18afb54eadf7844dc60dc",
+    "mechanics": [
+      "public_hand_reveal",
+      "caster_selects_nonland_for_target_player_discard",
+      "mandatory_choice_if_eligible",
+      "ordered_life_loss",
+      "player_targeting_and_sorcery_timing"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/resolution.rs",
+      "crates/mtg-runner/tests/thoughtseize.rs",
+      "crates/mtg-desktop/tests/decision_forms.rs",
+      "crates/mtg-desktop/tests/gui.rs",
+      "fixtures/thoughtseize",
+      "tools/test_thoughtseize.py",
+      "artifacts/thoughtseize-reference-provenance.json",
+      "artifacts/differential/thoughtseize-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "8 shared native scenarios pass with exact reveal/choice and selected state projections; whole-card qualification pending",
+    "remaining_interactions": [
+      "discard replacements and triggers (including Loxodon Smiter and madness)",
+      "player targeting restrictions, life-loss replacements and continuous type changes",
+      "policy valuation, self-discard strategy and retained historical hand knowledge",
+      "complete selected-deck and manual-client qualification"
+    ]
+  },
+  "d6c46906-1339-4440-8cd0-2bb9890d4975": {
+    "oracle_evidence_hash": "d9c5283092bcc299d762d420570bb3c2dd8942b7dcdaac833a5e88529223359a",
+    "mechanics": [
+      "artifact_flash",
+      "as_entry_card_name_choice",
+      "catalogue_names_independent_of_playable_support",
+      "additive_named_spell_cost_increase",
+      "alternative_cost_plus_mana",
+      "named_nonmana_activation_restriction",
+      "mana_ability_exemption",
+      "source_lifetime_and_zone_identity"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/named.rs",
+      "crates/mtg-runner/tests/flute.rs",
+      "crates/mtg-desktop/tests/decision_forms.rs",
+      "fixtures/flute",
+      "tools/test_flute.py",
+      "tools/test_card_names.py",
+      "artifacts/flute-reference-provenance.json",
+      "artifacts/differential/flute-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "12 shared scenarios exactly match pinned XMage and Forge naming/cost/entry/final projections; whole-card qualification pending",
+    "remaining_interactions": [
+      "Interchangeable names and complete Oracle membership review",
+      "Non-cast and simultaneous as-entry choices",
+      "Continuous ability/name changes, cost reductions and general mana-payment windows",
+      "Full policy strategy, complete card/deck and M1-M7 qualification"
+    ]
+  },
+  "16437a83-be52-44cd-a768-a767c9347eb2": {
+    "oracle_evidence_hash": "f263b4f670575fe3855bcd64f5e4f7e5199314afdfec55886afbbd2e034e62d2",
+    "mechanics": [
+      "instant_creature_target",
+      "resolution_time_mana_value_condition",
+      "controller_based_battlefield_departure_history",
+      "turn_history_reset",
+      "indestructible_destruction_prevention"
+    ],
+    "tests": [
+      "crates/mtg-runner/tests/revolt.rs",
+      "crates/mtg-core/src/lib.rs",
+      "crates/mtg-core/src/game/turns.rs",
+      "fixtures/revolt",
+      "tools/test_revolt.py",
+      "tools/test_revolt_upgrade.py",
+      "artifacts/revolt-reference-provenance.json",
+      "artifacts/differential/revolt-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "8 shared scenarios exactly match pinned XMage and Forge target/cast/resolution/final projections; whole-card qualification pending",
+    "remaining_interactions": [
+      "Face-down, copied and variable-cost mana-value characteristics",
+      "Regeneration, destruction and zone-change replacements",
+      "Full upstream scenario intent including Kalitas, Sanctifier en-Vec, Eternalize and reanimation",
+      "Broader policy strategy and complete card/deck qualification"
+    ]
+  },
+  "3bfa088c-9a47-4123-aee5-4de44e355bef": {
+    "oracle_evidence_hash": "21836bb4ad2ecc62ce31978defcf37e30a636710324ac162a0ccb5e84f83ab9a",
+    "mechanics": [
+      "distinct_printed_phyrexian_symbols",
+      "announced_mana_or_life_payment",
+      "graveyard_nonbasic_card_target",
+      "owner_named_card_search",
+      "private_caster_search_visibility",
+      "optional_zero_partial_all_multizone_exile",
+      "fresh_zone_identity",
+      "mandatory_owner_library_shuffle",
+      "target_identity_revalidation"
+    ],
+    "tests": [
+      "crates/mtg-cards/tests/surgical.rs",
+      "crates/mtg-core/src/game/named_search.rs",
+      "crates/mtg-core/src/game/phyrexian/tests.rs",
+      "crates/mtg-runner/tests/surgical.rs",
+      "crates/mtg-desktop/tests/surgical.rs",
+      "crates/mtg-desktop/src/decisions.rs",
+      "fixtures/surgical",
+      "tools/test_surgical.py",
+      "tools/test_surgical_upgrade.py",
+      "tools/test_surgical_reference.py",
+      "artifacts/surgical-reference-provenance.json",
+      "artifacts/differential/surgical-comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "9 shared scenarios: 3 exact in both pinned natives, 5 explicit Forge compulsory-exile discrepancies and 1 terminal-cleanup case differing in both; all private choice/payment/shuffle diagnostics verified; whole-card qualification pending",
+    "remaining_interactions": [
+      "Split/interchangeable names, copied characteristics and broader zone/search replacements",
+      "Full native priority/prompt timing and controlled native shuffle outcomes",
+      "Other life-choice casting/activation paths, hybrid Phyrexian symbols, Krrik, reductions/cost floors/payment windows",
+      "Full upstream scenario translations, native policy strategy, complete card/deck and M1\u2013M7 qualification"
+    ]
+  },
+  "ea5103f5-27e0-4eb1-902c-7f34652d6bf3": {
+    "oracle_evidence_hash": "bff003c63af13f3a36c9ee06d754fc67ea84451c5acb3bd6cc9fdefa61a1af7b",
+    "mechanics": [
+      "flash",
+      "entry_and_individual_opponent_draw_triggers",
+      "first_draw_in_own_draw_step_exemption",
+      "single_target_damage_then_amass",
+      "army_creation_and_non_target_choice",
+      "persistent_plus_one_counters",
+      "retained_and_added_creature_subtypes",
+      "source_lifetime_and_target_revalidation",
+      "entry_trigger_suppression"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/amass/tests.rs",
+      "crates/mtg-core/src/game/draws/tests.rs",
+      "crates/mtg-runner/tests/bowmasters.rs",
+      "crates/mtg-desktop/src/decisions.rs",
+      "fixtures/bowmasters",
+      "tools/test_bowmasters.py",
+      "tools/test_bowmasters_upgrade.py",
+      "artifacts/bowmasters-reference-inspection.json",
+      "artifacts/bowmasters-comparison/verified/comparison.json",
+      "crates/mtg-runner/tests/bowmasters_boundaries.rs",
+      "fixtures/bowmasters-boundaries",
+      "tools/test_bowmasters_boundaries.py",
+      "tools/test_bowmasters_boundary_upgrade.py",
+      "artifacts/bowmasters-boundaries-comparison/verified/comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "16 shared scenarios match both pinned native engines: ten initial cast/completed-resolution/final-state cases plus six real-turn boundaries and retained-Zombie-Army cases; target sets, counters, Army subtypes, draw-step history and private/non-target choices checked; whole-card qualification pending",
+    "remaining_interactions": [
+      "Draw replacements, noncreature draw watchers, prevention/replacement effects, granted damage abilities, planeswalker/battle targets, and general continuous type-changing layers",
+      "Other counter kinds, counter replacement/removal, death/counter-trigger interactions and general amass variants",
+      "Full native priority/private-prompt timing, physical identity/order among identical hidden cards, and broader native/policy strategy",
+      "Untranslated original Bolg/Sphinx/ending-turn/Persist-AI behaviors; complete card/deck and M1\u2013M7 qualification"
+    ]
+  },
+  "087f9ad7-e74f-40e2-8102-1ed2925d0418": {
+    "oracle_evidence_hash": "8103934bb85e52f449797074e068d2e46a04239c26269db5413b2b0fdaeb4a81",
+    "mechanics": [
+      "graveyard_destination_replacement",
+      "static_source_lifetime",
+      "affected_player_replacement_choice",
+      "resumable_zone_events_during_costs_and_resolution",
+      "all_players_cards_and_tokens",
+      "independent_counterable_entry_trigger"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/zones/tests.rs",
+      "crates/mtg-runner/tests/graveyard_replacements.rs",
+      "crates/mtg-runner/tests/graveyard_replacements_native.rs",
+      "crates/mtg-desktop/tests/decision_forms.rs",
+      "crates/mtg-desktop/tests/replay.rs",
+      "fixtures/graveyard-replacements-native",
+      "tools/test_graveyard_replacement_native.py",
+      "tools/test_graveyard_replacement_references.py",
+      "tools/test_graveyard_replacement_upgrade.py",
+      "artifacts/graveyard-replacement-reference-original/summary.json",
+      "artifacts/graveyard-replacement-comparison/verified/comparison.json",
+      "crates/mtg-runner/tests/gust.rs",
+      "fixtures/gust",
+      "tools/test_gust_native.py",
+      "artifacts/gust-comparison/first/comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Ten shared scenarios match both pinned native engines, including public cast/completed-resolution/final states, mana and overlapping replacement/discard callbacks. Opening choices, tokens and simultaneous departing sources additionally have local tests; whole-card qualification pending. Gust now compares simultaneous departing replacement sources in both pinned native engines: Rest in Peace exiles itself and the other destroyed permanents, overlapping replacement decisions retain the affected controller, and Gust itself reaches the graveyard after the replacements leave. Death-trigger and token interactions also retain the earlier Supplier/Pashalik/simultaneous-death native evidence. The three previously documented Forge affected-controller discrepancies in controlled Supplier cases remain unresolved.",
+    "remaining_interactions": [
+      "Dauthi void counters/exile-play permission, more replacement kinds and general continuous layers.",
+      "Method-by-method translation of the 23 inspected upstream reference tests remains incomplete; shared scenarios are independently authored.",
+      "Controlled setups needing replacement choices during initial SBAs are rejected; normal gameplay actions support resumable choices.",
+      "Full native priority/private-prompt timing and whole-card/deck/M1\u2013M7 qualification."
+    ]
+  },
+  "f4e32fc1-1b8d-441e-8e76-71f19f98e925": {
+    "oracle_evidence_hash": "ec9042bf0a05b7b68112c183934459b28ab8bbae8c7dff603f0b28d902cf6fe9",
+    "mechanics": [
+      "graveyard_destination_replacement",
+      "static_source_lifetime",
+      "affected_player_replacement_choice",
+      "resumable_zone_events_during_costs_and_resolution",
+      "opponent_owned_cards_only",
+      "optional_opening_hand_placement_after_mulligans"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/zones/tests.rs",
+      "crates/mtg-runner/tests/graveyard_replacements.rs",
+      "crates/mtg-runner/tests/graveyard_replacements_native.rs",
+      "crates/mtg-desktop/tests/decision_forms.rs",
+      "crates/mtg-desktop/tests/replay.rs",
+      "fixtures/graveyard-replacements-native",
+      "tools/test_graveyard_replacement_native.py",
+      "tools/test_graveyard_replacement_references.py",
+      "tools/test_graveyard_replacement_upgrade.py",
+      "artifacts/graveyard-replacement-reference-original/summary.json",
+      "artifacts/graveyard-replacement-comparison/verified/comparison.json",
+      "crates/mtg-runner/tests/leyline_opening.rs",
+      "fixtures/leyline-opening",
+      "tools/test_leyline_opening_native.py",
+      "artifacts/leyline-opening-comparison/first/comparison.json",
+      "artifacts/leyline-opening-reference-original/receipt.json",
+      "crates/mtg-runner/tests/gust.rs",
+      "fixtures/gust",
+      "tools/test_gust_native.py",
+      "artifacts/gust-comparison/first/comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Ten shared graveyard-replacement scenarios and eight additional Leyline opening-hand scenarios match both pinned native engines within explicit projection bounds. Opening cases compare per-player mulligans, bottom choices, ordered placement choices and final state across both starting seats. Seven-card fixtures avoid shuffled hand composition differences; library identities, global mulligan callback timing and full phase timing are excluded. Whole-card qualification remains pending. Gust now compares simultaneous departing replacement sources in both pinned native engines: Rest in Peace exiles itself and the other destroyed permanents, overlapping replacement decisions retain the affected controller, and Gust itself reaches the graveyard after the replacements leave. Death-trigger and token interactions also retain the earlier Supplier/Pashalik/simultaneous-death native evidence. The three previously documented Forge affected-controller discrepancies in controlled Supplier cases remain unresolved.",
+    "remaining_interactions": [
+      "Dauthi void counters/exile-play permission, more replacement kinds and general continuous layers.",
+      "Method-by-method translation of the 23 inspected upstream reference tests remains incomplete; shared scenarios are independently authored.",
+      "Controlled setups needing replacement choices during initial SBAs are rejected; normal gameplay actions support resumable choices.",
+      "Full native priority/private-prompt timing and whole-card/deck/M1\u2013M7 qualification.",
+      "Multi-mulligan/free-mulligan and full-size shuffled decks; other opening-hand abilities, copies and continuous-layer interactions. Seven original XMage London tests ran, but these independently authored fixtures are not complete translations."
+    ]
+  },
+  "7fd61a18-6e4f-40c5-aa00-3d101ec1ec82": {
+    "oracle_evidence_hash": "fa0677761bb735d6b87d7d399e4321bf36675679ec06204a7f6b271b6847e65b",
+    "mechanics": [
+      "creature_entry_trigger",
+      "creature_death_trigger",
+      "last_known_source_and_controller",
+      "replacement_aware_controller_mill",
+      "bounded_short_library_mill",
+      "committed_mill_events_after_replacement_choices"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/deaths/tests.rs",
+      "crates/mtg-runner/tests/supplier.rs",
+      "fixtures/supplier",
+      "tools/test_supplier_references.py",
+      "tools/test_death_events_upgrade.py",
+      "artifacts/supplier-reference-original/summary.json",
+      "artifacts/death-events-local/verification.json",
+      "tools/adapters/xmage/MagicAiSupplierAdapterTest.java",
+      "tools/adapters/forge/MagicAiSupplierAdapterTest.java",
+      "tools/test_supplier_native.py",
+      "artifacts/supplier-comparison/first/comparison.json",
+      "data/references/completed-mill-death-ledger.json",
+      "data/references/mill-watchers-fixtures.json",
+      "data/references/supplier-control-fixtures.json",
+      "crates/mtg-core/src/game/mills/tests.rs",
+      "crates/mtg-runner/tests/mill_watchers.rs",
+      "tools/test_mill_watchers_native.py",
+      "artifacts/mill-watchers-comparison/second/comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Ten original Supplier scenarios match both pinned native engines at cast/completed-resolution/final checkpoints. The four original Glowing One and Infesting Radroach mill tests are now translated and match both native engines, with four additional optional-return/replacement boundaries. Committed mill events preserve nonland watcher triggers after exile replacements. Five Supplier control-change scenarios agree on state/targets; two also agree on callbacks, while three retain a Forge affected-player replacement-choice discrepancy. All prior trajectories are preserved in schema 41. Whole-card qualification remains open.",
+    "remaining_interactions": [
+      "The three Forge affected-player replacement-choice discrepancies in Supplier control-change cases remain explicit.",
+      "General one-or-more and deferred mill/death triggers, cause-specific discard/sacrifice watchers, copied abilities and continuous type/control/ability layers.",
+      "Full priority/physical-copy identity equivalence and native/policy strategy qualification.",
+      "Whole-card/deck and full M1\u2013M7 qualification."
+    ]
+  },
+  "bdb94ccd-1bb5-4bb7-9539-e1b1c97c19c5": {
+    "oracle_evidence_hash": "b326b04b87a61bb4855948c5b6413faae09820c7337a0c6a8add2945f00347ef",
+    "mechanics": [
+      "legendary_creature",
+      "filtered_creature_death_trigger",
+      "last_known_source_and_controller",
+      "any_target_damage",
+      "mana_and_selected_sacrifice_cost",
+      "independent_activated_ability",
+      "batch_token_creation",
+      "named_nonmana_activation_restriction"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/sacrifice/tests.rs",
+      "crates/mtg-core/src/game/deaths/tests.rs",
+      "crates/mtg-runner/tests/pashalik.rs",
+      "fixtures/pashalik",
+      "artifacts/pashalik-design/implementation.json",
+      "artifacts/pashalik-views/verification.json",
+      "tools/test_pashalik_upgrade.py",
+      "data/references/pashalik-fixtures.json",
+      "tools/test_pashalik_native.py",
+      "artifacts/pashalik-comparison/first/comparison.json",
+      "crates/mtg-runner/tests/simultaneous_deaths.rs",
+      "data/references/simultaneous-deaths-fixtures.json",
+      "tools/test_simultaneous_deaths_native.py"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Fourteen ordinary-action scenarios repeat and verify with 302 player replay perspectives. All fourteen match pinned XMage and Forge at cast, activation, completed resolution and final checkpoints, including sacrifice candidate sets and selections, distinct activated/triggered stack identities, targets, tokens, name choices and replacement callbacks. Native Flute activation restrictions are checked separately from cost payability. Nine additional native-matched simultaneous-death cases cover both active-player orders, self/other death triggers, controller filters, an exiled departing source observing a dying token, and graveyard replacements. All 254 additional ordinary replay perspectives pass.",
+    "remaining_interactions": [
+      "General continuous type/ability changes, noncreature Kindred card representation and copied abilities are not implemented by this change.",
+      "Simultaneous departing replacement-source coverage and distinguishable same-controller trigger ordering remain pending.",
+      "No whole-card/deck or full M1\u2013M7 qualification."
+    ]
+  },
+  "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba": {
+    "oracle_evidence_hash": "e7e065591d3a7b1a5ab18c3fc0e8341c2c911e8a1e35697a2dbceb2f7ae6a819",
+    "mechanics": [
+      "artifact_creature_printed_types",
+      "zero_mana_cost",
+      "colorless_creature",
+      "flying",
+      "creature_subtype"
+    ],
+    "tests": [
+      "crates/mtg-runner/tests/gust.rs",
+      "crates/mtg-core/src/game/destruction/tests.rs",
+      "fixtures/gust",
+      "tools/test_gust_native.py",
+      "artifacts/gust-comparison/first/comparison.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "Ordinary zero-cost creature casting and artifact/creature type membership pass locally. Fifteen Gust scenarios match both pinned native engines, including Ornithopter destruction/exile, mana-color splits, indestructible survivors and countered spells. Prior combat rules supply flying; no whole-card/deck qualification.",
+    "remaining_interactions": [
+      "Affinity, artifact-specific cost modifiers, general continuous type/ability layers and copied abilities remain outside this change.",
+      "Complete deck integration and full M1\u2013M7 qualification remain open."
+    ]
+  },
+  "f1c2dbe2-fbe0-4058-bdf1-91d1b1832786": {
+    "oracle_evidence_hash": "2da6f5b9129f4311215388cfd527dce7a4170395abbdeb47370b32d626d54358",
+    "mechanics": [
+      "printed_creature_cost_types_and_stats",
+      "shadow",
+      "opponent_owned_graveyard_replacement",
+      "void_counters_on_exiled_cards",
+      "selected_replacement_only_adds_counter",
+      "simultaneous_departure_replacement_lifetime",
+      "tap_and_source_sacrifice_cost",
+      "continuous_control_tap_readiness",
+      "mandatory_nontarget_card_selection",
+      "player_turn_and_exile_identity_bound_permission",
+      "play_without_paying_mana_cost",
+      "additional_costs_and_timing_remain_applicable",
+      "opponent_owned_spell_and_permanent_control",
+      "cleanup_expiry_and_fresh_zone_identity"
+    ],
+    "tests": [
+      "crates/mtg-core/src/game/permissions/tests.rs",
+      "crates/mtg-runner/tests/dauthi.rs",
+      "fixtures/dauthi",
+      "fixtures/dauthi-boundary",
+      "fixtures/dauthi-replacement",
+      "fixtures/dauthi-readiness",
+      "tools/test_dauthi_native.py",
+      "tools/test_dauthi_boundary.py",
+      "tools/test_dauthi_replacement.py",
+      "tools/test_dauthi_readiness.py",
+      "artifacts/dauthi-reference-original/xmage/receipt.json",
+      "artifacts/dauthi-readiness-evidence.json",
+      "artifacts/dauthi-native-design/finding.json"
+    ],
+    "implementation": "controlled slice only",
+    "validation": "All three pinned original XMage tests execute and have ordinary Rust translations. Sixteen ordinary scenarios match both pinned native engines within explicit state, candidate, replacement-callback and readiness projections; all 424 ordinary player replay perspectives verify. Coverage includes battlefield/stack exile, wrong-zone source, void counters, borrowed casting and control, expiry, fresh identities, Stifle, empty selection, competing replacements, simultaneous combat deaths, exiled sacrificed source, off-turn activation, entry readiness and tapped costs. A separate native XMage choose/skip probe confirms that its zero-to-one chooser permits skipping an eligible card; Rust requires choosing, and Forge advertises a mandatory chooser. Local tests additionally cover supported cast families, alternative/Phyrexian/additional costs, land timing, repeated cleanup, haste and control changes. No whole-card/deck qualification.",
+    "remaining_interactions": [
+      "Native haste-grant and control-change interactions remain unqualified; those boundaries currently have local unit coverage only.",
+      "General continuous type/ability/control layers, copied abilities, split/modal double-faced cards, X-cost casting and unsupported card-specific casting rules remain outside this bounded implementation.",
+      "The confirmed XMage optional-choice discrepancy is retained separately; no native GUI skip behavior or exhaustive legal-choice equivalence is claimed.",
+      "Complete selected-deck integration, all applicable interactions and the full M1\u2013M7 qualification remain open."
+    ]
+  }
+}

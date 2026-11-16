@@ -1,0 +1,73 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "wastelandDestroysDual",
+  "source": {
+    "engine": "official-rules",
+    "revision": "2026-11-06",
+    "file": "data/rules/MagicCompRules-20261106.txt",
+    "method": "113.7a, 205.4c, 602.2, 608.2b, 701.8; pinned Wasteland Oracle text",
+    "license": "Rules referenced; project-owned scenario"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Wasteland",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Tundra",
+        "owner": "Two",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "ActivateLand": {
+          "source": 1,
+          "target": {
+            "Object": 2
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 1,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 1,
+      "progress": "Active"
+    },
+    {
+      "checkpoint": 3,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active"
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "witchDestroyedUpkeep",
+  "source": {
+    "engine": "project",
+    "revision": "fracturing-gust-v1",
+    "file": "crates/mtg-runner/tests/common/gust.rs",
+    "method": "witchDestroyedUpkeep",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Witch Hunt",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Fracturing Gust",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "Two",
+        "zone": "Library"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "DeclareAttackers": {
+          "attackers": []
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 3,
+          "mana": "Green"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 4,
+          "mana": "Green"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 5,
+          "mana": "Green"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 6,
+          "mana": "Green"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 7,
+          "mana": "Green"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastSpell": {
+          "spell": 2,
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 24,
+      "life": [
+        22,
+        16
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": null,
+      "creatures": [],
+      "hand_sizes": null,
+      "library_sizes": null
+    }
+  ]
+}

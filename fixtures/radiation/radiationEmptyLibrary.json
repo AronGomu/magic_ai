@@ -1,0 +1,239 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "radiationEmptyLibrary",
+  "source": {
+    "engine": "project",
+    "revision": "schema-40",
+    "file": "crates/mtg-runner/tests/common/radiation.rs",
+    "method": "radiationEmptyLibrary",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Infesting Radroach",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Swamp",
+        "owner": "Two",
+        "zone": "Library"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "DeclareAttackers": {
+          "attackers": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "DeclareBlockers": {
+          "blocks": []
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "AssignCombatDamage": {
+          "assignments": [
+            {
+              "source": 1,
+              "damage": [
+                {
+                  "recipient": {
+                    "Player": "Two"
+                  },
+                  "amount": 2
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "AssignCombatDamage": {
+          "assignments": []
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 16,
+      "life": [
+        20,
+        18
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "EndCombat",
+      "creatures": [
+        {
+          "object": 1,
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        }
+      ],
+      "hand_sizes": [
+        0,
+        0
+      ],
+      "library_sizes": [
+        0,
+        1
+      ]
+    },
+    {
+      "checkpoint": 30,
+      "life": [
+        20,
+        18
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "BeginningCombat",
+      "creatures": [
+        {
+          "object": 1,
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        }
+      ],
+      "hand_sizes": [
+        0,
+        1
+      ],
+      "library_sizes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "dauthiBoundaryStifled",
+  "source": {
+    "engine": "magic-ai",
+    "revision": "schema-38",
+    "file": "crates/mtg-runner/tests/common/dauthi_boundary.rs",
+    "method": "dauthiBoundaryStifled",
+    "license": "MIT"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Dauthi Voidwalker",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Balduvian Bears",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Stifle",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 4,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 3,
+          "target": {
+            "Object": 2
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "ActivateSacrifice": {
+          "source": 1,
+          "sacrifice": 1,
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "TapLand": {
+          "source": 6,
+          "mana": "Blue"
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "Cast": {
+          "spell": 5,
+          "target": {
+            "Object": 10
+          },
+          "payment": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 4,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": null,
+      "creatures": [
+        {
+          "object": 1,
+          "power": 3,
+          "toughness": 2,
+          "damage": 0
+        }
+      ],
+      "hand_sizes": null,
+      "library_sizes": null
+    },
+    {
+      "checkpoint": 10,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": null,
+      "creatures": [],
+      "hand_sizes": null,
+      "library_sizes": null
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "flowSurveil",
+  "source": {
+    "engine": "project",
+    "revision": "MagicCompRules-20261106",
+    "file": "crates/mtg-cards/tests/flow_state.rs",
+    "method": "flowSurveil",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Flow State",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Ponder",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Grizzly Bears",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Dragon's Rage Channeler",
+        "owner": "One",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 1,
+          "mana": "Blue"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 2,
+          "mana": "Blue"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastSpell": {
+          "spell": 3,
+          "payment": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "Surveil": {
+              "graveyard": [
+                4
+              ],
+              "top": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "Keep": {
+              "hand": [
+                5,
+                6
+              ],
+              "bottom": [
+                7
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 9,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "hand_sizes": [
+        2,
+        0
+      ],
+      "library_sizes": [
+        1,
+        0
+      ]
+    }
+  ]
+}

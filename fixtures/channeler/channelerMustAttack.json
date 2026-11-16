@@ -1,0 +1,121 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "channelerMustAttack",
+  "source": {
+    "engine": "project",
+    "revision": "MagicCompRules-20261106",
+    "file": "crates/mtg-cards/tests/channeler.rs",
+    "method": "channelerMustAttack",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Dragon's Rage Channeler",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Grizzly Bears",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Ponder",
+        "owner": "One",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Grizzly Bears",
+        "owner": "One",
+        "zone": "Graveyard"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "DeclareAttackers": {
+          "attackers": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "DeclareBlockers": {
+          "blocks": []
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 8,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "DeclareBlockers",
+      "creatures": [
+        {
+          "object": 1,
+          "power": 3,
+          "toughness": 3,
+          "damage": 0
+        },
+        {
+          "object": 2,
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        }
+      ]
+    }
+  ]
+}

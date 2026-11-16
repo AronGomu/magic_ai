@@ -1,0 +1,80 @@
+"""Record replacement/opening fixtures and check every ordinary desktop perspective.
+
+Local replay/UI evidence only; no shared native or manual GUI acceptance claim.
+"""
+import json
+import subprocess
+from pathlib import Path
+from compare_damage_scenarios import ROOT, sha
+from run_featured_self_play import source_hashes
+
+
+def main():
+    out = ROOT / "artifacts/graveyard-replacement-shared-local"
+    out.mkdir(exist_ok=False)
+    runner, desktop = (ROOT / "artifacts/graveyard-replacement-verified-binaries" / name for name in ("mtg-runner", "mtg-desktop"))
+    fixture_paths = sorted((ROOT / "fixtures/graveyard-replacements-native").glob("*.json"))
+    assert len(fixture_paths) == 10
+    paths = [runner, desktop, Path(__file__).resolve(), ROOT / "crates/mtg-runner/tests/common/graveyard_replacements_native.rs", *fixture_paths]
+    guarded = {str(p.relative_to(ROOT)): sha(p) for p in paths}
+    sources = source_hashes()
+    hashes = json.loads(subprocess.check_output([str(ROOT / "artifacts/graveyard-replacement-verified-binaries/graveyard_replacement_content_hashes")], cwd=ROOT))
+    context = {"guarded": guarded, "sources": sources, "hashes": hashes}
+    (out / "run-context.json").write_text(json.dumps(context, indent=2) + "\n")
+    rows = []
+    frames = private = choices = 0
+    for fixture in fixture_paths:
+        directory = out / fixture.stem
+        directory.mkdir()
+        recording = directory / "recording.json"
+        log = subprocess.run([str(runner), "rules-scenario", str(fixture), str(recording)], cwd=ROOT, capture_output=True, timeout=180)
+        (directory / "execute.log").write_bytes(log.stdout + log.stderr)
+        log.check_returncode()
+        log = subprocess.run([str(runner), "rules-verify", str(recording)], cwd=ROOT, capture_output=True, timeout=180)
+        (directory / "verify.log").write_bytes(log.stdout + log.stderr)
+        log.check_returncode()
+        record = json.loads(recording.read_text())
+        assert record["schema"] == 33 and record["engine_source_hash"] == hashes["engine"] and record["content_hash"] == hashes["turns"]
+        perspectives = []
+        for index, cp in enumerate(record["checkpoints"]):
+            for seat, cli in enumerate(("one", "two")):
+                raw = subprocess.check_output([str(desktop), str(recording), "--game", "1", "--checkpoint", str(index), "--player", cli], cwd=ROOT, timeout=180)
+                frame = json.loads(raw)
+                assert frame["verified"] and frame["inspection"] is None
+                shown = frame["frame"]["content"]["Game"]
+                assert shown["observation"] == cp["observations"][seat]
+                prompt = cp.get("replacement_prompt")
+                opening = cp.get("resolution_prompt")
+                if prompt or opening:
+                    if prompt:
+                        expected = {"Replacement": prompt}
+                        detail = prompt
+                        choices += 1
+                    else:
+                        expected = {"Resolution": opening}
+                        kind, detail = next(iter(opening.items()))
+                        if kind == "RevealHandDiscardNonland": private += 1
+                    actor = ("One", "Two")[seat]
+                    assert shown["decision_actor"] == detail["actor"]
+                    if detail["actor"] == actor:
+                        assert shown["prompt"] == expected
+                    else:
+                        assert shown["prompt"] is None and shown["next_decision"]["action"] is None
+                path = directory / f"{index:03}-{cli}.json"
+                path.write_bytes(raw)
+                perspectives.append({"checkpoint": index, "player": cli, "path": str(path.relative_to(ROOT)), "sha256": sha(path)})
+                frames += 1
+        rows.append({"scenario": fixture.stem, "input": str(fixture.relative_to(ROOT)), "input_sha256": sha(fixture),
+                     "recording": str(recording.relative_to(ROOT)), "recording_sha256": sha(recording),
+                     "checkpoints": len(record["checkpoints"]), "perspectives": perspectives})
+    assert choices == 6 and private == 2 and frames == 140
+    assert source_hashes() == sources and all(sha(ROOT / p) == h for p, h in guarded.items())
+    report = {**context, "scope": __doc__.strip(), "scenarios": rows, "frames": frames,
+              "discard_choice_perspectives": private, "replacement_choice_perspectives": choices,
+              "native_comparison_complete": False, "manual_gui_acceptance": False, "full_goal_complete": False}
+    (out / "verification.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(f"Verified {len(rows)} local scenarios and {frames} desktop perspectives, including {choices} replacement-choice and {private} discard-choice views")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,21 @@
+{
+  "scope": "Controlled Boomerang Basics and Flow State implementation; six independent XMage/Forge comparisons pass, full card certification pending",
+  "oracle_snapshot": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+  "oracle_snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+  "cards": [
+    {
+      "name": "Boomerang Basics",
+      "oracle_id": "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+      "mana_cost": "{U}",
+      "type_line": "Sorcery \u2014 Lesson",
+      "oracle_text": "Return target nonland permanent to its owner's hand. If you controlled that permanent, draw a card."
+    },
+    {
+      "name": "Flow State",
+      "oracle_id": "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+      "mana_cost": "{1}{U}",
+      "type_line": "Sorcery",
+      "oracle_text": "Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. If there is an instant card and a sorcery card in your graveyard, instead put two of them into your hand and the rest on the bottom of your library in any order."
+    }
+  ]
+}

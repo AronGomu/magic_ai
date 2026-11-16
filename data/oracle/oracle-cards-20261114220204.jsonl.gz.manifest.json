@@ -1,0 +1,9 @@
+{
+  "url": "https://data.scryfall.io/oracle-cards/oracle-cards-20261114220204.jsonl.gz",
+  "source_updated_at": "2026-11-14T22:02:04.457+00:00",
+  "captured_at": "2026-11-15T06:25:52.008584+00:00",
+  "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+  "bytes": 25488485,
+  "card_records": 39295,
+  "index_sha256": "c98325f16bd335e88dcb75b61981b10956de53b235b2799b47bb6605830e4a10"
+}

@@ -1,0 +1,108 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "heatNoDelirium",
+  "source": {
+    "engine": "project",
+    "revision": "MagicCompRules-20261106",
+    "file": "crates/mtg-cards/tests/unholy_heat.rs",
+    "method": "heatNoDelirium",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Unholy Heat",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Craw Wurm",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Ponder",
+        "owner": "One",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Grizzly Bears",
+        "owner": "One",
+        "zone": "Graveyard"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 1,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 2,
+          "target": {
+            "Object": 3
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 4,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "creatures": [
+        {
+          "object": 3,
+          "power": 6,
+          "toughness": 4,
+          "damage": 2
+        }
+      ]
+    }
+  ]
+}

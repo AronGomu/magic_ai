@@ -1,0 +1,51 @@
+{
+  "scope": "Twelve Disruptor Flute cast, as-entry naming, cost and activation scenarios. No complete-card/deck qualification.",
+  "inputs": {
+    "fixtures/flute/fluteAlternativeForce.json": "bee6f2cbdc12e3ee1523a99ea1ade16f80061067ad5dcc2d19e1bc698f82c072",
+    "fixtures/flute/fluteBoltUnpayable.json": "76fd289b16760df4768292ee04a8524c3dec2cd17af44b651a9c63fc77835758",
+    "fixtures/flute/fluteDoubleTax.json": "87ad1b1e3d1a56c8bd83a7a0aeb3c9e23e89c199cb4aaa72e3bc699f401819a4",
+    "fixtures/flute/fluteManaPetal.json": "b9ad6c0d65825507eb4fd91d4ecfb2d47a625dbd641eac726095cf801c17d675",
+    "fixtures/flute/fluteNamesFace.json": "774bc081dae1718c86d9ef1b8426ec51984777f9a6b7c7da5c91427225e08c87",
+    "fixtures/flute/fluteNamesUnsupported.json": "e0dcfe5fc275c810e6aa42d61668bd00700d83cf84423b5aa0ddae9f06226ca7",
+    "fixtures/flute/fluteRemoved.json": "ff2f29be725412615d2efad1d32ab31bd4766cf5c6d283202610d60a23358163",
+    "fixtures/flute/fluteStopsWasteland.json": "69c7a13c4af87a98d519f7b14b81cc9ac6a9460447aafbb16a30e03da6d0529a",
+    "fixtures/flute/fluteTaxesBolt.json": "48f15726515a1b02037c447b233f75c93b7ba25fee95e3a3caffd47d9901c742",
+    "fixtures/flute/fluteTaxesOpponent.json": "228dd7c67d6083d0ac740500e0f6410385924b3c2d35c29cb1061fc3a331e019",
+    "fixtures/flute/fluteUnderOrb.json": "5c025e2ee45a6c822b199ba658bd8a3bc7d67570dd9642d6332480f830817c97",
+    "fixtures/flute/fluteUnderThrull.json": "b72cca7306a3d0574305d1ccc8b2b9e9a2d1d0d62453f9b145b766c5c24de297"
+  },
+  "comparison": "artifacts/differential/flute-comparison.json",
+  "comparison_sha256": "e2425d9923941cc1c5cf9b291bc03da8793522f153673a59255d3f5179ba8e75",
+  "reference_provenance": "artifacts/flute-reference-provenance.json",
+  "reference_provenance_sha256": "3d9250af4522eaf54ba9996fde86a969434e457c057357315431724fe6c0139d",
+  "rules_recording_schema": 28,
+  "recordings": {
+    "artifacts/differential/rust/fluteAlternativeForce-ebf4ec868b15b0891bfa3f1cc797b2f1bdc1420310e5c9f52323c6c29af0206d.json": "ebf4ec868b15b0891bfa3f1cc797b2f1bdc1420310e5c9f52323c6c29af0206d",
+    "artifacts/differential/rust/fluteBoltUnpayable-7207da7967b462b07edfd19108f6751ecb1039fd8a901626f3f8f784f6c23a76.json": "7207da7967b462b07edfd19108f6751ecb1039fd8a901626f3f8f784f6c23a76",
+    "artifacts/differential/rust/fluteDoubleTax-f6879052db9d4ff74a0fcd09333403f83fc2be78cc57cce51c16744e6ee91f3f.json": "f6879052db9d4ff74a0fcd09333403f83fc2be78cc57cce51c16744e6ee91f3f",
+    "artifacts/differential/rust/fluteManaPetal-de51499822f704bed6a53bd25614599e30978cb5e1e1c8973a78f42f9126b1b7.json": "de51499822f704bed6a53bd25614599e30978cb5e1e1c8973a78f42f9126b1b7",
+    "artifacts/differential/rust/fluteNamesFace-fb68349ab8582ea4ba1773cf85c8bb22cc9b0a311e22c88992344035daefd799.json": "fb68349ab8582ea4ba1773cf85c8bb22cc9b0a311e22c88992344035daefd799",
+    "artifacts/differential/rust/fluteNamesUnsupported-3817bf18279ab03fdc0f3969ad0d472ceb576f5a7bfc26ac8532b2792a3c3afa.json": "3817bf18279ab03fdc0f3969ad0d472ceb576f5a7bfc26ac8532b2792a3c3afa",
+    "artifacts/differential/rust/fluteRemoved-b556eb4350735ff6d90cdb973334d8f9b03d495b9bc530eb7699b3dd0805b2ff.json": "b556eb4350735ff6d90cdb973334d8f9b03d495b9bc530eb7699b3dd0805b2ff",
+    "artifacts/differential/rust/fluteStopsWasteland-d6ff74a66e15a7a058d851ed69e5207f89611569d2d1b61ec779194f6584ddf0.json": "d6ff74a66e15a7a058d851ed69e5207f89611569d2d1b61ec779194f6584ddf0",
+    "artifacts/differential/rust/fluteTaxesBolt-9f6e656abcfcdd1508f45ff43419c4ccc4002026b352a8e33914db8596fb4ee4.json": "9f6e656abcfcdd1508f45ff43419c4ccc4002026b352a8e33914db8596fb4ee4",
+    "artifacts/differential/rust/fluteTaxesOpponent-fc61d689428a5426ab3ad4e2aa85246a0a70c149d47ccde1c275d5756b617243.json": "fc61d689428a5426ab3ad4e2aa85246a0a70c149d47ccde1c275d5756b617243",
+    "artifacts/differential/rust/fluteUnderOrb-b422a955350bc4a63bb04bf70f029f663af7026738c361fece3b3438bcac7852.json": "b422a955350bc4a63bb04bf70f029f663af7026738c361fece3b3438bcac7852",
+    "artifacts/differential/rust/fluteUnderThrull-4a3f833eb8cefe40cc62fe84b27596864762b625d3d4df41e664d357811df6a3.json": "4a3f833eb8cefe40cc62fe84b27596864762b625d3d4df41e664d357811df6a3"
+  },
+  "fresh_native_tests": {
+    "xmage": 12,
+    "forge": 12
+  },
+  "original_tests": {
+    "xmage_before_implementation": 9,
+    "forge_before_implementation": 2
+  },
+  "additional_rust_coverage": "All supported casting and nonmana activation routes; alternative payments and atomic rejection; divided and replicate costs; bounce/re-entry and independent stack lifetime; policy funding; mana payment during resolution; public observations and human form.",
+  "unqualified": [
+    "Interchangeable names and complete Oracle membership review",
+    "Non-cast and simultaneous as-entry choices",
+    "Continuous ability/name changes, cost reductions and general mana-payment windows",
+    "Full policy strategy, complete card/deck and M1-M7 qualification"
+  ]
+}

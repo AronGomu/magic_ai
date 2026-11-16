@@ -1,0 +1,30 @@
+# VEIL — Implement and qualify Veil of Summer
+
+## What to build
+
+Make the complete pinned card work in normal play using shared targeting and uncounterability primitives, preserving the active owner's work.
+
+Execution lane: Card. Status: proposed; implementation and qualification must be checked against the active checkpoint.
+
+## Acceptance criteria
+
+- [ ] Read the active owner's investigation and reuse completed changes rather than starting a competing implementation.
+- [ ] Cover the conditional draw, affected spells, player/permanent restrictions and exact until-end-of-turn duration.
+- [ ] Applicable original and authored interaction cases pass with pinned native comparisons or explicit justified dispositions.
+- [ ] Bot decisions, any human choices, hidden-information boundaries, ordinary replay and illegal-choice atomicity verify.
+- [ ] Whole-card qualification and remaining interactions are recorded separately from provisional release membership.
+
+## Blocked by
+
+- [P01 — Reconcile card implementation and qualification coverage](p01-reconcile-card-implementation-and-qualification-coverage.md)
+- [P02A — Expand deterministic family registration alongside current registration](p02a-expand-deterministic-family-registration-alongside-current-registration.md)
+- [M01 — Enforce color-based targeting restrictions through decisions and resolution](m01-enforce-color-based-targeting-restrictions-through-decisions-and-resolution.md)
+- [M02 — Enforce turn-scoped uncounterability in ordinary spell resolution](m02-enforce-turn-scoped-uncounterability-in-ordinary-spell-resolution.md)
+
+## Investigation handed off - 2026-11-16
+
+Oracle identity `002965be-a36f-4a09-9ce0-c6535bca1703`; Oracle evidence hash `526248e7843f769d7a443876f4845762b0113403283101d215f3764f1737d7cd`. Present in 220 candidate variants; final membership/qualification remains unconfirmed. No Veil card definition, runtime primitive, Rust fixture or native adapter has been added.
+
+M01 owns source-aware targeting and fixed-object temporary hexproof; M02 owns turn-scoped uncounterability for existing/future spells. VEIL also needs history of caster and spell color at **cast time**, retained if the spell is countered or changes zones. `game/triggers.rs::spell_cast` currently tracks counts only. Reset history at the turn boundary. Check draw on resolution; apply the other effects regardless of drawing. Test blue/black/multicolor, other colors, own spells, prior turns and countered spells.
+
+Inspected pinned sources: XMage `Mage.Sets/src/mage/cards/v/VeilOfSummer.java`, `GainAbilityControlledEffect.java`, `CantBeCounteredControlledEffect.java`; Forge `forge-gui/res/cardsfolder/v/veil_of_summer.txt` and counter/pump/effect handlers. Fifteen original passes are recorded in `artifacts/veil-inspection/original-tests.json`; all Rust translations/shared comparisons remain pending. Forge deck/AI mentions are not direct Veil tests. Read [the resume checkpoint](RESUME_2026_11_16.md); do not rerun completed Maven executions for context. No whole-card support is claimed.

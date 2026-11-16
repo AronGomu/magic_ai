@@ -1,0 +1,65 @@
+{
+  "scope": "Controlled mana fixtures; full interaction validation remains pending",
+  "cards": [
+    {
+      "name": "Tundra",
+      "oracle_id": "02418479-9455-417f-a6a1-004356faff37",
+      "type_line": "Land \u2014 Plains Island",
+      "oracle_text": "({T}: Add {W} or {U}.)"
+    },
+    {
+      "name": "Badlands",
+      "oracle_id": "13ff3222-91cb-4796-a34e-899ed817694c",
+      "type_line": "Land \u2014 Swamp Mountain",
+      "oracle_text": "({T}: Add {B} or {R}.)"
+    },
+    {
+      "name": "Taiga",
+      "oracle_id": "22e3cf1d-3559-4ce1-954c-8dc815342979",
+      "type_line": "Land \u2014 Mountain Forest",
+      "oracle_text": "({T}: Add {R} or {G}.)"
+    },
+    {
+      "name": "Underground Sea",
+      "oracle_id": "4b22be3a-8ce1-47d1-b82e-6c3ccfb0548b",
+      "type_line": "Land \u2014 Island Swamp",
+      "oracle_text": "({T}: Add {U} or {B}.)"
+    },
+    {
+      "name": "Savannah",
+      "oracle_id": "703243f0-8cb3-420f-958f-5fd4bde30293",
+      "type_line": "Land \u2014 Forest Plains",
+      "oracle_text": "({T}: Add {G} or {W}.)"
+    },
+    {
+      "name": "Tropical Island",
+      "oracle_id": "74b7fe23-5d3a-4092-8d78-7c0eba8f6f73",
+      "type_line": "Land \u2014 Forest Island",
+      "oracle_text": "({T}: Add {G} or {U}.)"
+    },
+    {
+      "name": "Bayou",
+      "oracle_id": "b76d1ae6-ad1d-4bac-b4c3-2e03e0e84d9b",
+      "type_line": "Land \u2014 Swamp Forest",
+      "oracle_text": "({T}: Add {B} or {G}.)"
+    },
+    {
+      "name": "Volcanic Island",
+      "oracle_id": "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+      "type_line": "Land \u2014 Island Mountain",
+      "oracle_text": "({T}: Add {U} or {R}.)"
+    },
+    {
+      "name": "Plateau",
+      "oracle_id": "c7a15ca4-085f-4d92-8387-c3711c04c8fa",
+      "type_line": "Land \u2014 Mountain Plains",
+      "oracle_text": "({T}: Add {R} or {W}.)"
+    },
+    {
+      "name": "Scrubland",
+      "oracle_id": "c8d95ca8-7d12-4072-aeaf-e20f248c7e39",
+      "type_line": "Land \u2014 Plains Swamp",
+      "oracle_text": "({T}: Add {W} or {B}.)"
+    }
+  ]
+}

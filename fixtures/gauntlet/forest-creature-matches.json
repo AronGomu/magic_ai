@@ -1,0 +1,67 @@
+{
+  "plans": [
+    {
+      "play_first": true,
+      "rules": [
+        {
+          "when_seen_any": [
+            "Forest"
+          ],
+          "bring_in": {
+            "Grizzly Bears": 2
+          },
+          "take_out": {
+            "Forest": 2
+          }
+        }
+      ]
+    },
+    {
+      "play_first": false,
+      "rules": [
+        {
+          "when_seen_any": [
+            "Forest"
+          ],
+          "bring_in": {
+            "Grizzly Bears": 2
+          },
+          "take_out": {
+            "Forest": 2
+          }
+        }
+      ]
+    }
+  ],
+  "max_games": 10,
+  "max_decisions": 10000,
+  "work_per_decision": 10000,
+  "decks": [
+    {
+      "main": {
+        "Forest": 56,
+        "Grizzly Bears": 2,
+        "Craw Wurm": 2
+      },
+      "sideboard": {
+        "Grizzly Bears": 2,
+        "Craw Wurm": 2
+      }
+    },
+    {
+      "main": {
+        "Forest": 56,
+        "Grizzly Bears": 2,
+        "Craw Wurm": 2
+      },
+      "sideboard": {
+        "Grizzly Bears": 2,
+        "Craw Wurm": 2
+      }
+    }
+  ],
+  "seeds": [
+    1,
+    2
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "Controlled cantrip resolution evidence, not whole-card certification",
+  "oracle_snapshot": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+  "oracle_snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+  "cards": [
+    {
+      "oracle_id": "02090581-61aa-4348-ad57-451be8ee91c2",
+      "name": "Ponder",
+      "mana_cost": "{U}",
+      "type_line": "Sorcery",
+      "oracle_text": "Look at the top three cards of your library, then put them back in any order. You may shuffle.\nDraw a card."
+    },
+    {
+      "oracle_id": "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+      "name": "Brainstorm",
+      "mana_cost": "{U}",
+      "type_line": "Instant",
+      "oracle_text": "Draw three cards, then put two cards from your hand on top of your library in any order."
+    }
+  ],
+  "comparison": "artifacts/differential/cantrips-comparison.json",
+  "comparison_sha256": "707d429252fca6c13a08bac55263d09e5ac9026b1fe749b3770c42c20d451f19",
+  "diagnosis": "artifacts/differential/cantrips-terminal-diagnosis.json",
+  "diagnosis_sha256": "c6a473ba1b3add0dbc7854ade8c3639ef846a8907e1def83b89fc0bfecde9d50"
+}

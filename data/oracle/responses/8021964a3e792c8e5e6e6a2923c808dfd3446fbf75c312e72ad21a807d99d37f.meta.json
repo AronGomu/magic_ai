@@ -1,0 +1,6 @@
+{
+  "url": "https://api.scryfall.com/cards/named?exact=Alpha+Deathclaw",
+  "status": 200,
+  "captured_at": "2026-11-14T22:15:33.996087+00:00",
+  "sha256": "419d571397006488792fd966c69ae7bcd530cd17e59488868c0e099fc044f756"
+}

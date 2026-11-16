@@ -1,0 +1,180 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "forceIsCountered",
+  "source": {
+    "engine": "official-rules",
+    "revision": "2026-11-06",
+    "file": "data/rules/MagicCompRules-20261106.txt",
+    "method": "105.2, 118.3, 118.9, 601.2a/h, 704.5a; pinned Force of Will Oracle text",
+    "license": "Rules referenced; project-owned scenario"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Force of Will",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Brainstorm",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Counterspell",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 2,
+          "target": {
+            "Player": "Two"
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "CastAlternative": {
+          "spell": 3,
+          "target": {
+            "Object": 8
+          },
+          "alternative": {
+            "ExileCard": {
+              "card": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 6
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 7
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 5,
+          "target": {
+            "Object": 10
+          },
+          "payment": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 4,
+      "life": [
+        20,
+        19
+      ],
+      "stack_size": 2,
+      "progress": "Active"
+    },
+    {
+      "checkpoint": 12,
+      "life": [
+        20,
+        16
+      ],
+      "stack_size": 0,
+      "progress": "Active"
+    }
+  ]
+}

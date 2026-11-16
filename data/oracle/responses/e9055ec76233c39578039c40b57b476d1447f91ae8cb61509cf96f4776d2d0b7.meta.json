@@ -1,0 +1,6 @@
+{
+  "url": "https://api.scryfall.com/cards/named?exact=Grapeshot",
+  "status": 200,
+  "captured_at": "2026-11-15T06:03:24.733036+00:00",
+  "sha256": "b7170d383757fd073b5874b503eaffbe76764c2dc8ccbb9dec5b62a397d8c928"
+}

@@ -1,0 +1,120 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "negationPitchBolt",
+  "source": {
+    "engine": "project",
+    "revision": "negation-v1",
+    "file": "tools/adapters/{xmage,forge}/MagicAiNegationAdapterTest.java",
+    "method": "negationPitchBolt",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Force of Negation",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Brainstorm",
+        "owner": "Two",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 2,
+          "target": {
+            "Player": "Two"
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "CastAlternative": {
+          "spell": 3,
+          "target": {
+            "Object": 5
+          },
+          "alternative": {
+            "ExileCard": {
+              "card": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 4,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 2,
+      "progress": "Active"
+    },
+    {
+      "checkpoint": 6,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "scope": "One translation of the verified original Radroach damage test and seven radiation boundaries, matching both pinned native engines within the shared projection.",
+  "original_test_receipt": {
+    "path": "artifacts/mill-combat-reference-original/xmage/receipt.json",
+    "sha256": "66d742d305050142127b786d3abbdc19a42d95b0add8fadd8446eb5c23f1658b"
+  },
+  "original_fixture": {
+    "path": "fixtures/radiation/radroachDamage.json",
+    "sha256": "e65ab031cfe44e78f4163e61be1047bf859a8f64c93105831f642ed2fa870e8d"
+  },
+  "inspection": {
+    "path": "artifacts/radiation-inspection/inspection.json",
+    "sha256": "74d8a5305876a08f360dd47bc5d842229f0ef9bf4e3bf1bb3021e6cbe69255b0"
+  },
+  "local_scenarios": [
+    {
+      "name": "glowingRadiation",
+      "fixture": {
+        "path": "fixtures/radiation/glowingRadiation.json",
+        "sha256": "3c6df2846b5bddb0e13eba707563f71daf9429a10bb927e4614941555888b2cc"
+      },
+      "recording": {
+        "path": "artifacts/radiation-views/glowingRadiation/recording.json",
+        "sha256": "9c2cbf12ccd645e7bfc7f1749f51f9663993cd72239c55f37bf4b9edfd259030"
+      }
+    },
+    {
+      "name": "radiationEmptyLibrary",
+      "fixture": {
+        "path": "fixtures/radiation/radiationEmptyLibrary.json",
+        "sha256": "6f94e74b500775410b26c1c968dbea85b9457fd818532e2ffd47ba6939e0c705"
+      },
+      "recording": {
+        "path": "artifacts/radiation-views/radiationEmptyLibrary/recording.json",
+        "sha256": "0418c2ddb4fd026dbcb4cb0ed89b0f527caf0e78c632f2051307e14634df1503"
+      }
+    },
+    {
+      "name": "radiationExiled",
+      "fixture": {
+        "path": "fixtures/radiation/radiationExiled.json",
+        "sha256": "e801528eba3004ba96b4b14315178653b24d69a63b81f7deb0bf0e70fbb62f1c"
+      },
+      "recording": {
+        "path": "artifacts/radiation-views/radiationExiled/recording.json",
+        "sha256": "f3a5c3ca00dc6f08f9ba31a8c01680a2c06c74dbb95a1ca53a87a8473ec90860"
+      }
+    },
+    {
+      "name": "radiationNoGain",
+      "fixture": {
+        "path": "fixtures/radiation/radiationNoGain.json",
+        "sha256": "2bf637202afedf9526898642661e9c93f14ebccec097734c4be389c04db15f12"
+      },
+      "recording": {
+        "path": "artifacts/radiation-views/radiationNoGain/recording.json",
+        "sha256": "48ed0a7c5c0c38e1b8c4b874a0962cdb20410ea35db142d1dea3698ec0c155cf"
+      }
+    },
+    {
+      "name": "radiationShortLibrary",
+      "fixture": {
+        "path": "fixtures/radiation/radiationShortLibrary.json",
+        "sha256": "2440b6c1d2cf000dde2ebf0c59d53e1e006f4fc96005ec014751094ecb856dbe"
+      },
+      "recording": {
+        "path": "artifacts/radiation-views/radiationShortLibrary/recording.json",
+        "sha256": "879afc2c92aec2d1571a7434e24011fd6feec894c7400057f34d1b9829ddb332"
+      }
+    },
+    {
+      "name": "radiationStifled",
+      "fixture": {
+        "path": "fixtures/radiation/radiationStifled.json",
+        "sha256": "e4019abbd825757118085dceae8badb7ae7126cad4f2200c52691a4ac292682d"
+      },
+      "recording": {
+        "path": "artifacts/radiation-views/radiationStifled/recording.json",
+        "sha256": "999574ef93858b70d98c15ebd6fe9badc7f437b3fd3f27c774d52e87a199e4b6"
+      }
+    },
+    {
+      "name": "radroachDamage",
+      "fixture": {
+        "path": "fixtures/radiation/radroachDamage.json",
+        "sha256": "e65ab031cfe44e78f4163e61be1047bf859a8f64c93105831f642ed2fa870e8d"
+      },
+      "recording": {
+        "path": "artifacts/radiation-views/radroachDamage/recording.json",
+        "sha256": "8ce1419bc6ce94df8ab97102846b51c25e0e125da84a1b050d1c03aa997fb6fc"
+      }
+    },
+    {
+      "name": "radroachRadiation",
+      "fixture": {
+        "path": "fixtures/radiation/radroachRadiation.json",
+        "sha256": "33f276c8eb9fa1d64177258079746da276abf328174a52af9e45b7cc587756ae"
+      },
+      "recording": {
+        "path": "artifacts/radiation-views/radroachRadiation/recording.json",
+        "sha256": "5a6f6487a5607b3a6aa43775b0da192611fff173972ed9a6559f374ea3d7c26d"
+      }
+    }
+  ],
+  "native_comparison_complete": true,
+  "whole_card_or_deck_certified": false,
+  "native_comparison": {
+    "path": "artifacts/radiation-comparison/first/comparison.json",
+    "sha256": "6c69cc93b9fce0670ec91ee4d891a406e6780ccb13e603b8859dd79f034b6364"
+  },
+  "original_shared_native_comparison": "matched both native engines within the shared projection"
+}

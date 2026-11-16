@@ -1,0 +1,6 @@
+{
+  "url": "https://api.scryfall.com/cards/named?exact=Aluren",
+  "status": 200,
+  "captured_at": "2026-11-14T22:15:35.153162+00:00",
+  "sha256": "db28a397a9b948ce7bedd171fef0b5b80ab73ae81859a854bbe286760540dc85"
+}

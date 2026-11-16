@@ -1,0 +1,54 @@
+{
+  "scope": "Eleven controlled Essence Warden entry-watcher scenarios, including simultaneous Soldier tokens and APNAP stack controller order; not complete-card/deck qualification.",
+  "inputs": {
+    "fixtures/entry/wardenAPNAP.json": "35c1f8087a9fdb48bbcc342d27c659fd1d575f6aaa9c55a61feeb2f212ec0505",
+    "fixtures/entry/wardenDiesAfter.json": "589e0c2269e61b3f4aa11cb15c9230e4879903bb1f79e4f21897ee2ebffb87fb",
+    "fixtures/entry/wardenDiesBefore.json": "b1f1ce3d8aab5024d886163ed41c75a1b350cd0709535d994534bf3b2e3cc3ee",
+    "fixtures/entry/wardenEnteringThrull.json": "ba9215ec4a58ed72c323d3f1e171e2195a3b8259b7f1fddc5bcedb5e51022971",
+    "fixtures/entry/wardenOpponent.json": "76b2eebebf2b5579c608efbec11ead6e1c2162d14c0a44da139cb5ab080878d3",
+    "fixtures/entry/wardenOrb.json": "b95aeb804c754d15c72d972b55178b90770c77617b292c8b38182c714c365ef8",
+    "fixtures/entry/wardenOwn.json": "7071b5dacc42e616b526a3728ce0cfb69b3980086ece6eba997a96b936a26723",
+    "fixtures/entry/wardenSelf.json": "da12036be5aee48d9f11d00a4375bfed2adf81d572f0374ce6b3a8e4afdeb1e7",
+    "fixtures/entry/wardenThrull.json": "9ce5a804c7b1b2ec5a7e4f3f63df4ee33eb9ba5b1775b617a398a64875f672cf",
+    "fixtures/entry/wardenTokens.json": "fc3c28e07c2e0f33ab99a06c95ac62e00746777733b338f4594dab54b572d99a",
+    "fixtures/entry/wardenTokensSuppressed.json": "1f027e7f124a9a66aa3c6c71f669c225ff2357a9ee57b4a2907ac15cf4d9e4a3"
+  },
+  "comparison": "artifacts/differential/entry-comparison.json",
+  "comparison_sha256": "f7e3557d53c471f992fa249c472d5ddd3cf0f94a2e13e66d8b356bd43c350e36",
+  "reference_provenance": "artifacts/entry-reference-provenance.json",
+  "reference_provenance_sha256": "398159aed565c25c3afae2720fb40997ac0cf39c382cafb38c260c69bca38a48",
+  "rules_recording_schema": 24,
+  "recordings": {
+    "artifacts/differential/rust/wardenAPNAP-82b1c7df12910093945278efd1e7366114f46045315dcbe702af4441ad17145a.json": "82b1c7df12910093945278efd1e7366114f46045315dcbe702af4441ad17145a",
+    "artifacts/differential/rust/wardenDiesAfter-c15eaf31d394117b57f0965b9195064a06c54a8d11db96679197f9a2cd702658.json": "c15eaf31d394117b57f0965b9195064a06c54a8d11db96679197f9a2cd702658",
+    "artifacts/differential/rust/wardenDiesBefore-83b51f27932c1ab90b320edd3f5d5ac813a605e6efda611c7e84958a721bcece.json": "83b51f27932c1ab90b320edd3f5d5ac813a605e6efda611c7e84958a721bcece",
+    "artifacts/differential/rust/wardenEnteringThrull-9cdf3b49feccd5139646e7ccbc356b943ae138f16d45fdb640cdaad318e1a995.json": "9cdf3b49feccd5139646e7ccbc356b943ae138f16d45fdb640cdaad318e1a995",
+    "artifacts/differential/rust/wardenOpponent-56435dd9382f774aaa204b674c976cc19ef303cf00b3cd4850ea19134be845c0.json": "56435dd9382f774aaa204b674c976cc19ef303cf00b3cd4850ea19134be845c0",
+    "artifacts/differential/rust/wardenOrb-f2357e2ea2b89ca36daf1a5ab2487b886792ad41f3bd8163d67b822f3801035f.json": "f2357e2ea2b89ca36daf1a5ab2487b886792ad41f3bd8163d67b822f3801035f",
+    "artifacts/differential/rust/wardenOwn-590ab6140c2ce3421d39c087d29d91f9b16fa58e1e67cd613b58ef75701adb73.json": "590ab6140c2ce3421d39c087d29d91f9b16fa58e1e67cd613b58ef75701adb73",
+    "artifacts/differential/rust/wardenSelf-8e403701bb4b9119292ad682e3712b72dd35e3bfc2b417ae4e8e0bee04c9810a.json": "8e403701bb4b9119292ad682e3712b72dd35e3bfc2b417ae4e8e0bee04c9810a",
+    "artifacts/differential/rust/wardenThrull-fcc041c4d54e1ae8b6bc095ffdaf99468a131ebbca552edcefdbdc8f766e939e.json": "fcc041c4d54e1ae8b6bc095ffdaf99468a131ebbca552edcefdbdc8f766e939e",
+    "artifacts/differential/rust/wardenTokens-9de6809537e832d153efaa60be9b89d85cdcd2fd100eba5958b9aa3ed9b211ad.json": "9de6809537e832d153efaa60be9b89d85cdcd2fd100eba5958b9aa3ed9b211ad",
+    "artifacts/differential/rust/wardenTokensSuppressed-a16a5abd5a38ed48b4e143ea9980cda40bf095981132d00f871d3b41cd32183d.json": "a16a5abd5a38ed48b4e143ea9980cda40bf095981132d00f871d3b41cd32183d"
+  },
+  "fresh_native_tests": {
+    "xmage": 11,
+    "forge": 11
+  },
+  "original_xmage_tests": 6,
+  "additional_rust_coverage": [
+    "simultaneous newcomers observe one another",
+    "new suppressor applies to whole batch regardless of input order",
+    "source current controller distinct from owner",
+    "artifact/land events are not suppressed based on watcher creature type",
+    "life overflow and invalid trigger ordering reject atomically"
+  ],
+  "fixture_strategy": "Raise the Alarm and Soldier Token are out-of-pool definitions retained from the original Soul Warden test, without expanding the selected pool.",
+  "unqualified": [
+    "one-or-more/intervening-if conditions",
+    "watcher definitions on noncreature permanents",
+    "continuous/replacement effects and copies",
+    "native noncreature artifact entry suppression comparisons",
+    "full card/deck qualification"
+  ]
+}

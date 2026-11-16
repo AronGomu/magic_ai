@@ -1,0 +1,12 @@
+{
+  "scope": "Controlled artifact casting, private library look and delayed upkeep draw; full card certification pending",
+  "oracle_snapshot": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+  "oracle_snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+  "card": {
+    "name": "Mishra's Bauble",
+    "oracle_id": "63afc3d1-7653-476e-838f-fc18d4a62a21",
+    "mana_cost": "{0}",
+    "type_line": "Artifact",
+    "oracle_text": "{T}, Sacrifice this artifact: Look at the top card of target player's library. Draw a card at the beginning of the next turn's upkeep."
+  }
+}

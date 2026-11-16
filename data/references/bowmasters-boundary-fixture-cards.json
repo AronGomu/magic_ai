@@ -1,0 +1,36 @@
+{
+  "scope": "Out-of-pool card and token used to translate the existing-Zombie-Army reference probe through normal card play; no release-pool expansion or whole-card certification",
+  "oracle_snapshot": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+  "oracle_snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+  "cards": {
+    "Lazotep Reaver": {
+      "name": "Lazotep Reaver",
+      "oracle_id": "85643f9b-49ea-434b-9f27-c1431064345e",
+      "type_line": "Creature \u2014 Zombie Beast",
+      "oracle_text": "When this creature enters, amass Zombies 1. (Put a +1/+1 counter on an Army you control. It's also a Zombie. If you don't control an Army, create a 0/0 black Zombie Army creature token first.)",
+      "mana_cost": "{1}{B}",
+      "power": "1",
+      "toughness": "2",
+      "colors": [
+        "B"
+      ]
+    },
+    "Zombie Army": {
+      "name": "Zombie Army",
+      "oracle_id": "8bf1137a-163c-446f-8d34-168a7705df4e",
+      "type_line": "Token Creature \u2014 Zombie Army",
+      "oracle_text": "",
+      "mana_cost": "",
+      "power": "0",
+      "toughness": "0",
+      "colors": [
+        "B"
+      ]
+    }
+  },
+  "native_definitions": {
+    ".tmp/references/xmage/Mage.Sets/src/mage/cards/l/LazotepReaver.java": "bf38cb32b7dc64c767f24e1f2e4535e1b1b9cdaf864d0ce0ddf8169b8818ae07",
+    ".tmp/references/forge/forge-gui/res/cardsfolder/l/lazotep_reaver.txt": "e977888010d27c1be3f54534938e00b47cd2b435fe08535f1dcbc41f5a26cc00"
+  },
+  "preceding_reference_inspection": "artifacts/bowmasters-reference-inspection.json"
+}

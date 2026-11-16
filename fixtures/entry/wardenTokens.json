@@ -1,0 +1,132 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "wardenTokens",
+  "source": {
+    "engine": "project",
+    "revision": "entry-v1",
+    "file": "tools/adapters/{xmage,forge}/MagicAiEntryAdapterTest.java",
+    "method": "wardenTokens",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Raise the Alarm",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Plains",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Plains",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Essence Warden",
+        "owner": "One",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 2
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 3
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastSpell": {
+          "spell": 1,
+          "payment": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "OrderTriggers": {
+          "abilities": [
+            8,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 6,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 2,
+      "progress": "Active"
+    },
+    {
+      "checkpoint": 10,
+      "life": [
+        22,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "Eleven project-owned Gilded Drake/Torpor Orb cases executed through unmodified pinned XMage and Forge engines; controlled projection comparison, not whole-card certification",
+  "inputs": [
+    "fixtures/control/drakeExchange.json",
+    "fixtures/control/drakeNoCandidates.json",
+    "fixtures/control/drakeNoTarget.json",
+    "fixtures/control/drakeSourceDies.json",
+    "fixtures/control/drakeStifled.json",
+    "fixtures/control/drakeTargetDies.json",
+    "fixtures/control/orbDoesNotStopTalent.json",
+    "fixtures/control/orbRemovedAfterEntry.json",
+    "fixtures/control/orbRemovedBeforeEntry.json",
+    "fixtures/control/orbSuppressesOpponent.json",
+    "fixtures/control/orbSuppressesOwn.json"
+  ],
+  "comparison": "artifacts/differential/control-comparison.json",
+  "comparison_sha256": "d4fde2bcb9ee06927f2f5ff785fade6f29497e832a6d5719b3a3a9ed8e83e4dc",
+  "manifest": "artifacts/control-replays/manifest.json"
+}

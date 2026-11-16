@@ -1,0 +1,39 @@
+{
+  "scope": "Controlled Cori-Steel Cutter, Monk token, prowess and Equipment behavior; six XMage/Forge comparisons pass, full card certification pending",
+  "oracle_snapshot": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+  "oracle_snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+  "card": {
+    "name": "Cori-Steel Cutter",
+    "oracle_id": "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+    "mana_cost": "{1}{R}",
+    "type_line": "Artifact \u2014 Equipment",
+    "oracle_text": "Equipped creature gets +1/+1 and has trample and haste.\nFlurry \u2014 Whenever you cast your second spell each turn, create a 1/1 white Monk creature token with prowess. You may attach this Equipment to it. (Whenever you cast a noncreature spell, the token gets +1/+1 until end of turn.)\nEquip {1}{R}"
+  },
+  "token": {
+    "name": "Monk Token",
+    "colors": [
+      "White"
+    ],
+    "types": [
+      "Creature"
+    ],
+    "subtypes": [
+      "Monk"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "abilities": [
+      "Prowess"
+    ],
+    "reference_sources": [
+      {
+        "file": ".tmp/references/xmage/Mage/src/main/java/mage/game/permanent/token/MonasteryMentorToken.java",
+        "sha256": "17f351653e6eb95a81c392eea5bdcbd5c565da86e07cef75fdb2548dfb5a4b29"
+      },
+      {
+        "file": ".tmp/references/forge/forge-gui/res/tokenscripts/w_1_1_monk_prowess.txt",
+        "sha256": "ff19225ac6b3cb64dcaa3dbb0093b904f6114c062cd1ec7d785b8a16d0ffb869"
+      }
+    ]
+  }
+}

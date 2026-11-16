@@ -1,0 +1,42 @@
+{
+  "scope": "Compare six real-turn and Zombie Army Bowmasters scenarios with both pinned native engines. First priority states in each upkeep/draw/precombat main, per-player draw-step counts, completed-resolution/cast/final states, native legal target sets, counters, Army types and private/non-target choices. No whole-priority or native-AI qualification.",
+  "rules_recording_schema": 32,
+  "inputs": {
+    "fixtures/bowmasters-boundaries/bowEntryAfterFirstDraw.json": "0943ccf0a25aa835d904da57dcf3fa8b4cc5e4b943eb1750115612faec242f5a",
+    "fixtures/bowmasters-boundaries/bowFirstDrawExempt.json": "dae75da510e5ae823524cda57afbef6c80ba6ccf3796c99c362627d60fdb2ad8",
+    "fixtures/bowmasters-boundaries/bowForeignDrawStep.json": "8bed367fc147f6690ed1d387dc2d4b52006f3278f8cfe32344b1353a1e4205b4",
+    "fixtures/bowmasters-boundaries/bowOwnDrawStep.json": "be9544b61031ce87a818f384a5c17195b70129fea3879ecfc1ad258347a9db69",
+    "fixtures/bowmasters-boundaries/bowRetainsZombieArmy.json": "2a6a1209deec7cb963350c549e5462323651b63684449b724aaea5b7598c834c",
+    "fixtures/bowmasters-boundaries/bowUpkeepThenFirstDraw.json": "7d000d24d360d5570fad3f85a67d78796f4bcf9b5f6b8ad45a67e8c284d064ce"
+  },
+  "recordings": {
+    "artifacts/bowmasters-boundaries-local/bowEntryAfterFirstDraw/recording.json": "5da2f9b6e48e52152a75bba20b0c38b32b4e81513e1f981c303c32954c72cae2",
+    "artifacts/bowmasters-boundaries-local/bowFirstDrawExempt/recording.json": "674e8a788852d17d222c815c314a3bab88ca7a93838e692cf891786238b133ab",
+    "artifacts/bowmasters-boundaries-local/bowForeignDrawStep/recording.json": "ebdad304ec1420b9ec5fb9f6372f591d2aee7d926601311623e961a6be58c816",
+    "artifacts/bowmasters-boundaries-local/bowOwnDrawStep/recording.json": "77d958c04cd5052bef67f661d41c1608e803e36c22cd5b006a3e548f3e5ae238",
+    "artifacts/bowmasters-boundaries-local/bowRetainsZombieArmy/recording.json": "4fe24567463df6dc813e90cdec393e1ed656b755c4372ffee437bdb4fef3e5ff",
+    "artifacts/bowmasters-boundaries-local/bowUpkeepThenFirstDraw/recording.json": "126cd18fdf283b505af7b0023d86faee7ad6290ad1d414df6c223cd1e7312dbd"
+  },
+  "comparison": "artifacts/bowmasters-boundaries-comparison/verified/comparison.json",
+  "comparison_sha256": "e2f075a4a5d3a5c82d0c1bd04ed2dae2390ea9270e8e340d65b0a4f2f5b6553b",
+  "reference_inspection": "artifacts/bowmasters-boundary-reference-inspection.json",
+  "reference_inspection_sha256": "d32ecdf2607698db2db3e4ea16e6b8f25a20244a210e83d168a1e15579fb9d46",
+  "fixture_card_rationale": "data/references/bowmasters-boundary-fixture-cards.json",
+  "fixture_card_rationale_sha256": "41f9d2d893e0785bf9eeb946f784c73f80479aad04a05424fe3e2ed172d731af",
+  "fresh_native_tests": {
+    "xmage": 6,
+    "forge": 6
+  },
+  "exact_in_both": 6,
+  "explicit_discrepancy_scenarios": 0,
+  "translated_previous_gaps": [
+    "First draw in own draw step, preceding upkeep draws, entry after first draw, own draws, and draws during another player's draw step",
+    "Existing non-Orc Army created through Lazotep Reaver: retains Zombie, gains Orc, same token grows"
+  ],
+  "limits": [
+    "Draw counts are compared while in Draw only; native internal counters have different lifetimes outside Draw. Rust reset-to-zero behavior is checked in every timing fixture.",
+    "No complete native priority/prompt timing or hidden identical-card identity comparison.",
+    "General continuous type-changing effects, draw replacements, counter replacements and broader original reference behaviors remain open."
+  ],
+  "whole_card_or_deck_certified": false
+}

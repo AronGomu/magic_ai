@@ -1,0 +1,6 @@
+{
+  "url": "https://api.scryfall.com/cards/named?exact=Griselbrand",
+  "status": 200,
+  "captured_at": "2026-11-15T06:03:28.914260+00:00",
+  "sha256": "3daf04f3a8a9c20438be7e8b1e0b43b61e31f90bc3045e2961f11413e3e3a7c7"
+}

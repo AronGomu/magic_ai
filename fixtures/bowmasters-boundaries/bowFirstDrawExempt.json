@@ -1,0 +1,201 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "bowFirstDrawExempt",
+  "source": {
+    "engine": "project",
+    "revision": "bowmasters-boundaries-v1",
+    "file": "crates/mtg-runner/tests/common/bowmasters_boundaries.rs",
+    "method": "bowFirstDrawExempt",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Orcish Bowmasters",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "DeclareAttackers": {
+          "attackers": []
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 15,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "Draw",
+      "creatures": [
+        {
+          "object": 1,
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        }
+      ],
+      "hand_sizes": [
+        0,
+        1
+      ],
+      "library_sizes": [
+        2,
+        5
+      ]
+    },
+    {
+      "checkpoint": 17,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "PrecombatMain",
+      "creatures": [
+        {
+          "object": 1,
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        }
+      ],
+      "hand_sizes": [
+        0,
+        1
+      ],
+      "library_sizes": [
+        2,
+        5
+      ]
+    }
+  ]
+}

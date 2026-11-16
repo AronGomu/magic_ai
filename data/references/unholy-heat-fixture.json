@@ -1,0 +1,12 @@
+{
+  "scope": "Conditional damage to creatures; planeswalker model and full card certification remain pending",
+  "oracle_snapshot": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+  "oracle_snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+  "card": {
+    "name": "Unholy Heat",
+    "oracle_id": "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+    "mana_cost": "{R}",
+    "type_line": "Instant",
+    "oracle_text": "Unholy Heat deals 2 damage to target creature or planeswalker.\nDelirium \u2014 Unholy Heat deals 6 damage instead if there are four or more card types among cards in your graveyard."
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "scope": "Compare nine simultaneous death scenarios with both pinned native engines. Cast/activation/completed-resolution/final zones, life, mana, creatures, tokens, permanent owners, distinct top-first spell/trigger/activated stack labels, sacrifice choices, card naming, target sets and replacement callbacks. Native initial library order is independently checked. Native divided-target maximum is reduced to the number of available distinct candidates; raw native cap remains in the results. Direct Rust prompt queries supply legal candidates and limits. No whole-priority, physical-copy identity, departing replacement-source, opening-hand or native-AI qualification.",
+  "rules_recording_schema": 35,
+  "engine_source_hash": "4ac40981205a5ad214a77593a98b06f2b0fb020a0e44f5ed078ec81651cff100",
+  "content_hash": "8f8ce0331d7da9a8725ce81923ab9edd9d86d308051a21dd776a1a9bd2233a0b",
+  "inputs": {
+    "fixtures/simultaneous-deaths/deathBatchBothPlayers.json": "e6a3a07560bdd724a0570fa2fce670892cb2b5578a65d2ae7ae6bd6f7910e039",
+    "fixtures/simultaneous-deaths/deathBatchBothPlayersActiveTwo.json": "bb6cf263831c2c2ad39fc2f9873226bde93ccc6a8ab3ca731e39462128f6dc33",
+    "fixtures/simultaneous-deaths/deathBatchBothPlayersLeyline.json": "f94a37aa53191319465c9e19bdb594f5a175dc81489a2d46ee81892b9444f36a",
+    "fixtures/simultaneous-deaths/deathBatchBothPlayersRip.json": "07a1ec9bfa4f24a95045bfd422eaa2e853fe9495d8e32062ec9a48a519a08abf",
+    "fixtures/simultaneous-deaths/deathBatchLeyline.json": "17839717d669ee3dee04c0057362e5ca445652ac8e448c149226debed9b364e4",
+    "fixtures/simultaneous-deaths/deathBatchOpponentToken.json": "5a27f2d32dbc59b753558e94a9036467f7e2578e2c748f8b28e404b56ed82dc2",
+    "fixtures/simultaneous-deaths/deathBatchOverlap.json": "bb710b9f7c8f998f765dcf6aa2dc945fae544ffa786a580ed8139191f689ca44",
+    "fixtures/simultaneous-deaths/deathBatchRip.json": "584ec55f1c5cdcb60c6881bd8659b376cef19deca5dad099c1240038ea7a23b1",
+    "fixtures/simultaneous-deaths/deathBatchSelfToken.json": "09d164809b155e1a55000fd140e9fcf3de44b7771aa9ce403ecd92b7526c3aec"
+  },
+  "recordings": {
+    "artifacts/simultaneous-deaths-views/deathBatchBothPlayers/recording.json": "4912dcb681fa7d31c8687b6139e5d8ca29946dc8b1e3d8fc545aa745eaf07acc",
+    "artifacts/simultaneous-deaths-views/deathBatchBothPlayersActiveTwo/recording.json": "cabf182bbcbde25bb1c492ee4bac9aed9e4a97375e3fe94bf68cf3d1ff0c3e1a",
+    "artifacts/simultaneous-deaths-views/deathBatchBothPlayersLeyline/recording.json": "650298b55770c33977c64f990c9cfcdc19eaae88868edce5332acc72bc458ecd",
+    "artifacts/simultaneous-deaths-views/deathBatchBothPlayersRip/recording.json": "7771c68adee1ae8ea1e1464aeec015bb2f38b584ca62e66c9aff27f4e2416f6b",
+    "artifacts/simultaneous-deaths-views/deathBatchLeyline/recording.json": "6a8ca4c1d72f22a639a86bb5d271f36180a53ab157eec00d2c1eb3b106f4350c",
+    "artifacts/simultaneous-deaths-views/deathBatchOpponentToken/recording.json": "e4dea1c513e63526658d5849755cba98d64df41719ea41cb192815a6f0f269f1",
+    "artifacts/simultaneous-deaths-views/deathBatchOverlap/recording.json": "ed3c486ddd3c0eb927dd46554451573e9fcee34598b284e26901233573a83914",
+    "artifacts/simultaneous-deaths-views/deathBatchRip/recording.json": "e96f5f7a791e758a79b44baa48511e29d6f69554dba5359a533ba9526fe5876e",
+    "artifacts/simultaneous-deaths-views/deathBatchSelfToken/recording.json": "2dcfa4ee780e02124efddba818aa61f25a7fb9c6dce068d55042240b956b79c3"
+  },
+  "local_verification": {
+    "path": "artifacts/simultaneous-deaths-views/verification.json",
+    "sha256": "34a51c3c50fc92277988cde377f5e3fdc917fe22272208a373b727c3cf532700"
+  },
+  "comparison": {
+    "path": "artifacts/simultaneous-deaths-comparison/second/comparison.json",
+    "sha256": "7bb34d3cd080c0ee78ae3ee105494723e1fd299e478ed0fd99f955679e25848d"
+  },
+  "direct_prompt_queries": {
+    "path": "artifacts/simultaneous-deaths-local/prompt-queries.json",
+    "sha256": "82e51122bedcc7e33d6b4f5d42624b76557d6ea526f0478455c22bf0f1751b8f"
+  },
+  "native_cases": {
+    "deathBatchBothPlayers": {
+      "xmage": {
+        "path": "artifacts/simultaneous-deaths-native/xmage/first/results/deathBatchBothPlayers.json",
+        "sha256": "4f783b940257093626778e9d16f7bc2e9ffb80e52c2b09ac06eac703096952ec"
+      },
+      "forge": {
+        "path": "artifacts/simultaneous-deaths-native/forge/second/results/deathBatchBothPlayers.json",
+        "sha256": "55d3f44673e0b9ea27c8832a5ddd4349ef5a07f1c3f2ca8163d88e0143b6759d"
+      }
+    },
+    "deathBatchBothPlayersActiveTwo": {
+      "xmage": {
+        "path": "artifacts/simultaneous-deaths-native/xmage/first/results/deathBatchBothPlayersActiveTwo.json",
+        "sha256": "816ab5139a4f51b715992e64c228acb1bcaa8a6520673fffaaa1dd43da137238"
+      },
+      "forge": {
+        "path": "artifacts/simultaneous-deaths-native/forge/second/results/deathBatchBothPlayersActiveTwo.json",
+        "sha256": "5fe80045827fbf116468403e93c9729ddfe2398d3b3036b93f839cc8b3df2883"
+      }
+    },
+    "deathBatchBothPlayersLeyline": {
+      "xmage": {
+        "path": "artifacts/simultaneous-deaths-native/xmage/first/results/deathBatchBothPlayersLeyline.json",
+        "sha256": "f5f645010f711f7438de731d9a5dc3295c98cb009783f9ef73504d92402b5447"
+      },
+      "forge": {
+        "path": "artifacts/simultaneous-deaths-native/forge/second/results/deathBatchBothPlayersLeyline.json",
+        "sha256": "b9731fddfd23243299f907f65c78c64d96768adbd594955a14f5d6bbab077b0b"
+      }
+    },
+    "deathBatchBothPlayersRip": {
+      "xmage": {
+        "path": "artifacts/simultaneous-deaths-native/xmage/first/results/deathBatchBothPlayersRip.json",
+        "sha256": "3569427642e8a6c09073418483f5f7f07e001c552bf84f4077395ec50c9c72f7"
+      },
+      "forge": {
+        "path": "artifacts/simultaneous-deaths-native/forge/second/results/deathBatchBothPlayersRip.json",
+        "sha256": "6846fa348fc79e68af25e0ec515cf0500046fc18d6fbe6043bda03effa44e27f"
+      }
+    },
+    "deathBatchLeyline": {
+      "xmage": {
+        "path": "artifacts/simultaneous-deaths-native/xmage/first/results/deathBatchLeyline.json",
+        "sha256": "566843595bb05ba1c337812e17fb85094da7cc829cba8107f60affa9a93b2176"
+      },
+      "forge": {
+        "path": "artifacts/simultaneous-deaths-native/forge/second/results/deathBatchLeyline.json",
+        "sha256": "81634f251ec0a4770a70fe2af76bff2b8b6ab93310382cad6aaf85b53cf35f49"
+      }
+    },
+    "deathBatchOpponentToken": {
+      "xmage": {
+        "path": "artifacts/simultaneous-deaths-native/xmage/first/results/deathBatchOpponentToken.json",
+        "sha256": "c1ba098333842cc6f5fa1050ed5d73a6626fbf4c3cd2b9cb079cd51b6b3ab08a"
+      },
+      "forge": {
+        "path": "artifacts/simultaneous-deaths-native/forge/second/results/deathBatchOpponentToken.json",
+        "sha256": "0b986ecfb5d7eba1e8d2935e699494c01b1de050c5de9386a11ec759b1842d29"
+      }
+    },
+    "deathBatchOverlap": {
+      "xmage": {
+        "path": "artifacts/simultaneous-deaths-native/xmage/first/results/deathBatchOverlap.json",
+        "sha256": "ef3dec381fb767dc022fbe994a9df90deeaf573c279ad10ecacc75b87a78d96d"
+      },
+      "forge": {
+        "path": "artifacts/simultaneous-deaths-native/forge/second/results/deathBatchOverlap.json",
+        "sha256": "c6b86bb164c2721834fe97624bdd48e8331972b8e5abbde06aeba3cbf181b6c3"
+      }
+    },
+    "deathBatchRip": {
+      "xmage": {
+        "path": "artifacts/simultaneous-deaths-native/xmage/first/results/deathBatchRip.json",
+        "sha256": "7e2a5359586f7ecd925a9af718f7dbf377f054a68a4b537759bb75da9b4f2a21"
+      },
+      "forge": {
+        "path": "artifacts/simultaneous-deaths-native/forge/second/results/deathBatchRip.json",
+        "sha256": "c26cb53de1e9814359b451db14cc0090207980587976448350228d2c27d7c79a"
+      }
+    },
+    "deathBatchSelfToken": {
+      "xmage": {
+        "path": "artifacts/simultaneous-deaths-native/xmage/first/results/deathBatchSelfToken.json",
+        "sha256": "2ab18b71873a0aa495a97ea8b5db12b3638b5a8e1ddb945a393520416a3377a4"
+      },
+      "forge": {
+        "path": "artifacts/simultaneous-deaths-native/forge/second/results/deathBatchSelfToken.json",
+        "sha256": "cb3e834f6623d53f60000117498e9440568d5b743b42f18b1d396d27a151c7fd"
+      }
+    }
+  },
+  "new_shared_native_comparison_complete": true,
+  "limits": [
+    "Same-controller death triggers here have identical effects; physical-copy ordering of distinguishable triggers is not established.",
+    "Departing replacement sources and the original Fracturing Gust interactions still require additional mechanics.",
+    "No whole-card/deck or full M1\u2013M7 qualification."
+  ],
+  "full_goal_complete": false
+}

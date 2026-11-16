@@ -1,0 +1,17 @@
+{
+  "scope": "Nine project-owned Price of Progress scenarios executed through pinned engines. Original pre-loss and final states compared; no full-card certification.",
+  "inputs": [
+    "fixtures/price/priceBasics.json",
+    "fixtures/price/priceCasterLoses.json",
+    "fixtures/price/priceCountered.json",
+    "fixtures/price/priceDraw.json",
+    "fixtures/price/priceDualTypes.json",
+    "fixtures/price/priceMixed.json",
+    "fixtures/price/priceOpponentLoses.json",
+    "fixtures/price/priceOpponentTurn.json",
+    "fixtures/price/priceWastelandResponse.json"
+  ],
+  "comparison": "artifacts/differential/price-comparison.json",
+  "comparison_sha256": "f13848cd42497df218403aff0192e25f452104f1cad26339a63a7c813065bfd0",
+  "manifest": "artifacts/price-replays/manifest.json"
+}

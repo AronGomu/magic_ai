@@ -1,0 +1,155 @@
+# Native match client
+
+`mtg-play` is a Linux human-versus-bot client using the same
+`mtg_runner::session::Session`, compiled policy and match configuration as headless
+play. Start without arguments to select inputs:
+
+```sh
+cargo run -p mtg-desktop --features gui --bin mtg-play
+```
+
+## Select and review inputs
+
+**Validated decks** accepts paths to your text deck, the opponent's text deck, a
+play-admission catalog and an optional bot sideboard plan. Choose your seat and a
+reproducible unsigned 64-bit seed. Relative paths use the process's working
+directory. Text import supports MTGO/Goldfish quantity/name rows, `SB:` rows,
+`Sideboard` sections and a blank separator after main-deck cards. Deck files are
+edited externally; this is not a graphical deck builder.
+
+**Load and validate** reads files on a worker, parses both decks, checks catalog
+admission, validates every bot sideboard exchange against the registered pool,
+and checks that the engine has a playable definition for every card. Errors name
+the input and blocking cards or line. Unknown cards, unverified/illegal Legacy
+legality, unvalidated implementations, excessive copies, invalid deck sizes,
+unsupported definitions and bad plans all prevent Start. A raw Oracle metadata
+archive such as `data/oracle/catalog.json` is not a play-admission catalog.
+
+No qualified release catalog is shipped yet and no full deck is certified. The
+admission format is the existing `mtg_cards::Catalog` JSON, also consumed by
+`mtg-runner validate`. Its `cards` map stores each published name's `oracle_id`,
+`legacy_legal`, `copy_limit` and `implementation` (`unsupported`, `implemented`, or
+`validated`). These fields must come from completed qualification evidence;
+setting a flag does not itself qualify a card. The importer does not manufacture
+or promote support flags. Successful-admission tests use synthetic test catalogs
+only, without changing the project card matrix or release evidence.
+
+A bot plan uses the existing `mtg_policy::match_play::Plan` schema. For example,
+`{"play_first":true,"rules":[]}` keeps the registered deck between games. Optional
+rules use `when_seen_any`, `bring_in` and `take_out`; each exchange must fit the
+opponent's registered pool. Without a file the default plan keeps the deck and
+chooses to play first. The human gets the initial play/draw choice. Imported
+matches currently use limits of 10 games, 10,000 decisions per game and 10,000
+work units per bot decision. Limits produce technical failures, never invented
+Magic draws.
+
+Review deck counts/lists, seat and seed before **Start match**. **Loaded files**
+shows paths and SHA-256 hashes. Starting consumes those exact parsed contents and
+catalog, even if a source file changed afterward; load again to pick up edits.
+Changing any input or seat invalidates the ready snapshot. These file hashes are
+review information, not a persistent qualification certificate. Match recordings
+retain the final deck/configuration and engine/policy compatibility fingerprints;
+they do not archive the external catalog or its qualification provenance.
+
+**Development fixture** is a separate, explicitly labeled mode. It accepts an
+existing match-config JSON containing both decks, plans, seed and budgets and
+checks its registered pool and engine definitions without certifying legality.
+The existing direct launch remains available:
+
+```sh
+cargo run -p mtg-desktop --features gui --bin mtg-play -- --development fixtures/matches/featured-izzet-mirror.json one
+cargo run -p mtg-desktop --features gui --bin mtg-play -- --development fixtures/matches/forest-creatures.json two
+```
+
+The last argument selects the human seat. The other seat runs the configured
+compiled bot. **Choose another match** cooperatively cancels unfinished play,
+waits for the previous session worker to stop, then returns to selection. Save a
+completed match before returning; sessions are not kept in memory after return.
+
+## Playing a match
+
+The board displays life, mana, hands, library counts, controlled permanents,
+public graveyard/exile, stack and card state. Click cards or zone buttons to inspect
+them. Wide windows place choices beside the board; narrow windows place them
+above it in a scrollable page. Cards use text labels and state information; full
+Oracle text and art remain unfinished.
+
+Choose play/draw, keep or mulligan, then select and order cards to bottom. During
+priority, buttons show the engine's available lands, mana sources, spells and
+abilities. Selecting a source opens its typed target/payment controls. **Back to
+actions** cancels the form without applying an action. Mana abilities commit when
+chosen; casting and paid activations commit only when confirmed. Mana payment
+starts with a payable allocation and can be edited. Alternative costs explicitly
+select the returned land or exiled card and show any life cost. Replicate updates
+the total payment; divided damage uses per-target amounts.
+
+Turn controls select attackers, blockers, combat damage and cleanup discards.
+Resolution controls support ordered library/hand selections, surveil, searches,
+shuffle decisions, copy targets, attachment choices and payment while resolving.
+Legend choices and trigger ordering/targets use their dedicated engine prompts.
+Invalid choices report the engine error and retain the form for correction.
+At sideboarding, edit each registered card's main-deck count; remaining copies
+stay in the sideboard. The engine validates the complete partition before accepting
+it, and the opponent cannot see the pending exchange.
+
+**Private inspection** reveals opposing hands and between-game decks. It never
+changes observations or prompts passed to the bot. Disabling it immediately hides
+the privileged display and clears selected private cards. Every submitted action
+uses the exact session revision; stale submissions cannot apply to a later choice.
+
+## Worker, cancellation and saving
+
+A background worker owns the session and all bot work. Owned snapshots are
+coalesced to the latest frame, with a separate acknowledgement for each UI command.
+Actor observations are built outside the mailbox lock. The UI does not wait for
+game re-execution or match verification. Only one decision/query is outstanding
+from the native UI at a time.
+
+**Cancel session** requests a cooperative stop between engine steps. It is not a
+concession and does not create a game or match result. A game-finalization step
+may still be verifying when cancellation is requested; the UI remains responsive
+and disables further input. Closing the window also requests cancellation.
+Native thread termination cannot interrupt an arbitrary stuck engine instruction;
+an external watchdog for the interactive worker remains future work. Headless
+campaign watchdog/recovery behavior is unchanged.
+
+After a complete match, enter a recording filename and choose **Save verified
+replay**. Verification and writing run on the worker. Publication uses a temporary
+file in the destination directory followed by a hard link, so an existing file
+is never replaced and a partial temporary write is not published as the recording.
+Temporary export files are removed after success or failure. An export error
+leaves the completed match available for another filename. **Open replay** opens
+the saved file through ordinary deterministic verification; **Back to finished
+match** returns to the completed session.
+
+## Verified scope
+
+The live worker tests drive complete controlled matches, toggle inspection while
+preserving complete recording bytes, reject stale inputs and incomplete saves,
+verify cancellation and technical failures, and reject export overwrite attempts.
+Native UI tests use accessibility clicks and numeric input through `PlayApp` to
+complete a two-game controlled match, including a mulligan, mana and casting,
+combat, a sideboard exchange, verified export and narrow-window inspection/cancel.
+The recorded run has 606 UI choices, three creature casts and 15 combat-damage
+choices. Separate UI tests reproduce engine-validated alternative costs, divided
+damage, replicate payment, surveil and ordered library choices.
+
+```sh
+cargo test -p mtg-desktop --test live --test selection
+MAGIC_LIVE_GUI_ARTIFACTS=artifacts/my-live-ui cargo test -p mtg-desktop --features gui-tests --test play_gui --test decision_forms --test client_gui
+cargo run -p mtg-desktop --features gui-tests --example play_window_smoke -- MATCH_CONFIG.json /tmp/magic-live-window.png
+```
+
+The smoke probe saves a real native viewport at a human choice and closes only
+that window. Use a fresh screenshot path. The recorded X11/WGPU check runs in a
+private Xvfb display; its fixture lets the bot choose the starter before the human
+opening-hand prompt. Use `--selection` instead of a match configuration to capture the startup screen.
+Current evidence is indexed in `artifacts/import-client-evidence.json`; the prior
+complete-match UI checkpoint remains in `artifacts/live-client-evidence.json`.
+
+These automated interaction tests do not establish full M6 acceptance. A complete
+featured Legacy match through every relevant UI choice, an actual manual acceptance
+session, release-catalog qualification, runtime Wayland and screen-reader acceptance,
+stronger interruption handling, polish and Linux packaging remain open. All other
+M1–M7 requirements, full roster qualification and unresolved reference differences
+remain part of the original goal.

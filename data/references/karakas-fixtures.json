@@ -1,0 +1,18 @@
+{
+  "scope": "Ten project-owned Karakas and legend scenarios executed in both pinned engines; exact actual choices and checkpoint projections. No complete-card certification.",
+  "inputs": [
+    "fixtures/karakas/karakasBothControllers.json",
+    "fixtures/karakas/karakasBounceEnemy.json",
+    "fixtures/karakas/karakasBounceOwn.json",
+    "fixtures/karakas/karakasLegendNew.json",
+    "fixtures/karakas/karakasLegendOld.json",
+    "fixtures/karakas/karakasMana.json",
+    "fixtures/karakas/karakasSourceGone.json",
+    "fixtures/karakas/karakasStifled.json",
+    "fixtures/karakas/karakasTargetGone.json",
+    "fixtures/karakas/legendCreatures.json"
+  ],
+  "comparison": "artifacts/differential/karakas-comparison.json",
+  "comparison_sha256": "fa70dabf20920ad89e3c23fe0c932ad4a6f95d3a99b9af5c96c9d13c7f03df6c",
+  "manifest": "artifacts/karakas-replays/manifest.json"
+}

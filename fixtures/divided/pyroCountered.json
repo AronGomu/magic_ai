@@ -1,0 +1,124 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "pyroCountered",
+  "source": {
+    "engine": "project",
+    "revision": "divided-v1",
+    "file": "tools/adapters/{xmage,forge}/MagicAiDividedAdapterTest.java",
+    "method": "pyroCountered",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Pyrokinesis",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Grizzly Bears",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Craw Wurm",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Force of Negation",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Hydroblast",
+        "owner": "Two",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "CastDividedDamage": {
+          "spell": 1,
+          "assignments": [
+            {
+              "target": 4,
+              "amount": 4
+            }
+          ],
+          "payment": {
+            "Alternative": {
+              "ExileCard": {
+                "card": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "CastAlternative": {
+          "spell": 5,
+          "target": {
+            "Object": 8
+          },
+          "alternative": {
+            "ExileCard": {
+              "card": 6
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 1,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 1,
+      "progress": "Active"
+    },
+    {
+      "checkpoint": 5,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active"
+    }
+  ]
+}

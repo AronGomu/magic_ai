@@ -1,0 +1,138 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "ponderShuffle",
+  "source": {
+    "engine": "project",
+    "revision": "MagicCompRules-20261106",
+    "file": "crates/mtg-runner/tests/cantrips.rs",
+    "method": "ponderShuffle",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Ponder",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Grizzly Bears",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Craw Wurm",
+        "owner": "One",
+        "zone": "Library"
+      }
+    ]
+  },
+  "random_outcomes": [
+    0,
+    1,
+    0
+  ],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 1,
+          "mana": "Blue"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastSpell": {
+          "spell": 2,
+          "payment": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "Order": {
+              "cards": [
+                5,
+                3,
+                4
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "Shuffle": {
+              "shuffle": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 6,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "hand_sizes": [
+        1,
+        0
+      ],
+      "library_sizes": [
+        3,
+        0
+      ]
+    }
+  ]
+}

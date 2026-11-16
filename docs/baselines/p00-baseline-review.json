@@ -1,0 +1,23 @@
+{
+  "review": "Self-reviewed preservation baseline; existing whitespace retained byte-for-byte. No independent review.",
+  "existing_changed_paths": [
+    ".gitignore"
+  ],
+  "whitespace_check_exit": 2,
+  "whitespace_findings_by_file": {
+    "data/acquisition/201b9a099d96696877f4f65714a7faa04814a905f4badc876485bcf649aa7756": 1,
+    "data/acquisition/9766d5c0906d518678760518e7c76c3a745e5299461ef040cdb867958a9c393e": 80,
+    "data/acquisition/cbeea51fab0bba8001ca9d5b56ab7cf90848431a0b9e7cd5c91e600302b7017b": 6,
+    "data/acquisition/d7b9f94a104a4db88930e38d9e0fd3be57b6fe4c9188c8c3c51f065a71541c41": 5,
+    "data/acquisition/deckscout-index.html": 6,
+    "data/corpus/goldfish/public-assets/application.js": 2,
+    "data/rules/MagicCompRules-20261106.txt": 9459,
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-provenance.csv": 641,
+    "tools/adapters/forge/MagicAiBeanstalkAdapterTest.java": 1,
+    "tools/adapters/forge/MagicAiWarmBenchmarkTest.java": 1,
+    "tools/adapters/xmage/MagicAiWarmBenchmarkTest.java": 1
+  },
+  "no_build_outputs_in_index": true,
+  "large_artifacts": "Frozen binary/store excluded and individually inventoried; largest source/data files inspected.",
+  "source_scope": "All existing nonignored project files; no later-ticket implementation."
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "Five project-owned Force of Negation cases executed through unmodified pinned XMage and Forge engines; controlled projection comparison, not whole-card certification",
+  "inputs": [
+    "fixtures/negation/negationArtifact.json",
+    "fixtures/negation/negationIsCountered.json",
+    "fixtures/negation/negationLostTarget.json",
+    "fixtures/negation/negationManaOwnTurn.json",
+    "fixtures/negation/negationPitchBolt.json"
+  ],
+  "comparison": "artifacts/differential/negation-comparison.json",
+  "comparison_sha256": "afbd971a620f05f86dc513c1dda6db5f56437e6daee53105559fc1fb400735f5",
+  "manifest": "artifacts/negation-replays/manifest.json"
+}

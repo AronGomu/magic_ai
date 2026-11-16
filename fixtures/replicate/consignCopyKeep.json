@@ -1,0 +1,182 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "consignCopyKeep",
+  "source": {
+    "engine": "project",
+    "revision": "replicate-v1",
+    "file": "tools/adapters/{xmage,forge}/MagicAiReplicateAdapterTest.java",
+    "method": "consignCopyKeep",
+    "license": "project"
+  },
+  "setup": {
+    "active": "Two",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Mishra's Bauble",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Dragon's Rage Channeler",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Consign to Memory",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "Two",
+      "action": {
+        "CastSpell": {
+          "spell": 1,
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 4
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 5
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 6
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastReplicate": {
+          "spell": 3,
+          "target": {
+            "Object": 7
+          },
+          "times": 1,
+          "payment": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "CopyTarget": {
+              "target": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 15,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "PrecombatMain",
+      "hand_sizes": [
+        0,
+        0
+      ],
+      "library_sizes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

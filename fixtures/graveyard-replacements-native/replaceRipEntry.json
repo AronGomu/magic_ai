@@ -1,0 +1,131 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "replaceRipEntry",
+  "source": {
+    "engine": "project",
+    "revision": "replacement-native-v1",
+    "file": "crates/mtg-runner/tests/common/graveyard_replacements_native.rs",
+    "method": "replaceRipEntry",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Plains",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Plains",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Rest in Peace",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Consign to Memory",
+        "owner": "Two",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 1,
+          "mana": "White"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 2,
+          "mana": "White"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastSpell": {
+          "spell": 3,
+          "payment": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 7,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "PrecombatMain",
+      "creatures": [],
+      "hand_sizes": [
+        0,
+        1
+      ],
+      "library_sizes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://www.mtggoldfish.com/deck/8027952",
+    "status": 403,
+    "sha256": "6a7f4270b40c957b5a5cd7408462acd8d5a16312bb3a9b69744724616c396956",
+    "bytes": 5507
+  },
+  {
+    "url": "https://www.mtggoldfish.com/deck/download/8027952",
+    "status": 403,
+    "sha256": "d04a8b8226a066ae47bff60874cd7ae1a8c809832d42b7d1d4f6c5b84cd94f14",
+    "bytes": 5534
+  },
+  {
+    "url": "https://aetherhub.com/Events/Legacy/",
+    "status": 403,
+    "sha256": "dc4cab5685c8a7268e7a7283b6a213e5e8ecef31d2eba512bad6d7ceddeacb88",
+    "bytes": 5499
+  },
+  {
+    "url": "https://deckscout.fyi/mtgo/tournament/39703/",
+    "status": 200,
+    "sha256": "cbeea51fab0bba8001ca9d5b56ab7cf90848431a0b9e7cd5c91e600302b7017b",
+    "bytes": 1040420
+  },
+  {
+    "url": "https://api.scryfall.com/cards/named?exact=Lightning+Bolt",
+    "status": 400,
+    "sha256": "de65916d61173bbd7def16e31514db3bcb5cd2601854062675f5269bcf53197a",
+    "bytes": 297
+  }
+]

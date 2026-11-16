@@ -1,0 +1,68 @@
+{
+  "scope": "Stormchaser Talent controlled Class/token/targeted-trigger slice. Six independent XMage/Forge comparisons agree; full interaction/card/deck certification pending.",
+  "oracle_snapshot": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+  "oracle_snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+  "card": {
+    "oracle_id": "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+    "name": "Stormchaser's Talent",
+    "layout": "class",
+    "type_line": "Enchantment \u2014 Class",
+    "mana_cost": "{U}",
+    "keywords": [],
+    "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nWhen this Class enters, create a 1/1 blue and red Otter creature token with prowess.\n{3}{U}: Level 2\nWhen this Class becomes level 2, return target instant or sorcery card from your graveyard to your hand.\n{5}{U}: Level 3\nWhenever you cast an instant or sorcery spell, create a 1/1 blue and red Otter creature token with prowess.",
+    "faces": [
+      {
+        "name": "Stormchaser's Talent",
+        "type_line": "Enchantment \u2014 Class",
+        "mana_cost": "{U}",
+        "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nWhen this Class enters, create a 1/1 blue and red Otter creature token with prowess.\n{3}{U}: Level 2\nWhen this Class becomes level 2, return target instant or sorcery card from your graveyard to your hand.\n{5}{U}: Level 3\nWhenever you cast an instant or sorcery spell, create a 1/1 blue and red Otter creature token with prowess.",
+        "power": null,
+        "toughness": null
+      }
+    ]
+  },
+  "reference_sources": [
+    {
+      "file": ".tmp/references/xmage/Mage.Sets/src/mage/cards/s/StormchasersTalent.java",
+      "sha256": "65b693e8aa9f3759b3ea8562a75b3b4154ed3c8e3e4d5600322512dfdfc9f829"
+    },
+    {
+      "file": ".tmp/references/xmage/Mage/src/main/java/mage/game/permanent/token/OtterProwessToken.java",
+      "sha256": "8a51feaff6d0005bb759402027e7199b4a0de1da3358c846ec9967f48d755f88"
+    },
+    {
+      "file": ".tmp/references/forge/forge-gui/res/cardsfolder/s/stormchasers_talent.txt",
+      "sha256": "4cd78fdb017a009283984362b5b30be220c0b9c24da9b55ff0085cfa7ef54003"
+    },
+    {
+      "file": ".tmp/references/forge/forge-gui/res/tokenscripts/ur_1_1_otter_prowess.txt",
+      "sha256": "5a6d4722eb9de6c341a56e99ef87429089cfaedef1c78e88175e3be76b80a211"
+    }
+  ],
+  "rules": [
+    "717.2a",
+    "717.2b",
+    "717.2d",
+    "603.3b",
+    "603.3d",
+    "608.2b",
+    "400.7"
+  ],
+  "token": {
+    "name": "Otter Token",
+    "colors": [
+      "Blue",
+      "Red"
+    ],
+    "subtypes": [
+      "Otter"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "abilities": [
+      "Prowess"
+    ]
+  },
+  "comparison": "artifacts/differential/talent-comparison.json",
+  "comparison_sha256": "ba2936f1c8e400831e8a7f976a5d912b72c1de657775aa425bf82dd7a7d80d0e"
+}

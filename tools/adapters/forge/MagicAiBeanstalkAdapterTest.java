@@ -1,0 +1,83 @@
+package forge.ai.simulation;
+import com.google.gson.*;
+import forge.ai.AITest;
+import forge.ai.ComputerUtil;
+import forge.game.Game;
+import forge.game.card.Card;
+import forge.game.phase.PhaseType;
+import forge.game.player.Player;
+import forge.game.zone.ZoneType;
+import forge.game.spellability.*;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+import static org.testng.Assert.*;
+
+/** Original Beanstalk entry and mana-value cast triggers; derived from project-owned Thrull/Drake triggers, target candidates and exchange/sacrifice execution. */
+public class MagicAiBeanstalkAdapterTest extends AITest {
+    @DataProvider(name="cases") public Object[][] cases()throws Exception{
+        try(java.util.stream.Stream<Path> paths=Files.list(Paths.get(System.getProperty("magicai.scenarios")))){return paths.filter(p->p.toString().endsWith(".json")).sorted().map(p->new Object[]{p}).toArray(Object[][]::new);}
+    }
+    private void resolveTop(Game game){game.getStack().resolveStack();game.getAction().checkStateEffects(false,new HashSet<>());game.getStack().addAllTriggeredAbilitiesToStack();}
+    private JsonObject projection(Game game,Player one,Player two){
+        JsonObject result=new JsonObject();JsonArray players=new JsonArray();players.add(normalize(one));players.add(normalize(two));result.add("players",players);JsonArray sizes=new JsonArray();sizes.add(one.getCardsIn(ZoneType.Library).size());sizes.add(two.getCardsIn(ZoneType.Library).size());result.add("library_sizes",sizes);result.addProperty("stack_size",game.getStack().size());
+        List<String> owners=new ArrayList<>();for(Card p:game.getCardsIn(ZoneType.Battlefield))owners.add(p.getName()+"|"+(p.getOwner()==one?"One":"Two")+"|"+(p.getController()==one?"One":"Two"));Collections.sort(owners);result.add("permanent_owners",new Gson().toJsonTree(owners));List<String> controllers=new ArrayList<>();for(forge.game.spellability.SpellAbilityStackInstance item:game.getStack())controllers.add(item.getSpellAbility().getActivatingPlayer()==one?"One":"Two");Collections.reverse(controllers);result.add("stack_controllers",new Gson().toJsonTree(controllers));return result;
+    }
+    @Test(dataProvider="cases") public void runScenario(Path input)throws Exception{
+        JsonObject scenario=JsonParser.parseString(Files.readString(input)).getAsJsonObject();String name=scenario.get("name").getAsString();Map<String,String> hashes=new HashMap<>();
+        hashes.put("beanEntry","943981420903842039e38f290d4271be97525b472b12dc76dd770b5ffc71aefd");
+        hashes.put("beanEntryOrb","8d640cb05ccc57ae68aa434b6c4c894459e67cb05af394ff12de102d29fed7b9");
+        hashes.put("beanEntryThrull","98a0fe3c56f6b7ec7a593bad137fb8ff16d3b163b9f0d318b06a3f37166c1c43");
+        hashes.put("beanForceAlternate","d9e5a78589b483d6988c4bd52a9d0124e56b4e2f806ad0d9141d70246af7c704");
+        hashes.put("beanForcePaid","ff293d07bc3daf93dc428551d297e77083f3f3787a1a2c0f9e919dc671e66cd7");
+        hashes.put("beanMultipleForce","41cf9280c3f6cea0725605f8b74abca2a224e078089b98d0d09646b794786402");
+        hashes.put("beanNegationAlternate","6cb81a8326e22c38a5ade97595a7bd6a9c5c7fb8fbd864807ce9d90c10f0048b");
+        hashes.put("beanOpponentForce","7aaa3134d815479766f94ad07e20a109fbee6e606c5ba04fa0f89c2a244b8f8a");
+        StringBuilder digest=new StringBuilder();for(byte b:java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(input)))digest.append(String.format("%02x",b&255));assertEquals(hashes.get(name),digest.toString());
+        Game game=initAndCreateGame();Player one=game.getPlayers().get(0),two=game.getPlayers().get(1);one.setLife(20,null);two.setLife(20,null);game.getPhaseHandler().devModeSet(PhaseType.MAIN1,one);
+        List<Card> cards=new ArrayList<>();for(JsonElement e:scenario.getAsJsonObject("setup").getAsJsonArray("objects")){JsonObject o=e.getAsJsonObject();Card card=addCardToZone(o.get("card").getAsString(),o.get("owner").getAsString().equals("One")?one:two,ZoneType.valueOf(o.get("zone").getAsString()));card.setSickness(false);cards.add(card);}
+        
+        int entry=scenario.getAsJsonArray("assertions").get(0).getAsJsonObject().get("checkpoint").getAsInt();int index=0,passes=0;JsonObject afterEntry=null;
+        for(JsonElement e:scenario.getAsJsonArray("decisions")){
+            JsonObject d=e.getAsJsonObject();Player actor=d.get("actor").getAsString().equals("One")?one:two;JsonElement raw=d.get("action");
+            if(raw.isJsonPrimitive()){assertEquals(raw.getAsString(),"Pass");passes++;if(passes==2){resolveTop(game);passes=0;}}
+            else {
+                passes=0;JsonObject a=raw.getAsJsonObject();
+                if(a.has("TapForMana")){Card land=cards.get(a.getAsJsonObject("TapForMana").get("source").getAsInt()-1);SpellAbility mana=land.getManaAbilities().get(0);mana.setActivatingPlayer(actor);assertTrue(ComputerUtil.playNoStack(actor,mana,game,false));}
+                else if(a.has("OrderTriggers")){assertEquals(game.getStack().size()-2,a.getAsJsonObject("OrderTriggers").getAsJsonArray("abilities").size());}
+                else if(!a.has("ChooseTriggerTarget")){
+                    String kind=a.has("CastAlternative")?"CastAlternative":a.has("CastMode")?"CastMode":a.has("Cast")?"Cast":a.has("CastSpell")?"CastSpell":"CastCreature";JsonObject spec=a.getAsJsonObject(kind);Card card=cards.get(spec.get("spell").getAsInt()-1);SpellAbility spell=card.getFirstSpellAbility();if(kind.equals("CastAlternative")){List<SpellAbility> alternatives=forge.game.GameActionUtil.getAlternativeCosts(spell,actor,true);assertEquals(alternatives.size(),1);spell=alternatives.get(0);}spell.setActivatingPlayer(actor);SpellAbility stackTarget=game.getStack().isEmpty()?null:game.getStack().peekAbility();
+                    assertTrue(spell.canPlay(), "Native cast legality: " + card.getName());
+                    assertTrue(ComputerUtil.handlePlayingSpellAbility(actor,spell,playing->{
+                        for(SpellAbility part=playing;part!=null;part=part.getSubAbility())if(part.usesTargeting()){
+                            part.resetTargets();JsonObject target=spec.getAsJsonObject("target");
+                            if(target.has("Player"))part.getTargets().add(target.get("Player").getAsString().equals("One")?one:two);
+                            else {assertNotNull(stackTarget);part.getTargets().add(stackTarget);}
+                        }
+                        assertTrue(game.getStack().hasLegalTargeting(playing));
+                    }));game.getStack().addAllTriggeredAbilitiesToStack();
+                }
+            }
+            index++;if(index==entry)afterEntry=projection(game,one,two);
+        }
+        assertNotNull(afterEntry);assertEquals(game.getStack().size(),0);JsonObject result=projection(game,one,two);result.addProperty("scenario",name);result.add("after_event",afterEntry);result.addProperty("outcome",one.hasWon()?"Winner:One":two.hasWon()?"Winner:Two":game.isGameOver()?"Draw":"Active");
+        Path output=Paths.get(System.getProperty("magicai.output"));Files.createDirectories(output);Files.write(output.resolve(input.getFileName()),new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(result).getBytes(StandardCharsets.UTF_8));
+    }
+    private JsonObject normalize(Player player) {
+        List<String> hand=new ArrayList<>(),graveyard=new ArrayList<>(),battlefield=new ArrayList<>(),creatures=new ArrayList<>();
+        for(Card card:player.getCardsIn(ZoneType.Hand))hand.add(card.getName());
+        for(Card card:player.getCardsIn(ZoneType.Graveyard))graveyard.add(card.getName());
+        for(Card card:player.getCardsIn(ZoneType.Battlefield)) {
+            battlefield.add(card.getName()+"|"+card.isTapped());
+            if(card.isCreature())creatures.add(card.getName()+"|"+card.getNetPower()+"|"+card.getNetToughness()+"|"+card.getDamage());
+        }
+        Collections.sort(hand);Collections.sort(graveyard);Collections.sort(battlefield);Collections.sort(creatures);
+        Gson gson=new Gson();JsonObject result=new JsonObject();result.addProperty("life",player.getLife());
+        List<String> exile=new ArrayList<>();
+        for(Card card:player.getCardsIn(ZoneType.Exile))exile.add(card.getName());
+        Collections.sort(exile);result.add("exile",gson.toJsonTree(exile));
+        result.add("hand",gson.toJsonTree(hand));result.add("graveyard",gson.toJsonTree(graveyard));result.add("battlefield",gson.toJsonTree(battlefield));result.add("creatures",gson.toJsonTree(creatures));return result;
+    }
+}

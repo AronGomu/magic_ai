@@ -1,0 +1,242 @@
+{
+  "schema": 3,
+  "flow": "Turns",
+  "name": "firstStrikeBoth",
+  "source": {
+    "engine": "xmage",
+    "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "file": "Mage.Tests/src/test/java/org/mage/test/combat/FirstStrikeTest.java",
+    "method": "firstStrikeBoth",
+    "license": "MIT"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Anaba Bodyguard",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Dragon's Eye Sentry",
+        "owner": "Two",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "DeclareAttackers": {
+          "attackers": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "DeclareBlockers": {
+          "blocks": [
+            {
+              "blocker": 2,
+              "attacker": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "AssignCombatDamage": {
+          "assignments": [
+            {
+              "source": 1,
+              "damage": [
+                {
+                  "recipient": {
+                    "Object": 2
+                  },
+                  "amount": 2
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "AssignCombatDamage": {
+          "assignments": [
+            {
+              "source": 2,
+              "damage": [
+                {
+                  "recipient": {
+                    "Object": 1
+                  },
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "AssignCombatDamage": {
+          "assignments": []
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "AssignCombatDamage": {
+          "assignments": []
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 12,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "FirstStrikeDamage",
+      "creatures": [
+        {
+          "object": 1,
+          "power": 2,
+          "toughness": 3,
+          "damage": 1
+        },
+        {
+          "object": 2,
+          "power": 1,
+          "toughness": 3,
+          "damage": 2
+        }
+      ]
+    },
+    {
+      "checkpoint": 16,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "CombatDamage",
+      "creatures": [
+        {
+          "object": 1,
+          "power": 2,
+          "toughness": 3,
+          "damage": 1
+        },
+        {
+          "object": 2,
+          "power": 1,
+          "toughness": 3,
+          "damage": 2
+        }
+      ]
+    },
+    {
+      "checkpoint": 20,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "PostcombatMain",
+      "creatures": [
+        {
+          "object": 1,
+          "power": 2,
+          "toughness": 3,
+          "damage": 1
+        },
+        {
+          "object": 2,
+          "power": 1,
+          "toughness": 3,
+          "damage": 2
+        }
+      ]
+    }
+  ]
+}
