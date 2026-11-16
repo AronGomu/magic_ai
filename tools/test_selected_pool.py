@@ -28,6 +28,19 @@ class Dependencies(unittest.TestCase):
         self.assertEqual(len(result['edges']), 2)
         self.assertFalse(result['closure_verified'])
 
+    def test_name_predicate_does_not_expand_playable_pool(self):
+        objects = {'a': card('a', 'A', text='Unless you control a creature named B.', parts=[part('b', 'B', 'combo_piece')]),
+                   'b': dict(card('b', 'B'), type_line='Creature')}
+        result = dependency_graph({'a'}, objects)
+        self.assertEqual(result['objects'], ['a'])
+        self.assertEqual(len(result['metadata_links_not_followed']), 1)
+
+    def test_named_helper_face_resolves_parent_identity(self):
+        helper = card('r', 'The Ring // The Ring Tempts You', 'double_faced_token')
+        helper['card_faces'] = [{'name': 'The Ring'}, {'name': 'The Ring Tempts You'}]
+        objects = {'a': card('a', 'A', text='The Ring tempts you.'), 'r': helper}
+        self.assertEqual(dependency_graph({'a'}, objects)['objects'], ['a', 'r'])
+
     def test_missing_printing_never_substitutes_same_name(self):
         objects = {'a': card('a', 'Producer', parts=[part('missing', 'Token')]),
                    't': card('t', 'Token', 'token')}
@@ -58,6 +71,12 @@ class Dependencies(unittest.TestCase):
         objects = {'a': card('a', 'A', text='The Ring tempts you.'),
                    'r': card('r', 'The Ring', 'emblem'), 's': card('s', 'The Ring', 'emblem')}
         self.assertEqual(dependency_graph({'a'}, objects)['missing'][0]['candidates'], ['r', 's'])
+
+    def test_generated_dungeon_face_follows_room_tokens_not_producers(self):
+        helper = card('d', 'Undercity // The Initiative', 'double_faced_token', parts=[part('t', 'Treasure'), part('p', 'Producer', 'combo_piece')])
+        helper['card_faces'] = [{'name': 'Undercity', 'oracle_text': 'Stash — Create a Treasure token.'}, {'name': 'The Initiative'}]
+        objects = {'d': helper, 't': card('t', 'Treasure', 'token'), 'p': card('p', 'Producer')}
+        self.assertEqual(dependency_graph({'d'}, objects)['objects'], ['d', 't'])
 
     def test_cycles_terminate(self):
         objects = {'a': card('a', 'A', parts=[part('b', 'B', 'meld_part')]),
@@ -128,6 +147,11 @@ class CapturedPoolIntegration(unittest.TestCase):
         self.assertEqual(len(pool['inclusion']), 4778)
         self.assertFalse(pool['accepted'])
         self.assertFalse(pool['dependencies']['closure_verified'])
+        self.assertEqual(pool['dependencies']['missing'], [])
+        self.assertTrue(pool['printing_pagination_review']['complete_returned_pagination'])
+        eligible = [o for o in pool['observed_scope_review']['observations'] if o['status'] == 'eligible_observed']
+        self.assertTrue(eligible)
+        self.assertTrue(all(o['legality'] == 'legal_in_reviewed_window' for o in eligible))
         for variant, expected in pool['variants'].items():
             with self.subTest(variant=variant):
                 self.assertEqual(admissions[variant]['resolved'], expected)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a proposed scope envelope, never a production admission catalog.
 
-All captured variants are retained because historical inclusion is unresolved.
+All captured variants are retained; reviewed observed inclusion is reported separately.
 Forward metadata and rule references are dependency evidence, not certification.
 """
 import argparse
@@ -13,6 +13,8 @@ import re
 
 from bs4 import BeautifulSoup
 from build_oracle_catalog import name_key, read_cards
+from recover_selected_pool import printing_identity
+from selected_pool_review import scope_review, ban_ledger, release_evidence, event_legality, semantic_review, verify_printing_pages, apply_mtgo_release
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path('data/selected-pool')
@@ -46,6 +48,8 @@ def dependency_graph(roots, objects, printing_aliases=None):
     by_name = {}
     for i, c in objects.items():
         by_name.setdefault(name_key(c['name']), set()).add(i)
+        for face in c.get('card_faces', []):
+            by_name.setdefault(name_key(face['name']), set()).add(i)
     edges, ignored, missing, faces = [], [], [], []
     visited = set()
     queue = sorted(roots)
@@ -59,18 +63,29 @@ def dependency_graph(roots, objects, printing_aliases=None):
             faces.append({'source': i, 'face_index': n, 'name': face['name'],
                           'oracle_hash': canonical(face), 'identity': i})
         # Shared token all_parts backlinks describe other producers, not effects.
-        if c.get('layout') in ('token', 'double_faced_token', 'emblem'):
-            continue
+        generated = c.get('layout') in ('token', 'double_faced_token', 'emblem')
         text = '\n'.join(f.get('oracle_text', '') for f in c.get('card_faces') or [c])
         for part in c.get('all_parts', []):
             target = printings.get(part['id'])
             if target == i:
                 continue
+            mentions_name = part['name'].casefold() in text.casefold()
+            target_card = objects.get(target, {})
+            helper = (target_card.get('type_line') in ('Card', 'Dungeon')
+                      or target_card.get('layout') in ('token', 'double_faced_token', 'emblem'))
+            # A name/type predicate or library search does not create a playable
+            # definition. Existing game/sideboard cards are already in the union.
             semantic = (part.get('component') in ('token', 'meld_part', 'meld_result')
-                        or part['name'].casefold() in text.casefold())
+                        or (mentions_name and (target is None or helper or re.search(r'\b(?:create[sd]?|creating)\b|\bconjure\b', text, re.I))))
+            if generated:
+                # Generated objects can themselves generate objects (dungeon
+                # rooms, emblems, token triggers). Inspect their effects without
+                # following producer backlinks or siblings from those producers.
+                semantic = part.get('component') == 'token' and mentions_name
             row = {'source': i, 'printing_id': part['id'], 'name': part['name'],
                    'component': part.get('component'), 'target': target}
             if not semantic:
+                row['disposition'] = 'name/type predicate, existing-card search, or unrelated metadata; no new object created'
                 ignored.append(row)
                 continue
             if target is None:
@@ -131,7 +146,7 @@ def assess_list(cards, pool):
             if row is None:
                 reasons.add('outside_proposed_pool')
                 continue
-            if row['legality'] != 'legal':
+            if row['legality'] not in ('legal', 'legal_in_reviewed_window'):
                 reasons.add(row['legality'])
             if not row['whole_card_support_certified']:
                 reasons.add('unsupported_or_unqualified')
@@ -169,13 +184,19 @@ def build(root=ROOT):
     load('data/rules/tournament-manifest.json')
     raw('tools/build_selected_pool.py')
     raw('tools/test_selected_pool.py')
+    raw('tools/recover_selected_pool.py')
+    raw('tools/selected_pool_review.py')
+    raw('tools/test_selected_pool_recovery.py')
+    raw('docs/GRILL_2026_11_14_rust_mtg/ANSWERS.md')
     bulk = 'data/oracle/oracle-cards-20261114220204.jsonl.gz'
     manifest = load(bulk + '.manifest.json')
     if digest(raw(bulk)) != manifest['sha256']:
         raise ValueError('Bulk source hash mismatch')
     objects = {c.get('oracle_id', c['id']): c for c in read_cards(root / bulk)}
+    printing_evidence = [(c, bulk) for c in objects.values()]
     printing_aliases = {c['id']: i for i, c in objects.items()}
     objects.update(catalog['objects'])  # retains pinned supplemental token records
+    printing_evidence.extend((c, 'data/oracle/bulk-catalog.json') for c in catalog['objects'].values())
     for source in catalog['supplemental_reference_sources']:
         path = 'data/oracle/responses/' + digest(source['url'].encode()) + '.json'
         data = raw(path)
@@ -195,6 +216,7 @@ def build(root=ROOT):
         i = c.get('oracle_id', c['id'])
         printing_aliases[c['id']] = i
         objects.setdefault(i, c)
+        printing_evidence.append((c, str(path.relative_to(root))))
     # Catalog records themselves are pinned above; bind acquisition provenance too.
     raw('data/oracle/catalog.json')
     sources = load('data/selected-pool/sources/manifest.json')
@@ -230,6 +252,47 @@ def build(root=ROOT):
             i = c.get('oracle_id', c['id'])
             objects.setdefault(i, c)
             printing_aliases[c['id']] = i
+    recovered = {}
+    for directory in ('references-complete', 'printings-final', 'announcements', 'release-notes', 'mtgo-release'):
+        base = 'data/selected-pool/recovery/' + directory
+        receipts = load(base + '/manifest.json')
+        recovered[directory] = receipts
+        for receipt in receipts:
+            data = raw(base + '/' + receipt['path'])
+            if receipt['status'] != 200 or digest(data) != receipt['sha256']:
+                raise ValueError('Recovered primary evidence failed integrity: ' + receipt['url'])
+            if directory in ('announcements', 'release-notes', 'mtgo-release'):
+                continue
+            value = json.loads(data)
+            captured_cards = value['data'] if value.get('object') == 'list' else [value]
+            for c in captured_cards:
+                if c.get('object') != 'card':
+                    raise ValueError('Recovered response is not card data')
+                i = printing_identity(c)
+                if i is None:
+                    if c.get('layout') == 'art_series':
+                        continue
+                    raise ValueError('Ambiguous recovered printing identity')
+                printing_evidence.append((c, base + '/' + receipt['path']))
+                printing_aliases[c['id']] = i
+                objects.setdefault(i, c)
+    for path in ('release-query-identities.json', 'printings-final/first-releases.json'):
+        raw('data/selected-pool/recovery/' + path)
+    pagination_review = verify_printing_pages(recovered['printings-final'],
+        lambda p: (root / 'data/selected-pool/recovery/printings-final' / p).read_bytes(),
+        json.loads((root / 'data/selected-pool/recovery/release-query-identities.json').read_bytes()),
+        json.loads((root / 'data/selected-pool/recovery/printings-final/first-releases.json').read_bytes()))
+    announcements = {s['effective_date']: (root / 'data/selected-pool/sources' / s['path']).read_bytes()
+                     for s in sources if 'effective_date' in s}
+    dates = ['2026-03-23', '2026-05-18', '2026-06-29']
+    for date, receipt in zip(dates, recovered['announcements']):
+        announcements[date] = (root / 'data/selected-pool/recovery/announcements' / receipt['path']).read_bytes()
+    ledger = ban_ledger(announcements, (root / 'data/rules/MTG_MTR_2026_Feb27_EN.txt').read_text(), banned)
+    releases = release_evidence(printing_evidence)
+    mtgo_receipt = recovered['mtgo-release'][0]
+    mtgo_source = 'data/selected-pool/recovery/mtgo-release/' + mtgo_receipt['path']
+    platform_corrections = apply_mtgo_release(releases, printing_evidence, (root / mtgo_source).read_bytes(), mtgo_source)
+    scope = scope_review(inventory)
     union = inventory['union']
     variants = union['variants']
     if not variants:
@@ -246,7 +309,7 @@ def build(root=ROOT):
         match = re.search(r'^' + re.escape(number) + r'\.? .+$', rules_text, re.MULTILINE)
         if match is None:
             raise ValueError('Pinned rule definition missing: ' + number)
-        affected = [r for r in graph['missing'] if r['name'] == name]
+        affected = [r for r in graph['edges'] + graph['missing'] if r['name'] == name]
         if affected:
             graph['rule_defined_dependencies'].append({
                 'name': name, 'rule': number, 'definition': match.group(),
@@ -255,8 +318,30 @@ def build(root=ROOT):
                 'oracle_identity': None, 'playable_definition': False})
             for row in affected:
                 row['semantic_definition'] = 'rules:' + number
-                row['printing_still_unavailable'] = True
+                row['printing_still_unavailable'] = row.get('target') is None
 
+    graph['semantic_review_matrix'] = semantic_review(roots, objects, graph, rules_text, digest)
+    graph['inline_object_descriptors'] = [
+        {'source': i, 'category': h['category'], 'effect_text': effect,
+         'effect_hash': digest(effect.encode()), 'definition_kind': 'symbolic_Oracle_effect',
+         'rules': h['rules'], 'deck_admissible': False}
+        for i, row in graph['semantic_review_matrix']['rows'].items()
+        for h in row['categories'] if h['category'] in ('token_generation', 'emblem', 'copy_or_variable_object', 'keyword_generated_tokens')
+        for effect in h['evidence']]
+    graph['exact_reference_discovery_complete'] = not graph['missing']
+
+    event_statuses = {}
+    for observation in scope['observations']:
+        statuses = {}
+        for entries in variants[observation['variant_id']]['cards'].values():
+            for i in entries:
+                status = event_legality(i, objects[i], observation['event_date'], observation['platform'], releases, ledger)
+                statuses[i] = status
+                event_statuses.setdefault(i, set()).add(status)
+        observation['legality_counts'] = dict(Counter(statuses.values()))
+        observation['legality_issues'] = [{'oracle_id': i, 'status': status} for i, status in sorted(statuses.items())
+                                          if status != 'legal_in_reviewed_window']
+        observation['legality'] = 'legal_in_reviewed_window' if not observation['legality_issues'] else 'requires_review'
     by_id = {r['oracle_id']: r for r in matrix['cards']}
     cards = {}
     for i in sorted(roots):
@@ -265,7 +350,10 @@ def build(root=ROOT):
                     'mechanic_review', 'tests', 'implementation', 'validation', 'remaining_interactions')}
         cards[i].update({'oracle_object_hash': canonical(c), 'name': c['name'],
                         'snapshot_legacy_legality': c.get('legalities', {}).get('legacy'),
-                        'legality': legality(c, banned), 'whole_card_support_certified': False,
+                        'legality': 'legal_in_reviewed_window' if event_statuses[i] == {'legal_in_reviewed_window'} else 'historical_requires_review',
+                        'event_legality_statuses': sorted(event_statuses[i]),
+                        'release_evidence': releases.get(i, {}),
+                        'whole_card_support_certified': False,
                         'semantic_review': 'pending', 'dependency_source': i})
     aliases = {}
     for name, i in catalog['names'].items():
@@ -296,14 +384,22 @@ def build(root=ROOT):
             'dependencies': graph,
             'dependency_objects': {i: {'name': objects[i]['name'], 'layout': objects[i]['layout'],
                                      'oracle_object_hash': canonical(objects[i]),
+                                     'definition_kind': 'rules_helper' if objects[i].get('type_line') == 'Card' else 'generated_or_referenced_object',
+                                     'deck_admissible': False,
                                      'oracle': {k: objects[i].get(k) for k in ('oracle_text', 'card_faces', 'type_line', 'keywords')}}
                                    for i in graph['objects'] if i not in roots},
             'reference_revisions': refs, 'input_hashes': inputs,
             'additional_reference_acquisition': acquisition,
+            'recovered_primary_acquisition': recovered,
+            'printing_pagination_review': pagination_review,
+            'official_platform_release_corrections': [i for i in platform_corrections if i in roots],
+            'observed_scope_review': scope,
+            'dated_legality_ledger': ledger,
             'legality_review': {'dated_findings': source_review, 'captured_official_banned_entries': banned,
-                               'candidate_ban_matches': [i for i, c in cards.items() if c['legality'] != 'historical_unverified'],
+                               'candidate_ban_matches': [i for i, c in cards.items() if name_key(c['name']) in {name_key(n) for n in ledger['named_bans']}],
                                'historical_verified': False,
-                               'missing': 'Complete effective-dated ban/release and paper/MTGO availability evidence for each event; present-day absence is insufficient'},
+                               'reviewed_interval': ledger['window'],
+                               'missing': 'Only event/platform/release exceptions remain unresolved; see observed_scope_review.observations legality_issues'},
             'ranking_review': inventory['ranking_review'],
             'inclusion': [{'source': c['source'], 'variant_id': c['variant_id'],
                            'exact_selected_membership': c['disposition']['exact_selected_membership'],
@@ -312,9 +408,9 @@ def build(root=ROOT):
                            'status': c['disposition']['status'], 'reasons': c['disposition']['reasons']}
                           for c in inventory['candidates']],
             'blockers': [
-                'Ranking exact capture time and source rolling cutoff not recovered; later rosters cannot establish earlier publication',
-                'All 4778 S01 historical observations unresolved; exact taxonomy/event/platform evidence still missing where flagged',
-                'Historical legality/release/platform evidence incomplete; snapshot legal is not historical legal',
+                'Declared observed dataset uses captured top20 IDs and calendar event window; precise historical rolling ranking boundary remains unverified provenance',
+                'Exact top20 membership, platform and published-size exceptions remain unresolved where observed_scope_review flags them; all candidates retained',
+                'Event-specific legality exceptions remain in observed_scope_review; dated ban ledger and identity/platform release evidence resolve the other records',
                 'Semantic review of every root and dependency pending, including copies, choices, generic tokens and outside-game objects',
                 'Bounded mechanic/test evidence is not whole-card support; no production play catalog or qualification promotion',
             ]}
@@ -352,11 +448,25 @@ def build(root=ROOT):
                'dependency_edges': len(graph['edges']), 'missing_dependencies': len(graph['missing']),
                'legality': dict(sorted(Counter(c['legality'] for c in cards.values()).items())),
                'accepted_lists': sum(r['accepted'] for r in admission.values()),
-               'accepted_pool': False}
+               'accepted_pool': False,
+               'scope_observation_counts': scope['counts'],
+               'eligible_observed_variants': len(scope['eligible_variants']),
+               'event_legality_counts': dict(Counter(o['legality'] for o in scope['observations']))}
     report = '# S02 proposed selected-pool report\n\n' + '\n'.join(f'- {k}: {v}' for k, v in summary.items())
     report += '\n\nAcceptance remains OPEN. This nonempty envelope preserves every captured variant, including unresolved taxonomy.\n\n'
     report += '\n'.join('- ' + b for b in pool['blockers']) + '\n'
-    return {'pool.json': encoded(pool), 'admission.json': encoded(admission),
+    blockers = {
+        'accepted': False,
+        'scope_exceptions': [o for o in scope['observations'] if o['status'] != 'eligible_observed'],
+        'legality_exceptions': [o for o in scope['observations'] if o['legality'] != 'legal_in_reviewed_window'],
+        'missing_exact_discovered_references': graph['missing'],
+        'semantic_policy_review': graph['semantic_review_matrix']['reviewed_category_policies'],
+        'semantic_per_card_review_pending': sorted(roots),
+        'mechanic_review_pending': sorted(i for i, row in cards.items() if row['mechanic_review'] != 'reviewed'),
+        'scope_boundary': scope['capture_time_limit'],
+        'qualification': 'No whole-card support or production admission promotion; existing bounded reviews remain bounded',
+    }
+    return {'pool.json': encoded(pool), 'admission.json': encoded(admission), 'blockers.json': encoded(blockers),
             'summary.json': encoded(summary), 'REPORT.md': report.encode()}
 
 

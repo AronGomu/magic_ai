@@ -1,5 +1,10 @@
 # S02 selected pool: proposed, acceptance open
 
+**Historical first-pass report.** The transport diagnosis, scope interpretation,
+legality results and missing-reference counts below are superseded by
+[the recovery implementation](RECOVERY.md). Original outputs/failures remain
+preserved; current output is `data/selected-pool/recovered-proposal/`.
+
 S02 implements offline tooling and publishes a reproducible **proposed envelope**,
 not an accepted freeze or a production play catalog. Source base is integrated
 P00/P01/S01/P02A (`git` parent of this ticket commit). No engine, registration,

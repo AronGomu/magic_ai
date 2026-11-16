@@ -43,3 +43,36 @@ pass, and deterministic S01/S02 rebuild verification passes. No native builds,
 shared engine/registration/matrix/review changes, other tickets, subagents,
 main merge or remote PR. Fresh evidence/failures are preserved in
 `artifacts/s02-validation/` and tracked validation logs.
+
+## Parent-requested implementation recovery — 2026-11-16
+
+The initial HTTP400/unavailable-reference conclusion was incorrect: every body
+explicitly rejected the generic requests User-Agent. An identified exact-UUID
+probe succeeded. Corrected acquisition now preserves 40 successful reference
+responses and all 164 returned printing pages for 139 Oracle identities. All 31
+initial dependency records are resolved/dispositioned: current discovered graph
+has 169 edges, 92 additional objects, 110 faces and zero missing references.
+Generated dungeon/emblem/token effects recurse without producer backlinks;
+name predicates/searches remain metadata. Original failures and outputs remain.
+
+The accepted plan requires all observed variants in a declared dataset, not
+per-list proof of publication at the precise ranking HTTP instant. Retaining the
+captured top20 IDs/order and explicit event/calendar/acquisition boundaries yields
+2,365 eligible observations / 1,584 variants. The full envelope still preserves
+all 2,577 variants and 1,309 identities. Secondary exact membership (2,233
+observations), unknown platforms (180), and one overlapping size anomaly remain
+explicit. No S01 evidence/disposition was rewritten.
+
+A dated February–October ban ledger, pinned bulk and identity/platform release
+evidence now support 4,598 observation-level legality results. The official MTGO
+November10 Star Trek launch resolves three apparent November11/tabletop-date
+conflicts; the remaining 180 legality exceptions have unknown platforms. Every
+eligible observation passes the reviewed event legality check. Whole-card support
+and runtime admission remain unchanged.
+
+See [recovery validation and exact blockers](../../docs/s02-selected-pool/RECOVERY.md)
+and `data/selected-pool/recovered-proposal/blockers.json`. All acceptance boxes
+remain open for parent validation: discovered references are complete, but full
+per-card semantic/matrix review and final scope-exception disposition remain.
+56 focused Python tests and deterministic S01/S02 verification pass. No native
+builds, other-owner edits, subagents, merge, remote or PR.
