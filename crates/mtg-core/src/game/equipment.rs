@@ -62,6 +62,17 @@ impl Game<'_> {
                 .values()
                 .filter(|o| {
                     o.controller == actor
+                        && targeting::permits(
+                            self.definitions,
+                            &self.snapshot,
+                            &targeting::Source::object(
+                                self.definitions,
+                                &self.snapshot,
+                                actor,
+                                source,
+                            ),
+                            Target::Object(o.id),
+                        )
                         && can_attach(self.definitions, &self.snapshot.state, source, o.id)
                 })
                 .map(|o| o.id)
@@ -99,7 +110,15 @@ pub(super) fn activate(
     payment: &[u16; 6],
 ) -> Result<(), Error> {
     let cost = equip_cost(defs, s, actor, source)?;
-    if !can_attach(defs, &s.state, source, target) || s.state.objects[&target].controller != actor {
+    if !can_attach(defs, &s.state, source, target)
+        || s.state.objects[&target].controller != actor
+        || !targeting::permits(
+            defs,
+            s,
+            &targeting::Source::object(defs, s, actor, source),
+            Target::Object(target),
+        )
+    {
         return Err(Error::Target);
     }
     validate_payment(cost, payment, &s.mana[actor.index()])?;

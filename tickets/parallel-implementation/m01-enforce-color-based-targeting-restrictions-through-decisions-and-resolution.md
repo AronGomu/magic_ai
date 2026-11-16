@@ -24,3 +24,13 @@ No Rust implementation has started. Target legality needs the targeting spell/ab
 Veil grants abilities to the fixed permanent object identities present at resolution (CR 611.2c). Later entrants do not gain them; fresh zone identities must not inherit them. Control changes do not remove the grant, but hexproof checks opponents relative to the protected permanent's current controller. Expire at cleanup. Test multi-target legality, source colors/controllers, own targeting, new entrants, control changes and fresh identities.
 
 All 14 methods in pinned XMage `HexproofPlayerTest` and `HexproofTest` passed. Originals, license, JUnit and receipts are in `artifacts/veil-reference-original/`. Rust translations remain pending. Some cases depend on Liliana, Ranger's Guile, Into the Void, static color hexproof or native AI: disposition them explicitly; substitutions do not constitute original translations. See [resume details](RESUME_2026_11_16.md).
+
+## Implementation handoff — 2026-11-16
+
+Implemented on the isolated M01 branch for parent review; acceptance boxes remain
+open until executable validation and live/native evidence are complete. The parent
+assignment confirms the missing behavior and grants shared targeting ownership.
+See [M01 implementation report](../../docs/M01.md) for the API contract, authored
+fixtures/tests, compatibility review, all fourteen original dispositions, fresh
+non-native receipts and exact pending native commands. No Veil/M02 implementation,
+P02C registration migration, qualification promotion, merge or PR performed.
