@@ -1,0 +1,7 @@
+{
+  "object": "error",
+  "code": 400,
+  "status": "bad_request",
+  "rule": "generic_user_agent",
+  "details": "Your User-Agent string is currently a default value supplied by your HTTP library. Please provide a custom User-Agent that identifies your application when accessing the Scryfall API."
+}
