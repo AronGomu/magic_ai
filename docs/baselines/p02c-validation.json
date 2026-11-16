@@ -1,0 +1,84 @@
+{
+  "base": "3082279714d4ca680d218b3261cb2ead2d587a72",
+  "acceptance": "pending native BUILD slot and parent review",
+  "native_build_slot": {
+    "owner": "R01",
+    "granted": false,
+    "cargo_rustc_maven_qt_compile_executed": false
+  },
+  "checks": [
+    {
+      "check": "tracked Rust legacy caller inventory",
+      "result": "pass",
+      "evidence": "legacy-inventory.json",
+      "before_callers": 4,
+      "remaining_callers": 0
+    },
+    {
+      "check": "focused Python coverage tests",
+      "result": "pass",
+      "tests": 6,
+      "log": "coverage-focused-01.log"
+    },
+    {
+      "check": "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "result": "pass",
+      "tests": 339,
+      "failures": 0,
+      "errors": 0,
+      "log": "python-full-01.log",
+      "limitation": "Read-only existing project target helpers, not P02C-compiled binaries"
+    },
+    {
+      "check": "historical verifier --mode historical",
+      "result": "pass",
+      "inputs": 94,
+      "evidence": "historical-verification.json",
+      "bindings": "historical-source-bindings.json"
+    },
+    {
+      "check": "strict verifier --mode strict",
+      "result": "expected rejection retained",
+      "exit_code": 1,
+      "log": "strict-current.stderr",
+      "reason": "Current runtime differs from historical seal; not counted as invariance acceptance"
+    },
+    {
+      "check": "rustfmt --edition 2024 --check (changed Rust files)",
+      "result": "pass",
+      "log": "rustfmt-check-final.log"
+    },
+    {
+      "check": "git diff --check",
+      "result": "pass"
+    },
+    {
+      "check": "Rust catalogue hash, composition and admission tests; workspace fmt/Clippy/tests; production replay preservation",
+      "result": "not run; pending BUILD slot",
+      "commands": "docs/baselines/P02C.md#exact-native-validation-when-r01-releases-the-slot"
+    }
+  ],
+  "existing_helper_binaries": {
+    "/home/aron/Projects/Magic_AI/target/debug/mtg-runner": "cb6cf578cc88a13aa145f1373d57be6e5b4c22e479f3c85e991d5430eb5b867c",
+    "/home/aron/Projects/Magic_AI/target/debug/examples/audit_revolt_upgrade": "ab28a7fdb36ec642c045be2bd8d539334c8c185a6b1374a62db80c9892c52bba"
+  },
+  "changed_source_hashes": {
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/lib.rs": "9e8859ba764b1009e636c0f84edee3d2da4b66f543b28db271761f1e0207f7ca",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/registration.rs": "24e8abffc5f5da224b8e0bc125693d656f721d24166ffbb0b12cf6717cce487d",
+    "crates/mtg-cards/tests/family_registration.rs": "2730e004eb9dea32659a50c856454d89e518085a056e4cab0c6de0d5bfd42d5c",
+    "tools/test_coverage_reconcile.py": "16531d654dd663fa19604140427998cd0c306acd14060d11ae06e315e88eacaf",
+    "tools/verify_coverage_reconcile.py": "d8b9093ecd0d7a5e259a6134535f4427b18c68ab44cab697162c3b1ae361c7f8"
+  },
+  "historical_inputs_read_only": true,
+  "historical_index_rewritten": false,
+  "core_targeting_edited": false,
+  "qualification_promoted": false,
+  "subagents": false,
+  "independent_review": "pending",
+  "artifacts_directory": "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088/artifacts/p02c",
+  "retro_proposals": "unapplied; returned in final chat"
+}

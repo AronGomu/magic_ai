@@ -1,0 +1,57 @@
+{
+  "directory": "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088/artifacts/p02c",
+  "files": {
+    "coverage-focused-01.log": {
+      "sha256": "8cabc7a38e44f8919aad2ba6323b48cfd0efc14d667a9e65d331434abaad075f",
+      "bytes": 104
+    },
+    "historical-source-bindings.json": {
+      "sha256": "c78e4c7db7a379a4849ef75b208ad238608e43a7d68893bafe9a537f90c121d9",
+      "bytes": 20778
+    },
+    "historical-verification.json": {
+      "sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb",
+      "bytes": 492
+    },
+    "historical-verification.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "legacy-inventory.json": {
+      "sha256": "530a39ee5f741112966f6fef8f2637131fbaaa9c6cfea06fa2aba2723e820295",
+      "bytes": 2788
+    },
+    "p02b-test-anchor-check.json": {
+      "sha256": "1cf1d9101fe16677294d2cddca3c9e501c1b1bfd299d040aeb831a921c7dfaa8",
+      "bytes": 85
+    },
+    "python-full-01.log": {
+      "sha256": "677336a87ff20eeac5ad11d0de14ef87db300e91cb5f87ba6dbf0398f97f29f8",
+      "bytes": 664
+    },
+    "rustfmt-apply.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "rustfmt-check-final.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "rustfmt-check.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "strict-current-exit.json": {
+      "sha256": "dfc484972a8b33f02c94cc51845356de124ea096e29e7ac3987b31aafdebf666",
+      "bytes": 165
+    },
+    "strict-current.stderr": {
+      "sha256": "f0680f8f3328958c8451a9f0034700239372659d51184f09391faf9b963d18c5",
+      "bytes": 885
+    },
+    "strict-current.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

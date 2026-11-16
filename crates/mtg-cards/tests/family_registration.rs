@@ -145,3 +145,61 @@ fn orphan_metadata_is_rejected_instead_of_overwriting_other_families() {
         RegistrationError::InvalidMetadata("Missing".into())
     );
 }
+
+#[test]
+fn contracted_catalogues_preserve_accepted_p02b_bytes() {
+    use sha2::{Digest, Sha256};
+
+    // Accepted P02B full serialization, including every auxiliary metadata field.
+    // Source identity changes independently; these are content hashes only.
+    for (definitions, expected) in [
+        (
+            mtg_cards::turn_scenario_definitions(),
+            "c41a79d689af229b521e21555cb23c16ae1d8c1fc7f57c91639282fd791a02f3",
+        ),
+        (
+            mtg_cards::damage_scenario_definitions(),
+            "31035fa5a3dc9ab3b515362e46684beea12e92285e2bb0bb6d2e37b286b7ac78",
+        ),
+    ] {
+        let bytes = serde_json::to_vec(&definitions).unwrap();
+        assert_eq!(format!("{:x}", Sha256::digest(bytes)), expected);
+    }
+}
+
+#[test]
+fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
+    let turns = mtg_cards::turn_scenario_definitions();
+    let damage = mtg_cards::damage_scenario_definitions();
+    assert_eq!(turns.len(), 104);
+    assert_eq!(
+        turns.nameable_cards().collect::<Vec<_>>(),
+        mtg_cards::nameable_card_names()
+            .iter()
+            .map(String::as_str)
+            .collect::<Vec<_>>()
+    );
+    for (name, definition) in damage.iter() {
+        if matches!(definition, Definition::CreatureFixture { .. }) {
+            assert!(!matches!(
+                turns.get(name),
+                Some(Definition::CreatureFixture { .. })
+            ));
+        } else {
+            assert_eq!(turns.get(name), Some(definition));
+        }
+    }
+    for card in [
+        "Fracturing Gust",
+        "Dauthi Voidwalker",
+        "Stitcher's Supplier",
+        "Zulaport Cutthroat",
+    ] {
+        assert!(turns.contains_key(card));
+        let deck = mtg_cards::Deck::parse(&format!("56 Island\n4 {card}")).unwrap();
+        assert!(
+            deck.validate_for_play(&mtg_cards::Catalog::default())
+                .is_err()
+        );
+    }
+}
