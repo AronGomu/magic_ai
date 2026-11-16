@@ -33,6 +33,7 @@ def adjudicate(case, actual, natives, differences, outcome=None):
     if case['group'] != 'terminal':
         return dict(status='required-native-correction-pending', raw_equal=False,
                     behavioral_exemption=False, rules=case['rules'])
+    require(compare(actual, natives)['differences'] == differences, 'incomplete full agreement predicate')
     require(outcome in ('Winner:One', 'Winner:Two', 'Draw'), 'not terminal')
     # Exact signatures also bind checkpoint differences (not just their paths).
     # Full compare above verifies every other projected field, including choices,
@@ -42,6 +43,8 @@ def adjudicate(case, actual, natives, differences, outcome=None):
             require(native['outcome'] == outcome, engine + ': changed outcome')
     return dict(status='post-game-container-nonapplicable', raw_equal=False,
                 behavioral_exemption=False, rules=case['rules'],
+                agreement_predicates=dict(full_selected_native_comparison=True, exact_retained_signature=True,
+                                          outcome_matches=True, no_unlisted_field_difference=True),
                 reason='104.1 ends the duel immediately; 800.4 multiplayer departure cleanup is not a duel requirement. Exact raw signature retained; no live field exempted.')
 
 
@@ -182,6 +185,7 @@ def run(history, output):
     report = dict(scope=__doc__, cases=rows, minimized=minimized, separate_chooser=chooser,
                   input_bindings=bindings, commands=commands,
                   terminal_nonapplicable=7, required_native_corrections_pending=9,
+                  required_scenario_corrections_pending=8, separate_chooser_correction_pending=True,
                   acceptance_complete=False, current_integrated_engine_tested=False,
                   native_builds_run=0, shared_seal_promoted=False)
     (output / 'audit.json').write_text(json.dumps(report, indent=2) + '\n')

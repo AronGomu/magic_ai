@@ -1,6 +1,8 @@
 # R01 retained disagreement investigation
 
-**Partial implementation; R01 is not accepted.** Based on integrated main
+**Historical partial checkpoint — superseded by [the completed native implementation](IMPLEMENTATION.md).**
+The earlier nine-live-case prose double-counted the separate Dauthi finding; the
+actual inventory has eight live cases plus Dauthi. Based on integrated main
 `094304f7`. No engine/catalogue, P03 decision contract, S02 pool, reference checkout
 or shared seal changed. No native build ran. The frozen runner is historical
 schema 41, SHA-256 `cb6cf578cc88a13aa145f1373d57be6e5b4c22e479f3c85e991d5430eb5b867c`;

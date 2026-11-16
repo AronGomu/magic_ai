@@ -10,9 +10,16 @@ class R01Tests(unittest.TestCase):
         self.contract = json.loads(CONTRACT.read_text())
         self.case = next(c for c in self.contract['cases'] if c['scenario'] == 'brainstormOne')
         self.diffs = copy.deepcopy(self.case['before']['differences'])
+        self.actual = dict(outcome='Winner:Two', library_sizes=[1,0],
+                           players=[dict(graveyard=['Brainstorm']),dict(graveyard=[])],
+                           live_choices=['put-back'])
+        self.natives = {'forge': copy.deepcopy(self.actual), 'xmage': copy.deepcopy(self.actual)}
+        self.natives['xmage']['library_sizes'][0] = 0
+        self.natives['xmage']['players'][0]['graveyard'] = []
 
     def adjudicate(self, diffs=None, outcome='Winner:Two', native_outcome='Winner:Two'):
-        return adjudicate(self.case, {}, {'xmage': {'outcome': native_outcome}},
+        self.natives['xmage']['outcome'] = native_outcome
+        return adjudicate(self.case, self.actual, self.natives,
                           self.diffs if diffs is None else diffs, outcome)
 
     def test_inventory_is_exact_and_chooser_is_separate(self):
@@ -39,6 +46,10 @@ class R01Tests(unittest.TestCase):
     def test_live_or_changed_outcome_cannot_use_terminal_exemption(self):
         for args in ({'outcome': 'Active'}, {'native_outcome': 'Winner:One'}):
             with self.assertRaises(ValueError): self.adjudicate(**args)
+
+    def test_full_agreement_recomputed_instead_of_trusting_caller_signature(self):
+        self.natives['xmage']['live_choices'] = ['incorrect']
+        with self.assertRaises(ValueError): self.adjudicate()
 
     def test_live_reference_defects_stay_required_and_pending(self):
         for case in self.contract['cases']:

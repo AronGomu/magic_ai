@@ -1,0 +1,141 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "surgicalAllBlack",
+  "source": {
+    "engine": "project",
+    "revision": "surgical-v1",
+    "file": "crates/mtg-runner/tests/surgical.rs",
+    "method": "surgicalAllBlack",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Surgical Extraction",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "Two",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "Two",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Forest",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Swamp",
+        "owner": "One",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [
+    0
+  ],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 10,
+          "mana": "Black"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 1,
+          "target": {
+            "Object": 2
+          },
+          "payment": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "ExileNamed": {
+              "cards": [
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 5,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active"
+    }
+  ]
+}
