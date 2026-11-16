@@ -1,0 +1,249 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "supplierNewControllerOverlap",
+  "source": {
+    "engine": "project",
+    "revision": "supplier-control-overlap-v1",
+    "file": "crates/mtg-runner/tests/common/supplier_control_overlap.rs",
+    "method": "supplierNewControllerOverlap",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Stitcher's Supplier",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Gilded Drake",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "One",
+        "zone": "Library"
+      },
+      {
+        "card": "Plains",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Plains",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Plains",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Plains",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Rest in Peace",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Leyline of the Void",
+        "owner": "One",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 3,
+          "mana": "Blue"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 4,
+          "mana": "Blue"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastCreature": {
+          "spell": 2,
+          "payment": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "ChooseTriggerTarget": {
+          "ability": 19,
+          "target": {
+            "Object": 1
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "TapLand": {
+          "source": 5,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "Cast": {
+          "spell": 6,
+          "target": {
+            "Object": 1
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "ChooseReplacement": {
+          "effect": {
+            "source": 15,
+            "ability": 0
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "ChooseReplacement": {
+          "effect": {
+            "source": 15,
+            "ability": 0
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 15,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": null,
+      "creatures": null,
+      "hand_sizes": [
+        0,
+        0
+      ],
+      "library_sizes": [
+        4,
+        4
+      ]
+    }
+  ]
+}

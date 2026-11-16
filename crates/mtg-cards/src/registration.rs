@@ -1,6 +1,6 @@
-//! Opt-in registration of immutable, self-contained definition families.
+//! Deterministic registration of immutable, self-contained definition families.
 //!
-//! This seam does not change legacy insertion, admission, or support metadata.
+//! Catalogue composition preserves insertion, admission, and support metadata.
 use mtg_core::game::{Definition, Definitions};
 use std::collections::BTreeMap;
 

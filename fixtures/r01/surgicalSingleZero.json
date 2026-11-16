@@ -1,0 +1,96 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "surgicalSingleZero",
+  "source": {
+    "engine": "project",
+    "revision": "surgical-v1",
+    "file": "crates/mtg-runner/tests/surgical.rs",
+    "method": "surgicalSingleZero",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Surgical Extraction",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "Two",
+        "zone": "Graveyard"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "CastPaid": {
+          "spell": 1,
+          "target": {
+            "Object": 2
+          },
+          "payment": {
+            "Phyrexian": {
+              "life_symbols": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "payment": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "ExileNamed": {
+              "cards": []
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 4,
+      "life": [
+        18,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active"
+    }
+  ]
+}
