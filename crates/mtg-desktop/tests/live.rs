@@ -26,7 +26,7 @@ fn wait(worker: &Worker, predicate: impl Fn(&Update) -> bool) -> Update {
         thread::sleep(Duration::from_millis(2));
     }
 }
-fn complete(inspect: bool, output: &std::path::Path) -> Vec<u8> {
+fn complete(inspect: bool, reject: bool, output: &std::path::Path) -> Vec<u8> {
     static RECORD: OnceLock<matches::MatchRecording> = OnceLock::new();
     let record = RECORD.get_or_init(|| {
         matches::play_development(config(), &mtg_cards::turn_scenario_definitions()).unwrap()
@@ -77,6 +77,30 @@ fn complete(inspect: bool, output: &std::path::Path) -> Vec<u8> {
             let update = wait(&worker, |u| u.acknowledged >= ack);
             assert!(update.inspection.is_none());
         }
+        if reject {
+            // Use a current-revision invalid choice, then a stale valid choice.
+            // The subsequent complete recording detects hidden/random/log mutation.
+            let invalid = match &response {
+                Response::Match(_) => Some(Response::Game(mtg_core::game::Action::Pass)),
+                Response::Game(mtg_core::game::Action::Mulligan { .. }) => {
+                    Some(Response::Game(mtg_core::game::Action::Bottom {
+                        cards: vec![],
+                    }))
+                }
+                _ => None,
+            };
+            for (revision, response) in invalid
+                .into_iter()
+                .map(|r| (rev, r))
+                .chain(std::iter::once((rev + 1, response.clone())))
+            {
+                let ack = worker.send(Command::Submit { revision, response }).unwrap();
+                let update = wait(&worker, |u| u.acknowledged >= ack);
+                assert!(update.error.is_some());
+                assert_eq!(update.state, State::Running);
+                assert_eq!(update.frame.as_ref(), Some(&frame));
+            }
+        }
         worker
             .send(Command::Submit {
                 revision: rev,
@@ -104,8 +128,8 @@ fn complete(inspect: bool, output: &std::path::Path) -> Vec<u8> {
 fn complete_worker_matches_preserve_bot_choices_and_export_without_overwriting() {
     let dir = std::env::temp_dir().join(format!("magic-live-worker-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let a = complete(false, &dir.join("ordinary.json"));
-    let b = complete(true, &dir.join("inspected.json"));
+    let a = complete(false, false, &dir.join("ordinary.json"));
+    let b = complete(true, false, &dir.join("inspected.json"));
     assert_eq!(a, b);
     assert_eq!(
         std::fs::read_dir(&dir).unwrap().count(),
@@ -145,4 +169,22 @@ fn waits_do_not_republish_and_invalid_commands_and_cancellation_never_save_a_mat
     assert!(update.error.is_some());
     assert!(update.saved.is_none());
     worker.join().unwrap();
+}
+
+#[test]
+fn rejected_live_inputs_and_inspection_preserve_the_complete_verified_recording() {
+    let retained = std::env::var_os("MAGIC_P03_ARTIFACTS");
+    let dir = retained
+        .as_ref()
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| {
+            std::env::temp_dir().join(format!("magic-p03-contract-{}", std::process::id()))
+        });
+    std::fs::create_dir(&dir).unwrap(); // Never overwrite another attempt.
+    let ordinary = complete(false, false, &dir.join("ordinary.json"));
+    let rejected = complete(true, true, &dir.join("rejected-inspected.json"));
+    assert_eq!(ordinary, rejected);
+    if retained.is_none() {
+        std::fs::remove_dir_all(dir).unwrap();
+    }
 }
