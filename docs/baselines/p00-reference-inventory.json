@@ -1,0 +1,434 @@
+{
+  "xmage": {
+    "head": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "tracked_diff": "",
+    "untracked_sources": [
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiBaubleAdapterTest.java",
+        "sha256": "97338c6136bf06a03b896a486070dfd675e72e51e242ff6d680d47832a50d2f8"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiBeanstalkAdapterTest.java",
+        "sha256": "1573980c195e0e038d66f36534c9179988929174316436581f405d5df330c48a"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiBowmastersAdapterTest.java",
+        "sha256": "d44116cb880a5a9cd707905c3742a45028d6362b5e30ee151d53429e8a108bb3"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiBowmastersBoundariesAdapterTest.java",
+        "sha256": "a60104fa57c07a978b0616affc52d2fd33583804652f7aa9c195d2f991e0ac24"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiBowmastersBoundaryTest.java",
+        "sha256": "82b5f9f1266b5c422f3372ebc66e47f29b753220eeaec4ef88a1d2ef086d9f01"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiCantripAdapterTest.java",
+        "sha256": "794fa0e15fb8faa73b08c9091e359b7e218e1c47bbcabfa812e2eb716fb41b28"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiChannelerAdapterTest.java",
+        "sha256": "6265650e30ec04f432658174ad45e0312274bfe260f3d9569ec4490764a56be0"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiCombatAdapterTest.java",
+        "sha256": "5fb2223d36aed44bb2bb6e433ab623b54c311443217d28015928be55893b70cb"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiControlAdapterTest.java",
+        "sha256": "a047da50466cb66c7bc9600e4cb05faab6e653ffc008f7be093fb786d3f72e62"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiCounterAdapterTest.java",
+        "sha256": "c9036251f9dff6fdbeb2a91b8b02881a05475bd4093fa639fed9ce230d278c9c"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiCutterAdapterTest.java",
+        "sha256": "8d219cc2b85cb5140648d5169ed3e8466a30f83047f2cdcec5466016ae1eac1b"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiDamageAdapterTest.java",
+        "sha256": "611b3512cbf7204cf8ddf72d0b3c4933493be62f1962fbfffca91fcd1e0f5550"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiDauthiAdapterTest.java",
+        "sha256": "d3990fa1bcdd88263cb55c196daf9f695a6192e4f27cd1f950f6ef31bfab4ef2"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiDauthiBoundaryAdapterTest.java",
+        "sha256": "492e3890dae34205fa7a37753e22c1a46cb58f1a911fc930dc32efcaa6416890"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiDauthiChoiceProbeTest.java",
+        "sha256": "79905f652a8751b840fa2769174da6a0b07d872c9d9d3388dce39a236796b718"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiDauthiReadinessAdapterTest.java",
+        "sha256": "0f1ee5a83aeffe0f24407982cc116f3db50d2648e067c4ab98d52e30e4bf1a4f"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiDauthiReplacementAdapterTest.java",
+        "sha256": "9705fa170bef618a27bd730ed6a43ecb547b95175e14a9994fcc9bd81cdc2326"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiDazeAdapterTest.java",
+        "sha256": "d4ec22675c56d54a53bb56394633b1438919edb3050d49af59fa91944793ad66"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiDevourAdapterTest.java",
+        "sha256": "7ef27f1acfbf933934053a9a8a1fb46d41fcd8462eec47f43295ac57c91715b3"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiDividedAdapterTest.java",
+        "sha256": "bd77b7f62f852915d31a0d3822471e1f031258d292153f9ce2ce94f8744c8069"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiEntryAdapterTest.java",
+        "sha256": "49bacc889604732228f2eb3ccefd08969e259c73d69d0a9522f54039c57bb653"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiFetchAdapterTest.java",
+        "sha256": "6a3956bb819e03de6a6dfb12ad5c8c80cf2aea6d1d91ae53c10bc01b6d0c3d50"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiFlashAdapterTest.java",
+        "sha256": "f59695333ede46942b703aff2b4b75bc187a13c98234d680deec763c100b2c15"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiFluteAdapterTest.java",
+        "sha256": "578ba6b3c25837da3de02441df29ebdc53f4c7caaf8592c1a12293c51f65c1c2"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiForceAdapterTest.java",
+        "sha256": "29beac54409728ebf6c1ba7100995e76fc1626b89d9b5dbffb029e59459b0d4e"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiGraveyardReplacementAdapterTest.java",
+        "sha256": "e4feb164ac8a2d69d3e84d84282876a33e87d7a1114db55e15a521fa8d36707e"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiGustAdapterTest.java",
+        "sha256": "13b4932e9fd4ca6267ad0f6788cb861d3dae60f76b44e4aaef271b277d4527d5"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiHeatAdapterTest.java",
+        "sha256": "9cea268fa77ad1e469be0458d2f83f34e2c7f3e48ae3353cb1098f7ccf96285b"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiKarakasAdapterTest.java",
+        "sha256": "46e3185bdf6b11e3298ed2b1f9405ab7884d595a0e29fb702f0590f2c19ba0b5"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiLandAdapterTest.java",
+        "sha256": "6dd2818b4b73ef9b5ecd52394bd7a2f9160b8994a688bcece4193b842dc57adb"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiLessonAdapterTest.java",
+        "sha256": "50c3e80440311ad952efe6d748e29564e3c35d6c4436427cf3194589280a0eb3"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiLeylineOpeningAdapterTest.java",
+        "sha256": "db5482b6a185fe42a0d9e0a33310069c85d637ff0545182221bc27346f15c85b"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiManaAdapterTest.java",
+        "sha256": "7cb849d2d825e7979a44f0f36301a44e6bdbfc72ac53b1210b31738924aa1def"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiMillWatchersAdapterTest.java",
+        "sha256": "dc2f32221317e19400788d492dd1c3bc86c2ffa731fc5c604902bdc89cfde7af"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiModalAdapterTest.java",
+        "sha256": "0013629a9424fcbba9d5b1e67baac505333c37312e7915ba67b83994b0587cdb"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiNegationAdapterTest.java",
+        "sha256": "3cacca87ee213bbbf3e3a6081a9cf67e25ced5921d448f4d0130d69363bc7334"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiPashalikAdapterTest.java",
+        "sha256": "bd1de2675e069daa272f04186705798bc873b7076ec1b6c120fc4ad64c750f65"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiPriceAdapterTest.java",
+        "sha256": "b3c46335ea9dfdd6370cad1aba20e8d80ff237df1d438a0b16cd995063032f47"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiRadiationAdapterTest.java",
+        "sha256": "5239a8b81bd9cb03e07253682f7eb11c9eacef9500ceef05be28129d7d3f6a66"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiRemovalAdapterTest.java",
+        "sha256": "a06df0d6153663d5a62e1cf68b5a3a5ee9ad694f8392368e35daffa6d970288c"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiReplicateAdapterTest.java",
+        "sha256": "7f453dc86eff021632f76038ccb0e8dfe87060658ca70ffb293effde09a47797"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiReplicateZonesAdapterTest.java",
+        "sha256": "a9541e30c407a041bc3385d3dd04da9936b46a225d63fc46cae8c803b41f0cb4"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiRevoltAdapterTest.java",
+        "sha256": "6977756a09236ea022368b84cdd8bde4a7222319ad9438ea121c85ccc97f57f9"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiSimultaneousDeathsAdapterTest.java",
+        "sha256": "211f912ea7d5776904924f00d901b306e62d406556e9b271c5f0ee39a9f8c767"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiSupplierAdapterTest.java",
+        "sha256": "9daf5d292184c4c31d51bc885042256dce1ccca3f991f29666ad1f820a7b52c0"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiSupplierControlAdapterTest.java",
+        "sha256": "f914d75aaf131eae1037ca470726284961a174aa42cc4204db0805dd65ec67e1"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiSupplierControlOverlapAdapterTest.java",
+        "sha256": "95825cf256f9248cb2c8cadee2af40568e2a8e14fc843c75c9631d549087c1a6"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiSurgicalAdapterTest.java",
+        "sha256": "8ccd89d07a5326696ec578a6fdd7475058b7faf590c9a94095838fa9a68e72f6"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiSurgicalOptionalityTest.java",
+        "sha256": "95c03e7068b0ca87009a0760f9c84468063921f5e272fc73a4bb7faa5e24b388"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiSurveilAdapterTest.java",
+        "sha256": "f5ace7ba1d6b344c2e8ec06b37eeb2fe1196abf465f8eda3a54c9c16eb0fdc2c"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiTalentAdapterTest.java",
+        "sha256": "5eb8bb0a1609b5c2eea2efb3a3b0b8d1810d46fd265b39197e958047e643ec9c"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiThoughtseizeAdapterTest.java",
+        "sha256": "e00c4671ab1ce79f945a674628842b6200a1188b4d22ab25e79249a7c0687dfc"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiWarmBenchmarkTest.java",
+        "sha256": "1abc5c6e38970463503aa2c70c31497e71eac83cead7a1b8fe765eab72cf163f"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiWitchPhaseAdapterTest.java",
+        "sha256": "bbf17e3310098b74cf6e2b5dd6c1747f14526094fa76a2707d6893a3d0eb1765"
+      }
+    ]
+  },
+  "forge": {
+    "head": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "tracked_diff": "",
+    "untracked_sources": [
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiBaubleAdapterTest.java",
+        "sha256": "7b36864c57a7482d041422f7b02f0c7c5cf0894076d74e7fad31bb19b384fdbe"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiBeanstalkAdapterTest.java",
+        "sha256": "5776be99c5a046875b37256fada574338d1461606f9422b350f6eee4e6029079"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiBowmastersAdapterTest.java",
+        "sha256": "252837a5c20a359a783e7de2c306e0ed8d36dfc3587475eb5c8aa40272e11eea"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiBowmastersBoundariesAdapterTest.java",
+        "sha256": "6a088784282bc434a5dded7d602b7764192080b9e4a2baf021739fb597a6048d"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiCantripAdapterTest.java",
+        "sha256": "f1e53c5fc47aa660f872922eefefa2e70cbab079fff78d8386ea97ceed251650"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiChannelerAdapterTest.java",
+        "sha256": "56b7a9939161b18966fa93b7df4796caad21d54be5c461d40b1c2a405edceebd"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiCombatAdapterTest.java",
+        "sha256": "301fc03e886afc0661f5869be8040f5fa77edf327f10f0ff6cbd4256665a1053"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiControlAdapterTest.java",
+        "sha256": "e850bd0581ed74eb35aaf70133d031f8ca2930cd864f0c469c33b63a835ed6e4"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiCounterAdapterTest.java",
+        "sha256": "3e7f5d1546c22d35d864d14472621438b793f1a178831176a84377454560124e"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiCutterAdapterTest.java",
+        "sha256": "809e571837e90abf099fd3ff75fa558a2870d476b8caaea6b4f2513653c9388c"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiDamageAdapterTest.java",
+        "sha256": "11ab0f1e4436eae5662fa32cf375ad858c8aadb4e042966cab1253a7d025d79f"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiDauthiAdapterTest.java",
+        "sha256": "05e40fe279fb4acf4c478885aebb62a4eac241093c856b04a03f830573f92e6b"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiDauthiBoundaryAdapterTest.java",
+        "sha256": "2e26ec1be027c16b5c389fecd0a30a7bc377aa6b4579942f9139573d94132262"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiDauthiReadinessAdapterTest.java",
+        "sha256": "a0e2a2538f1b45024c9acdd057a2a15ce991aac565589c6eb4aea3bc74b37432"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiDauthiReplacementAdapterTest.java",
+        "sha256": "1bb53ef717f87f087e4170b3110e916425cb4f40c33cc6a57b975df46fb8a51b"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiDazeAdapterTest.java",
+        "sha256": "7998fa827c21d815567785ca50432afee81f7ea02796a6f39681e419115eff9f"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiDevourAdapterTest.java",
+        "sha256": "6069f6fd85432abab7128d3f5c7b03355f6e1ead9ed46be40c71ced646734049"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiDividedAdapterTest.java",
+        "sha256": "6b29931670f18f4d5f66e407a4176aded042f7fbe79f58aeb745924f60aa33a0"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiEntryAdapterTest.java",
+        "sha256": "1b5a2918cde5752ccf148d2dacd719b5174b9409153af2d58532d6d9b6a5a1e5"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiFetchAdapterTest.java",
+        "sha256": "e83d7a60d9eafda9f1b5d094980f7b5bcf7a442792e78a2c7b0075e0beadf25d"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiFlashAdapterTest.java",
+        "sha256": "6518a4b89a3a23647b2812246723c7e29682102f243ff2a575245d384190dcac"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiFluteAdapterTest.java",
+        "sha256": "da7dd5559bc5f2dc8c80cf4539461c43e2b306b66c7be9b57821945262a02149"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiForceAdapterTest.java",
+        "sha256": "9c50d2b99236a61a9f8322fc19158699b2de66bd5f6532508091e5c41f0fedaa"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiGraveyardReplacementAdapterTest.java",
+        "sha256": "715e3a67051a3f0d2b1d869545c4e0590320f3cf16f8e77a18eb2f01b05ccdd9"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiGustAdapterTest.java",
+        "sha256": "19c1e1a7d69cdb1632cc4d962408bd145a69e4b17732c8d175b4f8ebaf44b567"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiHeatAdapterTest.java",
+        "sha256": "0c0eb371e678ca18f6caad992510c34e50e24b5be229d1c02b096a2610c4205f"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiKarakasAdapterTest.java",
+        "sha256": "4ce812fbaa953a0fe031b5abd12641aae5ccef5a36148a8f8b9f41b8804eef40"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiLandAdapterTest.java",
+        "sha256": "7dc74d2636702b42db0b85a6fae0c558ffb51a3fa44233cd664e114a641eb129"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiLessonAdapterTest.java",
+        "sha256": "749f7f7acf40e4c5f5e605f6c41590b66a19ec69fdb49cdc3737671842e1a79c"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiLeylineOpeningAdapterTest.java",
+        "sha256": "2539e44ab7046bc10443cccea8e86dd0dddd3be53c9139a5090bd9f3f77a4c49"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiManaAdapterTest.java",
+        "sha256": "07df020f2e55b8f3f37762ecde12d30e39f3701031e2b71d04ca53dce763d3ed"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiMillWatchersAdapterTest.java",
+        "sha256": "25b50669d0358703d4ea5ad3a4dd75ad51b678591229c31f29adad6b358317fb"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiModalAdapterTest.java",
+        "sha256": "74c1bfc522bb7144c6c5a2d8f72e63e6c771df80fd3f6f02254365a5f0699274"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiNegationAdapterTest.java",
+        "sha256": "95c2a6714473301c1da766dd2c738d6188ecb5b8e9b4dba6dfc011377f107a69"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiPashalikAdapterTest.java",
+        "sha256": "e533047a768ce267a0c20b5ea3917e4a4956505edb1320e969928bbd5d06912a"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiPriceAdapterTest.java",
+        "sha256": "d24cb09b9c9a1058de9c8ff5f14889dba2cb1509d20cb3e4ef9074d55713472c"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiRadiationAdapterTest.java",
+        "sha256": "75ad7c8e11f9a73595fa610fc3834bb89eb7a32b632b0d1b74f04ed3d31da7f1"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiRemovalAdapterTest.java",
+        "sha256": "7409ca4353458a69cb40fd1f3dcda8c6e438b89ff39c17a53e7375752bb26ce2"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiReplicateAdapterTest.java",
+        "sha256": "b546a935b5fcdc319f1d1341f6fe3aca2e2702013919aaa1edb8a294ac358a89"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiRevoltAdapterTest.java",
+        "sha256": "42beb5f9bec52d47998383635a45700517921c7e6932bc9dc77c74dfa2f6ec4f"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiSimultaneousDeathsAdapterTest.java",
+        "sha256": "e940af3e494c44b551ae6c81d04ba8febd47ae33a805f91280631b394aa75ed8"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiSupplierAdapterTest.java",
+        "sha256": "2bbfbaf0c62119678f0ee23782fab6937b7a06207e56220b624fa0d3d7f92b6b"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiSupplierControlAdapterTest.java",
+        "sha256": "a8056ccfe3188e624554d3b3d4f94c22b430f952e0253feab55db087c14d1dfe"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiSupplierControlOverlapAdapterTest.java",
+        "sha256": "7e80bf943020f43ccf09e4ddf73329e9531b6a33d09631bad24d7859769955b9"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiSurgicalAdapterTest.java",
+        "sha256": "5ff856a46efdbfb4c1a8f119df88ef3fe1ab2278def651e5bfb60c6923275299"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiSurgicalOptionalityTest.java",
+        "sha256": "aee793f6d088f5afd5422f7aaffbda3301c1f2554d00cc1c2ebd5afebef7750b"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiSurveilAdapterTest.java",
+        "sha256": "015b1b718020e4dd17ccac557b951a927973217a6d71444b93b718531224a330"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiTalentAdapterTest.java",
+        "sha256": "5df73d31473f16f5f5ba66a2a1a9f42f93dcf9429ceaa811783811a251935633"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiThoughtseizeAdapterTest.java",
+        "sha256": "8cd518a23068fe1d71cfb6fa9aa9e32870a5202a3d9e9bba191438351d4ecc4b"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiWarmBenchmarkTest.java",
+        "sha256": "9fe88622cb62dc155e522bc774a474eff3363f25f6cd7d0803215cd74f2dc21d"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiWitchPhaseAdapterTest.java",
+        "sha256": "ac9bbd5e2dfe7b6c433bed025cfd1488f99f4b70980acc56b5702e8e4b6a4d68"
+      }
+    ]
+  }
+}

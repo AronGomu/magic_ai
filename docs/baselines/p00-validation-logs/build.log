@@ -1,0 +1,29 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling version_check v0.9.5
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling generic-array v0.14.7
+   Compiling typenum v1.20.1
+   Compiling syn v3.0.10
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling serde_json v1.0.154
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.229
+   Compiling digest v0.10.7
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling memchr v2.8.3
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.5
+   Compiling itoa v1.0.19
+   Compiling sha2 v0.10.9
+   Compiling mtg-core v0.1.0 (/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout/crates/mtg-core)
+   Compiling mtg-policy v0.1.0 (/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout/crates/mtg-policy)
+   Compiling mtg-replay v0.1.0 (/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout/crates/mtg-replay)
+   Compiling mtg-cards v0.1.0 (/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout/crates/mtg-cards)
+   Compiling mtg-runner v0.1.0 (/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout/crates/mtg-runner)
+   Compiling mtg-desktop v0.1.0 (/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout/crates/mtg-desktop)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 29.81s

@@ -12,6 +12,11 @@ The registration prefactor is expand–migrate–contract. If migration needs mu
 
 Source: [parallel plan](../../docs/PLAN_2026_11_16_parallel_implementation.md), [original M1–M7 acceptance contract](../../docs/PLAN_2026_11_14_rust_mtg.md), and [current checkpoint](../../docs/STATUS.md).
 
+P00 was accepted on November 16 against the paused-owner handoff. Its committed
+source baseline and fresh-clone validation are recorded in the
+[P00 receipt](../../docs/baselines/P00.md). Historical evidence stays local;
+qualification gates and later-ticket statuses are unchanged.
+
 ## Execution order
 
 1. P00 establishes source identity and handoff; P01/P03, scope review and independent reference preparation then proceed concurrently.

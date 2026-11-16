@@ -1,0 +1,171 @@
+{
+  "source_commit": "f6367c9c9ca5bf1d39181bb03d29dd248c189768",
+  "source_tree": "a04bc64ee6c4b16a1ffdec744c09be334cbc84cd",
+  "started_utc": "2026-11-16T18:45:49.647285+00:00",
+  "clone": "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--no-local",
+        "/home/aron/Projects/Magic_AI",
+        "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout"
+      ],
+      "cwd": "/home/aron/Projects/Magic_AI",
+      "exit_code": 0,
+      "log": "docs/baselines/p00-validation-logs/clone.log",
+      "log_sha256": "91c137e8d5dfdda6d760a848f72ce444bdd8ce70b7457c4673f0b765c65a6583"
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "f6367c9c9ca5bf1d39181bb03d29dd248c189768"
+      ],
+      "cwd": "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout",
+      "exit_code": 0,
+      "log": "docs/baselines/p00-validation-logs/checkout.log",
+      "log_sha256": "fe7f0c1c524410d9d64e22cca4a92ea14cc85a0efc3b32fdbf0ca2eaccd0cc98"
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "-j",
+        "1"
+      ],
+      "cwd": "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout",
+      "exit_code": 0,
+      "log": "docs/baselines/p00-validation-logs/build.log",
+      "log_sha256": "2eca5d0168c8f140950b1b97cfcae7a7a51bd79fb3db03969f81376a0ac25810"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "-j",
+        "1"
+      ],
+      "cwd": "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout",
+      "exit_code": 0,
+      "log": "docs/baselines/p00-validation-logs/test.log",
+      "log_sha256": "dfcfce61d4d5cf0e672329bfa822e7dff9f6ca9e268f8ab8228c81f151737fcf"
+    },
+    {
+      "argv": [
+        "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout/target/debug/mtg-runner",
+        "scenario",
+        "fixtures/scenarios/zone-identity.json",
+        "/home/aron/Projects/Magic_AI/artifacts/p00-baseline/zone.json"
+      ],
+      "cwd": "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout",
+      "exit_code": 0,
+      "log": "docs/baselines/p00-validation-logs/zone-record.log",
+      "log_sha256": "c6ebae82420195443a796b5a4c69c9a2110043c0ca0fa7a2545cb23948bf58b4"
+    },
+    {
+      "argv": [
+        "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout/target/debug/mtg-runner",
+        "verify",
+        "/home/aron/Projects/Magic_AI/artifacts/p00-baseline/zone.json"
+      ],
+      "cwd": "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout",
+      "exit_code": 0,
+      "log": "docs/baselines/p00-validation-logs/zone-verify.log",
+      "log_sha256": "d6715424faeb834621d9ea796349ab51e39300f55a24cee572dc3f17e45ae057"
+    },
+    {
+      "argv": [
+        "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout/target/debug/mtg-runner",
+        "rules-scenario",
+        "fixtures/combat/firstStrikeBoth.json",
+        "/home/aron/Projects/Magic_AI/artifacts/p00-baseline/combat.json"
+      ],
+      "cwd": "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout",
+      "exit_code": 0,
+      "log": "docs/baselines/p00-validation-logs/combat-record.log",
+      "log_sha256": "06a57da0070d8b778bc7fcd6633787e0d17ad9bf1295584823338d4bf1d9f092"
+    },
+    {
+      "argv": [
+        "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout/target/debug/mtg-runner",
+        "rules-verify",
+        "/home/aron/Projects/Magic_AI/artifacts/p00-baseline/combat.json"
+      ],
+      "cwd": "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout",
+      "exit_code": 0,
+      "log": "docs/baselines/p00-validation-logs/combat-verify.log",
+      "log_sha256": "55199fa45e7e76e3eb7190ace1f6932dfdd6f8a6705342d113aaff9b95c10b8c"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout",
+      "exit_code": 0,
+      "log": "docs/baselines/p00-validation-logs/clone-status.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.3\n",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)\n",
+  "environment": {
+    "CARGO_TARGET_DIR": "unset",
+    "CARGO_BUILD_JOBS": "1",
+    "offline_registry": "host cache; build products not reused"
+  },
+  "recordings": {
+    "zone": {
+      "path": "artifacts/p00-baseline/zone.json",
+      "sha256": "8bbcd6105890125d4a229e29852dbe42a787fbcf34a3843965f580595f4ad79d"
+    },
+    "combat": {
+      "path": "artifacts/p00-baseline/combat.json",
+      "sha256": "20d6b14d8f0c93fa2c26267b5415370cb789a93b3cdae43a76e9db6ba97eef1e"
+    }
+  },
+  "binaries": {
+    "mtg-runner": {
+      "path": "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout/target/debug/mtg-runner",
+      "sha256": "7b00547272f95b04e245d8fc09076c28e8ed0183011ffddbe3b9326187eeba23",
+      "bytes": 77917848
+    },
+    "mtg-desktop": {
+      "path": "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout/target/debug/mtg-desktop",
+      "sha256": "0c37c91c1e95f640e3c826fba6353a37a39d1633f8a762d8c072cf9b2ecaf4ec",
+      "bytes": 73321352
+    }
+  },
+  "runtime_identity": {
+    "schema": 41,
+    "engine_source_hash": "70b2ca0ea69cea50f4fc8fa2f559eef96ae3c9b74aba5c00fd1ea194e47b0181",
+    "content_hash": "c41a79d689af229b521e21555cb23c16ae1d8c1fc7f57c91639282fd791a02f3"
+  },
+  "completed_utc": "2026-11-16T18:54:15.546007+00:00",
+  "acceptance": "fresh source clone builds, workspace tests pass, representative zone and schema-41 combat replays verify; historical qualification unchanged",
+  "test_totals": {
+    "passed": 594,
+    "failed": 0,
+    "ignored": 0,
+    "test_binaries_and_doctest_suites": 89
+  },
+  "source_review": "Self-review of baseline scope, large files and preservation inventory; no independent review or subagents.",
+  "limitations": [
+    "Historical evidence and frozen binaries remain local outside Git; inventory is not a backup.",
+    "Offline build uses existing Cargo registry cache; no target reuse.",
+    "Optional GUI, Python suite and native Java comparisons not rerun; P01 and later qualification remain open.",
+    "T3 checkout isolation not exercised; separate temporary clone used under no-new-thread constraint.",
+    "Existing baseline whitespace retained (10203 findings in 11 files).",
+    "No remote, PR or independent review."
+  ]
+}
