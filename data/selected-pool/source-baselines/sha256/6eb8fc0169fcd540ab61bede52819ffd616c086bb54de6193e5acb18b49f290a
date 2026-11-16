@@ -1,0 +1,655 @@
+//! Printed types and supported self-modifiers, evaluated from current state.
+//! This is not a general continuous-effect layer/dependency system.
+use super::*;
+
+impl Definition {
+    /// Printed mana cost in the supported fixed-symbol model. Alternative and
+    /// additional payments do not change this characteristic (CR 202.3, 118.9c).
+    /// Variable, monocolored/colorless/Phyrexian hybrid and split-card costs are not modeled.
+    pub fn mana_cost(&self) -> Option<&ManaCost> {
+        match self {
+            Self::ReplicateSpell { cost, .. }
+            | Self::DividedCreatureDamage { cost, .. }
+            | Self::ModalSpell { cost, .. }
+            | Self::TargetedSpell { cost, .. }
+            | Self::Enchantment { cost, .. }
+            | Self::Class { cost, .. }
+            | Self::Equipment { cost, .. }
+            | Self::Artifact { cost, .. }
+            | Self::Instant { cost, .. }
+            | Self::AlternativeInstant { cost, .. }
+            | Self::Spell { cost, .. }
+            | Self::Creature { cost, .. } => Some(cost),
+            _ => None,
+        }
+    }
+    pub fn mana_value(&self) -> u32 {
+        self.mana_cost().map_or(0, |cost| {
+            u32::from(cost.generic)
+                + cost
+                    .required
+                    .iter()
+                    .chain(&cost.phyrexian)
+                    .chain(&cost.hybrid)
+                    .copied()
+                    .map(u32::from)
+                    .sum::<u32>()
+        })
+    }
+    /// Printed flash, including while the permanent card is in hand.
+    /// Equipment keywords describe the equipped creature, not the Equipment.
+    pub fn has_flash(&self) -> bool {
+        matches!(self, Self::Creature { keywords, .. } if keywords.contains(&Keyword::Flash))
+            || self
+                .static_abilities()
+                .is_some_and(|a| a.contains(&StaticAbility::Flash))
+    }
+    /// Supported static colors. Continuous color changes are not represented yet.
+    pub fn colors(&self) -> BTreeSet<Color> {
+        if let Self::TokenCreature { colors, .. } = self {
+            return colors.clone();
+        }
+        let Some(cost) = self.mana_cost() else {
+            return BTreeSet::new();
+        };
+        [
+            Color::White,
+            Color::Blue,
+            Color::Black,
+            Color::Red,
+            Color::Green,
+        ]
+        .into_iter()
+        .enumerate()
+        .filter_map(|(i, color)| {
+            (cost.required[i] > 0
+                || cost.phyrexian[i] > 0
+                || HYBRID_COLORS
+                    .into_iter()
+                    .zip(cost.hybrid)
+                    .any(|((a, b), count)| count > 0 && (i == a || i == b)))
+            .then_some(color)
+        })
+        .collect()
+    }
+    /// Printed nonbasic-land status for the supported definition model.
+    /// Basic land subtypes do not grant the Basic supertype (CR 205.4c).
+    /// Continuous type/supertype changes are not represented yet.
+    pub fn is_nonbasic_land(&self) -> bool {
+        matches!(
+            self,
+            Self::ManaLand { .. }
+                | Self::TypedLand { .. }
+                | Self::TriggeredLand { .. }
+                | Self::FetchLand { .. }
+                | Self::ActivatedLand { .. }
+        )
+    }
+    pub fn card_types(&self) -> BTreeSet<CardType> {
+        card_types(self)
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Condition {
+    ControllerGraveyardContains { types: BTreeSet<CardType> },
+    ControllerGraveyardCardTypes { minimum: usize },
+}
+/// A damage amount evaluated from the resolving spell/ability controller's state.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum DamageAmount {
+    Fixed(u16),
+    Conditional {
+        condition: Condition,
+        satisfied: u16,
+        otherwise: u16,
+    },
+}
+impl DamageAmount {
+    pub(super) fn evaluate(&self, defs: &Definitions, state: &State, controller: Player) -> u16 {
+        match self {
+            Self::Fixed(amount) => *amount,
+            Self::Conditional {
+                condition,
+                satisfied,
+                otherwise,
+            } => {
+                if condition.evaluate(defs, state, controller) {
+                    *satisfied
+                } else {
+                    *otherwise
+                }
+            }
+        }
+    }
+}
+impl Condition {
+    pub(super) fn evaluate(&self, defs: &Definitions, state: &State, controller: Player) -> bool {
+        match self {
+            Self::ControllerGraveyardContains { types } => {
+                types.is_subset(&graveyard_types(defs, state, Some(controller)))
+            }
+            Self::ControllerGraveyardCardTypes { minimum } => {
+                graveyard_types(defs, state, Some(controller)).len() >= *minimum
+            }
+        }
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ConditionalCreatureEffect {
+    pub condition: Condition,
+    pub power: i16,
+    pub toughness: i16,
+    pub keywords: BTreeSet<Keyword>,
+    pub attacks_if_able: bool,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub struct CreatureAbilities {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub draw_watchers: Vec<DrawWatcher>,
+    #[serde(default)]
+    pub entry_watchers: Vec<EntryWatcher>,
+    #[serde(default)]
+    pub static_abilities: BTreeSet<StaticAbility>,
+    #[serde(default)]
+    pub enter_triggers: Vec<EntryTrigger>,
+    pub cast_triggers: Vec<CastTrigger>,
+    pub conditional: Option<ConditionalCreatureEffect>,
+}
+
+pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
+    match def {
+        Definition::Class { .. } | Definition::Enchantment { .. } => [CardType::Enchantment].into(),
+        Definition::Equipment { .. } | Definition::Artifact { .. } => [CardType::Artifact].into(),
+        Definition::BasicLand { .. }
+        | Definition::ManaLand { .. }
+        | Definition::TypedLand { .. }
+        | Definition::TriggeredLand { .. }
+        | Definition::FetchLand { .. }
+        | Definition::ActivatedLand { .. } => [CardType::Land].into(),
+        Definition::Instant { .. } | Definition::AlternativeInstant { .. } => {
+            [CardType::Instant].into()
+        }
+        Definition::ReplicateSpell { timing, .. }
+        | Definition::DividedCreatureDamage { timing, .. }
+        | Definition::Spell { timing, .. }
+        | Definition::TargetedSpell { timing, .. }
+        | Definition::ModalSpell { timing, .. } => [if *timing == SpellTiming::Instant {
+            CardType::Instant
+        } else {
+            CardType::Sorcery
+        }]
+        .into(),
+        Definition::TokenCreature {
+            additional_types, ..
+        }
+        | Definition::Creature {
+            additional_types, ..
+        } => {
+            let mut types = additional_types.clone();
+            types.insert(CardType::Creature);
+            types
+        }
+        Definition::CreatureFixture { .. } => [CardType::Creature].into(),
+        Definition::GraveyardFixture { types } => types.iter().copied().collect(),
+    }
+}
+pub(super) fn graveyard_types(
+    defs: &Definitions,
+    state: &State,
+    owner: Option<Player>,
+) -> BTreeSet<CardType> {
+    state
+        .objects
+        .values()
+        .filter(|o| {
+            !o.token
+                && !o.spell_copy
+                && o.zone == Zone::Graveyard
+                && owner.is_none_or(|p| p == o.owner)
+        })
+        .flat_map(|o| card_types(&defs[&o.card]))
+        .collect()
+}
+fn modifier<'a>(
+    defs: &'a Definitions,
+    state: &State,
+    id: ObjectId,
+) -> Option<&'a ConditionalCreatureEffect> {
+    let object = state.objects.get(&id)?;
+    if object.zone != Zone::Battlefield {
+        return None;
+    }
+    let (Definition::Creature { abilities, .. } | Definition::TokenCreature { abilities, .. }) =
+        &defs[&object.card]
+    else {
+        return None;
+    };
+    let effect = abilities.conditional.as_ref()?;
+    let enabled = effect.condition.evaluate(defs, state, object.controller);
+    enabled.then_some(effect)
+}
+pub(super) fn creature_stats(
+    defs: &Definitions,
+    state: &State,
+    id: ObjectId,
+) -> Option<(i32, i32)> {
+    let object = state.objects.get(&id)?;
+    if object.zone != Zone::Battlefield {
+        return None;
+    }
+    let stats = match &defs[&object.card] {
+        Definition::TokenCreature { stats, .. }
+        | Definition::CreatureFixture { stats }
+        | Definition::Creature { stats, .. } => stats,
+        _ => return None,
+    };
+    let (mut power, mut toughness) = match stats {
+        Stats::Fixed { power, toughness } => (i32::from(*power), i32::from(*toughness)),
+        Stats::GraveyardCardTypes {
+            power_offset,
+            toughness_offset,
+        } => {
+            let count = graveyard_types(defs, state, None).len() as i32;
+            (
+                count + i32::from(*power_offset),
+                count + i32::from(*toughness_offset),
+            )
+        }
+    };
+    if let Some(effect) = modifier(defs, state, id) {
+        power += i32::from(effect.power);
+        toughness += i32::from(effect.toughness);
+    }
+    power += i32::from(object.temporary_stats[0]);
+    toughness += i32::from(object.temporary_stats[1]);
+    let growth = i32::from(
+        object
+            .counters
+            .get(&crate::CounterKind::PlusOnePlusOne)
+            .copied()
+            .unwrap_or(0),
+    );
+    power += growth;
+    toughness += growth;
+    for equipment in state
+        .objects
+        .values()
+        .filter(|o| o.zone == Zone::Battlefield && o.attached_to == Some(id))
+    {
+        if let Definition::Equipment {
+            power: p,
+            toughness: t,
+            ..
+        } = defs[&equipment.card]
+        {
+            power += i32::from(p);
+            toughness += i32::from(t);
+        }
+    }
+    Some((power, toughness))
+}
+pub(super) fn creature_subtypes(
+    defs: &Definitions,
+    state: &State,
+    id: ObjectId,
+) -> Option<BTreeSet<String>> {
+    creature_stats(defs, state, id)?;
+    let object = &state.objects[&id];
+    let mut types = defs.creature_subtypes(&object.card);
+    types.extend(object.added_subtypes.iter().cloned());
+    Some(types)
+}
+pub(super) fn has_keyword(
+    defs: &Definitions,
+    state: &State,
+    id: ObjectId,
+    keyword: Keyword,
+) -> bool {
+    state.objects.get(&id).is_some_and(|o| {
+        o.zone == Zone::Battlefield
+            && match &defs[&o.card] {
+                Definition::TokenCreature { keywords, .. } | Definition::Creature { keywords, .. } => {
+                    state.objects.values().any(|equipment| equipment.zone == Zone::Battlefield && equipment.attached_to == Some(id)
+                        && matches!(&defs[&equipment.card], Definition::Equipment {keywords, ..} if keywords.contains(&keyword)))
+                        || keywords.contains(&keyword)
+                        || modifier(defs, state, id)
+                            .is_some_and(|effect| effect.keywords.contains(&keyword))
+                }
+                _ => false,
+            }
+    })
+}
+pub(super) fn must_attack(defs: &Definitions, state: &State, id: ObjectId) -> bool {
+    modifier(defs, state, id).is_some_and(|effect| effect.attacks_if_able)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn counters_affect_lethal_damage_checks_and_do_not_grant_stats_to_lands() {
+        let defs = Definitions::from([
+            (
+                "Army".into(),
+                Definition::CreatureFixture {
+                    stats: Stats::Fixed {
+                        power: 0,
+                        toughness: 0,
+                    },
+                },
+            ),
+            ("Swamp".into(), Definition::BasicLand { mana: Mana::Black }),
+        ]);
+        let mut game = Game::new(
+            &defs,
+            &Setup {
+                active: Player::One,
+                life: [20; 2],
+                objects: vec![],
+            },
+        )
+        .unwrap();
+        let id = game
+            .snapshot
+            .state
+            .insert("Army".into(), Player::One, Zone::Battlefield)
+            .unwrap();
+        game.snapshot
+            .state
+            .add_permanent_counters(id, crate::CounterKind::PlusOnePlusOne, 1)
+            .unwrap();
+        game.snapshot.damage.insert(id, 1);
+        // A resolving effect may grow the damaged creature before the next SBA.
+        game.snapshot
+            .state
+            .add_permanent_counters(id, crate::CounterKind::PlusOnePlusOne, 1)
+            .unwrap();
+        assert!(!state_based_actions(&defs, &mut game.snapshot).unwrap());
+        assert_eq!(
+            game.observe(Player::One).creatures,
+            vec![CreatureState {
+                object: id,
+                power: 2,
+                toughness: 2,
+                damage: 1,
+            }]
+        );
+        game.snapshot.damage.insert(id, 2);
+        assert!(state_based_actions(&defs, &mut game.snapshot).unwrap());
+        assert!(game.observe(Player::One).creatures.is_empty());
+        let departed = game.snapshot.state.objects.values().next().unwrap();
+        assert_eq!(departed.zone, Zone::Graveyard);
+        assert!(departed.counters.is_empty());
+        let land = game
+            .snapshot
+            .state
+            .insert("Swamp".into(), Player::One, Zone::Battlefield)
+            .unwrap();
+        game.snapshot
+            .state
+            .add_permanent_counters(land, crate::CounterKind::PlusOnePlusOne, u16::MAX)
+            .unwrap();
+        assert_eq!(creature_stats(&defs, &game.snapshot.state, land), None);
+        let large = game
+            .snapshot
+            .state
+            .insert("Army".into(), Player::One, Zone::Battlefield)
+            .unwrap();
+        game.snapshot
+            .state
+            .add_permanent_counters(large, crate::CounterKind::PlusOnePlusOne, u16::MAX)
+            .unwrap();
+        assert_eq!(
+            creature_stats(&defs, &game.snapshot.state, large),
+            Some((65535, 65535))
+        );
+    }
+
+    #[test]
+    fn counters_modify_derived_stats_in_addition_to_temporary_bonuses() {
+        let defs = Definitions::from([(
+            "Army".into(),
+            Definition::CreatureFixture {
+                stats: Stats::Fixed {
+                    power: 0,
+                    toughness: 0,
+                },
+            },
+        )]);
+        let mut state = State::default();
+        let id = state
+            .insert("Army".into(), Player::One, Zone::Battlefield)
+            .unwrap();
+        state.objects.get_mut(&id).unwrap().temporary_stats = [1, 2];
+        let mut saved = serde_json::to_value(&state).unwrap();
+        saved["objects"]["1"]["counters"] = serde_json::json!({"PlusOnePlusOne": 3});
+        let restored: State = serde_json::from_value(saved).unwrap();
+        assert_eq!(creature_stats(&defs, &restored, id), Some((4, 5)));
+    }
+
+    #[test]
+    fn conditions_follow_controller_and_revert_before_sbas_when_graveyard_changes() {
+        use Player::{One as A, Two as B};
+        let defs = Definitions::from([
+            (
+                "creature".into(),
+                Definition::Creature {
+                    additional_types: Default::default(),
+                    cost: ManaCost::default(),
+                    stats: Stats::Fixed {
+                        power: 1,
+                        toughness: 1,
+                    },
+                    keywords: BTreeSet::new(),
+                    abilities: CreatureAbilities {
+                        draw_watchers: vec![],
+                        entry_watchers: vec![],
+                        static_abilities: Default::default(),
+                        enter_triggers: vec![],
+                        cast_triggers: vec![],
+                        conditional: Some(ConditionalCreatureEffect {
+                            condition: Condition::ControllerGraveyardCardTypes { minimum: 4 },
+                            power: 2,
+                            toughness: 2,
+                            keywords: [Keyword::Flying].into(),
+                            attacks_if_able: true,
+                        }),
+                    },
+                },
+            ),
+            (
+                "types".into(),
+                Definition::GraveyardFixture {
+                    types: vec![
+                        CardType::Artifact,
+                        CardType::Battle,
+                        CardType::Kindred,
+                        CardType::Planeswalker,
+                    ],
+                },
+            ),
+        ]);
+        let mut game = Game::with_turns(
+            &defs,
+            &Setup {
+                active: A,
+                life: [20, 20],
+                objects: vec![
+                    SetupObject {
+                        card: "creature".into(),
+                        owner: A,
+                        zone: Zone::Battlefield,
+                    },
+                    SetupObject {
+                        card: "types".into(),
+                        owner: A,
+                        zone: Zone::Graveyard,
+                    },
+                ],
+            },
+        )
+        .unwrap();
+        let id = ObjectId(1);
+        assert_eq!(
+            creature_stats(&defs, &game.snapshot.state, id),
+            Some((3, 3))
+        );
+        assert_eq!(
+            combat::attack_prompt(&defs, &game.snapshot).required,
+            vec![id]
+        );
+        game.snapshot.state.objects.get_mut(&id).unwrap().tapped = true;
+        assert!(
+            combat::attack_prompt(&defs, &game.snapshot)
+                .required
+                .is_empty()
+        );
+        game.snapshot.state.objects.get_mut(&id).unwrap().tapped = false;
+        // Controlled control-change fixture: no control-changing card is implied.
+        game.snapshot.state.objects.get_mut(&id).unwrap().controller = B;
+        assert_eq!(
+            creature_stats(&defs, &game.snapshot.state, id),
+            Some((1, 1))
+        );
+        let grave = game
+            .snapshot
+            .state
+            .insert("types".into(), B, Zone::Graveyard)
+            .unwrap();
+        assert_eq!(
+            creature_stats(&defs, &game.snapshot.state, id),
+            Some((3, 3))
+        );
+        assert!(has_keyword(
+            &defs,
+            &game.snapshot.state,
+            id,
+            Keyword::Flying
+        ));
+        game.snapshot.damage.insert(id, 2);
+        state_based_actions(&defs, &mut game.snapshot).unwrap();
+        assert!(game.snapshot.state.objects.contains_key(&id));
+        game.snapshot.state.move_object(grave, Zone::Exile).unwrap();
+        assert!(!has_keyword(
+            &defs,
+            &game.snapshot.state,
+            id,
+            Keyword::Flying
+        ));
+        assert!(!must_attack(&defs, &game.snapshot.state, id));
+        state_based_actions(&defs, &mut game.snapshot).unwrap();
+        assert!(!game.snapshot.state.objects.contains_key(&id));
+        assert!(
+            game.observe(A)
+                .state
+                .public_objects
+                .iter()
+                .any(|o| o.card == "creature" && o.owner == A && o.zone == Zone::Graveyard)
+        );
+    }
+    #[test]
+    fn resolving_damage_rechecks_current_graveyard_and_stack_controller() {
+        use Player::{One as A, Two as B};
+        let defs = Definitions::from([
+            (
+                "heat".into(),
+                Definition::Instant {
+                    cost: ManaCost::default(),
+                    effect: Effect::DamageToCreatureOrPlaneswalker {
+                        amount: DamageAmount::Conditional {
+                            condition: Condition::ControllerGraveyardCardTypes { minimum: 4 },
+                            satisfied: 6,
+                            otherwise: 2,
+                        },
+                    },
+                },
+            ),
+            (
+                "target".into(),
+                Definition::Creature {
+                    additional_types: Default::default(),
+                    cost: ManaCost::default(),
+                    abilities: CreatureAbilities::default(),
+                    keywords: [Keyword::Indestructible].into(),
+                    stats: Stats::Fixed {
+                        power: 0,
+                        toughness: 8,
+                    },
+                },
+            ),
+            (
+                "types".into(),
+                Definition::GraveyardFixture {
+                    types: vec![
+                        CardType::Artifact,
+                        CardType::Creature,
+                        CardType::Land,
+                        CardType::Sorcery,
+                    ],
+                },
+            ),
+        ]);
+        for mode in 0..4 {
+            let mut g = Game::new(
+                &defs,
+                &Setup {
+                    active: A,
+                    life: [20, 20],
+                    objects: vec![
+                        SetupObject {
+                            card: "heat".into(),
+                            owner: A,
+                            zone: Zone::Hand,
+                        },
+                        SetupObject {
+                            card: "target".into(),
+                            owner: B,
+                            zone: Zone::Battlefield,
+                        },
+                        SetupObject {
+                            card: "types".into(),
+                            owner: A,
+                            zone: Zone::Graveyard,
+                        },
+                    ],
+                },
+            )
+            .unwrap();
+            g.act(
+                A,
+                &Action::Cast {
+                    spell: ObjectId(1),
+                    target: Target::Object(ObjectId(2)),
+                    payment: [0; 6],
+                },
+            )
+            .unwrap();
+            // Controlled state changes: no graveyard-exile or spell-control card is implied.
+            if mode == 1 {
+                g.snapshot
+                    .state
+                    .move_object(ObjectId(3), Zone::Exile)
+                    .unwrap();
+            }
+            if mode == 2 {
+                g.snapshot.stack[0].controller = B;
+            }
+            if mode == 3 {
+                g.snapshot.damage.insert(ObjectId(2), u32::MAX);
+            }
+            g.act(A, &Action::Pass).unwrap();
+            let before = g.snapshot().clone();
+            if mode == 3 {
+                assert_eq!(g.act(B, &Action::Pass), Err(Error::Capacity));
+                assert_eq!(g.snapshot(), &before);
+            } else {
+                g.act(B, &Action::Pass).unwrap();
+                assert_eq!(
+                    g.observe(A).creatures[0].damage,
+                    if mode == 0 { 6 } else { 2 }
+                );
+            }
+        }
+    }
+}

@@ -1,0 +1,74 @@
+//! Battlefield triggers at the beginning of their controller's upkeep/end step.
+//! This two-player engine has exactly one eligible opponent for random targets.
+use super::*;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum PhaseEvent {
+    Upkeep,
+    EndStep,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum PhaseAbility {
+    DamageController {
+        amount: u16,
+    },
+    /// Targets the sole opponent in the supported two-player game. Player
+    /// hexproof/protection and multiplayer target sets are not modeled.
+    RandomOpponentGainsControl,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PhaseWatcher {
+    pub event: PhaseEvent,
+    pub ability: PhaseAbility,
+}
+
+pub(super) fn detect(defs: &Definitions, s: &mut Snapshot, event: PhaseEvent) -> Result<(), Error> {
+    let detected: Vec<_> = s
+        .state
+        .objects
+        .values()
+        .filter(|o| o.zone == Zone::Battlefield && o.controller == s.active)
+        .flat_map(|o| {
+            defs.phase_watchers(&o.card)
+                .iter()
+                .filter(move |w| w.event == event)
+                .map(move |w| (o.id, o.card.clone(), o.controller, w.ability.clone()))
+        })
+        .collect();
+    for (source, source_card, controller, ability) in detected {
+        match ability {
+            PhaseAbility::DamageController { amount } => {
+                triggers::queue(
+                    s,
+                    source,
+                    source_card,
+                    controller,
+                    vec![Instruction::Damage {
+                        target: Target::Player(controller),
+                        amount,
+                    }],
+                )?;
+            }
+            PhaseAbility::RandomOpponentGainsControl => {
+                let object = ObjectId(s.state.next_id);
+                s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
+                s.waiting_triggers.push(Spell {
+                    object,
+                    controller,
+                    kind: SpellKind::TargetedTrigger {
+                        source,
+                        source_card,
+                        target: Some(Target::Player(controller.opponent())),
+                        effect: Effect::GainControlOfSource,
+                    },
+                });
+            }
+        }
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests;

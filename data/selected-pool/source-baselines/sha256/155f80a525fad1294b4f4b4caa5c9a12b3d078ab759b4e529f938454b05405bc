@@ -1,0 +1,478 @@
+//! Read-only game/match navigation. Loading re-executes before exposing any frame.
+//! Privileged inspection is separate from actor observations and policy prompts.
+use mtg_core::{Player, game::*};
+use mtg_policy::match_play;
+use mtg_replay::rules::{self, Checkpoint, Decision, Recording};
+use mtg_runner::matches::{self, Event, Match, MatchRecording};
+use serde::Serialize;
+
+#[derive(Debug, thiserror::Error)]
+pub enum Error {
+    #[error("cannot read recording: {0}")]
+    Parse(#[from] serde_json::Error),
+    #[error(
+        "unsupported recording: expected rules schema {} or match schema 1",
+        rules::SCHEMA_VERSION
+    )]
+    Unsupported,
+    #[error("recording failed deterministic verification: {0}")]
+    Verification(String),
+    #[error("replay position {requested} is outside 0..{count}")]
+    Position { requested: usize, count: usize },
+    #[error("unknown game number {0}; game numbers start at one")]
+    Game(u32),
+}
+
+/// Select the same development definition set as the runner's diagnostic CLI.
+/// Release deck admission is a separate, stricter path.
+pub fn load_development(input: &str) -> Result<Replay, Error> {
+    #[derive(serde::Deserialize)]
+    struct FlowHint {
+        #[serde(default)]
+        flow: rules::Flow,
+    }
+    #[derive(serde::Deserialize)]
+    struct Header {
+        case: Option<FlowHint>,
+    }
+    let header: Header = serde_json::from_str(input)?;
+    let definitions = match header.case.map(|c| c.flow) {
+        Some(rules::Flow::DamageBoundary) => mtg_cards::damage_scenario_definitions(),
+        _ => mtg_cards::turn_scenario_definitions(),
+    };
+    Replay::from_json(input, &definitions)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub enum Position {
+    /// Number of already applied match events, before the next event.
+    Match { applied_events: usize },
+    /// Zero is before the game's first recorded decision.
+    Game { number: u32, checkpoint: usize },
+}
+
+#[derive(Debug, Clone, Copy, Serialize)]
+pub enum GamePrompt<'a> {
+    Replacement(&'a ReplacementPrompt),
+    Legend(&'a LegendPrompt),
+    Opening(&'a OpeningPrompt),
+    Resolution(&'a ResolutionPrompt),
+    TriggerTarget(&'a TriggerTargetPrompt),
+    Triggers(&'a TriggerPrompt),
+    Turn(&'a TurnPrompt),
+    Priority {
+        prompt: &'a PriorityPrompt,
+        casts: &'a [CastPrompt],
+        activations: &'a [ActivationPrompt],
+        #[serde(skip_serializing_if = "Option::is_none")]
+        sacrifices: Option<&'a [SacrificeActivationPrompt]>,
+    },
+}
+impl GamePrompt<'_> {
+    pub fn actor(&self) -> Player {
+        match self {
+            Self::Replacement(p) => p.actor,
+            Self::Legend(p) => p.actor,
+            Self::Opening(p) => p.actor(),
+            Self::Resolution(p) => p.actor(),
+            Self::TriggerTarget(p) => p.actor,
+            Self::Triggers(p) => p.actor,
+            Self::Turn(p) => match p {
+                TurnPrompt::Attackers(p) => p.actor,
+                TurnPrompt::Blockers(p) => p.actor,
+                TurnPrompt::CombatDamage(p) => p.actor,
+                TurnPrompt::Discard(p) => p.actor,
+            },
+            Self::Priority { prompt, .. } => prompt.actor,
+        }
+    }
+}
+
+/// Actor identity is public. Other players' raw actions can contain private
+/// bottom/search/sideboard selections, so only the actor receives their payload.
+#[derive(Debug, Serialize)]
+pub struct DecisionContext<'a, A> {
+    pub actor: Player,
+    pub action: Option<&'a A>,
+}
+#[derive(Debug, Serialize)]
+pub struct GameFrame<'a> {
+    pub observation: &'a View,
+    pub decision_actor: Option<Player>,
+    pub prompt: Option<GamePrompt<'a>>,
+    pub previous_decision: Option<DecisionContext<'a, Action>>,
+    pub next_decision: Option<DecisionContext<'a, Action>>,
+    pub match_score: Option<&'a matches::Summary>,
+}
+#[derive(Debug, Serialize)]
+pub struct MatchFrame<'a> {
+    pub observation: &'a match_play::View,
+    pub phase: &'a matches::Phase,
+    pub score: &'a matches::Summary,
+    pub prompt: Option<&'a match_play::Prompt>,
+    pub previous_decision: Option<DecisionContext<'a, match_play::Action>>,
+    pub next_decision: Option<DecisionContext<'a, match_play::Action>>,
+}
+#[derive(Debug, Serialize)]
+pub enum Content<'a> {
+    Game(GameFrame<'a>),
+    Match(MatchFrame<'a>),
+}
+#[derive(Debug, Serialize)]
+pub struct Frame<'a> {
+    pub cursor: usize,
+    pub frame_count: usize,
+    pub position: Position,
+    pub perspective: Player,
+    /// End of the recording is not a rules draw or necessarily a finished game.
+    pub at_end: bool,
+    pub content: Content<'a>,
+}
+#[derive(Debug, Serialize)]
+pub enum Inspection<'a> {
+    Game {
+        checkpoint: &'a Checkpoint,
+        previous_decision: Option<&'a Decision>,
+        next_decision: Option<&'a Decision>,
+    },
+    Match {
+        state: &'a matches::State,
+        previous_decision: Option<(Player, &'a match_play::Action)>,
+        next_decision: Option<(Player, &'a match_play::Action)>,
+    },
+}
+
+struct MatchFrameState {
+    observations: [match_play::View; 2],
+    prompts: [Option<match_play::Prompt>; 2],
+    state: matches::State,
+    phase: matches::Phase,
+    score: matches::Summary,
+}
+impl MatchFrameState {
+    fn capture(game_match: &Match<'_>) -> Self {
+        Self {
+            observations: [
+                game_match.observe(Player::One),
+                game_match.observe(Player::Two),
+            ],
+            prompts: [
+                game_match.prompt(Player::One),
+                game_match.prompt(Player::Two),
+            ],
+            state: game_match.inspector().clone(),
+            phase: game_match.phase().clone(),
+            score: game_match.summary(),
+        }
+    }
+}
+enum Document {
+    Game(Box<Recording>),
+    Match(Box<MatchRecording>),
+}
+struct GameLocation {
+    event: usize,
+    first_frame: usize,
+    checkpoints: usize,
+}
+
+/// Owns immutable verified evidence. Seeking, perspective and inspection affect
+/// only presentation; no live game or policy is mutated or resumed from a replay.
+pub struct Replay {
+    definitions: Definitions,
+    document: Document,
+    timeline: Vec<Position>,
+    games: Vec<GameLocation>,
+    match_states: Vec<MatchFrameState>,
+    cursor: usize,
+    perspective: Player,
+    inspect: bool,
+}
+impl Replay {
+    pub fn from_json(input: &str, definitions: &Definitions) -> Result<Self, Error> {
+        #[derive(serde::Deserialize)]
+        struct Header {
+            schema: u32,
+            case: Option<serde::de::IgnoredAny>,
+            events: Option<serde::de::IgnoredAny>,
+        }
+        let header: Header = serde_json::from_str(input)?;
+        match (
+            header.schema,
+            header.case.is_some(),
+            header.events.is_some(),
+        ) {
+            (rules::SCHEMA_VERSION, true, false) => {
+                Self::game(serde_json::from_str(input)?, definitions)
+            }
+            (1, false, true) => Self::game_match(serde_json::from_str(input)?, definitions),
+            _ => Err(Error::Unsupported),
+        }
+    }
+    pub fn game(record: Recording, definitions: &Definitions) -> Result<Self, Error> {
+        rules::verify(&record, definitions).map_err(Error::Verification)?;
+        let count = record.checkpoints.len();
+        Ok(Self {
+            definitions: definitions.clone(),
+            document: Document::Game(Box::new(record)),
+            timeline: (0..count)
+                .map(|checkpoint| Position::Game {
+                    number: 1,
+                    checkpoint,
+                })
+                .collect(),
+            games: vec![GameLocation {
+                event: 0,
+                first_frame: 0,
+                checkpoints: count,
+            }],
+            match_states: vec![],
+            cursor: 0,
+            perspective: Player::One,
+            inspect: false,
+        })
+    }
+    pub fn game_match(record: MatchRecording, definitions: &Definitions) -> Result<Self, Error> {
+        matches::verify(&record, definitions).map_err(Error::Verification)?;
+        let mut game_match = Match::development(record.config.setup.clone(), definitions)
+            .map_err(Error::Verification)?;
+        let mut states = vec![MatchFrameState::capture(&game_match)];
+        let mut timeline = vec![Position::Match { applied_events: 0 }];
+        let mut games = Vec::new();
+        for (event_index, event) in record.events.iter().enumerate() {
+            match event {
+                Event::Decision { actor, action } => game_match
+                    .act(*actor, action)
+                    .map_err(Error::Verification)?,
+                Event::Game(game) => {
+                    games.push(GameLocation {
+                        event: event_index,
+                        first_frame: timeline.len(),
+                        checkpoints: game.checkpoints.len(),
+                    });
+                    let number = u32::try_from(games.len())
+                        .map_err(|_| Error::Verification("too many games".into()))?;
+                    timeline.extend(
+                        (0..game.checkpoints.len())
+                            .map(|checkpoint| Position::Game { number, checkpoint }),
+                    );
+                    game_match.accept_game(game).map_err(Error::Verification)?;
+                }
+            }
+            states.push(MatchFrameState::capture(&game_match));
+            timeline.push(Position::Match {
+                applied_events: event_index + 1,
+            });
+        }
+        Ok(Self {
+            definitions: definitions.clone(),
+            document: Document::Match(Box::new(record)),
+            timeline,
+            games,
+            match_states: states,
+            cursor: 0,
+            perspective: Player::One,
+            inspect: false,
+        })
+    }
+    pub fn frame_count(&self) -> usize {
+        self.timeline.len()
+    }
+    /// Immutable definitions whose fingerprint was checked while loading.
+    pub fn definitions(&self) -> &Definitions {
+        &self.definitions
+    }
+    pub fn game_count(&self) -> usize {
+        self.games.len()
+    }
+    pub fn cursor(&self) -> usize {
+        self.cursor
+    }
+    pub fn seek(&mut self, cursor: usize) -> Result<(), Error> {
+        if cursor >= self.frame_count() {
+            return Err(Error::Position {
+                requested: cursor,
+                count: self.frame_count(),
+            });
+        }
+        self.cursor = cursor;
+        Ok(())
+    }
+    pub fn seek_game(&mut self, number: u32, checkpoint: usize) -> Result<(), Error> {
+        let index = number.checked_sub(1).ok_or(Error::Game(number))? as usize;
+        let game = self.games.get(index).ok_or(Error::Game(number))?;
+        if checkpoint >= game.checkpoints {
+            return Err(Error::Position {
+                requested: checkpoint,
+                count: game.checkpoints,
+            });
+        }
+        self.seek(game.first_frame + checkpoint)
+    }
+    pub fn step_forward(&mut self) -> bool {
+        if self.cursor + 1 == self.frame_count() {
+            return false;
+        }
+        self.cursor += 1;
+        true
+    }
+    pub fn step_back(&mut self) -> bool {
+        if self.cursor == 0 {
+            return false;
+        }
+        self.cursor -= 1;
+        true
+    }
+    pub fn set_perspective(&mut self, player: Player) {
+        self.perspective = player;
+    }
+    pub fn set_inspection(&mut self, enabled: bool) {
+        self.inspect = enabled;
+    }
+
+    /// The same recorded actor observation, independent of presentation settings.
+    /// A replay observation is historical data, not authorization to make a move.
+    pub fn game_observation(&self, actor: Player) -> Option<&View> {
+        let Position::Game { number, checkpoint } = self.timeline[self.cursor] else {
+            return None;
+        };
+        Some(&self.game_record(number).checkpoints[checkpoint].observations[actor.index()])
+    }
+    pub fn match_observation(&self, actor: Player) -> Option<&match_play::View> {
+        let Position::Match { applied_events } = self.timeline[self.cursor] else {
+            return None;
+        };
+        Some(&self.match_states[applied_events].observations[actor.index()])
+    }
+    pub fn frame(&self) -> Frame<'_> {
+        let position = self.timeline[self.cursor];
+        let perspective = self.perspective;
+        let content = match position {
+            Position::Game { number, checkpoint } => {
+                let record = self.game_record(number);
+                let current = &record.checkpoints[checkpoint];
+                let prompt = prompt(current);
+                Content::Game(GameFrame {
+                    observation: &current.observations[perspective.index()],
+                    decision_actor: prompt.map(|p| p.actor()),
+                    prompt: prompt.filter(|p| p.actor() == perspective),
+                    previous_decision: checkpoint
+                        .checked_sub(1)
+                        .and_then(|i| record.case.decisions.get(i))
+                        .map(|d| context(d.actor, &d.action, perspective)),
+                    next_decision: record
+                        .case
+                        .decisions
+                        .get(checkpoint)
+                        .map(|d| context(d.actor, &d.action, perspective)),
+                    match_score: self
+                        .match_states
+                        .get(self.games[number as usize - 1].event)
+                        .map(|s| &s.score),
+                })
+            }
+            Position::Match { applied_events } => {
+                let state = &self.match_states[applied_events];
+                Content::Match(MatchFrame {
+                    observation: &state.observations[perspective.index()],
+                    phase: &state.phase,
+                    score: &state.score,
+                    prompt: state.prompts[perspective.index()].as_ref(),
+                    previous_decision: applied_events
+                        .checked_sub(1)
+                        .and_then(|i| self.match_decision(i))
+                        .map(|(p, a)| context(p, a, perspective)),
+                    next_decision: self
+                        .match_decision(applied_events)
+                        .map(|(p, a)| context(p, a, perspective)),
+                })
+            }
+        };
+        Frame {
+            cursor: self.cursor,
+            frame_count: self.frame_count(),
+            position,
+            perspective,
+            at_end: self.cursor + 1 == self.frame_count(),
+            content,
+        }
+    }
+    pub fn inspection(&self) -> Option<Inspection<'_>> {
+        if !self.inspect {
+            return None;
+        }
+        Some(match self.timeline[self.cursor] {
+            Position::Game { number, checkpoint } => {
+                let r = self.game_record(number);
+                Inspection::Game {
+                    checkpoint: &r.checkpoints[checkpoint],
+                    previous_decision: checkpoint
+                        .checked_sub(1)
+                        .and_then(|i| r.case.decisions.get(i)),
+                    next_decision: r.case.decisions.get(checkpoint),
+                }
+            }
+            Position::Match { applied_events } => Inspection::Match {
+                state: &self.match_states[applied_events].state,
+                previous_decision: applied_events
+                    .checked_sub(1)
+                    .and_then(|i| self.match_decision(i)),
+                next_decision: self.match_decision(applied_events),
+            },
+        })
+    }
+    fn game_record(&self, number: u32) -> &Recording {
+        match &self.document {
+            Document::Game(record) => record,
+            Document::Match(record) => {
+                match &record.events[self.games[number as usize - 1].event] {
+                    Event::Game(game) => game,
+                    Event::Decision { .. } => {
+                        unreachable!("verified timeline contains game locations")
+                    }
+                }
+            }
+        }
+    }
+    fn match_decision(&self, event: usize) -> Option<(Player, &match_play::Action)> {
+        let Document::Match(record) = &self.document else {
+            return None;
+        };
+        match record.events.get(event)? {
+            Event::Decision { actor, action } => Some((*actor, action)),
+            Event::Game(_) => None,
+        }
+    }
+}
+fn context<A>(actor: Player, action: &A, perspective: Player) -> DecisionContext<'_, A> {
+    DecisionContext {
+        actor,
+        action: (actor == perspective).then_some(action),
+    }
+}
+fn prompt(c: &Checkpoint) -> Option<GamePrompt<'_>> {
+    c.replacement_prompt
+        .as_ref()
+        .map(GamePrompt::Replacement)
+        .or_else(|| c.legend_prompt.as_ref().map(GamePrompt::Legend))
+        .or_else(|| c.opening_prompt.as_ref().map(GamePrompt::Opening))
+        .or_else(|| c.resolution_prompt.as_ref().map(GamePrompt::Resolution))
+        .or_else(|| {
+            c.trigger_target_prompt
+                .as_ref()
+                .map(GamePrompt::TriggerTarget)
+        })
+        .or_else(|| c.trigger_prompt.as_ref().map(GamePrompt::Triggers))
+        .or_else(|| c.turn_prompt.as_ref().map(GamePrompt::Turn))
+        .or_else(|| {
+            c.priority_prompt
+                .as_ref()
+                .map(|prompt| GamePrompt::Priority {
+                    prompt,
+                    casts: &c.cast_prompts,
+                    activations: &c.activation_prompts,
+                    sacrifices: (!c.sacrifice_activation_prompts.is_empty())
+                        .then_some(c.sacrifice_activation_prompts.as_slice()),
+                })
+        })
+}

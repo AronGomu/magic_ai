@@ -1,0 +1,63 @@
+//! Representative opt-in family; legacy registration remains independently intact.
+use crate::registration::DefinitionFamily;
+use mtg_core::game::{Definition, Instruction, LookChoice, ManaCost, SpellTiming};
+
+/// Immutable definitions for the three existing blue selection spells.
+/// Does not grant admission or alter the legacy catalogue.
+pub fn cantrip_family() -> &'static DefinitionFamily {
+    static FAMILY: std::sync::OnceLock<DefinitionFamily> = std::sync::OnceLock::new();
+    FAMILY.get_or_init(|| {
+        DefinitionFamily::new(
+            "blue-selection",
+            [
+                (
+                    "Brainstorm",
+                    0,
+                    SpellTiming::Instant,
+                    vec![
+                        Instruction::Draw { count: 3 },
+                        Instruction::HandToTop { count: 2 },
+                    ],
+                ),
+                (
+                    "Ponder",
+                    0,
+                    SpellTiming::Sorcery,
+                    vec![
+                        Instruction::Look {
+                            count: 3,
+                            choice: LookChoice::OrderTop,
+                        },
+                        Instruction::MayShuffle,
+                        Instruction::Draw { count: 1 },
+                    ],
+                ),
+                (
+                    "Stock Up",
+                    2,
+                    SpellTiming::Sorcery,
+                    vec![Instruction::Look {
+                        count: 5,
+                        choice: LookChoice::Keep { count: 2 },
+                    }],
+                ),
+            ]
+            .into_iter()
+            .map(|(name, generic, timing, instructions)| {
+                (
+                    name.into(),
+                    Definition::Spell {
+                        cost: ManaCost {
+                            generic,
+                            required: [0, 1, 0, 0, 0, 0],
+                            ..Default::default()
+                        },
+                        timing,
+                        instructions,
+                    },
+                )
+            }),
+        )
+        .expect("unique representative family names")
+    })
+}

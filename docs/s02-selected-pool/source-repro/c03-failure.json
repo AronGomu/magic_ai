@@ -1,0 +1,73 @@
+{
+  "broader_command": "PYTHONPATH=tools python3 -m unittest test_c03_backlog test_q01 test_selected_pool_freeze test_selected_pool test_selected_pool_recovery test_captured_inventory test_card_matrix test_bulk_oracle test_oracle",
+  "broader_exit_code": 1,
+  "broader_output": "........................E......................................................0/1 names\n.{\"names\": 0, \"objects\": 0, \"failures\": 1, \"acquisition_complete\": false}\nHTTP 429: acquisition stopped; respect Retry-After before retrying\n.\n======================================================================\nERROR: setUpClass (test_selected_pool_freeze.FreezeIntegration)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/aron/.t3/worktrees/Magic_AI/t3-b73b7224-8939534f24de222c/tools/test_selected_pool_freeze.py\", line 82, in setUpClass\n    cls.outputs = build()\n                  ~~~~~^^\n  File \"/home/aron/.t3/worktrees/Magic_AI/t3-b73b7224-8939534f24de222c/tools/freeze_selected_pool.py\", line 265, in build\n    raise ValueError('Recovery source changed: ' + p)\nValueError: Recovery source changed: crates/mtg-cards/src/cantrip_family.rs\n\n----------------------------------------------------------------------\nRan 80 tests in 22.011s\n\nFAILED (errors=1)\n{\"names\": 0, \"objects\": 0, \"failures\": 1, \"acquisition_complete\": false}\n",
+  "baseline_recovery_mismatches": [
+    {
+      "path": "crates/mtg-cards/src/cantrip_family.rs",
+      "expected_recovery_hash": "a4f8f5fde0f5eacacc0a4445442247f704c23645fb7b3111f494e8bc964723bf",
+      "actual_hash": "d92f6b2f3ba554ff566086b7381aea554d269f4576406a789e24e6ffc865c07d",
+      "unchanged_from_committed_baseline": true
+    },
+    {
+      "path": "crates/mtg-cards/src/dauthi.rs",
+      "expected_recovery_hash": "d086bcef26782d3655f81a4969c56ecdc03f1a597cfe58e711ef7a68e83a9ca5",
+      "actual_hash": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+      "unchanged_from_committed_baseline": true
+    },
+    {
+      "path": "crates/mtg-cards/src/devour.rs",
+      "expected_recovery_hash": "737ab63354ca650caa7440cd7a78c6d937aefee5c0f6b68b2bfd0c555ef0017b",
+      "actual_hash": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+      "unchanged_from_committed_baseline": true
+    },
+    {
+      "path": "crates/mtg-cards/src/gust.rs",
+      "expected_recovery_hash": "305344c485c74f127f92a9231d17d5f57098ed816127be604ae9c097ffda0998",
+      "actual_hash": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+      "unchanged_from_committed_baseline": true
+    },
+    {
+      "path": "crates/mtg-cards/src/lib.rs",
+      "expected_recovery_hash": "19a340ac9b8bdc12d51ece436ddb08cd9fda81a8986dbe04acb4098b651a5bc6",
+      "actual_hash": "9e8859ba764b1009e636c0f84edee3d2da4b66f543b28db271761f1e0207f7ca",
+      "unchanged_from_committed_baseline": true
+    },
+    {
+      "path": "crates/mtg-cards/src/mill_watchers.rs",
+      "expected_recovery_hash": "83140af5c91448797e45a58d473921f0d89e7655a61df00c1c8e7b44a5b744ed",
+      "actual_hash": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+      "unchanged_from_committed_baseline": true
+    },
+    {
+      "path": "crates/mtg-cards/src/registration.rs",
+      "expected_recovery_hash": "04f425118fbd62b935949ae455a9d5134f970931207d1a68fdddd1dc55b6980f",
+      "actual_hash": "24e8abffc5f5da224b8e0bc125693d656f721d24166ffbb0b12cf6717cce487d",
+      "unchanged_from_committed_baseline": true
+    },
+    {
+      "path": "crates/mtg-cards/tests/family_registration.rs",
+      "expected_recovery_hash": "60469f56495df187dd43fc46485d45e59b3e91769d62dffda6d85b7a02c2869d",
+      "actual_hash": "2730e004eb9dea32659a50c856454d89e518085a056e4cab0c6de0d5bfd42d5c",
+      "unchanged_from_committed_baseline": true
+    },
+    {
+      "path": "crates/mtg-core/src/game/definitions.rs",
+      "expected_recovery_hash": "404f983fc6d296057cb0244992fdc7be14088587712c7f390ecd5aaaa904076c",
+      "actual_hash": "0f325245b17ba401358b9964ee5dda3dcd00cdb43ce9833a3624245c16466e23",
+      "unchanged_from_committed_baseline": true
+    },
+    {
+      "path": "crates/mtg-desktop/tests/live.rs",
+      "expected_recovery_hash": "8936a63d5a3aafd2c1933001dede1c59f4fe7d7591e8320351bc0be09e2ee793",
+      "actual_hash": "8c0e03a598c6756c28f9f5af9575e79fa8417b425ed80ffd0fef9eae5e380aa7",
+      "unchanged_from_committed_baseline": true
+    },
+    {
+      "path": "crates/mtg-replay/src/rules.rs",
+      "expected_recovery_hash": "ad86464a43ff1ace228f1707e727719375b7773f86cd4333389c4cb45f28ee9f",
+      "actual_hash": "0a8c13be692eb045fe2b97c58ffbec1371722930236583cb4ab246fd375728d6",
+      "unchanged_from_committed_baseline": true
+    }
+  ]
+}

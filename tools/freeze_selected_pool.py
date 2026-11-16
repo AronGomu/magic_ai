@@ -13,6 +13,7 @@ import re
 
 from build_selected_pool import encoded, assess_list, ROOT
 from build_oracle_catalog import name_key, read_cards
+from selected_pool_sources import HistoricalSources, current_audit, is_source
 
 BASE = 'data/selected-pool/recovered-proposal/pool.json'
 INVENTORY = 'data/corpus/s01-reconciliation/inventory.json'
@@ -241,9 +242,15 @@ def ability_kind(text, obj, face_index):
 
 def build(root=ROOT):
     inputs = {}
+    historical = HistoricalSources(root)
 
     def raw(path):
-        value = (root / path).read_bytes()
+        # These hashes identify the reviewed freeze's inputs, not this newer
+        # regenerator or current runtime. Both identities have separate audits.
+        value = (historical.read('freeze', path) if is_source(path)
+                 else (root / path).read_bytes())
+        if sha(value) != historical.freeze['input_hashes'][path]:
+            raise ValueError('Reviewed freeze input changed: ' + path)
         inputs[path] = sha(value)
         return value
 
@@ -255,12 +262,17 @@ def build(root=ROOT):
     raw('tools/freeze_selected_pool.py')
     raw('tools/test_selected_pool_freeze.py')
     raw('docs/s02-selected-pool/FAMILY_REVIEW.md')
-    # Prior evidence remains pinned without rewriting or recreating its outputs.
-    # Revalidate every input of the reviewed recovery base, including source/API
-    # captures and retained code identities. The builder may evolve, so historical
-    # builder/test source hashes are provenance, not live immutable dependencies.
+    # Verify all historical source bytes, including unchanged files, from the
+    # original committed snapshots. Corpus/rules/acquisition hashes still bind
+    # their live immutable source files and fail on changes or missing inputs.
+    recovery_context = historical.manifest['contexts']['recovery']
+    if inputs[BASE] != recovery_context['evidence_sha256']:
+        raise ValueError('Historical recovery evidence changed')
+    historical.verify('recovery', base['input_hashes'])
+    historical.verify('freeze', historical.freeze['input_hashes'])
     for p, expected in base['input_hashes'].items():
-        value = (root / p).read_bytes()
+        value = (historical.read('recovery', p, expected) if is_source(p)
+                 else (root / p).read_bytes())
         if sha(value) != expected:
             raise ValueError('Recovery source changed: ' + p)
     # Resolve the global exact-name namespace before face aliases. A prepared
@@ -392,8 +404,17 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--output', type=Path)
     mode.add_argument('--verify', type=Path)
+    parser.add_argument('--audit-current', type=Path, help='Write a separate fresh current-runtime/source-drift receipt')
+    parser.add_argument('--strict-current', action='store_true', help='Reject runtime drift in addition to historical verification')
     args = parser.parse_args()
     result = build()
+    if args.audit_current or args.strict_current:
+        audit = current_audit(ROOT, json.loads((ROOT / BASE).read_bytes()))
+        if args.audit_current:
+            with args.audit_current.open('xb') as stream:
+                stream.write(encoded(audit))
+        if args.strict_current and (audit['runtime_drift'] or any(p.endswith('.rs') for p in audit['current_additional_sources'])):
+            raise SystemExit('Current runtime differs from historical recovery sources: ' + str(len(audit['runtime_drift'])) + ' paths')
     if args.verify:
         for name, value in result.items():
             if (args.verify / name).read_bytes() != value:

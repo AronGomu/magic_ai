@@ -1,0 +1,1066 @@
+//! Native replay-board spike. Rules execution stays behind the verified model.
+use crate::replay::{self, Content, GameFrame, GamePrompt, Inspection, Position, Replay};
+use eframe::egui::{self, Color32, RichText, Ui};
+use mtg_core::{
+    ObjectId, Player, PublicObject, Zone,
+    game::{Action, Progress, SpellKind, Step, View},
+};
+use mtg_policy::match_play;
+use mtg_runner::matches::Phase;
+use std::{
+    path::Path,
+    sync::mpsc::{self, Receiver, TryRecvError},
+    time::{Duration, Instant},
+};
+
+const BG: Color32 = Color32::from_rgb(16, 23, 27);
+const PANEL: Color32 = Color32::from_rgb(25, 35, 40);
+const TABLE: Color32 = Color32::from_rgb(26, 48, 43);
+const INK: Color32 = Color32::from_rgb(235, 231, 216);
+const MUTED: Color32 = Color32::from_rgb(166, 181, 179);
+const ACCENT: Color32 = Color32::from_rgb(231, 190, 112);
+
+pub fn configure(ctx: &egui::Context) {
+    ctx.set_theme(egui::Theme::Dark);
+    let mut style = (*ctx.style_of(egui::Theme::Dark)).clone();
+    style.visuals = egui::Visuals::dark();
+    style.visuals.panel_fill = BG;
+    style.visuals.window_fill = PANEL;
+    style.visuals.extreme_bg_color = BG;
+    style.visuals.override_text_color = Some(INK);
+    style.visuals.selection.bg_fill = Color32::from_rgb(62, 92, 83);
+    style.visuals.selection.stroke = egui::Stroke::new(1.0, ACCENT);
+    style.spacing.item_spacing = egui::vec2(10.0, 8.0);
+    style.spacing.button_padding = egui::vec2(12.0, 7.0);
+    style
+        .text_styles
+        .insert(egui::TextStyle::Body, egui::FontId::proportional(16.0));
+    style
+        .text_styles
+        .insert(egui::TextStyle::Button, egui::FontId::proportional(15.0));
+    style
+        .text_styles
+        .insert(egui::TextStyle::Small, egui::FontId::proportional(13.0));
+    style
+        .text_styles
+        .insert(egui::TextStyle::Heading, egui::FontId::proportional(24.0));
+    ctx.set_global_style(style);
+}
+
+type Loaded = Result<(Replay, String), String>;
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Detail {
+    Stack,
+    Card,
+    Zone(Player, Zone),
+}
+
+pub struct ReplayApp {
+    replay: Option<Replay>,
+    path: String,
+    title: String,
+    error: Option<String>,
+    pending: Option<Receiver<Loaded>>,
+    perspective: Player,
+    inspect: bool,
+    selected: Option<ObjectId>,
+    detail: Detail,
+    playing: bool,
+    last_step: Instant,
+    path_has_focus: bool,
+}
+impl Default for ReplayApp {
+    fn default() -> Self {
+        Self {
+            replay: None,
+            path: String::new(),
+            title: "No recording open".into(),
+            error: None,
+            pending: None,
+            perspective: Player::One,
+            inspect: false,
+            selected: None,
+            detail: Detail::Stack,
+            playing: false,
+            last_step: Instant::now(),
+            path_has_focus: false,
+        }
+    }
+}
+impl ReplayApp {
+    pub fn from_replay(mut replay: Replay, title: impl Into<String>) -> Self {
+        replay.set_perspective(Player::One);
+        replay.set_inspection(false);
+        Self {
+            replay: Some(replay),
+            title: title.into(),
+            ..Default::default()
+        }
+    }
+    pub fn replay(&self) -> Option<&Replay> {
+        self.replay.as_ref()
+    }
+    pub fn is_loading(&self) -> bool {
+        self.pending.is_some()
+    }
+    pub fn error(&self) -> Option<&str> {
+        self.error.as_deref()
+    }
+    pub fn open_path(&mut self, path: String, ctx: &egui::Context) {
+        if self.pending.is_some() {
+            return;
+        }
+        self.path = path.clone();
+        self.error = None;
+        self.playing = false;
+        let (tx, rx) = mpsc::channel();
+        self.pending = Some(rx);
+        let ctx = ctx.clone();
+        std::thread::spawn(move || {
+            let result = std::fs::read_to_string(&path)
+                .map_err(|e| format!("Cannot open recording: {e}"))
+                .and_then(|s| replay::load_development(&s).map_err(|e| e.to_string()))
+                .map(|replay| {
+                    (
+                        replay,
+                        Path::new(&path)
+                            .file_name()
+                            .unwrap_or_default()
+                            .to_string_lossy()
+                            .into_owned(),
+                    )
+                });
+            let _ = tx.send(result);
+            ctx.request_repaint();
+        });
+    }
+    fn receive(&mut self) {
+        let Some(rx) = &self.pending else {
+            return;
+        };
+        let result = match rx.try_recv() {
+            Ok(result) => result,
+            Err(TryRecvError::Empty) => return,
+            Err(TryRecvError::Disconnected) => {
+                Err("Recording verification stopped unexpectedly".into())
+            }
+        };
+        self.pending = None;
+        match result {
+            Ok((mut replay, title)) => {
+                replay.set_perspective(self.perspective);
+                replay.set_inspection(self.inspect);
+                self.replay = Some(replay);
+                self.title = title;
+                self.selected = None;
+                self.detail = Detail::Stack;
+            }
+            Err(error) => self.error = Some(error),
+        }
+    }
+    fn seek(&mut self, cursor: usize) {
+        if let Some(replay) = &mut self.replay {
+            if let Err(error) = replay.seek(cursor) {
+                self.error = Some(error.to_string());
+            }
+            self.selected = None;
+        }
+        self.playing = false;
+    }
+    pub fn show(&mut self, root: &mut Ui) {
+        self.receive();
+        let ctx = root.ctx().clone();
+        let dropped = ctx.input(|i| {
+            i.raw
+                .dropped_files
+                .iter()
+                .map(|f| f.path().to_path_buf())
+                .collect::<Vec<_>>()
+        });
+        if dropped.len() == 1 {
+            self.open_path(dropped[0].to_string_lossy().into_owned(), &ctx);
+        } else if dropped.len() > 1 {
+            self.error = Some("Open one recording at a time".into());
+        }
+        if !self.path_has_focus
+            && let Some(replay) = &self.replay
+        {
+            let cursor = replay.cursor();
+            let last = replay.frame_count() - 1;
+            if ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::ArrowRight)) {
+                self.seek((cursor + 1).min(last));
+            }
+            if ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::ArrowLeft)) {
+                self.seek(cursor.saturating_sub(1));
+            }
+            if ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Home)) {
+                self.seek(0);
+            }
+            if ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::End)) {
+                self.seek(last);
+            }
+            if ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Space)) {
+                self.playing = !self.playing;
+                self.last_step = Instant::now();
+            }
+        }
+        if self.playing {
+            if self.last_step.elapsed() >= Duration::from_millis(650) {
+                if let Some(replay) = &mut self.replay {
+                    self.playing = replay.step_forward();
+                }
+                self.selected = None;
+                self.last_step = Instant::now();
+            }
+            ctx.request_repaint_after(Duration::from_millis(50));
+        }
+        egui::Panel::top("header")
+            .frame(egui::Frame::new().fill(PANEL).inner_margin(16))
+            .show(root, |ui| {
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(
+                        RichText::new("MAGIC  /  REPLAY")
+                            .size(23.0)
+                            .color(ACCENT)
+                            .strong(),
+                    );
+                    ui.separator();
+                    ui.label(&self.title);
+                    if self.pending.is_some() {
+                        ui.spinner();
+                        ui.label("Verifying recording…");
+                    }
+                });
+                ui.horizontal(|ui| {
+                    let label = ui.label("Recording");
+                    let entry = ui.add(
+                        egui::TextEdit::singleline(&mut self.path)
+                            .desired_width((ui.available_width() - 160.0).max(160.0))
+                            .hint_text("Path to a game or match .json"),
+                    );
+                    self.path_has_focus = entry.has_focus();
+                    entry.labelled_by(label.id);
+                    if ui
+                        .add_enabled(
+                            self.pending.is_none() && !self.path.trim().is_empty(),
+                            egui::Button::new("Open recording"),
+                        )
+                        .clicked()
+                    {
+                        self.open_path(self.path.clone(), &ctx);
+                    }
+                });
+                if let Some(error) = &self.error {
+                    ui.colored_label(Color32::from_rgb(255, 160, 140), error);
+                }
+            });
+        egui::Panel::bottom("timeline")
+            .frame(egui::Frame::new().fill(PANEL).inner_margin(16))
+            .show(root, |ui| self.timeline(ui));
+        let Some(replay) = &self.replay else {
+            egui::CentralPanel::default().show(root, |ui| {
+                ui.add_space(70.0); ui.heading("Follow every decision.");
+                ui.label("Open a verified game or match recording to explore the board, stack and choices.");
+                ui.add_space(16.0); ui.label("Drop a JSON recording here, or enter its path above.");
+                ui.label(RichText::new("Replay inspection • Read-only").color(MUTED));
+            });
+            return;
+        };
+        let frame = replay.frame();
+        let inspection = replay.inspection();
+        let selected = &mut self.selected;
+        let detail = &mut self.detail;
+        match &frame.content {
+            Content::Game(game) => {
+                let narrow = root.available_width() < 1100.0;
+                let other_hand = match &inspection {
+                    Some(Inspection::Game { checkpoint, .. }) => Some(
+                        checkpoint.observations[self.perspective.opponent().index()]
+                            .state
+                            .own_hand
+                            .as_slice(),
+                    ),
+                    _ => None,
+                };
+                // Narrow windows stack the detail pane below the board inside a scroll area.
+                if !narrow {
+                    egui::Panel::right("details")
+                        .exact_size(310.0)
+                        .frame(egui::Frame::new().fill(PANEL).inner_margin(18))
+                        .show(root, |ui| {
+                            egui::ScrollArea::vertical().show(ui, |ui| {
+                                details(
+                                    ui,
+                                    game,
+                                    other_hand,
+                                    selected,
+                                    detail,
+                                    replay.definitions(),
+                                )
+                            });
+                        });
+                }
+                egui::CentralPanel::default()
+                    .frame(egui::Frame::new().fill(BG).inner_margin(18))
+                    .show(root, |ui| {
+                        egui::ScrollArea::vertical()
+                            .id_salt("board-scroll")
+                            .show(ui, |ui| {
+                                let before_detail = *detail;
+                                let before_selected = *selected;
+                                game_heading(ui, game, frame.position);
+                                player_area(
+                                    ui,
+                                    game,
+                                    self.perspective.opponent(),
+                                    other_hand,
+                                    selected,
+                                    detail,
+                                    replay.definitions(),
+                                );
+                                ui.add_space(10.0);
+                                player_area(
+                                    ui,
+                                    game,
+                                    self.perspective,
+                                    Some(&game.observation.state.own_hand),
+                                    selected,
+                                    detail,
+                                    replay.definitions(),
+                                );
+                                if narrow {
+                                    ui.add_space(18.0);
+                                    let pane = ui
+                                        .scope(|ui| {
+                                            details(
+                                                ui,
+                                                game,
+                                                other_hand,
+                                                selected,
+                                                detail,
+                                                replay.definitions(),
+                                            )
+                                        })
+                                        .response
+                                        .rect;
+                                    if *detail != before_detail
+                                        || (*selected != before_selected && selected.is_some())
+                                    {
+                                        ui.scroll_to_rect(pane, Some(egui::Align::Min));
+                                    }
+                                }
+                            });
+                    });
+            }
+            Content::Match(frame) => {
+                egui::CentralPanel::default()
+                    .frame(egui::Frame::new().fill(BG).inner_margin(24))
+                    .show(root, |ui| {
+                        egui::ScrollArea::vertical().show(ui, |ui| {
+                            ui.heading(format!(
+                                "Match score   {}  –  {}",
+                                frame.score.wins[0], frame.score.wins[1]
+                            ));
+                            ui.label(format!(
+                                "{} games complete · {} drawn",
+                                frame.score.games, frame.score.draws
+                            ));
+                            ui.add_space(12.0);
+                            ui.label(
+                                RichText::new(match frame.phase {
+                                    Phase::ChooseStarter { chooser } => {
+                                        format!("{} chooses who plays first", player(*chooser))
+                                    }
+                                    Phase::Sideboarding { .. } => {
+                                        "Sideboarding between games".into()
+                                    }
+                                    Phase::Playing { starter, .. } => format!(
+                                        "{} plays first · Next shows the opening hands",
+                                        player(*starter)
+                                    ),
+                                    Phase::Finished { winner } => {
+                                        format!("{} wins the match", player(*winner))
+                                    }
+                                })
+                                .size(22.0)
+                                .color(ACCENT),
+                            );
+                            ui.add_space(18.0);
+                            deck_view(ui, frame.observation);
+                            if self.inspect {
+                                ui.add_space(20.0);
+                                ui.colored_label(ACCENT, "Private inspection — opponent's deck");
+                                if let Some(other) =
+                                    replay.match_observation(self.perspective.opponent())
+                                {
+                                    deck_view(ui, other);
+                                }
+                            }
+                        });
+                    });
+            }
+        }
+    }
+    fn timeline(&mut self, ui: &mut Ui) {
+        let Some(replay) = &self.replay else {
+            ui.label("Choose a recording to begin.");
+            return;
+        };
+        let cursor = replay.cursor();
+        let last = replay.frame_count() - 1;
+        let games = replay.game_count();
+        let number = match replay.frame().position {
+            Position::Game { number, .. } => number,
+            _ => 0,
+        };
+        ui.horizontal_wrapped(|ui| {
+            for (label, target, enabled) in [
+                ("First", 0, cursor > 0),
+                ("Previous", cursor.saturating_sub(1), cursor > 0),
+            ] {
+                if ui.add_enabled(enabled, egui::Button::new(label)).clicked() {
+                    self.seek(target);
+                }
+            }
+            if ui
+                .add_enabled(
+                    cursor < last || self.playing,
+                    egui::Button::new(if self.playing { "Pause" } else { "Play" }),
+                )
+                .clicked()
+            {
+                self.playing = !self.playing;
+                self.last_step = Instant::now();
+            }
+            for (label, target) in [("Next", (cursor + 1).min(last)), ("Last", last)] {
+                if ui
+                    .add_enabled(cursor < last, egui::Button::new(label))
+                    .clicked()
+                {
+                    self.seek(target);
+                }
+            }
+            egui::ComboBox::from_id_salt("game-picker")
+                .selected_text(if number == 0 {
+                    "Match setup".into()
+                } else {
+                    format!("Game {number}")
+                })
+                .show_ui(ui, |ui| {
+                    for n in 1..=games as u32 {
+                        if ui
+                            .selectable_label(number == n, format!("Game {n}"))
+                            .clicked()
+                        {
+                            if let Some(r) = &mut self.replay {
+                                let _ = r.seek_game(n, 0);
+                            }
+                            self.selected = None;
+                            self.playing = false;
+                        }
+                    }
+                })
+                .response
+                .on_hover_text("Jump to a game");
+            ui.separator();
+            for actor in [Player::One, Player::Two] {
+                if ui
+                    .selectable_label(self.perspective == actor, player(actor))
+                    .clicked()
+                {
+                    self.perspective = actor;
+                    self.selected = None;
+                    if let Some(r) = &mut self.replay {
+                        r.set_perspective(actor);
+                    }
+                }
+            }
+            if ui
+                .checkbox(&mut self.inspect, "Private inspection")
+                .changed()
+            {
+                self.selected = None;
+                if let Some(r) = &mut self.replay {
+                    r.set_inspection(self.inspect);
+                }
+            }
+        });
+        ui.horizontal(|ui| {
+            let mut position = self.replay.as_ref().unwrap().cursor();
+            let label = ui.label("Timeline");
+            ui.spacing_mut().slider_width = (ui.available_width() - 180.0).max(100.0);
+            ui.add(egui::Slider::new(&mut position, 0..=last).show_value(false))
+                .labelled_by(label.id);
+            if position != self.replay.as_ref().unwrap().cursor() {
+                self.seek(position);
+            }
+            ui.label(format!("Frame {} / {}", position + 1, last + 1));
+        });
+        ui.label(
+            RichText::new(if self.inspect {
+                "Private inspection enabled · Arrow keys step · Space plays/pauses"
+            } else {
+                "Player view · Arrow keys step · Space plays/pauses"
+            })
+            .small()
+            .color(if self.inspect { ACCENT } else { MUTED }),
+        );
+    }
+}
+impl eframe::App for ReplayApp {
+    fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
+        self.show(ui);
+    }
+}
+fn player(p: Player) -> &'static str {
+    match p {
+        Player::One => "Player 1",
+        Player::Two => "Player 2",
+    }
+}
+pub(crate) fn phase(step: Step) -> &'static str {
+    match step {
+        Step::Upkeep => "Upkeep",
+        Step::Draw => "Draw step",
+        Step::PrecombatMain => "Main phase",
+        Step::BeginningCombat => "Beginning of combat",
+        Step::DeclareAttackers => "Declare attackers",
+        Step::DeclareBlockers => "Declare blockers",
+        Step::FirstStrikeDamage => "First-strike damage",
+        Step::CombatDamage => "Combat damage",
+        Step::EndCombat => "End of combat",
+        Step::PostcombatMain => "Second main phase",
+        Step::End => "End step",
+        Step::Cleanup => "Cleanup",
+    }
+}
+fn game_heading(ui: &mut Ui, game: &GameFrame<'_>, position: Position) {
+    let Position::Game { number, checkpoint } = position else {
+        return;
+    };
+    ui.horizontal_wrapped(|ui| {
+        ui.heading(format!("Game {number}"));
+        if let Some(turn) = &game.observation.turn {
+            ui.label(format!(
+                "Turn {} · {} · {}",
+                turn.number,
+                player(turn.active),
+                phase(turn.step)
+            ));
+        } else {
+            ui.label("Opening hands");
+        }
+        ui.label(RichText::new(format!("Decision {checkpoint}")).color(MUTED));
+    });
+    match game.observation.progress {
+        Progress::Winner(p) => {
+            ui.colored_label(ACCENT, format!("{} wins this game", player(p)));
+        }
+        Progress::Draw => {
+            ui.colored_label(ACCENT, "This game is a draw");
+        }
+        _ => {}
+    }
+    ui.add_space(8.0);
+}
+pub(crate) fn player_area(
+    ui: &mut Ui,
+    game: &GameFrame<'_>,
+    actor: Player,
+    hand: Option<&[PublicObject]>,
+    selected: &mut Option<ObjectId>,
+    detail: &mut Detail,
+    definitions: &mtg_core::game::Definitions,
+) {
+    let view = game.observation;
+    let index = actor.index();
+    let hand = hand.or_else(|| {
+        view.revealed_hand
+            .first()
+            .filter(|card| card.owner == actor)
+            .map(|_| view.revealed_hand.as_slice())
+    });
+    let own = actor == view.state.actor;
+    egui::Frame::new()
+        .fill(if own { TABLE } else { PANEL })
+        .corner_radius(10)
+        .inner_margin(14)
+        .stroke(egui::Stroke::new(
+            1.0,
+            if game.decision_actor == Some(actor) {
+                ACCENT
+            } else {
+                Color32::from_rgb(49, 67, 67)
+            },
+        ))
+        .show(ui, |ui| {
+            ui.set_min_width(ui.available_width());
+            ui.horizontal_wrapped(|ui| {
+                ui.label(RichText::new(player(actor)).strong().size(20.0));
+                ui.label(
+                    RichText::new(format!("{} life", view.state.life[index]))
+                        .size(24.0)
+                        .color(ACCENT),
+                );
+                for (kind, count) in &view.state.player_counters[index] {
+                    match kind {
+                        mtg_core::PlayerCounterKind::Rad => {
+                            ui.label(format!("{count} rad counters"));
+                        }
+                    }
+                }
+                if game.decision_actor == Some(actor) {
+                    ui.label(RichText::new("TO ACT").small().color(ACCENT));
+                }
+                ui.label(format!(
+                    "Library {} · Hand {}",
+                    view.state.library_sizes[index], view.state.hand_sizes[index]
+                ));
+                for (zone, name) in [(Zone::Graveyard, "graveyard"), (Zone::Exile, "exile")] {
+                    let count = view
+                        .state
+                        .public_objects
+                        .iter()
+                        .filter(|o| o.zone == zone && o.owner == actor)
+                        .count();
+                    if ui
+                        .small_button(format!("{} {name} ({count})", player(actor)))
+                        .clicked()
+                    {
+                        *detail = Detail::Zone(actor, zone);
+                    }
+                }
+            });
+            let mana = view.mana[index];
+            if mana.iter().any(|n| *n > 0) {
+                ui.label(format!(
+                    "Mana   W {}   U {}   B {}   R {}   G {}   C {}",
+                    mana[0], mana[1], mana[2], mana[3], mana[4], mana[5]
+                ));
+            }
+            ui.label(RichText::new("BATTLEFIELD").small().color(MUTED));
+            let objects: Vec<_> = view
+                .state
+                .public_objects
+                .iter()
+                .filter(|o| o.zone == Zone::Battlefield && o.controller == actor)
+                .collect();
+            if objects.is_empty() {
+                ui.add_space(8.0);
+                ui.label(RichText::new("Battlefield empty").color(MUTED));
+                ui.add_space(8.0);
+            } else {
+                ui.horizontal_wrapped(|ui| {
+                    for object in objects {
+                        card(ui, object, view, selected, detail, definitions);
+                    }
+                });
+            }
+            ui.add_space(10.0);
+            ui.label(
+                RichText::new(if own {
+                    "YOUR HAND"
+                } else if view
+                    .revealed_hand
+                    .first()
+                    .is_some_and(|card| card.owner == actor)
+                {
+                    "OPPONENT HAND · REVEALED"
+                } else if hand.is_some() {
+                    "OPPONENT HAND · PRIVATE INSPECTION"
+                } else {
+                    "OPPONENT HAND · HIDDEN"
+                })
+                .small()
+                .color(if !own && hand.is_some() {
+                    ACCENT
+                } else {
+                    MUTED
+                }),
+            );
+            egui::ScrollArea::horizontal()
+                .id_salt(("hand", actor.index()))
+                .show(ui, |ui| {
+                    ui.horizontal(|ui| {
+                        if let Some(cards) = hand {
+                            if cards.is_empty() {
+                                ui.label("Empty hand");
+                            }
+                            for object in cards {
+                                card(ui, object, view, selected, detail, definitions);
+                            }
+                        } else {
+                            for _ in 0..view.state.hand_sizes[index] {
+                                let (rect, _) = ui.allocate_exact_size(
+                                    egui::vec2(58.0, 78.0),
+                                    egui::Sense::hover(),
+                                );
+                                ui.painter()
+                                    .rect_filled(rect, 7, Color32::from_rgb(43, 65, 69));
+                                ui.painter().rect_stroke(
+                                    rect.shrink(7.0),
+                                    4,
+                                    egui::Stroke::new(1.0, MUTED),
+                                    egui::StrokeKind::Inside,
+                                );
+                            }
+                        }
+                    });
+                });
+        });
+}
+fn modification_labels(object: &PublicObject) -> Vec<String> {
+    let mut labels: Vec<_> = object
+        .counters
+        .iter()
+        .map(|(kind, count)| match kind {
+            mtg_core::CounterKind::Void => format!("Void counters: {count}"),
+            mtg_core::CounterKind::PlusOnePlusOne => format!("+1/+1 counters: {count}"),
+        })
+        .collect();
+    if !object.added_subtypes.is_empty() {
+        labels.push(format!(
+            "Additional creature types: {}",
+            object
+                .added_subtypes
+                .iter()
+                .cloned()
+                .collect::<Vec<_>>()
+                .join(", ")
+        ));
+    }
+    labels
+}
+fn card(
+    ui: &mut Ui,
+    object: &PublicObject,
+    view: &View,
+    selected: &mut Option<ObjectId>,
+    detail: &mut Detail,
+    definitions: &mtg_core::game::Definitions,
+) {
+    let stats = view.creatures.iter().find(|c| c.object == object.id);
+    let mut label = object.card.clone();
+    if object.token {
+        label.push_str("\nToken");
+    }
+    if let Some(name) = &object.chosen_name {
+        label.push_str(&format!("\nNaming: {name}"));
+    }
+    for modification in modification_labels(object) {
+        label.push_str(&format!("\n{modification}"));
+    }
+    if let Some(stats) = stats {
+        label.push_str(&format!("\n{} / {}", stats.power, stats.toughness));
+        if stats.damage > 0 {
+            label.push_str(&format!(" · {} damage", stats.damage));
+        }
+    }
+    if matches!(
+        definitions.get(&object.card),
+        Some(mtg_core::game::Definition::Class { .. })
+    ) {
+        label.push_str(&format!("\nLevel {}", object.class_level));
+    }
+    if object.tapped {
+        label.push_str("\nTapped");
+    }
+    if object.attached_to.is_some() {
+        label.push_str("\nAttached");
+    }
+    let fill = if object.tapped {
+        Color32::from_rgb(57, 61, 61)
+    } else {
+        Color32::from_rgb(48, 70, 65)
+    };
+    let response = ui
+        .push_id(object.id.0, |ui| {
+            ui.add_sized(
+                [140.0, 92.0],
+                egui::Button::new(RichText::new(label).color(INK))
+                    .wrap()
+                    .fill(fill)
+                    .selected(*selected == Some(object.id)),
+            )
+        })
+        .inner;
+    if response.clicked() {
+        *selected = Some(object.id);
+        *detail = Detail::Card;
+    }
+}
+pub(crate) fn details(
+    ui: &mut Ui,
+    game: &GameFrame<'_>,
+    other_hand: Option<&[PublicObject]>,
+    selected: &mut Option<ObjectId>,
+    detail: &mut Detail,
+    definitions: &mtg_core::game::Definitions,
+) {
+    ui.horizontal(|ui| {
+        ui.selectable_value(detail, Detail::Stack, "Stack");
+        ui.selectable_value(detail, Detail::Card, "Card details");
+    });
+    ui.separator();
+    let view = game.observation;
+    match *detail {
+        Detail::Stack => {
+            ui.heading(format!("Stack · {}", view.stack.len()));
+            if view.stack.is_empty() {
+                ui.label(RichText::new("Nothing waiting to resolve").color(MUTED));
+            }
+            for spell in view.stack.iter().rev() {
+                let card = view
+                    .state
+                    .public_objects
+                    .iter()
+                    .find(|o| o.id == spell.object)
+                    .map(|o| o.card.as_str());
+                let name = match &spell.kind {
+                    SpellKind::PlayerTrigger { ability } => {
+                        format!("{} — triggered ability", ability.name())
+                    }
+                    SpellKind::PendingTargetedTrigger { source_card, .. }
+                    | SpellKind::TargetedTrigger { source_card, .. }
+                    | SpellKind::TriggeredAbility { source_card, .. } => {
+                        format!("{source_card} — triggered ability")
+                    }
+                    _ => card.map(str::to_string).unwrap_or_else(|| "Ability".into()),
+                };
+                egui::Frame::new()
+                    .fill(TABLE)
+                    .inner_margin(12)
+                    .corner_radius(6)
+                    .show(ui, |ui| {
+                        ui.label(RichText::new(name).strong());
+                        ui.label(player(spell.controller));
+                    });
+            }
+            ui.add_space(18.0);
+            ui.heading("Decision");
+            ui.label(prompt_label(game.prompt, game.decision_actor));
+            if let Some(previous) = &game.previous_decision {
+                ui.add_space(10.0);
+                ui.label(RichText::new("Previous action").color(MUTED));
+                ui.label(format!(
+                    "{}: {}",
+                    player(previous.actor),
+                    previous
+                        .action
+                        .map(action_label)
+                        .unwrap_or("private choice")
+                ));
+            }
+        }
+        Detail::Card => {
+            let object = selected.and_then(|id| {
+                view.state
+                    .public_objects
+                    .iter()
+                    .chain(&view.state.own_hand)
+                    .chain(&view.revealed_hand)
+                    .chain(other_hand.unwrap_or_default())
+                    .find(|o| o.id == id)
+            });
+            if let Some(object) = object {
+                ui.heading(&object.card);
+                ui.add_space(10.0);
+                if let Some(definition) = definitions.get(&object.card) {
+                    ui.label(
+                        definition
+                            .card_types()
+                            .iter()
+                            .map(|t| format!("{t:?}"))
+                            .collect::<Vec<_>>()
+                            .join(" · "),
+                    );
+                }
+                ui.label(format!("Owner: {}", player(object.owner)));
+                ui.label(format!("Controller: {}", player(object.controller)));
+                ui.label(format!("Zone: {:?}", object.zone));
+                if object.tapped {
+                    ui.label("Tapped");
+                }
+                if object.token {
+                    ui.label("Token");
+                }
+                for modification in modification_labels(object) {
+                    ui.label(modification);
+                }
+                if let Some(stats) = view.creatures.iter().find(|c| c.object == object.id) {
+                    ui.label(format!(
+                        "Power / toughness: {} / {}",
+                        stats.power, stats.toughness
+                    ));
+                    ui.label(format!("Marked damage: {}", stats.damage));
+                }
+                if let Some(name) = &object.chosen_name {
+                    ui.label(format!("Chosen card name: {name}"));
+                }
+                if let Some(target) = object.attached_to {
+                    let name = view
+                        .state
+                        .public_objects
+                        .iter()
+                        .find(|o| o.id == target)
+                        .map_or("another permanent", |o| o.card.as_str());
+                    ui.label(format!("Attached to {name}"));
+                }
+                if matches!(
+                    definitions.get(&object.card),
+                    Some(mtg_core::game::Definition::Class { .. })
+                ) {
+                    ui.label(format!("Class level {}", object.class_level));
+                }
+            } else {
+                ui.label("Select a visible card to inspect its state.");
+            }
+        }
+        Detail::Zone(actor, zone) => {
+            ui.heading(format!("{} · {:?}", player(actor), zone));
+            let cards: Vec<_> = view
+                .state
+                .public_objects
+                .iter()
+                .filter(|o| o.owner == actor && o.zone == zone)
+                .collect();
+            if cards.is_empty() {
+                ui.label("No cards in this zone");
+            }
+            for object in cards {
+                if ui.button(&object.card).clicked() {
+                    *selected = Some(object.id);
+                    *detail = Detail::Card;
+                }
+            }
+        }
+    }
+}
+fn prompt_label(prompt: Option<GamePrompt<'_>>, actor: Option<Player>) -> String {
+    let Some(actor) = actor else {
+        return "No pending decision at this checkpoint".into();
+    };
+    let label = match prompt {
+        Some(GamePrompt::Opening(_)) => "opening-hand choice",
+        Some(GamePrompt::Replacement(_)) => "choose a replacement effect",
+        Some(GamePrompt::Legend(_)) => "choose which legendary permanent to keep",
+        Some(GamePrompt::Resolution(_)) => "resolve a spell or ability",
+        Some(GamePrompt::TriggerTarget(_)) => "choose a triggered ability's target",
+        Some(GamePrompt::Triggers(_)) => "order triggered abilities",
+        Some(GamePrompt::Turn(_)) => "combat or cleanup choice",
+        Some(GamePrompt::Priority { .. }) => "priority — cast, activate or pass",
+        None => "decision details are private to this player",
+    };
+    format!("{}: {label}", player(actor))
+}
+fn action_label(action: &Action) -> &'static str {
+    match action {
+        Action::BeginOnBattlefield { .. } => "chose opening-hand permanents",
+        Action::Pass => "passed priority",
+        Action::Mulligan { take: true } => "took a mulligan",
+        Action::Mulligan { take: false } => "kept their hand",
+        Action::Bottom { .. } => "put cards on the bottom",
+        Action::Resolve { .. } => "made a resolution choice",
+        Action::ChooseReplacement { .. } => "chose a replacement effect",
+        Action::KeepLegend { .. } => "kept a legendary permanent",
+        Action::OrderTriggers { .. } => "ordered triggers",
+        Action::ChooseTriggerTarget { .. } => "chose a trigger target",
+        Action::TapForMana { .. } | Action::TapLand { .. } => "added mana",
+        Action::CastPaid { .. }
+        | Action::Cast { .. }
+        | Action::CastAlternative { .. }
+        | Action::CastCreature { .. }
+        | Action::CastSpell { .. }
+        | Action::CastMode { .. }
+        | Action::CastDividedDamage { .. }
+        | Action::CastReplicate { .. } => "cast a spell",
+        _ => "made a game decision",
+    }
+}
+fn deck_view(ui: &mut Ui, view: &match_play::View) {
+    ui.heading(player(view.actor));
+    ui.columns(2, |columns| {
+        for (ui, (name, cards)) in columns.iter_mut().zip([
+            ("Main deck", &view.own_main),
+            ("Sideboard", &view.own_sideboard),
+        ]) {
+            ui.label(
+                RichText::new(format!("{name} · {} cards", cards.values().sum::<u32>()))
+                    .color(ACCENT)
+                    .strong(),
+            );
+            for (card, count) in cards {
+                ui.label(format!("{count}  {card}"));
+            }
+        }
+    });
+    ui.add_space(12.0);
+    ui.label(RichText::new("Cards seen from opponent").color(MUTED));
+    ui.label(if view.seen_opponent.is_empty() {
+        "None yet".into()
+    } else {
+        view.seen_opponent
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()
+            .join(", ")
+    });
+}
+
+#[cfg(all(test, feature = "gui-tests"))]
+mod radiation_tests {
+    use super::*;
+    use egui_kittest::{Harness, kittest::Queryable};
+    use mtg_core::game::{Game, PlayerTriggeredAbility, Setup, Spell};
+    #[test]
+    fn both_perspectives_show_rad_counters_and_sourceless_stack_label() {
+        for perspective in [Player::One, Player::Two] {
+            let definitions = mtg_cards::turn_scenario_definitions();
+            let game = Game::with_turns(
+                &definitions,
+                &Setup {
+                    active: Player::One,
+                    life: [20; 2],
+                    objects: vec![],
+                },
+            )
+            .unwrap();
+            let mut view = game.observe(perspective);
+            view.state.player_counters[1].insert(mtg_core::PlayerCounterKind::Rad, 4);
+            view.stack.push(Spell {
+                object: ObjectId(9),
+                controller: Player::Two,
+                kind: SpellKind::PlayerTrigger {
+                    ability: PlayerTriggeredAbility::Radiation,
+                },
+            });
+            let mut h = Harness::builder()
+                .with_size([1000.0, 900.0])
+                .build_ui(move |ui| {
+                    let frame = GameFrame {
+                        observation: &view,
+                        decision_actor: Some(Player::Two),
+                        prompt: None,
+                        previous_decision: None,
+                        next_decision: None,
+                        match_score: None,
+                    };
+                    let mut selected = None;
+                    let mut detail = Detail::Stack;
+                    player_area(
+                        ui,
+                        &frame,
+                        Player::Two,
+                        None,
+                        &mut selected,
+                        &mut detail,
+                        &definitions,
+                    );
+                    details(ui, &frame, None, &mut selected, &mut detail, &definitions);
+                });
+            h.run();
+            h.get_by_label("4 rad counters");
+            h.get_by_label("Radiation — triggered ability");
+        }
+    }
+}

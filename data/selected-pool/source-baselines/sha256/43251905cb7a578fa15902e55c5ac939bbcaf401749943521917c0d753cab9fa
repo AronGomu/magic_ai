@@ -1,0 +1,134 @@
+//! Immediate mana abilities share one validator at priority and during payment.
+//! No priority or state-based action boundary is introduced inside resolution.
+use super::*;
+
+#[cfg(test)]
+mod tests;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum ManaActivationCost {
+    #[default]
+    Tap,
+    TapSacrifice,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ManaAbility {
+    pub choices: Vec<Mana>,
+    pub amount: u16,
+    pub cost: ManaActivationCost,
+    /// Damage dealt by the source as part of resolving this mana ability.
+    pub damage_controller: u16,
+}
+fn one() -> u16 {
+    1
+}
+fn is_one(n: &u16) -> bool {
+    *n == 1
+}
+fn is_zero(n: &u16) -> bool {
+    *n == 0
+}
+fn is_tap(c: &ManaActivationCost) -> bool {
+    *c == ManaActivationCost::Tap
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ManaPrompt {
+    pub actor: Player,
+    pub source: ObjectId,
+    pub choices: Vec<Mana>,
+    // Preserve ordinary one-mana land prompts in archived trajectories.
+    #[serde(default = "one", skip_serializing_if = "is_one")]
+    pub amount: u16,
+    #[serde(default, skip_serializing_if = "is_tap")]
+    pub cost: ManaActivationCost,
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub damage_controller: u16,
+}
+impl Definition {
+    /// Printed supported mana ability; continuous ability changes are not modeled.
+    pub fn mana_ability(&self) -> Option<ManaAbility> {
+        let choices = match self {
+            Self::ManaLand { ability } => return Some(ability.clone()),
+            Self::Artifact { mana_ability, .. } => return mana_ability.clone(),
+            Self::BasicLand { mana } | Self::ActivatedLand { mana, .. } => vec![*mana],
+            Self::TypedLand { types } | Self::TriggeredLand { types, .. } => {
+                types.iter().map(|t| t.mana()).collect()
+            }
+            _ => return None,
+        };
+        Some(ManaAbility {
+            choices,
+            amount: 1,
+            cost: ManaActivationCost::Tap,
+            damage_controller: 0,
+        })
+    }
+}
+impl Game<'_> {
+    pub fn mana_prompt(&self, actor: Player, source: ObjectId) -> Result<ManaPrompt, Error> {
+        self.require_priority(actor)?;
+        prompt(self.definitions, &self.snapshot, actor, source)
+    }
+}
+pub(super) fn prompt(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    source: ObjectId,
+) -> Result<ManaPrompt, Error> {
+    let object = s.state.objects.get(&source).ok_or(Error::Object)?;
+    if object.zone != Zone::Battlefield || object.controller != actor || object.tapped {
+        return Err(Error::IllegalObject);
+    }
+    let ability = defs[&object.card]
+        .mana_ability()
+        .ok_or(Error::IllegalObject)?;
+    if ability.amount == 0 {
+        return Err(Error::IllegalObject);
+    }
+    s.state.life[actor.index()]
+        .checked_sub(i32::from(ability.damage_controller))
+        .ok_or(Error::Capacity)?;
+    let choices: BTreeSet<_> = ability
+        .choices
+        .into_iter()
+        .filter(|m| {
+            s.mana[actor.index()][m.index()]
+                .checked_add(ability.amount)
+                .is_some()
+        })
+        .collect();
+    if choices.is_empty() {
+        return Err(Error::Capacity);
+    }
+    Ok(ManaPrompt {
+        actor,
+        source,
+        choices: choices.into_iter().collect(),
+        amount: ability.amount,
+        cost: ability.cost,
+        damage_controller: ability.damage_controller,
+    })
+}
+pub(super) fn activate(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    source: ObjectId,
+    mana: Mana,
+) -> Result<(), Error> {
+    let p = prompt(defs, s, actor, source)?;
+    if !p.choices.contains(&mana) {
+        return Err(Error::Choice);
+    }
+    s.state.objects.get_mut(&source).unwrap().tapped = true;
+    if p.cost == ManaActivationCost::TapSacrifice {
+        zones::move_object(defs, s, source, Zone::Graveyard)?;
+    }
+    s.mana[actor.index()][mana.index()] += p.amount;
+    if p.damage_controller > 0 {
+        deal_damage(s, Target::Player(actor), u32::from(p.damage_controller))?;
+    }
+    Ok(())
+}

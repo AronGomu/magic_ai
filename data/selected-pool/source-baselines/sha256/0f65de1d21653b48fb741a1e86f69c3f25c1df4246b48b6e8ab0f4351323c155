@@ -1,0 +1,97 @@
+//! Identity-bound permission to play an exiled card until cleanup. This changes
+//! origin and mana cost, never timing, land limits, targets or additional costs.
+use super::*;
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ExilePlayPermission {
+    pub player: Player,
+    pub card: ObjectId,
+    pub turn: u32,
+}
+
+pub(super) fn free(s: &Snapshot, actor: Player, card: ObjectId) -> bool {
+    s.state
+        .objects
+        .get(&card)
+        .is_some_and(|o| o.zone == Zone::Exile)
+        && s.turn.as_ref().is_some_and(|turn| {
+            s.exile_play_permissions
+                .iter()
+                .any(|p| p.player == actor && p.card == card && p.turn == turn.number)
+        })
+}
+
+pub(super) fn require_origin(s: &Snapshot, actor: Player, card: ObjectId) -> Result<(), Error> {
+    let object = s.state.objects.get(&card).ok_or(Error::Object)?;
+    if (object.zone == Zone::Hand && object.owner == actor) || free(s, actor, card) {
+        Ok(())
+    } else {
+        Err(Error::IllegalObject)
+    }
+}
+
+pub(super) fn mana_cost(
+    s: &Snapshot,
+    actor: Player,
+    card: ObjectId,
+    printed: &ManaCost,
+) -> ManaCost {
+    if free(s, actor, card) {
+        ManaCost::default()
+    } else {
+        printed.clone()
+    }
+}
+
+pub(super) fn spell_cost(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    card: ObjectId,
+    printed: &ManaCost,
+) -> Result<ManaCost, Error> {
+    named::spell_cost(defs, s, card, &mana_cost(s, actor, card, printed))
+}
+
+pub(super) fn candidates(
+    s: &Snapshot,
+    actor: Player,
+    counter: crate::CounterKind,
+) -> Vec<ObjectId> {
+    s.state
+        .objects
+        .values()
+        .filter(|o| {
+            o.zone == Zone::Exile
+                && o.owner != actor
+                && !o.token
+                && !o.spell_copy
+                && o.counters.get(&counter).copied().unwrap_or(0) > 0
+        })
+        .map(|o| o.id)
+        .collect()
+}
+
+pub(super) fn grant(
+    s: &mut Snapshot,
+    actor: Player,
+    counter: crate::CounterKind,
+    card: ObjectId,
+) -> Result<(), Error> {
+    if !candidates(s, actor, counter).contains(&card) {
+        return Err(Error::Choice);
+    }
+    let turn = s.turn.as_ref().ok_or(Error::Timing)?.number;
+    let permission = ExilePlayPermission {
+        player: actor,
+        card,
+        turn,
+    };
+    if !s.exile_play_permissions.contains(&permission) {
+        s.exile_play_permissions.push(permission);
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests;

@@ -1,0 +1,343 @@
+use super::super::*;
+use Player::{One as A, Two as B};
+
+fn enchantment(abilities: BTreeSet<StaticAbility>) -> Definition {
+    Definition::Enchantment {
+        cost: ManaCost::default(),
+        static_abilities: abilities,
+        enter_triggers: vec![],
+        cast_triggers: vec![],
+    }
+}
+fn creature(types: BTreeSet<CardType>, keywords: BTreeSet<Keyword>) -> Definition {
+    Definition::Creature {
+        additional_types: types,
+        cost: ManaCost::default(),
+        stats: Stats::Fixed {
+            power: 3,
+            toughness: 3,
+        },
+        keywords,
+        abilities: Default::default(),
+    }
+}
+fn defs() -> Definitions {
+    let mut defs = Definitions::from([
+        (
+            "gust".into(),
+            Definition::Spell {
+                cost: ManaCost::default(),
+                timing: SpellTiming::Instant,
+                instructions: vec![Instruction::DestroyArtifactsAndEnchantments {
+                    life_per_destroyed: 2,
+                }],
+            },
+        ),
+        (
+            "mortal".into(),
+            creature([CardType::Artifact].into(), BTreeSet::new()),
+        ),
+        (
+            "steel".into(),
+            creature(
+                [CardType::Artifact].into(),
+                [Keyword::Indestructible].into(),
+            ),
+        ),
+        (
+            "both".into(),
+            creature(
+                [CardType::Artifact, CardType::Enchantment].into(),
+                BTreeSet::new(),
+            ),
+        ),
+        ("bear".into(), creature(BTreeSet::new(), BTreeSet::new())),
+        (
+            "lock".into(),
+            enchantment([StaticAbility::PlayersCantGainLife].into()),
+        ),
+        ("rip".into(), enchantment(BTreeSet::new())),
+        ("leyline".into(), enchantment(BTreeSet::new())),
+        (
+            "token".into(),
+            Definition::TokenCreature {
+                additional_types: [CardType::Artifact].into(),
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                colors: BTreeSet::new(),
+                subtypes: BTreeSet::new(),
+                keywords: BTreeSet::new(),
+                abilities: Default::default(),
+            },
+        ),
+    ]);
+    defs.set_death_watchers(
+        "mortal",
+        vec![DeathWatcher {
+            subject: DeathSubject::This,
+            controller: EntryController::Any,
+            nontoken: false,
+            subtypes: BTreeSet::new(),
+            ability: EntryTrigger::Instructions(vec![Instruction::GainLife { amount: 3 }]),
+        }],
+    )
+    .unwrap();
+    for (name, player, include_tokens) in [
+        ("rip", ReplacementPlayer::Any, true),
+        ("leyline", ReplacementPlayer::Opponent, false),
+    ] {
+        defs.set_graveyard_replacements(
+            name,
+            vec![GraveyardReplacement {
+                counter: None,
+                player,
+                include_tokens,
+            }],
+        )
+        .unwrap();
+    }
+    defs
+}
+fn setup(permanents: &[(&str, Player)]) -> Setup {
+    Setup {
+        active: A,
+        life: [20; 2],
+        objects: std::iter::once(SetupObject {
+            card: "gust".into(),
+            owner: A,
+            zone: Zone::Hand,
+        })
+        .chain(permanents.iter().map(|(card, owner)| SetupObject {
+            card: (*card).into(),
+            owner: *owner,
+            zone: Zone::Battlefield,
+        }))
+        .collect(),
+    }
+}
+fn cast(g: &mut Game<'_>) {
+    g.act(
+        A,
+        &Action::CastSpell {
+            spell: ObjectId(1),
+            payment: [0; 6],
+        },
+    )
+    .unwrap();
+}
+fn resolve(g: &mut Game<'_>) {
+    let actor = g.snapshot.state.priority;
+    g.act(actor, &Action::Pass).unwrap();
+    g.act(actor.opponent(), &Action::Pass).unwrap();
+}
+fn zone(g: &Game<'_>, card: &str) -> Option<Zone> {
+    g.snapshot
+        .state
+        .objects
+        .values()
+        .find(|o| o.card == card)
+        .map(|o| o.zone)
+}
+
+#[test]
+fn destruction_counts_each_success_once_and_life_gain_precedes_death_triggers() {
+    let defs = defs();
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(&[
+            ("mortal", A),
+            ("steel", B),
+            ("lock", B),
+            ("both", A),
+            ("bear", B),
+            ("token", A),
+        ]),
+    )
+    .unwrap();
+    cast(&mut g);
+    resolve(&mut g);
+    assert_eq!(g.snapshot.state.life, [28, 20]);
+    for card in ["gust", "mortal", "lock", "both"] {
+        assert_eq!(zone(&g, card), Some(Zone::Graveyard));
+    }
+    for card in ["steel", "bear"] {
+        assert_eq!(zone(&g, card), Some(Zone::Battlefield));
+    }
+    assert_eq!(zone(&g, "token"), None);
+    assert_eq!(g.snapshot.stack.len(), 1);
+    resolve(&mut g);
+    assert_eq!(g.snapshot.state.life, [31, 20]);
+}
+
+#[test]
+fn departing_rip_replaces_itself_and_every_other_destruction_but_not_spell_cleanup() {
+    let defs = defs();
+    let mut g = Game::with_turns(&defs, &setup(&[("mortal", A), ("lock", B), ("rip", B)])).unwrap();
+    cast(&mut g);
+    resolve(&mut g);
+    assert_eq!(g.snapshot.state.life, [26, 20]);
+    for card in ["mortal", "lock", "rip"] {
+        assert_eq!(zone(&g, card), Some(Zone::Exile));
+    }
+    assert_eq!(zone(&g, "gust"), Some(Zone::Graveyard));
+    assert!(g.snapshot.stack.is_empty());
+}
+
+#[test]
+fn overlapping_departing_replacements_keep_the_whole_batch_uncommitted_until_choices_finish() {
+    let defs = defs();
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(&[("mortal", A), ("lock", B), ("rip", A), ("leyline", B)]),
+    )
+    .unwrap();
+    cast(&mut g);
+    resolve(&mut g);
+    for expected in [ObjectId(2), ObjectId(4)] {
+        let prompt = g.replacement_prompt(A).unwrap().unwrap();
+        assert_eq!(prompt.actor, A);
+        assert_eq!(prompt.object, expected);
+        assert_eq!(prompt.effects.len(), 2);
+        assert_eq!(g.snapshot.state.life, [20; 2]);
+        for card in ["mortal", "lock", "rip", "leyline"] {
+            assert_eq!(zone(&g, card), Some(Zone::Battlefield));
+        }
+        let before = g.snapshot.clone();
+        let effect = prompt.effects[1].id;
+        assert!(g.act(B, &Action::ChooseReplacement { effect }).is_err());
+        assert_eq!(g.snapshot, before);
+        g.act(A, &Action::ChooseReplacement { effect }).unwrap();
+    }
+    assert!(g.replacement_prompt(A).unwrap().is_none());
+    assert_eq!(g.snapshot.state.life, [28, 20]);
+    for card in ["mortal", "lock", "rip", "leyline"] {
+        assert_eq!(zone(&g, card), Some(Zone::Exile));
+    }
+    assert_eq!(zone(&g, "gust"), Some(Zone::Graveyard));
+}
+
+#[test]
+fn capacity_failure_rolls_back_destruction_life_and_pending_triggers() {
+    let defs = defs();
+    let mut initial = setup(&[("mortal", A)]);
+    initial.life[0] = i32::MAX;
+    let mut g = Game::with_turns(&defs, &initial).unwrap();
+    cast(&mut g);
+    g.act(A, &Action::Pass).unwrap();
+    let before = g.snapshot.clone();
+    assert_eq!(g.act(B, &Action::Pass), Err(Error::Capacity));
+    assert_eq!(g.snapshot, before);
+}
+
+#[test]
+fn life_prohibition_applies_to_both_players_only_while_source_is_on_battlefield() {
+    let defs = defs();
+    let mut g = Game::with_turns(&defs, &setup(&[("lock", B)])).unwrap();
+    for player in [A, B] {
+        life::gain(&defs, &mut g.snapshot, player, u32::MAX).unwrap();
+    }
+    assert_eq!(g.snapshot.state.life, [20; 2]);
+    zones::move_object(&defs, &mut g.snapshot, ObjectId(2), Zone::Graveyard).unwrap();
+    life::gain(&defs, &mut g.snapshot, A, 3).unwrap();
+    assert_eq!(g.snapshot.state.life, [23, 20]);
+}
+
+#[test]
+fn surviving_indestructible_prohibition_blocks_gust_and_the_later_death_trigger() {
+    let mut defs = defs();
+    let mut lock = creature(
+        [CardType::Artifact].into(),
+        [Keyword::Indestructible].into(),
+    );
+    let Definition::Creature { abilities, .. } = &mut lock else {
+        unreachable!()
+    };
+    abilities
+        .static_abilities
+        .insert(StaticAbility::PlayersCantGainLife);
+    defs.insert("steel lock".into(), lock);
+    let mut g = Game::with_turns(&defs, &setup(&[("mortal", A), ("steel lock", B)])).unwrap();
+    cast(&mut g);
+    resolve(&mut g);
+    assert_eq!(g.snapshot.state.life, [20; 2]);
+    assert_eq!(zone(&g, "steel lock"), Some(Zone::Battlefield));
+    assert_eq!(g.snapshot.stack.len(), 1);
+    resolve(&mut g);
+    assert_eq!(g.snapshot.state.life, [20; 2]);
+}
+
+#[test]
+fn combat_lifelink_uses_the_same_prohibition_as_spells_and_triggers() {
+    let mut defs = defs();
+    defs.insert(
+        "vampire".into(),
+        creature(BTreeSet::new(), [Keyword::Lifelink].into()),
+    );
+    for blocked in [false, true] {
+        let mut initial = setup(&[("vampire", A)]);
+        if blocked {
+            initial.objects.push(SetupObject {
+                card: "lock".into(),
+                owner: B,
+                zone: Zone::Battlefield,
+            });
+        }
+        let mut g = Game::with_turns(&defs, &initial).unwrap();
+        combat::declare_attackers(&defs, &mut g.snapshot, &[ObjectId(2)]).unwrap();
+        combat::declare_blockers(&defs, &mut g.snapshot, &[]).unwrap();
+        combat::begin_damage(&defs, &mut g.snapshot, false);
+        combat::assign_damage(
+            &defs,
+            &mut g.snapshot,
+            A,
+            &[DamageAssignment {
+                source: ObjectId(2),
+                damage: vec![DamagePortion {
+                    recipient: Target::Player(B),
+                    amount: 3,
+                }],
+            }],
+        )
+        .unwrap();
+        combat::assign_damage(&defs, &mut g.snapshot, B, &[]).unwrap();
+        assert_eq!(g.snapshot.state.life, [if blocked { 20 } else { 23 }, 17]);
+    }
+}
+
+#[test]
+fn swords_uses_the_shared_life_rule_after_exiling_its_target() {
+    let mut defs = defs();
+    defs.insert(
+        "swords".into(),
+        Definition::Instant {
+            cost: ManaCost::default(),
+            effect: Effect::ExileCreatureAndGainLife,
+        },
+    );
+    let mut blocker = creature(BTreeSet::new(), BTreeSet::new());
+    let Definition::Creature { abilities, .. } = &mut blocker else {
+        unreachable!()
+    };
+    abilities
+        .static_abilities
+        .insert(StaticAbility::PlayersCantGainLife);
+    defs.insert("blocker".into(), blocker);
+    for (target, expected) in [(ObjectId(2), [20, 20]), (ObjectId(3), [20, 23])] {
+        let mut initial = setup(&[("bear", A), ("blocker", B)]);
+        initial.objects[0].card = "swords".into();
+        let mut g = Game::with_turns(&defs, &initial).unwrap();
+        g.act(
+            A,
+            &Action::Cast {
+                spell: ObjectId(1),
+                target: Target::Object(target),
+                payment: [0; 6],
+            },
+        )
+        .unwrap();
+        resolve(&mut g);
+        assert_eq!(g.snapshot.state.life, expected);
+    }
+}

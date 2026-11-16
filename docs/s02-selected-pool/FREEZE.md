@@ -1,5 +1,9 @@
 # S02 concrete pool freeze — ready for parent review
 
+For regeneration after runtime integration, see [the source reproducibility
+correction](SOURCE_REPRO.md). Frozen data/schema are unchanged; historical source
+bytes now verify from committed snapshots, separately from current runtime.
+
 Current output: `data/selected-pool/frozen/`. This supersedes the initial proposal
 and recovery proposal **for selected membership and matrix-review status only**;
 all earlier artifacts, candidates, sources and failures remain intact. No source
