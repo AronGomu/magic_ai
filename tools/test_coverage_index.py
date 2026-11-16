@@ -1,0 +1,69 @@
+"""Coverage dimensions and archive preservation must not silently imply qualification."""
+import copy
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+import index_coverage_reconcile as index
+from audit_coverage_reconcile import build, registrations
+from check_coverage_deck_admission import catalog
+from verify_coverage_reconcile import read
+
+
+class CoverageIndexTests(unittest.TestCase):
+    def test_archive_resolution_retains_every_logical_entry_and_fails_closed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/'current').write_text('changed')
+            (root/'original').write_text('old')
+            digest = index.digest(root/'original')
+            with patch.object(index, 'ROOT', root):
+                rows = index.preserve({'current': digest, 'original': digest}, {digest: ['original']})
+                self.assertEqual(set(rows), {'current', 'original'})
+                self.assertEqual(rows['current'], {'path': 'original', 'sha256': digest})
+                with self.assertRaises(AssertionError):
+                    index.preserve({'current': digest}, {})
+                (root/'original').write_text('tampered')
+                with self.assertRaises(AssertionError):
+                    index.preserve({'current': digest}, {digest: ['original']})
+
+    def test_definition_membership_review_and_qualification_are_independent(self):
+        report = build()
+        self.assertEqual(report, build())
+        self.assertEqual(report['counts']['turn_definitions'], 104)
+        self.assertEqual(report['counts']['reviews'], 68)
+        cards = {r['name']: r for r in report['cards']}
+        for name in ("Stitcher's Supplier", 'Glowing One', 'Infesting Radroach', 'Zulaport Cutthroat', 'Gluttonous Slime'):
+            self.assertTrue(cards[name]['definition_registered'])
+            self.assertIsNotNone(cards[name]['oracle_id'])
+            self.assertFalse(cards[name]['whole_card_or_deck_certified'])
+        self.assertNotIn('Tarmogoyf', {r['name'] for r in report['cards'] if r['definition_registered']})
+        self.assertNotIn('Sejiri Merfolk', {r['name'] for r in report['cards'] if r['definition_registered']})
+        self.assertEqual(cards['Glowing One']['implementation'], 'unreviewed')
+        self.assertIn('Whole-card qualification remains open', cards["Stitcher's Supplier"]['qualification'])
+        self.assertGreater(report['counts']['definitions_without_review'], 0)
+
+    def test_literal_and_loop_definitions_exclude_watcher_only_names(self):
+        text = '''defs.insert("One".into(), Definition::Spell {});
+for (name, cost) in [("Two", 1), ("Three", 2)] {
+        defs.insert(name.into(), Definition::Spell {});
+    }
+for (name, amount) in [("Other", 4)] {
+        defs.set_death_watchers(name, amount);
+    }'''
+        self.assertEqual(registrations(text), {'One', 'Two', 'Three'})
+
+    def test_review_or_scenario_metadata_cannot_change_diagnostic_admission(self):
+        matrix = read('data/card-matrix.json')
+        changed = copy.deepcopy(matrix)
+        changed['cards'][0].update(tests=['passed scenario'], validation='unverified')
+        self.assertEqual(catalog(matrix), catalog(changed))
+        self.assertTrue(all(r['implementation'] != 'validated' and r['legacy_legal'] is None
+                            for r in catalog(matrix)['cards'].values()))
+        changed['cards'][0]['implementation'] = 'validated'
+        with self.assertRaises(AssertionError):
+            catalog(changed)
+
+
+if __name__ == '__main__':
+    unittest.main()
