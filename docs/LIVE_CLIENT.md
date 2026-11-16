@@ -63,7 +63,9 @@ cargo run -p mtg-desktop --features gui --bin mtg-play -- --development fixtures
 
 The last argument selects the human seat. The other seat runs the configured
 compiled bot. **Choose another match** cooperatively cancels unfinished play,
-waits for the previous session worker to stop, then returns to selection. Save a
+waits up to 250 ms for the previous session worker, then returns to selection.
+A worker that has not exited is quarantined: starting another live match reports
+an error until it exits (or the client is restarted). Save a
 completed match before returning; sessions are not kept in memory after return.
 
 ## Playing a match
@@ -108,16 +110,25 @@ from the native UI at a time.
 **Cancel session** requests a cooperative stop between engine steps. It is not a
 concession and does not create a game or match result. A game-finalization step
 may still be verifying when cancellation is requested; the UI remains responsive
-and disables further input. Closing the window also requests cancellation.
-Native thread termination cannot interrupt an arbitrary stuck engine instruction;
-an external watchdog for the interactive worker remains future work. Headless
-campaign watchdog/recovery behavior is unchanged.
+and immediately clears choices, inspection and pending forms. Closing the window
+also requests cancellation without joining. Late worker snapshots/errors cannot
+restore the cancelled session. A non-cooperative worker is quarantined after the
+navigation grace period or when its view is dropped; it blocks new live workers
+until it exits. This bounds abandoned work without unsafe thread termination.
+It does not reclaim a stuck engine instruction's CPU or memory; restart the
+client if it never returns. Headless watchdog behavior is unchanged.
 
 After a complete match, enter a recording filename and choose **Save verified
 replay**. Verification and writing run on the worker. Publication uses a temporary
 file in the destination directory followed by a hard link, so an existing file
 is never replaced and a partial temporary write is not published as the recording.
-Temporary export files are removed after success or failure. An export error
+Temporary export files are removed after success, failure or unwinding. Writes
+check cancellation between serialization chunks and before publication. An export
+already past its final cancellation check may finish publishing a complete,
+verified file; cancellation never deletes a published recording. Cleanup of a
+blocked filesystem operation waits for that operation to return. Replay loading
+also runs off-thread; dropping its view discards late results, and only one replay
+load may run at a time across views. An export error
 leaves the completed match available for another filename. **Open replay** opens
 the saved file through ordinary deterministic verification; **Back to finished
 match** returns to the completed session.

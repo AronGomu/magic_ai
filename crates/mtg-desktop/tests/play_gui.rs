@@ -288,3 +288,20 @@ fn live_inspector_toggle_and_cancel_work_in_a_narrow_window() {
     assert_eq!(h.state().update().state, State::Cancelled);
     assert!(h.state().update().saved.is_none());
 }
+
+#[test]
+fn cancellation_removes_human_controls_immediately() {
+    let mut h = harness();
+    wait(&mut h);
+    assert!(h.state().update().frame.is_some());
+    click(&mut h, "Cancel session");
+    assert_eq!(h.state().update().state, State::Cancelled);
+    assert!(h.state().update().frame.is_none());
+    assert!(!h.state().is_busy());
+    assert!(h.query_by_label("Session cancelled").is_some());
+    assert!(
+        h.query_by_role_and_label(Role::Button, "Save verified replay")
+            .is_none()
+    );
+    capture(&mut h, "u02-cancelled-choice");
+}

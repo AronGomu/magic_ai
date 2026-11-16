@@ -47,6 +47,15 @@ pub fn configure(ctx: &egui::Context) {
     ctx.set_global_style(style);
 }
 
+// A dropped replay view discards late results, but cannot kill verification.
+// Bound outstanding replay loads across views until that work really exits.
+static REPLAY_LOADING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+struct ReplayLoading;
+impl Drop for ReplayLoading {
+    fn drop(&mut self) {
+        REPLAY_LOADING.store(false, std::sync::atomic::Ordering::Release);
+    }
+}
 type Loaded = Result<(Replay, String), String>;
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Detail {
@@ -110,6 +119,18 @@ impl ReplayApp {
         if self.pending.is_some() {
             return;
         }
+        if REPLAY_LOADING
+            .compare_exchange(
+                false,
+                true,
+                std::sync::atomic::Ordering::AcqRel,
+                std::sync::atomic::Ordering::Acquire,
+            )
+            .is_err()
+        {
+            self.error = Some("Previous replay verification is still running. Retry after it exits, or restart the client.".into());
+            return;
+        }
         self.path = path.clone();
         self.error = None;
         self.playing = false;
@@ -117,6 +138,7 @@ impl ReplayApp {
         self.pending = Some(rx);
         let ctx = ctx.clone();
         std::thread::spawn(move || {
+            let loading = ReplayLoading;
             let result = std::fs::read_to_string(&path)
                 .map_err(|e| format!("Cannot open recording: {e}"))
                 .and_then(|s| replay::load_development(&s).map_err(|e| e.to_string()))
@@ -130,6 +152,7 @@ impl ReplayApp {
                             .into_owned(),
                     )
                 });
+            drop(loading);
             let _ = tx.send(result);
             ctx.request_repaint();
         });
