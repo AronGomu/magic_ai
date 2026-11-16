@@ -1,0 +1,202 @@
+{
+  "base_commit": "a317aa7e2ef94b45e3fa862de1d5dd10e4e6a329",
+  "branch": "t3/p02a-deterministic-registration",
+  "checkout": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d",
+  "artifact_root": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d/artifacts/p02a-registration-20261116",
+  "artifact_manifest": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d/docs/baselines/p02a-artifact-manifest.json",
+  "artifact_manifest_sha256": "9a741fbaf299e3353e7beccc043c5c39f14fe5b3c37afa95b7bc4706dcc4768d",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--locked",
+        "--offline",
+        "-j1",
+        "-p",
+        "mtg-runner",
+        "--example",
+        "p02a_registration_evidence",
+        "--",
+        "artifacts/p02a-registration-20261116/before"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d",
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d/artifacts/p02a-registration-20261116/baseline.log",
+      "utc": "2026-11-16T19:04:56.640575+00:00"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j1",
+        "-p",
+        "mtg-cards",
+        "--test",
+        "family_registration"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d",
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d/artifacts/p02a-registration-20261116/focused.log",
+      "utc": "2026-11-16T19:05:07.267643+00:00"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "-j1"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d",
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d/artifacts/p02a-registration-20261116/workspace.log",
+      "utc": "2026-11-16T19:13:52.628242+00:00"
+    },
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d",
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d/artifacts/p02a-registration-20261116/formatting.log",
+      "utc": "2026-11-16T19:06:30.899044+00:00"
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "-j1",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d",
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d/artifacts/p02a-registration-20261116/clippy.log",
+      "utc": "2026-11-16T19:14:14.214429+00:00"
+    },
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--locked",
+        "--offline",
+        "-j1",
+        "-p",
+        "mtg-runner",
+        "--example",
+        "p02a_registration_evidence",
+        "--",
+        "artifacts/p02a-registration-20261116/after",
+        "artifacts/p02a-registration-20261116/before"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d",
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d/artifacts/p02a-registration-20261116/after.log",
+      "utc": "2026-11-16T19:15:31.925675+00:00"
+    },
+    {
+      "argv": [
+        "python3",
+        "artifacts/p02a-registration-20261116/compare.py"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d",
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d/artifacts/p02a-registration-20261116/compare.log",
+      "utc": "2026-11-16T19:15:37.488923+00:00"
+    },
+    {
+      "argv": [
+        "rustc",
+        "-vV"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d",
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d/artifacts/p02a-registration-20261116/toolchain.log",
+      "utc": "2026-11-16T19:08:36.016460+00:00"
+    },
+    {
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d",
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d/artifacts/p02a-registration-20261116/cargo-version.log",
+      "utc": "2026-11-16T19:08:36.058496+00:00"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d",
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-9e557532-a611e1a66a97dd2d/artifacts/p02a-registration-20261116/whitespace.log",
+      "utc": "2026-11-16T19:16:08.153775+00:00"
+    }
+  ],
+  "comparison": {
+    "recordings_compared": 332,
+    "schemas": [
+      41
+    ],
+    "previous_engine": [
+      "70b2ca0ea69cea50f4fc8fa2f559eef96ae3c9b74aba5c00fd1ea194e47b0181"
+    ],
+    "current_engine": [
+      "9f1fca0c46c1f3623af5e6f8fd3b04d64ba94303e015d3619435704d4b4ef671"
+    ],
+    "content_hashes": [
+      "31035fa5a3dc9ab3b515362e46684beea12e92285e2bb0bb6d2e37b286b7ac78",
+      "c41a79d689af229b521e21555cb23c16ae1d8c1fc7f57c91639282fd791a02f3"
+    ],
+    "catalogue_bytes_equal": true,
+    "admission_bytes_equal": true,
+    "admission_cases": 20,
+    "retained_executor_failures": {
+      "fixtures/self-play/featured-izzet-mirror.json": "execute failed: rules scenario must assert a result"
+    },
+    "non_rules_fixture_formats": "not captured",
+    "catalogue_sha256": {
+      "turn-definitions.json": "c41a79d689af229b521e21555cb23c16ae1d8c1fc7f57c91639282fd791a02f3",
+      "damage-definitions.json": "31035fa5a3dc9ab3b515362e46684beea12e92285e2bb0bb6d2e37b286b7ac78"
+    }
+  },
+  "runtime_sources": {
+    "crates/mtg-cards/src/lib.rs": "19a340ac9b8bdc12d51ece436ddb08cd9fda81a8986dbe04acb4098b651a5bc6",
+    "crates/mtg-cards/src/registration.rs": "04f425118fbd62b935949ae455a9d5134f970931207d1a68fdddd1dc55b6980f",
+    "crates/mtg-cards/src/cantrip_family.rs": "a4f8f5fde0f5eacacc0a4445442247f704c23645fb7b3111f494e8bc964723bf",
+    "crates/mtg-replay/src/rules.rs": "ad86464a43ff1ace228f1707e727719375b7773f86cd4333389c4cb45f28ee9f"
+  },
+  "tests": {
+    "focused_passed": 4,
+    "workspace_passed": 598,
+    "failed": 0,
+    "ignored": 0
+  },
+  "review": {
+    "kind": "implementation self-review",
+    "result": "no blocking findings",
+    "independent_review": "pending parent review; no subagents authorized"
+  },
+  "limitations": [
+    "Inline definitions only; no auxiliary-metadata family migration.",
+    "No native reference, Maven, GUI, Python coverage validation or shared seal promotion.",
+    "Other fixture formats excluded from rules capture; one known self-play executor failure retained.",
+    "Historical recordings deliberately incompatible with new source identity; not migrated."
+  ]
+}
