@@ -140,6 +140,8 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-core/src/game/resolution.rs"),
             include_str!("rules.rs"),
             include_str!("../../../Cargo.lock"),
+            include_str!("../../mtg-cards/src/registration.rs"),
+            include_str!("../../mtg-cards/src/cantrip_family.rs"),
         ]
         .as_slice(),
     )

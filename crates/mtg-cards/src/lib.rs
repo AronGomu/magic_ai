@@ -1,4 +1,8 @@
 //! Strict text-deck ingestion and evidence-aware card support. No network access.
+mod cantrip_family;
+pub mod registration;
+pub use cantrip_family::cantrip_family;
+
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
