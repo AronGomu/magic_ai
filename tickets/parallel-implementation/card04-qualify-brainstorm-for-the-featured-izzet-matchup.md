@@ -16,7 +16,7 @@ Pinned ability text to audit:
 
 ## Acceptance criteria
 
-- [ ] Q01 records the exact remaining ability and interaction gaps, existing code/evidence and applicable upstream cases; insert missing mechanic/token blockers before starting.
+- [x] Q01 records the exact remaining ability and interaction gaps, existing code/evidence and applicable upstream cases; insert missing mechanic/token blockers before starting.
 - [ ] Cover casting/activation, costs, targets, timing, duration, zone identity and relevant simultaneous/replacement interactions for this card; mark nonapplicable requirements explicitly.
 - [ ] Applicable original cases and authored interaction regressions pass with meaningful native state/decision comparisons and preserved source attribution.
 - [ ] Bot choices and any human forms work through validated decisions; ordinary deterministic replay, both permitted perspectives and illegal-choice atomicity verify.
@@ -26,3 +26,14 @@ Pinned ability text to audit:
 
 - [Q01 — Audit qualification gaps in the featured Izzet matchup](q01-audit-qualification-gaps-in-the-featured-izzet-matchup.md)
 - [P02A — Expand deterministic family registration alongside current registration](p02a-expand-deterministic-family-registration-alongside-current-registration.md)
+
+- [M05 — Complete replacement prevention and zone event routing](m05-complete-replacement-prevention-and-zone-event-routing.md)
+- [P03 — shared decision contracts](p03-verify-shared-decision-contracts-across-headless-and-live-play.md)
+
+## Q01 audited handoff
+
+Every pinned Oracle line, exact reference source identities, rule paragraphs, existing evidence hashes, original-test candidates and retained review gaps: [Q01 CARD04](../../docs/coverage/q01/CARDS.md#card04--brainstorm). Machine-readable entry: `docs/coverage/q01/checklist.json`, key `CARD04`; expanded evidence: `artifacts/q01-audit/accepted/audit.json`. No whole-card qualification.
+
+Required cross-card checks: Three sequential draws then choose/order two from whole hand, including drawn cards; short/empty library and terminal draw loss defer SBAs until resolution completes; Bauble/fetch changes top before or after, never leaks opponent hand.
+
+Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
