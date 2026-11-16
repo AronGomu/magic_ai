@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.mtgo.com/news/startrek-on-mtgo-110426",
+    "captured_at": "2026-11-16T19:40:44.631110+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "c96e3f6361cb43a6a21a204b6f5cb4386a7879d58a8ee0bbf36c74f27cae840c.json",
+    "sha256": "16c866066b1fe557b3e6335adb53bf6a79b02f4c974ed4e12204a9cc300ede47",
+    "final_url": "https://www.mtgo.com/news/startrek-on-mtgo-110426"
+  }
+]

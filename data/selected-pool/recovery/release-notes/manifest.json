@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://magic.wizards.com/en/news/feature/star-trek-release-notes",
+    "captured_at": "2026-11-16T19:32:41.293851+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "fceb5ac8df4b27e50f3b115eb3c14f39e2a41570264dcdd66316735ccca72bc4.json",
+    "sha256": "0141d00d1c4e16c87eed84751a39cd62d581f1771403f299ca50f8b744ca4a59",
+    "final_url": "https://magic.wizards.com/en/news/feature/star-trek-release-notes"
+  }
+]

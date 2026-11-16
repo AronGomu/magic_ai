@@ -1,0 +1,458 @@
+[
+  {
+    "url": "https://api.scryfall.com/cards/named?exact=Undercity",
+    "captured_at": "2026-11-16T19:29:38.022048+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "af76d30d66a33a4627ca82fd59ceb3a4703c58caa30e41b8e5b61373bda66135.json",
+    "sha256": "59e4c6350976d393c56092a0fa9451f101c7ba749f767d27e1f9420c01e70a99",
+    "final_url": "https://api.scryfall.com/cards/named?exact=Undercity"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/named?exact=The+Ring",
+    "captured_at": "2026-11-16T19:29:41.939383+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "0709f286bef80efc47a49b0ba6a03c31eced111f4e3e1cf91b91d15a2bc94c30.json",
+    "sha256": "769c7062d5ba7a570fe44131c6833418e89e36e49892c30665ea1ad58b90e33f",
+    "final_url": "https://api.scryfall.com/cards/named?exact=The+Ring"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/named?exact=Dungeon+of+the+Mad+Mage",
+    "captured_at": "2026-11-16T19:29:51.059567+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "a760052476021b4365aa1372705e739e61a537d6bebac0645d5c3577b90e3709.json",
+    "sha256": "0aa468e7aec042d40a8967ed6bbd3ba608b4a47cf05abcf0558c43c08eda3df6",
+    "final_url": "https://api.scryfall.com/cards/named?exact=Dungeon+of+the+Mad+Mage"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/named?exact=Lost+Mine+of+Phandelver",
+    "captured_at": "2026-11-16T19:29:51.705630+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "bfff78e11b809547828c6e74512dae51bdaa847c2dfa076b554c12dbbadffb27.json",
+    "sha256": "22dfe84df8e56a4531c2d2c931a062f05e27a64914fe246826ed8435fe01fda0",
+    "final_url": "https://api.scryfall.com/cards/named?exact=Lost+Mine+of+Phandelver"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/named?exact=Tomb+of+Annihilation",
+    "captured_at": "2026-11-16T19:29:52.301983+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "878cac55fe8a0fc40158f585aeae74717ddc09a178457794f10ff21155f43112.json",
+    "sha256": "2517351e0f9109053d2801ac14e26b606a0c6e27bc1b5e523998303a3af70c2b",
+    "final_url": "https://api.scryfall.com/cards/named?exact=Tomb+of+Annihilation"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/007c828b-5854-41ac-9c18-f9d41c69ed33",
+    "captured_at": "2026-11-16T19:29:53.445399+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "551a0910bd7ab0773f3b3bcc1a90f8352349aee8d131064e0c46469cd603b137.json",
+    "sha256": "bfbfdd8015ca932682f1aa343873cb08b5989581d50035c197454bd3c631d6c2",
+    "final_url": "https://api.scryfall.com/cards/007c828b-5854-41ac-9c18-f9d41c69ed33"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/01104ab1-84e1-4c78-853d-637c6554bdf9",
+    "captured_at": "2026-11-16T19:29:54.164743+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "72e994e60ceee27fffa176f630358a1a87d4bdeb85a3d250749124a22ab7e1c0.json",
+    "sha256": "8db933fed069fd4b87f8133907a25260ed52fdd4982b8b94d4c30f93290808e0",
+    "final_url": "https://api.scryfall.com/cards/01104ab1-84e1-4c78-853d-637c6554bdf9"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/0ccd5597-2d4e-4f3e-94b7-46783486853a",
+    "captured_at": "2026-11-16T19:29:55.208581+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "c246034ee4fd27d86afd58c3e7bd4265c28d3a3302d91b5541ed0353a61a36cc.json",
+    "sha256": "d9c3f1df00e003f114784d970cea4f6b7cd6dfaceaae214c17b9c076894080c8",
+    "final_url": "https://api.scryfall.com/cards/0ccd5597-2d4e-4f3e-94b7-46783486853a"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/1425e965-7eea-419c-a7ec-c8169fa9edbf",
+    "captured_at": "2026-11-16T19:29:55.975401+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "657fd37800b1635c042e1f4f0d99bdf87e64f68180b270befbc29b1739c6f717.json",
+    "sha256": "f55f809bc00225e29291d6e7dba607132f92dfe4fab7be9783e049ff6501d823",
+    "final_url": "https://api.scryfall.com/cards/1425e965-7eea-419c-a7ec-c8169fa9edbf"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/22edc832-993b-432a-8435-8d8a72799122",
+    "captured_at": "2026-11-16T19:30:00.471136+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "cc1869ac273222d5e5c752b44246b1048a352f70efe923536926df2f39e478e9.json",
+    "sha256": "278bcba133eabfe052a020a9fb7821d8fc8aa15efc0e98cdeddb96973eb84abf",
+    "final_url": "https://api.scryfall.com/cards/22edc832-993b-432a-8435-8d8a72799122"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/34db5e62-4792-4207-b008-7d62bae683a7",
+    "captured_at": "2026-11-16T19:30:01.038267+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "bcd25d60c6bfe6750da32ac2b51a2fcdb1b9973e5c976d60fb7bd57163b3d270.json",
+    "sha256": "0ffd1b6c3a8090392901a0934d97b90a98f4a38cc1a8aee9858d22dcac4f8e6c",
+    "final_url": "https://api.scryfall.com/cards/34db5e62-4792-4207-b008-7d62bae683a7"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/3e6ebe92-1ea2-4bfa-8464-851b808fef0b",
+    "captured_at": "2026-11-16T19:30:01.603203+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "7d55488b40a1659bdf9912270162a63111d786cddf561b959455e7bdd3519a62.json",
+    "sha256": "eb7eae6dfb41ed7336bed3d595cc76cbe336449536fb6bb8c1c1042e3f3d6a6c",
+    "final_url": "https://api.scryfall.com/cards/3e6ebe92-1ea2-4bfa-8464-851b808fef0b"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/64839118-09d2-4645-9d3c-f80755ac781f",
+    "captured_at": "2026-11-16T19:30:01.957677+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "0e91b688f906ae2dbd88856b1dd7ccc6bf13796022345a51c0a084005f9339b5.json",
+    "sha256": "fa877d12d2a1c2d75dacd34222d73b50405489acf86c443cf858491da0108c84",
+    "final_url": "https://api.scryfall.com/cards/64839118-09d2-4645-9d3c-f80755ac781f"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/657cc9b4-eb02-4b68-b395-35538d4ccccf",
+    "captured_at": "2026-11-16T19:30:02.421439+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "64c794bee413aa0f6f6e62c519740b91bcde960ba8e6cb8008491e8aa4451ec4.json",
+    "sha256": "ed9c951b5722a05a7125e6c949d981c99333ac875fae61489d30763570824044",
+    "final_url": "https://api.scryfall.com/cards/657cc9b4-eb02-4b68-b395-35538d4ccccf"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/6943f966-fd21-427c-a13f-44727edcaa4b",
+    "captured_at": "2026-11-16T19:30:02.742150+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "0c7827b92472b27b543d159d3416f19b8f3f054926048ce05c214ef4d85bcc20.json",
+    "sha256": "4c830736eecccf9cffa0f8b236d620b1115ce3a6e75bde954131a881c54bb46c",
+    "final_url": "https://api.scryfall.com/cards/6943f966-fd21-427c-a13f-44727edcaa4b"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/6ec42fab-86b8-4479-90f2-a1690318d6d4",
+    "captured_at": "2026-11-16T19:30:03.390124+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "08c137a55f4c42d4beedb25d7b2b602563247f37d4d63f8fc09e4f5f1abbe9b4.json",
+    "sha256": "6be9f1879411f533cef4eb5e40e884de9de031947b2efc32c4393069de5e54ca",
+    "final_url": "https://api.scryfall.com/cards/6ec42fab-86b8-4479-90f2-a1690318d6d4"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/6ef7df0d-d7d6-463d-b452-32666973234a",
+    "captured_at": "2026-11-16T19:30:03.668823+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "aef09e5d4341597da8a09546d8a713a065ee267def3d03e1b6af72aca4a00788.json",
+    "sha256": "4148736164a70e8ac013a6dae25830d8d4fd62c278048780ae5ba8712a3d711b",
+    "final_url": "https://api.scryfall.com/cards/6ef7df0d-d7d6-463d-b452-32666973234a"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/a62b7671-efde-40b2-9cb1-76339d614d29",
+    "captured_at": "2026-11-16T19:30:04.293759+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "03a44da124edc6c2b35a7bc7d86377f57d9716772b20b8b3b5008d69c5fa55bd.json",
+    "sha256": "0a5ac4fb462d5a778213d495d3c1ea1ced6d554e60cc342a2aee6d7a4cc3d45f",
+    "final_url": "https://api.scryfall.com/cards/a62b7671-efde-40b2-9cb1-76339d614d29"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/bf7f3fc9-35f1-4b8c-b02b-494c71f31107",
+    "captured_at": "2026-11-16T19:30:04.675274+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "4623f6aec5c5e2c9e565ef994df7fc24e24513da6f3d74d4ebb3295d828a317d.json",
+    "sha256": "942f40f3926aecf806db7404b245da4d700c3e7cf86fd333c6bfc1e3e1176ef2",
+    "final_url": "https://api.scryfall.com/cards/bf7f3fc9-35f1-4b8c-b02b-494c71f31107"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/c5229eb0-9356-43a6-9b1b-6366f3c1e405",
+    "captured_at": "2026-11-16T19:30:05.332549+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "25157fa920afeaf64275c5f71a167d656f538ced3c67fa4e2667e53e944e010c.json",
+    "sha256": "8cd40a30d92cf8e1637378cd7d334af815aa7f564b85380711315b1d13d37632",
+    "final_url": "https://api.scryfall.com/cards/c5229eb0-9356-43a6-9b1b-6366f3c1e405"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/e308b016-5611-450c-a2ea-906647d1b7e3",
+    "captured_at": "2026-11-16T19:30:05.684473+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "07c3ebc842c88acbd95e9d63b99f36d82222fd9c394b92e4af834264d58bc37a.json",
+    "sha256": "c057e5e38685561053ced773d8c96f9585a93284fe995fe69e42bb2f099042cb",
+    "final_url": "https://api.scryfall.com/cards/e308b016-5611-450c-a2ea-906647d1b7e3"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/e32795e1-5548-43ef-8cd6-c605a19ef708",
+    "captured_at": "2026-11-16T19:30:06.112207+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "f9439e5fe962af17bec0b9fa3653a985dd0eaeea9d9346772adfd3bac15864ed.json",
+    "sha256": "dba588cac8b15d0c9c71153d02c0521271dc344e206932aa000ad2a35bd1a5cf",
+    "final_url": "https://api.scryfall.com/cards/e32795e1-5548-43ef-8cd6-c605a19ef708"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/e69b3894-a78f-446b-9777-3c33731aa2ac",
+    "captured_at": "2026-11-16T19:30:06.393775+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "ef2fe29ea9eef8a5afdbd0d63f0900c798299c33c1a1ecdc02bf9c4d5deb99ed.json",
+    "sha256": "2232fb87abd35389a51acb02a8a366efc0009f5a4cae5918150355bd8a226207",
+    "final_url": "https://api.scryfall.com/cards/e69b3894-a78f-446b-9777-3c33731aa2ac"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/e85f57c5-923a-4824-969e-53feddd78c3b",
+    "captured_at": "2026-11-16T19:30:07.237589+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "dbc3a03a2f17122fe04a18e94e0be787432e0263ccf71e7f11f4d1cdbf0ad4a6.json",
+    "sha256": "9abe279df907f254019a1b95a1f82c177cfc8464cdbbe5ca9152872e340e2178",
+    "final_url": "https://api.scryfall.com/cards/e85f57c5-923a-4824-969e-53feddd78c3b"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/f3e51b4d-3859-48c2-a409-0fc096a6d484",
+    "captured_at": "2026-11-16T19:30:07.762880+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "3926dd59c005e5acd1a79069638c034eeafbe1c458eee370f38a1f1a1c3c55b2.json",
+    "sha256": "10f32b1423854524b62f83be32bbff8ced8fd8cddac62b67a6411689702dc4ca",
+    "final_url": "https://api.scryfall.com/cards/f3e51b4d-3859-48c2-a409-0fc096a6d484"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/fca6ceed-a7d3-47a2-bb0d-7582e596c1f6",
+    "captured_at": "2026-11-16T19:30:08.942624+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "da7de474bb9fe2a7d229b7e68f0f69e607b88bd0a7c547b42c1623fc3aa374dc.json",
+    "sha256": "2f6e73076a14c3ad1e3fee795053b7e6cd116f37cf2592c004ebc7c19b18c719",
+    "final_url": "https://api.scryfall.com/cards/fca6ceed-a7d3-47a2-bb0d-7582e596c1f6"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/2c65185b-6cf0-451d-985e-56aa45d9a57d",
+    "captured_at": "2026-11-16T19:30:09.772920+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "843871eb7e68d5e0dcd958e4648ab9882d2d1cd92fba96dd73896baab890a8be.json",
+    "sha256": "59e4c6350976d393c56092a0fa9451f101c7ba749f767d27e1f9420c01e70a99",
+    "final_url": "https://api.scryfall.com/cards/2c65185b-6cf0-451d-985e-56aa45d9a57d"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/7215460e-8c06-47d0-94e5-d1832d0218af",
+    "captured_at": "2026-11-16T19:30:10.102823+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "70f10a51e54d09b9866a355ac8bae908cc16b1b45405406eecceed13a2211a85.json",
+    "sha256": "769c7062d5ba7a570fe44131c6833418e89e36e49892c30665ea1ad58b90e33f",
+    "final_url": "https://api.scryfall.com/cards/7215460e-8c06-47d0-94e5-d1832d0218af"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/6f509dbe-6ec7-4438-ab36-e20be46c9922",
+    "captured_at": "2026-11-16T19:30:10.986187+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "5ebf6f3bd85c54c253fce325fc32ff0ca30951689854a9880472e922bea91624.json",
+    "sha256": "0aa468e7aec042d40a8967ed6bbd3ba608b4a47cf05abcf0558c43c08eda3df6",
+    "final_url": "https://api.scryfall.com/cards/6f509dbe-6ec7-4438-ab36-e20be46c9922"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/59b11ff8-f118-4978-87dd-509dc0c8c932",
+    "captured_at": "2026-11-16T19:30:12.144629+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "fb30cee7325617e9d3948dcfcb1d8b9c23e4b63fa50838e4371dc239baa7d43f.json",
+    "sha256": "22dfe84df8e56a4531c2d2c931a062f05e27a64914fe246826ed8435fe01fda0",
+    "final_url": "https://api.scryfall.com/cards/59b11ff8-f118-4978-87dd-509dc0c8c932"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/70b284bd-7a8f-4b60-8238-f746bdc5b236",
+    "captured_at": "2026-11-16T19:30:13.643667+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "5b1e70d6a89b90cb86071254f40ed1356b20681888137e1a7b563add496e5415.json",
+    "sha256": "2517351e0f9109053d2801ac14e26b606a0c6e27bc1b5e523998303a3af70c2b",
+    "final_url": "https://api.scryfall.com/cards/70b284bd-7a8f-4b60-8238-f746bdc5b236"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/f68e5337-6e44-4f8f-a102-2f97b433beea",
+    "captured_at": "2026-11-16T19:30:14.555837+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "c198a9d34661a6c3290c0bd2382ea18fb31f0d3e62c00445806354073919a8d1.json",
+    "sha256": "b3a8f78bda8460b18628ab15050642d493819b7ce7db1ad30603de82283f8c58",
+    "final_url": "https://api.scryfall.com/cards/f68e5337-6e44-4f8f-a102-2f97b433beea"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/d252b7b0-bdcd-48b8-a006-ec4f04032329",
+    "captured_at": "2026-11-16T19:30:15.955824+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "5480724ead7e85d061e45228caacde1c12d03e7487e5a57a9834806777131b64.json",
+    "sha256": "31bb6ec00ab6e47df0e2676f124a2a146c44888c5beebd5341b5919327000f77",
+    "final_url": "https://api.scryfall.com/cards/d252b7b0-bdcd-48b8-a006-ec4f04032329"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/f9b8316a-ec6d-43de-a1c5-6ef3c5c53146",
+    "captured_at": "2026-11-16T19:30:16.693878+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "f986e4ef5ed5ed1c9ef1fc3db86d14c669e8b4f496858818d7f95e377eceb2d3.json",
+    "sha256": "5590e30d4d28863f1dab83871801b59256719ba2c22027472e78e5150c556a01",
+    "final_url": "https://api.scryfall.com/cards/f9b8316a-ec6d-43de-a1c5-6ef3c5c53146"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/0d0475e9-68ae-4553-a5ef-650091e04967",
+    "captured_at": "2026-11-16T19:30:17.128424+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "7db2fd911ab684d2c03ffd922d288d528b22dd945cd919b2734761f9a6c614e5.json",
+    "sha256": "89bfc37fa99059625da0846166682fa7856b122abeefa4659ee3262d8b1c4c82",
+    "final_url": "https://api.scryfall.com/cards/0d0475e9-68ae-4553-a5ef-650091e04967"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/a3a684b7-27e0-4d9e-a064-9e03c6e50c89",
+    "captured_at": "2026-11-16T19:30:17.949643+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "a91097264d86fee2686721a159ae89fdf7aeeb3f274e2ce7170c86a9fd660edd.json",
+    "sha256": "8c6d4cc29b2bb511844a7c831f9f111f45eb4c8d37ff7e13edd2f3057bbc9ef3",
+    "final_url": "https://api.scryfall.com/cards/a3a684b7-27e0-4d9e-a064-9e03c6e50c89"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/fa6fdb57-82f3-4695-b1fa-1f301ea4ef83",
+    "captured_at": "2026-11-16T19:30:18.403761+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "19d35d3fc03a352448a0a03eaca7d098109ce20081525b79fc070fb289e122ad.json",
+    "sha256": "236744297b768d0ef620702448e005bb26a4e96fa2a926a98ebaf99b0222040a",
+    "final_url": "https://api.scryfall.com/cards/fa6fdb57-82f3-4695-b1fa-1f301ea4ef83"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/65f8e40f-fb5e-4ab8-add3-a8b87e7bcdd9",
+    "captured_at": "2026-11-16T19:30:19.239861+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "30d5085742de7b0fe5a3ea84d7700f891963787e0f182b2735f3d4d1f605c950.json",
+    "sha256": "c4f35bfc3bbb721b2d34fb14545b0e04caba4003c2cac36361ddd6df248be839",
+    "final_url": "https://api.scryfall.com/cards/65f8e40f-fb5e-4ab8-add3-a8b87e7bcdd9"
+  }
+]
