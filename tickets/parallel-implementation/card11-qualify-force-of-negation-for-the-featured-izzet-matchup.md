@@ -18,7 +18,7 @@ Pinned ability text to audit:
 
 ## Acceptance criteria
 
-- [ ] Q01 records the exact remaining ability and interaction gaps, existing code/evidence and applicable upstream cases; insert missing mechanic/token blockers before starting.
+- [x] Q01 records the exact remaining ability and interaction gaps, existing code/evidence and applicable upstream cases; insert missing mechanic/token blockers before starting.
 - [ ] Cover casting/activation, costs, targets, timing, duration, zone identity and relevant simultaneous/replacement interactions for this card; mark nonapplicable requirements explicitly.
 - [ ] Applicable original cases and authored interaction regressions pass with meaningful native state/decision comparisons and preserved source attribution.
 - [ ] Bot choices and any human forms work through validated decisions; ordinary deterministic replay, both permitted perspectives and illegal-choice atomicity verify.
@@ -28,3 +28,18 @@ Pinned ability text to audit:
 
 - [Q01 — Audit qualification gaps in the featured Izzet matchup](q01-audit-qualification-gaps-in-the-featured-izzet-matchup.md)
 - [P02A — Expand deterministic family registration alongside current registration](p02a-expand-deterministic-family-registration-alongside-current-registration.md)
+
+- [M02 — uncounterability](m02-enforce-turn-scoped-uncounterability-in-ordinary-spell-resolution.md)
+- [M05 — Complete replacement prevention and zone event routing](m05-complete-replacement-prevention-and-zone-event-routing.md)
+- [M06 — Complete characteristic and control layer dependencies](m06-complete-characteristic-and-control-layer-dependencies.md)
+- [M07 — Complete mana payment and compound cost transactions](m07-complete-mana-payment-and-compound-cost-transactions.md)
+- [M09 — Complete copy and cast identity interactions](m09-complete-copy-and-cast-identity-interactions.md)
+- [P03 — shared decision contracts](p03-verify-shared-decision-contracts-across-headless-and-live-play.md)
+
+## Q01 audited handoff
+
+Every pinned Oracle line, exact reference source identities, rule paragraphs, existing evidence hashes, original-test candidates and retained review gaps: [Q01 CARD11](../../docs/coverage/q01/CARDS.md#card11--force-of-negation). Machine-readable entry: `docs/coverage/q01/checklist.json`, key `CARD11`; expanded evidence: `artifacts/q01-audit/accepted/audit.json`. No whole-card qualification.
+
+Required cross-card checks: Normal cost on own turn; pitch another blue card only outside own turn; only noncreature spell (Cutter, Talent, Bauble allowed, Drake not); exile only if countered this way, copies cease; ordinary/copy and terminal outcomes independent.
+
+Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.

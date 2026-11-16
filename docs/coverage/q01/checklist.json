@@ -1,0 +1,553 @@
+{
+  "scope": "Authored obligations; no execution or qualification implied",
+  "cards": [
+    {
+      "ticket": "CARD01",
+      "name": "Abrade",
+      "family": "modals",
+      "blockers": [
+        "M04",
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "interaction_obligations": "Both modes and illegal mode/target atomicity; Abrade artifact removal detaches Cutter, creature damage uses current prowess/equipment toughness; lost target never switches mode.",
+      "rules": [
+        "601.2b",
+        "601.2c",
+        "608.2b",
+        "701.8"
+      ]
+    },
+    {
+      "ticket": "CARD02",
+      "name": "Bloodstained Mire",
+      "family": "fetch",
+      "blockers": [
+        "M05",
+        "M07",
+        "M08"
+      ],
+      "interaction_obligations": "Pay tap/life/sacrifice before responses; search Swamp or Mountain (Volcanic/Falls via Mountain); legal failure to find still shuffles; Wasteland response sees sacrificed source; Falls enters tapped then surveils.",
+      "rules": [
+        "601.2h",
+        "602.2",
+        "701.23",
+        "701.24"
+      ]
+    },
+    {
+      "ticket": "CARD03",
+      "name": "Boomerang Basics",
+      "family": "lessons",
+      "blockers": [
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "interaction_obligations": "Sorcery timing; nonland includes artifacts, Class and tokens; use controller before bounce but return to owner; stolen Drake draws only for controller; token ceases, Class reentry resets; illegal target prevents draw.",
+      "rules": [
+        "400.7",
+        "608.2b",
+        "608.2h",
+        "704.5d"
+      ]
+    },
+    {
+      "ticket": "CARD04",
+      "name": "Brainstorm",
+      "family": "cantrips",
+      "blockers": [
+        "M05"
+      ],
+      "interaction_obligations": "Three sequential draws then choose/order two from whole hand, including drawn cards; short/empty library and terminal draw loss defer SBAs until resolution completes; Bauble/fetch changes top before or after, never leaks opponent hand.",
+      "rules": [
+        "121.2",
+        "401.4",
+        "608.2",
+        "704.4"
+      ]
+    },
+    {
+      "ticket": "CARD05",
+      "name": "Consign to Memory",
+      "family": "replicate",
+      "blockers": [
+        "M04",
+        "M06",
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "interaction_obligations": "Counter triggered ability OR colorless spell, never ordinary activated fetch/Wasteland/Karakas/Bauble/Class/equip ability; replicate trigger can itself be Consigned; copies retarget independently, persist if original gone, are not cast for flurry/prowess.",
+      "rules": [
+        "603.3",
+        "707.10",
+        "702.56",
+        "608.2b"
+      ]
+    },
+    {
+      "ticket": "CARD06",
+      "name": "Cori-Steel Cutter",
+      "family": "cutter",
+      "blockers": [
+        "M04",
+        "M06",
+        "M08"
+      ],
+      "interaction_obligations": "Equip at sorcery speed to controlled creature; flurry counts second spell on either turn incl countered spells, not copies; optional attach independent of source removal; existing tokens prowess on noncreature cast, new Monk not retroactively; trample/haste and cleanup; bounce/destroy/control exchange detach legality.",
+      "rules": [
+        "301.5",
+        "702.6",
+        "702.19",
+        "702.108",
+        "603.3b"
+      ]
+    },
+    {
+      "ticket": "CARD07",
+      "name": "Daze",
+      "family": "daze",
+      "blockers": [
+        "M02",
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "interaction_obligations": "Alternative Island return includes Volcanic/Falls, not only basic Island; opponent may activate mana to pay one during resolution; costs remain if countered; returning tapped land legal; Consign cannot counter a colored Daze; last-life and terminal timing recorded.",
+      "rules": [
+        "118.9",
+        "601.2",
+        "608.2",
+        "701.6"
+      ]
+    },
+    {
+      "ticket": "CARD08",
+      "name": "Dragon's Rage Channeler",
+      "family": "channeler",
+      "blockers": [
+        "M06",
+        "M08",
+        "M09"
+      ],
+      "interaction_obligations": "Noncreature cast triggers before spell resolves, including countered spell; Consign can counter surveil trigger; four distinct graveyard types recompute on fetch/Bauble sacrifice, surveil and Talent return; prowess cleanup/attack requirement/flying after type loss; no trigger on copies.",
+      "rules": [
+        "603.3",
+        "701.25",
+        "613.1",
+        "508.1d"
+      ]
+    },
+    {
+      "ticket": "CARD09",
+      "name": "Flooded Strand",
+      "family": "fetch",
+      "blockers": [
+        "M05",
+        "M07",
+        "M08"
+      ],
+      "interaction_obligations": "As CARD02 but search Plains or Island: Volcanic/Falls via Island; no Plains registered; failure to find legal, shuffle mandatory; preserve name-specific original dispositions.",
+      "rules": [
+        "602.2",
+        "701.23",
+        "701.24"
+      ]
+    },
+    {
+      "ticket": "CARD10",
+      "name": "Flow State",
+      "family": "lessons",
+      "blockers": [
+        "M05",
+        "M06"
+      ],
+      "interaction_obligations": "Look at up to three; put one or two (if BOTH instant and sorcery already in graveyard at resolution) into hand, rest ordered bottom; Flow State itself is still on stack; not a draw, so draw replacement does not apply; short library and private partition atomicity.",
+      "rules": [
+        "400.7",
+        "401.4",
+        "608.2h",
+        "121.5"
+      ]
+    },
+    {
+      "ticket": "CARD11",
+      "name": "Force of Negation",
+      "family": "negation",
+      "blockers": [
+        "M02",
+        "M05",
+        "M06",
+        "M07",
+        "M09"
+      ],
+      "interaction_obligations": "Normal cost on own turn; pitch another blue card only outside own turn; only noncreature spell (Cutter, Talent, Bauble allowed, Drake not); exile only if countered this way, copies cease; ordinary/copy and terminal outcomes independent.",
+      "rules": [
+        "118.9",
+        "601.2",
+        "701.6",
+        "707.10"
+      ]
+    },
+    {
+      "ticket": "CARD12",
+      "name": "Force of Will",
+      "family": "force",
+      "blockers": [
+        "M02",
+        "M05",
+        "M06",
+        "M07",
+        "M09"
+      ],
+      "interaction_obligations": "Pay one life AND exile another blue card instead of mana; cannot exile casting spell or pay unavailable life; paying last life loses at next SBA before resolution; counter colored/colorless spell but not ability; retain Forge terminal-stack discrepancy.",
+      "rules": [
+        "118.4",
+        "118.9",
+        "601.2",
+        "704.5a"
+      ]
+    },
+    {
+      "ticket": "CARD13",
+      "name": "Gilded Drake",
+      "family": "control",
+      "blockers": [
+        "M04",
+        "M06",
+        "M08"
+      ],
+      "interaction_obligations": "Flying combat; entry optional zero-or-one opponent creature target; exchange all or nothing, otherwise sacrifice Drake; unusual illegal-target resolution need exact Oracle handling; Orb suppresses entry trigger so no sacrifice/exchange; stolen token/Cutter attachment and summoning readiness.",
+      "rules": [
+        "701.12",
+        "608.2b",
+        "603.6a",
+        "302.6"
+      ]
+    },
+    {
+      "ticket": "CARD14",
+      "name": "Hydroblast",
+      "family": "modals",
+      "blockers": [
+        "M02",
+        "M04",
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "interaction_obligations": "Choose counter spell or destroy permanent; any color legal at selection, red checked at resolution (differs from Red Elemental Blast); own spell/permanent legal; Otter is red, Monk white, Drake blue; lost target cannot retarget.",
+      "rules": [
+        "601.2b",
+        "601.2c",
+        "608.2b"
+      ]
+    },
+    {
+      "ticket": "CARD15",
+      "name": "Island",
+      "family": "basic",
+      "blockers": [
+        "M06",
+        "M07"
+      ],
+      "interaction_obligations": "Basic Island grants blue intrinsic mana without stack; normal once-per-turn land play; counts as Island for Daze/fetch, not nonbasic for Price/Wasteland; pool empties each step/phase; can pay within casting/resolution without premature priority.",
+      "rules": [
+        "305.2",
+        "305.6",
+        "605.1a",
+        "106.4"
+      ]
+    },
+    {
+      "ticket": "CARD16",
+      "name": "Karakas",
+      "family": "karakas",
+      "blockers": [
+        "M04",
+        "M06",
+        "M08"
+      ],
+      "interaction_obligations": "White mana without stack OR tap bounce legendary CREATURE to owner; no legendary creatures in featured registration, so ordinary bounce has no legal target but general ability still needs external fixture; duplicate Karakas invokes controller legend choice; neither basic nor Island.",
+      "rules": [
+        "305.2",
+        "602.2",
+        "704.5j",
+        "400.7"
+      ]
+    },
+    {
+      "ticket": "CARD17",
+      "name": "Lightning Bolt",
+      "family": "damage",
+      "blockers": [
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "interaction_obligations": "Any target means player, creature, planeswalker OR battle; current ordinary predicate only admits player/creature; damage uses source and target identity, marks lethal after resolution, current prowess/Cutter toughness; simultaneously lethal and draw-loss order explicit.",
+      "rules": [
+        "115.4",
+        "120.3",
+        "704.5g"
+      ]
+    },
+    {
+      "ticket": "CARD18",
+      "name": "Mishra's Bauble",
+      "family": "bauble",
+      "blockers": [
+        "M04",
+        "M05",
+        "M08"
+      ],
+      "interaction_obligations": "Zero-cost artifact still cast for second-spell/prowess; tap/sacrifice before response; look at targeted player top privately, empty library legal; create next-turn upkeep draw only if ability resolves; delayed trigger belongs activator despite sacrificed source; Consign can counter delayed draw, not activated look.",
+      "rules": [
+        "602.2",
+        "603.7",
+        "603.3b",
+        "121.2"
+      ]
+    },
+    {
+      "ticket": "CARD19",
+      "name": "Misty Rainforest",
+      "family": "fetch",
+      "blockers": [
+        "M05",
+        "M07",
+        "M08"
+      ],
+      "interaction_obligations": "As CARD02 but search Forest or Island: Volcanic/Falls via Island, no Forest registered; compare actual private candidates/failure/shuffle for this name, not renamed Strand evidence.",
+      "rules": [
+        "602.2",
+        "701.23",
+        "701.24"
+      ]
+    },
+    {
+      "ticket": "CARD20",
+      "name": "Mountain",
+      "family": "basic",
+      "blockers": [
+        "M06",
+        "M07"
+      ],
+      "interaction_obligations": "Basic Mountain intrinsic red mana and normal land play; fetch via Mountain for Mire/Tarn; not Island for Daze; excluded Price/Wasteland, pool empties and mana ability usable within payments.",
+      "rules": [
+        "305.2",
+        "305.6",
+        "605.1a",
+        "106.4"
+      ]
+    },
+    {
+      "ticket": "CARD21",
+      "name": "Polluted Delta",
+      "family": "fetch",
+      "blockers": [
+        "M05",
+        "M07",
+        "M08"
+      ],
+      "interaction_obligations": "As CARD02 but Island or Swamp: Volcanic/Falls via Island, no Swamp registered; name-specific search/entry/shuffle and loss at one life remain obligations.",
+      "rules": [
+        "602.2",
+        "701.23",
+        "701.24"
+      ]
+    },
+    {
+      "ticket": "CARD22",
+      "name": "Ponder",
+      "family": "cantrips",
+      "blockers": [
+        "M05"
+      ],
+      "interaction_obligations": "Sorcery timing; order up to three then optionally shuffle then DRAW one; short/empty library and mandatory post-shuffle draw; order/shuffle distinct private/random decisions; fetch and Bauble interact with resulting top; retain XMage terminal diagnosis.",
+      "rules": [
+        "401.4",
+        "701.24",
+        "121.2",
+        "704.4"
+      ]
+    },
+    {
+      "ticket": "CARD23",
+      "name": "Price of Progress",
+      "family": "price",
+      "blockers": [
+        "M05",
+        "M06",
+        "M08"
+      ],
+      "interaction_obligations": "Untargeted each-player damage uses resolution-time nonbasic count incl typed duals/Falls/Karakas/Wasteland, excludes basics; fetch/sacrifice/Daze return in response changes counts; simultaneous lethal means draw; Consign cannot target colored Price, blast color conditions apply.",
+      "rules": [
+        "205.4c",
+        "120.3",
+        "608.2h",
+        "704.5a"
+      ]
+    },
+    {
+      "ticket": "CARD24",
+      "name": "Pyroblast",
+      "family": "modals",
+      "blockers": [
+        "M02",
+        "M04",
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "interaction_obligations": "As Hydroblast with BLUE resolution condition, any color legal target; blue/red Otter qualifies, Monk does not; spell counter versus permanent destruction separate; may target own spell for flurry/prowess with no effect if not blue.",
+      "rules": [
+        "601.2b",
+        "601.2c",
+        "608.2b"
+      ]
+    },
+    {
+      "ticket": "CARD25",
+      "name": "Pyrokinesis",
+      "family": "divided",
+      "blockers": [
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M09"
+      ],
+      "interaction_obligations": "Normal 4RR or exile another red card; choose zero to four unique creatures and positive division totaling four if targets chosen; no players; partial illegality loses that share, no redistribution; simultaneous damage, copies retain allocation; Otter valid red pitch, Monk not.",
+      "rules": [
+        "601.2d",
+        "118.9",
+        "608.2b",
+        "707.10"
+      ]
+    },
+    {
+      "ticket": "CARD26",
+      "name": "Scalding Tarn",
+      "family": "fetch",
+      "blockers": [
+        "M05",
+        "M07",
+        "M08"
+      ],
+      "interaction_obligations": "As CARD02 but Island or Mountain: both Volcanic/Falls qualify once each; basics Island/Mountain too; name-specific search plus shuffle randomness, paid life and delayed entry trigger ordering.",
+      "rules": [
+        "602.2",
+        "701.23",
+        "701.24"
+      ]
+    },
+    {
+      "ticket": "CARD27",
+      "name": "Stormchaser's Talent",
+      "family": "talent",
+      "blockers": [
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09"
+      ],
+      "interaction_obligations": "Entry creates blue/red Otter prowess; sorcery-speed sequential level 2 (3U) and 3 (5U), no skipping/repeat; level-2 target own instant/sorcery graveyard card rechecked; Consign countering level trigger does not undo level; level-3 instant/sorcery casts create tokens, copies do not; Orb does not suppress Class entry; bounce resets level.",
+      "rules": [
+        "717.2",
+        "702.108",
+        "400.7",
+        "603.3"
+      ]
+    },
+    {
+      "ticket": "CARD28",
+      "name": "Thundering Falls",
+      "family": "surveil",
+      "blockers": [
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "interaction_obligations": "Island Mountain gives U/R, nonbasic and enters tapped via replacement, not trigger; fetch eligible/Daze return legal; entry surveil trigger can be Consigned, Orb does not suppress land entry; source removed still surveils; private keep/mill updates delirium before spell resolution.",
+      "rules": [
+        "305.6",
+        "614.1c",
+        "603.3",
+        "701.25"
+      ]
+    },
+    {
+      "ticket": "CARD29",
+      "name": "Torpor Orb",
+      "family": "control",
+      "blockers": [
+        "M06",
+        "M08"
+      ],
+      "interaction_obligations": "Artifact static suppresses creature-entry-caused triggers of ANY permanent for both players, including Drake and tokens; not replacement/SBA nor Class/Falls entry or cast/prowess triggers; event-time Orb presence including simultaneous entry/removal, no retroactive suppression of stacked trigger.",
+      "rules": [
+        "603.6a",
+        "603.10",
+        "614.17"
+      ]
+    },
+    {
+      "ticket": "CARD30",
+      "name": "Unholy Heat",
+      "family": "heat",
+      "blockers": [
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M08"
+      ],
+      "interaction_obligations": "Creature OR planeswalker target (not player/battle); 2 or 6 based on four distinct graveyard card types at resolution, Heat not yet in graveyard; Channeler surveil and Bauble/fetch costs/Talent return may change threshold; shared cases creature-only.",
+      "rules": [
+        "205.2",
+        "608.2h",
+        "120.3",
+        "704.5g"
+      ]
+    },
+    {
+      "ticket": "CARD31",
+      "name": "Volcanic Island",
+      "family": "dual",
+      "blockers": [
+        "M06",
+        "M07"
+      ],
+      "interaction_obligations": "Land Island Mountain, intrinsic U/R choice without stack and untapped entry; NOT Basic despite basic land types; fetch eligible and Daze-return eligible; Price counts, Wasteland targets; no matrix review must not inherit another dual review.",
+      "rules": [
+        "305.6",
+        "205.4c",
+        "605.1a"
+      ]
+    },
+    {
+      "ticket": "CARD32",
+      "name": "Wasteland",
+      "family": "lands",
+      "blockers": [
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "interaction_obligations": "Tap for colorless without stack OR tap/sacrifice to destroy nonbasic land via stack; cannot target basics, typed duals remain nonbasic; fetch sacrifice/Daze return makes target gone, costs not refunded; Consign cannot counter activated Wasteland; controller vs owner and priority/SBAs.",
+      "rules": [
+        "602.2",
+        "605.1a",
+        "608.2b",
+        "701.8"
+      ]
+    }
+  ]
+}

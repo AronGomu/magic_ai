@@ -1,0 +1,23 @@
+# M06 — Complete characteristic and control layer dependencies
+
+## What to build
+
+Partial primitive: `game/characteristics.rs` implements bounded delirium/Equipment characteristics; card reviews leave general type/color/control/ability layers unresolved. Definitions and fixed colors are not a layer engine.
+
+Status: proposed; missing or partial reusable behavior, not a claim that every branch is absent. Q01 is an audit, not a new runtime failure reproduction. Whole-card acceptance retains these gaps even where the featured mirror has no producer. No card catalogue or decision-contract ownership transfers here.
+
+## Acceptance criteria
+
+- [ ] Evaluate relevant type/supertype/color/name/control/ability changes in rule 613 order, including timestamp/dependencies and removal/reapplication of abilities.
+- [ ] Revalidate Daze Island, fetch basic-land subtypes, Price nonbasic, Wasteland target, blast resolution color, pitch colors, delirium and Flow State graveyard types.
+- [ ] Cover Drake control/readiness, Class levels after bounce/copy and Cutter attachment/haste/trample/prowess cleanup with independent comparisons; keep off-mirror general obligations explicit.
+- [ ] Publish fresh ticket-local source/build/rules/Oracle-pinned evidence; preserve failed attempts, historical seals and all prior discrepancies. Do not promote cards from primitive tests alone.
+
+## Blocked by
+
+- [Q01 — qualification audit](q01-audit-qualification-gaps-in-the-featured-izzet-matchup.md)
+- [P03 — shared decision contracts](p03-verify-shared-decision-contracts-across-headless-and-live-play.md)
+
+## Blocks
+
+[CARD01](card01-qualify-abrade-for-the-featured-izzet-matchup.md), [CARD05](card05-qualify-consign-to-memory-for-the-featured-izzet-matchup.md), [CARD06](card06-qualify-cori-steel-cutter-for-the-featured-izzet-matchup.md), [CARD07](card07-qualify-daze-for-the-featured-izzet-matchup.md), [CARD08](card08-qualify-dragon-s-rage-channeler-for-the-featured-izzet-matchup.md), [CARD10](card10-qualify-flow-state-for-the-featured-izzet-matchup.md), [CARD11](card11-qualify-force-of-negation-for-the-featured-izzet-matchup.md), [CARD12](card12-qualify-force-of-will-for-the-featured-izzet-matchup.md), [CARD13](card13-qualify-gilded-drake-for-the-featured-izzet-matchup.md), [CARD14](card14-qualify-hydroblast-for-the-featured-izzet-matchup.md), [CARD15](card15-qualify-island-for-the-featured-izzet-matchup.md), [CARD16](card16-qualify-karakas-for-the-featured-izzet-matchup.md), [CARD20](card20-qualify-mountain-for-the-featured-izzet-matchup.md), [CARD23](card23-qualify-price-of-progress-for-the-featured-izzet-matchup.md), [CARD24](card24-qualify-pyroblast-for-the-featured-izzet-matchup.md), [CARD25](card25-qualify-pyrokinesis-for-the-featured-izzet-matchup.md), [CARD27](card27-qualify-stormchaser-s-talent-for-the-featured-izzet-matchup.md), [CARD28](card28-qualify-thundering-falls-for-the-featured-izzet-matchup.md), [CARD29](card29-qualify-torpor-orb-for-the-featured-izzet-matchup.md), [CARD30](card30-qualify-unholy-heat-for-the-featured-izzet-matchup.md), [CARD31](card31-qualify-volcanic-island-for-the-featured-izzet-matchup.md), [CARD32](card32-qualify-wasteland-for-the-featured-izzet-matchup.md).
