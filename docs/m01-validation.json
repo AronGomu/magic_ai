@@ -1,0 +1,157 @@
+{
+  "status": "compiled validation complete; parent acceptance pending",
+  "integrated_main_base": "41d2806a",
+  "rules_recording_schema": 42,
+  "match_envelope_schema": 1,
+  "fixture_input_schema": 5,
+  "engine_source_hash": "ffb75fee88223b3f18df96c3fdc6a3b3434d21d8860f0aa7dee96625e16f733e",
+  "authored_host_catalogue_content_hash": "8d7acc4a3f2c86dca04d3ea8876b291b788030335ee32cda02c5624f80f96569",
+  "checks": [
+    {
+      "label": "workspace",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace"
+      ],
+      "exit_code": 0,
+      "tests_passed": 627,
+      "log": "artifacts/m01/native-06/workspace.log",
+      "exit_receipt": "artifacts/m01/native-06/workspace-exit.json",
+      "log_sha256": "1aa522d37fa0d43bc4da7675db74127302eb3cdbaecedc963ac9303aa9deb7b9"
+    },
+    {
+      "label": "GUI forms",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-desktop",
+        "--features",
+        "gui-tests",
+        "--test",
+        "decision_forms",
+        "--test",
+        "m01_forms"
+      ],
+      "exit_code": 0,
+      "tests_passed": 8,
+      "log": "artifacts/m01/native-05/gui-forms.log",
+      "exit_receipt": "artifacts/m01/native-05/gui-forms-exit.json",
+      "log_sha256": "cc0a65d084a48c0620b169ef850bec5d327b2638cb4f553a24c31d0d6bda2be4"
+    },
+    {
+      "label": "formatting",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m01/native-06/fmt.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "strict Clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m01/native-06/clippy.log",
+      "log_sha256": "0615df2d624f5bf6aead17167e09caf9cfd29b9fc011b16125ded8f12d887214"
+    },
+    {
+      "label": "full Python, historical inputs read-only",
+      "command": [
+        "bwrap",
+        "--ro-bind",
+        "/",
+        "/",
+        "--dev-bind",
+        "/dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--tmpfs",
+        "/tmp",
+        "--bind",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-23d15819-a85b2e2dd3f55e05",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-23d15819-a85b2e2dd3f55e05",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/artifacts",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-23d15819-a85b2e2dd3f55e05/artifacts",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/.tmp",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-23d15819-a85b2e2dd3f55e05/.tmp",
+        "--chdir",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-23d15819-a85b2e2dd3f55e05",
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "tests_passed": 353,
+      "log": "artifacts/m01/python-mounted-02/python.log",
+      "exit_receipt": "artifacts/m01/python-mounted-02/exit.json",
+      "log_sha256": "a4f46dd08128f88407c6776d93e44c7ae8644c77bd366fe1281634b7ff16521c"
+    }
+  ],
+  "authored_tests": {
+    "core": 19,
+    "policy": 1,
+    "replay": 1,
+    "Session": 1,
+    "Worker": 1,
+    "GUI Form": 1,
+    "Python source-manifest guards": 3
+  },
+  "host_recordings": {
+    "session": "artifacts/m01/native-03/session",
+    "worker": "artifacts/m01/native-03/live",
+    "equivalence": "artifacts/m01/host-equivalence/receipt.json",
+    "restricted_choices_per_seat": 2,
+    "session_one_and_worker_structurally_identical": true,
+    "ordinary_and_perturbed_bytes_identical": true
+  },
+  "artifact_manifest": "artifacts/m01/validated/manifest.json",
+  "scope_limits": [
+    "No Veil card, M02 uncounterability, P02C migration edits or whole-card/deck promotion.",
+    "All 14 original XMage Rust translations/shared comparisons remain pending or explicitly out of scope, as dispositioned in docs/M01.md.",
+    "Printed source colors only; continuous source color changes remain unsupported.",
+    "Automated human API and headless GUI inputs, not manual UI acceptance.",
+    "U02 desktop runtime files untouched.",
+    "Validation base is accepted P02C/R01 main; subsequent S02 main commits are not merged here."
+  ],
+  "retained_failed_or_incomplete_attempts": [
+    "native-01: unsupported damage-only creature fixture; corrected",
+    "native-02/session: intentionally terminated slow zero-power fixture",
+    "native-04: GUI feature compiled zero form tests; supervisor exit143 left workspace exit unknown despite 626 logged passes",
+    "native-06/python: historical input mounts absent (233 errors)",
+    "python-mounted-01: fresh audit output schema42 vs stale expected41; corrected test assertion only"
+  ]
+}

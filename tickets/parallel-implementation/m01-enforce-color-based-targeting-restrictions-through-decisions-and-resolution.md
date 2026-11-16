@@ -4,7 +4,7 @@
 
 Implement the reusable targeting restrictions required by the Veil investigation and prove they work through legal choices, live input and replay.
 
-Execution lane: Rules. Status: proposed; implementation and qualification must be checked against the active checkpoint.
+Execution lane: Rules. Status: implementation and compiled validation complete; parent acceptance pending. No card/deck qualification.
 
 ## Acceptance criteria
 
@@ -34,3 +34,19 @@ See [M01 implementation report](../../docs/M01.md) for the API contract, authore
 fixtures/tests, compatibility review, all fourteen original dispositions, fresh
 non-native receipts and exact pending native commands. No Veil/M02 implementation,
 P02C registration migration, qualification promotion, merge or PR performed.
+
+## Compiled follow-up — parent review pending
+
+Merged accepted P02C/R01 main `41d2806a`. Added real Session tests for both seats,
+test-bound unchanged Worker-source coverage and a headless GUI target-form test.
+Rules recording schema is explicitly 42; old schema-41 records reject clearly.
+All runtime core/card source inclusions are guarded by exhaustive manifest tests.
+
+Final validation: **627 workspace tests, eight GUI form tests and 353 Python tests
+pass**, with formatting and strict all-target workspace Clippy passing. See the
+[validation receipt](../../docs/m01-validation.json) for exact commands, identities,
+evidence paths and preserved failures. Session/Worker recordings prove restricted
+prompts, invalid/stale target atomicity, inspector neutrality and verified replay/
+export equality. U02 desktop runtime files remain untouched. Native original
+translations are explicitly dispositioned in the report; no whole-card promotion.
+Parent retains acceptance authority; acceptance boxes are not self-promoted.

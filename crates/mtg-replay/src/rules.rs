@@ -332,7 +332,10 @@ fn check(case: &Case, index: usize, game: &Game<'_>) -> Result<(), String> {
 }
 pub fn verify(recording: &Recording, definitions: &Definitions) -> Result<(), String> {
     if recording.schema != SCHEMA_VERSION {
-        return Err(format!("incompatible rules recording schema {}; expected {} (schema-41 evidence requires its frozen verifier)", recording.schema, SCHEMA_VERSION));
+        return Err(format!(
+            "incompatible rules recording schema {}; expected {} (schema-41 evidence requires its frozen verifier)",
+            recording.schema, SCHEMA_VERSION
+        ));
     }
     if recording.engine_source_hash != engine_source_hash()
         || recording.content_hash != hash(definitions).map_err(|e| e.to_string())?
