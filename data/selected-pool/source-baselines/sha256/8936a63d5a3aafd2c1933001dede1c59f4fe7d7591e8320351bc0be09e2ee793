@@ -1,0 +1,148 @@
+use mtg_core::Player;
+use mtg_desktop::live::{Command, State, Update, Worker};
+use mtg_runner::{
+    matches::{self, Config, Event},
+    session::{Control, Response, Status},
+};
+use std::{
+    sync::OnceLock,
+    thread,
+    time::{Duration, Instant},
+};
+fn config() -> Config {
+    serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap()
+}
+fn wait(worker: &Worker, predicate: impl Fn(&Update) -> bool) -> Update {
+    let deadline = Instant::now() + Duration::from_secs(30);
+    loop {
+        let update = worker.snapshot();
+        if predicate(&update) {
+            return update;
+        }
+        assert!(Instant::now() < deadline, "worker timeout: {update:?}");
+        thread::sleep(Duration::from_millis(2));
+    }
+}
+fn complete(inspect: bool, output: &std::path::Path) -> Vec<u8> {
+    static RECORD: OnceLock<matches::MatchRecording> = OnceLock::new();
+    let record = RECORD.get_or_init(|| {
+        matches::play_development(config(), &mtg_cards::turn_scenario_definitions()).unwrap()
+    });
+    let worker = Worker::development(config(), Player::One, || {});
+    let mut responses = vec![];
+    for event in &record.events {
+        match event {
+            Event::Decision {
+                actor: Player::One,
+                action,
+            } => responses.push(Response::Match(action.clone())),
+            Event::Game(game) => responses.extend(
+                game.case
+                    .decisions
+                    .iter()
+                    .filter(|d| d.actor == Player::One)
+                    .map(|d| Response::Game(d.action.clone())),
+            ),
+            _ => (),
+        }
+    }
+    let mut last_revision = None;
+    for response in responses {
+        let update = wait(&worker, |u| {
+            u.frame.as_ref().is_some_and(|f| {
+                Some(f.revision) != last_revision
+                    && matches!(
+                        f.status,
+                        Status::Decision {
+                            actor: Player::One,
+                            control: Control::Human
+                        }
+                    )
+            })
+        });
+        assert_eq!(update.state, State::Running);
+        assert!(update.error.is_none());
+        let frame = update.frame.unwrap();
+        let rev = frame.revision;
+        last_revision = Some(rev);
+        if inspect {
+            let ack = worker.send(Command::Inspect(true)).unwrap();
+            let update = wait(&worker, |u| u.acknowledged >= ack);
+            assert_eq!(update.frame.as_ref(), Some(&frame));
+            assert!(update.inspection.is_some());
+            let ack = worker.send(Command::Inspect(false)).unwrap();
+            let update = wait(&worker, |u| u.acknowledged >= ack);
+            assert!(update.inspection.is_none());
+        }
+        worker
+            .send(Command::Submit {
+                revision: rev,
+                response,
+            })
+            .unwrap();
+    }
+    let update = wait(&worker, |u| u.state == State::Finished);
+    assert_eq!(update.frame.unwrap().match_view.wins, record.result.wins);
+    let ack = worker.send(Command::Save(output.to_path_buf())).unwrap();
+    let update = wait(&worker, |u| u.acknowledged >= ack);
+    assert!(update.error.is_none(), "{:?}", update.error);
+    assert_eq!(update.saved.as_deref(), Some(output));
+    let bytes = std::fs::read(output).unwrap();
+    let recording = serde_json::from_slice(&bytes).unwrap();
+    matches::verify(&recording, &mtg_cards::turn_scenario_definitions()).unwrap();
+    let ack = worker.send(Command::Save(output.to_path_buf())).unwrap();
+    let update = wait(&worker, |u| u.acknowledged >= ack);
+    assert!(update.error.is_some());
+    assert_eq!(bytes, std::fs::read(output).unwrap());
+    worker.join().unwrap();
+    bytes
+}
+#[test]
+fn complete_worker_matches_preserve_bot_choices_and_export_without_overwriting() {
+    let dir = std::env::temp_dir().join(format!("magic-live-worker-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let a = complete(false, &dir.join("ordinary.json"));
+    let b = complete(true, &dir.join("inspected.json"));
+    assert_eq!(a, b);
+    assert_eq!(
+        std::fs::read_dir(&dir).unwrap().count(),
+        2,
+        "temporary export files leaked"
+    );
+    std::fs::remove_dir_all(dir).unwrap();
+}
+#[test]
+fn waits_do_not_republish_and_invalid_commands_and_cancellation_never_save_a_match() {
+    let worker = Worker::development(config(), Player::One, || {});
+    let first = wait(&worker, |u| u.state == State::Running);
+    thread::sleep(Duration::from_millis(60));
+    assert_eq!(first.sequence, worker.snapshot().sequence);
+    let ack = worker
+        .send(Command::Submit {
+            revision: first.frame.as_ref().unwrap().revision + 1,
+            response: Response::Game(mtg_core::game::Action::Pass),
+        })
+        .unwrap();
+    let update = wait(&worker, |u| u.acknowledged >= ack);
+    assert!(update.error.unwrap().contains("stale"));
+    assert_eq!(first.frame, update.frame);
+    let path = std::env::temp_dir().join(format!("magic-unfinished-{}.json", std::process::id()));
+    assert!(!path.exists());
+    let ack = worker.send(Command::Save(path.clone())).unwrap();
+    let update = wait(&worker, |u| u.acknowledged >= ack);
+    assert!(update.error.unwrap().contains("completed"));
+    assert!(!path.exists());
+    worker.cancel();
+    wait(&worker, |u| u.state == State::Cancelled);
+    worker.join().unwrap();
+    let mut bad = config();
+    bad.work_per_decision = 1;
+    let worker = Worker::development(bad, Player::Two, || {});
+    let update = wait(&worker, |u| u.state == State::Failed);
+    assert!(update.error.is_some());
+    assert!(update.saved.is_none());
+    worker.join().unwrap();
+}

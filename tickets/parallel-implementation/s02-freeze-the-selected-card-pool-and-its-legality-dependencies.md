@@ -111,3 +111,30 @@ unknown/outside definitions and unsupported play remain fail-closed. 68 focused
 Python tests and deterministic freeze verification pass. No native builds,
 subagents, remote, PR or merge. S02 implementation blockers: none for the declared
 selected subset; parent acceptance/integration remains required.
+
+
+## Integrated-source reproducibility correction — 2026-11-16
+
+Merged current main `f2db91a6` by fast-forward into the existing S02 branch.
+C03 correctly found 11 historical recovery-source hashes differing from integrated
+P02B/P02C/P03 runtime source. The prior freezer compared the historical evidence
+against mutable live files; this was an integration defect, not altered evidence.
+
+The corrected verifier checks all 228 original recovery source inputs and both
+original freezer/test inputs through exact committed snapshots with SHA-256,
+Git blob identities, explicit original commits and pinned manifests. No old hash
+was rewritten, no mismatched input skipped, and tamper/missing/corpus/rules checks
+remain fail-closed. Current runtime hashes/drift are reported separately; strict
+current mode still rejects the 11 changes plus added Rust files. No historical
+review is promoted to current-source qualification.
+
+All six frozen files remain byte-identical to the original freeze and a fresh
+regeneration: 745 cards, 67 dependencies, 812 rows, 1,595 variants, unchanged
+membership/dispositions/semantic closure. Frozen schema and C03 publication input
+hashes are unchanged; C03 should refresh integrated validation evidence after
+merging this fix, not regenerate the backlog due to a pool/schema change.
+
+See [source reproducibility evidence](../../docs/s02-selected-pool/SOURCE_REPRO.md).
+77 focused S02 Python tests and 95 tests including unmerged C03/Q01 pass; no
+native builds, C03 publication writes, scope/qualification promotion, remote PR
+or merge into main. Original failures and all prior artifacts/indexes are preserved.

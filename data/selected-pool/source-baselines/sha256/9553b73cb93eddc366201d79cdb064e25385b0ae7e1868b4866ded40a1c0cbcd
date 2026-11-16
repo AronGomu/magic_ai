@@ -1,0 +1,290 @@
+#![cfg(feature = "gui-tests")]
+use eframe::egui::{self, accesskit::Role};
+use egui_kittest::{Harness, kittest::Queryable};
+use mtg_core::{ObjectId, Player, game::*};
+use mtg_desktop::{live::State, play::PlayApp, ui::configure};
+use mtg_runner::{
+    matches::{self, Config},
+    session::{Control, Prompt, Status},
+};
+use std::{
+    path::PathBuf,
+    thread,
+    time::{Duration, Instant},
+};
+
+fn config() -> Config {
+    serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap()
+}
+fn harness() -> Harness<'static, PlayApp> {
+    Harness::builder()
+        .with_size([1500.0, 960.0])
+        .with_context_setup(configure)
+        .build_ui_state(
+            |ui, app: &mut PlayApp| app.show(ui),
+            PlayApp::development(config(), Player::One, &egui::Context::default()),
+        )
+}
+fn wait(h: &mut Harness<'_, PlayApp>) {
+    let deadline = Instant::now() + Duration::from_secs(40);
+    loop {
+        h.run_steps(2);
+        let u = h.state().update();
+        assert!(u.error.is_none(), "{:?}", u.error);
+        if !h.state().is_busy()
+            && (u.state == State::Finished
+                || u.state == State::Cancelled
+                || u.frame.as_ref().is_some_and(|f| {
+                    matches!(
+                        f.status,
+                        Status::Decision {
+                            control: Control::Human,
+                            ..
+                        }
+                    )
+                }))
+        {
+            break;
+        }
+        assert!(Instant::now() < deadline, "live UI timeout: {u:?}");
+        thread::sleep(Duration::from_millis(2));
+    }
+    h.run_steps(2);
+}
+fn click(h: &mut Harness<'_, PlayApp>, label: &str) {
+    h.query_all_by_role_and_label(Role::Button, label)
+        .next()
+        .unwrap_or_else(|| panic!("missing {label}"))
+        .click_accesskit();
+    h.run_steps(2);
+}
+fn capture(h: &mut Harness<'_, PlayApp>, name: &str) {
+    let p = std::env::var_os("MAGIC_LIVE_GUI_ARTIFACTS")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| {
+            std::env::temp_dir().join(format!("magic-live-gui-{}", std::process::id()))
+        });
+    let p = if p.is_absolute() {
+        p
+    } else {
+        PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../..")
+            .join(p)
+    };
+    std::fs::create_dir_all(&p).unwrap();
+    h.render()
+        .unwrap()
+        .save(p.join(format!("{name}.png")))
+        .unwrap();
+}
+fn select(h: &mut Harness<'_, PlayApp>, ids: &[ObjectId]) {
+    let view = h
+        .state()
+        .update()
+        .frame
+        .as_ref()
+        .unwrap()
+        .game
+        .as_ref()
+        .unwrap();
+    let mut counts = std::collections::BTreeMap::new();
+    let names: Vec<_> = ids
+        .iter()
+        .map(|id| {
+            view.state
+                .public_objects
+                .iter()
+                .chain(&view.state.own_hand)
+                .find(|o| o.id == *id)
+                .unwrap()
+                .card
+                .clone()
+        })
+        .collect();
+    for name in names {
+        let i = counts.entry(name.clone()).or_insert(0);
+        h.query_all_by_role_and_label(Role::CheckBox, &name)
+            .nth(*i)
+            .unwrap()
+            .click_accesskit();
+        *i += 1;
+        h.run_steps(2);
+    }
+}
+#[test]
+fn native_controls_drive_a_complete_development_match_and_export_a_verified_replay() {
+    let mut h = harness();
+    let mut mulligan = false;
+    let mut decisions = 0;
+    let mut captured = false;
+    let mut damage_choices = 0;
+    let mut creature_casts = 0;
+    loop {
+        wait(&mut h);
+        if h.state().update().state == State::Finished {
+            break;
+        }
+        decisions += 1;
+        assert!(decisions < 20000, "UI failed to progress");
+        let u = h.state().update();
+        let frame = u.frame.as_ref().unwrap();
+        let prompt = u.query.as_ref().or(frame.prompt.as_ref()).unwrap().clone();
+        let view = frame.game.clone();
+        match prompt {
+            Prompt::Match(mtg_policy::match_play::Prompt::ChooseStarter { .. }) => {
+                click(&mut h, "Play first")
+            }
+            Prompt::Match(mtg_policy::match_play::Prompt::Sideboard { .. }) => {
+                h.get_by_role_and_label(Role::SpinButton, "Forest")
+                    .set_value_accesskit(54.0);
+                h.get_by_role_and_label(Role::SpinButton, "Grizzly Bears")
+                    .set_value_accesskit(4.0);
+                h.run_steps(2);
+                capture(&mut h, "sideboarding");
+                click(&mut h, "Submit sideboard");
+            }
+            Prompt::Opening(OpeningPrompt::Mulligan { may_mulligan, .. }) => {
+                if !mulligan && may_mulligan {
+                    capture(&mut h, "opening");
+                    click(&mut h, "Take a mulligan");
+                    mulligan = true;
+                } else {
+                    click(&mut h, "Keep hand");
+                }
+            }
+            Prompt::Opening(OpeningPrompt::Bottom {
+                candidates, count, ..
+            }) => {
+                select(&mut h, &candidates[..count]);
+                click(&mut h, "Confirm bottom cards");
+            }
+            Prompt::Priority(p) => {
+                let view = view.unwrap();
+                let name = |id| {
+                    view.state
+                        .public_objects
+                        .iter()
+                        .chain(&view.state.own_hand)
+                        .find(|o| o.id == id)
+                        .unwrap()
+                        .card
+                        .clone()
+                };
+                if !captured && view.state.public_objects.len() > 5 {
+                    capture(&mut h, "board");
+                    captured = true;
+                }
+                if let Some(id) = p.creature_spells.first() {
+                    click(&mut h, &format!("Cast creature: {}", name(*id)));
+                } else if let Some(id) = p.lands.first() {
+                    click(&mut h, &format!("Play {}", name(*id)));
+                } else if view.turn.as_ref().is_some_and(|t| {
+                    t.active == Player::One
+                        && matches!(t.step, Step::PrecombatMain | Step::PostcombatMain)
+                }) && !p.mana_sources.is_empty()
+                {
+                    click(&mut h, &format!("Mana: {}", name(p.mana_sources[0])));
+                } else {
+                    click(&mut h, "Pass priority");
+                }
+            }
+            Prompt::Mana(_) => click(&mut h, "Add Green"),
+            Prompt::CreatureCast(_) => {
+                if creature_casts == 0 {
+                    capture(&mut h, "payment");
+                }
+                creature_casts += 1;
+                click(&mut h, "Cast spell");
+            }
+            Prompt::Turn(TurnPrompt::Attackers(p)) => {
+                select(&mut h, &p.candidates);
+                click(&mut h, "Confirm attackers");
+            }
+            Prompt::Turn(TurnPrompt::Blockers(_)) => click(&mut h, "Confirm blockers"),
+            Prompt::Turn(TurnPrompt::CombatDamage(p)) => {
+                let mut index = 0;
+                for source in p.sources {
+                    for (i, _) in source.recipients.iter().enumerate() {
+                        h.query_all_by_role(Role::SpinButton)
+                            .nth(index)
+                            .unwrap()
+                            .set_value_accesskit(if i == 0 {
+                                f64::from(source.power)
+                            } else {
+                                0.0
+                            });
+                        index += 1;
+                    }
+                }
+                h.run_steps(2);
+                damage_choices += 1;
+                click(&mut h, "Confirm damage");
+            }
+            Prompt::Turn(TurnPrompt::Discard(p)) => {
+                select(&mut h, &p.candidates[..p.count]);
+                click(&mut h, "Confirm discard");
+            }
+            p => panic!("unexpected controlled prompt: {p:?}"),
+        }
+    }
+    assert!(mulligan && creature_casts > 0 && damage_choices > 0 && decisions > 100);
+    capture(&mut h, "finished");
+    let path = std::env::temp_dir().join(format!("magic-ui-match-{}.json", std::process::id()));
+    assert!(!path.exists());
+    h.get_by_label("Recording filename").click();
+    h.get_by_label("Recording filename")
+        .type_text(path.to_str().unwrap());
+    h.run_steps(2);
+    click(&mut h, "Save verified replay");
+    wait(&mut h);
+    assert_eq!(h.state().update().saved.as_deref(), Some(path.as_path()));
+    let record: matches::MatchRecording =
+        serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    matches::verify(&record, &mtg_cards::turn_scenario_definitions()).unwrap();
+    eprintln!(
+        "Live GUI match: {decisions} UI choices, {creature_casts} creature casts, {damage_choices} combat damage choices, {} games",
+        record.result.games
+    );
+    if let Some(dir) = std::env::var_os("MAGIC_LIVE_GUI_ARTIFACTS") {
+        let dir = PathBuf::from(dir);
+        let dir = if dir.is_absolute() {
+            dir
+        } else {
+            PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+                .join("../..")
+                .join(dir)
+        };
+        std::fs::write(
+            dir.join("completed-match.json"),
+            std::fs::read(&path).unwrap(),
+        )
+        .unwrap();
+        std::fs::write(dir.join("match-inputs.json"),serde_json::to_vec_pretty(&serde_json::json!({"ui_choices":decisions,"creature_casts":creature_casts,"damage_choices":damage_choices,"games":record.result.games,"interaction":"Accessibility clicks and numeric input through PlayApp; automated development fixture acceptance"})).unwrap()).unwrap();
+    }
+    std::fs::remove_file(path).unwrap();
+}
+#[test]
+fn live_inspector_toggle_and_cancel_work_in_a_narrow_window() {
+    let mut h = harness();
+    wait(&mut h);
+    click(&mut h, "Play first");
+    wait(&mut h);
+    h.set_size(egui::vec2(860.0, 800.0));
+    h.run_steps(3);
+    let before = h.state().update().frame.clone();
+    h.get_by_label("Private inspection").click_accesskit();
+    wait(&mut h);
+    assert_eq!(h.state().update().frame, before);
+    assert!(h.state().update().inspection.is_some());
+    capture(&mut h, "narrow-inspection");
+    h.get_by_label("Private inspection").click_accesskit();
+    wait(&mut h);
+    assert!(h.state().update().inspection.is_none());
+    click(&mut h, "Cancel session");
+    wait(&mut h);
+    assert_eq!(h.state().update().state, State::Cancelled);
+    assert!(h.state().update().saved.is_none());
+}
