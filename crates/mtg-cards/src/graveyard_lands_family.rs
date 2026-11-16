@@ -1,0 +1,279 @@
+//! Graveyard, legendary and typed-land controlled definitions.
+use mtg_core::game::*;
+
+pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
+    static FAMILY: std::sync::OnceLock<crate::registration::DefinitionFamily> =
+        std::sync::OnceLock::new();
+    FAMILY.get_or_init(|| {
+        let mut defs = Definitions::default();
+        defs.insert(
+            "Pashalik Mons".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    generic: 2,
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 2,
+                    toughness: 2,
+                },
+                keywords: Default::default(),
+                abilities: Default::default(),
+            },
+        );
+        defs.mark_legendary("Pashalik Mons").unwrap();
+        defs.set_creature_subtypes("Pashalik Mons", ["Goblin".into(), "Warrior".into()])
+            .unwrap();
+        defs.set_death_watchers(
+            "Pashalik Mons",
+            vec![
+                mtg_core::game::DeathWatcher {
+                    subject: mtg_core::game::DeathSubject::This,
+                    controller: mtg_core::game::EntryController::Any,
+                    nontoken: false,
+                    subtypes: Default::default(),
+                    ability: mtg_core::game::EntryTrigger::Targeted(
+                        mtg_core::game::Effect::Damage { amount: 1 },
+                    ),
+                },
+                mtg_core::game::DeathWatcher {
+                    subject: mtg_core::game::DeathSubject::Another,
+                    controller: mtg_core::game::EntryController::You,
+                    nontoken: false,
+                    subtypes: ["Goblin".into()].into(),
+                    ability: mtg_core::game::EntryTrigger::Targeted(
+                        mtg_core::game::Effect::Damage { amount: 1 },
+                    ),
+                },
+            ],
+        )
+        .unwrap();
+        defs.insert(
+            "Goblin Token".into(),
+            Definition::TokenCreature {
+                additional_types: Default::default(),
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                colors: [mtg_core::game::Color::Red].into(),
+                subtypes: ["Goblin".into()].into(),
+                keywords: Default::default(),
+                abilities: Default::default(),
+            },
+        );
+        defs.set_sacrifice_ability(
+            "Pashalik Mons",
+            mtg_core::game::SacrificeAbility {
+                tap: false,
+                sacrifice_source: false,
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    generic: 3,
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                subtype: "Goblin".into(),
+                instructions: vec![Instruction::CreateTokens {
+                    token: "Goblin Token".into(),
+                    count: 2,
+                }],
+            },
+        )
+        .unwrap();
+        defs.insert(
+            "Stitcher's Supplier".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                keywords: Default::default(),
+                abilities: mtg_core::game::CreatureAbilities {
+                    enter_triggers: vec![mtg_core::game::EntryTrigger::Instructions(vec![
+                        Instruction::Mill { count: 3 },
+                    ])],
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes("Stitcher's Supplier", ["Zombie".into()])
+            .unwrap();
+        defs.set_death_watchers(
+            "Stitcher's Supplier",
+            vec![mtg_core::game::DeathWatcher {
+                subject: mtg_core::game::DeathSubject::This,
+                controller: mtg_core::game::EntryController::Any,
+                nontoken: false,
+                subtypes: Default::default(),
+                ability: mtg_core::game::EntryTrigger::Instructions(vec![Instruction::Mill {
+                    count: 3,
+                }]),
+            }],
+        )
+        .unwrap();
+        defs.insert(
+            "Karakas".into(),
+            Definition::ActivatedLand {
+                mana: Mana::White,
+                cost: mtg_core::game::LandActivationCost::Tap,
+                effect: mtg_core::game::Effect::ReturnLegendaryCreature,
+            },
+        );
+        defs.mark_legendary("Karakas")
+            .expect("Karakas is a permanent");
+        // Graveyard replacement sources; complete card qualification remains separate.
+        for (name, cost, player, include_tokens, enter_triggers) in [
+            (
+                "Rest in Peace",
+                ManaCost {
+                    hybrid: [0; 10],
+                    required: [1, 0, 0, 0, 0, 0],
+                    generic: 1,
+                    phyrexian: [0; 5],
+                },
+                mtg_core::game::ReplacementPlayer::Any,
+                true,
+                vec![mtg_core::game::TriggeredAbility {
+                    instructions: vec![Instruction::ExileAllGraveyards],
+                }],
+            ),
+            (
+                "Leyline of the Void",
+                ManaCost {
+                    hybrid: [0; 10],
+                    required: [0, 0, 2, 0, 0, 0],
+                    generic: 2,
+                    phyrexian: [0; 5],
+                },
+                mtg_core::game::ReplacementPlayer::Opponent,
+                false,
+                vec![],
+            ),
+        ] {
+            defs.insert(
+                name.into(),
+                Definition::Enchantment {
+                    static_abilities: Default::default(),
+                    cost,
+                    enter_triggers,
+                    cast_triggers: vec![],
+                },
+            );
+            defs.set_graveyard_replacements(
+                name,
+                vec![mtg_core::game::GraveyardReplacement {
+                    counter: None,
+                    player,
+                    include_tokens,
+                }],
+            )
+            .unwrap();
+        }
+
+        defs.mark_opening_battlefield("Leyline of the Void")
+            .unwrap();
+
+        // Vanilla legendary creature from the original XMage LegendRuleTest.
+        // Included as a reference fixture, not as an addition to the selected corpus.
+        defs.insert(
+            "Isamaru, Hound of Konda".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [1, 0, 0, 0, 0, 0],
+                    generic: 0,
+                },
+                stats: Stats::Fixed {
+                    power: 2,
+                    toughness: 2,
+                },
+                keywords: Default::default(),
+                abilities: Default::default(),
+            },
+        );
+        defs.mark_legendary("Isamaru, Hound of Konda")
+            .expect("Isamaru is a permanent");
+
+        use mtg_core::game::BasicLandType::*;
+        for (name, types) in [
+            ("Tundra", [Plains, Island]),
+            ("Underground Sea", [Island, Swamp]),
+            ("Badlands", [Swamp, Mountain]),
+            ("Taiga", [Mountain, Forest]),
+            ("Savannah", [Forest, Plains]),
+            ("Scrubland", [Plains, Swamp]),
+            ("Volcanic Island", [Island, Mountain]),
+            ("Bayou", [Swamp, Forest]),
+            ("Plateau", [Mountain, Plains]),
+            ("Tropical Island", [Forest, Island]),
+        ] {
+            defs.insert(
+                name.into(),
+                Definition::TypedLand {
+                    types: types.into(),
+                },
+            );
+        }
+
+        for (name, types) in [
+            ("Meticulous Archive", [Plains, Island]),
+            ("Undercity Sewers", [Island, Swamp]),
+            ("Raucous Theater", [Swamp, Mountain]),
+            ("Commercial District", [Mountain, Forest]),
+            ("Lush Portico", [Forest, Plains]),
+            ("Shadowy Backstreet", [Plains, Swamp]),
+            ("Thundering Falls", [Island, Mountain]),
+            ("Underground Mortuary", [Swamp, Forest]),
+            ("Elegant Parlor", [Mountain, Plains]),
+            ("Hedge Maze", [Forest, Island]),
+        ] {
+            defs.insert(
+                name.into(),
+                Definition::TriggeredLand {
+                    types: types.into(),
+                    enters_tapped: true,
+                    enter_triggers: vec![mtg_core::game::TriggeredAbility {
+                        instructions: vec![Instruction::Look {
+                            count: 1,
+                            choice: LookChoice::Surveil,
+                        }],
+                    }],
+                },
+            );
+        }
+
+        for (name, types) in [
+            ("Flooded Strand", [Plains, Island]),
+            ("Polluted Delta", [Island, Swamp]),
+            ("Bloodstained Mire", [Swamp, Mountain]),
+            ("Wooded Foothills", [Mountain, Forest]),
+            ("Windswept Heath", [Forest, Plains]),
+            ("Marsh Flats", [Plains, Swamp]),
+            ("Scalding Tarn", [Island, Mountain]),
+            ("Verdant Catacombs", [Swamp, Forest]),
+            ("Arid Mesa", [Mountain, Plains]),
+            ("Misty Rainforest", [Forest, Island]),
+        ] {
+            defs.insert(
+                name.into(),
+                Definition::FetchLand {
+                    types: types.into(),
+                },
+            );
+        }
+        crate::registration::DefinitionFamily::from_definitions("graveyard-lands", defs)
+            .expect("valid family")
+    })
+}

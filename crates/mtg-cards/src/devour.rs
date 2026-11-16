@@ -1,7 +1,8 @@
 //! Controlled Zulaport/devour definitions; complete card/deck qualification is open.
 use mtg_core::game::*;
 
-pub(super) fn add(defs: &mut Definitions) {
+fn definitions() -> Definitions {
+    let mut defs = Definitions::default();
     for (name, generic, color, power, toughness, subtypes, keywords, static_abilities) in [
         (
             "Zulaport Cutthroat",
@@ -58,4 +59,20 @@ pub(super) fn add(defs: &mut Definitions) {
         }],
     )
     .unwrap();
+    defs
+}
+
+/// Immutable family; construction retains the entire auxiliary metadata catalogue.
+pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
+    static FAMILY: std::sync::OnceLock<crate::registration::DefinitionFamily> =
+        std::sync::OnceLock::new();
+    FAMILY.get_or_init(|| {
+        crate::registration::DefinitionFamily::from_definitions("devour", definitions())
+            .expect("valid family metadata")
+    })
+}
+
+// Compatibility entry point retained until P02C.
+pub(super) fn add(defs: &mut Definitions) {
+    crate::registration::register_families(defs, &[family()]).expect("disjoint family");
 }

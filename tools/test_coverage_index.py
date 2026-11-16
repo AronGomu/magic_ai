@@ -1,5 +1,7 @@
 """Coverage dimensions and archive preservation must not silently imply qualification."""
 import copy
+import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -31,6 +33,14 @@ class CoverageIndexTests(unittest.TestCase):
         report = build()
         self.assertEqual(report, build())
         self.assertEqual(report['counts']['turn_definitions'], 104)
+        # Complete exact names from the integrated P02A catalogue, not just a count.
+        registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
+        self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
+                         '556a9eddc6fbe7322bd6cda5d90ab4f4628f6b56d05d4c29566f0ffcd457f6f5')
+        for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
+                       'spells_tokens_family', 'interaction_family', 'combat_family'):
+            self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
+
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
         for name in ("Stitcher's Supplier", 'Glowing One', 'Infesting Radroach', 'Zulaport Cutthroat', 'Gluttonous Slime'):
@@ -52,6 +62,11 @@ for (name, amount) in [("Other", 4)] {
         defs.set_death_watchers(name, amount);
     }'''
         self.assertEqual(registrations(text), {'One', 'Two', 'Three'})
+        inline = '\n'.join(['DefinitionFamily::new("selection", [',
+                             '("Four", vec![]), ("Five", vec![]),',
+                             ']',' .into_iter().map(|(name, instructions)| (name.into(), Definition::Spell { instructions })) )'])
+        self.assertEqual(registrations(inline), {'Four', 'Five'})
+
 
     def test_review_or_scenario_metadata_cannot_change_diagnostic_admission(self):
         matrix = read('data/card-matrix.json')

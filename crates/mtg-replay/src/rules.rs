@@ -142,6 +142,16 @@ pub fn engine_source_hash() -> String {
             include_str!("../../../Cargo.lock"),
             include_str!("../../mtg-cards/src/registration.rs"),
             include_str!("../../mtg-cards/src/cantrip_family.rs"),
+            include_str!("../../mtg-cards/src/lib.rs"),
+            include_str!("../../mtg-cards/src/interaction_family.rs"),
+            include_str!("../../mtg-cards/src/combat_family.rs"),
+            include_str!("../../mtg-cards/src/damage_family.rs"),
+            include_str!("../../mtg-cards/src/spells_tokens_family.rs"),
+            include_str!("../../mtg-cards/src/graveyard_lands_family.rs"),
+            include_str!("../../mtg-cards/src/gust.rs"),
+            include_str!("../../mtg-cards/src/dauthi.rs"),
+            include_str!("../../mtg-cards/src/mill_watchers.rs"),
+            include_str!("../../mtg-cards/src/devour.rs"),
         ]
         .as_slice(),
     )

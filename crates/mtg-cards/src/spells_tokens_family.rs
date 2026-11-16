@@ -1,0 +1,246 @@
+//! Counterspells, selection, token and equipment controlled definitions.
+use mtg_core::game::*;
+pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
+    static FAMILY: std::sync::OnceLock<crate::registration::DefinitionFamily> =
+        std::sync::OnceLock::new();
+    FAMILY.get_or_init(|| {
+        let mut defs = Definitions::default();
+        defs.insert(
+            "Abrade".into(),
+            Definition::ModalSpell {
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [0, 0, 0, 1, 0, 0],
+                    generic: 1,
+                },
+                timing: mtg_core::game::SpellTiming::Instant,
+                modes: vec![
+                    mtg_core::game::Effect::DamageCreature { amount: 3 },
+                    mtg_core::game::Effect::DestroyArtifact,
+                ],
+            },
+        );
+        for (name, required, color) in [
+            ("Pyroblast", [0, 0, 0, 1, 0, 0], mtg_core::game::Color::Blue),
+            ("Hydroblast", [0, 1, 0, 0, 0, 0], mtg_core::game::Color::Red),
+        ] {
+            defs.insert(
+                name.into(),
+                Definition::ModalSpell {
+                    cost: ManaCost {
+                        hybrid: [0; 10],
+                        phyrexian: [0; 5],
+                        required,
+                        generic: 0,
+                    },
+                    timing: mtg_core::game::SpellTiming::Instant,
+                    modes: vec![
+                        mtg_core::game::Effect::CounterIfColor { color },
+                        mtg_core::game::Effect::DestroyIfColor { color },
+                    ],
+                },
+            );
+        }
+        defs.insert(
+            "Force of Will".into(),
+            Definition::AlternativeInstant {
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [0, 2, 0, 0, 0, 0],
+                    generic: 3,
+                },
+                effect: mtg_core::game::Effect::Counter,
+                alternative: mtg_core::game::AlternativeCost::PayLifeAndExile {
+                    life: 1,
+                    color: mtg_core::game::Color::Blue,
+                },
+            },
+        );
+        defs.insert(
+            "Force of Negation".into(),
+            Definition::AlternativeInstant {
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [0, 2, 0, 0, 0, 0],
+                    generic: 1,
+                },
+                effect: mtg_core::game::Effect::CounterNoncreatureAndExile,
+                alternative: mtg_core::game::AlternativeCost::ExileOnOpponentsTurn {
+                    color: mtg_core::game::Color::Blue,
+                },
+            },
+        );
+        defs.insert(
+            "Daze".into(),
+            Definition::AlternativeInstant {
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [0, 1, 0, 0, 0, 0],
+                    generic: 1,
+                },
+                effect: mtg_core::game::Effect::CounterUnlessPay { amount: 1 },
+                alternative: mtg_core::game::AlternativeCost::ReturnLand {
+                    land_type: mtg_core::game::BasicLandType::Island,
+                },
+            },
+        );
+        defs.insert(
+            "Boomerang Basics".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [0, 1, 0, 0, 0, 0],
+                    generic: 0,
+                },
+                timing: SpellTiming::Sorcery,
+                effect: mtg_core::game::Effect::ReturnNonlandPermanentAndDrawIfControlled,
+            },
+        );
+        defs.insert(
+            "Monk Token".into(),
+            Definition::TokenCreature {
+                additional_types: Default::default(),
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                colors: [mtg_core::game::Color::White].into(),
+                subtypes: ["Monk".into()].into(),
+                keywords: Default::default(),
+                abilities: mtg_core::game::CreatureAbilities {
+                    draw_watchers: vec![],
+                    entry_watchers: vec![],
+                    static_abilities: Default::default(),
+                    enter_triggers: vec![],
+                    cast_triggers: vec![mtg_core::game::CastTrigger {
+                        filter: mtg_core::game::CastFilter::NoncreatureSpell,
+                        ability: mtg_core::game::TriggeredAbility {
+                            instructions: vec![Instruction::BoostSourceUntilEndOfTurn {
+                                power: 1,
+                                toughness: 1,
+                            }],
+                        },
+                    }],
+                    conditional: None,
+                },
+            },
+        );
+        let mut otter = defs["Monk Token"].clone();
+        if let Definition::TokenCreature {
+            colors, subtypes, ..
+        } = &mut otter
+        {
+            *colors = [mtg_core::game::Color::Blue, mtg_core::game::Color::Red].into();
+            *subtypes = ["Otter".into()].into();
+        }
+        defs.insert("Otter Token".into(), otter);
+        let otter_trigger = mtg_core::game::TriggeredAbility {
+            instructions: vec![Instruction::CreateToken {
+                token: "Otter Token".into(),
+                may_attach_source: false,
+            }],
+        };
+        defs.insert(
+            "Stormchaser's Talent".into(),
+            Definition::Class {
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [0, 1, 0, 0, 0, 0],
+                    generic: 0,
+                },
+                enter_triggers: vec![otter_trigger.clone()],
+                levels: vec![
+                    mtg_core::game::ClassLevel {
+                        cost: ManaCost {
+                            hybrid: [0; 10],
+                            phyrexian: [0; 5],
+                            required: [0, 1, 0, 0, 0, 0],
+                            generic: 3,
+                        },
+                        on_gain: Some(mtg_core::game::Effect::ReturnGraveyardSpell),
+                        cast_triggers: vec![],
+                    },
+                    mtg_core::game::ClassLevel {
+                        cost: ManaCost {
+                            hybrid: [0; 10],
+                            phyrexian: [0; 5],
+                            required: [0, 1, 0, 0, 0, 0],
+                            generic: 5,
+                        },
+                        on_gain: None,
+                        cast_triggers: vec![mtg_core::game::CastTrigger {
+                            filter: mtg_core::game::CastFilter::InstantOrSorcery,
+                            ability: otter_trigger,
+                        }],
+                    },
+                ],
+            },
+        );
+        defs.insert(
+            "Cori-Steel Cutter".into(),
+            Definition::Equipment {
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    generic: 1,
+                    required: [0, 0, 0, 1, 0, 0],
+                },
+                equip_cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    generic: 1,
+                    required: [0, 0, 0, 1, 0, 0],
+                },
+                power: 1,
+                toughness: 1,
+                keywords: [Keyword::Trample, Keyword::Haste].into(),
+                cast_triggers: vec![mtg_core::game::CastTrigger {
+                    filter: mtg_core::game::CastFilter::SecondSpell,
+                    ability: mtg_core::game::TriggeredAbility {
+                        instructions: vec![Instruction::CreateToken {
+                            token: "Monk Token".into(),
+                            may_attach_source: true,
+                        }],
+                    },
+                }],
+            },
+        );
+        defs.insert(
+            "Flow State".into(),
+            Definition::Spell {
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [0, 1, 0, 0, 0, 0],
+                    generic: 1,
+                },
+                timing: SpellTiming::Sorcery,
+                instructions: vec![Instruction::Conditional {
+                    condition: mtg_core::game::Condition::ControllerGraveyardContains {
+                        types: [
+                            mtg_core::game::CardType::Instant,
+                            mtg_core::game::CardType::Sorcery,
+                        ]
+                        .into(),
+                    },
+                    satisfied: vec![Instruction::Look {
+                        count: 3,
+                        choice: LookChoice::Keep { count: 2 },
+                    }],
+                    otherwise: vec![Instruction::Look {
+                        count: 3,
+                        choice: LookChoice::Keep { count: 1 },
+                    }],
+                }],
+            },
+        );
+        crate::registration::DefinitionFamily::from_definitions("spells-tokens", defs)
+            .expect("valid family")
+    })
+}

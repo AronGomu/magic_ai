@@ -17,3 +17,8 @@ Prefactoring exception: contract step.
 ## Blocked by
 
 - [P02B — Migrate existing card families to deterministic registration](p02b-migrate-existing-card-families-to-deterministic-registration.md)
+
+- [P02B.1 — Existing independent families and blue selection](p02b-1-existing-families.md)
+- [P02B.2 — Graveyard, legendary and typed lands](p02b-2-graveyard-lands.md)
+- [P02B.3 — Spells, tokens and equipment](p02b-3-spells-tokens.md)
+- [P02B.4 — Remaining interactions, combat and bounded damage catalogue](p02b-4-remaining-catalogue.md)

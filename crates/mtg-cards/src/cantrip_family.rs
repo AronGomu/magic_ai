@@ -1,9 +1,9 @@
-//! Representative opt-in family; legacy registration remains independently intact.
+//! Blue selection family shared by production and opt-in registration.
 use crate::registration::DefinitionFamily;
 use mtg_core::game::{Definition, Instruction, LookChoice, ManaCost, SpellTiming};
 
 /// Immutable definitions for the three existing blue selection spells.
-/// Does not grant admission or alter the legacy catalogue.
+/// Does not grant admission.
 pub fn cantrip_family() -> &'static DefinitionFamily {
     static FAMILY: std::sync::OnceLock<DefinitionFamily> = std::sync::OnceLock::new();
     FAMILY.get_or_init(|| {

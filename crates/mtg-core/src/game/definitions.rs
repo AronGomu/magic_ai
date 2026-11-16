@@ -31,6 +31,92 @@ impl std::ops::Deref for Definitions {
     }
 }
 impl Definitions {
+    /// Atomically merge a disjoint catalogue, preserving every metadata field.
+    /// Naming catalogues are independent of implementation and combine by union.
+    /// Returns the first colliding card or orphaned metadata owner without mutation.
+    pub fn extend_disjoint(&mut self, source: &Self) -> Result<(), String> {
+        if let Some(name) = source
+            .cards
+            .keys()
+            .find(|name| self.cards.contains_key(*name))
+        {
+            return Err(name.clone());
+        }
+        // Exhaustive destructuring deliberately makes new metadata a compile-time
+        // obligation here rather than silently dropping it during registration.
+        let Self {
+            combat_damage_player_abilities,
+            mill_watchers,
+            phase_watchers,
+            sacrifice_abilities,
+            death_watchers,
+            opening_battlefield,
+            graveyard_replacements,
+            creature_subtypes,
+            cards,
+            legendary,
+            nameable_cards,
+        } = source;
+        for name in combat_damage_player_abilities.keys() {
+            if !cards.contains_key(name) {
+                return Err(name.clone());
+            }
+        }
+        for name in mill_watchers.keys() {
+            if !cards.contains_key(name) {
+                return Err(name.clone());
+            }
+        }
+        for name in phase_watchers.keys() {
+            if !cards.contains_key(name) {
+                return Err(name.clone());
+            }
+        }
+        for name in sacrifice_abilities.keys() {
+            if !cards.contains_key(name) {
+                return Err(name.clone());
+            }
+        }
+        for name in death_watchers.keys() {
+            if !cards.contains_key(name) {
+                return Err(name.clone());
+            }
+        }
+        for name in opening_battlefield {
+            if !cards.contains_key(name) {
+                return Err(name.clone());
+            }
+        }
+        for name in graveyard_replacements.keys() {
+            if !cards.contains_key(name) {
+                return Err(name.clone());
+            }
+        }
+        for name in creature_subtypes.keys() {
+            if !cards.contains_key(name) {
+                return Err(name.clone());
+            }
+        }
+        for name in legendary {
+            if !cards.contains_key(name) {
+                return Err(name.clone());
+            }
+        }
+        self.combat_damage_player_abilities
+            .extend(combat_damage_player_abilities.clone());
+        self.mill_watchers.extend(mill_watchers.clone());
+        self.phase_watchers.extend(phase_watchers.clone());
+        self.sacrifice_abilities.extend(sacrifice_abilities.clone());
+        self.death_watchers.extend(death_watchers.clone());
+        self.opening_battlefield.extend(opening_battlefield.clone());
+        self.graveyard_replacements
+            .extend(graveyard_replacements.clone());
+        self.creature_subtypes.extend(creature_subtypes.clone());
+        self.cards.extend(cards.clone());
+        self.legendary.extend(legendary.clone());
+        self.nameable_cards.extend(nameable_cards.clone());
+        Ok(())
+    }
     pub fn set_combat_damage_player_abilities(
         &mut self,
         name: &str,

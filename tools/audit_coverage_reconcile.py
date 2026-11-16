@@ -19,6 +19,11 @@ def registrations(text):
         body = body.split('\n    }', 1)[0]
         if re.search(r'defs\.insert\(\s*name\.into\(\)', body):
             result.update(re.findall(r'\(\s*"([^"]+)"\s*,', table))
+    # Inline immutable families use a literal tuple table followed by a map.
+    for match in re.finditer(r'DefinitionFamily::new\(\s*"[^" ]+",\s*\[', text):
+        table, mapping = text[match.end():].split(']\n', 1)
+        if re.match(r'\s*\.into_iter\(\)\s*\.map\(\|\(name,[^|]+\|', mapping):
+            result.update(re.findall(r'\(\s*"([^"]+)"\s*,', table))
     return result
 
 
@@ -27,14 +32,16 @@ def build():
     matrix = read('data/card-matrix.json')
     reviews = read('data/card-mechanic-reviews.json')
     lib = (ROOT/'crates/mtg-cards/src/lib.rs').read_text().split('#[cfg(test)]')[0]
-    damage, turns = lib.split('pub fn damage_scenario_definitions()', 1)[1].split('pub fn turn_scenario_definitions()', 1)
+    turns = lib.split('pub fn turn_scenario_definitions()', 1)[1]
+    damage_path = 'crates/mtg-cards/src/damage_family.rs'
+    damage = (ROOT/damage_path).read_text()
     initial = {name for name, kind in re.findall(
         r'\(\s*"([^"]+)"\.into\(\),\s*Definition::(\w+)', damage)
         if kind != 'CreatureFixture'}
     names = initial | registrations(turns)
     # The turn registry removes CreatureFixture definitions, then reinserts Craw Wurm.
-    paths = ['crates/mtg-cards/src/lib.rs']
-    for module in ('gust', 'dauthi', 'mill_watchers', 'devour'):
+    paths = ['crates/mtg-cards/src/lib.rs', damage_path]
+    for module in ('gust', 'dauthi', 'mill_watchers', 'devour', 'cantrip_family', 'graveyard_lands_family', 'spells_tokens_family', 'interaction_family', 'combat_family'):
         path = f'crates/mtg-cards/src/{module}.rs'
         paths.append(path)
         names.update(registrations((ROOT/path).read_text()))
