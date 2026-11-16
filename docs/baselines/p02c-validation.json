@@ -1,10 +1,14 @@
 {
   "base": "3082279714d4ca680d218b3261cb2ead2d587a72",
-  "acceptance": "pending native BUILD slot and parent review",
+  "acceptance": "all requested P02C validation passed; final evidence handed back for parent integration acceptance",
   "native_build_slot": {
-    "owner": "R01",
-    "granted": false,
-    "cargo_rustc_maven_qt_compile_executed": false
+    "owner_during_validation": "P02C",
+    "granted": true,
+    "prior_owner": "R01",
+    "released": true,
+    "released_at_utc": "2026-11-16T20:06:54.673793+00:00",
+    "cargo_rustc_maven_qt_compile_executed": true,
+    "note": "Cargo/Rust native checks/builds only; no Maven or Qt compilation requested"
   },
   "checks": [
     {
@@ -54,8 +58,56 @@
     },
     {
       "check": "Rust catalogue hash, composition and admission tests; workspace fmt/Clippy/tests; production replay preservation",
-      "result": "not run; pending BUILD slot",
-      "commands": "docs/baselines/P02C.md#exact-native-validation-when-r01-releases-the-slot"
+      "result": "pass",
+      "native_attempts": "native-attempts-01.json",
+      "final_attempts": "final-attempts-01.json",
+      "focused_tests": 8,
+      "workspace_tests": 604,
+      "recordings": 332,
+      "featured_admission_results": 20,
+      "preservation": "preservation-native-01.json"
+    },
+    {
+      "check": "final historical mode",
+      "result": "pass",
+      "inputs": 94,
+      "evidence": "historical-final-01.json"
+    },
+    {
+      "check": "final explicit strict mode",
+      "result": "expected rejection retained; not current-source invariance acceptance",
+      "exit_code": 1,
+      "log": "strict-current-final-01.log"
+    },
+    {
+      "check": "final full Python suite using freshly compiled local P02C binaries",
+      "result": "pass",
+      "tests": 339,
+      "failures": 0,
+      "errors": 0,
+      "log": "python-full-final-01.log"
+    },
+    {
+      "check": "preserved P02B after inputs match committed manifest",
+      "result": "pass",
+      "files": 336,
+      "evidence": "p02b-preserved-input-verification.json"
+    },
+    {
+      "check": "final source identity differs; catalogue content and schema preserved",
+      "result": "pass",
+      "old_engine": [
+        "b36af26ee8c4e5a74ff87023a1b1f24b789b669e20741f7e54f234d0ec2434bc"
+      ],
+      "new_engine": [
+        "98e9bc89fbf560cd7e7748da6d9a2bd7fc0b5b417be3e1c756096f5fbbabb522"
+      ],
+      "schema": 41
+    },
+    {
+      "check": "final implementation unchanged since tested commit",
+      "result": "pass",
+      "source_commit": "6293f8595d7a159d341b81f8b7c7b481e7ece7d5"
     }
   ],
   "existing_helper_binaries": {
@@ -78,7 +130,223 @@
   "core_targeting_edited": false,
   "qualification_promoted": false,
   "subagents": false,
-  "independent_review": "pending",
+  "independent_review": "Parent reviewed historical gate split positively; final evidence handed back for integration acceptance",
   "artifacts_directory": "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088/artifacts/p02c",
-  "retro_proposals": "unapplied; returned in final chat"
+  "retro_proposals": "unapplied; returned in final chat",
+  "implementation_commit": "6293f8595d7a159d341b81f8b7c7b481e7ece7d5",
+  "validation_followup_changes": "documentation/receipts only; all implementation source hashes unchanged",
+  "initial_checkpoint_receipt": "pre-native-validation-receipt.json",
+  "final_binaries": {
+    "artifacts/p02c/binaries/audit_revolt_upgrade": "596867a210f291cdf2ad0ff21c0c4c41df568cc7c15efdd4ae97cb1416de02ba",
+    "artifacts/p02c/binaries/mtg-runner": "50fc24dfb32f938ce08fdc1237c3769271f671ac4257cb39e09921901774403a",
+    "artifacts/p02c/binaries/p02b_registration_evidence": "fdf6469d6ca18b61fa4a6fed1c575914ede687cb7fd7203c3a757e5349f36e3b"
+  },
+  "native_attempts": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "log": "fmt-native-01.log",
+      "exit_code": 0,
+      "seconds": 0.407
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j1",
+        "-p",
+        "mtg-cards",
+        "--test",
+        "family_registration"
+      ],
+      "log": "focused-native-01.log",
+      "exit_code": 0,
+      "seconds": 18.017
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "-j1",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "log": "clippy-native-01.log",
+      "exit_code": 0,
+      "seconds": 17.671
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "-j1"
+      ],
+      "log": "workspace-native-01.log",
+      "exit_code": 0,
+      "seconds": 488.998
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "-j1",
+        "-p",
+        "mtg-runner",
+        "--bin",
+        "mtg-runner",
+        "--example",
+        "audit_revolt_upgrade",
+        "--example",
+        "p02b_registration_evidence"
+      ],
+      "log": "build-native-01.log",
+      "exit_code": 0,
+      "seconds": 0.087
+    }
+  ],
+  "final_attempts": [
+    {
+      "command": [
+        "bwrap",
+        "--ro-bind",
+        "/",
+        "/",
+        "--dev-bind",
+        "/dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--bind",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088",
+        "--chdir",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088/target/debug/examples/p02b_registration_evidence",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088/artifacts/p02c/after-native-01",
+        "/home/aron/Projects/Magic_AI/artifacts/p02b/after"
+      ],
+      "log": "capture-native-01.log",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 73.602
+    },
+    {
+      "command": [
+        "bwrap",
+        "--ro-bind",
+        "/",
+        "/",
+        "--dev-bind",
+        "/dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--bind",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088",
+        "--chdir",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/artifacts",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088/artifacts",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/.tmp",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088/.tmp",
+        "python3",
+        "tools/verify_coverage_reconcile.py",
+        "--mode",
+        "historical"
+      ],
+      "log": "historical-final-01.json",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 0.637
+    },
+    {
+      "command": [
+        "bwrap",
+        "--ro-bind",
+        "/",
+        "/",
+        "--dev-bind",
+        "/dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--bind",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088",
+        "--chdir",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/artifacts",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088/artifacts",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/.tmp",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088/.tmp",
+        "python3",
+        "tools/verify_coverage_reconcile.py",
+        "--mode",
+        "strict"
+      ],
+      "log": "strict-current-final-01.log",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "seconds": 0.131
+    },
+    {
+      "command": [
+        "bwrap",
+        "--ro-bind",
+        "/",
+        "/",
+        "--dev-bind",
+        "/dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--bind",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088",
+        "--chdir",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/artifacts",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088/artifacts",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/.tmp",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088/.tmp",
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_*.py"
+      ],
+      "log": "python-full-final-01.log",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 94.23
+    }
+  ],
+  "M01_incorporated": false
 }

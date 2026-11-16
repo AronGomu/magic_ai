@@ -4,15 +4,15 @@
 
 Remove the obsolete registration path once every consumer uses deterministic family registration.
 
-Execution lane: Integration. Status: implemented on integrated P02B/P03; native validation and parent acceptance pending (R01 owns the BUILD slot).
+Execution lane: Integration. Status: implemented on integrated P02B/P03; native validation complete; final evidence handed back for parent integration acceptance.
 
 Prefactoring exception: contract step.
 
 ## Acceptance criteria
 
 - [x] Inventory shows no remaining legacy callers.
-- [x] Remove only the four private superseded wrappers; public signatures and definition bodies retained. Runtime preservation remains pending native checks.
-- [ ] Formatting, strict Clippy, workspace checks and catalogue/replay preservation pass on the integrated source.
+- [x] Remove only the four private superseded wrappers; public signatures and definition bodies retained. Complete catalogue/replay/admission preservation passes.
+- [x] Formatting, strict Clippy, workspace checks and catalogue/replay preservation pass on the integrated source.
 
 ## Blocked by
 
@@ -29,5 +29,6 @@ See [P02C report](../../docs/baselines/P02C.md),
 [validation receipt](../../docs/baselines/p02c-validation.json) and
 [artifact manifest](../../docs/baselines/p02c-artifact-manifest.json).
 The report inventories all legacy callers, defines the historical/strict coverage
-verification split, and records exact deferred native checks. No historical index
-or qualification is promoted. Native BUILD permission has not been granted.
+verification split, and records exact completed native checks. No historical index
+or qualification is promoted. The parent granted the exclusive BUILD slot after
+R01 released it; P02C releases the slot after final validation.
