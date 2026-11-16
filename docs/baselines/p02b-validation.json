@@ -1,0 +1,126 @@
+{
+  "base": "647b34b67fb390001da4940860df259d60a75137",
+  "cargo_options": [
+    "--locked",
+    "--offline",
+    "-j1"
+  ],
+  "attempts": [
+    {
+      "log": "before.log",
+      "exit": 0,
+      "command": "cargo run --locked --offline -j1 -p mtg-runner --example p02b_registration_evidence -- artifacts/p02b/before",
+      "note": "pre-migration source, original helper executable retained as baseline-capture"
+    },
+    {
+      "log": "batch1.log",
+      "exit": 0,
+      "command": "cargo test --locked --offline -j1 -p mtg-cards --test family_registration"
+    },
+    {
+      "log": "batch2.log",
+      "exit": 101,
+      "note": "module declaration before inner crate documentation"
+    },
+    {
+      "log": "batch2-retry.log",
+      "exit": 101,
+      "note": "scoped Island import moved with land family"
+    },
+    {
+      "log": "batch2-final.log",
+      "exit": 0,
+      "command": "cargo test --locked --offline -j1 -p mtg-cards"
+    },
+    {
+      "log": "batch3.log",
+      "exit": 0,
+      "command": "cargo test --locked --offline -j1 -p mtg-cards"
+    },
+    {
+      "log": "batch4.log",
+      "exit": 0,
+      "command": "cargo test --locked --offline -j1 -p mtg-cards"
+    },
+    {
+      "log": "fmt.log",
+      "exit": 1,
+      "note": "new helper formatting, subsequently applied and rechecked"
+    },
+    {
+      "log": "fmt-final.log",
+      "exit": 0,
+      "command": "cargo fmt --all -- --check"
+    },
+    {
+      "log": "clippy.log",
+      "exit": 0,
+      "command": "cargo clippy --locked --offline --workspace --all-targets -j1 -- -D warnings"
+    },
+    {
+      "log": "audit-focused-final.log",
+      "exit": 0,
+      "command": "python3 -m unittest discover -s tools -p test_coverage_index.py"
+    },
+    {
+      "log": "python-full.log",
+      "exit": 1,
+      "command": "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "mounts": "bubblewrap read-only historical artifacts and .tmp; see P02B.md exact mount argv",
+      "tests": 330,
+      "failures": 1,
+      "errors": 2
+    }
+  ],
+  "artifact_root": "/home/aron/.t3/worktrees/Magic_AI/t3-25a09a4e-fe98883a221b2727/artifacts/p02b",
+  "implementation_commit": "68a91a3610019759ca74b817c125c0b804d5f1d4",
+  "scope": "P02B only; P03 validated separately",
+  "preservation": {
+    "recordings_equal_excluding_only_engine_source_hash": 332,
+    "complete_files_byte_equal": {
+      "turn-definitions.json": "c41a79d689af229b521e21555cb23c16ae1d8c1fc7f57c91639282fd791a02f3",
+      "damage-definitions.json": "31035fa5a3dc9ab3b515362e46684beea12e92285e2bb0bb6d2e37b286b7ac78",
+      "results.json": "907e37c1d0c94d2a91ff371eece6a8bf9cfb94b0e5bff59d62fceb3220df79bb",
+      "admission.json": "476f3bd0b11eb53c4f63e042e399a9278f680c8718c8385d874747974939e7a5"
+    },
+    "old_engine": "9f1fca0c46c1f3623af5e6f8fd3b04d64ba94303e015d3619435704d4b4ef671",
+    "new_engine": "b36af26ee8c4e5a74ff87023a1b1f24b789b669e20741f7e54f234d0ec2434bc",
+    "schema": 41,
+    "strict_admission_results": 20,
+    "known_unchanged_execution_failures": {
+      "fixtures/self-play/featured-izzet-mirror.json": "rules scenario must assert a result"
+    },
+    "runtime_old_identity_verification": "all 332 rejected by production verifier inside capture helper",
+    "new_recording_verification": "all 332 passed production verifier inside capture helper"
+  },
+  "full_python": {
+    "tests": 330,
+    "passed": 329,
+    "failures": 1,
+    "errors": 0,
+    "exit": 1,
+    "log": "python-final.log",
+    "known_preexisting_failure": "test_coverage_reconcile.CoverageReconcileTests.test_completed_evidence_preserves_runtime_and_unrelated_cards",
+    "preexisting_proof": "p01-preexisting-invariant.json"
+  },
+  "workspace_tests": {
+    "passed": 600,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0,
+    "command": "cargo test --locked --offline --workspace -j1",
+    "log": "workspace.log"
+  },
+  "evidence_build": {
+    "exit": 0,
+    "command": "cargo build --locked --offline -j1 -p mtg-runner --bin mtg-runner --example audit_revolt_upgrade --example p02b_registration_evidence",
+    "log": "build-evidence.log"
+  },
+  "capture_after": {
+    "exit": 0,
+    "command": "target/debug/examples/p02b_registration_evidence artifacts/p02b/after artifacts/p02b/before",
+    "log": "after.log"
+  },
+  "independent_review": "pending parent review",
+  "acceptance": "migration criteria demonstrated; full Python suite retains historical invariant failure; no qualification promotion"
+}

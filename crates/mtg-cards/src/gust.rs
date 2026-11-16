@@ -1,7 +1,8 @@
 //! Fracturing Gust and the complete printed abilities of its reference consumers.
 use mtg_core::game::*;
 
-pub(super) fn add(defs: &mut Definitions) {
+fn definitions() -> Definitions {
+    let mut defs = Definitions::default();
     let mut cost = ManaCost {
         generic: 2,
         ..Default::default()
@@ -82,4 +83,20 @@ pub(super) fn add(defs: &mut Definitions) {
         ],
     )
     .unwrap();
+    defs
+}
+
+/// Immutable family; construction retains the entire auxiliary metadata catalogue.
+pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
+    static FAMILY: std::sync::OnceLock<crate::registration::DefinitionFamily> =
+        std::sync::OnceLock::new();
+    FAMILY.get_or_init(|| {
+        crate::registration::DefinitionFamily::from_definitions("gust", definitions())
+            .expect("valid family metadata")
+    })
+}
+
+// Compatibility entry point retained until P02C.
+pub(super) fn add(defs: &mut Definitions) {
+    crate::registration::register_families(defs, &[family()]).expect("disjoint family");
 }

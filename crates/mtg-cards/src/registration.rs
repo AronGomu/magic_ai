@@ -10,17 +10,18 @@ pub enum RegistrationError {
     DuplicateFamily(String),
     #[error("duplicate card name: {0}")]
     DuplicateCard(String),
+    #[error("metadata has no owning definition: {0}")]
+    InvalidMetadata(String),
 }
 
 /// A frozen batch of inline definitions, keyed by exact printed name.
 ///
-/// Families needing Definitions' auxiliary metadata are outside this initial
-/// seam. Callers cannot mutate the batch after construction. IDs and card names
-/// are case-sensitive, like legacy Definitions keys; no aliasing is introduced.
+/// Includes the complete Definitions metadata, frozen after construction.
+/// IDs and names are case-sensitive; no admission or aliasing is inferred.
 #[derive(Debug, Clone)]
 pub struct DefinitionFamily {
     id: String,
-    cards: BTreeMap<String, Definition>,
+    cards: Definitions,
 }
 
 impl DefinitionFamily {
@@ -38,6 +39,21 @@ impl DefinitionFamily {
         Ok(Self {
             id: id.into(),
             cards: entries.into_iter().collect(),
+        })
+    }
+
+    /// Freeze a complete family, including all per-card and naming metadata.
+    /// Orphaned metadata is rejected; nameable names need not be implemented.
+    pub fn from_definitions(
+        id: impl Into<String>,
+        cards: Definitions,
+    ) -> Result<Self, RegistrationError> {
+        Definitions::default()
+            .extend_disjoint(&cards)
+            .map_err(RegistrationError::InvalidMetadata)?;
+        Ok(Self {
+            id: id.into(),
+            cards,
         })
     }
 
@@ -69,15 +85,19 @@ pub fn register_families(
         }
     }
     let mut cards = BTreeMap::new();
-    for family in ordered {
-        for (name, definition) in &family.cards {
+    for family in &ordered {
+        for (name, definition) in family.cards.iter() {
             if destination.contains_key(name) || cards.insert(name, definition).is_some() {
                 return Err(RegistrationError::DuplicateCard(name.clone()));
             }
         }
     }
-    for (name, definition) in cards {
-        destination.insert(name.clone(), definition.clone());
+    let mut staged = destination.clone();
+    for family in ordered {
+        staged
+            .extend_disjoint(&family.cards)
+            .map_err(RegistrationError::InvalidMetadata)?;
     }
+    *destination = staged;
     Ok(())
 }

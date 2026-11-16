@@ -1,0 +1,218 @@
+{
+  "scope": "frozen baseline executable checks; new Rust tests pending compilation",
+  "commands": [
+    {
+      "label": "bot-match",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/artifacts/devour-verified-binaries/mtg-runner",
+        "controlled-match",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c/fixtures/matches/forest-creatures.json",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c/artifacts/p03-decision-contract/attempt-02/bot-match.json"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c",
+      "expected": 0,
+      "returncode": 0
+    },
+    {
+      "label": "match-verify",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/artifacts/devour-verified-binaries/mtg-runner",
+        "match-verify",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c/artifacts/p03-decision-contract/attempt-02/bot-match.json"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c",
+      "expected": 0,
+      "returncode": 0
+    },
+    {
+      "label": "reject-schema",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/artifacts/devour-verified-binaries/mtg-runner",
+        "match-verify",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c/artifacts/p03-decision-contract/attempt-02/rejected-schema.json"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c",
+      "expected": 1,
+      "returncode": 1
+    },
+    {
+      "label": "reject-match_source_hash",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/artifacts/devour-verified-binaries/mtg-runner",
+        "match-verify",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c/artifacts/p03-decision-contract/attempt-02/rejected-match_source_hash.json"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c",
+      "expected": 1,
+      "returncode": 1
+    },
+    {
+      "label": "reject-engine_source_hash",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/artifacts/devour-verified-binaries/mtg-runner",
+        "match-verify",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c/artifacts/p03-decision-contract/attempt-02/rejected-engine_source_hash.json"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c",
+      "expected": 1,
+      "returncode": 1
+    },
+    {
+      "label": "reject-content_hash",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/artifacts/devour-verified-binaries/mtg-runner",
+        "match-verify",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c/artifacts/p03-decision-contract/attempt-02/rejected-content_hash.json"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c",
+      "expected": 1,
+      "returncode": 1
+    },
+    {
+      "label": "reject-wrong-actor",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/artifacts/devour-verified-binaries/mtg-runner",
+        "match-verify",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c/artifacts/p03-decision-contract/attempt-02/rejected-wrong-actor.json"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c",
+      "expected": 1,
+      "returncode": 1
+    },
+    {
+      "label": "reject-illegal-action",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/artifacts/devour-verified-binaries/mtg-runner",
+        "match-verify",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c/artifacts/p03-decision-contract/attempt-02/rejected-illegal-action.json"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c",
+      "expected": 1,
+      "returncode": 1
+    },
+    {
+      "label": "reject-observation",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/artifacts/devour-verified-binaries/mtg-runner",
+        "match-verify",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c/artifacts/p03-decision-contract/attempt-02/rejected-observation.json"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c",
+      "expected": 1,
+      "returncode": 1
+    },
+    {
+      "label": "reject-seed",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/artifacts/devour-verified-binaries/mtg-runner",
+        "match-verify",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c/artifacts/p03-decision-contract/attempt-02/rejected-seed.json"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c",
+      "expected": 1,
+      "returncode": 1
+    },
+    {
+      "label": "reject-overwrite",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/artifacts/devour-verified-binaries/mtg-runner",
+        "controlled-match",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c/fixtures/matches/forest-creatures.json",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c/artifacts/p03-decision-contract/attempt-02/bot-match.json"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c",
+      "expected": 1,
+      "returncode": 1
+    },
+    {
+      "label": "baseline-session",
+      "argv": [
+        "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout/target/debug/deps/session-1c146666c859b522",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c",
+      "expected": 0,
+      "returncode": 0
+    },
+    {
+      "label": "baseline-live",
+      "argv": [
+        "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout/target/debug/deps/live-545b8a3bb7a88e18",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c",
+      "expected": 0,
+      "returncode": 0
+    }
+  ],
+  "inputs": {
+    "/home/aron/Projects/Magic_AI/artifacts/devour-verified-binaries/manifest.json": "a1f6279c1061acf0f67fb399600d4f28c42397d259d4719caa2f893c7ed9e128",
+    "/home/aron/Projects/Magic_AI/artifacts/devour-verified-binaries/mtg-runner": "cb6cf578cc88a13aa145f1373d57be6e5b4c22e479f3c85e991d5430eb5b867c",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c/fixtures/matches/forest-creatures.json": "56d49fbe90012bcc7740b39f8aa3d9db43ce9afe252f8e7df35b152a714be2e7",
+    "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout/target/debug/deps/session-1c146666c859b522": "92128a3a2a9490a264f8c8a84c49a2fd44a52dc07fbfcdfcc88eef67e745a5ff",
+    "/home/aron/Projects/magic-ai-p00-reproduction-256q3lim/checkout/target/debug/deps/live-545b8a3bb7a88e18": "2011cc9b74e7d4f8580baa6c7520c208d3fcbd32b8737b7adaa30d3d795f29f8"
+  },
+  "passed": true,
+  "match": {
+    "schema": 1,
+    "game_schema": 41,
+    "engine_source_hash": "70b2ca0ea69cea50f4fc8fa2f559eef96ae3c9b74aba5c00fd1ea194e47b0181",
+    "content_hash": "c41a79d689af229b521e21555cb23c16ae1d8c1fc7f57c91639282fd791a02f3",
+    "result": {
+      "wins": [
+        2,
+        1
+      ],
+      "draws": 0,
+      "games": 3,
+      "winner": "One"
+    }
+  },
+  "files": {
+    "baseline-live.log": "e6c5d0d38180f645ead329d554df05f215ca9e8f4c9cec95aad68760a3759b5d",
+    "baseline-session-recordings/controlled-One-inspection-true-receipt.json": "43dc46211c2719e127ae87fbe24409a8a2a0515d9622ed50846024b3561dd406",
+    "baseline-session-recordings/controlled-One-inspection-true.json": "2c90eda3d533eeb61298cda6119d04149e52befe638d7ef5fd5a8afe9b92a48b",
+    "baseline-session-recordings/controlled-Two-inspection-true-receipt.json": "b1185c0acfc53529650e673543098bcec89e0f0c211f3e068dc33867811b03d4",
+    "baseline-session-recordings/controlled-Two-inspection-true.json": "2c90eda3d533eeb61298cda6119d04149e52befe638d7ef5fd5a8afe9b92a48b",
+    "baseline-session-recordings/featured-One-inspection-false-receipt.json": "a3fc6706ba91992b3fc9c602289ca476c199ac7ab1c86b9f7ddf79368f576a06",
+    "baseline-session-recordings/featured-One-inspection-false.json": "8fefa3912f8140ce4e137d2d96bf7a406e6cbd3e901e8d8373bf44850fdd45d2",
+    "baseline-session-recordings/featured-One-inspection-true-receipt.json": "36c1fe2af31ec464144d31ade7d4b126d48dc28ca634ce867da3c4e0e67d3c59",
+    "baseline-session-recordings/featured-One-inspection-true.json": "8fefa3912f8140ce4e137d2d96bf7a406e6cbd3e901e8d8373bf44850fdd45d2",
+    "baseline-session.log": "a41d45bd5f6c44d028e71770f8443e529d55d8dac64ad28fa7935653a5b411b6",
+    "bot-match.json": "cc52a31dc0e9cb92b6c18a4466c24c2bfe588f00ff05c4ca84667e5adba04fcd",
+    "bot-match.log": "82e0ca3be416cb545a31cd8d286c3fa6de3184cbea8fcd0b90fad2c925a6d64c",
+    "match-verify.log": "3fd38e662f1bc009474acb829c44df982319d8813772ee67f31fdf78025154d4",
+    "reject-content_hash.log": "c1bea8920afee59cd4bed86ae505f532f85a1eed14885f2ce095a31886566323",
+    "reject-engine_source_hash.log": "c1bea8920afee59cd4bed86ae505f532f85a1eed14885f2ce095a31886566323",
+    "reject-illegal-action.log": "e89812274ee2eafb6bf2c24357b08e33aae93bee438e47d4e7b56646b06f099f",
+    "reject-match_source_hash.log": "c1bea8920afee59cd4bed86ae505f532f85a1eed14885f2ce095a31886566323",
+    "reject-observation.log": "c51b55a044d6a726ca1b639131671a78461a9f5b7ca6901f7b19bb26f04a575c",
+    "reject-overwrite.log": "92b7791e5110a1daf17bb4481eb5b9393eff122cbf3d986b9a0afae5f8db9a1e",
+    "reject-schema.log": "c1bea8920afee59cd4bed86ae505f532f85a1eed14885f2ce095a31886566323",
+    "reject-seed.log": "d3c04d915d6646d640fea72fe30ef6c00cc32e43f29c48c09291091180c63e2e",
+    "reject-wrong-actor.log": "da2188b8549a04fb51be231f1ad5b66bb34fe8e77d522adeb1883efee31869dd",
+    "rejected-content_hash.json": "ee3da3b2e149c28b6756ce3e66da8f48492399a089c7fd4081380c4bcc3199a0",
+    "rejected-engine_source_hash.json": "8058571e05de4b69010032fecccaf14e19a84f55e6f6d7677ac400edc4d5f754",
+    "rejected-illegal-action.json": "470196acb67a01df8b69ef33ceff2ef8c4f79942d5145eeb452fdfd5e6775140",
+    "rejected-match_source_hash.json": "58523896bedf4d1ee8aa0d6b4619b763e869e33713f1000e388756a508603156",
+    "rejected-observation.json": "978b36c4dd1e8b63eb47d786dab66e621b850755059ed15ef3bc746afbec5ca1",
+    "rejected-schema.json": "ca0c8327d212c47e57fcfde3c4ad10c66eb77fa7553c6fdcc42304f5ae8d8c31",
+    "rejected-seed.json": "4a3acab8dc0fc7ba51e3428f209a6d8ed4cc0174cc294453e800e79c93ae7077",
+    "rejected-wrong-actor.json": "53ef4835bbd972a0b64bab46eede32a9fb3db6fac889c371822c704eb404743f"
+  },
+  "evidence_root": "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c/artifacts/p03-decision-contract",
+  "failed_attempt": "/home/aron/.t3/worktrees/Magic_AI/t3-d76bc4cb-372dc73d9a304f6c/artifacts/p03-decision-contract/attempt-01/receipt.json",
+  "guard_checks": {
+    "existing_output_rejected": true,
+    "hash_mismatch_rejected_before_execution": true
+  },
+  "static_checks": [
+    "python3 -m py_compile tools/verify_p03_decision_contract.py",
+    "rustfmt --edition 2024 --check crates/mtg-runner/tests/decision_contract.rs crates/mtg-desktop/tests/live.rs",
+    "git diff --check"
+  ],
+  "new_rust_validation": "Pending compilation and execution by parent after P02A releases native build slot; baseline binaries do not contain new tests.",
+  "review": "Self-review only; no independent agent review (user prohibited subagents). No runtime/schema/card data/registration changes."
+}

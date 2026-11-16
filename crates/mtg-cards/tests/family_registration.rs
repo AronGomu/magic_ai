@@ -110,3 +110,38 @@ fn representative_family_reassembles_exact_legacy_content_without_promoting_admi
         );
     }
 }
+
+#[test]
+fn complete_metadata_families_preserve_value_bytes_and_nameable_union() {
+    let source = mtg_cards::turn_scenario_definitions();
+    let full = DefinitionFamily::from_definitions("complete", source.clone()).unwrap();
+    let mut destination = Definitions::default();
+    register_families(&mut destination, &[&full]).unwrap();
+    assert_eq!(destination, source);
+    assert_eq!(
+        serde_json::to_vec(&destination).unwrap(),
+        serde_json::to_vec(&source).unwrap()
+    );
+    let mut naming = Definitions::default();
+    naming.set_nameable_cards(["Independent name".into()]);
+    let naming = DefinitionFamily::from_definitions("naming", naming).unwrap();
+    register_families(&mut destination, &[&naming]).unwrap();
+    assert!(destination.can_name_card("Independent name"));
+    for name in source.nameable_cards() {
+        assert!(destination.can_name_card(name));
+    }
+    let before = destination.clone();
+    assert!(register_families(&mut destination, &[&full]).is_err());
+    assert_eq!(destination, before);
+}
+
+#[test]
+fn orphan_metadata_is_rejected_instead_of_overwriting_other_families() {
+    let mut raw = serde_json::to_value(Definitions::default()).unwrap();
+    raw["legendary"] = serde_json::json!(["Missing"]);
+    let invalid: Definitions = serde_json::from_value(raw).unwrap();
+    assert_eq!(
+        DefinitionFamily::from_definitions("bad", invalid).unwrap_err(),
+        RegistrationError::InvalidMetadata("Missing".into())
+    );
+}

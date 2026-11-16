@@ -1,0 +1,100 @@
+{
+  "scope": "P03 native validation on final P02B runtime; separate from historical P03 baseline receipt",
+  "upstream_p03_commit": "9641a8dde88cf1096b090eb4ec4ccf1defad7d8a",
+  "cherry_pick_commit": "4019e93c779bf8bcc2a4c4b48b6072fd3e26660c",
+  "p02b_implementation_commit": "68a91a3610019759ca74b817c125c0b804d5f1d4",
+  "artifact_root": "/home/aron/.t3/worktrees/Magic_AI/t3-25a09a4e-fe98883a221b2727/artifacts/p03-integrated",
+  "commands": [
+    {
+      "argv": "cargo test --locked --offline -j1 -p mtg-runner --test decision_contract --test session --test policy_routing",
+      "log": "runner.log",
+      "exit": 0,
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "argv": "cargo test --locked --offline -j1 -p mtg-desktop --test live",
+      "env": {
+        "MAGIC_P03_ARTIFACTS": "/home/aron/.t3/worktrees/Magic_AI/t3-25a09a4e-fe98883a221b2727/artifacts/p03-integrated/live"
+      },
+      "log": "live.log",
+      "exit": 0,
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "argv": "cargo fmt --all -- --check",
+      "log": "fmt.log",
+      "exit": 0
+    },
+    {
+      "argv": "cargo clippy --locked --offline --workspace --all-targets -j1 -- -D warnings",
+      "log": "clippy.log",
+      "exit": 0
+    }
+  ],
+  "test_sources": {
+    "crates/mtg-runner/tests/decision_contract.rs": "fe9a503b45eafab329db4a7ae8988b7d9ec31442ea0bc5b4c50838903550f27e",
+    "crates/mtg-runner/tests/session.rs": "59e894f2bac0c2b17bcc07f430cdfdda6dac09b042b4cb7612b955df4ad48aee",
+    "crates/mtg-runner/tests/policy_routing.rs": "0594157854462edc189464e1a2a27de5b1ee55aa31837a3ed509ef198601cb86",
+    "crates/mtg-desktop/tests/live.rs": "8c0e03a598c6756c28f9f5af9575e79fa8417b425ed80ffd0fef9eae5e380aa7"
+  },
+  "executables": [
+    {
+      "path": "/home/aron/.t3/worktrees/Magic_AI/t3-25a09a4e-fe98883a221b2727/target/debug/deps/decision_contract-227a73f8ba3ea792",
+      "sha256": "28a8e84cca3b22223df431c67ebbbcb248cf633263123823bebbb1d919f849d7"
+    },
+    {
+      "path": "/home/aron/.t3/worktrees/Magic_AI/t3-25a09a4e-fe98883a221b2727/target/debug/deps/policy_routing-41af68b30725518e",
+      "sha256": "ddd90dd0c8c17f71d16d158b74e3312cb4ae720dbaafed4305bb2638fba0331e"
+    },
+    {
+      "path": "/home/aron/.t3/worktrees/Magic_AI/t3-25a09a4e-fe98883a221b2727/target/debug/deps/session-1c146666c859b522",
+      "sha256": "1bbf1fb29c74d1e1017f54190b0ca233a9dc854f8ab044c8a69bc8f480cf042c"
+    },
+    {
+      "path": "/home/aron/.t3/worktrees/Magic_AI/t3-25a09a4e-fe98883a221b2727/target/debug/deps/live-545b8a3bb7a88e18",
+      "sha256": "bbcaca78a61f982ddd9cf5dfd5fc385bcb96617fbe0609857461044f50fc0258"
+    }
+  ],
+  "retained_recordings_byte_identical": true,
+  "match_schema": 1,
+  "recordings_verified": "both verified with matches::verify by the new live test",
+  "test_defects_or_fixes": null,
+  "acceptance": "all four P03 criteria demonstrated; parent source review reported by integrator; no manual GUI, qualification or release promotion",
+  "p02b_python_status": "separate receipt: 329/330 pass, historical source-invariance failure predates P02B",
+  "artifacts": [
+    {
+      "path": "clippy.log",
+      "bytes": 302,
+      "sha256": "056e8200e7c6c087a4868a2ed0889bda8be424126ebd9ded5a0d7e2c09706072"
+    },
+    {
+      "path": "fmt.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "live/ordinary.json",
+      "bytes": 7200355,
+      "sha256": "50cff243e6dc4af26e44dab3c10510b81a71a533e216de955497bdf8512c297e"
+    },
+    {
+      "path": "live/rejected-inspected.json",
+      "bytes": 7200355,
+      "sha256": "50cff243e6dc4af26e44dab3c10510b81a71a533e216de955497bdf8512c297e"
+    },
+    {
+      "path": "live.log",
+      "bytes": 641,
+      "sha256": "d7eb7e99c006a233a6408f275f9510a1b17112988937ccee067cb0ee2581d5f1"
+    },
+    {
+      "path": "runner.log",
+      "bytes": 1293,
+      "sha256": "3b5c73d8a013e5641b8d57cabb6005dd7e64fb1f75e67381efa12f0e44453ad8"
+    }
+  ]
+}

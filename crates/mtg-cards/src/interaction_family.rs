@@ -1,0 +1,341 @@
+//! Controlled interaction family definitions; qualification remains separate.
+use mtg_core::game::*;
+pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
+    static FAMILY: std::sync::OnceLock<crate::registration::DefinitionFamily> =
+        std::sync::OnceLock::new();
+    FAMILY.get_or_init(|| {
+        let mut defs = Definitions::default();
+        defs.insert(
+            "Torpor Orb".into(),
+            Definition::Artifact {
+                mana_ability: None,
+                enter_triggers: vec![],
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [0; 6],
+                    generic: 2,
+                },
+                static_abilities: [mtg_core::game::StaticAbility::SuppressCreatureEntryTriggers]
+                    .into(),
+                ability: None,
+            },
+        );
+        defs.insert(
+            "Gilded Drake".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [0, 1, 0, 0, 0, 0],
+                    generic: 1,
+                },
+                stats: Stats::Fixed {
+                    power: 3,
+                    toughness: 3,
+                },
+                keywords: [Keyword::Flying].into(),
+                abilities: mtg_core::game::CreatureAbilities {
+                    enter_triggers: vec![mtg_core::game::EntryTrigger::Targeted(
+                        mtg_core::game::Effect::ExchangeControlOrSacrificeSource,
+                    )],
+                    ..Default::default()
+                },
+            },
+        );
+        defs.insert(
+            "Doorkeeper Thrull".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [1, 0, 0, 0, 0, 0],
+                    generic: 1,
+                },
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 2,
+                },
+                keywords: [Keyword::Flash, Keyword::Flying].into(),
+                abilities: mtg_core::game::CreatureAbilities {
+                    static_abilities: [
+                        mtg_core::game::StaticAbility::SuppressArtifactAndCreatureEntryTriggers,
+                    ]
+                    .into(),
+                    ..Default::default()
+                },
+            },
+        );
+        defs.insert(
+            "Disruptor Flute".into(),
+            Definition::Artifact {
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [0; 6],
+                    generic: 2,
+                },
+                mana_ability: None,
+                enter_triggers: vec![],
+                ability: None,
+                static_abilities: [
+                    mtg_core::game::StaticAbility::Flash,
+                    mtg_core::game::StaticAbility::NamedCardRules {
+                        spell_tax: 3,
+                        disable_nonmana: true,
+                    },
+                ]
+                .into(),
+            },
+        );
+        defs.insert(
+            "Surgical Extraction".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                effect: mtg_core::game::Effect::SearchGraveyardCardName,
+            },
+        );
+        let bowmasters_trigger =
+            mtg_core::game::EntryTrigger::Targeted(mtg_core::game::Effect::DamageThen {
+                amount: 1,
+                instructions: vec![Instruction::Amass {
+                    subtype: "Orc".into(),
+                    amount: 1,
+                    token: "Orc Army Token".into(),
+                }],
+            });
+        defs.insert(
+            "Orcish Bowmasters".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    required: [0, 0, 1, 0, 0, 0],
+                    generic: 1,
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                keywords: [Keyword::Flash].into(),
+                abilities: mtg_core::game::CreatureAbilities {
+                    enter_triggers: vec![bowmasters_trigger.clone()],
+                    draw_watchers: vec![mtg_core::game::DrawWatcher {
+                        player: mtg_core::game::DrawPlayer::Opponent,
+                        except_first_in_own_draw_step: true,
+                        ability: bowmasters_trigger,
+                    }],
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes("Orcish Bowmasters", ["Orc".into(), "Archer".into()])
+            .expect("Bowmasters is a creature");
+        defs.insert(
+            "Orc Army Token".into(),
+            Definition::TokenCreature {
+                additional_types: Default::default(),
+                stats: Stats::Fixed {
+                    power: 0,
+                    toughness: 0,
+                },
+                colors: [mtg_core::game::Color::Black].into(),
+                subtypes: ["Orc".into(), "Army".into()].into(),
+                keywords: Default::default(),
+                abilities: Default::default(),
+            },
+        );
+        // Reference fixture: create a Zombie Army through legal play before amassing
+        // Orcs. Pinned Oracle metadata and rationale are in bowmasters-boundary-fixture-cards.json.
+        defs.insert(
+            "Lazotep Reaver".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    required: [0, 0, 1, 0, 0, 0],
+                    generic: 1,
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 2,
+                },
+                keywords: Default::default(),
+                abilities: mtg_core::game::CreatureAbilities {
+                    enter_triggers: vec![mtg_core::game::EntryTrigger::Instructions(vec![
+                        Instruction::Amass {
+                            subtype: "Zombie".into(),
+                            amount: 1,
+                            token: "Zombie Army Token".into(),
+                        },
+                    ])],
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes("Lazotep Reaver", ["Zombie".into(), "Beast".into()])
+            .expect("Reaver is a creature");
+        defs.insert(
+            "Zombie Army Token".into(),
+            Definition::TokenCreature {
+                additional_types: Default::default(),
+                stats: Stats::Fixed {
+                    power: 0,
+                    toughness: 0,
+                },
+                colors: [mtg_core::game::Color::Black].into(),
+                subtypes: ["Zombie".into(), "Army".into()].into(),
+                keywords: Default::default(),
+                abilities: Default::default(),
+            },
+        );
+        defs.insert(
+            "Fatal Push".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [0, 0, 1, 0, 0, 0],
+                    generic: 0,
+                },
+                timing: SpellTiming::Instant,
+                effect: mtg_core::game::Effect::DestroyCreatureByManaValue {
+                    maximum: 2,
+                    revolt_maximum: 4,
+                },
+            },
+        );
+        defs.insert(
+            "Thoughtseize".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [0, 0, 1, 0, 0, 0],
+                    generic: 0,
+                },
+                timing: SpellTiming::Sorcery,
+                effect: mtg_core::game::Effect::RevealHandDiscardNonland { life_loss: 2 },
+            },
+        );
+        defs.insert(
+            "Lotus Petal".into(),
+            Definition::Artifact {
+                cost: ManaCost::default(),
+                enter_triggers: vec![],
+                static_abilities: Default::default(),
+                ability: None,
+                mana_ability: Some(mtg_core::game::ManaAbility {
+                    choices: vec![Mana::White, Mana::Blue, Mana::Black, Mana::Red, Mana::Green],
+                    amount: 1,
+                    cost: mtg_core::game::ManaActivationCost::TapSacrifice,
+                    damage_controller: 0,
+                }),
+            },
+        );
+        defs.insert(
+            "Ancient Tomb".into(),
+            Definition::ManaLand {
+                ability: mtg_core::game::ManaAbility {
+                    choices: vec![Mana::Colorless],
+                    amount: 2,
+                    cost: mtg_core::game::ManaActivationCost::Tap,
+                    damage_controller: 2,
+                },
+            },
+        );
+        defs.insert(
+            "Up the Beanstalk".into(),
+            Definition::Enchantment {
+                static_abilities: Default::default(),
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [0, 0, 0, 0, 1, 0],
+                    generic: 1,
+                },
+                enter_triggers: vec![mtg_core::game::TriggeredAbility {
+                    instructions: vec![Instruction::Draw { count: 1 }],
+                }],
+                cast_triggers: vec![mtg_core::game::CastTrigger {
+                    filter: mtg_core::game::CastFilter::ManaValueAtLeast { minimum: 5 },
+                    ability: mtg_core::game::TriggeredAbility {
+                        instructions: vec![Instruction::Draw { count: 1 }],
+                    },
+                }],
+            },
+        );
+        defs.insert(
+            "Essence Warden".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [0, 0, 0, 0, 1, 0],
+                    generic: 0,
+                },
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                keywords: Default::default(),
+                abilities: mtg_core::game::CreatureAbilities {
+                    draw_watchers: vec![],
+                    entry_watchers: vec![mtg_core::game::EntryWatcher {
+                        types: [mtg_core::game::CardType::Creature].into(),
+                        controller: mtg_core::game::EntryController::Any,
+                        another: true,
+                        ability: mtg_core::game::EntryTrigger::Instructions(vec![
+                            Instruction::GainLife { amount: 1 },
+                        ]),
+                    }],
+                    ..Default::default()
+                },
+            },
+        );
+        // Raise the Alarm is an out-of-pool fixture retained from the original
+        // Soul Warden test, exercising an actual simultaneous token-entry event.
+        defs.insert(
+            "Soldier Token".into(),
+            Definition::TokenCreature {
+                additional_types: Default::default(),
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                colors: [mtg_core::game::Color::White].into(),
+                subtypes: ["Soldier".into()].into(),
+                keywords: Default::default(),
+                abilities: Default::default(),
+            },
+        );
+        defs.insert(
+            "Raise the Alarm".into(),
+            Definition::Spell {
+                cost: ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [1, 0, 0, 0, 0, 0],
+                    generic: 1,
+                },
+                timing: SpellTiming::Instant,
+                instructions: vec![Instruction::CreateTokens {
+                    token: "Soldier Token".into(),
+                    count: 2,
+                }],
+            },
+        );
+        crate::registration::DefinitionFamily::from_definitions("interaction-family", defs)
+            .expect("valid family")
+    })
+}
