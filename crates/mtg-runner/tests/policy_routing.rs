@@ -1,6 +1,6 @@
 use mtg_cards::turn_scenario_definitions;
 use mtg_core::game::{Game, OpeningSetup, Progress};
-use mtg_policy::{WorkBudget, controlled::ControlledPolicy, match_play::Action};
+use mtg_policy::{WorkBudget, generalist::GeneralistPolicy, match_play::Action};
 use mtg_runner::{choose_decision, matches, policy_step};
 
 #[test]
@@ -40,8 +40,8 @@ fn separate_selection_preserves_main_and_postboard_game_trajectories() {
         };
         let mut combined = Game::start_seeded(&defs, &opening, 1).unwrap();
         let mut separated = Game::start_seeded(&defs, &opening, 1).unwrap();
-        let mut combined_policy = ControlledPolicy::new(&defs);
-        let mut separated_policy = ControlledPolicy::new(&defs);
+        let mut combined_policy = GeneralistPolicy::new(&defs);
+        let mut separated_policy = GeneralistPolicy::new(&defs);
         let mut count = 0;
         while combined.decision_actor().is_some() {
             assert!(count < 10000);

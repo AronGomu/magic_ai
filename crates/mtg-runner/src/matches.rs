@@ -345,6 +345,13 @@ pub(crate) fn source_hash() -> Result<String, String> {
         include_str!("recording.rs"),
         include_str!("../../mtg-cards/src/lib.rs"),
         include_str!("../../mtg-policy/src/match_play.rs"),
+        include_str!("lib.rs"),
+        include_str!("../../mtg-policy/src/generalist.rs"),
+        include_str!("../../mtg-policy/src/controlled.rs"),
+        include_str!("../../mtg-policy/src/decisions.rs"),
+        include_str!("../../mtg-policy/src/opening.rs"),
+        include_str!("../../mtg-policy/src/rules.rs"),
+        include_str!("../../mtg-policy/src/lib.rs"),
     ])
     .map_err(|e| e.to_string())
 }

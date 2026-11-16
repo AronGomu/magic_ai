@@ -17,3 +17,23 @@ Execution lane: Policy. Status: proposed; implementation and qualification must 
 
 - [P03 — Verify shared decision contracts across headless and live play](p03-verify-shared-decision-contracts-across-headless-and-live-play.md)
 - [Q01 — Audit qualification gaps in the featured Izzet matchup](q01-audit-qualification-gaps-in-the-featured-izzet-matchup.md)
+
+## Implementation handoff — 2026-11-16
+
+Prepared on the isolated B01 branch from current main `551d4169`.
+See [B01 report](../../docs/B01.md) and
+[source-check receipt](../../docs/b01-source-validation.json).
+
+Generalist actor-view policy, shared runner routing, policy source identity,
+focused policy/routing tests and seeded paired-seat complete-match/inspection
+regression gates are implemented. Existing match plans/configuration are reused;
+all 75 registered cards remain. Core, card catalogue and desktop lifecycle were
+not edited. No native compilation/execution, remote PR or main merge occurred.
+
+**Acceptance remains unchecked.** Formatting/parsing, whitespace and fixture
+arithmetic pass. Exclusive P02C BUILD ownership blocks native type-check/tests
+and complete deterministic match evidence. Q01's mechanic/card/pool qualification
+gaps remain explicit blockers; tests must expose failures without fabricating a
+Magic result or lowering qualification. Fresh ignored source evidence is under
+`artifacts/b01-policy/source-attempt-02/`; copy without overwriting. The report
+contains the pending build-owner commands and precise evidence limitations.

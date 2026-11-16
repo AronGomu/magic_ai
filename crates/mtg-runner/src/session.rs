@@ -8,7 +8,7 @@ use crate::{
 };
 use mtg_cards::Catalog;
 use mtg_core::{ObjectId, Player, game::*};
-use mtg_policy::{WorkBudget, controlled::ControlledPolicy, match_play};
+use mtg_policy::{WorkBudget, generalist::GeneralistPolicy, match_play};
 use mtg_replay::rules::{self, Decision};
 use serde::{Deserialize, Serialize};
 
@@ -88,7 +88,7 @@ pub struct Frame {
 struct ActiveGame<'a> {
     game: Game<'a>,
     log: GameLog,
-    policy: ControlledPolicy,
+    policy: GeneralistPolicy,
 }
 pub struct Session<'a> {
     definitions: &'a Definitions,
@@ -359,7 +359,7 @@ impl<'a> Session<'a> {
             self.game = Some(ActiveGame {
                 game,
                 log,
-                policy: ControlledPolicy::new(self.definitions),
+                policy: GeneralistPolicy::new(self.definitions),
             });
         } else if self.game_match.summary().winner.is_some() {
             self.recording = Some(MatchRecording {

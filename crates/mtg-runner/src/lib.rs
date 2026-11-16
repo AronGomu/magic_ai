@@ -7,14 +7,15 @@ pub mod session;
 use mtg_core::game::Game;
 use mtg_policy::{
     WorkBudget,
-    controlled::{Choice, ControlledPolicy, Prompt},
+    controlled::{Choice, Prompt},
+    generalist::{DecisionPolicy, GeneralistPolicy},
 };
 use mtg_replay::rules::{Case, Decision, Flow, Recording};
 
 /// Select through the ordinary host routing, then validate/apply the action.
 pub fn policy_step(
     game: &mut Game<'_>,
-    policy: &mut ControlledPolicy,
+    policy: &mut impl DecisionPolicy,
     budget: &mut WorkBudget,
 ) -> Result<Decision, String> {
     let decision = choose_decision(game, policy, budget)?;
@@ -29,7 +30,7 @@ pub fn policy_step(
 /// decision through `Game::act`; selection alone does not establish legality.
 pub fn choose_decision(
     game: &Game<'_>,
-    policy: &mut ControlledPolicy,
+    policy: &mut impl DecisionPolicy,
     budget: &mut WorkBudget,
 ) -> Result<Decision, String> {
     let actor = game.decision_actor().ok_or("game has no decision actor")?;
@@ -225,7 +226,7 @@ fn finish_self_play(
     export_random: bool,
 ) -> Result<Recording, String> {
     let mut log = recording::GameLog::new(case, &game)?;
-    let mut policy = ControlledPolicy::new(definitions);
+    let mut policy = GeneralistPolicy::new(definitions);
     while game.decision_actor().is_some() {
         if log.len() == max_decisions {
             return Err(format!(
