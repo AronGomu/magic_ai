@@ -400,6 +400,10 @@ fn compiled_sources() -> BTreeMap<&'static str, String> {
             hash(include_bytes!("../src/spells_tokens_family.rs")),
         ),
         (
+            "crates/mtg-cards/src/veil_companions.rs",
+            hash(include_bytes!("../src/veil_companions.rs")),
+        ),
+        (
             "crates/mtg-cards/src/veil_family.rs",
             hash(include_bytes!("../src/veil_family.rs")),
         ),
@@ -444,6 +448,10 @@ fn compiled_sources() -> BTreeMap<&'static str, String> {
             hash(include_bytes!("../../mtg-core/src/game/countering.rs")),
         ),
         (
+            "crates/mtg-core/src/game/damageable.rs",
+            hash(include_bytes!("../../mtg-core/src/game/damageable.rs")),
+        ),
+        (
             "crates/mtg-core/src/game/deaths.rs",
             hash(include_bytes!("../../mtg-core/src/game/deaths.rs")),
         ),
@@ -486,6 +494,10 @@ fn compiled_sources() -> BTreeMap<&'static str, String> {
         (
             "crates/mtg-core/src/game/life.rs",
             hash(include_bytes!("../../mtg-core/src/game/life.rs")),
+        ),
+        (
+            "crates/mtg-core/src/game/loyalty.rs",
+            hash(include_bytes!("../../mtg-core/src/game/loyalty.rs")),
         ),
         (
             "crates/mtg-core/src/game/mana.rs",
@@ -542,6 +554,10 @@ fn compiled_sources() -> BTreeMap<&'static str, String> {
         (
             "crates/mtg-core/src/game/sacrifice.rs",
             hash(include_bytes!("../../mtg-core/src/game/sacrifice.rs")),
+        ),
+        (
+            "crates/mtg-core/src/game/siege.rs",
+            hash(include_bytes!("../../mtg-core/src/game/siege.rs")),
         ),
         (
             "crates/mtg-core/src/game/targeting.rs",

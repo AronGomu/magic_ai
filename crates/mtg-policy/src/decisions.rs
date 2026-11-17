@@ -128,6 +128,12 @@ impl TurnPolicy {
             return Err("resolution prompt does not match actor observation".into());
         }
         let choice = match prompt {
+            ResolutionPrompt::DiscardHand { cards, count, .. } => ResolutionChoice::DiscardCards {
+                cards: cards.iter().take(*count).map(|o| o.id).collect(),
+            },
+            ResolutionPrompt::SearchLibrary { cards, .. } => ResolutionChoice::SearchLibrary {
+                card: cards.first().map(|o| o.id),
+            },
             ResolutionPrompt::Devour(p) => {
                 budget.spend(p.candidates.len() as u64)?;
                 // The development policy conserves its creatures. Empty is the

@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "status": "bounded implementation verified; acceptance and whole-card qualification open",
+  "source_main": "73d32a9a",
+  "integration_merge": "66f9b4c589cd9e24230117fc0bc13e0cb920d508",
+  "source_binding": "Compiled source manifests and frozen executable hashes, including dirty worktree bytes before final commit; no inference from source presence.",
+  "build_slot": {
+    "owner": "VEIL",
+    "state": "released",
+    "serial_builds": true
+  },
+  "checks": {
+    "full_non_desktop_regression_passed": 666,
+    "full_regression_reuse": {
+      "workspace_receipt_sha256": "0c92ec88c9f500a7a206411b235f66de139f15386dd4e18afed9ed4dd277e32c",
+      "source_snapshot_sha256": "961876e2383a20dfdd6aa27f692624cbce6cd6561c4d0abab9a000f025f49f8a",
+      "changed_test_sources": [
+        "crates/mtg-desktop/tests/veil_live.rs",
+        "crates/mtg-runner/tests/common/veil.rs"
+      ],
+      "scope": "Full non-desktop regression passed on identical runtime; changed strict Veil fixtures retested below."
+    },
+    "current_strict_sessions_passed": 2,
+    "desktop_tests_passed": 18,
+    "desktop_child_fixture_dispositions": 16,
+    "python_tests_passed": 41,
+    "authored_native_cases": 12,
+    "authored_checkpoints": 84,
+    "authored_candidate_sets": 204,
+    "native_engines": [
+      "rust",
+      "forge",
+      "xmage"
+    ],
+    "exact_originals": 2,
+    "required_originals": 3,
+    "all_original_native_assertion_suites_passed": 3
+  },
+  "evidence": {
+    "pipeline": {
+      "path": "artifacts/veil/final-04/receipt.json",
+      "sha256": "40e6fa6102ebe8a5d4c52434df023037824c94fcc5616ffd8d43302f784db2a3"
+    },
+    "clippy": {
+      "path": "artifacts/veil/final-04/clippy/receipt.json",
+      "sha256": "26a6aa1f64d33a432eb65bfdb6f6a1d5d85740b5afe48146f2f5882e67351f07"
+    },
+    "sessions": {
+      "path": "artifacts/veil/final-04/sessions/receipt.json",
+      "sha256": "f208f4f41ada4793515c44b4b63eb719f1993c043c0c58901198ff2cd4824392"
+    },
+    "full_regression": {
+      "path": "artifacts/veil/final-03/workspace/receipt.json",
+      "sha256": "0c92ec88c9f500a7a206411b235f66de139f15386dd4e18afed9ed4dd277e32c"
+    },
+    "paired_package": {
+      "path": "artifacts/veil/final-04/package/receipt.json",
+      "sha256": "d40aa308b6080b182514724d72d9a4660fe59035e5f6f8b0c6665283020565ed"
+    },
+    "desktop_execution": {
+      "path": "artifacts/veil/final-04/desktop/receipt.json",
+      "sha256": "8f0fe221ae6722c8e09d14fc6fd3c406f052beb445d70b3fa34010d89f714347"
+    },
+    "desktop_comparison": {
+      "path": "artifacts/veil/final-04/desktop-comparison/comparison.json",
+      "sha256": "f8cc8950ad3967211f942dea1704ad5d22999f7595e5e3f6b6a7f152487b2a53"
+    },
+    "authored_rust_build": {
+      "path": "artifacts/veil/final-04/shared-build/receipt.json",
+      "sha256": "59c007f0344221dfa917fabfe64605c78c6870f375cf8039ed80ba057c67dab2"
+    },
+    "authored_rust_execution": {
+      "path": "artifacts/veil/final-04/shared-rust/receipt.json",
+      "sha256": "014ea2d2930af89849f97c9f90fe83f8de636dc10796f6aa2deaea2ec34b7dbe"
+    },
+    "authored_native_comparison": {
+      "path": "artifacts/veil/final-04/shared-comparison/comparison.json",
+      "sha256": "8eceb826fad88de4062d4ea8f47b8152a6d34c5928ba5886074c156cf1ba90c0"
+    },
+    "forge": {
+      "path": "artifacts/veil/native-exec-01/runs/forge/first/receipt.json",
+      "sha256": "35cbf11944637464b1701093d62ef7b6f32e0dfaeff6d38eb01d03d5dc033bf6"
+    },
+    "xmage": {
+      "path": "artifacts/veil/native-exec-01/runs/xmage/sixth/receipt.json",
+      "sha256": "7f71ba47510c924af7e716681f0db7aaff2395a19fa099d19bf5633aaba9f0fb"
+    },
+    "original_xmage": {
+      "path": "artifacts/veil/exact-originals-01/runs/third/receipt.json",
+      "sha256": "e41ac96d81f7313890f1ee8840be0a5edc846b7aec855bfd013ca7d72547240f"
+    },
+    "original_rust": {
+      "path": "artifacts/veil/exact-rust-05/receipt.json",
+      "sha256": "d21881fcacab6258446f40ae0c2f5cb55af34edf81388eeb7210ba20e32f0d21"
+    },
+    "original_comparison": {
+      "path": "artifacts/veil/final-04/original-comparison/comparison.json",
+      "sha256": "96083cdeb862c0022880199437113acbef97ffed290cab1ea7a0919336551712"
+    },
+    "tooling": {
+      "path": "artifacts/veil/final-04/tooling/receipt.json",
+      "sha256": "1f2dae3b805a6250fb0853011cd61bee7dccadf00cf2aad31abfcb4375ede13a"
+    },
+    "format": {
+      "path": "artifacts/veil/final-04/format/receipt.json",
+      "sha256": "d230f47cf3af70376d2475b446139556356bc91236afed25fc113628bf5d23b0"
+    },
+    "diff": {
+      "path": "artifacts/veil/final-04/diff/receipt.json",
+      "sha256": "5b855a2d1df27dfbb94c0600b9a0510e51e18ba508a0869cb4d1fc5a4b4e34a3"
+    }
+  },
+  "protected_spell_witnesses": {
+    "One": {
+      "witnesses": [
+        {
+          "actor": "One",
+          "game_event": 5,
+          "decision": 141,
+          "target": 158,
+          "kind": "Targeted"
+        },
+        {
+          "actor": "One",
+          "game_event": 5,
+          "decision": 147,
+          "target": 158,
+          "kind": "Targeted"
+        },
+        {
+          "actor": "One",
+          "game_event": 5,
+          "decision": 151,
+          "target": 158,
+          "kind": "Targeted"
+        }
+      ],
+      "ordinary_sha256": "8098bac3a02cca95af095d5cbf00a1996dfd948aff23ee7e937f8d9b36e8147c",
+      "rejected_sha256": "8098bac3a02cca95af095d5cbf00a1996dfd948aff23ee7e937f8d9b36e8147c"
+    },
+    "Two": {
+      "witnesses": [
+        {
+          "actor": "Two",
+          "game_event": 1,
+          "decision": 142,
+          "target": 172,
+          "kind": "Targeted"
+        },
+        {
+          "actor": "Two",
+          "game_event": 1,
+          "decision": 147,
+          "target": 172,
+          "kind": "Targeted"
+        }
+      ],
+      "ordinary_sha256": "2a70a4850728115d08567f455dc34524b859cf302844df89c69d102b9325c31c",
+      "rejected_sha256": "2a70a4850728115d08567f455dc34524b859cf302844df89c69d102b9325c31c"
+    }
+  },
+  "original_cases": [
+    {
+      "method": "test_AI_MustTargetOnlyValid_2",
+      "native_operations_test_inspector_only": [
+        {
+          "kind": "search_chosen",
+          "actor": "One",
+          "success": true,
+          "selected_test_inspector_only": [
+            "Mountain"
+          ]
+        },
+        {
+          "kind": "shuffle",
+          "actor": "One",
+          "success": true,
+          "selected_test_inspector_only": []
+        },
+        {
+          "kind": "top",
+          "actor": "One",
+          "success": true,
+          "selected_test_inspector_only": [
+            "Mountain"
+          ]
+        }
+      ],
+      "exact": true,
+      "stages": 12,
+      "original_translation_credit": 1,
+      "status": "executed bounded exact original native-choice translation",
+      "differences": [],
+      "attribution": "observed native AI Swamp/-2 choice replay; not local-policy equivalence; identical Mountain library identities normalized"
+    },
+    {
+      "method": "veilOfSummerControllerCanTargetThemselfTest",
+      "native_operations_test_inspector_only": [
+        {
+          "kind": "discard",
+          "actor": "One",
+          "success": true,
+          "selected_test_inspector_only": [
+            "Memnite"
+          ]
+        }
+      ],
+      "exact": true,
+      "stages": 11,
+      "original_translation_credit": 1,
+      "status": "executed bounded exact original native-choice translation",
+      "differences": [],
+      "attribution": "actual original source timeline; no script-only illegal target injection"
+    },
+    {
+      "method": "veilOfSummerOpponentCantTargetTest",
+      "native_operations_test_inspector_only": [],
+      "exact": false,
+      "stages": 17,
+      "original_translation_credit": 0,
+      "status": "blocked: native helper injected forbidden target/paid loyalty; Rust correctly rejects",
+      "differences": [
+        ":length"
+      ],
+      "attribution": "actual original source timeline; no script-only illegal target injection"
+    }
+  ],
+  "whole_card_qualified": false,
+  "ticket_complete": false,
+  "original_translation_gate": false,
+  "required_original_blocker": "Required opponent original: announcement-legality discrepancy; no target validator bypass or scope waiver.",
+  "review": {
+    "self_review": "completed against accepted main, ticket, frozen handoff and focus policy",
+    "independent_review": "pending parent; no subagents by user instruction"
+  },
+  "focus_isolation": "No DISPLAY/WAYLAND_DISPLAY; empty application-local egui surface; engine transport input only; no host window/input/workspace changes.",
+  "manual_graphical_acceptance": false,
+  "remote_pr": false,
+  "pending_commands": [
+    [
+      "python3",
+      "tools/verify_veil_exact_originals.py",
+      "artifacts/veil/exact-originals-01",
+      "artifacts/veil/exact-rust-05",
+      "/absolute/FRESH/original-review",
+      "--attempt",
+      "third"
+    ],
+    [
+      "python3",
+      "tools/run_veil_final.py",
+      "/absolute/FRESH/full-validation"
+    ]
+  ],
+  "pending_command_notes": "Review command preserves two exact matches and the required blocker. Full validation requires a new exclusive BUILD grant. No command can close the original mismatch without resolving its frozen native-helper legality discrepancy; no waiver is supplied.",
+  "unapplied_retrospective_proposals": [
+    "Common executed-provenance schema distinct from projection equality",
+    "Shared host-fixture plumbing",
+    "Coordinator-owned BUILD preflight token",
+    "Upstream scripted activation-helper illegal-announcement fix/test"
+  ],
+  "historical_outputs": "All previous passes, failures and interrupted attempts retained. Main artifacts/.tmp read-only. Old preparation contracts/status files remain frozen and are superseded only for execution status by the new ledger.",
+  "merge_into_main": false,
+  "main_merged_into_branch": true
+}

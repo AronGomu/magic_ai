@@ -1,3 +1,14 @@
+# Current exact-original closure
+
+The real M03A-backed loyalty/discard/search seam is now implemented. See
+[the execution report](VEIL_EXECUTION.md) for current receipts: two bounded exact
+translations match, while the required opponent original retains an illegal
+native scripted-announcement discrepancy and remains blocked. Three originals
+remain required; no fixture substitution or scope waiver is supplied. The
+contract below is the preserved pre-integration plan and justification.
+
+---
+
 # Veil original-method closure contract
 
 No original translation is credited by authored Veil traces. This document replaces

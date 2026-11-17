@@ -64,6 +64,7 @@ pub enum Flow {
     #[default]
     DamageBoundary,
     Turns,
+    BeginningTurns,
     Opening,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -134,6 +135,7 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-core/src/game/deaths.rs"),
             include_str!("../../mtg-core/src/game/devour.rs"),
             include_str!("../../mtg-core/src/game/classes.rs"),
+            include_str!("../../mtg-core/src/game/loyalty.rs"),
             include_str!("../../mtg-core/src/game/triggers.rs"),
             include_str!("../../mtg-core/src/game/characteristics.rs"),
             include_str!("../../mtg-core/src/game/turns.rs"),
@@ -152,6 +154,7 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-cards/src/lib.rs"),
             include_str!("../../mtg-cards/src/interaction_family.rs"),
             include_str!("../../mtg-cards/src/veil_family.rs"),
+            include_str!("../../mtg-cards/src/veil_companions.rs"),
             include_str!("../../mtg-cards/src/combat_family.rs"),
             include_str!("../../mtg-cards/src/damage_family.rs"),
             include_str!("../../mtg-cards/src/spells_tokens_family.rs"),
@@ -172,7 +175,9 @@ pub fn execute(case: &Case, definitions: &Definitions) -> Result<Recording, Stri
     ) {
         return Err("unsupported rules scenario version".into());
     }
-    if !case.random_outcomes.is_empty() && (case.schema < 5 || case.flow != Flow::Turns) {
+    if !case.random_outcomes.is_empty()
+        && (case.schema < 5 || !matches!(case.flow, Flow::Turns | Flow::BeginningTurns))
+    {
         return Err("prepared random outcomes require a schema-5 Turns scenario".into());
     }
     if case.assertions.is_empty() {
@@ -189,6 +194,9 @@ pub fn execute(case: &Case, definitions: &Definitions) -> Result<Recording, Stri
         (Flow::DamageBoundary, Some(setup), None) => Game::new(definitions, setup),
         (Flow::Turns, Some(setup), None) => {
             Game::with_turns_and_random(definitions, setup, &case.random_outcomes)
+        }
+        (Flow::BeginningTurns, Some(setup), None) => {
+            Game::with_beginning_turns(definitions, setup, &case.random_outcomes)
         }
         (Flow::Opening, None, Some(setup)) => Game::start(definitions, setup),
         _ => return Err("scenario must have exactly the setup required by its flow".into()),

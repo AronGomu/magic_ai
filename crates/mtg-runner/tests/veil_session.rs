@@ -10,7 +10,7 @@ fn complete(human: Player, perturb: bool) -> (Vec<u8>, usize) {
     let defs = fixture::definitions();
     let mut controls = [Control::Bot; 2];
     controls[human.index()] = Control::Human;
-    let mut session = Session::development(fixture::config(), &defs, controls).unwrap();
+    let mut session = Session::development(fixture::config(human), &defs, controls).unwrap();
     let mut restricted = 0;
     for response in fixture::responses(human) {
         loop {

@@ -6,31 +6,27 @@ use mtg_runner::{
 };
 use std::sync::OnceLock;
 pub fn definitions() -> Definitions {
-    let mut defs = Definitions::from([
-        ("Island".into(), Definition::BasicLand { mana: Mana::Blue }),
-        (
-            "VEIL sanctuary".into(),
-            Definition::TriggeredLand {
-                types: std::collections::BTreeSet::from([BasicLandType::Island]),
-                enters_tapped: false,
-                enter_triggers: vec![TriggeredAbility {
-                    instructions: vec![Instruction::Draw { count: 2 }],
-                }],
-            },
-        ),
-    ]);
+    let mut defs =
+        Definitions::from([("Island".into(), Definition::BasicLand { mana: Mana::Blue })]);
     mtg_cards::registration::register_families(&mut defs, &[mtg_cards::veil_family()]).unwrap();
     defs.insert("Forest".into(), Definition::BasicLand { mana: Mana::Green });
-    for i in 0..4 {
+    for i in 0..8 {
         defs.insert(
             format!("VEIL bolt {i}"),
-            Definition::Instant {
-                cost: ManaCost::default(),
-                effect: Effect::Damage { amount: 3 },
+            // Authored colorless sorcery: cannot be cast over Veil, so the
+            // actual green instant can resolve before a future spell is cast.
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    generic: 2,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                // Ends the authored match after actual resolution, avoiding deck-exhaustion replay.
+                effect: Effect::Damage { amount: 20 },
             },
         );
     }
-    for i in 0..5 {
+    for i in 0..10 {
         defs.insert(
             format!("VEIL counter {i}"),
             Definition::Instant {
@@ -38,54 +34,84 @@ pub fn definitions() -> Definitions {
                     required: [0, 1, 0, 0, 0, 0],
                     ..Default::default()
                 },
-                effect: Effect::Counter,
+                // Shared exact domain excludes green Veil;
+                // it can target the future colorless sorcery, even protected.
+                effect: Effect::CounterTriggeredOrColorless,
             },
         );
     }
     defs
 }
-fn seeded_config(seed: u64) -> Config {
-    let mut main = serde_json::json!({"Island":8,"Forest":8,"VEIL sanctuary":4,"Veil of Summer":4});
-    for i in 0..4 {
-        main[format!("VEIL bolt {i}")] = serde_json::json!(4);
+fn seeded_config(seed: u64, human: Player) -> Config {
+    // Complete seat-specific matches: the counter player keeps ordinary blue
+    // resources; the opponent casts actual Veil plus authored future sorceries.
+    // No competing counter chain can consume every probe before Veil resolves.
+    let mut spells = serde_json::json!({"Forest":24,"Veil of Summer":4});
+    let mut counters = serde_json::json!({"Island":20});
+    for i in 0..8 {
+        spells[format!("VEIL bolt {i}")] = serde_json::json!(4);
     }
-    for i in 0..5 {
-        main[format!("VEIL counter {i}")] = serde_json::json!(4);
+    for i in 0..10 {
+        counters[format!("VEIL counter {i}")] = serde_json::json!(4);
     }
-    serde_json::from_value(serde_json::json!({"setup":{"decks":[{"main":main,"sideboard":{}},{"main":main,"sideboard":{}}],"first_chooser":"One","seed":seed},"plans":[{"play_first":true,"rules":[]},{"play_first":true,"rules":[]}],"max_games":4,"max_decisions":20000,"work_per_decision":100000})).unwrap()
+    let decks = if human == Player::One {
+        [counters, spells]
+    } else {
+        [spells, counters]
+    };
+    serde_json::from_value(serde_json::json!({"setup":{"decks":[{"main":decks[0],"sideboard":{}},{"main":decks[1],"sideboard":{}}],"first_chooser":"One","seed":seed},"plans":[{"play_first":true,"rules":[]},{"play_first":true,"rules":[]}],"max_games":4,"max_decisions":20000,"work_per_decision":100000})).unwrap()
 }
-pub fn reference() -> &'static MatchRecording {
-    static RECORD: OnceLock<MatchRecording> = OnceLock::new();
-    RECORD.get_or_init(|| {
-        for seed in 1..=64 {
-            let record = matches::play_development(seeded_config(seed), &definitions()).unwrap();
+pub fn reference(human: Player) -> &'static MatchRecording {
+    static RECORD: [OnceLock<MatchRecording>; 2] = [const { OnceLock::new() }; 2];
+    RECORD[human.index()].get_or_init(|| {
+        {
+            let seed = if human == Player::One { 2 } else { 1 };
+            let record =
+                matches::play_development(seeded_config(seed, human), &definitions()).unwrap();
             let mut covered = [false; 2];
             for event in &record.events {
-                let matches::Event::Game(game) = event else { continue };
+                let matches::Event::Game(game) = event else {
+                    continue;
+                };
                 for (i, decision) in game.case.decisions.iter().enumerate() {
                     let view = &game.checkpoints[i].observations[decision.actor.index()];
-                    if let Action::Cast { spell, target: Target::Object(target), .. } = decision.action
-                        && view.state.own_hand.iter().any(|o| o.id == spell && o.card.starts_with("VEIL counter "))
-                        && view.stack.iter().any(|s| s.object == target && view.uncounterable_players.contains(&s.controller)) {
+                    if let Action::Cast {
+                        spell,
+                        target: Target::Object(target),
+                        ..
+                    } = decision.action
+                        && view
+                            .state
+                            .own_hand
+                            .iter()
+                            .any(|o| o.id == spell && o.card.starts_with("VEIL counter "))
+                        && view.stack.iter().any(|s| {
+                            s.object == target
+                                && !s.kind.is_ability()
+                                && view.uncounterable_players.contains(&s.controller)
+                        })
+                    {
                         covered[decision.actor.index()] = true;
                     }
                 }
             }
             eprintln!("VEIL seed {seed} coverage {covered:?}");
-            if covered == [true; 2] {
+            if covered[human.index()] {
                 matches::verify(&record, &definitions()).unwrap();
                 return record;
             }
         }
-        panic!("64-seed bound did not produce legal counters targeting protected opposing spells for both seats");
+        panic!(
+            "pinned seat-specific seed did not produce the required legal protected-spell counter"
+        );
     })
 }
-pub fn config() -> Config {
-    reference().config.clone()
+pub fn config(human: Player) -> Config {
+    reference(human).config.clone()
 }
 pub fn responses(human: Player) -> Vec<Response> {
     let mut result = vec![];
-    for event in &reference().events {
+    for event in &reference(human).events {
         match event {
             matches::Event::Decision { actor, action } if *actor == human => {
                 result.push(Response::Match(action.clone()))
@@ -126,6 +152,7 @@ pub fn protected_counter(
     }
     view.stack.iter().find(|s| {
         s.object == *target
+            && !s.kind.is_ability()
             && s.controller == human.opponent()
             && view.uncounterable_players.contains(&s.controller)
     })?;
@@ -155,6 +182,6 @@ pub fn assert_legal(prompt: &Prompt, frame: &Frame, target: ObjectId, human: Pla
     for spell in view.stack.iter().filter(|s| !s.kind.is_ability()) {
         assert!(cast.targets.contains(&Target::Object(spell.object)));
     }
-    // The M01 public field is still serialized independently; this catalogue has no targeting grants.
-    assert!(view.targeting_restrictions.is_empty());
+    // Actual Veil grants the resolving controller and current permanents colored hexproof.
+    assert!(!view.targeting_restrictions.is_empty());
 }

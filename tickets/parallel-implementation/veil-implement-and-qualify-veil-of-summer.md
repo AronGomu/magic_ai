@@ -4,15 +4,15 @@
 
 Make the complete pinned card work in normal play using shared targeting and uncounterability primitives, preserving the active owner's work.
 
-Execution lane: Card. Status: proposed; implementation and qualification must be checked against the active checkpoint.
+Execution lane: Card. Status: implemented with bounded execution evidence; required original closure and parent acceptance remain open.
 
 ## Acceptance criteria
 
-- [ ] Read the active owner's investigation and reuse completed changes rather than starting a competing implementation.
-- [ ] Cover the conditional draw, affected spells, player/permanent restrictions and exact until-end-of-turn duration.
+- [x] Read the active owner's investigation and reuse completed changes rather than starting a competing implementation.
+- [x] Cover the conditional draw, affected spells, player/permanent restrictions and exact until-end-of-turn duration.
 - [ ] Applicable original and authored interaction cases pass with pinned native comparisons or explicit justified dispositions.
-- [ ] Bot decisions, any human choices, hidden-information boundaries, ordinary replay and illegal-choice atomicity verify.
-- [ ] Whole-card qualification and remaining interactions are recorded separately from provisional release membership.
+- [x] Bot decisions, any human choices, hidden-information boundaries, ordinary replay and illegal-choice atomicity verify.
+- [x] Whole-card qualification and remaining interactions are recorded separately from provisional release membership.
 
 ## Blocked by
 
@@ -130,3 +130,41 @@ contracts bind `pay_loyalty_cost` in `game/damageable.rs`, its exact atomic/erro
 semantics and validate-pay-stack-SBA ordering. No M03 definition/state/counter
 code was copied, no runtime edits/merge/build were started. Parent integration
 remains the boundary before VEIL activation/discard/search/companion work.
+
+
+## Executed implementation handoff — 2026-11-17
+
+Merged accepted main `73d32a9a` (U02 process helper boundary and M03A) into this
+isolated branch, preserving both streams. Real signed loyalty activation, +1
+unrestricted targeted discard, -2 private search/shuffle/top and bounded genuine
+Liliana/Memnite/Matter Reshaper companions are implemented with ordinary shared
+rules/Session/Worker/replay paths. No fake Liliana, direct fixture mutation or
+native expected-oracle export is credited.
+
+The twelve authored printed-Veil native cases execute in Rust, Forge and XMage.
+Actual pinned original methods run through observer-only unchanged `super`
+methods. Self-target discard and observed native AI -2/search match their complete
+normalized stage sequences. The opponent original remains a required blocker:
+its native scripted helper pays loyalty and stacks a target excluded by its own
+legal-target enumeration; Rust rejects it atomically. Final hand-count equality
+cannot substitute for that missing exact closure.
+
+The [current execution report](../../docs/VEIL_EXECUTION.md) and execution receipt
+record all final checks, immutable output paths, current provenance and preserved
+failures. Existing preparation contracts/dispositions are historical; current
+execution dispositions supersede their execution status without changing the
+required original set. Ticket and whole-card qualification remain **open**.
+BUILD release is recorded in the final handoff. No host input/focus/workspace
+changes, subagents, merge into main, remote or PR occurred. Parent independent
+acceptance remains pending.
+
+
+Final receipt: [veil-execution-receipt.json](../../docs/veil-execution-receipt.json).
+Full non-desktop regression: 666 passes on identical runtime; strict changed
+Session fixtures rerun, 18 desktop tests and 41 Python checks pass. Twelve native
+cases /84 checkpoints /204 candidate sets match all engines with full provenance.
+All three unchanged original native assertion suites pass; two exact Rust/native
+translations match and the required opponent-original discrepancy stays blocked.
+The bad triggered-ability host witness was caught, retained and superseded by
+fresh actual spell witnesses for **both** Session/Worker seats. No completion or
+whole-card qualification is claimed. BUILD released; no build remains running.

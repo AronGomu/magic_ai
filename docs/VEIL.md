@@ -1,3 +1,13 @@
+# VEIL current execution status
+
+See [the execution report](VEIL_EXECUTION.md) for the current implementation,
+M03A/U02 integration, native receipts, exact-original comparison and remaining
+blocker. Runtime is implemented; ticket/whole-card acceptance stays open. The
+required opponent original is not waived. Earlier preparation reports below are
+historical and do not describe the now-granted BUILD ownership or execution state.
+
+---
+
 # VEIL implementation and execution readiness
 
 Status: implementation and executable authored-comparison pipeline prepared;

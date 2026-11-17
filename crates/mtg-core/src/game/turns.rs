@@ -23,15 +23,20 @@ mod flash_timing_tests {
                 objects: vec![SetupObject {
                     card: "ordinary".into(),
                     owner: A,
-                    zone: Zone::Battlefield,
+                    zone: Zone::Hand,
                 }],
             },
         )
         .unwrap();
+        let entered = g
+            .snapshot
+            .state
+            .move_object(ObjectId(1), Zone::Battlefield)
+            .unwrap();
         g.snapshot
             .state
             .objects
-            .get_mut(&ObjectId(1))
+            .get_mut(&entered)
             .unwrap()
             .temporary_stats = [1, 1];
         g.snapshot.cast_colors_this_turn[B.index()].insert(Color::Black);
@@ -307,6 +312,26 @@ impl Game<'_> {
     /// entries are top-first. Initial battlefield objects predate this turn.
     /// Use Game::start for opening-hand generation and mulligans.
     pub fn with_turns<'a>(definitions: &'a Definitions, setup: &Setup) -> Result<Game<'a>, Error> {
+        Self::with_turn_start(definitions, setup, false)
+    }
+    /// Explicit first-upkeep initial setup for exact native test translations.
+    /// This is initial construction, never a midgame phase/turn transition.
+    pub fn with_beginning_turns<'a>(
+        definitions: &'a Definitions,
+        setup: &Setup,
+        outcomes: &[u64],
+    ) -> Result<Game<'a>, Error> {
+        let mut game = Self::with_turn_start(definitions, setup, true)?;
+        game.snapshot.game_random = Some(crate::RandomTape::new(outcomes.to_vec()));
+        triggers::upkeep(&mut game.snapshot)?;
+        phase_triggers::detect(definitions, &mut game.snapshot, PhaseEvent::Upkeep)?;
+        Ok(game)
+    }
+    fn with_turn_start<'a>(
+        definitions: &'a Definitions,
+        setup: &Setup,
+        beginning: bool,
+    ) -> Result<Game<'a>, Error> {
         for object in &setup.objects {
             if matches!(
                 definitions.get(&object.card),
@@ -338,7 +363,11 @@ impl Game<'_> {
             draws_this_draw_step: [0; 2],
             spells_cast: [0; 2],
             number: 1,
-            step: Step::PrecombatMain,
+            step: if beginning {
+                Step::Upkeep
+            } else {
+                Step::PrecombatMain
+            },
             lands_played: 0,
             ready,
             libraries,
@@ -670,6 +699,7 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     if s.progress != Progress::Active {
         return Ok(());
     }
+    s.loyalty_used.clear();
     s.cast_colors_this_turn = Default::default();
     s.active = s.active.opponent();
     s.state.permanent_left_battlefield_this_turn = [false; 2];

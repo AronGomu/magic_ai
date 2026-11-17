@@ -48,9 +48,8 @@ fn command(worker: &Worker, cmd: Command) -> Update {
     let ack = worker.send(cmd).unwrap();
     wait(worker, |u| u.acknowledged >= ack)
 }
-fn complete(perturb: bool, output: &Path) -> (Vec<u8>, usize) {
-    let human = Player::One;
-    let worker = Worker::development(fixture::config(), human, || {});
+fn complete(human: Player, perturb: bool, output: &Path) -> (Vec<u8>, usize) {
+    let worker = Worker::development(fixture::config(human), human, || {});
     let mut last = None;
     let mut restricted = 0;
     for response in fixture::responses(human) {
@@ -60,9 +59,9 @@ fn complete(perturb: bool, output: &Path) -> (Vec<u8>, usize) {
                     && matches!(
                         f.status,
                         Status::Decision {
-                            actor: Player::One,
+                            actor,
                             control: Control::Human
-                        }
+                        } if actor == human
                     )
             })
         });
@@ -158,11 +157,15 @@ fn veil_live_legal_counter_queries_rejections_and_inspection_preserve_verified_e
             std::env::temp_dir().join(format!("magic-veil-live-{}", std::process::id()))
         });
     std::fs::create_dir(&dir).unwrap();
-    let (a, count) = complete(false, &dir.join("ordinary.json"));
-    let (b, rejected) = complete(true, &dir.join("rejected-inspected.json"));
-    assert_eq!(a, b);
-    assert_eq!(count, rejected);
-    std::fs::write(dir.join("counts.json"),serde_json::to_vec(&serde_json::json!({"restricted_choices":count,"rejected_target_and_stale_pairs":rejected})).unwrap()).unwrap();
+    for human in [Player::One, Player::Two] {
+        let seat = dir.join(format!("{human:?}"));
+        std::fs::create_dir(&seat).unwrap();
+        let (a, count) = complete(human, false, &seat.join("ordinary.json"));
+        let (b, rejected) = complete(human, true, &seat.join("rejected-inspected.json"));
+        assert_eq!(a, b);
+        assert_eq!(count, rejected);
+        std::fs::write(seat.join("counts.json"),serde_json::to_vec(&serde_json::json!({"restricted_choices":count,"rejected_target_and_stale_pairs":rejected})).unwrap()).unwrap();
+    }
     if retained.is_none() {
         std::fs::remove_dir_all(dir).unwrap();
     }

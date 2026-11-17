@@ -11,6 +11,11 @@ pub enum SpellTiming {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Instruction {
+    DiscardHand {
+        player: Player,
+        count: usize,
+    },
+    SearchLibraryShuffleTop,
     /// Check public cast history on resolution, not when this spell was cast.
     DrawIfOpponentCastColorsThisTurn {
         colors: BTreeSet<Color>,
@@ -137,6 +142,12 @@ pub enum LookChoice {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ResolutionChoice {
+    DiscardCards {
+        cards: Vec<ObjectId>,
+    },
+    SearchLibrary {
+        card: Option<ObjectId>,
+    },
     Devour {
         creatures: Vec<ObjectId>,
     },
@@ -196,6 +207,15 @@ pub enum ResolutionChoice {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ResolutionPrompt {
+    DiscardHand {
+        actor: Player,
+        cards: Vec<PublicObject>,
+        count: usize,
+    },
+    SearchLibrary {
+        actor: Player,
+        cards: Vec<PublicObject>,
+    },
     Devour(DevourPrompt),
     ReturnSourceToHand {
         actor: Player,
@@ -283,6 +303,7 @@ pub enum ResolutionPrompt {
 impl ResolutionPrompt {
     pub fn actor(&self) -> Player {
         match self {
+            Self::DiscardHand { actor, .. } | Self::SearchLibrary { actor, .. } => *actor,
             Self::Devour(prompt) => prompt.actor,
             Self::ReturnSourceToHand { actor, .. } => *actor,
             Self::ExilePlayPermission { actor, .. } => *actor,
@@ -309,6 +330,11 @@ pub struct ResolutionView {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 enum Pending {
+    DiscardHand {
+        player: Player,
+        count: usize,
+    },
+    SearchLibrary,
     SiegeCast {
         card: ObjectId,
         back_face: String,
@@ -373,6 +399,7 @@ pub(super) struct Resolution {
 impl Resolution {
     pub(super) fn actor(&self) -> Player {
         match &self.pending {
+            Some(Pending::DiscardHand { player, .. }) => *player,
             Some(Pending::PayMana { actor, .. }) => *actor,
             _ => self.spell.controller,
         }
@@ -483,6 +510,18 @@ impl<'a> Game<'a> {
             Pending::NameCard { source } => ResolutionPrompt::NameCard {
                 actor,
                 source: *source,
+            },
+            Pending::DiscardHand { count, .. } => ResolutionPrompt::DiscardHand {
+                actor,
+                count: *count,
+                cards: hand(&self.snapshot, actor).iter().map(public).collect(),
+            },
+            Pending::SearchLibrary => ResolutionPrompt::SearchLibrary {
+                actor,
+                cards: self.snapshot.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()]
+                    .iter()
+                    .map(public)
+                    .collect(),
             },
             Pending::RevealHandDiscardNonland { player } => {
                 ResolutionPrompt::RevealHandDiscardNonland {
@@ -729,6 +768,18 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::SiegeDefeat { battle, back_face }) => {
                 siege::exile(defs, s, battle)?.map(|card| Pending::SiegeCast { card, back_face })
+            }
+            Some(Instruction::DiscardHand { player, count }) => {
+                let count = count.min(hand(s, player).len());
+                (count > 0).then_some(Pending::DiscardHand { player, count })
+            }
+            Some(Instruction::SearchLibraryShuffleTop) => {
+                if s.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()].is_empty() {
+                    shuffle_library(s, actor)?;
+                    None
+                } else {
+                    Some(Pending::SearchLibrary)
+                }
             }
             Some(Instruction::SpellsCantBeCounteredUntilEndOfTurn) => {
                 countering::grant_until_cleanup(s, actor);
@@ -1041,6 +1092,23 @@ pub(super) fn choose(
         return Err(Error::Priority);
     }
     match (r.pending.as_ref().ok_or(Error::Choice)?, choice) {
+        (Pending::DiscardHand { count, .. }, ResolutionChoice::DiscardCards { cards }) => {
+            if cards.len() != *count
+                || unique(cards).len() != cards.len()
+                || !unique(cards).is_subset(&unique(&hand(s, actor)))
+            {
+                return Err(Error::Choice);
+            }
+            zones::move_batch(defs, s, cards, Zone::Graveyard)?;
+        }
+        (Pending::SearchLibrary, ResolutionChoice::SearchLibrary { card }) => {
+            let library = &mut s.turn.as_mut().ok_or(Error::Timing)?.libraries[actor.index()];
+            let id = card.ok_or(Error::Choice)?;
+            let position = library.iter().position(|v| *v == id).ok_or(Error::Choice)?;
+            library.remove(position);
+            shuffle_library(s, actor)?;
+            s.turn.as_mut().unwrap().libraries[actor.index()].push_front(id);
+        }
         (
             Pending::ReturnSourceToHand { source },
             ResolutionChoice::ReturnSourceToHand { return_card },
