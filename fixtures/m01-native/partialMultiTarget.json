@@ -1,0 +1,256 @@
+{
+  "contract": 1,
+  "attribution": "Authored exact normal-cost Pyrokinesis cast/resolution with an authored native red-hexproof component grant (not Veil printed text). Not an upstream original translation. Actual native card target allocation, cost and stack resolution.",
+  "initial_library_sizes": [
+    2,
+    2
+  ],
+  "life": [
+    20,
+    20
+  ],
+  "active": "One",
+  "name": "partialMultiTarget",
+  "objects": [
+    {
+      "key": "grant",
+      "card": "Veil of Summer",
+      "owner": "Two",
+      "zone": "Hand",
+      "characteristics": {
+        "cost": "G",
+        "colors": [
+          "Green"
+        ],
+        "types": [
+          "Instant"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": []
+      }
+    },
+    {
+      "key": "bear",
+      "card": "Balduvian Bears",
+      "owner": "Two",
+      "zone": "Battlefield",
+      "characteristics": {
+        "cost": "1G",
+        "colors": [
+          "Green"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "power": 2,
+        "toughness": 2,
+        "subtypes": [
+          "Bear"
+        ]
+      }
+    },
+    {
+      "key": "other",
+      "card": "Craw Wurm",
+      "owner": "One",
+      "zone": "Battlefield",
+      "characteristics": {
+        "cost": "4GG",
+        "colors": [
+          "Green"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "power": 6,
+        "toughness": 4,
+        "subtypes": [
+          "Wurm"
+        ]
+      }
+    },
+    {
+      "key": "pyro",
+      "card": "Pyrokinesis",
+      "owner": "One",
+      "zone": "Hand",
+      "characteristics": {
+        "cost": "4RR",
+        "colors": [
+          "Red"
+        ],
+        "types": [
+          "Instant"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": []
+      }
+    },
+    {
+      "key": "bolt",
+      "card": "Lightning Bolt",
+      "owner": "One",
+      "zone": "Hand",
+      "characteristics": {
+        "cost": "R",
+        "colors": [
+          "Red"
+        ],
+        "types": [
+          "Instant"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": []
+      }
+    },
+    {
+      "key": "mountain0",
+      "card": "Mountain",
+      "owner": "One",
+      "zone": "Battlefield",
+      "characteristics": {
+        "cost": "none",
+        "colors": [],
+        "types": [
+          "Land"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": [
+          "Mountain"
+        ]
+      }
+    },
+    {
+      "key": "mountain1",
+      "card": "Mountain",
+      "owner": "One",
+      "zone": "Battlefield",
+      "characteristics": {
+        "cost": "none",
+        "colors": [],
+        "types": [
+          "Land"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": [
+          "Mountain"
+        ]
+      }
+    },
+    {
+      "key": "mountain2",
+      "card": "Mountain",
+      "owner": "One",
+      "zone": "Battlefield",
+      "characteristics": {
+        "cost": "none",
+        "colors": [],
+        "types": [
+          "Land"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": [
+          "Mountain"
+        ]
+      }
+    },
+    {
+      "key": "mountain3",
+      "card": "Mountain",
+      "owner": "One",
+      "zone": "Battlefield",
+      "characteristics": {
+        "cost": "none",
+        "colors": [],
+        "types": [
+          "Land"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": [
+          "Mountain"
+        ]
+      }
+    },
+    {
+      "key": "mountain4",
+      "card": "Mountain",
+      "owner": "One",
+      "zone": "Battlefield",
+      "characteristics": {
+        "cost": "none",
+        "colors": [],
+        "types": [
+          "Land"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": [
+          "Mountain"
+        ]
+      }
+    },
+    {
+      "key": "mountain5",
+      "card": "Mountain",
+      "owner": "One",
+      "zone": "Battlefield",
+      "characteristics": {
+        "cost": "none",
+        "colors": [],
+        "types": [
+          "Land"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": [
+          "Mountain"
+        ]
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "key": "pyro",
+      "kind": "spell",
+      "shape": "creature",
+      "actor": "One"
+    }
+  ],
+  "operations": [
+    {
+      "op": "cast_divided",
+      "key": "pyro",
+      "actor": "One",
+      "assignments": [
+        {
+          "key": "bear",
+          "amount": 2
+        },
+        {
+          "key": "other",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "op": "grant",
+      "actor": "Two",
+      "colors": [
+        "Red"
+      ]
+    },
+    {
+      "op": "resolve"
+    },
+    {
+      "op": "cleanup"
+    }
+  ]
+}

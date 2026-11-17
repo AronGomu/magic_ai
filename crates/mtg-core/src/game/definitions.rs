@@ -4,6 +4,8 @@ use super::*;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub struct Definitions {
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    targeting_restrictions: BTreeMap<String, Vec<TargetingRestriction>>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     combat_damage_player_abilities: BTreeMap<String, Vec<CombatDamagePlayerAbility>>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     mill_watchers: BTreeMap<String, Vec<MillWatcher>>,
@@ -31,6 +33,41 @@ impl std::ops::Deref for Definitions {
     }
 }
 impl Definitions {
+    /// Printed hexproof/shroud of a permanent, not a continuous aura to future objects.
+    pub fn set_targeting_restrictions(
+        &mut self,
+        name: &str,
+        restrictions: Vec<TargetingRestriction>,
+    ) -> Result<(), Error> {
+        let definition = self.cards.get(name).ok_or(Error::Object)?;
+        if !definition.card_types().iter().any(|t| {
+            matches!(
+                t,
+                CardType::Creature
+                    | CardType::Land
+                    | CardType::Artifact
+                    | CardType::Enchantment
+                    | CardType::Planeswalker
+                    | CardType::Battle
+            )
+        }) {
+            return Err(Error::IllegalObject);
+        }
+        if restrictions.is_empty() {
+            self.targeting_restrictions.remove(name);
+        } else {
+            self.targeting_restrictions
+                .insert(name.into(), restrictions);
+        }
+        Ok(())
+    }
+    pub fn targeting_restrictions(&self, name: &str) -> &[TargetingRestriction] {
+        self.targeting_restrictions
+            .get(name)
+            .map(Vec::as_slice)
+            .unwrap_or_default()
+    }
+
     /// Atomically merge a disjoint catalogue, preserving every metadata field.
     /// Naming catalogues are independent of implementation and combine by union.
     /// Returns the first colliding card or orphaned metadata owner without mutation.
@@ -45,6 +82,7 @@ impl Definitions {
         // Exhaustive destructuring deliberately makes new metadata a compile-time
         // obligation here rather than silently dropping it during registration.
         let Self {
+            targeting_restrictions,
             combat_damage_player_abilities,
             mill_watchers,
             phase_watchers,
@@ -57,6 +95,11 @@ impl Definitions {
             legendary,
             nameable_cards,
         } = source;
+        for name in targeting_restrictions.keys() {
+            if !cards.contains_key(name) {
+                return Err(name.clone());
+            }
+        }
         for name in combat_damage_player_abilities.keys() {
             if !cards.contains_key(name) {
                 return Err(name.clone());
@@ -102,6 +145,8 @@ impl Definitions {
                 return Err(name.clone());
             }
         }
+        self.targeting_restrictions
+            .extend(targeting_restrictions.clone());
         self.combat_damage_player_abilities
             .extend(combat_damage_player_abilities.clone());
         self.mill_watchers.extend(mill_watchers.clone());
@@ -374,6 +419,7 @@ impl Definitions {
         self.nameable_cards.iter().map(String::as_str)
     }
     pub fn insert(&mut self, name: String, definition: Definition) -> Option<Definition> {
+        self.targeting_restrictions.remove(&name);
         self.combat_damage_player_abilities.remove(&name);
         self.mill_watchers.remove(&name);
         self.phase_watchers.remove(&name);
@@ -386,6 +432,7 @@ impl Definitions {
         self.cards.insert(name, definition)
     }
     pub fn remove(&mut self, name: &str) -> Option<Definition> {
+        self.targeting_restrictions.remove(name);
         self.combat_damage_player_abilities.remove(name);
         self.mill_watchers.remove(name);
         self.phase_watchers.remove(name);
@@ -415,6 +462,8 @@ impl Definitions {
         self.opening_battlefield
             .retain(|name| self.cards.contains_key(name));
         self.graveyard_replacements
+            .retain(|name, _| self.cards.contains_key(name));
+        self.targeting_restrictions
             .retain(|name, _| self.cards.contains_key(name));
         self.legendary.retain(|name| self.cards.contains_key(name));
         self.creature_subtypes
@@ -452,6 +501,7 @@ impl<const N: usize> From<[(String, Definition); N]> for Definitions {
 impl FromIterator<(String, Definition)> for Definitions {
     fn from_iter<T: IntoIterator<Item = (String, Definition)>>(cards: T) -> Self {
         Self {
+            targeting_restrictions: BTreeMap::new(),
             combat_damage_player_abilities: BTreeMap::new(),
             mill_watchers: BTreeMap::new(),
             phase_watchers: BTreeMap::new(),

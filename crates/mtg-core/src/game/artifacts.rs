@@ -44,7 +44,17 @@ impl Game<'_> {
         Ok(ArtifactActivationPrompt {
             actor,
             source,
-            targets: vec![Player::One, Player::Two],
+            targets: [Player::One, Player::Two]
+                .into_iter()
+                .filter(|p| {
+                    targeting::permits(
+                        self.definitions,
+                        &self.snapshot,
+                        &targeting::Source::object(self.definitions, &self.snapshot, actor, source),
+                        Target::Player(*p),
+                    )
+                })
+                .collect(),
         })
     }
 }
@@ -56,6 +66,14 @@ pub(super) fn activate(
     target: Player,
 ) -> Result<(), Error> {
     let ArtifactAbility::LookAndDelayedDraw { look, draw } = *ability(defs, s, actor, source)?;
+    if !targeting::permits(
+        defs,
+        s,
+        &targeting::Source::object(defs, s, actor, source),
+        Target::Player(target),
+    ) {
+        return Err(Error::Target);
+    }
     let source_card = s.state.objects[&source].card.clone();
     // A noncreature artifact may pay a tap cost on the turn it enters.
     s.state.objects.get_mut(&source).unwrap().tapped = true;
@@ -65,18 +83,11 @@ pub(super) fn activate(
     s.stack.push(Spell {
         object,
         controller: actor,
-        kind: SpellKind::Ability {
+        kind: SpellKind::TargetedAbility {
             source,
             source_card,
-            instructions: vec![
-                Instruction::LookAtLibrary {
-                    player: target,
-                    count: look,
-                },
-                Instruction::NextTurnUpkeep {
-                    instructions: vec![Instruction::Draw { count: draw }],
-                },
-            ],
+            target: Target::Player(target),
+            effect: Effect::LookAndDelayedDraw { look, draw },
         },
     });
     s.passes = 0;

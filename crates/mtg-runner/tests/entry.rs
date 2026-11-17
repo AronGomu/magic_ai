@@ -26,7 +26,7 @@ fn entry_scenarios_replay_source_lifetimes_suppression_and_apnap_order() {
     for source in CASES {
         let case: Case = serde_json::from_str(source).unwrap();
         let recording = rules::execute(&case, &defs).unwrap();
-        assert_eq!(recording.schema, 41);
+        assert_eq!(recording.schema, mtg_replay::rules::SCHEMA_VERSION);
         rules::verify(&recording, &defs).unwrap();
         assert_eq!(recording, rules::execute(&case, &defs).unwrap());
         if case.name == "wardenAPNAP" {

@@ -1,0 +1,4038 @@
+{
+  "name": "blueBlackFixedObjects",
+  "checkpoints": [
+    {
+      "label": "initial",
+      "objects": [
+        {
+          "key": "grant",
+          "card": "Veil of Summer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "G",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bear",
+          "card": "Balduvian Bears",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "other",
+          "card": "Craw Wurm",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Wurm"
+          ],
+          "cost": "4GG",
+          "power": 6,
+          "toughness": 4,
+          "damage": 0
+        },
+        {
+          "key": "future",
+          "card": "Grizzly Bears",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "blue_a",
+          "card": "Psionic Blast",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_a",
+          "card": "Soul Spike",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_a",
+          "card": "Shock",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_a",
+          "card": "Prodigal Sorcerer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_a",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "blue_b",
+          "card": "Psionic Blast",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_b",
+          "card": "Soul Spike",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_b",
+          "card": "Shock",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_b",
+          "card": "Prodigal Sorcerer",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_b",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_a",
+          "card": "Boomerang",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_b",
+          "card": "Boomerang",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        }
+      ],
+      "candidates": {
+        "blue_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "black_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "red_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "tim_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "bauble_a": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "blue_b": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "black_b": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "red_b": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "tim_b": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "bauble_b": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "bounce_a": [
+          "bauble_a",
+          "bauble_b",
+          "bear",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "bounce_b": [
+          "bauble_a",
+          "bauble_b",
+          "bear",
+          "other",
+          "tim_a",
+          "tim_b"
+        ]
+      },
+      "life": [
+        20,
+        20
+      ],
+      "mana": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "library_sizes": [
+        2,
+        2
+      ],
+      "stack_size": 0,
+      "allocations": []
+    },
+    {
+      "label": "1:grant",
+      "objects": [
+        {
+          "key": "grant",
+          "card": "Veil of Summer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "G",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bear",
+          "card": "Balduvian Bears",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "other",
+          "card": "Craw Wurm",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Wurm"
+          ],
+          "cost": "4GG",
+          "power": 6,
+          "toughness": 4,
+          "damage": 0
+        },
+        {
+          "key": "future",
+          "card": "Grizzly Bears",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "blue_a",
+          "card": "Psionic Blast",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_a",
+          "card": "Soul Spike",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_a",
+          "card": "Shock",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_a",
+          "card": "Prodigal Sorcerer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_a",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "blue_b",
+          "card": "Psionic Blast",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_b",
+          "card": "Soul Spike",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_b",
+          "card": "Shock",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_b",
+          "card": "Prodigal Sorcerer",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_b",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_a",
+          "card": "Boomerang",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_b",
+          "card": "Boomerang",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        }
+      ],
+      "candidates": {
+        "blue_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "black_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "red_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "tim_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "bauble_a": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "blue_b": [
+          "Player:Two",
+          "other",
+          "tim_b"
+        ],
+        "black_b": [
+          "Player:Two",
+          "other",
+          "tim_b"
+        ],
+        "red_b": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "tim_b": [
+          "Player:Two",
+          "other",
+          "tim_b"
+        ],
+        "bauble_b": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "bounce_a": [
+          "bauble_a",
+          "bauble_b",
+          "bear",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "bounce_b": [
+          "bauble_b",
+          "other",
+          "tim_b"
+        ]
+      },
+      "life": [
+        20,
+        20
+      ],
+      "mana": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "library_sizes": [
+        2,
+        2
+      ],
+      "stack_size": 0,
+      "allocations": []
+    },
+    {
+      "label": "2:enter",
+      "objects": [
+        {
+          "key": "grant",
+          "card": "Veil of Summer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "G",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bear",
+          "card": "Balduvian Bears",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "other",
+          "card": "Craw Wurm",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Wurm"
+          ],
+          "cost": "4GG",
+          "power": 6,
+          "toughness": 4,
+          "damage": 0
+        },
+        {
+          "key": "future",
+          "card": "Grizzly Bears",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "blue_a",
+          "card": "Psionic Blast",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_a",
+          "card": "Soul Spike",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_a",
+          "card": "Shock",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_a",
+          "card": "Prodigal Sorcerer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_a",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "blue_b",
+          "card": "Psionic Blast",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_b",
+          "card": "Soul Spike",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_b",
+          "card": "Shock",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_b",
+          "card": "Prodigal Sorcerer",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_b",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_a",
+          "card": "Boomerang",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_b",
+          "card": "Boomerang",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        }
+      ],
+      "candidates": {
+        "blue_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "black_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "red_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "tim_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "bauble_a": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "blue_b": [
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "black_b": [
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "red_b": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "tim_b": [
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "bauble_b": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "bounce_a": [
+          "bauble_a",
+          "bauble_b",
+          "bear",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "bounce_b": [
+          "bauble_b",
+          "future",
+          "other",
+          "tim_b"
+        ]
+      },
+      "life": [
+        20,
+        20
+      ],
+      "mana": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "library_sizes": [
+        2,
+        2
+      ],
+      "stack_size": 0,
+      "allocations": []
+    },
+    {
+      "label": "3:control",
+      "objects": [
+        {
+          "key": "grant",
+          "card": "Veil of Summer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "G",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bear",
+          "card": "Balduvian Bears",
+          "owner": "One",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "other",
+          "card": "Craw Wurm",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Wurm"
+          ],
+          "cost": "4GG",
+          "power": 6,
+          "toughness": 4,
+          "damage": 0
+        },
+        {
+          "key": "future",
+          "card": "Grizzly Bears",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "blue_a",
+          "card": "Psionic Blast",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_a",
+          "card": "Soul Spike",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_a",
+          "card": "Shock",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_a",
+          "card": "Prodigal Sorcerer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_a",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "blue_b",
+          "card": "Psionic Blast",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_b",
+          "card": "Soul Spike",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_b",
+          "card": "Shock",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_b",
+          "card": "Prodigal Sorcerer",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_b",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_a",
+          "card": "Boomerang",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_b",
+          "card": "Boomerang",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        }
+      ],
+      "candidates": {
+        "blue_a": [
+          "Player:One",
+          "Player:Two",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "black_a": [
+          "Player:One",
+          "Player:Two",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "red_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "tim_a": [
+          "Player:One",
+          "Player:Two",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "bauble_a": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "blue_b": [
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "black_b": [
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "red_b": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "tim_b": [
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "bauble_b": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "bounce_a": [
+          "bauble_a",
+          "bauble_b",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "bounce_b": [
+          "bauble_b",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ]
+      },
+      "life": [
+        20,
+        20
+      ],
+      "mana": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "library_sizes": [
+        2,
+        2
+      ],
+      "stack_size": 0,
+      "allocations": []
+    },
+    {
+      "label": "4:control",
+      "objects": [
+        {
+          "key": "grant",
+          "card": "Veil of Summer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "G",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bear",
+          "card": "Balduvian Bears",
+          "owner": "One",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "other",
+          "card": "Craw Wurm",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Wurm"
+          ],
+          "cost": "4GG",
+          "power": 6,
+          "toughness": 4,
+          "damage": 0
+        },
+        {
+          "key": "future",
+          "card": "Grizzly Bears",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "blue_a",
+          "card": "Psionic Blast",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_a",
+          "card": "Soul Spike",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_a",
+          "card": "Shock",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_a",
+          "card": "Prodigal Sorcerer",
+          "owner": "One",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_a",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "blue_b",
+          "card": "Psionic Blast",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_b",
+          "card": "Soul Spike",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_b",
+          "card": "Shock",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_b",
+          "card": "Prodigal Sorcerer",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_b",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_a",
+          "card": "Boomerang",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_b",
+          "card": "Boomerang",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        }
+      ],
+      "candidates": {
+        "blue_a": [
+          "Player:One",
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "black_a": [
+          "Player:One",
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "red_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "tim_a": [
+          "Player:One",
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "bauble_a": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "blue_b": [
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "black_b": [
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "red_b": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "tim_b": [
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ],
+        "bauble_b": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "bounce_a": [
+          "bauble_a",
+          "bauble_b",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "bounce_b": [
+          "bauble_b",
+          "bear",
+          "future",
+          "other",
+          "tim_a",
+          "tim_b"
+        ]
+      },
+      "life": [
+        20,
+        20
+      ],
+      "mana": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "library_sizes": [
+        2,
+        2
+      ],
+      "stack_size": 0,
+      "allocations": []
+    },
+    {
+      "label": "5:hand",
+      "objects": [
+        {
+          "key": "grant",
+          "card": "Veil of Summer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "G",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bear",
+          "card": "Balduvian Bears",
+          "owner": "One",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "other",
+          "card": "Craw Wurm",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Wurm"
+          ],
+          "cost": "4GG",
+          "power": 6,
+          "toughness": 4,
+          "damage": 0
+        },
+        {
+          "key": "future",
+          "card": "Grizzly Bears",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "blue_a",
+          "card": "Psionic Blast",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_a",
+          "card": "Soul Spike",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_a",
+          "card": "Shock",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_a",
+          "card": "Prodigal Sorcerer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_a",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "blue_b",
+          "card": "Psionic Blast",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_b",
+          "card": "Soul Spike",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_b",
+          "card": "Shock",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_b",
+          "card": "Prodigal Sorcerer",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_b",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_a",
+          "card": "Boomerang",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_b",
+          "card": "Boomerang",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        }
+      ],
+      "candidates": {
+        "blue_a": [
+          "Player:One",
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "black_a": [
+          "Player:One",
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "red_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "tim_a": [
+          "Player:One",
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "bauble_a": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "blue_b": [
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "black_b": [
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "red_b": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "tim_b": [
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "bauble_b": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "bounce_a": [
+          "bauble_a",
+          "bauble_b",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "bounce_b": [
+          "bauble_b",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ]
+      },
+      "life": [
+        20,
+        20
+      ],
+      "mana": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "library_sizes": [
+        2,
+        2
+      ],
+      "stack_size": 0,
+      "allocations": []
+    },
+    {
+      "label": "6:hand",
+      "objects": [
+        {
+          "key": "grant",
+          "card": "Veil of Summer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "G",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bear",
+          "card": "Balduvian Bears",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "other",
+          "card": "Craw Wurm",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Wurm"
+          ],
+          "cost": "4GG",
+          "power": 6,
+          "toughness": 4,
+          "damage": 0
+        },
+        {
+          "key": "future",
+          "card": "Grizzly Bears",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "blue_a",
+          "card": "Psionic Blast",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_a",
+          "card": "Soul Spike",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_a",
+          "card": "Shock",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_a",
+          "card": "Prodigal Sorcerer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_a",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "blue_b",
+          "card": "Psionic Blast",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_b",
+          "card": "Soul Spike",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_b",
+          "card": "Shock",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_b",
+          "card": "Prodigal Sorcerer",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_b",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_a",
+          "card": "Boomerang",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_b",
+          "card": "Boomerang",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        }
+      ],
+      "candidates": {
+        "blue_a": [
+          "Player:One",
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "black_a": [
+          "Player:One",
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "red_a": [
+          "Player:One",
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "tim_a": [
+          "Player:One",
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "bauble_a": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "blue_b": [
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "black_b": [
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "red_b": [
+          "Player:One",
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "tim_b": [
+          "Player:Two",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "bauble_b": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "bounce_a": [
+          "bauble_a",
+          "bauble_b",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "bounce_b": [
+          "bauble_b",
+          "future",
+          "other",
+          "tim_b"
+        ]
+      },
+      "life": [
+        20,
+        20
+      ],
+      "mana": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "library_sizes": [
+        2,
+        2
+      ],
+      "stack_size": 0,
+      "allocations": []
+    },
+    {
+      "label": "7:enter",
+      "objects": [
+        {
+          "key": "grant",
+          "card": "Veil of Summer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "G",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bear",
+          "card": "Balduvian Bears",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "other",
+          "card": "Craw Wurm",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Wurm"
+          ],
+          "cost": "4GG",
+          "power": 6,
+          "toughness": 4,
+          "damage": 0
+        },
+        {
+          "key": "future",
+          "card": "Grizzly Bears",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "blue_a",
+          "card": "Psionic Blast",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_a",
+          "card": "Soul Spike",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_a",
+          "card": "Shock",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_a",
+          "card": "Prodigal Sorcerer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_a",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "blue_b",
+          "card": "Psionic Blast",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_b",
+          "card": "Soul Spike",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_b",
+          "card": "Shock",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_b",
+          "card": "Prodigal Sorcerer",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_b",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_a",
+          "card": "Boomerang",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_b",
+          "card": "Boomerang",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        }
+      ],
+      "candidates": {
+        "blue_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "black_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "red_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "tim_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "bauble_a": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "blue_b": [
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "black_b": [
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "red_b": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "tim_b": [
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "bauble_b": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "bounce_a": [
+          "bauble_a",
+          "bauble_b",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "bounce_b": [
+          "bauble_b",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ]
+      },
+      "life": [
+        20,
+        20
+      ],
+      "mana": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "library_sizes": [
+        2,
+        2
+      ],
+      "stack_size": 0,
+      "allocations": []
+    },
+    {
+      "label": "8:cleanup",
+      "objects": [
+        {
+          "key": "grant",
+          "card": "Veil of Summer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "G",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bear",
+          "card": "Balduvian Bears",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "other",
+          "card": "Craw Wurm",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Wurm"
+          ],
+          "cost": "4GG",
+          "power": 6,
+          "toughness": 4,
+          "damage": 0
+        },
+        {
+          "key": "future",
+          "card": "Grizzly Bears",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "blue_a",
+          "card": "Psionic Blast",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_a",
+          "card": "Soul Spike",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_a",
+          "card": "Shock",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_a",
+          "card": "Prodigal Sorcerer",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_a",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "blue_b",
+          "card": "Psionic Blast",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "2U",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "black_b",
+          "card": "Soul Spike",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Black"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "5BB",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "red_b",
+          "card": "Shock",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "tim_b",
+          "card": "Prodigal Sorcerer",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Human",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "cost": "2U",
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        },
+        {
+          "key": "bauble_b",
+          "card": "Mishra\u0027s Bauble",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Artifact"
+          ],
+          "subtypes": [],
+          "cost": "0",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_a",
+          "card": "Boomerang",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bounce_b",
+          "card": "Boomerang",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Blue"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "UU",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        }
+      ],
+      "candidates": {
+        "blue_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "black_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "red_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "tim_a": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "bauble_a": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "blue_b": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "black_b": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "red_b": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "tim_b": [
+          "Player:One",
+          "Player:Two",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "bauble_b": [
+          "Player:One",
+          "Player:Two"
+        ],
+        "bounce_a": [
+          "bauble_a",
+          "bauble_b",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ],
+        "bounce_b": [
+          "bauble_a",
+          "bauble_b",
+          "bear",
+          "future",
+          "other",
+          "tim_b"
+        ]
+      },
+      "life": [
+        20,
+        20
+      ],
+      "mana": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "library_sizes": [
+        2,
+        2
+      ],
+      "stack_size": 0,
+      "allocations": []
+    }
+  ]
+}

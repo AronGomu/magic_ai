@@ -610,6 +610,7 @@ fn begin_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
 }
 fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     s.exile_play_permissions.clear();
+    s.targeting_grants.clear();
     for object in s.state.objects.values_mut() {
         object.temporary_stats = [0; 2];
     }

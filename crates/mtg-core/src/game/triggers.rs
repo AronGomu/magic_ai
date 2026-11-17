@@ -566,7 +566,7 @@ fn targets(defs: &Definitions, s: &Snapshot, trigger: &Spell) -> Vec<Target> {
     let SpellKind::PendingTargetedTrigger { effect, .. } = &trigger.kind else {
         return vec![];
     };
-    casting::legal_targets(defs, s, effect)
+    casting::legal_targets(defs, s, &targeting::Source::stack(defs, s, trigger), effect)
         .into_iter()
         .filter(|target| match (effect, target) {
             (Effect::ReturnGraveyardSpell, Target::Object(id)) => s

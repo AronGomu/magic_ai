@@ -11,6 +11,12 @@ pub enum SpellTiming {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Instruction {
+    /// Fixed current objects (CR 611.2c); later entrants are not included.
+    GrantTargetingRestrictionUntilEndOfTurn {
+        restriction: TargetingRestriction,
+        player: bool,
+        permanents: bool,
+    },
     EachOpponentLosesLife {
         amount: u16,
     },
@@ -547,7 +553,7 @@ impl<'a> Game<'a> {
             Pending::CopyTarget {
                 original,
                 remaining,
-                ..
+                card,
             } => ResolutionPrompt::CopyTarget {
                 actor,
                 original: original.clone(),
@@ -555,6 +561,7 @@ impl<'a> Game<'a> {
                 targets: casting::legal_targets(
                     self.definitions,
                     &self.snapshot,
+                    &targeting::Source::card(self.definitions, actor, card),
                     replicate::target(original)?.0,
                 ),
             },
@@ -700,6 +707,14 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 s.state
                     .add_player_counters(player, kind, amount)
                     .map_err(|_| Error::Capacity)?;
+                None
+            }
+            Some(Instruction::GrantTargetingRestrictionUntilEndOfTurn {
+                restriction,
+                player,
+                permanents,
+            }) => {
+                targeting::grant(s, actor, restriction, player, permanents);
                 None
             }
             Some(Instruction::Radiation) => {
