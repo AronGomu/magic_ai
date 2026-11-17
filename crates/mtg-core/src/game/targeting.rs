@@ -23,7 +23,7 @@ impl Source {
     pub(super) fn card(defs: &Definitions, controller: Player, card: &str) -> Self {
         Self {
             controller,
-            colors: defs[card].colors(),
+            colors: defs.colors(card),
         }
     }
     pub(super) fn object(

@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Invasion of Belenon // Belenon War Anthem",
+    "url": "https://api.scryfall.com/cards/mom/20",
+    "sha256": "1a29be2db9ebbdd9f2d0a4c6bff1e61abd3302365195001e828d79ddce45774d",
+    "path": "artifacts/m06/sources/Belenon-02.json"
+  },
+  {
+    "name": "Gideon Jura",
+    "url": "https://api.scryfall.com/cards/roe/21",
+    "sha256": "805ecf016c01a34da76cbc861b19580739f6d073fb433beebf404c126dc8f029",
+    "path": "artifacts/m06/sources/Gideon-02.json"
+  }
+]

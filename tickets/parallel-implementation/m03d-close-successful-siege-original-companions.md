@@ -43,3 +43,11 @@ an empty enchantment or a fake creature/artifact planeswalker.
 ## Blocks
 
 - [M03](m03-support-planeswalker-and-battle-damage-targets.md)
+
+## M06 companion seam handoff
+
+The bounded M06 [implementation report](../../docs/m06/REPORT.md) documents the
+indicator/controller-anthem registration APIs and explicit multi-layer animation
+evaluator. Its final Belenon companion comparison is not an exact Rust
+translation of `testDefeated`; Gideon activation, expiry, prevention and damage
+routing remain pending. This link changes no M03D acceptance or historical seal.

@@ -124,7 +124,7 @@ pub(super) fn alternative_prompt(
                     o.id != spell
                         && o.zone == Zone::Hand
                         && o.owner == actor
-                        && defs[&o.card].colors().contains(color)
+                        && defs.colors(&o.card).contains(color)
                 })
                 .map(|o| o.id)
                 .collect();

@@ -21,3 +21,12 @@ Status: proposed; missing or partial reusable behavior, not a claim that every b
 ## Blocks
 
 [CARD01](card01-qualify-abrade-for-the-featured-izzet-matchup.md), [CARD05](card05-qualify-consign-to-memory-for-the-featured-izzet-matchup.md), [CARD06](card06-qualify-cori-steel-cutter-for-the-featured-izzet-matchup.md), [CARD07](card07-qualify-daze-for-the-featured-izzet-matchup.md), [CARD08](card08-qualify-dragon-s-rage-channeler-for-the-featured-izzet-matchup.md), [CARD10](card10-qualify-flow-state-for-the-featured-izzet-matchup.md), [CARD11](card11-qualify-force-of-negation-for-the-featured-izzet-matchup.md), [CARD12](card12-qualify-force-of-will-for-the-featured-izzet-matchup.md), [CARD13](card13-qualify-gilded-drake-for-the-featured-izzet-matchup.md), [CARD14](card14-qualify-hydroblast-for-the-featured-izzet-matchup.md), [CARD15](card15-qualify-island-for-the-featured-izzet-matchup.md), [CARD16](card16-qualify-karakas-for-the-featured-izzet-matchup.md), [CARD20](card20-qualify-mountain-for-the-featured-izzet-matchup.md), [CARD23](card23-qualify-price-of-progress-for-the-featured-izzet-matchup.md), [CARD24](card24-qualify-pyroblast-for-the-featured-izzet-matchup.md), [CARD25](card25-qualify-pyrokinesis-for-the-featured-izzet-matchup.md), [CARD27](card27-qualify-stormchaser-s-talent-for-the-featured-izzet-matchup.md), [CARD28](card28-qualify-thundering-falls-for-the-featured-izzet-matchup.md), [CARD29](card29-qualify-torpor-orb-for-the-featured-izzet-matchup.md), [CARD30](card30-qualify-unholy-heat-for-the-featured-izzet-matchup.md), [CARD31](card31-qualify-volcanic-island-for-the-featured-izzet-matchup.md), [CARD32](card32-qualify-wasteland-for-the-featured-izzet-matchup.md).
+
+## Partial implementation handoff
+
+A bounded explicit-effect evaluator and live indicator/controller-anthem companion
+APIs are delivered in [the M06 report](../../docs/m06/REPORT.md), with exact fresh
+execution receipts linked there. All acceptance boxes remain open: general
+runtime layer installation, affected consumer routing and the listed native
+lifecycle comparisons are pending. No historical seal, card or deck status is
+changed, and this does not close M03D's exact-original obligations.

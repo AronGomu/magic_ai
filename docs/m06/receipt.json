@@ -1,0 +1,159 @@
+{
+  "status": "partial implementation; acceptance and independent review pending",
+  "base": "dd9ad16b9d64b74ce1a3f791d9331e6aed274293",
+  "branch": "t3/characteristic-control-dependencies",
+  "evidence_root": "/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06",
+  "checks": [
+    {
+      "command": "cargo test -p mtg-core --lib",
+      "exit_code": 101,
+      "log": "logs/01-core-compile.log",
+      "limitation": "first failed-source snapshot unavailable"
+    },
+    {
+      "command": "cargo test --workspace",
+      "exit_code": 143,
+      "log": "logs/02-workspace.log",
+      "limitation": "interim source; all reported harnesses passed, command status is not a clean pass"
+    },
+    {
+      "command": "cargo fmt --all",
+      "exit_code": 0,
+      "log": "logs/05-fmt.log"
+    },
+    {
+      "command": "cargo test --workspace --lib",
+      "exit_code": 0,
+      "log": "logs/06-final-libraries.log",
+      "passed": 303,
+      "ignored": 8
+    },
+    {
+      "command": "cargo clippy --workspace --all-targets -- -D warnings",
+      "exit_code": 0,
+      "log": "logs/07-clippy.log"
+    },
+    {
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "log": "logs/08-fmt-check.log"
+    },
+    {
+      "command": "python tools/run_m06_rust.py <fresh core test executable>",
+      "exit_code": 0,
+      "receipt": "rust-receipt.json",
+      "passed": 1
+    },
+    {
+      "command": "python tools/run_m06_native.py artifacts/m06/native",
+      "exit_code": 0,
+      "context": "native-context.json",
+      "execution": "native-execution.json",
+      "junit": "native-junit.xml",
+      "passed": 1
+    },
+    {
+      "command": "python tools/verify_m06_native.py artifacts/m06/native artifacts/m06/rust/belenon.json artifacts/m06/comparison.json",
+      "exit_code": 0,
+      "result": "comparison.json"
+    },
+    {
+      "command": "python -m unittest discover -s tools -p test_m06_native.py -v",
+      "exit_code": 0,
+      "log": "logs/12-negative-gates-expanded.log",
+      "passed": 5
+    }
+  ],
+  "build_released": true,
+  "owned_build_test_processes": [],
+  "focus": {
+    "graphical_checks_run": false,
+    "host_input_used": false,
+    "native": "DISPLAY/WAYLAND_DISPLAY/WAYLAND_SOCKET removed; java.awt.headless=true; QT offscreen",
+    "rust": "default features; no native windows"
+  },
+  "final_core_source_archive": {
+    "path": "/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06/final-core-source.tar",
+    "sha256": "5919406ae1ba8d284d1eab7c13cd7880cae7500e32b13edb1a3774e261c2b81b"
+  },
+  "rust_source_manifest": {
+    "path": "/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06/rust/sources.json",
+    "sha256": "4267d677028b9ce2f0837d28c4458cba394b2cb5aa1e6b09a221f81f4f966172"
+  },
+  "workspace_binary_manifest": {
+    "target/debug/deps/b01_live-ae87d8de9f5a34bd": {
+      "path": "artifacts/m06/workspace-binaries/b01_live-ae87d8de9f5a34bd",
+      "sha256": "4e08c9cc7bd044ac30b158bc4938ccc1bb066ba7dd3ee87488b1945411ce6419"
+    },
+    "target/debug/deps/m02_live-f7eb22400e80a417": {
+      "path": "artifacts/m06/workspace-binaries/m02_live-f7eb22400e80a417",
+      "sha256": "6a648a40a390a9502c22d1356f6578ce8c4ed868c645a2c2619af646467911f8"
+    },
+    "target/debug/deps/m03b_live-9a3208d0293ff9d2": {
+      "path": "artifacts/m06/workspace-binaries/m03b_live-9a3208d0293ff9d2",
+      "sha256": "4ef55c36968362b7b1e22b65a035c5b349b9ae5db913c596933b460e1d003c59"
+    },
+    "target/debug/deps/veil_live-4a15d98f8050a4df": {
+      "path": "artifacts/m06/workspace-binaries/veil_live-4a15d98f8050a4df",
+      "sha256": "7ffaed3514c0ef9c2762a82132fecc0cb0bde003aa5350ac3909234b27ecf869"
+    },
+    "target/debug/deps/veil_loyalty_live-1b25d31944b2dbe1": {
+      "path": "artifacts/m06/workspace-binaries/veil_loyalty_live-1b25d31944b2dbe1",
+      "sha256": "5f38a10818dafc79bd79843ab277add9883c490caef27b8a49df90d4d7d4f806"
+    },
+    "target/debug/deps/mtg_core-321a3ca29abd93b9": {
+      "path": "artifacts/m06/workspace-binaries/mtg_core-321a3ca29abd93b9",
+      "sha256": "b4b538e1b07c8e6b74b50af19c57c3150d13693c97cc633014aeaa8d2059688c"
+    },
+    "target/debug/deps/mtg_desktop-28ebf79112ce1dbd": {
+      "path": "artifacts/m06/workspace-binaries/mtg_desktop-28ebf79112ce1dbd",
+      "sha256": "6099fdda4e7df1506547c0fc49ce42fd0d57b60fd0059d461c6be665e10190ee"
+    },
+    "target/debug/deps/mtg_desktop-2df7e5f8798864b9": {
+      "path": "artifacts/m06/workspace-binaries/mtg_desktop-2df7e5f8798864b9",
+      "sha256": "711e547aa8b42c4812656e13c8058081594f5f4360bdb07ccd2910b3e5e6e9ce"
+    },
+    "target/debug/deps/mtg_desktop-94b832197f9f6e15": {
+      "path": "artifacts/m06/workspace-binaries/mtg_desktop-94b832197f9f6e15",
+      "sha256": "2a0e71e68a26baeb4869588c0eade1fdaeb5bb6cd95aa9d9f505dbb0238157fc"
+    },
+    "target/debug/mtg-desktop-worker": {
+      "path": "artifacts/m06/workspace-binaries/mtg-desktop-worker",
+      "sha256": "29187aa482e4c1d28d56d83a25eee5183e1b95b75c09558f26b97f0604282d87"
+    }
+  },
+  "native_receipt_sha256": "87f5626bfa05d1faf9c12d38200827fd7747c6137f031a58ddf8ea784a7fe24e",
+  "native_compiled_class_count": 52823,
+  "original_translation_credit": 0,
+  "qualification_credit": 0,
+  "document_hashes": {
+    "REPORT.md": "b3c4bcb7381c4fd034dd03019f15e1209d9a1eec3a3e7e08534d2a8f8cb66ca8",
+    "rust-receipt.json": "d0e10313c1417bfa13b48bcaf03f57253ac3830317cbee46c4b3833d1f0e778f",
+    "native-preparation.json": "a03e43dbe78c5cf77260d3530b01e8afcc05b940992c9c591130b6cdc48d7f97",
+    "native-context.json": "26cd58be33e59c490333d19d5b6bf30a4fa68afb2c39034a2f95840d3a93e1a1",
+    "native-execution.json": "b02f68dbf78176a45c57bc071ba00a723795b68ead379522a9f1846b2bf2c3bd",
+    "native-toolchain.json": "fac71c5a707376ca57c34cb3e692fae1a3196dbced51a7d58c7fb3233b5a9398",
+    "native-dependencies.json": "521ad542d5ad3f55a543dac6576516dd67f679b5aebf7e429dcdecfd15aee92f",
+    "native-junit.xml": "229d2831cee1b13ea8a63640c414a6125e130d408a57d11ced9ee98cb06b2a10",
+    "native-receipt.json.gz": "0092d037f5be27ac3a804819dfdaff70f37ae61998a02109e390fbae99fe8f6d",
+    "native-sources.json.gz": "d2dcd66ff436867cd3dedc9ace1f4cab321e513ef905f60bfcd7be0c0c06e065",
+    "comparison.json": "7192f4cfe55663b32d94a9b28cb145cadfb9c9bbf045b4f26f3af90fc5517ed2",
+    "toolchain.json": "d416adb9e4f4fff4de11262e048b5b09401b43fafdfa5446d623945083c9c06e",
+    "sources/Belenon-02.json": "1a29be2db9ebbdd9f2d0a4c6bff1e61abd3302365195001e828d79ddce45774d",
+    "sources/Gideon-02.json": "805ecf016c01a34da76cbc861b19580739f6d073fb433beebf404c126dc8f029",
+    "sources/oracle-pins.json": "a9a8bfb3150e80d6f5f7b7d4ea93464b61e765e14e98b635ea27aaabfcbb9c33",
+    "sources/oracle-attempt-02.json": "fe48a590958a77d24560cb12125ca4ec027859814a7e039b702cc87eb0d60618",
+    "sources/pins.json": "ba9009dfd3e48f976e8ebe74e8e94358cd0ad30468e45fda15a08e4ca3346cf6",
+    "logs/01-core-compile.log": "b7eac696d11fa666e2856a0b556e4e283a3593c8fad635138598a47ed9a3d80e",
+    "logs/02-workspace.log": "33823f0ffd754cc1515049a579e8cc38fe1a487e4c8e56ba7b98b6b99a46bf73",
+    "logs/05-fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/06-final-libraries.log": "9f1e4ccebe83597521506e7c8a99eb13c4c64ec3c28d0504947316ac1e8f23eb",
+    "logs/07-clippy.log": "c9d9247be2b6bcb1bdcabe09810135d2784925a69472e6db255efd17fde4fd3a",
+    "logs/08-fmt-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/native-maven.log": "04fc6a7e9968ceee2854baa5da1bb8605b3420911271bb41d5bf208434372e5d",
+    "logs/10-comparison.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/11-negative-gates.log": "f1b7937ff4ed6dcd58864ebe8b9ec70ead0a11185effaf4a74ead167dd4ce594",
+    "logs/12-negative-gates-expanded.log": "45ebe1cc3b9179f7f267f25d9ef0fdfd72e78222a85d752e5b4ac353d3732fd5"
+  },
+  "whitespace_check": "passed for crates, tools, tickets and report; raw evidence preserves original whitespace"
+}

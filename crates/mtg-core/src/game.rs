@@ -39,6 +39,7 @@ pub use named::{
 mod divided;
 pub use divided::{DamageAllocation, DividedDamagePrompt};
 mod characteristics;
+pub mod layers;
 use characteristics::creature_stats;
 pub use characteristics::{Condition, ConditionalCreatureEffect, CreatureAbilities, DamageAmount};
 mod classes;
@@ -1522,9 +1523,9 @@ impl<'a> Game<'a> {
                                                     .mana_value()
                                                     <= limit
                                             }
-                                            Effect::DestroyIfColor { color } => self.definitions
-                                                [&s.state.objects[&id].card]
-                                                .colors()
+                                            Effect::DestroyIfColor { color } => self
+                                                .definitions
+                                                .colors(&s.state.objects[&id].card)
                                                 .contains(&color),
                                             _ => true,
                                         };
@@ -1707,8 +1708,8 @@ fn counter_target(
         return Err(Error::Target);
     };
     if let Effect::CounterIfColor { color } = effect
-        && !definitions[&s.state.objects.get(&id).ok_or(Error::Target)?.card]
-            .colors()
+        && !definitions
+            .colors(&s.state.objects.get(&id).ok_or(Error::Target)?.card)
             .contains(color)
     {
         return Ok(());
@@ -1789,7 +1790,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield))
         }
         Effect::CounterTriggeredOrColorless => {
-            matches!(target, Target::Object(id) if s.stack.iter().any(|item| item.object == id && (item.kind.is_triggered_ability() || (!item.kind.is_ability() && s.state.objects.get(&id).is_some_and(|o| definitions[&o.card].colors().is_empty())))))
+            matches!(target, Target::Object(id) if s.stack.iter().any(|item| item.object == id && (item.kind.is_triggered_ability() || (!item.kind.is_ability() && s.state.objects.get(&id).is_some_and(|o| definitions.colors(&o.card).is_empty())))))
         }
         Effect::CounterAbility => {
             matches!(target,Target::Object(id) if s.stack.iter().any(|item|item.object==id && item.kind.is_ability()))

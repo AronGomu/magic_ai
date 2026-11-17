@@ -1,5 +1,6 @@
 //! Printed types and supported self-modifiers, evaluated from current state.
-//! This is not a general continuous-effect layer/dependency system.
+//! See `layers` for the separate explicit-effect evaluator; runtime self modifiers
+//! remain bounded to the producers below.
 use super::*;
 
 impl Definition {
@@ -290,6 +291,16 @@ pub(super) fn creature_stats(
         {
             power += i32::from(p);
             toughness += i32::from(t);
+        }
+    }
+    if defs.has_controller_anthems() {
+        for source in state.objects.values().filter(|source| {
+            source.zone == Zone::Battlefield && source.controller == object.controller
+        }) {
+            if let Some([p, t]) = defs.controller_anthem(&source.card) {
+                power += i32::from(p);
+                toughness += i32::from(t);
+            }
         }
     }
     Some((power, toughness))
@@ -656,5 +667,69 @@ mod tests {
                 );
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod m06_tests {
+    use super::*;
+    #[test]
+    fn m06_belenon_companion_and_metadata_roundtrip() {
+        let mut defs = Definitions::from([
+            (
+                "Belenon War Anthem".into(),
+                Definition::Enchantment {
+                    static_abilities: Default::default(),
+                    cost: Default::default(),
+                    enter_triggers: vec![],
+                    cast_triggers: vec![],
+                },
+            ),
+            (
+                "Knight Token".into(),
+                Definition::TokenCreature {
+                    additional_types: Default::default(),
+                    stats: Stats::Fixed {
+                        power: 2,
+                        toughness: 2,
+                    },
+                    colors: [Color::White, Color::Blue].into(),
+                    subtypes: ["Knight".into()].into(),
+                    keywords: [Keyword::Vigilance].into(),
+                    abilities: Default::default(),
+                },
+            ),
+        ]);
+        defs.set_color_indicator("Belenon War Anthem", [Color::White].into())
+            .unwrap();
+        defs.set_controller_anthem("Belenon War Anthem", [1, 1])
+            .unwrap();
+        let mut merged = Definitions::default();
+        merged.extend_disjoint(&defs).unwrap();
+        let defs: Definitions =
+            serde_json::from_str(&serde_json::to_string(&merged).unwrap()).unwrap();
+        let mut state = State::default();
+        let anthem = state
+            .insert("Belenon War Anthem".into(), Player::One, Zone::Battlefield)
+            .unwrap();
+        let knight = state
+            .insert("Knight Token".into(), Player::One, Zone::Battlefield)
+            .unwrap();
+        state.objects.get_mut(&knight).unwrap().token = true;
+        let (power, toughness) = creature_stats(&defs, &state, knight).unwrap();
+        let result = serde_json::json!({"anthem_white":defs.colors("Belenon War Anthem").contains(&Color::White),"anthem_enchantment":defs["Belenon War Anthem"].card_types().contains(&CardType::Enchantment),"power":power,"toughness":toughness});
+        assert_eq!(
+            result,
+            serde_json::json!({"anthem_white":true,"anthem_enchantment":true,"power":3,"toughness":3})
+        );
+        if let Some(out) = std::env::var_os("MAGIC_M06_OUTPUT") {
+            std::fs::write(out, serde_json::to_vec_pretty(&result).unwrap()).unwrap();
+        }
+        state.objects.get_mut(&anthem).unwrap().controller = Player::Two;
+        assert_eq!(creature_stats(&defs, &state, knight), Some((2, 2)));
+        state.objects.get_mut(&knight).unwrap().controller = Player::Two;
+        assert_eq!(creature_stats(&defs, &state, knight), Some((3, 3)));
+        state.move_object(anthem, Zone::Hand).unwrap();
+        assert_eq!(creature_stats(&defs, &state, knight), Some((2, 2)));
     }
 }
