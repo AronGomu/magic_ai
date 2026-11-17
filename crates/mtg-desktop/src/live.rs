@@ -600,6 +600,18 @@ mod interruption_tests {
         assert!(write_new(&path, &cancelled, |_| Ok(())).is_err());
         assert_eq!(std::fs::read(&path).unwrap(), b"complete");
         assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1);
+        let panic_path = dir.join("unpublished-panic.json");
+        assert!(
+            std::panic::catch_unwind(|| {
+                let _ = write_new(&panic_path, &cancelled, |w| {
+                    w.write_all(b"partial before unwind").unwrap();
+                    panic!("injected export failure");
+                });
+            })
+            .is_err()
+        );
+        assert!(!panic_path.exists());
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1);
         std::fs::remove_dir_all(dir).unwrap();
     }
 }
