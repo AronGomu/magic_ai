@@ -1,6 +1,6 @@
 # M03B — Route Siege casts through shared host decisions
 
-Status: proposed; explicit unimplemented full-M03 blocker. Owner: P03 with M03.
+Status: implemented and executed; parent acceptance review pending. Full M03 remains gated on parent review and M03C/D. Owner: P03 with M03.
 
 ## Required implementation
 
@@ -39,3 +39,37 @@ reinterpret the new choice as an unrelated existing resolution form.
 ## Blocks
 
 - [M03](m03-support-planeswalker-and-battle-damage-targets.md)
+
+## Implementation handoff
+
+Shared Siege root/staged prompt, bounded bot and human form routing are prepared,
+with focused Session/replay/identity/forms assertions. See [M03B report](../../docs/M03B.md)
+and [non-native receipt](../../docs/m03b-validation.json) for exact executed checks
+and explicit remaining test/acceptance gaps. No native build or acceptance claim:
+VEIL retains exclusive BUILD. No main merge or remote PR. No unapplied retro.
+
+## Parent-review continuation
+
+Added complete seeded, admitted Siege Session vs actual U02 Worker/export tests
+for both human seats, invalid/stale/inspection parity, cancellation and fresh
+recovery, real source-destruction/front-return/transformed-return reentry replay,
+and actual PlayApp paid-cast mana refresh. The original private-checkpoint tests
+remain focused supplements. Required assertions are now written; none of these
+new Rust tests has executed while VEIL owns BUILD. Source review may still expose
+compile/runtime defects. Exact pending commands and provenance are in the
+[M03B continuation report](../../docs/M03B.md#parent-review-continuation-concrete-host-coverage);
+[new non-native evidence](../../docs/m03b-host-validation.json) preserves the
+formatting failure and later passing checks without overwriting prior receipts.
+
+## Executed native handoff
+
+The prepared Siege tests now execute successfully, including complete seeded
+Session/actual U02 Worker/export parity for both seats, invalid/stale/inspection,
+cancellation/recovery, real source death/reentry replay and actual paid-form
+refresh. Accepted VEIL main `a7aa911c` was merged as `d3a198f9`; both Siege and
+loyalty/private-choice paths pass integrated host tests and all-feature Clippy.
+See [native report](../../docs/M03B_NATIVE.md),
+[integrated receipt](../../docs/m03b-native-validation.json) and the preserved
+[pre-VEIL receipt](../../docs/m03b-native-pre-veil.json). All failed attempts remain
+retained. Matched helper/clients/test executables are frozen. BUILD released;
+no main merge, remote PR, whole-card/deck promotion or unapplied retro.

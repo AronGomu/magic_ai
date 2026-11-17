@@ -1,0 +1,789 @@
+{
+  "status": "executable validation complete on accepted-VEIL integration; parent acceptance review pending",
+  "sealed_utc": "2026-11-17T14:58:42.451911+00:00",
+  "build_slot": "released; no owned native test/helper left",
+  "bases": {
+    "pre_veil_checkpoint": "56f942a1",
+    "pre_veil_main": "73d32a9a",
+    "accepted_veil_main": "a7aa911c708f1c20aa1624b14808a42a8ba8012a",
+    "integration_merge": "d3a198f9f058346270f05f896659674c76556a7a",
+    "final_commit": "reported separately after commit to avoid self-reference"
+  },
+  "scope": {
+    "pre_veil": "702 default-workspace cases across successful partitioned runs, 33 final offscreen executions, 442 Python tests; original failed workspace command retained",
+    "integrated_core_cards_policy_replay_passed": 488,
+    "final_core_unit_tests_passed": 238,
+    "selected_runner_and_sessions_passed": 14,
+    "offscreen_host_executions_passed": 43,
+    "offscreen_child_only_ignored": 24,
+    "guarded_package_selected_cases_passed": 12,
+    "guarded_package_child_only_ignored": 8,
+    "focused_python_passed": 26,
+    "strict_clippy": "workspace/all-target/all-features passed",
+    "formatting": "passed",
+    "whole_integrated_workspace_rerun_claimed": false
+  },
+  "checks": {
+    "build-01": {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-desktop",
+        "--features",
+        "gui-tests",
+        "--bins"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/build-01/receipt.json",
+      "sha256": "0ee809490267f431a6e7d58f797711638c0ab505469fd1d10166c49f45d6c597",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/build-01/output.log",
+      "log_sha256": "53f2a803bd854c1ad28699e14668223890dcedaf92bf59185357f9c582fc62a6"
+    },
+    "clippy-01": {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui-tests",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 101,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/clippy-01/receipt.json",
+      "sha256": "1f9fb4689a2ce911196e7f46bf039129d207e8dc87472cce989ac4dac016ab80",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/clippy-01/output.log",
+      "log_sha256": "aa907d183e08d3142daa11771e3fe6b3ab9aa6f25b50d3231c6e7da0b7c25e81"
+    },
+    "clippy-02": {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui-tests",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/clippy-02/receipt.json",
+      "sha256": "b65c6471f4377ac69a5fd840b87f31af50da82705fcf9b2bdc9ab6c33e93167a",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/clippy-02/output.log",
+      "log_sha256": "7318c9e38f935049d38b91b87ddb703201b23a4929763d4933bb3368e2ac4db6"
+    },
+    "clippy-all-features-01": {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/clippy-all-features-01/receipt.json",
+      "sha256": "1c17f0088378f4d61944a5c6582dc6cf0d404d0c8a562e97e9440bff42ff973f",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/clippy-all-features-01/output.log",
+      "log_sha256": "b8068ae319765d704c66f0265ad931415b584eb4eac89d2bbdac173be7204de0"
+    },
+    "compile-host-01": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-desktop",
+        "--features",
+        "gui-tests",
+        "--test",
+        "m03b",
+        "--test",
+        "m03b_live",
+        "--test",
+        "veil_forms",
+        "--test",
+        "veil_live",
+        "--test",
+        "veil_loyalty_live",
+        "--test",
+        "play_gui",
+        "--test",
+        "replay_process_gui",
+        "--test",
+        "m01_forms",
+        "--test",
+        "decision_forms",
+        "--no-run"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/compile-host-01/receipt.json",
+      "sha256": "3f50990d8a57b280956f096a34661b694ec5ae5dde438aafb75abf4548b0cd35",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/compile-host-01/output.log",
+      "log_sha256": "0d071d74fb9402a8e9e80c7999c09ccbf99b0b0e1682aa356f43cf047bfb96f8"
+    },
+    "core-cards-replay-01": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-core",
+        "-p",
+        "mtg-cards",
+        "-p",
+        "mtg-policy",
+        "-p",
+        "mtg-replay",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/core-cards-replay-01/receipt.json",
+      "sha256": "8510b61e8aad05b06a29d96a34252f521f62e22f461239d42a55b530665300c0",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/core-cards-replay-01/output.log",
+      "log_sha256": "6aef6caecc56fc2b453aa66b2f56ed73f9d60424ef516d0edc014ec14f5a5f4f"
+    },
+    "core-final-01": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-core",
+        "--lib",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/core-final-01/receipt.json",
+      "sha256": "74e5cbec1edbe6ac37636130fdf7645382e103fa20768116307165d564b07cbb",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/core-final-01/output.log",
+      "log_sha256": "a961d5c8428081675b423eab8cfffbac96d34e616a8f7c91413da85b3ec8e4fb"
+    },
+    "diff-final-01": {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/diff-final-01/receipt.json",
+      "sha256": "949f9f0450f92d35322e108b24a47421446cefaf81970d163a76c19a8d947a6c",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/diff-final-01/output.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fmt-01": {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/fmt-01/receipt.json",
+      "sha256": "704ab9f5a63f23895fb108226d8d8a79d8b669d3f14a525cb0726049eb7bc62e",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/fmt-01/output.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fmt-final-01": {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/fmt-final-01/receipt.json",
+      "sha256": "32f3093c29195d231266d7288bfbd1294042214c6911854f2df9cff78a9eed81",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/fmt-final-01/output.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guarded-package-build-01": {
+      "argv": [
+        "python3",
+        "tools/run_veil_hosts.py",
+        "build",
+        "artifacts/m03b/integrated-veil-01/guarded-package-01"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/guarded-package-build-01/receipt.json",
+      "sha256": "149139fddbaa2702ed00db53c72beb12192135a6e83fcc5cb0f7f73823909e9b",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/guarded-package-build-01/output.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guarded-package-run-01": {
+      "argv": [
+        "python3",
+        "tools/run_veil_hosts.py",
+        "run",
+        "artifacts/m03b/integrated-veil-01/guarded-package-01",
+        "artifacts/m03b/integrated-veil-01/guarded-siege-run-01",
+        "--target",
+        "test-test-m03b_live",
+        "--target",
+        "test-test-veil_forms"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/guarded-package-run-01/receipt.json",
+      "sha256": "efeacfcee5682408ca51c7aa445b23283660a2f0aaa196fcfd01cca516ce499c",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/guarded-package-run-01/output.log",
+      "log_sha256": "c0d51cee816e31edfa2da8f1367e84a669fb0e4581f59ed2ee1397c7068b0891"
+    },
+    "guards-compile-01": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-core",
+        "--lib",
+        "--no-run"
+      ],
+      "exit_code": 101,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/guards-compile-01/receipt.json",
+      "sha256": "ba30642e54e3e07ea49f0e499679ef2e64de9737ce7496a5c208810111627b4e",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/guards-compile-01/output.log",
+      "log_sha256": "9b785f0e3dfa8f7b17f33fcc005aa19f3d151241b343ff6e9c1208fe6f3b54ef"
+    },
+    "guards-compile-02": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-core",
+        "--lib",
+        "--no-run"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/guards-compile-02/receipt.json",
+      "sha256": "d0bfe547f5188c2db72728433d9a04f99ef39671a27113389e30c358ed03c661",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/guards-compile-02/output.log",
+      "log_sha256": "ba806aa4a6e9f011ab9c3ccde400f44faa0d1f581ab7440fb44fa0151ece413b"
+    },
+    "host-decision_forms-01": {
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/decision_forms-7133f7ed39d0dfbf",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-decision_forms-01/receipt.json",
+      "sha256": "ea37169eaad141955f0e3b728e46aedcd2dcdc4bf60449557794fc9325f822ff",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-decision_forms-01/output.log",
+      "log_sha256": "26495d6c36f864eba4a6ce6ca8a31b2cd5b6d352029ef5ad212dee0b333775ab"
+    },
+    "host-m01_forms-01": {
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/m01_forms-cf703b03481ba498",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-m01_forms-01/receipt.json",
+      "sha256": "27459e95f9a4797db5d29ead115c0d77d6dbd4754bad873989ff8c9d20357f38",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-m01_forms-01/output.log",
+      "log_sha256": "34ef973a2fb574fcc9083eca25df404f6f59af40f483f3a4c7477525d90628b0"
+    },
+    "host-m03b-01": {
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/m03b-71cbb4300ef445ba",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-m03b-01/receipt.json",
+      "sha256": "896acc652d56d573dc8eacfbe6aa5a978e458ae4df692d0993fa9de6683f7aba",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-m03b-01/output.log",
+      "log_sha256": "70028570b735c38bb9f2b6574487ef37333a16874e741c0f15c50c85eb18a399"
+    },
+    "host-m03b_live-01": {
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/m03b_live-d126ab692e6c4bf8",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-m03b_live-01/receipt.json",
+      "sha256": "d7cd9e7b0c7b04a24990432d8f6975c730f4af49c15dacafc160013676c4fed0",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-m03b_live-01/output.log",
+      "log_sha256": "8156797cb63cdf6cf862cdc0a36777982c8adeb220246c43f8e4380971cedc24"
+    },
+    "host-play_gui-01": {
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/play_gui-8178e459855992bf",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-play_gui-01/receipt.json",
+      "sha256": "2a36afaa3fcfb3b49e33de61efc3c85a066928ba8f37da39908ec9cf3dfac033",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-play_gui-01/output.log",
+      "log_sha256": "a8e3fc35ef9028c27af7fd52d6a34351b85b66b675089dc57cdbaa4cd19634fd"
+    },
+    "host-replay_process_gui-01": {
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/replay_process_gui-5aaa73ee96eae13c",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-replay_process_gui-01/receipt.json",
+      "sha256": "7f457625524a7d7911e3283be07d50525c9a1ff7851981b5ed60722e30195426",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-replay_process_gui-01/output.log",
+      "log_sha256": "4ccfac035678372d376c3008017ff812d64c0d8cda7a8ac84e265283fdba339e"
+    },
+    "host-veil_forms-01": {
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/veil_forms-5ddfe3bd25988846",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-veil_forms-01/receipt.json",
+      "sha256": "80c3313caa3e39cfc6bc4de51f07785b1c5a2bbbad45c587edcc322c4865c1d2",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-veil_forms-01/output.log",
+      "log_sha256": "9bd91bb762b0d3073e44bd581a261b0b80dc6cfef7adc66a3bc078a68254839d"
+    },
+    "host-veil_live-01": {
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/veil_live-a9e798334f7210eb",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-veil_live-01/receipt.json",
+      "sha256": "1e34ac8ca3d210c1f2807244c88f53de0b5fdd69c5b103ce4df09ddfdc67e10e",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-veil_live-01/output.log",
+      "log_sha256": "287005460f03968ed6e7e2224843f7f7de58462237db724c866e75841fc6e427"
+    },
+    "host-veil_loyalty_live-01": {
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/veil_loyalty_live-374c3828a651ef4a",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-veil_loyalty_live-01/receipt.json",
+      "sha256": "f7cd46280f52d10e3aca8423630f6863fa804c7a5286b4e6bcd7258bc4de114f",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/host-veil_loyalty_live-01/output.log",
+      "log_sha256": "8c4f8d1345d824e28ef15395372130ae9541f5eb7318ac4fada7788cc28f92b7"
+    },
+    "m01-compare-01": {
+      "argv": [
+        "python3",
+        "tools/verify_m01_native.py",
+        "/home/aron/Projects/Magic_AI/artifacts/m01-completed-20261117/shared-native-01",
+        "artifacts/m03b/integrated-veil-01/m01-rust-01",
+        "artifacts/m03b/integrated-veil-01/m01-comparison-01",
+        "--forge-attempt",
+        "seventh",
+        "--xmage-attempt",
+        "sixth"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m01-compare-01/receipt.json",
+      "sha256": "c48ddf959384363106285d365406450487ab9b85361fd3d823b95a4b29288d7d",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m01-compare-01/output.log",
+      "log_sha256": "bacb9415934bc236066b698ae201fc174fd116b3f16738ce727b2221fcc8f2f8"
+    },
+    "m01-probe-01": {
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/mtg_core-321a3ca29abd93b9",
+        "m01_shared_native_mechanic_traces",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m01-probe-01/receipt.json",
+      "sha256": "7359ed4bddeb3ee930cd44f9db0776ce5f54660c548065c5cce240f415a4f4ba",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m01-probe-01/output.log",
+      "log_sha256": "e7142ceb333331efb3e59316dce0e058dfc6b4ceb9dd652bf2cb0fb5cea5380b"
+    },
+    "m02-compare-01": {
+      "argv": [
+        "python3",
+        "tools/verify_m02_native.py",
+        "/home/aron/Projects/Magic_AI/artifacts/m02-completed-20261117/shared-native-01",
+        "artifacts/m03b/integrated-veil-01/m02-rust-01",
+        "artifacts/m03b/integrated-veil-01/m02-comparison-01",
+        "--forge-attempt",
+        "fourth",
+        "--xmage-attempt",
+        "third"
+      ],
+      "exit_code": 1,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m02-compare-01/receipt.json",
+      "sha256": "0116d08551ff405f2b3574a8295d5463eb7a6717f4fe71c252590964cedef3a0",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m02-compare-01/output.log",
+      "log_sha256": "44fe9518e159b4e85f836efda457f86701f44e4d9f3d80dffa775dc23b49576f"
+    },
+    "m02-compare-02": {
+      "argv": [
+        "python3",
+        "tools/verify_m02_native.py",
+        "/home/aron/Projects/Magic_AI/artifacts/m02-completed-20261117/shared-native-01",
+        "artifacts/m03b/integrated-veil-01/m02-packaged-01",
+        "artifacts/m03b/integrated-veil-01/m02-comparison-02",
+        "--forge-attempt",
+        "fourth",
+        "--xmage-attempt",
+        "third"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m02-compare-02/receipt.json",
+      "sha256": "444750e78960de7920dea9c16b94bf6c54f8ee2208dabd50e5348d58b7bddebe",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m02-compare-02/output.log",
+      "log_sha256": "a9e5af562c43d6a1747553f3dd0ee49e6fbd005d01a36bcfb971e601b5528e2d"
+    },
+    "m02-probe-01": {
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/mtg_core-321a3ca29abd93b9",
+        "m02_shared_native_mechanic_traces",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m02-probe-01/receipt.json",
+      "sha256": "6be83724cf5504d71475f5520683352c27cdae505693150994f8251b12c2bef5",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m02-probe-01/output.log",
+      "log_sha256": "f5f8925c9a4ad50349f84396dd275e8a445729e25339b4ffd3c2fbe5bd0def83"
+    },
+    "m02-probe-packaged-01": {
+      "argv": [
+        "python3",
+        "tools/run_m02_rust.py",
+        "/home/aron/Projects/Magic_AI/target/debug/deps/mtg_core-321a3ca29abd93b9",
+        "artifacts/m03b/integrated-veil-01/m02-packaged-01"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m02-probe-packaged-01/receipt.json",
+      "sha256": "da77b60f05a3aa4078c6363d9bcc0d65fdd531b3acdb061fb9a7a13e80e7426f",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m02-probe-packaged-01/output.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "m03-compare-01": {
+      "argv": [
+        "python3",
+        "tools/verify_m03_native.py",
+        "/home/aron/Projects/Magic_AI/artifacts/m03a-completed-20261117/native-review-01",
+        "/home/aron/Projects/Magic_AI/artifacts/m03a-completed-20261117/forge-review-01",
+        "artifacts/m03b/integrated-veil-01/m03-original-01/testDefeatedStifle.json",
+        "artifacts/m03b/integrated-veil-01/m03-domains-01/authoredDamageDomains.json",
+        "artifacts/m03b/integrated-veil-01/m03-comparison-01"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m03-compare-01/receipt.json",
+      "sha256": "0b46d1362bdd9a238a6dca095d49ca29270ce130a4b5e8f5c8f54ee667bbb037",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m03-compare-01/output.log",
+      "log_sha256": "5127e1dcf7303585d16168d7bc7ead078713ee799c91f5af6f4e3ae3944f7233"
+    },
+    "m03-original-01": {
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/m03_originals-4752411627d0cbfc",
+        "m03_pinned_kaladesh_stifle_original_replays_both_views_and_defense_lifetime",
+        "--exact",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m03-original-01/receipt.json",
+      "sha256": "214c776efe914491391f268705ea2e596bef04b8d741462f6e572c3dae5f8f86",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m03-original-01/output.log",
+      "log_sha256": "b537b3ba7a0a8374405850615367bff7b9e1af26c52294ff3d38c4041def7c56"
+    },
+    "m03-probe-01": {
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/mtg_core-321a3ca29abd93b9",
+        "m03_authored_native_target_and_damage_traces",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m03-probe-01/receipt.json",
+      "sha256": "55305e89e72c51567a6fff2daee5f746bae9fb40cffdbfa064b13d910a5c13fb",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m03-probe-01/output.log",
+      "log_sha256": "6b32423d14316d7c04dd933900fdde46f9a66c4dec29dac7454f7d137b63e6f6"
+    },
+    "parser-01": {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_veil_hosts.py"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/parser-01/receipt.json",
+      "sha256": "7b63b02cfc9076be186033676b3c22bfceb66b15f1dc8ba3f0c45dc1bcca37a5",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/parser-01/output.log",
+      "log_sha256": "d03ce458f2a6cd2b4f27522f3aacad03ce1872c028853507c3ad02ca621bdcad"
+    },
+    "parser-final-01": {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_veil_hosts.py"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/parser-final-01/receipt.json",
+      "sha256": "563f743bcbb17077ac79586ce2f212e7b52e9f367c060b4008fc92498efe1991",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/parser-final-01/output.log",
+      "log_sha256": "d03ce458f2a6cd2b4f27522f3aacad03ce1872c028853507c3ad02ca621bdcad"
+    },
+    "python-focused-01": {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_m0*.py"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/python-focused-01/receipt.json",
+      "sha256": "319abe0cfdf2b3d6e6a035b7cbc141a58ca2f30224bf0837a4f1b99d000b2b26",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/python-focused-01/output.log",
+      "log_sha256": "c5f52a40a9caa2b3d5085e08862f2f7f7612a197320f3e9f3903fe7839a8201f"
+    },
+    "python-host-parser-01": {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_veil_hosts.py"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/python-host-parser-01/receipt.json",
+      "sha256": "29a0b843faac2dc5d2a92460f28c410cb2f8662042bb6a991585ca13a2a62b5e",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/python-host-parser-01/output.log",
+      "log_sha256": "d03ce458f2a6cd2b4f27522f3aacad03ce1872c028853507c3ad02ca621bdcad"
+    },
+    "sessions-01": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--lib",
+        "--test",
+        "m03b",
+        "--test",
+        "m03b_session",
+        "--test",
+        "veil_session",
+        "--test",
+        "veil_loyalty_session",
+        "--test",
+        "decision_contract",
+        "--test",
+        "m01_session",
+        "--test",
+        "m02_session",
+        "--test",
+        "policy_routing",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 101,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/sessions-01/receipt.json",
+      "sha256": "464dcd21519536555012010031e49b9e5bc49030a843ca2cdf4377e9d8d986ed",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/sessions-01/output.log",
+      "log_sha256": "c8cd79e83924dfb3f1150a03d47ac760867d98ad60f499568259193f60cc7532"
+    },
+    "veil-session-02": {
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/veil_session-ce377decf4fec362",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/veil-session-02/receipt.json",
+      "sha256": "0e7f19b55ef5f266a70869b5583ae6a8a0739b508e3fdeee90b5a2133d44ea5b",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/veil-session-02/output.log",
+      "log_sha256": "9fa3eab0e0774111ce1a76a7a585b7b8e025d448e66e0fc74055347e183ef499"
+    }
+  },
+  "exports": {
+    "veil-One": {
+      "Session_Worker_and_perturbed_byte_equal": true,
+      "files": {
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/veil-session-exports-02/One/ordinary.json": "aa89d563bce30995c8c85afd8b468cade4c4f927287ecb62f6310438951f2bc9",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/outputs-veil_live-magic_veil_live_artifacts/One/ordinary.json": "aa89d563bce30995c8c85afd8b468cade4c4f927287ecb62f6310438951f2bc9",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/outputs-veil_live-magic_veil_live_artifacts/One/rejected-inspected.json": "aa89d563bce30995c8c85afd8b468cade4c4f927287ecb62f6310438951f2bc9"
+      }
+    },
+    "loyalty-One": {
+      "Session_Worker_and_perturbed_byte_equal": true,
+      "files": {
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/loyalty-session-exports/One/normal.json": "cfcaa0b175578645a0d2cc8ca313c6905746a58251e8f5164771906a625cf59b",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/outputs-veil_loyalty_live-magic_veil_loyalty_live_artifacts/One/ordinary.json": "cfcaa0b175578645a0d2cc8ca313c6905746a58251e8f5164771906a625cf59b",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/outputs-veil_loyalty_live-magic_veil_loyalty_live_artifacts/One/rejected-inspected.json": "cfcaa0b175578645a0d2cc8ca313c6905746a58251e8f5164771906a625cf59b"
+      }
+    },
+    "siege-One": {
+      "all_six_exports_byte_equal": true,
+      "files": {
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/outputs-m03b_live-magic_m03b_live_artifacts/One-ordinary.json": "10c60768f9a33802e7e21c15896210ee7614ba1b7b10f48a66a20d1200f6a9b1",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/outputs-m03b_live-magic_m03b_live_artifacts/One-perturbed.json": "10c60768f9a33802e7e21c15896210ee7614ba1b7b10f48a66a20d1200f6a9b1",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/outputs-m03b_live-magic_m03b_live_artifacts/One-recovered.json": "10c60768f9a33802e7e21c15896210ee7614ba1b7b10f48a66a20d1200f6a9b1",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/guarded-siege-run-01/siege-recordings/One-ordinary.json": "10c60768f9a33802e7e21c15896210ee7614ba1b7b10f48a66a20d1200f6a9b1",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/guarded-siege-run-01/siege-recordings/One-perturbed.json": "10c60768f9a33802e7e21c15896210ee7614ba1b7b10f48a66a20d1200f6a9b1",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/guarded-siege-run-01/siege-recordings/One-recovered.json": "10c60768f9a33802e7e21c15896210ee7614ba1b7b10f48a66a20d1200f6a9b1"
+      },
+      "coverage": {
+        "cast": 3,
+        "decline": 1,
+        "mana": 2,
+        "paid_cast": 2,
+        "seed": 2,
+        "taxed": 4
+      },
+      "engine_source_hash": "772c3a16732e51bc902069fca415a7a4cbd3dffb35bd98c5e67baa0502096ee9",
+      "match_source_hash": "56060f10ef807b98844e4402ebea762a4693863b1ed11535b974595c2ee4d255",
+      "content_hash": "79e4500a0a50991c2d24b41494409c955765c224611bcc31c95a5a602ab2cef8"
+    },
+    "veil-Two": {
+      "Session_Worker_and_perturbed_byte_equal": true,
+      "files": {
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/veil-session-exports-02/Two/ordinary.json": "274c1a36ea9a919c23bbaf97460d6fed72f644a177748eadf4eae24a7ed890ba",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/outputs-veil_live-magic_veil_live_artifacts/Two/ordinary.json": "274c1a36ea9a919c23bbaf97460d6fed72f644a177748eadf4eae24a7ed890ba",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/outputs-veil_live-magic_veil_live_artifacts/Two/rejected-inspected.json": "274c1a36ea9a919c23bbaf97460d6fed72f644a177748eadf4eae24a7ed890ba"
+      }
+    },
+    "loyalty-Two": {
+      "Session_Worker_and_perturbed_byte_equal": true,
+      "files": {
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/loyalty-session-exports/Two/normal.json": "cfcaa0b175578645a0d2cc8ca313c6905746a58251e8f5164771906a625cf59b",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/outputs-veil_loyalty_live-magic_veil_loyalty_live_artifacts/Two/ordinary.json": "cfcaa0b175578645a0d2cc8ca313c6905746a58251e8f5164771906a625cf59b",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/outputs-veil_loyalty_live-magic_veil_loyalty_live_artifacts/Two/rejected-inspected.json": "cfcaa0b175578645a0d2cc8ca313c6905746a58251e8f5164771906a625cf59b"
+      }
+    },
+    "siege-Two": {
+      "all_six_exports_byte_equal": true,
+      "files": {
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/outputs-m03b_live-magic_m03b_live_artifacts/Two-ordinary.json": "eb96edcd3260e36518352f50c3c96bb92b34e2223b169496184071a87f0ee3ce",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/outputs-m03b_live-magic_m03b_live_artifacts/Two-perturbed.json": "eb96edcd3260e36518352f50c3c96bb92b34e2223b169496184071a87f0ee3ce",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/outputs-m03b_live-magic_m03b_live_artifacts/Two-recovered.json": "eb96edcd3260e36518352f50c3c96bb92b34e2223b169496184071a87f0ee3ce",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/guarded-siege-run-01/siege-recordings/Two-ordinary.json": "eb96edcd3260e36518352f50c3c96bb92b34e2223b169496184071a87f0ee3ce",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/guarded-siege-run-01/siege-recordings/Two-perturbed.json": "eb96edcd3260e36518352f50c3c96bb92b34e2223b169496184071a87f0ee3ce",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/guarded-siege-run-01/siege-recordings/Two-recovered.json": "eb96edcd3260e36518352f50c3c96bb92b34e2223b169496184071a87f0ee3ce"
+      },
+      "coverage": {
+        "cast": 4,
+        "decline": 1,
+        "mana": 2,
+        "paid_cast": 2,
+        "seed": 2,
+        "taxed": 4
+      },
+      "engine_source_hash": "772c3a16732e51bc902069fca415a7a4cbd3dffb35bd98c5e67baa0502096ee9",
+      "match_source_hash": "56060f10ef807b98844e4402ebea762a4693863b1ed11535b974595c2ee4d255",
+      "content_hash": "79e4500a0a50991c2d24b41494409c955765c224611bcc31c95a5a602ab2cef8"
+    }
+  },
+  "frozen": {
+    "manifest": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/frozen-final-01/manifest.json",
+    "sha256": "0d7b2aa2d2383603b3084d380aecee25e928eb34e19ccefdf1c6fd3abc10c461",
+    "binaries": 95,
+    "source_input_files": 11063
+  },
+  "guarded_package": {
+    "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/guarded-package-01/receipt.json",
+    "sha256": "30d728905291c6e2b440001e683957943811d63a18415aba5c312fd02c53406b",
+    "binaries": 27,
+    "execution_receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/guarded-siege-run-01/receipt.json",
+    "execution_sha256": "580815d2f90212dae8e7395565a00b6f12e4f703cde652f4fb8a0cf76db33f6d",
+    "sources_unchanged": true,
+    "binaries_unchanged": true,
+    "all_passed": true
+  },
+  "native_comparisons": {
+    "m01": {
+      "path": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m01-comparison-01/comparison.json",
+      "sha256": "5f097ded02e76349204860923a4f20a5616c10aaeb7bad877a382948ef960d67"
+    },
+    "m02": {
+      "path": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m02-comparison-02/comparison.json",
+      "sha256": "0de98edb7b674a2a49479784a5db75dfb01152ae0d7a552a845180365de5bafb"
+    },
+    "m03": {
+      "path": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/integrated-veil-01/m03-comparison-01/comparison.json",
+      "sha256": "5127e1dcf7303585d16168d7bc7ead078713ee799c91f5af6f4e3ae3944f7233"
+    }
+  },
+  "native_engine_reruns": false,
+  "native_scope": "Fresh Rust after accepted source changes; existing unchanged Java archives/sources/classes/JUnit/inputs/results revalidated. No credit change for accepted VEIL original/harness dispositions.",
+  "retained_integrated_failures": {
+    "guards-compile-01": "M01 source inventory JSON macro recursion limit; hash map moved outside macro without weakening inventory",
+    "clippy-01": "same retained macro-expansion failure before guard correction",
+    "m02-compare-01": "raw results lacked required packaged binary/log/input execution receipt; strict existing packager used, m02-compare-02 passed",
+    "sessions-01": "13 passing cases; printed-Veil optional export root parent absent after first-seat gameplay/replay checks; same executable rerun on fresh prepared root passed both seats"
+  },
+  "historical_receipts_unchanged": {
+    "m03b-validation.json": "04ec7355e1c34900c0d7dd44a0b8172e0849271c9c6b6e84db7e3e8b748768c8",
+    "m03b-host-validation.json": "eb734b0ac78aee429c15c8cfcdb7f4f05065a6dcfc28bba4b7194dda5e79e068",
+    "m03b-native-pre-veil.json": "c0e432c89cd9335683799df3f4844a8b1890fe7076fcd311f6d5a1e2958784b2",
+    "veil-harness-adjudication-receipt.json": "cf22083afed8958e973c43f915cd3b22017f19c9ba83b28bc432f76c585b2ec5"
+  },
+  "focus": "All headless or empty offscreen Harness, private HOME/cache/runtime and allowlisted GUI environment, application-local input only; no host focus/input/workspace/config changes.",
+  "remaining_owned_processes": [],
+  "remaining": "Parent acceptance review; M03C/D and full-M03/whole-card/deck obligations remain separate. No M03B executable check pending.",
+  "remote_actions": [],
+  "qualifications_promoted": 0,
+  "unapplied_retro": []
+}

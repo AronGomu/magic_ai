@@ -1,0 +1,711 @@
+{
+  "status": "pre-VEIL executable validation passed across successful partitioned runs; initial workspace command failed and is retained",
+  "execution_base": "a694ef4a63c57fef81fd68c958248e88a75141e8",
+  "main_tested": "73d32a9a",
+  "build_slot": "M03B continues ownership for newly requested accepted-VEIL integration",
+  "non_desktop_workspace_passed": 650,
+  "desktop_default_coverage_passed": 52,
+  "ignored_child_entrypoints": 32,
+  "final_offscreen_executions_passed": 33,
+  "python_passed": 442,
+  "checks": {
+    "build-final-02": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/build-final-02/receipt.json",
+      "sha256": "182b2a919d0e80cd4a2c347be296714656f05da1500cbfbf25d432b71b2a9ea7",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-desktop",
+        "--features",
+        "gui-tests",
+        "--test",
+        "m03b_live",
+        "--no-run"
+      ],
+      "exit_code": 0
+    },
+    "clippy-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/clippy-01/receipt.json",
+      "sha256": "fb0355a5229b3f34d5762bc4c5bf4ba9b6f65fa9518d328a9b78341b2b704ba1",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui-tests",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 101
+    },
+    "clippy-02": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/clippy-02/receipt.json",
+      "sha256": "9e25ad9d04de8a5e69d455f7da2cb6e1f6d4715c974e07e746edc6a3c22799c4",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui-tests",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 101
+    },
+    "clippy-03": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/clippy-03/receipt.json",
+      "sha256": "35e6c19c110101fa1cad4f8c182a81b6889dd06365fc8b23e6deb30e6e10d05e",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui-tests",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0
+    },
+    "clippy-final-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/clippy-final-01/receipt.json",
+      "sha256": "bc7511da1e7fb95e9a217c5e9761cc7cc5b4acf529b407b320ec32cf56448dfc",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui-tests",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0
+    },
+    "compile-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/compile-01/receipt.json",
+      "sha256": "58c70215c1ae2024e446fdd91e984b4507399623c8a5f3863d89866d289ea24b",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--lib",
+        "--test",
+        "m03b",
+        "--test",
+        "m03b_session",
+        "--no-run"
+      ],
+      "exit_code": 101
+    },
+    "core-probe-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/core-probe-01/receipt.json",
+      "sha256": "c9794a3351894400e1f3ad2c72d43e9fb756066a3c1ecaba3f73d355450bb443",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/mtg_core-321a3ca29abd93b9",
+        "m03_authored_native_target_and_damage_traces",
+        "--test-threads=1"
+      ],
+      "exit_code": 0
+    },
+    "desktop-build-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/desktop-build-01/receipt.json",
+      "sha256": "52bd4924ada4bf60da85c2bd13337ed2e96f70d6e320c37c4ca8ff9fb56c5902",
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-desktop",
+        "--features",
+        "gui-tests",
+        "--bins"
+      ],
+      "exit_code": 0
+    },
+    "desktop-compile-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/desktop-compile-01/receipt.json",
+      "sha256": "6f784e41af938f6f3dc4501cfb994305abbbac914dcddff08cf516721e62f436",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-desktop",
+        "--features",
+        "gui-tests",
+        "--test",
+        "m03b",
+        "--test",
+        "m03b_live",
+        "--no-run"
+      ],
+      "exit_code": 0
+    },
+    "diff-final-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/diff-final-01/receipt.json",
+      "sha256": "7e80aeba2d0c74b219b3df681173b55dc992fd505f54c0a5cc028710e525e9d9",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    "extra-gui-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/extra-gui-01/receipt.json",
+      "sha256": "4cc6fdb364d2d979a026e4705b5b8610e4c047f067ef81738c8c07441f08b057",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/gui-9d59308671f34851",
+        "--test-threads=1"
+      ],
+      "exit_code": 0
+    },
+    "extra-gui-compile-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/extra-gui-compile-01/receipt.json",
+      "sha256": "b72560bf7c886d1758ef083dcc0b75efceb47fba6023c36d140b9f6645779c30",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-desktop",
+        "--features",
+        "gui-tests",
+        "--test",
+        "gui",
+        "--no-run"
+      ],
+      "exit_code": 0
+    },
+    "fmt-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/fmt-01/receipt.json",
+      "sha256": "8a1f993c6ddfec6c6fef42a978dacc69782d82c35ca7cc938fe41db91fda91da",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    "fmt-final-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/fmt-final-01/receipt.json",
+      "sha256": "83990b2b208bfc3a5d4bdee04cecb18fb17e7aed8a7a1b551d32655e538101e5",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    "gui-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/gui-01/receipt.json",
+      "sha256": "901c8f21baf7bb9f85a933c125eb7f456381f7e8075be1837af23422f77de347",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/m03b-71cbb4300ef445ba",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0
+    },
+    "gui-compile-final-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/gui-compile-final-01/receipt.json",
+      "sha256": "f8c4e5fbd495bbcb883c13ea026993512efa20322ef940457b8f98e5315786f8",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-desktop",
+        "--features",
+        "gui-tests",
+        "--test",
+        "m03b",
+        "--test",
+        "m03b_live",
+        "--test",
+        "m01_forms",
+        "--test",
+        "decision_forms",
+        "--test",
+        "play_gui",
+        "--test",
+        "client_gui",
+        "--test",
+        "replay_process_gui",
+        "--no-run"
+      ],
+      "exit_code": 0
+    },
+    "gui-final-client_gui-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/gui-final-client_gui-01/receipt.json",
+      "sha256": "fec8df4851a0d99ac92ec7bba3713bece6d37e2858fc5736d274d6a0b20567fe",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/client_gui-41408f4e570b06ce",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0
+    },
+    "gui-final-decision_forms-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/gui-final-decision_forms-01/receipt.json",
+      "sha256": "a9654b0e308c8a6188684f9c01afbe316203e3302e8e8920e50a4dde50299343",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/decision_forms-7133f7ed39d0dfbf",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0
+    },
+    "gui-final-m01_forms-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/gui-final-m01_forms-01/receipt.json",
+      "sha256": "16aff8e27311e83f3c8278c79de6cdb289d5d98b04b467930b6516bc35019726",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/m01_forms-cf703b03481ba498",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0
+    },
+    "gui-final-m03b-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/gui-final-m03b-01/receipt.json",
+      "sha256": "db11004ce5a3c040efd37943e4e62cd54cb034f1f489a79329705e2f181c8b8a",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/m03b-71cbb4300ef445ba",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0
+    },
+    "gui-final-m03b_live-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/gui-final-m03b_live-01/receipt.json",
+      "sha256": "194f8595044e551c717d17ee9f779458d1a3409062c65177d3f3dc2fe9f2175c",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/m03b_live-d126ab692e6c4bf8",
+        "--exact",
+        "seeded_paid_siege_play_form_refreshes_mana_and_submits_exact_cast",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0
+    },
+    "gui-final-play_gui-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/gui-final-play_gui-01/receipt.json",
+      "sha256": "53e375566d8c78c42fd4053f395fb377591899ee12e5da6619b6cd6ab361a346",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/play_gui-8178e459855992bf",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0
+    },
+    "gui-final-replay_process_gui-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/gui-final-replay_process_gui-01/receipt.json",
+      "sha256": "f6dafbf92eb0cc9364302836d17f7d55300bc2d1de993d3deaa4e87864431e9f",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/replay_process_gui-5aaa73ee96eae13c",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0
+    },
+    "live-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/live-01/receipt.json",
+      "sha256": "5dc15219fe2b67dd09f91c07f6e82f7460c1c199655537a72ce9e5daec734e0c",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/m03b_live-d126ab692e6c4bf8",
+        "--exact",
+        "seeded_siege_both_seats_actual_worker_export_rejection_inspection_cancel_and_fresh_recovery",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 101
+    },
+    "live-02": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/live-02/receipt.json",
+      "sha256": "5ac6f222137a902e57207544ea17a294907eae6da7a017e498320cff67aeb662",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/m03b_live-d126ab692e6c4bf8",
+        "--exact",
+        "seeded_siege_both_seats_actual_worker_export_rejection_inspection_cancel_and_fresh_recovery",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0
+    },
+    "m03b-live-final-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/m03b-live-final-01/receipt.json",
+      "sha256": "4372301e2c029533282084549cd55a501c58a10a4601fb2857c9b9b7c2633b8e",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/m03b_live-d126ab692e6c4bf8",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0
+    },
+    "native-compare-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/native-compare-01/receipt.json",
+      "sha256": "aa3716937422d57aff05b3015edc295cb7c683453c3f5c1f3810f1487244e151",
+      "argv": [
+        "python3",
+        "tools/verify_m03_native.py",
+        "/home/aron/Projects/Magic_AI/artifacts/m03a-completed-20261117/native-review-01",
+        "/home/aron/Projects/Magic_AI/artifacts/m03a-completed-20261117/forge-review-01",
+        "artifacts/m03b/native-01/rust-original-01/testDefeatedStifle.json",
+        "artifacts/m03b/native-01/rust-domains-01/authoredDamageDomains.json",
+        "artifacts/m03b/native-01/native-comparison-01"
+      ],
+      "exit_code": 0
+    },
+    "original-probe-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/original-probe-01/receipt.json",
+      "sha256": "fd82bc3d11bf9b30f89e9902ccdf659a27f08d687157434b368a90bdcdde834a",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/m03_originals-4752411627d0cbfc",
+        "m03_pinned_kaladesh_stifle_original_replays_both_views_and_defense_lifetime",
+        "--exact",
+        "--test-threads=1"
+      ],
+      "exit_code": 0
+    },
+    "paid-gui-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/paid-gui-01/receipt.json",
+      "sha256": "200f68eb9614893833f52625e4b88326c62ca667e91acf766db514f5a9e365b2",
+      "argv": [
+        "/home/aron/Projects/Magic_AI/target/debug/deps/m03b_live-d126ab692e6c4bf8",
+        "--exact",
+        "seeded_paid_siege_play_form_refreshes_mana_and_submits_exact_cast",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0
+    },
+    "python-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/python-01/receipt.json",
+      "sha256": "bd0410756673f7da59a38f30830e78397e4207d948d2e4a203567d8995e5f34d",
+      "argv": [
+        "bwrap",
+        "--ro-bind",
+        "/",
+        "/",
+        "--bind",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/python-temp",
+        "/tmp",
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--chdir",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7",
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 1
+    },
+    "python-02": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/python-02/receipt.json",
+      "sha256": "7596faceca45c13562db097728e41b2bf0b0e297ebc5f005626d1e25c259ffa0",
+      "argv": [
+        "bwrap",
+        "--ro-bind",
+        "/",
+        "/",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/artifacts",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/.tmp",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/.tmp",
+        "--bind",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/python-temp-02",
+        "/tmp",
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--chdir",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7",
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 1
+    },
+    "python-03": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/python-03/receipt.json",
+      "sha256": "78af90d8157db187de065b3683363c3746ab55ea6cc085792269b821c8dc0819",
+      "argv": [
+        "bwrap",
+        "--ro-bind",
+        "/",
+        "/",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/artifacts",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/.tmp",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/.tmp",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/target",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/target",
+        "--bind",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/python-temp-03",
+        "/tmp",
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--chdir",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7",
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0
+    },
+    "remaining-desktop-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/remaining-desktop-01/receipt.json",
+      "sha256": "24921785dee64e11cc57c450db15ca6c67f5a0358ae9ffa474a2bae53a6d43d3",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-desktop",
+        "--test",
+        "process_shutdown",
+        "--test",
+        "replay",
+        "--test",
+        "selection",
+        "--test",
+        "surgical",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0
+    },
+    "remaining-workspace-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/remaining-workspace-01/receipt.json",
+      "sha256": "cc2bbb8e45455912d977c335e1021158393c0f7a64d50ca287115aa417a8508a",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--exclude",
+        "mtg-desktop",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0
+    },
+    "runner-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/runner-01/receipt.json",
+      "sha256": "548f7e948f05bc380d7913b140e104e6107fcb5ad1350577891898737e6ab6fb",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--lib",
+        "--test",
+        "m03b",
+        "--test",
+        "m03b_session",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 101
+    },
+    "runner-02": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/runner-02/receipt.json",
+      "sha256": "969e946736b3a504ba97e0b3d436af2ba30fa4c2c08e17e8c3def6cd5adef490",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--lib",
+        "--test",
+        "m03b",
+        "--test",
+        "m03b_session",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0
+    },
+    "runner-final-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/runner-final-01/receipt.json",
+      "sha256": "d5cea82e8ece98d955a34b2ac9488356d9b3c35d0d3c460c1bb33a350e821b6c",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--lib",
+        "--test",
+        "m03b",
+        "--test",
+        "m03b_session",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0
+    },
+    "workspace-01": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/workspace-01/receipt.json",
+      "sha256": "37e7833483687734af0c966a33244125e906607c24771405fb9c8c0d853ba3cc",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 101
+    }
+  },
+  "exports": {
+    "One": {
+      "coverage": {
+        "cast": 3,
+        "decline": 1,
+        "mana": 2,
+        "paid_cast": 2,
+        "seed": 2,
+        "taxed": 4
+      },
+      "files": {
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/exports-final-01/One-ordinary.json": "9d0d422cbe09ceca24a04831d2f1b292cf89a53ea053aae89063d6501753017d",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/exports-final-01/One-perturbed.json": "9d0d422cbe09ceca24a04831d2f1b292cf89a53ea053aae89063d6501753017d",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/exports-final-01/One-recovered.json": "9d0d422cbe09ceca24a04831d2f1b292cf89a53ea053aae89063d6501753017d"
+      }
+    },
+    "Two": {
+      "coverage": {
+        "cast": 4,
+        "decline": 1,
+        "mana": 2,
+        "paid_cast": 2,
+        "seed": 2,
+        "taxed": 4
+      },
+      "files": {
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/exports-final-01/Two-ordinary.json": "eb6d9ca24e0ba5f184c8aacce4001f593109577dd83ce13192b3d93164824a80",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/exports-final-01/Two-perturbed.json": "eb6d9ca24e0ba5f184c8aacce4001f593109577dd83ce13192b3d93164824a80",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/exports-final-01/Two-recovered.json": "eb6d9ca24e0ba5f184c8aacce4001f593109577dd83ce13192b3d93164824a80"
+      }
+    }
+  },
+  "frozen": {
+    "manifest": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/frozen-final-01/manifest.json",
+    "sha256": "c3db2dd1b781f904d67f99c19ea76be9289098e44b97116addbe77f79fda8abd",
+    "binaries": 117
+  },
+  "native_comparison": {
+    "path": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/native-01/native-comparison-01/comparison.json",
+    "sha256": "c624db4f26c81003e609288871e1fee3b20a27c64e30aed3c6c194a2e22c7790",
+    "scope": "Fresh compiled Rust; preserved Java executions revalidated with unchanged source/archive/class/JUnit/input/result guards; no new Java run/whole-card qualification"
+  },
+  "failure_dispositions": {
+    "compile-01": "Definitions is not an iterator; corrected test merge API",
+    "runner-01": "Case schema 5 plus explicit assertion required, not recording schema 42",
+    "live-01": "fresh-output directory collided with wrapper evidence directory",
+    "clippy-01": "duplicate lifecycle fixture module; shared import now used",
+    "clippy-02": "collapsed test-only conditional",
+    "workspace-01": "inherited U02 Island recovery fixture absent in Siege test catalogue; genuine basic Island added off-deck; all final harness cases pass",
+    "python-01": "historical inputs unavailable in worktree; readonly bindings supplied",
+    "python-02": "two fixed target/debug paths unavailable; matching target readonly binding supplied"
+  },
+  "focus": "headless or empty in-memory/offscreen Harness, allowlisted private GUI environment, local AccessKit only; no host focus/input/workspace changes",
+  "qualifications_granted": 0,
+  "unapplied_retro": []
+}

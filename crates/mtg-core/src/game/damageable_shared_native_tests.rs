@@ -94,6 +94,14 @@ fn m03_authored_native_target_and_damage_traces() {
 fn compiled_sources() -> BTreeMap<&'static str, String> {
     BTreeMap::from([
         (
+            "crates/mtg-core/src/game/loyalty.rs",
+            sha(include_bytes!("loyalty.rs")),
+        ),
+        (
+            "crates/mtg-core/src/game/qualification.rs",
+            sha(include_bytes!("qualification.rs")),
+        ),
+        (
             "crates/mtg-core/src/game/amass.rs",
             sha(include_bytes!("amass.rs")),
         ),

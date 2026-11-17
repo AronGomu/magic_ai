@@ -331,6 +331,22 @@ fn m02_shared_native_mechanic_traces() {
 fn compiled_sources() -> BTreeMap<&'static str, String> {
     BTreeMap::from([
         (
+            "crates/mtg-core/src/game/damageable.rs",
+            format!("{:x}", Sha256::digest(include_bytes!("damageable.rs"))),
+        ),
+        (
+            "crates/mtg-core/src/game/loyalty.rs",
+            format!("{:x}", Sha256::digest(include_bytes!("loyalty.rs"))),
+        ),
+        (
+            "crates/mtg-core/src/game/qualification.rs",
+            format!("{:x}", Sha256::digest(include_bytes!("qualification.rs"))),
+        ),
+        (
+            "crates/mtg-core/src/game/siege.rs",
+            format!("{:x}", Sha256::digest(include_bytes!("siege.rs"))),
+        ),
+        (
             "crates/mtg-core/src/game/amass.rs",
             format!("{:x}", Sha256::digest(include_bytes!("../game/amass.rs"))),
         ),
