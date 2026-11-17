@@ -15,6 +15,14 @@ def shared(expected, actual, engine):
     require(actual == expected, engine+': intermediate/choice/final mismatch')
 
 
+def recording_schema(records):
+    versions = [record['schema'] for record in records]
+    require(bool(versions) and all(type(v) is int and v > 0 for v in versions)
+            and len(set(versions)) == 1,
+            'inconsistent/invalid verified recording schemas')
+    return versions[0]
+
+
 def run(build, rust, native, originals, out):
     out.mkdir(parents=True,exist_ok=False)
     result = {'acceptance_complete':False,'scope':'R02 two controlled Mire/Falls branches; no card/deck qualification', 'negative_checks':[]}
@@ -93,7 +101,8 @@ def run(build, rust, native, originals, out):
             require(len(actual)==len(set(actual)) and set(actual)=={m['method'] for m in original['methods']}, 'missing/extra original methods')
             require(len(r['dispositions'])==len(actual) and all(d['status']=='passed' for d in r['dispositions']), 'wrong original disposition')
             dispositions.append({'engine':engine,'class':name,'methods':actual,'receipt_sha256':sha(path/'receipt.json')})
-        result.update(acceptance_complete=True,originals=dispositions,recording_schema=42,
+        result.update(acceptance_complete=True,originals=dispositions,
+                      recording_schema=recording_schema(read(rust/(name+'.json')) for name in CASES),
                       historical_schema41_modified=False,current_source_build_receipt=sha(build/'receipt.json'),
                       native_preparation=sha(native/'preparation.json'),inputs=inputs(),
                       verifier_sha256=sha(Path(__file__)),

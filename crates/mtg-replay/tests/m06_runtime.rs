@@ -14,7 +14,7 @@ fn paid_runtime_layers_both_observations_and_ordinary_replay() {
         let (defs, case, checkpoints, views) = fixture::scenario(caster);
         let record = rules::execute(&case, &defs).unwrap();
         rules::verify(&record, &defs).unwrap();
-        assert_eq!(record.schema, 43);
+        assert_eq!(record.schema, rules::SCHEMA_VERSION);
         let mut trace = vec![];
         for (i, index) in checkpoints.iter().enumerate() {
             let cp = &record.checkpoints[*index];
