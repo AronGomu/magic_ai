@@ -1,0 +1,14 @@
+{
+  "exports": {},
+  "command": [
+    "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-m03b",
+    "--test-threads=1"
+  ],
+  "binary_sha256": "54e986f339af793b554e445dfa8c13092943a7ee4ed4b5b1aa87bc544ad58c4c",
+  "exit_code": 0,
+  "seconds": 1.0660252571105957,
+  "log_sha256": "70028570b735c38bb9f2b6574487ef37333a16874e741c0f15c50c85eb18a399",
+  "passed": true,
+  "tests_passed": 3,
+  "child_fixture_dispositions": []
+}

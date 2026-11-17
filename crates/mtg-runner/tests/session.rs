@@ -316,108 +316,96 @@ fn deterministic_limits_latch_technical_failures_without_a_match_recording() {
 
 /// B01 release gate: every run is a complete ordinary match, with independent
 /// seeded re-execution and both human seats driven through the public API.
-#[test]
-fn b01_seeded_paired_seats_reexecute_complete_featured_matches() {
+fn b01_seeded_case(seed: u64, first_chooser: Player) {
     let defs = turn_scenario_definitions();
     let mut covered = std::collections::BTreeSet::new();
-    for seed in [7, 17] {
-        for first_chooser in [Player::One, Player::Two] {
-            let mut config: Config = serde_json::from_str(include_str!(
-                "../../../fixtures/matches/featured-izzet-mirror.json"
-            ))
+    let mut config: Config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/featured-izzet-mirror.json"
+    ))
+    .unwrap();
+    config.setup.seed = seed;
+    config.setup.first_chooser = first_chooser;
+    let reference = matches::play_development(config.clone(), &defs)
+        .unwrap_or_else(|error| panic!("B01 seed {seed} chooser {first_chooser:?}: {error}"));
+    matches::verify(&reference, &defs).unwrap();
+    if let Some(output) = std::env::var_os("MAGIC_SESSION_ARTIFACTS") {
+        use std::io::Write;
+        let output = std::path::PathBuf::from(output);
+        assert!(
+            output.is_absolute(),
+            "B01 evidence path must be absolute and fresh"
+        );
+        std::fs::create_dir_all(&output).unwrap();
+        let file = output.join(format!(
+            "b01-seed-{seed}-chooser-{first_chooser:?}-headless.json"
+        ));
+        std::fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(file)
+            .unwrap()
+            .write_all(&serde_json::to_vec(&reference).unwrap())
             .unwrap();
-            config.setup.seed = seed;
-            config.setup.first_chooser = first_chooser;
-            let reference =
-                matches::play_development(config.clone(), &defs).unwrap_or_else(|error| {
-                    panic!("B01 seed {seed} chooser {first_chooser:?}: {error}")
-                });
-            matches::verify(&reference, &defs).unwrap();
-            if let Some(output) = std::env::var_os("MAGIC_SESSION_ARTIFACTS") {
-                use std::io::Write;
-                let output = std::path::PathBuf::from(output);
-                assert!(
-                    output.is_absolute(),
-                    "B01 evidence path must be absolute and fresh"
-                );
-                std::fs::create_dir_all(&output).unwrap();
-                let file = output.join(format!(
-                    "b01-seed-{seed}-chooser-{first_chooser:?}-headless.json"
-                ));
-                std::fs::OpenOptions::new()
-                    .write(true)
-                    .create_new(true)
-                    .open(file)
-                    .unwrap()
-                    .write_all(&serde_json::to_vec(&reference).unwrap())
-                    .unwrap();
-            }
-            for event in &reference.events {
-                if let Event::Game(game) = event {
-                    for decision in &game.case.decisions {
-                        if let Action::Resolve { choice } = &decision.action {
-                            use mtg_core::game::ResolutionChoice;
-                            let detail = match choice {
-                                ResolutionChoice::SearchLand { .. } => Some("search resolution"),
-                                ResolutionChoice::Surveil { .. } => Some("surveil resolution"),
-                                ResolutionChoice::Keep { .. } => Some("keep resolution"),
-                                ResolutionChoice::Order { .. } => Some("order resolution"),
-                                _ => None,
-                            };
-                            if let Some(detail) = detail {
-                                covered.insert(detail);
-                            }
-                        }
-                        let category = match &decision.action {
-                            Action::Mulligan { .. } | Action::Bottom { .. } => "opening",
-                            Action::TapLand { .. } | Action::TapForMana { .. } => "mana",
-                            Action::Cast { .. }
-                            | Action::CastAlternative { .. }
-                            | Action::CastPaid { .. }
-                            | Action::CastMode { .. }
-                            | Action::CastReplicate { .. } => "targeted cast",
-                            Action::CastSpell { .. } | Action::CastCreature { .. } => "cast",
-                            Action::DeclareAttackers { attackers } if !attackers.is_empty() => {
-                                "attack"
-                            }
-                            Action::DeclareBlockers { blocks } if !blocks.is_empty() => "block",
-                            Action::AssignCombatDamage { assignments }
-                                if !assignments.is_empty() =>
-                            {
-                                "combat damage"
-                            }
-                            Action::OrderTriggers { .. } | Action::ChooseTriggerTarget { .. } => {
-                                "trigger"
-                            }
-                            Action::Resolve { .. } => "resolution",
-                            Action::ActivateFetch { .. } => "fetch",
-                            _ => continue,
-                        };
-                        covered.insert(category);
+    }
+    for event in &reference.events {
+        if let Event::Game(game) = event {
+            for decision in &game.case.decisions {
+                if let Action::Resolve { choice } = &decision.action {
+                    use mtg_core::game::ResolutionChoice;
+                    let detail = match choice {
+                        ResolutionChoice::SearchLand { .. } => Some("search resolution"),
+                        ResolutionChoice::Surveil { .. } => Some("surveil resolution"),
+                        ResolutionChoice::Keep { .. } => Some("keep resolution"),
+                        ResolutionChoice::Order { .. } => Some("order resolution"),
+                        _ => None,
+                    };
+                    if let Some(detail) = detail {
+                        covered.insert(detail);
                     }
                 }
-            }
-            assert!(reference.result.winner.is_some());
-            assert!(reference.result.games >= 2);
-            assert_eq!(
-                serde_json::to_vec(&reference).unwrap(),
-                serde_json::to_vec(&matches::play_development(config, &defs).unwrap()).unwrap()
-            );
-            assert!(reference.events.iter().any(|event| matches!(
-                event,
-                Event::Decision {
-                    action: mtg_policy::match_play::Action::Sideboard { .. },
-                    ..
-                }
-            )));
-            for human in [Player::One, Player::Two] {
-                // Existing helper verifies every checkpoint, legal staged query,
-                // private prompt boundary, stale input and completed replay.
-                let (ordinary, _, _, _) = drive(&reference, human, false);
-                let (inspected, _, _, _) = drive(&reference, human, true);
-                assert_eq!(ordinary, inspected);
+                let category = match &decision.action {
+                    Action::Mulligan { .. } | Action::Bottom { .. } => "opening",
+                    Action::TapLand { .. } | Action::TapForMana { .. } => "mana",
+                    Action::Cast { .. }
+                    | Action::CastAlternative { .. }
+                    | Action::CastPaid { .. }
+                    | Action::CastMode { .. }
+                    | Action::CastReplicate { .. } => "targeted cast",
+                    Action::CastSpell { .. } | Action::CastCreature { .. } => "cast",
+                    Action::DeclareAttackers { attackers } if !attackers.is_empty() => "attack",
+                    Action::DeclareAttacks { attacks } if !attacks.is_empty() => "attack",
+                    Action::DeclareBlockers { blocks } if !blocks.is_empty() => "block",
+                    Action::AssignCombatDamage { assignments } if !assignments.is_empty() => {
+                        "combat damage"
+                    }
+                    Action::OrderTriggers { .. } | Action::ChooseTriggerTarget { .. } => "trigger",
+                    Action::Resolve { .. } => "resolution",
+                    Action::ActivateFetch { .. } => "fetch",
+                    _ => continue,
+                };
+                covered.insert(category);
             }
         }
+    }
+    assert!(reference.result.winner.is_some());
+    assert!(reference.result.games >= 2);
+    assert_eq!(
+        serde_json::to_vec(&reference).unwrap(),
+        serde_json::to_vec(&matches::play_development(config, &defs).unwrap()).unwrap()
+    );
+    assert!(reference.events.iter().any(|event| matches!(
+        event,
+        Event::Decision {
+            action: mtg_policy::match_play::Action::Sideboard { .. },
+            ..
+        }
+    )));
+    for human in [Player::One, Player::Two] {
+        // Existing helper verifies every checkpoint, legal staged query,
+        // private prompt boundary, stale input and completed replay.
+        let (ordinary, _, _, _) = drive(&reference, human, false);
+        let (inspected, _, _, _) = drive(&reference, human, true);
+        assert_eq!(ordinary, inspected);
     }
     for category in [
         "opening",
@@ -440,6 +428,26 @@ fn b01_seeded_paired_seats_reexecute_complete_featured_matches() {
             "B01 missing actual fixture decision coverage: {category}"
         );
     }
+}
+
+#[test]
+fn b01_seed_7_one() {
+    b01_seeded_case(7, Player::One);
+}
+
+#[test]
+fn b01_seed_7_two() {
+    b01_seeded_case(7, Player::Two);
+}
+
+#[test]
+fn b01_seed_17_one() {
+    b01_seeded_case(17, Player::One);
+}
+
+#[test]
+fn b01_seed_17_two() {
+    b01_seeded_case(17, Player::Two);
 }
 
 #[test]

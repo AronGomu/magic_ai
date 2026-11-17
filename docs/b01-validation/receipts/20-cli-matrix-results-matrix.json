@@ -1,0 +1,9 @@
+{
+  "cases": [
+    "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/20-cli-matrix/results/b01-seed-7-chooser-One-headless",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/20-cli-matrix/results/b01-seed-7-chooser-Two-headless",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/20-cli-matrix/results/b01-seed-17-chooser-One-headless",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/20-cli-matrix/results/b01-seed-17-chooser-Two-headless"
+  ],
+  "passed": true
+}

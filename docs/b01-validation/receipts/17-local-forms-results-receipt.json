@@ -1,0 +1,87 @@
+{
+  "selected_targets": [
+    "test-test-decision_forms",
+    "test-test-m01_forms",
+    "test-test-m03b",
+    "test-test-m03c_forms",
+    "test-test-veil_forms"
+  ],
+  "package_sha256": "8135de3a5702832a012b82029586dacadba2cee18f2c9936c12ac5a98302680b",
+  "helper_sha256": "64ae889acd774f4e00fa35f8e5d5b7bbede4144ab4615782df03a905c1cbd970",
+  "tests": {
+    "test-test-decision_forms": {
+      "exports": {},
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-decision_forms",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "dec9dfe4fd9002216f65254213b6368c9c174ebbfe641868bcae7b63ab90fb54",
+      "exit_code": 0,
+      "seconds": 0.4151895046234131,
+      "log_sha256": "47c622f5625a31c9a2a1315ec15632b8d29cba17258651f68baf1da3c478f6d3",
+      "passed": true,
+      "tests_passed": 7,
+      "child_fixture_dispositions": []
+    },
+    "test-test-m01_forms": {
+      "exports": {},
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-m01_forms",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "2b83052bc4a05781e207897947797aaed185ef3cd7f81ea27411aebeb75558d8",
+      "exit_code": 0,
+      "seconds": 5.706763029098511,
+      "log_sha256": "77eb923931e73cd39ec77793ca287bd3f21923991c97389bdc06c999ef7bde4a",
+      "passed": true,
+      "tests_passed": 1,
+      "child_fixture_dispositions": []
+    },
+    "test-test-m03b": {
+      "exports": {},
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-m03b",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "54e986f339af793b554e445dfa8c13092943a7ee4ed4b5b1aa87bc544ad58c4c",
+      "exit_code": 0,
+      "seconds": 1.0660252571105957,
+      "log_sha256": "70028570b735c38bb9f2b6574487ef37333a16874e741c0f15c50c85eb18a399",
+      "passed": true,
+      "tests_passed": 3,
+      "child_fixture_dispositions": []
+    },
+    "test-test-m03c_forms": {
+      "exports": {},
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-m03c_forms",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "a469cfc843288ddbc01b8734024b0da21640e3616792bfc9dc9c273dd559c3b5",
+      "exit_code": 0,
+      "seconds": 0.028982877731323242,
+      "log_sha256": "c4b663b784d2ba4c55b0bb70f4488725578088801bcb6fcc6ebaf7d5af07c5cb",
+      "passed": true,
+      "tests_passed": 1,
+      "child_fixture_dispositions": []
+    },
+    "test-test-veil_forms": {
+      "exports": {},
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-veil_forms",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "aa7ac99898af24abddcdbe278008eef82d2a8bc57fa7b4700d8edb731cef08d1",
+      "exit_code": 0,
+      "seconds": 0.08597493171691895,
+      "log_sha256": "8e2880914c2850f3b9ac158e66391af36002e84a4d71fb75db02d47770a1f9a5",
+      "passed": true,
+      "tests_passed": 2,
+      "child_fixture_dispositions": []
+    }
+  },
+  "focus_isolation": "No DISPLAY/WAYLAND_DISPLAY; empty application-local egui surface; engine transport input only; no host window/input/workspace changes.",
+  "sources_unchanged": true,
+  "binaries_unchanged": true,
+  "all_passed": true
+}

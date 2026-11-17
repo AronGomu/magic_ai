@@ -1,0 +1,126 @@
+{
+  "scope": "Coupled CLI, desktop clients/helper and tests use identical compiled policy library; default-only historical runner library separately retained",
+  "same_compiled_policy": true,
+  "policy_artifacts": [
+    {
+      "command_log": "10-coupled-build/stdout.log",
+      "artifact": {
+        "reason": "compiler-artifact",
+        "package_id": "path+file:///home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy#0.1.0",
+        "manifest_path": "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "mtg_policy",
+          "src_path": "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy/src/lib.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "0",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [],
+        "filenames": [
+          "/home/aron/Projects/Magic_AI/target/debug/deps/libmtg_policy-9e193289063f457e.rlib",
+          "/home/aron/Projects/Magic_AI/target/debug/deps/libmtg_policy-9e193289063f457e.rmeta"
+        ],
+        "executable": null,
+        "fresh": true
+      },
+      "sha256": "a4d6d776a59caae2663478bf9f9da6d1fd1844643f9ed679a44c8503ea7c8488"
+    },
+    {
+      "command_log": "09-desktop-package/build-0.jsonl",
+      "artifact": {
+        "reason": "compiler-artifact",
+        "package_id": "path+file:///home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy#0.1.0",
+        "manifest_path": "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "mtg_policy",
+          "src_path": "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy/src/lib.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "0",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [],
+        "filenames": [
+          "/home/aron/Projects/Magic_AI/target/debug/deps/libmtg_policy-9e193289063f457e.rlib",
+          "/home/aron/Projects/Magic_AI/target/debug/deps/libmtg_policy-9e193289063f457e.rmeta"
+        ],
+        "executable": null,
+        "fresh": false
+      },
+      "sha256": "a4d6d776a59caae2663478bf9f9da6d1fd1844643f9ed679a44c8503ea7c8488"
+    },
+    {
+      "command_log": "09-desktop-package/build-1.jsonl",
+      "artifact": {
+        "reason": "compiler-artifact",
+        "package_id": "path+file:///home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy#0.1.0",
+        "manifest_path": "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "mtg_policy",
+          "src_path": "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy/src/lib.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "0",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [],
+        "filenames": [
+          "/home/aron/Projects/Magic_AI/target/debug/deps/libmtg_policy-9e193289063f457e.rlib",
+          "/home/aron/Projects/Magic_AI/target/debug/deps/libmtg_policy-9e193289063f457e.rmeta"
+        ],
+        "executable": null,
+        "fresh": true
+      },
+      "sha256": "a4d6d776a59caae2663478bf9f9da6d1fd1844643f9ed679a44c8503ea7c8488"
+    }
+  ],
+  "same_client_helper_bytes": {
+    "mtg-desktop-worker": "64ae889acd774f4e00fa35f8e5d5b7bbede4144ab4615782df03a905c1cbd970",
+    "mtg-play": "dfaba79df14cd0c45ac69f05785924e72e8d1f2630fbe35c97ba4878a2e410d6",
+    "mtg-replay-viewer": "3b43058d65f7ff2eedb6f7b1ddf98efe3f10d05fd1876ba8b02103b3ad9d3fac",
+    "mtg-desktop": "d0b51645c1051b1a5d7be701bd16d9eb97d80957e36e1d28fea27babe5e436e2"
+  },
+  "runtime_sources_equal": true,
+  "coupled_package_sha256": "755139bb96b14067d5f0f853ea044542adfeb6a503ec4cc94bd75e6ce77c78c4",
+  "desktop_package_sha256": "8135de3a5702832a012b82029586dacadba2cee18f2c9936c12ac5a98302680b"
+}

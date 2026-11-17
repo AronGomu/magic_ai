@@ -1,0 +1,172 @@
+{
+  "recipe_sha256": "320c5ed4ae17f1d7c94d02fb41e6e750c80591ac4eb1bafe097ef56f04bdda2a",
+  "commands": [
+    {
+      "stage": "15-m02-worker",
+      "command": [
+        "python3",
+        "tools/b01_native.py",
+        "--output",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/15-m02-worker",
+        "--",
+        "python3",
+        "tools/run_veil_hosts.py",
+        "run",
+        "artifacts/b01-native/09-desktop-package",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/15-m02-worker/results",
+        "--target",
+        "test-test-m02_live"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "16-loyalty-worker",
+      "command": [
+        "python3",
+        "tools/b01_native.py",
+        "--output",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/16-loyalty-worker",
+        "--",
+        "python3",
+        "tools/run_veil_hosts.py",
+        "run",
+        "artifacts/b01-native/09-desktop-package",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/16-loyalty-worker/results",
+        "--target",
+        "test-test-veil_loyalty_live"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "17-local-forms",
+      "command": [
+        "python3",
+        "tools/b01_native.py",
+        "--output",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/17-local-forms",
+        "--",
+        "python3",
+        "tools/run_veil_hosts.py",
+        "run",
+        "artifacts/b01-native/09-desktop-package",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/17-local-forms/results",
+        "--target",
+        "test-test-decision_forms",
+        "--target",
+        "test-test-m01_forms",
+        "--target",
+        "test-test-m03b",
+        "--target",
+        "test-test-m03c_forms",
+        "--target",
+        "test-test-veil_forms"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "18-local-gui",
+      "command": [
+        "python3",
+        "tools/b01_native.py",
+        "--output",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/18-local-gui",
+        "--",
+        "python3",
+        "tools/run_veil_hosts.py",
+        "run",
+        "artifacts/b01-native/09-desktop-package",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/18-local-gui/results",
+        "--target",
+        "test-test-client_gui",
+        "--target",
+        "test-test-gui",
+        "--target",
+        "test-test-play_gui",
+        "--target",
+        "test-test-replay_process_gui"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "19-session-base",
+      "command": [
+        "python3",
+        "tools/b01_native.py",
+        "--output",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/19-session-base",
+        "--",
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "session",
+        "--message-format=json",
+        "--",
+        "--skip",
+        "b01_seed_",
+        "--test-threads=1"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "20-cli-matrix",
+      "command": [
+        "python3",
+        "tools/b01_native.py",
+        "--output",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/20-cli-matrix",
+        "--",
+        "python3",
+        "tools/verify_b01_featured.py",
+        "--package",
+        "artifacts/b01-native/10-coupled-build/receipt.json",
+        "--output",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/20-cli-matrix/results",
+        "--headless",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/04-seed7-one/sessions/b01-seed-7-chooser-One-headless.json",
+        "--headless",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/05-seed7-two/sessions/b01-seed-7-chooser-Two-headless.json",
+        "--headless",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/07-seed17-one/sessions/b01-seed-17-chooser-One-headless.json",
+        "--headless",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/08-seed17-two/sessions/b01-seed-17-chooser-Two-headless.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "21-fmt",
+      "command": [
+        "python3",
+        "tools/b01_native.py",
+        "--output",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/21-fmt",
+        "--",
+        "cargo",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "22-whitespace",
+      "command": [
+        "python3",
+        "tools/b01_native.py",
+        "--output",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/22-whitespace",
+        "--",
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "passed": true
+}

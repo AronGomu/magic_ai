@@ -1,0 +1,30 @@
+{
+  "exports": {
+    "loyalty-recordings/One/ordinary.json": "f5b1ad48e0c06e3d4694b2f8673a36504f661b3fc069315b4c9aa3658d0f015f",
+    "loyalty-recordings/One/rejected-inspected.json": "f5b1ad48e0c06e3d4694b2f8673a36504f661b3fc069315b4c9aa3658d0f015f",
+    "loyalty-recordings/One/counts.json": "04661ef54b9a3d8a5531c81c9cdd7e62a03dd6732667421cbadeacb445be1cdc",
+    "loyalty-recordings/Two/ordinary.json": "f5b1ad48e0c06e3d4694b2f8673a36504f661b3fc069315b4c9aa3658d0f015f",
+    "loyalty-recordings/Two/rejected-inspected.json": "f5b1ad48e0c06e3d4694b2f8673a36504f661b3fc069315b4c9aa3658d0f015f",
+    "loyalty-recordings/Two/counts.json": "716e27a164d5c960bd1d339c54128060cd8bd24e3c33a6e834f2816425ede3be"
+  },
+  "command": [
+    "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-veil_loyalty_live",
+    "--test-threads=1"
+  ],
+  "binary_sha256": "58081d5950a26bda6f9fb2e083eec7d00b2926e50735c8b05c061990f71d95cc",
+  "exit_code": 0,
+  "seconds": 203.13132524490356,
+  "log_sha256": "8fb6655960d438d5ef00d9baf89422ee6996dd2005e23c4c5d62a42b7d79bba6",
+  "passed": true,
+  "tests_passed": 8,
+  "child_fixture_dispositions": [
+    "worker_process::tests::blocked_replay_child",
+    "worker_process::tests::cpu_child",
+    "worker_process::tests::disconnected_child",
+    "worker_process::tests::human_child",
+    "worker_process::tests::mismatched_build_child",
+    "worker_process::tests::partial_export_child",
+    "worker_process::tests::published_export_child",
+    "worker_process::tests::stale_child"
+  ]
+}

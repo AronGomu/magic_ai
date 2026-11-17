@@ -1,0 +1,27 @@
+{
+  "selected_targets": [
+    "test-test-b01_live"
+  ],
+  "package_sha256": "8135de3a5702832a012b82029586dacadba2cee18f2c9936c12ac5a98302680b",
+  "helper_sha256": "64ae889acd774f4e00fa35f8e5d5b7bbede4144ab4615782df03a905c1cbd970",
+  "tests": {
+    "test-test-b01_live": {
+      "exports": {},
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-b01_live",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "1f7c2027ea1f2f7d4b117254db628a330ea6e10b516698bb23a2133a7aee78e9",
+      "exit_code": 0,
+      "seconds": 198.46844744682312,
+      "log_sha256": "6c9d0d8cd21a37df38e5261917277bed63574aa34ab92a7b9d35a261104cba1b",
+      "passed": true,
+      "tests_passed": 1,
+      "child_fixture_dispositions": []
+    }
+  },
+  "focus_isolation": "No DISPLAY/WAYLAND_DISPLAY; empty application-local egui surface; engine transport input only; no host window/input/workspace changes.",
+  "sources_unchanged": true,
+  "binaries_unchanged": true,
+  "all_passed": true
+}

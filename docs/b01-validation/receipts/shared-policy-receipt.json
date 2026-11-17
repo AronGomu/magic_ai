@@ -1,0 +1,43 @@
+{
+  "artifact": {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy#0.1.0",
+    "manifest_path": "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "mtg_policy",
+      "src_path": "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "profile": {
+      "opt_level": "0",
+      "debuginfo": 2,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": false
+    },
+    "features": [],
+    "filenames": [
+      "/home/aron/Projects/Magic_AI/target/debug/deps/libmtg_policy-0a9201b9d80c56ca.rlib",
+      "/home/aron/Projects/Magic_AI/target/debug/deps/libmtg_policy-0a9201b9d80c56ca.rmeta"
+    ],
+    "executable": null,
+    "fresh": true
+  },
+  "files": [
+    {
+      "path": "artifacts/b01-native/shared-policy/libmtg_policy-0a9201b9d80c56ca.rlib",
+      "sha256": "fd2903b760759d791d26e81ad38af129db6bca16f40188de7e329e447bff6515"
+    }
+  ],
+  "source_package": "../04-seed7-one/receipt.json",
+  "disposition": "Frozen library emitted by the paired runner build; no runtime source changed before this copy."
+}

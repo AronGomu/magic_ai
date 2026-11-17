@@ -1,0 +1,72 @@
+{
+  "selected_targets": [
+    "test-test-client_gui",
+    "test-test-gui",
+    "test-test-play_gui",
+    "test-test-replay_process_gui"
+  ],
+  "package_sha256": "8135de3a5702832a012b82029586dacadba2cee18f2c9936c12ac5a98302680b",
+  "helper_sha256": "64ae889acd774f4e00fa35f8e5d5b7bbede4144ab4615782df03a905c1cbd970",
+  "tests": {
+    "test-test-client_gui": {
+      "exports": {},
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-client_gui",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "4e37ef9d77895e6e55f4f0c0d55b960a984a1179b27dc7d7dd96db5680d36e4d",
+      "exit_code": 0,
+      "seconds": 2.233447551727295,
+      "log_sha256": "892043b772b127ddad943d73524f2f50734d5dcd54fcd32a7c0f6958e5eeeaf7",
+      "passed": true,
+      "tests_passed": 3,
+      "child_fixture_dispositions": []
+    },
+    "test-test-gui": {
+      "exports": {},
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-gui",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "2bf1269346d375873cafb10d3907b52684c9f1cb41d43db069e0f52be6e22ebe",
+      "exit_code": 0,
+      "seconds": 22.630613088607788,
+      "log_sha256": "05df4827e3964fb34e1f2c03eae5fbb4cb4aaad28998ba3d31910e557f5469eb",
+      "passed": true,
+      "tests_passed": 5,
+      "child_fixture_dispositions": []
+    },
+    "test-test-play_gui": {
+      "exports": {},
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-play_gui",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "b7461f7312c4aca7e596b53c1c1364b65b75190e69bc8f255b8f301ba1c76e55",
+      "exit_code": 0,
+      "seconds": 30.8485267162323,
+      "log_sha256": "354cd03fa913ebaf3d752d137ac052379152d3a8aae6d32d689aada8c5666cbe",
+      "passed": true,
+      "tests_passed": 3,
+      "child_fixture_dispositions": []
+    },
+    "test-test-replay_process_gui": {
+      "exports": {},
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-replay_process_gui",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "b9d8986ae19f28ed81c8d9bf4ffca0aa07f5f24fe23e16e2f330af95b8bbba33",
+      "exit_code": 0,
+      "seconds": 0.5142176151275635,
+      "log_sha256": "4b839aeee4f45c30ed5662a4b1cd041eda5c2fff656cca137d16461d8134b30b",
+      "passed": true,
+      "tests_passed": 1,
+      "child_fixture_dispositions": []
+    }
+  },
+  "focus_isolation": "No DISPLAY/WAYLAND_DISPLAY; empty application-local egui surface; engine transport input only; no host window/input/workspace changes.",
+  "sources_unchanged": true,
+  "binaries_unchanged": true,
+  "all_passed": true
+}

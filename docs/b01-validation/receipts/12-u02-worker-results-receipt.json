@@ -1,0 +1,66 @@
+{
+  "selected_targets": [
+    "test-lib-mtg_desktop",
+    "test-test-live",
+    "test-test-process_shutdown"
+  ],
+  "package_sha256": "8135de3a5702832a012b82029586dacadba2cee18f2c9936c12ac5a98302680b",
+  "helper_sha256": "64ae889acd774f4e00fa35f8e5d5b7bbede4144ab4615782df03a905c1cbd970",
+  "tests": {
+    "test-lib-mtg_desktop": {
+      "exports": {},
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-lib-mtg_desktop",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "eebacb2e1817e843d6199f4901e85b3d7e41e5fba235ff22edbf38253061a81f",
+      "exit_code": 0,
+      "seconds": 3.6784751415252686,
+      "log_sha256": "412ba7ddfd1ebcb5461da05a02a582ca475ee59c068b789cbecedc21f28d7b67",
+      "passed": true,
+      "tests_passed": 16,
+      "child_fixture_dispositions": [
+        "worker_process::tests::blocked_replay_child",
+        "worker_process::tests::cpu_child",
+        "worker_process::tests::disconnected_child",
+        "worker_process::tests::human_child",
+        "worker_process::tests::mismatched_build_child",
+        "worker_process::tests::partial_export_child",
+        "worker_process::tests::published_export_child",
+        "worker_process::tests::stale_child"
+      ]
+    },
+    "test-test-live": {
+      "exports": {},
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-live",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "c6a1bea99de480d7219c2b677e61986adba4a40ee3ffacd5e9390df9d4ec182c",
+      "exit_code": 0,
+      "seconds": 133.58270859718323,
+      "log_sha256": "144ba5b99b42ebc2c11dbf0301d7347bba77e2a2496199f6990567a3cff2c09a",
+      "passed": true,
+      "tests_passed": 4,
+      "child_fixture_dispositions": []
+    },
+    "test-test-process_shutdown": {
+      "exports": {},
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-process_shutdown",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "fc0d18bbc8c2b4396912e7e5ea5cfab2748ab1ab3a31911d70b954f000daeb52",
+      "exit_code": 0,
+      "seconds": 0.34200477600097656,
+      "log_sha256": "7a14f5d29d8ee00ed3e70190e928fbdc7af050795f724c504497643b4e121325",
+      "passed": true,
+      "tests_passed": 1,
+      "child_fixture_dispositions": []
+    }
+  },
+  "focus_isolation": "No DISPLAY/WAYLAND_DISPLAY; empty application-local egui surface; engine transport input only; no host window/input/workspace changes.",
+  "sources_unchanged": true,
+  "binaries_unchanged": true,
+  "all_passed": true
+}
