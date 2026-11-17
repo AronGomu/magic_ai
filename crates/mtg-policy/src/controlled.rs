@@ -23,6 +23,7 @@ pub enum Prompt<'a> {
     Triggers(&'a TriggerPrompt),
     Opening(&'a OpeningPrompt),
     Turn(&'a TurnPrompt),
+    SiegeCast(&'a SiegeCastPrompt),
     Resolution(&'a ResolutionPrompt),
     Priority(&'a PriorityPrompt),
     Mana(&'a ManaPrompt),
@@ -869,6 +870,48 @@ impl ControlledPolicy {
             }
             Prompt::Opening(p) => self.opening.opening(view, p, budget)?,
             Prompt::Turn(p) => TurnPolicy.turn(view, p, budget)?,
+            Prompt::SiegeCast(p) => {
+                budget.spend(1)?;
+                if p.actor != view.state.actor || view.siege_cast.as_ref() != Some(p) {
+                    return Err("Siege prompt does not match actor observation".into());
+                }
+                // Fixed-size mana solver, followed by one engine-approved source.
+                // Every tap returns to the host for a fresh prompt; no priority or
+                // exile-play permission is synthesized here.
+                budget.spend(1024 + p.mana_sources.len() as u64)?;
+                if let Some(payment) = p.cost.mana_payment(p.available) {
+                    Action::ResolveSiege {
+                        cast: true,
+                        payment,
+                    }
+                } else if let Some((source, mana)) = p
+                    .mana_sources
+                    .iter()
+                    .filter(|s| {
+                        s.damage_controller == 0
+                            || view.state.life[p.actor.index()] > i32::from(s.damage_controller)
+                    })
+                    .filter_map(|s| s.choices.first().map(|mana| (s, *mana)))
+                    .min_by_key(|(s, _)| {
+                        (
+                            s.cost == ManaActivationCost::TapSacrifice,
+                            s.damage_controller,
+                        )
+                    })
+                {
+                    Action::Resolve {
+                        choice: ResolutionChoice::TapMana {
+                            source: source.source,
+                            mana,
+                        },
+                    }
+                } else {
+                    Action::ResolveSiege {
+                        cast: false,
+                        payment: [0; 6],
+                    }
+                }
+            }
             Prompt::Resolution(p) => TurnPolicy.resolution(view, p, budget)?,
             Prompt::Equip(p) => {
                 budget.spend(1)?;

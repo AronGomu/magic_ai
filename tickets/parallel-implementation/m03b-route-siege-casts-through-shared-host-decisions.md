@@ -1,6 +1,6 @@
 # M03B — Route Siege casts through shared host decisions
 
-Status: proposed; explicit unimplemented full-M03 blocker. Owner: P03 with M03.
+Status: implementation prepared; native checks, full host parity and parent review pending. Full-M03 blocker remains open. Owner: P03 with M03.
 
 ## Required implementation
 
@@ -39,3 +39,11 @@ reinterpret the new choice as an unrelated existing resolution form.
 ## Blocks
 
 - [M03](m03-support-planeswalker-and-battle-damage-targets.md)
+
+## Implementation handoff
+
+Shared Siege root/staged prompt, bounded bot and human form routing are prepared,
+with focused Session/replay/identity/forms assertions. See [M03B report](../../docs/M03B.md)
+and [non-native receipt](../../docs/m03b-validation.json) for exact executed checks
+and explicit remaining test/acceptance gaps. No native build or acceptance claim:
+VEIL retains exclusive BUILD. No main merge or remote PR. No unapplied retro.

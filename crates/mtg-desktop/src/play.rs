@@ -418,6 +418,7 @@ fn replay_prompt(p: &Prompt) -> Option<GamePrompt<'_>> {
         Prompt::Replacement(p) => GamePrompt::Replacement(p),
         Prompt::Legend(p) => GamePrompt::Legend(p),
         Prompt::Opening(p) => GamePrompt::Opening(p),
+        Prompt::SiegeCast(p) => GamePrompt::SiegeCast(p),
         Prompt::Resolution(p) => GamePrompt::Resolution(p),
         Prompt::TriggerTarget(p) => GamePrompt::TriggerTarget(p),
         Prompt::Triggers(p) => GamePrompt::Triggers(p),

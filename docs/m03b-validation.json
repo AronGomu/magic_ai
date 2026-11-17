@@ -1,0 +1,106 @@
+{
+  "base_head": "73d32a9a2dcf5aa3ee0bf383c7035efb7e605812",
+  "time_utc": "2026-11-17T11:33:39.377061+00:00",
+  "evidence_root": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/attempt-02",
+  "checks": [
+    {
+      "argv": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--check",
+        "crates/mtg-desktop/src/decisions.rs",
+        "crates/mtg-desktop/src/play.rs",
+        "crates/mtg-desktop/src/replay.rs",
+        "crates/mtg-desktop/src/ui.rs",
+        "crates/mtg-desktop/tests/m03b.rs",
+        "crates/mtg-policy/src/controlled.rs",
+        "crates/mtg-runner/src/lib.rs",
+        "crates/mtg-runner/src/session.rs",
+        "crates/mtg-runner/src/session/siege_tests.rs",
+        "crates/mtg-runner/tests/common/m03b.rs",
+        "crates/mtg-runner/tests/m03b.rs"
+      ],
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/attempt-02/check-01.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/attempt-02/check-02.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_u02_focus_harness.py"
+      ],
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/attempt-02/check-03.log",
+      "sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_u02_x11_safety.py"
+      ],
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/attempt-02/check-04.log",
+      "sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_m03_native.py"
+      ],
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/attempt-02/check-05.log",
+      "sha256": "921b60a7fd52e978fbb551cacd29df2d6708879400278e1fcc70fceeb0c6f8e0"
+    }
+  ],
+  "source_sha256": {
+    "crates/mtg-desktop/src/decisions.rs": "338e7e24ce40cf3ad3f8436348fa6c5c67c0a84fbd3270795dda04d5b538ac8d",
+    "crates/mtg-desktop/src/play.rs": "1b6f94a9ef33fa95530db9b3e5188f0d9a4ffd1286823fb48dc53cf435573147",
+    "crates/mtg-desktop/src/replay.rs": "64032fd6146267cc6b6fb5fee4956af20db68a05c4ba4a20c0d4742cb830a25c",
+    "crates/mtg-desktop/src/ui.rs": "f905790c500c3aadf378ffdcd48581bbe3441add66117b4590faee0658df2d89",
+    "crates/mtg-desktop/tests/m03b.rs": "c7801727366d333908397d8db8958f3956d4f0784448af47f5b1bb3f9b78df0d",
+    "crates/mtg-policy/src/controlled.rs": "159cbfffc452e36df422c01d4d0a40411150415a450dffd2f1940630bfc52f34",
+    "crates/mtg-runner/src/lib.rs": "5b50df903869c0ee4fb90389b619503383117b488b07478e6da420cb452f22e9",
+    "crates/mtg-runner/src/session.rs": "ae53f64160f82df3c3489cd63d9e69484c5d7f30cbbe6833c425ffc9aec21a8c",
+    "crates/mtg-runner/src/session/siege_tests.rs": "5d61bc26efad9ec1265ed71a4265e93ddcd4029533e60fd0ebe8f5d18e8ad6c7",
+    "crates/mtg-runner/tests/common/m03b.rs": "5b6153f266487d4b2f1bb109c6f11b7d8d218ef70db79c9bf480658fad307da8",
+    "crates/mtg-runner/tests/m03b.rs": "6ae9b7c9c87c3a8ce54202e8dcd5d8c6d5bf9eb2e232715564bb050b5ee0c705",
+    "docs/M03.md": "aa10b038618a1d5d8133eaaed2ffd15e134a8f43d8d80b6e6ef0167309bc28e5",
+    "docs/M03B.md": "98d94a0b1fd39edaa55ca64741d7e0345469004dd38a829b65e324d1109aa616",
+    "tickets/parallel-implementation/m03b-route-siege-casts-through-shared-host-decisions.md": "698eba6734cae422cfed661398f8a4f5e260165dc6682b15b50d4e1459fbe0dd"
+  },
+  "native_build_executed": false,
+  "graphical_execution": false,
+  "python_tests_passed": 9,
+  "rust_behavior_tests_executed": false,
+  "acceptance": "pending native tests, complete Siege worker/export parity, source-death/reentry replay, parent review and host/native comparison",
+  "unapplied_retrospective_proposals": []
+}
