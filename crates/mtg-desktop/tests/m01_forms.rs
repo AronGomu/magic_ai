@@ -18,6 +18,7 @@ struct FormState {
 }
 #[test]
 fn m01_form_omits_opposing_hexproof_target_and_submits_legal_player_target() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let defs = fixture::definitions();
     let actor = Player::One;
     let mut game = Game::with_turns(

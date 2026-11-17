@@ -86,6 +86,7 @@ fn click(h: &mut Harness<'_, FormState>, role: Role, label: &str) {
 
 #[test]
 fn overlapping_replacements_require_a_choice_and_submit_the_selected_source() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     use egui_kittest::kittest::NodeT;
     exercise(
         "graveyard-replacements/replacementManaCost.json",
@@ -106,6 +107,7 @@ fn overlapping_replacements_require_a_choice_and_submit_the_selected_source() {
 
 #[test]
 fn opening_permanent_controls_allow_placement_or_declining() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     for (index, label) in [
         (2, "Begin with Leyline of the Void on the battlefield"),
         (3, "Keep remaining cards in hand"),
@@ -121,6 +123,7 @@ fn opening_permanent_controls_allow_placement_or_declining() {
 
 #[test]
 fn revealed_hand_discard_and_lands_only_acknowledgment_submit_engine_choices() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     exercise(
         "thoughtseize/seizeChoosePonder.json",
         4,
@@ -142,6 +145,7 @@ fn revealed_hand_discard_and_lands_only_acknowledgment_submit_engine_choices() {
 
 #[test]
 fn alternative_cost_and_divided_damage_controls_submit_the_engine_actions() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     exercise(
         "force/forceCountersBolt.json",
         3,
@@ -169,6 +173,7 @@ fn alternative_cost_and_divided_damage_controls_submit_the_engine_actions() {
 }
 #[test]
 fn private_surveil_and_ordered_library_choices_submit_the_selected_cards() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     exercise(
         "surveil/surveilToGraveyard.json",
         3,
@@ -199,6 +204,7 @@ fn private_surveil_and_ordered_library_choices_submit_the_selected_cards() {
 }
 #[test]
 fn replicate_count_updates_the_payment_before_committing_a_cast() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     exercise(
         "replicate/consignTwoCopies.json",
         5,
@@ -219,6 +225,7 @@ fn replicate_count_updates_the_payment_before_committing_a_cast() {
 
 #[test]
 fn flute_name_and_taxed_alternative_controls_submit_engine_validated_choices() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     exercise(
         "flute/fluteNamesUnsupported.json",
         4,

@@ -116,6 +116,7 @@ fn select(h: &mut Harness<'_, PlayApp>, ids: &[ObjectId]) {
 }
 #[test]
 fn native_controls_drive_a_complete_development_match_and_export_a_verified_replay() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let mut h = harness();
     let mut mulligan = false;
     let mut decisions = 0;
@@ -288,6 +289,7 @@ fn native_controls_drive_a_complete_development_match_and_export_a_verified_repl
 }
 #[test]
 fn live_inspector_toggle_and_cancel_work_in_a_narrow_window() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let mut h = harness();
     wait(&mut h);
     click(&mut h, "Play first");
@@ -311,6 +313,7 @@ fn live_inspector_toggle_and_cancel_work_in_a_narrow_window() {
 
 #[test]
 fn cancellation_removes_human_controls_immediately() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let mut h = harness();
     wait(&mut h);
     assert!(h.state().update().frame.is_some());

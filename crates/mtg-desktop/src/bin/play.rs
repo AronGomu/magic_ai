@@ -1,4 +1,5 @@
 fn main() -> eframe::Result {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let args: Vec<_> = std::env::args().skip(1).collect();
     let initial = if args.is_empty() {
         None

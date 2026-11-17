@@ -1,5 +1,5 @@
 //! Native replay-board spike. Rules execution stays behind the verified model.
-use crate::replay::{self, Content, GameFrame, GamePrompt, Inspection, Position, Replay};
+use crate::replay::{Content, GameFrame, GamePrompt, Inspection, Position, Replay};
 use eframe::egui::{self, Color32, RichText, Ui};
 use mtg_core::{
     ObjectId, Player, PublicObject, Zone,
@@ -9,7 +9,6 @@ use mtg_policy::match_play;
 use mtg_runner::matches::Phase;
 use std::{
     path::Path,
-    sync::mpsc::{self, Receiver, TryRecvError},
     time::{Duration, Instant},
 };
 
@@ -47,16 +46,6 @@ pub fn configure(ctx: &egui::Context) {
     ctx.set_global_style(style);
 }
 
-// A dropped replay view discards late results, but cannot kill verification.
-// Bound outstanding replay loads across views until that work really exits.
-static REPLAY_LOADING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
-struct ReplayLoading;
-impl Drop for ReplayLoading {
-    fn drop(&mut self) {
-        REPLAY_LOADING.store(false, std::sync::atomic::Ordering::Release);
-    }
-}
-type Loaded = Result<(Replay, String), String>;
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Detail {
     Stack,
@@ -69,7 +58,7 @@ pub struct ReplayApp {
     path: String,
     title: String,
     error: Option<String>,
-    pending: Option<Receiver<Loaded>>,
+    pending: Option<crate::worker_process::Process>,
     perspective: Player,
     inspect: bool,
     selected: Option<ObjectId>,
@@ -116,65 +105,38 @@ impl ReplayApp {
         self.error.as_deref()
     }
     pub fn open_path(&mut self, path: String, ctx: &egui::Context) {
-        if self.pending.is_some() {
-            return;
-        }
-        if REPLAY_LOADING
-            .compare_exchange(
-                false,
-                true,
-                std::sync::atomic::Ordering::AcqRel,
-                std::sync::atomic::Ordering::Acquire,
-            )
-            .is_err()
-        {
-            self.error = Some("Previous replay verification is still running. Retry after it exits, or restart the client.".into());
-            return;
-        }
+        // Replacing or dropping a load cancels its own process; there is no
+        // process-global permit that a stuck verification can retain.
+        self.pending = None;
         self.path = path.clone();
         self.error = None;
         self.playing = false;
-        let (tx, rx) = mpsc::channel();
-        self.pending = Some(rx);
         let ctx = ctx.clone();
-        std::thread::spawn(move || {
-            let loading = ReplayLoading;
-            let result = std::fs::read_to_string(&path)
-                .map_err(|e| format!("Cannot open recording: {e}"))
-                .and_then(|s| replay::load_development(&s).map_err(|e| e.to_string()))
-                .map(|replay| {
-                    (
-                        replay,
-                        Path::new(&path)
-                            .file_name()
-                            .unwrap_or_default()
-                            .to_string_lossy()
-                            .into_owned(),
-                    )
-                });
-            drop(loading);
-            let _ = tx.send(result);
-            ctx.request_repaint();
-        });
+        self.pending = Some(crate::worker_process::Process::start(
+            crate::worker_process::Task::Replay(path.into()),
+            move || ctx.request_repaint(),
+        ));
     }
     fn receive(&mut self) {
-        let Some(rx) = &self.pending else {
+        let Some(result) = self
+            .pending
+            .as_ref()
+            .and_then(|process| process.take_replay())
+        else {
             return;
-        };
-        let result = match rx.try_recv() {
-            Ok(result) => result,
-            Err(TryRecvError::Empty) => return,
-            Err(TryRecvError::Disconnected) => {
-                Err("Recording verification stopped unexpectedly".into())
-            }
         };
         self.pending = None;
         match result {
-            Ok((mut replay, title)) => {
+            Ok(transfer) => {
+                let mut replay = transfer.into_replay();
                 replay.set_perspective(self.perspective);
                 replay.set_inspection(self.inspect);
                 self.replay = Some(replay);
-                self.title = title;
+                self.title = Path::new(&self.path)
+                    .file_name()
+                    .unwrap_or_default()
+                    .to_string_lossy()
+                    .into_owned();
                 self.selected = None;
                 self.detail = Detail::Stack;
             }
@@ -252,6 +214,10 @@ impl ReplayApp {
                     if self.pending.is_some() {
                         ui.spinner();
                         ui.label("Verifying recording…");
+                        if ui.button("Cancel replay load").clicked() {
+                            self.pending = None;
+                            self.error = None;
+                        }
                     }
                 });
                 ui.horizontal(|ui| {

@@ -4,7 +4,7 @@ use mtg_core::{Player, game::*};
 use mtg_policy::match_play;
 use mtg_replay::rules::{self, Checkpoint, Decision, Recording};
 use mtg_runner::matches::{self, Event, Match, MatchRecording};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -43,7 +43,7 @@ pub fn load_development(input: &str) -> Result<Replay, Error> {
     Replay::from_json(input, &definitions)
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Position {
     /// Number of already applied match events, before the next event.
     Match { applied_events: usize },
@@ -142,6 +142,7 @@ pub enum Inspection<'a> {
     },
 }
 
+#[derive(Serialize, Deserialize)]
 struct MatchFrameState {
     observations: [match_play::View; 2],
     prompts: [Option<match_play::Prompt>; 2],
@@ -166,10 +167,12 @@ impl MatchFrameState {
         }
     }
 }
+#[derive(Serialize, Deserialize)]
 enum Document {
     Game(Box<Recording>),
     Match(Box<MatchRecording>),
 }
+#[derive(Serialize, Deserialize)]
 struct GameLocation {
     event: usize,
     first_frame: usize,
@@ -188,7 +191,40 @@ pub struct Replay {
     perspective: Player,
     inspect: bool,
 }
+#[derive(Serialize, Deserialize)]
+pub(crate) struct ReplayTransfer {
+    definitions: Definitions,
+    document: Document,
+    timeline: Vec<Position>,
+    games: Vec<GameLocation>,
+    match_states: Vec<MatchFrameState>,
+    cursor: usize,
+    perspective: Player,
+    inspect: bool,
+}
 impl Replay {
+    pub(crate) fn into_transfer(self) -> ReplayTransfer {
+        let Self {
+            definitions,
+            document,
+            timeline,
+            games,
+            match_states,
+            cursor,
+            perspective,
+            inspect,
+        } = self;
+        ReplayTransfer {
+            definitions,
+            document,
+            timeline,
+            games,
+            match_states,
+            cursor,
+            perspective,
+            inspect,
+        }
+    }
     pub fn from_json(input: &str, definitions: &Definitions) -> Result<Self, Error> {
         #[derive(serde::Deserialize)]
         struct Header {
@@ -475,4 +511,29 @@ fn prompt(c: &Checkpoint) -> Option<GamePrompt<'_>> {
                         .then_some(c.sacrifice_activation_prompts.as_slice()),
                 })
         })
+}
+
+impl ReplayTransfer {
+    pub(crate) fn into_replay(self) -> Replay {
+        let Self {
+            definitions,
+            document,
+            timeline,
+            games,
+            match_states,
+            cursor,
+            perspective,
+            inspect,
+        } = self;
+        Replay {
+            definitions,
+            document,
+            timeline,
+            games,
+            match_states,
+            cursor,
+            perspective,
+            inspect,
+        }
+    }
 }
