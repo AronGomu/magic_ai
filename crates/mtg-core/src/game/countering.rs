@@ -15,3 +15,7 @@ pub(super) fn permits(s: &Snapshot, spell: &Spell) -> bool {
 #[cfg(test)]
 #[path = "countering_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "countering_shared_native_tests.rs"]
+mod shared_native_tests;

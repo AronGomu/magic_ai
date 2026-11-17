@@ -1,0 +1,1146 @@
+{
+  "contract": 1,
+  "name": "conditionalProtected",
+  "attribution": "Authored rule-component fixture, zero original translation/Veil-card credit",
+  "active": "One",
+  "life": [
+    20,
+    20
+  ],
+  "initial_library_sizes": [
+    2,
+    2
+  ],
+  "objects": [
+    {
+      "key": "source",
+      "card": "Giant Growth",
+      "owner": "One",
+      "zone": "Hand",
+      "cost": "G",
+      "colors": [
+        "Green"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "probe",
+      "card": "Cancel",
+      "owner": "Two",
+      "zone": "Hand",
+      "cost": "1UU",
+      "colors": [
+        "Blue"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "bolt",
+      "card": "Lightning Bolt",
+      "owner": "One",
+      "zone": "Hand",
+      "cost": "R",
+      "colors": [
+        "Red"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "mountain",
+      "card": "Mountain",
+      "owner": "One",
+      "zone": "Battlefield",
+      "cost": "none",
+      "colors": [],
+      "types": [
+        "Land"
+      ]
+    },
+    {
+      "key": "counter",
+      "card": "Mana Leak",
+      "owner": "Two",
+      "zone": "Hand",
+      "cost": "1U",
+      "colors": [
+        "Blue"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "island0",
+      "card": "Island",
+      "owner": "Two",
+      "zone": "Battlefield",
+      "cost": "none",
+      "colors": [],
+      "types": [
+        "Land"
+      ]
+    },
+    {
+      "key": "island1",
+      "card": "Island",
+      "owner": "Two",
+      "zone": "Battlefield",
+      "cost": "none",
+      "colors": [],
+      "types": [
+        "Land"
+      ]
+    }
+  ],
+  "contexts": [
+    {
+      "key": "probe",
+      "actor": "Two",
+      "shape": "spell"
+    }
+  ],
+  "operations": [
+    {
+      "op": "grant",
+      "actor": "One"
+    },
+    {
+      "op": "cast",
+      "key": "bolt",
+      "actor": "One",
+      "target": "Player:Two",
+      "mana_sources": [
+        "mountain"
+      ],
+      "payment": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cast",
+      "key": "counter",
+      "actor": "Two",
+      "target": "bolt",
+      "mana_sources": [
+        "island0",
+        "island1"
+      ],
+      "payment": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "resolve",
+      "key": "counter",
+      "pay": false
+    },
+    {
+      "op": "resolve",
+      "key": "bolt"
+    },
+    {
+      "op": "cleanup"
+    }
+  ],
+  "expected": {
+    "name": "conditionalProtected",
+    "checkpoints": [
+      {
+        "label": "initial",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Giant Growth",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Battlefield",
+            "tapped": false,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          },
+          {
+            "key": "counter",
+            "card": "Mana Leak",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "1U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Battlefield",
+            "tapped": false,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Battlefield",
+            "tapped": false,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": []
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "1:grant",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Giant Growth",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Battlefield",
+            "tapped": false,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          },
+          {
+            "key": "counter",
+            "card": "Mana Leak",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "1U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Battlefield",
+            "tapped": false,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Battlefield",
+            "tapped": false,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": []
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "2:cast",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Giant Growth",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Stack",
+            "tapped": false,
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Battlefield",
+            "tapped": true,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          },
+          {
+            "key": "counter",
+            "card": "Mana Leak",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "1U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Battlefield",
+            "tapped": false,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Battlefield",
+            "tapped": false,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          }
+        ],
+        "stack": [
+          {
+            "key": "bolt",
+            "controller": "One",
+            "kind": "spell",
+            "targets": [
+              "Player:Two"
+            ]
+          }
+        ],
+        "candidates": {
+          "probe": [
+            "bolt"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "3:cast",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Giant Growth",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Stack",
+            "tapped": false,
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Battlefield",
+            "tapped": true,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          },
+          {
+            "key": "counter",
+            "card": "Mana Leak",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Stack",
+            "tapped": false,
+            "cost": "1U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Battlefield",
+            "tapped": true,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Battlefield",
+            "tapped": true,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          }
+        ],
+        "stack": [
+          {
+            "key": "counter",
+            "controller": "Two",
+            "kind": "spell",
+            "targets": [
+              "bolt"
+            ]
+          },
+          {
+            "key": "bolt",
+            "controller": "One",
+            "kind": "spell",
+            "targets": [
+              "Player:Two"
+            ]
+          }
+        ],
+        "candidates": {
+          "probe": [
+            "bolt",
+            "counter"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "4:resolve",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Giant Growth",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Stack",
+            "tapped": false,
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Battlefield",
+            "tapped": true,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          },
+          {
+            "key": "counter",
+            "card": "Mana Leak",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Graveyard",
+            "tapped": false,
+            "cost": "1U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Battlefield",
+            "tapped": true,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Battlefield",
+            "tapped": true,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          }
+        ],
+        "stack": [
+          {
+            "key": "bolt",
+            "controller": "One",
+            "kind": "spell",
+            "targets": [
+              "Player:Two"
+            ]
+          }
+        ],
+        "candidates": {
+          "probe": [
+            "bolt"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "5:resolve",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Giant Growth",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Graveyard",
+            "tapped": false,
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Battlefield",
+            "tapped": true,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          },
+          {
+            "key": "counter",
+            "card": "Mana Leak",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Graveyard",
+            "tapped": false,
+            "cost": "1U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Battlefield",
+            "tapped": true,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Battlefield",
+            "tapped": true,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": []
+        },
+        "life": [
+          20,
+          17
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "6:cleanup",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Giant Growth",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Hand",
+            "tapped": false,
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Graveyard",
+            "tapped": false,
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "One",
+            "controller": "One",
+            "zone": "Battlefield",
+            "tapped": true,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          },
+          {
+            "key": "counter",
+            "card": "Mana Leak",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Graveyard",
+            "tapped": false,
+            "cost": "1U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ]
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Battlefield",
+            "tapped": false,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "Two",
+            "controller": "Two",
+            "zone": "Battlefield",
+            "tapped": false,
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ]
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": []
+        },
+        "life": [
+          20,
+          17
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      }
+    ]
+  }
+}
