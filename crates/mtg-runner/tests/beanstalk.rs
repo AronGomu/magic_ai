@@ -296,7 +296,7 @@ fn shared_beanstalk_scenarios_replay_and_reject_tampered_draws() {
     ] {
         let case: Case = serde_json::from_str(source).unwrap();
         let record = rules::execute(&case, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         rules::verify(&record, &defs).unwrap();
         assert_eq!(record, rules::execute(&case, &defs).unwrap());
         let mut changed = record.clone();

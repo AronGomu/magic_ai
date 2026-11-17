@@ -1,0 +1,634 @@
+//! Targeted spell casting, including timing and nonmana alternative costs.
+use super::*;
+/// Printed colors of the currently supported, ordinary mana-cost definitions.
+/// Color indicators, devoid and continuous color changes need their own model.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub enum Color {
+    White,
+    Blue,
+    Black,
+    Red,
+    Green,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum AlternativeCost {
+    PayLifeAndExile { life: u16, color: Color },
+    ExileOnOpponentsTurn { color: Color },
+    ReturnLand { land_type: BasicLandType },
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum AlternativePayment {
+    ExileCard { card: ObjectId },
+    ReturnLand { land: ObjectId },
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum CastPayment {
+    Mana([u16; 6]),
+    /// Announced Phyrexian-symbol choices, not an alternative casting cost.
+    Phyrexian {
+        life_symbols: [u16; 5],
+        payment: [u16; 6],
+    },
+    Alternative(AlternativePayment),
+    AlternativeAndMana {
+        alternative: AlternativePayment,
+        payment: [u16; 6],
+    },
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum AlternativePrompt {
+    ExileCard {
+        life: u16,
+        candidates: Vec<ObjectId>,
+    },
+    ReturnLand {
+        candidates: Vec<ObjectId>,
+    },
+}
+fn definition<'a>(
+    defs: &'a Definitions,
+    s: &Snapshot,
+    actor: Player,
+    spell: ObjectId,
+) -> Result<(&'a ManaCost, &'a Effect, Option<&'a AlternativeCost>), Error> {
+    let o = s.state.objects.get(&spell).ok_or(Error::Object)?;
+    permissions::require_origin(s, actor, spell)?;
+    match &defs[&o.card] {
+        Definition::ReplicateSpell {
+            cost,
+            timing,
+            effect,
+            ..
+        }
+        | Definition::TargetedSpell {
+            cost,
+            timing,
+            effect,
+        } => {
+            if *timing == SpellTiming::Sorcery && !turns::sorcery_timing(s, actor) {
+                return Err(Error::Timing);
+            }
+            Ok((cost, effect, None))
+        }
+        Definition::Instant { cost, effect } => Ok((cost, effect, None)),
+        Definition::AlternativeInstant {
+            cost,
+            effect,
+            alternative,
+        } => Ok((
+            cost,
+            effect,
+            (!permissions::free(s, actor, spell)).then_some(alternative),
+        )),
+        _ => Err(Error::IllegalObject),
+    }
+}
+pub(super) fn alternative_prompt(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    spell: ObjectId,
+    cost: &AlternativeCost,
+) -> Option<AlternativePrompt> {
+    if permissions::free(s, actor, spell) {
+        return None;
+    }
+    match cost {
+        AlternativeCost::ExileOnOpponentsTurn { color } => {
+            if s.active == actor {
+                None
+            } else {
+                alternative_prompt(
+                    defs,
+                    s,
+                    actor,
+                    spell,
+                    &AlternativeCost::PayLifeAndExile {
+                        life: 0,
+                        color: *color,
+                    },
+                )
+            }
+        }
+        AlternativeCost::PayLifeAndExile { life, color } => {
+            if s.state.life[actor.index()] < i32::from(*life) {
+                return None;
+            }
+            // The casting spell is already on its way to the stack and cannot
+            // also be exiled to pay its own cost (CR 601.2a, 601.2h).
+            let candidates: Vec<_> = s
+                .state
+                .objects
+                .values()
+                .filter(|o| {
+                    o.id != spell
+                        && o.zone == Zone::Hand
+                        && o.owner == actor
+                        && defs[&o.card].colors().contains(color)
+                })
+                .map(|o| o.id)
+                .collect();
+            (!candidates.is_empty()).then_some(AlternativePrompt::ExileCard {
+                life: *life,
+                candidates,
+            })
+        }
+        AlternativeCost::ReturnLand { land_type } => {
+            let types = BTreeSet::from([*land_type]);
+            let candidates: Vec<_> = s
+                .state
+                .objects
+                .values()
+                .filter(|o| {
+                    o.zone == Zone::Battlefield
+                        && o.controller == actor
+                        && lands::matches_types(&defs[&o.card], &types)
+                })
+                .map(|o| o.id)
+                .collect();
+            (!candidates.is_empty()).then_some(AlternativePrompt::ReturnLand { candidates })
+        }
+    }
+}
+pub(super) fn legal_targets(defs: &Definitions, s: &Snapshot, effect: &Effect) -> Vec<Target> {
+    [Target::Player(Player::One), Target::Player(Player::Two)]
+        .into_iter()
+        .chain(s.state.objects.keys().copied().map(Target::Object))
+        .chain(
+            s.stack
+                .iter()
+                .filter(|item| item.kind.is_ability())
+                .map(|item| Target::Object(item.object)),
+        )
+        .filter(|target| spell_target(defs, s, effect, *target))
+        .collect()
+}
+impl Game<'_> {
+    pub fn modal_prompt(&self, actor: Player, spell: ObjectId) -> Result<ModalPrompt, Error> {
+        self.require_priority(actor)?;
+        let (cost, modes) = modal_definition(self.definitions, &self.snapshot, actor, spell)?;
+        let cost = permissions::spell_cost(self.definitions, &self.snapshot, actor, spell, cost)?;
+        if !can_pay(&cost, &self.snapshot.mana[actor.index()]) {
+            return Err(Error::Payment);
+        }
+        let modes = modes
+            .iter()
+            .enumerate()
+            .filter(|(_, e)| !legal_targets(self.definitions, &self.snapshot, e).is_empty())
+            .map(|(index, effect)| ModeOption {
+                index,
+                effect: effect.clone(),
+            })
+            .collect();
+        Ok(ModalPrompt {
+            actor,
+            spell,
+            modes,
+        })
+    }
+    pub fn mode_cast_prompt(
+        &self,
+        actor: Player,
+        spell: ObjectId,
+        mode: usize,
+    ) -> Result<CastPrompt, Error> {
+        self.require_priority(actor)?;
+        let (cost, modes) = modal_definition(self.definitions, &self.snapshot, actor, spell)?;
+        let effect = modes.get(mode).ok_or(Error::Mode)?;
+        let available = self.snapshot.mana[actor.index()];
+        let cost = permissions::spell_cost(self.definitions, &self.snapshot, actor, spell, cost)?;
+        if !can_pay(&cost, &available) {
+            return Err(Error::Payment);
+        }
+        Ok(CastPrompt {
+            phyrexian: None,
+            alternative_mana: ManaCost::default(),
+            replicate: None,
+            actor,
+            spell,
+            cost: cost.clone(),
+            available,
+            mana_payable: true,
+            alternative: None,
+            targets: legal_targets(self.definitions, &self.snapshot, effect),
+        })
+    }
+    pub fn cast_prompt(&self, actor: Player, spell: ObjectId) -> Result<CastPrompt, Error> {
+        self.require_priority(actor)?;
+        let s = &self.snapshot;
+        let (cost, effect, alternative) = definition(self.definitions, s, actor, spell)?;
+        let available = s.mana[actor.index()];
+        let cost = permissions::spell_cost(self.definitions, s, actor, spell, cost)?;
+        let alternative_mana = if alternative.is_some() {
+            named::spell_cost(self.definitions, s, spell, &ManaCost::default())?
+        } else {
+            ManaCost::default()
+        };
+        let mana_payable = can_pay(&cost, &available);
+        // Replicate uses its dedicated action, whose supported payment is mana.
+        let phyrexian = (!matches!(
+            self.definitions[&s.state.objects[&spell].card],
+            Definition::ReplicateSpell { .. }
+        ))
+        .then(|| phyrexian::prompt(&cost, available, s.state.life[actor.index()]))
+        .flatten();
+        let alternative = alternative
+            .and_then(|c| alternative_prompt(self.definitions, s, actor, spell, c))
+            .filter(|_| can_pay(&alternative_mana, &available));
+        if !mana_payable && alternative.is_none() && phyrexian.is_none() {
+            return Err(Error::Payment);
+        }
+        let targets = legal_targets(self.definitions, s, effect);
+        Ok(CastPrompt {
+            phyrexian,
+            alternative_mana,
+            replicate: match &self.definitions[&s.state.objects[&spell].card] {
+                Definition::ReplicateSpell {
+                    replicate: extra, ..
+                } => Some(replicate::prompt(&cost, extra, &available)),
+                _ => None,
+            },
+            actor,
+            spell,
+            targets,
+            cost: cost.clone(),
+            available,
+            mana_payable,
+            alternative,
+        })
+    }
+}
+fn modal_definition<'a>(
+    defs: &'a Definitions,
+    s: &Snapshot,
+    actor: Player,
+    spell: ObjectId,
+) -> Result<(&'a ManaCost, &'a [Effect]), Error> {
+    let object = s.state.objects.get(&spell).ok_or(Error::Object)?;
+    permissions::require_origin(s, actor, spell)?;
+    let Definition::ModalSpell {
+        cost,
+        timing,
+        modes,
+    } = &defs[&object.card]
+    else {
+        return Err(Error::IllegalObject);
+    };
+    if *timing == SpellTiming::Sorcery && !turns::sorcery_timing(s, actor) {
+        return Err(Error::Timing);
+    }
+    Ok((cost, modes))
+}
+pub(super) fn cast_mode(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    spell: ObjectId,
+    mode: usize,
+    target: Target,
+    payment: &[u16; 6],
+) -> Result<(), Error> {
+    let (cost, modes) = modal_definition(defs, s, actor, spell)?;
+    let effect = modes.get(mode).ok_or(Error::Mode)?;
+    if !spell_target(defs, s, effect, target) {
+        return Err(Error::Target);
+    }
+    pay_cost(
+        defs,
+        s,
+        actor,
+        spell,
+        cost,
+        None,
+        &CastPayment::Mana(*payment),
+    )?;
+    let object = casting::move_to_stack(defs, s, actor, spell)?;
+    s.stack.push(Spell {
+        object,
+        controller: actor,
+        kind: SpellKind::Modal {
+            mode,
+            target,
+            effect: effect.clone(),
+        },
+    });
+    triggers::spell_cast(defs, s, actor, object)?;
+    s.passes = 0;
+    state_based_actions(defs, s)?;
+    Ok(())
+}
+pub(super) fn cast(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    spell: ObjectId,
+    target: Target,
+    payment: Option<&[u16; 6]>,
+    alternative: Option<&AlternativePayment>,
+) -> Result<(), Error> {
+    let payment = match (payment, alternative) {
+        (Some(mana), None) => CastPayment::Mana(*mana),
+        (None, Some(cost)) => CastPayment::Alternative(cost.clone()),
+        _ => return Err(Error::Payment),
+    };
+    cast_paid(defs, s, actor, spell, target, &payment)
+}
+
+pub(super) fn cast_paid(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    spell: ObjectId,
+    target: Target,
+    payment: &CastPayment,
+) -> Result<(), Error> {
+    if matches!(
+        s.state.objects.get(&spell).map(|o| &defs[&o.card]),
+        Some(Definition::ReplicateSpell { .. })
+    ) {
+        let CastPayment::Mana(mana) = payment else {
+            return Err(Error::Payment);
+        };
+        return replicate::cast(defs, s, actor, spell, target, 0, mana);
+    }
+    let (cost, effect, alternative_cost) = definition(defs, s, actor, spell)?;
+    if !spell_target(defs, s, effect, target) {
+        return Err(Error::Target);
+    }
+    pay_cost(defs, s, actor, spell, cost, alternative_cost, payment)?;
+    let object = casting::move_to_stack(defs, s, actor, spell)?;
+    s.stack.push(Spell {
+        object,
+        controller: actor,
+        kind: SpellKind::Targeted {
+            target,
+            effect: effect.clone(),
+        },
+    });
+    triggers::spell_cast(defs, s, actor, object)?;
+    s.passes = 0;
+    state_based_actions(defs, s)?;
+    Ok(())
+}
+
+pub(super) fn pay_cost(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    spell: ObjectId,
+    cost: &ManaCost,
+    alternative_cost: Option<&AlternativeCost>,
+    payment: &CastPayment,
+) -> Result<(), Error> {
+    let (mana, alternative, life_symbols) = match payment {
+        CastPayment::Mana(mana) => (mana, None, [0; 5]),
+        CastPayment::Phyrexian {
+            life_symbols,
+            payment,
+        } => (payment, None, *life_symbols),
+        CastPayment::Alternative(alternative) => (&[0; 6], Some(alternative), [0; 5]),
+        CastPayment::AlternativeAndMana {
+            alternative,
+            payment,
+        } => (payment, Some(alternative), [0; 5]),
+    };
+    // Determine the total before paying any costs; a paid cost cannot retroactively
+    // remove an already locked increase (CR 601.2f-h).
+    let base = if permissions::free(s, actor, spell) {
+        if alternative.is_some() || life_symbols != [0; 5] {
+            return Err(Error::Payment);
+        }
+        ManaCost::default()
+    } else if alternative.is_some() {
+        ManaCost::default()
+    } else {
+        cost.mana_payment_cost(life_symbols)?
+    };
+    let life_paid = life_symbols.into_iter().map(i32::from).sum::<i32>() * 2;
+    if life_paid > 0 && life_paid > s.state.life[actor.index()] {
+        return Err(Error::Payment);
+    }
+    let total = named::spell_cost(defs, s, spell, &base)?;
+    validate_payment(&total, mana, &s.mana[actor.index()])?;
+    s.state.life[actor.index()] -= life_paid;
+    if let Some(alternative) = alternative {
+        let cost = alternative_cost.ok_or(Error::Payment)?;
+        let prompt = alternative_prompt(defs, s, actor, spell, cost).ok_or(Error::Payment)?;
+        match (alternative, prompt) {
+            (
+                AlternativePayment::ExileCard { card },
+                AlternativePrompt::ExileCard { life, candidates },
+            ) if candidates.contains(card) => {
+                s.state.life[actor.index()] -= i32::from(life);
+                zones::move_object(defs, s, *card, Zone::Exile)?;
+            }
+            (
+                AlternativePayment::ReturnLand { land },
+                AlternativePrompt::ReturnLand { candidates },
+            ) if candidates.contains(land) => {
+                zones::move_object(defs, s, *land, Zone::Hand)?;
+            }
+            _ => return Err(Error::Payment),
+        }
+    }
+    for (pool, spent) in s.mana[actor.index()].iter_mut().zip(mana) {
+        *pool -= spent;
+    }
+
+    Ok(())
+}
+
+pub(super) fn move_to_stack(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    id: ObjectId,
+) -> Result<ObjectId, Error> {
+    let object = zones::move_object(defs, s, id, Zone::Stack)?;
+    s.state.objects.get_mut(&object).unwrap().controller = actor;
+    Ok(object)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn alternative_return_uses_controller_for_payment_and_owner_for_destination() {
+        let defs = Definitions::from([
+            (
+                "spell".into(),
+                Definition::Instant {
+                    cost: ManaCost::default(),
+                    effect: Effect::Damage { amount: 1 },
+                },
+            ),
+            (
+                "answer".into(),
+                Definition::AlternativeInstant {
+                    cost: ManaCost {
+                        hybrid: [0; 10],
+                        phyrexian: [0; 5],
+                        required: [0, 1, 0, 0, 0, 0],
+                        generic: 1,
+                    },
+                    effect: Effect::CounterUnlessPay { amount: 1 },
+                    alternative: AlternativeCost::ReturnLand {
+                        land_type: BasicLandType::Island,
+                    },
+                },
+            ),
+            ("land".into(), Definition::BasicLand { mana: Mana::Blue }),
+        ]);
+        let mut g = Game::with_turns(
+            &defs,
+            &Setup {
+                active: Player::One,
+                life: [20, 20],
+                objects: vec![
+                    SetupObject {
+                        card: "spell".into(),
+                        owner: Player::One,
+                        zone: Zone::Hand,
+                    },
+                    SetupObject {
+                        card: "answer".into(),
+                        owner: Player::Two,
+                        zone: Zone::Hand,
+                    },
+                    SetupObject {
+                        card: "land".into(),
+                        owner: Player::One,
+                        zone: Zone::Battlefield,
+                    },
+                ],
+            },
+        )
+        .unwrap();
+        g.snapshot
+            .state
+            .objects
+            .get_mut(&ObjectId(3))
+            .unwrap()
+            .controller = Player::Two;
+        g.act(
+            Player::One,
+            &Action::Cast {
+                spell: ObjectId(1),
+                target: Target::Player(Player::Two),
+                payment: [0; 6],
+            },
+        )
+        .unwrap();
+        let target = g.observe(Player::One).stack[0].object;
+        g.act(Player::One, &Action::Pass).unwrap();
+        g.act(
+            Player::Two,
+            &Action::CastAlternative {
+                spell: ObjectId(2),
+                target: Target::Object(target),
+                alternative: AlternativePayment::ReturnLand { land: ObjectId(3) },
+            },
+        )
+        .unwrap();
+        assert!(
+            g.observe(Player::One)
+                .state
+                .own_hand
+                .iter()
+                .any(|o| o.card == "land" && o.controller == Player::One)
+        );
+        assert!(g.observe(Player::Two).state.own_hand.is_empty());
+    }
+}
+
+#[cfg(test)]
+mod compound_cost_tests {
+    use super::*;
+    #[test]
+    fn identity_failure_after_exile_rolls_back_life_card_and_stack() {
+        let blue = ManaCost {
+            hybrid: [0; 10],
+            phyrexian: [0; 5],
+            required: [0, 1, 0, 0, 0, 0],
+            generic: 0,
+        };
+        let defs = Definitions::from([
+            (
+                "spell".into(),
+                Definition::Instant {
+                    cost: ManaCost::default(),
+                    effect: Effect::Damage { amount: 1 },
+                },
+            ),
+            (
+                "answer".into(),
+                Definition::AlternativeInstant {
+                    cost: blue.clone(),
+                    effect: Effect::Counter,
+                    alternative: AlternativeCost::PayLifeAndExile {
+                        life: 1,
+                        color: Color::Blue,
+                    },
+                },
+            ),
+            (
+                "pitch".into(),
+                Definition::Instant {
+                    cost: blue,
+                    effect: Effect::Damage { amount: 1 },
+                },
+            ),
+        ]);
+        let mut g = Game::with_turns(
+            &defs,
+            &Setup {
+                active: Player::One,
+                life: [20, 20],
+                objects: vec![
+                    SetupObject {
+                        card: "spell".into(),
+                        owner: Player::One,
+                        zone: Zone::Hand,
+                    },
+                    SetupObject {
+                        card: "answer".into(),
+                        owner: Player::Two,
+                        zone: Zone::Hand,
+                    },
+                    SetupObject {
+                        card: "pitch".into(),
+                        owner: Player::Two,
+                        zone: Zone::Hand,
+                    },
+                ],
+            },
+        )
+        .unwrap();
+        g.act(
+            Player::One,
+            &Action::Cast {
+                spell: ObjectId(1),
+                target: Target::Player(Player::Two),
+                payment: [0; 6],
+            },
+        )
+        .unwrap();
+        g.act(Player::One, &Action::Pass).unwrap();
+        let target = g.observe(Player::One).stack[0].object;
+        // Exile can allocate one identity; the following stack move cannot.
+        g.snapshot.state.next_id = u64::MAX - 1;
+        let before = g.snapshot().clone();
+        assert_eq!(
+            g.act(
+                Player::Two,
+                &Action::CastAlternative {
+                    spell: ObjectId(2),
+                    target: Target::Object(target),
+                    alternative: AlternativePayment::ExileCard { card: ObjectId(3) }
+                }
+            ),
+            Err(Error::Capacity)
+        );
+        assert_eq!(g.snapshot(), &before);
+    }
+}

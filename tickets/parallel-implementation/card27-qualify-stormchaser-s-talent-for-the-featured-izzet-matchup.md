@@ -51,3 +51,32 @@ Every pinned Oracle line, exact reference source identities, rule paragraphs, ex
 Required cross-card checks: Entry creates blue/red Otter prowess; sorcery-speed sequential level 2 (3U) and 3 (5U), no skipping/repeat; level-2 target own instant/sorcery graveyard card rechecked; Consign countering level trigger does not undo level; level-3 instant/sorcery casts create tokens, copies do not; Orb does not suppress Class entry; bounce resets level.
 
 Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
+
+<!-- C03 generated dependencies: begin -->
+## C03 frozen identity and dependency backlinks
+
+Oracle identity: `00c1788d-c52f-4839-9cd8-11fb86c418b6`. Definition hash: `37282644311eee8e79b256a761820aa414847f4d76e2c25adc3cc9b427b5b283`.
+
+Full pinned row (source binding, exact faces/clauses, rules/keyword hashes, source-list usage, bounded evidence/test bindings and unclosed per-ability obligations): [C03 identity record](../../docs/coverage/c03/backlog.json), key `identities.00c1788d-c52f-4839-9cd8-11fb86c418b6`.
+
+Semantic object references are definition relations, not extra deck membership. Object definitions are tested in isolation; consuming cards qualify the transitive interactions. Self/meld references remain in the semantic graph without circular readiness blockers.
+
+## Blocked by
+
+- [m04-complete-source-aware-targeting-and-attachment-restrictions](m04-complete-source-aware-targeting-and-attachment-restrictions.md)
+- [m05-complete-replacement-prevention-and-zone-event-routing](m05-complete-replacement-prevention-and-zone-event-routing.md)
+- [m06-complete-characteristic-and-control-layer-dependencies](m06-complete-characteristic-and-control-layer-dependencies.md)
+- [m08-close-trigger-event-and-token-lifecycle-interactions](m08-close-trigger-event-and-token-lifecycle-interactions.md)
+- [m09-complete-copy-and-cast-identity-interactions](m09-complete-copy-and-cast-identity-interactions.md)
+- [p01-reconcile-card-implementation-and-qualification-coverage](p01-reconcile-card-implementation-and-qualification-coverage.md)
+- [p02a-expand-deterministic-family-registration-alongside-current-registration](p02a-expand-deterministic-family-registration-alongside-current-registration.md)
+- [p03-verify-shared-decision-contracts-across-headless-and-live-play](p03-verify-shared-decision-contracts-across-headless-and-live-play.md)
+- [q01-audit-qualification-gaps-in-the-featured-izzet-matchup](q01-audit-qualification-gaps-in-the-featured-izzet-matchup.md)
+- [r01-resolve-retained-cross-engine-rule-disagreements](r01-resolve-retained-cross-engine-rule-disagreements.md)
+- [mechanic-costs-permissions-and-mana](selected/mechanic-costs-permissions-and-mana.md)
+- [mechanic-definitions-and-characteristics](selected/mechanic-definitions-and-characteristics.md)
+- [mechanic-generated-copy-faces-and-outside](selected/mechanic-generated-copy-faces-and-outside.md)
+- [mechanic-triggers-activation-and-linkage](selected/mechanic-triggers-activation-and-linkage.md)
+- [mechanic-zones-library-and-decisions](selected/mechanic-zones-library-and-decisions.md)
+- [object-6c1bb10e-b083-4978-ab0a-6f6a6b5bcf2c](selected/object-6c1bb10e-b083-4978-ab0a-6f6a6b5bcf2c.md)
+<!-- C03 generated dependencies: end -->

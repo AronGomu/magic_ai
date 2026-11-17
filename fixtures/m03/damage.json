@@ -1,0 +1,107 @@
+{
+  "schema": 5,
+  "name": "m03-authored-loyalty-defense",
+  "source": {
+    "engine": "authored",
+    "revision": "M03",
+    "file": "fixtures/m03/damage.json",
+    "method": "loyaltyDefense",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "bolt",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "heat",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "walker",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "battle",
+        "owner": "Two",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 2,
+          "target": {
+            "Object": 3
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 1,
+          "target": {
+            "Object": 4
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 6,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active"
+    }
+  ]
+}

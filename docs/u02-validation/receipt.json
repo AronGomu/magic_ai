@@ -1,0 +1,53 @@
+{
+  "base": "30822797",
+  "scope": "U02 source-only validation; NOT native or UI acceptance",
+  "checks": [
+    {
+      "command": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--check",
+        "crates/mtg-desktop/src/live.rs",
+        "crates/mtg-desktop/src/play.rs",
+        "crates/mtg-desktop/src/client.rs",
+        "crates/mtg-desktop/src/ui.rs",
+        "crates/mtg-desktop/tests/live.rs",
+        "crates/mtg-desktop/tests/play_gui.rs"
+      ],
+      "exit_code": 0,
+      "log": "docs/u02-validation/1.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "docs/u02-validation/2.log"
+    },
+    {
+      "command": "Python baseline prefix comparison against git show 30822797:crates/mtg-desktop/tests/live.rs; changed-path ownership assertion",
+      "exit_code": 0,
+      "log": "docs/u02-validation/3.log"
+    }
+  ],
+  "initial_failure": "Initial rustfmt --check exited 1 for formatting; retained in conversation tool output. Formatting applied, final check above passed.",
+  "not_run": [
+    "Cargo/rustc/Maven/Qt (R01 owns exclusive BUILD)",
+    "native unit/integration tests including existing P03",
+    "GUI harness and actual native window interaction"
+  ],
+  "source_sha256": {
+    "crates/mtg-desktop/src/client.rs": "8d15297b435c723170e2ffaa1dd60f2e7a121d38667b73c68ec9d86d5b501b3b",
+    "crates/mtg-desktop/src/live.rs": "00e3688bf5ad6e61c72764e466273b941b384657d69f9e2cc60d2f2ff473a9d4",
+    "crates/mtg-desktop/src/play.rs": "1f6ec1e5f5fe210848e44d1214c2068bb0cf770af08281dbc5598000bd6eba83",
+    "crates/mtg-desktop/src/ui.rs": "f225e30e8629b1d3c60c55a7cfc0d023d4a70db63267acaec87f77ba5d0048e1",
+    "crates/mtg-desktop/tests/live.rs": "1d4a24cfd513b585aa2a989fbd68347cfac060e5d987d56862e99e02577e21da",
+    "crates/mtg-desktop/tests/play_gui.rs": "cef4a3bb49312b5c108685bf1151284300ee76fb76d3c81af266e04bb9714a91",
+    "docs/LIVE_CLIENT.md": "9253470cb48c6cc7f38831d416cc499a1e7aef1534b7b710b298a4336ff9aa5e",
+    "tickets/parallel-implementation/u02-recover-an-interrupted-interactive-match-without-freezing-the-client.md": "9960a7ef65f52ab02f3cd1f176589c6655832cd462c50d7d83c280ed53d9d75c",
+    "docs/U02.md": "f4012354cbf0956c05922b811cc3e92e79c6c27e5aed3c87c70f05ba5297bd5e"
+  }
+}

@@ -90,7 +90,15 @@ impl Game<'_> {
             .objects
             .keys()
             .copied()
-            .filter(|id| creature_stats(self.definitions, &s.state, *id).is_some())
+            .filter(|id| {
+                spell_target(
+                    self.definitions,
+                    s,
+                    &targeting::Source::object(self.definitions, s, actor, spell),
+                    &Effect::DamageCreature { amount: *amount },
+                    Target::Object(*id),
+                )
+            })
             .collect();
         if candidates.len() < usize::from(*minimum_targets) {
             return Err(Error::Target);
@@ -140,7 +148,13 @@ pub(super) fn cast(
             return Err(Error::Choice);
         }
         if !seen.insert(assignment.target)
-            || creature_stats(defs, &s.state, assignment.target).is_none()
+            || !spell_target(
+                defs,
+                s,
+                &targeting::Source::object(defs, s, actor, spell),
+                &Effect::DamageCreature { amount: *amount },
+                Target::Object(assignment.target),
+            )
         {
             return Err(Error::Target);
         }
@@ -167,13 +181,23 @@ pub(super) fn cast(
 pub(super) fn resolve(
     defs: &Definitions,
     s: &mut Snapshot,
+    source: &targeting::Source,
     assignments: &[DamageAllocation],
 ) -> Result<(), Error> {
     // Resolve only against still-legal original identities. No redistribution.
     // The caller performs SBAs after all assignments and spell cleanup, not between targets.
     for assignment in assignments {
-        if creature_stats(defs, &s.state, assignment.target).is_some() {
+        if spell_target(
+            defs,
+            s,
+            source,
+            &Effect::DamageCreature {
+                amount: assignment.amount,
+            },
+            Target::Object(assignment.target),
+        ) {
             deal_damage(
+                defs,
                 s,
                 Target::Object(assignment.target),
                 u32::from(assignment.amount),

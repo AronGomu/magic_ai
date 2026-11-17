@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "contract_kind": "exact-original-translation-preparation",
+  "name": "veilOfSummerControllerCanTargetThemselfTest",
+  "original_class": "org.mage.test.cards.targets.HexproofPlayerTest",
+  "original_method": "veilOfSummerControllerCanTargetThemselfTest",
+  "status": "blocked-awaiting-integrated-M03-and-real-companions",
+  "required_for_original_closure": true,
+  "original_translation_credit": 0,
+  "whole_card_qualified": false,
+  "source": {
+    "engine": "xmage",
+    "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "path": "Mage.Tests/src/test/java/org/mage/test/cards/targets/HexproofPlayerTest.java",
+    "sha256": "ca70db12b7ec6f518982f150873361abb0aaebf0a35102e0d31ef61f3627768a",
+    "method_sha256": "593e2da72f846dacbf2927cfe4a4f15259adb1e51b1446f5a4f5fb9770c0f04e"
+  },
+  "source_directives": [
+    {
+      "api": "setStrictChooseMode",
+      "arguments": "true"
+    },
+    {
+      "api": "addCard",
+      "arguments": "Zone.HAND, playerA, \"Veil of Summer\""
+    },
+    {
+      "api": "addCard",
+      "arguments": "Zone.BATTLEFIELD, playerA, \"Liliana Vess\""
+    },
+    {
+      "api": "addCard",
+      "arguments": "Zone.BATTLEFIELD, playerA, \"Forest\", 1"
+    },
+    {
+      "api": "addCard",
+      "arguments": "Zone.HAND, playerA, \"Memnite\""
+    },
+    {
+      "api": "castSpell",
+      "arguments": "1, PhaseStep.PRECOMBAT_MAIN, playerA, \"Veil of Summer\""
+    },
+    {
+      "api": "activateAbility",
+      "arguments": "1, PhaseStep.POSTCOMBAT_MAIN, playerA, \"+1: Target player discards a card.\", playerA"
+    },
+    {
+      "api": "setStopAt",
+      "arguments": "1, PhaseStep.END_TURN"
+    },
+    {
+      "api": "execute",
+      "arguments": ""
+    },
+    {
+      "api": "assertGraveyardCount",
+      "arguments": "playerA, 2"
+    }
+  ],
+  "source_assertions": [
+    {
+      "api": "assertGraveyardCount",
+      "arguments": "playerA, 2"
+    }
+  ],
+  "historical_original": {
+    "receipt": {
+      "path": "artifacts/veil-reference-original/xmage/receipt.json",
+      "sha256": "c5647e8c72a148e84aa7314bc8c977911701ec34d50f9c4eb0f4e8a318b45d84"
+    },
+    "junit": {
+      "path": "artifacts/veil-reference-original/xmage/TEST-org.mage.test.cards.targets.HexproofPlayerTest.xml",
+      "sha256": "295fcb6e17fef8522579087ef40c8cad63d7c2d16e6f458b478720540846996b"
+    },
+    "method_result": "passed",
+    "action_trace_recorded": false,
+    "translation_credit": 0
+  },
+  "harness_sources": {
+    "Mage.Tests/src/test/java/org/mage/test/serverside/base/CardTestPlayerBase.java": "7aa7a03ab7123e53d1662e05c24b0a637a4a3871c96ede79b7749c1c63034d4d",
+    "Mage.Tests/src/test/java/org/mage/test/serverside/base/CardTestPlayerBaseWithAIHelps.java": "310cca2ff50a242f390c40b54b38fa882ab94c678a1fd47711c4e76fe9029185",
+    "Mage.Tests/src/test/java/org/mage/test/serverside/base/impl/CardTestPlayerAPIImpl.java": "bcc897723ef1b48c40837cebbc0be1a4e63c6b5e4eb6c7a57c2d259d93e54cd1",
+    "Mage.Tests/src/test/java/org/mage/test/player/TestPlayer.java": "c3a208cac908b46ca4f6c1206a7823cb8715a545e94598a170d3127ea2071572"
+  },
+  "companion_source_bindings": {
+    "Liliana Vess": {
+      "path": "Mage.Sets/src/mage/cards/l/LilianaVess.java",
+      "sha256": "0cfb603e5171d74f06a60a6574153eb1d8d3d2e0b7be4fa2075988219ffa0dec"
+    },
+    "Memnite": {
+      "path": "Mage.Sets/src/mage/cards/m/Memnite.java",
+      "sha256": "11a95a022c383d39eed8ca7f25c15948c0c7e08a1fb93d7d4d08011f741d5d21"
+    },
+    "Veil of Summer": {
+      "path": "Mage.Sets/src/mage/cards/v/VeilOfSummer.java",
+      "sha256": "340265c1f583a0ed111e631736c7079795405925c2f5fa4acb65a83307fe2950"
+    }
+  },
+  "runtime_requirements": {
+    "foundational_owner": "M03",
+    "foundation": "real planeswalker/battle target-state and loyalty-SBA domain, integrated stable seam",
+    "activation_owner": "VEIL after stable integrated M03",
+    "required_seams": [
+      "signed loyalty cost; per-object/per-turn activation timing and atomicity",
+      "unrestricted target-player-owned discard choice",
+      "private controller library search then shuffle then top",
+      "bounded real Liliana +1/-2 companion, not a fake artifact or direct state mutation"
+    ],
+    "forbidden_substitutions": [
+      "fake Liliana definition with another permanent type",
+      "fixture-only direct loyalty/hand/library edits",
+      "M01/M02 authored grant/component traces credited as originals",
+      "local bot policy scored as native AI equivalence"
+    ]
+  },
+  "comparison_requirements": {
+    "whole_turn_timeline": true,
+    "scripted_source_directives": [
+      {
+        "api": "setStrictChooseMode",
+        "arguments": "true"
+      },
+      {
+        "api": "addCard",
+        "arguments": "Zone.HAND, playerA, \"Veil of Summer\""
+      },
+      {
+        "api": "addCard",
+        "arguments": "Zone.BATTLEFIELD, playerA, \"Liliana Vess\""
+      },
+      {
+        "api": "addCard",
+        "arguments": "Zone.BATTLEFIELD, playerA, \"Forest\", 1"
+      },
+      {
+        "api": "addCard",
+        "arguments": "Zone.HAND, playerA, \"Memnite\""
+      },
+      {
+        "api": "castSpell",
+        "arguments": "1, PhaseStep.PRECOMBAT_MAIN, playerA, \"Veil of Summer\""
+      },
+      {
+        "api": "activateAbility",
+        "arguments": "1, PhaseStep.POSTCOMBAT_MAIN, playerA, \"+1: Target player discards a card.\", playerA"
+      },
+      {
+        "api": "setStopAt",
+        "arguments": "1, PhaseStep.END_TURN"
+      },
+      {
+        "api": "execute",
+        "arguments": ""
+      },
+      {
+        "api": "assertGraveyardCount",
+        "arguments": "playerA, 2"
+      }
+    ],
+    "retain_all_source_assertions": true,
+    "reference_engines": [
+      "xmage"
+    ],
+    "forge_status": "separate authored native counterpart if added; not a Forge original",
+    "rust_status": "exact original translation not authored substitute; pending real runtime",
+    "no_added_setup_or_scripted_choices": true,
+    "hidden_information": "No extra hand/library revelation. Preserve actual harness random/setup transcript; hashes alone do not recreate private draw/search choices.",
+    "ordinary_replay_and_hosts": "Required companion behavior must use ordinary decision/observation/replay paths after M03 integration; fixture transitions cannot close originals."
+  },
+  "trace_requirements": [
+    {
+      "id": "veil-main",
+      "event": "spell-resolved",
+      "card": "Veil of Summer",
+      "actor": "playerA",
+      "turn": 1,
+      "phase": "PRECOMBAT_MAIN"
+    },
+    {
+      "id": "activation-attempt",
+      "event": "loyalty-activation-attempt",
+      "card": "Liliana Vess",
+      "actor": "playerA",
+      "target": "playerA",
+      "turn": 1,
+      "phase": "POSTCOMBAT_MAIN",
+      "delta": 1
+    },
+    {
+      "id": "actual-activation",
+      "event": "loyalty-activated",
+      "card": "Liliana Vess",
+      "actor": "playerA",
+      "delta": 1
+    },
+    {
+      "id": "discard",
+      "event": "hand-card-discarded",
+      "actor": "playerA",
+      "card": "Memnite",
+      "choice_actor": "playerA"
+    }
+  ],
+  "native_ai_attribution": {
+    "mode": "scripted-activation-helper",
+    "source_api": "activateAbility(..., Player target)",
+    "implementation_note": "Pinned helper delegates activation execution to computerPlayer; targeted attempt does not prove ability activated. Preserve observed attempt/action distinction.",
+    "historical_action_observed": false,
+    "local_bot_equivalence_claim": false
+  },
+  "stop": {
+    "turn": 1,
+    "phase": "END_TURN"
+  }
+}

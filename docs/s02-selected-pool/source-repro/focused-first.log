@@ -1,0 +1,9 @@
+.........................................................................0/1 names
+.{"names": 0, "objects": 0, "failures": 1, "acquisition_complete": false}
+HTTP 429: acquisition stopped; respect Retry-After before retrying
+.
+----------------------------------------------------------------------
+Ran 75 tests in 16.319s
+
+OK
+{"names": 0, "objects": 0, "failures": 1, "acquisition_complete": false}

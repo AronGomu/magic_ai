@@ -1,0 +1,19 @@
+{
+  "dependency_edges": 95,
+  "dependency_objects": 66,
+  "faces": 36,
+  "parent_acceptance": "pending",
+  "qualified_for_play": false,
+  "reviewed_matrix_rows": 808,
+  "reviewed_paragraphs": 1288,
+  "s02_implementation_blockers": [],
+  "scope_dispositions": {
+    "excluded_invalid_published_size": 1,
+    "included_source_verified": 2365,
+    "included_variant_corroboration": 1273,
+    "unresolved_outside_selected_subset": 1139
+  },
+  "selected_cards": 742,
+  "selected_variants": 1584
+}
+

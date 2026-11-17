@@ -9,6 +9,8 @@ mod scenarios;
 #[test]
 fn gust_catalogue_delta_is_five_cards_with_complete_printed_mechanics() {
     let mut defs = mtg_cards::turn_scenario_definitions();
+    // Exclude the later Veil registration from this frozen historical projection.
+    defs.remove("Veil of Summer").unwrap();
     // Remove the later devour catalogue additions before the historical hash.
     defs.remove("Zulaport Cutthroat").unwrap();
     defs.remove("Gluttonous Slime").unwrap();
@@ -71,7 +73,7 @@ fn gust_and_witch_cases_replay_and_reject_tampered_life_choices_and_control() {
             serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
         assert_eq!(case, saved);
         let record = mtg_replay::rules::execute(&case, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         assert_eq!(record, mtg_replay::rules::execute(&case, &defs).unwrap());
         mtg_replay::rules::verify(&record, &defs).unwrap();
         let mut old = record.clone();

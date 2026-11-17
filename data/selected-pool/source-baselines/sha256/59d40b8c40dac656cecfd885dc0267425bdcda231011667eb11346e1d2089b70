@@ -1,0 +1,1769 @@
+//! Human-editable typed choices. The engine remains the final legality check.
+use eframe::egui::{self, Ui};
+use mtg_core::{ObjectId, Player, game::*};
+use mtg_policy::match_play;
+use mtg_runner::session::{Frame, Prompt, Query, Response};
+use std::collections::BTreeMap;
+
+fn mana_label(p: &ManaPrompt, mana: Mana) -> String {
+    let mut label = if p.amount == 1 {
+        format!("Add {mana:?}")
+    } else {
+        format!("Add {} {mana:?}", p.amount)
+    };
+    if p.cost == ManaActivationCost::TapSacrifice {
+        label.push_str(" (tap and sacrifice)");
+    }
+    if p.damage_controller > 0 {
+        label.push_str(&format!("; deals {} damage to you", p.damage_controller));
+    }
+    label
+}
+
+#[derive(Debug, Clone)]
+pub enum Intent {
+    Query(Query),
+    Submit(Response),
+}
+#[derive(Default)]
+pub struct Form {
+    replacement: Option<ReplacementId>,
+    card_name: String,
+    selected: Vec<ObjectId>,
+    order: Option<Vec<ObjectId>>,
+    target: Option<Target>,
+    alternative: Option<ObjectId>,
+    use_alternative: bool,
+    life_symbols: [u16; 5],
+    life_for: Option<ManaCost>,
+    payment: [u16; 6],
+    payment_for: Option<ManaCost>,
+    repetitions: u16,
+    amounts: BTreeMap<(ObjectId, usize), u32>,
+    blocks: BTreeMap<ObjectId, Option<ObjectId>>,
+    sideboard: Option<match_play::Counts>,
+}
+fn player(p: Player) -> &'static str {
+    if p == Player::One {
+        "Player 1"
+    } else {
+        "Player 2"
+    }
+}
+fn names(frame: &Frame, prompt: &Prompt) -> BTreeMap<ObjectId, String> {
+    let mut result = BTreeMap::new();
+    if let Some(game) = &frame.game {
+        for o in game.state.public_objects.iter().chain(&game.state.own_hand) {
+            result.insert(o.id, o.card.clone());
+        }
+        for s in &game.stack {
+            result.entry(s.object).or_insert_with(|| spell_name(s));
+        }
+    }
+    if let Prompt::Resolution(
+        ResolutionPrompt::ExilePlayPermission { cards, .. }
+        | ResolutionPrompt::SearchNameAndExile { cards, .. }
+        | ResolutionPrompt::RevealHandDiscardNonland { cards, .. }
+        | ResolutionPrompt::LookAtLibrary { cards, .. }
+        | ResolutionPrompt::Surveil { cards, .. }
+        | ResolutionPrompt::SearchLand { cards, .. }
+        | ResolutionPrompt::OrderTop { cards, .. }
+        | ResolutionPrompt::Keep { cards, .. },
+    ) = prompt
+    {
+        for o in cards {
+            result.insert(o.id, o.card.clone());
+        }
+    }
+    if let Prompt::Triggers(p) = prompt {
+        for s in &p.abilities {
+            result.insert(s.object, spell_name(s));
+        }
+    }
+    if let (Prompt::Resolution(ResolutionPrompt::Amass { armies, .. }), Some(game)) =
+        (prompt, &frame.game)
+    {
+        for id in armies {
+            if let Some(stats) = game.creatures.iter().find(|c| c.object == *id) {
+                let label = format!(
+                    "{} — {}/{}, {} damage (#{})",
+                    name(&result, *id),
+                    stats.power,
+                    stats.toughness,
+                    stats.damage,
+                    id.0
+                );
+                result.insert(*id, label);
+            }
+        }
+    }
+    result
+}
+fn spell_name(s: &Spell) -> String {
+    match &s.kind {
+        SpellKind::PlayerTrigger { ability } => format!("{} — triggered ability", ability.name()),
+        SpellKind::TriggeredAbility { source_card, .. }
+        | SpellKind::TargetedTrigger { source_card, .. }
+        | SpellKind::PendingTargetedTrigger { source_card, .. } => {
+            format!("{source_card} — ability")
+        }
+        _ => "Stack object".into(),
+    }
+}
+fn name(names: &BTreeMap<ObjectId, String>, id: ObjectId) -> String {
+    names
+        .get(&id)
+        .cloned()
+        .unwrap_or_else(|| "Card or ability".into())
+}
+fn target_name(names: &BTreeMap<ObjectId, String>, target: Target) -> String {
+    match target {
+        Target::Player(p) => player(p).into(),
+        Target::Object(id) => name(names, id),
+    }
+}
+fn target(
+    ui: &mut Ui,
+    chosen: &mut Option<Target>,
+    targets: &[Target],
+    names: &BTreeMap<ObjectId, String>,
+) {
+    ui.label("Choose a target");
+    for (i, t) in targets.iter().enumerate() {
+        ui.push_id(i, |ui| {
+            ui.radio_value(chosen, Some(*t), target_name(names, *t));
+        });
+    }
+}
+fn select(
+    ui: &mut Ui,
+    selected: &mut Vec<ObjectId>,
+    candidates: &[ObjectId],
+    names: &BTreeMap<ObjectId, String>,
+) {
+    for id in candidates {
+        let mut checked = selected.contains(id);
+        if ui
+            .push_id(id.0, |ui| ui.checkbox(&mut checked, name(names, *id)))
+            .inner
+            .changed()
+        {
+            if checked {
+                selected.push(*id);
+            } else {
+                selected.retain(|x| x != id);
+            }
+        }
+    }
+}
+fn reorder(ui: &mut Ui, order: &mut [ObjectId], names: &BTreeMap<ObjectId, String>) {
+    let mut movement = None;
+    for (i, id) in order.iter().enumerate() {
+        ui.push_id(("order", id.0), |ui| {
+            ui.horizontal(|ui| {
+                ui.label(format!("{}. {}", i + 1, name(names, *id)));
+                if ui.add_enabled(i > 0, egui::Button::new("Up")).clicked() {
+                    movement = Some((i, i - 1));
+                }
+                if ui
+                    .add_enabled(i + 1 < order.len(), egui::Button::new("Down"))
+                    .clicked()
+                {
+                    movement = Some((i, i + 1));
+                }
+            })
+        });
+    }
+    if let Some((a, b)) = movement {
+        order.swap(a, b);
+    }
+}
+fn submit(ui: &mut Ui, label: &str, action: Option<Action>) -> Option<Intent> {
+    if ui
+        .add_enabled(action.is_some(), egui::Button::new(label))
+        .clicked()
+    {
+        action.map(|a| Intent::Submit(Response::Game(a)))
+    } else {
+        None
+    }
+}
+impl Form {
+    fn mana(&mut self, ui: &mut Ui, cost: &ManaCost, available: [u16; 6]) -> Option<[u16; 6]> {
+        let cost = cost.mana_payment_cost([0; 5]).ok()?;
+        let cost = &cost;
+        if self.payment_for.as_ref() != Some(cost) {
+            self.payment = cost.required;
+            let mut left = cost.generic;
+            for (spent, available) in self.payment.iter_mut().zip(available) {
+                let n = left.min(available.saturating_sub(*spent));
+                *spent += n;
+                left -= n;
+            }
+            if cost.has_hybrid() {
+                self.payment = cost.mana_payment(available).unwrap_or([0; 6]);
+            }
+            self.payment_for = Some(cost.clone());
+        }
+        ui.label(format!(
+            "Cost: {} generic · W {} U {} B {} R {} G {} C {}",
+            cost.generic,
+            cost.required[0],
+            cost.required[1],
+            cost.required[2],
+            cost.required[3],
+            cost.required[4],
+            cost.required[5]
+        ));
+        for (count, (a, b)) in cost.hybrid.into_iter().zip(mtg_core::game::HYBRID_COLORS) {
+            if count > 0 {
+                let colors = ["W", "U", "B", "R", "G"];
+                ui.label(format!(
+                    "{count} × {}/{} (either color per symbol)",
+                    colors[a], colors[b]
+                ));
+            }
+        }
+        ui.label("Choose mana to spend from your pool");
+        for (i, label) in ["White", "Blue", "Black", "Red", "Green", "Colorless"]
+            .iter()
+            .enumerate()
+        {
+            ui.horizontal(|ui| {
+                let label = ui.label(format!("{label} ({} available)", available[i]));
+                ui.add(egui::DragValue::new(&mut self.payment[i]).range(0..=available[i]))
+                    .labelled_by(label.id);
+            });
+        }
+        cost.validate_mana_payment(self.payment, available)
+            .is_ok()
+            .then_some(self.payment)
+    }
+    fn payment(
+        &mut self,
+        ui: &mut Ui,
+        cost: &ManaCost,
+        available: [u16; 6],
+        mana_payable: bool,
+        alternative_and_mana: (
+            Option<&AlternativePrompt>,
+            &ManaCost,
+            Option<&PhyrexianPrompt>,
+        ),
+        names: &BTreeMap<ObjectId, String>,
+    ) -> Option<CastPayment> {
+        let (alternative, additional, phyrexian) = alternative_and_mana;
+        if !mana_payable && phyrexian.is_none() && alternative.is_some() {
+            self.use_alternative = true;
+        }
+        if alternative.is_some() && (mana_payable || phyrexian.is_some()) {
+            ui.checkbox(&mut self.use_alternative, "Use alternative cost");
+        }
+        if self.use_alternative {
+            let alternative = alternative?;
+            let candidates = match alternative {
+                AlternativePrompt::ExileCard { life, candidates } => {
+                    ui.label(format!("Pay {life} life and exile a card"));
+                    candidates
+                }
+                AlternativePrompt::ReturnLand { candidates } => {
+                    ui.label("Return a land to your hand");
+                    candidates
+                }
+            };
+            for id in candidates {
+                ui.push_id(id.0, |ui| {
+                    ui.radio_value(&mut self.alternative, Some(*id), name(names, *id))
+                });
+            }
+            let alternative = self.alternative.map(|id| match alternative {
+                AlternativePrompt::ExileCard { .. } => AlternativePayment::ExileCard { card: id },
+                AlternativePrompt::ReturnLand { .. } => AlternativePayment::ReturnLand { land: id },
+            })?;
+            if additional.is_zero() {
+                Some(CastPayment::Alternative(alternative))
+            } else {
+                ui.label("Additional mana required");
+                self.mana(ui, additional, available).map(|payment| {
+                    CastPayment::AlternativeAndMana {
+                        alternative,
+                        payment,
+                    }
+                })
+            }
+        } else if let Some(phyrexian) = phyrexian {
+            if self.life_for.as_ref() != Some(cost) {
+                self.life_symbols = cost
+                    .minimum_life_payment(available, (phyrexian.maximum_life_symbols * 2) as i32)?
+                    .life_symbols;
+                self.life_for = Some(cost.clone());
+            }
+            ui.label("Phyrexian symbols: choose which to pay with two life each");
+            for (i, color) in ["White", "Blue", "Black", "Red", "Green"]
+                .iter()
+                .enumerate()
+            {
+                if cost.phyrexian[i] > 0 {
+                    ui.horizontal(|ui| {
+                        ui.label(format!("{color}: {} symbols", cost.phyrexian[i]));
+                        ui.add(
+                            egui::DragValue::new(&mut self.life_symbols[i])
+                                .range(0..=cost.phyrexian[i]),
+                        );
+                    });
+                }
+            }
+            let count: u32 = self.life_symbols.into_iter().map(u32::from).sum();
+            ui.label(format!("Pay {} life", count * 2));
+            let adjusted = cost.mana_payment_cost(self.life_symbols).ok()?;
+            let mana = self.mana(ui, &adjusted, available)?;
+            (count <= phyrexian.maximum_life_symbols).then_some(CastPayment::Phyrexian {
+                life_symbols: self.life_symbols,
+                payment: mana,
+            })
+        } else {
+            self.mana(ui, cost, available)
+                .filter(|_| mana_payable)
+                .map(CastPayment::Mana)
+        }
+    }
+    pub fn show(&mut self, ui: &mut Ui, frame: &Frame, prompt: &Prompt) -> Option<Intent> {
+        let names = names(frame, prompt);
+        match prompt {
+            Prompt::Match(match_play::Prompt::ChooseStarter { .. }) => {
+                ui.heading("Play or draw?");
+                for starter in [frame.match_view.actor, frame.match_view.actor.opponent()] {
+                    if ui
+                        .button(if starter == frame.match_view.actor {
+                            "Play first"
+                        } else {
+                            "Draw first"
+                        })
+                        .clicked()
+                    {
+                        return Some(Intent::Submit(Response::Match(
+                            match_play::Action::ChooseStarter { starter },
+                        )));
+                    }
+                }
+                None
+            }
+            Prompt::Match(match_play::Prompt::Sideboard { .. }) => {
+                ui.heading("Sideboard");
+                let main = self
+                    .sideboard
+                    .get_or_insert_with(|| frame.match_view.own_main.clone());
+                let mut pool = frame.match_view.registered_main.clone();
+                for (name, count) in &frame.match_view.registered_sideboard {
+                    *pool.entry(name.clone()).or_default() += count;
+                }
+                let total: u32 = pool.values().sum();
+                let main_size: u32 = main.values().sum();
+                ui.label(format!(
+                    "Main: {main_size} · Sideboard: {}",
+                    total - main_size
+                ));
+                ui.label("Choose the number of each card in your main deck.");
+                for (card, available) in pool {
+                    ui.horizontal(|ui| {
+                        let label = ui.label(&card);
+                        ui.add(
+                            egui::DragValue::new(main.entry(card).or_default())
+                                .range(0..=available),
+                        )
+                        .labelled_by(label.id);
+                    });
+                }
+                let main_size: u32 = main.values().sum();
+                if ui
+                    .add_enabled(
+                        main_size >= 60 && total - main_size <= 15,
+                        egui::Button::new("Submit sideboard"),
+                    )
+                    .clicked()
+                {
+                    return Some(Intent::Submit(Response::Match(
+                        match_play::Action::Sideboard {
+                            main: main
+                                .iter()
+                                .filter(|(_, n)| **n > 0)
+                                .map(|(n, c)| (n.clone(), *c))
+                                .collect(),
+                        },
+                    )));
+                }
+                None
+            }
+            Prompt::Opening(OpeningPrompt::BeginOnBattlefield { candidates, .. }) => {
+                ui.heading("Opening-hand permanents");
+                for id in candidates {
+                    if let Some(intent) = submit(
+                        ui,
+                        &format!("Begin with {} on the battlefield", name(&names, *id)),
+                        Some(Action::BeginOnBattlefield { card: Some(*id) }),
+                    ) {
+                        return Some(intent);
+                    }
+                }
+                submit(
+                    ui,
+                    "Keep remaining cards in hand",
+                    Some(Action::BeginOnBattlefield { card: None }),
+                )
+            }
+            Prompt::Opening(OpeningPrompt::Mulligan {
+                mulligans,
+                may_mulligan,
+                ..
+            }) => {
+                ui.heading("Opening hand");
+                ui.label(format!("Mulligans taken: {mulligans}"));
+                if let Some(intent) =
+                    submit(ui, "Keep hand", Some(Action::Mulligan { take: false }))
+                {
+                    return Some(intent);
+                }
+                submit(
+                    ui,
+                    "Take a mulligan",
+                    may_mulligan.then_some(Action::Mulligan { take: true }),
+                )
+            }
+            Prompt::Opening(OpeningPrompt::Bottom {
+                candidates, count, ..
+            }) => {
+                ui.heading(format!("Bottom {count} cards"));
+                select(ui, &mut self.selected, candidates, &names);
+                ui.label("Selected cards, top to bottom:");
+                reorder(ui, &mut self.selected, &names);
+                submit(
+                    ui,
+                    "Confirm bottom cards",
+                    (self.selected.len() == *count).then(|| Action::Bottom {
+                        cards: self.selected.clone(),
+                    }),
+                )
+            }
+            Prompt::Priority(p) => {
+                ui.heading("Your priority");
+                if let Some(intent) = submit(ui, "Pass priority", Some(Action::Pass)) {
+                    return Some(intent);
+                }
+                for id in &p.lands {
+                    if let Some(intent) = submit(
+                        ui,
+                        &format!("Play {}", name(&names, *id)),
+                        Some(Action::PlayLand { land: *id }),
+                    ) {
+                        return Some(intent);
+                    }
+                }
+                for id in &p.fetch_sources {
+                    if let Some(intent) = submit(
+                        ui,
+                        &format!("Sacrifice {} to search", name(&names, *id)),
+                        Some(Action::ActivateFetch { source: *id }),
+                    ) {
+                        return Some(intent);
+                    }
+                }
+                type Group<'a> = (&'static str, &'a [ObjectId], fn(ObjectId) -> Query);
+                let groups: &[Group<'_>] = &[
+                    ("Mana", &p.mana_sources, Query::Mana),
+                    ("Cast", &p.spells, Query::TargetedCast),
+                    ("Cast creature", &p.creature_spells, Query::CreatureCast),
+                    ("Cast", &p.untargeted_spells, Query::SpellCast),
+                    ("Choose mode", &p.modal_spells, Query::Modal),
+                    (
+                        "Divide damage",
+                        &p.divided_damage_spells,
+                        Query::DividedDamage,
+                    ),
+                    ("Activate", &p.targeted_ability_sources, Query::Activation),
+                    (
+                        "Activate",
+                        &p.artifact_ability_sources,
+                        Query::ArtifactActivation,
+                    ),
+                    ("Equip", &p.equip_sources, Query::Equip),
+                    ("Level up", &p.class_sources, Query::ClassLevel),
+                    (
+                        "Activate",
+                        &p.sacrifice_ability_sources,
+                        Query::SacrificeActivation,
+                    ),
+                ];
+                for (group, ids, query) in groups {
+                    for id in *ids {
+                        if ui
+                            .push_id((group, id.0), |ui| {
+                                ui.button(format!("{group}: {}", name(&names, *id)))
+                            })
+                            .inner
+                            .clicked()
+                        {
+                            return Some(Intent::Query(query(*id)));
+                        }
+                    }
+                }
+                None
+            }
+            Prompt::Mana(p) => {
+                ui.heading(format!("Mana from {}", name(&names, p.source)));
+                for mana in &p.choices {
+                    if let Some(intent) = submit(
+                        ui,
+                        &mana_label(p, *mana),
+                        Some(Action::TapLand {
+                            source: p.source,
+                            mana: *mana,
+                        }),
+                    ) {
+                        return Some(intent);
+                    }
+                }
+                None
+            }
+            Prompt::Modal(p) => {
+                ui.heading("Choose a mode");
+                for mode in &p.modes {
+                    if ui.button(effect_name(&mode.effect)).clicked() {
+                        return Some(Intent::Query(Query::ModeCast {
+                            spell: p.spell,
+                            mode: mode.index,
+                        }));
+                    }
+                }
+                None
+            }
+            Prompt::TargetedCast(p) | Prompt::ModeCast { cast: p, .. } => {
+                ui.heading(format!("Cast {}", name(&names, p.spell)));
+                target(ui, &mut self.target, &p.targets, &names);
+                let cost = if let Some(replicate) = &p.replicate {
+                    let label = ui.label("Additional copies (replicate)");
+                    ui.add(
+                        egui::DragValue::new(&mut self.repetitions).range(0..=replicate.maximum),
+                    )
+                    .labelled_by(label.id);
+                    replicate_total_cost(&p.cost, &replicate.cost, self.repetitions).ok()?
+                } else {
+                    p.cost.clone()
+                };
+                let payment = self.payment(
+                    ui,
+                    &cost,
+                    p.available,
+                    p.mana_payable,
+                    (
+                        p.alternative.as_ref(),
+                        &p.alternative_mana,
+                        p.phyrexian.as_ref(),
+                    ),
+                    &names,
+                );
+                let action = self
+                    .target
+                    .zip(payment)
+                    .map(|(target, payment)| match payment {
+                        payment @ (CastPayment::AlternativeAndMana { .. }
+                        | CastPayment::Phyrexian { .. }) => Action::CastPaid {
+                            spell: p.spell,
+                            target,
+                            payment,
+                        },
+                        CastPayment::Alternative(alternative) => Action::CastAlternative {
+                            spell: p.spell,
+                            target,
+                            alternative,
+                        },
+                        CastPayment::Mana(payment) => {
+                            if let Prompt::ModeCast { mode, .. } = prompt {
+                                Action::CastMode {
+                                    spell: p.spell,
+                                    mode: *mode,
+                                    target,
+                                    payment,
+                                }
+                            } else if self.repetitions > 0 {
+                                Action::CastReplicate {
+                                    spell: p.spell,
+                                    target,
+                                    times: self.repetitions,
+                                    payment,
+                                }
+                            } else {
+                                Action::Cast {
+                                    spell: p.spell,
+                                    target,
+                                    payment,
+                                }
+                            }
+                        }
+                    });
+                submit(ui, "Cast spell", action)
+            }
+            Prompt::CreatureCast(p) | Prompt::SpellCast(p) => {
+                ui.heading(format!("Cast {}", name(&names, p.spell)));
+                let payment = self.mana(ui, &p.cost, p.available);
+                submit(
+                    ui,
+                    "Cast spell",
+                    payment.map(|payment| {
+                        if matches!(prompt, Prompt::CreatureCast(_)) {
+                            Action::CastCreature {
+                                spell: p.spell,
+                                payment,
+                            }
+                        } else {
+                            Action::CastSpell {
+                                spell: p.spell,
+                                payment,
+                            }
+                        }
+                    }),
+                )
+            }
+            Prompt::Activation(p) => {
+                ui.heading("Choose ability target");
+                target(ui, &mut self.target, &p.targets, &names);
+                submit(
+                    ui,
+                    "Activate ability",
+                    self.target.map(|target| Action::ActivateLand {
+                        source: p.source,
+                        target,
+                    }),
+                )
+            }
+            Prompt::SacrificeActivation(p) => {
+                ui.heading("Choose a permanent to sacrifice");
+                target(
+                    ui,
+                    &mut self.target,
+                    &p.candidates
+                        .iter()
+                        .map(|id| Target::Object(*id))
+                        .collect::<Vec<_>>(),
+                    &names,
+                );
+                let payment = self.mana(ui, &p.cost, p.available);
+                let action = match (self.target, payment) {
+                    (Some(Target::Object(sacrifice)), Some(payment))
+                        if p.candidates.contains(&sacrifice) =>
+                    {
+                        Some(Action::ActivateSacrifice {
+                            source: p.source,
+                            sacrifice,
+                            payment,
+                        })
+                    }
+                    _ => None,
+                };
+                submit(ui, "Pay and sacrifice", action)
+            }
+            Prompt::ArtifactActivation(p) => {
+                ui.heading("Choose player to look at");
+                target(
+                    ui,
+                    &mut self.target,
+                    &p.targets
+                        .iter()
+                        .map(|p| Target::Player(*p))
+                        .collect::<Vec<_>>(),
+                    &names,
+                );
+                submit(
+                    ui,
+                    "Activate ability",
+                    self.target.and_then(|target| {
+                        if let Target::Player(target) = target {
+                            Some(Action::ActivateArtifact {
+                                source: p.source,
+                                target,
+                            })
+                        } else {
+                            None
+                        }
+                    }),
+                )
+            }
+            Prompt::Equip(p) => {
+                ui.heading("Equip a creature");
+                target(
+                    ui,
+                    &mut self.target,
+                    &p.targets
+                        .iter()
+                        .map(|id| Target::Object(*id))
+                        .collect::<Vec<_>>(),
+                    &names,
+                );
+                let payment = self.mana(ui, &p.cost, p.available);
+                submit(
+                    ui,
+                    "Pay and equip",
+                    self.target.zip(payment).and_then(|(target, payment)| {
+                        if let Target::Object(target) = target {
+                            Some(Action::Equip {
+                                source: p.source,
+                                target,
+                                payment,
+                            })
+                        } else {
+                            None
+                        }
+                    }),
+                )
+            }
+            Prompt::ClassLevel(p) => {
+                ui.heading(format!("Gain level {}", p.level));
+                let payment = self.mana(ui, &p.cost, p.available);
+                submit(
+                    ui,
+                    "Pay for level",
+                    payment.map(|payment| Action::GainClassLevel {
+                        source: p.source,
+                        payment,
+                    }),
+                )
+            }
+            Prompt::DividedDamage(p) => {
+                ui.heading(format!("Divide {} damage", p.total_damage));
+                let mut assignments = vec![];
+                for id in &p.candidates {
+                    let n = self.amounts.entry((*id, 0)).or_default();
+                    ui.horizontal(|ui| {
+                        let label = ui.label(name(&names, *id));
+                        ui.add(egui::DragValue::new(n).range(0..=u32::from(p.total_damage)))
+                            .labelled_by(label.id);
+                    });
+                    if *n > 0 {
+                        assignments.push(DamageAllocation {
+                            target: *id,
+                            amount: *n as u16,
+                        });
+                    }
+                }
+                let valid = assignments.len() >= usize::from(p.minimum_targets)
+                    && assignments.len() <= p.maximum_targets
+                    && assignments.iter().map(|a| u32::from(a.amount)).sum::<u32>()
+                        == u32::from(p.total_damage);
+                let payment = self.payment(
+                    ui,
+                    &p.cost,
+                    p.available,
+                    p.mana_payable,
+                    (
+                        p.alternative.as_ref(),
+                        &p.alternative_mana,
+                        p.phyrexian.as_ref(),
+                    ),
+                    &names,
+                );
+                submit(
+                    ui,
+                    "Cast divided damage",
+                    payment
+                        .filter(|_| valid)
+                        .map(|payment| Action::CastDividedDamage {
+                            spell: p.spell,
+                            assignments,
+                            payment,
+                        }),
+                )
+            }
+            Prompt::Replacement(p) => {
+                ui.heading("Choose a replacement effect");
+                ui.label(format!(
+                    "Exile {} instead of putting it into the graveyard.",
+                    names
+                        .get(&p.object)
+                        .map(String::as_str)
+                        .unwrap_or("the card")
+                ));
+                for effect in &p.effects {
+                    ui.radio_value(
+                        &mut self.replacement,
+                        Some(effect.id),
+                        format!("{} (#{})", effect.source_card, effect.id.source.0),
+                    );
+                }
+                submit(
+                    ui,
+                    "Apply replacement",
+                    self.replacement
+                        .filter(|id| p.effects.iter().any(|e| e.id == *id))
+                        .map(|effect| Action::ChooseReplacement { effect }),
+                )
+            }
+            Prompt::Legend(p) => {
+                ui.heading(format!("Keep one {}", p.name));
+                target(
+                    ui,
+                    &mut self.target,
+                    &p.candidates
+                        .iter()
+                        .map(|id| Target::Object(*id))
+                        .collect::<Vec<_>>(),
+                    &names,
+                );
+                submit(
+                    ui,
+                    "Keep this legend",
+                    self.target.and_then(|t| {
+                        if let Target::Object(object) = t {
+                            Some(Action::KeepLegend { object })
+                        } else {
+                            None
+                        }
+                    }),
+                )
+            }
+            Prompt::Triggers(p) => {
+                ui.heading("Order triggered abilities");
+                ui.label("Bottom to top of stack; the last ability resolves first.");
+                let order = self
+                    .order
+                    .get_or_insert_with(|| p.abilities.iter().map(|s| s.object).collect());
+                reorder(ui, order, &names);
+                submit(
+                    ui,
+                    "Confirm trigger order",
+                    Some(Action::OrderTriggers {
+                        abilities: order.clone(),
+                    }),
+                )
+            }
+            Prompt::TriggerTarget(p) => {
+                ui.heading("Triggered ability target");
+                target(ui, &mut self.target, &p.targets, &names);
+                if p.minimum == 0 {
+                    ui.radio_value(&mut self.target, None, "Choose no target");
+                }
+                submit(
+                    ui,
+                    "Confirm trigger target",
+                    (self.target.is_some() || p.minimum == 0).then_some(
+                        Action::ChooseTriggerTarget {
+                            ability: p.ability.object,
+                            target: self.target,
+                        },
+                    ),
+                )
+            }
+            Prompt::Resolution(p) => self.resolution(ui, p, &names),
+            Prompt::Turn(p) => self.turn(ui, p, &names),
+        }
+    }
+}
+
+fn effect_name(effect: &Effect) -> String {
+    match effect {
+        Effect::CounterIfColor { color } => format!("Counter a {color:?} spell"),
+        Effect::DestroyIfColor { color } => format!("Destroy a {color:?} permanent"),
+        Effect::DestroyArtifact => "Destroy an artifact".into(),
+        Effect::DamageCreature { amount } => format!("Deal {amount} damage to a creature"),
+        _ => format!("{effect:?}"),
+    }
+}
+
+impl Form {
+    fn resolution(
+        &mut self,
+        ui: &mut Ui,
+        p: &ResolutionPrompt,
+        names: &BTreeMap<ObjectId, String>,
+    ) -> Option<Intent> {
+        let action = match p {
+            ResolutionPrompt::Devour(p) => {
+                ui.heading(format!("Devour — {}", p.card));
+                ui.label(format!("Sacrifice any number of your creatures. This permanent enters with {} +1/+1 counters for each creature sacrificed. Leave the selection empty to decline.", p.multiplier));
+                select(ui, &mut self.selected, &p.candidates, names);
+                Some(ResolutionChoice::Devour {
+                    creatures: self.selected.clone(),
+                })
+            }
+            ResolutionPrompt::ReturnSourceToHand { source, .. } => {
+                ui.heading("Return a card to your hand?");
+                ui.label(format!(
+                    "Return {} from your graveyard.",
+                    name(names, *source)
+                ));
+                let yes = submit(
+                    ui,
+                    "Return to hand",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::ReturnSourceToHand { return_card: true },
+                    }),
+                );
+                let no = submit(
+                    ui,
+                    "Leave in graveyard",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::ReturnSourceToHand { return_card: false },
+                    }),
+                );
+                return yes.or(no);
+            }
+            ResolutionPrompt::ExilePlayPermission { cards, .. } => {
+                ui.heading("Choose an exiled card");
+                ui.label("You may play the chosen card this turn without paying its mana cost. Normal timing and additional costs still apply.");
+                for card in cards {
+                    ui.push_id(card.id.0, |ui| {
+                        ui.radio_value(&mut self.selected, vec![card.id], &card.card)
+                    });
+                }
+                if self.selected.len() == 1 && cards.iter().any(|c| c.id == self.selected[0]) {
+                    Some(ResolutionChoice::ExilePlayPermission {
+                        card: self.selected[0],
+                    })
+                } else {
+                    None
+                }
+            }
+            ResolutionPrompt::Amass {
+                subtype,
+                amount,
+                armies,
+                ..
+            } => {
+                ui.heading("Choose an Army");
+                ui.label(format!(
+                    "Add {amount} +1/+1 counters and the {subtype} creature type."
+                ));
+                for id in armies {
+                    ui.push_id(id.0, |ui| {
+                        ui.radio_value(&mut self.selected, vec![*id], name(names, *id))
+                    });
+                }
+                if self.selected.len() == 1 && armies.contains(&self.selected[0]) {
+                    Some(ResolutionChoice::Amass {
+                        army: self.selected[0],
+                    })
+                } else {
+                    None
+                }
+            }
+            ResolutionPrompt::CopyTarget { targets, .. } => {
+                ui.heading("Choose the copy's target");
+                ui.radio_value(&mut self.target, None, "Keep the original target");
+                target(ui, &mut self.target, targets, names);
+                return submit(
+                    ui,
+                    "Confirm copy target",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::CopyTarget {
+                            target: self.target,
+                        },
+                    }),
+                );
+            }
+            ResolutionPrompt::Attach {
+                equipment,
+                creature,
+                ..
+            } => {
+                ui.heading(format!(
+                    "Attach {} to {}?",
+                    name(names, *equipment),
+                    name(names, *creature)
+                ));
+                if let Some(intent) = submit(
+                    ui,
+                    "Attach equipment",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::Attach { attach: true },
+                    }),
+                ) {
+                    return Some(intent);
+                }
+                return submit(
+                    ui,
+                    "Leave unattached",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::Attach { attach: false },
+                    }),
+                );
+            }
+            ResolutionPrompt::LookAtLibrary {
+                player: owner,
+                cards,
+                ..
+            } => {
+                ui.heading(format!("Look at {}'s library", player(*owner)));
+                for card in cards {
+                    ui.label(&card.card);
+                }
+                Some(ResolutionChoice::AcknowledgeLook)
+            }
+            ResolutionPrompt::NameCard { .. } => {
+                ui.heading("Choose a card name");
+                ui.label("Enter the exact name of a card or one of its faces.");
+                let label = ui.label("Card name");
+                ui.text_edit_singleline(&mut self.card_name)
+                    .labelled_by(label.id);
+                (!self.card_name.trim().is_empty()).then(|| ResolutionChoice::NameCard {
+                    name: self.card_name.trim().into(),
+                })
+            }
+            ResolutionPrompt::SearchNameAndExile {
+                player: owner,
+                name: card_name,
+                cards,
+                candidates,
+                ..
+            } => {
+                ui.heading(format!("Search {}'s cards", player(*owner)));
+                ui.label(format!("Exile any number of cards named {card_name}, including zero. Then shuffle that player's library."));
+                self.selected.retain(|id| candidates.contains(id));
+                for card in cards {
+                    let label = format!("{} — {:?}", card.card, card.zone);
+                    if candidates.contains(&card.id) {
+                        let mut checked = self.selected.contains(&card.id);
+                        if ui.checkbox(&mut checked, label).changed() {
+                            if checked {
+                                self.selected.push(card.id);
+                            } else {
+                                self.selected.retain(|id| *id != card.id);
+                            }
+                        }
+                    } else {
+                        ui.label(label);
+                    }
+                }
+                Some(ResolutionChoice::ExileNamed {
+                    cards: self.selected.clone(),
+                })
+            }
+            ResolutionPrompt::RevealHandDiscardNonland {
+                player: owner,
+                cards,
+                candidates,
+                ..
+            } => {
+                ui.heading(format!("{}'s revealed hand", player(*owner)));
+                for card in cards {
+                    ui.label(&card.card);
+                }
+                if candidates.is_empty() {
+                    ui.label("No nonland card can be discarded.");
+                    Some(ResolutionChoice::Discard { card: None })
+                } else {
+                    ui.label("Choose one nonland card to discard.");
+                    for id in candidates {
+                        ui.radio_value(&mut self.alternative, Some(*id), name(names, *id));
+                    }
+                    self.alternative
+                        .filter(|id| candidates.contains(id))
+                        .map(|id| ResolutionChoice::Discard { card: Some(id) })
+                }
+            }
+            ResolutionPrompt::Surveil { cards, .. } => {
+                ui.heading("Surveil");
+                ui.label("Select cards for your graveyard.");
+                let ids: Vec<_> = cards.iter().map(|c| c.id).collect();
+                select(ui, &mut self.selected, &ids, names);
+                let remaining: Vec<_> = ids
+                    .iter()
+                    .copied()
+                    .filter(|id| !self.selected.contains(id))
+                    .collect();
+                let order = self.order.get_or_insert_with(|| remaining.clone());
+                reconcile(order, &remaining);
+                ui.label("Remaining cards, top first:");
+                reorder(ui, order, names);
+                Some(ResolutionChoice::Surveil {
+                    graveyard: self.selected.clone(),
+                    top: order.clone(),
+                })
+            }
+            ResolutionPrompt::PayMana {
+                cost,
+                available,
+                mana_sources,
+                ..
+            } => {
+                ui.heading("Pay to prevent the counter");
+                for source in mana_sources {
+                    for mana in &source.choices {
+                        if let Some(intent) = submit(
+                            ui,
+                            &format!(
+                                "{}: {}",
+                                mana_label(source, *mana),
+                                name(names, source.source)
+                            ),
+                            Some(Action::Resolve {
+                                choice: ResolutionChoice::TapMana {
+                                    source: source.source,
+                                    mana: *mana,
+                                },
+                            }),
+                        ) {
+                            return Some(intent);
+                        }
+                    }
+                }
+                let payment = self.mana(ui, cost, *available);
+                if let Some(intent) = submit(
+                    ui,
+                    "Pay mana",
+                    payment.map(|payment| Action::Resolve {
+                        choice: ResolutionChoice::PayMana {
+                            payment: Some(payment),
+                        },
+                    }),
+                ) {
+                    return Some(intent);
+                }
+                return submit(
+                    ui,
+                    "Decline payment",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::PayMana { payment: None },
+                    }),
+                );
+            }
+            ResolutionPrompt::SearchLand { cards, .. } => {
+                ui.heading("Search your library");
+                ui.radio_value(&mut self.target, None, "Find no card");
+                let targets: Vec<_> = cards.iter().map(|c| Target::Object(c.id)).collect();
+                target(ui, &mut self.target, &targets, names);
+                Some(ResolutionChoice::SearchLand {
+                    card: self.target.and_then(|t| {
+                        if let Target::Object(id) = t {
+                            Some(id)
+                        } else {
+                            None
+                        }
+                    }),
+                })
+            }
+            ResolutionPrompt::HandToTop {
+                candidates, count, ..
+            } => {
+                ui.heading(format!("Put {count} cards on top"));
+                select(ui, &mut self.selected, candidates, names);
+                ui.label("Top first:");
+                reorder(ui, &mut self.selected, names);
+                (self.selected.len() == *count).then(|| ResolutionChoice::Order {
+                    cards: self.selected.clone(),
+                })
+            }
+            ResolutionPrompt::OrderTop { cards, .. } => {
+                ui.heading("Order the top cards");
+                ui.label("Top first:");
+                let order = self
+                    .order
+                    .get_or_insert_with(|| cards.iter().map(|c| c.id).collect());
+                reorder(ui, order, names);
+                Some(ResolutionChoice::Order {
+                    cards: order.clone(),
+                })
+            }
+            ResolutionPrompt::Keep { cards, count, .. } => {
+                ui.heading(format!("Put {count} cards into your hand"));
+                let ids: Vec<_> = cards.iter().map(|c| c.id).collect();
+                select(ui, &mut self.selected, &ids, names);
+                let remaining: Vec<_> = ids
+                    .iter()
+                    .copied()
+                    .filter(|id| !self.selected.contains(id))
+                    .collect();
+                let order = self.order.get_or_insert_with(|| remaining.clone());
+                reconcile(order, &remaining);
+                ui.label("Cards to bottom, top to bottom:");
+                reorder(ui, order, names);
+                (self.selected.len() == *count).then(|| ResolutionChoice::Keep {
+                    hand: self.selected.clone(),
+                    bottom: order.clone(),
+                })
+            }
+            ResolutionPrompt::Shuffle { .. } => {
+                ui.heading("Shuffle your library?");
+                if let Some(intent) = submit(
+                    ui,
+                    "Shuffle",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::Shuffle { shuffle: true },
+                    }),
+                ) {
+                    return Some(intent);
+                }
+                return submit(
+                    ui,
+                    "Keep library order",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::Shuffle { shuffle: false },
+                    }),
+                );
+            }
+        };
+        submit(
+            ui,
+            "Confirm choice",
+            action.map(|choice| Action::Resolve { choice }),
+        )
+    }
+    fn turn(
+        &mut self,
+        ui: &mut Ui,
+        p: &TurnPrompt,
+        names: &BTreeMap<ObjectId, String>,
+    ) -> Option<Intent> {
+        match p {
+            TurnPrompt::Attackers(p) => {
+                ui.heading("Declare attackers");
+                for id in &p.required {
+                    if !self.selected.contains(id) {
+                        self.selected.push(*id);
+                    }
+                }
+                select(ui, &mut self.selected, &p.candidates, names);
+                if !p.required.is_empty() {
+                    ui.label("Highlighted requirements are enforced when you confirm.");
+                    for id in &p.required {
+                        ui.label(format!("Must attack: {}", name(names, *id)));
+                    }
+                }
+                submit(
+                    ui,
+                    "Confirm attackers",
+                    p.required
+                        .iter()
+                        .all(|id| self.selected.contains(id))
+                        .then(|| Action::DeclareAttackers {
+                            attackers: self.selected.clone(),
+                        }),
+                )
+            }
+            TurnPrompt::Blockers(p) => {
+                ui.heading("Declare blockers");
+                let mut sources = vec![];
+                for pair in &p.legal_pairs {
+                    if !sources.contains(&pair.blocker) {
+                        sources.push(pair.blocker);
+                    }
+                }
+                for source in sources {
+                    let selected = self.blocks.entry(source).or_default();
+                    ui.label(format!("{} blocks:", name(names, source)));
+                    egui::ComboBox::from_id_salt(("block", source.0))
+                        .selected_text(
+                            selected
+                                .map(|id| name(names, id))
+                                .unwrap_or_else(|| "No block".into()),
+                        )
+                        .show_ui(ui, |ui| {
+                            ui.selectable_value(selected, None, "No block");
+                            for pair in p.legal_pairs.iter().filter(|p| p.blocker == source) {
+                                ui.selectable_value(
+                                    selected,
+                                    Some(pair.attacker),
+                                    name(names, pair.attacker),
+                                );
+                            }
+                        });
+                }
+                if !p.menace_attackers.is_empty() {
+                    ui.label("Creatures with menace need at least two blockers.");
+                }
+                let blocks: Vec<_> = self
+                    .blocks
+                    .iter()
+                    .filter_map(|(blocker, attacker)| {
+                        attacker.map(|attacker| Block {
+                            blocker: *blocker,
+                            attacker,
+                        })
+                    })
+                    .collect();
+                let valid = p
+                    .menace_attackers
+                    .iter()
+                    .all(|id| blocks.iter().filter(|b| b.attacker == *id).count() != 1);
+                submit(
+                    ui,
+                    "Confirm blockers",
+                    valid.then_some(Action::DeclareBlockers { blocks }),
+                )
+            }
+            TurnPrompt::CombatDamage(p) => {
+                ui.heading("Assign combat damage");
+                let mut assignments = vec![];
+                let mut valid = true;
+                for source in &p.sources {
+                    ui.label(format!(
+                        "{}: {} damage",
+                        name(names, source.source),
+                        source.power
+                    ));
+                    let mut damage = vec![];
+                    let mut total = 0u64;
+                    for (i, recipient) in source.recipients.iter().enumerate() {
+                        let n = self.amounts.entry((source.source, i)).or_default();
+                        if source.recipients.len() == 1 {
+                            *n = source.power;
+                        }
+                        ui.horizontal(|ui| {
+                            let label = ui.label(target_name(names, *recipient));
+                            ui.add(egui::DragValue::new(n).range(0..=source.power))
+                                .labelled_by(label.id);
+                        });
+                        total += u64::from(*n);
+                        if *n > 0 {
+                            damage.push(DamagePortion {
+                                recipient: *recipient,
+                                amount: *n,
+                            });
+                        }
+                    }
+                    if source.trample_to.is_some() {
+                        ui.label("Assign lethal damage to blockers before trampling over; the engine checks combined assignments.");
+                    }
+                    valid &= total == u64::from(source.power);
+                    assignments.push(DamageAssignment {
+                        source: source.source,
+                        damage,
+                    });
+                }
+                submit(
+                    ui,
+                    "Confirm damage",
+                    valid.then_some(Action::AssignCombatDamage { assignments }),
+                )
+            }
+            TurnPrompt::Discard(p) => {
+                ui.heading(format!("Discard {} cards", p.count));
+                select(ui, &mut self.selected, &p.candidates, names);
+                submit(
+                    ui,
+                    "Confirm discard",
+                    (self.selected.len() == p.count).then(|| Action::Discard {
+                        cards: self.selected.clone(),
+                    }),
+                )
+            }
+        }
+    }
+}
+fn reconcile(order: &mut Vec<ObjectId>, candidates: &[ObjectId]) {
+    order.retain(|id| candidates.contains(id));
+    for id in candidates {
+        if !order.contains(id) {
+            order.push(*id);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn sourceless_radiation_has_a_human_readable_name() {
+        assert_eq!(
+            spell_name(&Spell {
+                object: ObjectId(9),
+                controller: Player::Two,
+                kind: SpellKind::PlayerTrigger {
+                    ability: PlayerTriggeredAbility::Radiation
+                },
+            }),
+            "Radiation — triggered ability"
+        );
+    }
+    #[cfg(feature = "gui-tests")]
+    #[test]
+    fn human_devour_accepts_empty_partial_and_multiple_selections() {
+        use egui_kittest::{Harness, kittest::Queryable};
+        for count in 0..=2 {
+            let prompt = ResolutionPrompt::Devour(DevourPrompt {
+                actor: Player::One,
+                source: Some(ObjectId(3)),
+                card: "Gluttonous Slime".into(),
+                multiplier: 1,
+                candidates: vec![ObjectId(1), ObjectId(2)],
+            });
+            let mut h = Harness::builder().with_size([800.0, 600.0]).build_ui_state(
+                move |ui, state: &mut (Form, Option<Intent>)| {
+                    if let Some(intent) = state.0.resolution(
+                        ui,
+                        &prompt,
+                        &[
+                            (ObjectId(1), "Zulaport Cutthroat".into()),
+                            (ObjectId(2), "Grizzly Bears".into()),
+                        ]
+                        .into(),
+                    ) {
+                        state.1 = Some(intent);
+                    }
+                },
+                (Form::default(), None),
+            );
+            h.run();
+            assert!(h.state().1.is_none());
+            for label in ["Zulaport Cutthroat", "Grizzly Bears"]
+                .into_iter()
+                .take(count)
+            {
+                h.get_by_label(label).click();
+                h.run();
+            }
+            h.get_by_label("Confirm choice").click();
+            h.run();
+            let Some(Intent::Submit(Response::Game(action))) = h.state_mut().1.take() else {
+                panic!("no devour submission")
+            };
+            assert_eq!(
+                action,
+                Action::Resolve {
+                    choice: ResolutionChoice::Devour {
+                        creatures: [ObjectId(1), ObjectId(2)].into_iter().take(count).collect()
+                    }
+                }
+            );
+        }
+    }
+    #[cfg(feature = "gui-tests")]
+    #[test]
+    fn human_graveyard_return_offers_both_accept_and_decline() {
+        use egui_kittest::{Harness, kittest::Queryable};
+        for (label, expected) in [("Return to hand", true), ("Leave in graveyard", false)] {
+            let prompt = ResolutionPrompt::ReturnSourceToHand {
+                actor: Player::One,
+                source: ObjectId(7),
+            };
+            let mut h = Harness::builder().with_size([800.0, 600.0]).build_ui_state(
+                move |ui, state: &mut (Form, Option<Intent>)| {
+                    if let Some(intent) = state.0.resolution(
+                        ui,
+                        &prompt,
+                        &[(ObjectId(7), "Infesting Radroach".into())].into(),
+                    ) {
+                        state.1 = Some(intent);
+                    }
+                },
+                (Form::default(), None),
+            );
+            h.run();
+            assert!(h.state().1.is_none());
+            h.get_by_label(label).click();
+            h.run();
+            let Some(Intent::Submit(Response::Game(action))) = h.state_mut().1.take() else {
+                panic!("no submitted choice")
+            };
+            assert_eq!(
+                action,
+                Action::Resolve {
+                    choice: ResolutionChoice::ReturnSourceToHand {
+                        return_card: expected
+                    }
+                }
+            );
+        }
+    }
+    #[cfg(feature = "gui-tests")]
+    #[test]
+    fn human_exile_permission_requires_one_card_and_submits_the_selected_identity() {
+        use egui_kittest::{
+            Harness,
+            kittest::{NodeT, Queryable},
+        };
+        let defs = mtg_cards::turn_scenario_definitions();
+        let game = Game::with_turns(
+            &defs,
+            &Setup {
+                active: Player::One,
+                life: [20; 2],
+                objects: ["Island", "Lightning Bolt"]
+                    .into_iter()
+                    .map(|card| SetupObject {
+                        card: card.into(),
+                        owner: Player::Two,
+                        zone: mtg_core::Zone::Exile,
+                    })
+                    .collect(),
+            },
+        )
+        .unwrap();
+        let prompt = ResolutionPrompt::ExilePlayPermission {
+            actor: Player::One,
+            cards: game.observe(Player::One).state.public_objects,
+        };
+        let mut h = Harness::builder().with_size([800.0, 600.0]).build_ui_state(
+            move |ui, state: &mut (Form, Option<Intent>)| {
+                if let Some(intent) = state.0.resolution(ui, &prompt, &BTreeMap::new()) {
+                    state.1 = Some(intent);
+                }
+            },
+            (Form::default(), None),
+        );
+        h.run();
+        assert!(
+            h.get_by_label("Confirm choice")
+                .accesskit_node()
+                .is_disabled()
+        );
+        h.get_by_label("Island").click();
+        h.run();
+        h.get_by_label("Lightning Bolt").click();
+        h.run();
+        h.get_by_label("Confirm choice").click();
+        h.run();
+        let Some(Intent::Submit(Response::Game(action))) = h.state_mut().1.take() else {
+            panic!("no choice submitted")
+        };
+        assert_eq!(
+            action,
+            Action::Resolve {
+                choice: ResolutionChoice::ExilePlayPermission { card: ObjectId(2) }
+            }
+        );
+    }
+    #[cfg(feature = "gui-tests")]
+    #[test]
+    fn human_amass_requires_one_army_and_submits_the_selected_identity() {
+        use egui_kittest::{
+            Harness,
+            kittest::{NodeT, Queryable},
+        };
+        let prompt = ResolutionPrompt::Amass {
+            actor: Player::One,
+            subtype: "Orc".into(),
+            amount: 1,
+            armies: vec![ObjectId(2), ObjectId(3)],
+        };
+        let names = BTreeMap::from([
+            (ObjectId(2), "First Army".into()),
+            (ObjectId(3), "Second Army".into()),
+        ]);
+        let mut h = Harness::builder().with_size([800.0, 600.0]).build_ui_state(
+            move |ui, state: &mut (Form, Option<Intent>)| {
+                if let Some(intent) = state.0.resolution(ui, &prompt, &names) {
+                    state.1 = Some(intent);
+                }
+            },
+            (Form::default(), None),
+        );
+        h.run();
+        assert!(
+            h.get_by_label("Confirm choice")
+                .accesskit_node()
+                .is_disabled()
+        );
+        h.get_by_label("First Army").click();
+        h.run();
+        h.get_by_label("Second Army").click();
+        h.run();
+        h.get_by_label("Confirm choice").click();
+        h.run();
+        let Some(Intent::Submit(Response::Game(action))) = h.state_mut().1.take() else {
+            panic!("no submitted Army choice")
+        };
+        assert_eq!(
+            action,
+            Action::Resolve {
+                choice: ResolutionChoice::Amass { army: ObjectId(3) }
+            }
+        );
+    }
+    #[cfg(feature = "gui-tests")]
+    #[test]
+    fn human_search_controls_allow_zero_or_only_selected_hidden_copies() {
+        use egui_kittest::{Harness, kittest::Queryable};
+        let case: mtg_replay::rules::Case = serde_json::from_str(include_str!(
+            "../../../fixtures/surgical/surgicalPartial.json"
+        ))
+        .unwrap();
+        let defs = mtg_cards::turn_scenario_definitions();
+        for partial in [false, true] {
+            let mut game =
+                Game::with_turns_and_random(&defs, case.setup.as_ref().unwrap(), &[0, 0]).unwrap();
+            for decision in &case.decisions[..3] {
+                game.act(decision.actor, &decision.action).unwrap();
+            }
+            let prompt = game.resolution_prompt(Player::One).unwrap().unwrap();
+            let mut h = Harness::builder().with_size([800.0, 600.0]).build_ui_state(
+                move |ui, state: &mut (Form, Option<Intent>)| {
+                    if let Some(intent) = state.0.resolution(ui, &prompt, &BTreeMap::new()) {
+                        state.1 = Some(intent);
+                    }
+                },
+                (Form::default(), None),
+            );
+            h.run();
+            assert!(h.query_by_label("Forest — Hand").is_some());
+            if partial {
+                h.get_by_label("Lightning Bolt — Hand").click();
+                h.run();
+                h.get_by_label("Lightning Bolt — Library").click();
+                h.run();
+            }
+            h.get_by_label("Confirm choice").click();
+            h.run();
+            let Some(Intent::Submit(Response::Game(action))) = h.state_mut().1.take() else {
+                panic!("no submitted search choice")
+            };
+            assert_eq!(
+                action,
+                Action::Resolve {
+                    choice: ResolutionChoice::ExileNamed {
+                        cards: if partial {
+                            vec![ObjectId(4), ObjectId(5)]
+                        } else {
+                            vec![]
+                        },
+                    }
+                }
+            );
+            game.act(Player::One, &action).unwrap();
+            assert_eq!(
+                game.observe(Player::One)
+                    .state
+                    .public_objects
+                    .iter()
+                    .filter(|o| o.owner == Player::Two
+                        && o.zone == mtg_core::Zone::Graveyard
+                        && o.card == "Lightning Bolt")
+                    .count(),
+                2
+            );
+        }
+    }
+    #[test]
+    fn human_phyrexian_form_supports_mana_and_life_and_enforces_the_life_limit() {
+        let cost = ManaCost {
+            hybrid: [0; 10],
+            phyrexian: [0, 0, 1, 0, 0],
+            ..Default::default()
+        };
+        let defs = Definitions::from([
+            (
+                "spell".into(),
+                Definition::Instant {
+                    cost: cost.clone(),
+                    effect: Effect::Damage { amount: 1 },
+                },
+            ),
+            ("land".into(), Definition::BasicLand { mana: Mana::Black }),
+        ]);
+        for symbols in [0, 1] {
+            let mut g = Game::new(
+                &defs,
+                &Setup {
+                    active: Player::One,
+                    life: [20, 20],
+                    objects: vec![
+                        SetupObject {
+                            card: "spell".into(),
+                            owner: Player::One,
+                            zone: mtg_core::Zone::Hand,
+                        },
+                        SetupObject {
+                            card: "land".into(),
+                            owner: Player::One,
+                            zone: mtg_core::Zone::Battlefield,
+                        },
+                    ],
+                },
+            )
+            .unwrap();
+            g.act(
+                Player::One,
+                &Action::TapLand {
+                    source: ObjectId(2),
+                    mana: Mana::Black,
+                },
+            )
+            .unwrap();
+            let prompt = g.cast_prompt(Player::One, ObjectId(1)).unwrap();
+            let mut form = Form {
+                life_for: Some(cost.clone()),
+                life_symbols: [0, 0, symbols, 0, 0],
+                ..Default::default()
+            };
+            let context = egui::Context::default();
+            let mut selected = None;
+            let output = context.run_ui(Default::default(), |ctx| {
+                egui::CentralPanel::default().show(ctx, |ui| {
+                    selected = form.payment(
+                        ui,
+                        &cost,
+                        prompt.available,
+                        true,
+                        (None, &ManaCost::default(), prompt.phyrexian.as_ref()),
+                        &BTreeMap::new(),
+                    );
+                });
+            });
+            output.drop_without_applying_deltas();
+            g.act(
+                Player::One,
+                &Action::CastPaid {
+                    spell: ObjectId(1),
+                    target: Target::Player(Player::Two),
+                    payment: selected.take().unwrap(),
+                },
+            )
+            .unwrap();
+            assert_eq!(
+                g.observe(Player::One).state.life[0],
+                20 - 2 * i32::from(symbols)
+            );
+            form.life_symbols = [0, 0, 1, 0, 0];
+            let output = context.run_ui(Default::default(), |ctx| {
+                egui::CentralPanel::default().show(ctx, |ui| {
+                    selected = form.payment(
+                        ui,
+                        &cost,
+                        prompt.available,
+                        true,
+                        (
+                            None,
+                            &ManaCost::default(),
+                            Some(&PhyrexianPrompt {
+                                maximum_life_symbols: 0,
+                            }),
+                        ),
+                        &BTreeMap::new(),
+                    );
+                });
+            });
+            output.drop_without_applying_deltas();
+            assert!(selected.is_none());
+        }
+    }
+    #[test]
+    fn hybrid_form_accepts_all_splits_and_rejects_wrong_colors() {
+        let mut cost = ManaCost {
+            generic: 2,
+            ..Default::default()
+        };
+        cost.hybrid[3] = 3;
+        let context = egui::Context::default();
+        let available = [5; 6];
+        let render = |form: &mut Form| {
+            let mut result = None;
+            let output = context.run_ui(Default::default(), |ctx| {
+                egui::CentralPanel::default().show(ctx, |ui| {
+                    result = form.mana(ui, &cost, available);
+                });
+            });
+            output.drop_without_applying_deltas();
+            result
+        };
+        let mut form = Form::default();
+        assert_eq!(
+            cost.validate_mana_payment(render(&mut form).unwrap(), available),
+            Ok(())
+        );
+        for white in 0..=3 {
+            form.payment = [white, 2, 0, 0, 3 - white, 0];
+            assert_eq!(render(&mut form), Some(form.payment));
+        }
+        for payment in [[2, 3, 0, 0, 0, 0], [3, 3, 0, 0, 0, 0], [0, 5, 0, 0, 0, 0]] {
+            form.payment = payment;
+            assert_eq!(render(&mut form), None);
+        }
+    }
+}

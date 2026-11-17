@@ -11,6 +11,28 @@ pub enum SpellTiming {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Instruction {
+    DiscardHand {
+        player: Player,
+        count: usize,
+    },
+    SearchLibraryShuffleTop,
+    /// Check public cast history on resolution, not when this spell was cast.
+    DrawIfOpponentCastColorsThisTurn {
+        colors: BTreeSet<Color>,
+        count: usize,
+    },
+    SiegeDefeat {
+        battle: ObjectId,
+        back_face: String,
+    },
+    /// A rules change for the resolving controller, including future spells/copies.
+    SpellsCantBeCounteredUntilEndOfTurn,
+    /// Fixed current objects (CR 611.2c); later entrants are not included.
+    GrantTargetingRestrictionUntilEndOfTurn {
+        restriction: TargetingRestriction,
+        player: bool,
+        permanents: bool,
+    },
     EachOpponentLosesLife {
         amount: u16,
     },
@@ -120,6 +142,12 @@ pub enum LookChoice {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ResolutionChoice {
+    DiscardCards {
+        cards: Vec<ObjectId>,
+    },
+    SearchLibrary {
+        card: Option<ObjectId>,
+    },
     Devour {
         creatures: Vec<ObjectId>,
     },
@@ -179,6 +207,15 @@ pub enum ResolutionChoice {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ResolutionPrompt {
+    DiscardHand {
+        actor: Player,
+        cards: Vec<PublicObject>,
+        count: usize,
+    },
+    SearchLibrary {
+        actor: Player,
+        cards: Vec<PublicObject>,
+    },
     Devour(DevourPrompt),
     ReturnSourceToHand {
         actor: Player,
@@ -266,6 +303,7 @@ pub enum ResolutionPrompt {
 impl ResolutionPrompt {
     pub fn actor(&self) -> Player {
         match self {
+            Self::DiscardHand { actor, .. } | Self::SearchLibrary { actor, .. } => *actor,
             Self::Devour(prompt) => prompt.actor,
             Self::ReturnSourceToHand { actor, .. } => *actor,
             Self::ExilePlayPermission { actor, .. } => *actor,
@@ -292,6 +330,15 @@ pub struct ResolutionView {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 enum Pending {
+    DiscardHand {
+        player: Player,
+        count: usize,
+    },
+    SearchLibrary,
+    SiegeCast {
+        card: ObjectId,
+        back_face: String,
+    },
     ReturnSourceToHand {
         source: ObjectId,
     },
@@ -352,6 +399,7 @@ pub(super) struct Resolution {
 impl Resolution {
     pub(super) fn actor(&self) -> Player {
         match &self.pending {
+            Some(Pending::DiscardHand { player, .. }) => *player,
             Some(Pending::PayMana { actor, .. }) => *actor,
             _ => self.spell.controller,
         }
@@ -427,6 +475,7 @@ impl<'a> Game<'a> {
             }
         };
         Ok(Some(match r.pending.as_ref().ok_or(Error::Choice)? {
+            Pending::SiegeCast { .. } => return Ok(None),
             Pending::ReturnSourceToHand { source } => ResolutionPrompt::ReturnSourceToHand {
                 actor,
                 source: *source,
@@ -461,6 +510,18 @@ impl<'a> Game<'a> {
             Pending::NameCard { source } => ResolutionPrompt::NameCard {
                 actor,
                 source: *source,
+            },
+            Pending::DiscardHand { count, .. } => ResolutionPrompt::DiscardHand {
+                actor,
+                count: *count,
+                cards: hand(&self.snapshot, actor).iter().map(public).collect(),
+            },
+            Pending::SearchLibrary => ResolutionPrompt::SearchLibrary {
+                actor,
+                cards: self.snapshot.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()]
+                    .iter()
+                    .map(public)
+                    .collect(),
             },
             Pending::RevealHandDiscardNonland { player } => {
                 ResolutionPrompt::RevealHandDiscardNonland {
@@ -547,7 +608,7 @@ impl<'a> Game<'a> {
             Pending::CopyTarget {
                 original,
                 remaining,
-                ..
+                card,
             } => ResolutionPrompt::CopyTarget {
                 actor,
                 original: original.clone(),
@@ -555,6 +616,7 @@ impl<'a> Game<'a> {
                 targets: casting::legal_targets(
                     self.definitions,
                     &self.snapshot,
+                    &targeting::Source::card(self.definitions, actor, card),
                     replicate::target(original)?.0,
                 ),
             },
@@ -585,7 +647,10 @@ fn spell_definition<'a>(
             }
             Ok((cost, instructions))
         }
-        Definition::Enchantment { cost, .. }
+        Definition::Planeswalker { cost, .. }
+        | Definition::NonSiegeBattle { cost, .. }
+        | Definition::Siege { cost, .. }
+        | Definition::Enchantment { cost, .. }
         | Definition::Class { cost, .. }
         | Definition::Equipment { cost, .. }
         | Definition::Artifact { cost, .. } => {
@@ -612,7 +677,10 @@ pub(super) fn cast(
         controller: actor,
         kind: if matches!(
             defs[&s.state.objects[&object].card],
-            Definition::Enchantment { .. }
+            Definition::Planeswalker { .. }
+                | Definition::NonSiegeBattle { .. }
+                | Definition::Siege { .. }
+                | Definition::Enchantment { .. }
                 | Definition::Class { .. }
                 | Definition::Equipment { .. }
                 | Definition::Artifact { .. }
@@ -692,6 +760,31 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     loop {
         let actor = s.resolving.as_ref().unwrap().spell.controller;
         let pending = match s.resolving.as_mut().unwrap().instructions.pop_front() {
+            Some(Instruction::DrawIfOpponentCastColorsThisTurn { colors, count }) => {
+                if !s.cast_colors_this_turn[actor.opponent().index()].is_disjoint(&colors) {
+                    draw_cards(defs, s, actor, count)?;
+                }
+                None
+            }
+            Some(Instruction::SiegeDefeat { battle, back_face }) => {
+                siege::exile(defs, s, battle)?.map(|card| Pending::SiegeCast { card, back_face })
+            }
+            Some(Instruction::DiscardHand { player, count }) => {
+                let count = count.min(hand(s, player).len());
+                (count > 0).then_some(Pending::DiscardHand { player, count })
+            }
+            Some(Instruction::SearchLibraryShuffleTop) => {
+                if s.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()].is_empty() {
+                    shuffle_library(s, actor)?;
+                    None
+                } else {
+                    Some(Pending::SearchLibrary)
+                }
+            }
+            Some(Instruction::SpellsCantBeCounteredUntilEndOfTurn) => {
+                countering::grant_until_cleanup(s, actor);
+                None
+            }
             Some(Instruction::AddPlayerCounters {
                 player,
                 kind,
@@ -700,6 +793,14 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 s.state
                     .add_player_counters(player, kind, amount)
                     .map_err(|_| Error::Capacity)?;
+                None
+            }
+            Some(Instruction::GrantTargetingRestrictionUntilEndOfTurn {
+                restriction,
+                player,
+                permanents,
+            }) => {
+                targeting::grant(s, actor, restriction, player, permanents);
                 None
             }
             Some(Instruction::Radiation) => {
@@ -742,7 +843,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::Damage { target, amount }) => {
                 if legal_target(defs, &s.state, target) {
-                    deal_damage(s, target, u32::from(amount))?;
+                    deal_damage(defs, s, target, u32::from(amount))?;
                 }
                 None
             }
@@ -916,7 +1017,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 // One instruction: no intermediate choice, trigger stacking or SBA.
                 // Source-dependent prevention/replacement effects remain unsupported.
                 for player in [Player::One, Player::Two] {
-                    deal_damage(s, Target::Player(player), amounts[player.index()])?;
+                    deal_damage(defs, s, Target::Player(player), amounts[player.index()])?;
                 }
                 None
             }
@@ -991,6 +1092,23 @@ pub(super) fn choose(
         return Err(Error::Priority);
     }
     match (r.pending.as_ref().ok_or(Error::Choice)?, choice) {
+        (Pending::DiscardHand { count, .. }, ResolutionChoice::DiscardCards { cards }) => {
+            if cards.len() != *count
+                || unique(cards).len() != cards.len()
+                || !unique(cards).is_subset(&unique(&hand(s, actor)))
+            {
+                return Err(Error::Choice);
+            }
+            zones::move_batch(defs, s, cards, Zone::Graveyard)?;
+        }
+        (Pending::SearchLibrary, ResolutionChoice::SearchLibrary { card }) => {
+            let library = &mut s.turn.as_mut().ok_or(Error::Timing)?.libraries[actor.index()];
+            let id = card.ok_or(Error::Choice)?;
+            let position = library.iter().position(|v| *v == id).ok_or(Error::Choice)?;
+            library.remove(position);
+            shuffle_library(s, actor)?;
+            s.turn.as_mut().unwrap().libraries[actor.index()].push_front(id);
+        }
         (
             Pending::ReturnSourceToHand { source },
             ResolutionChoice::ReturnSourceToHand { return_card },
@@ -1078,7 +1196,10 @@ pub(super) fn choose(
             }
         }
         (Pending::LookAtLibrary { .. }, ResolutionChoice::AcknowledgeLook) => {}
-        (Pending::PayMana { .. }, ResolutionChoice::TapMana { source, mana }) => {
+        (
+            Pending::PayMana { .. } | Pending::SiegeCast { .. },
+            ResolutionChoice::TapMana { source, mana },
+        ) => {
             mana::activate(defs, s, actor, *source, *mana)?;
             // A mana ability during a requested payment does not grant priority
             // or finish the pending choice (CR 605.3a).
@@ -1097,14 +1218,7 @@ pub(super) fn choose(
                     *pool -= spent;
                 }
             } else {
-                let target = *target;
-                let index = s
-                    .stack
-                    .iter()
-                    .position(|item| item.object == target)
-                    .ok_or(Error::Target)?;
-                s.stack.remove(index);
-                zones::move_object(defs, s, target, Zone::Graveyard)?;
+                counter_target(defs, s, Target::Object(*target), &Effect::Counter)?;
             }
         }
         (Pending::SearchLand { types }, ResolutionChoice::SearchLand { card }) => {
@@ -1466,4 +1580,58 @@ mod nonbasic_damage_tests {
         assert_eq!(g.act(Player::Two, &Action::Pass), Err(Error::Capacity));
         assert_eq!(g.snapshot, before);
     }
+}
+
+/// Separate core prompt until P03 adds the shared host Siege choice contract.
+pub(super) fn siege_prompt(defs: &Definitions, s: &Snapshot) -> Option<SiegeCastPrompt> {
+    let r = s.resolving.as_ref()?;
+    let Pending::SiegeCast { card, back_face } = r.pending.as_ref()? else {
+        return None;
+    };
+    let o = s.state.objects.get(card)?;
+    if o.zone != Zone::Exile {
+        return None;
+    }
+    let actor = r.actor();
+    let mut probe = s.clone();
+    probe.state.objects.get_mut(card)?.card = back_face.clone();
+    let cost = named::spell_cost(defs, &probe, *card, &ManaCost::default()).ok()?;
+    let mana_sources = s
+        .state
+        .objects
+        .keys()
+        .filter_map(|id| mana::prompt(defs, s, actor, *id).ok())
+        .collect();
+    Some(SiegeCastPrompt {
+        actor,
+        card: *card,
+        front_face: o.card.clone(),
+        back_face: back_face.clone(),
+        cost,
+        available: s.mana[actor.index()],
+        mana_sources,
+    })
+}
+pub(super) fn choose_siege(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    cast: bool,
+    payment: &[u16; 6],
+) -> Result<(), Error> {
+    let r = s.resolving.as_ref().ok_or(Error::Choice)?;
+    if r.actor() != actor {
+        return Err(Error::Priority);
+    }
+    let Some(Pending::SiegeCast { card, back_face }) = r.pending.as_ref() else {
+        return Err(Error::Choice);
+    };
+    let (card, back_face) = (*card, back_face.clone());
+    if cast {
+        siege::cast(defs, s, actor, card, &back_face, payment)?;
+    } else if *payment != [0; 6] {
+        return Err(Error::Payment);
+    }
+    s.resolving.as_mut().unwrap().pending = None;
+    advance(defs, s)
 }

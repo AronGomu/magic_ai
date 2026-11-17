@@ -100,7 +100,7 @@ impl ClientApp {
         });
     }
     pub fn show(&mut self, root: &mut Ui) {
-        if self.returning && self.active.as_ref().is_some_and(PlayApp::is_stopped) {
+        if self.returning && self.active.as_ref().is_some_and(PlayApp::can_leave) {
             self.active = None;
             self.returning = false;
         }

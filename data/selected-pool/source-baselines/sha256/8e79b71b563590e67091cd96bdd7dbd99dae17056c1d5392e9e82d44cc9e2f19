@@ -1,0 +1,1342 @@
+//! A single staged policy for development fixtures. It does not certify decks.
+use crate::{
+    WorkBudget,
+    decisions::TurnPolicy,
+    opening::{LandCountPolicy, OpeningPolicy},
+    rules::{DamagePolicy, RulesPolicy, payment},
+};
+use mtg_core::{ObjectId, game::*};
+
+/// The host obtains the next requested prompt from the authoritative engine.
+/// No Game, Snapshot, library order or random tape enters this interface.
+pub enum Prompt<'a> {
+    Replacement(&'a ReplacementPrompt),
+    Legend(&'a LegendPrompt),
+    DividedDamage(&'a DividedDamagePrompt),
+    Modal(&'a ModalPrompt),
+    ModeCast { mode: usize, cast: &'a CastPrompt },
+    ClassLevel(&'a ClassLevelPrompt),
+    TriggerTarget(&'a TriggerTargetPrompt),
+    Equip(&'a EquipPrompt),
+    ArtifactActivation(&'a ArtifactActivationPrompt),
+    SacrificeActivation(&'a SacrificeActivationPrompt),
+    Triggers(&'a TriggerPrompt),
+    Opening(&'a OpeningPrompt),
+    Turn(&'a TurnPrompt),
+    Resolution(&'a ResolutionPrompt),
+    Priority(&'a PriorityPrompt),
+    Mana(&'a ManaPrompt),
+    Activation(&'a ActivationPrompt),
+    TargetedCast(&'a CastPrompt),
+    CreatureCast(&'a CostPrompt),
+    SpellCast(&'a CostPrompt),
+}
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Choice {
+    DividedDamageCast(ObjectId),
+    ModalCast(ObjectId),
+    ModeCast { spell: ObjectId, mode: usize },
+    ClassSource(ObjectId),
+    EquipSource(ObjectId),
+    ArtifactSource(ObjectId),
+    SacrificeSource(ObjectId),
+    Action(Action),
+    TargetedCast(ObjectId),
+    CreatureCast(ObjectId),
+    SpellCast(ObjectId),
+    ManaSource(ObjectId),
+    AbilitySource(ObjectId),
+}
+fn playable_cards(view: &View) -> impl Iterator<Item = &mtg_core::PublicObject> {
+    view.state.own_hand.iter().chain(
+        view.exile_play_permissions
+            .iter()
+            .filter(|p| {
+                p.player == view.state.actor
+                    && view.turn.as_ref().is_some_and(|t| t.number == p.turn)
+            })
+            .filter_map(|p| {
+                view.state
+                    .public_objects
+                    .iter()
+                    .find(|o| o.id == p.card && o.zone == mtg_core::Zone::Exile)
+            }),
+    )
+}
+fn playable_lookup_work(view: &View) -> u64 {
+    view.state.own_hand.len() as u64
+        + view.exile_play_permissions.len() as u64 * view.state.public_objects.len() as u64
+}
+pub struct ControlledPolicy {
+    sacrifice_abilities: std::collections::BTreeMap<String, SacrificeAbility>,
+    subtypes: std::collections::BTreeMap<String, std::collections::BTreeSet<String>>,
+    graveyard_exile: std::collections::BTreeSet<String>,
+    mana_values: std::collections::BTreeMap<String, u32>,
+    conditional_removal: std::collections::BTreeMap<String, (u32, u32)>,
+    mana_abilities: std::collections::BTreeMap<String, ManaAbility>,
+    land_effects: std::collections::BTreeMap<String, Effect>,
+    legendary: std::collections::BTreeSet<String>,
+    nonbasic_damage: std::collections::BTreeMap<String, u16>,
+    modes: std::collections::BTreeMap<String, Vec<Effect>>,
+    colors: std::collections::BTreeMap<String, std::collections::BTreeSet<Color>>,
+    types: std::collections::BTreeMap<String, std::collections::BTreeSet<CardType>>,
+    opening: LandCountPolicy,
+    costs: std::collections::BTreeMap<String, ManaCost>,
+    sorceries: std::collections::BTreeSet<String>,
+    counters: std::collections::BTreeMap<String, CounterKind>,
+    equip_costs: std::collections::BTreeMap<String, ManaCost>,
+    class_costs: std::collections::BTreeMap<String, Vec<ManaCost>>,
+    nonbasic_lands: std::collections::BTreeSet<String>,
+    friendly_bounce: std::collections::BTreeSet<String>,
+    creature_removal: std::collections::BTreeSet<String>,
+}
+#[derive(Clone, Copy)]
+enum CounterKind {
+    Spell,
+    Noncreature,
+    Ability,
+    TriggeredOrColorless,
+}
+impl CounterKind {
+    fn accepts(
+        self,
+        spell: &Spell,
+        view: &View,
+        colors: &std::collections::BTreeMap<String, std::collections::BTreeSet<Color>>,
+    ) -> bool {
+        let kind = &spell.kind;
+        match self {
+            Self::Spell => !kind.is_ability(),
+            Self::Noncreature => !kind.is_ability() && !matches!(kind, SpellKind::Creature),
+            Self::Ability => kind.is_ability(),
+            Self::TriggeredOrColorless => {
+                kind.is_triggered_ability()
+                    || (!kind.is_ability()
+                        && view.state.public_objects.iter().any(|o| {
+                            o.id == spell.object
+                                && colors.get(&o.card).is_some_and(|c| c.is_empty())
+                        }))
+            }
+        }
+    }
+}
+impl ControlledPolicy {
+    fn removal_can_affect(
+        &self,
+        view: &View,
+        spell: &str,
+        object: &mtg_core::PublicObject,
+    ) -> bool {
+        self.conditional_removal
+            .get(spell)
+            .is_none_or(|&(normal, revolt)| {
+                let limit = if view.permanent_left_battlefield_this_turn[view.state.actor.index()] {
+                    revolt
+                } else {
+                    normal
+                };
+                self.mana_values
+                    .get(&object.card)
+                    .is_some_and(|value| *value <= limit)
+            })
+    }
+    fn modal_targets(
+        &self,
+        view: &View,
+        effect: &Effect,
+        budget: &mut WorkBudget,
+    ) -> Result<Vec<Target>, String> {
+        let mut targets = vec![];
+        for object in &view.state.public_objects {
+            budget.spend(1)?;
+            if object.controller == view.state.actor {
+                continue;
+            }
+            let useful = match effect {
+                Effect::CounterIfColor { color } => {
+                    budget.spend(view.stack.len() as u64)?;
+                    self.colors
+                        .get(&object.card)
+                        .is_some_and(|c| c.contains(color))
+                        && view.stack.iter().any(|s| {
+                            s.object == object.id
+                                && !s.kind.is_ability()
+                                && s.controller != view.state.actor
+                        })
+                }
+                Effect::DestroyIfColor { color } => {
+                    object.zone == mtg_core::Zone::Battlefield
+                        && self
+                            .colors
+                            .get(&object.card)
+                            .is_some_and(|c| c.contains(color))
+                }
+                Effect::DestroyArtifact => {
+                    object.zone == mtg_core::Zone::Battlefield
+                        && self
+                            .types
+                            .get(&object.card)
+                            .is_some_and(|t| t.contains(&CardType::Artifact))
+                }
+                Effect::DamageCreature { .. } => {
+                    budget.spend(view.creatures.len() as u64)?;
+                    view.creatures.iter().any(|c| c.object == object.id)
+                }
+                _ => false,
+            };
+            if useful {
+                targets.push(Target::Object(object.id));
+            }
+        }
+        Ok(targets)
+    }
+    fn useful_modes(
+        &self,
+        view: &View,
+        name: &str,
+        budget: &mut WorkBudget,
+    ) -> Result<bool, String> {
+        let Some(modes) = self.modes.get(name) else {
+            return Ok(false);
+        };
+        for effect in modes {
+            budget.spend(1)?;
+            if !self.modal_targets(view, effect, budget)?.is_empty() {
+                return Ok(true);
+            }
+        }
+        Ok(false)
+    }
+    fn useful_untargeted(
+        &self,
+        view: &View,
+        name: &str,
+        budget: &mut WorkBudget,
+    ) -> Result<bool, String> {
+        let Some(amount_per_land) = self.nonbasic_damage.get(name) else {
+            return Ok(true);
+        };
+        let mut damage = [0u64; 2];
+        for object in &view.state.public_objects {
+            budget.spend(1)?;
+            if object.zone == mtg_core::Zone::Battlefield
+                && self.nonbasic_lands.contains(&object.card)
+            {
+                damage[object.controller.index()] += u64::from(*amount_per_land);
+            }
+        }
+        let actor = view.state.actor;
+        Ok(damage[actor.opponent().index()] > 0
+            && view.state.life[actor.index()] > 0
+            && damage[actor.index()] < view.state.life[actor.index()] as u64)
+    }
+    fn useful_graveyard_exile(
+        &self,
+        view: &View,
+        name: &str,
+        budget: &mut WorkBudget,
+    ) -> Result<bool, String> {
+        if !self.graveyard_exile.contains(name) {
+            return Ok(true);
+        }
+        budget.spend(view.state.public_objects.len() as u64)?;
+        Ok(view.state.public_objects.iter().any(|o| {
+            o.zone == mtg_core::Zone::Graveyard
+                && o.owner != view.state.actor
+                && !o.token
+                && !o.spell_copy
+                && (!self
+                    .types
+                    .get(&o.card)
+                    .is_some_and(|types| types.contains(&CardType::Land))
+                    || self.nonbasic_lands.contains(&o.card))
+        }))
+    }
+    fn pending_costs(&self, view: &View, budget: &mut WorkBudget) -> Result<Vec<ManaCost>, String> {
+        let actor = view.state.actor;
+        let sorcery_window = view.stack.is_empty()
+            && view.turn.as_ref().is_some_and(|t| {
+                t.active == actor && matches!(t.step, Step::PrecombatMain | Step::PostcombatMain)
+            });
+        let mut costs = vec![];
+        budget.spend(
+            view.exile_play_permissions.len() as u64 * view.state.public_objects.len() as u64,
+        )?;
+        for card in playable_cards(view) {
+            budget.spend(1)?;
+            if !self.useful_graveyard_exile(view, &card.card, budget)? {
+                continue;
+            }
+            if self.sorceries.contains(&card.card) && !sorcery_window {
+                continue;
+            }
+            if !self.useful_untargeted(view, &card.card, budget)? {
+                continue;
+            }
+            if self.modes.contains_key(&card.card)
+                && !self.useful_modes(view, &card.card, budget)?
+            {
+                continue;
+            }
+            if let Some(kind) = self.counters.get(&card.card) {
+                budget.spend(
+                    view.stack.len() as u64 * (1 + view.state.public_objects.len() as u64),
+                )?;
+                if !view.stack.iter().any(|spell| {
+                    spell.controller != actor && kind.accepts(spell, view, &self.colors)
+                }) {
+                    continue;
+                }
+            }
+            if self.creature_removal.contains(&card.card) {
+                budget
+                    .spend(view.creatures.len() as u64 * view.state.public_objects.len() as u64)?;
+                if !view.creatures.iter().any(|c| {
+                    view.state.public_objects.iter().any(|o| {
+                        o.id == c.object
+                            && o.controller != actor
+                            && self.removal_can_affect(view, &card.card, o)
+                    })
+                }) {
+                    continue;
+                }
+            }
+            if let Some(cost) = self.costs.get(&card.card) {
+                budget.spend(view.named_card_restrictions.len() as u64)?;
+                costs.push(
+                    mtg_core::game::spell_cost_with_restrictions(
+                        &card.card,
+                        &if card.zone == mtg_core::Zone::Exile {
+                            ManaCost::default()
+                        } else {
+                            cost.clone()
+                        },
+                        &view.named_card_restrictions,
+                    )
+                    .map_err(|e| e.to_string())?,
+                );
+            }
+        }
+        if let Some(cost) = self.pending_equip_cost(view, budget)? {
+            costs.push(cost.clone());
+        }
+        if let Some(cost) = self.pending_class_cost(view, budget)? {
+            costs.push(cost.clone());
+        }
+        for source in &view.state.public_objects {
+            if !self.sacrifice_abilities.contains_key(&source.card) {
+                continue;
+            }
+            budget.spend(1 + view.named_card_restrictions.len() as u64)?;
+            if source.controller != actor
+                || source.zone != mtg_core::Zone::Battlefield
+                || nonmana_activation_restricted(&source.card, &view.named_card_restrictions)
+            {
+                continue;
+            }
+            if let Some(ability) = self.sacrifice_abilities.get(&source.card) {
+                budget.spend(view.state.public_objects.len() as u64)?;
+                if view.state.public_objects.iter().any(|o| {
+                    o.controller == actor
+                        && o.zone == mtg_core::Zone::Battlefield
+                        && (o.added_subtypes.contains(&ability.subtype)
+                            || self
+                                .subtypes
+                                .get(&o.card)
+                                .is_some_and(|ts| ts.contains(&ability.subtype)))
+                }) {
+                    costs.push(ability.cost.clone());
+                }
+            }
+        }
+        Ok(costs)
+    }
+
+    fn pending_class_cost<'a>(
+        &'a self,
+        view: &View,
+        budget: &mut WorkBudget,
+    ) -> Result<Option<&'a ManaCost>, String> {
+        let actor = view.state.actor;
+        if !view.stack.is_empty()
+            || !view.turn.as_ref().is_some_and(|t| {
+                t.active == actor && matches!(t.step, Step::PrecombatMain | Step::PostcombatMain)
+            })
+        {
+            return Ok(None);
+        }
+        budget.spend(
+            view.state.public_objects.len() as u64
+                * (1 + view.named_card_restrictions.len() as u64),
+        )?;
+        Ok(view
+            .state
+            .public_objects
+            .iter()
+            .filter(|o| o.zone == mtg_core::Zone::Battlefield && o.controller == actor)
+            .filter(|o| {
+                !mtg_core::game::nonmana_activation_restricted(
+                    &o.card,
+                    &view.named_card_restrictions,
+                )
+            })
+            .find_map(|o| {
+                self.class_costs
+                    .get(&o.card)
+                    .and_then(|costs| costs.get(usize::from(o.class_level.max(1) - 1)))
+            }))
+    }
+
+    fn pending_equip_cost<'a>(
+        &'a self,
+        view: &View,
+        budget: &mut WorkBudget,
+    ) -> Result<Option<&'a ManaCost>, String> {
+        let actor = view.state.actor;
+        if !view.stack.is_empty()
+            || !view.turn.as_ref().is_some_and(|t| {
+                t.active == actor && matches!(t.step, Step::PrecombatMain | Step::PostcombatMain)
+            })
+        {
+            return Ok(None);
+        }
+        budget.spend(
+            view.state.public_objects.len() as u64
+                * (view.creatures.len() as u64 + view.named_card_restrictions.len() as u64 + 1),
+        )?;
+        if !view.creatures.iter().any(|c| {
+            view.state
+                .public_objects
+                .iter()
+                .any(|o| o.id == c.object && o.controller == actor)
+        }) {
+            return Ok(None);
+        }
+        Ok(view
+            .state
+            .public_objects
+            .iter()
+            .filter(|o| {
+                o.controller == actor
+                    && o.zone == mtg_core::Zone::Battlefield
+                    && o.attached_to.is_none()
+            })
+            .filter(|o| {
+                !mtg_core::game::nonmana_activation_restricted(
+                    &o.card,
+                    &view.named_card_restrictions,
+                )
+            })
+            .find_map(|o| self.equip_costs.get(&o.card)))
+    }
+    pub fn new(definitions: &Definitions) -> Self {
+        Self {
+            sacrifice_abilities: definitions
+                .keys()
+                .filter_map(|name| {
+                    definitions
+                        .sacrifice_ability(name)
+                        .map(|a| (name.clone(), a.clone()))
+                })
+                .collect(),
+            subtypes: definitions
+                .keys()
+                .map(|name| (name.clone(), definitions.creature_subtypes(name)))
+                .collect(),
+            graveyard_exile: definitions
+                .iter()
+                .filter_map(|(name, def)| {
+                    matches!(
+                        def,
+                        Definition::TargetedSpell {
+                            effect: Effect::SearchGraveyardCardName,
+                            ..
+                        } | Definition::Instant {
+                            effect: Effect::SearchGraveyardCardName,
+                            ..
+                        } | Definition::AlternativeInstant {
+                            effect: Effect::SearchGraveyardCardName,
+                            ..
+                        } | Definition::ReplicateSpell {
+                            effect: Effect::SearchGraveyardCardName,
+                            ..
+                        }
+                    )
+                    .then_some(name.clone())
+                })
+                .collect(),
+            mana_values: definitions
+                .iter()
+                .map(|(name, def)| (name.clone(), def.mana_value()))
+                .collect(),
+            conditional_removal: definitions
+                .iter()
+                .filter_map(|(name, def)| {
+                    if let Definition::TargetedSpell {
+                        effect:
+                            Effect::DestroyCreatureByManaValue {
+                                maximum,
+                                revolt_maximum,
+                            },
+                        ..
+                    } = def
+                    {
+                        Some((name.clone(), (*maximum, *revolt_maximum)))
+                    } else {
+                        None
+                    }
+                })
+                .collect(),
+            mana_abilities: definitions
+                .iter()
+                .filter_map(|(name, def)| def.mana_ability().map(|ability| (name.clone(), ability)))
+                .collect(),
+            land_effects: definitions
+                .iter()
+                .filter_map(|(name, def)| {
+                    if let Definition::ActivatedLand { effect, .. } = def {
+                        Some((name.clone(), effect.clone()))
+                    } else {
+                        None
+                    }
+                })
+                .collect(),
+            legendary: definitions
+                .keys()
+                .filter(|name| definitions.is_legendary(name))
+                .cloned()
+                .collect(),
+            nonbasic_damage: definitions
+                .iter()
+                .filter_map(|(name, definition)| {
+                    if let Definition::Spell { instructions, .. } = definition
+                        && let [Instruction::DamageEachPlayerForNonbasicLands { amount_per_land }] =
+                            instructions.as_slice()
+                    {
+                        Some((name.clone(), *amount_per_land))
+                    } else {
+                        None
+                    }
+                })
+                .collect(),
+            modes: definitions
+                .iter()
+                .filter_map(|(n, d)| {
+                    if let Definition::ModalSpell { modes, .. } = d {
+                        Some((n.clone(), modes.clone()))
+                    } else {
+                        None
+                    }
+                })
+                .collect(),
+            colors: definitions
+                .iter()
+                .map(|(n, d)| (n.clone(), d.colors()))
+                .collect(),
+            types: definitions
+                .iter()
+                .map(|(n, d)| (n.clone(), d.card_types()))
+                .collect(),
+            opening: LandCountPolicy::new(definitions),
+            sorceries: definitions
+                .iter()
+                .filter_map(|(name, definition)| {
+                    if definition.has_flash() {
+                        return None;
+                    }
+                    matches!(
+                        definition,
+                        Definition::Creature { .. }
+                            | Definition::Enchantment { .. }
+                            | Definition::Class { .. }
+                            | Definition::Artifact { .. }
+                            | Definition::Equipment { .. }
+                            | Definition::Spell {
+                                timing: SpellTiming::Sorcery,
+                                ..
+                            }
+                            | Definition::ReplicateSpell {
+                                timing: SpellTiming::Sorcery,
+                                ..
+                            }
+                            | Definition::TargetedSpell {
+                                timing: SpellTiming::Sorcery,
+                                ..
+                            }
+                            | Definition::DividedCreatureDamage {
+                                timing: SpellTiming::Sorcery,
+                                ..
+                            }
+                            | Definition::ModalSpell {
+                                timing: SpellTiming::Sorcery,
+                                ..
+                            }
+                    )
+                    .then_some(name.clone())
+                })
+                .collect(),
+            counters: definitions
+                .iter()
+                .filter_map(|(name, definition)| {
+                    let effect = match definition {
+                        Definition::ReplicateSpell { effect, .. }
+                        | Definition::Instant { effect, .. }
+                        | Definition::AlternativeInstant { effect, .. }
+                        | Definition::TargetedSpell { effect, .. } => effect,
+                        _ => return None,
+                    };
+                    match effect {
+                        Effect::Counter | Effect::CounterUnlessPay { .. } => {
+                            Some((name.clone(), CounterKind::Spell))
+                        }
+                        Effect::CounterNoncreatureAndExile => {
+                            Some((name.clone(), CounterKind::Noncreature))
+                        }
+                        Effect::CounterAbility => Some((name.clone(), CounterKind::Ability)),
+                        Effect::CounterTriggeredOrColorless => {
+                            Some((name.clone(), CounterKind::TriggeredOrColorless))
+                        }
+                        _ => None,
+                    }
+                })
+                .collect(),
+            class_costs: definitions
+                .iter()
+                .filter_map(|(name, d)| match d {
+                    Definition::Class { levels, .. } => Some((
+                        name.clone(),
+                        levels.iter().map(|l| l.cost.clone()).collect(),
+                    )),
+                    _ => None,
+                })
+                .collect(),
+            equip_costs: definitions
+                .iter()
+                .filter_map(|(name, d)| match d {
+                    Definition::Equipment { equip_cost, .. } => {
+                        Some((name.clone(), equip_cost.clone()))
+                    }
+                    _ => None,
+                })
+                .collect(),
+            friendly_bounce: definitions
+                .iter()
+                .filter_map(|(name, d)| {
+                    matches!(
+                        d,
+                        Definition::TargetedSpell {
+                            effect: Effect::ReturnNonlandPermanentAndDrawIfControlled,
+                            ..
+                        }
+                    )
+                    .then_some(name.clone())
+                })
+                .collect(),
+            creature_removal: definitions
+                .iter()
+                .filter_map(|(name, d)| {
+                    matches!(
+                        d,
+                        Definition::DividedCreatureDamage { .. }
+                            | Definition::TargetedSpell {
+                                effect: Effect::DestroyCreatureByManaValue { .. },
+                                ..
+                            }
+                            | Definition::Instant {
+                                effect: Effect::ExileCreatureAndGainLife
+                                    | Effect::DamageToCreatureOrPlaneswalker { .. },
+                                ..
+                            }
+                    )
+                    .then_some(name.clone())
+                })
+                .collect(),
+            nonbasic_lands: definitions
+                .iter()
+                .filter_map(|(name, d)| d.is_nonbasic_land().then_some(name.clone()))
+                .collect(),
+            costs: definitions
+                .iter()
+                .filter_map(|(name, d)| d.mana_cost().map(|cost| (name.clone(), cost.clone())))
+                .collect(),
+        }
+    }
+    pub fn choose(
+        &mut self,
+        view: &View,
+        prompt: Prompt<'_>,
+        budget: &mut WorkBudget,
+    ) -> Result<Choice, String> {
+        let action = match prompt {
+            Prompt::DividedDamage(p) => {
+                if p.actor != view.state.actor || p.actor != view.state.priority {
+                    return Err("divided-damage prompt does not match actor observation".into());
+                }
+                budget.spend(
+                    p.candidates.len() as u64
+                        * (1 + view.state.public_objects.len() as u64
+                            + view.creatures.len() as u64),
+                )?;
+                let mut targets: Vec<_> = p
+                    .candidates
+                    .iter()
+                    .filter_map(|id| {
+                        if !view.state.public_objects.iter().any(|o| {
+                            o.id == *id
+                                && o.controller != p.actor
+                                && o.zone == mtg_core::Zone::Battlefield
+                        }) {
+                            return None;
+                        }
+                        view.creatures.iter().find(|c| c.object == *id).map(|c| {
+                            (
+                                (i64::from(c.toughness) - i64::from(c.damage)).max(1) as u64,
+                                *id,
+                            )
+                        })
+                    })
+                    .collect();
+                budget.spend(targets.len() as u64 * (1 + targets.len() as u64))?;
+                targets.sort();
+                let Some((_, first)) = targets.first().copied() else {
+                    return Ok(Choice::Action(Action::Pass));
+                };
+                let mut remaining = p.total_damage;
+                let mut assignments = vec![];
+                for (needed, target) in targets {
+                    if needed <= u64::from(remaining) && assignments.len() < p.maximum_targets {
+                        assignments.push(DamageAllocation {
+                            target,
+                            amount: needed as u16,
+                        });
+                        remaining -= needed as u16;
+                    }
+                }
+                if assignments.is_empty() {
+                    assignments.push(DamageAllocation {
+                        target: first,
+                        amount: p.total_damage,
+                    });
+                } else {
+                    assignments[0].amount += remaining;
+                }
+                if assignments.len() < usize::from(p.minimum_targets) {
+                    return Ok(Choice::Action(Action::Pass));
+                }
+                let payment = if p.mana_payable {
+                    CastPayment::Mana(payment(&p.cost, p.available, budget)?)
+                } else if p.phyrexian.is_some() {
+                    budget.spend(if p.cost.has_hybrid() { 1024 } else { 18 })?;
+                    let paid = p
+                        .cost
+                        .minimum_life_payment(p.available, view.state.life[p.actor.index()])
+                        .ok_or("unpayable Phyrexian divided cast")?;
+                    CastPayment::Phyrexian {
+                        life_symbols: paid.life_symbols,
+                        payment: paid.payment,
+                    }
+                } else {
+                    budget.spend(1)?;
+                    let alternative =
+                        match p.alternative.as_ref().ok_or("no payable divided cast")? {
+                            AlternativePrompt::ExileCard { candidates, .. } => {
+                                AlternativePayment::ExileCard {
+                                    card: *candidates.first().ok_or("no exile candidate")?,
+                                }
+                            }
+                            AlternativePrompt::ReturnLand { candidates } => {
+                                AlternativePayment::ReturnLand {
+                                    land: *candidates.first().ok_or("no return-land candidate")?,
+                                }
+                            }
+                        };
+                    if p.alternative_mana.is_zero() {
+                        CastPayment::Alternative(alternative)
+                    } else {
+                        CastPayment::AlternativeAndMana {
+                            alternative,
+                            payment: payment(&p.alternative_mana, p.available, budget)?,
+                        }
+                    }
+                };
+                Action::CastDividedDamage {
+                    spell: p.spell,
+                    assignments,
+                    payment,
+                }
+            }
+            Prompt::Modal(p) => {
+                if p.actor != view.state.actor || p.actor != view.state.priority {
+                    return Err("modal prompt does not match actor observation".into());
+                }
+                for mode in &p.modes {
+                    budget.spend(1)?;
+                    if !self.modal_targets(view, &mode.effect, budget)?.is_empty() {
+                        return Ok(Choice::ModeCast {
+                            spell: p.spell,
+                            mode: mode.index,
+                        });
+                    }
+                }
+                Action::Pass
+            }
+            Prompt::ModeCast { mode, cast } => {
+                if cast.actor != view.state.actor || cast.actor != view.state.priority {
+                    return Err("modal target prompt does not match actor observation".into());
+                }
+                budget.spend(playable_lookup_work(view))?;
+                let card = playable_cards(view)
+                    .find(|o| o.id == cast.spell)
+                    .ok_or("modal spell missing from own hand")?;
+                let effect = self
+                    .modes
+                    .get(&card.card)
+                    .and_then(|m| m.get(mode))
+                    .ok_or("invalid mode prompt")?;
+                let desired = self.modal_targets(view, effect, budget)?;
+                budget.spend(cast.targets.len() as u64 * desired.len() as u64)?;
+                let mut filtered = cast.clone();
+                filtered.targets.retain(|t| desired.contains(t));
+                if filtered.targets.is_empty() {
+                    Action::Pass
+                } else {
+                    let Action::Cast {
+                        spell,
+                        target,
+                        payment,
+                    } = DamagePolicy.cast(view, &filtered, budget)?
+                    else {
+                        return Err("unexpected modal payment".into());
+                    };
+                    Action::CastMode {
+                        spell,
+                        mode,
+                        target,
+                        payment,
+                    }
+                }
+            }
+            Prompt::TriggerTarget(p) => {
+                budget.spend(1)?;
+                if p.actor != view.state.actor || p.ability.controller != p.actor {
+                    return Err("trigger target prompt does not match actor observation".into());
+                }
+                let target = if matches!(
+                    &p.ability.kind,
+                    SpellKind::PendingTargetedTrigger {
+                        effect: Effect::Damage { .. } | Effect::DamageThen { .. },
+                        ..
+                    }
+                ) {
+                    budget.spend(p.targets.len() as u64)?;
+                    p.targets
+                        .iter()
+                        .find(|target| **target == Target::Player(p.actor.opponent()))
+                        .or_else(|| p.targets.first())
+                } else {
+                    p.targets.first()
+                };
+                Action::ChooseTriggerTarget {
+                    ability: p.ability.object,
+                    target: match target {
+                        Some(target) => Some(*target),
+                        None if p.minimum == 0 => None,
+                        None => return Err("no trigger target".into()),
+                    },
+                }
+            }
+            Prompt::ClassLevel(p) => {
+                budget.spend(1)?;
+                if p.actor != view.state.actor || p.actor != view.state.priority {
+                    return Err("Class prompt does not match actor observation".into());
+                }
+                Action::GainClassLevel {
+                    source: p.source,
+                    payment: payment(&p.cost, p.available, budget)?,
+                }
+            }
+
+            Prompt::Triggers(p) => {
+                budget.spend(1 + p.abilities.len() as u64)?;
+                if p.actor != view.state.actor
+                    || p.abilities.iter().any(|t| t.controller != p.actor)
+                {
+                    return Err("trigger prompt does not match actor observation".into());
+                }
+                Action::OrderTriggers {
+                    abilities: p.abilities.iter().map(|t| t.object).collect(),
+                }
+            }
+            Prompt::Opening(p) => self.opening.opening(view, p, budget)?,
+            Prompt::Turn(p) => TurnPolicy.turn(view, p, budget)?,
+            Prompt::Resolution(p) => TurnPolicy.resolution(view, p, budget)?,
+            Prompt::Equip(p) => {
+                budget.spend(1)?;
+                if p.actor != view.state.actor || p.actor != view.state.priority {
+                    return Err("equip prompt does not match actor observation".into());
+                }
+                let target = *p.targets.first().ok_or("no equip target")?;
+                Action::Equip {
+                    source: p.source,
+                    target,
+                    payment: payment(&p.cost, p.available, budget)?,
+                }
+            }
+            Prompt::TargetedCast(p) => {
+                budget.spend(
+                    p.targets.len() as u64
+                        * (1 + view.stack.len() as u64 + view.state.public_objects.len() as u64),
+                )?;
+                budget.spend(
+                    playable_lookup_work(view)
+                        + p.targets.len() as u64 * view.state.public_objects.len() as u64,
+                )?;
+                let allow_friendly = playable_cards(view)
+                    .any(|o| o.id == p.spell && self.friendly_bounce.contains(&o.card));
+                let enemy_target = p.targets.iter().any(|target| {
+                    view.state.public_objects.iter().any(|o| {
+                        o.zone == mtg_core::Zone::Battlefield
+                            && o.controller != p.actor
+                            && *target == Target::Object(o.id)
+                    })
+                });
+                let mut filtered = p.clone();
+                let spell_name = playable_cards(view)
+                    .find(|o| o.id == p.spell)
+                    .map(|o| o.card.as_str());
+                filtered.targets.retain(|target| {
+                    if spell_name.is_some_and(|name| self.graveyard_exile.contains(name))
+                        && !view.state.public_objects.iter().any(|o| {
+                            *target == Target::Object(o.id)
+                                && o.owner != p.actor
+                                && o.zone == mtg_core::Zone::Graveyard
+                        })
+                    {
+                        return false;
+                    }
+                    !view.state.public_objects.iter().any(|o| {
+                        *target == Target::Object(o.id)
+                            && spell_name
+                                .is_some_and(|name| !self.removal_can_affect(view, name, o))
+                    }) && *target != Target::Player(p.actor)
+                        && !view.state.public_objects.iter().any(|o| {
+                            o.zone == mtg_core::Zone::Battlefield
+                                && o.controller == p.actor
+                                && (!allow_friendly || enemy_target)
+                                && *target == Target::Object(o.id)
+                        })
+                        && !view
+                            .stack
+                            .iter()
+                            .any(|s| *target == Target::Object(s.object) && s.controller == p.actor)
+                });
+                if filtered.targets.is_empty() {
+                    Action::Pass
+                } else {
+                    let action = DamagePolicy.cast(view, &filtered, budget)?;
+                    if let (Some(replicate), Action::Cast { spell, target, .. }) =
+                        (&filtered.replicate, &action)
+                    {
+                        let useful = u16::try_from(filtered.targets.len().saturating_sub(1))
+                            .unwrap_or(u16::MAX);
+                        let times = useful.min(replicate.maximum);
+                        let cost = replicate_total_cost(&filtered.cost, &replicate.cost, times)
+                            .map_err(|e| e.to_string())?;
+                        Action::CastReplicate {
+                            spell: *spell,
+                            target: *target,
+                            times,
+                            payment: payment(&cost, filtered.available, budget)?,
+                        }
+                    } else {
+                        action
+                    }
+                }
+            }
+            Prompt::CreatureCast(p) | Prompt::SpellCast(p) => {
+                budget.spend(1)?;
+                if view.state.actor != p.actor || view.state.priority != p.actor {
+                    return Err("cast prompt does not match actor observation".into());
+                }
+                let payment = payment(&p.cost, p.available, budget)?;
+                if matches!(prompt, Prompt::CreatureCast(_)) {
+                    Action::CastCreature {
+                        spell: p.spell,
+                        payment,
+                    }
+                } else {
+                    Action::CastSpell {
+                        spell: p.spell,
+                        payment,
+                    }
+                }
+            }
+            Prompt::SacrificeActivation(p) => {
+                budget.spend(
+                    1 + p.candidates.len() as u64 * view.state.public_objects.len() as u64,
+                )?;
+                if p.actor != view.state.actor || p.actor != view.state.priority {
+                    return Err("activation prompt does not match actor observation".into());
+                }
+                if p.candidates.iter().any(|id| {
+                    !view.state.public_objects.iter().any(|o| {
+                        o.id == *id
+                            && o.zone == mtg_core::Zone::Battlefield
+                            && o.controller == p.actor
+                    })
+                }) {
+                    return Err("sacrifice candidate absent from public observation".into());
+                }
+                let sacrifice = p
+                    .candidates
+                    .iter()
+                    .min_by_key(|id| {
+                        let o = view.state.public_objects.iter().find(|o| o.id == **id);
+                        (
+                            **id == p.source,
+                            o.map(|o| *self.mana_values.get(&o.card).unwrap_or(&0))
+                                .unwrap_or(u32::MAX),
+                            **id,
+                        )
+                    })
+                    .ok_or("no legal sacrifice")?;
+                Action::ActivateSacrifice {
+                    source: p.source,
+                    sacrifice: *sacrifice,
+                    payment: payment(&p.cost, p.available, budget)?,
+                }
+            }
+            Prompt::ArtifactActivation(p) => {
+                budget.spend(1)?;
+                if p.actor != view.state.actor || p.actor != view.state.priority {
+                    return Err("activation prompt does not match actor observation".into());
+                }
+                let target = p
+                    .targets
+                    .iter()
+                    .find(|t| **t == p.actor.opponent())
+                    .or(p.targets.first())
+                    .ok_or("no legal player target")?;
+                Action::ActivateArtifact {
+                    source: p.source,
+                    target: *target,
+                }
+            }
+            Prompt::Replacement(p) => {
+                budget.spend(1 + p.effects.len() as u64)?;
+                if p.actor != view.state.actor || p.effects.len() < 2 {
+                    return Err("replacement prompt does not match actor observation".into());
+                }
+                // All currently supported choices exile the object. Keep this
+                // deterministic without inspecting a hidden card's face.
+                Action::ChooseReplacement {
+                    effect: p.effects[0].id,
+                }
+            }
+            Prompt::Legend(p) => {
+                budget.spend(
+                    1 + p.candidates.len() as u64 * view.state.public_objects.len() as u64,
+                )?;
+                if p.actor != view.state.actor || p.candidates.len() < 2 {
+                    return Err("legend prompt does not match actor observation".into());
+                }
+                let mut keep = None;
+                for id in &p.candidates {
+                    let o = view
+                        .state
+                        .public_objects
+                        .iter()
+                        .find(|o| {
+                            o.id == *id
+                                && o.controller == p.actor
+                                && o.card == p.name
+                                && o.zone == mtg_core::Zone::Battlefield
+                        })
+                        .ok_or("legend candidate absent from public observation")?;
+                    if keep.is_none() || !o.tapped {
+                        keep = Some(o.id);
+                    }
+                }
+                Action::KeepLegend {
+                    object: keep.ok_or("empty legend candidates")?,
+                }
+            }
+            Prompt::Activation(p) => {
+                budget.spend(1)?;
+                if p.actor != view.state.actor || p.actor != view.state.priority {
+                    return Err("activation prompt does not match actor observation".into());
+                }
+                let mut target = None;
+                for candidate in &p.targets {
+                    for object in &view.state.public_objects {
+                        budget.spend(1)?;
+                        if *candidate == Target::Object(object.id) && object.controller != p.actor {
+                            target = Some(*candidate);
+                            break;
+                        }
+                    }
+                    if target.is_some() {
+                        break;
+                    }
+                }
+                match target {
+                    Some(target) => Action::ActivateLand {
+                        source: p.source,
+                        target,
+                    },
+                    None => Action::Pass,
+                }
+            }
+            Prompt::Mana(p) => {
+                budget.spend(1)?;
+                if p.actor != view.state.actor
+                    || p.actor != view.state.priority
+                    || p.choices.is_empty()
+                {
+                    return Err("mana prompt does not match actor observation".into());
+                }
+                let mut choice = p.choices[0];
+                let costs = self.pending_costs(view, budget)?;
+                'costs: for cost in costs {
+                    if cost.has_hybrid() {
+                        budget.spend(1024)?;
+                        let pool = view.mana[p.actor.index()];
+                        let before = cost.colored_shortfall(pool);
+                        for mana in &p.choices {
+                            budget.spend(1024)?;
+                            let index = match mana {
+                                Mana::White => 0,
+                                Mana::Blue => 1,
+                                Mana::Black => 2,
+                                Mana::Red => 3,
+                                Mana::Green => 4,
+                                Mana::Colorless => 5,
+                            };
+                            let mut after = pool;
+                            if let Some(amount) = after[index].checked_add(1) {
+                                after[index] = amount;
+                                if cost.colored_shortfall(after) < before {
+                                    choice = *mana;
+                                    break 'costs;
+                                }
+                            }
+                        }
+                        continue;
+                    }
+                    for mana in &p.choices {
+                        budget.spend(1)?;
+                        let index = match mana {
+                            Mana::White => 0,
+                            Mana::Blue => 1,
+                            Mana::Black => 2,
+                            Mana::Red => 3,
+                            Mana::Green => 4,
+                            Mana::Colorless => 5,
+                        };
+                        if u32::from(cost.required[index])
+                            + u32::from(cost.phyrexian.get(index).copied().unwrap_or(0))
+                            > u32::from(view.mana[p.actor.index()][index])
+                        {
+                            choice = *mana;
+                            break 'costs;
+                        }
+                    }
+                }
+                Action::TapLand {
+                    source: p.source,
+                    mana: choice,
+                }
+            }
+            Prompt::Priority(p) => {
+                budget.spend(1)?;
+                if view.state.actor != p.actor || view.state.priority != p.actor {
+                    return Err("priority prompt does not match actor observation".into());
+                }
+                if let Some(source) = p.artifact_ability_sources.first() {
+                    return Ok(Choice::ArtifactSource(*source));
+                }
+                if let Some(land) = p.lands.first() {
+                    return Ok(Choice::Action(Action::PlayLand { land: *land }));
+                }
+                if view.state.life[p.actor.index()] > 1
+                    && let Some(source) = p.fetch_sources.first()
+                {
+                    return Ok(Choice::Action(Action::ActivateFetch { source: *source }));
+                }
+                for source in &p.targeted_ability_sources {
+                    budget.spend(view.state.public_objects.len() as u64)?;
+                    let name = &view
+                        .state
+                        .public_objects
+                        .iter()
+                        .find(|o| o.id == *source)
+                        .ok_or("land ability source absent")?
+                        .card;
+                    for object in &view.state.public_objects {
+                        budget.spend(1)?;
+                        let useful = match self.land_effects.get(name) {
+                            Some(Effect::DestroyNonbasicLand) => {
+                                self.nonbasic_lands.contains(&object.card)
+                            }
+                            Some(Effect::ReturnLegendaryCreature) => {
+                                self.legendary.contains(&object.card)
+                                    && self
+                                        .types
+                                        .get(&object.card)
+                                        .is_some_and(|types| types.contains(&CardType::Creature))
+                            }
+                            _ => false,
+                        };
+                        if object.zone == mtg_core::Zone::Battlefield
+                            && object.controller != p.actor
+                            && useful
+                        {
+                            return Ok(Choice::AbilitySource(*source));
+                        }
+                    }
+                }
+                // Do not counter our own stack entries. Target selection remains
+                // a separate engine prompt, not a product of all payments/targets.
+                for spell in &p.divided_damage_spells {
+                    budget.spend(
+                        view.creatures.len() as u64 * (1 + view.state.public_objects.len() as u64),
+                    )?;
+                    if view.creatures.iter().any(|c| {
+                        view.state.public_objects.iter().any(|o| {
+                            o.id == c.object
+                                && o.controller != p.actor
+                                && o.zone == mtg_core::Zone::Battlefield
+                        })
+                    }) {
+                        return Ok(Choice::DividedDamageCast(*spell));
+                    }
+                }
+                for spell in &p.modal_spells {
+                    budget.spend(playable_lookup_work(view))?;
+                    if let Some(card) = playable_cards(view).find(|o| o.id == *spell)
+                        && self.useful_modes(view, &card.card, budget)?
+                    {
+                        return Ok(Choice::ModalCast(*spell));
+                    }
+                }
+                for spell in &p.spells {
+                    budget.spend(1)?;
+                    budget.spend(playable_lookup_work(view))?;
+                    if let Some(card) = playable_cards(view).find(|o| o.id == *spell)
+                        && !self.useful_graveyard_exile(view, &card.card, budget)?
+                    {
+                        continue;
+                    }
+                    if let Some(card) = playable_cards(view)
+                        .find(|o| o.id == *spell && self.creature_removal.contains(&o.card))
+                    {
+                        budget.spend(
+                            view.creatures.len() as u64 * view.state.public_objects.len() as u64,
+                        )?;
+                        let enemy_creature = view.creatures.iter().any(|c| {
+                            view.state.public_objects.iter().any(|o| {
+                                o.id == c.object
+                                    && o.controller != p.actor
+                                    && self.removal_can_affect(view, &card.card, o)
+                            })
+                        });
+                        if !enemy_creature {
+                            continue;
+                        }
+                    }
+                    // Exact targets are still supplied by the engine's next prompt.
+                    if !view.stack.last().is_some_and(|s| s.controller == p.actor) {
+                        return Ok(Choice::TargetedCast(*spell));
+                    }
+                }
+                if let Some(spell) = p.creature_spells.first() {
+                    return Ok(Choice::CreatureCast(*spell));
+                }
+                for spell in &p.untargeted_spells {
+                    budget.spend(playable_lookup_work(view))?;
+                    if let Some(card) = playable_cards(view).find(|o| o.id == *spell)
+                        && self.useful_untargeted(view, &card.card, budget)?
+                    {
+                        return Ok(Choice::SpellCast(*spell));
+                    }
+                }
+                for source in &p.sacrifice_ability_sources {
+                    let card = view
+                        .state
+                        .public_objects
+                        .iter()
+                        .find(|o| o.id == *source)
+                        .ok_or("missing sacrifice source")?;
+                    let ability = self
+                        .sacrifice_abilities
+                        .get(&card.card)
+                        .ok_or("missing sacrifice metadata")?;
+                    let counter = ability.instructions.iter().find_map(|i| {
+                        if let Instruction::ChooseExiledForFreePlay { counter } = i {
+                            Some(*counter)
+                        } else {
+                            None
+                        }
+                    });
+                    if let Some(counter) = counter {
+                        budget.spend(view.state.public_objects.len() as u64)?;
+                        if !view.state.public_objects.iter().any(|o| {
+                            o.zone == mtg_core::Zone::Exile
+                                && o.owner != p.actor
+                                && o.counters.get(&counter).copied().unwrap_or(0) > 0
+                        }) {
+                            continue;
+                        }
+                    }
+                    return Ok(Choice::SacrificeSource(*source));
+                }
+                if let Some(source) = p.class_sources.first() {
+                    return Ok(Choice::ClassSource(*source));
+                }
+                for source in &p.equip_sources {
+                    budget.spend(view.state.public_objects.len() as u64)?;
+                    if view
+                        .state
+                        .public_objects
+                        .iter()
+                        .any(|o| o.id == *source && o.attached_to.is_none())
+                    {
+                        return Ok(Choice::EquipSource(*source));
+                    }
+                }
+                if !self.pending_costs(view, budget)?.is_empty() {
+                    budget
+                        .spend((p.mana_sources.len() + view.state.public_objects.len()) as u64)?;
+                    let sources: std::collections::BTreeMap<_, _> = view
+                        .state
+                        .public_objects
+                        .iter()
+                        .map(|o| (o.id, &o.card))
+                        .collect();
+                    let source = p
+                        .mana_sources
+                        .iter()
+                        .filter_map(|id| {
+                            let ability = self.mana_abilities.get(*sources.get(id)?)?;
+                            (ability.damage_controller == 0
+                                || view.state.life[p.actor.index()]
+                                    > i32::from(ability.damage_controller))
+                            .then_some((
+                                *id,
+                                (
+                                    ability.cost == ManaActivationCost::TapSacrifice,
+                                    ability.damage_controller,
+                                ),
+                            ))
+                        })
+                        .min_by_key(|(_, cost)| *cost);
+                    if let Some((id, _)) = source {
+                        return Ok(Choice::ManaSource(id));
+                    }
+                }
+                Action::Pass
+            }
+        };
+        Ok(Choice::Action(action))
+    }
+}

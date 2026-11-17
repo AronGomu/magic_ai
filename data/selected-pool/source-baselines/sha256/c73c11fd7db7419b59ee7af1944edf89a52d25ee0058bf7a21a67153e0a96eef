@@ -1,0 +1,475 @@
+use mtg_cards::turn_scenario_definitions;
+use mtg_core::{
+    Player,
+    game::{Progress, ResolutionPrompt},
+};
+use mtg_desktop::replay::{Content, Error, GamePrompt, Inspection, Position, Replay};
+use mtg_policy::{
+    WorkBudget,
+    controlled::{ControlledPolicy, Prompt},
+    match_play,
+};
+use mtg_replay::rules::{self, Case, Recording};
+use mtg_runner::matches::{self, Event, MatchRecording};
+use std::{path::PathBuf, sync::OnceLock};
+
+fn root() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..")
+}
+fn scenario(path: &str) -> Recording {
+    let case: Case = serde_json::from_slice(&std::fs::read(root().join(path)).unwrap()).unwrap();
+    let defs = match case.flow {
+        rules::Flow::DamageBoundary => mtg_cards::damage_scenario_definitions(),
+        _ => turn_scenario_definitions(),
+    };
+    rules::execute(&case, &defs).unwrap()
+}
+fn opening() -> Recording {
+    scenario("fixtures/opening/londonMulliganIntoFirstTurn.json")
+}
+
+#[test]
+fn replacement_and_opening_choices_are_visible_only_to_their_actor() {
+    for (file, checkpoint, actor) in [
+        ("replacementManaCost", 1, Player::One),
+        ("leylineOpening", 2, Player::One),
+        ("leylineOpening", 3, Player::Two),
+    ] {
+        let record = scenario(&format!("fixtures/graveyard-replacements/{file}.json"));
+        let mut replay = Replay::game(record.clone(), &turn_scenario_definitions()).unwrap();
+        replay.seek(checkpoint).unwrap();
+        assert_game_views(&mut replay, &record, checkpoint);
+        for perspective in [actor, actor.opponent()] {
+            replay.set_perspective(perspective);
+            let Content::Game(frame) = replay.frame().content else {
+                panic!("game frame")
+            };
+            assert_eq!(frame.decision_actor, Some(actor));
+            assert_eq!(frame.prompt.is_some(), perspective == actor);
+            if let Some(prompt) = frame.prompt {
+                assert!(matches!(
+                    prompt,
+                    GamePrompt::Replacement(_) | GamePrompt::Opening(_)
+                ));
+            }
+        }
+    }
+}
+fn full_match() -> &'static MatchRecording {
+    static RECORD: OnceLock<MatchRecording> = OnceLock::new();
+    RECORD.get_or_init(|| {
+        matches::play_development(
+            serde_json::from_str(include_str!(
+                "../../../fixtures/matches/forest-creatures.json"
+            ))
+            .unwrap(),
+            &turn_scenario_definitions(),
+        )
+        .unwrap()
+    })
+}
+fn assert_game_views(replay: &mut Replay, record: &Recording, checkpoint: usize) {
+    for actor in [Player::One, Player::Two] {
+        let expected = &record.checkpoints[checkpoint].observations[actor.index()];
+        assert_eq!(replay.game_observation(actor), Some(expected));
+        replay.set_perspective(actor);
+        for inspect in [true, false] {
+            replay.set_inspection(inspect);
+            let frame = replay.frame();
+            let Content::Game(game) = &frame.content else {
+                panic!("game frame")
+            };
+            assert_eq!(game.observation, expected);
+            assert_eq!(replay.game_observation(actor), Some(expected));
+            if let Some(prompt) = game.prompt {
+                assert_eq!(prompt.actor(), actor);
+            }
+            if let Some(next) = &game.next_decision {
+                assert_eq!(next.action.is_some(), next.actor == actor);
+                assert_eq!(next.actor, record.case.decisions[checkpoint].actor);
+            }
+            if let Some(previous) = &game.previous_decision {
+                assert_eq!(previous.action.is_some(), previous.actor == actor);
+            }
+            assert_eq!(replay.inspection().is_some(), inspect);
+            if let Some(Inspection::Game {
+                checkpoint: current,
+                ..
+            }) = replay.inspection()
+            {
+                assert_eq!(current, &record.checkpoints[checkpoint]);
+            }
+        }
+    }
+}
+
+#[test]
+fn navigation_preserves_opening_history_and_distinguishes_end_from_game_result() {
+    let record = opening();
+    let mut replay = Replay::game(record.clone(), &turn_scenario_definitions()).unwrap();
+    assert_eq!(replay.game_count(), 1);
+    assert_eq!(replay.frame_count(), record.case.decisions.len() + 1);
+    assert!(!replay.step_back());
+    for i in 0..replay.frame_count() {
+        assert_eq!(replay.cursor(), i);
+        assert_game_views(&mut replay, &record, i);
+        if i + 1 < replay.frame_count() {
+            assert!(replay.step_forward());
+        }
+    }
+    assert!(replay.frame().at_end);
+    assert!(!replay.step_forward());
+    assert_eq!(
+        replay.game_observation(Player::One).unwrap().progress,
+        Progress::Active
+    );
+    let last = replay.cursor();
+    assert!(matches!(
+        replay.seek(usize::MAX),
+        Err(Error::Position { .. })
+    ));
+    assert!(matches!(replay.seek_game(0, 0), Err(Error::Game(0))));
+    assert!(replay.seek_game(2, 0).is_err());
+    assert!(replay.seek_game(1, usize::MAX).is_err());
+    assert_eq!(replay.cursor(), last);
+    while replay.step_back() {
+        let cursor = replay.cursor();
+        assert_game_views(&mut replay, &record, cursor);
+    }
+    replay.seek_game(1, 2).unwrap();
+    replay.set_perspective(Player::Two);
+    let Content::Game(frame) = replay.frame().content else {
+        unreachable!()
+    };
+    assert!(frame.prompt.is_none()); // Player One's private mulligan-bottom choices.
+    assert!(frame.next_decision.unwrap().action.is_none());
+}
+
+#[test]
+fn hidden_resolution_choices_require_the_actor_or_explicit_inspection() {
+    let record = scenario("fixtures/cantrips/ponderExplicitShuffle.json");
+    let i = record
+        .checkpoints
+        .iter()
+        .position(|c| matches!(c.resolution_prompt, Some(ResolutionPrompt::OrderTop { .. })))
+        .unwrap();
+    let mut replay = Replay::game(record.clone(), &turn_scenario_definitions()).unwrap();
+    replay.seek(i).unwrap();
+    replay.set_perspective(Player::Two);
+    let ordinary = serde_json::to_vec(&replay.frame()).unwrap();
+    let Content::Game(frame) = replay.frame().content else {
+        unreachable!()
+    };
+    assert!(frame.prompt.is_none());
+    assert!(frame.next_decision.unwrap().action.is_none());
+    assert!(replay.inspection().is_none());
+    replay.set_inspection(true);
+    assert_eq!(ordinary, serde_json::to_vec(&replay.frame()).unwrap());
+    let Some(Inspection::Game {
+        checkpoint,
+        next_decision,
+        ..
+    }) = replay.inspection()
+    else {
+        unreachable!()
+    };
+    assert!(matches!(
+        checkpoint.resolution_prompt,
+        Some(ResolutionPrompt::OrderTop { .. })
+    ));
+    assert_eq!(next_decision, record.case.decisions.get(i));
+    replay.set_perspective(Player::One);
+    let Content::Game(frame) = replay.frame().content else {
+        unreachable!()
+    };
+    assert!(matches!(
+        frame.prompt,
+        Some(GamePrompt::Resolution(ResolutionPrompt::OrderTop { .. }))
+    ));
+}
+
+#[test]
+fn inspector_and_perspective_never_change_policy_inputs_or_decisions() {
+    let defs = turn_scenario_definitions();
+    let record = scenario("fixtures/cantrips/ponderExplicitShuffle.json");
+    let mut replay = Replay::game(record.clone(), &defs).unwrap();
+    for (i, checkpoint) in record.checkpoints.iter().enumerate() {
+        let Some(prompt) = checkpoint.priority_prompt.as_ref() else {
+            continue;
+        };
+        replay.seek(i).unwrap();
+        let actor = prompt.actor;
+        let mut before = ControlledPolicy::new(&defs);
+        let choice = before
+            .choose(
+                replay.game_observation(actor).unwrap(),
+                Prompt::Priority(prompt),
+                &mut WorkBudget { remaining: 10000 },
+            )
+            .unwrap();
+        replay.set_perspective(actor.opponent());
+        replay.set_inspection(true);
+        assert!(replay.inspection().is_some());
+        let mut after = ControlledPolicy::new(&defs);
+        let changed = after
+            .choose(
+                replay.game_observation(actor).unwrap(),
+                Prompt::Priority(prompt),
+                &mut WorkBudget { remaining: 10000 },
+            )
+            .unwrap();
+        assert_eq!(choice, changed);
+        assert_eq!(
+            replay.game_observation(actor),
+            Some(&checkpoint.observations[actor.index()])
+        );
+    }
+}
+
+#[test]
+fn loading_rejects_incompatible_corrupt_truncated_and_forged_evidence() {
+    let defs = turn_scenario_definitions();
+    let original = opening();
+    for change in 0..8 {
+        let mut r = original.clone();
+        match change {
+            0 => r.schema -= 1,
+            1 => r.engine_source_hash = "different engine".into(),
+            2 => r.content_hash = "different definitions".into(),
+            3 => r.checkpoints[0].observations[0].state.life[0] += 1,
+            4 => r.checkpoints[0].state_hash = "forged".into(),
+            5 => r.checkpoints.clear(),
+            6 => r.case.decisions[0].actor = Player::Two,
+            7 => r.checkpoints[0].opening_prompt = None,
+            _ => unreachable!(),
+        }
+        assert!(Replay::game(r, &defs).is_err(), "mutation {change}");
+    }
+    assert!(matches!(
+        Replay::from_json("{", &defs),
+        Err(Error::Parse(_))
+    ));
+    assert!(matches!(
+        Replay::from_json(r#"{"schema":2,"case":{}}"#, &defs),
+        Err(Error::Unsupported)
+    ));
+    let mut value = serde_json::to_value(&original).unwrap();
+    value["unrecognized"] = true.into();
+    assert!(Replay::from_json(&value.to_string(), &defs).is_err());
+    value.as_object_mut().unwrap().remove("unrecognized");
+    value["events"] = serde_json::json!([]);
+    assert!(matches!(
+        Replay::from_json(&value.to_string(), &defs),
+        Err(Error::Unsupported)
+    ));
+}
+
+#[test]
+fn full_match_navigation_retains_scores_private_proposals_and_all_game_checkpoints() {
+    let r = full_match();
+    let defs = turn_scenario_definitions();
+    let mut replay = Replay::game_match(r.clone(), &defs).unwrap();
+    let game_records: Vec<_> = r
+        .events
+        .iter()
+        .filter_map(|e| {
+            if let Event::Game(g) = e {
+                Some(g)
+            } else {
+                None
+            }
+        })
+        .collect();
+    assert_eq!(replay.game_count(), r.result.games as usize);
+    assert_eq!(
+        replay.frame_count(),
+        r.events.len()
+            + 1
+            + game_records
+                .iter()
+                .map(|g| g.checkpoints.len())
+                .sum::<usize>()
+    );
+    for (n, game) in game_records.iter().enumerate() {
+        for index in 0..game.checkpoints.len() {
+            replay.seek_game(n as u32 + 1, index).unwrap();
+            assert_game_views(&mut replay, game, index);
+            let Content::Game(frame) = replay.frame().content else {
+                unreachable!()
+            };
+            assert_eq!(frame.match_score.unwrap().games, n as u32);
+        }
+    }
+    let (event, actor) = r
+        .events
+        .iter()
+        .enumerate()
+        .find_map(|(i, e)| match e {
+            Event::Decision {
+                actor,
+                action: match_play::Action::Sideboard { .. },
+            } => Some((i, *actor)),
+            _ => None,
+        })
+        .unwrap();
+    replay.seek(0).unwrap();
+    while replay.frame().position
+        != (Position::Match {
+            applied_events: event,
+        })
+    {
+        assert!(replay.step_forward());
+    }
+    let opponent_before = replay.match_observation(actor.opponent()).unwrap().clone();
+    replay.set_perspective(actor.opponent());
+    let Content::Match(frame) = replay.frame().content else {
+        unreachable!()
+    };
+    assert!(frame.next_decision.unwrap().action.is_none());
+    assert!(replay.step_forward());
+    assert_eq!(
+        replay.match_observation(actor.opponent()),
+        Some(&opponent_before)
+    );
+    assert_eq!(
+        replay.match_observation(actor).unwrap().own_main["Grizzly Bears"],
+        4
+    );
+    let Content::Match(frame) = replay.frame().content else {
+        unreachable!()
+    };
+    assert!(frame.previous_decision.unwrap().action.is_none());
+    replay.set_inspection(true);
+    assert!(matches!(
+        replay.inspection(),
+        Some(Inspection::Match {
+            previous_decision: Some(_),
+            ..
+        })
+    ));
+    replay.seek(replay.frame_count() - 1).unwrap();
+    let Content::Match(frame) = replay.frame().content else {
+        unreachable!()
+    };
+    assert_eq!(frame.score, &r.result);
+    assert!(frame.prompt.is_none());
+    assert!(matches!(frame.phase, matches::Phase::Finished { .. }));
+    assert!(!replay.step_forward());
+    let mut corrupt = r.clone();
+    corrupt.result.wins[0] += 1;
+    assert!(Replay::game_match(corrupt, &defs).is_err());
+}
+
+#[test]
+fn every_shared_scenario_navigates_with_exact_actor_views_and_prompts() {
+    let families = [
+        "rules",
+        "combat",
+        "counter",
+        "fetch",
+        "lands",
+        "removal",
+        "daze",
+        "force",
+        "surveil",
+        "channeler",
+        "heat",
+        "bauble",
+        "lessons",
+        "cutter",
+        "talent",
+        "cantrips",
+        "negation",
+        "modals",
+        "control",
+        "price",
+        "divided",
+        "replicate",
+        "karakas",
+    ];
+    let mut total = 0;
+    for family in families {
+        for entry in std::fs::read_dir(root().join("fixtures").join(family)).unwrap() {
+            let path = entry.unwrap().path();
+            if path.extension().and_then(|x| x.to_str()) != Some("json") {
+                continue;
+            }
+            let case: Case = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+            let defs = match case.flow {
+                rules::Flow::DamageBoundary => mtg_cards::damage_scenario_definitions(),
+                _ => turn_scenario_definitions(),
+            };
+            let record = rules::execute(&case, &defs).unwrap();
+            let mut replay = Replay::game(record.clone(), &defs).unwrap();
+            for checkpoint in 0..record.checkpoints.len() {
+                replay.seek(checkpoint).unwrap();
+                assert_game_views(&mut replay, &record, checkpoint);
+            }
+            total += 1;
+        }
+    }
+    assert_eq!(total, 127);
+}
+
+#[test]
+fn featured_registered_seventy_five_match_replays_through_the_presentation_interface() {
+    let defs = turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/featured-izzet-mirror.json"
+    ))
+    .unwrap();
+    let record = matches::play_development(config, &defs).unwrap();
+    let mut replay = Replay::from_json(&serde_json::to_string(&record).unwrap(), &defs).unwrap();
+    let mut number = 0;
+    for event in &record.events {
+        if let Event::Game(game) = event {
+            number += 1;
+            for checkpoint in 0..game.checkpoints.len() {
+                replay.seek_game(number, checkpoint).unwrap();
+                assert_game_views(&mut replay, game, checkpoint);
+            }
+        }
+    }
+    assert!(number >= 2);
+    replay.seek(replay.frame_count() - 1).unwrap();
+    let Content::Match(frame) = replay.frame().content else {
+        unreachable!()
+    };
+    assert_eq!(frame.score, &record.result);
+}
+
+#[test]
+fn diagnostic_binary_verifies_before_output_and_requires_explicit_inspection() {
+    let dir = std::env::temp_dir().join(format!("magic-desktop-replay-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("opening.json");
+    std::fs::write(&path, serde_json::to_vec(&opening()).unwrap()).unwrap();
+    for inspect in [false, true] {
+        let mut command = std::process::Command::new(env!("CARGO_BIN_EXE_mtg-desktop"));
+        command
+            .arg(&path)
+            .args(["--game", "1", "--checkpoint", "2", "--player", "two"]);
+        if inspect {
+            command.arg("--inspect");
+        }
+        let output = command.output().unwrap();
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let report: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+        assert_eq!(report["verified"], true);
+        assert_eq!(!report["inspection"].is_null(), inspect);
+        assert!(report["frame"]["content"]["Game"]["prompt"].is_null());
+    }
+    std::fs::write(&path, r#"{"schema":21,"case":{}}"#).unwrap();
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_mtg-desktop"))
+        .arg(&path)
+        .output()
+        .unwrap();
+    assert!(!output.status.success());
+    assert!(output.stdout.is_empty());
+    assert!(String::from_utf8_lossy(&output.stderr).contains("unsupported recording"));
+    std::fs::remove_dir_all(dir).unwrap();
+}

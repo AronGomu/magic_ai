@@ -272,10 +272,22 @@ pub(super) fn move_batch(
     let death_triggers = deaths::collect(defs, s, ids, &destinations);
     let mut moved = Vec::with_capacity(ids.len());
     for ((id, destination), counter) in ids.iter().zip(destinations).zip(counters) {
+        let front = s.transformed_fronts.get(id).cloned();
+        let from = s.state.objects[id].zone;
         let fresh = s
             .state
             .move_object(*id, destination)
             .map_err(|_| Error::Capacity)?;
+        combat::remove_destination(s, *id);
+        s.battle_protectors.remove(id);
+        s.transformed_fronts.remove(id);
+        if let Some(front) = front {
+            if from == Zone::Stack && destination == Zone::Battlefield {
+                s.transformed_fronts.insert(fresh, front);
+            } else {
+                s.state.objects.get_mut(&fresh).unwrap().card = front;
+            }
+        }
         if let Some(counter) = counter {
             s.state
                 .add_counters(fresh, counter, 1)

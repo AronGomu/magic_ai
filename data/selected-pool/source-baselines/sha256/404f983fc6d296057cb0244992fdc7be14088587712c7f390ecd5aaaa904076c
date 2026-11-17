@@ -1,0 +1,443 @@
+//! Printed characteristics shared by different mechanical definitions.
+use super::*;
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub struct Definitions {
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    combat_damage_player_abilities: BTreeMap<String, Vec<CombatDamagePlayerAbility>>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    mill_watchers: BTreeMap<String, Vec<MillWatcher>>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    phase_watchers: BTreeMap<String, Vec<PhaseWatcher>>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    sacrifice_abilities: BTreeMap<String, SacrificeAbility>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    death_watchers: BTreeMap<String, Vec<DeathWatcher>>,
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    opening_battlefield: BTreeSet<String>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    graveyard_replacements: BTreeMap<String, Vec<GraveyardReplacement>>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    creature_subtypes: BTreeMap<String, BTreeSet<String>>,
+    cards: BTreeMap<String, Definition>,
+    legendary: BTreeSet<String>,
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    nameable_cards: BTreeSet<String>,
+}
+impl std::ops::Deref for Definitions {
+    type Target = BTreeMap<String, Definition>;
+    fn deref(&self) -> &Self::Target {
+        &self.cards
+    }
+}
+impl Definitions {
+    pub fn set_combat_damage_player_abilities(
+        &mut self,
+        name: &str,
+        abilities: Vec<CombatDamagePlayerAbility>,
+    ) -> Result<(), Error> {
+        let definition = self.cards.get(name).ok_or(Error::Object)?;
+        if !definition.card_types().contains(&CardType::Creature) {
+            return Err(Error::Unsupported(
+                "combat damage source requires a creature definition".into(),
+            ));
+        }
+        if abilities.is_empty() {
+            self.combat_damage_player_abilities.remove(name);
+        } else {
+            self.combat_damage_player_abilities
+                .insert(name.into(), abilities);
+        }
+        Ok(())
+    }
+    pub fn combat_damage_player_abilities(&self, name: &str) -> &[CombatDamagePlayerAbility] {
+        self.combat_damage_player_abilities
+            .get(name)
+            .map(Vec::as_slice)
+            .unwrap_or_default()
+    }
+    pub fn set_mill_watchers(
+        &mut self,
+        name: &str,
+        watchers: Vec<MillWatcher>,
+    ) -> Result<(), Error> {
+        self.cards.get(name).ok_or(Error::Object)?;
+        if watchers.iter().any(|w| {
+            w.ability == MillAbility::MayReturnSourceToHand
+                && w.source_zone != MillSourceZone::Graveyard
+        }) {
+            return Err(Error::Unsupported(
+                "source return requires a graveyard mill watcher".into(),
+            ));
+        }
+        if watchers.is_empty() {
+            self.mill_watchers.remove(name);
+        } else {
+            self.mill_watchers.insert(name.into(), watchers);
+        }
+        Ok(())
+    }
+    pub fn mill_watchers(&self, name: &str) -> &[MillWatcher] {
+        self.mill_watchers
+            .get(name)
+            .map(Vec::as_slice)
+            .unwrap_or_default()
+    }
+    pub fn set_sacrifice_ability(
+        &mut self,
+        name: &str,
+        ability: SacrificeAbility,
+    ) -> Result<(), Error> {
+        let definition = self.cards.get(name).ok_or(Error::Object)?;
+        if !definition.card_types().iter().any(|t| {
+            matches!(
+                t,
+                CardType::Artifact
+                    | CardType::Creature
+                    | CardType::Enchantment
+                    | CardType::Land
+                    | CardType::Planeswalker
+                    | CardType::Battle
+            )
+        }) {
+            return Err(Error::Unsupported(
+                "sacrifice ability requires a permanent source".into(),
+            ));
+        }
+        if (ability.subtype.is_empty() && !ability.sacrifice_source)
+            || ability.cost.phyrexian != [0; 5]
+        {
+            return Err(Error::Unsupported(
+                "sacrifice ability requires a subtype and an ordinary mana cost".into(),
+            ));
+        }
+        self.sacrifice_abilities.insert(name.into(), ability);
+        Ok(())
+    }
+    pub fn sacrifice_ability(&self, name: &str) -> Option<&SacrificeAbility> {
+        self.sacrifice_abilities.get(name)
+    }
+    /// Battlefield abilities that look back at each creature's actual death.
+    pub fn set_phase_watchers(
+        &mut self,
+        name: &str,
+        watchers: Vec<PhaseWatcher>,
+    ) -> Result<(), Error> {
+        let definition = self.cards.get(name).ok_or(Error::Object)?;
+        if !definition.card_types().iter().any(|t| {
+            matches!(
+                t,
+                CardType::Artifact
+                    | CardType::Creature
+                    | CardType::Enchantment
+                    | CardType::Land
+                    | CardType::Planeswalker
+                    | CardType::Battle
+            )
+        }) {
+            return Err(Error::Unsupported(
+                "phase watcher requires a permanent source".into(),
+            ));
+        }
+        if watchers.is_empty() {
+            self.phase_watchers.remove(name);
+        } else {
+            self.phase_watchers.insert(name.into(), watchers);
+        }
+        Ok(())
+    }
+    pub fn phase_watchers(&self, name: &str) -> &[PhaseWatcher] {
+        self.phase_watchers
+            .get(name)
+            .map(Vec::as_slice)
+            .unwrap_or_default()
+    }
+    pub fn set_death_watchers(
+        &mut self,
+        name: &str,
+        watchers: Vec<DeathWatcher>,
+    ) -> Result<(), Error> {
+        let definition = self.cards.get(name).ok_or(Error::Object)?;
+        if !definition.card_types().iter().any(|t| {
+            matches!(
+                t,
+                CardType::Artifact
+                    | CardType::Creature
+                    | CardType::Enchantment
+                    | CardType::Land
+                    | CardType::Planeswalker
+                    | CardType::Battle
+            )
+        }) {
+            return Err(Error::Unsupported(
+                "death watcher requires a permanent source".into(),
+            ));
+        }
+        if watchers.is_empty() {
+            self.death_watchers.remove(name);
+        } else {
+            self.death_watchers.insert(name.into(), watchers);
+        }
+        Ok(())
+    }
+    pub fn death_watchers(&self, name: &str) -> &[DeathWatcher] {
+        self.death_watchers
+            .get(name)
+            .map(Vec::as_slice)
+            .unwrap_or_default()
+    }
+    /// Supported noncreature permanents that may start on the battlefield from
+    /// the kept opening hand (not reveal actions or mulligan-time abilities).
+    pub fn mark_opening_battlefield(&mut self, name: &str) -> Result<(), Error> {
+        if !matches!(
+            self.cards.get(name),
+            Some(Definition::Enchantment { .. } | Definition::Artifact { .. })
+        ) {
+            return Err(Error::Unsupported(
+                "opening placement requires a supported noncreature permanent".into(),
+            ));
+        }
+        if self.cards[name].chooses_card_name() {
+            return Err(Error::Unsupported("opening name choices".into()));
+        }
+        self.opening_battlefield.insert(name.into());
+        Ok(())
+    }
+    pub fn may_begin_on_battlefield(&self, name: &str) -> bool {
+        self.opening_battlefield.contains(name)
+    }
+
+    pub fn set_graveyard_replacements(
+        &mut self,
+        name: &str,
+        rules: Vec<GraveyardReplacement>,
+    ) -> Result<(), Error> {
+        let definition = self.cards.get(name).ok_or(Error::Object)?;
+        if !definition.card_types().iter().any(|t| {
+            matches!(
+                t,
+                CardType::Artifact
+                    | CardType::Creature
+                    | CardType::Enchantment
+                    | CardType::Land
+                    | CardType::Planeswalker
+                    | CardType::Battle
+            )
+        }) {
+            return Err(Error::Unsupported(
+                "graveyard replacement requires a permanent source".into(),
+            ));
+        }
+        if rules.is_empty() {
+            self.graveyard_replacements.remove(name);
+        } else {
+            self.graveyard_replacements.insert(name.into(), rules);
+        }
+        Ok(())
+    }
+    pub fn graveyard_replacements(&self, name: &str) -> &[GraveyardReplacement] {
+        self.graveyard_replacements
+            .get(name)
+            .map(Vec::as_slice)
+            .unwrap_or_default()
+    }
+
+    pub fn set_creature_subtypes(
+        &mut self,
+        name: &str,
+        types: impl IntoIterator<Item = String>,
+    ) -> Result<(), Error> {
+        let types: BTreeSet<_> = types.into_iter().collect();
+        match self.cards.get_mut(name).ok_or(Error::Object)? {
+            Definition::TokenCreature { subtypes, .. } => *subtypes = types,
+            Definition::Creature { .. } | Definition::CreatureFixture { .. } => {
+                if types.is_empty() {
+                    self.creature_subtypes.remove(name);
+                } else {
+                    self.creature_subtypes.insert(name.into(), types);
+                }
+            }
+            _ => {
+                return Err(Error::Unsupported(
+                    "creature subtypes require a creature definition".into(),
+                ));
+            }
+        }
+        Ok(())
+    }
+    /// Printed subtypes only; battlefield additions are stored on object identities.
+    pub fn creature_subtypes(&self, name: &str) -> BTreeSet<String> {
+        match self.cards.get(name) {
+            Some(Definition::TokenCreature { subtypes, .. }) => subtypes.clone(),
+            Some(Definition::Creature { .. } | Definition::CreatureFixture { .. }) => self
+                .creature_subtypes
+                .get(name)
+                .cloned()
+                .unwrap_or_default(),
+            _ => BTreeSet::new(),
+        }
+    }
+    /// Naming metadata is independent of implementation and format legality.
+    pub fn set_nameable_cards(&mut self, names: impl IntoIterator<Item = String>) {
+        self.nameable_cards = names.into_iter().collect();
+    }
+    pub fn can_name_card(&self, name: &str) -> bool {
+        self.nameable_cards.contains(name)
+    }
+    pub fn nameable_cards(&self) -> impl Iterator<Item = &str> {
+        self.nameable_cards.iter().map(String::as_str)
+    }
+    pub fn insert(&mut self, name: String, definition: Definition) -> Option<Definition> {
+        self.combat_damage_player_abilities.remove(&name);
+        self.mill_watchers.remove(&name);
+        self.phase_watchers.remove(&name);
+        self.sacrifice_abilities.remove(&name);
+        self.death_watchers.remove(&name);
+        self.opening_battlefield.remove(&name);
+        self.graveyard_replacements.remove(&name);
+        self.creature_subtypes.remove(&name);
+        self.legendary.remove(&name);
+        self.cards.insert(name, definition)
+    }
+    pub fn remove(&mut self, name: &str) -> Option<Definition> {
+        self.combat_damage_player_abilities.remove(name);
+        self.mill_watchers.remove(name);
+        self.phase_watchers.remove(name);
+        self.sacrifice_abilities.remove(name);
+        self.death_watchers.remove(name);
+        self.opening_battlefield.remove(name);
+        self.graveyard_replacements.remove(name);
+        self.creature_subtypes.remove(name);
+        self.legendary.remove(name);
+        self.cards.remove(name)
+    }
+    pub fn get_mut(&mut self, name: &str) -> Option<&mut Definition> {
+        self.cards.get_mut(name)
+    }
+    pub fn retain(&mut self, mut keep: impl FnMut(&String, &mut Definition) -> bool) {
+        self.cards.retain(|name, definition| keep(name, definition));
+        self.combat_damage_player_abilities
+            .retain(|name, _| self.cards.contains_key(name));
+        self.mill_watchers
+            .retain(|name, _| self.cards.contains_key(name));
+        self.phase_watchers
+            .retain(|name, _| self.cards.contains_key(name));
+        self.sacrifice_abilities
+            .retain(|name, _| self.cards.contains_key(name));
+        self.death_watchers
+            .retain(|name, _| self.cards.contains_key(name));
+        self.opening_battlefield
+            .retain(|name| self.cards.contains_key(name));
+        self.graveyard_replacements
+            .retain(|name, _| self.cards.contains_key(name));
+        self.legendary.retain(|name| self.cards.contains_key(name));
+        self.creature_subtypes
+            .retain(|name, _| self.cards.contains_key(name));
+    }
+    /// Printed legendary permanents only. Legendary instant/sorcery casting
+    /// restrictions and continuous supertype/name changes are not supported.
+    pub fn mark_legendary(&mut self, name: &str) -> Result<(), Error> {
+        let definition = self.cards.get(name).ok_or(Error::Object)?;
+        if !definition.card_types().iter().any(|t| {
+            matches!(
+                t,
+                CardType::Artifact
+                    | CardType::Creature
+                    | CardType::Enchantment
+                    | CardType::Land
+                    | CardType::Planeswalker
+                    | CardType::Battle
+            )
+        }) {
+            return Err(Error::Unsupported("legendary nonpermanent".into()));
+        }
+        self.legendary.insert(name.into());
+        Ok(())
+    }
+    pub fn is_legendary(&self, name: &str) -> bool {
+        self.legendary.contains(name)
+    }
+}
+impl<const N: usize> From<[(String, Definition); N]> for Definitions {
+    fn from(cards: [(String, Definition); N]) -> Self {
+        cards.into_iter().collect()
+    }
+}
+impl FromIterator<(String, Definition)> for Definitions {
+    fn from_iter<T: IntoIterator<Item = (String, Definition)>>(cards: T) -> Self {
+        Self {
+            combat_damage_player_abilities: BTreeMap::new(),
+            mill_watchers: BTreeMap::new(),
+            phase_watchers: BTreeMap::new(),
+            sacrifice_abilities: BTreeMap::new(),
+            death_watchers: BTreeMap::new(),
+            opening_battlefield: BTreeSet::new(),
+            graveyard_replacements: BTreeMap::new(),
+            creature_subtypes: BTreeMap::new(),
+            cards: cards.into_iter().collect(),
+            legendary: BTreeSet::new(),
+            nameable_cards: BTreeSet::new(),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn printed_subtypes_round_trip_and_do_not_survive_definition_replacement() {
+        let creature = Definition::CreatureFixture {
+            stats: Stats::Fixed {
+                power: 1,
+                toughness: 1,
+            },
+        };
+        let mut defs = Definitions::from([("army".into(), creature.clone())]);
+        let plain = serde_json::to_vec(&defs).unwrap();
+        defs.set_creature_subtypes("army", ["Army".into(), "Zombie".into()])
+            .unwrap();
+        assert_ne!(serde_json::to_vec(&defs).unwrap(), plain);
+        assert_eq!(
+            serde_json::from_slice::<Definitions>(&serde_json::to_vec(&defs).unwrap()).unwrap(),
+            defs
+        );
+        defs.insert("army".into(), creature.clone());
+        assert_eq!(serde_json::to_vec(&defs).unwrap(), plain);
+        defs.set_creature_subtypes("army", ["Army".into()]).unwrap();
+        defs.retain(|_, _| false);
+        defs.insert("army".into(), creature);
+        assert_eq!(serde_json::to_vec(&defs).unwrap(), plain);
+        defs.set_creature_subtypes("army", ["Army".into()]).unwrap();
+        defs.remove("army");
+        assert!(defs.creature_subtypes("army").is_empty());
+        assert!(
+            defs.set_creature_subtypes("missing", ["Army".into()])
+                .is_err()
+        );
+    }
+    #[test]
+    fn metadata_serializes_and_replacement_removal_clear_legendary_status() {
+        let mut d =
+            Definitions::from([("land".into(), Definition::BasicLand { mana: Mana::White })]);
+        let plain = serde_json::to_vec(&d).unwrap();
+        d.mark_legendary("land").unwrap();
+        assert_ne!(serde_json::to_vec(&d).unwrap(), plain);
+        let decoded: Definitions =
+            serde_json::from_slice(&serde_json::to_vec(&d).unwrap()).unwrap();
+        assert_eq!(decoded, d);
+        d.insert("land".into(), Definition::BasicLand { mana: Mana::Blue });
+        assert!(!d.is_legendary("land"));
+        d.mark_legendary("land").unwrap();
+        d.remove("land");
+        assert!(!d.is_legendary("land"));
+        assert!(d.mark_legendary("missing").is_err());
+        d.insert(
+            "spell".into(),
+            Definition::Instant {
+                cost: ManaCost::default(),
+                effect: Effect::Counter,
+            },
+        );
+        assert!(d.mark_legendary("spell").is_err());
+    }
+}

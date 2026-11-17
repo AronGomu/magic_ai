@@ -18,7 +18,7 @@ pub enum Control {
     Bot,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Status {
     Decision { actor: Player, control: Control },
     Transition,
@@ -28,7 +28,7 @@ pub enum Status {
 
 /// Owned engine prompts can cross a UI worker channel. No hidden opponent state
 /// or random tape is added; staged queries do not enumerate action combinations.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Prompt {
     Replacement(ReplacementPrompt),
     Match(match_play::Prompt),
@@ -36,6 +36,7 @@ pub enum Prompt {
     Opening(OpeningPrompt),
     TriggerTarget(TriggerTargetPrompt),
     Triggers(TriggerPrompt),
+    SiegeCast(SiegeCastPrompt),
     Resolution(ResolutionPrompt),
     Turn(TurnPrompt),
     Priority(PriorityPrompt),
@@ -55,6 +56,7 @@ pub enum Prompt {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Query {
+    SiegeCast,
     Modal(ObjectId),
     ModeCast { spell: ObjectId, mode: usize },
     DividedDamage(ObjectId),
@@ -75,7 +77,7 @@ pub enum Response {
     Game(Action),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Frame {
     pub revision: u64,
     pub status: Status,
@@ -210,6 +212,11 @@ impl<'a> Session<'a> {
         let game = &self.game.as_ref().ok_or("no active game")?.game;
         // Engine methods validate timing, ownership and the chosen source.
         Ok(match query {
+            Query::SiegeCast => Prompt::SiegeCast(
+                game.siege_cast_prompt(actor)
+                    .map_err(|e| e.to_string())?
+                    .ok_or("no Siege cast decision")?,
+            ),
             Query::Modal(id) => {
                 Prompt::Modal(game.modal_prompt(actor, id).map_err(|e| e.to_string())?)
             }
@@ -414,6 +421,9 @@ fn root_prompt(game: &Game<'_>, actor: Player) -> Result<Prompt, String> {
     if let Some(p) = game.trigger_prompt(actor).map_err(|e| e.to_string())? {
         return Ok(Prompt::Triggers(p));
     }
+    if let Some(p) = game.siege_cast_prompt(actor).map_err(|e| e.to_string())? {
+        return Ok(Prompt::SiegeCast(p));
+    }
     if let Some(p) = game.resolution_prompt(actor).map_err(|e| e.to_string())? {
         return Ok(Prompt::Resolution(p));
     }
@@ -424,3 +434,6 @@ fn root_prompt(game: &Game<'_>, actor: Player) -> Result<Prompt, String> {
         game.priority_prompt(actor).map_err(|e| e.to_string())?,
     ))
 }
+
+#[cfg(test)]
+mod siege_tests;

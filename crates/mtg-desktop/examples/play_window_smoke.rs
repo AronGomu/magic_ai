@@ -58,6 +58,7 @@ impl eframe::App for Probe {
     }
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let args: Vec<_> = std::env::args().skip(1).collect();
     if args.len() != 2 {
         return Err("usage: play_window_smoke MATCH_CONFIG|--selection OUTPUT.png".into());

@@ -1,0 +1,427 @@
+{
+  "contract": 1,
+  "attribution": "Authored mechanic component comparison; not an upstream original translation or whole-card equivalence. Printed source/target characteristics and target predicates are compared. Predicate-only spell bodies are not executed. Veil targeting clause only; no draw or uncounterability.",
+  "initial_library_sizes": [
+    2,
+    2
+  ],
+  "life": [
+    20,
+    20
+  ],
+  "active": "One",
+  "name": "blueBlackFixedObjects",
+  "objects": [
+    {
+      "key": "grant",
+      "card": "Veil of Summer",
+      "owner": "One",
+      "zone": "Hand",
+      "characteristics": {
+        "cost": "G",
+        "colors": [
+          "Green"
+        ],
+        "types": [
+          "Instant"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": []
+      }
+    },
+    {
+      "key": "bear",
+      "card": "Balduvian Bears",
+      "owner": "One",
+      "zone": "Battlefield",
+      "characteristics": {
+        "cost": "1G",
+        "colors": [
+          "Green"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "power": 2,
+        "toughness": 2,
+        "subtypes": [
+          "Bear"
+        ]
+      }
+    },
+    {
+      "key": "other",
+      "card": "Craw Wurm",
+      "owner": "Two",
+      "zone": "Battlefield",
+      "characteristics": {
+        "cost": "4GG",
+        "colors": [
+          "Green"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "power": 6,
+        "toughness": 4,
+        "subtypes": [
+          "Wurm"
+        ]
+      }
+    },
+    {
+      "key": "future",
+      "card": "Grizzly Bears",
+      "owner": "One",
+      "zone": "Hand",
+      "characteristics": {
+        "cost": "1G",
+        "colors": [
+          "Green"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "power": 2,
+        "toughness": 2,
+        "subtypes": [
+          "Bear"
+        ]
+      }
+    },
+    {
+      "key": "blue_a",
+      "card": "Psionic Blast",
+      "owner": "One",
+      "zone": "Hand",
+      "characteristics": {
+        "cost": "2U",
+        "colors": [
+          "Blue"
+        ],
+        "types": [
+          "Instant"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": []
+      }
+    },
+    {
+      "key": "black_a",
+      "card": "Soul Spike",
+      "owner": "One",
+      "zone": "Hand",
+      "characteristics": {
+        "cost": "5BB",
+        "colors": [
+          "Black"
+        ],
+        "types": [
+          "Instant"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": []
+      }
+    },
+    {
+      "key": "red_a",
+      "card": "Shock",
+      "owner": "One",
+      "zone": "Hand",
+      "characteristics": {
+        "cost": "R",
+        "colors": [
+          "Red"
+        ],
+        "types": [
+          "Instant"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": []
+      }
+    },
+    {
+      "key": "tim_a",
+      "card": "Prodigal Sorcerer",
+      "owner": "One",
+      "zone": "Battlefield",
+      "characteristics": {
+        "cost": "2U",
+        "colors": [
+          "Blue"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "power": 1,
+        "toughness": 1,
+        "subtypes": [
+          "Human",
+          "Sorcerer",
+          "Wizard"
+        ]
+      }
+    },
+    {
+      "key": "bauble_a",
+      "card": "Mishra's Bauble",
+      "owner": "One",
+      "zone": "Battlefield",
+      "characteristics": {
+        "cost": "0",
+        "colors": [],
+        "types": [
+          "Artifact"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": []
+      }
+    },
+    {
+      "key": "blue_b",
+      "card": "Psionic Blast",
+      "owner": "Two",
+      "zone": "Hand",
+      "characteristics": {
+        "cost": "2U",
+        "colors": [
+          "Blue"
+        ],
+        "types": [
+          "Instant"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": []
+      }
+    },
+    {
+      "key": "black_b",
+      "card": "Soul Spike",
+      "owner": "Two",
+      "zone": "Hand",
+      "characteristics": {
+        "cost": "5BB",
+        "colors": [
+          "Black"
+        ],
+        "types": [
+          "Instant"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": []
+      }
+    },
+    {
+      "key": "red_b",
+      "card": "Shock",
+      "owner": "Two",
+      "zone": "Hand",
+      "characteristics": {
+        "cost": "R",
+        "colors": [
+          "Red"
+        ],
+        "types": [
+          "Instant"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": []
+      }
+    },
+    {
+      "key": "tim_b",
+      "card": "Prodigal Sorcerer",
+      "owner": "Two",
+      "zone": "Battlefield",
+      "characteristics": {
+        "cost": "2U",
+        "colors": [
+          "Blue"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "power": 1,
+        "toughness": 1,
+        "subtypes": [
+          "Human",
+          "Sorcerer",
+          "Wizard"
+        ]
+      }
+    },
+    {
+      "key": "bauble_b",
+      "card": "Mishra's Bauble",
+      "owner": "Two",
+      "zone": "Battlefield",
+      "characteristics": {
+        "cost": "0",
+        "colors": [],
+        "types": [
+          "Artifact"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": []
+      }
+    },
+    {
+      "key": "bounce_a",
+      "card": "Boomerang",
+      "owner": "One",
+      "zone": "Hand",
+      "characteristics": {
+        "cost": "UU",
+        "colors": [
+          "Blue"
+        ],
+        "types": [
+          "Instant"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": []
+      }
+    },
+    {
+      "key": "bounce_b",
+      "card": "Boomerang",
+      "owner": "Two",
+      "zone": "Hand",
+      "characteristics": {
+        "cost": "UU",
+        "colors": [
+          "Blue"
+        ],
+        "types": [
+          "Instant"
+        ],
+        "power": null,
+        "toughness": null,
+        "subtypes": []
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "key": "blue_a",
+      "kind": "spell",
+      "shape": "any",
+      "actor": "One"
+    },
+    {
+      "key": "black_a",
+      "kind": "spell",
+      "shape": "any",
+      "actor": "One"
+    },
+    {
+      "key": "red_a",
+      "kind": "spell",
+      "shape": "any",
+      "actor": "One"
+    },
+    {
+      "key": "tim_a",
+      "kind": "ability",
+      "shape": "any",
+      "actor": "One"
+    },
+    {
+      "key": "bauble_a",
+      "kind": "ability",
+      "shape": "player",
+      "actor": "One"
+    },
+    {
+      "key": "blue_b",
+      "kind": "spell",
+      "shape": "any",
+      "actor": "Two"
+    },
+    {
+      "key": "black_b",
+      "kind": "spell",
+      "shape": "any",
+      "actor": "Two"
+    },
+    {
+      "key": "red_b",
+      "kind": "spell",
+      "shape": "any",
+      "actor": "Two"
+    },
+    {
+      "key": "tim_b",
+      "kind": "ability",
+      "shape": "any",
+      "actor": "Two"
+    },
+    {
+      "key": "bauble_b",
+      "kind": "ability",
+      "shape": "player",
+      "actor": "Two"
+    },
+    {
+      "key": "bounce_a",
+      "kind": "spell",
+      "shape": "permanent",
+      "actor": "One"
+    },
+    {
+      "key": "bounce_b",
+      "kind": "spell",
+      "shape": "permanent",
+      "actor": "Two"
+    }
+  ],
+  "operations": [
+    {
+      "op": "grant",
+      "actor": "One",
+      "colors": [
+        "Blue",
+        "Black"
+      ]
+    },
+    {
+      "op": "enter",
+      "key": "future"
+    },
+    {
+      "op": "control",
+      "key": "bear",
+      "actor": "Two"
+    },
+    {
+      "op": "control",
+      "key": "tim_a",
+      "actor": "Two"
+    },
+    {
+      "op": "hand",
+      "key": "tim_a"
+    },
+    {
+      "op": "hand",
+      "key": "bear"
+    },
+    {
+      "op": "enter",
+      "key": "bear"
+    },
+    {
+      "op": "cleanup"
+    }
+  ]
+}

@@ -65,7 +65,7 @@ fn shared_flash_scenarios_replay_and_preserve_trigger_lifetimes() {
     for source in CASES {
         let case: Case = serde_json::from_str(source).unwrap();
         let recording = rules::execute(&case, &defs).unwrap();
-        assert_eq!(recording.schema, 41);
+        assert_eq!(recording.schema, mtg_replay::rules::SCHEMA_VERSION);
         rules::verify(&recording, &defs).unwrap();
         assert_eq!(recording, rules::execute(&case, &defs).unwrap());
         let view = &recording.checkpoints.last().unwrap().observations[0];

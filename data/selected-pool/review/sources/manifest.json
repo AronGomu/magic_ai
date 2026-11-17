@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://magic.wizards.com/en/news/announcements/a-new-dungeon-awaits-with-battle-for-baldurs-gate-50th-anniversary-edition",
+    "captured_at": "2026-11-16T19:54:15.611958+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "92da2c56613bec12f210302ce2ed43938930806206ccd428406f244169a027c3.json",
+    "sha256": "56f0b5ba77f76b9fa8233c0a40234b1c5d9c368a1e36cfcf558a2427db7c3e45",
+    "final_url": "https://magic.wizards.com/en/news/announcements/a-new-dungeon-awaits-with-battle-for-baldurs-gate-50th-anniversary-edition"
+  }
+]

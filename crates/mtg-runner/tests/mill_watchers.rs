@@ -14,7 +14,7 @@ fn mill_cases_replay_exactly_and_reject_tampered_choices_and_prompts() {
     let mut checked = 0;
     for case in cases {
         let record = mtg_replay::rules::execute(&case, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         mtg_replay::rules::verify(&record, &defs).unwrap();
         assert_eq!(record, mtg_replay::rules::execute(&case, &defs).unwrap());
         if let Some(i) = record.checkpoints.iter().position(|c| {
@@ -102,6 +102,8 @@ fn policy_can_accept_optional_return_using_only_its_own_observation() {
 #[test]
 fn mill_catalogue_delta_preserves_every_old_definition() {
     let mut defs = mtg_cards::turn_scenario_definitions();
+    // Exclude the later Veil registration from this frozen historical projection.
+    defs.remove("Veil of Summer").unwrap();
     // Remove the later devour catalogue additions before the historical hash.
     defs.remove("Zulaport Cutthroat").unwrap();
     defs.remove("Gluttonous Slime").unwrap();

@@ -10,6 +10,15 @@ pub use artifacts::{ArtifactAbility, ArtifactActivationPrompt};
 mod sacrifice;
 pub use sacrifice::{SacrificeAbility, SacrificeActivationPrompt};
 mod casting;
+mod countering;
+mod damageable;
+#[cfg(feature = "qualification")]
+mod qualification;
+mod siege;
+pub use damageable::pay_loyalty_cost;
+pub use siege::{BattleState, SiegeCastPrompt};
+mod targeting;
+pub use targeting::{TargetingGrant, TargetingRestriction};
 mod definitions;
 mod destruction;
 mod life;
@@ -33,6 +42,8 @@ mod characteristics;
 use characteristics::creature_stats;
 pub use characteristics::{Condition, ConditionalCreatureEffect, CreatureAbilities, DamageAmount};
 mod classes;
+mod loyalty;
+pub use loyalty::LoyaltyAbility;
 mod combat;
 mod combat_triggers;
 mod radiation;
@@ -67,8 +78,8 @@ mod triggers;
 mod turns;
 use crate::{ObjectId, Observation, Player, State, Zone};
 pub use combat::{
-    AttackPrompt, Block, BlockPrompt, Combat, DamageAssignment, DamagePortion, DamagePrompt,
-    DamageSource, Keyword,
+    Attack, AttackPrompt, Block, BlockPrompt, Combat, DamageAssignment, DamagePortion,
+    DamagePrompt, DamageSource, Keyword,
 };
 pub use opening::{OpeningPrompt, OpeningSetup, OpeningStage, OpeningView};
 pub use resolution::{
@@ -122,6 +133,13 @@ impl ManaCost {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Effect {
+    TargetPlayerDiscard {
+        count: usize,
+    },
+    LookAndDelayedDraw {
+        look: usize,
+        draw: usize,
+    },
     /// A targeted source ability; control changes preserve battlefield identity.
     GainControlOfSource,
     DamageThen {
@@ -144,7 +162,7 @@ pub enum Effect {
     Damage {
         amount: u16,
     },
-    /// Creature targets are implemented; planeswalker objects/loyalty remain unsupported.
+    /// Damage to a creature or planeswalker; players and battles are excluded.
     DamageToCreatureOrPlaneswalker {
         amount: DamageAmount,
     },
@@ -206,6 +224,23 @@ pub struct CreatureState {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Definition {
+    /// A real planeswalker permanent. Loyalty abilities are registered separately.
+    Planeswalker {
+        cost: ManaCost,
+        loyalty: u16,
+    },
+    /// An untyped battle (not a substitute for a Siege card).
+    NonSiegeBattle {
+        cost: ManaCost,
+        defense: u16,
+    },
+    /// A Siege front face with an explicitly registered transformed back face.
+    Siege {
+        cost: ManaCost,
+        defense: u16,
+        back_face: String,
+        enter_triggers: Vec<TriggeredAbility>,
+    },
     ManaLand {
         ability: ManaAbility,
     },
@@ -441,6 +476,19 @@ pub enum Progress {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Snapshot {
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    loyalty_used: BTreeSet<ObjectId>,
+    /// Public cast-time colors per caster; independent of later object identity/control.
+    #[serde(default)]
+    cast_colors_this_turn: [BTreeSet<Color>; 2],
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    battle_protectors: BTreeMap<ObjectId, Player>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    transformed_fronts: BTreeMap<ObjectId, String>,
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    uncounterable_players: BTreeSet<Player>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    targeting_grants: Vec<TargetingGrant>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     devour: Option<devour::Pending>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -473,6 +521,23 @@ pub struct Snapshot {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct View {
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub loyalty_used: BTreeSet<ObjectId>,
+    /// Union of public spell colors at cast time, indexed by casting player.
+    #[serde(default)]
+    pub cast_colors_this_turn: [BTreeSet<Color>; 2],
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub battles: Vec<BattleState>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub siege_cast: Option<SiegeCastPrompt>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub transformed_fronts: BTreeMap<ObjectId, String>,
+    /// Players whose controlled spells cannot be countered until cleanup.
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub uncounterable_players: BTreeSet<Player>,
+    /// Public active targeting restrictions, including printed permanent abilities.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub targeting_restrictions: Vec<TargetingGrant>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub exile_play_permissions: Vec<ExilePlayPermission>,
     #[serde(default)]
@@ -495,6 +560,16 @@ pub struct View {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Action {
+    ActivateLoyalty {
+        source: ObjectId,
+        ability: usize,
+        target: Option<Target>,
+    },
+    /// The momentary optional cast during a Siege defeat trigger's resolution.
+    ResolveSiege {
+        cast: bool,
+        payment: [u16; 6],
+    },
     BeginOnBattlefield {
         card: Option<ObjectId>,
     },
@@ -597,6 +672,9 @@ pub enum Action {
     PlayLand {
         land: ObjectId,
     },
+    DeclareAttacks {
+        attacks: Vec<Attack>,
+    },
     DeclareAttackers {
         attackers: Vec<ObjectId>,
     },
@@ -616,6 +694,8 @@ pub enum Action {
 /// This describes the implemented scenario slice, not all Magic actions.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PriorityPrompt {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub loyalty_actions: Vec<Action>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub sacrifice_ability_sources: Vec<ObjectId>,
     pub class_sources: Vec<ObjectId>,
@@ -712,6 +792,7 @@ pub struct Game<'a> {
 }
 impl<'a> Game<'a> {
     pub fn new(definitions: &'a Definitions, setup: &Setup) -> Result<Self, Error> {
+        siege::validate_definitions(definitions)?;
         if setup.life.iter().any(|life| *life <= 0) {
             return Err(Error::Unsupported("initial life must be positive".into()));
         }
@@ -736,6 +817,9 @@ impl<'a> Game<'a> {
                 && !matches!(
                     definitions[&entry.card],
                     Definition::BasicLand { .. }
+                        | Definition::Planeswalker { .. }
+                        | Definition::NonSiegeBattle { .. }
+                        | Definition::Siege { .. }
                         | Definition::TokenCreature { .. }
                         | Definition::Enchantment { .. }
                         | Definition::Class { .. }
@@ -771,10 +855,19 @@ impl<'a> Game<'a> {
                 .insert(entry.card.clone(), entry.owner, entry.zone)
                 .map_err(|_| Error::Capacity)?;
             state.objects.get_mut(&id).unwrap().token = token;
+            if entry.zone == Zone::Battlefield {
+                damageable::initialize(definitions, &mut state, id)?;
+            }
         }
         let mut game = Self {
             definitions,
             snapshot: Snapshot {
+                loyalty_used: BTreeSet::new(),
+                battle_protectors: BTreeMap::new(),
+                transformed_fronts: BTreeMap::new(),
+                targeting_grants: vec![],
+                cast_colors_this_turn: Default::default(),
+                uncounterable_players: BTreeSet::new(),
                 devour: None,
                 exile_play_permissions: vec![],
                 tap_unready: BTreeSet::new(),
@@ -799,6 +892,7 @@ impl<'a> Game<'a> {
                 legends: None,
             },
         };
+        siege::initialize_setup(game.definitions, &mut game.snapshot);
         state_based_actions(game.definitions, &mut game.snapshot)?;
         Ok(game)
     }
@@ -807,6 +901,13 @@ impl<'a> Game<'a> {
     }
     pub fn observe(&self, actor: Player) -> View {
         View {
+            loyalty_used: self.snapshot.loyalty_used.clone(),
+            battles: siege::visible(self.definitions, &self.snapshot),
+            siege_cast: resolution::siege_prompt(self.definitions, &self.snapshot),
+            transformed_fronts: self.snapshot.transformed_fronts.clone(),
+            targeting_restrictions: targeting::visible(self.definitions, &self.snapshot),
+            cast_colors_this_turn: self.snapshot.cast_colors_this_turn.clone(),
+            uncounterable_players: self.snapshot.uncounterable_players.clone(),
             exile_play_permissions: self.snapshot.exile_play_permissions.clone(),
             permanent_left_battlefield_this_turn: self
                 .snapshot
@@ -856,6 +957,7 @@ impl<'a> Game<'a> {
     pub fn priority_prompt(&self, actor: Player) -> Result<PriorityPrompt, Error> {
         self.require_priority(actor)?;
         let mut prompt = PriorityPrompt {
+            loyalty_actions: loyalty::actions(self.definitions, &self.snapshot, actor),
             sacrifice_ability_sources: vec![],
             class_sources: vec![],
             equip_sources: vec![],
@@ -887,6 +989,9 @@ impl<'a> Game<'a> {
             if matches!(
                 self.definitions[&object.card],
                 Definition::Artifact { .. }
+                    | Definition::Planeswalker { .. }
+                    | Definition::NonSiegeBattle { .. }
+                    | Definition::Siege { .. }
                     | Definition::Enchantment { .. }
                     | Definition::Class { .. }
                     | Definition::Equipment { .. }
@@ -1019,6 +1124,15 @@ impl<'a> Game<'a> {
         zones::act(self, actor, action)
     }
     fn apply(&mut self, actor: Player, action: &Action) -> Result<(), Error> {
+        if let Action::ResolveSiege { cast, payment } = action {
+            return resolution::choose_siege(
+                self.definitions,
+                &mut self.snapshot,
+                actor,
+                *cast,
+                payment,
+            );
+        }
         if let Action::KeepLegend { object } = action {
             return legends::choose(self.definitions, &mut self.snapshot, actor, *object);
         }
@@ -1048,7 +1162,8 @@ impl<'a> Game<'a> {
         }
         if matches!(
             action,
-            Action::DeclareAttackers { .. }
+            Action::DeclareAttacks { .. }
+                | Action::DeclareAttackers { .. }
                 | Action::DeclareBlockers { .. }
                 | Action::AssignCombatDamage { .. }
                 | Action::Discard { .. }
@@ -1058,6 +1173,11 @@ impl<'a> Game<'a> {
         self.require_priority(actor)?;
         let s = &mut self.snapshot;
         match action {
+            Action::ActivateLoyalty {
+                source,
+                ability,
+                target,
+            } => loyalty::activate(self.definitions, s, actor, *source, *ability, *target)?,
             Action::ChooseReplacement { .. } | Action::BeginOnBattlefield { .. } => {
                 return Err(Error::Choice);
             }
@@ -1165,6 +1285,7 @@ impl<'a> Game<'a> {
                 }
                 s.passes = 0;
                 if let Some(mut spell) = s.stack.pop() {
+                    let targeting_source = targeting::Source::stack(self.definitions, s, &spell);
                     if let SpellKind::Targeted {
                         target,
                         effect: Effect::CounterUnlessPay { amount },
@@ -1189,7 +1310,13 @@ impl<'a> Game<'a> {
                         effect: Effect::CounterUnlessPay { amount },
                         ..
                     } = &spell.kind
-                        && spell_target(self.definitions, s, &Effect::Counter, *target)
+                        && spell_target(
+                            self.definitions,
+                            s,
+                            &targeting_source,
+                            &Effect::Counter,
+                            *target,
+                        )
                     {
                         let Target::Object(target) = *target else {
                             unreachable!()
@@ -1207,12 +1334,15 @@ impl<'a> Game<'a> {
                         ..
                     } = &spell.kind
                     {
+                        let legal_target = target.filter(|t| {
+                            targeting::permits(self.definitions, s, &targeting_source, *t)
+                        });
                         control::exchange_or_sacrifice(
                             self.definitions,
                             s,
                             spell.controller,
                             *source,
-                            *target,
+                            legal_target,
                         )?;
                         state_based_actions(self.definitions, s)?;
                         s.state.priority = s.active;
@@ -1242,7 +1372,8 @@ impl<'a> Game<'a> {
                         | SpellKind::ReplicatedTargeted { target, effect, .. }
                         | SpellKind::Modal { target, effect, .. }
                         | SpellKind::TargetedAbility { target, effect, .. } => {
-                            if spell_target(self.definitions, s, &effect, target) {
+                            if spell_target(self.definitions, s, &targeting_source, &effect, target)
+                            {
                                 match effect {
                                     Effect::DamageThen {
                                         amount,
@@ -1273,6 +1404,17 @@ impl<'a> Game<'a> {
                                             vec![instruction],
                                         );
                                     }
+                                    Effect::TargetPlayerDiscard { count } => {
+                                        let Target::Player(player) = target else {
+                                            unreachable!()
+                                        };
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![Instruction::DiscardHand { player, count }],
+                                        );
+                                    }
                                     Effect::RevealHandDiscardNonland { life_loss } => {
                                         let Target::Player(player) = target else {
                                             unreachable!()
@@ -1286,6 +1428,27 @@ impl<'a> Game<'a> {
                                             vec![
                                                 Instruction::RevealHandDiscardNonland { player },
                                                 Instruction::LoseLife { amount: life_loss },
+                                            ],
+                                        );
+                                    }
+                                    Effect::LookAndDelayedDraw { look, draw } => {
+                                        let Target::Player(player) = target else {
+                                            unreachable!()
+                                        };
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![
+                                                Instruction::LookAtLibrary {
+                                                    player,
+                                                    count: look,
+                                                },
+                                                Instruction::NextTurnUpkeep {
+                                                    instructions: vec![Instruction::Draw {
+                                                        count: draw,
+                                                    }],
+                                                },
                                             ],
                                         );
                                     }
@@ -1331,10 +1494,10 @@ impl<'a> Game<'a> {
                                         unreachable!("handled by resumable resolution")
                                     }
                                     Effect::Damage { amount } => {
-                                        deal_damage(s, target, u32::from(amount))?
+                                        deal_damage(self.definitions, s, target, u32::from(amount))?
                                     }
                                     Effect::DamageCreature { amount } => {
-                                        deal_damage(s, target, u32::from(amount))?
+                                        deal_damage(self.definitions, s, target, u32::from(amount))?
                                     }
                                     Effect::DestroyArtifact
                                     | Effect::DestroyIfColor { .. }
@@ -1377,7 +1540,12 @@ impl<'a> Game<'a> {
                                             &s.state,
                                             spell.controller,
                                         );
-                                        deal_damage(s, target, u32::from(damage))?;
+                                        deal_damage(
+                                            self.definitions,
+                                            s,
+                                            target,
+                                            u32::from(damage),
+                                        )?;
                                     }
                                     Effect::ReturnNonlandPermanentAndDrawIfControlled => {
                                         let Target::Object(id) = target else {
@@ -1457,7 +1625,7 @@ impl<'a> Game<'a> {
                             return Err(Error::PendingDecision);
                         }
                         SpellKind::DividedCreatureDamage { assignments } => {
-                            divided::resolve(self.definitions, s, &assignments)?;
+                            divided::resolve(self.definitions, s, &targeting_source, &assignments)?;
                             zones::move_object(self.definitions, s, spell.object, Zone::Graveyard)?;
                         }
                         SpellKind::Creature | SpellKind::Permanent => {
@@ -1498,7 +1666,8 @@ impl<'a> Game<'a> {
                     }
                 }
             }
-            Action::DeclareAttackers { .. }
+            Action::DeclareAttacks { .. }
+            | Action::DeclareAttackers { .. }
             | Action::DeclareBlockers { .. }
             | Action::AssignCombatDamage { .. }
             | Action::Discard { .. }
@@ -1507,7 +1676,8 @@ impl<'a> Game<'a> {
             Action::KeepLegend { .. }
             | Action::ChooseTriggerTarget { .. }
             | Action::OrderTriggers { .. }
-            | Action::Resolve { .. } => {
+            | Action::Resolve { .. }
+            | Action::ResolveSiege { .. } => {
                 unreachable!("handled before priority")
             }
         }
@@ -1520,7 +1690,11 @@ fn can_pay(cost: &ManaCost, available: &[u16; 6]) -> bool {
 fn legal_target(definitions: &Definitions, state: &State, target: Target) -> bool {
     match target {
         Target::Player(_) => true,
-        Target::Object(id) => creature_stats(definitions, state, id).is_some(),
+        Target::Object(id) => {
+            creature_stats(definitions, state, id).is_some()
+                || damageable::is_type(definitions, state, id, CardType::Planeswalker)
+                || damageable::is_type(definitions, state, id, CardType::Battle)
+        }
     }
 }
 fn counter_target(
@@ -1544,6 +1718,9 @@ fn counter_target(
         .iter()
         .position(|spell| spell.object == id)
         .ok_or(Error::Target)?;
+    if !countering::permits(s, &s.stack[index]) {
+        return Ok(());
+    }
     let removed = s.stack.remove(index);
     if !removed.kind.is_ability() {
         zones::move_object(
@@ -1559,10 +1736,23 @@ fn counter_target(
     }
     Ok(())
 }
-fn spell_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, target: Target) -> bool {
+fn spell_target(
+    definitions: &Definitions,
+    s: &Snapshot,
+    source: &targeting::Source,
+    effect: &Effect,
+    target: Target,
+) -> bool {
+    targeting::permits(definitions, s, source, target)
+        && effect_target(definitions, s, effect, target)
+}
+fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, target: Target) -> bool {
     match effect {
         Effect::SearchGraveyardCardName => named_search::legal_target(definitions, s, target),
-        Effect::RevealHandDiscardNonland { .. } | Effect::GainControlOfSource => {
+        Effect::TargetPlayerDiscard { .. }
+        | Effect::LookAndDelayedDraw { .. }
+        | Effect::RevealHandDiscardNonland { .. }
+        | Effect::GainControlOfSource => {
             matches!(target, Target::Player(_))
         }
         Effect::ReturnLegendaryCreature => matches!(target, Target::Object(id)
@@ -1574,11 +1764,13 @@ fn spell_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, target
         Effect::Damage { .. } | Effect::DamageThen { .. } => {
             legal_target(definitions, &s.state, target)
         }
+        Effect::DamageToCreatureOrPlaneswalker { .. } => matches!(target, Target::Object(id)
+            if creature_stats(definitions, &s.state, id).is_some()
+                || damageable::is_type(definitions, &s.state, id, CardType::Planeswalker)),
         Effect::Equip
         | Effect::DestroyCreatureByManaValue { .. }
         | Effect::ExchangeControlOrSacrificeSource
         | Effect::DamageCreature { .. }
-        | Effect::DamageToCreatureOrPlaneswalker { .. }
         | Effect::ExileCreatureAndGainLife => {
             matches!(target, Target::Object(id)
             if creature_stats(definitions, &s.state, id).is_some())
@@ -1615,7 +1807,12 @@ fn state_based_actions(definitions: &Definitions, s: &mut Snapshot) -> Result<bo
     legends::state_based_actions(definitions, s, None)
 }
 
-fn deal_damage(s: &mut Snapshot, target: Target, amount: u32) -> Result<(), Error> {
+fn deal_damage(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    target: Target,
+    amount: u32,
+) -> Result<(), Error> {
     if amount == 0 {
         return Ok(());
     }
@@ -1626,8 +1823,29 @@ fn deal_damage(s: &mut Snapshot, target: Target, amount: u32) -> Result<(), Erro
                     .map_err(|_| Error::Capacity)?;
         }
         Target::Object(id) => {
-            let damage = s.damage.entry(id).or_default();
-            *damage = damage.checked_add(amount).ok_or(Error::Capacity)?;
+            let object = s.state.objects.get(&id).ok_or(Error::Target)?;
+            if object.zone != Zone::Battlefield {
+                return Err(Error::Target);
+            }
+            let types = defs[&object.card].card_types();
+            // A permanent with several of these types receives every applicable
+            // result of damage (CR 120.3), rather than redirecting player damage.
+            if types.contains(&CardType::Creature) {
+                let damage = s.damage.entry(id).or_default();
+                *damage = damage.checked_add(amount).ok_or(Error::Capacity)?;
+            }
+            for (kind, card_type) in [
+                (crate::CounterKind::Loyalty, CardType::Planeswalker),
+                (crate::CounterKind::Defense, CardType::Battle),
+            ] {
+                if types.contains(&card_type) {
+                    if kind == crate::CounterKind::Defense {
+                        siege::remove_defense(defs, s, id, amount)?;
+                    } else {
+                        damageable::remove_counters(&mut s.state, id, kind, amount)?;
+                    }
+                }
+            }
         }
     }
     Ok(())
@@ -2129,3 +2347,7 @@ mod removal_tests {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "game/veil_tests.rs"]
+mod veil_tests;

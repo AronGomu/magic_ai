@@ -28,7 +28,7 @@ fn divided_cases_preserve_committed_allocations_and_replay_byte_for_byte() {
     for source in CASES {
         let case: Case = serde_json::from_str(source).unwrap();
         let record = rules::execute(&case, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         rules::verify(&record, &defs).unwrap();
         assert_eq!(
             serde_json::to_vec(&record).unwrap(),

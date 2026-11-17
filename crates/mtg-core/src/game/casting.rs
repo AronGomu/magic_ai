@@ -150,7 +150,12 @@ pub(super) fn alternative_prompt(
         }
     }
 }
-pub(super) fn legal_targets(defs: &Definitions, s: &Snapshot, effect: &Effect) -> Vec<Target> {
+pub(super) fn legal_targets(
+    defs: &Definitions,
+    s: &Snapshot,
+    source: &targeting::Source,
+    effect: &Effect,
+) -> Vec<Target> {
     [Target::Player(Player::One), Target::Player(Player::Two)]
         .into_iter()
         .chain(s.state.objects.keys().copied().map(Target::Object))
@@ -160,7 +165,7 @@ pub(super) fn legal_targets(defs: &Definitions, s: &Snapshot, effect: &Effect) -
                 .filter(|item| item.kind.is_ability())
                 .map(|item| Target::Object(item.object)),
         )
-        .filter(|target| spell_target(defs, s, effect, *target))
+        .filter(|target| spell_target(defs, s, source, effect, *target))
         .collect()
 }
 impl Game<'_> {
@@ -174,7 +179,15 @@ impl Game<'_> {
         let modes = modes
             .iter()
             .enumerate()
-            .filter(|(_, e)| !legal_targets(self.definitions, &self.snapshot, e).is_empty())
+            .filter(|(_, e)| {
+                !legal_targets(
+                    self.definitions,
+                    &self.snapshot,
+                    &targeting::Source::object(self.definitions, &self.snapshot, actor, spell),
+                    e,
+                )
+                .is_empty()
+            })
             .map(|(index, effect)| ModeOption {
                 index,
                 effect: effect.clone(),
@@ -210,7 +223,12 @@ impl Game<'_> {
             available,
             mana_payable: true,
             alternative: None,
-            targets: legal_targets(self.definitions, &self.snapshot, effect),
+            targets: legal_targets(
+                self.definitions,
+                &self.snapshot,
+                &targeting::Source::object(self.definitions, &self.snapshot, actor, spell),
+                effect,
+            ),
         })
     }
     pub fn cast_prompt(&self, actor: Player, spell: ObjectId) -> Result<CastPrompt, Error> {
@@ -238,7 +256,12 @@ impl Game<'_> {
         if !mana_payable && alternative.is_none() && phyrexian.is_none() {
             return Err(Error::Payment);
         }
-        let targets = legal_targets(self.definitions, s, effect);
+        let targets = legal_targets(
+            self.definitions,
+            s,
+            &targeting::Source::object(self.definitions, s, actor, spell),
+            effect,
+        );
         Ok(CastPrompt {
             phyrexian,
             alternative_mana,
@@ -290,7 +313,13 @@ pub(super) fn cast_mode(
 ) -> Result<(), Error> {
     let (cost, modes) = modal_definition(defs, s, actor, spell)?;
     let effect = modes.get(mode).ok_or(Error::Mode)?;
-    if !spell_target(defs, s, effect, target) {
+    if !spell_target(
+        defs,
+        s,
+        &targeting::Source::object(defs, s, actor, spell),
+        effect,
+        target,
+    ) {
         return Err(Error::Target);
     }
     pay_cost(
@@ -352,7 +381,13 @@ pub(super) fn cast_paid(
         return replicate::cast(defs, s, actor, spell, target, 0, mana);
     }
     let (cost, effect, alternative_cost) = definition(defs, s, actor, spell)?;
-    if !spell_target(defs, s, effect, target) {
+    if !spell_target(
+        defs,
+        s,
+        &targeting::Source::object(defs, s, actor, spell),
+        effect,
+        target,
+    ) {
         return Err(Error::Target);
     }
     pay_cost(defs, s, actor, spell, cost, alternative_cost, payment)?;

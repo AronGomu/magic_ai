@@ -1,0 +1,94 @@
+{
+  "status": "exact-original contracts prepared; M03 integration and real companion execution remain blocking",
+  "base_commit": "4d821fef5aaad0a9e23871e37f74ed870b2c1830",
+  "python_tests_passed": 31,
+  "checks": [
+    {
+      "name": "focused",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "test_veil_original_contracts",
+        "test_veil_implementation",
+        "test_veil_native",
+        "test_m01_source_manifest",
+        "test_m02_native"
+      ],
+      "exit_code": 0,
+      "log_sha256": "d3679d71afdac20366b45f3417ce9617c6c54b73aadd8ca150cbfb9a1b3d9482"
+    },
+    {
+      "name": "read-only-original-gate",
+      "command": [
+        "python3",
+        "tools/verify_veil_original_contracts.py",
+        "artifacts/veil/original-contracts-02/gate"
+      ],
+      "exit_code": 0,
+      "log_sha256": "557444a1d1f14cd8298db87f1a750cbcc74c60b4449ba81d2928ec6ba04d7bc0"
+    },
+    {
+      "name": "cli-help",
+      "command": [
+        "python3",
+        "tools/verify_veil_original_contracts.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log_sha256": "55d6b1c79bb62416e4169c43d282188f6b3b178e79828f9806296551996bfdc8"
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "python_syntax_passed": true,
+  "foundation_owner": "M03",
+  "foundation_seam_integrated": false,
+  "runtime_companion_edits_started": false,
+  "build_owner": "U02",
+  "native_builds": 0,
+  "rust_tests_executed": false,
+  "native_tests_executed": false,
+  "host_tests_executed": false,
+  "required_original_count": 3,
+  "original_translation_credit": 0,
+  "historical_native_ai_action_observed": false,
+  "whole_card_qualified": false,
+  "ticket_complete": false,
+  "scope_reduced": false,
+  "authored_scenario_sha256_unchanged": {
+    "fixtures/veil-native/scenarios/veilNoDraw.json": "4a1b9fa795cb01fcd40d1e453aaaea6f5b864e32dff185914f7a035d445abcf9",
+    "fixtures/veil-native/scenarios/veilBlueCounter.json": "1097a5f7e956bd902149b561e5250749d45fa469ab812ab1043ad2e2e383fd38",
+    "fixtures/veil-native/scenarios/veilHistoryAfterCounter.json": "c423f156ed79ff0bb6b58c86eb9d79f09079a65c435dca2cfa3ae09c46467081",
+    "fixtures/veil-native/scenarios/veilHistoryAfterCounterSeatTwo.json": "05b8fe0ca24c09e2440332ebb8cde769548c4aefbcc7031e7bddd2538e0ea2f9",
+    "fixtures/veil-native/scenarios/veilNoDrawFixedObjects.json": "198aa823703f3e6981485d0317028e0678e85d2a1be5f37297d173487bb90005",
+    "fixtures/veil-native/scenarios/veilNoDrawFixedObjectsSeatTwo.json": "91e7b02f6354e12552d09f43740671e2b29dea0a601517b7623f9e906acf24f0",
+    "fixtures/veil-native/scenarios/veilCounterAfterExpiry.json": "176a4b971d698e5c50aa2b09864b1a41ae512f197b26be861705e33373d52147",
+    "fixtures/veil-native/scenarios/veilCounterAfterExpirySeatTwo.json": "3df91526f4fb07253256e696ebc9580247f9a3221b034a956e26c5cb5a21ad5e",
+    "fixtures/veil-native/scenarios/veilBlackResponse.json": "5317203609a1b1b06faa42689a994c9a6310262b28c674180f4496f917ce7584",
+    "fixtures/veil-native/scenarios/veilBlackResponseSeatTwo.json": "371c467e5a7cae84c8f835066d6308266c55a20426e5edbf3b53b0e37a14bbd0",
+    "fixtures/veil-native/scenarios/veilOwnBlackNoDraw.json": "db56ebbb52c29f66fe31aaa1ceceb8dd9028e155e217aad2e55f796a84c00ba9",
+    "fixtures/veil-native/scenarios/veilOwnBlackNoDrawSeatTwo.json": "1f11c90493feca5017d6d172a4a327c970a51ed0f579686a62e13e6aedd1f5ff"
+  },
+  "fixture_sha256": {
+    "fixtures/veil-original/companion-test-contracts.json": "28ab7877adb5d79f7536eb3d138914c3cb79c427e626971ec7ed27151cfc9aed",
+    "fixtures/veil-original/contracts/veilOfSummerControllerCanTargetThemselfTest.json": "766da88c55b562384c79a6aaaa814fbf1cb85cab9c5b0958f279c42f76fc840f",
+    "fixtures/veil-original/contracts/veilOfSummerOpponentCantTargetTest.json": "8fc39e936602981c32bd9eb7b08239a81ac2488c3db99b82202606723bbca63e",
+    "fixtures/veil-original/contracts/test_AI_MustTargetOnlyValid_2.json": "d762e63168934528eb29bd5e6b854cc92cd3355bff18513c438e6ccbf229fbd2"
+  },
+  "evidence": "artifacts/veil/original-contracts-02",
+  "focus": "Headless Python/read-only verification only. DISPLAY/WAYLAND_DISPLAY removed; no input, graphics, host focus or workspace changes.",
+  "pending": [
+    "Parent integrates stable M03 seam",
+    "VEIL then implements reusable signed loyalty activation, unrestricted targeted discard/private search/shuffle/top and real bounded companions",
+    "Build-slot validation of retained authored pipeline and later exact-original runtime/AI trace+provenance/host/replay gates"
+  ]
+}

@@ -1,22 +1,22 @@
-//! A cancellable worker owns the borrowed engine/session. UI snapshots are owned,
-//! coalesced to the latest frame and contain no opponent data without inspection.
-use mtg_core::Player;
+//! Live Session runs only in a killable headless child. UI handles own snapshots;
+//! transport generations never replace canonical Session revisions.
+use crate::worker_process::{Endpoint, Event, Process, Request, SessionStart, Task};
+use mtg_core::{Player, game::Definitions};
 use mtg_runner::{
     matches::{self, Config},
     session::{Control, Frame, Prompt, Query, Response, Session, Status},
 };
+use serde::{Deserialize, Serialize};
 use std::{
     path::{Path, PathBuf},
     sync::{
-        Arc, Mutex,
-        atomic::{AtomicBool, AtomicU64, Ordering},
-        mpsc::{self, Receiver, SyncSender, TryRecvError},
+        Mutex,
+        atomic::{AtomicU64, Ordering},
     },
-    thread::{self, JoinHandle},
-    time::Duration,
+    time::{Duration, Instant},
 };
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum State {
     Starting,
     Running,
@@ -24,7 +24,7 @@ pub enum State {
     Cancelled,
     Failed,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Update {
     /// Transport sequence, separate from the canonical session revision.
     pub sequence: u64,
@@ -36,7 +36,7 @@ pub struct Update {
     pub error: Option<String>,
     pub saved: Option<PathBuf>,
 }
-#[derive(Debug)]
+#[derive(Debug, Serialize, Deserialize)]
 pub enum Command {
     Back,
     Submit { revision: u64, response: Response },
@@ -45,15 +45,12 @@ pub enum Command {
     Save(PathBuf),
 }
 pub struct Worker {
-    commands: SyncSender<(u64, Command)>,
+    process: Process,
     serial: AtomicU64,
-    latest: Arc<Mutex<Update>>,
-    cancelled: Arc<AtomicBool>,
-    handle: Option<JoinHandle<()>>,
+    cancelled_at: Mutex<Option<Instant>>,
 }
 impl Worker {
-    /// Explicit fixture mode. Production deck admission must use a catalog before
-    /// constructing a real-play worker; this entry point does not certify decks.
+    /// Explicit fixture mode; never promotes catalogue/card qualification.
     pub fn development(
         config: Config,
         human: Player,
@@ -74,8 +71,24 @@ impl Worker {
         human: Player,
         wake: impl Fn() + Send + Sync + 'static,
     ) -> Self {
-        let (tx, rx) = mpsc::sync_channel(8);
-        let latest = Arc::new(Mutex::new(Update {
+        let process = Process::start(
+            Task::Live(Box::new(SessionStart {
+                config,
+                catalog,
+                human,
+                definitions: mtg_cards::turn_scenario_definitions(),
+            })),
+            wake,
+        );
+        Self {
+            process,
+            serial: AtomicU64::new(1),
+            cancelled_at: Mutex::new(None),
+        }
+    }
+    pub fn snapshot(&self) -> Update {
+        let snapshot = self.process.snapshot();
+        let mut update = snapshot.update.unwrap_or(Update {
             sequence: 0,
             acknowledged: 0,
             state: State::Starting,
@@ -84,136 +97,79 @@ impl Worker {
             query: None,
             error: None,
             saved: None,
-        }));
-        let cancelled = Arc::new(AtomicBool::new(false));
-        let shared = latest.clone();
-        let stop = cancelled.clone();
-        let handle = thread::spawn(move || {
-            let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                run(config, catalog, human, rx, &shared, &stop, &wake)
-            }));
-            let error = match result {
-                Ok(Ok(())) => None,
-                Ok(Err(e)) => Some(e),
-                Err(_) => Some("Live session worker stopped unexpectedly".into()),
-            };
-            if let Some(error) = error {
-                let mut update = shared.lock().unwrap_or_else(|p| p.into_inner());
-                update.sequence += 1;
-                update.state = State::Failed;
-                update.error = Some(error);
-                update.query = None;
-                update.inspection = None;
-                drop(update);
-                wake();
-            }
         });
-        Self {
-            commands: tx,
-            serial: AtomicU64::new(1),
-            latest,
-            cancelled,
-            handle: Some(handle),
+        update.sequence = snapshot.sequence;
+        if snapshot.cancelled || snapshot.failure.is_some() {
+            update.state = if snapshot.cancelled {
+                State::Cancelled
+            } else {
+                State::Failed
+            };
+            update.frame = None;
+            update.inspection = None;
+            update.query = None;
+            update.error = snapshot.failure;
         }
+        update
     }
-    pub fn snapshot(&self) -> Update {
-        self.latest
-            .lock()
-            .unwrap_or_else(|p| p.into_inner())
-            .clone()
-    }
-    /// Never blocks the UI. Callers allow only one outstanding decision/query.
+    /// Bounded in-memory command queue: never socket I/O on the UI thread.
     pub fn send(&self, command: Command) -> Result<u64, String> {
-        if self.cancelled.load(Ordering::Acquire) {
-            return Err("Session is cancelled".into());
-        }
         let serial = self.serial.fetch_add(1, Ordering::Relaxed);
-        self.commands
-            .try_send((serial, command))
-            .map_err(|e| format!("Cannot send session command: {e}"))?;
+        self.process.send(Request::Live { serial, command })?;
         Ok(serial)
     }
-    /// Cooperative stop between engine steps; never invents a concession/draw.
+    /// Invalidate UI input immediately; supervisor kills/reaps even stuck work.
+    /// Cancellation is lifecycle state, never a Magic concession or draw.
     pub fn cancel(&self) {
-        self.cancelled.store(true, Ordering::Release);
+        self.cancelled_at
+            .lock()
+            .unwrap_or_else(|p| p.into_inner())
+            .get_or_insert_with(Instant::now);
+        self.process.cancel();
+    }
+    pub fn can_leave(&self) -> bool {
+        self.is_stopped()
+            || self
+                .cancelled_at
+                .lock()
+                .unwrap_or_else(|p| p.into_inner())
+                .is_some_and(|at| at.elapsed() >= Duration::from_millis(250))
+    }
+    /// Host diagnostics only; never a Session revision or game observation.
+    pub fn child_process_id(&self) -> Option<u32> {
+        self.process.child_id()
     }
     pub fn is_stopped(&self) -> bool {
-        self.handle.as_ref().is_none_or(JoinHandle::is_finished)
+        self.process.is_stopped()
     }
-    /// For tests/shutdown outside the UI thread. Drop itself never joins.
-    pub fn join(mut self) -> Result<(), String> {
-        self.cancel();
-        self.handle
-            .take()
-            .unwrap()
-            .join()
-            .map_err(|_| "Live worker panicked".into())
-    }
-}
-impl Drop for Worker {
-    fn drop(&mut self) {
-        self.cancel();
+    /// Non-UI helper: waits only for the supervisor's termination/reaping/cleanup.
+    pub fn join(self) -> Result<(), String> {
+        self.process.join()
     }
 }
 
-fn run(
+pub(crate) fn child_session(
     config: Config,
     catalog: Option<mtg_cards::Catalog>,
     human: Player,
-    commands: Receiver<(u64, Command)>,
-    latest: &Mutex<Update>,
-    cancelled: &AtomicBool,
-    wake: &impl Fn(),
+    definitions: Definitions,
+    endpoint: &mut Endpoint,
 ) -> Result<(), String> {
-    let definitions = mtg_cards::turn_scenario_definitions();
     let mut controls = [Control::Bot; 2];
     controls[human.index()] = Control::Human;
     let mut session = match catalog {
         Some(catalog) => Session::new(config, &catalog, &definitions, controls)?,
         None => Session::development(config, &definitions, controls)?,
     };
-    let mut inspect = false;
-    let mut query = None;
-    let mut error = None;
-    let mut saved = None;
-    let mut acknowledged = 0;
+    let (mut inspect, mut query, mut error, mut saved) = (false, None, None, None);
+    let (mut acknowledged, mut sequence) = (0, 0);
     loop {
         let status = session.status();
-        let stopped = cancelled.load(Ordering::Acquire);
-        let state = if stopped {
-            State::Cancelled
-        } else {
-            match status {
-                Status::Finished(_) => State::Finished,
-                Status::Failed(_) => State::Failed,
-                _ => State::Running,
-            }
+        let state = match status {
+            Status::Finished(_) => State::Finished,
+            Status::Failed(_) => State::Failed,
+            _ => State::Running,
         };
-        // Build actor views outside the mailbox lock so UI polling never waits
-        // for engine prompt generation or private inspection work.
-        let frame = Some(session.observe(human)?);
-        let inspection = if inspect && !stopped {
-            Some(session.observe(human.opponent())?)
-        } else {
-            None
-        };
-        {
-            let mut update = latest.lock().unwrap_or_else(|p| p.into_inner());
-            *update = Update {
-                sequence: update.sequence + 1,
-                acknowledged,
-                state,
-                frame,
-                inspection,
-                query: if stopped { None } else { query.clone() },
-                error: error.clone(),
-                saved: saved.clone(),
-            };
-        }
-        wake();
-        if stopped {
-            return Ok(());
-        }
         let waiting = matches!(
             status,
             Status::Finished(_)
@@ -223,114 +179,103 @@ fn run(
                     ..
                 }
         );
-        let command = if waiting {
-            loop {
-                if cancelled.load(Ordering::Acquire) {
-                    break None;
-                }
-                match commands.recv_timeout(Duration::from_millis(20)) {
-                    Ok(command) => break Some(command),
-                    Err(mpsc::RecvTimeoutError::Timeout) => continue,
-                    Err(mpsc::RecvTimeoutError::Disconnected) => return Ok(()),
-                }
-            }
-        } else {
-            match commands.try_recv() {
-                Ok(command) => Some(command),
-                Err(TryRecvError::Empty) => None,
-                Err(TryRecvError::Disconnected) => return Ok(()),
-            }
-        };
-        if cancelled.load(Ordering::Acquire) {
-            continue;
-        }
-        if let Some((serial, command)) = command {
-            acknowledged = serial;
-            error = None;
-            let result = match command {
-                Command::Back => {
-                    query = None;
-                    Ok(())
-                }
-                Command::Submit { revision, response } => {
-                    session.submit(revision, human, response).map(|()| {
-                        query = None;
-                    })
-                }
-                Command::Query {
-                    revision,
-                    query: request,
-                } => session.query(revision, human, request).map(|p| {
-                    query = Some(p);
-                }),
-                Command::Inspect(enabled) => {
-                    inspect = enabled;
-                    Ok(())
-                }
-                Command::Save(path) => match session.recording() {
-                    Some(recording) => matches::verify(recording, &definitions)
-                        .and_then(|()| save_new(&path, recording, cancelled))
-                        .map(|()| {
-                            saved = Some(path);
-                        }),
-                    None => Err("Only a completed, verified match can be saved".into()),
+        sequence += 1;
+        endpoint.send(Event::Live {
+            waiting,
+            update: Box::new(Update {
+                sequence,
+                acknowledged,
+                state,
+                frame: Some(session.observe(human)?),
+                inspection: if inspect {
+                    Some(session.observe(human.opponent())?)
+                } else {
+                    None
                 },
+                query: query.clone(),
+                error: error.clone(),
+                saved: saved.clone(),
+            }),
+        })?;
+        if let Some(request) = endpoint.receive(waiting)? {
+            error = None;
+            let result = match request {
+                Request::Live { serial, command } => {
+                    acknowledged = serial;
+                    match command {
+                        Command::Back => {
+                            query = None;
+                            Ok(())
+                        }
+                        Command::Submit { revision, response } => {
+                            session.submit(revision, human, response).map(|()| {
+                                query = None;
+                            })
+                        }
+                        Command::Query {
+                            revision,
+                            query: request,
+                        } => session.query(revision, human, request).map(|prompt| {
+                            query = Some(prompt);
+                        }),
+                        Command::Inspect(enabled) => {
+                            inspect = enabled;
+                            Ok(())
+                        }
+                        Command::Save(_) => Err("Export requires supervisor-owned staging".into()),
+                    }
+                }
+                Request::Export {
+                    serial,
+                    destination,
+                    temporary,
+                } => {
+                    acknowledged = serial;
+                    match session.recording() {
+                        Some(recording) => matches::verify(recording, &definitions)
+                            .and_then(|()| publish(&temporary, &destination, recording))
+                            .map(|()| {
+                                saved = Some(destination);
+                            }),
+                        None => Err("Only a completed, verified match can be saved".into()),
+                    }
+                }
+                Request::Rejected {
+                    serial,
+                    error: reason,
+                } => {
+                    acknowledged = serial;
+                    Err(reason)
+                }
+                Request::Start(_) => return Err("Duplicate session start".into()),
             };
-            if let Err(e) = result {
-                error = Some(e);
+            if let Err(reason) = result {
+                error = Some(reason);
             }
         } else {
             query = None;
-            if let Err(e) = session.advance() {
-                error = Some(e);
+            if let Err(reason) = session.advance() {
+                error = Some(reason);
             }
         }
     }
 }
-
-fn save_new(
-    path: &Path,
+fn publish(
+    temporary: &Path,
+    destination: &Path,
     recording: &matches::MatchRecording,
-    cancelled: &AtomicBool,
 ) -> Result<(), String> {
     use std::io::Write;
-    static SERIAL: AtomicU64 = AtomicU64::new(0);
-    let parent = path
-        .parent()
-        .filter(|p| !p.as_os_str().is_empty())
-        .unwrap_or(Path::new("."));
-    let name = path
-        .file_name()
-        .ok_or("Choose a recording filename")?
-        .to_string_lossy();
-    let (temp, file) = loop {
-        let temp = parent.join(format!(
-            ".{name}.{}-{}.tmp",
-            std::process::id(),
-            SERIAL.fetch_add(1, Ordering::Relaxed)
-        ));
-        match std::fs::OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .open(&temp)
-        {
-            Ok(file) => break (temp, file),
-            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
-            Err(e) => return Err(format!("Cannot create recording: {e}")),
-        }
-    };
-    let result = (|| {
-        let mut writer = std::io::BufWriter::new(file);
-        serde_json::to_writer(&mut writer, recording).map_err(|e| e.to_string())?;
-        writer.flush().map_err(|e| e.to_string())?;
-        writer.get_ref().sync_all().map_err(|e| e.to_string())?;
-        if cancelled.load(Ordering::Acquire) {
-            return Err("Save cancelled".into());
-        }
-        // Atomic publication without replacing any existing user file.
-        std::fs::hard_link(&temp, path).map_err(|e| format!("Cannot publish recording: {e}"))?;
-        Ok(())
-    })();
-    let _ = std::fs::remove_file(&temp);
-    result
+    let file = std::fs::OpenOptions::new()
+        .create_new(true)
+        .write(true)
+        .open(temporary)
+        .map_err(|e| format!("Cannot create staged recording: {e}"))?;
+    let mut writer = std::io::BufWriter::new(file);
+    serde_json::to_writer(&mut writer, recording).map_err(|e| e.to_string())?;
+    writer.flush().map_err(|e| e.to_string())?;
+    writer.get_ref().sync_all().map_err(|e| e.to_string())?;
+    // Only a fully serialized, verified recording is linked. Never overwrite;
+    // supervisor cleanup removes the staging link, never this destination.
+    std::fs::hard_link(temporary, destination).map_err(|e| format!("Cannot publish recording: {e}"))
 }

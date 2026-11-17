@@ -76,7 +76,13 @@ pub(super) fn cast(
     if *timing == SpellTiming::Sorcery && !turns::sorcery_timing(s, actor) {
         return Err(Error::Timing);
     }
-    if !spell_target(defs, s, effect, target) {
+    if !spell_target(
+        defs,
+        s,
+        &targeting::Source::object(defs, s, actor, id),
+        effect,
+        target,
+    ) {
         return Err(Error::Target);
     }
     let card = object.card.clone();
@@ -136,7 +142,13 @@ pub(super) fn copy(
 ) -> Result<(), Error> {
     let (effect, _) = target(original)?;
     if let Some(target) = new_target
-        && !spell_target(defs, s, effect, target)
+        && !spell_target(
+            defs,
+            s,
+            &targeting::Source::card(defs, actor, card),
+            effect,
+            target,
+        )
     {
         return Err(Error::Target);
     }

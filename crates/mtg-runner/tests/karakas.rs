@@ -27,7 +27,7 @@ fn all_karakas_fixtures_repeat_and_replay_bind_legends_and_activation_targets() 
     assert_eq!(cases.len(), 10);
     for case in cases {
         let r = rules::execute(&case, &defs).unwrap();
-        assert_eq!(r.schema, 41);
+        assert_eq!(r.schema, mtg_replay::rules::SCHEMA_VERSION);
         assert_eq!(r, rules::execute(&case, &defs).unwrap());
         rules::verify(&r, &defs).unwrap();
         if r.checkpoints.iter().any(|c| c.legend_prompt.is_some()) {
