@@ -1,0 +1,108 @@
+{
+  "players": [
+    {
+      "life": 20,
+      "exile": [],
+      "hand": [],
+      "graveyard": [
+        "Abrade"
+      ],
+      "battlefield": [
+        "Grizzly Bears|false",
+        "Island|true",
+        "Island|true",
+        "Mountain|true",
+        "Mountain|true"
+      ],
+      "creatures": [
+        "Grizzly Bears|2|2|0"
+      ]
+    },
+    {
+      "life": 20,
+      "exile": [],
+      "hand": [],
+      "graveyard": [
+        "Torpor Orb"
+      ],
+      "battlefield": [
+        "Gilded Drake|false"
+      ],
+      "creatures": [
+        "Gilded Drake|3|3|0"
+      ]
+    }
+  ],
+  "library_sizes": [
+    0,
+    0
+  ],
+  "stack_size": 0,
+  "permanent_owners": [
+    "Gilded Drake|One|Two",
+    "Grizzly Bears|Two|One",
+    "Island|One|One",
+    "Island|One|One",
+    "Mountain|One|One",
+    "Mountain|One|One"
+  ],
+  "scenario": "orbRemovedBeforeEntry",
+  "after_entry": {
+    "players": [
+      {
+        "life": 20,
+        "exile": [],
+        "hand": [],
+        "graveyard": [
+          "Abrade"
+        ],
+        "battlefield": [
+          "Gilded Drake|false",
+          "Island|true",
+          "Island|true",
+          "Mountain|true",
+          "Mountain|true"
+        ],
+        "creatures": [
+          "Gilded Drake|3|3|0"
+        ]
+      },
+      {
+        "life": 20,
+        "exile": [],
+        "hand": [],
+        "graveyard": [
+          "Torpor Orb"
+        ],
+        "battlefield": [
+          "Grizzly Bears|false"
+        ],
+        "creatures": [
+          "Grizzly Bears|2|2|0"
+        ]
+      }
+    ],
+    "library_sizes": [
+      0,
+      0
+    ],
+    "stack_size": 1,
+    "permanent_owners": [
+      "Gilded Drake|One|One",
+      "Grizzly Bears|Two|Two",
+      "Island|One|One",
+      "Island|One|One",
+      "Mountain|One|One",
+      "Mountain|One|One"
+    ]
+  },
+  "nonempty_target_request": {
+    "actor": "One",
+    "minimum": 0,
+    "candidates": [
+      "Grizzly Bears"
+    ],
+    "selected": "Grizzly Bears"
+  },
+  "outcome": "Active"
+}

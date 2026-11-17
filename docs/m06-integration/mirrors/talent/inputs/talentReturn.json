@@ -1,0 +1,163 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "talentReturn",
+  "source": {
+    "engine": "project",
+    "revision": "MagicCompRules-20261106",
+    "file": "crates/mtg-cards/tests/talent.rs",
+    "method": "talentReturn",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Stormchaser's Talent",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Ponder",
+        "owner": "One",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "Two",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Mishra's Bauble",
+        "owner": "One",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Island",
+        "owner": "One",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 6
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 7
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 8
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapForMana": {
+          "source": 9
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "GainClassLevel": {
+          "source": 1,
+          "payment": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "ChooseTriggerTarget": {
+          "ability": 11,
+          "target": {
+            "Object": 3
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 10,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "hand_sizes": [
+        1,
+        0
+      ],
+      "library_sizes": [
+        0,
+        0
+      ],
+      "creatures": []
+    }
+  ]
+}

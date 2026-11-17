@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "tools/m06_mirrors.py",
+    "native",
+    "--family",
+    "talent"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794947869.9490383,
+  "source_manifest_sha256": "81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68",
+  "log_sha256": "e803b4690eb197456fde656c29ba840ee02a4206229790fdf5c1736393c8c493",
+  "binaries": {}
+}

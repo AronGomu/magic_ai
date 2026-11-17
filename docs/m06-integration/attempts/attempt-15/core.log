@@ -1,0 +1,27 @@
+   Compiling mtg-core v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.50s
+     Running unittests src/lib.rs (target/debug/deps/mtg_core-321a3ca29abd93b9)
+
+running 5 tests
+
+thread 'game::continuous::tests::runtime_clock_exhaustion_rolls_back_resolution' (1047546) panicked at crates/mtg-core/src/game/continuous_tests.rs:331:29:
+called `Result::unwrap()` on an `Err` value: Priority
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'game::continuous::tests::invalid_keyword_is_an_atomic_resolution_failure' (1047545) panicked at crates/mtg-core/src/game/continuous_tests.rs:305:29:
+called `Result::unwrap()` on an `Err` value: Priority
+test game::continuous::tests::runtime_clock_exhaustion_rolls_back_resolution ... FAILED
+test game::continuous::tests::invalid_keyword_is_an_atomic_resolution_failure ... FAILED
+test game::continuous::tests::source_lifetime_control_reverts_and_never_restores_readiness ... ok
+test game::continuous::tests::runtime_removes_static_ability_then_reapplies_resolving_grant ... ok
+test game::continuous::tests::runtime_discovers_type_dependency_in_both_timestamp_orders ... ok
+
+failures:
+
+failures:
+    game::continuous::tests::invalid_keyword_is_an_atomic_resolution_failure
+    game::continuous::tests::runtime_clock_exhaustion_rolls_back_resolution
+
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 250 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p mtg-core --lib`

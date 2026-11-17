@@ -1,0 +1,190 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "cutterStifled",
+  "source": {
+    "engine": "project",
+    "revision": "MagicCompRules-20261106",
+    "file": "crates/mtg-cards/tests/cutter.rs",
+    "method": "cutterStifled",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Cori-Steel Cutter",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Stifle",
+        "owner": "Two",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 2,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 4,
+          "target": {
+            "Player": "Two"
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 3,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 5,
+          "target": {
+            "Player": "Two"
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "TapLand": {
+          "source": 6,
+          "mana": "Blue"
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "Cast": {
+          "spell": 7,
+          "target": {
+            "Object": 11
+          },
+          "payment": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 13,
+      "life": [
+        20,
+        14
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "creatures": [],
+      "hand_sizes": [
+        0,
+        0
+      ],
+      "library_sizes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

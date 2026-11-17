@@ -1,0 +1,12 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "mtg-core",
+    "--lib",
+    "runtime_reconsiders_dependencies_after_each_effect_in_a_loop"
+  ],
+  "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6",
+  "started_at": 1794947973.4228282
+}

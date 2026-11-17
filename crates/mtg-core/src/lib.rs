@@ -110,6 +110,8 @@ pub struct Observation {
 /// are deliberately not simulated until supported by rules scenarios.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct State {
+    #[serde(default)]
+    layers: game::continuous::Runtime,
     #[serde(default, skip_serializing_if = "no_player_counters")]
     player_counters: PlayerCounters,
     /// Controllers of permanents that left the battlefield during this turn.
@@ -140,6 +142,7 @@ pub enum RuleError {
 impl Default for State {
     fn default() -> Self {
         Self {
+            layers: Default::default(),
             player_counters: Default::default(),
             permanent_left_battlefield_this_turn: [false; 2],
             objects: BTreeMap::new(),

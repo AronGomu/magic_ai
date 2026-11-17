@@ -1,0 +1,40 @@
+{
+  "command": [
+    "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn",
+    "-B",
+    "-ntp",
+    "-o",
+    "-Dmaven.repo.local=/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration/mirrors/m2",
+    "-pl",
+    "Mage.Tests",
+    "-am",
+    "-Dtest=MagicAiControlAdapterTest",
+    "-Dsurefire.failIfNoSpecifiedTests=false",
+    "-Djava.awt.headless=true",
+    "-Dmagicai.scenarios=/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration/mirrors/runs/control/inputs",
+    "-Dmagicai.output=/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration/mirrors/runs/control/results",
+    "test"
+  ],
+  "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration/mirrors/xmage",
+  "started_at": 1794947746.699266,
+  "inputs": {
+    "drakeExchange.json": "8ba06d253d71c1515e1eecb6bde8fa46f378957ff28f9ed163d9859c2202f785",
+    "drakeNoCandidates.json": "eea6a5338705519e1fd6d41a05e384ae1bd269ec3927a49f07a254bd739a65f7",
+    "drakeNoTarget.json": "44e0aa5ebde99a925a0e611a63576a432d1804a0885ce54356b56479a9e09c5d",
+    "drakeSourceDies.json": "e108b4ca02e992217f053a4be2a437f83fcdf781f179bfd58f0ede9ec77311ae",
+    "drakeStifled.json": "04e83b390e057676ed35bac6a2d5e57af34880d3139559cc6c3ff29d856c8dad",
+    "drakeTargetDies.json": "775d5dc697eb11f0e9e356393c8176c71a3ec77026f24e91bea8d866fe0a087c",
+    "orbDoesNotStopTalent.json": "d496e78788e1adc8878c3c98fbbbe2ea2ab084d41eb389d3217f576e1beab51e",
+    "orbRemovedAfterEntry.json": "fb0104346fcd071bec9714f4b74a1942703953665f836ef6af1d6cbe2f70f5a4",
+    "orbRemovedBeforeEntry.json": "25cb98abb2798d49a69c930f410c5e71f4c599fc2f28d3a77c2263d46a43bb9f",
+    "orbSuppressesOpponent.json": "69ad06a19389ce6aba2d580dc3bddf83fcb96602efbda4a7b9f608ccfa2106ba",
+    "orbSuppressesOwn.json": "357359d118f1f06ce1d821940f93e3ad1e95683804b952e2785eb1e1b22e2057"
+  },
+  "pin": {
+    "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d"
+  },
+  "source_manifest_sha256": "de702130e3d6d3ad8f5e782d63094f36eff3fa678066d8f9d467e0b9372c314a",
+  "dependency_manifest_sha256": "521ad542d5ad3f55a543dac6576516dd67f679b5aebf7e429dcdecfd15aee92f",
+  "toolchain_manifest_sha256": "fac71c5a707376ca57c34cb3e692fae1a3196dbced51a7d58c7fb3233b5a9398"
+}

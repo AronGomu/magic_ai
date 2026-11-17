@@ -1,0 +1,167 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "cutterDecline",
+  "source": {
+    "engine": "project",
+    "revision": "MagicCompRules-20261106",
+    "file": "crates/mtg-cards/tests/cutter.rs",
+    "method": "cutterDecline",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Cori-Steel Cutter",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 2,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 4,
+          "target": {
+            "Player": "Two"
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 3,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 5,
+          "target": {
+            "Player": "Two"
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Resolve": {
+          "choice": {
+            "Attach": {
+              "attach": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 11,
+      "life": [
+        20,
+        14
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "creatures": [
+        {
+          "object": 10,
+          "power": 1,
+          "toughness": 1,
+          "damage": 0
+        }
+      ],
+      "hand_sizes": [
+        0,
+        0
+      ],
+      "library_sizes": [
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+    Checking mtg-core v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-core)
+error: this `if` statement can be collapsed
+   --> crates/mtg-core/src/game/mana.rs:98:5
+    |
+ 98 | /     if !intrinsic {
+ 99 | |         if let Some(ability) = printed {
+100 | |             if choices.is_empty() {
+101 | |                 return Some(ability);
+...   |
+111 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+    = note: `-D clippy::collapsible-if` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+    |
+ 98 ~     if !intrinsic
+ 99 ~         && let Some(ability) = printed {
+100 |             if choices.is_empty() {
+...
+109 |             choices.extend(ability.choices);
+110 ~         }
+    |
+
+error: this `if` statement can be collapsed
+  --> crates/mtg-core/src/game/control.rs:6:5
+   |
+ 6 | /     if s.state
+ 7 | |         .objects
+ 8 | |         .get(&id)
+ 9 | |         .is_some_and(|o| o.zone == Zone::Battlefield)
+...  |
+14 | |     }
+   | |_____^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+help: collapse nested if block
+   |
+ 9 ~         .is_some_and(|o| o.zone == Zone::Battlefield)
+10 ~         && continuous::record_control(s, id, controller).is_err() {
+11 |             return false;
+12 ~         }
+   |
+
+error: could not compile `mtg-core` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `mtg-core` (lib test) due to 2 previous errors

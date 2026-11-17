@@ -1,0 +1,227 @@
+{
+  "cast_counts": [
+    3,
+    0
+  ],
+  "players": [
+    {
+      "life": 20,
+      "hand": [
+        "Ponder"
+      ],
+      "graveyard": [
+        "Boomerang Basics",
+        "Lightning Bolt",
+        "Lightning Bolt"
+      ],
+      "battlefield": [
+        "Cori-Steel Cutter|false",
+        "Island|true",
+        "Mountain|true",
+        "Mountain|true"
+      ],
+      "creatures": [],
+      "tokens": [],
+      "attachments": []
+    },
+    {
+      "life": 14,
+      "hand": [],
+      "graveyard": [],
+      "battlefield": [],
+      "creatures": [],
+      "tokens": [],
+      "attachments": []
+    }
+  ],
+  "library_sizes": [
+    0,
+    0
+  ],
+  "stack_size": 0,
+  "scenario": "cutterBounceToken",
+  "after_second_cast": {
+    "cast_counts": [
+      2,
+      0
+    ],
+    "players": [
+      {
+        "life": 20,
+        "hand": [
+          "Boomerang Basics"
+        ],
+        "graveyard": [
+          "Lightning Bolt"
+        ],
+        "battlefield": [
+          "Cori-Steel Cutter|false",
+          "Island|false",
+          "Mountain|true",
+          "Mountain|true"
+        ],
+        "creatures": [],
+        "tokens": [],
+        "attachments": []
+      },
+      {
+        "life": 17,
+        "hand": [],
+        "graveyard": [],
+        "battlefield": [],
+        "creatures": [],
+        "tokens": [],
+        "attachments": []
+      }
+    ],
+    "library_sizes": [
+      1,
+      0
+    ],
+    "stack_size": 2
+  },
+  "after_flurry": {
+    "cast_counts": [
+      2,
+      0
+    ],
+    "players": [
+      {
+        "life": 20,
+        "hand": [
+          "Boomerang Basics"
+        ],
+        "graveyard": [
+          "Lightning Bolt"
+        ],
+        "battlefield": [
+          "Cori-Steel Cutter|false",
+          "Island|false",
+          "Monk Token|false",
+          "Mountain|true",
+          "Mountain|true"
+        ],
+        "creatures": [
+          "Monk Token|2|2|0"
+        ],
+        "tokens": [
+          "Monk Token"
+        ],
+        "attachments": [
+          "Cori-Steel Cutter|Monk Token"
+        ]
+      },
+      {
+        "life": 17,
+        "hand": [],
+        "graveyard": [],
+        "battlefield": [],
+        "creatures": [],
+        "tokens": [],
+        "attachments": []
+      }
+    ],
+    "library_sizes": [
+      1,
+      0
+    ],
+    "stack_size": 1
+  },
+  "after_third_cast": {
+    "cast_counts": [
+      3,
+      0
+    ],
+    "players": [
+      {
+        "life": 20,
+        "hand": [],
+        "graveyard": [
+          "Lightning Bolt",
+          "Lightning Bolt"
+        ],
+        "battlefield": [
+          "Cori-Steel Cutter|false",
+          "Island|true",
+          "Monk Token|false",
+          "Mountain|true",
+          "Mountain|true"
+        ],
+        "creatures": [
+          "Monk Token|2|2|0"
+        ],
+        "tokens": [
+          "Monk Token"
+        ],
+        "attachments": [
+          "Cori-Steel Cutter|Monk Token"
+        ]
+      },
+      {
+        "life": 14,
+        "hand": [],
+        "graveyard": [],
+        "battlefield": [],
+        "creatures": [],
+        "tokens": [],
+        "attachments": []
+      }
+    ],
+    "library_sizes": [
+      1,
+      0
+    ],
+    "stack_size": 2
+  },
+  "after_prowess": {
+    "cast_counts": [
+      3,
+      0
+    ],
+    "players": [
+      {
+        "life": 20,
+        "hand": [],
+        "graveyard": [
+          "Lightning Bolt",
+          "Lightning Bolt"
+        ],
+        "battlefield": [
+          "Cori-Steel Cutter|false",
+          "Island|true",
+          "Monk Token|false",
+          "Mountain|true",
+          "Mountain|true"
+        ],
+        "creatures": [
+          "Monk Token|3|3|0"
+        ],
+        "tokens": [
+          "Monk Token"
+        ],
+        "attachments": [
+          "Cori-Steel Cutter|Monk Token"
+        ]
+      },
+      {
+        "life": 14,
+        "hand": [],
+        "graveyard": [],
+        "battlefield": [],
+        "creatures": [],
+        "tokens": [],
+        "attachments": []
+      }
+    ],
+    "library_sizes": [
+      1,
+      0
+    ],
+    "stack_size": 1
+  },
+  "attach_request": {
+    "actor": "One",
+    "equipment": "Cori-Steel Cutter",
+    "creature": "Monk Token"
+  }
+}

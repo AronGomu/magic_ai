@@ -1,0 +1,85 @@
+   Compiling mtg-core v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-core)
+error[E0425]: cannot find value `defs` in this scope
+   --> crates/mtg-core/src/game/targeting.rs:65:78
+    |
+ 65 |                 o.zone == Zone::Battlefield && continuous::printed_abilities(defs, &s.state, o.id)
+    |                                                                              ^^^^ not found in this scope
+    |
+note: these functions exist but are inaccessible
+   --> crates/mtg-core/src/game/artifacts.rs:100:5
+    |
+100 |     fn defs() -> Definitions {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^ `crate::game::artifacts::tests::defs`: not accessible
+    |
+   ::: crates/mtg-core/src/game/classes.rs:125:5
+    |
+125 |     fn defs() -> Definitions {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^ `crate::game::classes::tests::defs`: not accessible
+    |
+   ::: crates/mtg-core/src/game/combat/tests.rs:17:1
+    |
+ 17 | fn defs() -> Definitions {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^ `crate::game::combat::tests::defs`: not accessible
+    |
+   ::: crates/mtg-core/src/game/continuous_tests.rs:74:1
+    |
+ 74 | fn defs() -> Definitions {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^ `crate::game::continuous::tests::defs`: not accessible
+    |
+   ::: crates/mtg-core/src/game/control.rs:95:5
+    |
+ 95 |     fn defs() -> Definitions {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^ `crate::game::control::tests::defs`: not accessible
+    |
+   ::: crates/mtg-core/src/game/damageable/tests.rs:4:1
+    |
+  4 | fn defs() -> Definitions {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^ `crate::game::damageable::tests::defs`: not accessible
+    |
+   ::: crates/mtg-core/src/game/destruction/tests.rs:24:1
+    |
+ 24 | fn defs() -> Definitions {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^ `crate::game::destruction::tests::defs`: not accessible
+    |
+   ::: crates/mtg-core/src/game/equipment.rs:154:5
+    |
+154 |     fn defs() -> Definitions {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^ `crate::game::equipment::tests::defs`: not accessible
+    |
+   ::: crates/mtg-core/src/game/loyalty.rs:132:5
+    |
+132 |     fn defs(loyalty: u16, delta: i16) -> Definitions {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::game::loyalty::tests::defs`: not accessible
+    |
+   ::: crates/mtg-core/src/game/mills/tests.rs:27:1
+    |
+ 27 | fn defs(w: MillWatcher) -> Definitions {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::game::mills::tests::defs`: not accessible
+    |
+   ::: crates/mtg-core/src/game/permissions/tests.rs:20:1
+    |
+ 20 | fn defs() -> Definitions {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^ `crate::game::permissions::tests::defs`: not accessible
+    |
+   ::: crates/mtg-core/src/game/phase_triggers/tests.rs:4:1
+    |
+  4 | fn defs() -> Definitions {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^ `crate::game::phase_triggers::tests::defs`: not accessible
+    |
+   ::: crates/mtg-core/src/game/sacrifice/tests.rs:4:1
+    |
+  4 | fn defs() -> Definitions {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^ `crate::game::sacrifice::tests::defs`: not accessible
+    |
+   ::: crates/mtg-core/src/game/siege/tests.rs:4:1
+    |
+  4 | fn defs() -> Definitions {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^ `crate::game::siege::tests::defs`: not accessible
+    |
+   ::: crates/mtg-core/src/game/targeting_tests.rs:4:1
+    |
+  4 | fn defs() -> Definitions {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^ `crate::game::targeting::tests::defs`: not accessible
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `mtg-core` (lib test) due to 1 previous error

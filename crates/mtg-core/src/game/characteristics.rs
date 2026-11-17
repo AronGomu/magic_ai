@@ -1,6 +1,5 @@
-//! Printed types and supported self-modifiers, evaluated from current state.
-//! See `layers` for the separate explicit-effect evaluator; runtime self modifiers
-//! remain bounded to the producers below.
+//! Printed bases and supported live characteristic queries. Runtime effects are
+//! evaluated by `continuous`; the bounded legacy path remains the fast fallback.
 use super::*;
 
 impl Definition {
@@ -48,7 +47,7 @@ impl Definition {
                 .static_abilities()
                 .is_some_and(|a| a.contains(&StaticAbility::Flash))
     }
-    /// Supported static colors. Continuous color changes are not represented yet.
+    /// Printed colors. Live consumers query `continuous` for current colors.
     pub fn colors(&self) -> BTreeSet<Color> {
         if let Self::TokenCreature { colors, .. } = self {
             return colors.clone();
@@ -78,7 +77,7 @@ impl Definition {
     }
     /// Printed nonbasic-land status for the supported definition model.
     /// Basic land subtypes do not grant the Basic supertype (CR 205.4c).
-    /// Continuous type/supertype changes are not represented yet.
+    /// Live consumers query `continuous` for current type/supertype status.
     pub fn is_nonbasic_land(&self) -> bool {
         matches!(
             self,
@@ -214,7 +213,7 @@ pub(super) fn graveyard_types(
                 && o.zone == Zone::Graveyard
                 && owner.is_none_or(|p| p == o.owner)
         })
-        .flat_map(|o| card_types(&defs[&o.card]))
+        .flat_map(|o| continuous::types(defs, state, o.id))
         .collect()
 }
 fn modifier<'a>(
@@ -244,6 +243,12 @@ pub(super) fn creature_stats(
     if object.zone != Zone::Battlefield {
         return None;
     }
+    if let Some(value) = continuous::current(defs, state, id) {
+        return (value.zone == Zone::Battlefield && value.types.contains(&CardType::Creature))
+            .then_some(value.stats)
+            .flatten();
+    }
+
     let stats = match &defs[&object.card] {
         Definition::TokenCreature { stats, .. }
         | Definition::CreatureFixture { stats }
@@ -312,6 +317,9 @@ pub(super) fn creature_subtypes(
 ) -> Option<BTreeSet<String>> {
     creature_stats(defs, state, id)?;
     let object = &state.objects[&id];
+    if let Some(value) = continuous::current(defs, state, id) {
+        return Some(value.subtypes);
+    }
     let mut types = defs.creature_subtypes(&object.card);
     types.extend(object.added_subtypes.iter().cloned());
     Some(types)
@@ -322,6 +330,11 @@ pub(super) fn has_keyword(
     id: ObjectId,
     keyword: Keyword,
 ) -> bool {
+    if let Some(value) = continuous::current(defs, state, id) {
+        return value.zone == Zone::Battlefield
+            && value.types.contains(&CardType::Creature)
+            && value.abilities.contains(&format!("{keyword:?}"));
+    }
     state.objects.get(&id).is_some_and(|o| {
         o.zone == Zone::Battlefield
             && match &defs[&o.card] {
@@ -337,7 +350,8 @@ pub(super) fn has_keyword(
     })
 }
 pub(super) fn must_attack(defs: &Definitions, state: &State, id: ObjectId) -> bool {
-    modifier(defs, state, id).is_some_and(|effect| effect.attacks_if_able)
+    continuous::printed_abilities(defs, state, id)
+        && modifier(defs, state, id).is_some_and(|effect| effect.attacks_if_able)
 }
 
 #[cfg(test)]

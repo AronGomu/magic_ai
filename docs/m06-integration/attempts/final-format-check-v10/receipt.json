@@ -1,0 +1,17 @@
+{
+  "command": [
+    "cargo",
+    "fmt",
+    "--all",
+    "--",
+    "--check"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794948088.0060358,
+  "source_manifest_sha256": "f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "binaries": {
+    "artifacts/m06-integration/final-format-check-v10/binaries/debug/mtg-runner": "7b9aba225f8244dcace688bf04f1d71dba55e720d4328e8e497187b7ec7af7bc",
+    "artifacts/m06-integration/final-format-check-v10/binaries/debug/deps/mtg_runner-507b993f6d133a8c": "7b9aba225f8244dcace688bf04f1d71dba55e720d4328e8e497187b7ec7af7bc"
+  }
+}

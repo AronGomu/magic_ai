@@ -72,12 +72,20 @@ fn activation_effect<'a>(
         return Err(Error::Timing);
     }
     let object = s.state.objects.get(&source).ok_or(Error::Object)?;
-    if object.zone != Zone::Battlefield || object.controller != actor || object.tapped {
+    if !continuous::printed_abilities(defs, &s.state, source)
+        || object.zone != Zone::Battlefield
+        || object.controller != actor
+        || object.tapped
+        || !continuous::tap_ready(defs, s, source)
+    {
         return Err(Error::IllegalObject);
     }
     let Definition::ActivatedLand { effect, .. } = &defs[&object.card] else {
         return Err(Error::IllegalObject);
     };
+    if !continuous::printed_abilities(defs, &s.state, source) {
+        return Err(Error::IllegalObject);
+    }
     named::require_nonmana_activation(defs, s, source)?;
     Ok(effect)
 }
@@ -137,12 +145,20 @@ pub(super) fn fetch(
         return Err(Error::Timing);
     }
     let object = s.state.objects.get(&source).ok_or(Error::Object)?;
-    if object.zone != Zone::Battlefield || object.controller != actor || object.tapped {
+    if !continuous::printed_abilities(defs, &s.state, source)
+        || object.zone != Zone::Battlefield
+        || object.controller != actor
+        || object.tapped
+        || !continuous::tap_ready(defs, s, source)
+    {
         return Err(Error::IllegalObject);
     }
     let Definition::FetchLand { types } = &defs[&object.card] else {
         return Err(Error::IllegalObject);
     };
+    if !continuous::printed_abilities(defs, &s.state, source) {
+        return Err(Error::IllegalObject);
+    }
     named::require_nonmana_activation(defs, s, source)?;
     if s.state.life[actor.index()] < 1 {
         return Err(Error::Payment);
@@ -170,6 +186,20 @@ pub(super) fn fetch(
     s.passes = 0;
     state_based_actions(defs, s)?;
     Ok(())
+}
+pub(super) fn matches_current(
+    defs: &Definitions,
+    state: &State,
+    id: ObjectId,
+    requested: &BTreeSet<BasicLandType>,
+) -> bool {
+    if let Some(value) = continuous::current(defs, state, id) {
+        return value.types.contains(&CardType::Land)
+            && requested
+                .iter()
+                .any(|t| value.subtypes.contains(&format!("{t:?}")));
+    }
+    matches_types(&defs[&state.objects[&id].card], requested)
 }
 pub(super) fn matches_types(def: &Definition, requested: &BTreeSet<BasicLandType>) -> bool {
     match def {

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python",
+    "tools/test_m06_mirror_evidence.py"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794948170.0849879,
+  "source_manifest_sha256": "f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8",
+  "log_sha256": "2677d799c668cee0093a25b655fe3b268872aa7ec22196ea9fbf46d881a364e7",
+  "binaries": {}
+}

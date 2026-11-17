@@ -51,3 +51,15 @@ indicator/controller-anthem registration APIs and explicit multi-layer animation
 evaluator. Its final Belenon companion comparison is not an exact Rust
 translation of `testDefeated`; Gideon activation, expiry, prevention and damage
 routing remain pending. This link changes no M03D acceptance or historical seal.
+
+## Installed M06 runtime boundary
+
+The [M06 integration report](../../docs/m06-integration/REPORT.md) now documents
+an installed `Instruction::ContinuousEffect` lifecycle. A real loyalty ability
+can use `Selection::Source`, additive Creature/Human/Soldier characteristics,
+base 6/6 and `Duration::UntilCleanup`; current types feed creature and loyalty
+damage consumers. Source identities, clocks, duration and both observations are
+persisted/recorded under rules schema 43. This provides an executable companion
+API, not an exact Gideon or Belenon original translation. The prevention bypass,
+complete real card definitions, DFC/MV and original intermediate comparisons
+remain this ticket's explicit obligations.

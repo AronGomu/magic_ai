@@ -1,0 +1,131 @@
+{
+  "players": [
+    {
+      "life": 20,
+      "hand": [],
+      "graveyard": [
+        "Lightning Bolt"
+      ],
+      "battlefield": [
+        "Island|true",
+        "Island|true",
+        "Island|true",
+        "Island|true",
+        "Stormchaser\u0027s Talent|false"
+      ],
+      "creatures": [],
+      "tokens": [],
+      "levels": [
+        "Stormchaser\u0027s Talent|2"
+      ]
+    },
+    {
+      "life": 20,
+      "hand": [],
+      "graveyard": [
+        "Stifle"
+      ],
+      "battlefield": [
+        "Island|true"
+      ],
+      "creatures": [],
+      "tokens": [],
+      "levels": []
+    }
+  ],
+  "library_sizes": [
+    0,
+    0
+  ],
+  "stack_size": 0,
+  "scenario": "talentReturnStifled",
+  "after_activation": {
+    "players": [
+      {
+        "life": 20,
+        "hand": [],
+        "graveyard": [
+          "Lightning Bolt"
+        ],
+        "battlefield": [
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Stormchaser\u0027s Talent|false"
+        ],
+        "creatures": [],
+        "tokens": [],
+        "levels": [
+          "Stormchaser\u0027s Talent|1"
+        ]
+      },
+      {
+        "life": 20,
+        "hand": [
+          "Stifle"
+        ],
+        "graveyard": [],
+        "battlefield": [
+          "Island|false"
+        ],
+        "creatures": [],
+        "tokens": [],
+        "levels": []
+      }
+    ],
+    "library_sizes": [
+      0,
+      0
+    ],
+    "stack_size": 1
+  },
+  "after_level_two": {
+    "players": [
+      {
+        "life": 20,
+        "hand": [],
+        "graveyard": [
+          "Lightning Bolt"
+        ],
+        "battlefield": [
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Stormchaser\u0027s Talent|false"
+        ],
+        "creatures": [],
+        "tokens": [],
+        "levels": [
+          "Stormchaser\u0027s Talent|2"
+        ]
+      },
+      {
+        "life": 20,
+        "hand": [
+          "Stifle"
+        ],
+        "graveyard": [],
+        "battlefield": [
+          "Island|false"
+        ],
+        "creatures": [],
+        "tokens": [],
+        "levels": []
+      }
+    ],
+    "library_sizes": [
+      0,
+      0
+    ],
+    "stack_size": 1
+  },
+  "target_request": {
+    "actor": "One",
+    "candidates": [
+      "Lightning Bolt"
+    ],
+    "selected": "Lightning Bolt"
+  }
+}

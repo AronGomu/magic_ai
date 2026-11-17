@@ -10,6 +10,7 @@ pub(super) fn gain(
     if amount == 0
         || s.state.objects.values().any(|o| {
             o.zone == Zone::Battlefield
+                && continuous::printed_abilities(defs, &s.state, o.id)
                 && defs[&o.card].static_abilities().is_some_and(|abilities| {
                     abilities.contains(&StaticAbility::PlayersCantGainLife)
                 })

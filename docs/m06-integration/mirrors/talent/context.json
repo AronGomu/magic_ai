@@ -1,0 +1,35 @@
+{
+  "command": [
+    "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn",
+    "-B",
+    "-ntp",
+    "-o",
+    "-Dmaven.repo.local=/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration/mirrors/m2",
+    "-pl",
+    "Mage.Tests",
+    "-am",
+    "-Dtest=MagicAiTalentAdapterTest",
+    "-Dsurefire.failIfNoSpecifiedTests=false",
+    "-Djava.awt.headless=true",
+    "-Dmagicai.scenarios=/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration/mirrors/runs/talent/inputs",
+    "-Dmagicai.output=/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration/mirrors/runs/talent/results",
+    "test"
+  ],
+  "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration/mirrors/xmage",
+  "started_at": 1794947854.2015274,
+  "inputs": {
+    "talentEntry.json": "b4697cac33acf87485b102dc3c94345efe9f437625165b8d11d74944634a2919",
+    "talentEntryStifled.json": "44ec1afa2252d14204605939511628e16e15726391277628c8f383ffa697851b",
+    "talentLevelStifled.json": "e5224817640deb45f07311921016cbb10a5edb0b735e5b3c695129e50c48cc37",
+    "talentLevelThree.json": "c199167941d5e82254fd06cb4a426894301ed060410899ff7f6ea5d12c5f0f53",
+    "talentReturn.json": "acfe5da1cdc6f56fc12507486871af38773b21ddca6fae6350bfd955d6d81fcc",
+    "talentReturnStifled.json": "90b4415308e4e6bfaa01ce6c62a17a9c02218c29a3b79ee53f054567e6f0c377"
+  },
+  "pin": {
+    "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d"
+  },
+  "source_manifest_sha256": "de702130e3d6d3ad8f5e782d63094f36eff3fa678066d8f9d467e0b9372c314a",
+  "dependency_manifest_sha256": "521ad542d5ad3f55a543dac6576516dd67f679b5aebf7e429dcdecfd15aee92f",
+  "toolchain_manifest_sha256": "fac71c5a707376ca57c34cb3e692fae1a3196dbced51a7d58c7fb3233b5a9398"
+}

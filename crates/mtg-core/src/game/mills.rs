@@ -72,14 +72,17 @@ pub(super) fn mill(
         .map(|object| MilledCard {
             player,
             object,
-            nonland: !defs[&s.state.objects[&object].card]
-                .card_types()
-                .contains(&CardType::Land),
+            nonland: !continuous::types(defs, &s.state, object).contains(&CardType::Land),
         })
         .collect();
     let mut detected = vec![];
     for event in &events {
-        for source in s.state.objects.values() {
+        for source in s
+            .state
+            .objects
+            .values()
+            .filter(|o| continuous::printed_abilities(defs, &s.state, o.id))
+        {
             for watcher in defs.mill_watchers(&source.card) {
                 let controller = if source.zone == Zone::Battlefield {
                     source.controller

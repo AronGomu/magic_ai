@@ -1,10 +1,12 @@
-//! Explicit continuous-effect evaluation (CR 613). This seam does not discover
-//! effects from Oracle text or install effects into the game action/replay model.
-//! Callers supply semantic dependencies (613.8), timestamps and base values.
+//! Ordered characteristic evaluation. `evaluate` retains the explicit kernel API;
+//! authoritative games use `continuous` to allocate clocks/identities and call
+//! `evaluate_runtime`, which derives and reevaluates dependencies from predicates
+//! and source-ability existence after each application.
 use super::*;
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Characteristics {
+    pub zone: Zone,
     pub name: String,
     pub controller: Player,
     pub types: BTreeSet<CardType>,
@@ -26,8 +28,10 @@ pub enum Layer {
     ModifyStats,
     SwitchStats,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Change {
+    Batch(Vec<Change>),
+    LoseAbility(String),
     Control(Player),
     Name(String),
     Types {
@@ -56,6 +60,8 @@ pub enum Change {
 impl Change {
     fn layer(&self) -> Layer {
         match self {
+            Self::Batch(changes) => changes[0].layer(),
+            Self::LoseAbility(_) => Layer::Ability,
             Self::Control(_) => Layer::Control,
             Self::Name(_) => Layer::Text,
             Self::AddTypesAndSubtypes { .. }
@@ -69,8 +75,16 @@ impl Change {
             Self::SwitchStats => Layer::SwitchStats,
         }
     }
-    fn apply(&self, value: &mut Characteristics) {
+    fn apply(&self, value: &mut Characteristics) -> Result<(), LayerError> {
         match self {
+            Self::Batch(changes) => {
+                for change in changes {
+                    change.apply(value)?;
+                }
+            }
+            Self::LoseAbility(ability) => {
+                value.abilities.remove(ability);
+            }
             Self::Control(p) => value.controller = *p,
             Self::Name(n) => value.name.clone_from(n),
             Self::Types { add, remove } => {
@@ -97,8 +111,14 @@ impl Change {
             Self::BaseStats(p, t) => value.stats = Some((*p, *t)),
             Self::ModifyStats(p, t) => {
                 if let Some(stats) = &mut value.stats {
-                    stats.0 += i32::from(*p);
-                    stats.1 += i32::from(*t);
+                    stats.0 = stats
+                        .0
+                        .checked_add(i32::from(*p))
+                        .ok_or(LayerError::StatOverflow)?;
+                    stats.1 = stats
+                        .1
+                        .checked_add(i32::from(*t))
+                        .ok_or(LayerError::StatOverflow)?;
                 }
             }
             Self::SwitchStats => {
@@ -107,15 +127,23 @@ impl Change {
                 }
             }
         }
+        Ok(())
     }
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Affected {
+    Objects(BTreeSet<ObjectId>),
+    Matching {
+        zone: Zone,
+        card_type: Option<CardType>,
+        color: Option<Color>,
+        controller: Option<Player>,
+    },
     Object(ObjectId),
     CreaturesControlledBySource,
     Type(CardType),
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Component {
     /// Components of a single effect share identity/timestamp/source. Once it
     /// starts applying, source-ability removal cannot stop later layers (613.6).
@@ -127,13 +155,14 @@ pub struct Component {
     /// Same-layer semantic dependencies; cycles use timestamp order (613.8b).
     pub depends_on: BTreeSet<u64>,
 }
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum LayerError {
     DuplicateComponent,
     InconsistentEffect,
     MissingSource,
     InvalidDependency,
     StatOverflow,
+    InvalidChange,
 }
 
 /// Re-evaluate from immutable base values every time, never from the prior result.
@@ -143,9 +172,23 @@ pub fn evaluate(
     base: &BTreeMap<ObjectId, Characteristics>,
     components: &[Component],
 ) -> Result<BTreeMap<ObjectId, Characteristics>, LayerError> {
+    evaluate_impl(base, components, false)
+}
+pub(super) fn evaluate_runtime(
+    base: &BTreeMap<ObjectId, Characteristics>,
+    components: &[Component],
+) -> Result<BTreeMap<ObjectId, Characteristics>, LayerError> {
+    evaluate_impl(base, components, true)
+}
+fn evaluate_impl(
+    base: &BTreeMap<ObjectId, Characteristics>,
+    components: &[Component],
+    infer: bool,
+) -> Result<BTreeMap<ObjectId, Characteristics>, LayerError> {
     let mut seen = BTreeSet::new();
     let mut identities = BTreeMap::new();
     for c in components {
+        validate_change(&c.change)?;
         if !seen.insert((c.effect, c.change.layer())) {
             return Err(LayerError::DuplicateComponent);
         }
@@ -188,70 +231,130 @@ pub fn evaluate(
             .map(|c| (c.effect, c))
             .collect();
         while !pending.is_empty() {
-            // A cycle is ignored only within its strongly connected component:
-            // downstream dependents must still wait for the entire cycle.
-            let ready = pending
+            let mut inferred: Vec<Component> = pending.values().map(|c| (*c).clone()).collect();
+            // Supported selectors/guards never inspect P/T. Do not evaluate
+            // hypothetical arithmetic orders merely to discover dependencies.
+            if infer && layer < Layer::BaseStats {
+                for first in &mut inferred {
+                    let before = plan(first, &values, &started, &affected_sets);
+                    for second in pending
+                        .values()
+                        .filter(|second| second.effect != first.effect)
+                    {
+                        let mut after = values.clone();
+                        if let Some(ids) = plan(second, &values, &started, &affected_sets) {
+                            for id in ids {
+                                second.change.apply(after.get_mut(&id).unwrap())?;
+                            }
+                        }
+                        if before != plan(first, &after, &started, &affected_sets) {
+                            first.depends_on.insert(second.effect);
+                        }
+                    }
+                }
+            }
+            let graph: BTreeMap<_, _> = inferred.iter().map(|c| (c.effect, c)).collect();
+
+            // Ignore a cycle only within its strongly connected component;
+            // all external prerequisites of every member must be satisfied.
+            let ready = graph
                 .values()
                 .filter(|c| {
-                    let group = cycle_group(&pending, c.effect);
+                    let group = cycle_group(&graph, c.effect);
                     group.iter().all(|id| {
-                        pending[id].depends_on.iter().all(|dependency| {
+                        graph[id].depends_on.iter().all(|dependency| {
                             !pending.contains_key(dependency) || group.contains(dependency)
                         })
                     })
                 })
                 .min_by_key(|c| (c.timestamp, c.effect))
                 .unwrap();
-            let root = ready.effect;
-            let mut group: Vec<_> = pending
-                .values()
-                .filter(|c| {
-                    reaches(&pending, root, c.effect, &mut BTreeSet::new())
-                        && reaches(&pending, c.effect, root, &mut BTreeSet::new())
-                })
-                .copied()
-                .collect();
-            group.sort_by_key(|c| (c.timestamp, c.effect));
-            for c in group {
-                pending.remove(&c.effect);
-                if !started.contains(&c.effect)
-                    && c.source
-                        .as_ref()
-                        .is_some_and(|(id, a)| !values[id].abilities.contains(a))
-                {
-                    continue;
-                }
-                let source_controller = c.source.as_ref().map(|(id, _)| values[id].controller);
-                // Freeze the affected set for this component before mutating objects.
-                let affected: Vec<_> = values
-                    .iter()
-                    .filter(|(id, v)| match c.affected {
-                        Affected::Object(target) => **id == target,
-                        Affected::Type(t) => v.types.contains(&t),
-                        Affected::CreaturesControlledBySource => {
-                            Some(v.controller) == source_controller
-                                && v.types.contains(&CardType::Creature)
-                        }
-                    })
-                    .map(|(id, _)| *id)
-                    .collect();
-                let affected = affected_sets.entry(c.effect).or_insert(affected).clone();
-                started.insert(c.effect);
-                for id in affected {
-                    let value = values.get_mut(&id).unwrap();
-                    if let (Change::ModifyStats(p, t), Some((power, toughness))) =
-                        (&c.change, value.stats)
-                        && (power.checked_add(i32::from(*p)).is_none()
-                            || toughness.checked_add(i32::from(*t)).is_none())
-                    {
-                        return Err(LayerError::StatOverflow);
-                    }
-                    c.change.apply(value);
-                }
+            // Even a cycle releases only one effect. CR 613.8c requires a new
+            // dependency graph after each application; a cycle may then break.
+            let c = *ready;
+            pending.remove(&c.effect);
+            let Some(affected) = plan(c, &values, &started, &affected_sets) else {
+                continue;
+            };
+            let affected = affected_sets.entry(c.effect).or_insert(affected).clone();
+            started.insert(c.effect);
+            for id in affected {
+                let value = values.get_mut(&id).unwrap();
+                c.change.apply(value)?;
             }
         }
     }
     Ok(values)
+}
+fn plan(
+    c: &Component,
+    values: &BTreeMap<ObjectId, Characteristics>,
+    started: &BTreeSet<u64>,
+    sets: &BTreeMap<u64, Vec<ObjectId>>,
+) -> Option<Vec<ObjectId>> {
+    if let Some(ids) = sets.get(&c.effect) {
+        return Some(ids.clone());
+    }
+    if !started.contains(&c.effect)
+        && c.source
+            .as_ref()
+            .is_some_and(|(id, a)| !values[id].abilities.contains(a))
+    {
+        return None;
+    }
+    let source_controller = c.source.as_ref().map(|(id, _)| values[id].controller);
+    Some(
+        values
+            .iter()
+            .filter(|(id, v)| match &c.affected {
+                Affected::Object(target) => **id == *target,
+                Affected::Objects(ids) => ids.contains(id),
+                Affected::Matching {
+                    zone,
+                    card_type,
+                    color,
+                    controller,
+                } => {
+                    v.zone == *zone
+                        && card_type.is_none_or(|t| v.types.contains(&t))
+                        && color.is_none_or(|c| v.colors.contains(&c))
+                        && controller.is_none_or(|p| v.controller == p)
+                }
+                Affected::Type(t) => v.types.contains(t),
+                Affected::CreaturesControlledBySource => {
+                    v.zone == Zone::Battlefield
+                        && Some(v.controller) == source_controller
+                        && v.types.contains(&CardType::Creature)
+                }
+            })
+            .map(|(id, _)| *id)
+            .collect(),
+    )
+}
+pub(super) fn validate_change(change: &Change) -> Result<(), LayerError> {
+    if let Change::Batch(changes) = change {
+        let Some(first) = changes.first() else {
+            return Err(LayerError::InvalidChange);
+        };
+        for child in changes {
+            validate_change(child)?;
+            if child.layer() != first.layer() {
+                return Err(LayerError::InvalidChange);
+            }
+        }
+    }
+    Ok(())
+}
+pub(super) fn grouped(changes: &[Change]) -> Result<Vec<Change>, LayerError> {
+    let mut groups: BTreeMap<Layer, Vec<Change>> = BTreeMap::new();
+    for change in changes {
+        validate_change(change)?;
+        groups
+            .entry(change.layer())
+            .or_default()
+            .push(change.clone());
+    }
+    Ok(groups.into_values().map(Change::Batch).collect())
 }
 fn cycle_group(pending: &BTreeMap<u64, &Component>, root: u64) -> BTreeSet<u64> {
     pending
@@ -285,6 +388,7 @@ mod tests {
         [(
             ObjectId(1),
             Characteristics {
+                zone: Zone::Battlefield,
                 name: "Gideon Jura".into(),
                 controller: Player::One,
                 types: [CardType::Planeswalker].into(),
@@ -340,7 +444,7 @@ mod tests {
         assert_eq!(evaluate(&b, &effects).unwrap()[&ObjectId(1)].stats, None);
     }
     #[test]
-    fn dependencies_override_timestamps_and_cycles_do_not_release_dependents() {
+    fn dependencies_override_timestamps_and_reconsider_cycle_dependents() {
         let mut red = component(1, 10, Change::Colors([Color::Red].into()));
         let mut blue = component(2, 20, Change::Colors([Color::Blue].into()));
         red.depends_on.insert(2);
@@ -351,9 +455,12 @@ mod tests {
         blue.depends_on.insert(1);
         let mut green = component(3, 0, Change::Colors([Color::Green].into()));
         green.depends_on.insert(1);
+        // Red applies first in the loop. Green depends only on Red, so it is
+        // now ready alongside Blue; Green's earlier timestamp puts it before
+        // Blue. It must not wait for an already-broken whole cycle (613.8c).
         assert_eq!(
             evaluate(&base(), &[green, blue, red]).unwrap()[&ObjectId(1)].colors,
-            [Color::Green].into()
+            [Color::Blue].into()
         );
     }
     #[test]

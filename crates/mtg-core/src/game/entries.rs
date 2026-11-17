@@ -154,7 +154,7 @@ pub(super) fn detect_entry(
 
 fn suppressed(defs: &Definitions, s: &Snapshot, types: &BTreeSet<CardType>) -> bool {
     s.state.objects.values().any(|o| {
-        if o.zone != Zone::Battlefield {
+        if o.zone != Zone::Battlefield || !continuous::printed_abilities(defs, &s.state, o.id) {
             return false;
         }
         let Some(abilities) = defs[&o.card].static_abilities() else {
@@ -175,13 +175,14 @@ fn suppressed(defs: &Definitions, s: &Snapshot, types: &BTreeSet<CardType>) -> b
 }
 
 fn detect_batch(defs: &Definitions, s: &mut Snapshot, entered: &[ObjectId]) -> Result<(), Error> {
+    continuous::refresh(defs, s)?;
     let mut detected = vec![];
     for id in entered {
         let object = s.state.objects.get(id).ok_or(Error::Object)?;
         if object.zone != Zone::Battlefield {
             return Err(Error::IllegalObject);
         }
-        let types = defs[&object.card].card_types();
+        let types = continuous::types(defs, &s.state, *id);
         if suppressed(defs, s, &types) {
             continue;
         }
@@ -198,15 +199,15 @@ fn detect_batch(defs: &Definitions, s: &mut Snapshot, entered: &[ObjectId]) -> R
             | Definition::TokenCreature { abilities, .. } => abilities.enter_triggers.clone(),
             _ => vec![],
         };
-        for trigger in own {
+        for trigger in own
+            .into_iter()
+            .filter(|_| continuous::printed_abilities(defs, &s.state, *id))
+        {
             detected.push((*id, object.card.clone(), object.controller, trigger));
         }
-        for source in s
-            .state
-            .objects
-            .values()
-            .filter(|o| o.zone == Zone::Battlefield)
-        {
+        for source in s.state.objects.values().filter(|o| {
+            o.zone == Zone::Battlefield && continuous::printed_abilities(defs, &s.state, o.id)
+        }) {
             let watchers = match &defs[&source.card] {
                 Definition::Creature { abilities, .. }
                 | Definition::TokenCreature { abilities, .. } => &abilities.entry_watchers,

@@ -1,0 +1,9 @@
+   Compiling mtg-core v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.70s
+     Running unittests src/lib.rs (target/debug/deps/mtg_core-321a3ca29abd93b9)
+
+running 1 test
+test game::continuous::tests::runtime_reconsiders_dependencies_after_each_effect_in_a_loop ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 261 filtered out; finished in 0.03s
+

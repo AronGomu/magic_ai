@@ -1,0 +1,682 @@
+//! Authoritative continuous effects. Instances, source identities and clocks live
+//! in State (and therefore Snapshot and ordinary replay hashes), never in a UI.
+use super::*;
+use layers::{Affected, Change, Characteristics, Component};
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Selection {
+    Object(ObjectId),
+    Source,
+    CreaturesYouControl,
+    Matching {
+        zone: Zone,
+        card_type: Option<CardType>,
+        color: Option<Color>,
+        controller: Option<Player>,
+    },
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Duration {
+    UntilCleanup,
+    UntilSourceLeaves,
+    Indefinite,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StaticEffect {
+    pub selection: Selection,
+    pub changes: Vec<Change>,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+struct Instance {
+    id: u64,
+    timestamp: u64,
+    source: ObjectId,
+    targets: BTreeSet<ObjectId>,
+    changes: Vec<Change>,
+    duration: Duration,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+struct ObjectStamp {
+    timestamp: u64,
+    attachment: Option<ObjectId>,
+    ids: BTreeMap<String, u64>,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub(crate) struct Runtime {
+    clock: u64,
+    next_id: u64,
+    effects: Vec<Instance>,
+    objects: BTreeMap<ObjectId, ObjectStamp>,
+    bases: BTreeMap<ObjectId, Player>,
+    controlled: BTreeSet<ObjectId>,
+}
+fn error(e: layers::LayerError) -> Error {
+    Error::Unsupported(format!("invalid continuous effect: {e:?}"))
+}
+pub(super) fn validate(changes: &[Change]) -> Result<(), Error> {
+    if changes.is_empty() {
+        return Err(Error::Unsupported("empty continuous effect".into()));
+    }
+    layers::grouped(changes).map_err(error)?;
+    fn ability(c: &Change) -> bool {
+        match c {
+            Change::Batch(v) => v.iter().all(ability),
+            Change::Ability(a) | Change::LoseAbility(a) => {
+                serde_json::from_value::<Keyword>(serde_json::Value::String(a.clone())).is_ok()
+            }
+            _ => true,
+        }
+    }
+    if !changes.iter().all(ability) {
+        return Err(Error::Unsupported(
+            "only modeled keyword abilities may be granted or individually removed".into(),
+        ));
+    }
+    Ok(())
+}
+impl Runtime {
+    fn tick(&mut self) -> Result<u64, Error> {
+        self.clock = self.clock.checked_add(1).ok_or(Error::Capacity)?;
+        Ok(self.clock)
+    }
+    fn identity(&mut self) -> Result<u64, Error> {
+        self.next_id = self.next_id.checked_add(1).ok_or(Error::Capacity)?;
+        Ok(self.next_id)
+    }
+}
+fn active(defs: &Definitions, state: &State) -> bool {
+    !state.layers.effects.is_empty() || defs.has_continuous_effects()
+}
+fn affected(selection: &Selection, source: ObjectId) -> Affected {
+    match selection {
+        Selection::Object(id) => Affected::Object(*id),
+        Selection::Source => Affected::Object(source),
+        Selection::CreaturesYouControl => Affected::CreaturesControlledBySource,
+        Selection::Matching {
+            zone,
+            card_type,
+            color,
+            controller,
+        } => Affected::Matching {
+            zone: *zone,
+            card_type: *card_type,
+            color: *color,
+            controller: *controller,
+        },
+    }
+}
+fn selected(
+    selection: &Selection,
+    source: ObjectId,
+    actor: Player,
+    values: &BTreeMap<ObjectId, Characteristics>,
+) -> BTreeSet<ObjectId> {
+    values
+        .iter()
+        .filter(|(id, v)| match selection {
+            Selection::Object(target) => **id == *target,
+            Selection::Source => **id == source,
+            Selection::CreaturesYouControl => {
+                v.zone == Zone::Battlefield
+                    && v.controller == actor
+                    && v.types.contains(&CardType::Creature)
+            }
+            Selection::Matching {
+                zone,
+                card_type,
+                color,
+                controller,
+            } => {
+                v.zone == *zone
+                    && card_type.is_none_or(|t| v.types.contains(&t))
+                    && color.is_none_or(|c| v.colors.contains(&c))
+                    && controller.is_none_or(|p| v.controller == p)
+            }
+        })
+        .map(|(id, _)| *id)
+        .collect()
+}
+pub(super) fn install(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    source: ObjectId,
+    actor: Player,
+    selection: Selection,
+    changes: Vec<Change>,
+    duration: Duration,
+) -> Result<(), Error> {
+    validate(&changes)?;
+    if duration == Duration::UntilSourceLeaves
+        && !s
+            .state
+            .objects
+            .get(&source)
+            .is_some_and(|o| o.zone == Zone::Battlefield)
+    {
+        // CR 611.2b: an already-ended source lifetime never starts.
+        return Ok(());
+    }
+    let values = evaluate_state(defs, &s.state)?;
+    let targets = selected(&selection, source, actor, &values);
+    let id = s.state.layers.identity()?;
+    let timestamp = s.state.layers.tick()?;
+    s.state.layers.effects.push(Instance {
+        id,
+        timestamp,
+        source,
+        targets,
+        changes,
+        duration,
+    });
+    refresh(defs, s)
+}
+pub(super) fn record_control(
+    s: &mut Snapshot,
+    source: ObjectId,
+    target: ObjectId,
+    controller: Player,
+) -> Result<(), Error> {
+    let base = s.state.objects[&target].controller;
+    let id = s
+        .state
+        .layers
+        .next_id
+        .checked_add(1)
+        .ok_or(Error::Capacity)?;
+    let timestamp = s.state.layers.clock.checked_add(1).ok_or(Error::Capacity)?;
+    s.state.layers.bases.entry(target).or_insert(base);
+    s.state.layers.next_id = id;
+    s.state.layers.clock = timestamp;
+    s.state.layers.effects.push(Instance {
+        id,
+        timestamp,
+        source,
+        targets: [target].into(),
+        changes: vec![Change::Control(controller)],
+        duration: Duration::Indefinite,
+    });
+    Ok(())
+}
+pub(super) fn tap_ready(defs: &Definitions, s: &Snapshot, id: ObjectId) -> bool {
+    characteristics::creature_stats(defs, &s.state, id).is_none()
+        || !s.tap_unready.contains(&id)
+        || characteristics::has_keyword(defs, &s.state, id, Keyword::Haste)
+}
+pub(super) fn attachment_timestamp(s: &mut Snapshot, source: ObjectId) {
+    s.state.layers.objects.remove(&source);
+}
+pub(super) fn cleanup(s: &mut Snapshot) {
+    s.state
+        .layers
+        .effects
+        .retain(|e| e.duration != Duration::UntilCleanup);
+}
+pub(super) fn refresh(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
+    let live: BTreeSet<_> = s.state.objects.keys().copied().collect();
+    s.state.layers.effects.retain(|e| {
+        e.targets.iter().any(|id| live.contains(id))
+            && (e.duration != Duration::UntilSourceLeaves
+                || s.state
+                    .objects
+                    .get(&e.source)
+                    .is_some_and(|o| o.zone == Zone::Battlefield))
+    });
+    s.state.layers.controlled.retain(|id| live.contains(id));
+    s.state.layers.bases.retain(|id, _| live.contains(id));
+    s.state.layers.objects.retain(|id, _| {
+        s.state
+            .objects
+            .get(id)
+            .is_some_and(|o| o.zone == Zone::Battlefield)
+    });
+    for o in s.state.objects.values() {
+        if o.zone != Zone::Battlefield {
+            continue;
+        }
+        s.state.layers.bases.entry(o.id).or_insert(o.controller);
+        if !s.state.layers.objects.contains_key(&o.id) && s.turn.is_some() {
+            s.tap_unready.insert(o.id);
+        }
+        let stale = s
+            .state
+            .layers
+            .objects
+            .get(&o.id)
+            .is_none_or(|stamp| stamp.attachment != o.attached_to);
+        if stale {
+            let timestamp = s.state.layers.tick()?;
+            let mut ids = BTreeMap::new();
+            for key in [
+                "conditional".to_string(),
+                "equipment".into(),
+                "anthem".into(),
+                "adjustments".into(),
+            ]
+            .into_iter()
+            .chain((0..defs.continuous_effects(&o.card).len()).map(|i| format!("definition:{i}")))
+            {
+                ids.insert(key, s.state.layers.identity()?);
+            }
+            s.state.layers.objects.insert(
+                o.id,
+                ObjectStamp {
+                    timestamp,
+                    attachment: o.attached_to,
+                    ids,
+                },
+            );
+        }
+    }
+    if !active(defs, &s.state) && s.state.layers.controlled.is_empty() {
+        return Ok(());
+    }
+    let values = evaluate_state(defs, &s.state)?;
+    for (id, value) in values {
+        if s.state.objects[&id].zone != Zone::Battlefield {
+            continue;
+        }
+        if s.state
+            .layers
+            .bases
+            .get(&id)
+            .is_some_and(|p| *p != value.controller)
+        {
+            s.state.layers.controlled.insert(id);
+        } else {
+            s.state.layers.controlled.remove(&id);
+        }
+        control::materialize(s, id, value.controller);
+    }
+    Ok(())
+}
+fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics> {
+    state
+        .objects
+        .values()
+        .map(|o| {
+            let def = &defs[&o.card];
+            let mut abilities = BTreeSet::from(["printed".into()]);
+            if def.has_flash() {
+                abilities.insert("Flash".into());
+            }
+            if let Definition::Creature { keywords, .. }
+            | Definition::TokenCreature { keywords, .. } = def
+            {
+                abilities.extend(keywords.iter().map(|k| format!("{k:?}")));
+            }
+            let mut subtypes = defs.creature_subtypes(&o.card);
+            if matches!(def, Definition::Equipment { .. }) {
+                subtypes.insert("Equipment".into());
+            }
+            if matches!(def, Definition::Class { .. }) {
+                subtypes.insert("Class".into());
+            }
+            subtypes.extend(o.added_subtypes.iter().cloned());
+            match def {
+                Definition::TypedLand { types } | Definition::TriggeredLand { types, .. } => {
+                    subtypes.extend(types.iter().map(|t| format!("{t:?}")))
+                }
+                Definition::BasicLand { mana } => {
+                    for t in [
+                        BasicLandType::Plains,
+                        BasicLandType::Island,
+                        BasicLandType::Swamp,
+                        BasicLandType::Mountain,
+                        BasicLandType::Forest,
+                    ] {
+                        if t.mana() == *mana {
+                            subtypes.insert(format!("{t:?}"));
+                        }
+                    }
+                }
+                _ => {}
+            }
+            let mut supertypes = BTreeSet::new();
+            if matches!(def, Definition::BasicLand { .. }) {
+                supertypes.insert("Basic".into());
+            }
+            if defs.is_legendary(&o.card) {
+                supertypes.insert("Legendary".into());
+            }
+            (
+                o.id,
+                Characteristics {
+                    zone: o.zone,
+                    name: o.card.clone(),
+                    controller: state
+                        .layers
+                        .bases
+                        .get(&o.id)
+                        .copied()
+                        .unwrap_or(o.controller),
+                    types: def.card_types(),
+                    supertypes,
+                    subtypes,
+                    colors: defs.colors(&o.card),
+                    abilities,
+                    stats: match def {
+                        Definition::Creature { stats, .. }
+                        | Definition::TokenCreature { stats, .. }
+                        | Definition::CreatureFixture { stats } => Some(match stats {
+                            Stats::Fixed { power, toughness } => {
+                                (i32::from(*power), i32::from(*toughness))
+                            }
+                            Stats::GraveyardCardTypes {
+                                power_offset,
+                                toughness_offset,
+                            } => {
+                                let n = state
+                                    .objects
+                                    .values()
+                                    .filter(|o| {
+                                        o.zone == Zone::Graveyard && !o.token && !o.spell_copy
+                                    })
+                                    .flat_map(|o| defs[&o.card].card_types())
+                                    .collect::<BTreeSet<_>>()
+                                    .len() as i32;
+                                (
+                                    n + i32::from(*power_offset),
+                                    n + i32::from(*toughness_offset),
+                                )
+                            }
+                        }),
+                        _ => None,
+                    },
+                },
+            )
+        })
+        .collect()
+}
+fn add(
+    components: &mut Vec<Component>,
+    id: u64,
+    timestamp: u64,
+    source: Option<(ObjectId, String)>,
+    affected: Affected,
+    changes: &[Change],
+) -> Result<(), Error> {
+    for change in layers::grouped(changes).map_err(error)? {
+        components.push(Component {
+            effect: id,
+            timestamp,
+            source: source.clone(),
+            affected: affected.clone(),
+            change,
+            depends_on: BTreeSet::new(),
+        });
+    }
+    Ok(())
+}
+fn evaluate_state(
+    defs: &Definitions,
+    state: &State,
+) -> Result<BTreeMap<ObjectId, Characteristics>, Error> {
+    let mut base = base(defs, state);
+    let mut components = vec![];
+    for e in state.layers.effects.iter().filter(|e| {
+        e.duration != Duration::UntilSourceLeaves
+            || state
+                .objects
+                .get(&e.source)
+                .is_some_and(|o| o.zone == Zone::Battlefield)
+    }) {
+        let targets = e
+            .targets
+            .iter()
+            .filter(|id| state.objects.contains_key(id))
+            .copied()
+            .collect();
+        add(
+            &mut components,
+            e.id,
+            e.timestamp,
+            None,
+            Affected::Objects(targets),
+            &e.changes,
+        )?;
+    }
+    for (id, stamp) in &state.layers.objects {
+        let Some(object) = state
+            .objects
+            .get(id)
+            .filter(|o| o.zone == Zone::Battlefield)
+        else {
+            continue;
+        };
+        for (i, effect) in defs.continuous_effects(&object.card).iter().enumerate() {
+            add(
+                &mut components,
+                stamp.ids[&format!("definition:{i}")],
+                stamp.timestamp,
+                Some((*id, "printed".into())),
+                affected(&effect.selection, *id),
+                &effect.changes,
+            )?;
+        }
+    }
+    let types = layers::evaluate_runtime(&base, &components).map_err(error)?;
+    let grave = |owner: Option<Player>| {
+        state
+            .objects
+            .values()
+            .filter(|o| {
+                o.zone == Zone::Graveyard
+                    && !o.token
+                    && !o.spell_copy
+                    && owner.is_none_or(|p| o.owner == p)
+            })
+            .flat_map(|o| types[&o.id].types.iter().copied())
+            .collect::<BTreeSet<_>>()
+    };
+    for object in state.objects.values() {
+        let id = object.id;
+        let def = &defs[&object.card];
+        let stats = match def {
+            Definition::Creature { stats, .. }
+            | Definition::TokenCreature { stats, .. }
+            | Definition::CreatureFixture { stats } => Some(stats),
+            _ => None,
+        };
+        if let Some(stats) = stats {
+            base.get_mut(&id).unwrap().stats = Some(match stats {
+                Stats::Fixed { power, toughness } => (i32::from(*power), i32::from(*toughness)),
+                Stats::GraveyardCardTypes {
+                    power_offset,
+                    toughness_offset,
+                } => {
+                    let n = if types[&id].abilities.contains("printed") {
+                        grave(None).len() as i32
+                    } else {
+                        0
+                    };
+                    (
+                        n + i32::from(*power_offset),
+                        n + i32::from(*toughness_offset),
+                    )
+                }
+            });
+        }
+        if object.zone != Zone::Battlefield {
+            continue;
+        }
+        let Some(stamp) = state.layers.objects.get(&id) else {
+            continue;
+        };
+        if let Definition::Creature { abilities, .. } | Definition::TokenCreature { abilities, .. } =
+            def
+            && let Some(effect) = &abilities.conditional
+        {
+            let grave = grave(Some(types[&id].controller));
+            let enabled = match &effect.condition {
+                Condition::ControllerGraveyardContains { types } => types.is_subset(&grave),
+                Condition::ControllerGraveyardCardTypes { minimum } => grave.len() >= *minimum,
+            };
+            if enabled {
+                let mut changes = vec![Change::ModifyStats(effect.power, effect.toughness)];
+                changes.extend(
+                    effect
+                        .keywords
+                        .iter()
+                        .map(|k| Change::Ability(format!("{k:?}"))),
+                );
+                add(
+                    &mut components,
+                    stamp.ids["conditional"],
+                    stamp.timestamp,
+                    Some((id, "printed".into())),
+                    Affected::Object(id),
+                    &changes,
+                )?;
+            }
+        }
+        if let Definition::Equipment {
+            power,
+            toughness,
+            keywords,
+            ..
+        } = def
+            && let Some(target) = object.attached_to
+        {
+            let mut changes = vec![Change::ModifyStats(*power, *toughness)];
+            changes.extend(keywords.iter().map(|k| Change::Ability(format!("{k:?}"))));
+            add(
+                &mut components,
+                stamp.ids["equipment"],
+                stamp.timestamp,
+                Some((id, "printed".into())),
+                Affected::Object(target),
+                &changes,
+            )?;
+        }
+        if let Some([p, t]) = defs.controller_anthem(&object.card) {
+            add(
+                &mut components,
+                stamp.ids["anthem"],
+                stamp.timestamp,
+                Some((id, "printed".into())),
+                Affected::CreaturesControlledBySource,
+                &[Change::ModifyStats(p, t)],
+            )?;
+        }
+        // Counters and resolving prowess bonuses are independent of the ability
+        // that produced them; losing prowess does not erase an existing bonus.
+        let n = object
+            .counters
+            .get(&crate::CounterKind::PlusOnePlusOne)
+            .copied()
+            .unwrap_or(0);
+        let p = i32::from(n) + i32::from(object.temporary_stats[0]);
+        let t = i32::from(n) + i32::from(object.temporary_stats[1]);
+        if p != 0 || t != 0 {
+            // Split counters from i16 temporary bonuses to retain full u16 range.
+            let mut changes = vec![Change::ModifyStats(
+                object.temporary_stats[0],
+                object.temporary_stats[1],
+            )];
+            let mut remaining = u32::from(n);
+            while remaining > 0 {
+                let chunk = remaining.min(i16::MAX as u32) as i16;
+                changes.push(Change::ModifyStats(chunk, chunk));
+                remaining -= chunk as u32;
+            }
+            add(
+                &mut components,
+                stamp.ids["adjustments"],
+                stamp.timestamp,
+                None,
+                Affected::Object(id),
+                &changes,
+            )?;
+        }
+    }
+    let mut values = layers::evaluate_runtime(&base, &components).map_err(error)?;
+    for (id, value) in &mut values {
+        if value.zone != Zone::Battlefield && value.controller != state.objects[id].controller {
+            return Err(Error::Unsupported(
+                "non-battlefield control effects are not supported".into(),
+            ));
+        }
+        if value.types.contains(&CardType::Creature) {
+            value.stats.get_or_insert((0, 0));
+        } else {
+            value.stats = None;
+        }
+    }
+    Ok(values)
+}
+pub(super) fn current(defs: &Definitions, state: &State, id: ObjectId) -> Option<Characteristics> {
+    if !active(defs, state) {
+        return None;
+    }
+    evaluate_state(defs, state)
+        .expect("validated persisted continuous effects")
+        .remove(&id)
+}
+pub(super) fn printed_abilities(defs: &Definitions, state: &State, id: ObjectId) -> bool {
+    current(defs, state, id).is_none_or(|v| v.abilities.contains("printed"))
+}
+pub(super) fn types(defs: &Definitions, state: &State, id: ObjectId) -> BTreeSet<CardType> {
+    current(defs, state, id)
+        .map(|v| v.types)
+        .unwrap_or_else(|| defs[&state.objects[&id].card].card_types())
+}
+pub(super) fn colors(defs: &Definitions, state: &State, id: ObjectId) -> BTreeSet<Color> {
+    current(defs, state, id)
+        .map(|v| v.colors)
+        .unwrap_or_else(|| defs.colors(&state.objects[&id].card))
+}
+pub(super) fn nonbasic(defs: &Definitions, state: &State, id: ObjectId) -> bool {
+    current(defs, state, id)
+        .map(|v| v.types.contains(&CardType::Land) && !v.supertypes.contains("Basic"))
+        .unwrap_or_else(|| defs[&state.objects[&id].card].is_nonbasic_land())
+}
+pub(super) fn visible(
+    defs: &Definitions,
+    state: &State,
+    actor: Player,
+) -> BTreeMap<ObjectId, Characteristics> {
+    let values = if active(defs, state) {
+        evaluate_state(defs, state).expect("validated persisted continuous effects")
+    } else {
+        let mut values = base(defs, state);
+        for (id, v) in &mut values {
+            if state.objects[id].zone == Zone::Battlefield {
+                v.stats = characteristics::creature_stats(defs, state, *id);
+            }
+            if state.objects[id].zone == Zone::Battlefield {
+                let object = &state.objects[id];
+                if let Definition::Creature { abilities, .. }
+                | Definition::TokenCreature { abilities, .. } = &defs[&object.card]
+                    && let Some(effect) = &abilities.conditional
+                    && effect.condition.evaluate(defs, state, object.controller)
+                {
+                    v.abilities
+                        .extend(effect.keywords.iter().map(|k| format!("{k:?}")));
+                }
+                for equipment in state
+                    .objects
+                    .values()
+                    .filter(|e| e.zone == Zone::Battlefield && e.attached_to == Some(*id))
+                {
+                    if let Definition::Equipment { keywords, .. } = &defs[&equipment.card] {
+                        v.abilities
+                            .extend(keywords.iter().map(|k| format!("{k:?}")));
+                    }
+                }
+            }
+        }
+        values
+    };
+    values
+        .into_iter()
+        .filter(|(id, _)| {
+            let o = &state.objects[id];
+            !matches!(o.zone, Zone::Library | Zone::Hand)
+                || o.zone == Zone::Hand && o.owner == actor
+        })
+        .collect()
+}
+
+#[cfg(test)]
+#[path = "continuous_tests.rs"]
+mod tests;

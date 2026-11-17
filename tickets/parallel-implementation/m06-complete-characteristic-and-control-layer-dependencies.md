@@ -30,3 +30,15 @@ execution receipts linked there. All acceptance boxes remain open: general
 runtime layer installation, affected consumer routing and the listed native
 lifecycle comparisons are pending. No historical seal, card or deck status is
 changed, and this does not close M03D's exact-original obligations.
+
+## Authoritative integration continuation
+
+The [runtime integration report](../../docs/m06-integration/REPORT.md) supersedes
+the disconnected-runtime limitation of the first handoff for the implemented
+boundary. Normal resolving instructions/targeted effects now create persisted
+instances and timestamps, infer supported dependencies, handle duration/zone
+identity and control readiness, and drive the named characteristic consumers.
+Both ordinary observations and schema-43 replay are exercised by paid Game
+actions and an independent ten-checkpoint XMage comparison. Exact final receipts,
+retained failures and the remaining general/off-mirror matrix are linked there.
+No whole-card, deck, M03D exact-original or full-M06 qualification is granted.

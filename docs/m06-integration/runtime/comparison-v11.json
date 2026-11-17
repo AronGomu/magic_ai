@@ -1,0 +1,11 @@
+{
+  "exact_runtime_intermediate": true,
+  "seats": 2,
+  "checkpoints_per_seat": 5,
+  "ordinary_replay_schema": 43,
+  "original_translation_credit": 0,
+  "card_qualification_credit": 0,
+  "native_receipt_sha256": "ff99eccc5adf86964c2b325346f03467e263fa2a99c4bdb332625c01b8867a17",
+  "rust_receipt_sha256": "34cd426add3cae4c6fad5780aa6a59b727d888b9a130d4b8c45c8927635f49a6",
+  "rust_result_receipt_sha256": "6acf5e04d6e5d272fe78d09a258a5ef113b6daade17ea8c91a0f5d539f06b19e"
+}

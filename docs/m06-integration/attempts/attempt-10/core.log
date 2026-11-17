@@ -1,0 +1,35 @@
+   Compiling mtg-core v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.32s
+     Running unittests src/lib.rs (target/debug/deps/mtg_core-321a3ca29abd93b9)
+
+running 5 tests
+
+thread 'game::continuous::tests::identity_clock_exhaustion_and_invalid_keyword_are_atomic_actions' (1046854) panicked at crates/mtg-core/src/game/continuous_tests.rs:291:6:
+called `Result::unwrap()` on an `Err` value: Unsupported("body is a damage-only fixture")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'game::continuous::tests::runtime_clock_exhaustion_rolls_back_resolution' (1046855) panicked at crates/mtg-core/src/game/continuous_tests.rs:317:6:
+called `Result::unwrap()` on an `Err` value: Unsupported("body is a damage-only fixture")
+
+thread 'game::continuous::tests::source_lifetime_control_reverts_and_never_restores_readiness' (1046858) panicked at crates/mtg-core/src/game/continuous_tests.rs:233:6:
+called `Result::unwrap()` on an `Err` value: Unsupported("body is a damage-only fixture")
+
+thread 'game::continuous::tests::runtime_removes_static_ability_then_reapplies_resolving_grant' (1046857) panicked at crates/mtg-core/src/game/continuous_tests.rs:188:6:
+called `Result::unwrap()` on an `Err` value: Unsupported("body is a damage-only fixture")
+test game::continuous::tests::source_lifetime_control_reverts_and_never_restores_readiness ... FAILED
+test game::continuous::tests::runtime_clock_exhaustion_rolls_back_resolution ... FAILED
+test game::continuous::tests::identity_clock_exhaustion_and_invalid_keyword_are_atomic_actions ... FAILED
+test game::continuous::tests::runtime_removes_static_ability_then_reapplies_resolving_grant ... FAILED
+test game::continuous::tests::runtime_discovers_type_dependency_in_both_timestamp_orders ... ok
+
+failures:
+
+failures:
+    game::continuous::tests::identity_clock_exhaustion_and_invalid_keyword_are_atomic_actions
+    game::continuous::tests::runtime_clock_exhaustion_rolls_back_resolution
+    game::continuous::tests::runtime_removes_static_ability_then_reapplies_resolving_grant
+    game::continuous::tests::source_lifetime_control_reverts_and_never_restores_readiness
+
+test result: FAILED. 1 passed; 4 failed; 0 ignored; 0 measured; 250 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p mtg-core --lib`

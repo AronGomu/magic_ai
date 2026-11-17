@@ -1,0 +1,67 @@
+[
+  {
+    "checkpoint": 0,
+    "power": 2,
+    "toughness": 2,
+    "blue": false,
+    "green": true,
+    "flying": false,
+    "frog": false,
+    "creature": true,
+    "tapped_islands": 0,
+    "controller": "Two",
+    "stack_size": 0
+  },
+  {
+    "checkpoint": 1,
+    "power": 2,
+    "toughness": 2,
+    "blue": false,
+    "green": true,
+    "flying": true,
+    "frog": false,
+    "creature": true,
+    "tapped_islands": 1,
+    "controller": "Two",
+    "stack_size": 0
+  },
+  {
+    "checkpoint": 2,
+    "power": 1,
+    "toughness": 1,
+    "blue": true,
+    "green": false,
+    "flying": false,
+    "frog": true,
+    "creature": true,
+    "tapped_islands": 3,
+    "controller": "Two",
+    "stack_size": 0
+  },
+  {
+    "checkpoint": 3,
+    "power": 1,
+    "toughness": 1,
+    "blue": true,
+    "green": false,
+    "flying": true,
+    "frog": true,
+    "creature": true,
+    "tapped_islands": 4,
+    "controller": "Two",
+    "stack_size": 0
+  },
+  {
+    "checkpoint": 4,
+    "power": 2,
+    "toughness": 2,
+    "blue": false,
+    "green": true,
+    "flying": false,
+    "frog": false,
+    "creature": true,
+    "tapped_islands": 0,
+    "controller": "Two",
+    "stack_size": 0
+  }
+]

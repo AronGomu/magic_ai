@@ -1,0 +1,24 @@
+{
+  "command": [
+    "env",
+    "MAGIC_M06_RUNTIME_OUTPUT=/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration/rust-results-final",
+    "cargo",
+    "test",
+    "-p",
+    "mtg-replay",
+    "--test",
+    "m06_runtime",
+    "--test",
+    "m06_consumers",
+    "--",
+    "--nocapture"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794942548.4896297,
+  "source_manifest_sha256": "2376d96f6d9b06a27148eafef19bbcdfdeaa5a37e2d1f8bbdc1feb4065ec2aae",
+  "log_sha256": "d00ea7a5829dd126d211655751a39b2f2b785d479fd30ac3e82dce1d4528d26c",
+  "binaries": {
+    "artifacts/m06-integration/final-runtime-v2/binaries/debug/deps/m06_consumers-adcc559e89f19c3b": "e08a3f710624af8d17a07e0134c25c40d7c03257dd97c256d41ca5f603ae9dd7",
+    "artifacts/m06-integration/final-runtime-v2/binaries/debug/deps/m06_runtime-c5d0f41a747de178": "d8b8b6b4fb8a9b0331b7fd4e145ec92685aed1a93b6e99a5a2e287c32a82072e"
+  }
+}

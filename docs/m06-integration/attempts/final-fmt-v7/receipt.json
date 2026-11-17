@@ -1,0 +1,12 @@
+{
+  "command": [
+    "cargo",
+    "fmt",
+    "--all"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794944096.4770544,
+  "source_manifest_sha256": "ea810668c222e62cd9a20f6e54ffbe663e1bbfb407f1f4479ed47d134e976c5c",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "binaries": {}
+}

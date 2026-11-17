@@ -1,0 +1,27 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "mtg-desktop",
+    "--test",
+    "m01_live",
+    "--test",
+    "m02_live",
+    "--test",
+    "m03b_live"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794948681.6899922,
+  "source_manifest_sha256": "2fc72e2c46ffb4515e43a18d48d9ee78c9c5209f9efbeae2e542fc71d1bc152e",
+  "log_sha256": "d4356eeeee08921a8505f2452fab961ea464102d5d18932715fc0bbf0a114096",
+  "binaries": {
+    "artifacts/m06-integration/host-runtime-v10/binaries/debug/mtg-desktop-worker": "e65657c325140d4f73142f5d7bd316845136ef8996596c79f44fd17127c00df0",
+    "artifacts/m06-integration/host-runtime-v10/binaries/debug/mtg-desktop": "32e80101f09ef9f4aae1fe9a8aff7653483faabee6583f23ae872f1160c18db0",
+    "artifacts/m06-integration/host-runtime-v10/binaries/debug/deps/mtg_desktop_worker-a6a82fd23ee1aaa4": "e65657c325140d4f73142f5d7bd316845136ef8996596c79f44fd17127c00df0",
+    "artifacts/m06-integration/host-runtime-v10/binaries/debug/deps/mtg_desktop-2df7e5f8798864b9": "32e80101f09ef9f4aae1fe9a8aff7653483faabee6583f23ae872f1160c18db0",
+    "artifacts/m06-integration/host-runtime-v10/binaries/debug/deps/m02_live-f7eb22400e80a417": "bf6aa157b7d7ed26938fcba7e655574203159f4de7c1f1eeddce4b80bc3b2b0a",
+    "artifacts/m06-integration/host-runtime-v10/binaries/debug/deps/m01_live-5c75f41f639407c9": "7a495c6b2da291f929f1a91bf850a4b0fb1fa8b8f2f79ffec29c23316a9e4b4e",
+    "artifacts/m06-integration/host-runtime-v10/binaries/debug/deps/m03b_live-9a3208d0293ff9d2": "fc512d6546d6a422b3c199f13c97b48d12a785440813047726d5302e66d3d599"
+  }
+}

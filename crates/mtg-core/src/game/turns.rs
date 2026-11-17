@@ -533,7 +533,12 @@ fn creature_cost<'a>(
     permissions::require_origin(s, actor, id)?;
     match &defs[&object.card] {
         definition @ Definition::Creature { cost, .. } => {
-            if !sorcery_timing(s, actor) && !(s.turn.is_some() && definition.has_flash()) {
+            if !sorcery_timing(s, actor)
+                && !(s.turn.is_some()
+                    && continuous::current(defs, &s.state, id)
+                        .map(|v| v.abilities.contains("Flash"))
+                        .unwrap_or_else(|| definition.has_flash()))
+            {
                 return Err(Error::Timing);
             }
             Ok(cost)
@@ -687,6 +692,7 @@ fn begin_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     }
 }
 fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
+    continuous::cleanup(s);
     s.exile_play_permissions.clear();
     s.targeting_grants.clear();
     s.uncounterable_players.clear();

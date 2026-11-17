@@ -1,0 +1,9 @@
+{
+  "build_released": true,
+  "owned_processes": [],
+  "checked_at": "2026-11-17T20:59:20.331282+00:00",
+  "scope": "Owned Cargo/rustc/Maven/Qt, test binaries, desktop workers and M06 helpers; all checks headless.",
+  "remote_operations": 0,
+  "agents": 0,
+  "parent_review": "pending"
+}

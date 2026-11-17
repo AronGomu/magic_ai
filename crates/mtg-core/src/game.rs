@@ -39,6 +39,7 @@ pub use named::{
 mod divided;
 pub use divided::{DamageAllocation, DividedDamagePrompt};
 mod characteristics;
+pub mod continuous;
 pub mod layers;
 use characteristics::creature_stats;
 pub use characteristics::{Condition, ConditionalCreatureEffect, CreatureAbilities, DamageAmount};
@@ -134,6 +135,11 @@ impl ManaCost {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Effect {
+    ChangeCharacteristics {
+        target_type: Option<CardType>,
+        changes: Vec<layers::Change>,
+        duration: continuous::Duration,
+    },
     TargetPlayerDiscard {
         count: usize,
     },
@@ -522,6 +528,9 @@ pub struct Snapshot {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct View {
+    /// Current characteristics visible to this viewer, never opponent hidden zones.
+    #[serde(default)]
+    pub characteristics: BTreeMap<ObjectId, layers::Characteristics>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     pub loyalty_used: BTreeSet<ObjectId>,
     /// Union of public spell colors at cast time, indexed by casting player.
@@ -902,6 +911,7 @@ impl<'a> Game<'a> {
     }
     pub fn observe(&self, actor: Player) -> View {
         View {
+            characteristics: continuous::visible(self.definitions, &self.snapshot.state, actor),
             loyalty_used: self.snapshot.loyalty_used.clone(),
             battles: siege::visible(self.definitions, &self.snapshot),
             siege_cast: resolution::siege_prompt(self.definitions, &self.snapshot),
@@ -1207,16 +1217,15 @@ impl<'a> Game<'a> {
                 s.passes = 0;
             }
             Action::TapForMana { source } => {
-                let object = s.state.objects.get_mut(source).ok_or(Error::Object)?;
-                if object.zone != Zone::Battlefield || object.controller != actor || object.tapped {
+                let object = s.state.objects.get(source).ok_or(Error::Object)?;
+                if !matches!(self.definitions[&object.card], Definition::BasicLand { .. }) {
                     return Err(Error::IllegalObject);
                 }
-                let Definition::BasicLand { mana } = self.definitions[&object.card] else {
-                    return Err(Error::IllegalObject);
-                };
-                let pool = &mut s.mana[actor.index()][mana.index()];
-                *pool = pool.checked_add(1).ok_or(Error::Capacity)?;
-                object.tapped = true;
+                let prompt = mana::prompt(self.definitions, s, actor, *source)?;
+                if prompt.choices.len() != 1 {
+                    return Err(Error::Choice);
+                }
+                mana::activate(self.definitions, s, actor, *source, prompt.choices[0])?;
                 s.passes = 0;
             }
             Action::CastPaid {
@@ -1376,6 +1385,23 @@ impl<'a> Game<'a> {
                             if spell_target(self.definitions, s, &targeting_source, &effect, target)
                             {
                                 match effect {
+                                    Effect::ChangeCharacteristics {
+                                        changes, duration, ..
+                                    } => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        continuous::install(
+                                            self.definitions,
+                                            s,
+                                            ability_source.unwrap_or(spell.object),
+                                            spell.controller,
+                                            continuous::Selection::Object(id),
+                                            changes,
+                                            duration,
+                                        )?;
+                                    }
+
                                     Effect::DamageThen {
                                         amount,
                                         mut instructions,
@@ -1462,7 +1488,14 @@ impl<'a> Game<'a> {
                                                 "control change requires an ability source".into(),
                                             )
                                         })?;
-                                        control::gain(s, source, player);
+                                        if s.state
+                                            .objects
+                                            .get(&source)
+                                            .is_some_and(|o| o.zone == Zone::Battlefield)
+                                            && !control::gain(s, source, player)
+                                        {
+                                            return Err(Error::Capacity);
+                                        }
                                     }
                                     Effect::ExchangeControlOrSacrificeSource => {
                                         return Err(Error::Unsupported(
@@ -1523,10 +1556,10 @@ impl<'a> Game<'a> {
                                                     .mana_value()
                                                     <= limit
                                             }
-                                            Effect::DestroyIfColor { color } => self
-                                                .definitions
-                                                .colors(&s.state.objects[&id].card)
-                                                .contains(&color),
+                                            Effect::DestroyIfColor { color } => {
+                                                continuous::colors(self.definitions, &s.state, id)
+                                                    .contains(&color)
+                                            }
                                             _ => true,
                                         };
                                         if applies {
@@ -1708,9 +1741,7 @@ fn counter_target(
         return Err(Error::Target);
     };
     if let Effect::CounterIfColor { color } = effect
-        && !definitions
-            .colors(&s.state.objects.get(&id).ok_or(Error::Target)?.card)
-            .contains(color)
+        && !continuous::colors(definitions, &s.state, id).contains(color)
     {
         return Ok(());
     }
@@ -1749,6 +1780,9 @@ fn spell_target(
 }
 fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, target: Target) -> bool {
     match effect {
+        Effect::ChangeCharacteristics { target_type, .. } => {
+            matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield && target_type.is_none_or(|t|continuous::types(definitions,&s.state,id).contains(&t))))
+        }
         Effect::SearchGraveyardCardName => named_search::legal_target(definitions, s, target),
         Effect::TargetPlayerDiscard { .. }
         | Effect::LookAndDelayedDraw { .. }
@@ -1758,9 +1792,9 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         }
         Effect::ReturnLegendaryCreature => matches!(target, Target::Object(id)
             if creature_stats(definitions, &s.state, id).is_some()
-            && s.state.objects.get(&id).is_some_and(|o| definitions.is_legendary(&o.card))),
+            && s.state.objects.get(&id).is_some_and(|o| continuous::current(definitions,&s.state,id).map(|v|v.supertypes.contains("Legendary")).unwrap_or_else(||definitions.is_legendary(&o.card)))),
         Effect::ReturnGraveyardSpell => {
-            matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && !o.token && !o.spell_copy && characteristics::card_types(&definitions[&o.card]).iter().any(|t| matches!(t, CardType::Instant | CardType::Sorcery))))
+            matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && !o.token && !o.spell_copy && continuous::types(definitions,&s.state,o.id).iter().any(|t| matches!(t, CardType::Instant | CardType::Sorcery))))
         }
         Effect::Damage { .. } | Effect::DamageThen { .. } => {
             legal_target(definitions, &s.state, target)
@@ -1778,26 +1812,26 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         }
         Effect::ReturnNonlandPermanentAndDrawIfControlled => matches!(target,Target::Object(id)
             if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield
-                && !characteristics::card_types(&definitions[&o.card]).contains(&CardType::Land))),
+                && !continuous::types(definitions,&s.state,o.id).contains(&CardType::Land))),
         Effect::DestroyNonbasicLand => matches!(target, Target::Object(id)
             if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Battlefield
-                && definitions[&o.card].is_nonbasic_land())),
+                && continuous::nonbasic(definitions,&s.state,o.id))),
         Effect::DestroyArtifact => {
-            matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield && characteristics::card_types(&definitions[&o.card]).contains(&CardType::Artifact)))
+            matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield && continuous::types(definitions,&s.state,o.id).contains(&CardType::Artifact)))
         }
         // Blasts target any permanent; their color condition is checked only on resolution.
         Effect::DestroyIfColor { .. } => {
             matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield))
         }
         Effect::CounterTriggeredOrColorless => {
-            matches!(target, Target::Object(id) if s.stack.iter().any(|item| item.object == id && (item.kind.is_triggered_ability() || (!item.kind.is_ability() && s.state.objects.get(&id).is_some_and(|o| definitions.colors(&o.card).is_empty())))))
+            matches!(target, Target::Object(id) if s.stack.iter().any(|item| item.object == id && (item.kind.is_triggered_ability() || (!item.kind.is_ability() && s.state.objects.get(&id).is_some_and(|o| continuous::colors(definitions,&s.state,o.id).is_empty())))))
         }
         Effect::CounterAbility => {
             matches!(target,Target::Object(id) if s.stack.iter().any(|item|item.object==id && item.kind.is_ability()))
         }
         Effect::CounterNoncreatureAndExile => {
             matches!(target, Target::Object(id) if s.stack.iter().any(|spell| spell.object == id && !spell.kind.is_ability())
-                && s.state.objects.get(&id).is_some_and(|o| !characteristics::card_types(&definitions[&o.card]).contains(&CardType::Creature)))
+                && s.state.objects.get(&id).is_some_and(|o| !continuous::types(definitions,&s.state,o.id).contains(&CardType::Creature)))
         }
         Effect::Counter | Effect::CounterUnlessPay { .. } | Effect::CounterIfColor { .. } => {
             matches!(target,Target::Object(id) if s.stack.iter().any(|spell|spell.object==id && !spell.kind.is_ability()))
@@ -1828,7 +1862,7 @@ fn deal_damage(
             if object.zone != Zone::Battlefield {
                 return Err(Error::Target);
             }
-            let types = defs[&object.card].card_types();
+            let types = continuous::types(defs, &s.state, id);
             // A permanent with several of these types receives every applicable
             // result of damage (CR 120.3), rather than redirecting player damage.
             if types.contains(&CardType::Creature) {

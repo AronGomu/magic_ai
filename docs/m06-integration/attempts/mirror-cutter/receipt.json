@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "tools/m06_mirrors.py",
+    "native",
+    "--family",
+    "cutter"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794947892.067901,
+  "source_manifest_sha256": "81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68",
+  "log_sha256": "bb8fa5903727075b77ea4b983a4eda10325b8fe603f9fd8b4e11d16581515e69",
+  "binaries": {}
+}

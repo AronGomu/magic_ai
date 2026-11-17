@@ -24,7 +24,7 @@ pub(super) fn detect(
     player: Player,
     dealt: u32,
 ) -> Result<(), Error> {
-    if dealt == 0 {
+    if dealt == 0 || !continuous::printed_abilities(defs, &s.state, source) {
         return Ok(());
     }
     let object = s.state.objects.get(&source).ok_or(Error::Object)?;

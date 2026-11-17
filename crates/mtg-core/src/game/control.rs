@@ -1,8 +1,23 @@
 //! Control changes preserve object identity and reset continuous-control readiness.
-//! General continuous-effect layers and control-change restrictions remain unsupported.
+//! Resolved changes persist in the shared runtime; general control restrictions
+//! remain outside this bounded validator.
 use super::*;
 
 pub(super) fn gain(s: &mut Snapshot, id: ObjectId, controller: Player) -> bool {
+    gain_from(s, id, controller, id)
+}
+fn gain_from(s: &mut Snapshot, id: ObjectId, controller: Player, source: ObjectId) -> bool {
+    if s.state
+        .objects
+        .get(&id)
+        .is_some_and(|o| o.zone == Zone::Battlefield)
+        && continuous::record_control(s, source, id, controller).is_err()
+    {
+        return false;
+    }
+    materialize(s, id, controller)
+}
+pub(super) fn materialize(s: &mut Snapshot, id: ObjectId, controller: Player) -> bool {
     let Some(object) = s.state.objects.get_mut(&id) else {
         return false;
     };
@@ -40,8 +55,11 @@ fn exchange(s: &mut Snapshot, first: ObjectId, second: ObjectId) -> bool {
         return false;
     }
     let controllers = [a.controller, b.controller];
-    gain(s, first, controllers[1]);
-    gain(s, second, controllers[0]);
+    let before = s.clone();
+    if !gain_from(s, first, controllers[1], first) || !gain_from(s, second, controllers[0], first) {
+        *s = before;
+        return false;
+    }
     true
 }
 
@@ -148,6 +166,13 @@ mod tests {
         assert_eq!(state.objects[&b].controller, A);
         assert_eq!(state.objects[&b].owner, B);
         assert!(state.objects[&a].tapped);
+        let persisted = serde_json::to_value(&state.layers).unwrap();
+        assert_eq!(persisted["effects"].as_array().unwrap().len(), 2);
+        for effect in persisted["effects"].as_array().unwrap() {
+            // Both halves of the exchange are caused by the same source, not
+            // by the permanent whose controller is being changed.
+            assert_eq!(effect["source"], serde_json::json!(a));
+        }
         assert_eq!(state.objects[&a].temporary_stats, [1, 2]);
         assert_eq!(
             state.objects[&a].counters[&crate::CounterKind::PlusOnePlusOne],

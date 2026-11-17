@@ -1,0 +1,95 @@
+{
+  "players": [
+    {
+      "life": 20,
+      "exile": [],
+      "hand": [],
+      "graveyard": [
+        "Gilded Drake"
+      ],
+      "battlefield": [
+        "Island|true",
+        "Island|true"
+      ],
+      "creatures": []
+    },
+    {
+      "life": 20,
+      "exile": [],
+      "hand": [],
+      "graveyard": [
+        "Grizzly Bears",
+        "Lightning Bolt"
+      ],
+      "battlefield": [
+        "Mountain|true"
+      ],
+      "creatures": []
+    }
+  ],
+  "library_sizes": [
+    0,
+    0
+  ],
+  "stack_size": 0,
+  "permanent_owners": [
+    "Island|One|One",
+    "Island|One|One",
+    "Mountain|Two|Two"
+  ],
+  "scenario": "drakeTargetDies",
+  "after_entry": {
+    "players": [
+      {
+        "life": 20,
+        "exile": [],
+        "hand": [],
+        "graveyard": [],
+        "battlefield": [
+          "Gilded Drake|false",
+          "Island|true",
+          "Island|true"
+        ],
+        "creatures": [
+          "Gilded Drake|3|3|0"
+        ]
+      },
+      {
+        "life": 20,
+        "exile": [],
+        "hand": [
+          "Lightning Bolt"
+        ],
+        "graveyard": [],
+        "battlefield": [
+          "Grizzly Bears|false",
+          "Mountain|false"
+        ],
+        "creatures": [
+          "Grizzly Bears|2|2|0"
+        ]
+      }
+    ],
+    "library_sizes": [
+      0,
+      0
+    ],
+    "stack_size": 1,
+    "permanent_owners": [
+      "Gilded Drake|One|One",
+      "Grizzly Bears|Two|Two",
+      "Island|One|One",
+      "Island|One|One",
+      "Mountain|Two|Two"
+    ]
+  },
+  "nonempty_target_request": {
+    "actor": "One",
+    "minimum": 0,
+    "candidates": [
+      "Grizzly Bears"
+    ],
+    "selected": "Grizzly Bears"
+  },
+  "outcome": "Active"
+}

@@ -273,9 +273,10 @@ pub(super) fn block_prompt(defs: &Definitions, s: &Snapshot) -> BlockPrompt {
             {
                 continue;
             }
-            if defs[&blocker.card]
-                .static_abilities()
-                .is_some_and(|abilities| abilities.contains(&StaticAbility::CantBlock))
+            if continuous::printed_abilities(defs, &s.state, blocker.id)
+                && defs[&blocker.card]
+                    .static_abilities()
+                    .is_some_and(|abilities| abilities.contains(&StaticAbility::CantBlock))
             {
                 continue;
             }

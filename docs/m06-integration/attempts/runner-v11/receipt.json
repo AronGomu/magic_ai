@@ -1,0 +1,16 @@
+{
+  "command": [
+    "cargo",
+    "build",
+    "-p",
+    "mtg-runner"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794948744.6661282,
+  "source_manifest_sha256": "fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55",
+  "log_sha256": "5b75482e72ba182dff3574cf3a0c76204c14b84f1e093b654ed40d892a733509",
+  "binaries": {
+    "artifacts/m06-integration/runner-v11/binaries/debug/mtg-runner": "842945dbcef22f2d455bf5fe1cd61bc42c3f76425924b6929ef4ca7dcb654755",
+    "artifacts/m06-integration/runner-v11/binaries/debug/deps/mtg_runner-507b993f6d133a8c": "842945dbcef22f2d455bf5fe1cd61bc42c3f76425924b6929ef4ca7dcb654755"
+  }
+}

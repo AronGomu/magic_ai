@@ -318,12 +318,11 @@ pub(super) fn spell_cast(
     }
     // Record every cast path, before the object can resolve, be countered or leave.
     // Spell copies do not call this hook and are not casts.
-    s.cast_colors_this_turn[actor.index()].extend(defs.colors(&object.card));
-    let instant_or_sorcery = characteristics::card_types(&defs[&object.card])
+    s.cast_colors_this_turn[actor.index()].extend(continuous::colors(defs, &s.state, object.id));
+    let instant_or_sorcery = continuous::types(defs, &s.state, object.id)
         .iter()
         .any(|t| matches!(t, CardType::Instant | CardType::Sorcery));
-    let noncreature =
-        !characteristics::card_types(&defs[&object.card]).contains(&CardType::Creature);
+    let noncreature = !continuous::types(defs, &s.state, object.id).contains(&CardType::Creature);
     let mana_value = defs[&object.card].mana_value();
     let cast_count = if let Some(turn) = s.turn.as_mut() {
         let count = &mut turn.spells_cast[actor.index()];
@@ -333,12 +332,11 @@ pub(super) fn spell_cast(
         0
     };
     let mut detected = vec![];
-    for source in s
-        .state
-        .objects
-        .values()
-        .filter(|o| o.zone == Zone::Battlefield && o.controller == actor)
-    {
+    for source in s.state.objects.values().filter(|o| {
+        o.zone == Zone::Battlefield
+            && o.controller == actor
+            && continuous::printed_abilities(defs, &s.state, o.id)
+    }) {
         let class_triggers;
         let triggers = match &defs[&source.card] {
             Definition::Class { levels, .. } => {

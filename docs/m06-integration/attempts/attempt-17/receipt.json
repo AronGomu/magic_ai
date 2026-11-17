@@ -1,0 +1,17 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "mtg-replay",
+    "--test",
+    "m06_runtime",
+    "--",
+    "--nocapture"
+  ],
+  "exit_code": 101,
+  "finished_at": 1794941209.3230486,
+  "source_manifest_sha256": "5050177550d4b1deea497efab6efb781cf49007d9b15bf79e95b5444ca38bc35",
+  "log_sha256": "33ab929de547f70f9dc21f9d85dda99c8a6b2615e478b99e4decb458b4f2adc7",
+  "binaries": {}
+}

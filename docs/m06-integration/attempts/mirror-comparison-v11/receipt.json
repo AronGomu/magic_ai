@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python",
+    "tools/m06_mirrors.py",
+    "verify"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794948785.3084397,
+  "source_manifest_sha256": "fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "binaries": {}
+}

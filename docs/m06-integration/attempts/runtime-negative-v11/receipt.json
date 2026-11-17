@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python",
+    "tools/test_m06_runtime_evidence.py"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794948762.4723625,
+  "source_manifest_sha256": "fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55",
+  "log_sha256": "91cd7016b4b628759c08097eebe8441cecf524ebb7ab542ecb080e54b225d94d",
+  "binaries": {}
+}
