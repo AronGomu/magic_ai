@@ -1,7 +1,5 @@
 //! Authored real-action lifecycle recordings, shared by runner and desktop replay.
-#[allow(dead_code)]
-#[path = "m03b.rs"]
-mod fixture;
+use crate::fixture;
 use fixture::{A, B};
 use mtg_core::{Zone, game::*};
 

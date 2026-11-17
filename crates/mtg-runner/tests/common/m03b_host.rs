@@ -17,6 +17,10 @@ use std::sync::OnceLock;
 
 pub fn definitions() -> Definitions {
     let mut defs = mechanics::definitions();
+    // The included U02 FIFO recovery test opens an ordinary Island replay after
+    // reaping its blocked child. Keep that genuine baseline definition available
+    // in this test catalogue; it is not added to the authored Siege deck.
+    defs.insert("Island".into(), Definition::BasicLand { mana: Mana::Blue });
     for i in 0..6 {
         defs.insert(format!("M03B Siege {i}"), defs["siege"].clone());
         defs.insert(format!("M03B Bolt {i}"), defs["bolt"].clone());
@@ -155,14 +159,14 @@ fn human_action(
             },
         });
     }
-    if let Prompt::SiegeCast(_) = prompt {
-        if *resolved == 0 {
-            *resolved += 1;
-            return Response::Game(Action::ResolveSiege {
-                cast: false,
-                payment: [0; 6],
-            });
-        }
+    if let Prompt::SiegeCast(_) = prompt
+        && *resolved == 0
+    {
+        *resolved += 1;
+        return Response::Game(Action::ResolveSiege {
+            cast: false,
+            payment: [0; 6],
+        });
     }
     let borrowed = match prompt {
         Prompt::Opening(p) => BotPrompt::Opening(p),

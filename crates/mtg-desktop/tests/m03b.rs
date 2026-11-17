@@ -72,7 +72,9 @@ fn siege_human_form_submits_cast_decline_and_resolution_mana() {
     use mtg_runner::session::{Control, Frame, Response, Session, Status};
     let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let mut defs = mtg_cards::turn_scenario_definitions();
-    defs.extend(fixture::definitions());
+    let mut authored = fixture::definitions();
+    authored.remove("Mountain");
+    defs.extend_disjoint(&authored).unwrap();
     for (tax, label, expected_cast) in [
         (false, "Cast transformed", Some(true)),
         (true, "Add Red: Mountain", None),

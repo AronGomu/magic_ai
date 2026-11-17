@@ -96,7 +96,7 @@ pub fn case(tax: bool) -> Case {
         zone: Zone::Hand,
     });
     Case {
-        schema: mtg_replay::rules::SCHEMA_VERSION,
+        schema: 5,
         flow: Flow::Turns,
         name: "M03B authored host".into(),
         source: Source {
@@ -114,7 +114,16 @@ pub fn case(tax: bool) -> Case {
         opening: None,
         random_outcomes: vec![],
         decisions: vec![],
-        assertions: vec![],
+        assertions: vec![mtg_replay::rules::Expected {
+            checkpoint: 0,
+            life: [20, 20],
+            stack_size: 0,
+            progress: Progress::Active,
+            step: Some(Step::PrecombatMain),
+            creatures: None,
+            hand_sizes: None,
+            library_sizes: None,
+        }],
     }
 }
 pub fn apply(game: &mut Game<'_>, case: &mut Case, action: Action) {

@@ -32,7 +32,9 @@ fn siege_root_query_submit_bot_and_replay_share_the_atomic_boundary() {
     for tax in [false, true] {
         for cast in [false, true] {
             let mut all_defs = mtg_cards::turn_scenario_definitions();
-            all_defs.extend(fixture::definitions());
+            let mut authored = fixture::definitions();
+            authored.remove("Mountain");
+            all_defs.extend_disjoint(&authored).unwrap();
             let (game, mut case) = fixture::pending(&all_defs, tax);
             let mut session = at_checkpoint(&all_defs, game, &case);
             session.revision = 7;
@@ -237,7 +239,9 @@ fn siege_bot_declines_unfundable_tax_and_budget_failure_does_not_apply() {
 #[test]
 fn siege_bot_advance_matches_engine_selection_at_each_mana_boundary() {
     let mut defs = mtg_cards::turn_scenario_definitions();
-    defs.extend(fixture::definitions());
+    let mut authored = fixture::definitions();
+    authored.remove("Mountain");
+    defs.extend_disjoint(&authored).unwrap();
     for (tax, land) in [(false, true), (true, true), (true, false)] {
         let (game, mut case) = fixture::pending_with_land(&defs, tax, land);
         let mut session = at_checkpoint(&defs, game, &case);
