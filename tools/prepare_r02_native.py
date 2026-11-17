@@ -9,6 +9,7 @@ import subprocess
 import tarfile
 import time
 import xml.etree.ElementTree as ET
+from r02_provenance import environment, freeze, verify
 from r02 import ROOT, CASES, ENGINES, inputs, read, require, save, sha
 from prepare_r01_native import inventory, check_snapshot
 
@@ -56,13 +57,14 @@ def run(base, engine, attempt, granted):
                'command': command, 'cwd': str(source), 'revision': prep['pins'][engine]['revision']}
     save(out/'context.json', context); started = time.time()
     with (out/'maven.log').open('x') as log:
-        r = subprocess.run(command, cwd=source, env={**os.environ, 'MAVEN_OPTS': '-Xmx4g'}, stdout=log, stderr=subprocess.STDOUT)
+        r = subprocess.run(command, cwd=source, env=environment(), stdout=log, stderr=subprocess.STDOUT)
     report = source/module/'target/surefire-reports'/('TEST-'+package+'.'+NAME+'.xml')
     if report.exists() and report.stat().st_mtime >= started:
         shutil.copy2(report, out/'junit.xml')
-    files = {str(p.relative_to(out)): sha(p) for p in out.rglob('*') if p.is_file() and 'm2' not in p.relative_to(out).parts}
+    compiled = freeze(source,out)
+    files = {str(p.relative_to(out)): sha(p) for p in out.rglob('*') if p.is_file() and not {'m2','compiled'} & set(p.relative_to(out).parts)}
     save(out/'receipt.json', {**context, 'exit_code': r.returncode, 'files': files,
-                             'source_unchanged': check_snapshot(source, prep['sources'][engine]['files'])})
+                             'compiled':compiled, 'source_unchanged': check_snapshot(source, prep['sources'][engine]['files'])})
     return r.returncode
 
 
@@ -75,6 +77,7 @@ def validate_native(out, engine):
     require(sha(base/'preparation.json') == receipt['preparation_sha256'], 'preparation tampered')
     require(prep['pins'] == read(ROOT/'data/reference-engines.json'), 'pin drift')
     require(check_snapshot(base/engine, prep['sources'][engine]['files']), 'source tampered')
+    verify(out,receipt['compiled'])
     for name, digest in receipt['files'].items():
         require(sha(out/name) == digest, 'native evidence tampered: '+name)
     required = {'context.json', 'maven.log', 'junit.xml'} | {'results/'+n+'.json' for n in CASES} | {'inputs/'+n+'.json' for n in CASES}

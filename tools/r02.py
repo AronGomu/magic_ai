@@ -33,7 +33,7 @@ def inputs():
     paths += list((ROOT/'tools/r02-adapters').rglob('*.java'))
     paths += list((ROOT/'data/r02/originals').rglob('*'))
     paths = [p for p in paths if p.is_file()]
-    paths += [ROOT/'tools/r02.py', ROOT/'tools/prepare_r02_native.py', ROOT/'tools/run_r02_originals.py', ROOT/'data/reference-engines.json']
+    paths += [ROOT/'tools/r02.py', ROOT/'tools/prepare_r02_native.py', ROOT/'tools/run_r02_originals.py', ROOT/'tools/r02_provenance.py', ROOT/'data/reference-engines.json']
     return {str(p.relative_to(ROOT)): sha(p) for p in sorted(paths)}
 
 
@@ -62,11 +62,14 @@ def projection(record):
     search = record['checkpoints'][3]['resolution_prompt']['SearchLand']
     surveil = record['checkpoints'][6]['resolution_prompt']['Surveil']
     selected = record['case']['decisions'][3]['action']['Resolve']['choice']['SearchLand']['card']
+    chosen = record['case']['decisions'][6]['action']['Resolve']['choice']['Surveil']
+    names = {c['id']: c['card'] for c in surveil['cards']}
     result = state(7)
     result.update(scenario=record['case']['name'], after_activation=state(1), after_entry=state(4),
                   search_request={'actor': search['actor'], 'cards': sorted(c['card'] for c in search['cards']),
                                   'selected': next(c['card'] for c in search['cards'] if c['id'] == selected)},
-                  surveil_request={'actor': surveil['actor'], 'cards': [c['card'] for c in surveil['cards']]})
+                  surveil_request={'actor': surveil['actor'], 'cards': [c['card'] for c in surveil['cards']],
+                                   'graveyard': [names[i] for i in chosen['graveyard']], 'top': [names[i] for i in chosen['top']]})
     return result
 
 

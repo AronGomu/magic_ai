@@ -39,9 +39,9 @@ public class MagicAiR02MireAdapterTest extends CardTestPlayerBase {
             trace.captureActivation(game);trace.captureEntry(game);boolean result=super.priority(game);trace.captureActivation(game);trace.captureEntry(game);return result;
         }
         @Override public void shuffleLibrary(mage.abilities.Ability source,mage.game.Game game) {
-            if(true && getId().equals(trace.playerA.getId())) {
+            if( getId().equals(trace.playerA.getId())) {
                 assertEquals(Arrays.asList("Lightning Bolt","Island","Mountain"),trace.library(this,game));
-                // XMage uses one Fisher-Yates bounded draw here. Select a seed
+                // XMage uses two Fisher-Yates bounded draws here. Select a seed
                 // proven to emit the fixture's j=0, then assert the real outcome.
                 long seed=0;while(true) {Random r=new Random(seed);if(r.nextInt(3)==0 && r.nextInt(2)==0)break;seed++;}
                 mage.util.RandomUtil.setSeed(seed);
@@ -57,14 +57,24 @@ public class MagicAiR02MireAdapterTest extends CardTestPlayerBase {
                 assertEquals(Arrays.asList("Mountain","Thundering Falls"),candidates);assertEquals(trace.playerA.getId(),getId());assertNull(trace.searchRequest);
                 trace.searchRequest=new JsonObject();trace.searchRequest.addProperty("actor","One");trace.searchRequest.add("cards",new Gson().toJsonTree(candidates));trace.searchRequest.addProperty("selected","Thundering Falls");
             }
-            return super.chooseTarget(outcome,cards,target,source,game);
+            boolean result=super.chooseTarget(outcome,cards,target,source,game);
+            if(target.getOriginalTarget() instanceof mage.target.common.TargetCardInLibrary) {
+                assertTrue(result);assertEquals(1,target.getTargets().size());
+                trace.searchRequest.addProperty("selected",game.getCard(target.getFirstTarget()).getName());
+            }
+            return result;
         }
         @Override public Player.SurveilResult doSurveil(int value,mage.abilities.Ability source,mage.game.Game game) {
             assertNull(trace.surveilRequest);assertEquals(1,value);
             trace.surveilRequest=new JsonObject();trace.surveilRequest.addProperty("actor",getId().equals(trace.playerA.getId())?"One":"Two");
             List<String> cards=trace.library(this,game).stream().limit(value).collect(Collectors.toList());
             trace.surveilRequest.add("cards",new Gson().toJsonTree(cards));
-            return super.doSurveil(value,source,game);
+            Player.SurveilResult result=super.doSurveil(value,source,game);
+            assertTrue(result.hasSurveilled());
+            List<String> grave=result.getCardsPutInGraveyard().getCards(game).stream().map(Card::getName).collect(Collectors.toList());
+            List<String> top=result.getCardsPutOnTop().getCards(game).stream().map(Card::getName).collect(Collectors.toList());
+            trace.surveilRequest.add("graveyard",new Gson().toJsonTree(grave));trace.surveilRequest.add("top",new Gson().toJsonTree(top));
+            return result;
         }
     }
     @Override protected org.mage.test.player.TestPlayer createNewPlayer(String name,mage.constants.RangeOfInfluence range) {

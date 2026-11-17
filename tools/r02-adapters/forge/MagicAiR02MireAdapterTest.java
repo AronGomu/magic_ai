@@ -51,7 +51,7 @@ public class MagicAiR02MireAdapterTest extends AITest {
                 assertSame(decider,one);assertNull(searchRequest[0]);
                 List<String> candidates=new ArrayList<>();for(Card c:choices)candidates.add(c.getName());Collections.sort(candidates);assertEquals(candidates,Arrays.asList("Mountain","Thundering Falls"));
                 searchRequest[0]=new JsonObject();searchRequest[0].addProperty("actor","One");searchRequest[0].add("cards",new Gson().toJsonTree(candidates));searchRequest[0].addProperty("selected","Thundering Falls");
-                for(Card card:choices)if(card.getName().equals("Thundering Falls"))return card;
+                for(Card card:choices)if(card.getName().equals("Thundering Falls")) {searchRequest[0].addProperty("selected",card.getName());return card;}
                 throw new AssertionError("Surveil land missing from fetch candidates");
             }
             @Override public CardCollectionView cheatShuffle(CardCollectionView shuffled) {
@@ -66,6 +66,8 @@ public class MagicAiR02MireAdapterTest extends AITest {
                 assertNull(surveilRequest[0]);assertFalse(counter);assertEquals(top.size(),1);
                 assertEquals(top.get(0).getName(),fetch?"Island":"Lightning Bolt");
                 surveilRequest[0]=new JsonObject();surveilRequest[0].addProperty("actor","One");JsonArray cards=new JsonArray();for(Card c:top)cards.add(c.getName());surveilRequest[0].add("cards",cards);
+                surveilRequest[0].add("graveyard",new Gson().toJsonTree(keep?Collections.emptyList():Arrays.asList(top.get(0).getName())));
+                surveilRequest[0].add("top",new Gson().toJsonTree(keep?Arrays.asList(top.get(0).getName()):Collections.emptyList()));
                 return keep?new ImmutablePair<>(new CardCollection(top),new CardCollection()):new ImmutablePair<>(new CardCollection(),new CardCollection(top));
             }
         });

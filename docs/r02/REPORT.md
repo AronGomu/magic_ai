@@ -1,8 +1,15 @@
 # R02 — controlled Bloodstained Mire / Thundering Falls
 
-Status: implementation prepared; **acceptance incomplete**, blocked on M01's
-exclusive native BUILD slot. No Cargo, rustc, Maven or Qt command was run. No
-engine, catalogue, policy, desktop, shared seal or CARD ticket was changed.
+Status: **bounded R02 acceptance complete**, pending parent review/integration.
+Accepted main `4cf7f67` was merged into this isolated branch before execution.
+See the exact [completion receipt](../../data/r02/completion-receipt.json) and
+[validation index](../../data/r02/VALIDATION.json). No card/deck qualification,
+shared seal, policy, catalogue, core or desktop implementation changed in R02.
+
+The preparation narrative below is retained as historical context. The
+[November 17 completion](#november-17-completion) supersedes its pending execution
+status; historical schema-41 files remain byte-identical and are not schema-42
+current-source evidence.
 
 ## Selected Q01 gap
 
@@ -122,3 +129,92 @@ and be resolved before checking the remaining ticket acceptance boxes.
 - [CARD02 Mire](../../tickets/parallel-implementation/card02-qualify-bloodstained-mire-for-the-featured-izzet-matchup.md): fail-to-find with candidates, one-life loss, responses, restrictions and independent complete name qualification.
 - [CARD28 Falls](../../tickets/parallel-implementation/card28-qualify-thundering-falls-for-the-featured-izzet-matchup.md): source removed, Consign, Torpor Orb, mana and Daze interactions, privacy and family entry boundaries.
 - [CARD09 Strand](../../tickets/parallel-implementation/card09-qualify-flooded-strand-for-the-featured-izzet-matchup.md), [CARD19 Misty](../../tickets/parallel-implementation/card19-qualify-misty-rainforest-for-the-featured-izzet-matchup.md), [CARD21 Delta](../../tickets/parallel-implementation/card21-qualify-polluted-delta-for-the-featured-izzet-matchup.md), [CARD26 Tarn](../../tickets/parallel-implementation/card26-qualify-scalding-tarn-for-the-featured-izzet-matchup.md): reuse tooling patterns, but retain each printed subtype predicate, actual candidates, randomness and name-specific evidence; Mire results do not qualify them.
+
+## November 17 completion
+
+The user granted exclusive serial BUILD after M03C released it. All native and
+Rust build/test phases ran serially. Source fingerprints are unchanged across
+the completed current build. No historical `.tmp` reference/cache was written;
+source archives and Maven cache copies are ticket-local. No subagents, shell
+worktrees, main merge, remote PR or graphical/input/workspace operation occurred.
+AGENTS.md and docs/TEST_FOCUS_POLICY.md were read first. Test environments removed
+host display, D-Bus and Xauthority endpoints; Java used headless mode. There is
+no graphical acceptance claim and no use of host focus or global input.
+
+### Actual completed evidence
+
+- `artifacts/r02-resume/rust-build/focused/`: current source/build inventory,
+  frozen runner and executable test artifacts, 287 library tests, 34 selected
+  host/session/self-play/R02 tests, 11 fetch/surveil card tests: **332 passed**.
+  `cargo fmt --all -- --check` and five-package all-target Clippy with
+  `-D warnings` passed. These are focused checks, not a full workspace pass.
+- New `crates/mtg-runner/tests/r02.rs` exercises both actual branches, rejects
+  an Island search, wrong/duplicated surveil cards and wrong actor without any
+  snapshot or either-player observation change, checks the actual post-shuffle
+  library queue, reproducibility, replay and schema/random-tape rejection.
+- `artifacts/r02-resume/recordings/first/`: two new eight-checkpoint **schema-42**
+  recordings and replay logs from the new frozen runner. Runner SHA-256
+  `e5cb1d4f287019930cf1e84dfb32bd705ddb497f4305050a77c5bbe075fbe26c`;
+  engine `608b079dacc858b6ff469cd882ced1bb0457d7cce8ace581f7a1d76e9f9cf878`;
+  content `524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99`.
+  The older recording helper grants no completion/build claim itself; the new
+  completion gate independently verifies its runner against the current build.
+- `artifacts/r02-resume/native/first/`: fresh pristine pin archives, source
+  inventories and adapters. `runs/{xmage,forge}/accepted/` contain **two passing
+  real native cases per engine**, JUnit, full Maven logs, input/results and
+  independently frozen compiled target trees. Actual callback results record
+  the selected search card and surveil graveyard/top lists. Both reference
+  engines and Rust agree on every selected activation, entry, private choice
+  and final field. No synthetic projection supplies positive qualification.
+- `artifacts/r02-resume/originals/first/`: unchanged original source classes,
+  original licenses in `data/r02/originals/`, compiled freezes and JUnit method
+  dispositions: **7 SurveilTest + 10 YasharnImplacableEarthTest + 39
+  FlatMonteCarloGraveyardLandsTest = 56 passed, zero skipped/failed**. The original
+  discovery manifest's pending labels describe discovery time; these new
+  execution receipts supersede their execution status without rewriting it.
+  They remain companion/mechanic/AI evidence, not equivalent fixture translations.
+- `artifacts/r02-resume/validation/first/`: successful bounded completion gate,
+  which replays current recordings and rechecks all source/compiled/JUnit/input/
+  result chains. Seventeen executed negative guards reject changed actual
+  captured search actor/candidates, pending-entry tapped state, surveil card and
+  selection (both native engines), plus replay schema, engine, random tape,
+  intermediate hash, stale receipt, tampered runner and tampered recording.
+  Ten focused Python receipt tests additionally cover missing result files,
+  skipped JUnit, source drift, compiled-class mutation and ungranted BUILD.
+- `artifacts/r02-resume/toolchains/`: frozen Java runtime/JDK and Maven toolchain
+  with versions and hashes. The gate also binds copied Maven dependency jars.
+  Compiled class/resources trees are frozen per native attempt before later
+  original execution can overwrite working targets.
+
+### Retained unsuccessful attempt
+
+`artifacts/r02-resume/rust-build/first/` preserves the broad Cargo run that stopped
+with observed wrapper exit **143** in unrelated gauntlet supervisor testing.
+Its partial logs, source inventory and all built executable artifacts remain;
+`interruption.json` explicitly grants no completed suite. No root cause is claimed.
+The completed rerun uses a fresh target copied from that local compilation cache,
+explicit relevant host targets and isolated child process sessions. No gauntlet
+or whole-workspace pass is inferred from the focused result.
+
+### Reproduction and remaining scope
+
+Use `tools/build_r02_rust.py /absolute/new/build` for the current build/checks;
+`--seed-target /absolute/local/prior/target` optionally copies a local Cargo cache.
+Then use the earlier serial native/original/record commands with fresh absolute
+paths and the granted BUILD slot. The completion command is:
+
+```sh
+python3 tools/verify_r02_complete.py /absolute/build /absolute/recordings /absolute/native /absolute/originals /absolute/new/validation
+```
+
+`data/r02/completion-receipt.json` is an exact copy of the successful gate receipt.
+`data/r02/VALIDATION.json` binds the artifact manifest and primary receipt hashes.
+The gate checks that every artifact entry retained by the earlier schema-41
+manifest is unchanged; it does not relabel or reseal that evidence as current.
+The ticket-local artifact index is not a shared release/qualification seal.
+
+R02's four acceptance criteria are satisfied for these two complete controlled
+interactions. Parent review/integration remains. Whole-card/deck acceptance,
+both-perspective privacy/GUI, fail-to-find, search restrictions/replacements,
+response/counter/source-removal branches and other fetch names remain with the
+linked CARD tickets. BUILD is released at handoff with no owned child processes.

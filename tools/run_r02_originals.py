@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import xml.etree.ElementTree as ET
 from prepare_r02_native import HISTORY, SPECS, inventory, check_snapshot
+from r02_provenance import environment, freeze
 from r02 import ROOT, inputs, read, require, save, sha
 
 
@@ -39,17 +40,18 @@ def run(base, output, granted):
                    'preparation_sha256':sha(base/'preparation.json')}
         save(out/'context.json',context)
         with (out/'maven.log').open('x') as log:
-            r = subprocess.run(command,cwd=source,env={**os.environ,'MAVEN_OPTS':'-Xmx4g'},stdout=log,stderr=subprocess.STDOUT)
+            r = subprocess.run(command,cwd=source,env=environment(),stdout=log,stderr=subprocess.STDOUT)
         dispositions=[]
         for report in reports.glob('TEST-*.xml') if reports.exists() else []:
             shutil.copy2(report,out/report.name)
             for test in ET.parse(report).getroot().iter('testcase'):
                 dispositions.append({'class':test.get('classname'),'method':test.get('name'),
                                      'status':'failed' if test.find('failure') is not None or test.find('error') is not None else 'disabled-or-skipped' if test.find('skipped') is not None else 'passed'})
+        compiled=freeze(source,out)
         save(out/'receipt.json',{**context,'exit_code':r.returncode,'dispositions':dispositions,
              'source_unchanged':check_snapshot(source,prep['sources'][engine]['files']),
              'files':{p.name:sha(p) for p in out.iterdir() if p.is_file()},
-             'equivalent_to_r02':False})
+             'compiled':compiled, 'equivalent_to_r02':False})
 
 
 if __name__ == '__main__':

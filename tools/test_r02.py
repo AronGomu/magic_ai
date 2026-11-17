@@ -25,6 +25,9 @@ class Receipts(unittest.TestCase):
             r02.save(self.out/'inputs'/(name+'.json'), r02.read(r02.ROOT/'fixtures/r02'/(name+'.json')))
         self.receipt = {**self.context, 'exit_code': 0, 'source_unchanged': True,
                         'files': {str(p.relative_to(self.out)): r02.sha(p) for p in self.out.rglob('*') if p.is_file()}}
+        (self.out/'compiled').mkdir()
+        (self.out/'compiled/unit.class').write_text('synthetic unit data')
+        self.receipt['compiled'] = {'compiled/unit.class': r02.sha(self.out/'compiled/unit.class')}
         self.write_receipt()
 
     def write_receipt(self):
@@ -51,6 +54,10 @@ class Receipts(unittest.TestCase):
 
     def test_source_tampering(self):
         (self.base/'xmage/unknown.java').write_text('changed'); self.reject()
+
+    def test_compiled_class_tampering(self):
+        (self.out/'compiled/unit.class').write_text('changed')
+        self.reject()
 
     def test_failed_native_run(self):
         self.receipt['exit_code'] = 1; self.write_receipt(); self.reject()
