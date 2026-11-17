@@ -1,0 +1,23 @@
+{
+  "exports": {},
+  "command": [
+    "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-lib-mtg_desktop",
+    "--test-threads=1"
+  ],
+  "binary_sha256": "eebacb2e1817e843d6199f4901e85b3d7e41e5fba235ff22edbf38253061a81f",
+  "exit_code": 0,
+  "seconds": 3.6784751415252686,
+  "log_sha256": "412ba7ddfd1ebcb5461da05a02a582ca475ee59c068b789cbecedc21f28d7b67",
+  "passed": true,
+  "tests_passed": 16,
+  "child_fixture_dispositions": [
+    "worker_process::tests::blocked_replay_child",
+    "worker_process::tests::cpu_child",
+    "worker_process::tests::disconnected_child",
+    "worker_process::tests::human_child",
+    "worker_process::tests::mismatched_build_child",
+    "worker_process::tests::partial_export_child",
+    "worker_process::tests::published_export_child",
+    "worker_process::tests::stale_child"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "exports": {
+    "siege-recordings/One-ordinary.json": "45e4813f2f6c1e307ac0e54d46e99bda4688889719395ddb03a609d391177cd2",
+    "siege-recordings/One-perturbed.json": "45e4813f2f6c1e307ac0e54d46e99bda4688889719395ddb03a609d391177cd2",
+    "siege-recordings/One-recovered.json": "45e4813f2f6c1e307ac0e54d46e99bda4688889719395ddb03a609d391177cd2",
+    "siege-recordings/One-coverage.json": "9d6de93301229206b5e9f281845967c3d1a1faf185415d6232a4b7b9c770b661",
+    "siege-recordings/Two-ordinary.json": "dc2abbeb1d1bddec8a62446142aca8fbbe6ca486b439a6cff36c58290da0b79c",
+    "siege-recordings/Two-perturbed.json": "dc2abbeb1d1bddec8a62446142aca8fbbe6ca486b439a6cff36c58290da0b79c",
+    "siege-recordings/Two-recovered.json": "dc2abbeb1d1bddec8a62446142aca8fbbe6ca486b439a6cff36c58290da0b79c",
+    "siege-recordings/Two-coverage.json": "d8ff43c8619a371d4231215f1db65bd1f0228ff05269a1328e45b9b81a889c83"
+  },
+  "command": [
+    "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-m03b_live",
+    "--test-threads=1"
+  ],
+  "binary_sha256": "1a56850d578a3dd80fc06314dedbff34bbe8faabdd938efc0ca2cb8984638abc",
+  "exit_code": 0,
+  "seconds": 96.77654480934143,
+  "log_sha256": "c41d7ce733b110b57de703e56b2cb18be0be0afe6cadf3e4ac709fa2980dd9c9",
+  "passed": true,
+  "tests_passed": 10,
+  "child_fixture_dispositions": [
+    "worker_process::tests::blocked_replay_child",
+    "worker_process::tests::cpu_child",
+    "worker_process::tests::disconnected_child",
+    "worker_process::tests::human_child",
+    "worker_process::tests::mismatched_build_child",
+    "worker_process::tests::partial_export_child",
+    "worker_process::tests::published_export_child",
+    "worker_process::tests::stale_child"
+  ]
+}

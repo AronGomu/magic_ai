@@ -22,7 +22,7 @@ fn at_checkpoint<'a>(defs: &'a Definitions, game: Game<'a>, case: &rules::Case) 
     session.game = Some(ActiveGame {
         game,
         log,
-        policy: ControlledPolicy::new(defs),
+        policy: GeneralistPolicy::new(defs),
     });
     session
 }
@@ -132,7 +132,7 @@ fn siege_root_query_submit_bot_and_replay_share_the_atomic_boundary() {
             let snapshot = active.game.snapshot().clone();
             let selected = crate::choose_decision(
                 &active.game,
-                &mut ControlledPolicy::new(&all_defs),
+                &mut GeneralistPolicy::new(&all_defs),
                 &mut WorkBudget { remaining: 10000 },
             )
             .unwrap();
@@ -205,7 +205,7 @@ fn siege_bot_declines_unfundable_tax_and_budget_failure_does_not_apply() {
     assert!(
         crate::policy_step(
             &mut game,
-            &mut ControlledPolicy::new(&defs),
+            &mut GeneralistPolicy::new(&defs),
             &mut WorkBudget { remaining: 0 }
         )
         .is_err()
@@ -213,7 +213,7 @@ fn siege_bot_declines_unfundable_tax_and_budget_failure_does_not_apply() {
     assert_eq!(game.snapshot(), &before);
     let d = crate::policy_step(
         &mut game,
-        &mut ControlledPolicy::new(&defs),
+        &mut GeneralistPolicy::new(&defs),
         &mut WorkBudget { remaining: 10000 },
     )
     .unwrap();
@@ -254,7 +254,7 @@ fn siege_bot_advance_matches_engine_selection_at_each_mana_boundary() {
             let before = session.inspect().unwrap();
             let decision = crate::choose_decision(
                 &active.game,
-                &mut ControlledPolicy::new(&defs),
+                &mut GeneralistPolicy::new(&defs),
                 &mut WorkBudget { remaining: 10000 },
             )
             .unwrap();

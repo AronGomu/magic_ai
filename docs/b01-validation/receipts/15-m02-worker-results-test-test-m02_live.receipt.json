@@ -1,0 +1,23 @@
+{
+  "exports": {},
+  "command": [
+    "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-m02_live",
+    "--test-threads=1"
+  ],
+  "binary_sha256": "026cd3b5a3629a742fd4a21a5db3712e549c3849af97c061d9ee2379b648e1f0",
+  "exit_code": 0,
+  "seconds": 145.29547500610352,
+  "log_sha256": "6eade01b6e3657cf6e402f578a3a171d98e7172b469d235071505511e99fc552",
+  "passed": true,
+  "tests_passed": 8,
+  "child_fixture_dispositions": [
+    "worker_process::tests::blocked_replay_child",
+    "worker_process::tests::cpu_child",
+    "worker_process::tests::disconnected_child",
+    "worker_process::tests::human_child",
+    "worker_process::tests::mismatched_build_child",
+    "worker_process::tests::partial_export_child",
+    "worker_process::tests::published_export_child",
+    "worker_process::tests::stale_child"
+  ]
+}

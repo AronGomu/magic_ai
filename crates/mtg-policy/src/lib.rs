@@ -1,6 +1,7 @@
-//! Policy contract. Full generalist strategy awaits a playable rules slice.
+//! Bounded actor-view policies for development games; no qualification claims.
 pub mod controlled;
 pub mod decisions;
+pub mod generalist;
 pub mod match_play;
 pub mod opening;
 pub mod rules;

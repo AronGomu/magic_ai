@@ -1,0 +1,11 @@
+{
+  "BUILD": "released",
+  "owned_native_processes": [],
+  "supervisor_pids_reaped": [
+    963764,
+    967608
+  ],
+  "supervisor_pids_absent": true,
+  "checked_at_epoch": 1794936567.0209413,
+  "isolation": "No native windows, host focus/workspace changes or global input; application-local egui events only"
+}

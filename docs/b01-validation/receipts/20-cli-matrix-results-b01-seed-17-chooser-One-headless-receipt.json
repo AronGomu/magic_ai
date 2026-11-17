@@ -1,0 +1,189 @@
+{
+  "scope": "B01 current-source development CLI/session parity; no qualification",
+  "package_sha256": "755139bb96b14067d5f0f853ea044542adfeb6a503ec4cc94bd75e6ce77c78c4",
+  "verifier_sha256": "f8b4371c3e3168eb8935540d6c78d76c993e9da8e493c616eaa43098b79cd370",
+  "commands": [
+    {
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/10-coupled-build/binaries/mtg-runner-6cd8cdbd664ba947",
+        "controlled-match",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/20-cli-matrix/results/b01-seed-17-chooser-One-headless/config.json",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/20-cli-matrix/results/b01-seed-17-chooser-One-headless/cli-first.json"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "log_sha256": "82e0ca3be416cb545a31cd8d286c3fa6de3184cbea8fcd0b90fad2c925a6d64c"
+    },
+    {
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/10-coupled-build/binaries/mtg-runner-6cd8cdbd664ba947",
+        "controlled-match",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/20-cli-matrix/results/b01-seed-17-chooser-One-headless/config.json",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/20-cli-matrix/results/b01-seed-17-chooser-One-headless/cli-repeat.json"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "log_sha256": "82e0ca3be416cb545a31cd8d286c3fa6de3184cbea8fcd0b90fad2c925a6d64c"
+    },
+    {
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/10-coupled-build/binaries/mtg-runner-6cd8cdbd664ba947",
+        "match-verify",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/20-cli-matrix/results/b01-seed-17-chooser-One-headless/cli-first.json"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "log_sha256": "3fd38e662f1bc009474acb829c44df982319d8813772ee67f31fdf78025154d4"
+    },
+    {
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/10-coupled-build/binaries/mtg-runner-6cd8cdbd664ba947",
+        "match-verify",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/07-seed17-one/sessions/featured-seed-17-chooser-One-One-inspection-false.json"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "log_sha256": "3fd38e662f1bc009474acb829c44df982319d8813772ee67f31fdf78025154d4"
+    },
+    {
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/10-coupled-build/binaries/mtg-runner-6cd8cdbd664ba947",
+        "match-verify",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/07-seed17-one/sessions/featured-seed-17-chooser-One-One-inspection-true.json"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "log_sha256": "3fd38e662f1bc009474acb829c44df982319d8813772ee67f31fdf78025154d4"
+    },
+    {
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/10-coupled-build/binaries/mtg-runner-6cd8cdbd664ba947",
+        "match-verify",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/07-seed17-one/sessions/featured-seed-17-chooser-One-Two-inspection-false.json"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "log_sha256": "3fd38e662f1bc009474acb829c44df982319d8813772ee67f31fdf78025154d4"
+    },
+    {
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/10-coupled-build/binaries/mtg-runner-6cd8cdbd664ba947",
+        "match-verify",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/07-seed17-one/sessions/featured-seed-17-chooser-One-Two-inspection-true.json"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "log_sha256": "3fd38e662f1bc009474acb829c44df982319d8813772ee67f31fdf78025154d4"
+    }
+  ],
+  "inputs": {
+    "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/07-seed17-one/sessions/b01-seed-17-chooser-One-headless.json": "202f746a367539056a31b35f87c25dca61ea9bf0f118d1f73f2baeb872346773",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/07-seed17-one/sessions/featured-seed-17-chooser-One-One-inspection-false.json": "6a1ce0b1d62be091b19b83ab92ed4cccbec900f5dd343f0bf656d948b62602ed",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/07-seed17-one/sessions/featured-seed-17-chooser-One-One-inspection-true.json": "6a1ce0b1d62be091b19b83ab92ed4cccbec900f5dd343f0bf656d948b62602ed",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/07-seed17-one/sessions/featured-seed-17-chooser-One-Two-inspection-false.json": "6a1ce0b1d62be091b19b83ab92ed4cccbec900f5dd343f0bf656d948b62602ed",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/07-seed17-one/sessions/featured-seed-17-chooser-One-Two-inspection-true.json": "6a1ce0b1d62be091b19b83ab92ed4cccbec900f5dd343f0bf656d948b62602ed"
+  },
+  "passed": true,
+  "runner": {
+    "path": "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/10-coupled-build/binaries/mtg-runner-6cd8cdbd664ba947",
+    "sha256": "6cd8cdbd664ba9470d6545bd7de0b252839efee4a6b1d3b31aa2b72a9ec38b40"
+  },
+  "case": {
+    "decks": [
+      {
+        "main": {
+          "Bloodstained Mire": 1,
+          "Boomerang Basics": 3,
+          "Brainstorm": 4,
+          "Cori-Steel Cutter": 3,
+          "Daze": 3,
+          "Dragon's Rage Channeler": 4,
+          "Flooded Strand": 1,
+          "Flow State": 3,
+          "Force of Will": 4,
+          "Island": 1,
+          "Lightning Bolt": 4,
+          "Mishra's Bauble": 4,
+          "Misty Rainforest": 1,
+          "Mountain": 1,
+          "Polluted Delta": 1,
+          "Ponder": 4,
+          "Scalding Tarn": 4,
+          "Stormchaser's Talent": 4,
+          "Thundering Falls": 1,
+          "Unholy Heat": 1,
+          "Volcanic Island": 4,
+          "Wasteland": 4
+        },
+        "sideboard": {
+          "Abrade": 1,
+          "Consign to Memory": 2,
+          "Force of Negation": 1,
+          "Gilded Drake": 1,
+          "Hydroblast": 1,
+          "Karakas": 1,
+          "Price of Progress": 2,
+          "Pyroblast": 2,
+          "Pyrokinesis": 1,
+          "Torpor Orb": 1,
+          "Unholy Heat": 2
+        }
+      },
+      {
+        "main": {
+          "Bloodstained Mire": 1,
+          "Boomerang Basics": 3,
+          "Brainstorm": 4,
+          "Cori-Steel Cutter": 3,
+          "Daze": 3,
+          "Dragon's Rage Channeler": 4,
+          "Flooded Strand": 1,
+          "Flow State": 3,
+          "Force of Will": 4,
+          "Island": 1,
+          "Lightning Bolt": 4,
+          "Mishra's Bauble": 4,
+          "Misty Rainforest": 1,
+          "Mountain": 1,
+          "Polluted Delta": 1,
+          "Ponder": 4,
+          "Scalding Tarn": 4,
+          "Stormchaser's Talent": 4,
+          "Thundering Falls": 1,
+          "Unholy Heat": 1,
+          "Volcanic Island": 4,
+          "Wasteland": 4
+        },
+        "sideboard": {
+          "Abrade": 1,
+          "Consign to Memory": 2,
+          "Force of Negation": 1,
+          "Gilded Drake": 1,
+          "Hydroblast": 1,
+          "Karakas": 1,
+          "Price of Progress": 2,
+          "Pyroblast": 2,
+          "Pyrokinesis": 1,
+          "Torpor Orb": 1,
+          "Unholy Heat": 2
+        }
+      }
+    ],
+    "first_chooser": "One",
+    "seed": 17
+  },
+  "config_sha256": "b13ff097f0e46f8f52e860d69994b5f5bcf36c47f5b88c70279db4302add7bc8",
+  "result": {
+    "wins": [
+      2,
+      1
+    ],
+    "draws": 0,
+    "games": 3,
+    "winner": "One"
+  },
+  "cli_sha256": "d09313ec1adcc4e39f9842511f7a8fb39038e358c0936f2618eaeaa07520ec0c",
+  "exact_cli_repeat": true,
+  "human_inspection_byte_equality": true,
+  "human_headless_equality": "Only explicit human provenance normalized in memory"
+}

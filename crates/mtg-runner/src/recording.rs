@@ -56,11 +56,11 @@ impl GameLog {
             case.source.method =
                 "human/bot play; observed final state, not an independent oracle".into();
         } else {
-            case.name = format!("{}-controlled-self-play", case.name);
+            case.name = format!("{}-generalist-self-play", case.name);
             case.source.engine = "Magic_AI development policy".into();
-            case.source.file = "crates/mtg-policy/src/controlled.rs".into();
+            case.source.file = "crates/mtg-policy/src/generalist.rs".into();
             case.source.method =
-                "controlled-self-play; observed final state, not an independent oracle".into();
+                "generalist-self-play; observed final state, not an independent oracle".into();
         }
         case.source.revision = "development".into();
         case.source.license = "Project-owned scenario".into();

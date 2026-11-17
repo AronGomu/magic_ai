@@ -1,0 +1,1258 @@
+{
+  "scope": "B01 bounded development fixture; zero card/deck qualification",
+  "accepted_main": "c7c5965811bc510215d7ecd611c7ed46f1a30e58",
+  "source_base_commit": "225d5e1cdd3dc36456f32834e0a8f6d8c70aeeb5",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.3\n",
+  "receipt_generator_sha256": "4f71ef7ee525a667b520b15c2b15ab8f3cc436211f9b5c7005587f35cf4f72e8",
+  "stages": {
+    "01-policy-runner": {
+      "receipt": "docs/b01-validation/receipts/01-policy-runner-receipt.json",
+      "sha256": "28c23b36be6b44bb2a89ff142348d8f5c135e6b1032dd2f7f68863524ce9a091",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-policy",
+        "-p",
+        "mtg-runner",
+        "--tests",
+        "--message-format=json",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 101,
+      "sources_unchanged": true,
+      "completed_test_targets": []
+    },
+    "02-policy-runner": {
+      "receipt": "docs/b01-validation/receipts/02-policy-runner-receipt.json",
+      "sha256": "7edd45832a678c99d57c7a1164e146c44cc405782e0529389a784377950b6ba5",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-policy",
+        "-p",
+        "mtg-runner",
+        "--tests",
+        "--message-format=json",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 143,
+      "sources_unchanged": true,
+      "completed_test_targets": [
+        {
+          "status": "ok",
+          "passed": 10,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 5,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 9,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 11,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 5,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 8,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 5,
+          "failed": 0,
+          "ignored": 0
+        }
+      ]
+    },
+    "03-session-focused": {
+      "receipt": "docs/b01-validation/receipts/03-session-focused-receipt.json",
+      "sha256": "b2286e97f5fc34e7afd1e2aa6d371bc70df80768105fc5b88d022132deca1946",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "session",
+        "--test",
+        "policy_routing",
+        "--test",
+        "decision_contract",
+        "--test",
+        "matches",
+        "--message-format=json",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 143,
+      "sources_unchanged": true,
+      "completed_test_targets": [
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 8,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        }
+      ]
+    },
+    "04-seed7-one": {
+      "receipt": "docs/b01-validation/receipts/04-seed7-one-receipt.json",
+      "sha256": "7bc3bcf67c463028684e56aa6459d0437fc4bf9059f09e20629ddd8c64c95af7",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "session",
+        "--message-format=json",
+        "b01_seed_7_one",
+        "--",
+        "--exact",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": [
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        }
+      ]
+    },
+    "05-seed7-two": {
+      "receipt": "docs/b01-validation/receipts/05-seed7-two-receipt.json",
+      "sha256": "659a015f767b53ca5f67b9f1c7604f36c9f6b94e6051eb9864aa9ffb1083239b",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "session",
+        "--message-format=json",
+        "b01_seed_7_two",
+        "--",
+        "--exact",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": [
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        }
+      ]
+    },
+    "06-clippy": {
+      "receipt": "docs/b01-validation/receipts/06-clippy-receipt.json",
+      "sha256": "fa333bbc17d25d26c4ce12ef273b4c01e67395716743d85ca472a09698693544",
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui-tests",
+        "--message-format=json",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": []
+    },
+    "07-seed17-one": {
+      "receipt": "docs/b01-validation/receipts/07-seed17-one-receipt.json",
+      "sha256": "2070590f28264265c31274e99fe43151cbfdc24bce4ef96712e976927b27f72d",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "session",
+        "--message-format=json",
+        "b01_seed_17_one",
+        "--",
+        "--exact",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": [
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        }
+      ]
+    },
+    "08-seed17-two": {
+      "receipt": "docs/b01-validation/receipts/08-seed17-two-receipt.json",
+      "sha256": "a1c977a4770112ab8a9f4014987237b9db5e7f4c8cdb7eea60b84cc1a9643df7",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "session",
+        "--message-format=json",
+        "b01_seed_17_two",
+        "--",
+        "--exact",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": [
+        {
+          "status": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        }
+      ]
+    },
+    "09-desktop-build": {
+      "receipt": "docs/b01-validation/receipts/09-desktop-build-receipt.json",
+      "sha256": "78951c008b60207a8658cbfe427069663b86938a1d2c1d82a4a3e56430d33a3f",
+      "command": [
+        "python3",
+        "tools/run_veil_hosts.py",
+        "build",
+        "artifacts/b01-native/09-desktop-package"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": []
+    },
+    "09-desktop-package": {
+      "receipt": "docs/b01-validation/receipts/09-desktop-package-receipt.json",
+      "sha256": "8135de3a5702832a012b82029586dacadba2cee18f2c9936c12ac5a98302680b"
+    },
+    "10-coupled-build": {
+      "receipt": "docs/b01-validation/receipts/10-coupled-build-receipt.json",
+      "sha256": "755139bb96b14067d5f0f853ea044542adfeb6a503ec4cc94bd75e6ce77c78c4",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "-p",
+        "mtg-desktop",
+        "--features",
+        "mtg-desktop/gui-tests",
+        "--bins",
+        "--message-format=json"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": []
+    },
+    "11-worker-featured": {
+      "receipt": "docs/b01-validation/receipts/11-worker-featured-receipt.json",
+      "sha256": "ddb2c420362d7c1e9dd13f2adb9c94c7595584611de74eed48c4262128349dce",
+      "command": [
+        "python3",
+        "tools/run_veil_hosts.py",
+        "run",
+        "artifacts/b01-native/09-desktop-package",
+        "artifacts/b01-native/11-worker-featured/results",
+        "--target",
+        "test-test-b01_live"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": [],
+      "executed_results": {
+        "path": "docs/b01-validation/receipts/11-worker-featured-results-receipt.json",
+        "sha256": "9ef6a8309b7c9f9282a87b38682e440dc63580bf92ba047fda204fed72ec14fa",
+        "results": {
+          "selected_targets": [
+            "test-test-b01_live"
+          ],
+          "package_sha256": "8135de3a5702832a012b82029586dacadba2cee18f2c9936c12ac5a98302680b",
+          "helper_sha256": "64ae889acd774f4e00fa35f8e5d5b7bbede4144ab4615782df03a905c1cbd970",
+          "tests": {
+            "test-test-b01_live": {
+              "exports": {},
+              "command": [
+                "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-b01_live",
+                "--test-threads=1"
+              ],
+              "binary_sha256": "1f7c2027ea1f2f7d4b117254db628a330ea6e10b516698bb23a2133a7aee78e9",
+              "exit_code": 0,
+              "seconds": 198.46844744682312,
+              "log_sha256": "6c9d0d8cd21a37df38e5261917277bed63574aa34ab92a7b9d35a261104cba1b",
+              "passed": true,
+              "tests_passed": 1,
+              "child_fixture_dispositions": []
+            }
+          },
+          "focus_isolation": "No DISPLAY/WAYLAND_DISPLAY; empty application-local egui surface; engine transport input only; no host window/input/workspace changes.",
+          "sources_unchanged": true,
+          "binaries_unchanged": true,
+          "all_passed": true
+        }
+      }
+    },
+    "12-u02-worker": {
+      "receipt": "docs/b01-validation/receipts/12-u02-worker-receipt.json",
+      "sha256": "c3ae8c9d837e3bb782cc3a9f6bdd0568bf760bff176f4345a242f842d0c7b9a4",
+      "command": [
+        "python3",
+        "tools/run_veil_hosts.py",
+        "run",
+        "artifacts/b01-native/09-desktop-package",
+        "artifacts/b01-native/12-u02-worker/results",
+        "--target",
+        "test-lib-mtg_desktop",
+        "--target",
+        "test-test-live",
+        "--target",
+        "test-test-process_shutdown"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": [],
+      "executed_results": {
+        "path": "docs/b01-validation/receipts/12-u02-worker-results-receipt.json",
+        "sha256": "561505ed36ccc9a508836a65057ee95704cbac76866434a52bb145c23615f0f6",
+        "results": {
+          "selected_targets": [
+            "test-lib-mtg_desktop",
+            "test-test-live",
+            "test-test-process_shutdown"
+          ],
+          "package_sha256": "8135de3a5702832a012b82029586dacadba2cee18f2c9936c12ac5a98302680b",
+          "helper_sha256": "64ae889acd774f4e00fa35f8e5d5b7bbede4144ab4615782df03a905c1cbd970",
+          "tests": {
+            "test-lib-mtg_desktop": {
+              "exports": {},
+              "command": [
+                "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-lib-mtg_desktop",
+                "--test-threads=1"
+              ],
+              "binary_sha256": "eebacb2e1817e843d6199f4901e85b3d7e41e5fba235ff22edbf38253061a81f",
+              "exit_code": 0,
+              "seconds": 3.6784751415252686,
+              "log_sha256": "412ba7ddfd1ebcb5461da05a02a582ca475ee59c068b789cbecedc21f28d7b67",
+              "passed": true,
+              "tests_passed": 16,
+              "child_fixture_dispositions": [
+                "worker_process::tests::blocked_replay_child",
+                "worker_process::tests::cpu_child",
+                "worker_process::tests::disconnected_child",
+                "worker_process::tests::human_child",
+                "worker_process::tests::mismatched_build_child",
+                "worker_process::tests::partial_export_child",
+                "worker_process::tests::published_export_child",
+                "worker_process::tests::stale_child"
+              ]
+            },
+            "test-test-live": {
+              "exports": {},
+              "command": [
+                "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-live",
+                "--test-threads=1"
+              ],
+              "binary_sha256": "c6a1bea99de480d7219c2b677e61986adba4a40ee3ffacd5e9390df9d4ec182c",
+              "exit_code": 0,
+              "seconds": 133.58270859718323,
+              "log_sha256": "144ba5b99b42ebc2c11dbf0301d7347bba77e2a2496199f6990567a3cff2c09a",
+              "passed": true,
+              "tests_passed": 4,
+              "child_fixture_dispositions": []
+            },
+            "test-test-process_shutdown": {
+              "exports": {},
+              "command": [
+                "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-process_shutdown",
+                "--test-threads=1"
+              ],
+              "binary_sha256": "fc0d18bbc8c2b4396912e7e5ea5cfab2748ab1ab3a31911d70b954f000daeb52",
+              "exit_code": 0,
+              "seconds": 0.34200477600097656,
+              "log_sha256": "7a14f5d29d8ee00ed3e70190e928fbdc7af050795f724c504497643b4e121325",
+              "passed": true,
+              "tests_passed": 1,
+              "child_fixture_dispositions": []
+            }
+          },
+          "focus_isolation": "No DISPLAY/WAYLAND_DISPLAY; empty application-local egui surface; engine transport input only; no host window/input/workspace changes.",
+          "sources_unchanged": true,
+          "binaries_unchanged": true,
+          "all_passed": true
+        }
+      }
+    },
+    "13-m01-siege-veil": {
+      "receipt": "docs/b01-validation/receipts/13-m01-siege-veil-receipt.json",
+      "sha256": "904d641e80e8c15f4315b8084af388808d889945fe1819e6839f7f6b33cbbfc7",
+      "command": [
+        "python3",
+        "tools/run_veil_hosts.py",
+        "run",
+        "artifacts/b01-native/09-desktop-package",
+        "artifacts/b01-native/13-m01-siege-veil/results",
+        "--target",
+        "test-test-m01_live",
+        "--target",
+        "test-test-m03b_live",
+        "--target",
+        "test-test-veil_live",
+        "--target",
+        "test-test-veil_loyalty_live"
+      ],
+      "exit_code": 143,
+      "sources_unchanged": true,
+      "completed_test_targets": []
+    },
+    "14-veil-worker": {
+      "receipt": "docs/b01-validation/receipts/14-veil-worker-receipt.json",
+      "sha256": "d377be1add39225e6cc14bcb11fa111c656a97e25e493f64f80f2ee8e6f12faa",
+      "command": [
+        "python3",
+        "tools/run_veil_hosts.py",
+        "run",
+        "artifacts/b01-native/09-desktop-package",
+        "artifacts/b01-native/14-veil-worker/results",
+        "--target",
+        "test-test-veil_live"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": [],
+      "executed_results": {
+        "path": "docs/b01-validation/receipts/14-veil-worker-results-receipt.json",
+        "sha256": "e8c5586eff83e7a6be8830b0f2b9eafba34b0a69dd0d31f1014ac214831fd979",
+        "results": {
+          "selected_targets": [
+            "test-test-veil_live"
+          ],
+          "package_sha256": "8135de3a5702832a012b82029586dacadba2cee18f2c9936c12ac5a98302680b",
+          "helper_sha256": "64ae889acd774f4e00fa35f8e5d5b7bbede4144ab4615782df03a905c1cbd970",
+          "tests": {
+            "test-test-veil_live": {
+              "exports": {
+                "veil-recordings/One/ordinary.json": "1866f7e53ea39fb297c634d8537ed78e7f43bebc788ee20161369981eb814a8c",
+                "veil-recordings/One/rejected-inspected.json": "1866f7e53ea39fb297c634d8537ed78e7f43bebc788ee20161369981eb814a8c",
+                "veil-recordings/One/counts.json": "fc792d8b2cc9d6d6b9fe1c694220a57bdd657e8c8139c7be7de595750894c2e5",
+                "veil-recordings/Two/ordinary.json": "958e5cb5ca5c1b4d29eed56db7bb1ab883b195e6a53feeb98c74f4031095fc70",
+                "veil-recordings/Two/rejected-inspected.json": "958e5cb5ca5c1b4d29eed56db7bb1ab883b195e6a53feeb98c74f4031095fc70",
+                "veil-recordings/Two/counts.json": "3f14194d29105bfe2da2cc35dfbe04d155d4cb3a9a1a19a03d554fc08690f06a"
+              },
+              "command": [
+                "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-veil_live",
+                "--test-threads=1"
+              ],
+              "binary_sha256": "fa6956a01b577eb37c97e96506509a452cf1d4c787b91e9ffcc528636832f492",
+              "exit_code": 0,
+              "seconds": 417.48111033439636,
+              "log_sha256": "0676cfae95fb87b059945dc4dc18ee83e21a98bc9e84f6972f2e27e78e0d828a",
+              "passed": true,
+              "tests_passed": 8,
+              "child_fixture_dispositions": [
+                "worker_process::tests::blocked_replay_child",
+                "worker_process::tests::cpu_child",
+                "worker_process::tests::disconnected_child",
+                "worker_process::tests::human_child",
+                "worker_process::tests::mismatched_build_child",
+                "worker_process::tests::partial_export_child",
+                "worker_process::tests::published_export_child",
+                "worker_process::tests::stale_child"
+              ]
+            }
+          },
+          "focus_isolation": "No DISPLAY/WAYLAND_DISPLAY; empty application-local egui surface; engine transport input only; no host window/input/workspace changes.",
+          "sources_unchanged": true,
+          "binaries_unchanged": true,
+          "all_passed": true
+        }
+      }
+    },
+    "15-m02-worker": {
+      "receipt": "docs/b01-validation/receipts/15-m02-worker-receipt.json",
+      "sha256": "14496ea7328e50c9e9e8c8782df1a5616a2eaafb2e181a6ce17009c534368458",
+      "command": [
+        "python3",
+        "tools/run_veil_hosts.py",
+        "run",
+        "artifacts/b01-native/09-desktop-package",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/15-m02-worker/results",
+        "--target",
+        "test-test-m02_live"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": [],
+      "executed_results": {
+        "path": "docs/b01-validation/receipts/15-m02-worker-results-receipt.json",
+        "sha256": "b0f768d533e846cf41b7622407cb1d05490c45307ab544ec5be24842334ce3e2",
+        "results": {
+          "selected_targets": [
+            "test-test-m02_live"
+          ],
+          "package_sha256": "8135de3a5702832a012b82029586dacadba2cee18f2c9936c12ac5a98302680b",
+          "helper_sha256": "64ae889acd774f4e00fa35f8e5d5b7bbede4144ab4615782df03a905c1cbd970",
+          "tests": {
+            "test-test-m02_live": {
+              "exports": {},
+              "command": [
+                "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-m02_live",
+                "--test-threads=1"
+              ],
+              "binary_sha256": "026cd3b5a3629a742fd4a21a5db3712e549c3849af97c061d9ee2379b648e1f0",
+              "exit_code": 0,
+              "seconds": 145.29547500610352,
+              "log_sha256": "6eade01b6e3657cf6e402f578a3a171d98e7172b469d235071505511e99fc552",
+              "passed": true,
+              "tests_passed": 8,
+              "child_fixture_dispositions": [
+                "worker_process::tests::blocked_replay_child",
+                "worker_process::tests::cpu_child",
+                "worker_process::tests::disconnected_child",
+                "worker_process::tests::human_child",
+                "worker_process::tests::mismatched_build_child",
+                "worker_process::tests::partial_export_child",
+                "worker_process::tests::published_export_child",
+                "worker_process::tests::stale_child"
+              ]
+            }
+          },
+          "focus_isolation": "No DISPLAY/WAYLAND_DISPLAY; empty application-local egui surface; engine transport input only; no host window/input/workspace changes.",
+          "sources_unchanged": true,
+          "binaries_unchanged": true,
+          "all_passed": true
+        }
+      }
+    },
+    "16-loyalty-worker": {
+      "receipt": "docs/b01-validation/receipts/16-loyalty-worker-receipt.json",
+      "sha256": "6239cda6670f519a7f464ffbcc4edb186633e46a0ae01b41b8544ebf35204c3b",
+      "command": [
+        "python3",
+        "tools/run_veil_hosts.py",
+        "run",
+        "artifacts/b01-native/09-desktop-package",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/16-loyalty-worker/results",
+        "--target",
+        "test-test-veil_loyalty_live"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": [],
+      "executed_results": {
+        "path": "docs/b01-validation/receipts/16-loyalty-worker-results-receipt.json",
+        "sha256": "f7851a337f9d84659beda4e581ebf8a3036a4a44a44c8bd8490a4f613fb2336c",
+        "results": {
+          "selected_targets": [
+            "test-test-veil_loyalty_live"
+          ],
+          "package_sha256": "8135de3a5702832a012b82029586dacadba2cee18f2c9936c12ac5a98302680b",
+          "helper_sha256": "64ae889acd774f4e00fa35f8e5d5b7bbede4144ab4615782df03a905c1cbd970",
+          "tests": {
+            "test-test-veil_loyalty_live": {
+              "exports": {
+                "loyalty-recordings/One/ordinary.json": "f5b1ad48e0c06e3d4694b2f8673a36504f661b3fc069315b4c9aa3658d0f015f",
+                "loyalty-recordings/One/rejected-inspected.json": "f5b1ad48e0c06e3d4694b2f8673a36504f661b3fc069315b4c9aa3658d0f015f",
+                "loyalty-recordings/One/counts.json": "04661ef54b9a3d8a5531c81c9cdd7e62a03dd6732667421cbadeacb445be1cdc",
+                "loyalty-recordings/Two/ordinary.json": "f5b1ad48e0c06e3d4694b2f8673a36504f661b3fc069315b4c9aa3658d0f015f",
+                "loyalty-recordings/Two/rejected-inspected.json": "f5b1ad48e0c06e3d4694b2f8673a36504f661b3fc069315b4c9aa3658d0f015f",
+                "loyalty-recordings/Two/counts.json": "716e27a164d5c960bd1d339c54128060cd8bd24e3c33a6e834f2816425ede3be"
+              },
+              "command": [
+                "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-veil_loyalty_live",
+                "--test-threads=1"
+              ],
+              "binary_sha256": "58081d5950a26bda6f9fb2e083eec7d00b2926e50735c8b05c061990f71d95cc",
+              "exit_code": 0,
+              "seconds": 203.13132524490356,
+              "log_sha256": "8fb6655960d438d5ef00d9baf89422ee6996dd2005e23c4c5d62a42b7d79bba6",
+              "passed": true,
+              "tests_passed": 8,
+              "child_fixture_dispositions": [
+                "worker_process::tests::blocked_replay_child",
+                "worker_process::tests::cpu_child",
+                "worker_process::tests::disconnected_child",
+                "worker_process::tests::human_child",
+                "worker_process::tests::mismatched_build_child",
+                "worker_process::tests::partial_export_child",
+                "worker_process::tests::published_export_child",
+                "worker_process::tests::stale_child"
+              ]
+            }
+          },
+          "focus_isolation": "No DISPLAY/WAYLAND_DISPLAY; empty application-local egui surface; engine transport input only; no host window/input/workspace changes.",
+          "sources_unchanged": true,
+          "binaries_unchanged": true,
+          "all_passed": true
+        }
+      }
+    },
+    "17-local-forms": {
+      "receipt": "docs/b01-validation/receipts/17-local-forms-receipt.json",
+      "sha256": "1d79e816459005c56576fe202ad32ad50f00641b7eb9c0b3634e4fddd8aad268",
+      "command": [
+        "python3",
+        "tools/run_veil_hosts.py",
+        "run",
+        "artifacts/b01-native/09-desktop-package",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/17-local-forms/results",
+        "--target",
+        "test-test-decision_forms",
+        "--target",
+        "test-test-m01_forms",
+        "--target",
+        "test-test-m03b",
+        "--target",
+        "test-test-m03c_forms",
+        "--target",
+        "test-test-veil_forms"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": [],
+      "executed_results": {
+        "path": "docs/b01-validation/receipts/17-local-forms-results-receipt.json",
+        "sha256": "1e342c961ad3c373ade7de2369246e6a832e4ec2344d43f909638795ad7802a1",
+        "results": {
+          "selected_targets": [
+            "test-test-decision_forms",
+            "test-test-m01_forms",
+            "test-test-m03b",
+            "test-test-m03c_forms",
+            "test-test-veil_forms"
+          ],
+          "package_sha256": "8135de3a5702832a012b82029586dacadba2cee18f2c9936c12ac5a98302680b",
+          "helper_sha256": "64ae889acd774f4e00fa35f8e5d5b7bbede4144ab4615782df03a905c1cbd970",
+          "tests": {
+            "test-test-decision_forms": {
+              "exports": {},
+              "command": [
+                "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-decision_forms",
+                "--test-threads=1"
+              ],
+              "binary_sha256": "dec9dfe4fd9002216f65254213b6368c9c174ebbfe641868bcae7b63ab90fb54",
+              "exit_code": 0,
+              "seconds": 0.4151895046234131,
+              "log_sha256": "47c622f5625a31c9a2a1315ec15632b8d29cba17258651f68baf1da3c478f6d3",
+              "passed": true,
+              "tests_passed": 7,
+              "child_fixture_dispositions": []
+            },
+            "test-test-m01_forms": {
+              "exports": {},
+              "command": [
+                "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-m01_forms",
+                "--test-threads=1"
+              ],
+              "binary_sha256": "2b83052bc4a05781e207897947797aaed185ef3cd7f81ea27411aebeb75558d8",
+              "exit_code": 0,
+              "seconds": 5.706763029098511,
+              "log_sha256": "77eb923931e73cd39ec77793ca287bd3f21923991c97389bdc06c999ef7bde4a",
+              "passed": true,
+              "tests_passed": 1,
+              "child_fixture_dispositions": []
+            },
+            "test-test-m03b": {
+              "exports": {},
+              "command": [
+                "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-m03b",
+                "--test-threads=1"
+              ],
+              "binary_sha256": "54e986f339af793b554e445dfa8c13092943a7ee4ed4b5b1aa87bc544ad58c4c",
+              "exit_code": 0,
+              "seconds": 1.0660252571105957,
+              "log_sha256": "70028570b735c38bb9f2b6574487ef37333a16874e741c0f15c50c85eb18a399",
+              "passed": true,
+              "tests_passed": 3,
+              "child_fixture_dispositions": []
+            },
+            "test-test-m03c_forms": {
+              "exports": {},
+              "command": [
+                "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-m03c_forms",
+                "--test-threads=1"
+              ],
+              "binary_sha256": "a469cfc843288ddbc01b8734024b0da21640e3616792bfc9dc9c273dd559c3b5",
+              "exit_code": 0,
+              "seconds": 0.028982877731323242,
+              "log_sha256": "c4b663b784d2ba4c55b0bb70f4488725578088801bcb6fcc6ebaf7d5af07c5cb",
+              "passed": true,
+              "tests_passed": 1,
+              "child_fixture_dispositions": []
+            },
+            "test-test-veil_forms": {
+              "exports": {},
+              "command": [
+                "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-veil_forms",
+                "--test-threads=1"
+              ],
+              "binary_sha256": "aa7ac99898af24abddcdbe278008eef82d2a8bc57fa7b4700d8edb731cef08d1",
+              "exit_code": 0,
+              "seconds": 0.08597493171691895,
+              "log_sha256": "8e2880914c2850f3b9ac158e66391af36002e84a4d71fb75db02d47770a1f9a5",
+              "passed": true,
+              "tests_passed": 2,
+              "child_fixture_dispositions": []
+            }
+          },
+          "focus_isolation": "No DISPLAY/WAYLAND_DISPLAY; empty application-local egui surface; engine transport input only; no host window/input/workspace changes.",
+          "sources_unchanged": true,
+          "binaries_unchanged": true,
+          "all_passed": true
+        }
+      }
+    },
+    "18-local-gui": {
+      "receipt": "docs/b01-validation/receipts/18-local-gui-receipt.json",
+      "sha256": "0ce1ba49cea94078ef51d079014b459db0b10e2c5aadb38e6487bc360ecccb87",
+      "command": [
+        "python3",
+        "tools/run_veil_hosts.py",
+        "run",
+        "artifacts/b01-native/09-desktop-package",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/18-local-gui/results",
+        "--target",
+        "test-test-client_gui",
+        "--target",
+        "test-test-gui",
+        "--target",
+        "test-test-play_gui",
+        "--target",
+        "test-test-replay_process_gui"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": [],
+      "executed_results": {
+        "path": "docs/b01-validation/receipts/18-local-gui-results-receipt.json",
+        "sha256": "da0fce67f0daaa38852705ce8e06d4f52d85a9fdba66491f3d40b4e6615b25bf",
+        "results": {
+          "selected_targets": [
+            "test-test-client_gui",
+            "test-test-gui",
+            "test-test-play_gui",
+            "test-test-replay_process_gui"
+          ],
+          "package_sha256": "8135de3a5702832a012b82029586dacadba2cee18f2c9936c12ac5a98302680b",
+          "helper_sha256": "64ae889acd774f4e00fa35f8e5d5b7bbede4144ab4615782df03a905c1cbd970",
+          "tests": {
+            "test-test-client_gui": {
+              "exports": {},
+              "command": [
+                "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-client_gui",
+                "--test-threads=1"
+              ],
+              "binary_sha256": "4e37ef9d77895e6e55f4f0c0d55b960a984a1179b27dc7d7dd96db5680d36e4d",
+              "exit_code": 0,
+              "seconds": 2.233447551727295,
+              "log_sha256": "892043b772b127ddad943d73524f2f50734d5dcd54fcd32a7c0f6958e5eeeaf7",
+              "passed": true,
+              "tests_passed": 3,
+              "child_fixture_dispositions": []
+            },
+            "test-test-gui": {
+              "exports": {},
+              "command": [
+                "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-gui",
+                "--test-threads=1"
+              ],
+              "binary_sha256": "2bf1269346d375873cafb10d3907b52684c9f1cb41d43db069e0f52be6e22ebe",
+              "exit_code": 0,
+              "seconds": 22.630613088607788,
+              "log_sha256": "05df4827e3964fb34e1f2c03eae5fbb4cb4aaad28998ba3d31910e557f5469eb",
+              "passed": true,
+              "tests_passed": 5,
+              "child_fixture_dispositions": []
+            },
+            "test-test-play_gui": {
+              "exports": {},
+              "command": [
+                "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-play_gui",
+                "--test-threads=1"
+              ],
+              "binary_sha256": "b7461f7312c4aca7e596b53c1c1364b65b75190e69bc8f255b8f301ba1c76e55",
+              "exit_code": 0,
+              "seconds": 30.8485267162323,
+              "log_sha256": "354cd03fa913ebaf3d752d137ac052379152d3a8aae6d32d689aada8c5666cbe",
+              "passed": true,
+              "tests_passed": 3,
+              "child_fixture_dispositions": []
+            },
+            "test-test-replay_process_gui": {
+              "exports": {},
+              "command": [
+                "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-replay_process_gui",
+                "--test-threads=1"
+              ],
+              "binary_sha256": "b9d8986ae19f28ed81c8d9bf4ffca0aa07f5f24fe23e16e2f330af95b8bbba33",
+              "exit_code": 0,
+              "seconds": 0.5142176151275635,
+              "log_sha256": "4b839aeee4f45c30ed5662a4b1cd041eda5c2fff656cca137d16461d8134b30b",
+              "passed": true,
+              "tests_passed": 1,
+              "child_fixture_dispositions": []
+            }
+          },
+          "focus_isolation": "No DISPLAY/WAYLAND_DISPLAY; empty application-local egui surface; engine transport input only; no host window/input/workspace changes.",
+          "sources_unchanged": true,
+          "binaries_unchanged": true,
+          "all_passed": true
+        }
+      }
+    },
+    "19-session-base": {
+      "receipt": "docs/b01-validation/receipts/19-session-base-receipt.json",
+      "sha256": "a39be10b853b2269b4074ce1b1c12cf1200a4cc8d224393ffc6c83b1ef6a2704",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "session",
+        "--message-format=json",
+        "--",
+        "--skip",
+        "b01_seed_",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": [
+        {
+          "status": "ok",
+          "passed": 5,
+          "failed": 0,
+          "ignored": 0
+        }
+      ]
+    },
+    "20-cli-matrix": {
+      "receipt": "docs/b01-validation/receipts/20-cli-matrix-receipt.json",
+      "sha256": "1d73a3da7c310ee61241851c2465a5e1f6983bcd5e0ec94309ced798b7e18cee",
+      "command": [
+        "python3",
+        "tools/verify_b01_featured.py",
+        "--package",
+        "artifacts/b01-native/10-coupled-build/receipt.json",
+        "--output",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/20-cli-matrix/results",
+        "--headless",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/04-seed7-one/sessions/b01-seed-7-chooser-One-headless.json",
+        "--headless",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/05-seed7-two/sessions/b01-seed-7-chooser-Two-headless.json",
+        "--headless",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/07-seed17-one/sessions/b01-seed-17-chooser-One-headless.json",
+        "--headless",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/08-seed17-two/sessions/b01-seed-17-chooser-Two-headless.json"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": []
+    },
+    "21-fmt": {
+      "receipt": "docs/b01-validation/receipts/21-fmt-receipt.json",
+      "sha256": "d48358940e98408296495796dfdcc6d0efa6214809ceba55eea4ed3df5afcb17",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": []
+    },
+    "22-whitespace": {
+      "receipt": "docs/b01-validation/receipts/22-whitespace-receipt.json",
+      "sha256": "d3ce057f42d2ce59f44cf465576e4261cccd84531e083a2959cd8eaab0b6dbde",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "completed_test_targets": []
+    },
+    "finish-supervisor": {
+      "receipt": "docs/b01-validation/receipts/finish-supervisor-receipt.json",
+      "sha256": "72592ef256d56d5fbf6da325dd3f9198b1ac693a3d891f7e8ab91276055fe7aa"
+    },
+    "policy-libraries": {
+      "receipt": "docs/b01-validation/receipts/policy-libraries-receipt.json",
+      "sha256": "c5524ee356f1a3f8bde3e71918d87cd2d2938c54201ac3a89928cf6c9a653761"
+    },
+    "shared-policy": {
+      "receipt": "docs/b01-validation/receipts/shared-policy-receipt.json",
+      "sha256": "4e778f749002b4bcfc9d653495f4e883d0f2595dae6fd211f950be650cdd6fd6"
+    }
+  },
+  "source_manifest_sha256": "48cc313f9af3c405af9c304e0b4dae4a1900fbe38aaa2da467330a55f9deee95",
+  "frozen_inventory": "artifacts/b01-native/manifest.json",
+  "frozen_inventory_sha256": "f4a70ec135618a9dd140c52a5da44b612955592d2870bdfff185dbc1d4b99e08",
+  "all_frozen_files": 474,
+  "same_compiled_policy_proof": {
+    "scope": "Coupled CLI, desktop clients/helper and tests use identical compiled policy library; default-only historical runner library separately retained",
+    "same_compiled_policy": true,
+    "policy_artifacts": [
+      {
+        "command_log": "10-coupled-build/stdout.log",
+        "artifact": {
+          "reason": "compiler-artifact",
+          "package_id": "path+file:///home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy#0.1.0",
+          "manifest_path": "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy/Cargo.toml",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "mtg_policy",
+            "src_path": "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy/src/lib.rs",
+            "edition": "2024",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "features": [],
+          "filenames": [
+            "/home/aron/Projects/Magic_AI/target/debug/deps/libmtg_policy-9e193289063f457e.rlib",
+            "/home/aron/Projects/Magic_AI/target/debug/deps/libmtg_policy-9e193289063f457e.rmeta"
+          ],
+          "executable": null,
+          "fresh": true
+        },
+        "sha256": "a4d6d776a59caae2663478bf9f9da6d1fd1844643f9ed679a44c8503ea7c8488"
+      },
+      {
+        "command_log": "09-desktop-package/build-0.jsonl",
+        "artifact": {
+          "reason": "compiler-artifact",
+          "package_id": "path+file:///home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy#0.1.0",
+          "manifest_path": "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy/Cargo.toml",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "mtg_policy",
+            "src_path": "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy/src/lib.rs",
+            "edition": "2024",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "features": [],
+          "filenames": [
+            "/home/aron/Projects/Magic_AI/target/debug/deps/libmtg_policy-9e193289063f457e.rlib",
+            "/home/aron/Projects/Magic_AI/target/debug/deps/libmtg_policy-9e193289063f457e.rmeta"
+          ],
+          "executable": null,
+          "fresh": false
+        },
+        "sha256": "a4d6d776a59caae2663478bf9f9da6d1fd1844643f9ed679a44c8503ea7c8488"
+      },
+      {
+        "command_log": "09-desktop-package/build-1.jsonl",
+        "artifact": {
+          "reason": "compiler-artifact",
+          "package_id": "path+file:///home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy#0.1.0",
+          "manifest_path": "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy/Cargo.toml",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "mtg_policy",
+            "src_path": "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/crates/mtg-policy/src/lib.rs",
+            "edition": "2024",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "features": [],
+          "filenames": [
+            "/home/aron/Projects/Magic_AI/target/debug/deps/libmtg_policy-9e193289063f457e.rlib",
+            "/home/aron/Projects/Magic_AI/target/debug/deps/libmtg_policy-9e193289063f457e.rmeta"
+          ],
+          "executable": null,
+          "fresh": true
+        },
+        "sha256": "a4d6d776a59caae2663478bf9f9da6d1fd1844643f9ed679a44c8503ea7c8488"
+      }
+    ],
+    "same_client_helper_bytes": {
+      "mtg-desktop-worker": "64ae889acd774f4e00fa35f8e5d5b7bbede4144ab4615782df03a905c1cbd970",
+      "mtg-play": "dfaba79df14cd0c45ac69f05785924e72e8d1f2630fbe35c97ba4878a2e410d6",
+      "mtg-replay-viewer": "3b43058d65f7ff2eedb6f7b1ddf98efe3f10d05fd1876ba8b02103b3ad9d3fac",
+      "mtg-desktop": "d0b51645c1051b1a5d7be701bd16d9eb97d80957e36e1d28fea27babe5e436e2"
+    },
+    "runtime_sources_equal": true,
+    "coupled_package_sha256": "755139bb96b14067d5f0f853ea044542adfeb6a503ec4cc94bd75e6ce77c78c4",
+    "desktop_package_sha256": "8135de3a5702832a012b82029586dacadba2cee18f2c9936c12ac5a98302680b"
+  },
+  "focus": "No native windows, host focus/workspace changes or global input; empty application-local egui harnesses only",
+  "failures": [
+    "01: compile failure from old Siege test policy constructors, fixed",
+    "02: SIGTERM interrupted broad command; partial tests not suite acceptance",
+    "03: deliberately interrupted to split long seeded gate without dropping cases",
+    "13: SIGTERM interrupted grouped hosts during VEIL; individual M01/Siege receipts retained; remaining checks rerun separately"
+  ],
+  "pending": [
+    "Full uninterrupted workspace test run not claimed",
+    "Manual native-window human session not performed",
+    "Whole-card/deck qualification and remaining Q01 obligations unchanged",
+    "Parent integration/review pending"
+  ]
+}

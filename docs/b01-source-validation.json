@@ -1,0 +1,56 @@
+{
+  "scope": "non-native source checks only; no executable acceptance",
+  "base": "551d4169c1a0eada992006d8e0e21970b988e9b6",
+  "attempt": "artifacts/b01-policy/source-attempt-02",
+  "results": [
+    {
+      "check": "format",
+      "command": [
+        "rustfmt",
+        "--check",
+        "--edition",
+        "2024",
+        "crates/mtg-policy/src/generalist.rs",
+        "crates/mtg-policy/src/lib.rs",
+        "crates/mtg-runner/src/lib.rs",
+        "crates/mtg-runner/src/matches.rs",
+        "crates/mtg-runner/src/recording.rs",
+        "crates/mtg-runner/src/session.rs",
+        "crates/mtg-runner/tests/session.rs",
+        "crates/mtg-runner/tests/policy_routing.rs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "unchanged 60/15 registration, 32 names, available nine-card exchanges",
+      "exit_code": 0
+    },
+    {
+      "check": "no tracked core/catalogue/desktop/historical artifact changes",
+      "exit_code": 0
+    }
+  ],
+  "files": {
+    "crates/mtg-policy/src/generalist.rs": "cdb7c352751fd0f383cc45c5c17503d77792ad36776b04ac588a4496f9db3d66",
+    "crates/mtg-policy/src/lib.rs": "e759f71ef84911acaab2cd890dd63ab3de8002e50313e084f1d18d8087ff171a",
+    "crates/mtg-runner/src/lib.rs": "a9e52989732deefad726a8845a39bc07603358f8f36c1cc0faa6002484c5b7fc",
+    "crates/mtg-runner/src/matches.rs": "1ebd8cdbec5f3706db549f70a95c01297130469b888045b9395bbd65ffac6969",
+    "crates/mtg-runner/src/recording.rs": "cde0c8275d6cb7bf6a49c164a84f3094c2e0a896bde519870bb41b2515f00747",
+    "crates/mtg-runner/src/session.rs": "e926181ed3c636713c508bb3ff2ec57de4902761f50805ae50f7690ed5100c72",
+    "crates/mtg-runner/tests/session.rs": "d864ae4c76227b749242da2744afa51ceea0ccde90a628a4cb8d1b470cc35ee8",
+    "crates/mtg-runner/tests/policy_routing.rs": "3415c0356662f7b3874741ff4c7c2a2b3cea04c83a29c15c06aa02367e0ed326"
+  },
+  "native_checks": "PENDING: exclusive P02C BUILD slot; no Cargo/rustc/Maven/Qt compilation executed",
+  "qualification": "none",
+  "failures": [],
+  "previous_attempt": "source-attempt-01 retained; superseded because more regression assertions and generalist routing coverage were added"
+}

@@ -1,0 +1,43 @@
+{
+  "selected_targets": [
+    "test-test-veil_live"
+  ],
+  "package_sha256": "8135de3a5702832a012b82029586dacadba2cee18f2c9936c12ac5a98302680b",
+  "helper_sha256": "64ae889acd774f4e00fa35f8e5d5b7bbede4144ab4615782df03a905c1cbd970",
+  "tests": {
+    "test-test-veil_live": {
+      "exports": {
+        "veil-recordings/One/ordinary.json": "1866f7e53ea39fb297c634d8537ed78e7f43bebc788ee20161369981eb814a8c",
+        "veil-recordings/One/rejected-inspected.json": "1866f7e53ea39fb297c634d8537ed78e7f43bebc788ee20161369981eb814a8c",
+        "veil-recordings/One/counts.json": "fc792d8b2cc9d6d6b9fe1c694220a57bdd657e8c8139c7be7de595750894c2e5",
+        "veil-recordings/Two/ordinary.json": "958e5cb5ca5c1b4d29eed56db7bb1ab883b195e6a53feeb98c74f4031095fc70",
+        "veil-recordings/Two/rejected-inspected.json": "958e5cb5ca5c1b4d29eed56db7bb1ab883b195e6a53feeb98c74f4031095fc70",
+        "veil-recordings/Two/counts.json": "3f14194d29105bfe2da2cc35dfbe04d155d4cb3a9a1a19a03d554fc08690f06a"
+      },
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-veil_live",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "fa6956a01b577eb37c97e96506509a452cf1d4c787b91e9ffcc528636832f492",
+      "exit_code": 0,
+      "seconds": 417.48111033439636,
+      "log_sha256": "0676cfae95fb87b059945dc4dc18ee83e21a98bc9e84f6972f2e27e78e0d828a",
+      "passed": true,
+      "tests_passed": 8,
+      "child_fixture_dispositions": [
+        "worker_process::tests::blocked_replay_child",
+        "worker_process::tests::cpu_child",
+        "worker_process::tests::disconnected_child",
+        "worker_process::tests::human_child",
+        "worker_process::tests::mismatched_build_child",
+        "worker_process::tests::partial_export_child",
+        "worker_process::tests::published_export_child",
+        "worker_process::tests::stale_child"
+      ]
+    }
+  },
+  "focus_isolation": "No DISPLAY/WAYLAND_DISPLAY; empty application-local egui surface; engine transport input only; no host window/input/workspace changes.",
+  "sources_unchanged": true,
+  "binaries_unchanged": true,
+  "all_passed": true
+}

@@ -1,0 +1,14 @@
+{
+  "exports": {},
+  "command": [
+    "/home/aron/.t3/worktrees/Magic_AI/t3-b4c3aea2-048d7690bd86f264/artifacts/b01-native/09-desktop-package/test-test-veil_forms",
+    "--test-threads=1"
+  ],
+  "binary_sha256": "aa7ac99898af24abddcdbe278008eef82d2a8bc57fa7b4700d8edb731cef08d1",
+  "exit_code": 0,
+  "seconds": 0.08597493171691895,
+  "log_sha256": "8e2880914c2850f3b9ac158e66391af36002e84a4d71fb75db02d47770a1f9a5",
+  "passed": true,
+  "tests_passed": 2,
+  "child_fixture_dispositions": []
+}
