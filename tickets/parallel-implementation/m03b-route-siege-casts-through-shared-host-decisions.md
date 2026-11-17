@@ -1,0 +1,41 @@
+# M03B — Route Siege casts through shared host decisions
+
+Status: proposed; explicit unimplemented full-M03 blocker. Owner: P03 with M03.
+
+## Required implementation
+
+Core now exposes `Game::siege_cast_prompt(actor)`, public `View::siege_cast`,
+`SiegeCastPrompt { actor, card, front_face, back_face, cost, available,
+mana_sources }`, and `Action::ResolveSiege { cast, payment }`. This is a momentary
+cast permission while the defeat ability resolves; it must not become an
+until-cleanup exile permission. Mana activation uses the existing
+`Action::Resolve { choice: ResolutionChoice::TapMana { .. } }` during the choice.
+
+Implement the shared decision type and query/submit routing in runner/session,
+match recording, bounded bot decisions and the human form. Currently runner's
+root prompt falls through to priority and errors at this core choice; it is not
+host-ready. Preserve observer privacy and keep both views consistent. Do not
+reinterpret the new choice as an unrelated existing resolution form.
+
+## Acceptance
+
+- Ordinary human/bot play reaches decline and cast through the same validator;
+  stale revision, wrong actor, invalid/extra payment and illegal mana choices
+  reject atomically. Neither player receives priority inside the choice.
+- Taxes/additional costs remain payable, declining leaves the front in exile,
+  cast uses the back face on stack and fresh identity, countering the back spell
+  returns the front to owner graveyard, reentry/reset and source death replay.
+- Both observations, deterministic replay/export, cancellation and recoverable
+  session boundaries verify. UI checks follow `docs/TEST_FOCUS_POLICY.md` on an
+  empty isolated surface; never take host focus or switch workspaces.
+- Parent review and full host/native comparison receipts are required. Do not
+  qualify any card or accept full M03 from a core-only test.
+
+## Blocked by
+
+- [M03A](m03a-validate-spell-damage-target-state-domain.md)
+- [P03](p03-verify-shared-decision-contracts-across-headless-and-live-play.md)
+
+## Blocks
+
+- [M03](m03-support-planeswalker-and-battle-damage-targets.md)

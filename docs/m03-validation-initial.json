@@ -1,0 +1,460 @@
+{
+  "build": {
+    "Cargo.lock_sha256": "45f3d3e63fa97ba476cfbf8390bf71691e88f95968d0e357b7d7712b6bcf214a",
+    "status": "pending U02 BUILD grant"
+  },
+  "checks": {
+    "diff-check-01": {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-b67a77db-e7453c4a8770b567",
+      "exit_code": 0,
+      "focus_isolation": "No host display sockets; headless/local test events only",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.009153604507446289,
+      "source_head": "449a527dc61e44ab103f0f6fc1411f1e0bcbc9ae"
+    },
+    "rustfmt-01": {
+      "command": [
+        "/usr/bin/rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "skip_children=true",
+        "--check",
+        "crates/mtg-core/src/lib.rs",
+        "crates/mtg-core/src/game.rs",
+        "crates/mtg-core/src/game/damageable.rs",
+        "crates/mtg-core/src/game/damageable/tests.rs",
+        "crates/mtg-core/src/game/characteristics.rs",
+        "crates/mtg-core/src/game/combat.rs",
+        "crates/mtg-core/src/game/divided.rs",
+        "crates/mtg-core/src/game/entries.rs",
+        "crates/mtg-core/src/game/legends.rs",
+        "crates/mtg-core/src/game/mana.rs",
+        "crates/mtg-core/src/game/opening.rs",
+        "crates/mtg-core/src/game/resolution.rs",
+        "crates/mtg-replay/src/rules.rs",
+        "crates/mtg-replay/tests/m03_damage.rs",
+        "crates/mtg-cards/tests/m03_damage.rs"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-b67a77db-e7453c4a8770b567",
+      "exit_code": 0,
+      "focus_isolation": "No host display sockets; headless/local test events only",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.06440854072570801,
+      "source_head": "449a527dc61e44ab103f0f6fc1411f1e0bcbc9ae"
+    },
+    "source-manifest-01": {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_m01_source_manifest.py"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-b67a77db-e7453c4a8770b567",
+      "exit_code": 0,
+      "focus_isolation": "No host display sockets; headless/local test events only",
+      "log_sha256": "91966424b0f0f81026554b0fbe08c364c0ed80f6726f963f14b612ee46826e2a",
+      "seconds": 0.2507600784301758,
+      "source_head": "449a527dc61e44ab103f0f6fc1411f1e0bcbc9ae"
+    }
+  },
+  "evidence_sha256": {
+    "artifacts/m03/diff-check-01/check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/m03/diff-check-01/context.json": "a816c34c89954d13a85db3e5db6e1d5e23121be43a29254c1c5912196f7ed694",
+    "artifacts/m03/diff-check-01/execution.json": "8d6f1eeb7419ee07dfa5cd63eef6992ddf512f5b29e102f93cd08d1be80ea37a",
+    "artifacts/m03/diff-check-01/receipt.json": "3ead05fd9d9ec94579fa5b53c1a7a87878a6e1b13647e80879d0acc96cc187ba",
+    "artifacts/m03/rustfmt-01/check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/m03/rustfmt-01/context.json": "33db24bebe740e7fa99dc5f3a0c2c2a37ea11df9764251cec64b63305cab2788",
+    "artifacts/m03/rustfmt-01/execution.json": "63111003bccba3b527c7995e5980ea17bb36c2e569487a825bc94b9c1a56146d",
+    "artifacts/m03/rustfmt-01/receipt.json": "35560ecf47d004a9cac10aae65174427c1eda1ad86c95b82f5a470657c6b9721",
+    "artifacts/m03/source-01/failure.json": "7d728b072be242fdcd3b9d0ef7970625b85de2da337b7d915041dc713e37d3e2",
+    "artifacts/m03/source-02/source.json": "7a403a0a872e9992207d5cf26d038722dbb9807364de2d47785e01792c69a9a5",
+    "artifacts/m03/source-final/source.json": "7a403a0a872e9992207d5cf26d038722dbb9807364de2d47785e01792c69a9a5",
+    "artifacts/m03/source-manifest-01/check.log": "91966424b0f0f81026554b0fbe08c364c0ed80f6726f963f14b612ee46826e2a",
+    "artifacts/m03/source-manifest-01/context.json": "bd86ed4e9d9cff4a93505353630f8ae429e6d22ffe09610e7da88ed55932da81",
+    "artifacts/m03/source-manifest-01/execution.json": "08032f214d357c7538c8200b4b7f083da1bf77359de07a523ffab36259d9a782",
+    "artifacts/m03/source-manifest-01/receipt.json": "fdb7c7b9cfae57b4b899273acd7451d7381a82b050542ba691808b1248421f59",
+    "artifacts/m03/source-repeat/source.json": "7a403a0a872e9992207d5cf26d038722dbb9807364de2d47785e01792c69a9a5"
+  },
+  "executable_tests": "not run; pending U02 BUILD grant",
+  "historical_evidence_modified": false,
+  "oracle": {
+    "cards": {
+      "Boomerang Basics": {
+        "card_faces": null,
+        "defense": null,
+        "loyalty": null,
+        "mana_cost": "{U}",
+        "name": "Boomerang Basics",
+        "oracle_id": "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "oracle_text": "Return target nonland permanent to its owner's hand. If you controlled that permanent, draw a card.",
+        "type_line": "Sorcery \u2014 Lesson"
+      },
+      "Gideon Jura": {
+        "card_faces": null,
+        "defense": null,
+        "loyalty": "6",
+        "mana_cost": "{3}{W}{W}",
+        "name": "Gideon Jura",
+        "oracle_id": "7340dbcb-4b26-4038-be8c-a89e76294221",
+        "oracle_text": "+2: During target opponent's next turn, creatures that player controls attack Gideon Jura if able.\n\u22122: Destroy target tapped creature.\n0: Until end of turn, Gideon Jura becomes a 6/6 Human Soldier creature that's still a planeswalker. Prevent all damage that would be dealt to him this turn.",
+        "type_line": "Legendary Planeswalker \u2014 Gideon"
+      },
+      "Invasion of Belenon": {
+        "card_faces": [
+          {
+            "artist": "Antonio Jos\u00e9 Manzanedo",
+            "artist_id": "74986d28-0001-4a78-827c-e490b325d0e3",
+            "colors": [
+              "W"
+            ],
+            "defense": "5",
+            "illustration_id": "aee91ba8-0120-439d-8a9d-c6e0c2284ade",
+            "image_uris": {
+              "art": "https://cards.scryfall.io/art/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065",
+              "art_crop": "https://cards.scryfall.io/art_crop/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
+              "border_crop": "https://cards.scryfall.io/border_crop/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
+              "crop": "https://cards.scryfall.io/crop/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065",
+              "display": "https://cards.scryfall.io/display/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065",
+              "grid": "https://cards.scryfall.io/grid/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065",
+              "jpeg": "https://cards.scryfall.io/normal/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
+              "large": "https://cards.scryfall.io/large/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
+              "normal": "https://cards.scryfall.io/normal/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
+              "png": "https://cards.scryfall.io/png/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.png?1783917065",
+              "small": "https://cards.scryfall.io/small/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
+              "thumb": "https://cards.scryfall.io/thumb/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065"
+            },
+            "mana_cost": "{2}{W}",
+            "name": "Invasion of Belenon",
+            "object": "card_face",
+            "oracle_text": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, create a 2/2 white and blue Knight creature token with vigilance.",
+            "type_line": "Battle \u2014 Siege"
+          },
+          {
+            "artist": "Antonio Jos\u00e9 Manzanedo",
+            "artist_id": "74986d28-0001-4a78-827c-e490b325d0e3",
+            "color_indicator": [
+              "W"
+            ],
+            "colors": [
+              "W"
+            ],
+            "flavor_text": "\"Just as a flute turns breath into music, we are the vessel through which the Sacred Winds produce glorious justice.\"",
+            "illustration_id": "6d1bbf12-265e-49b5-8376-d500c9683b48",
+            "image_uris": {
+              "art": "https://cards.scryfall.io/art/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065",
+              "art_crop": "https://cards.scryfall.io/art_crop/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
+              "border_crop": "https://cards.scryfall.io/border_crop/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
+              "crop": "https://cards.scryfall.io/crop/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065",
+              "display": "https://cards.scryfall.io/display/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065",
+              "grid": "https://cards.scryfall.io/grid/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065",
+              "jpeg": "https://cards.scryfall.io/normal/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
+              "large": "https://cards.scryfall.io/large/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
+              "normal": "https://cards.scryfall.io/normal/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
+              "png": "https://cards.scryfall.io/png/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.png?1783917065",
+              "small": "https://cards.scryfall.io/small/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
+              "thumb": "https://cards.scryfall.io/thumb/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065"
+            },
+            "mana_cost": "",
+            "name": "Belenon War Anthem",
+            "object": "card_face",
+            "oracle_text": "Creatures you control get +1/+1.",
+            "type_line": "Enchantment"
+          }
+        ],
+        "defense": null,
+        "loyalty": null,
+        "mana_cost": null,
+        "name": "Invasion of Belenon // Belenon War Anthem",
+        "oracle_id": "e462e78d-2d26-4a2d-8d8f-5f31abe5c924",
+        "oracle_text": null,
+        "type_line": "Battle \u2014 Siege // Enchantment"
+      },
+      "Invasion of Kaladesh": {
+        "card_faces": [
+          {
+            "artist": "Leon Tukker",
+            "artist_id": "669b8b90-758d-4f9e-b4f7-98cd6742eb97",
+            "colors": [
+              "R",
+              "U"
+            ],
+            "defense": "4",
+            "illustration_id": "c9183023-dee1-42a4-8115-a2b053e6eb79",
+            "image_uris": {
+              "art": "https://cards.scryfall.io/art/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951",
+              "art_crop": "https://cards.scryfall.io/art_crop/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
+              "border_crop": "https://cards.scryfall.io/border_crop/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
+              "crop": "https://cards.scryfall.io/crop/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951",
+              "display": "https://cards.scryfall.io/display/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951",
+              "grid": "https://cards.scryfall.io/grid/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951",
+              "jpeg": "https://cards.scryfall.io/normal/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
+              "large": "https://cards.scryfall.io/large/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
+              "normal": "https://cards.scryfall.io/normal/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
+              "png": "https://cards.scryfall.io/png/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.png?1783916951",
+              "small": "https://cards.scryfall.io/small/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
+              "thumb": "https://cards.scryfall.io/thumb/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951"
+            },
+            "mana_cost": "{U}{R}",
+            "name": "Invasion of Kaladesh",
+            "object": "card_face",
+            "oracle_text": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, create a 1/1 colorless Thopter artifact creature token with flying.",
+            "type_line": "Battle \u2014 Siege"
+          },
+          {
+            "artist": "Leon Tukker",
+            "artist_id": "669b8b90-758d-4f9e-b4f7-98cd6742eb97",
+            "color_indicator": [
+              "R",
+              "U"
+            ],
+            "colors": [
+              "R",
+              "U"
+            ],
+            "flavor_text": "Inspired by the grace of Ixalan's pterodons, Saheeli built one of her own.",
+            "illustration_id": "0e634a76-8ee0-4a8d-8a4e-fc5aaaf76f9b",
+            "image_uris": {
+              "art": "https://cards.scryfall.io/art/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951",
+              "art_crop": "https://cards.scryfall.io/art_crop/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
+              "border_crop": "https://cards.scryfall.io/border_crop/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
+              "crop": "https://cards.scryfall.io/crop/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951",
+              "display": "https://cards.scryfall.io/display/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951",
+              "grid": "https://cards.scryfall.io/grid/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951",
+              "jpeg": "https://cards.scryfall.io/normal/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
+              "large": "https://cards.scryfall.io/large/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
+              "normal": "https://cards.scryfall.io/normal/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
+              "png": "https://cards.scryfall.io/png/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.png?1783916951",
+              "small": "https://cards.scryfall.io/small/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
+              "thumb": "https://cards.scryfall.io/thumb/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951"
+            },
+            "mana_cost": "",
+            "name": "Aetherwing, Golden-Scale Flagship",
+            "object": "card_face",
+            "oracle_text": "Flying\nAetherwing's power is equal to the number of artifacts you control.\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+            "power": "*",
+            "toughness": "4",
+            "type_line": "Legendary Artifact \u2014 Vehicle"
+          }
+        ],
+        "defense": null,
+        "loyalty": null,
+        "mana_cost": null,
+        "name": "Invasion of Kaladesh // Aetherwing, Golden-Scale Flagship",
+        "oracle_id": "bc6f4f73-e10c-44ae-926d-9e5f6ddc14be",
+        "oracle_text": null,
+        "type_line": "Battle \u2014 Siege // Legendary Artifact \u2014 Vehicle"
+      },
+      "Lightning Bolt": {
+        "card_faces": [
+          {
+            "artist": "Alix Branwyn",
+            "artist_id": "4f0a0e38-d74c-4e0b-ad91-fecccb1afa5d",
+            "illustration_id": "6967d2f3-9cd9-44fd-8843-c3a4eead6c52",
+            "mana_cost": "{1}{R}",
+            "name": "Emeritus of Conflict",
+            "object": "card_face",
+            "oracle_text": "First strike\nWhenever you cast your third spell each turn, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)",
+            "power": "2",
+            "toughness": "2",
+            "type_line": "Creature \u2014 Human Wizard"
+          },
+          {
+            "artist": "Alix Branwyn",
+            "artist_id": "4f0a0e38-d74c-4e0b-ad91-fecccb1afa5d",
+            "mana_cost": "{R}",
+            "name": "Lightning Bolt",
+            "object": "card_face",
+            "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+            "type_line": "Instant"
+          }
+        ],
+        "defense": null,
+        "loyalty": null,
+        "mana_cost": "{1}{R} // {R}",
+        "name": "Emeritus of Conflict // Lightning Bolt",
+        "oracle_id": "5963eef1-1022-42b1-8a0c-fc9850bfc2a3",
+        "oracle_text": null,
+        "type_line": "Creature \u2014 Human Wizard // Instant"
+      },
+      "Liliana Vess": {
+        "card_faces": null,
+        "defense": null,
+        "loyalty": "5",
+        "mana_cost": "{3}{B}{B}",
+        "name": "Liliana Vess",
+        "oracle_id": "a6c05941-2cfb-4dac-a7c0-ab808187eb7c",
+        "oracle_text": "+1: Target player discards a card.\n\u22122: Search your library for a card, then shuffle and put that card on top.\n\u22128: Put all creature cards from all graveyards onto the battlefield under your control.",
+        "type_line": "Legendary Planeswalker \u2014 Liliana"
+      },
+      "Unholy Heat": {
+        "card_faces": null,
+        "defense": null,
+        "loyalty": null,
+        "mana_cost": "{R}",
+        "name": "Unholy Heat",
+        "oracle_id": "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "oracle_text": "Unholy Heat deals 2 damage to target creature or planeswalker.\nDelirium \u2014 Unholy Heat deals 6 damage instead if there are four or more card types among cards in your graveyard.",
+        "type_line": "Instant"
+      }
+    },
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00"
+  },
+  "originals": [
+    {
+      "disposition": "pending: real Gideon activation/animation and Leyline prevention bypass; no primitive-only translation",
+      "engine": "xmage",
+      "executed": false,
+      "methods": [
+        "testGideonJuraNoPrevention"
+      ],
+      "path": "Mage.Tests/src/test/java/org/mage/test/cards/planeswalker/GideonTest.java",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "sha256": "67961afa2c627c23b7fc4dc5604a3bb31d0edba6395d9fad931626eb24d469f3"
+    },
+    {
+      "disposition": "pending: real Siege entry/protector, Impact damage, defeat trigger, transformed cast, Stifle and tokens; non-Siege fixture cannot replace these",
+      "engine": "xmage",
+      "executed": false,
+      "methods": [
+        "testDefeated",
+        "testDefeatedStifle"
+      ],
+      "path": "Mage.Tests/src/test/java/org/mage/test/cards/battle/BattleDuelTest.java",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "sha256": "f6aeab2c63723e80ea6983e67243f57988aa20da9806c74b427fa30bda939f22"
+    },
+    {
+      "disposition": "VEIL owner: retain real Liliana Vess +1 discard and -2 library search companions; M03 supplies genuine planeswalker state and signed loyalty-cost primitive only",
+      "engine": "xmage",
+      "executed": false,
+      "methods": [
+        "test_Human_CanTargetValid",
+        "test_Human_CantTargetInvalid",
+        "test_AI_MustTargetOnlyValid_1",
+        "test_AI_MustTargetOnlyValid_2"
+      ],
+      "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6"
+    }
+  ],
+  "qualifications_granted": 0,
+  "rules": {
+    "paragraphs": [
+      "606. Loyalty Abilities",
+      "115.4. Some spells and abilities that refer to damage require \u201cany target,\u201d \u201canother target,\u201d \u201ctwo targets,\u201d or similar rather than \u201ctarget [something].\u201d These targets may be creatures, players, planeswalkers, or battles. Other game objects, such as noncreature artifacts or spells, can\u2019t be chosen.",
+      "120.3c Damage dealt to a planeswalker causes that many loyalty counters to be removed from that planeswalker.",
+      "120.3e Damage dealt to a creature by a source with neither wither nor infect causes that much damage to be marked on that creature.",
+      "120.3h Damage dealt to a battle causes that many defense counters to be removed from that battle.",
+      "306.5. Loyalty is a characteristic only planeswalkers have.",
+      "306.5a The loyalty of a planeswalker card not on the battlefield is equal to the number printed in its lower right corner.",
+      "306.5b A planeswalker has the intrinsic ability \u201cThis permanent enters with a number of loyalty counters on it equal to its printed loyalty number.\u201d This ability creates a replacement effect (see rule 614.1c).",
+      "306.5c The loyalty of a planeswalker on the battlefield is equal to the number of loyalty counters on it.",
+      "306.5d Each planeswalker has a number of loyalty abilities, which are activated abilities with loyalty symbols in their costs. Loyalty abilities follow special rules: A player may activate a loyalty ability of a permanent they control any time they have priority and the stack is empty during a main phase of their turn, but only if none of that permanent\u2019s loyalty abilities have been activated that turn. See rule 606, \u201cLoyalty Abilities.\u201d",
+      "310.4. Defense is a characteristic that battles have.",
+      "310.4a The defense of a battle card not on the battlefield is equal to the number printed in its lower right corner.",
+      "310.4b A battle has the intrinsic ability \u201cThis permanent enters with a number of defense counters on it equal to its printed defense number.\u201d This ability creates a replacement effect (see rule 614.1c).",
+      "310.4c The defense of a battle on the battlefield is equal to the number of defense counters on it.",
+      "310.7. If a Siege battle\u2019s defense is 0 and it isn\u2019t the source of an ability which has triggered but not yet left the stack, it\u2019s put into its owner\u2019s graveyard. (This is a state-based action. See rule 704.)",
+      "310.8. If a non-Siege battle\u2019s defense is 0, it\u2019s put into its owner\u2019s graveyard. (This is a state-based action. See rule 704.)",
+      "606. Loyalty Abilities",
+      "606.1. Some activated abilities are loyalty abilities, which are subject to special rules.",
+      "606.2. An activated ability with a loyalty symbol in its cost is a loyalty ability. Normally, only planeswalkers have loyalty abilities.",
+      "606.3. A player may activate a loyalty ability of a permanent they control any time they have priority and the stack is empty during a main phase of their turn, but only if no player has previously activated a loyalty ability of that permanent that turn.",
+      "606.4. The cost to activate a loyalty ability of a permanent is to put on or remove from that permanent a certain number of loyalty counters, as shown by the loyalty symbol in the ability\u2019s cost. This cost may be modified by other effects.",
+      "606.5 If the total cost to activate a loyalty ability contains multiple costs to add or remove loyalty counters, those costs are combined into a single cost to add or remove loyalty counters, as appropriate.",
+      "606.6. A loyalty ability with a negative loyalty cost, taking into account any additional costs, can\u2019t be activated unless the permanent has at least that many loyalty counters on it.",
+      "704.5i If a planeswalker has loyalty 0, it\u2019s put into its owner\u2019s graveyard.",
+      "704.5v If a Siege battle has defense 0 and it isn\u2019t the source of an ability that has triggered but not yet left the stack, it\u2019s put into its owner\u2019s graveyard.",
+      "704.5w If a non-Siege battle has defense 0, it\u2019s put into its owner\u2019s graveyard."
+    ],
+    "path": "data/rules/MagicCompRules-20261106.txt",
+    "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+  },
+  "scope_limitations": [
+    "No Liliana or library search implementation; VEIL owns real original companion closure",
+    "Battle definition is explicitly non-Siege; Siege defeat/protector/transformed casting and original comparisons remain pending",
+    "No card qualification or acceptance promotion"
+  ],
+  "source_base": "449a527dc61e44ab103f0f6fc1411f1e0bcbc9ae",
+  "source_receipt_repeat_equal": true,
+  "source_sha256": {
+    "crates/mtg-cards/tests/m03_damage.rs": "16563d8a37b7605b29977d039e1241e46f00a45f5d9d22bd886accbe462ca2c1",
+    "crates/mtg-core/src/game.rs": "bec90625c268b9117418c483cbc83d8d3906113228e90d45b6c9168fd12152ff",
+    "crates/mtg-core/src/game/amass.rs": "c69f26d791857a49b327d36dbf3e15f1cf21e8bc1263554072a22e181820547b",
+    "crates/mtg-core/src/game/amass/tests.rs": "7a402b90906ad7c0b62f24bf92c80bc8f0d1b40fb55243a05d477d6d31da6a8b",
+    "crates/mtg-core/src/game/artifacts.rs": "c3f795dae1af00e400df14bd628e3b22bfbf3ef40d9a8b02f492130e391d59c4",
+    "crates/mtg-core/src/game/casting.rs": "a9cbf558c9dbf9bd26ac0994cde0510f944f43cc868d8598ec941f32777f6181",
+    "crates/mtg-core/src/game/characteristics.rs": "e83a9fb3d52b8f26a699173d4f995f646b61810e27d79e968f9fdbdf79b470ca",
+    "crates/mtg-core/src/game/classes.rs": "33915c29be400d2593c3d0a41398420d30cf540a3ede9cf97baa34e61a27f27f",
+    "crates/mtg-core/src/game/combat.rs": "440614ff6075351edf636b35c768957ceae21794718589f3eac480e9cad93746",
+    "crates/mtg-core/src/game/combat_triggers.rs": "9cf02fc350f31f3c5f99432a041dcce3e886fae929f41aff59a026a3811eac92",
+    "crates/mtg-core/src/game/control.rs": "4c64f53c1a5e5bc8750f4f936fb5aba345a61940a50bf02f18f2c9aa404d54ff",
+    "crates/mtg-core/src/game/countering.rs": "200dea040c80e180fa78c0d5cd43421e4baf645a43afc6e9e8d3d1e1e0a8a5a3",
+    "crates/mtg-core/src/game/countering_shared_native_tests.rs": "44a76d6b50fc70076d3af60a7e825c9edaa7f3adf5b052021a963c3cbd765d62",
+    "crates/mtg-core/src/game/countering_tests.rs": "6713271a0df10efa022fae8e51291a8f2720567e2ad1e5b923f62ce768105937",
+    "crates/mtg-core/src/game/damageable.rs": "1a416a5c8a8e6b2e4de60fa9ffbe0115ee0d98c5d932262cb12238f101ec74c2",
+    "crates/mtg-core/src/game/damageable/tests.rs": "e3dd94ece5cfd2712454692884a11ab51558c943e9631e7c77c43433675dd7cc",
+    "crates/mtg-core/src/game/deaths.rs": "9d7a84cf5fef4eb31e43e29d42bb854decdeebc8cf55214e146a7c6cf63a23a1",
+    "crates/mtg-core/src/game/deaths/tests.rs": "5f2faeaeb1b2f4dd135a31776edcc801a58a91e6686da72e780a28a15e3d7623",
+    "crates/mtg-core/src/game/definitions.rs": "ae8a601aad66630cee35e1cfa2d9843f9f893a522a1e52be08da8df8fc478df5",
+    "crates/mtg-core/src/game/destruction.rs": "abe193f66c60fa5118411736f171138c773387294a27b1a67d8302c0b5ad4392",
+    "crates/mtg-core/src/game/destruction/tests.rs": "00bf64a32465c66bfbdb18c4b217c7005cb85039dce614396177743c881b1c8b",
+    "crates/mtg-core/src/game/devour.rs": "ac847fba98a32928abf30b02723f54a43cf62055571029ee7fb585caa8e1d559",
+    "crates/mtg-core/src/game/devour/tests.rs": "a42b4cbb222807067b38e5c3f75ef6f954fcb79128914d8e2917fffea1d1c810",
+    "crates/mtg-core/src/game/divided.rs": "cd86a6a0e8ccd6a0f86d52385f5bf139eba1bedc33b3cd6dd5ba6eb044bb7e52",
+    "crates/mtg-core/src/game/draws.rs": "309c67b0fb0af7d77b012b6925d56f78b262957755732a47755504161033de77",
+    "crates/mtg-core/src/game/draws/tests.rs": "1abe771eda9bfa7086be69a6b8c3c1d44f004364d28d84a613acaf6b60e0f8bb",
+    "crates/mtg-core/src/game/entries.rs": "dd96b1a5c1665cb618052b28997f06bd85a458ee674d6afe20b800265f7eb114",
+    "crates/mtg-core/src/game/entries/tests.rs": "5e8e43faa396dcc42213e3a5225f102cd62d01e65d8f389d3d1a9d55bc336ce3",
+    "crates/mtg-core/src/game/equipment.rs": "145132610bee0f06ad8329ef6ecd63cd9ca586567bd354c1da3d054aa863ee36",
+    "crates/mtg-core/src/game/lands.rs": "8d2a18930759e1b3e84b5d45298d5bdb1d9c1d0d4bf6b8caa458016a9fb4a646",
+    "crates/mtg-core/src/game/legends.rs": "f5f96350ba48d356eedc73e166349b2f779ed5a8e1b85b2feea6cc29784137cc",
+    "crates/mtg-core/src/game/life.rs": "7aa357e7a98b481a959659771a33c0487c0d73a26885eee019f4ea60b4fe8a5e",
+    "crates/mtg-core/src/game/mana.rs": "5057206818fa236804af530262d495f5ad93a8897b31134b6f47763d8a00a92c",
+    "crates/mtg-core/src/game/mana/tests.rs": "dbc6db8513dbb9e7b984fc7a822bd45713e036076bc7469a4a472641dfa7964b",
+    "crates/mtg-core/src/game/mills.rs": "f23c2404081c73d0593998e293fc278607dab1de2d1091d704e10e9b66d7aa3d",
+    "crates/mtg-core/src/game/mills/tests.rs": "18487ab136665a8eb99b529b6e9dd0778ff1aef381356720f5113dcf5415bf8d",
+    "crates/mtg-core/src/game/named.rs": "39a6fd4236c165ba846ee47bd289396099a7ad00a437c1718bc1117aa1c0e80f",
+    "crates/mtg-core/src/game/named_search.rs": "78114ce3de4f43a988cc1a4788f5d31bcfdf90daf6ec248a42a25085055217b8",
+    "crates/mtg-core/src/game/opening.rs": "bb3455c4860d98b40d2b8916c9d0c04ac231285b3130a825300e3fe4d647985d",
+    "crates/mtg-core/src/game/payments.rs": "407472bc26d21bc6b20f9eaffb58f956793d41fd01ad155200531b15d19036f8",
+    "crates/mtg-core/src/game/payments/tests.rs": "71830fcb915c2569a22fa21c108efde9731582807722ae22655ab9f2d32b1964",
+    "crates/mtg-core/src/game/permissions.rs": "0f65de1d21653b48fb741a1e86f69c3f25c1df4246b48b6e8ab0f4351323c155",
+    "crates/mtg-core/src/game/permissions/tests.rs": "f5ebb5dffe94f8057b376a310139b1dec9157be6604ccc1a3f0489d9dbaa94a5",
+    "crates/mtg-core/src/game/phase_triggers.rs": "32fb8a34a22631a9f8da87138487addc1e03cd754070e3aa2a63d694b6680ea5",
+    "crates/mtg-core/src/game/phase_triggers/tests.rs": "e30a213da5b71584157fed31d9a8db48d6aab2982b7455928880f3f06c16b10f",
+    "crates/mtg-core/src/game/phyrexian.rs": "f16452d79bc2750a224ade90dd1d59129fbdc65ba131b3b968afb62770b6eb25",
+    "crates/mtg-core/src/game/phyrexian/tests.rs": "3400a1c9cb6a428e03438d60bef0093921380fa72e281f1fbdc63f77efb042a9",
+    "crates/mtg-core/src/game/radiation.rs": "299431f6513d2a11da45fb3824020b0305e8f6e4a8e3d7da78a7acec138b68e1",
+    "crates/mtg-core/src/game/radiation/tests.rs": "54fede449fdc3df352553d98a4ecf749b1c216bbe3ccb9b3a396b4a95a25df2b",
+    "crates/mtg-core/src/game/replicate.rs": "c675ada7f0884be102cefc66eae05d50365070d7328d85abd0090a59b224b6ee",
+    "crates/mtg-core/src/game/resolution.rs": "8228c47fc1776fd8884bc4667b3ef41ff0fa81f17028331f48c909c0f8298aee",
+    "crates/mtg-core/src/game/sacrifice.rs": "cf2469639329707a5acd7b02266663e4a38355d0b0ec052993f2f5e74b6ff1f6",
+    "crates/mtg-core/src/game/sacrifice/tests.rs": "d365bf987cf538af36782cbb6af103771d58fbea4b1071a083060041d479078e",
+    "crates/mtg-core/src/game/targeting.rs": "54bfa3d00545f3560edbfd768ce378362d9b534556e5dd0849a90265ff40a054",
+    "crates/mtg-core/src/game/targeting_shared_native_tests.rs": "34a8cdb5a00d149dd24572d4d87fe0a764d17d87a541522e833c12f451b8e638",
+    "crates/mtg-core/src/game/targeting_tests.rs": "389e06775c64e0dc17527533d914393c7a0427183677bad28352ce5332197a3b",
+    "crates/mtg-core/src/game/triggers.rs": "f5cb15d3a506384341f2da95cf381220b5f894c8862a8b0e69dc659a11e0409b",
+    "crates/mtg-core/src/game/turns.rs": "8c17425899fa65c2f2ff2397e7f798086e4713b6700fdb52eca3eb6651367293",
+    "crates/mtg-core/src/game/zones.rs": "bf0ced07b0ca8fa83ba6f0d28258f571e99ede7fa75f4a810c9c5966d70dce7d",
+    "crates/mtg-core/src/game/zones/tests.rs": "7f5ccd9c51c14978aa4c4e603f9c78f4a316dccd5b22de04e65bb3b52159e5ed",
+    "crates/mtg-core/src/lib.rs": "7dbd0ade1c6f12cdc9c62ceff214d233768f1402e1558cd06ea7083a6d3aae3d",
+    "crates/mtg-replay/src/rules.rs": "4edf2ba779a1397d955393403b5b6f87f8efdee16e868246e35913ff78e48558",
+    "crates/mtg-replay/tests/m03_damage.rs": "54603e2905536c21c5fc20298706e979e4bb4719c21cb90e6798f635dc08ab7a",
+    "fixtures/m03/damage.json": "c93cb2441223954ad228ff3804e80c9782974250cc2b670e4a8e1fc5d2e0b454",
+    "tools/m03_source_receipt.py": "a5fa2391926433b920ce1711a64b03aa7a5f253d5c59f06e33afbc6709f97882"
+  },
+  "status": "source inspection only; no native execution or qualification"
+}

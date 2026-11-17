@@ -197,6 +197,7 @@ pub(super) fn resolve(
             Target::Object(assignment.target),
         ) {
             deal_damage(
+                defs,
                 s,
                 Target::Object(assignment.target),
                 u32::from(assignment.amount),

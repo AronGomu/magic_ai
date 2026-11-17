@@ -11,6 +11,10 @@ mod sacrifice;
 pub use sacrifice::{SacrificeAbility, SacrificeActivationPrompt};
 mod casting;
 mod countering;
+mod damageable;
+mod siege;
+pub use damageable::pay_loyalty_cost;
+pub use siege::{BattleState, SiegeCastPrompt};
 mod targeting;
 pub use targeting::{TargetingGrant, TargetingRestriction};
 mod definitions;
@@ -151,7 +155,7 @@ pub enum Effect {
     Damage {
         amount: u16,
     },
-    /// Creature targets are implemented; planeswalker objects/loyalty remain unsupported.
+    /// Damage to a creature or planeswalker; players and battles are excluded.
     DamageToCreatureOrPlaneswalker {
         amount: DamageAmount,
     },
@@ -213,6 +217,23 @@ pub struct CreatureState {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Definition {
+    /// A real planeswalker permanent. Loyalty abilities are registered separately.
+    Planeswalker {
+        cost: ManaCost,
+        loyalty: u16,
+    },
+    /// An untyped battle (not a substitute for a Siege card).
+    NonSiegeBattle {
+        cost: ManaCost,
+        defense: u16,
+    },
+    /// A Siege front face with an explicitly registered transformed back face.
+    Siege {
+        cost: ManaCost,
+        defense: u16,
+        back_face: String,
+        enter_triggers: Vec<TriggeredAbility>,
+    },
     ManaLand {
         ability: ManaAbility,
     },
@@ -448,6 +469,10 @@ pub enum Progress {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Snapshot {
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    battle_protectors: BTreeMap<ObjectId, Player>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    transformed_fronts: BTreeMap<ObjectId, String>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     uncounterable_players: BTreeSet<Player>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -484,6 +509,12 @@ pub struct Snapshot {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct View {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub battles: Vec<BattleState>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub siege_cast: Option<SiegeCastPrompt>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub transformed_fronts: BTreeMap<ObjectId, String>,
     /// Players whose controlled spells cannot be countered until cleanup.
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     pub uncounterable_players: BTreeSet<Player>,
@@ -512,6 +543,11 @@ pub struct View {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Action {
+    /// The momentary optional cast during a Siege defeat trigger's resolution.
+    ResolveSiege {
+        cast: bool,
+        payment: [u16; 6],
+    },
     BeginOnBattlefield {
         card: Option<ObjectId>,
     },
@@ -729,6 +765,7 @@ pub struct Game<'a> {
 }
 impl<'a> Game<'a> {
     pub fn new(definitions: &'a Definitions, setup: &Setup) -> Result<Self, Error> {
+        siege::validate_definitions(definitions)?;
         if setup.life.iter().any(|life| *life <= 0) {
             return Err(Error::Unsupported("initial life must be positive".into()));
         }
@@ -753,6 +790,9 @@ impl<'a> Game<'a> {
                 && !matches!(
                     definitions[&entry.card],
                     Definition::BasicLand { .. }
+                        | Definition::Planeswalker { .. }
+                        | Definition::NonSiegeBattle { .. }
+                        | Definition::Siege { .. }
                         | Definition::TokenCreature { .. }
                         | Definition::Enchantment { .. }
                         | Definition::Class { .. }
@@ -788,10 +828,15 @@ impl<'a> Game<'a> {
                 .insert(entry.card.clone(), entry.owner, entry.zone)
                 .map_err(|_| Error::Capacity)?;
             state.objects.get_mut(&id).unwrap().token = token;
+            if entry.zone == Zone::Battlefield {
+                damageable::initialize(definitions, &mut state, id)?;
+            }
         }
         let mut game = Self {
             definitions,
             snapshot: Snapshot {
+                battle_protectors: BTreeMap::new(),
+                transformed_fronts: BTreeMap::new(),
                 targeting_grants: vec![],
                 uncounterable_players: BTreeSet::new(),
                 devour: None,
@@ -818,6 +863,7 @@ impl<'a> Game<'a> {
                 legends: None,
             },
         };
+        siege::initialize_setup(game.definitions, &mut game.snapshot);
         state_based_actions(game.definitions, &mut game.snapshot)?;
         Ok(game)
     }
@@ -826,6 +872,9 @@ impl<'a> Game<'a> {
     }
     pub fn observe(&self, actor: Player) -> View {
         View {
+            battles: siege::visible(self.definitions, &self.snapshot),
+            siege_cast: resolution::siege_prompt(self.definitions, &self.snapshot),
+            transformed_fronts: self.snapshot.transformed_fronts.clone(),
             targeting_restrictions: targeting::visible(self.definitions, &self.snapshot),
             uncounterable_players: self.snapshot.uncounterable_players.clone(),
             exile_play_permissions: self.snapshot.exile_play_permissions.clone(),
@@ -908,6 +957,9 @@ impl<'a> Game<'a> {
             if matches!(
                 self.definitions[&object.card],
                 Definition::Artifact { .. }
+                    | Definition::Planeswalker { .. }
+                    | Definition::NonSiegeBattle { .. }
+                    | Definition::Siege { .. }
                     | Definition::Enchantment { .. }
                     | Definition::Class { .. }
                     | Definition::Equipment { .. }
@@ -1040,6 +1092,15 @@ impl<'a> Game<'a> {
         zones::act(self, actor, action)
     }
     fn apply(&mut self, actor: Player, action: &Action) -> Result<(), Error> {
+        if let Action::ResolveSiege { cast, payment } = action {
+            return resolution::choose_siege(
+                self.definitions,
+                &mut self.snapshot,
+                actor,
+                *cast,
+                payment,
+            );
+        }
         if let Action::KeepLegend { object } = action {
             return legends::choose(self.definitions, &mut self.snapshot, actor, *object);
         }
@@ -1384,10 +1445,10 @@ impl<'a> Game<'a> {
                                         unreachable!("handled by resumable resolution")
                                     }
                                     Effect::Damage { amount } => {
-                                        deal_damage(s, target, u32::from(amount))?
+                                        deal_damage(self.definitions, s, target, u32::from(amount))?
                                     }
                                     Effect::DamageCreature { amount } => {
-                                        deal_damage(s, target, u32::from(amount))?
+                                        deal_damage(self.definitions, s, target, u32::from(amount))?
                                     }
                                     Effect::DestroyArtifact
                                     | Effect::DestroyIfColor { .. }
@@ -1430,7 +1491,12 @@ impl<'a> Game<'a> {
                                             &s.state,
                                             spell.controller,
                                         );
-                                        deal_damage(s, target, u32::from(damage))?;
+                                        deal_damage(
+                                            self.definitions,
+                                            s,
+                                            target,
+                                            u32::from(damage),
+                                        )?;
                                     }
                                     Effect::ReturnNonlandPermanentAndDrawIfControlled => {
                                         let Target::Object(id) = target else {
@@ -1560,7 +1626,8 @@ impl<'a> Game<'a> {
             Action::KeepLegend { .. }
             | Action::ChooseTriggerTarget { .. }
             | Action::OrderTriggers { .. }
-            | Action::Resolve { .. } => {
+            | Action::Resolve { .. }
+            | Action::ResolveSiege { .. } => {
                 unreachable!("handled before priority")
             }
         }
@@ -1573,7 +1640,11 @@ fn can_pay(cost: &ManaCost, available: &[u16; 6]) -> bool {
 fn legal_target(definitions: &Definitions, state: &State, target: Target) -> bool {
     match target {
         Target::Player(_) => true,
-        Target::Object(id) => creature_stats(definitions, state, id).is_some(),
+        Target::Object(id) => {
+            creature_stats(definitions, state, id).is_some()
+                || damageable::is_type(definitions, state, id, CardType::Planeswalker)
+                || damageable::is_type(definitions, state, id, CardType::Battle)
+        }
     }
 }
 fn counter_target(
@@ -1642,11 +1713,13 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::Damage { .. } | Effect::DamageThen { .. } => {
             legal_target(definitions, &s.state, target)
         }
+        Effect::DamageToCreatureOrPlaneswalker { .. } => matches!(target, Target::Object(id)
+            if creature_stats(definitions, &s.state, id).is_some()
+                || damageable::is_type(definitions, &s.state, id, CardType::Planeswalker)),
         Effect::Equip
         | Effect::DestroyCreatureByManaValue { .. }
         | Effect::ExchangeControlOrSacrificeSource
         | Effect::DamageCreature { .. }
-        | Effect::DamageToCreatureOrPlaneswalker { .. }
         | Effect::ExileCreatureAndGainLife => {
             matches!(target, Target::Object(id)
             if creature_stats(definitions, &s.state, id).is_some())
@@ -1683,7 +1756,12 @@ fn state_based_actions(definitions: &Definitions, s: &mut Snapshot) -> Result<bo
     legends::state_based_actions(definitions, s, None)
 }
 
-fn deal_damage(s: &mut Snapshot, target: Target, amount: u32) -> Result<(), Error> {
+fn deal_damage(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    target: Target,
+    amount: u32,
+) -> Result<(), Error> {
     if amount == 0 {
         return Ok(());
     }
@@ -1694,8 +1772,29 @@ fn deal_damage(s: &mut Snapshot, target: Target, amount: u32) -> Result<(), Erro
                     .map_err(|_| Error::Capacity)?;
         }
         Target::Object(id) => {
-            let damage = s.damage.entry(id).or_default();
-            *damage = damage.checked_add(amount).ok_or(Error::Capacity)?;
+            let object = s.state.objects.get(&id).ok_or(Error::Target)?;
+            if object.zone != Zone::Battlefield {
+                return Err(Error::Target);
+            }
+            let types = defs[&object.card].card_types();
+            // A permanent with several of these types receives every applicable
+            // result of damage (CR 120.3), rather than redirecting player damage.
+            if types.contains(&CardType::Creature) {
+                let damage = s.damage.entry(id).or_default();
+                *damage = damage.checked_add(amount).ok_or(Error::Capacity)?;
+            }
+            for (kind, card_type) in [
+                (crate::CounterKind::Loyalty, CardType::Planeswalker),
+                (crate::CounterKind::Defense, CardType::Battle),
+            ] {
+                if types.contains(&card_type) {
+                    if kind == crate::CounterKind::Defense {
+                        siege::remove_defense(defs, s, id, amount)?;
+                    } else {
+                        damageable::remove_counters(&mut s.state, id, kind, amount)?;
+                    }
+                }
+            }
         }
     }
     Ok(())

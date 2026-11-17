@@ -1,0 +1,135 @@
+{
+  "cards": {
+    "Mountain": {
+      "BasicLand": {
+        "mana": "Red"
+      }
+    },
+    "Unholy Heat": {
+      "Instant": {
+        "cost": {
+          "required": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "generic": 0
+        },
+        "effect": {
+          "DamageToCreatureOrPlaneswalker": {
+            "amount": {
+              "Conditional": {
+                "condition": {
+                  "ControllerGraveyardCardTypes": {
+                    "minimum": 4
+                  }
+                },
+                "satisfied": 6,
+                "otherwise": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "Lightning Bolt": {
+      "Instant": {
+        "cost": {
+          "required": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "generic": 0
+        },
+        "effect": {
+          "Damage": {
+            "amount": 3
+          }
+        }
+      }
+    },
+    "Jace Beleren": {
+      "Planeswalker": {
+        "cost": {
+          "required": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "generic": 1
+        },
+        "loyalty": 3
+      }
+    },
+    "Invasion of Belenon": {
+      "Siege": {
+        "cost": {
+          "required": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "generic": 2
+        },
+        "defense": 5,
+        "back_face": "Belenon War Anthem",
+        "enter_triggers": []
+      }
+    },
+    "Belenon War Anthem": {
+      "Enchantment": {
+        "cost": {
+          "required": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "generic": 0
+        },
+        "enter_triggers": [],
+        "cast_triggers": []
+      }
+    },
+    "Grizzly Bears": {
+      "Creature": {
+        "cost": {
+          "required": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "generic": 1
+        },
+        "stats": {
+          "Fixed": {
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        "keywords": []
+      }
+    }
+  },
+  "legendary": [
+    "Jace Beleren"
+  ]
+}

@@ -70,6 +70,8 @@ pub enum Flow {
 #[serde(deny_unknown_fields)]
 pub struct Checkpoint {
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub siege_cast_prompt: Option<mtg_core::game::SiegeCastPrompt>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub replacement_prompt: Option<mtg_core::game::ReplacementPrompt>,
     pub state_hash: String,
     pub observations: [View; 2],
@@ -116,6 +118,8 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-core/src/game/casting.rs"),
             include_str!("../../mtg-core/src/game/targeting.rs"),
             include_str!("../../mtg-core/src/game/countering.rs"),
+            include_str!("../../mtg-core/src/game/damageable.rs"),
+            include_str!("../../mtg-core/src/game/siege.rs"),
             include_str!("../../mtg-core/src/game/phyrexian.rs"),
             include_str!("../../mtg-core/src/game/payments.rs"),
             include_str!("../../mtg-core/src/game/divided.rs"),
@@ -216,6 +220,11 @@ fn checkpoint(game: &Game<'_>) -> Result<Checkpoint, String> {
         .transpose()
         .map_err(|e| e.to_string())?
         .flatten();
+    let siege_cast_prompt = actor
+        .map(|p| game.siege_cast_prompt(p))
+        .transpose()
+        .map_err(|e| e.to_string())?
+        .flatten();
     let resolution_prompt = actor
         .map(|p| game.resolution_prompt(p))
         .transpose()
@@ -242,7 +251,8 @@ fn checkpoint(game: &Game<'_>) -> Result<Checkpoint, String> {
         .map_err(|e| e.to_string())?
         .flatten();
     let priority_prompt = if let Some(actor) = actor.filter(|_| {
-        replacement_prompt.is_none()
+        siege_cast_prompt.is_none()
+            && replacement_prompt.is_none()
             && legend_prompt.is_none()
             && turn_prompt.is_none()
             && opening_prompt.is_none()
@@ -291,6 +301,7 @@ fn checkpoint(game: &Game<'_>) -> Result<Checkpoint, String> {
         .transpose()?
         .unwrap_or_default();
     Ok(Checkpoint {
+        siege_cast_prompt,
         sacrifice_activation_prompts,
         replacement_prompt,
         state_hash: hash(game.snapshot()).map_err(|e| e.to_string())?,
