@@ -55,3 +55,7 @@ silent-rejection behavior is narrowly documented, without Rust original credit.
 and 37 M03C non-native tests pass. All failures and frozen binaries are retained.
 No executable check is pending; parent review/disposition approval remains. BUILD
 is released. No card/deck/M03D qualification or unapplied retrospective proposal.
+
+## Parent acceptance — 2026-11-17
+
+Accepted and merged after source review of destination validation, protector/blocker routing, destination removal on control/zone changes, damage/trample assignment and human/bot forms. Independently verified every indexed source/input/evidence/failure hash, ran all 37 M03C Python tests and reran the strict native/Rust intermediate comparator successfully. Accepted the source-backed third-original silent-rejection disposition with zero Rust translation credit; the two actual attack originals retain their bounded comparison credit. Complete worker evidence preserved at `artifacts/m03c-completed-20261117/`; parent comparator receipt remains in the worker evidence directory. Full M03/M03D and whole-card/deck qualification remain open. Earlier pending-review reports are historical.
