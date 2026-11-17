@@ -128,7 +128,12 @@ pub(super) fn activate(
     }
     s.mana[actor.index()][mana.index()] += p.amount;
     if p.damage_controller > 0 {
-        deal_damage(s, Target::Player(actor), u32::from(p.damage_controller))?;
+        deal_damage(
+            defs,
+            s,
+            Target::Player(actor),
+            u32::from(p.damage_controller),
+        )?;
     }
     Ok(())
 }

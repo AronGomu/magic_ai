@@ -137,6 +137,13 @@ pub(super) fn state_based_actions(
                             || s.deathtouch_damage.contains(id)))
             })
         }));
+        dying.extend(
+            s.state
+                .objects
+                .keys()
+                .copied()
+                .filter(|id| damageable::zero_counter_sba(defs, &s.state, *id)),
+        );
         if dying.is_empty() {
             break;
         }

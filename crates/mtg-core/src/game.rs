@@ -11,6 +11,8 @@ mod sacrifice;
 pub use sacrifice::{SacrificeAbility, SacrificeActivationPrompt};
 mod casting;
 mod countering;
+mod damageable;
+pub use damageable::pay_loyalty_cost;
 mod targeting;
 pub use targeting::{TargetingGrant, TargetingRestriction};
 mod definitions;
@@ -151,7 +153,7 @@ pub enum Effect {
     Damage {
         amount: u16,
     },
-    /// Creature targets are implemented; planeswalker objects/loyalty remain unsupported.
+    /// Damage to a creature or planeswalker; players and battles are excluded.
     DamageToCreatureOrPlaneswalker {
         amount: DamageAmount,
     },
@@ -213,6 +215,16 @@ pub struct CreatureState {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Definition {
+    /// A real planeswalker permanent. Loyalty abilities are registered separately.
+    Planeswalker {
+        cost: ManaCost,
+        loyalty: u16,
+    },
+    /// A non-Siege battle. Siege defeat/exile/back-face casting is not modeled.
+    Battle {
+        cost: ManaCost,
+        defense: u16,
+    },
     ManaLand {
         ability: ManaAbility,
     },
@@ -753,6 +765,8 @@ impl<'a> Game<'a> {
                 && !matches!(
                     definitions[&entry.card],
                     Definition::BasicLand { .. }
+                        | Definition::Planeswalker { .. }
+                        | Definition::Battle { .. }
                         | Definition::TokenCreature { .. }
                         | Definition::Enchantment { .. }
                         | Definition::Class { .. }
@@ -788,6 +802,9 @@ impl<'a> Game<'a> {
                 .insert(entry.card.clone(), entry.owner, entry.zone)
                 .map_err(|_| Error::Capacity)?;
             state.objects.get_mut(&id).unwrap().token = token;
+            if entry.zone == Zone::Battlefield {
+                damageable::initialize(definitions, &mut state, id)?;
+            }
         }
         let mut game = Self {
             definitions,
@@ -908,6 +925,8 @@ impl<'a> Game<'a> {
             if matches!(
                 self.definitions[&object.card],
                 Definition::Artifact { .. }
+                    | Definition::Planeswalker { .. }
+                    | Definition::Battle { .. }
                     | Definition::Enchantment { .. }
                     | Definition::Class { .. }
                     | Definition::Equipment { .. }
@@ -1384,10 +1403,10 @@ impl<'a> Game<'a> {
                                         unreachable!("handled by resumable resolution")
                                     }
                                     Effect::Damage { amount } => {
-                                        deal_damage(s, target, u32::from(amount))?
+                                        deal_damage(self.definitions, s, target, u32::from(amount))?
                                     }
                                     Effect::DamageCreature { amount } => {
-                                        deal_damage(s, target, u32::from(amount))?
+                                        deal_damage(self.definitions, s, target, u32::from(amount))?
                                     }
                                     Effect::DestroyArtifact
                                     | Effect::DestroyIfColor { .. }
@@ -1430,7 +1449,12 @@ impl<'a> Game<'a> {
                                             &s.state,
                                             spell.controller,
                                         );
-                                        deal_damage(s, target, u32::from(damage))?;
+                                        deal_damage(
+                                            self.definitions,
+                                            s,
+                                            target,
+                                            u32::from(damage),
+                                        )?;
                                     }
                                     Effect::ReturnNonlandPermanentAndDrawIfControlled => {
                                         let Target::Object(id) = target else {
@@ -1573,7 +1597,11 @@ fn can_pay(cost: &ManaCost, available: &[u16; 6]) -> bool {
 fn legal_target(definitions: &Definitions, state: &State, target: Target) -> bool {
     match target {
         Target::Player(_) => true,
-        Target::Object(id) => creature_stats(definitions, state, id).is_some(),
+        Target::Object(id) => {
+            creature_stats(definitions, state, id).is_some()
+                || damageable::is_type(definitions, state, id, CardType::Planeswalker)
+                || damageable::is_type(definitions, state, id, CardType::Battle)
+        }
     }
 }
 fn counter_target(
@@ -1642,11 +1670,13 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::Damage { .. } | Effect::DamageThen { .. } => {
             legal_target(definitions, &s.state, target)
         }
+        Effect::DamageToCreatureOrPlaneswalker { .. } => matches!(target, Target::Object(id)
+            if creature_stats(definitions, &s.state, id).is_some()
+                || damageable::is_type(definitions, &s.state, id, CardType::Planeswalker)),
         Effect::Equip
         | Effect::DestroyCreatureByManaValue { .. }
         | Effect::ExchangeControlOrSacrificeSource
         | Effect::DamageCreature { .. }
-        | Effect::DamageToCreatureOrPlaneswalker { .. }
         | Effect::ExileCreatureAndGainLife => {
             matches!(target, Target::Object(id)
             if creature_stats(definitions, &s.state, id).is_some())
@@ -1683,7 +1713,12 @@ fn state_based_actions(definitions: &Definitions, s: &mut Snapshot) -> Result<bo
     legends::state_based_actions(definitions, s, None)
 }
 
-fn deal_damage(s: &mut Snapshot, target: Target, amount: u32) -> Result<(), Error> {
+fn deal_damage(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    target: Target,
+    amount: u32,
+) -> Result<(), Error> {
     if amount == 0 {
         return Ok(());
     }
@@ -1694,8 +1729,25 @@ fn deal_damage(s: &mut Snapshot, target: Target, amount: u32) -> Result<(), Erro
                     .map_err(|_| Error::Capacity)?;
         }
         Target::Object(id) => {
-            let damage = s.damage.entry(id).or_default();
-            *damage = damage.checked_add(amount).ok_or(Error::Capacity)?;
+            let object = s.state.objects.get(&id).ok_or(Error::Target)?;
+            if object.zone != Zone::Battlefield {
+                return Err(Error::Target);
+            }
+            let types = defs[&object.card].card_types();
+            // A permanent with several of these types receives every applicable
+            // result of damage (CR 120.3), rather than redirecting player damage.
+            if types.contains(&CardType::Creature) {
+                let damage = s.damage.entry(id).or_default();
+                *damage = damage.checked_add(amount).ok_or(Error::Capacity)?;
+            }
+            for (kind, card_type) in [
+                (crate::CounterKind::Loyalty, CardType::Planeswalker),
+                (crate::CounterKind::Defense, CardType::Battle),
+            ] {
+                if types.contains(&card_type) {
+                    damageable::remove_counters(&mut s.state, id, kind, amount)?;
+                }
+            }
         }
     }
     Ok(())

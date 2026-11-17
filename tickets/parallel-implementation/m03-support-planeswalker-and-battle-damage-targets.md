@@ -21,3 +21,23 @@ Status: proposed; missing or partial reusable behavior, not a claim that every b
 ## Blocks
 
 [CARD03](card03-qualify-boomerang-basics-for-the-featured-izzet-matchup.md), [CARD17](card17-qualify-lightning-bolt-for-the-featured-izzet-matchup.md), [CARD30](card30-qualify-unholy-heat-for-the-featured-izzet-matchup.md).
+
+## Implementation handoff — 2026-11-17
+
+Status: domain implemented on accepted M01/M02 base `449a527d`; submitted for
+parent review, **not accepted/qualified**. See [M03 receipt](../../docs/M03.md) and
+[source/check inventory](../../docs/m03-validation.json).
+
+Real planeswalker and non-Siege battle definitions, entry counters, Bolt/Heat
+legal targets, counter damage, zero-counter SBAs and VEIL's signed loyalty-cost
+primitive are implemented. Authored core/card/replay fixtures are added; executable
+checks remain pending U02's exclusive BUILD grant. No Cargo/rustc/Maven/Qt build or
+graphical execution occurred. Rustfmt parsing, diff whitespace and three replay
+source-manifest Python tests passed.
+
+Acceptance boxes above intentionally remain open: pinned native originals have
+not been translated/executed; Siege defeat/protector/back-face machinery remains
+an exact scope dependency (see receipt). A non-Siege battle cannot substitute for
+Invasion of Belenon/Kaladesh originals. VEIL owns real Liliana Vess activations
+and search using M03's real loyalty state/cost seam; no fake companion or card
+qualification is claimed. Historical evidence and discrepancies remain untouched.

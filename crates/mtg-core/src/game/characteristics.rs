@@ -8,7 +8,9 @@ impl Definition {
     /// Variable, monocolored/colorless/Phyrexian hybrid and split-card costs are not modeled.
     pub fn mana_cost(&self) -> Option<&ManaCost> {
         match self {
-            Self::ReplicateSpell { cost, .. }
+            Self::Planeswalker { cost, .. }
+            | Self::Battle { cost, .. }
+            | Self::ReplicateSpell { cost, .. }
             | Self::DividedCreatureDamage { cost, .. }
             | Self::ModalSpell { cost, .. }
             | Self::TargetedSpell { cost, .. }
@@ -159,6 +161,8 @@ pub struct CreatureAbilities {
 
 pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
     match def {
+        Definition::Planeswalker { .. } => [CardType::Planeswalker].into(),
+        Definition::Battle { .. } => [CardType::Battle].into(),
         Definition::Class { .. } | Definition::Enchantment { .. } => [CardType::Enchantment].into(),
         Definition::Equipment { .. } | Definition::Artifact { .. } => [CardType::Artifact].into(),
         Definition::BasicLand { .. }

@@ -95,6 +95,7 @@ fn enter_batch_with_names(
         s.state
             .add_permanent_counters(id, crate::CounterKind::PlusOnePlusOne, count)
             .map_err(|_| Error::Capacity)?;
+        damageable::initialize(defs, &mut s.state, id)?;
         entered.push(id);
     }
     detect_batch(defs, s, &entered)?;

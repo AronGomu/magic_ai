@@ -594,7 +594,9 @@ fn spell_definition<'a>(
             }
             Ok((cost, instructions))
         }
-        Definition::Enchantment { cost, .. }
+        Definition::Planeswalker { cost, .. }
+        | Definition::Battle { cost, .. }
+        | Definition::Enchantment { cost, .. }
         | Definition::Class { cost, .. }
         | Definition::Equipment { cost, .. }
         | Definition::Artifact { cost, .. } => {
@@ -621,7 +623,9 @@ pub(super) fn cast(
         controller: actor,
         kind: if matches!(
             defs[&s.state.objects[&object].card],
-            Definition::Enchantment { .. }
+            Definition::Planeswalker { .. }
+                | Definition::Battle { .. }
+                | Definition::Enchantment { .. }
                 | Definition::Class { .. }
                 | Definition::Equipment { .. }
                 | Definition::Artifact { .. }
@@ -763,7 +767,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::Damage { target, amount }) => {
                 if legal_target(defs, &s.state, target) {
-                    deal_damage(s, target, u32::from(amount))?;
+                    deal_damage(defs, s, target, u32::from(amount))?;
                 }
                 None
             }
@@ -937,7 +941,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 // One instruction: no intermediate choice, trigger stacking or SBA.
                 // Source-dependent prevention/replacement effects remain unsupported.
                 for player in [Player::One, Player::Two] {
-                    deal_damage(s, Target::Player(player), amounts[player.index()])?;
+                    deal_damage(defs, s, Target::Player(player), amounts[player.index()])?;
                 }
                 None
             }
