@@ -13,3 +13,10 @@ mtg-core = { path = "../mtg-core" }
 
 [dev-dependencies]
 mtg-cards = { path = "../mtg-cards" }
+
+[features]
+qualification = ["mtg-core/qualification"]
+
+[[test]]
+name = "veil_originals"
+required-features = ["qualification"]

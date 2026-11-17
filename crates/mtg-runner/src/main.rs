@@ -116,8 +116,8 @@ fn main() {
 fn scenario_definitions(flow: mtg_replay::rules::Flow) -> mtg_core::game::Definitions {
     match flow {
         mtg_replay::rules::Flow::DamageBoundary => mtg_cards::damage_scenario_definitions(),
-        mtg_replay::rules::Flow::Turns | mtg_replay::rules::Flow::Opening => {
-            mtg_cards::turn_scenario_definitions()
-        }
+        mtg_replay::rules::Flow::Turns
+        | mtg_replay::rules::Flow::BeginningTurns
+        | mtg_replay::rules::Flow::Opening => mtg_cards::turn_scenario_definitions(),
     }
 }

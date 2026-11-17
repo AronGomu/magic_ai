@@ -1,0 +1,1909 @@
+{
+  "contract": 2,
+  "name": "veilHistoryAfterCounter",
+  "attribution": "Authored printed-Veil casts; non-targeted control/zone/cleanup component transitions; Psionic Blast predicate only (self-damage not executed); zero original translation credit",
+  "active": "One",
+  "life": [
+    20,
+    20
+  ],
+  "initial_library_sizes": [
+    2,
+    2
+  ],
+  "objects": [
+    {
+      "key": "source",
+      "card": "Veil of Summer",
+      "owner": "One",
+      "zone": "Hand",
+      "cost": "G",
+      "colors": [
+        "Green"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "probe",
+      "card": "Cancel",
+      "owner": "Two",
+      "zone": "Hand",
+      "cost": "1UU",
+      "colors": [
+        "Blue"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "bolt",
+      "card": "Lightning Bolt",
+      "owner": "One",
+      "zone": "Hand",
+      "cost": "R",
+      "colors": [
+        "Red"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "mountain",
+      "card": "Mountain",
+      "owner": "One",
+      "zone": "Battlefield",
+      "cost": "none",
+      "colors": [],
+      "types": [
+        "Land"
+      ]
+    },
+    {
+      "key": "counter",
+      "card": "Counterspell",
+      "owner": "Two",
+      "zone": "Hand",
+      "cost": "UU",
+      "colors": [
+        "Blue"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "island0",
+      "card": "Island",
+      "owner": "Two",
+      "zone": "Battlefield",
+      "cost": "none",
+      "colors": [],
+      "types": [
+        "Land"
+      ]
+    },
+    {
+      "key": "island1",
+      "card": "Island",
+      "owner": "Two",
+      "zone": "Battlefield",
+      "cost": "none",
+      "colors": [],
+      "types": [
+        "Land"
+      ]
+    },
+    {
+      "key": "forest",
+      "card": "Forest",
+      "owner": "One",
+      "zone": "Battlefield",
+      "cost": "none",
+      "colors": [],
+      "types": [
+        "Land"
+      ]
+    },
+    {
+      "key": "answer",
+      "card": "Counterspell",
+      "owner": "One",
+      "zone": "Hand",
+      "cost": "UU",
+      "colors": [
+        "Blue"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "aIsland0",
+      "card": "Island",
+      "owner": "One",
+      "zone": "Battlefield",
+      "cost": "none",
+      "colors": [],
+      "types": [
+        "Land"
+      ]
+    },
+    {
+      "key": "aIsland1",
+      "card": "Island",
+      "owner": "One",
+      "zone": "Battlefield",
+      "cost": "none",
+      "colors": [],
+      "types": [
+        "Land"
+      ]
+    }
+  ],
+  "contexts": [],
+  "operations": [
+    {
+      "op": "cast",
+      "key": "bolt",
+      "actor": "One",
+      "target": "Player:Two",
+      "mana_sources": [
+        "mountain"
+      ],
+      "payment": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cast",
+      "key": "counter",
+      "actor": "Two",
+      "target": "bolt",
+      "mana_sources": [
+        "island0",
+        "island1"
+      ],
+      "payment": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cast",
+      "key": "answer",
+      "actor": "One",
+      "target": "counter",
+      "mana_sources": [
+        "aIsland0",
+        "aIsland1"
+      ],
+      "payment": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "resolve",
+      "key": "answer"
+    },
+    {
+      "op": "resolve",
+      "key": "bolt"
+    },
+    {
+      "op": "cast",
+      "key": "source",
+      "actor": "One",
+      "target": "none",
+      "mana_sources": [
+        "forest"
+      ],
+      "payment": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "op": "resolve",
+      "key": "source"
+    }
+  ],
+  "expected": {
+    "name": "veilHistoryAfterCounter",
+    "checkpoints": [
+      {
+        "label": "initial",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "answer",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "aIsland0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "aIsland1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": []
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "1:cast",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "One",
+            "zone": "Stack",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "answer",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "aIsland0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "aIsland1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          }
+        ],
+        "stack": [
+          {
+            "key": "bolt",
+            "controller": "One",
+            "kind": "spell",
+            "targets": [
+              "Player:Two"
+            ]
+          }
+        ],
+        "candidates": {
+          "probe": [
+            "bolt"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "2:cast",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "One",
+            "zone": "Stack",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "Two",
+            "zone": "Stack",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "answer",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "aIsland0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "aIsland1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          }
+        ],
+        "stack": [
+          {
+            "key": "counter",
+            "controller": "Two",
+            "kind": "spell",
+            "targets": [
+              "bolt"
+            ]
+          },
+          {
+            "key": "bolt",
+            "controller": "One",
+            "kind": "spell",
+            "targets": [
+              "Player:Two"
+            ]
+          }
+        ],
+        "candidates": {
+          "probe": [
+            "bolt",
+            "counter"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "3:cast",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "One",
+            "zone": "Stack",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "Two",
+            "zone": "Stack",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "answer",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Stack",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "aIsland0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "aIsland1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          }
+        ],
+        "stack": [
+          {
+            "key": "answer",
+            "controller": "One",
+            "kind": "spell",
+            "targets": [
+              "counter"
+            ]
+          },
+          {
+            "key": "counter",
+            "controller": "Two",
+            "kind": "spell",
+            "targets": [
+              "bolt"
+            ]
+          },
+          {
+            "key": "bolt",
+            "controller": "One",
+            "kind": "spell",
+            "targets": [
+              "Player:Two"
+            ]
+          }
+        ],
+        "candidates": {
+          "probe": [
+            "answer",
+            "bolt",
+            "counter"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "4:resolve",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "One",
+            "zone": "Stack",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "Two",
+            "zone": "Graveyard",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "answer",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Graveyard",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "aIsland0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "aIsland1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          }
+        ],
+        "stack": [
+          {
+            "key": "bolt",
+            "controller": "One",
+            "kind": "spell",
+            "targets": [
+              "Player:Two"
+            ]
+          }
+        ],
+        "candidates": {
+          "probe": [
+            "bolt"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "5:resolve",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "One",
+            "zone": "Graveyard",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "Two",
+            "zone": "Graveyard",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "answer",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Graveyard",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "aIsland0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "aIsland1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": []
+        },
+        "life": [
+          20,
+          17
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "6:cast",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "One",
+            "zone": "Stack",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "One",
+            "zone": "Graveyard",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "Two",
+            "zone": "Graveyard",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "answer",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Graveyard",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "aIsland0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "aIsland1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          }
+        ],
+        "stack": [
+          {
+            "key": "source",
+            "controller": "One",
+            "kind": "spell",
+            "targets": []
+          }
+        ],
+        "candidates": {
+          "probe": [
+            "source"
+          ]
+        },
+        "life": [
+          20,
+          17
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "7:resolve",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "One",
+            "zone": "Graveyard",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "One",
+            "zone": "Graveyard",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "Two",
+            "zone": "Graveyard",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "answer",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Graveyard",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "aIsland0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "aIsland1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": []
+        },
+        "life": [
+          20,
+          17
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          1,
+          2
+        ]
+      }
+    ]
+  }
+}

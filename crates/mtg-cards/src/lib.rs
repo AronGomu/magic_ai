@@ -6,7 +6,11 @@ mod graveyard_lands_family;
 mod interaction_family;
 pub mod registration;
 mod spells_tokens_family;
+mod veil_companions;
+mod veil_family;
 pub use cantrip_family::cantrip_family;
+pub use veil_companions::veil_original_definitions;
+pub use veil_family::veil_family;
 
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -249,6 +253,7 @@ pub fn turn_scenario_definitions() -> mtg_core::game::Definitions {
             graveyard_lands_family::family(),
             spells_tokens_family::family(),
             interaction_family::family(),
+            veil_family(),
             combat_family::family(),
             gust::family(),
             dauthi::family(),

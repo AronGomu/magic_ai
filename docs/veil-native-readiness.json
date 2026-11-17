@@ -1,0 +1,154 @@
+{
+  "status": "authored-pipeline-ready-for-exclusive-build-slot; executable validation pending",
+  "build_slot_owner": "U02",
+  "python_tests_passed": 23,
+  "checks": [
+    {
+      "name": "checker",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_veil_native.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "251af6b517f346b48c274bf8396a2ed110c83d4d74af978ffd35ccf2c7146368"
+    },
+    {
+      "name": "contracts",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_veil_implementation.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "0c08af0af4f046bb484d4628efd489bc12015d7b43e2638e494117e2cf1b6916"
+    },
+    {
+      "name": "source-manifest",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_m01_source_manifest.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "4e48117256aeddae9ddb459bec78c63a23dccfa15231e0a5dd8eb04716999af2"
+    },
+    {
+      "name": "m02",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_m02_native.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "5574fb8fda842120ce10f4c398ccc7ff9889b089c1eaa6d72871708dd0b8781d"
+    },
+    {
+      "name": "format",
+      "command": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--check",
+        "crates/mtg-core/src/game.rs",
+        "crates/mtg-core/src/game/qualification.rs",
+        "crates/mtg-cards/tests/veil_native.rs",
+        "crates/mtg-replay/src/rules.rs"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-help",
+      "command": [
+        "python3",
+        "tools/build_veil_probe.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log_sha256": "fecb15ab7c67b177af49061d9e0404a694bfe22928364e6bbe8e16c0b45b909f"
+    },
+    {
+      "name": "native-help",
+      "command": [
+        "python3",
+        "tools/run_veil_native.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log_sha256": "2924eae31692fa4546e4f6ffc8a2722f69f3a0a1b1a40c8941d76fbfd1caf71d"
+    },
+    {
+      "name": "rust-help",
+      "command": [
+        "python3",
+        "tools/run_veil_rust.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log_sha256": "4fd20b77b39173f9234f8b6ff57a8980b9bda8b24405139a358124af947ff708"
+    },
+    {
+      "name": "checker-help",
+      "command": [
+        "python3",
+        "tools/verify_veil_native.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e13b27bdb891abfe05e3e94f9e84ccf93807fa528f72ab0d61b90c8c4ab41b70"
+    }
+  ],
+  "python_syntax_passed": true,
+  "rules_schema": 42,
+  "scenario_schema": 5,
+  "native_compilation": false,
+  "rust_executed": false,
+  "native_executed": false,
+  "host_executed": false,
+  "original_translation_credit": 0,
+  "required_original_companions_implemented": false,
+  "whole_card_qualified": false,
+  "ticket_complete": false,
+  "scenario_count": 12,
+  "declared_checkpoints": 84,
+  "declared_candidate_sets": 204,
+  "evidence": "artifacts/veil/qualification-prep-03",
+  "original_closure_plan": "docs/VEIL_ORIGINAL_CLOSURE.md",
+  "focus_isolation": "No graphics or host input. Child displays removed; CLI help only for build/run wrappers.",
+  "limitations": [
+    "Rust/Java uncompiled; fixture/API/scheduler errors may surface at first exclusive-slot execution.",
+    "Three direct Veil original methods require actual Liliana loyalty/discard/search companion implementation and exact translation; not waived.",
+    "Synthetic checker fixtures validate receipt layers and cannot receive execution credit."
+  ]
+}

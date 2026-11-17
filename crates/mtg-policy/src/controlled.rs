@@ -548,6 +548,9 @@ impl ControlledPolicy {
                     matches!(
                         definition,
                         Definition::Creature { .. }
+                            | Definition::Planeswalker { .. }
+                            | Definition::NonSiegeBattle { .. }
+                            | Definition::Siege { .. }
                             | Definition::Enchantment { .. }
                             | Definition::Class { .. }
                             | Definition::Artifact { .. }
@@ -1332,6 +1335,17 @@ impl ControlledPolicy {
                         }
                     }
                     return Ok(Choice::SacrificeSource(*source));
+                }
+                // An untargeted library ability is useful while the library is
+                // nonempty. Conserve own cards; discard only an opponent's card.
+                if let Some(action) = p.loyalty_actions.iter().find(|a| {
+                    matches!(a, Action::ActivateLoyalty { target: None, .. })
+                        && view.state.library_sizes[view.state.actor.index()] > 0
+                }) {
+                    return Ok(Choice::Action(action.clone()));
+                }
+                if let Some(action)=p.loyalty_actions.iter().find(|a|matches!(a,Action::ActivateLoyalty{target:Some(Target::Player(p)),..} if *p==view.state.actor.opponent()) && view.state.hand_sizes[view.state.actor.opponent().index()]>0) {
+                    return Ok(Choice::Action(action.clone()));
                 }
                 if let Some(source) = p.class_sources.first() {
                     return Ok(Choice::ClassSource(*source));

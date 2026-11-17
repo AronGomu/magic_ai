@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "status": "proposed parent acceptance in pinned supported model",
+  "implementation_head": "066a23d926d2663191ab1afa7d08f42307034a37",
+  "disposition": "original assertion passes but scripted illegal announcement is not a valid legal-play translation",
+  "original_method_gate_satisfied": true,
+  "exact_original_translation_credit": 2,
+  "opponent_exact_translation_credit": 0,
+  "explicit_harness_dispositions": 1,
+  "legal_candidate_and_atomic_rejection_agreement": true,
+  "new_differences_allowed": false,
+  "scope_waivers": [],
+  "whole_card_qualified": false,
+  "ticket_complete": false,
+  "parent_acceptance": "pending",
+  "build_slot_owner": "M03B",
+  "new_native_builds": 0,
+  "new_rust_executions": 0,
+  "new_native_executions": 0,
+  "focused_python_tests_passed": 18,
+  "evidence": {
+    "original_provenance": {
+      "path": "artifacts/veil/adjudication-03/original-provenance/comparison.json",
+      "sha256": "fe0118337cf6adc243f85d91ec51ba3322276ea5f313c1719d81d2e32e7db486"
+    },
+    "harness_before_after": {
+      "path": "artifacts/veil/adjudication-03/original-provenance/harness-adjudication.json",
+      "sha256": "acc547d06aae0d47dbe7d9dc40579f0c121ab04cd0140b1ab0f4a5b454197fae"
+    },
+    "native_recheck": {
+      "path": "artifacts/veil/adjudication-03/native-provenance/comparison.json",
+      "sha256": "8eceb826fad88de4062d4ea8f47b8152a6d34c5928ba5886074c156cf1ba90c0"
+    },
+    "focused_tests": {
+      "path": "artifacts/veil/adjudication-03/focused-tests/receipt.json",
+      "sha256": "fbc462394fc62f28657560bac123432ce799ab76f5da5c82acfabc9202bad571"
+    },
+    "signature": {
+      "path": "data/references/veil-opponent-harness-disposition.json",
+      "sha256": "94ce2b438f4bc557b2617f12c4e43ad0ff52dd8c0705d6f53ee25142102c0950"
+    },
+    "focused_regression": {
+      "path": "artifacts/veil/adjudication-04/focused-regression/receipt.json",
+      "sha256": "438130c2060d28fe62e7e36d8ea2c5c76bcb4c56c3115b991d73a0d922bc9fc2"
+    }
+  },
+  "raw_native_trace": {
+    "path": "artifacts/veil/exact-originals-01/runs/third/results/veilOfSummerOpponentCantTargetTest.json",
+    "sha256": "7f845b3987c1ee4cdb81a395aaaf78fdbb38f23be1568df3709b51d0622561b0"
+  },
+  "raw_rust_result": {
+    "path": "artifacts/veil/exact-rust-05/results/veilOfSummerOpponentCantTargetTest.json",
+    "sha256": "bf31b93a6adae68fa011f3e290f5ccd3bc3ae43b09a812258a402caaffc67bd0"
+  },
+  "model_scope": "Pinned two-player schema42 printed-color model and the documented bounded interactions; no broader engine/card capability claim.",
+  "genuine_remaining_limits": [
+    "Continuous color changes, color indicators/devoid and multiplayer are outside the pinned model",
+    "No whole-card Liliana -8 / Matter Reshaper death behavior claim from these methods",
+    "M03 B/C/D extensions retain their existing ownership/scope"
+  ],
+  "focus": "Read-only file/provenance checks and Python only; no GUI/host input/focus/workspace change",
+  "retained_failures": [
+    "artifacts/veil/adjudication-01/focused-tests/receipt.json",
+    "artifacts/veil/adjudication-03/focused-regression/receipt.json"
+  ],
+  "pending_command": [
+    "python3",
+    "tools/verify_veil_exact_originals.py",
+    "artifacts/veil/exact-originals-01",
+    "artifacts/veil/exact-rust-05",
+    "/absolute/FRESH/adjudicated-original-review",
+    "--attempt",
+    "third"
+  ],
+  "adjudication_specific_tests": 5
+}

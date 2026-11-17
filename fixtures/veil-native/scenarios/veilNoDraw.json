@@ -1,0 +1,331 @@
+{
+  "contract": 1,
+  "name": "veilNoDraw",
+  "attribution": "Authored full Veil casts; zero original translation credit; executable validation pending",
+  "active": "One",
+  "life": [
+    20,
+    20
+  ],
+  "initial_library_sizes": [
+    2,
+    2
+  ],
+  "objects": [
+    {
+      "key": "source",
+      "card": "Veil of Summer",
+      "owner": "One",
+      "zone": "Hand",
+      "cost": "G",
+      "colors": [
+        "Green"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "probe",
+      "card": "Cancel",
+      "owner": "Two",
+      "zone": "Hand",
+      "cost": "1UU",
+      "colors": [
+        "Blue"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "forest",
+      "card": "Forest",
+      "owner": "One",
+      "zone": "Battlefield",
+      "cost": "none",
+      "colors": [],
+      "types": [
+        "Land"
+      ]
+    }
+  ],
+  "contexts": [
+    {
+      "key": "probe",
+      "actor": "Two",
+      "shape": "spell"
+    }
+  ],
+  "operations": [
+    {
+      "op": "cast",
+      "key": "source",
+      "actor": "One",
+      "target": "none",
+      "mana_sources": [
+        "forest"
+      ],
+      "payment": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "op": "resolve",
+      "key": "source"
+    }
+  ],
+  "expected": {
+    "name": "veilNoDraw",
+    "checkpoints": [
+      {
+        "label": "initial",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": []
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "1:cast",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "One",
+            "zone": "Stack",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true
+          }
+        ],
+        "stack": [
+          {
+            "key": "source",
+            "controller": "One",
+            "kind": "spell",
+            "targets": []
+          }
+        ],
+        "candidates": {
+          "probe": [
+            "source"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "2:resolve",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "One",
+            "zone": "Graveyard",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": []
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      }
+    ]
+  }
+}

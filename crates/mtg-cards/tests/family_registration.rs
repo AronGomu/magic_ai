@@ -152,7 +152,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
 
     // Accepted P02B full serialization, including every auxiliary metadata field.
     // Source identity changes independently; these are content hashes only.
-    for (definitions, expected) in [
+    for (mut definitions, expected) in [
         (
             mtg_cards::turn_scenario_definitions(),
             "c41a79d689af229b521e21555cb23c16ae1d8c1fc7f57c91639282fd791a02f3",
@@ -162,6 +162,8 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
             "31035fa5a3dc9ab3b515362e46684beea12e92285e2bb0bb6d2e37b286b7ac78",
         ),
     ] {
+        // Preserve the frozen pre-Veil catalogue projection byte-for-byte.
+        definitions.remove("Veil of Summer");
         let bytes = serde_json::to_vec(&definitions).unwrap();
         assert_eq!(format!("{:x}", Sha256::digest(bytes)), expected);
     }
@@ -171,7 +173,8 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
 fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
     let turns = mtg_cards::turn_scenario_definitions();
     let damage = mtg_cards::damage_scenario_definitions();
-    assert_eq!(turns.len(), 104);
+    assert_eq!(turns.len(), 105);
+    assert!(turns.contains_key("Veil of Summer"));
     assert_eq!(
         turns.nameable_cards().collect::<Vec<_>>(),
         mtg_cards::nameable_card_names()

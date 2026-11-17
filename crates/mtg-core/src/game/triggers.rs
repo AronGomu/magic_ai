@@ -316,6 +316,9 @@ pub(super) fn spell_cast(
     if object.zone != Zone::Stack {
         return Err(Error::IllegalObject);
     }
+    // Record every cast path, before the object can resolve, be countered or leave.
+    // Spell copies do not call this hook and are not casts.
+    s.cast_colors_this_turn[actor.index()].extend(defs[&object.card].colors());
     let instant_or_sorcery = characteristics::card_types(&defs[&object.card])
         .iter()
         .any(|t| matches!(t, CardType::Instant | CardType::Sorcery));
