@@ -1,0 +1,3908 @@
+{
+  "contract": 2,
+  "name": "veilNoDrawFixedObjectsSeatTwo",
+  "attribution": "Authored printed-Veil casts; non-targeted control/zone/cleanup component transitions; Psionic Blast predicate only (self-damage not executed); zero original translation credit",
+  "active": "One",
+  "life": [
+    20,
+    20
+  ],
+  "initial_library_sizes": [
+    2,
+    2
+  ],
+  "objects": [
+    {
+      "key": "source",
+      "card": "Veil of Summer",
+      "owner": "Two",
+      "zone": "Hand",
+      "cost": "G",
+      "colors": [
+        "Green"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "probe",
+      "card": "Cancel",
+      "owner": "One",
+      "zone": "Hand",
+      "cost": "1UU",
+      "colors": [
+        "Blue"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "bolt",
+      "card": "Lightning Bolt",
+      "owner": "Two",
+      "zone": "Hand",
+      "cost": "R",
+      "colors": [
+        "Red"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "mountain",
+      "card": "Mountain",
+      "owner": "Two",
+      "zone": "Battlefield",
+      "cost": "none",
+      "colors": [],
+      "types": [
+        "Land"
+      ]
+    },
+    {
+      "key": "counter",
+      "card": "Counterspell",
+      "owner": "One",
+      "zone": "Hand",
+      "cost": "UU",
+      "colors": [
+        "Blue"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "island0",
+      "card": "Island",
+      "owner": "One",
+      "zone": "Battlefield",
+      "cost": "none",
+      "colors": [],
+      "types": [
+        "Land"
+      ]
+    },
+    {
+      "key": "island1",
+      "card": "Island",
+      "owner": "One",
+      "zone": "Battlefield",
+      "cost": "none",
+      "colors": [],
+      "types": [
+        "Land"
+      ]
+    },
+    {
+      "key": "forest",
+      "card": "Forest",
+      "owner": "Two",
+      "zone": "Battlefield",
+      "cost": "none",
+      "colors": [],
+      "types": [
+        "Land"
+      ]
+    },
+    {
+      "key": "bears",
+      "card": "Balduvian Bears",
+      "owner": "Two",
+      "zone": "Battlefield",
+      "cost": "1G",
+      "colors": [
+        "Green"
+      ],
+      "types": [
+        "Creature"
+      ]
+    },
+    {
+      "key": "late",
+      "card": "Grizzly Bears",
+      "owner": "Two",
+      "zone": "Hand",
+      "cost": "1G",
+      "colors": [
+        "Green"
+      ],
+      "types": [
+        "Creature"
+      ]
+    },
+    {
+      "key": "other",
+      "card": "Grizzly Bears",
+      "owner": "One",
+      "zone": "Battlefield",
+      "cost": "1G",
+      "colors": [
+        "Green"
+      ],
+      "types": [
+        "Creature"
+      ]
+    },
+    {
+      "key": "blueOwn",
+      "card": "Psionic Blast",
+      "owner": "Two",
+      "zone": "Hand",
+      "cost": "2U",
+      "colors": [
+        "Blue"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "blueOpp",
+      "card": "Psionic Blast",
+      "owner": "One",
+      "zone": "Hand",
+      "cost": "2U",
+      "colors": [
+        "Blue"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "blackOwn",
+      "card": "Fatal Push",
+      "owner": "Two",
+      "zone": "Hand",
+      "cost": "B",
+      "colors": [
+        "Black"
+      ],
+      "types": [
+        "Instant"
+      ]
+    },
+    {
+      "key": "blackOpp",
+      "card": "Fatal Push",
+      "owner": "One",
+      "zone": "Hand",
+      "cost": "B",
+      "colors": [
+        "Black"
+      ],
+      "types": [
+        "Instant"
+      ]
+    }
+  ],
+  "contexts": [
+    {
+      "key": "blueOwn",
+      "actor": "Two"
+    },
+    {
+      "key": "blueOpp",
+      "actor": "One"
+    },
+    {
+      "key": "blackOwn",
+      "actor": "Two"
+    },
+    {
+      "key": "blackOpp",
+      "actor": "One"
+    },
+    {
+      "key": "bolt",
+      "actor": "Two"
+    }
+  ],
+  "operations": [
+    {
+      "op": "cast",
+      "key": "source",
+      "actor": "Two",
+      "target": "none",
+      "mana_sources": [
+        "forest"
+      ],
+      "payment": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "op": "resolve",
+      "key": "source"
+    },
+    {
+      "op": "enter",
+      "key": "late"
+    },
+    {
+      "op": "control",
+      "key": "bears",
+      "actor": "One"
+    },
+    {
+      "op": "hand",
+      "key": "bears"
+    },
+    {
+      "op": "enter",
+      "key": "bears"
+    },
+    {
+      "op": "cast",
+      "key": "bolt",
+      "actor": "Two",
+      "target": "Player:One",
+      "mana_sources": [
+        "mountain"
+      ],
+      "payment": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cast",
+      "key": "counter",
+      "actor": "One",
+      "target": "bolt",
+      "mana_sources": [
+        "island0",
+        "island1"
+      ],
+      "payment": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "resolve",
+      "key": "counter"
+    },
+    {
+      "op": "resolve",
+      "key": "bolt"
+    },
+    {
+      "op": "cleanup"
+    }
+  ],
+  "expected": {
+    "name": "veilNoDrawFixedObjectsSeatTwo",
+    "checkpoints": [
+      {
+        "label": "initial",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "bears",
+            "card": "Balduvian Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "late",
+            "card": "Grizzly Bears",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "other",
+            "card": "Grizzly Bears",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "blueOwn",
+            "card": "Psionic Blast",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blueOpp",
+            "card": "Psionic Blast",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOwn",
+            "card": "Fatal Push",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOpp",
+            "card": "Fatal Push",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": [],
+          "blueOwn": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "other"
+          ],
+          "blueOpp": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "other"
+          ],
+          "blackOwn": [
+            "bears",
+            "other"
+          ],
+          "blackOpp": [
+            "bears",
+            "other"
+          ],
+          "bolt": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "other"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "1:cast",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "Two",
+            "zone": "Stack",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "bears",
+            "card": "Balduvian Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "late",
+            "card": "Grizzly Bears",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "other",
+            "card": "Grizzly Bears",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "blueOwn",
+            "card": "Psionic Blast",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blueOpp",
+            "card": "Psionic Blast",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOwn",
+            "card": "Fatal Push",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOpp",
+            "card": "Fatal Push",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          }
+        ],
+        "stack": [
+          {
+            "key": "source",
+            "controller": "Two",
+            "kind": "spell",
+            "targets": []
+          }
+        ],
+        "candidates": {
+          "probe": [
+            "source"
+          ],
+          "blueOwn": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "other"
+          ],
+          "blueOpp": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "other"
+          ],
+          "blackOwn": [
+            "bears",
+            "other"
+          ],
+          "blackOpp": [
+            "bears",
+            "other"
+          ],
+          "bolt": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "other"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "2:resolve",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "Two",
+            "zone": "Graveyard",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "bears",
+            "card": "Balduvian Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "late",
+            "card": "Grizzly Bears",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "other",
+            "card": "Grizzly Bears",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "blueOwn",
+            "card": "Psionic Blast",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blueOpp",
+            "card": "Psionic Blast",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOwn",
+            "card": "Fatal Push",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOpp",
+            "card": "Fatal Push",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": [],
+          "blueOwn": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "other"
+          ],
+          "blueOpp": [
+            "Player:One",
+            "other"
+          ],
+          "blackOwn": [
+            "bears",
+            "other"
+          ],
+          "blackOpp": [
+            "other"
+          ],
+          "bolt": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "other"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "3:enter",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "Two",
+            "zone": "Graveyard",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "bears",
+            "card": "Balduvian Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "late",
+            "card": "Grizzly Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "other",
+            "card": "Grizzly Bears",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "blueOwn",
+            "card": "Psionic Blast",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blueOpp",
+            "card": "Psionic Blast",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOwn",
+            "card": "Fatal Push",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOpp",
+            "card": "Fatal Push",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": [],
+          "blueOwn": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "late",
+            "other"
+          ],
+          "blueOpp": [
+            "Player:One",
+            "late",
+            "other"
+          ],
+          "blackOwn": [
+            "bears",
+            "late",
+            "other"
+          ],
+          "blackOpp": [
+            "late",
+            "other"
+          ],
+          "bolt": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "late",
+            "other"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "4:control",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "Two",
+            "zone": "Graveyard",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "bears",
+            "card": "Balduvian Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "late",
+            "card": "Grizzly Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "other",
+            "card": "Grizzly Bears",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "blueOwn",
+            "card": "Psionic Blast",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blueOpp",
+            "card": "Psionic Blast",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOwn",
+            "card": "Fatal Push",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOpp",
+            "card": "Fatal Push",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": [],
+          "blueOwn": [
+            "Player:One",
+            "Player:Two",
+            "late",
+            "other"
+          ],
+          "blueOpp": [
+            "Player:One",
+            "bears",
+            "late",
+            "other"
+          ],
+          "blackOwn": [
+            "late",
+            "other"
+          ],
+          "blackOpp": [
+            "bears",
+            "late",
+            "other"
+          ],
+          "bolt": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "late",
+            "other"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "5:hand",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "Two",
+            "zone": "Graveyard",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "bears",
+            "card": "Balduvian Bears",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "late",
+            "card": "Grizzly Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "other",
+            "card": "Grizzly Bears",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "blueOwn",
+            "card": "Psionic Blast",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blueOpp",
+            "card": "Psionic Blast",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOwn",
+            "card": "Fatal Push",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOpp",
+            "card": "Fatal Push",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": [],
+          "blueOwn": [
+            "Player:One",
+            "Player:Two",
+            "late",
+            "other"
+          ],
+          "blueOpp": [
+            "Player:One",
+            "late",
+            "other"
+          ],
+          "blackOwn": [
+            "late",
+            "other"
+          ],
+          "blackOpp": [
+            "late",
+            "other"
+          ],
+          "bolt": [
+            "Player:One",
+            "Player:Two",
+            "late",
+            "other"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "6:enter",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "Two",
+            "zone": "Graveyard",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "bears",
+            "card": "Balduvian Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "late",
+            "card": "Grizzly Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "other",
+            "card": "Grizzly Bears",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "blueOwn",
+            "card": "Psionic Blast",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blueOpp",
+            "card": "Psionic Blast",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOwn",
+            "card": "Fatal Push",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOpp",
+            "card": "Fatal Push",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": [],
+          "blueOwn": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "late",
+            "other"
+          ],
+          "blueOpp": [
+            "Player:One",
+            "bears",
+            "late",
+            "other"
+          ],
+          "blackOwn": [
+            "bears",
+            "late",
+            "other"
+          ],
+          "blackOpp": [
+            "bears",
+            "late",
+            "other"
+          ],
+          "bolt": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "late",
+            "other"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "7:cast",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "Two",
+            "zone": "Graveyard",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "Two",
+            "zone": "Stack",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "bears",
+            "card": "Balduvian Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "late",
+            "card": "Grizzly Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "other",
+            "card": "Grizzly Bears",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "blueOwn",
+            "card": "Psionic Blast",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blueOpp",
+            "card": "Psionic Blast",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOwn",
+            "card": "Fatal Push",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOpp",
+            "card": "Fatal Push",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          }
+        ],
+        "stack": [
+          {
+            "key": "bolt",
+            "controller": "Two",
+            "kind": "spell",
+            "targets": [
+              "Player:One"
+            ]
+          }
+        ],
+        "candidates": {
+          "probe": [
+            "bolt"
+          ],
+          "blueOwn": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "late",
+            "other"
+          ],
+          "blueOpp": [
+            "Player:One",
+            "bears",
+            "late",
+            "other"
+          ],
+          "blackOwn": [
+            "bears",
+            "late",
+            "other"
+          ],
+          "blackOpp": [
+            "bears",
+            "late",
+            "other"
+          ],
+          "bolt": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "late",
+            "other"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "8:cast",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "Two",
+            "zone": "Graveyard",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "Two",
+            "zone": "Stack",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Stack",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "bears",
+            "card": "Balduvian Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "late",
+            "card": "Grizzly Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "other",
+            "card": "Grizzly Bears",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "blueOwn",
+            "card": "Psionic Blast",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blueOpp",
+            "card": "Psionic Blast",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOwn",
+            "card": "Fatal Push",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOpp",
+            "card": "Fatal Push",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          }
+        ],
+        "stack": [
+          {
+            "key": "counter",
+            "controller": "One",
+            "kind": "spell",
+            "targets": [
+              "bolt"
+            ]
+          },
+          {
+            "key": "bolt",
+            "controller": "Two",
+            "kind": "spell",
+            "targets": [
+              "Player:One"
+            ]
+          }
+        ],
+        "candidates": {
+          "probe": [
+            "bolt",
+            "counter"
+          ],
+          "blueOwn": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "late",
+            "other"
+          ],
+          "blueOpp": [
+            "Player:One",
+            "bears",
+            "late",
+            "other"
+          ],
+          "blackOwn": [
+            "bears",
+            "late",
+            "other"
+          ],
+          "blackOpp": [
+            "bears",
+            "late",
+            "other"
+          ],
+          "bolt": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "late",
+            "other"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "9:resolve",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "Two",
+            "zone": "Graveyard",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "Two",
+            "zone": "Stack",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Graveyard",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "bears",
+            "card": "Balduvian Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "late",
+            "card": "Grizzly Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "other",
+            "card": "Grizzly Bears",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "blueOwn",
+            "card": "Psionic Blast",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blueOpp",
+            "card": "Psionic Blast",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOwn",
+            "card": "Fatal Push",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOpp",
+            "card": "Fatal Push",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          }
+        ],
+        "stack": [
+          {
+            "key": "bolt",
+            "controller": "Two",
+            "kind": "spell",
+            "targets": [
+              "Player:One"
+            ]
+          }
+        ],
+        "candidates": {
+          "probe": [
+            "bolt"
+          ],
+          "blueOwn": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "late",
+            "other"
+          ],
+          "blueOpp": [
+            "Player:One",
+            "bears",
+            "late",
+            "other"
+          ],
+          "blackOwn": [
+            "bears",
+            "late",
+            "other"
+          ],
+          "blackOpp": [
+            "bears",
+            "late",
+            "other"
+          ],
+          "bolt": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "late",
+            "other"
+          ]
+        },
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "10:resolve",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "Two",
+            "zone": "Graveyard",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "Two",
+            "zone": "Graveyard",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Graveyard",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "bears",
+            "card": "Balduvian Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "late",
+            "card": "Grizzly Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "other",
+            "card": "Grizzly Bears",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "blueOwn",
+            "card": "Psionic Blast",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blueOpp",
+            "card": "Psionic Blast",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOwn",
+            "card": "Fatal Push",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOpp",
+            "card": "Fatal Push",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": [],
+          "blueOwn": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "late",
+            "other"
+          ],
+          "blueOpp": [
+            "Player:One",
+            "bears",
+            "late",
+            "other"
+          ],
+          "blackOwn": [
+            "bears",
+            "late",
+            "other"
+          ],
+          "blackOpp": [
+            "bears",
+            "late",
+            "other"
+          ],
+          "bolt": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "late",
+            "other"
+          ]
+        },
+        "life": [
+          17,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "11:cleanup",
+        "objects": [
+          {
+            "key": "source",
+            "card": "Veil of Summer",
+            "owner": "Two",
+            "zone": "Graveyard",
+            "cost": "G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "probe",
+            "card": "Cancel",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "1UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "bolt",
+            "card": "Lightning Bolt",
+            "owner": "Two",
+            "zone": "Graveyard",
+            "cost": "R",
+            "colors": [
+              "Red"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "mountain",
+            "card": "Mountain",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "counter",
+            "card": "Counterspell",
+            "owner": "One",
+            "zone": "Graveyard",
+            "cost": "UU",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "island0",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "island1",
+            "card": "Island",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "One",
+            "tapped": true,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "forest",
+            "card": "Forest",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "none",
+            "colors": [],
+            "types": [
+              "Land"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "bears",
+            "card": "Balduvian Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "late",
+            "card": "Grizzly Bears",
+            "owner": "Two",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "other",
+            "card": "Grizzly Bears",
+            "owner": "One",
+            "zone": "Battlefield",
+            "cost": "1G",
+            "colors": [
+              "Green"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": true
+          },
+          {
+            "key": "blueOwn",
+            "card": "Psionic Blast",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blueOpp",
+            "card": "Psionic Blast",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "2U",
+            "colors": [
+              "Blue"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOwn",
+            "card": "Fatal Push",
+            "owner": "Two",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "Two",
+            "tapped": false,
+            "original_battlefield_identity": false
+          },
+          {
+            "key": "blackOpp",
+            "card": "Fatal Push",
+            "owner": "One",
+            "zone": "Hand",
+            "cost": "B",
+            "colors": [
+              "Black"
+            ],
+            "types": [
+              "Instant"
+            ],
+            "controller": "One",
+            "tapped": false,
+            "original_battlefield_identity": false
+          }
+        ],
+        "stack": [],
+        "candidates": {
+          "probe": [],
+          "blueOwn": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "late",
+            "other"
+          ],
+          "blueOpp": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "late",
+            "other"
+          ],
+          "blackOwn": [
+            "bears",
+            "late",
+            "other"
+          ],
+          "blackOpp": [
+            "bears",
+            "late",
+            "other"
+          ],
+          "bolt": [
+            "Player:One",
+            "Player:Two",
+            "bears",
+            "late",
+            "other"
+          ]
+        },
+        "life": [
+          17,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "library_sizes": [
+          2,
+          2
+        ]
+      }
+    ]
+  }
+}

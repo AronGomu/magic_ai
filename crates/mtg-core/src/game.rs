@@ -11,6 +11,8 @@ mod sacrifice;
 pub use sacrifice::{SacrificeAbility, SacrificeActivationPrompt};
 mod casting;
 mod countering;
+#[cfg(feature = "qualification")]
+mod qualification;
 mod targeting;
 pub use targeting::{TargetingGrant, TargetingRestriction};
 mod definitions;

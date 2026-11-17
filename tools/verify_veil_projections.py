@@ -1,13 +1,16 @@
 """Projection-only comparison preparation, never an execution/qualification receipt.
-Rust extraction/provenance verification remains required before native acceptance.
+Use verify_veil_native.py for full executed provenance; this helper alone never qualifies.
 """
 import argparse, json
 from pathlib import Path
 from verify_m01_native import differences
 ROOT=Path(__file__).resolve().parents[1]
 
+EXPECTED_CASES={'veilNoDraw','veilBlueCounter'} | {name+seat for name in ['veilHistoryAfterCounter','veilNoDrawFixedObjects','veilCounterAfterExpiry','veilBlackResponse','veilOwnBlackNoDraw'] for seat in ['', 'SeatTwo']}
 def cases():
-    return {p.stem:json.loads(p.read_text()) for p in (ROOT/'fixtures/veil-native/scenarios').glob('*.json')}
+    result={p.stem:json.loads(p.read_text()) for p in (ROOT/'fixtures/veil-native/scenarios').glob('*.json')}
+    if set(result)!=EXPECTED_CASES:raise ValueError('incomplete Veil scenario set')
+    return result
 
 def compare_expected(case, traces):
     if set(traces) != {'rust','forge','xmage'}:

@@ -35,167 +35,299 @@
       "original_method": "leyLineOfSanctityOpponentCantTargetTest",
       "historical_result": "passed",
       "owner": "M01",
-      "disposition": "deferred-companion-closure",
-      "companion_closure": "See exact per-method M01.md Native original dispositions.",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Static Leyline player hexproof and Liliana +1; no Veil cast. Exact static-ability/Liliana/Memnite translation stays M01; authored Veil tests cannot credit it.",
       "rust_translation": "pending",
       "shared_native_comparison": "pending",
-      "original_translation_credit": 0
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/targets/HexproofPlayerTest.java",
+        "sha256": "ca70db12b7ec6f518982f150873361abb0aaebf0a35102e0d31ef61f3627768a",
+        "method_sha256": "4d05cd494423e070c5f405ce4301163b1ce19cc786feece703ac4b6bf07b121d"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Static Leyline player hexproof and Liliana +1; no Veil cast. Exact static-ability/Liliana/Memnite translation stays M01; authored Veil tests cannot credit it."
     },
     {
       "original_class": "org.mage.test.cards.targets.HexproofPlayerTest",
       "original_method": "leyLineOfSanctityControllerCanTargetThemselfTest",
       "historical_result": "passed",
       "owner": "M01",
-      "disposition": "deferred-companion-closure",
-      "companion_closure": "See exact per-method M01.md Native original dispositions.",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Static Leyline own-source exception and Liliana +1; no Veil cast. Keep exact source/loyalty/discard closure with M01.",
       "rust_translation": "pending",
       "shared_native_comparison": "pending",
-      "original_translation_credit": 0
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/targets/HexproofPlayerTest.java",
+        "sha256": "ca70db12b7ec6f518982f150873361abb0aaebf0a35102e0d31ef61f3627768a",
+        "method_sha256": "e191420a9ee723d06c753ed4fa70c056d74e5fef44de7fcca49328d7c2810e55"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Static Leyline own-source exception and Liliana +1; no Veil cast. Keep exact source/loyalty/discard closure with M01."
     },
     {
       "original_class": "org.mage.test.cards.targets.HexproofPlayerTest",
       "original_method": "veilOfSummerControllerCanTargetThemselfTest",
       "historical_result": "passed",
       "owner": "VEIL",
-      "disposition": "deferred-companion-closure",
+      "disposition": "required-exact-original-companion-seam-not-implemented",
       "companion_closure": "Exact Liliana Vess +1 loyalty/discard, Memnite, Forest and native scripted timing/choices remain pending.",
       "rust_translation": "pending",
       "shared_native_comparison": "pending",
-      "original_translation_credit": 0
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/targets/HexproofPlayerTest.java",
+        "sha256": "ca70db12b7ec6f518982f150873361abb0aaebf0a35102e0d31ef61f3627768a",
+        "method_sha256": "593e2da72f846dacbf2927cfe4a4f15259adb1e51b1446f5a4f5fb9770c0f04e"
+      },
+      "veil_applicability": "required-exact-translation",
+      "required_for_veil_original_closure": true,
+      "closure_plan": "docs/VEIL_ORIGINAL_CLOSURE.md",
+      "acceptance": "Must execute exact setup/timing/actual loyalty or AI action/discard assertions; no fixture substitute. Whole-card gate remains open."
     },
     {
       "original_class": "org.mage.test.cards.targets.HexproofPlayerTest",
       "original_method": "veilOfSummerOpponentCantTargetTest",
       "historical_result": "passed",
       "owner": "VEIL",
-      "disposition": "deferred-companion-closure",
+      "disposition": "required-exact-original-companion-seam-not-implemented",
       "companion_closure": "Exact Liliana Vess +1 opponent targeting, Memnite, Forest and native scripted turn-two timing remain pending.",
       "rust_translation": "pending",
       "shared_native_comparison": "pending",
-      "original_translation_credit": 0
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/targets/HexproofPlayerTest.java",
+        "sha256": "ca70db12b7ec6f518982f150873361abb0aaebf0a35102e0d31ef61f3627768a",
+        "method_sha256": "2b781c30db37d753327599b7836bf3cc3f1366ee2304cd6a7ff44443449a98df"
+      },
+      "veil_applicability": "required-exact-translation",
+      "required_for_veil_original_closure": true,
+      "closure_plan": "docs/VEIL_ORIGINAL_CLOSURE.md",
+      "acceptance": "Must execute exact setup/timing/actual loyalty or AI action/discard assertions; no fixture substitute. Whole-card gate remains open."
     },
     {
       "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
       "original_method": "test_RulesModificationForPlayers",
       "historical_result": "passed",
       "owner": "M01",
-      "disposition": "deferred-companion-closure",
-      "companion_closure": "See exact per-method M01.md Native original dispositions.",
+      "disposition": "justified-unrelated-to-Veil-no-translation-credit",
+      "companion_closure": "Peace Talks prevents attacks, restricts spells and activated abilities but not triggers, and lasts this turn plus next turn. None is Veil colored hexproof/EOT duration; implementing Peace Talks is not needed for Veil.",
       "rust_translation": "pending",
       "shared_native_comparison": "pending",
-      "original_translation_credit": 0
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "450276e838828013b738a20e896cb825b4b43944e2eae49580fadab0960327c8"
+      },
+      "veil_applicability": "unrelated-to-Veil",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Peace Talks prevents attacks, restricts spells and activated abilities but not triggers, and lasts this turn plus next turn. None is Veil colored hexproof/EOT duration; implementing Peace Talks is not needed for Veil."
     },
     {
       "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
       "original_method": "test_AI_Logs",
       "historical_result": "passed",
       "owner": "M01",
-      "disposition": "deferred-companion-closure",
-      "companion_closure": "See exact per-method M01.md Native original dispositions.",
+      "disposition": "justified-unrelated-to-Veil-no-translation-credit",
+      "companion_closure": "Native AI casts three Lightning Bolts for nine damage; no restriction/Veil source. AI damage/log behavior does not exercise any Veil clause and is not a Veil qualification requirement.",
       "rust_translation": "pending",
       "shared_native_comparison": "pending",
-      "original_translation_credit": 0
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "034b57294b8477d4785633cb8de484084b2d545cd227874a1857b45951cae127"
+      },
+      "veil_applicability": "unrelated-to-Veil",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Native AI casts three Lightning Bolts for nine damage; no restriction/Veil source. AI damage/log behavior does not exercise any Veil clause and is not a Veil qualification requirement."
     },
     {
       "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
       "original_method": "test_Human_CanTargetValid",
       "historical_result": "passed",
       "owner": "M01",
-      "disposition": "deferred-companion-closure",
-      "companion_closure": "See exact per-method M01.md Native original dispositions.",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Liliana +1, Leyline, exact Swamp discard and loyalty6. No Veil; same planned loyalty/discard seam can later serve M01 without claiming this translation now.",
       "rust_translation": "pending",
       "shared_native_comparison": "pending",
-      "original_translation_credit": 0
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "2e45853c15e62878484782701e86560d6e6f8e1e5c8dfc62e17143124b6f03a6"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Liliana +1, Leyline, exact Swamp discard and loyalty6. No Veil; same planned loyalty/discard seam can later serve M01 without claiming this translation now."
     },
     {
       "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
       "original_method": "testHexproofFromColorOpponentSpells",
       "historical_result": "passed",
       "owner": "M01",
-      "disposition": "deferred-companion-closure",
-      "companion_closure": "See exact per-method M01.md Native original dispositions.",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Murder versus Knight of Grace/Knight of Malice printed colored hexproof. Relevant color predicate; static knights and Murder text not Veil effects.",
       "rust_translation": "pending",
       "shared_native_comparison": "pending",
-      "original_translation_credit": 0
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "5a0fae9b8c837620ed00be4ea2eccefb93ef8c21eeb0224e023b08fbde27d52d"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Murder versus Knight of Grace/Knight of Malice printed colored hexproof. Relevant color predicate; static knights and Murder text not Veil effects."
     },
     {
       "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
       "original_method": "testOneTargetOneGainingHexproof",
       "historical_result": "passed",
       "owner": "M01",
-      "disposition": "deferred-companion-closure",
-      "companion_closure": "See exact per-method M01.md Native original dispositions.",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Ranger's Guile full hexproof and +1/+1 responding to Into the Void on Elder of Laurels. Relevant target recheck primitive; different card/color/stats grant, no direct Veil translation.",
       "rust_translation": "pending",
       "shared_native_comparison": "pending",
-      "original_translation_credit": 0
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "dac12b9aff0cad0f3a3cdd876c6e05058a90a30d3fba8abd9e7854b9e7945c0c"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Ranger's Guile full hexproof and +1/+1 responding to Into the Void on Elder of Laurels. Relevant target recheck primitive; different card/color/stats grant, no direct Veil translation."
     },
     {
       "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
       "original_method": "test_AI_MustTargetOnlyValid_1",
       "historical_result": "passed",
       "owner": "M01",
-      "disposition": "deferred-companion-closure",
-      "companion_closure": "See exact per-method M01.md Native original dispositions.",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Leyline/Liliana native AI -2/no discard/loyalty3 behavior. Relevant shared source targeting; no Veil. Exact engine AI and companion closure stay M01.",
       "rust_translation": "pending",
       "shared_native_comparison": "pending",
-      "original_translation_credit": 0
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "a5530afd200b6a686672c1c497ab6249dc76eabb43f569d61b68b0534dafb453"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Leyline/Liliana native AI -2/no discard/loyalty3 behavior. Relevant shared source targeting; no Veil. Exact engine AI and companion closure stay M01."
     },
     {
       "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
       "original_method": "test_AI_MustTargetOnlyValid_2",
       "historical_result": "passed",
       "owner": "VEIL",
-      "disposition": "deferred-companion-closure",
+      "disposition": "required-exact-original-companion-seam-not-implemented",
       "companion_closure": "Liliana Vess +1/-2 loyalty/search plus Balduvian Bears, Matter Reshaper, Swamp/Mountain and native AI score/decision closure remain pending. Authored bot fixtures cannot substitute.",
       "rust_translation": "pending",
       "shared_native_comparison": "pending",
-      "original_translation_credit": 0
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "081c75933f562977e66468657d403b1322b7c681206765229cb02a960833e1b3"
+      },
+      "veil_applicability": "required-exact-translation",
+      "required_for_veil_original_closure": true,
+      "closure_plan": "docs/VEIL_ORIGINAL_CLOSURE.md",
+      "acceptance": "Must execute exact setup/timing/actual loyalty or AI action/discard assertions; no fixture substitute. Whole-card gate remains open.",
+      "assertion_comment_disagreement": "Comment says no activated abilities, but source asserts loyalty 5-2. Actual native AI -2 action/loyalty3 must be preserved."
     },
     {
       "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
       "original_method": "testHexproofFromColorOwnSpells",
       "historical_result": "passed",
       "owner": "M01",
-      "disposition": "deferred-companion-closure",
-      "companion_closure": "See exact per-method M01.md Native original dispositions.",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Murder versus own Knight of Grace; related own-source predicate, different static card. Exact original stays M01.",
       "rust_translation": "pending",
       "shared_native_comparison": "pending",
-      "original_translation_credit": 0
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "45523af897f04751f702fcc75ebd5e2befe4430025b158036af635b29dbe2153"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Murder versus own Knight of Grace; related own-source predicate, different static card. Exact original stays M01."
     },
     {
       "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
       "original_method": "testTwoTargetsOneGainingHexproof",
       "historical_result": "passed",
       "owner": "M01",
-      "disposition": "deferred-companion-closure",
-      "companion_closure": "See exact per-method M01.md Native original dispositions.",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Into the Void two-target bounce plus Ranger's Guile/Elder/Arbor Elf; relevant partial-target resolution regression. No Veil cast; actual bounce/companions stay M01.",
       "rust_translation": "pending",
       "shared_native_comparison": "pending",
-      "original_translation_credit": 0
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "bbe3ab2695ce5ebd780d8c283e219f4537973c5ccf30dce14a129dada2854879"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Into the Void two-target bounce plus Ranger's Guile/Elder/Arbor Elf; relevant partial-target resolution regression. No Veil cast; actual bounce/companions stay M01."
     },
     {
       "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
       "original_method": "test_Human_CantTargetInvalid",
       "historical_result": "passed",
       "owner": "M01",
-      "disposition": "deferred-companion-closure",
-      "companion_closure": "See exact per-method M01.md Native original dispositions.",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Original expects native script error about setup good targets against Leyline. Related target legality; native script error is not equivalent to a local runtime exception. No Veil cast.",
       "rust_translation": "pending",
       "shared_native_comparison": "pending",
-      "original_translation_credit": 0
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "e0f37528e95a61851499c37fddc0a111ce36bd572c75c7fcedc075c5686f7420"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Original expects native script error about setup good targets against Leyline. Related target legality; native script error is not equivalent to a local runtime exception. No Veil cast."
     },
     {
       "original_class": "org.mage.test.cards.abilities.oneshot.counterspell.CantCounterTest",
       "original_method": "testCantCounterLoxodon",
       "historical_result": "passed",
       "owner": "M02",
-      "disposition": "deferred-companion-closure",
-      "companion_closure": "Static Loxodon Smiter cannot-be-countered definition/translation pending; player grant is not equivalent.",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Printed static Loxodon Smiter uncounterability, not a resolving player grant. Keep static-card translation with M02; cannot rename authored Veil/prohibition cases as this original.",
       "rust_translation": "pending",
       "shared_native_comparison": "pending",
-      "original_translation_credit": 0
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/oneshot/counterspell/CantCounterTest.java",
+        "sha256": "fd311c8d119935a32c6bb3607a14e935152770830e89e2c4973c08637e06fe37",
+        "method_sha256": "a113c48de38923354f9da2b916b6c4634881e0b6de963677a0a3456f0251a14c"
+      },
+      "veil_applicability": "related-M02-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Printed static Loxodon Smiter uncounterability, not a resolving player grant. Keep static-card translation with M02; cannot rename authored Veil/prohibition cases as this original."
     }
   ],
   "whole_card_qualified": false,
-  "provisional_release_membership_changed": false
+  "provisional_release_membership_changed": false,
+  "required_exact_methods": [
+    "test_AI_MustTargetOnlyValid_2",
+    "veilOfSummerControllerCanTargetThemselfTest",
+    "veilOfSummerOpponentCantTargetTest"
+  ],
+  "closure_plan": "docs/VEIL_ORIGINAL_CLOSURE.md",
+  "ticket_complete": false,
+  "qualification_gate": "Open until executable authored/native/host checks and required exact original companion closures pass, or parent explicitly accepts a narrower documented scope."
 }

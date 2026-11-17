@@ -10,14 +10,17 @@ from verify_veil_projections import cases, compare_expected
 
 class VeilImplementationTests(unittest.TestCase):
     def test_native_inputs_are_full_card_casts_with_paid_green_and_explicit_draw_outcomes(self):
-        rows=cases();self.assertEqual(set(rows),{'veilNoDraw','veilBlueCounter'})
+        rows=cases();self.assertEqual(len(rows),12)
         for name,c in rows.items():
             self.assertEqual(c['objects'][0]['card'],'Veil of Summer')
             self.assertFalse(any(op['op']=='grant' for op in c['operations']))
             cast=next(o for o in c['operations'] if o.get('key')=='source')
             self.assertEqual(cast['payment'],[0,0,0,0,1,0])
             self.assertEqual(len(c['expected']['checkpoints']),len(c['operations'])+1)
-            self.assertEqual(c['expected']['checkpoints'][-1]['library_sizes'],[1 if name=='veilBlueCounter' else 2,2])
+            draw='BlueCounter' in name or 'HistoryAfterCounter' in name or 'BlackResponse' in name
+            seat=1 if name.endswith('SeatTwo') else 0
+            expected=[2,2];expected[seat]=1 if draw else 2
+            self.assertEqual(c['expected']['checkpoints'][-1]['library_sizes'],expected)
             result=compare_expected(c,{e:copy.deepcopy(c['expected']) for e in ['rust','forge','xmage']})
             self.assertFalse(result['execution_verified']);self.assertFalse(result['whole_card_qualified'])
     def test_identical_forged_draw_stack_or_mana_and_missing_engine_fail(self):

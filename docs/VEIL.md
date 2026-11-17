@@ -1,140 +1,181 @@
-# VEIL implementation handoff
+# VEIL implementation and execution readiness
 
-Status: concrete implementation and validation preparation; executable validation
-pending. Base `449a527d` is current accepted main M01/M02/schema42. U02 owns BUILD;
-no Cargo, rustc, Maven or Qt compilation/execution was invoked in this lane.
-No main merge, remote/PR, release admission, whole-card qualification or new seal.
+Status: implementation and executable authored-comparison pipeline prepared;
+**uncompiled/unexecuted, not accepted or whole-card qualified**. Parent reviewed
+the cast-history/resolution design positively; acceptance remains pending. U02
+still owns BUILD. No Cargo, rustc, Maven or Qt compilation was invoked. No main
+merge, remote PR, qualification/release promotion or new global seal.
 
-## Implementation
+## Runtime contract
 
-`veil_family` registers the pinned {G} instant through deterministic families.
-The public family accessor also lets host tests register the **same** definition.
-Resolution orders conditional draw, M02 player-scoped uncounterability and two
-M01 fixed-object grants (separate blue and black hexproof abilities). The latter
-three instructions execute whether or not the draw condition holds. No duplicate
-targeting or counter primitive is introduced. M01 exact object/current-controller
-rules, future-entrant exclusions and cleanup expiry are unchanged; M02 covers
-existing/future controlled spells, including copies, with its existing expiry.
-Veil can itself be countered before resolution.
+The deterministic public `veil_family()` registers the actual pinned {G} instant.
+Resolution checks the opponent's cast-color history, draws conditionally, then
+unconditionally runs shared M02 uncounterability and separate M01 blue/black
+hexproof grants. No targeting/counter/grant primitive is duplicated. Existing
+current-controller, fixed-object, future-spell and cleanup behavior is preserved.
 
-`Snapshot::cast_colors_this_turn` is the union of colors observed at each cast,
-indexed by **caster**, not the object's later controller. All existing cast paths
-already converge on `triggers::spell_cast`; copies created without casting do not.
-This sufficient statistic answers the existential predicate; it is not a complete
-cast-event log or a replacement for the existing spell counts. It survives counters,
-resolution and zone/control changes without retaining object references. It resets
-only when cleanup actually advances to the next turn, after any repeat-cleanup
-priority. Cleanup expires grants earlier, as before. Both seats see identical
-public history; hidden hands/libraries are not exposed. Snapshots/rollback include
-history, and resolution evaluates the opponent's history at that moment.
+Per-caster cast-color unions survive counter/resolution/zone/control changes.
+They reset only at the true next-turn boundary, after repeat-cleanup priority;
+EOT grants expire earlier during cleanup. Both observations and transactional
+snapshots bind public history. This statistic answers an existential predicate,
+not a complete event log. The inherited printed-color model excludes continuous
+color changes/devoid/indicators; multiplayer remains unsupported. Rules schema is
+42, scenario schema 5; source identity changes reject historical recordings.
 
-The supported printed-cost/token color model is inherited from M01. Continuous
-color changes, indicators/devoid and multiplayer remain outside the supported
-engine model, not newly qualified by this card. Recording schema remains 42;
-source identity now includes the new family. Default history fields deserialize
-empty, but historical recordings still fail the existing source/content identity
-checks. No historical recording is migrated or relabeled.
+## Executable Rust and native comparison pipeline
 
-## Prepared validation
+`mtg-cards/tests/veil_native.rs` executes the production registered definition,
+real mana payments/casts/resolution and real target predicates. It never builds
+results from `expected`: that field is referenced once, in the final assertion.
+Actual projections, complete raw snapshots, fixture identities, snapshot hashes,
+cast action log, definition identity and compile-time source/probe fingerprints
+are written **before** asserting the independent input oracle. Failed results
+therefore remain inspectable, with nonzero execution status preventing acceptance.
 
-- Core: cast-time caster/color retention through counter/control/zone changes,
-  public state serialization, own versus opponent condition, actual next-turn
-  reset and repeat-cleanup retention with earlier grant expiry.
-- Actual card integration: blue, black, multicolor, red, green and colorless
-  history; both cast orders; real mana/payment; unconditional grants without a
-  draw; failed-payment atomicity; actual Counterspell removing unresolved Veil.
-- Ordinary schema-5 fixtures and schema-42 replay tests: actual registered Veil,
-  no-draw resolution and responding above Counterspell; deterministic replay,
-  draw/uncounterability observations and observation tampering rejection.
-- Session for both seats and real headless Worker: dedicated files reuse the
-  established M02 host test technique with the actual family, four-copy decks,
-  authored draw-land/damage/counter companions and bounded 64-seed discovery.
-  Only actual Veil supplies grants; the authored land only draws. Tests require
-  protected opposing spell targets, staged queries, stale/invalid submissions,
-  inspection neutrality and byte-identical verified exports. The seed search is
-  **unexecuted**, so coverage and bot decisions are not claimed passed.
-- Forge/XMage adapters cast the printed Veil using native costs/watchers/effects.
-  Two authored contracts declare no-draw and blue-Counterspell draw outcomes,
-  paid mana, actual stack/candidate/zone/library/life checkpoints. No native grant
-  substitution is used. Native execution remains pending.
+An explicit `qualification` feature exposes only test fixture operations:
+source-aware target enumeration without payment/priority gates, non-targeted
+control/zone transitions using existing rules functions, and bounded empty-stack
+cleanup to next upkeep. Default production builds expose none of these methods.
+This seam contains no loyalty/discard shortcut and cannot manufacture originals.
+Engine source identity binds its source even in default builds.
 
-`run_veil_native.py` reuses M02's pinned-archive, fresh-attempt, headless receipt
-runner through optional family/class arguments; old M02 defaults are preserved.
-`verify_veil_projections.py` rejects missing engines and deviations from the input
-oracle, including identical forgery in all engines. It deliberately returns
-`execution_verified: false`: **Rust trace extraction and the full execution/source/
-binary/JUnit provenance verifier still need completion** before a substantive
-three-engine comparison can be accepted. Do not feed authored expected values as
-executed Rust results. The ordinary Rust replay fixtures already have executable
-commands below, but they are not a native projection exporter.
+`build_veil_probe.py` records a real successful Cargo JSON artifact inventory,
+feature selection, source/probe hashes before/after compilation and a frozen test
+binary. `run_veil_rust.py` requires that current build receipt and executes the
+exact named test from the frozen binary; it retains the build, inputs, output,
+source state, log and failure receipts. A standalone expected JSON or arbitrary
+script cannot supply accepted Rust evidence. No build/run command was invoked yet.
 
-## Executed non-native evidence
+`run_veil_native.py` reuses M02's serial fresh-attempt archive runner without
+changing its defaults. Both native adapters cast printed Veil, using native
+watchers and all effects. They additionally export input hashes and hashes of
+classes **loaded through the actual JVM class loader**, including the adapter,
+Veil draw/history/grant components and target/counter/cleanup machinery. The
+wrapper binds those to exact compiled target classes, source manifests, execution,
+JUnit and immutable tool copies. Originals and historical outputs stay read-only.
 
-`artifacts/veil/non-native-02/receipt.json`: four Veil contract tests, three runtime
-source-manifest tests and seven M02 tooling regressions passed (14 total), along
-with standalone rustfmt and `git diff --check`. The four Veil tests were repeated
-after extracting projection checking into its tool; `contracts-extracted.log`
-passed. Native CLI help parsed successfully. Formatting is syntax preparation,
-not a Rust typecheck. No workspace suite, Rust replay, Session/Worker, native
-adapter or graphical acceptance was executed.
+`verify_veil_native.py` requires all three executed engines and checks:
 
-`original-revalidation.log` confirms all fifteen historical original passes by
-read-only verifier execution against `/home/aron/Projects/Magic_AI`; the verifier
-root/default argument were redirected in memory only. No original runner/build
-was rerun or evidence rewritten. `pins.json` binds reference sources, frozen C03
-record, rules and revalidation output. Earlier `non-native-01` is retained.
-An initial investigation lookup incorrectly used `data/coverage/c03/backlog.json`
-and failed with FileNotFoundError; the correct `docs/coverage/c03/backlog.json`
-was then read. No missing-source result received acceptance credit.
+- Current complete input set, retained input/output hashes, successful exact-one
+  Rust test and non-skipped complete/unique/class-correct native JUnit.
+- Successful Cargo target/feature inventory, frozen native Rust ELF/binary hash,
+  current compile-time source/probe manifests, build/runner logs and tool copies.
+- Original native archive bytes, every pristine source file, only the permitted
+  added adapter, post-execution source inventory and adapter identity.
+- Native classes loaded at execution versus retained/current compiled class
+  hashes; context, source, binary, log, JUnit and execution receipts must agree.
+- Raw Rust snapshot hashes, object/zone/controller/identity/stack/library/mana/life
+  projection consistency and actual cast-time caster/color history/reset behavior.
+- Exact projections versus the independent declared oracle and all engines.
+  Identical forged answers across engines still fail the oracle gate.
 
-## Original methods and companion closure
+The checker emits a retained `failure.json` on failure and refuses existing output
+paths. Projection-only tooling still labels `execution_verified: false`; only the
+full checker can emit executed comparison status. Even its successful bounded
+receipt leaves `whole_card_qualified: false` and grants zero original credit.
+Receipts are integrity evidence under the local toolchain/process trust model,
+not signed third-party attestations.
 
-`data/references/veil-implementation-dispositions.json` explicitly dispositions all
-15 historical methods. The two HexproofPlayerTest Veil originals require exact
-Liliana Vess +1 loyalty/discard, Memnite, Forest, choices and scripted turn timing.
-`HexproofTest.test_AI_MustTargetOnlyValid_2` additionally needs Liliana's -2 search,
-Balduvian Bears, Matter Reshaper, lands and native AI scoring/decision behavior.
-These are **deferred companion closures**, not implemented companions or waived
-requirements. The other twelve retain M01/M02's per-method obligations. All Rust
-original translations/shared-original comparisons remain pending; authored
-fixtures receive zero original-method credit. Whole-card qualification remains
-open separately from unchanged provisional release membership and C03 status.
+## Prepared substantive scenarios
 
-## Pending commands after U02 grants BUILD
+Twelve authored cases / 84 checkpoints / 204 candidate sets are declared. Baseline
+Veil no-draw and responding above Counterspell remain; added paired-seat cases
+exercise:
 
-Use fresh absolute paths and serial commands. All tests obey AGENTS.md and
-`docs/TEST_FOCUS_POLICY.md`: no host windows, global input, workspace/focus changes.
-Session/Worker tests use engine/transport operations only; native JVMs are headless.
-No graphical/manual check should run without a separate empty isolated display.
+- Opponent's blue cast retained after that spell is actually countered and gone.
+- No draw with targeting grants and uncounterability nevertheless active; future
+  spell counter attempt fails, late permanents excluded, exact protected object
+  changes controller, leaves/returns with fresh identity, and cleanup expires grants.
+- A counter actually succeeds after Veil's rule expires at cleanup.
+- Opposing black Fatal Push cast before Veil: Veil draws and the now-illegal Push
+  fails to destroy the protected creature at actual resolution.
+- Own black Fatal Push cast/resolved before Veil: Veil does not draw.
+
+Both players cast the real Veil in these paired cases; the initial active player
+remains One so native first-turn scripting stays explicit. Psionic Blast is a
+**predicate-only** blue any-target companion; its self-damage resolution is never
+executed/claimed translated. Native enumeration cross-checks native predicates.
+Control, enter/hand and Cleanup/Untap/reset operations are explicit non-targeted
+fixture component transitions, not unsupported companion casts/full native turns.
+
+Existing dedicated actual-card/core/replay/Session/Worker tests remain prepared,
+including payment atomicity, both stack orders, colored/multicolor matrix, repeat
+cleanup, actual countered Veil, replay tampering and both human seats. Host seeds,
+ordinary/rejected-inspected recording equality and bot decisions remain unexecuted.
+
+## Original methods: exact obligations, not silent waivers
+
+[Original closure contract](VEIL_ORIGINAL_CLOSURE.md) and the machine-readable
+`data/references/veil-implementation-dispositions.json` bind all fifteen historical
+methods to pinned full-source/method hashes and individual applicability decisions.
+Three methods actually cast Veil and remain **required exact translations**:
+Veil opponent/player hexproof, own-source self-targeting, and Liliana/Veil native
+AI behavior. The latter asserts loyalty **3** (-2 activated), despite its “no
+activated abilities” comment. No authored substitute is credited.
+
+The smallest legitimate companion implementation boundary is specified in order:
+real planeswalker/loyalty state and SBAs; signed, per-object/turn loyalty activation
+cost/timing/atomicity; M01-targeted player-choice unrestricted discard; private
+library search/shuffle/top; bounded real Liliana +1/-2 and in-hand companion
+characteristics. These companions are **not implemented** in this branch. A fake
+artifact named Liliana or a direct discard/loyalty fixture transition is excluded.
+The other twelve have explicit related-owner or justified unrelated dispositions,
+not translation credit. Whole-card/ticket completion remains blocked by the three
+required original closures unless parent explicitly accepts narrower scope.
+
+## Non-native checks actually executed
+
+`artifacts/veil/qualification-prep-02/` retains check outputs; later expanded
+checker tests are `checker-snapshot-extended.log`. Current focused total: **23
+Python tests** (9 checker, 4 Veil contracts, 3 source manifest, 7 M02 regressions),
+plus Python syntax/CLI import checks, standalone rustfmt and diff checks.
+Adversarial checker tests use labeled synthetic layer fixtures and mocks for
+expensive inventories; they do not represent native/Rust execution or original
+translation credit. No full workspace/Python suite or typecheck is claimed.
+
+Earlier `qualification-prep-01`, baseline `non-native-01/02` and all historical
+passes remain preserved. Original fifteen-pass read-only revalidation is in the
+older `non-native-02` receipt, not rerun/relabelled here. The initial preparation
+also retained the earlier wrong `data/coverage/...` lookup failure in its handoff.
+Static review found/corrected a duplicated Python keyword argument before any
+build execution; fresh syntax and CLI checks now pass. No compiler pass inferred.
+
+## Commands queued for the exclusive BUILD slot
+
+Run serially only after U02 grants BUILD. Use a new absolute root for each attempt:
 
 ```sh
+python3 tools/build_veil_probe.py /absolute/NEW/build
+python3 tools/run_veil_rust.py /absolute/NEW/build /absolute/NEW/rust
+python3 tools/run_veil_native.py prepare /absolute/NEW/native
+python3 tools/run_veil_native.py run /absolute/NEW/native --engine xmage --attempt first
+python3 tools/run_veil_native.py run /absolute/NEW/native --engine forge --attempt first
+python3 tools/verify_veil_native.py /absolute/NEW/native /absolute/NEW/rust /absolute/NEW/comparison --xmage-attempt first --forge-attempt first
 env -u DISPLAY -u WAYLAND_DISPLAY cargo test --locked --offline -j 1 -p mtg-core veil
 env -u DISPLAY -u WAYLAND_DISPLAY cargo test --locked --offline -j 1 -p mtg-cards --test veil
 env -u DISPLAY -u WAYLAND_DISPLAY cargo test --locked --offline -j 1 -p mtg-replay --test veil
 mkdir -p /absolute/NEW/session
 MAGIC_VEIL_SESSION_ARTIFACTS=/absolute/NEW/session env -u DISPLAY -u WAYLAND_DISPLAY cargo test --locked --offline -j 1 -p mtg-runner --test veil_session
 MAGIC_VEIL_LIVE_ARTIFACTS=/absolute/NEW/live env -u DISPLAY -u WAYLAND_DISPLAY cargo test --locked --offline -j 1 -p mtg-desktop --test veil_live
-python3 tools/run_veil_native.py prepare /absolute/NEW/native
-python3 tools/run_veil_native.py run /absolute/NEW/native --engine xmage --attempt first
-python3 tools/run_veil_native.py run /absolute/NEW/native --engine forge --attempt first
-cargo test --locked --offline -j 1 -p mtg-core -p mtg-cards -p mtg-policy -p mtg-replay
-cargo fmt --all -- --check
-cargo clippy --locked --offline -j 1 --workspace --all-targets -- -D warnings
 ```
 
-Then finish the Rust native projection exporter and provenance checker, compare
-all three executed engines, and run the complete headless host/workspace and
-read-only-mounted historical Python regressions. Preserve each failure in a
-fresh attempt. Test commands can expose uncompiled fixture/API errors; none is
-represented as already passing. Parent retains review/acceptance authority.
+Then appropriate full workspace regression, formatting/Clippy and historical
+read-only-mounted Python suite checks. Uncompiled API/scheduler/fixture errors may
+still surface; preserve each failure and correct with fresh output attempts.
+No claim of native exactness precedes those actual executions. Required original
+companion implementation/translation remains a further explicit gate, not a
+command that these authored probes can satisfy.
+
+All work follows AGENTS.md / `docs/TEST_FOCUS_POLICY.md`: ordinary checks are
+headless; native JVMs are headless; Rust child DISPLAY/WAYLAND_DISPLAY are removed.
+No host input, pointer movement, window activation, focus/workspace change or
+graphical/manual acceptance occurred. Any future graphical check needs an empty
+isolated display/surface and cannot use the user's workspace.
 
 ## Unapplied retrospective proposals
 
-1. Add an explicit comparison-tool preparation/qualification distinction to the
-   shared evidence format, so projection equality cannot imply executed provenance.
-2. Parameterize shared host fixture plumbing while keeping per-ticket real card
-   definitions/coverage assertions independent, reducing copied test harness code.
-3. Add a BUILD ownership preflight to native wrappers, with retained denial receipts.
-
-These are proposals only; no orchestration policy, CI or unrelated fixture system
-was changed. Preserve ticket-local ignored artifacts before retiring this checkout.
+Shared comparison schemas could make executed provenance distinct from projection
+equality; common host fixture plumbing could reduce copied harness code; BUILD
+wrappers could gain a coordinator-owned preflight token. These remain proposals,
+not changes to orchestration/CI. Preserve ignored ticket artifacts before retiring
+the checkout. Parent retains acceptance authority; the ticket remains open.

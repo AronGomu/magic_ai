@@ -72,3 +72,32 @@ provenance adapter closure remain pending. All original-method translations and
 three Veil-specific Liliana/companion/AI closures remain explicit open obligations
 in `data/references/veil-implementation-dispositions.json`. No main merge, remote
 PR, original evidence rewrite, qualification or release membership promotion.
+
+## Follow-up implementation readiness — 2026-11-17
+
+The missing actual Rust exporter and full three-engine provenance checker are now
+implemented, still **uncompiled/unexecuted under U02's exclusive BUILD ownership**.
+The feature-gated exporter executes the registered family and shared primitives,
+writes raw snapshots/results before its independent oracle assertion, and binds
+compile-time sources. Frozen Cargo artifact/feature/build receipts are mandatory;
+native outputs bind actual JVM-loaded classes as well as archive/source/JUnit/run
+receipts. Twelve authored printed-Veil cases prepare 84 checkpoints and 204
+candidate sets, including both seats, countered-cast history, no-draw independent
+effects, future objects/spells, control/zone identity, black response, own-only
+history and cleanup expiry. No expected input is exported as Rust execution.
+
+Current non-native focused checks pass 23 Python tests, syntax/CLI import checks,
+standalone formatting and diff checks. [Current report](../../docs/VEIL.md) and
+[slot-readiness receipt](../../docs/veil-native-readiness.json) contain commands
+and evidence. Prior receipts are preserved and receive no new execution credit.
+
+All fifteen original methods now have individually justified applicability and
+pinned source/method hashes. The **three direct Veil originals require exact
+translations**; [original companion seam](../../docs/VEIL_ORIGINAL_CLOSURE.md)
+specifies the real planeswalker/loyalty, target-player discard and private search
+work still needed. Those companions are not implemented or waived. The native AI
+method's loyalty3/-2 assertion is preserved despite its misleading comment. Other
+originals have related-owner or justified unrelated dispositions, not silent
+translation credit. The ticket and whole-card qualification **remain open**.
+No Cargo/rustc/Maven/Qt compilation, graphical input, focus/workspace change,
+subagent, main merge or remote PR occurred.
