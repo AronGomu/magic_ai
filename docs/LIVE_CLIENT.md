@@ -164,3 +164,10 @@ session, release-catalog qualification, runtime Wayland and screen-reader accept
 stronger interruption handling, polish and Linux packaging remain open. All other
 M1–M7 requirements, full roster qualification and unresolved reference differences
 remain part of the original goal.
+
+## Graphical test isolation
+
+Before running GUI tests or interactive acceptance checks, follow
+[the test focus policy](TEST_FOCUS_POLICY.md). Test windows and graphical input
+belong in an empty isolated workspace; the user’s current workspace and focus
+must remain unchanged during setup, execution and cleanup.
