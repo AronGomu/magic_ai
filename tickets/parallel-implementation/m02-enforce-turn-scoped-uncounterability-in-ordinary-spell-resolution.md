@@ -23,14 +23,38 @@ No Rust implementation has started. Counterspells can legally target uncounterab
 
 Pinned XMage `CantCounterTest.testCantCounterLoxodon` passed. Preserve `artifacts/veil-counter-reference-original/`. This tests Loxodon Smiter/static uncounterability, not completed Veil behavior. Rust translation and shared native comparison remain pending. `tools/verify_veil_original.py` verifies this and the 14 hexproof originals. See [resume details](RESUME_2026_11_16.md).
 
-## Implementation handoff — 2026-11-17
+## Validated implementation handoff — 2026-11-17
 
-Implemented from accepted M01/schema42 main `df9f1fba`; see
-[report](../../docs/M02.md) and [non-native receipt](../../docs/m02-validation.json).
-Reusable player-scoped rule change, shared counter-outcome enforcement, cleanup,
-public observations and source identity are wired. Ten core tests, one replay
-test, an authored replay fixture and two native adapter drafts are prepared.
-**Rust and native tests have not executed**: U02 owns BUILD. All acceptance boxes
-remain open pending execution, substantive native comparisons and parent review.
-No Veil card/history, desktop/policy changes, static Loxodon translation credit,
-main merge, PR, historical evidence rewrite or qualification promotion.
+Implemented from accepted M01/schema42 main `df9f1fba`, then merged current main
+through focus policy `872abbc6` before validation. See [report](../../docs/M02.md)
+and [final receipts/source identities](../../docs/m02-validation.json).
+
+Reusable player-scoped restrictions, shared ordinary/copy counter-outcome
+validation, cleanup, public observations and source hashing are implemented.
+Ten focused core tests plus one JSON-driven shared trace test, two replay tests,
+and dedicated Session/Worker tests execute. Both human Session seats and Worker
+prove legal protected-counter targets, observed player grants, rejected/stale
+atomicity, inspector neutrality and identical verified recordings/exports.
+
+Nine authored shared Rust/XMage/Forge cases match exactly at 56 checkpoints,
+including actual paid casts, native legal counter candidates, existing/future
+spells, cleanup expiry, conditional decline, exile outcomes and ability exclusion.
+All default-workspace coverage passes: 643 tests, executed in serial package
+and captured desktop-target groups. Formatting, strict all-target workspace
+Clippy and 433 Python tests pass. Historical artifact/reference mounts are
+read-only; failed/interrupted attempts and frozen binaries remain retained.
+
+Parent explicitly permits schema42 for this optional additive extension under
+strict source/content guards. Tests reject the actual previous schema42 M01
+recording and reject a previous engine identity with unchanged current content;
+serde defaults are not a semantic migration. M01 grants/views remain intact.
+
+BUILD was granted after U02 released it; all compilation was serial. JVMs were
+headless; Session/Worker tests used local API/transport inputs with host display
+variables removed. No graphical/manual acceptance or host focus change is claimed.
+
+All acceptance boxes remain reserved for parent review/integration, as in M01.
+The passed historical Loxodon original remains separately attributed; its static
+Rust translation is pending/outside this player-grant scope. Authored M02 cases
+receive zero original translation credit. No Veil card/history, desktop/policy
+runtime changes, main merge, PR, historical rewrite, seal or qualification promotion.

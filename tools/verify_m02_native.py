@@ -17,7 +17,7 @@ def cases():
 
 def compare_projections(case,projections):
     require(set(projections)=={'rust','forge','xmage'},'all three engines required')
-    require(case['contract']==1 and case['name'] in cases(),'unknown input contract')
+    require(case['contract']==1 and case['name'] in cases() and case==cases()[case['name']],'unknown or modified input contract')
     require(len(case['expected']['checkpoints'])==len(case['operations'])+1,'oracle checkpoint count')
     require([o['key'] for o in case['objects']]==[o['key'] for o in case['expected']['checkpoints'][0]['objects']],'oracle object identity')
     for engine,trace in projections.items():
@@ -51,6 +51,11 @@ def native(base,engine,attempt):
     archive=pristine_archive(base,engine,files,r['pin'])
     compiled={str(p.relative_to(base/engine)):sha(p) for p in (base/engine/module/'target/test-classes').rglob(CLASS+'*.class')}
     require(compiled,'native test class missing')
+    runtime_names={'CounterEffect.class','CantBeCounteredControlledEffect.class','Spell.class','StackAbility.class','CleanupStep.class','UntapStep.class','PhaseHandler.class','ReplacementHandler.class','EffectEffect.class','SpellAbilityStackInstance.class'}
+    for module_name in (('forge-game',) if engine=='forge' else ('Mage',)):
+        for path in (base/engine/module_name/'target/classes').rglob('*.class'):
+            if path.name in runtime_names:compiled[str(path.relative_to(base/engine))]=sha(path)
+    require(len(compiled)>=4,'missing native runtime binary bindings')
     projections={}
     for name,digest in expected.items():
         require(sha(out/'inputs'/name)==digest,'retained input changed')
@@ -71,6 +76,7 @@ def verify(base,rust,forge_attempt,xmage_attempt,output):
     core={str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'crates/mtg-core/src').rglob('*.rs') if p.name!='tests.rs' and not p.name.endswith('_tests.rs')}
     rows=[]
     for name,case in cases().items():
+        require(sha(rust/'inputs'/(name+'.json'))==expected[name+'.json'],'retained Rust input changed')
         path=rust/'results'/(name+'.json');require(sha(path)==r['results'][path.name],'Rust output bytes')
         trace=read(path);require(trace['input_sha256']==expected[path.name],'Rust compiled input identity')
         require(trace['compiled_probe_sha256']==sha(PROBE) and trace['compiled_core_sources']==core,'Rust compiled source identity')

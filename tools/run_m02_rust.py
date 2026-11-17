@@ -15,6 +15,8 @@ def run(binary, output):
     # Use the full module name; Rust's --exact does not accept a substring.
     command[1] = 'game::countering::shared_native_tests::m02_shared_native_mechanic_traces'
     env = {k: v for k, v in os.environ.items() if k not in ('DISPLAY', 'WAYLAND_DISPLAY')}
+    shutil.copytree(ROOT/'fixtures/m02-native/scenarios',output/'inputs')
+    env['MAGIC_M02_NATIVE_INPUTS']=str(output/'inputs')
     env['MAGIC_M02_NATIVE_RUST'] = str(output / 'results')
     context = dict(command=command, cwd=str(ROOT), binary_sha256=sha(frozen),
                    input_sha256={p.name: sha(p) for p in (ROOT/'fixtures/m02-native/scenarios').glob('*.json')})

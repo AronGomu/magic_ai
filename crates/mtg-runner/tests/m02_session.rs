@@ -66,10 +66,19 @@ fn complete(human: Player, perturb: bool) -> (Vec<u8>, usize) {
     }
     assert!(
         restricted > 0,
-        "fixture did not exercise an legal counter target protected by player grant"
+        "fixture did not exercise a legal counter target protected by player grant"
     );
     let recording = session.recording().expect("complete match");
     matches::verify(recording, &defs).unwrap();
+    let prior: serde_json::Value =
+        serde_json::from_str(include_str!("../../../fixtures/m02/priorM01Identity.json")).unwrap();
+    let mut old_runtime = recording.clone();
+    old_runtime.engine_source_hash = prior["engine_source_hash"].as_str().unwrap().into();
+    assert_eq!(old_runtime.content_hash, recording.content_hash);
+    assert_eq!(
+        matches::verify(&old_runtime, &defs).unwrap_err(),
+        "incompatible match recording"
+    );
     let mut legacy = recording.clone();
     let game = legacy
         .events

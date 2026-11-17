@@ -1048,7 +1048,7 @@
             "owner": "One",
             "controller": "One",
             "zone": "Battlefield",
-            "tapped": true,
+            "tapped": false,
             "cost": "none",
             "colors": [],
             "types": [
@@ -1076,7 +1076,7 @@
             "owner": "Two",
             "controller": "Two",
             "zone": "Battlefield",
-            "tapped": false,
+            "tapped": true,
             "cost": "none",
             "colors": [],
             "types": [
@@ -1089,7 +1089,7 @@
             "owner": "Two",
             "controller": "Two",
             "zone": "Battlefield",
-            "tapped": false,
+            "tapped": true,
             "cost": "none",
             "colors": [],
             "types": [

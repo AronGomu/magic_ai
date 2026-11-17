@@ -51,7 +51,7 @@
     },
     {
       "key": "dual",
-      "card": "Volcanic Island",
+      "card": "Ancient Tomb",
       "owner": "Two",
       "zone": "Battlefield",
       "cost": "none",
@@ -181,7 +181,7 @@
           },
           {
             "key": "dual",
-            "card": "Volcanic Island",
+            "card": "Ancient Tomb",
             "owner": "Two",
             "controller": "Two",
             "zone": "Battlefield",
@@ -300,7 +300,7 @@
           },
           {
             "key": "dual",
-            "card": "Volcanic Island",
+            "card": "Ancient Tomb",
             "owner": "Two",
             "controller": "Two",
             "zone": "Battlefield",
@@ -419,7 +419,7 @@
           },
           {
             "key": "dual",
-            "card": "Volcanic Island",
+            "card": "Ancient Tomb",
             "owner": "Two",
             "controller": "Two",
             "zone": "Battlefield",
@@ -549,7 +549,7 @@
           },
           {
             "key": "dual",
-            "card": "Volcanic Island",
+            "card": "Ancient Tomb",
             "owner": "Two",
             "controller": "Two",
             "zone": "Battlefield",
@@ -687,7 +687,7 @@
           },
           {
             "key": "dual",
-            "card": "Volcanic Island",
+            "card": "Ancient Tomb",
             "owner": "Two",
             "controller": "Two",
             "zone": "Battlefield",
@@ -806,7 +806,7 @@
           },
           {
             "key": "dual",
-            "card": "Volcanic Island",
+            "card": "Ancient Tomb",
             "owner": "Two",
             "controller": "Two",
             "zone": "Battlefield",

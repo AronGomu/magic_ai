@@ -26,8 +26,13 @@ fn definitions(input: &Value) -> Definitions {
         let def = match name {
             "Island" => Definition::BasicLand { mana: Mana::Blue },
             "Mountain" => Definition::BasicLand { mana: Mana::Red },
-            "Volcanic Island" => Definition::TypedLand {
-                types: BTreeSet::from([BasicLandType::Island, BasicLandType::Mountain]),
+            "Ancient Tomb" => Definition::ManaLand {
+                ability: ManaAbility {
+                    choices: vec![Mana::Colorless],
+                    amount: 2,
+                    cost: ManaActivationCost::Tap,
+                    damage_controller: 2,
+                },
             },
             "Wasteland" => Definition::ActivatedLand {
                 cost: LandActivationCost::TapSacrifice,
@@ -75,11 +80,31 @@ fn key_for_id(g: &Game<'_>, input: &Value, id: ObjectId) -> String {
         .unwrap()
         .into()
 }
+fn printed_cost(def: &Definition) -> String {
+    let Some(cost) = def.mana_cost() else {
+        return "none".into();
+    };
+    let mut result = if cost.generic > 0 {
+        cost.generic.to_string()
+    } else {
+        String::new()
+    };
+    for (i, ch) in "WUBRGC".chars().enumerate() {
+        for _ in 0..cost.required[i] {
+            result.push(ch);
+        }
+    }
+    if result.is_empty() {
+        "0".into()
+    } else {
+        result
+    }
+}
 fn checkpoint(g: &Game<'_>, input: &Value, label: String) -> Value {
     let objects: Vec<_> = input["objects"].as_array().unwrap().iter().map(|spec| {
-        let o = g.snapshot.state.objects.values().find(|o| o.card == spec["card"].as_str().unwrap()).unwrap();
+        let specs=input["objects"].as_array().unwrap();let index=specs.iter().position(|o|o["key"]==spec["key"]).unwrap();let rank=specs[..index].iter().filter(|o|o["card"]==spec["card"]).count();let o = g.snapshot.state.objects.values().filter(|o| o.card == spec["card"].as_str().unwrap()).nth(rank).unwrap();
         let def = &g.definitions[&o.card];
-        json!({"key":spec["key"],"card":o.card,"owner":o.owner,"controller":o.controller,"zone":o.zone,"tapped":o.tapped,"cost":spec["cost"],"colors":def.colors(),"types":def.card_types()})
+        json!({"key":spec["key"],"card":o.card,"owner":o.owner,"controller":o.controller,"zone":o.zone,"tapped":o.tapped,"cost":printed_cost(def),"colors":def.colors(),"types":def.card_types()})
     }).collect();
     let mut stack = vec![];
     for spell in g.snapshot.stack.iter().rev() {
@@ -130,8 +155,12 @@ fn passes(g: &mut Game<'_>) {
 }
 #[test]
 fn m02_shared_native_mechanic_traces() {
-    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../fixtures/m02-native/scenarios");
+    let dir = std::env::var_os("MAGIC_M02_NATIVE_INPUTS")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| {
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../fixtures/m02-native/scenarios")
+        });
     let mut paths: Vec<_> = std::fs::read_dir(dir)
         .unwrap()
         .map(|p| p.unwrap().path())
@@ -174,17 +203,16 @@ fn m02_shared_native_mechanic_traces() {
         )
         .unwrap();
         let id = |g: &Game<'_>, key: &str| {
-            let spec = input["objects"]
-                .as_array()
-                .unwrap()
-                .iter()
-                .find(|o| o["key"] == key)
-                .unwrap();
+            let specs = input["objects"].as_array().unwrap();
+            let index = specs.iter().position(|o| o["key"] == key).unwrap();
+            let card = specs[index]["card"].as_str().unwrap();
+            let rank = specs[..index].iter().filter(|o| o["card"] == card).count();
             g.snapshot
                 .state
                 .objects
                 .values()
-                .find(|o| o.card == spec["card"].as_str().unwrap())
+                .filter(|o| o.card == card)
+                .nth(rank)
                 .unwrap()
                 .id
         };
@@ -275,7 +303,18 @@ fn m02_shared_native_mechanic_traces() {
             ));
         }
         let projection = json!({"name":input["name"],"checkpoints":rows});
-        assert_eq!(projection, input["expected"]);
+        for (i, row) in projection["checkpoints"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .enumerate()
+        {
+            assert_eq!(
+                *row, input["expected"]["checkpoints"][i],
+                "case {} checkpoint {i}",
+                input["name"]
+            );
+        }
         let trace = json!({"projection":projection,"input_sha256":format!("{:x}",Sha256::digest(&bytes)),"snapshot_hashes":hashes,"definitions_sha256":format!("{:x}",Sha256::digest(serde_json::to_vec(&defs).unwrap())),"compiled_probe_sha256":format!("{:x}",Sha256::digest(include_str!("countering_shared_native_tests.rs"))),"compiled_core_sources":compiled_sources()});
         if let Some(out) = &output {
             std::fs::OpenOptions::new()

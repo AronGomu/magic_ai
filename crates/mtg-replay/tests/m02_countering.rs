@@ -54,6 +54,55 @@ fn m02_replays_grant_counter_failure_and_ordinary_damage_and_rejects_tampering()
     changed.case.decisions[4].action = Action::Pass;
     assert!(rules::verify(&changed, &defs).is_err());
     let mut changed = recording.clone();
-    changed.engine_source_hash = "old-m01-source".into();
-    assert!(rules::verify(&changed, &defs).is_err());
+    let legacy: serde_json::Value =
+        serde_json::from_str(include_str!("../../../fixtures/m02/priorM01Identity.json")).unwrap();
+    changed.engine_source_hash = legacy["engine_source_hash"].as_str().unwrap().into();
+    assert_eq!(changed.schema, 42);
+    assert_eq!(changed.content_hash, recording.content_hash);
+    assert_ne!(changed.engine_source_hash, recording.engine_source_hash);
+    assert_eq!(
+        rules::verify(&changed, &defs).unwrap_err(),
+        "incompatible rules recording version, engine source, or content"
+    );
+    let mut changed = recording.clone();
+    changed.content_hash = "prior-content".into();
+    assert_eq!(
+        rules::verify(&changed, &defs).unwrap_err(),
+        "incompatible rules recording version, engine source, or content"
+    );
+}
+
+#[test]
+fn m02_rejects_actual_prior_schema42_recording_when_supplied() {
+    // The historical fixture remains external/read-only; no migration or relabeling.
+    if let Some(path) = std::env::var_os("MAGIC_M02_OLD_MATCH") {
+        use sha2::{Digest, Sha256};
+        let bytes = std::fs::read(path).unwrap();
+        let identity: serde_json::Value =
+            serde_json::from_str(include_str!("../../../fixtures/m02/priorM01Identity.json"))
+                .unwrap();
+        assert_eq!(
+            format!("{:x}", Sha256::digest(&bytes)),
+            identity["original_sha256"].as_str().unwrap()
+        );
+        let old: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+        let mut count = 0;
+        for event in old["events"].as_array().unwrap() {
+            if let Some(game) = event.get("Game") {
+                let recording: rules::Recording = serde_json::from_value(game.clone()).unwrap();
+                assert_eq!(recording.schema, 42);
+                assert_eq!(
+                    recording.engine_source_hash,
+                    identity["engine_source_hash"].as_str().unwrap()
+                );
+                let error = rules::verify(&recording, &definitions()).unwrap_err();
+                assert_eq!(
+                    error,
+                    "incompatible rules recording version, engine source, or content"
+                );
+                count += 1;
+            }
+        }
+        assert!(count > 0);
+    }
 }

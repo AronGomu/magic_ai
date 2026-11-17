@@ -254,61 +254,88 @@ fn abilities_are_not_spells_even_for_protected_controller() {
 }
 #[test]
 fn conditional_payment_rejection_is_atomic_decline_cannot_counter_and_extra_effect_runs() {
-    let defs = definitions(Effect::CounterUnlessPay { amount: 1 });
-    for protected in [false, true] {
-        for pay in [false, true] {
-            let mut g = game(&defs);
-            let target = cast_damage(&mut g);
-            if protected {
-                grant_until_cleanup(&mut g.snapshot, A);
-            }
-            cast_counter(&mut g, target);
-            pass_pair(&mut g);
-            assert!(matches!(
-                g.resolution_prompt(A).unwrap(),
-                Some(ResolutionPrompt::PayMana { .. })
-            ));
-            // Add an independent effect after the pending counter instruction.
-            g.snapshot
-                .resolving
-                .as_mut()
-                .unwrap()
-                .instructions
-                .push_back(Instruction::GainLife { amount: 2 });
-            let before = g.snapshot.clone();
-            let views = [g.observe(A), g.observe(B)];
-            assert!(
+    for additional in [false, true] {
+        let mut defs = definitions(Effect::CounterUnlessPay { amount: 1 });
+        if additional {
+            defs.insert(
+                "counter".into(),
+                Definition::Spell {
+                    cost: ManaCost::default(),
+                    timing: SpellTiming::Instant,
+                    instructions: vec![
+                        Instruction::CounterUnlessPay {
+                            target: ObjectId(4),
+                            amount: 1,
+                        },
+                        Instruction::GainLife { amount: 2 },
+                    ],
+                },
+            );
+        }
+        for protected in [false, true] {
+            for pay in [false, true] {
+                let mut g = game(&defs);
+                let target = cast_damage(&mut g);
+                if protected {
+                    grant_until_cleanup(&mut g.snapshot, A);
+                }
+                if additional {
+                    g.act(A, &Action::Pass).unwrap();
+                    g.act(
+                        B,
+                        &Action::CastSpell {
+                            spell: ObjectId(2),
+                            payment: [0; 6],
+                        },
+                    )
+                    .unwrap();
+                } else {
+                    cast_counter(&mut g, target);
+                }
+                pass_pair(&mut g);
+                assert!(matches!(
+                    g.resolution_prompt(A).unwrap(),
+                    Some(ResolutionPrompt::PayMana { .. })
+                ));
+                let before = g.snapshot.clone();
+                let views = [g.observe(A), g.observe(B)];
+                assert!(
+                    g.act(
+                        A,
+                        &Action::Resolve {
+                            choice: ResolutionChoice::PayMana {
+                                payment: Some([0; 6]),
+                            }
+                        }
+                    )
+                    .is_err()
+                );
+                assert_eq!(g.snapshot, before);
+                assert_eq!([g.observe(A), g.observe(B)], views);
+                g.snapshot.mana[A.index()][0] = 1;
                 g.act(
                     A,
                     &Action::Resolve {
                         choice: ResolutionChoice::PayMana {
-                            payment: Some([0; 6]),
-                        }
-                    }
-                )
-                .is_err()
-            );
-            assert_eq!(g.snapshot, before);
-            assert_eq!([g.observe(A), g.observe(B)], views);
-            g.snapshot.mana[A.index()][0] = 1;
-            g.act(
-                A,
-                &Action::Resolve {
-                    choice: ResolutionChoice::PayMana {
-                        payment: pay.then_some([1, 0, 0, 0, 0, 0]),
+                            payment: pay.then_some([1, 0, 0, 0, 0, 0]),
+                        },
                     },
-                },
-            )
-            .unwrap();
-            assert_eq!(g.snapshot.mana[A.index()][0], u16::from(!pay));
-            assert_eq!(g.snapshot.state.life, [20, 22]);
-            assert_eq!(
-                g.snapshot.stack.iter().any(|s| s.object == target),
-                protected || pay
-            );
+                )
+                .unwrap();
+                assert_eq!(g.snapshot.mana[A.index()][0], u16::from(!pay));
+                assert_eq!(
+                    g.snapshot.state.life,
+                    [20, if additional { 22 } else { 20 }]
+                );
+                assert_eq!(
+                    g.snapshot.stack.iter().any(|s| s.object == target),
+                    protected || pay
+                );
+            }
         }
     }
 }
+
 #[test]
 fn snapshot_and_view_round_trip_with_and_without_prohibition() {
     let defs = definitions(Effect::Counter);
