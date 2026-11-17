@@ -1,0 +1,140 @@
+{
+  "base_head": "a7aa911c708f1c20aa1624b14808a42a8ba8012a",
+  "checks": [
+    {
+      "command": [
+        "rustfmt",
+        "--check",
+        "--edition",
+        "2024",
+        "--config",
+        "skip_children=true",
+        "crates/mtg-core/src/game.rs",
+        "crates/mtg-core/src/game/combat.rs",
+        "crates/mtg-core/src/game/combat/tests.rs",
+        "crates/mtg-core/src/game/control.rs",
+        "crates/mtg-core/src/game/legends.rs",
+        "crates/mtg-core/src/game/siege.rs",
+        "crates/mtg-core/src/game/turns.rs",
+        "crates/mtg-core/src/game/zones.rs",
+        "crates/mtg-desktop/src/decisions.rs",
+        "crates/mtg-desktop/tests/m03c_forms.rs",
+        "crates/mtg-policy/src/decisions.rs",
+        "crates/mtg-policy/tests/m03c.rs",
+        "crates/mtg-replay/tests/m03c.rs"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m03c/non-native-02/check-0.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_m03c.py"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m03c/non-native-02/check-1.log",
+      "log_sha256": "dcd2147edfda2291b456dfb6d9f3021f0fed07760d5a1c8869fc5446f30e28fe"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/run_m03c_originals.py",
+        "tools/compare_m03c.py",
+        "tools/test_m03c.py"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m03c/non-native-02/check-2.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/run_m03c_originals.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m03c/non-native-02/check-3.log",
+      "log_sha256": "126dd33daae0dcb491b54322a2d3a1e0664e59c165058a913274bf8d7d51c34d"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/compare_m03c.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m03c/non-native-02/check-4.log",
+      "log_sha256": "fc3f105aaddb1b3d4841a4e335fd938b6ba9b902bfc5fe4f31742f0946769a85"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m03c/non-native-02/check-5.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "changed_file_sha256": {
+    "crates/mtg-core/src/game.rs": "dc65943e7af6fce81b5f44184c445545d37376966c45edafbba07bbd37507fc8",
+    "crates/mtg-core/src/game/combat.rs": "611b40bd53b4e2a9d5c86f04d0dd2e269838a54565579a41d9c2b20c2631f981",
+    "crates/mtg-core/src/game/combat/tests.rs": "135b9edb9d7508fdabf5c072b40ff9327f89c708766a754821d7acacddc3efb4",
+    "crates/mtg-core/src/game/control.rs": "1a71d9c7453eb758f538ca6b7dd5abe2d1df87a6842a795402c22d87c97476ec",
+    "crates/mtg-core/src/game/legends.rs": "effa8aa1b8e11130f7429734e40c4ce1517244c9112155fdd86ba8eb9b7027d1",
+    "crates/mtg-core/src/game/siege.rs": "c407d3dab2dd03c5e731ab5056f0e99fa9c45904b27252f9018c9ba1fc2aff57",
+    "crates/mtg-core/src/game/turns.rs": "9ce5cf4bbf8fec35b74ff489e1fa383b741c169e5462d75f9bd2f46cb5e66141",
+    "crates/mtg-core/src/game/zones.rs": "cc316cefac0815a9fbdbcc3413ab8025591554f2309ff675f65c7c8fa687d51a",
+    "crates/mtg-desktop/src/decisions.rs": "2b7286d0b4c21d889c94221080070e640dcbdfe40f1cdf62d5e67720c4a26c1a",
+    "crates/mtg-desktop/tests/m03c_forms.rs": "0e46306857efb0c3117d45ee7cf0e43ccab7c2fe81aa3f72f91e146d84978ca4",
+    "crates/mtg-policy/src/decisions.rs": "5f4a69a0092bdd72896c5d180b5e047783952578ccc121cbbae50bd7235c387d",
+    "crates/mtg-policy/tests/m03c.rs": "3fc07b589ae856d69865fd1e6d9729a7479285c61f6f23879fbca0b6861bf723",
+    "crates/mtg-replay/tests/m03c.rs": "76bb0b26b5e00e353c20eb2c7214c6ad9d226ed26edcdd44f670b1127a3c8e5f",
+    "docs/M03.md": "89b1ac51e6c00a8db5779209e203cfb33d177172505dd2cf6cf7f0bacbdcb431",
+    "docs/M03C.md": "74040937d07ee75e23e9f53f3f1dd61a67fbbc9521b6bc4863064c900858e7f6",
+    "fixtures/m03c/definitions.json": "52123d17978de23b6c1142e807fae9323f093bd73187b47a1672bea0c2642762",
+    "fixtures/m03c/originals/testAttackBattle.json": "c9a061551d6862775e62e15831daa76f8e3bb2c725c891c7f65ccbac0a7f5932",
+    "fixtures/m03c/originals/testAttackBattleBlock.json": "575681dd81d5d35ba596a0454a12645418bba0a59155e583c8eb142283203c4e",
+    "fixtures/m03c/originals/testCantAttackBattleYouProtect.json": "fa2d8ede190a421190de3ed9979bde35f62ba29ea156d87e6f0159f5efccea01",
+    "tickets/parallel-implementation/m03c-support-battle-and-planeswalker-combat-destinations.md": "fb5b1041d243b3fd1a2e8eb94dbd88af28e52e94d5f42cb8eaaf6555dd5fa2d1",
+    "tools/compare_m03c.py": "572e3ae503b8895e105208f44c444ea1f12817cd6287af98b8028822bb6ded15",
+    "tools/m03-adapters/xmage/MagicAiM03CCombatOriginalTest.java": "f956456f626c032ca75e7dda75fed698e3c362a1e02bb01063b983bab2999790",
+    "tools/run_m03c_originals.py": "25d7d268e7aac816879f5761d6cd5e08d5ff6996e9ef626be4f84f6c6a2c667d",
+    "tools/test_m03c.py": "b125550dca6c648b116450e25046352c081d7f4ba89eda4107c362a4cad02feb"
+  },
+  "pinned_original_sources": {
+    "Mage.Tests/src/test/java/org/mage/test/cards/battle/BattleDuelTest.java": {
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "sha256": "f6aeab2c63723e80ea6983e67243f57988aa20da9806c74b427fa30bda939f22"
+    },
+    "Mage.Tests/src/test/java/org/mage/test/cards/battle/BattleBaseTest.java": {
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "sha256": "c6a2acb0961260e45d50d48b40ea0e7b0ee920d521d3c6df74e437ac67d85dbc"
+    },
+    "Mage.Sets/src/mage/cards/i/InvasionOfBelenon.java": {
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "sha256": "8218a18f12f881a7024f79c05474ee249e4668a8c0cb6276712f89142ef589c0"
+    },
+    "Mage.Sets/src/mage/cards/g/GrizzlyBears.java": {
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "sha256": "fe99fc39c9c3d74e71e7f7d34c4697f8eb68f15f1278b36597d1dafc135c9d4a"
+    }
+  },
+  "native_executed": false,
+  "native_build_owner": "M03B",
+  "qualified_cards": 0,
+  "qualified_decks": 0,
+  "acceptance": "pending native execution, comparisons, human form test, regressions, independent review",
+  "focus": "No graphical process or host input/focus/workspace operation; DISPLAY and WAYLAND_DISPLAY removed for final checks",
+  "retrospective_unapplied": []
+}

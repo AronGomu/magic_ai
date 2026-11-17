@@ -1,9 +1,12 @@
 # M03C — Support battle and planeswalker combat destinations
 
-Status: proposed; explicit unimplemented full-M03 domain blocker. Owner: M03/P03.
+Status: implemented and executable validation passed; parent/independent acceptance pending. Owner: M03/P03.
 
-Current attack declarations target only the opposing player. M03A's protector
-state and spell damage do not make battles/planeswalkers attackable.
+M03C adds explicit identity-bound combat destinations alongside compatible player
+attack declarations. See [implementation and validation handoff](../../docs/M03C.md).
+[Executed validation](../../docs/M03C_NATIVE.md) includes native intermediate
+comparisons and isolated human forms. Parent acceptance remains pending; no cards
+or decks qualified. The full-M03 blocker is not closed.
 
 Implement identity-bound defending permanent selection, battle protector as the
 relevant defending player (310.9), prohibit a protector attacking its battle,
@@ -27,3 +30,28 @@ acceptance follow `docs/TEST_FOCUS_POLICY.md`; no host focus/input changes.
 ## Blocks
 
 - [M03](m03-support-planeswalker-and-battle-damage-targets.md)
+
+## Parent-review follow-up (prepared tooling; historical)
+
+Prepared V2 intermediate native/Rust combat comparison and strict receipt,
+source/archive, JUnit, input, compiled artifact and replay gates; see
+[trace handoff](../../docs/M03C_TRACE.md). The first two original branches compare
+actual declarations/identities, protector/defender, legal blocker sets/accepted
+blocks, damage events and pre/post damage/SBA state. Third original is a narrowly
+source-backed illegal-script discrepancy with captured predicate/atomicity
+requirements, not an original pass. 34 non-native tests pass; native/GUI/replay
+execution remains pending (M03B owns BUILD). No whole-card/M03D credit.
+
+## Executed integrated validation
+
+See [final handoff](../../docs/M03C_NATIVE.md) and
+[exact receipt](../../docs/m03c-native-validation.json). Accepted Veil and M03B
+`273c0060` are integrated. The broad workspace passed 744 tests before the final
+Clippy-style and GUI-label corrections; final affected packages passed 311 tests
+and final isolated GUI targets passed 34 tests. Two battle attack originals match
+actual intermediate Rust/native traces; the third's actual illegal-script
+silent-rejection behavior is narrowly documented, without Rust original credit.
+16 executed-evidence mutations are rejected. GUI-feature all-target Clippy, fmt
+and 37 M03C non-native tests pass. All failures and frozen binaries are retained.
+No executable check is pending; parent review/disposition approval remains. BUILD
+is released. No card/deck/M03D qualification or unapplied retrospective proposal.

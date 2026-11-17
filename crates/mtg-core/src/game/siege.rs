@@ -1,5 +1,5 @@
-//! Siege spell-damage lifecycle. Combat destinations and host forms are separate
-//! M03 blockers; an untyped battle is never used as a substitute for a Siege.
+//! Siege counter-removal lifecycle, shared by spell and combat damage.
+//! An untyped battle is never used as a substitute for a Siege.
 use super::*;
 use crate::CounterKind;
 
@@ -91,8 +91,7 @@ pub(super) fn repair_protectors(defs: &Definitions, s: &mut Snapshot) -> bool {
     let before = s.battle_protectors.clone();
     s.battle_protectors
         .retain(|id, _| damageable::is_type(defs, &s.state, *id, CardType::Battle));
-    // Current combat supports no battle attack destinations. Until that blocker
-    // is implemented none of these battles can be "currently being attacked".
+    // CR 310.11 defers protector repair while a battle is being attacked.
     let ids: Vec<_> = s.state.objects.keys().copied().collect();
     for id in ids {
         if !damageable::is_type(defs, &s.state, id, CardType::Battle) {
@@ -104,7 +103,7 @@ pub(super) fn repair_protectors(defs: &Definitions, s: &mut Snapshot) -> bool {
         } else {
             controller
         };
-        if s.battle_protectors.get(&id) != Some(&legal) {
+        if !combat::is_attacked(s, id) && s.battle_protectors.get(&id) != Some(&legal) {
             s.battle_protectors.insert(id, legal);
         }
         // Battles cannot be attached, even if an effect attempts to do so.

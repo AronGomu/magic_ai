@@ -278,6 +278,7 @@ pub(super) fn move_batch(
             .state
             .move_object(*id, destination)
             .map_err(|_| Error::Capacity)?;
+        combat::remove_destination(s, *id);
         s.battle_protectors.remove(id);
         s.transformed_fronts.remove(id);
         if let Some(front) = front {

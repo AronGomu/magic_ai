@@ -578,6 +578,9 @@ pub(super) fn apply_choice(
         return Err(Error::Priority);
     }
     match (pending, action) {
+        (Pending::Attackers, Action::DeclareAttacks { attacks }) => {
+            combat::declare_attacks(defs, s, attacks)
+        }
         (Pending::Attackers, Action::DeclareAttackers { attackers }) => {
             combat::declare_attackers(defs, s, attackers)
         }
@@ -658,6 +661,7 @@ pub(super) fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error>
             let turn = s.turn.as_mut().unwrap();
             turn.combat = Combat::default();
             turn.step = Step::PostcombatMain;
+            state_based_actions(defs, s)?;
         }
         Step::PostcombatMain => {
             s.turn.as_mut().unwrap().step = Step::End;

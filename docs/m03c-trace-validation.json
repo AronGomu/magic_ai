@@ -1,0 +1,85 @@
+{
+  "base_head": "4401f979f89b65a47a115e4092eee94f72a5cea4",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_m03c*.py"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m03c/review-01/tooling-check-0.log",
+      "sha256": "b913fa15ceabd9d4eefaff325f208aa95cf0a662c9f12cd8a4b69d0c3f884500"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/m03c_trace_contract.py",
+        "tools/compare_m03c_trace.py",
+        "tools/run_m03c_trace_native.py",
+        "tools/run_m03c_trace_rust.py",
+        "tools/test_m03c_trace.py"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m03c/review-01/tooling-check-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "rustfmt",
+        "--check",
+        "--edition",
+        "2024",
+        "--config",
+        "skip_children=true",
+        "crates/mtg-replay/tests/m03c.rs"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m03c/review-01/tooling-check-2.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m03c/review-01/tooling-check-3.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "preserved_sha256": {
+    "tools/compare_m03c.py": "572e3ae503b8895e105208f44c444ea1f12817cd6287af98b8028822bb6ded15",
+    "tools/test_m03c.py": "b125550dca6c648b116450e25046352c081d7f4ba89eda4107c362a4cad02feb",
+    "tools/run_m03c_originals.py": "25d7d268e7aac816879f5761d6cd5e08d5ff6996e9ef626be4f84f6c6a2c667d",
+    "tools/m03-adapters/xmage/MagicAiM03CCombatOriginalTest.java": "f956456f626c032ca75e7dda75fed698e3c362a1e02bb01063b983bab2999790",
+    "docs/m03c-validation.json": "46579da7e5004683d76e53aa1d3edfc733c82ba9104d1a5b4b176a5237374ab6"
+  },
+  "changed_sha256": {
+    "crates/mtg-replay/tests/m03c.rs": "4a8ee202ba8f6df95f0268e49598983da701de26bdb549a98ae1c83e6e257c1c",
+    "docs/M03C.md": "7d7a785d05f3abd435a8b938401cb82b4e1765700ef8c90b9bc4a324c28dbd89",
+    "tickets/parallel-implementation/m03c-support-battle-and-planeswalker-combat-destinations.md": "20fff25706c37078e712f2ca73d40af6d82a159001cdea80453e000b5898d7ed",
+    "docs/M03C_TRACE.md": "3f851d5bb4770a34ca39d10e9a7b1aa07e948fb5c6585744651f890ec15b990d",
+    "fixtures/m03c/trace-source-pins.json": "6025aef8d2171e133aff2f3466f44eb4d1970bd83d5070c4b02d5beea6da3ac2",
+    "tools/compare_m03c_trace.py": "c2b0a74a8e98771b057fdcdf47774c87c96b2cdfab6c5f83e288a43cd225cd39",
+    "tools/m03-adapters/xmage/MagicAiM03CCombatTraceTest.java": "d1e8fdc86d3eca458bc621a557be6d5ce4d0e344a73d3991ea8d2d104d60a5e4",
+    "tools/m03c_trace_contract.py": "b8ef02120e8af005419d79dcc2c9847abe0b8010a99966054940055827a93b17",
+    "tools/run_m03c_trace_native.py": "b503cb998daaae064d7b98dbafd6bd64dbcfcb2a488f51dd8ce6349253a6c89b",
+    "tools/run_m03c_trace_rust.py": "d0a1a154f76c11b646013059b807b90e0ee5b5b1e88e19fd8a6fcc593785b06e",
+    "tools/test_m03c_trace.py": "1c1c099b900a8bae7cb076a7c5b60552fbb0006690bc2fd20bc998930bd80b3a"
+  },
+  "native_executed": false,
+  "qualified_cards": 0,
+  "failures_retained": [
+    "artifacts/m03c/review-01/tests-fourth.log"
+  ],
+  "build_authorization": "BUILD granted after tooling checks; execution receipts will be separate"
+}
