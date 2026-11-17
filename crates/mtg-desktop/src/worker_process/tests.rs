@@ -1,6 +1,6 @@
 use super::*;
 fn definitions() -> Definitions {
-    use mtg_core::{Mana, game::Definition};
+    use mtg_core::game::{Definition, Mana};
     Definitions::from([
         ("Island".into(), Definition::BasicLand { mana: Mana::Blue }),
         ("Mountain".into(), Definition::BasicLand { mana: Mana::Red }),
@@ -292,6 +292,32 @@ fn blocked_fifo_replay_is_killed_and_reaped_without_waiting_for_writer() {
     assert_reaped(child);
     let replacement = launch("human_child", live_task(), Duration::from_secs(5));
     until(|| replacement.snapshot().update.is_some());
+    replacement.join().unwrap();
+    // Recover an actual verified replay as well, through child_main and the
+    // same transfer decoder used by ReplayApp. Use the active test binding's
+    // definitions so this also runs inside M01/M02 exact-source harnesses.
+    let mut case: mtg_replay::rules::Case = serde_json::from_str(include_str!(
+        "../../../../fixtures/opening/londonMulliganIntoFirstTurn.json"
+    ))
+    .unwrap();
+    case.decisions.clear();
+    case.assertions.truncate(1);
+    for deck in &mut case.opening.as_mut().unwrap().decks {
+        for name in deck {
+            *name = "Island".into();
+        }
+    }
+    let recording =
+        mtg_replay::rules::execute(&case, &mtg_cards::turn_scenario_definitions()).unwrap();
+    let path = dir.join("fresh-replay.json");
+    std::fs::write(&path, serde_json::to_vec(&recording).unwrap()).unwrap();
+    let replacement = launch("human_child", Task::Replay(path), Duration::from_secs(5));
+    let child = pid(&replacement);
+    until(|| replacement.is_stopped());
+    let replay = replacement.take_replay().unwrap().unwrap().into_replay();
+    assert!(replay.frame_count() > 0);
+    assert_eq!(replay.cursor(), 0);
+    assert_reaped(child);
     replacement.join().unwrap();
     std::fs::remove_dir_all(dir).unwrap();
 }

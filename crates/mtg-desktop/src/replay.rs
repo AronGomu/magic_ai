@@ -513,6 +513,7 @@ fn prompt(c: &Checkpoint) -> Option<GamePrompt<'_>> {
         })
 }
 
+#[cfg(any(feature = "gui", test))]
 impl ReplayTransfer {
     pub(crate) fn into_replay(self) -> Replay {
         let Self {

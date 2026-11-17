@@ -391,6 +391,7 @@ impl Process {
             sequence: b.sequence,
         }
     }
+    #[cfg(any(feature = "gui", test))]
     pub(crate) fn take_replay(&self) -> Option<Result<ReplayTransfer, String>> {
         let mut b = self
             .shared
