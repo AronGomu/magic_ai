@@ -448,6 +448,9 @@ pub enum Progress {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Snapshot {
+    /// Public cast-time colors per caster; independent of later object identity/control.
+    #[serde(default)]
+    cast_colors_this_turn: [BTreeSet<Color>; 2],
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     uncounterable_players: BTreeSet<Player>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -484,6 +487,9 @@ pub struct Snapshot {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct View {
+    /// Union of public spell colors at cast time, indexed by casting player.
+    #[serde(default)]
+    pub cast_colors_this_turn: [BTreeSet<Color>; 2],
     /// Players whose controlled spells cannot be countered until cleanup.
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     pub uncounterable_players: BTreeSet<Player>,
@@ -793,6 +799,7 @@ impl<'a> Game<'a> {
             definitions,
             snapshot: Snapshot {
                 targeting_grants: vec![],
+                cast_colors_this_turn: Default::default(),
                 uncounterable_players: BTreeSet::new(),
                 devour: None,
                 exile_play_permissions: vec![],
@@ -827,6 +834,7 @@ impl<'a> Game<'a> {
     pub fn observe(&self, actor: Player) -> View {
         View {
             targeting_restrictions: targeting::visible(self.definitions, &self.snapshot),
+            cast_colors_this_turn: self.snapshot.cast_colors_this_turn.clone(),
             uncounterable_players: self.snapshot.uncounterable_players.clone(),
             exile_play_permissions: self.snapshot.exile_play_permissions.clone(),
             permanent_left_battlefield_this_turn: self
@@ -2197,3 +2205,7 @@ mod removal_tests {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "game/veil_tests.rs"]
+mod veil_tests;

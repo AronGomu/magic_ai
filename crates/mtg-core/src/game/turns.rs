@@ -7,6 +7,51 @@ mod flash_timing_tests {
     use Player::{One as A, Two as B};
 
     #[test]
+    fn veil_cast_history_survives_repeat_cleanup_but_grants_expire() {
+        let mut defs = definitions();
+        if let Definition::Creature { stats, .. } = defs.get_mut("ordinary").unwrap() {
+            *stats = Stats::Fixed {
+                power: 0,
+                toughness: 0,
+            };
+        }
+        let mut g = Game::with_turns(
+            &defs,
+            &Setup {
+                active: A,
+                life: [20, 20],
+                objects: vec![SetupObject {
+                    card: "ordinary".into(),
+                    owner: A,
+                    zone: Zone::Battlefield,
+                }],
+            },
+        )
+        .unwrap();
+        g.snapshot
+            .state
+            .objects
+            .get_mut(&ObjectId(1))
+            .unwrap()
+            .temporary_stats = [1, 1];
+        g.snapshot.cast_colors_this_turn[B.index()].insert(Color::Black);
+        g.snapshot.uncounterable_players.insert(A);
+        g.snapshot.turn.as_mut().unwrap().step = Step::Cleanup;
+        finish_cleanup(&defs, &mut g.snapshot).unwrap(); // 0/0 dies, repeat-cleanup priority
+        assert_eq!(g.snapshot.active, A);
+        assert!(g.snapshot.cast_colors_this_turn[B.index()].contains(&Color::Black));
+        assert!(g.snapshot.uncounterable_players.is_empty());
+        finish_cleanup(&defs, &mut g.snapshot).unwrap();
+        assert_eq!(g.snapshot.active, B);
+        assert!(
+            g.snapshot
+                .cast_colors_this_turn
+                .iter()
+                .all(BTreeSet::is_empty)
+        );
+    }
+
+    #[test]
     fn departure_history_expires_only_when_the_next_turn_begins() {
         let defs = Definitions::default();
         let mut g = Game::with_turns(
@@ -625,6 +670,7 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     if s.progress != Progress::Active {
         return Ok(());
     }
+    s.cast_colors_this_turn = Default::default();
     s.active = s.active.opponent();
     s.state.permanent_left_battlefield_this_turn = [false; 2];
     s.state.priority = s.active;

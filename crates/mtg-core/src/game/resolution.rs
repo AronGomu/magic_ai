@@ -11,6 +11,11 @@ pub enum SpellTiming {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Instruction {
+    /// Check public cast history on resolution, not when this spell was cast.
+    DrawIfOpponentCastColorsThisTurn {
+        colors: BTreeSet<Color>,
+        count: usize,
+    },
     /// A rules change for the resolving controller, including future spells/copies.
     SpellsCantBeCounteredUntilEndOfTurn,
     /// Fixed current objects (CR 611.2c); later entrants are not included.
@@ -701,6 +706,12 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     loop {
         let actor = s.resolving.as_ref().unwrap().spell.controller;
         let pending = match s.resolving.as_mut().unwrap().instructions.pop_front() {
+            Some(Instruction::DrawIfOpponentCastColorsThisTurn { colors, count }) => {
+                if !s.cast_colors_this_turn[actor.opponent().index()].is_disjoint(&colors) {
+                    draw_cards(defs, s, actor, count)?;
+                }
+                None
+            }
             Some(Instruction::SpellsCantBeCounteredUntilEndOfTurn) => {
                 countering::grant_until_cleanup(s, actor);
                 None

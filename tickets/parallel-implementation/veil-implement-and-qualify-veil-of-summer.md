@@ -54,3 +54,21 @@ Semantic object references are definition relations, not extra deck membership. 
 - [mechanic-turn-control-random-and-game-end](selected/mechanic-turn-control-random-and-game-end.md)
 - [mechanic-zones-library-and-decisions](selected/mechanic-zones-library-and-decisions.md)
 <!-- C03 generated dependencies: end -->
+
+## Implementation handoff — 2026-11-17
+
+Concrete family/registration, cast-time per-caster color history, resolution-time
+conditional draw and shared M01/M02 effects are implemented on accepted main
+`449a527d` / schema42. Dedicated core/card/replay/Session/Worker tests, authored
+native contracts/adapters and serial native runner are prepared. See
+[VEIL report](../../docs/VEIL.md) for exact scope, executable commands, evidence,
+original companion dispositions and unapplied retro proposals.
+
+Status: **executable validation pending, not qualified**. U02 exclusively owns
+BUILD; this lane invoked no Cargo/rustc/Maven/Qt compilation. Fourteen non-native
+Python tests pass; historical fifteen-original passes were revalidated read-only,
+with zero translation credit. Rust/host/native runs and full Rust native projection/
+provenance adapter closure remain pending. All original-method translations and
+three Veil-specific Liliana/companion/AI closures remain explicit open obligations
+in `data/references/veil-implementation-dispositions.json`. No main merge, remote
+PR, original evidence rewrite, qualification or release membership promotion.
