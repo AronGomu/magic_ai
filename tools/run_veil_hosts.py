@@ -38,7 +38,7 @@ def outcome(name, log, exit_code):
     # supervisor tests, never skipped behavior/acceptance cases.
     ignored=set(re.findall(r'^test (\S+) \.\.\. ignored, child-only fixture; reexecuted by supervisor tests$',log,re.M))
     child_names={'blocked_replay_child','cpu_child','disconnected_child','human_child','mismatched_build_child','partial_export_child','published_export_child','stale_child'}
-    allowed={'worker_process::tests::'+n for n in child_names} if name in {'test-lib-mtg_desktop','test-test-m01_live','test-test-m02_live','test-test-veil_live','test-test-veil_loyalty_live'} else set()
+    allowed={'worker_process::tests::'+n for n in child_names} if name in {'test-lib-mtg_desktop','test-test-m01_live','test-test-m02_live','test-test-m03b_live','test-test-veil_live','test-test-veil_loyalty_live'} else set()
     rows=re.findall(r'^test (\S+) \.\.\. ok$',log,re.M)
     passed = exit_code==0 and len(counts)==1 and ignored==allowed and int(counts[0][1])==len(allowed) and int(counts[0][0])==len(rows)==len(set(rows))
     return dict(passed=passed, tests_passed=int(counts[0][0]) if counts else 0, child_fixture_dispositions=sorted(allowed))
@@ -109,6 +109,7 @@ def run(frozen, out, selected=None):
     env['MAGIC_DESKTOP_WORKER'] = str(helper)
     env['MAGIC_VEIL_LOYALTY_LIVE_ARTIFACTS'] = str(out/'loyalty-recordings')
     env['MAGIC_VEIL_LIVE_ARTIFACTS'] = str(out/'veil-recordings')
+    env['MAGIC_M03B_LIVE_ARTIFACTS'] = str(out/'siege-recordings')
     selected=set(selected) if selected else {name for name in package['binaries'] if name.startswith('test-')}
     assert selected <= set(package['binaries']) and all(name.startswith('test-') for name in selected)
     receipt = dict(selected_targets=sorted(selected), package_sha256=sha(frozen/'receipt.json'), helper_sha256=sha(helper), tests={}, focus_isolation='No DISPLAY/WAYLAND_DISPLAY; empty application-local egui surface; engine transport input only; no host window/input/workspace changes.')
@@ -125,7 +126,7 @@ def run(frozen, out, selected=None):
             result = subprocess.run(command, cwd=ROOT, env=env, stdout=stdout, stderr=subprocess.STDOUT)
         result_fields=outcome(name,log.read_text(),result.returncode)
         passed=result_fields['passed']
-        folder='veil-recordings' if name=='test-test-veil_live' else 'loyalty-recordings' if name=='test-test-veil_loyalty_live' else None
+        folder='siege-recordings' if name=='test-test-m03b_live' else 'veil-recordings' if name=='test-test-veil_live' else 'loyalty-recordings' if name=='test-test-veil_loyalty_live' else None
         exports={str(p.relative_to(out)):sha(p) for p in (out/folder).rglob('*') if p.is_file()} if folder else {}
         receipt['tests'][name] = dict(exports=exports,command=command, binary_sha256=binding['sha256'], exit_code=result.returncode, seconds=time.time()-start, log_sha256=sha(log), **result_fields)
         failed |= not passed

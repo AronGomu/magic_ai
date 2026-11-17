@@ -27,6 +27,8 @@ class HostProvenanceTests(unittest.TestCase):
         log='test actual ... ok\n'+''.join('test '+n+' ... ignored, child-only fixture; reexecuted by supervisor tests\n' for n in names)
         log+='test result: ok. 1 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out;\n'
         self.assertTrue(outcome('test-lib-mtg_desktop',log,0)['passed'])
+        self.assertTrue(outcome('test-test-m03b_live',log,0)['passed'])
+        self.assertFalse(outcome('test-test-m03b_live',log.replace(names[0], 'unknown'),0)['passed'])
         self.assertFalse(outcome('test-test-veil_forms',log,0)['passed'])
         self.assertFalse(outcome('test-lib-mtg_desktop',log.replace(names[0],'unknown'),0)['passed'])
 
