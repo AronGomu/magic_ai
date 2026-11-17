@@ -148,6 +148,7 @@ impl Endpoint {
                     budget -= n;
                 }
                 Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => break,
+                Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
                 Err(e) => return Err(e.to_string()),
             }
         }
@@ -167,6 +168,7 @@ impl Endpoint {
                     }
                 }
                 Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => break,
+                Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
                 Err(e) => return Err(e.to_string()),
             }
         }
@@ -238,7 +240,8 @@ struct Mailbox {
 // Process Drop never joins the UI thread. The application guard drains these
 // supervisors AFTER the event loop has closed, so normal app exit reaps children
 // rather than killing the supervisor threads before they can finish cleanup.
-static SUPERVISORS: Mutex<Vec<(Weak<Shared>, JoinHandle<()>)>> = Mutex::new(Vec::new());
+type SupervisorHandle = (Weak<Shared>, JoinHandle<()>);
+static SUPERVISORS: Mutex<Vec<SupervisorHandle>> = Mutex::new(Vec::new());
 pub struct ShutdownGuard;
 impl Drop for ShutdownGuard {
     fn drop(&mut self) {
@@ -605,6 +608,9 @@ fn supervise(
     for key in [
         "DISPLAY",
         "WAYLAND_DISPLAY",
+        "WAYLAND_SOCKET",
+        "SWAYSOCK",
+        "YDOTOOL_SOCKET",
         "DBUS_SESSION_BUS_ADDRESS",
         "HYPRLAND_INSTANCE_SIGNATURE",
         "XAUTHORITY",
@@ -631,6 +637,7 @@ fn supervise(
     }
     let mut child = Reaped {
         child: cmd
+            .env("XDG_RUNTIME_DIR", &directory.0)
             .env("MAGIC_WORKER_SOCKET", &socket_path)
             .env("MAGIC_WORKER_GENERATION", generation.to_string())
             .stdin(Stdio::null())
@@ -665,6 +672,7 @@ fn supervise(
             Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
                 thread::sleep(Duration::from_millis(5))
             }
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
             Err(e) => return Err(e.to_string()),
         }
     };
