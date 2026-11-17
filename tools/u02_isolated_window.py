@@ -81,9 +81,21 @@ def main(argv=None):
             for _ in range(50):
                 if server.poll() is not None:
                     return finish("failed: own Xvfb exited; never fall back to host", 1)
+                # Do not query (let alone launch a window on) a display until
+                # its X server lock identifies the exact Xvfb we created.
+                try:
+                    lock_pid = int(Path(f"/tmp/.X{number}-lock").read_text().strip())
+                except (OSError, ValueError):
+                    time.sleep(0.1)
+                    continue
+                if lock_pid != server.pid:
+                    return finish("failed: display is not owned by this Xvfb", 1)
+                receipt["display_lock_pid"] = lock_pid
                 with (root / "display-check.log").open("a") as log:
                     check = subprocess.run([tools["xdpyinfo"], "-display", display], env=env, stdout=log, stderr=subprocess.STDOUT, timeout=2)
                 if check.returncode == 0:
+                    if server.poll() is not None or int(Path(f"/tmp/.X{number}-lock").read_text().strip()) != server.pid:
+                        return finish("failed: isolated display ownership changed", 1)
                     ready = True
                     break
                 time.sleep(0.1)
