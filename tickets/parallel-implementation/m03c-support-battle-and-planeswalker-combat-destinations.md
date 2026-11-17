@@ -1,9 +1,12 @@
 # M03C — Support battle and planeswalker combat destinations
 
-Status: proposed; explicit unimplemented full-M03 domain blocker. Owner: M03/P03.
+Status: implemented for review; native/GUI/original acceptance pending (M03B owns BUILD). Owner: M03/P03.
 
-Current attack declarations target only the opposing player. M03A's protector
-state and spell damage do not make battles/planeswalkers attackable.
+M03C adds explicit identity-bound combat destinations alongside compatible player
+attack declarations. See [implementation and validation handoff](../../docs/M03C.md).
+Native compilation/execution and human form acceptance remain pending; no cards
+or decks qualified. Six non-native comparator tests pass; Rust/Java checks are
+prepared, not run. The full-M03 blocker is not closed.
 
 Implement identity-bound defending permanent selection, battle protector as the
 relevant defending player (310.9), prohibit a protector attacking its battle,

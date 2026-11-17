@@ -158,6 +158,7 @@ pub(super) fn state_based_actions(
     }
     s.deathtouch_damage.clear();
     combat::prune(defs, s);
+    changed |= siege::repair_protectors(defs, s);
     match [
         s.state.life[0] <= 0 || s.failed_draw[0],
         s.state.life[1] <= 0 || s.failed_draw[1],

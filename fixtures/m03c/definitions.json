@@ -1,0 +1,102 @@
+{
+  "cards": {
+    "Invasion of Belenon": {
+      "Siege": {
+        "cost": {
+          "required": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "generic": 2
+        },
+        "defense": 5,
+        "back_face": "Belenon War Anthem",
+        "enter_triggers": [
+          {
+            "instructions": [
+              {
+                "CreateTokens": {
+                  "token": "Knight Token",
+                  "count": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Belenon War Anthem": {
+      "Enchantment": {
+        "cost": {
+          "required": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "generic": 0
+        },
+        "enter_triggers": [],
+        "cast_triggers": []
+      }
+    },
+    "Grizzly Bears": {
+      "Creature": {
+        "cost": {
+          "required": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "generic": 1
+        },
+        "stats": {
+          "Fixed": {
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        "keywords": []
+      }
+    },
+    "Plains": {
+      "BasicLand": {
+        "mana": "White"
+      }
+    },
+    "Knight Token": {
+      "TokenCreature": {
+        "additional_types": [],
+        "stats": {
+          "Fixed": {
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        "colors": [
+          "White"
+        ],
+        "subtypes": [
+          "Knight"
+        ],
+        "keywords": [
+          "Vigilance"
+        ],
+        "abilities": {
+          "cast_triggers": [],
+          "conditional": null
+        }
+      }
+    }
+  },
+  "legendary": []
+}

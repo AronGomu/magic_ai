@@ -26,8 +26,26 @@ impl TurnPolicy {
         Ok(match prompt {
             TurnPrompt::Attackers(p) => {
                 budget.spend(p.candidates.len() as u64)?;
-                Action::DeclareAttackers {
-                    attackers: p.candidates.clone(),
+                budget.spend(p.destinations.len() as u64)?;
+                if let Some(destination) = p
+                    .destinations
+                    .iter()
+                    .find(|d| matches!(d, Target::Object(_)))
+                {
+                    Action::DeclareAttacks {
+                        attacks: p
+                            .candidates
+                            .iter()
+                            .map(|id| Attack {
+                                attacker: *id,
+                                destination: *destination,
+                            })
+                            .collect(),
+                    }
+                } else {
+                    Action::DeclareAttackers {
+                        attackers: p.candidates.clone(),
+                    }
                 }
             }
             TurnPrompt::Blockers(p) => {
@@ -72,7 +90,7 @@ impl TurnPolicy {
                     budget.spend(1)?;
                     let mut remaining = source.power;
                     let mut damage = vec![];
-                    if let Some(player) = source.trample_to {
+                    if let Some(destination) = source.trample_to {
                         for (blocker, lethal) in &source.trample_thresholds {
                             budget.spend(1)?;
                             let amount = remaining.min(*lethal);
@@ -83,7 +101,7 @@ impl TurnPolicy {
                             remaining -= amount;
                         }
                         damage.push(DamagePortion {
-                            recipient: Target::Player(player),
+                            recipient: destination,
                             amount: remaining,
                         });
                     } else {

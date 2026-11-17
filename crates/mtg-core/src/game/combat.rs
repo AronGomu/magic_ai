@@ -19,9 +19,16 @@ pub enum Keyword {
     Flash,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Attack {
+    pub attacker: ObjectId,
+    pub destination: Target,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct AttackPrompt {
     pub actor: Player,
     pub candidates: Vec<ObjectId>,
+    /// Shared by human and bot declarations; combat is not spell targeting.
+    pub destinations: Vec<Target>,
     /// Eligible creatures that must attack under the supported restrictions.
     #[serde(default)]
     pub required: Vec<ObjectId>,
@@ -53,9 +60,9 @@ pub struct DamageSource {
     pub source: ObjectId,
     pub power: u32,
     pub recipients: Vec<Target>,
-    pub trample_to: Option<Player>,
+    pub trample_to: Option<Target>,
     /// These lethal thresholds apply only when assigning trample damage to a
-    /// player. Ordinary multi-block damage can be divided freely (CR 510.1c).
+    /// destination. Ordinary multi-block damage can be divided freely (CR 510.1c).
     pub trample_thresholds: Vec<(ObjectId, u32)>,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -65,6 +72,9 @@ pub struct DamagePrompt {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub struct AttackState {
+    /// None after the defending permanent leaves combat (CR 506.4c).
+    pub destination: Option<Target>,
+    pub defending_player: Option<Player>,
     pub blocked: bool,
     pub blockers: BTreeSet<ObjectId>,
 }
@@ -92,17 +102,54 @@ pub(super) fn has_keyword(
     characteristics::has_keyword(defs, state, id, keyword)
 }
 fn is_creature(defs: &Definitions, s: &Snapshot, id: ObjectId, actor: Player) -> bool {
-    creature_stats(defs, &s.state, id).is_some()
+    !damageable::is_type(defs, &s.state, id, CardType::Battle)
+        && creature_stats(defs, &s.state, id).is_some()
         && s.state
             .objects
             .get(&id)
             .is_some_and(|o| o.controller == actor)
+}
+/// Forget a defending permanent without removing its attackers or blockers.
+pub(super) fn remove_destination(s: &mut Snapshot, id: ObjectId) {
+    if let Some(turn) = s.turn.as_mut() {
+        for attack in turn.combat.attackers.values_mut() {
+            if attack.destination == Some(Target::Object(id)) {
+                attack.destination = None;
+            }
+        }
+    }
+}
+pub(super) fn is_attacked(s: &Snapshot, id: ObjectId) -> bool {
+    s.turn.as_ref().is_some_and(|turn| {
+        turn.combat
+            .attackers
+            .values()
+            .any(|a| a.destination == Some(Target::Object(id)))
+    })
+}
+fn defender(defs: &Definitions, s: &Snapshot, destination: Target) -> Option<Player> {
+    match destination {
+        Target::Player(p) => Some(p),
+        Target::Object(id) if damageable::is_type(defs, &s.state, id, CardType::Battle) => {
+            s.battle_protectors.get(&id).copied()
+        }
+        Target::Object(id) if damageable::is_type(defs, &s.state, id, CardType::Planeswalker) => {
+            Some(s.state.objects[&id].controller)
+        }
+        _ => None,
+    }
 }
 pub(super) fn prune(defs: &Definitions, s: &mut Snapshot) {
     let Some(mut turn) = s.turn.take() else {
         return;
     };
     turn.combat.attackers.retain(|id, attack| {
+        if attack
+            .destination
+            .is_some_and(|d| defender(defs, s, d) != attack.defending_player)
+        {
+            attack.destination = None;
+        }
         attack
             .blockers
             .retain(|blocker| is_creature(defs, s, *blocker, s.active.opponent()));
@@ -124,7 +171,7 @@ pub(super) fn attack_prompt(defs: &Definitions, s: &Snapshot) -> AttackPrompt {
             o.controller == s.active
                 && o.zone == Zone::Battlefield
                 && !o.tapped
-                && creature_stats(defs, &s.state, o.id).is_some()
+                && is_creature(defs, s, o.id, s.active)
                 && !has_keyword(defs, &s.state, o.id, Keyword::Defender)
                 && (turn.ready.contains(&o.id) || has_keyword(defs, &s.state, o.id, Keyword::Haste))
         })
@@ -139,6 +186,16 @@ pub(super) fn attack_prompt(defs: &Definitions, s: &Snapshot) -> AttackPrompt {
         actor: s.active,
         required,
         candidates,
+        destinations: std::iter::once(Target::Player(s.active.opponent()))
+            .chain(
+                s.state
+                    .objects
+                    .keys()
+                    .copied()
+                    .map(Target::Object)
+                    .filter(|d| defender(defs, s, *d) == Some(s.active.opponent())),
+            )
+            .collect(),
     }
 }
 pub(super) fn declare_attackers(
@@ -146,10 +203,27 @@ pub(super) fn declare_attackers(
     s: &mut Snapshot,
     attackers: &[ObjectId],
 ) -> Result<(), Error> {
+    let attacks: Vec<_> = attackers
+        .iter()
+        .map(|id| Attack {
+            attacker: *id,
+            destination: Target::Player(s.active.opponent()),
+        })
+        .collect();
+    declare_attacks(defs, s, &attacks)
+}
+pub(super) fn declare_attacks(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    attacks: &[Attack],
+) -> Result<(), Error> {
     let prompt = attack_prompt(defs, s);
     let candidates: BTreeSet<_> = prompt.candidates.into_iter().collect();
-    let chosen: BTreeSet<_> = attackers.iter().copied().collect();
-    if chosen.len() != attackers.len()
+    let chosen: BTreeSet<_> = attacks.iter().map(|a| a.attacker).collect();
+    if chosen.len() != attacks.len()
+        || attacks
+            .iter()
+            .any(|a| !prompt.destinations.contains(&a.destination))
         || !chosen.is_subset(&candidates)
         || prompt.required.iter().any(|id| !chosen.contains(id))
     {
@@ -160,12 +234,22 @@ pub(super) fn declare_attackers(
             s.state.objects.get_mut(id).unwrap().tapped = true;
         }
     }
+    let declared = attacks
+        .iter()
+        .map(|a| {
+            (
+                a.attacker,
+                AttackState {
+                    destination: Some(a.destination),
+                    defending_player: defender(defs, s, a.destination),
+                    ..Default::default()
+                },
+            )
+        })
+        .collect();
     let turn = s.turn.as_mut().unwrap();
     turn.combat.attackers_were_declared = !chosen.is_empty();
-    turn.combat.attackers = chosen
-        .into_iter()
-        .map(|id| (id, AttackState::default()))
-        .collect();
+    turn.combat.attackers = declared;
     turn.pending = None;
     s.state.priority = s.active;
     s.passes = 0;
@@ -174,7 +258,7 @@ pub(super) fn declare_attackers(
 pub(super) fn block_prompt(defs: &Definitions, s: &Snapshot) -> BlockPrompt {
     let mut pairs = vec![];
     let mut menace = vec![];
-    for attacker in s.turn.as_ref().unwrap().combat.attackers.keys() {
+    for (attacker, attack) in &s.turn.as_ref().unwrap().combat.attackers {
         if !is_creature(defs, s, *attacker, s.active) {
             continue;
         }
@@ -182,7 +266,11 @@ pub(super) fn block_prompt(defs: &Definitions, s: &Snapshot) -> BlockPrompt {
             menace.push(*attacker);
         }
         for blocker in s.state.objects.values() {
-            if blocker.tapped || !is_creature(defs, s, blocker.id, s.active.opponent()) {
+            if blocker.tapped
+                || !attack
+                    .defending_player
+                    .is_some_and(|p| is_creature(defs, s, blocker.id, p))
+            {
                 continue;
             }
             if defs[&blocker.card]
@@ -310,10 +398,12 @@ pub(super) fn damage_prompt(defs: &Definitions, s: &Snapshot, actor: Player) -> 
             let trample = has_keyword(defs, &s.state, id, Keyword::Trample);
             recipients.extend(attack.blockers.iter().copied().map(Target::Object));
             if !attack.blocked || trample {
-                recipients.push(Target::Player(s.active.opponent()));
+                if let Some(destination) = attack.destination {
+                    recipients.push(destination);
+                }
             }
             if trample && attack.blocked {
-                trample_to = Some(s.active.opponent());
+                trample_to = attack.destination;
                 for blocker in &attack.blockers {
                     let (_, toughness) = creature_stats(defs, &s.state, *blocker).unwrap();
                     let remaining = i64::from(toughness)
@@ -391,7 +481,7 @@ pub(super) fn assign_damage(
     // Check the whole player's assignment; prior marked damage and damage
     // assigned by other creatures count toward trample's lethal threshold.
     for source in &prompt.sources {
-        if let Some(player) = source.trample_to {
+        if let Some(destination) = source.trample_to {
             let assignment = assignments
                 .iter()
                 .find(|a| a.source == source.source)
@@ -399,7 +489,7 @@ pub(super) fn assign_damage(
             if assignment
                 .damage
                 .iter()
-                .any(|p| p.recipient == Target::Player(player) && p.amount > 0)
+                .any(|p| p.recipient == destination && p.amount > 0)
             {
                 for (blocker, _) in &source.trample_thresholds {
                     let (_, toughness) = creature_stats(defs, &s.state, *blocker).unwrap();
@@ -452,3 +542,6 @@ pub(super) fn assign_damage(
     s.passes = 0;
     Ok(())
 }
+
+#[cfg(test)]
+mod tests;

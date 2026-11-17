@@ -78,8 +78,8 @@ mod triggers;
 mod turns;
 use crate::{ObjectId, Observation, Player, State, Zone};
 pub use combat::{
-    AttackPrompt, Block, BlockPrompt, Combat, DamageAssignment, DamagePortion, DamagePrompt,
-    DamageSource, Keyword,
+    Attack, AttackPrompt, Block, BlockPrompt, Combat, DamageAssignment, DamagePortion,
+    DamagePrompt, DamageSource, Keyword,
 };
 pub use opening::{OpeningPrompt, OpeningSetup, OpeningStage, OpeningView};
 pub use resolution::{
@@ -672,6 +672,9 @@ pub enum Action {
     PlayLand {
         land: ObjectId,
     },
+    DeclareAttacks {
+        attacks: Vec<Attack>,
+    },
     DeclareAttackers {
         attackers: Vec<ObjectId>,
     },
@@ -1159,7 +1162,8 @@ impl<'a> Game<'a> {
         }
         if matches!(
             action,
-            Action::DeclareAttackers { .. }
+            Action::DeclareAttacks { .. }
+                | Action::DeclareAttackers { .. }
                 | Action::DeclareBlockers { .. }
                 | Action::AssignCombatDamage { .. }
                 | Action::Discard { .. }
@@ -1662,7 +1666,8 @@ impl<'a> Game<'a> {
                     }
                 }
             }
-            Action::DeclareAttackers { .. }
+            Action::DeclareAttacks { .. }
+            | Action::DeclareAttackers { .. }
             | Action::DeclareBlockers { .. }
             | Action::AssignCombatDamage { .. }
             | Action::Discard { .. }

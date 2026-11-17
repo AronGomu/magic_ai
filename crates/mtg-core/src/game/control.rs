@@ -13,6 +13,7 @@ pub(super) fn gain(s: &mut Snapshot, id: ObjectId, controller: Player) -> bool {
         return true;
     }
     object.controller = controller;
+    combat::remove_destination(s, id);
     s.tap_unready.insert(id);
     if let Some(turn) = s.turn.as_mut() {
         turn.ready.remove(&id);
@@ -136,6 +137,7 @@ mod tests {
             combat::AttackState {
                 blocked: true,
                 blockers: [b].into(),
+                ..Default::default()
             },
         );
         turn.combat.blockers.insert(b, [a].into());

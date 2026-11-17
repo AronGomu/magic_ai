@@ -41,6 +41,7 @@ pub struct Form {
     repetitions: u16,
     amounts: BTreeMap<(ObjectId, usize), u32>,
     blocks: BTreeMap<ObjectId, Option<ObjectId>>,
+    attack_destinations: BTreeMap<ObjectId, Target>,
     sideboard: Option<match_play::Counts>,
 }
 fn player(p: Player) -> &'static str {
@@ -1269,14 +1270,55 @@ impl Form {
                         ui.label(format!("Must attack: {}", name(names, *id)));
                     }
                 }
+                for id in &self.selected {
+                    let destination = self
+                        .attack_destinations
+                        .entry(*id)
+                        .or_insert(Target::Player(p.actor.opponent()));
+                    if !p.destinations.contains(destination) {
+                        *destination = Target::Player(p.actor.opponent());
+                    }
+                    egui::ComboBox::from_id_salt(("attack-destination", id.0))
+                        .selected_text(format!(
+                            "{} attacks {}",
+                            name(names, *id),
+                            target_name(names, *destination)
+                        ))
+                        .show_ui(ui, |ui| {
+                            for candidate in &p.destinations {
+                                ui.selectable_value(
+                                    destination,
+                                    *candidate,
+                                    target_name(names, *candidate),
+                                );
+                            }
+                        });
+                }
                 submit(
                     ui,
                     "Confirm attackers",
                     p.required
                         .iter()
                         .all(|id| self.selected.contains(id))
-                        .then(|| Action::DeclareAttackers {
-                            attackers: self.selected.clone(),
+                        .then(|| {
+                            let attacks: Vec<_> = self
+                                .selected
+                                .iter()
+                                .map(|id| Attack {
+                                    attacker: *id,
+                                    destination: self.attack_destinations[id],
+                                })
+                                .collect();
+                            if attacks
+                                .iter()
+                                .all(|a| a.destination == Target::Player(p.actor.opponent()))
+                            {
+                                Action::DeclareAttackers {
+                                    attackers: self.selected.clone(),
+                                }
+                            } else {
+                                Action::DeclareAttacks { attacks }
+                            }
                         }),
                 )
             }
