@@ -106,8 +106,9 @@ uses the exact session revision; stale submissions cannot apply to a later choic
 
 ## Worker, cancellation and saving
 
-The process-boundary implementation is prepared but awaits native validation and
-parent review; see [U02](U02.md) for current evidence and limits.
+The process-boundary implementation passed native process/host contracts, the
+full default workspace and isolated offscreen GUI suites. Parent review and the
+isolated real-window check remain pending; see [U02](U02.md) for evidence and limits.
 
 A headless child owns Session and all engine/bot work. The parent coalesces owned
 snapshots and keeps transport acknowledgements separate from canonical revisions.
