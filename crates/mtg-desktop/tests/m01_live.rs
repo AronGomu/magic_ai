@@ -15,8 +15,14 @@ mod live;
 #[allow(dead_code)]
 #[path = "../src/selection.rs"]
 mod selection;
+#[allow(dead_code)]
+#[path = "../src/worker_process.rs"]
+mod worker_process;
 use live::{Command, State, Update, Worker};
 use mtg_core::Player;
+#[allow(dead_code)]
+#[path = "../src/replay.rs"]
+mod replay;
 use mtg_runner::{
     matches,
     session::{Control, Query, Status},

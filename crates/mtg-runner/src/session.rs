@@ -18,7 +18,7 @@ pub enum Control {
     Bot,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Status {
     Decision { actor: Player, control: Control },
     Transition,
@@ -28,7 +28,7 @@ pub enum Status {
 
 /// Owned engine prompts can cross a UI worker channel. No hidden opponent state
 /// or random tape is added; staged queries do not enumerate action combinations.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Prompt {
     Replacement(ReplacementPrompt),
     Match(match_play::Prompt),
@@ -75,7 +75,7 @@ pub enum Response {
     Game(Action),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Frame {
     pub revision: u64,
     pub status: Status,

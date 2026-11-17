@@ -1,0 +1,135 @@
+{
+  "status": "ready for parent source review, native builds/execution pending M02 BUILD release",
+  "source_candidate": "817297553446956087b20185b81a0836bf59ca3f",
+  "previous_quarantine_head": "91b865ed76d0029f1657605b0cad7485279e05fb",
+  "checks": [
+    {
+      "command": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--check",
+        "crates/mtg-desktop/examples/play_window_smoke.rs",
+        "crates/mtg-desktop/examples/replay_window_smoke.rs",
+        "crates/mtg-desktop/examples/u02_window_smoke.rs",
+        "crates/mtg-desktop/src/bin/mtg-desktop-worker.rs",
+        "crates/mtg-desktop/src/bin/play.rs",
+        "crates/mtg-desktop/src/bin/replay_viewer.rs",
+        "crates/mtg-desktop/src/lib.rs",
+        "crates/mtg-desktop/src/live.rs",
+        "crates/mtg-desktop/src/replay.rs",
+        "crates/mtg-desktop/src/ui.rs",
+        "crates/mtg-desktop/src/worker_process.rs",
+        "crates/mtg-desktop/src/worker_process/tests.rs",
+        "crates/mtg-desktop/tests/client_gui.rs",
+        "crates/mtg-desktop/tests/decision_forms.rs",
+        "crates/mtg-desktop/tests/m01_forms.rs",
+        "crates/mtg-desktop/tests/m01_live.rs",
+        "crates/mtg-desktop/tests/play_gui.rs",
+        "crates/mtg-desktop/tests/process_shutdown.rs",
+        "crates/mtg-desktop/tests/replay_process_gui.rs",
+        "crates/mtg-runner/src/matches.rs",
+        "crates/mtg-runner/src/session.rs"
+      ],
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-boundary/prepare-02/format.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-boundary/prepare-02/diff.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_u02_focus_harness.py"
+      ],
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-boundary/prepare-02/focus-unit.log"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/u02_isolated_window.py",
+        "--output",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-boundary/prepare-02/window-preflight",
+        "--probe",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/target/debug/examples/u02_window_smoke",
+        "--worker",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/target/debug/mtg-desktop-worker",
+        "--config",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/fixtures/matches/forest-creatures.json"
+      ],
+      "exit_code": 77,
+      "expected_pending": true,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-boundary/prepare-02/window-preflight.log"
+    }
+  ],
+  "static_checks": [
+    "Cargo TOML/lock parsed; existing libc 0.2.191 dependency wired (Cargo --locked resolution not run)",
+    "Python AST parsed",
+    "All literal Rust include_str paths exist",
+    "No core/targeting/cards/policy/replay schema source changes",
+    "Parent LIVE_CLIENT graphical isolation section preserved verbatim"
+  ],
+  "source_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-desktop/Cargo.toml": "e01af212808269d00832589b9df048548d3624bd550ac68e33a1e1408ea586b5",
+    "crates/mtg-desktop/examples/play_window_smoke.rs": "539593d7d3ee00c99e119c24af428405cc5a61ab4fe7ebce59b35687a61d2027",
+    "crates/mtg-desktop/examples/replay_window_smoke.rs": "437adea72e8955967c9521f98f7d88aaa9eceed8c41cadc17eb3ed455f21b7a0",
+    "crates/mtg-desktop/examples/u02_window_smoke.rs": "f2490edf1b7b67367366b4d79d4de1e7e790b3b70d8b456fc52cf3882c4118f1",
+    "crates/mtg-desktop/src/bin/mtg-desktop-worker.rs": "f72f9df0d5de6f316097236b3f88a8eadf3228ad4242de4aa4f3ecc034961d44",
+    "crates/mtg-desktop/src/bin/play.rs": "f0e316d3bf1911d3d0f28284020cce21f2f8b1ef93d5f071d941cb127fbdd06b",
+    "crates/mtg-desktop/src/bin/replay_viewer.rs": "ebb599566d6e87a8d7db500270372743b21dca0571afb5b7b03c5d13fe9fcf7c",
+    "crates/mtg-desktop/src/lib.rs": "a2479e3249c0b99530207516b1e6f899be8b0028fca7b027d70518333060f41d",
+    "crates/mtg-desktop/src/live.rs": "d24d8870ff17e58205950cbb146fa7558babf746bf1a5808286e04fab9ef0d26",
+    "crates/mtg-desktop/src/replay.rs": "c84e4437111050123a574abde9853519217391afbb1d5541b55e4580759f43fc",
+    "crates/mtg-desktop/src/ui.rs": "0467723f569336d46e0d67ec78b4e7523384e510ab886c9594ed5ed474582b2a",
+    "crates/mtg-desktop/src/worker_process.rs": "f559104c21cf542e68513d942c79cfff252bcc56f43790d02c6ce21842dd1914",
+    "crates/mtg-desktop/src/worker_process/tests.rs": "c77e89066135910fdf00027b1f22fe9a67a9aef68ff9bf2d0bd9db60b8f9fd16",
+    "crates/mtg-desktop/tests/client_gui.rs": "5f9d526392962b98d94cd421093283146e0d6c483e868d75964edddef4374ea0",
+    "crates/mtg-desktop/tests/decision_forms.rs": "d38c6e6f835cbde8b386b74a4d435db9024beed2a9cd08fd66b3d7cece5d4639",
+    "crates/mtg-desktop/tests/m01_forms.rs": "165a64236130a4cb0cdf59e3f2bc433b37d653295cde138052ec9216d467509b",
+    "crates/mtg-desktop/tests/m01_live.rs": "50e9e125b412231ac9a526d77b0010ea1ddad5e0956ec7429a7c126a5046f630",
+    "crates/mtg-desktop/tests/play_gui.rs": "2c2d05a6068e1327554dc587b4591d5c804be399d866b10277da0c877f435aff",
+    "crates/mtg-desktop/tests/process_shutdown.rs": "4bf054a255454819849cf7c1d0f81159fb8ce769edb9feab0dbcd0fc5eda0489",
+    "crates/mtg-desktop/tests/replay_process_gui.rs": "8de698d50d42ec9a7e096f479ef1a52d7813fe5b97e84f637961404380a5885b",
+    "crates/mtg-runner/src/matches.rs": "d3e7f86cdd7ec6f5a8b698d915ddd62823b37e87aecc7aee815a438e1543827e",
+    "crates/mtg-runner/src/session.rs": "c846c32a336a28aafc32ad91c8d7f5eb0cc22246f01ee3d1d664a41c78376a4f",
+    "tools/test_u02_focus_harness.py": "d66de8229d1c5bcb5c8f56bd19b04a2957458f7640f7fd632fcbabe8b7a3339d",
+    "tools/u02_isolated_window.py": "25691214551fd86114c2c487aaef29ff0a81fc7bcaa4ed00f533dc6714a65ab1"
+  },
+  "native_builds_or_tests_executed": false,
+  "graphical_execution": false,
+  "preflight": {
+    "policy": "docs/TEST_FOCUS_POLICY.md",
+    "tools": {
+      "Xvfb": null,
+      "xauth": "/usr/bin/xauth",
+      "xdpyinfo": null
+    },
+    "input": "Application-local probe calls only; no OS input tool",
+    "workspace": "New empty Xvfb virtual screen, no physical output",
+    "host_focus_or_workspace_changes": false,
+    "executed": false,
+    "status": "pending: missing isolated-display prerequisites; no graphical invocation"
+  },
+  "not_run": [
+    "Rust type checking, native stuck-child/kill/reap/FIFO/export cleanup assertions",
+    "M01/P03 current-process contracts and GUI headless replay recovery",
+    "Strict Clippy on current process source",
+    "Isolated native-window probe (Xvfb/xdpyinfo unavailable)",
+    "New paired executable freezing (requires native BUILD)"
+  ],
+  "prior_receipts": "artifacts/u02-resume unchanged; cannot qualify new source"
+}

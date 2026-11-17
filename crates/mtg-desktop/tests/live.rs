@@ -188,3 +188,31 @@ fn rejected_live_inputs_and_inspection_preserve_the_complete_verified_recording(
         std::fs::remove_dir_all(dir).unwrap();
     }
 }
+
+#[test]
+fn human_choice_cancellation_clears_input_and_new_session_uses_its_own_revision() {
+    let worker = Worker::development(config(), Player::One, || {});
+    let before = wait(&worker, |u| u.state == State::Running);
+    let revision = before.frame.unwrap().revision;
+    worker.cancel();
+    let cancelled = worker.snapshot();
+    assert_eq!(cancelled.state, State::Cancelled);
+    assert!(cancelled.frame.is_none());
+    assert!(cancelled.query.is_none());
+    assert!(cancelled.inspection.is_none());
+    assert!(
+        worker
+            .send(Command::Submit {
+                revision,
+                response: Response::Game(mtg_core::game::Action::Pass),
+            })
+            .is_err()
+    );
+    worker.join().unwrap();
+    let next = Worker::development(config(), Player::One, || {});
+    let fresh = wait(&next, |u| u.state == State::Running);
+    assert!(fresh.error.is_none());
+    assert_eq!(fresh.acknowledged, 0);
+    assert!(fresh.query.is_none());
+    next.join().unwrap();
+}

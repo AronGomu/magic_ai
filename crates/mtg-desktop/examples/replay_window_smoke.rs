@@ -48,6 +48,7 @@ impl eframe::App for Probe {
     }
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let args: Vec<_> = std::env::args().skip(1).collect();
     if args.len() != 3 {
         return Err("usage: replay_window_smoke RECORDING FRAME OUTPUT.png".into());

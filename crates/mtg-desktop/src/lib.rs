@@ -10,6 +10,7 @@ pub mod replay;
 pub mod selection;
 #[cfg(feature = "gui")]
 pub mod ui;
+pub mod worker_process;
 use mtg_core::{Observation, Player, State};
 use mtg_replay::{Recording, playback};
 pub struct ReplayModel {
