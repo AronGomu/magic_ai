@@ -62,7 +62,8 @@ def native_gate(directory):
     require(manifest[adapter]==r['adapter_sha256'],'compiled adapter source mismatch')
     bound(directory/f'{CLASS}.java',r['adapter_sha256'])
     require(set(t['classes'])==set(CLASSES),'missing compiled native classes')
-    for p,h in t['classes'].items():bound(source/p,h)
+    for p,h in t['classes'].items():
+        bound(source/p,h);bound(directory/'frozen-classes'/p,h)
     exact_files(directory/'inputs',r['inputs'])
     require(r['inputs']==inventory(ROOT/'fixtures/m03c/originals'),'native input drift')
     require(set(r['results'])=={m+'.json' for m in (*METHODS,PROTECTOR)},'native result inventory')
@@ -103,6 +104,7 @@ def accept(rust, native):
         comparisons.append(compare_intermediate(record,trace,original))
     discrepancy=protector_discrepancy(load(native/'results'/f'{PROTECTOR}.json'))
     return dict(accepted=True,scope='bounded executed combat branches, no M03D/whole-card credit',qualified_cards=0,
+                validator_sha256={f:sha(ROOT/'tools'/f) for f in ['compare_m03c_trace.py','m03c_trace_contract.py','compare_m03c.py']},source_pins_sha256=sha(ROOT/'fixtures/m03c/trace-source-pins.json'),
                 rust_receipt_sha256=sha(rust/'receipt.json'),native_receipt_sha256=sha(native/'trace-receipt.json'),comparisons=comparisons,protector_disposition=discrepancy)
 
 if __name__=='__main__':

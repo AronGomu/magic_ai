@@ -58,7 +58,7 @@ fn m03c_real_belenon_attack_and_block_replay() {
             life: [20, 20],
             objects,
         };
-        let mut g = Game::with_turns(&defs, &setup).unwrap();
+        let mut g = Game::with_turns_and_random(&defs, &setup, &[]).unwrap();
         let mut decisions = Trace::default();
         decisions
             .snapshots
@@ -175,7 +175,7 @@ fn m03c_real_belenon_attack_and_block_replay() {
             .unwrap();
         assert_eq!(knight.controller, A);
         assert_eq!(view.turn.as_ref().unwrap().step, Step::End);
-        let value = serde_json::json!({"schema":5,"flow":"Turns","name":if blocked {"testAttackBattleBlock"} else {"testAttackBattle"},"source":{"engine":"xmage","revision":"688ee53a9a2dc4646bf0588cd900f2ab91ca45e8","file":"Mage.Tests/src/test/java/org/mage/test/cards/battle/BattleDuelTest.java","method":if blocked {"testAttackBattleBlock"} else {"testAttackBattle"},"license":"MIT"},"setup":setup,"decisions":decisions.decisions,"assertions":[]});
+        let value = serde_json::json!({"schema":5,"flow":"Turns","name":if blocked {"testAttackBattleBlock"} else {"testAttackBattle"},"source":{"engine":"xmage","revision":"688ee53a9a2dc4646bf0588cd900f2ab91ca45e8","file":"Mage.Tests/src/test/java/org/mage/test/cards/battle/BattleDuelTest.java","method":if blocked {"testAttackBattleBlock"} else {"testAttackBattle"},"license":"MIT"},"setup":setup,"decisions":decisions.decisions,"assertions":[{"checkpoint":decisions.decisions.len(),"life":[20,20],"stack_size":0,"progress":"Active","step":"End"}]});
         let case: Case = serde_json::from_value(value).unwrap();
         let record = rules::execute(&case, &defs).unwrap();
         assert_eq!(record, rules::execute(&case, &defs).unwrap());

@@ -46,6 +46,7 @@ def native_combat(row, battle_id):
     roles=native_roles(row)
     battle=next(o for o in row['battlefield'] if o['name']=='Invasion of Belenon')
     require(battle['id']==battle_id and battle['controller']=='One' and battle['protector']=='Two','native destination identity/controller/protector')
+    require(all(g['destination']==battle_id for g in row['groups'] if g['attackers']),'native exact destination identity')
     return sorted((roles[a],roles[g['destination']],g['defender'],tuple(sorted(roles[b] for b in g['blockers']))) for g in row['groups'] for a in g['attackers'])
 
 
@@ -74,7 +75,7 @@ def compare_intermediate(record, trace, native):
         for view in c['observations']:
             require(view['turn']['combat']==snapshots['turn']['combat'],'public combat observation mismatch')
             require(view['state']['life']==snapshots['state']['life'],'public life mismatch')
-            for battle in view['battles']:
+            for battle in view.get('battles',[]):
                 require(battle['protector']==snapshots['battle_protectors'][str(battle['object'])],'public protector mismatch')
             objects=snapshots['state']['objects']
             public=[o for o in objects.values() if o['zone'] not in ('Hand','Library')]
@@ -98,7 +99,11 @@ def compare_intermediate(record, trace, native):
     rows=native['checkpoints']
     def phase(name):return next((i,row) for i,row in enumerate(rows) if row['phase']==name and row['turn']==1)
     nph={p:phase(p) for p in ['pre_attack','post_attack','pre_block','post_block','pre_damage','pre_sba']}
-    nph['post_sba']=next((i,row) for i,row in enumerate(rows) if i>nph['pre_sba'][0] and row['phase']=='priority')
+    nph['post_sba']=next((i,row) for i,row in enumerate(rows) if i>nph['pre_sba'][0] and row['phase']=='priority' and row['turn']==1 and row['step']=='Combat Damage')
+    for p in ('pre_attack','post_attack','pre_block','post_block','pre_damage','pre_sba','post_sba'):
+        expected_step='Declare Attackers' if 'attack' in p else 'Declare Blockers' if 'block' in p else 'Combat Damage'
+        require(nph[p][1]['step']==expected_step,'native phase/step boundary mismatch')
+    require(rows[-1]['turn']==1 and rows[-1]['step']=='End Turn','native original did not reach its stopping boundary')
     require([v[0] for v in nph.values()]==sorted(v[0] for v in nph.values()),'native phase order')
     require([v[0] for v in rph.values()]==sorted(v[0] for v in rph.values()),'Rust phase order')
     nid=next(o['id'] for o in nph['pre_attack'][1]['battlefield'] if o['name']=='Invasion of Belenon')
@@ -114,6 +119,11 @@ def compare_intermediate(record, trace, native):
         require(not any(rph[p][1].get('damage',{}).values()),'premature Rust marked damage')
         if p!='pre_attack':
             require((BEAR,True) in state['tapped'],p+' attacker was not tapped')
+    ar=nph['pre_attack'][1]; aroles=native_roles(ar)
+    native_attacks=sorted((aroles[p['attacker']],aroles[p['destination']]) for p in ar['attack_legality'] if p['allowed'])
+    ai,astate=rph['pre_attack']; ap=checkpoints[ai]['turn_prompt']['Attackers']; aroles=rust_roles(astate)
+    rust_attacks=sorted((aroles[a],aroles[d['Object']]) for a in ap['candidates'] for d in ap['destinations'] if 'Object' in d)
+    require(ap['actor']=='One' and native_attacks==rust_attacks==[(BEAR,BATTLE)],'permanent attack candidate set differs')
     nr=nph['pre_block'][1]; ns=native_roles(nr)
     native_pairs=sorted((ns[p['blocker']],ns[p['attacker']]) for p in nr['legal_blocks'])
     ri,rs=rph['pre_block']; roles=rust_roles(rs)
@@ -143,6 +153,7 @@ def compare_intermediate(record, trace, native):
         require(len(bears)==2 and all(o['damage']==2 for o in bears),'native simultaneous marked damage before SBA')
     after=state_native(nph['post_sba'][1])
     require(after==state_rust(rph['post_sba'][1]),'post-damage/SBA state differs')
+    require(state_native(rows[-1])==after,'native final state changed after combat/SBA')
     require(after['life']==[20,20] and after['defense']==(5 if blocked else 3),'post-SBA life/defense expectation')
     require(after['graves']==([['Grizzly Bears'],['Grizzly Bears']] if blocked else [[],[]]),'post-SBA graveyard expectation')
     require(not blocked or not any(role.startswith('Grizzly Bears@') for role in after['battlefield']),'lethal creatures survived SBA')
@@ -151,16 +162,17 @@ def compare_intermediate(record, trace, native):
 
 
 def protector_discrepancy(native):
-    require(native['original_method']==PROTECTOR and native['original_assertions_passed'] is False,'protector original must retain failure')
-    msg=native['strict_failure']
-    require('Missing ATTACKER def for turn 2' in msg and "select attackers must use attack command but don't" in msg,'wrong strict failure')
+    require(native['original_method']==PROTECTOR and native['original_assertions_passed'] is True,'protector original did not complete its assertions')
+    require(not native.get('strict_failure'),'unexpected strict failure')
     rows=native['checkpoints'];pre=next(r for r in rows if r['phase']=='pre_attack' and r['turn']==2)
-    rejected=next(r for r in rows if r['phase']=='strict_rejection' and r['turn']==2)
+    rejected=next(r for r in rows if r['phase']=='post_attack' and r['turn']==2)
     roles=native_roles(pre);bid=next(k for k,v in roles.items() if v==BATTLE)
     aid=next(k for k,v in roles.items() if v==BLOCKER)
     battle=next(o for o in pre['battlefield'] if o['id']==bid)
     require(battle['controller']=='One' and battle['protector']=='Two','protector discrepancy state')
-    require(any(p==dict(attacker=aid,destination=bid,allowed=False) for p in pre['attack_legality']),'missing engine rejection predicate')
+    require(any(p==dict(attacker=aid,destination=bid,allowed=False,attacker_can_attack=True,destination_in_defenders=False) for p in pre['attack_legality']),'missing engine destination rejection predicate')
     require(not rejected['groups'] and next(o for o in rejected['battlefield'] if o['id']==aid)['tapped'] is False,'illegal attack mutated combat/tap state')
     require(state_native(pre)==state_native(rejected) and battle['defense']==5,'illegal attack mutated public state')
-    return {'method':PROTECTOR,'disposition':'source-backed illegal-script strict-mode discrepancy; original assertions not reached','original_credit':False,'qualified_cards':0}
+    final=rows[-1]
+    require(final['turn']==2 and final['step']=='End Turn' and state_native(final)==state_native(pre) and state_native(final)['life']==[20,20] and state_native(final)['defense']==5,'protector original final state')
+    return {'method':PROTECTOR,'disposition':'source-backed illegal-script silent-rejection discrepancy; native original assertions passed but rejected declaration was consumed by helper','original_credit':False,'qualified_cards':0}

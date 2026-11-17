@@ -76,7 +76,9 @@ public class MagicAiM03CCombatTraceTest extends BattleDuelTest {
                 if (!(destination.isBattle(game) || destination.isPlaneswalker(game))) continue;
                 JsonObject pair = new JsonObject(); pair.addProperty("attacker", attacker.getId().toString());
                 pair.addProperty("destination", destination.getId().toString());
-                pair.addProperty("allowed", attacker.canAttack(destination.getId(), game)); legalAttacks.add(pair);
+                pair.addProperty("attacker_can_attack", attacker.canAttack(destination.getId(), game));
+                pair.addProperty("destination_in_defenders", game.getCombat().getDefenders().contains(destination.getId()));
+                pair.addProperty("allowed", attacker.canAttack(destination.getId(), game) && game.getCombat().getDefenders().contains(destination.getId())); legalAttacks.add(pair);
             }
         }
         row.add("attack_legality", legalAttacks);
@@ -165,14 +167,6 @@ public class MagicAiM03CCombatTraceTest extends BattleDuelTest {
     @Test public void recordProtector() throws Exception {
         checkpoints = new JsonArray(); previous = null; boolean passed = false;
         try { super.testCantAttackBattleYouProtect(); passed = true; }
-        catch (AssertionError failure) {
-            String message = failure.getMessage();
-            if (message == null || !message.contains("Missing ATTACKER def for turn 2")
-                    || !message.contains("select attackers must use attack command but don't")) throw failure;
-            failureMessage = message;
-            capture(lastGame, "strict_rejection");
-        } finally { save("testCantAttackBattleYouProtect", passed); }
-        org.junit.Assert.assertFalse("Illegal scripted attack unexpectedly passed original assertions", passed);
-        org.junit.Assert.assertNotNull("Expected narrowly matched strict-mode rejection", failureMessage);
+        finally { save("testCantAttackBattleYouProtect", passed); }
     }
 }

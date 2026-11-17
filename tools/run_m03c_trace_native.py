@@ -32,6 +32,15 @@ CLASSES = [
  'Mage.Tests/target/test-classes/org/mage/test/player/TestPlayer.class',
  'Mage/target/classes/mage/game/combat/CombatGroup.class',
  'Mage/target/classes/mage/game/turn/CombatDamageStep.class',
+ 'Mage/target/classes/mage/game/combat/Combat.class',
+ 'Mage/target/classes/mage/game/permanent/PermanentImpl.class',
+ 'Mage/target/classes/mage/players/PlayerImpl.class',
+ 'Mage/target/classes/mage/game/GameImpl.class',
+ 'Mage/target/classes/mage/game/turn/Phase.class',
+ 'Mage/target/classes/mage/game/permanent/token/KnightToken.class',
+ 'Mage.Tests/target/test-classes/org/mage/test/cards/battle/BattleBaseTest.class',
+ 'Mage.Sets/target/classes/mage/cards/i/InvasionOfBelenon.class',
+ 'Mage.Sets/target/classes/mage/cards/g/GrizzlyBears.class',
 ]
 
 def run(out, attempt):
@@ -42,6 +51,9 @@ def run(out, attempt):
     dest=out/'runs/xmage'/attempt
     source=out/'xmage'
     shutil.copy2(Path(__file__),dest/'trace-runner.py')
+    for path in CLASSES:
+        if (source/path).is_file():
+            frozen=dest/'frozen-classes'/path;frozen.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source/path,frozen)
     receipt=dict(base_receipt_sha256=sha(dest/'receipt.json'),runner_sha256=sha(Path(__file__)),
                  base_runner_sha256=sha(ROOT/'tools/run_m03c_originals.py'),
                  classes={p:sha(source/p) for p in CLASSES if (source/p).is_file()},

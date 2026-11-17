@@ -1322,12 +1322,9 @@ impl Form {
                     if !p.destinations.contains(destination) {
                         *destination = Target::Player(p.actor.opponent());
                     }
+                    let label = ui.label(format!("{} attacks", name(names, *id)));
                     egui::ComboBox::from_id_salt(("attack-destination", id.0))
-                        .selected_text(format!(
-                            "{} attacks {}",
-                            name(names, *id),
-                            target_name(names, *destination)
-                        ))
+                        .selected_text(target_name(names, *destination))
                         .show_ui(ui, |ui| {
                             for candidate in &p.destinations {
                                 ui.selectable_value(
@@ -1336,7 +1333,9 @@ impl Form {
                                     target_name(names, *candidate),
                                 );
                             }
-                        });
+                        })
+                        .response
+                        .labelled_by(label.id);
                 }
                 submit(
                     ui,

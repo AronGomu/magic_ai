@@ -81,7 +81,8 @@ fn m03c_human_selects_battle_destination_from_shared_prompt() {
     h.get_by_role_and_label(Role::CheckBox, "Grizzly Bears")
         .click_accesskit();
     h.run();
-    h.get_by_label("Grizzly Bears attacks Player 2").click();
+    h.get_by_role_and_label(Role::ComboBox, "Grizzly Bears attacks")
+        .click();
     h.run();
     h.get_by_label("Invasion of Belenon").click();
     h.run();

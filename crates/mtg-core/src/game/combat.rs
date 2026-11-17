@@ -397,10 +397,10 @@ pub(super) fn damage_prompt(defs: &Definitions, s: &Snapshot, actor: Player) -> 
         if let Some(attack) = combat.attackers.get(&id) {
             let trample = has_keyword(defs, &s.state, id, Keyword::Trample);
             recipients.extend(attack.blockers.iter().copied().map(Target::Object));
-            if !attack.blocked || trample {
-                if let Some(destination) = attack.destination {
-                    recipients.push(destination);
-                }
+            if (!attack.blocked || trample)
+                && let Some(destination) = attack.destination
+            {
+                recipients.push(destination);
             }
             if trample && attack.blocked {
                 trample_to = attack.destination;

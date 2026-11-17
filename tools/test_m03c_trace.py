@@ -36,13 +36,15 @@ def payloads(blocked=False):
         snapshots.append(json.dumps(snap,separators=(',',':')))
         view=dict(turn=dict(combat=copy.deepcopy(combat)),state=dict(life=[20,20],public_objects=copy.deepcopy(list(obs.values()))),creatures=[],battles=[dict(object=7,protector='Two')])
         prompt=None
+        if phase=='pre_attack':prompt={'Attackers':dict(actor='One',candidates=[4],destinations=[{'Player':'Two'},{'Object':7}])}
         if phase=='pre_block':prompt={'Blockers':dict(actor='Two',legal_pairs=[dict(blocker=6,attacker=4)] if blocked else [])}
         if phase=='assigned_active':prompt={'CombatDamage':dict(actor='Two',sources=[dict(source=6,recipients=[{'Object':4}],power=2)] if blocked else [])}
         cps.append(dict(state_hash=hashlib.sha256(snapshots[-1].encode()).hexdigest(),observations=[copy.deepcopy(view),copy.deepcopy(view)],turn_prompt=prompt))
         if phase=='assigned_active':continue
         battlefield=[dict(id='n'+str(o['id']),name=o['card'],owner=o['owner'],controller=o['controller'],protector='Two' if o['id']==7 else 'none',defense=o['counters'].get('Defense',0),tapped=o['tapped'],damage=0) for o in obs.values() if o['zone']=='Battlefield']
         groups=[] if phase=='pre_attack' or (post and blocked) else [dict(destination='n7',defender='Two',attackers=['n4'],blockers=['n6'] if blocked and phase in ('post_block','pre_damage') else [])]
-        row=dict(phase='priority' if post else phase,turn=1,life=[20,20],battlefield=battlefield,groups=groups,legal_blocks=[dict(blocker='n6',attacker='n4')] if blocked else [],graveyards=[['Grizzly Bears'],['Grizzly Bears']] if post and blocked else [[],[]])
+        row=dict(phase='priority' if post else phase,step='Declare Attackers' if 'attack' in phase else 'Declare Blockers' if 'block' in phase else 'Combat Damage',turn=1,life=[20,20],battlefield=battlefield,groups=groups,legal_blocks=[dict(blocker='n6',attacker='n4')] if blocked else [],graveyards=[['Grizzly Bears'],['Grizzly Bears']] if post and blocked else [[],[]])
+        row['attack_legality']=[dict(attacker='n4',destination='n7',allowed=True,attacker_can_attack=True,destination_in_defenders=True)]
         if post:
             pre=copy.deepcopy(native[-1]);pre['phase']='pre_sba'
             if blocked:
@@ -54,6 +56,7 @@ def payloads(blocked=False):
                 event=copy.deepcopy(pre);event['phase']='damage_event';event['damage']=dict(source=source,recipient=recipient,amount=amount);native.append(event)
             native.append(pre)
         native.append(row)
+    final=copy.deepcopy(native[-1]);final.update(step='End Turn',groups=[]);native.append(final)
     record=dict(schema=42,engine_source_hash='engine',content_hash='content',case=dict(source=dict(method=method,revision=PIN),decisions=[{}]*6),checkpoints=cps)
     trace=dict(snapshots=snapshots,replay_verified=True,engine_source_hash='engine',content_hash='content')
     return record,trace,dict(original_method=method,original_assertions_passed=True,strict_failure=None,checkpoints=native)
@@ -70,6 +73,9 @@ class IntermediateTests(unittest.TestCase):
     def test_destination_identity_mutation(self):
         self.mutate(lambda r,t,n:n['checkpoints'][1]['groups'][0].update(destination='n8'))
 
+    def test_attack_candidate_set_mutation(self):
+        self.mutate(lambda r,t,n:n['checkpoints'][0]['attack_legality'][0].update(allowed=False))
+
     def test_defender_mutation(self):
         self.mutate(lambda r,t,n:n['checkpoints'][2]['groups'][0].update(defender='One'))
 
@@ -84,6 +90,9 @@ class IntermediateTests(unittest.TestCase):
 
     def test_pre_sba_marked_damage_mutation(self):
         self.mutate(lambda r,t,n:next(o for row in n['checkpoints'] if row['phase']=='pre_sba' for o in row['battlefield'] if o['name']=='Grizzly Bears').update(damage=0))
+
+    def test_native_priority_must_be_in_the_damage_step(self):
+        self.mutate(lambda r,t,n:[row.update(step='End Combat') for row in n['checkpoints'] if row['phase']=='priority' and row['step']=='Combat Damage'])
 
     def test_missing_phase(self):
         self.mutate(lambda r,t,n:n['checkpoints'].pop(3))
@@ -116,11 +125,11 @@ class IntermediateTests(unittest.TestCase):
         _,_,n=payloads(True)
         pre=copy.deepcopy(n['checkpoints'][0]);pre['turn']=2
         pre['battlefield']=[o for o in pre['battlefield'] if o['id']!='n4']
-        pre['attack_legality']=[dict(attacker='n6',destination='n7',allowed=False)]
-        post=copy.deepcopy(pre);post['phase']='strict_rejection'
-        n.update(original_method='testCantAttackBattleYouProtect',original_assertions_passed=False,strict_failure="Missing ATTACKER def for turn 2: select attackers must use attack command but don't",checkpoints=[pre,post])
+        pre['attack_legality']=[dict(attacker='n6',destination='n7',allowed=False,attacker_can_attack=True,destination_in_defenders=False)]
+        post=copy.deepcopy(pre);post['phase']='post_attack'
+        n.update(original_method='testCantAttackBattleYouProtect',original_assertions_passed=True,strict_failure=None,checkpoints=[pre,post,dict(copy.deepcopy(post),step='End Turn')])
         self.assertFalse(protector_discrepancy(n)['original_credit'])
-        for mutate in [lambda x:x.update(original_assertions_passed=True),lambda x:x.update(strict_failure='different crash'),lambda x:x['checkpoints'][0]['attack_legality'][0].update(allowed=True),lambda x:x['checkpoints'][1]['battlefield'][-1].update(tapped=True)]:
+        for mutate in [lambda x:x.update(original_assertions_passed=False),lambda x:x.update(strict_failure='different crash'),lambda x:x['checkpoints'][0]['attack_legality'][0].update(allowed=True),lambda x:x['checkpoints'][1]['battlefield'][-1].update(tapped=True)]:
             broken=copy.deepcopy(n);mutate(broken)
             with self.assertRaises(ValueError):protector_discrepancy(broken)
 
@@ -174,11 +183,12 @@ class ReceiptBundleTests(unittest.TestCase):
         adapter='Mage.Tests/src/test/java/org/mage/test/magicai/'+CLASS+'.java'
         (self.root/'tools/m03-adapters/xmage'/f'{CLASS}.java').write_text('synthetic adapter')
         (self.source/'original.java').write_text('synthetic original')
-        for module in ['Mage','Mage.Tests']:
+        modules=sorted({path.split('/')[0] for path in CLASSES})
+        for module in modules:
             (self.source/module).mkdir(exist_ok=True);(self.source/module/'pom.xml').write_text('<project/>')
         archive=self.source.parent/'xmage.tar'
         with tarfile.open(archive,'w') as tar:
-            for path in ['original.java','Mage/pom.xml','Mage.Tests/pom.xml']:tar.add(self.source/path,arcname=path)
+            for path in ['original.java']+[m+'/pom.xml' for m in modules]:tar.add(self.source/path,arcname=path)
         pins=dict(revision=PIN,archive_sha256=sha(archive),sources={'original.java':sha(self.source/'original.java')})
         self.write(self.root/'fixtures/m03c/trace-source-pins.json',pins)
         (self.source/adapter).parent.mkdir(parents=True,exist_ok=True);(self.source/adapter).write_text('synthetic adapter')
@@ -197,6 +207,8 @@ class ReceiptBundleTests(unittest.TestCase):
         for method in ['testAttackBattle','testAttackBattleBlock','testCantAttackBattleYouProtect']:self.write(self.native/'results'/f'{method}.json',{})
         self.nr=dict(exit_code=0,sources_unchanged=True,acceptance_checks={'all':True},junit=dict(tests=3,failures=0,errors=0,skipped=0),junit_sha256=sha(self.native/'junit.xml'),log_sha256=sha(self.native/'maven.log'),source_manifest_sha256=sha(self.native/'sources.json'),pin=dict(revision=PIN,archive_sha256=sha(archive)),cwd=str(self.source),adapter_sha256=sha(self.source/adapter),inputs=inventory(self.native/'inputs'),results=inventory(self.native/'results'),command=['-Dtest='+CLASS+'#recordAttack+recordBlocked+recordProtector','-Djava.awt.headless=true'])
         self.nt=dict(format='m03c-intermediate-v2',runner_sha256=sha(self.root/'tools/run_m03c_trace_native.py'),base_runner_sha256=sha(self.root/'tools/run_m03c_originals.py'),source=str(self.source),classes={p:sha(self.source/p) for p in CLASSES})
+        for path in CLASSES:
+            frozen=self.native/'frozen-classes'/path;frozen.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(self.source/path,frozen)
         self.save_native()
         (self.rust/'runner.py').write_text('synthetic runner');(self.rust/'probe.rs').write_text('synthetic probe');(self.rust/'test-binary').write_bytes(b'synthetic test binary');(self.rust/'cargo.stderr').write_text('')
         self.artifact=dict(reason='compiler-artifact',target=dict(name='m03c'),profile=dict(test=True),executable='/synthetic/original-binary')

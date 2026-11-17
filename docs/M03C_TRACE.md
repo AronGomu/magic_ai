@@ -1,8 +1,10 @@
 # M03C parent-review continuation: intermediate native evidence
 
-Prepared for the next authorized BUILD slot. **No Cargo, rustc, Maven, Qt,
-compiled binary or graphical test was executed in this continuation.** Native
-acceptance remains pending; zero cards/decks qualified. M03B retains BUILD.
+This section retains the initial tooling-submission boundary. Executed follow-up
+and corrected third-original observations are recorded in [M03C_NATIVE.md](M03C_NATIVE.md).
+At that initial boundary: **No Cargo, rustc, Maven, Qt,
+compiled binary or graphical test had been executed.** Native acceptance was
+pending and M03B retained BUILD. Zero cards/decks remain qualified.
 The original final-state comparator, native adapter/runner, validation receipt
 and historical outputs are unchanged. This continuation adds separate V2 tools
 and supplements the ordinary replay test with actual snapshot exports.
@@ -47,34 +49,39 @@ and asserts each snapshot's SHA-256 equals the corresponding replay checkpoint.
 Only then does it export the recording and `.trace.json` sidecar. The sidecar's
 verification flag alone cannot pass the CLI acceptance gate.
 
-## Third original: narrow illegal-script discrepancy
+## Third original: observed illegal-script silent-rejection discrepancy
 
-The pinned method `BattleDuelTest.testCantAttackBattleYouProtect` (lines 76–96)
-casts Belenon under One, protected by Two, then scripts Two's bear attacking that
-battle on turn 2 while enabling strict choice mode. CR 310.9b prohibits this.
-`TestPlayer.selectAttackers` (lines 1923–1996) checks `attacker.canAttack` before
-calling `declareAttacker`; if no scripted attack is made it calls
-`chooseStrictModeFailed`. That helper (lines 2159–2207) raises a JUnit assertion
-when the strict player cannot delegate the choice to the computer. These are
-pinned source-backed grounds for a discrepancy, not an original pass.
+The pinned `BattleDuelTest.testCantAttackBattleYouProtect` scripts Two's bear
+attacking Belenon protected by Two on turn 2, prohibited by CR 310.9b. Actual
+native execution corrected the initial source-only strict-failure hypothesis:
+**the unchanged original completes its final assertions successfully**.
 
-V2 `recordProtector` calls the unchanged original and accepts only the specific
-turn-2 strict ATTACKER assertion with the scripted-attack failure reason. It
-records `original_assertions_passed: false`; the original's final assertions
-were not reached. The wrapper's JUnit success means **the expected discrepancy
-was captured**, not that the original passed. Any unrelated assertion/crash,
-unexpected original success or missing observer data fails acceptance.
+The observer records two separate actual predicates: the creature's
+`PermanentImpl.canAttack` is true, while the destination UUID is absent from
+`Combat.getDefenders`. `Combat.declareAttacker` rejects absent destinations before
+adding a group/tapping the creature. `PlayerImpl.declareAttacker` exposes no
+success return to its caller. `TestPlayer.selectAttackers` calls that void method
+and marks its scripted action consumed without examining combat success. Thus
+its strict-mode “no scripted action made” check is bypassed, even though no
+attacker was declared. Pinned hashes cover all these sources. This is a
+source-backed harness discrepancy, not evidence that the protected battle can
+be legally attacked.
 
-The discrepancy gate additionally requires actual turn-2 engine data showing:
-One controls the battle, Two protects it, Two's bear cannot attack that exact
-UUID, no combat group was declared, the bear remains untapped, and public
-life/defense/battlefield/graves are unchanged on rejection. There is no Rust
-full-turn translation or native-to-Rust original credit for this third case.
-The separately authored core rejection test retains only authored credit.
-This narrowly documented illegal-script disposition replaces the initial
-handoff's unresolved third-original translation; parent review still decides
-its final acceptance. It neither changes the original script nor silently
-substitutes a legal no-attack turn.
+V2 now calls the third original unchanged with no expected exception override.
+The gate requires original assertions passed, no unrelated strict failure,
+actual turn-2 attacker predicate true/destination membership false, empty combat
+groups, unchanged life/defense/permanent state, untapped bear and the expected
+turn-2 final life/defense. The native source and output predicates are inspected,
+not copied from a scripted input row. It records **no Rust full-turn translation
+or original-comparison credit** for this third case. The authored Rust rejection
+test retains authored credit only. Parent review decides this narrow disposition;
+it does not silently translate the illegal script into a legal empty attack.
+
+The first native observer run incorrectly demanded a strict assertion; its
+wrapper failed after the actual original assertions passed. Its logs/results,
+compiled observer/core classes and receipt are retained under `trace-01`. The
+corrected observer uses a fresh `trace-02` attempt. This corrects the prior
+handoff's source-only hypothesis rather than relabelling that failed run.
 
 ## Receipt and evidence gates
 
@@ -90,7 +97,7 @@ for acceptance. It first requires:
   wrapper cases and correct class, zero failures/errors/skips, actual output
   set, full input inventories, log/adapter/runner hashes and compiled observer,
   original TestPlayer/BattleDuelTest and combat class hashes. The third case is
-  independently gated as a failed-original discrepancy.
+  independently gated as an illegal-script silent-rejection discrepancy.
 - Rust build and execution exit zero, unchanged current source/definition tree,
   exact test artifact emitted by successful Cargo build JSON, frozen binary
   hash, exact test/filter command, hashed log showing one test passed with no
@@ -106,7 +113,7 @@ The comparator reserves a fresh output path before validation and retains an
 logs/results rather than deleting or replacing them. Input/result inventories
 reject extra files, including files hidden inside a directory named `target`.
 
-## Ready commands (only after BUILD grant)
+## Reproduction commands (requires exclusive BUILD)
 
 Choose new absolute directories; never reuse any old evidence directory.
 All runner subprocesses remove host DISPLAY/WAYLAND_DISPLAY. These are headless
@@ -115,7 +122,7 @@ processes only; no UI/input/workspace/focus changes are authorized.
 ```sh
 # Original preparation only; read-only pinned historical source + dependency cache.
 python3 tools/run_m03c_originals.py prepare /absolute/new/native
-# Serial native executions; do not overlap M03B's BUILD slot.
+# Serial native executions; do not overlap another worker's BUILD slot.
 python3 tools/run_m03c_trace_native.py /absolute/new/native --attempt trace-01
 python3 tools/run_m03c_trace_rust.py /absolute/new/rust
 # Mandatory receipt gates + both intermediate comparisons + third discrepancy gate.
@@ -123,13 +130,13 @@ python3 tools/compare_m03c_trace.py /absolute/new/rust /absolute/new/native/runs
 ```
 
 Do not substitute old direct recordings or raw JSON for either run receipt.
-If the third original unexpectedly behaves differently, the gate fails and its
+If the third original behaves differently from the observed disposition, the gate fails and its
 logs/checkpoints must be preserved for a newly reviewed disposition.
 M03D's transformed anthem/successful-defeat companion closure remains excluded.
 
-## Checks performed now
+## Initial non-native checks (historical)
 
-34 Python tests pass: six preserved legacy final-comparator tests and 28 new V2
+At tooling submission, 34 Python tests passed: six preserved legacy final-comparator tests and 28 new V2
 checks. New tests include destination/defender/protector routing, blocker legal
 sets and actual assignments, damage events, pre-SBA marks, immediate post-SBA
 deaths, missing/reordered phases, replay hashes/verification, second-perspective
@@ -148,8 +155,9 @@ Adding realistic module metadata corrected that fixture; no native failure was
 run or hidden. Original comparator/adapter/runner and prior receipt hashes are
 bound as unchanged in `m03c-trace-validation.json`.
 
-Native/Rust execution, actual trace equality, GUI acceptance, regressions and
-independent review remain pending. No agents, new worktree, main merge, remote
+At tooling submission native/Rust execution, actual trace equality, GUI
+acceptance and regressions were pending. Executed outcomes are now in
+[M03C_NATIVE.md](M03C_NATIVE.md); independent review remains pending. No agents, new worktree, main merge, remote
 push or PR. No unapplied retrospective proposals. All historical artifact/.tmp
 reads were read only; test focus policy was read and no graphical process or
 host input/focus/workspace action occurred.
