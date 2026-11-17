@@ -137,11 +137,11 @@ def engine_source_hash():
     return hashlib.sha256(json.dumps(inputs, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
 
 
-def verify(xmage, forge, original_path, authored_path, output):
+def verify(xmage, forge, original_path, authored_path, output, xmage_attempt='original-02', forge_attempt='authored-02'):
     output.mkdir(parents=True, exist_ok=False)
     try:
-        x, xb = native(xmage, 'xmage', 'original-02', 'MagicAiM03BattleOriginalTest', 3)
-        f, fb = native(forge, 'forge', 'authored-02', 'MagicAiM03DamageDomainsTest', 1)
+        x, xb = native(xmage, 'xmage', xmage_attempt, 'MagicAiM03BattleOriginalTest', 3)
+        f, fb = native(forge, 'forge', forge_attempt, 'MagicAiM03DamageDomainsTest', 1)
         original = read(original_path); authored = read(authored_path)
         require(original['both_observations_checked'] is True and authored['both_observations_checked'] is True, 'both Rust observations required')
         require(original['probe_sha256'] == sha(ROOT/'crates/mtg-replay/tests/m03_originals.rs'), 'original Rust probe drift')
@@ -164,7 +164,7 @@ def verify(xmage, forge, original_path, authored_path, output):
         domain_report = compare_domains({'rust':authored['checkpoints'], 'xmage':project_domains(read(x/'authoredDamageDomains.json'), True), 'forge':project_domains(read(f/'authoredDamageDomains.json'), False)})
         original_report = compare_original(original['stages'], project_original(read(x/'testDefeatedStifle.json')))
         belenon = read(x/'testDefeated.json'); require(belenon['original_assertions_passed'] is True, 'Belenon native original failed')
-        report = dict(status='bounded M03 comparisons exact', qualifications_granted=0, authored=domain_report, original=original_report, native_bindings={'xmage':xb,'forge':fb}, rust_outputs={str(p):sha(p) for p in [original_path,authored_path]}, pending=['Belenon successful back-face branch requires actual anthem/color-indicator companion closure', 'P03 Siege host forms/bot routing and battle combat destinations remain explicit ticket blockers'])
+        report = dict(validator_sha256=sha(Path(__file__)), status='bounded M03 comparisons exact', qualifications_granted=0, authored=domain_report, original=original_report, native_bindings={'xmage':xb,'forge':fb}, rust_outputs={str(p):sha(p) for p in [original_path,authored_path]}, pending=['Belenon successful back-face branch requires actual anthem/color-indicator companion closure', 'P03 Siege host forms/bot routing and battle combat destinations remain explicit ticket blockers'])
         save(output/'comparison.json', report)
         return report
     except Exception as error:
@@ -172,5 +172,5 @@ def verify(xmage, forge, original_path, authored_path, output):
         raise
 
 if __name__ == '__main__':
-    p=argparse.ArgumentParser();p.add_argument('xmage',type=Path);p.add_argument('forge',type=Path);p.add_argument('original',type=Path);p.add_argument('authored',type=Path);p.add_argument('output',type=Path);a=p.parse_args()
-    print(json.dumps(verify(a.xmage.resolve(),a.forge.resolve(),a.original.resolve(),a.authored.resolve(),a.output.resolve()),indent=2))
+    p=argparse.ArgumentParser();p.add_argument('xmage',type=Path);p.add_argument('forge',type=Path);p.add_argument('original',type=Path);p.add_argument('authored',type=Path);p.add_argument('output',type=Path);p.add_argument('--xmage-attempt',default='original-02');p.add_argument('--forge-attempt',default='authored-02');a=p.parse_args()
+    print(json.dumps(verify(a.xmage.resolve(),a.forge.resolve(),a.original.resolve(),a.authored.resolve(),a.output.resolve(),a.xmage_attempt,a.forge_attempt),indent=2))

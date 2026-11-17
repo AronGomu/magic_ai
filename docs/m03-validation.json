@@ -1,10 +1,63 @@
 {
-  "build": {
-    "Cargo.lock_sha256": "45f3d3e63fa97ba476cfbf8390bf71691e88f95968d0e357b7d7712b6bcf214a",
-    "status": "pending U02 BUILD grant"
+  "bases": {
+    "accepted_u02_main": "f50f4da2415aeb477130ed744b2659a6c4839947",
+    "final_commit": "reported separately at handoff to avoid self-referential manifest",
+    "initial_accepted_main": "449a527dc61e44ab103f0f6fc1411f1e0bcbc9ae",
+    "integrated_execution_head": "8f53d2fb5036ec7279a51a55fa5d7766f97b3375",
+    "m03_before_integration": "be25bd7"
   },
+  "build_slot": "all compilation complete; released at final handoff",
   "checks": {
-    "diff-check-01": {
+    "integrated-clippy-01": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui-tests",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-b67a77db-e7453c4a8770b567",
+      "exit_code": 0,
+      "focus_isolation": "No host display sockets; headless/local test events only",
+      "log_sha256": "abd637aa0fee9c3e6541c16f2e3eb8ddd4af9c146eaf814390a8a60a542240f7",
+      "path": "artifacts/m03/integrated-clippy-01/receipt.json",
+      "seconds": 97.73050355911255,
+      "sha256": "8c322097d07c5d9879465d50daa0febef885a02c3b8e16a7803fb79ce0940577",
+      "source_head": "8f53d2fb5036ec7279a51a55fa5d7766f97b3375"
+    },
+    "integrated-core-desktop-replay-01": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-core",
+        "-p",
+        "mtg-replay",
+        "-p",
+        "mtg-desktop"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-b67a77db-e7453c4a8770b567",
+      "exit_code": 0,
+      "focus_isolation": "No host display sockets; headless/local test events only",
+      "log_sha256": "8d326e4c747184c13633e7d74483d33f8284aa4b4f2b15685c6f774e138834bf",
+      "path": "artifacts/m03/integrated-core-desktop-replay-01/receipt.json",
+      "seconds": 306.8420774936676,
+      "sha256": "2eca2b233facecb3dbf85548ccba471244e6abac290134f9ee13896ea3ccc207",
+      "source_head": "8f53d2fb5036ec7279a51a55fa5d7766f97b3375"
+    },
+    "integrated-diff-check-01": {
       "command": [
         "git",
         "diff",
@@ -14,41 +67,29 @@
       "exit_code": 0,
       "focus_isolation": "No host display sockets; headless/local test events only",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "seconds": 0.009153604507446289,
-      "source_head": "449a527dc61e44ab103f0f6fc1411f1e0bcbc9ae"
+      "path": "artifacts/m03/integrated-diff-check-01/receipt.json",
+      "seconds": 0.012388944625854492,
+      "sha256": "ca6b7c82004e4ef88ab8fd5e727ba8ff89f4f4990cd4b96612bbf8f7f6beb8c7",
+      "source_head": "8f53d2fb5036ec7279a51a55fa5d7766f97b3375"
     },
-    "rustfmt-01": {
+    "integrated-fmt-01": {
       "command": [
-        "/usr/bin/rustfmt",
-        "--edition",
-        "2024",
-        "--config",
-        "skip_children=true",
-        "--check",
-        "crates/mtg-core/src/lib.rs",
-        "crates/mtg-core/src/game.rs",
-        "crates/mtg-core/src/game/damageable.rs",
-        "crates/mtg-core/src/game/damageable/tests.rs",
-        "crates/mtg-core/src/game/characteristics.rs",
-        "crates/mtg-core/src/game/combat.rs",
-        "crates/mtg-core/src/game/divided.rs",
-        "crates/mtg-core/src/game/entries.rs",
-        "crates/mtg-core/src/game/legends.rs",
-        "crates/mtg-core/src/game/mana.rs",
-        "crates/mtg-core/src/game/opening.rs",
-        "crates/mtg-core/src/game/resolution.rs",
-        "crates/mtg-replay/src/rules.rs",
-        "crates/mtg-replay/tests/m03_damage.rs",
-        "crates/mtg-cards/tests/m03_damage.rs"
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
       ],
       "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-b67a77db-e7453c4a8770b567",
       "exit_code": 0,
       "focus_isolation": "No host display sockets; headless/local test events only",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "seconds": 0.06440854072570801,
-      "source_head": "449a527dc61e44ab103f0f6fc1411f1e0bcbc9ae"
+      "path": "artifacts/m03/integrated-fmt-01/receipt.json",
+      "seconds": 0.48819637298583984,
+      "sha256": "9af96d11513b2a4e22e2cfaa998a8add7566b182952308a29840d6225b6d7dad",
+      "source_head": "8f53d2fb5036ec7279a51a55fa5d7766f97b3375"
     },
-    "source-manifest-01": {
+    "integrated-python-all-final": {
       "command": [
         "python3",
         "-m",
@@ -57,299 +98,358 @@
         "-s",
         "tools",
         "-p",
-        "test_m01_source_manifest.py"
+        "test_*.py"
       ],
       "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-b67a77db-e7453c4a8770b567",
       "exit_code": 0,
       "focus_isolation": "No host display sockets; headless/local test events only",
-      "log_sha256": "91966424b0f0f81026554b0fbe08c364c0ed80f6726f963f14b612ee46826e2a",
-      "seconds": 0.2507600784301758,
-      "source_head": "449a527dc61e44ab103f0f6fc1411f1e0bcbc9ae"
+      "log_sha256": "e04a05b88ca340bd5fa09003a39a8dd38ba8b8198f518aa1f710de8f6a4497d8",
+      "path": "artifacts/m03/integrated-python-all-final/receipt.json",
+      "seconds": 115.98016214370728,
+      "sha256": "f96874e348ab196eeb30b3634beb74d24866f4e2d9e47e3faf753090cffc13e8",
+      "source_head": "8f53d2fb5036ec7279a51a55fa5d7766f97b3375"
+    },
+    "integrated-ui-02": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-desktop",
+        "--features",
+        "gui-tests",
+        "--test",
+        "m01_forms",
+        "--test",
+        "decision_forms",
+        "--test",
+        "play_gui",
+        "--test",
+        "replay_process_gui",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-b67a77db-e7453c4a8770b567",
+      "exit_code": 0,
+      "focus_isolation": "No host display sockets; headless/local test events only",
+      "log_sha256": "6b6d3e5ee6db54bc55e9799fb50bba126f16383f74f9442e3e1c36c40e96a5f2",
+      "path": "artifacts/m03/integrated-ui-02/receipt.json",
+      "seconds": 36.537890911102295,
+      "sha256": "3e1f551e250261cfa1343b2b25b755b96564f3fd5328967ca23fe436088c0438",
+      "source_head": "8f53d2fb5036ec7279a51a55fa5d7766f97b3375"
+    },
+    "review-all-rust-01": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-b67a77db-e7453c4a8770b567",
+      "exit_code": 0,
+      "focus_isolation": "No host display sockets; headless/local test events only",
+      "log_sha256": "fff25c2cb098dab5782f6fafe198c2164ac6f1191773392ef851f74c8f121614",
+      "path": "artifacts/m03/review-all-rust-01/receipt.json",
+      "seconds": 807.6490051746368,
+      "sha256": "f224ca1ccd1c5b652a4ed3468bde0bb57ed4ae093c51dffdcf5a50f344c9b066",
+      "source_head": "8b8b2ee9d48cc3f54db7b7522dce2dc259d450b8"
+    },
+    "review-clippy-01": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-b67a77db-e7453c4a8770b567",
+      "exit_code": 0,
+      "focus_isolation": "No host display sockets; headless/local test events only",
+      "log_sha256": "fc0e1c116acd30ba8c30930ed377d4966d56276361bde9dd4ff27d744556bd58",
+      "path": "artifacts/m03/review-clippy-01/receipt.json",
+      "seconds": 18.439265251159668,
+      "sha256": "10bf2a0a38d6c2d847ea8c0370e279e2197ae4b696ed0eb946c3ab1e2c7529eb",
+      "source_head": "8b8b2ee9d48cc3f54db7b7522dce2dc259d450b8"
+    },
+    "review-fmt-01": {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-b67a77db-e7453c4a8770b567",
+      "exit_code": 0,
+      "focus_isolation": "No host display sockets; headless/local test events only",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "artifacts/m03/review-fmt-01/receipt.json",
+      "seconds": 0.7338583469390869,
+      "sha256": "9db95d7e2044dda05a8da7c6a981adbb35fcca80c2283db67e47fb51c5c983e1",
+      "source_head": "8b8b2ee9d48cc3f54db7b7522dce2dc259d450b8"
+    },
+    "review-ui-02": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-desktop",
+        "--features",
+        "gui-tests",
+        "--test",
+        "m01_forms",
+        "--test",
+        "decision_forms",
+        "--test",
+        "play_gui"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-b67a77db-e7453c4a8770b567",
+      "exit_code": 0,
+      "focus_isolation": "No host display sockets; headless/local test events only",
+      "log_sha256": "2b752b6015c1617c3fbb0c412fec3d9bd29ae644872feab92f271871533d72df",
+      "path": "artifacts/m03/review-ui-02/receipt.json",
+      "seconds": 38.62626886367798,
+      "sha256": "faa81a69c877c43942e50a229d91c2ae8e9810b4612bea91707ebeda49dc3b72",
+      "source_head": "8b8b2ee9d48cc3f54db7b7522dce2dc259d450b8"
     }
   },
-  "evidence_sha256": {
-    "artifacts/m03/diff-check-01/check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "artifacts/m03/diff-check-01/context.json": "a816c34c89954d13a85db3e5db6e1d5e23121be43a29254c1c5912196f7ed694",
-    "artifacts/m03/diff-check-01/execution.json": "8d6f1eeb7419ee07dfa5cd63eef6992ddf512f5b29e102f93cd08d1be80ea37a",
-    "artifacts/m03/diff-check-01/receipt.json": "3ead05fd9d9ec94579fa5b53c1a7a87878a6e1b13647e80879d0acc96cc187ba",
-    "artifacts/m03/rustfmt-01/check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "artifacts/m03/rustfmt-01/context.json": "33db24bebe740e7fa99dc5f3a0c2c2a37ea11df9764251cec64b63305cab2788",
-    "artifacts/m03/rustfmt-01/execution.json": "63111003bccba3b527c7995e5980ea17bb36c2e569487a825bc94b9c1a56146d",
-    "artifacts/m03/rustfmt-01/receipt.json": "35560ecf47d004a9cac10aae65174427c1eda1ad86c95b82f5a470657c6b9721",
-    "artifacts/m03/source-01/failure.json": "7d728b072be242fdcd3b9d0ef7970625b85de2da337b7d915041dc713e37d3e2",
-    "artifacts/m03/source-02/source.json": "7a403a0a872e9992207d5cf26d038722dbb9807364de2d47785e01792c69a9a5",
-    "artifacts/m03/source-final/source.json": "7a403a0a872e9992207d5cf26d038722dbb9807364de2d47785e01792c69a9a5",
-    "artifacts/m03/source-manifest-01/check.log": "91966424b0f0f81026554b0fbe08c364c0ed80f6726f963f14b612ee46826e2a",
-    "artifacts/m03/source-manifest-01/context.json": "bd86ed4e9d9cff4a93505353630f8ae429e6d22ffe09610e7da88ed55932da81",
-    "artifacts/m03/source-manifest-01/execution.json": "08032f214d357c7538c8200b4b7f083da1bf77359de07a523ffab36259d9a782",
-    "artifacts/m03/source-manifest-01/receipt.json": "fdb7c7b9cfae57b4b899273acd7451d7381a82b050542ba691808b1248421f59",
-    "artifacts/m03/source-repeat/source.json": "7a403a0a872e9992207d5cf26d038722dbb9807364de2d47785e01792c69a9a5"
-  },
-  "executable_tests": "not run; pending U02 BUILD grant",
-  "historical_evidence_modified": false,
-  "oracle": {
-    "cards": {
-      "Boomerang Basics": {
-        "card_faces": null,
-        "defense": null,
-        "loyalty": null,
-        "mana_cost": "{U}",
-        "name": "Boomerang Basics",
-        "oracle_id": "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
-        "oracle_text": "Return target nonland permanent to its owner's hand. If you controlled that permanent, draw a card.",
-        "type_line": "Sorcery \u2014 Lesson"
+  "comparison": {
+    "authored": {
+      "candidate_sets": 10,
+      "checkpoints": 5,
+      "engines": [
+        "rust",
+        "xmage",
+        "forge"
+      ],
+      "original_credit": false
+    },
+    "native_bindings": {
+      "forge": {
+        "compiled_classes": {
+          "forge-game/target/classes/forge/game/ability/effects/DamageDealEffect.class": "134110c9c2f93b91be22211ce88d2a39e493bcf274758f15aae24a59032b58ee",
+          "forge-gui-desktop/target/test-classes/forge/ai/simulation/MagicAiM03DamageDomainsTest.class": "26d065c17f49ef9046b4fc67d0195ffd0dbbc593d35960626b38c8c37fb47479"
+        },
+        "pristine": {
+          "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+          "original_files_checked": 59604
+        },
+        "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-b67a77db-e7453c4a8770b567/artifacts/m03/forge-review-01/runs/forge/authored-02/receipt.json",
+        "sha256": "d76db4da38795c333797883b3e15f52743633be2b0e04046dc62388b3fcc66df"
       },
-      "Gideon Jura": {
-        "card_faces": null,
-        "defense": null,
-        "loyalty": "6",
-        "mana_cost": "{3}{W}{W}",
-        "name": "Gideon Jura",
-        "oracle_id": "7340dbcb-4b26-4038-be8c-a89e76294221",
-        "oracle_text": "+2: During target opponent's next turn, creatures that player controls attack Gideon Jura if able.\n\u22122: Destroy target tapped creature.\n0: Until end of turn, Gideon Jura becomes a 6/6 Human Soldier creature that's still a planeswalker. Prevent all damage that would be dealt to him this turn.",
-        "type_line": "Legendary Planeswalker \u2014 Gideon"
-      },
-      "Invasion of Belenon": {
-        "card_faces": [
-          {
-            "artist": "Antonio Jos\u00e9 Manzanedo",
-            "artist_id": "74986d28-0001-4a78-827c-e490b325d0e3",
-            "colors": [
-              "W"
-            ],
-            "defense": "5",
-            "illustration_id": "aee91ba8-0120-439d-8a9d-c6e0c2284ade",
-            "image_uris": {
-              "art": "https://cards.scryfall.io/art/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065",
-              "art_crop": "https://cards.scryfall.io/art_crop/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
-              "border_crop": "https://cards.scryfall.io/border_crop/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
-              "crop": "https://cards.scryfall.io/crop/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065",
-              "display": "https://cards.scryfall.io/display/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065",
-              "grid": "https://cards.scryfall.io/grid/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065",
-              "jpeg": "https://cards.scryfall.io/normal/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
-              "large": "https://cards.scryfall.io/large/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
-              "normal": "https://cards.scryfall.io/normal/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
-              "png": "https://cards.scryfall.io/png/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.png?1783917065",
-              "small": "https://cards.scryfall.io/small/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
-              "thumb": "https://cards.scryfall.io/thumb/front/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065"
-            },
-            "mana_cost": "{2}{W}",
-            "name": "Invasion of Belenon",
-            "object": "card_face",
-            "oracle_text": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, create a 2/2 white and blue Knight creature token with vigilance.",
-            "type_line": "Battle \u2014 Siege"
-          },
-          {
-            "artist": "Antonio Jos\u00e9 Manzanedo",
-            "artist_id": "74986d28-0001-4a78-827c-e490b325d0e3",
-            "color_indicator": [
-              "W"
-            ],
-            "colors": [
-              "W"
-            ],
-            "flavor_text": "\"Just as a flute turns breath into music, we are the vessel through which the Sacred Winds produce glorious justice.\"",
-            "illustration_id": "6d1bbf12-265e-49b5-8376-d500c9683b48",
-            "image_uris": {
-              "art": "https://cards.scryfall.io/art/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065",
-              "art_crop": "https://cards.scryfall.io/art_crop/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
-              "border_crop": "https://cards.scryfall.io/border_crop/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
-              "crop": "https://cards.scryfall.io/crop/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065",
-              "display": "https://cards.scryfall.io/display/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065",
-              "grid": "https://cards.scryfall.io/grid/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065",
-              "jpeg": "https://cards.scryfall.io/normal/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
-              "large": "https://cards.scryfall.io/large/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
-              "normal": "https://cards.scryfall.io/normal/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
-              "png": "https://cards.scryfall.io/png/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.png?1783917065",
-              "small": "https://cards.scryfall.io/small/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.jpg?1783917065",
-              "thumb": "https://cards.scryfall.io/thumb/back/4/f/4fb0eb2d-9cb7-4e72-a970-5009b046df2a.webp?1783917065"
-            },
-            "mana_cost": "",
-            "name": "Belenon War Anthem",
-            "object": "card_face",
-            "oracle_text": "Creatures you control get +1/+1.",
-            "type_line": "Enchantment"
-          }
-        ],
-        "defense": null,
-        "loyalty": null,
-        "mana_cost": null,
-        "name": "Invasion of Belenon // Belenon War Anthem",
-        "oracle_id": "e462e78d-2d26-4a2d-8d8f-5f31abe5c924",
-        "oracle_text": null,
-        "type_line": "Battle \u2014 Siege // Enchantment"
-      },
-      "Invasion of Kaladesh": {
-        "card_faces": [
-          {
-            "artist": "Leon Tukker",
-            "artist_id": "669b8b90-758d-4f9e-b4f7-98cd6742eb97",
-            "colors": [
-              "R",
-              "U"
-            ],
-            "defense": "4",
-            "illustration_id": "c9183023-dee1-42a4-8115-a2b053e6eb79",
-            "image_uris": {
-              "art": "https://cards.scryfall.io/art/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951",
-              "art_crop": "https://cards.scryfall.io/art_crop/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
-              "border_crop": "https://cards.scryfall.io/border_crop/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
-              "crop": "https://cards.scryfall.io/crop/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951",
-              "display": "https://cards.scryfall.io/display/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951",
-              "grid": "https://cards.scryfall.io/grid/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951",
-              "jpeg": "https://cards.scryfall.io/normal/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
-              "large": "https://cards.scryfall.io/large/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
-              "normal": "https://cards.scryfall.io/normal/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
-              "png": "https://cards.scryfall.io/png/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.png?1783916951",
-              "small": "https://cards.scryfall.io/small/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
-              "thumb": "https://cards.scryfall.io/thumb/front/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951"
-            },
-            "mana_cost": "{U}{R}",
-            "name": "Invasion of Kaladesh",
-            "object": "card_face",
-            "oracle_text": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, create a 1/1 colorless Thopter artifact creature token with flying.",
-            "type_line": "Battle \u2014 Siege"
-          },
-          {
-            "artist": "Leon Tukker",
-            "artist_id": "669b8b90-758d-4f9e-b4f7-98cd6742eb97",
-            "color_indicator": [
-              "R",
-              "U"
-            ],
-            "colors": [
-              "R",
-              "U"
-            ],
-            "flavor_text": "Inspired by the grace of Ixalan's pterodons, Saheeli built one of her own.",
-            "illustration_id": "0e634a76-8ee0-4a8d-8a4e-fc5aaaf76f9b",
-            "image_uris": {
-              "art": "https://cards.scryfall.io/art/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951",
-              "art_crop": "https://cards.scryfall.io/art_crop/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
-              "border_crop": "https://cards.scryfall.io/border_crop/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
-              "crop": "https://cards.scryfall.io/crop/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951",
-              "display": "https://cards.scryfall.io/display/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951",
-              "grid": "https://cards.scryfall.io/grid/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951",
-              "jpeg": "https://cards.scryfall.io/normal/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
-              "large": "https://cards.scryfall.io/large/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
-              "normal": "https://cards.scryfall.io/normal/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
-              "png": "https://cards.scryfall.io/png/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.png?1783916951",
-              "small": "https://cards.scryfall.io/small/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.jpg?1783916951",
-              "thumb": "https://cards.scryfall.io/thumb/back/4/f/4f7231f6-8adc-4a68-9984-e56b974c087b.webp?1783916951"
-            },
-            "mana_cost": "",
-            "name": "Aetherwing, Golden-Scale Flagship",
-            "object": "card_face",
-            "oracle_text": "Flying\nAetherwing's power is equal to the number of artifacts you control.\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
-            "power": "*",
-            "toughness": "4",
-            "type_line": "Legendary Artifact \u2014 Vehicle"
-          }
-        ],
-        "defense": null,
-        "loyalty": null,
-        "mana_cost": null,
-        "name": "Invasion of Kaladesh // Aetherwing, Golden-Scale Flagship",
-        "oracle_id": "bc6f4f73-e10c-44ae-926d-9e5f6ddc14be",
-        "oracle_text": null,
-        "type_line": "Battle \u2014 Siege // Legendary Artifact \u2014 Vehicle"
-      },
-      "Lightning Bolt": {
-        "card_faces": [
-          {
-            "artist": "Alix Branwyn",
-            "artist_id": "4f0a0e38-d74c-4e0b-ad91-fecccb1afa5d",
-            "illustration_id": "6967d2f3-9cd9-44fd-8843-c3a4eead6c52",
-            "mana_cost": "{1}{R}",
-            "name": "Emeritus of Conflict",
-            "object": "card_face",
-            "oracle_text": "First strike\nWhenever you cast your third spell each turn, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)",
-            "power": "2",
-            "toughness": "2",
-            "type_line": "Creature \u2014 Human Wizard"
-          },
-          {
-            "artist": "Alix Branwyn",
-            "artist_id": "4f0a0e38-d74c-4e0b-ad91-fecccb1afa5d",
-            "mana_cost": "{R}",
-            "name": "Lightning Bolt",
-            "object": "card_face",
-            "oracle_text": "Lightning Bolt deals 3 damage to any target.",
-            "type_line": "Instant"
-          }
-        ],
-        "defense": null,
-        "loyalty": null,
-        "mana_cost": "{1}{R} // {R}",
-        "name": "Emeritus of Conflict // Lightning Bolt",
-        "oracle_id": "5963eef1-1022-42b1-8a0c-fc9850bfc2a3",
-        "oracle_text": null,
-        "type_line": "Creature \u2014 Human Wizard // Instant"
-      },
-      "Liliana Vess": {
-        "card_faces": null,
-        "defense": null,
-        "loyalty": "5",
-        "mana_cost": "{3}{B}{B}",
-        "name": "Liliana Vess",
-        "oracle_id": "a6c05941-2cfb-4dac-a7c0-ab808187eb7c",
-        "oracle_text": "+1: Target player discards a card.\n\u22122: Search your library for a card, then shuffle and put that card on top.\n\u22128: Put all creature cards from all graveyards onto the battlefield under your control.",
-        "type_line": "Legendary Planeswalker \u2014 Liliana"
-      },
-      "Unholy Heat": {
-        "card_faces": null,
-        "defense": null,
-        "loyalty": null,
-        "mana_cost": "{R}",
-        "name": "Unholy Heat",
-        "oracle_id": "b23cba46-6ed2-442d-bc39-7c4933f6b083",
-        "oracle_text": "Unholy Heat deals 2 damage to target creature or planeswalker.\nDelirium \u2014 Unholy Heat deals 6 damage instead if there are four or more card types among cards in your graveyard.",
-        "type_line": "Instant"
+      "xmage": {
+        "compiled_classes": {
+          "Mage.Tests/target/test-classes/org/mage/test/magicai/MagicAiM03BattleOriginalTest$RecordingPlayer.class": "104fd24ca96910447cf2c0440f2d14c9e81485c48478de16279d7bc97c8fa86b",
+          "Mage.Tests/target/test-classes/org/mage/test/magicai/MagicAiM03BattleOriginalTest.class": "1243cdb0fc2cdd00ae1452c3621e170ddc347d9d90eced7db6a0753506187ed8",
+          "Mage/target/classes/mage/abilities/common/SiegeAbility.class": "12c765e5032a69569d7f26439bccd2ea43d0ae1d0b13cc72a826e90d495a5ef5",
+          "Mage/target/classes/mage/abilities/common/SiegeDefeatedEffect.class": "7532813d864e46d309f168306455b5e177edd7df18499aa3d2cbb0be47d444a8",
+          "Mage/target/classes/mage/abilities/common/SiegeDefeatedTriggeredAbility.class": "a42b2b14440ca0a0d18f2ee50ac7af193d3048fc8df683be1021c44667d8b719",
+          "Mage/target/classes/mage/abilities/effects/common/DamageTargetEffect.class": "f1eeef910ff2624df0f23ab5e31a5a781d71bdec2a82437d7a1468c92f7a6b6d",
+          "Mage/target/classes/mage/target/common/TargetAnyTarget.class": "39b6b23fb9cb92ec1cf10532b16c091027ed367a91e0d247abec6620970440cc",
+          "Mage/target/classes/mage/target/common/TargetCreatureOrPlaneswalker.class": "277271d27eba767a3284bce1d784922f4f51681fae39e14425e888545cf4a9c9"
+        },
+        "pristine": {
+          "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+          "original_files_checked": 42395
+        },
+        "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-b67a77db-e7453c4a8770b567/artifacts/m03/native-review-01/runs/xmage/original-02/receipt.json",
+        "sha256": "2161c6845630322133ed9e200ca32a4d52738e6f09cff1b0ef1ed45a17ea1747"
       }
+    },
+    "original": {
+      "checkpoints": 4,
+      "original_credit": "bounded exercised method only",
+      "original_method": "BattleDuelTest.testDefeatedStifle",
+      "whole_card_qualified": false
+    },
+    "pending": [
+      "Belenon successful back-face branch requires actual anthem/color-indicator companion closure",
+      "P03 Siege host forms/bot routing and battle combat destinations remain explicit ticket blockers"
+    ],
+    "qualifications_granted": 0,
+    "rust_outputs": {
+      "/home/aron/.t3/worktrees/Magic_AI/t3-b67a77db-e7453c4a8770b567/artifacts/m03/rust-authored-integrated/authoredDamageDomains.json": "c1342945c6b52f37efa511283942b96a14c13834917bb1708bba6ee692fb98fd",
+      "/home/aron/.t3/worktrees/Magic_AI/t3-b67a77db-e7453c4a8770b567/artifacts/m03/rust-original-integrated/testDefeatedStifle.json": "60c740236d7bd0b61b911a393ec21f5ee527576acdb7e5a78ffff19584f92501"
+    },
+    "status": "bounded M03 comparisons exact",
+    "validator_sha256": "6f5231a4bad84f318fa818b1fad4ef7217631cd5f085ada6634e02f0d894755b"
+  },
+  "compatibility": "schema42 remains source/content guarded; Cargo.lock change required re-emitting Rust recordings after U02 integration; no old evidence migration",
+  "desktop_ownership": {
+    "approved_filename_correction": "request/approval named decisions.rs; actual compiler match ui.rs corrected before applying same two arms",
+    "delta_against_accepted_main": "exactly two ui.rs counter-label arms; no policy edits",
+    "u02_boundary_and_packaging": "unchanged from f50f4da2"
+  },
+  "engine_source_hash": "8ea95992bd0df81db13b217483c610ab587c0f0d6a520b4ab93184e304e8ed1e",
+  "evidence_sha256": {
+    "artifacts/m03/comparison-integrated-final/comparison.json": "a1826b09726200de7307da190c666184999889e8fadbf5e50888270119dc52a3",
+    "artifacts/m03/desktop-exception-01/counter-labels.patch": "433ca4c15112452aad6867a4c6f79a3add47e9f74accab1118b6474177306e7c",
+    "artifacts/m03/desktop-exception-01/status-final.json": "f51120f069eb85a8e3d1a77cc6c70121ac7ad5c56af03b39fc080f386669b784",
+    "artifacts/m03/frozen-integrated/manifest.json": "6f98e914aa4a54eb73095adade3f9136df9228cb7a10f4cf1d4fdba1eff301bc",
+    "artifacts/m03/preservation-final/receipt.json": "26e264ea62fd8027eb154c58fac5ed137e0d2db8cdd9f459cea3977d0fb4dc77",
+    "artifacts/m03/source-integrated-final/source.json": "80ce8afb03f2c26e67b7ce999ea02ab042ff02f14fdca216a4d85d9a0a5f0ba1"
+  },
+  "focus": {
+    "display": "no host DISPLAY/WAYLAND_DISPLAY; explicit empty XDG runtime artifacts/m03/ui-workspace-01/runtime",
+    "host_workspace_and_focus": "unchanged; no compositor operations",
+    "manual_human_session_claimed": false,
+    "policy": "docs/TEST_FOCUS_POLICY.md",
+    "surface": "in-memory egui Harness and local AccessKit/egui event injection; no OS windows/global input"
+  },
+  "gui_parallel_failure": {
+    "receipt": "artifacts/m03/integrated-ui-01/receipt.json",
+    "status": "preserved; source inspection indicates process-wide ShutdownGuard interference between concurrent test applications; serial rerun passes; no U02 edits"
+  },
+  "oracle": {
+    "identities": {
+      "Boomerang Basics": "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+      "Explosive Impact": "5eae77d0-7653-4b07-a701-aabea13991bf",
+      "Gideon Jura": "7340dbcb-4b26-4038-be8c-a89e76294221",
+      "Grizzly Bears": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+      "Invasion of Belenon": "e462e78d-2d26-4a2d-8d8f-5f31abe5c924",
+      "Invasion of Kaladesh": "bc6f4f73-e10c-44ae-926d-9e5f6ddc14be",
+      "Jace Beleren": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+      "Lightning Bolt": "5963eef1-1022-42b1-8a0c-fc9850bfc2a3",
+      "Liliana Vess": "a6c05941-2cfb-4dac-a7c0-ab808187eb7c",
+      "Stifle": "b3b00911-ece7-4484-bc36-f211ce72b6cc",
+      "Unholy Heat": "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+      "Volcanic Island": "c718911c-c955-4eb9-9e16-be4bd49a4e4e"
     },
     "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
     "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00"
   },
-  "originals": [
-    {
-      "disposition": "pending: real Gideon activation/animation and Leyline prevention bypass; no primitive-only translation",
-      "engine": "xmage",
-      "executed": false,
-      "methods": [
-        "testGideonJuraNoPrevention"
-      ],
-      "path": "Mage.Tests/src/test/java/org/mage/test/cards/planeswalker/GideonTest.java",
-      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
-      "sha256": "67961afa2c627c23b7fc4dc5604a3bb31d0edba6395d9fad931626eb24d469f3"
-    },
-    {
-      "disposition": "pending: real Siege entry/protector, Impact damage, defeat trigger, transformed cast, Stifle and tokens; non-Siege fixture cannot replace these",
-      "engine": "xmage",
-      "executed": false,
-      "methods": [
-        "testDefeated",
-        "testDefeatedStifle"
-      ],
-      "path": "Mage.Tests/src/test/java/org/mage/test/cards/battle/BattleDuelTest.java",
-      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
-      "sha256": "f6aeab2c63723e80ea6983e67243f57988aa20da9806c74b427fa30bda939f22"
-    },
-    {
-      "disposition": "VEIL owner: retain real Liliana Vess +1 discard and -2 library search companions; M03 supplies genuine planeswalker state and signed loyalty-cost primitive only",
-      "engine": "xmage",
-      "executed": false,
-      "methods": [
-        "test_Human_CanTargetValid",
-        "test_Human_CantTargetInvalid",
-        "test_AI_MustTargetOnlyValid_1",
-        "test_AI_MustTargetOnlyValid_2"
-      ],
-      "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
-      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
-      "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6"
-    }
-  ],
+  "owned_source_sha256": {
+    "crates/mtg-cards/tests/m03_damage.rs": "cbaab660e3b23892c15947ddd3d16eb417475a5fc796847d1285ae2e6c8c8f25",
+    "crates/mtg-core/src/game.rs": "3bd47719594f63b9ddd3ccabbe1c47a2accabc67ed3409cda4cec773cdedc3ba",
+    "crates/mtg-core/src/game/characteristics.rs": "1b8d94b5fc35b5767f4fa91ab39d38b844b15a4f7d950ad5da383c3b520bdc86",
+    "crates/mtg-core/src/game/combat.rs": "440614ff6075351edf636b35c768957ceae21794718589f3eac480e9cad93746",
+    "crates/mtg-core/src/game/damageable.rs": "a134c5bf87dcb29358ee071e90d85306a140fe68c8c5fb84b6a196d296385d59",
+    "crates/mtg-core/src/game/damageable/tests.rs": "6a3ab918b4221fcec39c03b9539ae3d2a747943a8974f222a66adfc279d9d218",
+    "crates/mtg-core/src/game/damageable_shared_native_tests.rs": "424ef7acb0c0bea43d7512ab070f9a9bf620216165e2a2ae89a837d502077d28",
+    "crates/mtg-core/src/game/divided.rs": "cd86a6a0e8ccd6a0f86d52385f5bf139eba1bedc33b3cd6dd5ba6eb044bb7e52",
+    "crates/mtg-core/src/game/entries.rs": "ed01856a3d10995b9444c4c5ec3d984fb2c037c4c41852e496a3fa752a5b0979",
+    "crates/mtg-core/src/game/legends.rs": "abe0ce9bb8372ac702753db4168a421c900b3e130932189ee48ebf9b17868acd",
+    "crates/mtg-core/src/game/mana.rs": "5057206818fa236804af530262d495f5ad93a8897b31134b6f47763d8a00a92c",
+    "crates/mtg-core/src/game/opening.rs": "9c8098618b112da8c9003654cafda880e81d5f0188e77f5940715a22dc587d2f",
+    "crates/mtg-core/src/game/resolution.rs": "7cefec6cefab058de14f780a7f1fbe92a208ec91473532420d294f8a7de63275",
+    "crates/mtg-core/src/game/siege.rs": "85d8d84fa7322f1067e4018185aaa1c9fe88c114d550a8dcac6649792ba5b490",
+    "crates/mtg-core/src/game/siege/tests.rs": "c72204be7389fc340f9c9024363dcfcca20a7055a11615dbf2dd9ed34036fa29",
+    "crates/mtg-core/src/game/zones.rs": "615d5858174275d9a7004b23fd6bbde2ccfe487df191beea582f27bae2129ffe",
+    "crates/mtg-core/src/lib.rs": "7dbd0ade1c6f12cdc9c62ceff214d233768f1402e1558cd06ea7083a6d3aae3d",
+    "crates/mtg-desktop/src/ui.rs": "f0bc3294d459487d54e1e673ebaaffe92ae280175acbefc0bf88e45c6ed49571",
+    "crates/mtg-replay/src/rules.rs": "1f57b75c778afe9299656b25df2f2afe37eae478a27d9d1973eba6011f9475d0",
+    "crates/mtg-replay/tests/m03_damage.rs": "91977734ffd2a3269d7e1e47c6a8cd30ee044c144168178b6ae13e7020db16ab",
+    "crates/mtg-replay/tests/m03_originals.rs": "4a6d2a032414c94b166bb92a989d011c5ee01d53d8015bf117964d0274f1eadc",
+    "docs/M03.md": "ec324d814305ae701b3e62d72147b8f75a2269eb635c6fbe88e433951bf1a79c",
+    "docs/m03-validation-initial.json": "58262ed522c4e9f7ba388436adc2473c0bbd50c0bcc5fd68f8046b50fb769e16",
+    "fixtures/m03-native/authored/authoredDamageDomains.json": "229daffa9468839df0cb7704e773d41be16639578a6969571c8f2c243e19ecfb",
+    "fixtures/m03-native/domains-case.json": "001b5efcc235d463357f70a6e3229cead1c085586bc9456905e5a89c4bd7fea1",
+    "fixtures/m03-native/domains-definitions.json": "b5df395d5ba6a00a9e9b7de1a50e518fce857a92fbac62fd8f84e5254ab0f120",
+    "fixtures/m03-native/kaladesh-case.json": "7017594b3893c737dc6f3da8efc990243d38fea45a457353cd45e4ac19c93f32",
+    "fixtures/m03-native/kaladesh-definitions.json": "3434f75ca7de506cc6099e1d5cfefdf68f04e0f2399418781e167ce929ae50dd",
+    "fixtures/m03-native/originals/authoredDamageDomains.json": "229daffa9468839df0cb7704e773d41be16639578a6969571c8f2c243e19ecfb",
+    "fixtures/m03-native/originals/testDefeated.json": "7de1c2e9528cd4c2f7cc8d19552beece52bf55c74d82771310ad4b29031c0e25",
+    "fixtures/m03-native/originals/testDefeatedStifle.json": "73c27e647796a6870bf1fc34a14fc67976538383c0bf4a61e791921a3bb5af48",
+    "fixtures/m03/damage.json": "c93cb2441223954ad228ff3804e80c9782974250cc2b670e4a8e1fc5d2e0b454",
+    "tickets/parallel-implementation/m03-support-planeswalker-and-battle-damage-targets.md": "abee370ae0c825140a1367fc43e72c5dcf2eaa66f59be78517b912c0a144089f",
+    "tickets/parallel-implementation/m03a-validate-spell-damage-target-state-domain.md": "39b25bfa852f2c3fc9113dc2f1f92ad8ea60d20142a901a7fe41230b0f4d42f7",
+    "tickets/parallel-implementation/m03b-route-siege-casts-through-shared-host-decisions.md": "d7b84bc50a8dafc967ba7c6821f016ca8a37dab2731badee7cafb2f546078538",
+    "tickets/parallel-implementation/m03c-support-battle-and-planeswalker-combat-destinations.md": "5437819192159e19d2aa1764122d0818198823a4bf316aa0796ceb6c73f8d4db",
+    "tickets/parallel-implementation/m03d-close-successful-siege-original-companions.md": "c74e6ff74764b4dc7e28ba5c749c5bf75447ff3cad71e700ded5646897dcdaed",
+    "tools/m03-adapters/forge/MagicAiM03DamageDomainsTest.java": "03e82af21cb72b609f2556f30d5dba3f54050a4a6c79c8476b1478de24a6b48e",
+    "tools/m03-adapters/xmage/MagicAiM03BattleOriginalTest.java": "57d49c2a678ebbc8c0f5a195bbb848a44e0eaf570a78427ed7dc1ac2805ef389",
+    "tools/m03_source_receipt.py": "7ed4b625db13b2b84ce4c6f189121c3f45d2923b17a5ce33de0aac622cdbf664",
+    "tools/run_m03_forge.py": "a7ecbc4cd6db92be4bc758e9e5a1e253af1fedd305339a7a1ab6ea6674adde7a",
+    "tools/run_m03_originals.py": "e205b5132a14b4c3609ca0b57b69aedf7375762cb1ade82585e1919a57a4f918",
+    "tools/test_m03_native.py": "a6711a58dc15e468a37652377ca32e1902abe94c6f0425cf631c7c8c860fc735",
+    "tools/verify_m03_native.py": "6f5231a4bad84f318fa818b1fad4ef7217631cd5f085ada6634e02f0d894755b"
+  },
+  "preservation": {
+    "changed": 0,
+    "checked_files": 1334695,
+    "historical_original_paths_written": [],
+    "initial_evidence_files_unchanged": 16,
+    "initial_validation_retained": "docs/m03-validation-initial.json",
+    "receipt": "artifacts/m03/preservation-final/receipt.json"
+  },
   "qualifications_granted": 0,
+  "remaining_tickets": [
+    "m03a-validate-spell-damage-target-state-domain.md (review only)",
+    "m03b-route-siege-casts-through-shared-host-decisions.md",
+    "m03c-support-battle-and-planeswalker-combat-destinations.md",
+    "m03d-close-successful-siege-original-companions.md"
+  ],
+  "remote_actions": [],
+  "retained_failed_receipts": {
+    "artifacts/m03/forge-review-01/runs/forge/authored-01/receipt.json": {
+      "exit_code": 1,
+      "sha256": "20c4973bd629f3c26153a64f96c6b15bd0c72c44a98ada483175df60cfdeb6aa"
+    },
+    "artifacts/m03/integrated-python-all-01/receipt.json": {
+      "exit_code": 1,
+      "sha256": "196aa166225b1c4fa76c03a2f3991b1dd560434296fb1fe1e12d08a361ab9b1b"
+    },
+    "artifacts/m03/integrated-python-all-02/receipt.json": {
+      "exit_code": 1,
+      "sha256": "84f257d96b14a56a5e78babe65ddad881dd295038dba3edea727fa4c6da25fa2"
+    },
+    "artifacts/m03/integrated-ui-01/receipt.json": {
+      "exit_code": 101,
+      "sha256": "72f22fae6851ad95c311eecd0d825df2778fe12375fdae9c8b31db3dec843c98"
+    },
+    "artifacts/m03/native-review-01/runs/xmage/original-01/receipt.json": {
+      "exit_code": 1,
+      "sha256": "e2eab25650a09c321df5cd48bd374f76f8b654ec45094442eae0d80c43af3495"
+    },
+    "artifacts/m03/review-core-cards-replay-01/receipt.json": {
+      "exit_code": 101,
+      "sha256": "eb8f63d4ad55d83c7a421c69191351a18c4838d01c424680c413a41383b79234"
+    },
+    "artifacts/m03/review-python-all-01/receipt.json": {
+      "exit_code": 1,
+      "sha256": "83766eae2d11fa6e01478f4254495d2b1fc087b2d1baa29e1c27718c7fdc9135"
+    },
+    "artifacts/m03/review-python-all-02/receipt.json": {
+      "exit_code": 1,
+      "sha256": "1963ff758ddf07834b78c69c0b70f11b4ef64ee47f330b4b87e3873b87797525"
+    },
+    "artifacts/m03/review-python-all-03/receipt.json": {
+      "exit_code": 1,
+      "sha256": "045787c9f9695311388623d3a36231f648a616a4e2cbc0315f53ac05e28e9176"
+    },
+    "artifacts/m03/review-python-all-04/receipt.json": {
+      "exit_code": 1,
+      "sha256": "9967d346cafeebc252a06d396001e546db2d7f6d8a039eca5901c3c777aed148"
+    },
+    "artifacts/m03/review-python-all-05/receipt.json": {
+      "exit_code": 1,
+      "sha256": "00318ac38fb2a77950ccdab38d03b5dccedca3132bb48fc577c3d8184fd57319"
+    },
+    "artifacts/m03/review-replay-original-01/receipt.json": {
+      "exit_code": 101,
+      "sha256": "18ef0dfdc0163bd21da2da022f41e3eb1f6521b9b80b2fb4664d9cb81db75d0e"
+    },
+    "artifacts/m03/review-ui-01/receipt.json": {
+      "exit_code": 101,
+      "sha256": "f5af3840828edf6938887b531fe43cb7097e0f14df97cef1b637b0e04bae605a"
+    }
+  },
   "rules": {
     "paragraphs": [
       "606. Loyalty Abilities",
@@ -382,79 +482,80 @@
     "path": "data/rules/MagicCompRules-20261106.txt",
     "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
   },
-  "scope_limitations": [
-    "No Liliana or library search implementation; VEIL owns real original companion closure",
-    "Battle definition is explicitly non-Siege; Siege defeat/protector/transformed casting and original comparisons remain pending",
-    "No card qualification or acceptance promotion"
+  "source_binding_limit": "early failed Cargo receipts retain base HEAD/logs, not frozen dirty source snapshots; passing probes bind compiled source/fixtures and final frozen binaries",
+  "source_pins": [
+    {
+      "disposition": "pending: real Gideon activation/animation and Leyline prevention bypass; no primitive-only translation",
+      "engine": "xmage",
+      "execution_receipts_separate": true,
+      "methods": [
+        "testGideonJuraNoPrevention"
+      ],
+      "path": "Mage.Tests/src/test/java/org/mage/test/cards/planeswalker/GideonTest.java",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "sha256": "67961afa2c627c23b7fc4dc5604a3bb31d0edba6395d9fad931626eb24d469f3"
+    },
+    {
+      "disposition": "pending: real Siege entry/protector, Impact damage, defeat trigger, transformed cast, Stifle and tokens; non-Siege fixture cannot replace these",
+      "engine": "xmage",
+      "execution_receipts_separate": true,
+      "methods": [
+        "testDefeated",
+        "testDefeatedStifle"
+      ],
+      "path": "Mage.Tests/src/test/java/org/mage/test/cards/battle/BattleDuelTest.java",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "sha256": "f6aeab2c63723e80ea6983e67243f57988aa20da9806c74b427fa30bda939f22"
+    },
+    {
+      "disposition": "VEIL owner: retain real Liliana Vess +1 discard and -2 library search companions; M03 supplies genuine planeswalker state and signed loyalty-cost primitive only",
+      "engine": "xmage",
+      "execution_receipts_separate": true,
+      "methods": [
+        "test_Human_CanTargetValid",
+        "test_Human_CantTargetInvalid",
+        "test_AI_MustTargetOnlyValid_1",
+        "test_AI_MustTargetOnlyValid_2"
+      ],
+      "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6"
+    }
   ],
-  "source_base": "449a527dc61e44ab103f0f6fc1411f1e0bcbc9ae",
-  "source_receipt_repeat_equal": true,
-  "source_sha256": {
-    "crates/mtg-cards/tests/m03_damage.rs": "16563d8a37b7605b29977d039e1241e46f00a45f5d9d22bd886accbe462ca2c1",
-    "crates/mtg-core/src/game.rs": "bec90625c268b9117418c483cbc83d8d3906113228e90d45b6c9168fd12152ff",
-    "crates/mtg-core/src/game/amass.rs": "c69f26d791857a49b327d36dbf3e15f1cf21e8bc1263554072a22e181820547b",
-    "crates/mtg-core/src/game/amass/tests.rs": "7a402b90906ad7c0b62f24bf92c80bc8f0d1b40fb55243a05d477d6d31da6a8b",
-    "crates/mtg-core/src/game/artifacts.rs": "c3f795dae1af00e400df14bd628e3b22bfbf3ef40d9a8b02f492130e391d59c4",
-    "crates/mtg-core/src/game/casting.rs": "a9cbf558c9dbf9bd26ac0994cde0510f944f43cc868d8598ec941f32777f6181",
-    "crates/mtg-core/src/game/characteristics.rs": "e83a9fb3d52b8f26a699173d4f995f646b61810e27d79e968f9fdbdf79b470ca",
-    "crates/mtg-core/src/game/classes.rs": "33915c29be400d2593c3d0a41398420d30cf540a3ede9cf97baa34e61a27f27f",
-    "crates/mtg-core/src/game/combat.rs": "440614ff6075351edf636b35c768957ceae21794718589f3eac480e9cad93746",
-    "crates/mtg-core/src/game/combat_triggers.rs": "9cf02fc350f31f3c5f99432a041dcce3e886fae929f41aff59a026a3811eac92",
-    "crates/mtg-core/src/game/control.rs": "4c64f53c1a5e5bc8750f4f936fb5aba345a61940a50bf02f18f2c9aa404d54ff",
-    "crates/mtg-core/src/game/countering.rs": "200dea040c80e180fa78c0d5cd43421e4baf645a43afc6e9e8d3d1e1e0a8a5a3",
-    "crates/mtg-core/src/game/countering_shared_native_tests.rs": "44a76d6b50fc70076d3af60a7e825c9edaa7f3adf5b052021a963c3cbd765d62",
-    "crates/mtg-core/src/game/countering_tests.rs": "6713271a0df10efa022fae8e51291a8f2720567e2ad1e5b923f62ce768105937",
-    "crates/mtg-core/src/game/damageable.rs": "1a416a5c8a8e6b2e4de60fa9ffbe0115ee0d98c5d932262cb12238f101ec74c2",
-    "crates/mtg-core/src/game/damageable/tests.rs": "e3dd94ece5cfd2712454692884a11ab51558c943e9631e7c77c43433675dd7cc",
-    "crates/mtg-core/src/game/deaths.rs": "9d7a84cf5fef4eb31e43e29d42bb854decdeebc8cf55214e146a7c6cf63a23a1",
-    "crates/mtg-core/src/game/deaths/tests.rs": "5f2faeaeb1b2f4dd135a31776edcc801a58a91e6686da72e780a28a15e3d7623",
-    "crates/mtg-core/src/game/definitions.rs": "ae8a601aad66630cee35e1cfa2d9843f9f893a522a1e52be08da8df8fc478df5",
-    "crates/mtg-core/src/game/destruction.rs": "abe193f66c60fa5118411736f171138c773387294a27b1a67d8302c0b5ad4392",
-    "crates/mtg-core/src/game/destruction/tests.rs": "00bf64a32465c66bfbdb18c4b217c7005cb85039dce614396177743c881b1c8b",
-    "crates/mtg-core/src/game/devour.rs": "ac847fba98a32928abf30b02723f54a43cf62055571029ee7fb585caa8e1d559",
-    "crates/mtg-core/src/game/devour/tests.rs": "a42b4cbb222807067b38e5c3f75ef6f954fcb79128914d8e2917fffea1d1c810",
-    "crates/mtg-core/src/game/divided.rs": "cd86a6a0e8ccd6a0f86d52385f5bf139eba1bedc33b3cd6dd5ba6eb044bb7e52",
-    "crates/mtg-core/src/game/draws.rs": "309c67b0fb0af7d77b012b6925d56f78b262957755732a47755504161033de77",
-    "crates/mtg-core/src/game/draws/tests.rs": "1abe771eda9bfa7086be69a6b8c3c1d44f004364d28d84a613acaf6b60e0f8bb",
-    "crates/mtg-core/src/game/entries.rs": "dd96b1a5c1665cb618052b28997f06bd85a458ee674d6afe20b800265f7eb114",
-    "crates/mtg-core/src/game/entries/tests.rs": "5e8e43faa396dcc42213e3a5225f102cd62d01e65d8f389d3d1a9d55bc336ce3",
-    "crates/mtg-core/src/game/equipment.rs": "145132610bee0f06ad8329ef6ecd63cd9ca586567bd354c1da3d054aa863ee36",
-    "crates/mtg-core/src/game/lands.rs": "8d2a18930759e1b3e84b5d45298d5bdb1d9c1d0d4bf6b8caa458016a9fb4a646",
-    "crates/mtg-core/src/game/legends.rs": "f5f96350ba48d356eedc73e166349b2f779ed5a8e1b85b2feea6cc29784137cc",
-    "crates/mtg-core/src/game/life.rs": "7aa357e7a98b481a959659771a33c0487c0d73a26885eee019f4ea60b4fe8a5e",
-    "crates/mtg-core/src/game/mana.rs": "5057206818fa236804af530262d495f5ad93a8897b31134b6f47763d8a00a92c",
-    "crates/mtg-core/src/game/mana/tests.rs": "dbc6db8513dbb9e7b984fc7a822bd45713e036076bc7469a4a472641dfa7964b",
-    "crates/mtg-core/src/game/mills.rs": "f23c2404081c73d0593998e293fc278607dab1de2d1091d704e10e9b66d7aa3d",
-    "crates/mtg-core/src/game/mills/tests.rs": "18487ab136665a8eb99b529b6e9dd0778ff1aef381356720f5113dcf5415bf8d",
-    "crates/mtg-core/src/game/named.rs": "39a6fd4236c165ba846ee47bd289396099a7ad00a437c1718bc1117aa1c0e80f",
-    "crates/mtg-core/src/game/named_search.rs": "78114ce3de4f43a988cc1a4788f5d31bcfdf90daf6ec248a42a25085055217b8",
-    "crates/mtg-core/src/game/opening.rs": "bb3455c4860d98b40d2b8916c9d0c04ac231285b3130a825300e3fe4d647985d",
-    "crates/mtg-core/src/game/payments.rs": "407472bc26d21bc6b20f9eaffb58f956793d41fd01ad155200531b15d19036f8",
-    "crates/mtg-core/src/game/payments/tests.rs": "71830fcb915c2569a22fa21c108efde9731582807722ae22655ab9f2d32b1964",
-    "crates/mtg-core/src/game/permissions.rs": "0f65de1d21653b48fb741a1e86f69c3f25c1df4246b48b6e8ab0f4351323c155",
-    "crates/mtg-core/src/game/permissions/tests.rs": "f5ebb5dffe94f8057b376a310139b1dec9157be6604ccc1a3f0489d9dbaa94a5",
-    "crates/mtg-core/src/game/phase_triggers.rs": "32fb8a34a22631a9f8da87138487addc1e03cd754070e3aa2a63d694b6680ea5",
-    "crates/mtg-core/src/game/phase_triggers/tests.rs": "e30a213da5b71584157fed31d9a8db48d6aab2982b7455928880f3f06c16b10f",
-    "crates/mtg-core/src/game/phyrexian.rs": "f16452d79bc2750a224ade90dd1d59129fbdc65ba131b3b968afb62770b6eb25",
-    "crates/mtg-core/src/game/phyrexian/tests.rs": "3400a1c9cb6a428e03438d60bef0093921380fa72e281f1fbdc63f77efb042a9",
-    "crates/mtg-core/src/game/radiation.rs": "299431f6513d2a11da45fb3824020b0305e8f6e4a8e3d7da78a7acec138b68e1",
-    "crates/mtg-core/src/game/radiation/tests.rs": "54fede449fdc3df352553d98a4ecf749b1c216bbe3ccb9b3a396b4a95a25df2b",
-    "crates/mtg-core/src/game/replicate.rs": "c675ada7f0884be102cefc66eae05d50365070d7328d85abd0090a59b224b6ee",
-    "crates/mtg-core/src/game/resolution.rs": "8228c47fc1776fd8884bc4667b3ef41ff0fa81f17028331f48c909c0f8298aee",
-    "crates/mtg-core/src/game/sacrifice.rs": "cf2469639329707a5acd7b02266663e4a38355d0b0ec052993f2f5e74b6ff1f6",
-    "crates/mtg-core/src/game/sacrifice/tests.rs": "d365bf987cf538af36782cbb6af103771d58fbea4b1071a083060041d479078e",
-    "crates/mtg-core/src/game/targeting.rs": "54bfa3d00545f3560edbfd768ce378362d9b534556e5dd0849a90265ff40a054",
-    "crates/mtg-core/src/game/targeting_shared_native_tests.rs": "34a8cdb5a00d149dd24572d4d87fe0a764d17d87a541522e833c12f451b8e638",
-    "crates/mtg-core/src/game/targeting_tests.rs": "389e06775c64e0dc17527533d914393c7a0427183677bad28352ce5332197a3b",
-    "crates/mtg-core/src/game/triggers.rs": "f5cb15d3a506384341f2da95cf381220b5f894c8862a8b0e69dc659a11e0409b",
-    "crates/mtg-core/src/game/turns.rs": "8c17425899fa65c2f2ff2397e7f798086e4713b6700fdb52eca3eb6651367293",
-    "crates/mtg-core/src/game/zones.rs": "bf0ced07b0ca8fa83ba6f0d28258f571e99ede7fa75f4a810c9c5966d70dce7d",
-    "crates/mtg-core/src/game/zones/tests.rs": "7f5ccd9c51c14978aa4c4e603f9c78f4a316dccd5b22de04e65bb3b52159e5ed",
-    "crates/mtg-core/src/lib.rs": "7dbd0ade1c6f12cdc9c62ceff214d233768f1402e1558cd06ea7083a6d3aae3d",
-    "crates/mtg-replay/src/rules.rs": "4edf2ba779a1397d955393403b5b6f87f8efdee16e868246e35913ff78e48558",
-    "crates/mtg-replay/tests/m03_damage.rs": "54603e2905536c21c5fc20298706e979e4bb4719c21cb90e6798f635dc08ab7a",
-    "fixtures/m03/damage.json": "c93cb2441223954ad228ff3804e80c9782974250cc2b670e4a8e1fc5d2e0b454",
-    "tools/m03_source_receipt.py": "a5fa2391926433b920ce1711a64b03aa7a5f253d5c59f06e33afbc6709f97882"
+  "stable_veil_api": {
+    "byte_identical_since": "8b8b2ee",
+    "function_sha256": "7d1e9959688cbfd03d19c80d66c4592d9d24e8f72027df64689bc4ad9ae81444",
+    "path": "crates/mtg-core/src/game/damageable.rs",
+    "semantics": "positive add, negative exact payment, no SBA; wrong type/zone/stale IllegalObject; insufficient/overflow Payment; failures atomic",
+    "signature": "mtg_core::game::pay_loyalty_cost(&Definitions, &mut State, ObjectId, i16) -> Result<(), game::Error>",
+    "veil_owns": "activation metadata/actions/timing/controller/once-per-turn/Liliana Vess/search; do not duplicate planeswalker state"
   },
-  "status": "source inspection only; no native execution or qualification"
+  "status": "M03A implemented/validated, parent review required; full M03 blocked on M03B/M03C/M03D",
+  "unapplied_retrospective_acceptance_changes": [],
+  "validation_scope": {
+    "added_m03_rust_tests": 20,
+    "integrated_clippy": "workspace/all-targets including mtg-desktop/gui-tests, -D warnings passed",
+    "integrated_core_desktop_replay": {
+      "failed": 0,
+      "ignored_child_helper_entrypoints": 8,
+      "passed": 328
+    },
+    "integrated_fmt": "passed",
+    "integrated_python": {
+      "failed": 0,
+      "includes_u02_independent_safety_tests": 6,
+      "passed": 442
+    },
+    "integrated_selected_gui": {
+      "failed": 0,
+      "passed": 12,
+      "test_threads": 1
+    },
+    "preintegration_default_workspace": {
+      "failed": 0,
+      "ignored": 0,
+      "note": "Not claimed as a full workspace run after the accepted U02 main delta",
+      "passed": 663
+    }
+  }
 }

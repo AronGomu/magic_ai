@@ -34,7 +34,9 @@ def receipt(reference_root):
         ('Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java', ['test_Human_CanTargetValid', 'test_Human_CantTargetInvalid', 'test_AI_MustTargetOnlyValid_1', 'test_AI_MustTargetOnlyValid_2'], 'VEIL owner: retain real Liliana Vess +1 discard and -2 library search companions; M03 supplies genuine planeswalker state and signed loyalty-cost primitive only'),
     ]:
         path = reference_root / 'xmage' / relative
-        text = path.read_text()
+        pinned_bytes = subprocess.check_output(['git', '-C', str(reference_root/'xmage'), 'show', '688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:' + relative])
+        assert path.read_bytes() == pinned_bytes, 'reference working bytes differ from pinned original: ' + relative
+        text = pinned_bytes.decode()
         assert all('void ' + m + '(' in text for m in methods)
         refs.append(dict(engine='xmage', revision=subprocess.check_output(['git', '-C', str(reference_root/'xmage'), 'rev-parse', 'HEAD'], text=True).strip(), path=relative, sha256=sha(path), methods=methods, disposition=disposition, execution_receipts_separate=True))
     assert all(r['revision'] == '688ee53a9a2dc4646bf0588cd900f2ab91ca45e8' for r in refs)
