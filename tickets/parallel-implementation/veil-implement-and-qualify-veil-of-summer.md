@@ -101,3 +101,25 @@ originals have related-owner or justified unrelated dispositions, not silent
 translation credit. The ticket and whole-card qualification **remain open**.
 No Cargo/rustc/Maven/Qt compilation, graphical input, focus/workspace change,
 subagent, main merge or remote PR occurred.
+
+## M03-coordinated exact-original preparation — 2026-11-17
+
+M03 exclusively owns the foundational planeswalker/battle target/state/loyalty-SBA
+seam. VEIL companion runtime implementation waits for stable parent integration;
+this follow-up edits no Rust/core/card code, native adapters, Cargo manifests or
+the retained 12-case authored scenario inputs. No build or subagent was started.
+
+Three exact-original preparation contracts now preserve original source helper
+calls, setup, timing and assertions with pinned method/class/framework/companion
+and historical receipt/JUnit hashes. AI attribution separates a historical
+loyalty3 assertion from the unobserved but expected -2 action; a new native action
+trace is required before native-choice replay in Rust can receive exactness credit.
+A scripted -2, local bot policy or authored grant fixture cannot substitute.
+Preparation/semantic gates always report zero original translation credit and
+execution unverified. Six post-M03 companion test contracts cover the future
+signed activation/discard/private-search seam without racing foundation work.
+
+All three required originals remain blockers; no original scope was narrowed and
+no completion/qualification was claimed. Current coordination, validation commands
+and evidence are in [the report](../../docs/VEIL_ORIGINAL_CLOSURE.md) and
+[contract readiness receipt](../../docs/veil-original-contract-readiness.json).

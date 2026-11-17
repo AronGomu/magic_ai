@@ -110,8 +110,8 @@ ordinary/rejected-inspected recording equality and bot decisions remain unexecut
 methods to pinned full-source/method hashes and individual applicability decisions.
 Three methods actually cast Veil and remain **required exact translations**:
 Veil opponent/player hexproof, own-source self-targeting, and Liliana/Veil native
-AI behavior. The latter asserts loyalty **3** (-2 activated), despite its “no
-activated abilities” comment. No authored substitute is credited.
+AI behavior. The latter asserts final loyalty **3**, despite its “no activated abilities”
+comment; -2 is an inferred expected action requiring a new native action trace. No authored substitute is credited.
 
 The smallest legitimate companion implementation boundary is specified in order:
 real planeswalker/loyalty state and SBAs; signed, per-object/turn loyalty activation
@@ -120,8 +120,8 @@ library search/shuffle/top; bounded real Liliana +1/-2 and in-hand companion
 characteristics. These companions are **not implemented** in this branch. A fake
 artifact named Liliana or a direct discard/loyalty fixture transition is excluded.
 The other twelve have explicit related-owner or justified unrelated dispositions,
-not translation credit. Whole-card/ticket completion remains blocked by the three
-required original closures unless parent explicitly accepts narrower scope.
+not translation credit. Whole-card/ticket completion remains blocked by the three required original
+closures; no scope reduction is authorized.
 
 ## Non-native checks actually executed
 
@@ -179,3 +179,26 @@ equality; common host fixture plumbing could reduce copied harness code; BUILD
 wrappers could gain a coordinator-owned preflight token. These remain proposals,
 not changes to orchestration/CI. Preserve ignored ticket artifacts before retiring
 the checkout. Parent retains acceptance authority; the ticket remains open.
+
+
+## M03 ownership handoff and exact-original preparation
+
+M03 owns the core planeswalker/battle target/state/loyalty-SBA foundation. This
+follow-up changes no Rust/core/card runtime, Cargo manifest, native adapter or
+existing authored scenario. VEIL activation/discard/search/companion work waits
+for parent to integrate M03's stable seam. The twelve-case authored execution
+pipeline remains prepared for the exclusive BUILD slot, without new execution
+credit or changes to its retained input bytes.
+
+Three exact-original preparation fixtures now bind original setup/helper/timing/
+assertion directives, real companion/framework source hashes, historical JUnit
+passes and future actual-event obligations. Native AI expected versus observed
+attribution is explicit. Read-only preparation and semantic gates cannot certify
+execution, and all three original methods remain blockers. Six independent
+post-M03 reusable companion test contracts are prepared without editing M03 files.
+See `docs/VEIL_ORIGINAL_CLOSURE.md` and `docs/veil-original-contract-readiness.json`.
+
+After M03 is integrated, re-check the existing compiled-source list against the
+new foundation before building the authored probe; a changed source/module set
+must update compile-time bindings honestly and receives fresh receipts. This
+follow-up does not preempt M03's interface or claim its implementation state.

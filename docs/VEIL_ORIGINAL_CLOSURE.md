@@ -3,7 +3,8 @@
 No original translation is credited by authored Veil traces. This document replaces
 “companions pending” as an unspecified task with concrete requirements and bounded
 applicability decisions. Every source/method and disposition is bound in
-`data/references/veil-implementation-dispositions.json`. Qualification stays open.
+`data/references/veil-implementation-dispositions.json`. Qualification stays open. M03 owns the foundational domain; no companion runtime
+implementation starts in this lane until its stable seam is integrated by parent.
 
 ## Required exact translations
 
@@ -18,10 +19,12 @@ from a resolving ability countered by the rules. Compare loyalty, hands, graveya
 the actual source/controller identity and target decisions, not just counts.
 
 `HexproofTest.test_AI_MustTargetOnlyValid_2` directly casts Veil during upkeep.
-Its complete assertions require no discard, Liliana loyalty **3**, and actual
-native AI selection of **-2**, despite its comment saying “no activated abilities.”
-Keep that discrepancy visible: the assertions, source and resulting actions are
-authoritative. The fixture contains Balduvian Bears, Matter Reshaper, Swamp,
+Its complete source assertions require no discard and Liliana loyalty **3**,
+despite its comment saying “no activated abilities.” A -2 selection is the
+expected explanation, not an action observed in the historical JUnit receipt.
+A new exact native action trace must establish it before Rust replays that choice.
+Keep that discrepancy visible: source assertions are authoritative; new observed
+actions need their own execution provenance. The fixture contains Balduvian Bears, Matter Reshaper, Swamp,
 Mountain and Forest. Matter Reshaper's death trigger and Bears' combat text are
 not exercised (both remain in hand); exact characteristics/hidden-hand choices
 are still required. Implementing their unused death/combat abilities is not a
@@ -33,9 +36,11 @@ execute those operations with the real companions, this required method is open.
 
 ## Smallest legitimate companion seam
 
-The current engine has a Planeswalker card-type tag and damage target TODO, but no
-planeswalker definition, loyalty objects/costs, loyalty activation decisions or
-unrestricted target-player discard. Giving an artifact the name Liliana, using
+At this lane's inherited checkpoint, the foundational planeswalker definition,
+loyalty state/SBAs and target domain were absent. **M03 now owns that foundational
+work**. This lane must not duplicate it or edit overlapping core files. Its future
+loyalty activation, unrestricted discard and private search work waits for the
+parent-integrated stable M03 seam. Giving an artifact the name Liliana, using
 Bauble's look ability, or directly changing loyalty/hand contents would be a
 substitution. None is admitted as an exact translation here.
 
@@ -43,13 +48,14 @@ Implement these reusable pieces in order, with corresponding ordinary Session,
 Worker, replay, observation and source identity checks. This is a concrete next
 implementation boundary, not an approved waiver or whole-engine rewrite:
 
-1. A `Definition::Planeswalker` with real {3}{B}{B}, Legendary/Liliana metadata,
+1. **M03-owned foundation; dependency contract only, no VEIL implementation now.**
+   A `Definition::Planeswalker` with real {3}{B}{B}, Legendary/Liliana metadata,
    starting loyalty 5 and a typed list of loyalty abilities. Add a genuine
    `Loyalty` permanent counter kind. Entering/resetting objects applies starting
    loyalty; zero-loyalty SBAs, damage and actual counter observations use the
    shared state/zone paths. Initial battlefield fixtures get the same starting
    loyalty. Do not implement it as an extra creature/artifact type.
-2. A loyalty activation action/prompt whose source is an exact battlefield ID.
+2. **VEIL only after the stable M03 seam is integrated.** A loyalty activation action/prompt whose source is an exact battlefield ID.
    Enforce actor=current controller, active-player sorcery timing, empty stack,
    one loyalty activation per permanent per turn, signed loyalty costs and
    atomic validation before cost. Save ability controller and source-card colors
@@ -76,8 +82,9 @@ implementation boundary, not an approved waiver or whole-engine rewrite:
    original methods by name with exact native comparisons; only executed receipts
    can change `rust_translation`/`shared_native_comparison` statuses.
 
-These changes are **not yet implemented**. They require a broader shared
-planeswalker/loyalty boundary than Veil's card/history work. The feature-gated
+VEIL companion changes are **not yet implemented**; this lane makes no claim
+about M03's current working state. Parent integrates M03 before overlapping
+companion implementation starts. The feature-gated
 qualification transition helpers implemented in this branch are for authored
 native fixtures only; they intentionally cannot activate loyalty, discard a card
 or manufacture original-method results. Original closure is not slot-ready and
@@ -96,3 +103,47 @@ Peace Talks' attack prohibition, spells/activated-only distinction and next-turn
 duration are outside Veil's text. Loxodon Smiter's printed static prohibition is
 not Veil's resolving player rule. The three-Bolt AI log method has no hexproof or
 Veil effect at all. The table retains their original pending statuses separately.
+
+
+## Exact fixture and provenance preparation — M03 coordination
+
+`fixtures/veil-original/contracts/` contains one immutable preparation contract
+for each of the three required methods. These are not schema-5 executable Rust
+fixtures yet: they preserve the original native helper calls in order, with exact
+arguments, and name the runtime trace obligations that the real companion seam
+must eventually execute. They do not add mana, choices, library contents, phase
+jumps, direct loyalty changes or a fake Liliana to make an original pass.
+
+Each binds the pinned original method/full class, native helper implementations,
+real companion sources, original JUnit and historical run receipt. The framework's
+actual initial state/randomness/private library choices must be captured in a
+future run; no guessed default deck or authored initial state receives exactness
+credit. The opponent and own-source `activateAbility` overload internally delegates
+to a computer player; a queued target attempt is not evidence that an ability
+activated or that a loyalty cost was paid. Those traces must distinguish attempt,
+legality, actual activation, resolution and discard.
+
+The AI method binds its real `aiPlayStep` call at turn-one precombat main, after
+player B's upkeep Veil. Historical evidence proves final assertion success only.
+New xmage action evidence must capture native AI choosing -2; the Rust exact
+translation can replay that **observed** native choice with its native witness
+hash and explicit origin. Local policy performance is a separate run with separate
+attribution. Neither a scripted native -2 nor local-bot choices can be relabeled
+as the native AI original. A prospective Forge counterpart is authored, because
+these three originals are XMage methods.
+
+`verify_veil_original_contracts.py` revalidates preparation contracts and saved
+original passes read-only. Its semantic witness checker rejects missing/reordered
+events, missing original assertions, direct fixture edits and bad attribution,
+but always reports `execution_verified: false` and zero translation credit.
+It is deliberately not the future exact runtime provenance verifier. It always
+keeps the M03 seam, real companion runtime, and exact original execution/host/
+replay evidence as blockers. Matching final counts or the 12 authored Veil traces
+cannot clear those blockers.
+
+`fixtures/veil-original/companion-test-contracts.json` specifies post-M03 tests
+for signed costs/use-once/timing/atomicity, own versus opposing black targeting,
+target-player choice across the full hand including lands, private mandatory
+unqualified search, shared-tape shuffle then chosen-card top, and ordinary host/
+replay boundaries. It binds native discard/search sources. These test contracts
+are pending implementation/execution and allow no direct-state shortcuts.

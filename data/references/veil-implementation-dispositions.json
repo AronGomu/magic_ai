@@ -86,7 +86,9 @@
       "veil_applicability": "required-exact-translation",
       "required_for_veil_original_closure": true,
       "closure_plan": "docs/VEIL_ORIGINAL_CLOSURE.md",
-      "acceptance": "Must execute exact setup/timing/actual loyalty or AI action/discard assertions; no fixture substitute. Whole-card gate remains open."
+      "acceptance": "Must execute exact setup/timing/actual loyalty or AI action/discard assertions; no fixture substitute. Whole-card gate remains open.",
+      "translation_contract": "fixtures/veil-original/contracts/veilOfSummerControllerCanTargetThemselfTest.json",
+      "runtime_dependency": "Stable M03 foundation must be integrated before VEIL loyalty activation/discard/search companion work"
     },
     {
       "original_class": "org.mage.test.cards.targets.HexproofPlayerTest",
@@ -106,7 +108,9 @@
       "veil_applicability": "required-exact-translation",
       "required_for_veil_original_closure": true,
       "closure_plan": "docs/VEIL_ORIGINAL_CLOSURE.md",
-      "acceptance": "Must execute exact setup/timing/actual loyalty or AI action/discard assertions; no fixture substitute. Whole-card gate remains open."
+      "acceptance": "Must execute exact setup/timing/actual loyalty or AI action/discard assertions; no fixture substitute. Whole-card gate remains open.",
+      "translation_contract": "fixtures/veil-original/contracts/veilOfSummerOpponentCantTargetTest.json",
+      "runtime_dependency": "Stable M03 foundation must be integrated before VEIL loyalty activation/discard/search companion work"
     },
     {
       "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
@@ -241,7 +245,9 @@
       "required_for_veil_original_closure": true,
       "closure_plan": "docs/VEIL_ORIGINAL_CLOSURE.md",
       "acceptance": "Must execute exact setup/timing/actual loyalty or AI action/discard assertions; no fixture substitute. Whole-card gate remains open.",
-      "assertion_comment_disagreement": "Comment says no activated abilities, but source asserts loyalty 5-2. Actual native AI -2 action/loyalty3 must be preserved."
+      "assertion_comment_disagreement": "Source comment says no activated abilities, but original asserts final loyalty 5-2. Historical JUnit confirms that assertion only; a new exact native trace must capture the inferred -2 action before replaying it in Rust.",
+      "translation_contract": "fixtures/veil-original/contracts/test_AI_MustTargetOnlyValid_2.json",
+      "runtime_dependency": "Stable M03 foundation must be integrated before VEIL loyalty activation/discard/search companion work"
     },
     {
       "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
@@ -329,5 +335,13 @@
   ],
   "closure_plan": "docs/VEIL_ORIGINAL_CLOSURE.md",
   "ticket_complete": false,
-  "qualification_gate": "Open until executable authored/native/host checks and required exact original companion closures pass, or parent explicitly accepts a narrower documented scope."
+  "qualification_gate": "Open: preserve requested scope and all three required exact-original blockers until actual runtime/native/host checks and companion closures pass.",
+  "coordination": {
+    "foundation_owner": "M03",
+    "foundation_integration_status": "awaiting stable parent-integrated seam",
+    "veil_runtime_companion_edits_allowed_now": false,
+    "permitted_now": "Exact-original fixtures, attribution/provenance gates and independent test contracts only",
+    "build_owner": "U02",
+    "scope_reduction_authorized": false
+  }
 }

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "post-M03-reusable-companion-test-contracts",
+  "status": "not-implemented-awaiting-stable-M03",
+  "foundation_owner": "M03",
+  "runtime_edits_permitted_now": false,
+  "source_bindings": {
+    "Mage.Sets/src/mage/cards/l/LilianaVess.java": "0cfb603e5171d74f06a60a6574153eb1d8d3d2e0b7be4fa2075988219ffa0dec",
+    "Mage/src/main/java/mage/abilities/effects/common/discard/DiscardTargetEffect.java": "1011f870b5768153b7d9d7d194431db724bfc61844195b66efc06e759dae57a3",
+    "Mage/src/main/java/mage/abilities/effects/common/search/SearchLibraryPutOnLibraryEffect.java": "743cf7facece5aca87d59348f3bb7d8655aa46d3852e9e437f6672c29535e782",
+    "Mage/src/main/java/mage/target/common/TargetCardInLibrary.java": "aa232149829b5411c2a88ce033c7317b0043920accd12409aea42a1e3d5d71c4"
+  },
+  "tests": [
+    {
+      "id": "loyalty-signed-cost",
+      "contract": "actual M03 planeswalker object, source controller and signed cost",
+      "requirements": [
+        "+1 adds one, -2 removes two, insufficient loyalty rejects atomically before use flag/targets/randomness change",
+        "paying exactly remaining loyalty is legal; M03 owns resulting zero-loyalty SBA and source departure; stacked ability keeps captured controller/source-card colors",
+        "zero loyalty cost, if supported, still consumes one per-object turn use"
+      ],
+      "execution_status": "pending",
+      "fixture_direct_state_edits_allowed": false
+    },
+    {
+      "id": "loyalty-timing-and-once",
+      "contract": "normal activation prompt/submission",
+      "requirements": [
+        "active current controller only, sorcery timing, empty stack, priority",
+        "different planeswalkers may activate separately; same object cannot activate twice that turn",
+        "control change does not reset same-object use; source leaving/returning is a new object; true next-turn boundary resets use",
+        "M03 supplies object/state model; do not duplicate or rework its foundational rules"
+      ],
+      "execution_status": "pending",
+      "fixture_direct_state_edits_allowed": false
+    },
+    {
+      "id": "targeted-discard-ownership",
+      "contract": "real +1 stack ability through M01",
+      "requirements": [
+        "opposing black Liliana excludes protected player; own black Liliana may target self",
+        "target becoming illegal after activation prevents discard; paid loyalty is not refunded",
+        "target player chooses from their complete hand including lands; source controller does not choose opponent hand card",
+        "empty hand completes without a spurious choice; multiple-card count bounded to available cards"
+      ],
+      "execution_status": "pending",
+      "fixture_direct_state_edits_allowed": false
+    },
+    {
+      "id": "targeted-discard-privacy-and-atomicity",
+      "contract": "normal Session/Worker/replay decision",
+      "requirements": [
+        "only discard actor sees their own hand choices; no extra opponent hand reveal",
+        "foreign hand card, wrong count/duplicate or stale actor/revision rejects without state/random/recording change",
+        "selected card uses actual zone machinery, not direct hand/graveyard modification"
+      ],
+      "execution_status": "pending",
+      "fixture_direct_state_edits_allowed": false
+    },
+    {
+      "id": "private-search-shuffle-top",
+      "contract": "actual -2 controller library instruction",
+      "requirements": [
+        "unrestricted any-card search requires one choice if nonempty; cannot fail-to-find by pretending a quality filter",
+        "only library controller sees complete choices; opponent sees no chosen identity or order",
+        "select card, shuffle with actual random tape, then put chosen card on top; do not shuffle chosen card away afterward",
+        "empty library still follows native shuffle instruction; no fabricated draw/search choice",
+        "replay binds randomness and choices without exposing private library via ordinary observation"
+      ],
+      "execution_status": "pending",
+      "fixture_direct_state_edits_allowed": false
+    },
+    {
+      "id": "ordinary-hosts-and-source-identity",
+      "contract": "same runtime through engine, Session, Worker and replay",
+      "requirements": [
+        "both seats, hidden information boundaries, useful local-policy choices and invalid-choice atomicity",
+        "native AI choices and local bot policy carry separate origins; no scripted local -2 credited as native AI",
+        "prior recordings reject changed source/content identity; no historical bytes rewritten"
+      ],
+      "execution_status": "pending",
+      "fixture_direct_state_edits_allowed": false
+    }
+  ]
+}
