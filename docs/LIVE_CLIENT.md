@@ -5,8 +5,13 @@
 play. Start without arguments to select inputs:
 
 ```sh
+cargo build -p mtg-desktop --features gui --bins
 cargo run -p mtg-desktop --features gui --bin mtg-play
 ```
+
+The client requires the matching headless `mtg-desktop-worker` beside its GUI
+executables. Build/package them together. Missing or incompatible workers fail
+technically rather than falling back to unkillable in-process engine work.
 
 ## Select and review inputs
 
@@ -62,11 +67,11 @@ cargo run -p mtg-desktop --features gui --bin mtg-play -- --development fixtures
 ```
 
 The last argument selects the human seat. The other seat runs the configured
-compiled bot. **Choose another match** cooperatively cancels unfinished play,
-waits up to 250 ms for the previous session worker, then returns to selection.
-A worker that has not exited is quarantined: starting another live match reports
-an error until it exits (or the client is restarted). Save a
-completed match before returning; sessions are not kept in memory after return.
+compiled bot. **Choose another match** cancels the child session, immediately clears old
+choices, waits for termination/reaping (with a bounded UI navigation grace
+period), and returns to selection. Save a completed match before returning;
+sessions are not kept in memory after return. Fresh sessions do not depend on a
+quarantined thread or process-global admission permit.
 
 ## Playing a match
 
@@ -101,49 +106,49 @@ uses the exact session revision; stale submissions cannot apply to a later choic
 
 ## Worker, cancellation and saving
 
-A background worker owns the session and all bot work. Owned snapshots are
-coalesced to the latest frame, with a separate acknowledgement for each UI command.
-Actor observations are built outside the mailbox lock. The UI does not wait for
-game re-execution or match verification. Only one decision/query is outstanding
-from the native UI at a time.
+The process-boundary implementation is prepared but awaits native validation and
+parent review; see [U02](U02.md) for current evidence and limits.
 
-**Cancel session** requests a cooperative stop between engine steps. It is not a
-concession and does not create a game or match result. A game-finalization step
-may still be verifying when cancellation is requested; the UI remains responsive
-and immediately clears choices, inspection and pending forms. Closing the window
-also requests cancellation without joining. Late worker snapshots/errors cannot
-restore the cancelled session. A non-cooperative worker is quarantined after the
-navigation grace period or when its view is dropped; it blocks new live workers
-until it exits. This bounds abandoned work without unsafe thread termination.
-It does not reclaim a stuck engine instruction's CPU or memory; restart the
-client if it never returns. Headless watchdog behavior is unchanged.
+A headless child owns Session and all engine/bot work. The parent coalesces owned
+snapshots and keeps transport acknowledgements separate from canonical revisions.
+Commands remain revision/actor validated by Session. Framed IPC rejects stale
+process generations, incompatible shared-source/engine identities and regressing
+updates. Private inspection still affects display only.
 
-After a complete match, enter a recording filename and choose **Save verified
-replay**. Verification and writing run on the worker. Publication uses a temporary
-file in the destination directory followed by a hard link, so an existing file
-is never replaced and a partial temporary write is not published as the recording.
-Temporary export cleanup is attempted after success, failure or unwinding;
-ordinary writable-filesystem cleanup is covered by the U02 tests. Removal errors
-are not surfaced by the Drop guard. Writes
-check cancellation between serialization chunks and before publication. An export
-already past its final cancellation check may finish publishing a complete,
-verified file; cancellation never deletes a published recording. Cleanup of a
-blocked filesystem operation waits for that operation to return. Replay loading
-also runs off-thread; dropping its view discards late results, and only one replay
-load may run at a time across views. An export error
-leaves the completed match available for another filename. **Open replay** opens
-the saved file through ordinary deterministic verification; **Back to finished
-match** returns to the completed session.
+**Cancel session** immediately clears choices, inspection and forms. The
+supervisor terminates/reaps the child without waiting for cooperative engine or
+verification return. A progress watchdog reports stuck work as technical failure,
+never a Magic draw/concession. Normal root-window shutdown reaps children after
+the UI event loop exits. Fresh match/replay work is not blocked by old quarantine.
+Uninterruptible kernel I/O can still delay process reaping/filesystem cleanup;
+there is no unconditional real-time kernel guarantee.
+
+After a completed match, **Save verified replay** verifies and writes in the
+child. The supervisor owns a private staging directory beside the destination;
+publication hard-links only the complete verified file and never overwrites an
+existing file. On acknowledgement or after child termination/reaping, cleanup
+removes only that owned staging file/directory and checks directory identity.
+It never removes a published destination, even if publication won a race with
+cancellation. Cleanup failures are technical errors. A save/admission error can
+be retried with another filename. No universal cleanup under broken filesystem
+or abrupt parent-death conditions is claimed.
+
+**Open replay** reads and deterministically verifies in its own killable child.
+**Cancel replay load**, replacement and view Drop stop that load; a nonreturning
+load no longer prevents fresh replay work. **Back to finished match** returns to
+the completed session. Normal rules/match recording schemas are unchanged; match
+source identity changes with the additive IPC deserialization derives. Old
+receipts are preserved, not evidence for the new process path.
 
 ## Verified scope
 
-The live worker tests drive complete controlled matches, toggle inspection while
+Historical live worker tests drive complete controlled matches, toggle inspection while
 preserving complete recording bytes, reject stale inputs and incomplete saves,
 verify cancellation and technical failures, and reject export overwrite attempts.
 Native UI tests use accessibility clicks and numeric input through `PlayApp` to
 complete a two-game controlled match, including a mulligan, mana and casting,
 combat, a sideboard exchange, verified export and narrow-window inspection/cancel.
-The recorded run has 606 UI choices, three creature casts and 15 combat-damage
+The historical recorded run has 606 UI choices, three creature casts and 15 combat-damage
 choices. Separate UI tests reproduce engine-validated alternative costs, divided
 damage, replicate payment, surveil and ordered library choices.
 

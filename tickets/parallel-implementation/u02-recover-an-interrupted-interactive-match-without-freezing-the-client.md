@@ -4,12 +4,12 @@
 
 Make cancellation, window closure and stuck-worker containment reliable during live play and replay export.
 
-Execution lane: Desktop. Status: implemented and compiled; bounded host handling validated. Full acceptance pending stuck-thread containment review and isolated native-window checks. BUILD released.
+Execution lane: Desktop. Status: killable-process implementation prepared for parent review; native execution blocked by M02 BUILD ownership. No acceptance claimed.
 
 ## Acceptance criteria
 
-- [x] Use the same validated session contract for normal play and interruption.
-- [x] Test cancellation during a human choice, worker computation and replay/export work.
+- [ ] Use the same validated session contract for normal play and interruption.
+- [ ] Test cancellation during a human choice, worker computation and replay/export work.
 - [ ] A stuck worker is contained without fabricating a Magic result or accepting stale input.
 - [ ] The UI remains responsive and temporary output is cleaned up; verify normal replay/export still works.
 
@@ -18,36 +18,45 @@ Execution lane: Desktop. Status: implemented and compiled; bounded host handling
 - [P03 — Verify shared decision contracts across headless and live play](p03-verify-shared-decision-contracts-across-headless-and-live-play.md)
 
 
-## Implementation handoff
+## Process-boundary correction for parent review
 
-U02 commit `cee898e1` merged accepted M01/schema42 main `df9f1fba` without
-conflicts, then focus-policy main `872abbc6` (documentation only). Source commit
-`1b8b3a9debe1c23ed32d92d44c65bd7246268d5a` passed 62 focused native test
-executions, formatting and strict workspace/all-target Clippy with GUI tests.
-The current Rust hashes match that tested source. P03, M01 Worker exports and
-M01 target forms pass; ordinary/rejected-inspected export pairs remain identical.
+Parent rejected quarantine as incomplete recovery: a nonreturning thread retained
+resources and blocked replacement work. The new implementation replaces that
+runtime with a killable `mtg-desktop-worker`, private generation/build-bound IPC,
+progress watchdog, termination/reaping, owned export staging cleanup and fresh
+match/replay admission without a global quarantine gate. GUI root shutdown drains
+supervisors after event-loop closure; Linux parent-death SIGKILL is a fallback.
 
-The two checked criteria cover revision-validated human input and native host
-computation/export interruption gates. The other criteria remain open for full
-acceptance: a quarantined thread cannot publish stale choices or accumulate
-replacement workers, but retains CPU/memory if it never returns; new live work
-then requires exit/restart. Temporary cleanup is proven on ordinary writable
-filesystems, waits on blocked calls, and ignores removal errors in Drop.
+Canonical Session revisions, actor views, typed Submit/Query routing and production
+recording verification are preserved in the child. Additive Deserialize derives
+change the match source fingerprint, not rules/recording schemas. No core rules,
+targeting, catalogue or policy logic changed, and no card qualification.
 
-Read [U02](../../docs/U02.md), [native receipt](../../docs/u02-native-validation.json),
-and [test focus policy](../../docs/TEST_FOCUS_POLICY.md). Focus-safe GUI reruns
-passed 14 tests with a private empty runtime, offscreen egui/WGPU rendering and
-application-local AccessKit input, no inherited host display/session endpoints,
-and no compilation. Their screenshots were inspected. Earlier host-window checks
-are retained as pre-constraint observations and excluded from graphical acceptance.
-All future real-window checks require an empty isolated nested/virtual display,
-explicit private socket and display-local input/capture/cleanup with no change
-to the user's current workspace, focus or pointer. No such surface is established;
-those checks remain pending. No manual human acceptance is claimed.
+Tests are prepared with actual nonreturning CPU children, blocked FIFO I/O,
+unpublished partial writes, kill after verified publication, stale IPC/build
+rejection, EOF without process exit, reaping/zombie assertions, fresh admission,
+root shutdown and headless replay cancel/retry. They have NOT been compiled/run.
+Existing M01 exact-source Worker and P03 export tests remain required on this path.
+No old native/GUI receipt qualifies the new implementation.
 
-Fresh outputs and all incomplete attempts are retained under
-`artifacts/u02-resume/`. Frozen executables and command/source/binary identities
-are in `artifacts/u02-resume/frozen-runtime-01/manifest.json`; its focus-policy
-addendum restricts future test use. Historical main-checkout artifacts and `.tmp`
-were read only. No merge into main, remote PR, core rules/targeting/catalogue
-change, or card qualification. No build or focus-capable test remains running.
+Read [current U02 guide](../../docs/U02.md),
+[process preparation receipt](../../docs/u02-process-validation.json), and
+[test focus policy](../../docs/TEST_FOCUS_POLICY.md). Non-native formatting,
+Python preflight tests and source checks are recorded under
+`artifacts/u02-process-boundary/prepare-01/`. The isolated native-window harness
+preflight exited 77 (Xvfb/xdpyinfo absent), launching nothing. It uses a new empty
+authenticated virtual display/private runtime and application-local input only;
+never host activation, workspace switches, pointer/keys or compositor changes.
+Real-window checks remain specifically pending. No sudo/install was performed.
+
+M02 still owns BUILD: no Cargo/rustc/Maven/Qt build or new native test execution.
+After release, execute the exact U02 native/M01/P03/headless checks and strict
+Clippy, freeze the matching helper/clients/test binaries with source/command/hash
+identities, retain failures, and obtain parent review before merge. Kernel
+uninterruptible I/O and abnormal parent-death staging recovery remain explicit
+limits; no unconditional resource/output cleanup is asserted.
+
+All previous `artifacts/u02-resume/` and validation receipts remain historical and
+unchanged. In particular, earlier host-window observations are excluded from
+policy-compliant acceptance and their global-input scripts must not be rerun.
+No main merge, remote PR or global evidence reseal.
