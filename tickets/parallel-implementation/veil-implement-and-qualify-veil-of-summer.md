@@ -4,13 +4,13 @@
 
 Make the complete pinned card work in normal play using shared targeting and uncounterability primitives, preserving the active owner's work.
 
-Execution lane: Card. Status: implemented with bounded execution evidence; required original closure and parent acceptance remain open.
+Execution lane: Card. Status: proposed parent acceptance in the pinned supported model; two exact originals plus one explicit harness disposition. Whole-card qualification and ticket completion remain open pending parent review.
 
 ## Acceptance criteria
 
 - [x] Read the active owner's investigation and reuse completed changes rather than starting a competing implementation.
 - [x] Cover the conditional draw, affected spells, player/permanent restrictions and exact until-end-of-turn duration.
-- [ ] Applicable original and authored interaction cases pass with pinned native comparisons or explicit justified dispositions.
+- [x] Applicable original and authored interaction cases pass with pinned native comparisons or explicit justified dispositions (proposed parent acceptance; exact credit remains two).
 - [x] Bot decisions, any human choices, hidden-information boundaries, ordinary replay and illegal-choice atomicity verify.
 - [x] Whole-card qualification and remaining interactions are recorded separately from provisional release membership.
 
@@ -168,3 +168,27 @@ translations match and the required opponent-original discrepancy stays blocked.
 The bad triggered-ability host witness was caught, retained and superseded by
 fresh actual spell witnesses for **both** Session/Worker seats. No completion or
 whole-card qualification is claimed. BUILD released; no build remains running.
+
+
+## Narrow harness adjudication — proposed parent acceptance
+
+Parent investigated and authorized a narrow applicability/harness disposition for
+`veilOfSummerOpponentCantTargetTest`: **original assertion passes but scripted
+illegal announcement is not a valid legal-play translation**. Its exact
+translation credit remains **zero**. The original method, raw 19/17-stage mismatch,
+production Rust and compiled binaries are unchanged. Native legal candidates and
+Rust's actual prompt both reject protected One; Rust rejects atomically before
+publishing costs. The original final graveyard assertion agrees in both traces.
+
+The checker pins nine native helper source/class files, frozen rules, the exact
+injection/cost/fizzle signature and complete native/Rust projection digests. It
+rejects any new difference. Both exact translations retain their credit; the
+third method is resolved by this explicit non-legal-trajectory disposition, not a
+waived valid rules behavior or fabricated translation. Parent acceptance remains
+pending, bounded to the documented supported model and genuine remaining limits.
+
+See [adjudication](../../docs/VEIL_HARNESS_ADJUDICATION.md) and
+[precise receipt](../../docs/veil-harness-adjudication-receipt.json). Read-only
+provenance rechecks and focused Python negative gates pass. No native rebuild,
+Rust execution, full suite or graphical action occurred. BUILD belongs to M03B;
+no merge into main, remote PR or subagent.

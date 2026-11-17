@@ -1,7 +1,7 @@
 """Executed exact-original method evidence; preserves the illegal native helper discrepancy.
 Never grants whole-card qualification or substitutes authored grants/fixture edits.
 """
-import argparse,json,tarfile,xml.etree.ElementTree as ET
+import argparse,json,tarfile,shutil,xml.etree.ElementTree as ET
 from pathlib import Path
 from compare_damage_scenarios import ROOT,sha
 from prepare_r01_native import check_snapshot,save
@@ -9,6 +9,7 @@ from verify_m01_native import require,pristine_archive,differences
 from run_veil_exact_originals import CLASSES
 from run_veil_exact_rust import sources,PROBE,COMMAND,TEST
 from veil_exact_projection import project,ai_decisions
+from veil_opponent_disposition import DISPOSITION,adjudicate,helper_pins
 METHODS={'veilOfSummerControllerCanTargetThemselfTest','veilOfSummerOpponentCantTargetTest','test_AI_MustTargetOnlyValid_2'}
 def read(p):return json.loads(p.read_text())
 def required_loaded_classes(method):
@@ -67,7 +68,7 @@ def native(base,attempt):
 def verify(base,attempt,rust,out):
  out.mkdir(parents=True,exist_ok=False)
  try:
-  natives,binding=native(base,attempt);r=read(rust/'receipt.json');ctx=read(rust/'context.json')
+  natives,binding=native(base,attempt);helper_binding=helper_pins(base);r=read(rust/'receipt.json');ctx=read(rust/'context.json')
   require(r['build_exit_code']==r['exit_code']==0 and r['source_unchanged'] is True,'Rust failed/interrupted/source drift')
   require(all(r[k]==v for k,v in ctx.items()) and r['sources']==sources(),'Rust context/source mismatch')
   require(r['cwd']==str(ROOT) and r['run_command']==[str(rust/'test-binary'),TEST,'--exact','--nocapture'],'Rust execution command/cwd mismatch')
@@ -94,12 +95,16 @@ def verify(base,attempt,rust,out):
    source=t['recording']['case']['source']; pinned=read(contract)['source']
    require(source['engine']==pinned['engine'] and source['revision']==pinned['revision'] and source['file']==pinned['path'],'recording source attribution mismatch')
    delta=differences(i['expected'],t['projection']);expected_disagreement=method=='veilOfSummerOpponentCantTargetTest'
+   disposition=None
    if expected_disagreement:
-    reject=t['retained_disagreement'];require(delta and t['exact'] is False and reject['error']=='Target' and reject['before_sha256']==reject['after_sha256'],'illegal original helper discrepancy must remain atomic')
-    native_abilities=[s for cp in natives[method]['checkpoints'] for s in cp['stack'] if s['kind']=='LoyaltyAbility'];require(any(s['targets']==['One'] for s in native_abilities),'native forbidden target evidence missing')
+    disposition=adjudicate(natives[method],i['expected'],t)
+    save(out/'harness-adjudication.json',dict(**disposition,helper_binding=helper_binding))
    else:require(not delta and t['exact'] is True,'required exact original diverged '+method+str(delta[:5]))
-   rows.append(dict(method=method,native_operations_test_inspector_only=natives[method]['operations_test_inspector_only'],exact=not delta,stages=len(t['projection']),original_translation_credit=0 if delta else 1,status='blocked: native helper injected forbidden target/paid loyalty; Rust correctly rejects' if delta else 'executed bounded exact original native-choice translation',differences=delta[:20],attribution=t['attribution']))
-  report=dict(cases=rows,native_binding=binding,rust_receipt_sha256=sha(rust/'receipt.json'),original_translation_credit=sum(c['original_translation_credit'] for c in rows),whole_card_qualified=False,ticket_complete=False,remaining_blocker='Required opponent original: announcement-legality discrepancy; no target validator bypass or scope waiver.')
+   rows.append(dict(method=method,native_operations_test_inspector_only=natives[method]['operations_test_inspector_only'],exact=not delta,stages=len(t['projection']),original_translation_credit=0 if delta else 1,harness_disposition=disposition,status=DISPOSITION if expected_disagreement else 'executed bounded exact original native-choice translation',differences=delta[:20],attribution=t['attribution']))
+  satisfied=all(c['exact'] or (c['harness_disposition'] and c['harness_disposition']['legal_play_agreement']) for c in rows)
+  report=dict(cases=rows,native_binding=binding,helper_binding=helper_binding,rust_receipt_sha256=sha(rust/'receipt.json'),original_translation_credit=sum(c['original_translation_credit'] for c in rows),harness_dispositions=1,original_method_gate_satisfied=satisfied,whole_card_qualified=False,ticket_complete=False,status='proposed parent acceptance in pinned supported model',remaining_blocker=None,scope_waivers=[],qualification_scope='Pinned two-player schema42 printed-color model and the documented bounded interactions; no broader engine/card capability claim.',remaining_review='Parent independent acceptance; genuine model limits and unexercised companion abilities remain documented.')
+  report['checker_sha256']=sha(Path(__file__));report['disposition_checker_sha256']=sha(ROOT/'tools/veil_opponent_disposition.py')
+  shutil.copy2(Path(__file__),out/'checker.py');shutil.copy2(ROOT/'tools/veil_opponent_disposition.py',out/'disposition_checker.py')
   save(out/'comparison.json',report);return report
  except Exception as e:save(out/'failure.json',dict(accepted=False,error=type(e).__name__,message=str(e)));raise
 if __name__=='__main__':

@@ -1,6 +1,16 @@
-# VEIL current execution status
+# VEIL proposed parent acceptance
 
-See [the execution report](VEIL_EXECUTION.md) for the current implementation,
+The [narrow harness adjudication](VEIL_HARNESS_ADJUDICATION.md) is the current
+status: two exact original translations plus one strictly pinned harness
+disposition, with zero exact credit for the illegal scripted announcement.
+Legal rejection agrees across engines; raw differences remain preserved. Parent
+acceptance is proposed only within the pinned supported model. BUILD is M03B's.
+
+---
+
+# VEIL execution checkpoint before harness adjudication
+
+See [the execution report](VEIL_EXECUTION.md) for the implementation,
 M03A/U02 integration, native receipts, exact-original comparison and remaining
 blocker. Runtime is implemented; ticket/whole-card acceptance stays open. The
 required opponent original is not waived. Earlier preparation reports below are

@@ -116,10 +116,10 @@
       "original_method": "veilOfSummerOpponentCantTargetTest",
       "historical_result": "passed",
       "owner": "VEIL",
-      "disposition": "required-exact-original-blocked-no-waiver",
+      "disposition": "original assertion passes but scripted illegal announcement is not a valid legal-play translation",
       "companion_closure": "Real M03 planeswalker/loyalty activation, full-hand discard and private search/shuffle/top implemented; unexercised -8/death/combat slices receive no whole-card credit.",
-      "rust_translation": "blocked: correctly rejects native scripted illegal announcement",
-      "shared_native_comparison": "retained required discrepancy",
+      "rust_translation": "No exact legal-play translation of the scripted illegal announcement; actual atomic rejection agrees with native legal candidates",
+      "shared_native_comparison": "Strict frozen harness disposition; raw 19/17-stage mismatch retained",
       "original_translation_credit": 0,
       "pinned_source": {
         "path": "Mage.Tests/src/test/java/org/mage/test/cards/targets/HexproofPlayerTest.java",
@@ -128,21 +128,39 @@
       },
       "veil_applicability": "required-exact-translation",
       "required_for_veil_original_closure": true,
-      "closure_plan": "docs/VEIL_EXECUTION.md",
+      "closure_plan": "docs/VEIL_HARNESS_ADJUDICATION.md",
       "acceptance": "Must execute exact setup/timing/actual loyalty or AI action/discard assertions; no fixture substitute. Whole-card gate remains open.",
       "translation_contract": "fixtures/veil-original/contracts/veilOfSummerOpponentCantTargetTest.json",
       "runtime_dependency": "M03A integrated; reuses the actual pay_loyalty_cost/state/counter/SBA seam.",
       "execution": {
-        "method": "veilOfSummerOpponentCantTargetTest",
-        "native_operations_test_inspector_only": [],
         "exact": false,
-        "stages": 17,
         "original_translation_credit": 0,
-        "status": "blocked: native helper injected forbidden target/paid loyalty; Rust correctly rejects",
-        "differences": [
-          ":length"
-        ],
-        "attribution": "actual original source timeline; no script-only illegal target injection"
+        "status": "original assertion passes but scripted illegal announcement is not a valid legal-play translation",
+        "harness_disposition_satisfied": true,
+        "legal_play_agreement": true,
+        "raw_mismatch_retained": true,
+        "evidence": {
+          "original_provenance": {
+            "path": "artifacts/veil/adjudication-03/original-provenance/comparison.json",
+            "sha256": "fe0118337cf6adc243f85d91ec51ba3322276ea5f313c1719d81d2e32e7db486"
+          },
+          "harness_before_after": {
+            "path": "artifacts/veil/adjudication-03/original-provenance/harness-adjudication.json",
+            "sha256": "acc547d06aae0d47dbe7d9dc40579f0c121ab04cd0140b1ab0f4a5b454197fae"
+          },
+          "native_recheck": {
+            "path": "artifacts/veil/adjudication-03/native-provenance/comparison.json",
+            "sha256": "8eceb826fad88de4062d4ea8f47b8152a6d34c5928ba5886074c156cf1ba90c0"
+          },
+          "focused_tests": {
+            "path": "artifacts/veil/adjudication-03/focused-tests/receipt.json",
+            "sha256": "fbc462394fc62f28657560bac123432ce799ab76f5da5c82acfabc9202bad571"
+          },
+          "signature": {
+            "path": "data/references/veil-opponent-harness-disposition.json",
+            "sha256": "94ce2b438f4bc557b2617f12c4e43ad0ff52dd8c0705d6f53ee25142102c0950"
+          }
+        }
       }
     },
     {
@@ -404,14 +422,9 @@
   ],
   "whole_card_qualified": false,
   "provisional_release_membership_changed": false,
-  "required_exact_methods": [
-    "test_AI_MustTargetOnlyValid_2",
-    "veilOfSummerControllerCanTargetThemselfTest",
-    "veilOfSummerOpponentCantTargetTest"
-  ],
-  "closure_plan": "docs/VEIL_EXECUTION.md",
+  "closure_plan": "docs/VEIL_HARNESS_ADJUDICATION.md",
   "ticket_complete": false,
-  "qualification_gate": "Open: all three originals remain required; two bounded exact translations executed, opponent-original legality discrepancy remains blocked; parent independent acceptance pending.",
+  "qualification_gate": "Proposed parent acceptance: two exact translations plus one strictly pinned non-legal scripted-announcement disposition; zero exact credit for that method; no valid rules behavior waived.",
   "coordination": {
     "foundation_owner": "M03",
     "foundation_integration_status": "Accepted M03A and U02 main integrated at 66f9b4c589cd9e24230117fc0bc13e0cb920d508",
@@ -420,14 +433,14 @@
     "full_M03_B_C_D": "remain outside this lane / blocked",
     "build_slot": "released"
   },
-  "status": "executed bounded evidence; required opponent original remains blocked",
+  "status": "proposed parent acceptance in pinned supported model",
   "supersedes_execution_status": {
     "path": "data/references/veil-implementation-dispositions.json",
     "sha256": "df3a07085ab9ac70394b5e4b362944ec2d9f45db36287ed20362077e78a2b035"
   },
   "required_originals": 3,
   "executed_exact_originals": 2,
-  "remaining_required_originals": 1,
+  "remaining_required_originals": 0,
   "evidence": {
     "pipeline": {
       "path": "artifacts/veil/final-04/receipt.json",
@@ -502,5 +515,46 @@
       "sha256": "5b855a2d1df27dfbb94c0600b9a0510e51e18ba508a0869cb4d1fc5a4b4e34a3"
     }
   },
-  "scope_waivers": []
+  "scope_waivers": [],
+  "explicit_harness_dispositions": 1,
+  "original_method_gate_satisfied": true,
+  "adjudication": {
+    "original_provenance": {
+      "path": "artifacts/veil/adjudication-03/original-provenance/comparison.json",
+      "sha256": "fe0118337cf6adc243f85d91ec51ba3322276ea5f313c1719d81d2e32e7db486"
+    },
+    "harness_before_after": {
+      "path": "artifacts/veil/adjudication-03/original-provenance/harness-adjudication.json",
+      "sha256": "acc547d06aae0d47dbe7d9dc40579f0c121ab04cd0140b1ab0f4a5b454197fae"
+    },
+    "native_recheck": {
+      "path": "artifacts/veil/adjudication-03/native-provenance/comparison.json",
+      "sha256": "8eceb826fad88de4062d4ea8f47b8152a6d34c5928ba5886074c156cf1ba90c0"
+    },
+    "focused_tests": {
+      "path": "artifacts/veil/adjudication-03/focused-tests/receipt.json",
+      "sha256": "fbc462394fc62f28657560bac123432ce799ab76f5da5c82acfabc9202bad571"
+    },
+    "signature": {
+      "path": "data/references/veil-opponent-harness-disposition.json",
+      "sha256": "94ce2b438f4bc557b2617f12c4e43ad0ff52dd8c0705d6f53ee25142102c0950"
+    }
+  },
+  "required_original_methods": [
+    "test_AI_MustTargetOnlyValid_2",
+    "veilOfSummerControllerCanTargetThemselfTest",
+    "veilOfSummerOpponentCantTargetTest"
+  ],
+  "required_legal_play_exact_methods": [
+    "test_AI_MustTargetOnlyValid_2",
+    "veilOfSummerControllerCanTargetThemselfTest"
+  ],
+  "required_harness_disposition_methods": [
+    "veilOfSummerOpponentCantTargetTest"
+  ],
+  "required_exact_methods_at_preparation_checkpoint": [
+    "test_AI_MustTargetOnlyValid_2",
+    "veilOfSummerControllerCanTargetThemselfTest",
+    "veilOfSummerOpponentCantTargetTest"
+  ]
 }

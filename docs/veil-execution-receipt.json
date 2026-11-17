@@ -1,13 +1,12 @@
 {
   "schema": 1,
-  "status": "bounded implementation verified; acceptance and whole-card qualification open",
+  "status": "proposed parent acceptance in pinned supported model",
   "source_main": "73d32a9a",
   "integration_merge": "66f9b4c589cd9e24230117fc0bc13e0cb920d508",
   "source_binding": "Compiled source manifests and frozen executable hashes, including dirty worktree bytes before final commit; no inference from source presence.",
   "build_slot": {
-    "owner": "VEIL",
-    "state": "released",
-    "serial_builds": true
+    "owner": "M03B",
+    "state": "released by VEIL; no builds in adjudication"
   },
   "checks": {
     "full_non_desktop_regression_passed": 666,
@@ -34,7 +33,9 @@
     ],
     "exact_originals": 2,
     "required_originals": 3,
-    "all_original_native_assertion_suites_passed": 3
+    "all_original_native_assertion_suites_passed": 3,
+    "adjudication_focused_python_tests_passed": 18,
+    "explicit_harness_dispositions": 1
   },
   "evidence": {
     "pipeline": {
@@ -94,8 +95,8 @@
       "sha256": "d21881fcacab6258446f40ae0c2f5cb55af34edf81388eeb7210ba20e32f0d21"
     },
     "original_comparison": {
-      "path": "artifacts/veil/final-04/original-comparison/comparison.json",
-      "sha256": "96083cdeb862c0022880199437113acbef97ffed290cab1ea7a0919336551712"
+      "path": "artifacts/veil/adjudication-03/original-provenance/comparison.json",
+      "sha256": "fe0118337cf6adc243f85d91ec51ba3322276ea5f313c1719d81d2e32e7db486"
     },
     "tooling": {
       "path": "artifacts/veil/final-04/tooling/receipt.json",
@@ -108,6 +109,10 @@
     "diff": {
       "path": "artifacts/veil/final-04/diff/receipt.json",
       "sha256": "5b855a2d1df27dfbb94c0600b9a0510e51e18ba508a0869cb4d1fc5a4b4e34a3"
+    },
+    "historical_unadjudicated_original_comparison": {
+      "path": "artifacts/veil/final-04/original-comparison/comparison.json",
+      "sha256": "96083cdeb862c0022880199437113acbef97ffed290cab1ea7a0919336551712"
     }
   },
   "protected_spell_witnesses": {
@@ -218,17 +223,19 @@
       "exact": false,
       "stages": 17,
       "original_translation_credit": 0,
-      "status": "blocked: native helper injected forbidden target/paid loyalty; Rust correctly rejects",
+      "status": "original assertion passes but scripted illegal announcement is not a valid legal-play translation",
       "differences": [
         ":length"
       ],
-      "attribution": "actual original source timeline; no script-only illegal target injection"
+      "attribution": "actual original source timeline; no script-only illegal target injection",
+      "harness_disposition_satisfied": true,
+      "legal_play_agreement": true
     }
   ],
   "whole_card_qualified": false,
   "ticket_complete": false,
   "original_translation_gate": false,
-  "required_original_blocker": "Required opponent original: announcement-legality discrepancy; no target validator bypass or scope waiver.",
+  "required_original_blocker": null,
   "review": {
     "self_review": "completed against accepted main, ticket, frozen handoff and focus policy",
     "independent_review": "pending parent; no subagents by user instruction"
@@ -252,7 +259,7 @@
       "/absolute/FRESH/full-validation"
     ]
   ],
-  "pending_command_notes": "Review command preserves two exact matches and the required blocker. Full validation requires a new exclusive BUILD grant. No command can close the original mismatch without resolving its frozen native-helper legality discrepancy; no waiver is supplied.",
+  "pending_command_notes": "Read-only original recheck now requires the exact pinned harness disposition, zero credit, legal candidate/atomic rejection agreement and no new differences. No compiler/native execution authorized; BUILD belongs to M03B.",
   "unapplied_retrospective_proposals": [
     "Common executed-provenance schema distinct from projection equality",
     "Shared host-fixture plumbing",
@@ -261,5 +268,11 @@
   ],
   "historical_outputs": "All previous passes, failures and interrupted attempts retained. Main artifacts/.tmp read-only. Old preparation contracts/status files remain frozen and are superseded only for execution status by the new ledger.",
   "merge_into_main": false,
-  "main_merged_into_branch": true
+  "main_merged_into_branch": true,
+  "original_method_gate_satisfied": true,
+  "explicit_harness_dispositions": 1,
+  "adjudication_receipt": {
+    "path": "docs/veil-harness-adjudication-receipt.json",
+    "sha256": "cf22083afed8958e973c43f915cd3b22017f19c9ba83b28bc432f76c585b2ec5"
+  }
 }

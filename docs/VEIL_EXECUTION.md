@@ -1,3 +1,12 @@
+Current status superseded by [the narrow harness adjudication](VEIL_HARNESS_ADJUDICATION.md):
+proposed parent acceptance in the pinned supported model. Two exact original
+translations retain their credit; the opponent scripted-illegal-announcement
+trajectory receives an explicit harness disposition and **zero** exact credit.
+The old mismatch and earlier blocked status below remain historical evidence.
+BUILD belongs to M03B; this adjudication used no native/Rust rebuild or execution.
+
+---
+
 # VEIL execution report — 2026-11-17
 
 Runtime implementation is present. Whole-card qualification and the ticket remain
