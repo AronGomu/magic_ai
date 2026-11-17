@@ -1,4 +1,5 @@
 fn main() -> eframe::Result {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let mut args = std::env::args().skip(1);
     let path = args.next();
     if args.next().is_some() || path.as_deref().is_some_and(|p| p.starts_with('-')) {

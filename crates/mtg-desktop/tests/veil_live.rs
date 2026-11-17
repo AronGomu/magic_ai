@@ -13,8 +13,14 @@ mod fixture;
 #[path = "../src/live.rs"]
 mod live;
 #[allow(dead_code)]
+#[path = "../src/replay.rs"]
+mod replay;
+#[allow(dead_code)]
 #[path = "../src/selection.rs"]
 mod selection;
+#[allow(dead_code)]
+#[path = "../src/worker_process.rs"]
+mod worker_process;
 use live::{Command, State, Update, Worker};
 use mtg_core::Player;
 use mtg_runner::{

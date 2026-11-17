@@ -34,7 +34,7 @@ pub enum Phase {
     Playing { chooser: Player, starter: Player },
     Finished { winner: Player },
 }
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct State {
     registered: Setup,
     decks: [Deck; 2],

@@ -16,6 +16,10 @@ pub enum Instruction {
         colors: BTreeSet<Color>,
         count: usize,
     },
+    SiegeDefeat {
+        battle: ObjectId,
+        back_face: String,
+    },
     /// A rules change for the resolving controller, including future spells/copies.
     SpellsCantBeCounteredUntilEndOfTurn,
     /// Fixed current objects (CR 611.2c); later entrants are not included.
@@ -305,6 +309,10 @@ pub struct ResolutionView {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 enum Pending {
+    SiegeCast {
+        card: ObjectId,
+        back_face: String,
+    },
     ReturnSourceToHand {
         source: ObjectId,
     },
@@ -440,6 +448,7 @@ impl<'a> Game<'a> {
             }
         };
         Ok(Some(match r.pending.as_ref().ok_or(Error::Choice)? {
+            Pending::SiegeCast { .. } => return Ok(None),
             Pending::ReturnSourceToHand { source } => ResolutionPrompt::ReturnSourceToHand {
                 actor,
                 source: *source,
@@ -599,7 +608,10 @@ fn spell_definition<'a>(
             }
             Ok((cost, instructions))
         }
-        Definition::Enchantment { cost, .. }
+        Definition::Planeswalker { cost, .. }
+        | Definition::NonSiegeBattle { cost, .. }
+        | Definition::Siege { cost, .. }
+        | Definition::Enchantment { cost, .. }
         | Definition::Class { cost, .. }
         | Definition::Equipment { cost, .. }
         | Definition::Artifact { cost, .. } => {
@@ -626,7 +638,10 @@ pub(super) fn cast(
         controller: actor,
         kind: if matches!(
             defs[&s.state.objects[&object].card],
-            Definition::Enchantment { .. }
+            Definition::Planeswalker { .. }
+                | Definition::NonSiegeBattle { .. }
+                | Definition::Siege { .. }
+                | Definition::Enchantment { .. }
                 | Definition::Class { .. }
                 | Definition::Equipment { .. }
                 | Definition::Artifact { .. }
@@ -712,6 +727,9 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 }
                 None
             }
+            Some(Instruction::SiegeDefeat { battle, back_face }) => {
+                siege::exile(defs, s, battle)?.map(|card| Pending::SiegeCast { card, back_face })
+            }
             Some(Instruction::SpellsCantBeCounteredUntilEndOfTurn) => {
                 countering::grant_until_cleanup(s, actor);
                 None
@@ -774,7 +792,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::Damage { target, amount }) => {
                 if legal_target(defs, &s.state, target) {
-                    deal_damage(s, target, u32::from(amount))?;
+                    deal_damage(defs, s, target, u32::from(amount))?;
                 }
                 None
             }
@@ -948,7 +966,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 // One instruction: no intermediate choice, trigger stacking or SBA.
                 // Source-dependent prevention/replacement effects remain unsupported.
                 for player in [Player::One, Player::Two] {
-                    deal_damage(s, Target::Player(player), amounts[player.index()])?;
+                    deal_damage(defs, s, Target::Player(player), amounts[player.index()])?;
                 }
                 None
             }
@@ -1110,7 +1128,10 @@ pub(super) fn choose(
             }
         }
         (Pending::LookAtLibrary { .. }, ResolutionChoice::AcknowledgeLook) => {}
-        (Pending::PayMana { .. }, ResolutionChoice::TapMana { source, mana }) => {
+        (
+            Pending::PayMana { .. } | Pending::SiegeCast { .. },
+            ResolutionChoice::TapMana { source, mana },
+        ) => {
             mana::activate(defs, s, actor, *source, *mana)?;
             // A mana ability during a requested payment does not grant priority
             // or finish the pending choice (CR 605.3a).
@@ -1491,4 +1512,58 @@ mod nonbasic_damage_tests {
         assert_eq!(g.act(Player::Two, &Action::Pass), Err(Error::Capacity));
         assert_eq!(g.snapshot, before);
     }
+}
+
+/// Separate core prompt until P03 adds the shared host Siege choice contract.
+pub(super) fn siege_prompt(defs: &Definitions, s: &Snapshot) -> Option<SiegeCastPrompt> {
+    let r = s.resolving.as_ref()?;
+    let Pending::SiegeCast { card, back_face } = r.pending.as_ref()? else {
+        return None;
+    };
+    let o = s.state.objects.get(card)?;
+    if o.zone != Zone::Exile {
+        return None;
+    }
+    let actor = r.actor();
+    let mut probe = s.clone();
+    probe.state.objects.get_mut(card)?.card = back_face.clone();
+    let cost = named::spell_cost(defs, &probe, *card, &ManaCost::default()).ok()?;
+    let mana_sources = s
+        .state
+        .objects
+        .keys()
+        .filter_map(|id| mana::prompt(defs, s, actor, *id).ok())
+        .collect();
+    Some(SiegeCastPrompt {
+        actor,
+        card: *card,
+        front_face: o.card.clone(),
+        back_face: back_face.clone(),
+        cost,
+        available: s.mana[actor.index()],
+        mana_sources,
+    })
+}
+pub(super) fn choose_siege(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    cast: bool,
+    payment: &[u16; 6],
+) -> Result<(), Error> {
+    let r = s.resolving.as_ref().ok_or(Error::Choice)?;
+    if r.actor() != actor {
+        return Err(Error::Priority);
+    }
+    let Some(Pending::SiegeCast { card, back_face }) = r.pending.as_ref() else {
+        return Err(Error::Choice);
+    };
+    let (card, back_face) = (*card, back_face.clone());
+    if cast {
+        siege::cast(defs, s, actor, card, &back_face, payment)?;
+    } else if *payment != [0; 6] {
+        return Err(Error::Payment);
+    }
+    s.resolving.as_mut().unwrap().pending = None;
+    advance(defs, s)
 }

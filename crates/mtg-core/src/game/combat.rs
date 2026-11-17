@@ -430,7 +430,7 @@ pub(super) fn assign_damage(
         let lifelink = has_keyword(defs, &s.state, assignment.source, Keyword::Lifelink);
         let deathtouch = has_keyword(defs, &s.state, assignment.source, Keyword::Deathtouch);
         for part in assignment.damage {
-            deal_damage(s, part.recipient, part.amount)?;
+            deal_damage(defs, s, part.recipient, part.amount)?;
             if part.amount > 0 {
                 if let Target::Object(id) = part.recipient
                     && deathtouch

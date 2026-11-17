@@ -5,8 +5,13 @@
 play. Start without arguments to select inputs:
 
 ```sh
+cargo build -p mtg-desktop --features gui --bins
 cargo run -p mtg-desktop --features gui --bin mtg-play
 ```
+
+The client requires the matching headless `mtg-desktop-worker` beside its GUI
+executables. Build/package them together. Missing or incompatible workers fail
+technically rather than falling back to unkillable in-process engine work.
 
 ## Select and review inputs
 
@@ -62,9 +67,11 @@ cargo run -p mtg-desktop --features gui --bin mtg-play -- --development fixtures
 ```
 
 The last argument selects the human seat. The other seat runs the configured
-compiled bot. **Choose another match** cooperatively cancels unfinished play,
-waits for the previous session worker to stop, then returns to selection. Save a
-completed match before returning; sessions are not kept in memory after return.
+compiled bot. **Choose another match** cancels the child session, immediately clears old
+choices, waits for termination/reaping (with a bounded UI navigation grace
+period), and returns to selection. Save a completed match before returning;
+sessions are not kept in memory after return. Fresh sessions do not depend on a
+quarantined thread or process-global admission permit.
 
 ## Playing a match
 
@@ -99,38 +106,50 @@ uses the exact session revision; stale submissions cannot apply to a later choic
 
 ## Worker, cancellation and saving
 
-A background worker owns the session and all bot work. Owned snapshots are
-coalesced to the latest frame, with a separate acknowledgement for each UI command.
-Actor observations are built outside the mailbox lock. The UI does not wait for
-game re-execution or match verification. Only one decision/query is outstanding
-from the native UI at a time.
+The process-boundary implementation passed native process/host contracts, the
+full default workspace and isolated offscreen GUI suites. Parent review and the
+isolated real-window check remain pending; see [U02](U02.md) for evidence and limits.
 
-**Cancel session** requests a cooperative stop between engine steps. It is not a
-concession and does not create a game or match result. A game-finalization step
-may still be verifying when cancellation is requested; the UI remains responsive
-and disables further input. Closing the window also requests cancellation.
-Native thread termination cannot interrupt an arbitrary stuck engine instruction;
-an external watchdog for the interactive worker remains future work. Headless
-campaign watchdog/recovery behavior is unchanged.
+A headless child owns Session and all engine/bot work. The parent coalesces owned
+snapshots and keeps transport acknowledgements separate from canonical revisions.
+Commands remain revision/actor validated by Session. Framed IPC rejects stale
+process generations, incompatible shared-source/engine identities and regressing
+updates. Private inspection still affects display only.
 
-After a complete match, enter a recording filename and choose **Save verified
-replay**. Verification and writing run on the worker. Publication uses a temporary
-file in the destination directory followed by a hard link, so an existing file
-is never replaced and a partial temporary write is not published as the recording.
-Temporary export files are removed after success or failure. An export error
-leaves the completed match available for another filename. **Open replay** opens
-the saved file through ordinary deterministic verification; **Back to finished
-match** returns to the completed session.
+**Cancel session** immediately clears choices, inspection and forms. The
+supervisor terminates/reaps the child without waiting for cooperative engine or
+verification return. A progress watchdog reports stuck work as technical failure,
+never a Magic draw/concession. Normal root-window shutdown reaps children after
+the UI event loop exits. Fresh match/replay work is not blocked by old quarantine.
+Uninterruptible kernel I/O can still delay process reaping/filesystem cleanup;
+there is no unconditional real-time kernel guarantee.
+
+After a completed match, **Save verified replay** verifies and writes in the
+child. The supervisor owns a private staging directory beside the destination;
+publication hard-links only the complete verified file and never overwrites an
+existing file. On acknowledgement or after child termination/reaping, cleanup
+removes only that owned staging file/directory and checks directory identity.
+It never removes a published destination, even if publication won a race with
+cancellation. Cleanup failures are technical errors. A save/admission error can
+be retried with another filename. No universal cleanup under broken filesystem
+or abrupt parent-death conditions is claimed.
+
+**Open replay** reads and deterministically verifies in its own killable child.
+**Cancel replay load**, replacement and view Drop stop that load; a nonreturning
+load no longer prevents fresh replay work. **Back to finished match** returns to
+the completed session. Normal rules/match recording schemas are unchanged; match
+source identity changes with the additive IPC deserialization derives. Old
+receipts are preserved, not evidence for the new process path.
 
 ## Verified scope
 
-The live worker tests drive complete controlled matches, toggle inspection while
+Historical live worker tests drive complete controlled matches, toggle inspection while
 preserving complete recording bytes, reject stale inputs and incomplete saves,
 verify cancellation and technical failures, and reject export overwrite attempts.
 Native UI tests use accessibility clicks and numeric input through `PlayApp` to
 complete a two-game controlled match, including a mulligan, mana and casting,
 combat, a sideboard exchange, verified export and narrow-window inspection/cancel.
-The recorded run has 606 UI choices, three creature casts and 15 combat-damage
+The historical recorded run has 606 UI choices, three creature casts and 15 combat-damage
 choices. Separate UI tests reproduce engine-validated alternative costs, divided
 damage, replicate payment, surveil and ordered library choices.
 
@@ -139,6 +158,14 @@ cargo test -p mtg-desktop --test live --test selection
 MAGIC_LIVE_GUI_ARTIFACTS=artifacts/my-live-ui cargo test -p mtg-desktop --features gui-tests --test play_gui --test decision_forms --test client_gui
 cargo run -p mtg-desktop --features gui-tests --example play_window_smoke -- MATCH_CONFIG.json /tmp/magic-live-window.png
 ```
+
+The real-window smoke command above must run only on an explicitly isolated
+empty nested/virtual display with display-local input, as required by
+[the test focus policy](TEST_FOCUS_POLICY.md). Never inherit the host desktop
+session for it. If isolation cannot be guaranteed, keep the smoke check pending.
+The egui Harness test targets use offscreen rendering and application-local
+input; remove host session endpoints and provide a private empty runtime before
+execution. See [U02](U02.md) for the validated headless environment and limits.
 
 The smoke probe saves a real native viewport at a human choice and closes only
 that window. Use a fresh screenshot path. The recorded X11/WGPU check runs in a

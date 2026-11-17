@@ -1,0 +1,157 @@
+{
+  "status": "All requested automated U02 native-window behavior executed successfully; parent independent acceptance review pending.",
+  "source_base": "7ae4d7b7f9902351967f14291e1b7c2acf20bb24",
+  "runtime_source_commit": "df4cea79e0de3c897b943d849e6738052f2d086b",
+  "runtime_changes": false,
+  "native_builds_invoked": false,
+  "build_slot": "M03 exclusively; U02 holds no slot and has no process remaining",
+  "policy": "docs/TEST_FOCUS_POLICY.md",
+  "isolation": {
+    "workspace": "New empty authenticated private Xvfb, no physical output",
+    "input": "XTest on explicit owned private Display*, owned window PID only; local WM_DELETE_WINDOW",
+    "screenshots": "XGetImage on the same private owned window",
+    "environment": "Allowlist with fresh HOME/cache/runtime/Xauthority; no inherited DISPLAY/Wayland/D-Bus/global-input endpoints",
+    "server_guards": "No existing display/socket; lock PID matches spawned server before operations; -nolisten tcp; unauthenticated xdpyinfo rejected",
+    "host_focus_workspace_pointer_changes": false,
+    "sudo_system_install_user_compositor_configuration_changes": false
+  },
+  "frozen": {
+    "directory": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/frozen-01",
+    "manifest_sha256": "ee3085960ea219cbc7736cfe3e7413ec0eda80b02a2b9a17b179683a856f5d9d",
+    "runtime_files_match": 245,
+    "binaries_match": 6,
+    "test_executables_previously_frozen": 101,
+    "identity_audit": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/final-process-and-identity-audit.json"
+  },
+  "provisioning": {
+    "root": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/tools-03/root",
+    "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/tools-03/receipt.json",
+    "final_verification": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/tools-03/final-verification.json",
+    "dependency_closure": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/tools-03/dependency-closure.json",
+    "signature_verification": "All four distro packages: SHA256 matches repo metadata, detached gpgv valid, signer not in installed distro revocation lists",
+    "trust_anchor": "Installed distro public keyrings dearmored in a fresh private keyring; keyring hashes and distro ownership retained",
+    "signer_fingerprint": "ADC8A1FCC15E01D45310419E94657AB20F2A092B",
+    "unresolved_ldd_dependencies": false,
+    "failed_attempts": [
+      "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/tools-01",
+      "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/tools-02"
+    ],
+    "unverified_packages_extracted_or_executed": false
+  },
+  "executions": [
+    {
+      "name": "frozen lifecycle probe",
+      "result": "pass",
+      "command": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/lifecycle-01-command.json",
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/lifecycle-01/receipt.json"
+    },
+    {
+      "name": "native real clients, local inputs, live/replay/export interruptions and recovery",
+      "result": "pass",
+      "command": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02-command.json",
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/receipt.json",
+      "commands_results": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02",
+      "harness_source": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/harness-source-01/manifest.json",
+      "command_failures": 0
+    },
+    {
+      "name": "harness file-handle correction native lifecycle rerun",
+      "result": "pass",
+      "command": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-03-command.json",
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-03/receipt.json",
+      "harness_source": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/harness-source-02/manifest.json"
+    },
+    {
+      "name": "focused no-window safety tests",
+      "result": "6 passed",
+      "command": "PYTHONWARNINGS=error::ResourceWarning python3 -m unittest discover -s tools -p 'test_u02*.py' -v",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/final-python-tests.log"
+    },
+    {
+      "name": "frozen stock runner independent native export verification",
+      "result": "pass",
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/native-export-verify.json",
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/native-export-verify.log"
+    }
+  ],
+  "covered_modes": {
+    "human_choice": "Native Cancel -> helper absent, cancelled state with no choices/result; same-client fresh human-choice Session.",
+    "pending_submit": "Verified frozen child SIGSTOP, UI submit pending; native Cancel -> killed/reaped; same-client fresh human-choice Session.",
+    "active_live_computation": "Twice after actual final combat confirmation, live child accumulated 3 user CPU ticks at 100 Hz then was SIGSTOPped in state R. Native spinner repainted, Cancel killed/reaped it, same-client fresh human-choice Session followed. Unsymbolized instruction; no claim of an engine deadlock.",
+    "live_computation_receipts": [
+      "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/compute-01/active-compute-stalled.json",
+      "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/compute-02/active-compute-stalled.json"
+    ],
+    "stalled_live_repaint": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/stalled-live-repaint.json",
+    "native_normal_play_export_replay": "Actual native inputs complete 2 games; save 4,219,986-byte verified match recording; stock runner verifies; native replay reaches frame 713/713.",
+    "export_cancel": "SIGSTOP actual helper after staging becomes nonempty; stopped at 16,379 bytes, destination absent; native Cancel kills/reaps and removes exact owned staging; previous published export unchanged; fresh Session starts.",
+    "export_cancel_receipts": [
+      "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/export-02/write-stalled.json",
+      "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/export-02/cleanup-verified.json"
+    ],
+    "export_close": "Another actual completed native match; SIGSTOP at 32,755 staged bytes, destination absent; WM_DELETE_WINDOW exits 0, kills/reaps child and removes exact owned staging. Previous published file unchanged; fresh play and replay windows succeed afterward.",
+    "export_close_receipts": [
+      "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/export-close/write-stalled.json",
+      "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/export-close/cleanup-verified.json"
+    ],
+    "replay_cancel": "Real private FIFO, child observed blocked in wait_for_partner; native Cancel -> helper absent, same viewer loads verified recording and reaches frame 713/713.",
+    "replay_block_receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/replay-fifo-blocked.json",
+    "replay_close": "Another FIFO-blocked native viewer closes via local WM_DELETE_WINDOW and reaps child.",
+    "window_close": "11 owned native clients exited zero with helper PIDs absent; max observed close/reap wall time 0.2639396360027604 seconds."
+  },
+  "inspected_critical_screenshots": [
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/lifecycle-01/screenshots/human-choice.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/lifecycle-01/screenshots/cancelled-reaped.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/01-human-choice.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/07-stalled-child-cancelled.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/08-fresh-after-stalled-child.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/auto-0344.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/13-export-published.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/16-replay-last.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/18-real-staging-write-stalled.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/19-export-cancelled.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/22-native-blocked-replay.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/25-replay-recovered-last.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/29-active-live-computation-stalled.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/31-active-computation-cancelled.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/36-fresh-ready-after-active-computation.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/39-staged-export-before-close.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/40-fresh-session-after-export-close.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-02/42-replay-after-export-close-last.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-03/human-choice.png",
+    "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-03/cancelled.png"
+  ],
+  "preserved_nonpassing_attempts": [
+    "tools-01/tools-02: valid package signatures could not be verified using armored keyrings directly. No unverified package extraction/execution. tools-03 uses dearmored keyrings and verifies all packages.",
+    "window-01: unsupported --help preflight usage exit1; early XGetImage BadMatch killed driver during the initial immediate native-window capture. Exact owned client/child/server cleanup retained. One IPC socket directory from abrupt SIGTERM parent cleanup was removed only after PID/type/UID/inode checks, recorded as manual harness cleanup, not automatic cleanup credit.",
+    "window-02/forest-human.json:20-copy creature fixture rejected by admission. Corrected separate fixture uses at most4 copies; no qualification bypass.",
+    "window-02 first export watcher: no stall receipt; export published normally, no interruption credit. export-02 watcher explicitly waits readiness, then catches real staged bytes.",
+    "Initial no-window harness safety tests exposed unclosed Python file-handle warnings. Corrected only test harness file ownership; old source/log retained; strict warnings rerun6/6 and native window-03 pass."
+  ],
+  "prior_native_contract_checks": "666 workspace tests,15 offscreen GUI tests,436 Python tests,fmt and strict workspace/all-target Clippy passed in prior process receipt. Not recompiled/rerun here because BUILD belongs to M03. All245 validated runtime source hashes remain identical, preserving M01/M02/P03/schema42 evidence.",
+  "cleanup": {
+    "owned_staging_directories_remaining": [],
+    "owned_or_frozen_processes_remaining": [],
+    "failed_attempt_socket_cleanup": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/window-01/owned-socket-cleanup.json",
+    "broad_temp_or_history_cleanup": false
+  },
+  "remaining_limits": [
+    "Parent independent acceptance review before merge.",
+    "This is automated native X11 interaction; no human manual session, runtime Wayland/hardware-driver/screen-reader or full M6 certification.",
+    "SIGSTOP demonstrates kill/reap of OS-stalled actual native work; instruction not symbolized and no engine deadlock claimed. Earlier real infinite CPU/FIFO process tests supply nonreturning-child coverage.",
+    "Uninterruptible kernel/filesystem I/O can delay kill/reap/cleanup; abrupt parent death can leave owned staging/socket files. No unconditional reclamation or leaked-temp-output guarantee."
+  ],
+  "evidence_manifest": {
+    "path": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-native-window/evidence-manifest.json",
+    "sha256": "fce4736440c4f08211d19ea18f49bf34e6c5bc0f6dee21318e404b3444ff3456",
+    "files": 4339
+  },
+  "remote_pr": null,
+  "main_merged_or_modified": false,
+  "manual_user_session_claimed": false,
+  "coordination": {
+    "M03_build_owner": true,
+    "M03_future_integration": "Preserve exactly the Loyalty/Defense CounterKind display-label arms authorized in decisions.rs. No decisions.rs or other product runtime change in this follow-up.",
+    "M03_merged_here": false
+  }
+}
