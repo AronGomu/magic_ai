@@ -29,12 +29,15 @@ fn m01_response_records_public_grants_and_rejects_tampered_observation_or_decisi
         serde_json::from_str(include_str!("../../../fixtures/m01/hexproofResponse.json")).unwrap();
     let defs = definitions();
     let recording = rules::execute(&case, &defs).unwrap();
-    assert_eq!(recording.schema, 42);
+    assert_eq!(recording.schema, mtg_replay::rules::SCHEMA_VERSION);
     rules::verify(&recording, &defs).unwrap();
     let mut legacy = recording.clone();
     legacy.schema = 41;
     let error = rules::verify(&legacy, &defs).unwrap_err();
-    assert!(error.contains("schema 41") && error.contains("expected 42"));
+    assert!(
+        error.contains("schema 41")
+            && error.contains(&format!("expected {}", mtg_replay::rules::SCHEMA_VERSION))
+    );
     assert_eq!(rules::execute(&case, &defs).unwrap(), recording);
     let grants = &recording.checkpoints[5].observations[0].targeting_restrictions;
     assert_eq!(

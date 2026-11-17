@@ -11,7 +11,7 @@ fn veil_full_card_replay_binds_history_and_rejects_observation_tampering() {
         let record = rules::execute(&case, &defs).unwrap();
         assert_eq!(rules::execute(&case, &defs).unwrap(), record);
         rules::verify(&record, &defs).unwrap();
-        assert_eq!(record.schema, 42);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         let last = record.checkpoints.last().unwrap();
         assert_eq!(last.observations[0].uncounterable_players.len(), 1);
         assert_eq!(
