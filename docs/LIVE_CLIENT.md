@@ -122,7 +122,9 @@ After a complete match, enter a recording filename and choose **Save verified
 replay**. Verification and writing run on the worker. Publication uses a temporary
 file in the destination directory followed by a hard link, so an existing file
 is never replaced and a partial temporary write is not published as the recording.
-Temporary export files are removed after success, failure or unwinding. Writes
+Temporary export cleanup is attempted after success, failure or unwinding;
+ordinary writable-filesystem cleanup is covered by the U02 tests. Removal errors
+are not surfaced by the Drop guard. Writes
 check cancellation between serialization chunks and before publication. An export
 already past its final cancellation check may finish publishing a complete,
 verified file; cancellation never deletes a published recording. Cleanup of a
@@ -150,6 +152,14 @@ cargo test -p mtg-desktop --test live --test selection
 MAGIC_LIVE_GUI_ARTIFACTS=artifacts/my-live-ui cargo test -p mtg-desktop --features gui-tests --test play_gui --test decision_forms --test client_gui
 cargo run -p mtg-desktop --features gui-tests --example play_window_smoke -- MATCH_CONFIG.json /tmp/magic-live-window.png
 ```
+
+The real-window smoke command above must run only on an explicitly isolated
+empty nested/virtual display with display-local input, as required by
+[the test focus policy](TEST_FOCUS_POLICY.md). Never inherit the host desktop
+session for it. If isolation cannot be guaranteed, keep the smoke check pending.
+The egui Harness test targets use offscreen rendering and application-local
+input; remove host session endpoints and provide a private empty runtime before
+execution. See [U02](U02.md) for the validated headless environment and limits.
 
 The smoke probe saves a real native viewport at a human choice and closes only
 that window. Use a fresh screenshot path. The recorded X11/WGPU check runs in a

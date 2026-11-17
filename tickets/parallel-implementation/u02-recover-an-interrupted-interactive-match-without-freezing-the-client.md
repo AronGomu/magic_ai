@@ -4,12 +4,12 @@
 
 Make cancellation, window closure and stuck-worker containment reliable during live play and replay export.
 
-Execution lane: Desktop. Status: implemented; native and UI acceptance pending exclusive BUILD access (R01 owns the slot).
+Execution lane: Desktop. Status: implemented and compiled; bounded host handling validated. Full acceptance pending stuck-thread containment review and isolated native-window checks. BUILD released.
 
 ## Acceptance criteria
 
-- [ ] Use the same validated session contract for normal play and interruption.
-- [ ] Test cancellation during a human choice, worker computation and replay/export work.
+- [x] Use the same validated session contract for normal play and interruption.
+- [x] Test cancellation during a human choice, worker computation and replay/export work.
 - [ ] A stuck worker is contained without fabricating a Magic result or accepting stale input.
 - [ ] The UI remains responsive and temporary output is cleaned up; verify normal replay/export still works.
 
@@ -20,17 +20,34 @@ Execution lane: Desktop. Status: implemented; native and UI acceptance pending e
 
 ## Implementation handoff
 
-Implemented from integrated main `30822797` with P03 accepted. See
-[U02 implementation and pending checks](../../docs/U02.md) and
-[non-native validation receipt](../../docs/u02-validation/receipt.json).
+U02 commit `cee898e1` merged accepted M01/schema42 main `df9f1fba` without
+conflicts, then focus-policy main `872abbc6` (documentation only). Source commit
+`1b8b3a9debe1c23ed32d92d44c65bd7246268d5a` passed 62 focused native test
+executions, formatting and strict workspace/all-target Clippy with GUI tests.
+The current Rust hashes match that tested source. P03, M01 Worker exports and
+M01 target forms pass; ordinary/rejected-inspected export pairs remain identical.
 
-Owns only desktop lifecycle, cancellation, quarantine, replay-load containment,
-export cleanup and focused tests. No core rules/targeting/catalogue or card
-qualification changes. Existing P03 live assertions remain unchanged. Native
-compilation and test execution were prohibited while R01 owns BUILD; no native
-or GUI pass/acceptance is claimed. All acceptance boxes remain pending execution.
+The two checked criteria cover revision-validated human input and native host
+computation/export interruption gates. The other criteria remain open for full
+acceptance: a quarantined thread cannot publish stale choices or accumulate
+replacement workers, but retains CPU/memory if it never returns; new live work
+then requires exit/restart. Temporary cleanup is proven on ordinary writable
+filesystems, waits on blocked calls, and ignores removal errors in Drop.
 
-A stuck thread is isolated from UI publication and prevents replacement live
-work; it is not forcibly terminated. UI navigation is bounded to a 250 ms grace
-period. Temporary cleanup waits for blocked filesystem calls to return. See U02
-for exact checks, expected evidence and remaining limitations.
+Read [U02](../../docs/U02.md), [native receipt](../../docs/u02-native-validation.json),
+and [test focus policy](../../docs/TEST_FOCUS_POLICY.md). Focus-safe GUI reruns
+passed 14 tests with a private empty runtime, offscreen egui/WGPU rendering and
+application-local AccessKit input, no inherited host display/session endpoints,
+and no compilation. Their screenshots were inspected. Earlier host-window checks
+are retained as pre-constraint observations and excluded from graphical acceptance.
+All future real-window checks require an empty isolated nested/virtual display,
+explicit private socket and display-local input/capture/cleanup with no change
+to the user's current workspace, focus or pointer. No such surface is established;
+those checks remain pending. No manual human acceptance is claimed.
+
+Fresh outputs and all incomplete attempts are retained under
+`artifacts/u02-resume/`. Frozen executables and command/source/binary identities
+are in `artifacts/u02-resume/frozen-runtime-01/manifest.json`; its focus-policy
+addendum restricts future test use. Historical main-checkout artifacts and `.tmp`
+were read only. No merge into main, remote PR, core rules/targeting/catalogue
+change, or card qualification. No build or focus-capable test remains running.
