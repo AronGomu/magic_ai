@@ -33,3 +33,7 @@ for commands, source/compiled/JUnit/input/result/replay provenance, licenses,
 failed attempts and remaining CARD family gaps. Historical schema-41 evidence
 is unchanged. No whole-card/deck or GUI qualification is claimed. BUILD released;
 no owned processes at handoff. No main merge or remote PR.
+
+## Parent acceptance — 2026-11-17
+
+Accepted and merged after reviewing actual search/surveil callback projections, current-build/replay provenance, native/original dispositions and negative guards. Parent independently reran all ten focused Python tests and the full `verify_r02_complete.py` completion gate successfully on retained artifacts, including real replay rejection checks. Preserved evidence at `artifacts/r02-completed-20261117/`; original worker paths remain available. This accepts the two bounded interactions only, with no whole-card/deck/privacy or broader branch promotion. Earlier pending-review statements describe historical handoffs.
