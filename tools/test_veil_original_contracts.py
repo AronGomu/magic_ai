@@ -56,6 +56,21 @@ class VeilOriginalContractsTests(unittest.TestCase):
         for t in c['tests']:
             self.assertEqual(t['execution_status'],'pending');self.assertFalse(t['fixture_direct_state_edits_allowed'])
         for path,digest in c['source_bindings'].items():self.assertEqual(sha(HISTORY/'.tmp/references/xmage'/path),digest)
+    def test_m03_stable_signed_cost_api_is_bound_without_copying_foundation(self):
+        import subprocess,hashlib
+        c=json.loads((ROOT/'fixtures/veil-original/companion-test-contracts.json').read_text());binding=c['m03_stable_api']
+        raw=subprocess.check_output(['git','show',binding['commit']+':'+binding['path']],cwd=ROOT);source=raw.decode()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),binding['source_sha256'])
+        start=source.index('pub fn pay_loyalty_cost(');brace=source.index('{',start);depth=1;i=brace+1
+        while depth:depth+=(source[i]=='{')-(source[i]=='}');i+=1
+        self.assertEqual(hashlib.sha256(source[start:i].encode()).hexdigest(),binding['function_sha256'])
+        self.assertIn('delta: i16',source[start:i]);self.assertNotIn('state_based_actions',source[start:i])
+        primitive=c['primitive_test_contract'];self.assertFalse(primitive['primitive_runs_sba'])
+        self.assertEqual(primitive['wrong_type_zone_stale_error'],'IllegalObject');self.assertEqual(primitive['insufficient_or_u16_overflow_error'],'Payment')
+        self.assertTrue(binding['stable_api_acknowledged']);self.assertFalse(binding['parent_integration_observed'])
+        self.assertFalse(c['metadata_seam_after_integration']['runtime_implementation_started']);self.assertFalse(c['runtime_edits_permitted_now'])
+        order=c['activation_order_contract'];self.assertIn('pay_loyalty_cost exactly once',order[3]);self.assertIn('on the stack',order[4]);self.assertIn('only after the ability is on the stack',order[5])
+
     def test_preparation_receipt_always_retains_three_blockers_and_refuses_overwrite(self):
         with tempfile.TemporaryDirectory() as d:
             out=Path(d)/'new';r=verify(HISTORY,out)

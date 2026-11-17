@@ -81,5 +81,55 @@
       "execution_status": "pending",
       "fixture_direct_state_edits_allowed": false
     }
-  ]
+  ],
+  "m03_stable_api": {
+    "commit": "8b8b2ee9d48cc3f54db7b7522dce2dc259d450b8",
+    "path": "crates/mtg-core/src/game/damageable.rs",
+    "source_sha256": "1a416a5c8a8e6b2e4de60fa9ffbe0115ee0d98c5d932262cb12238f101ec74c2",
+    "function": "mtg_core::game::pay_loyalty_cost",
+    "function_sha256": "fdf59aed3068cdc36efacd995fa876f9873d074eb57ff2a39de2bfb20e488cbc",
+    "signature": "pay_loyalty_cost(defs: &Definitions, state: &mut State, id: ObjectId, delta: i16) -> Result<(), game::Error>",
+    "stable_api_acknowledged": true,
+    "parent_integration_observed": false,
+    "full_file_may_change_for_M03_battle_revision": true
+  },
+  "foundation_status": "stable API advertised, commit not integrated in VEIL checkout",
+  "reuse_requirements": {
+    "definition": "Definition::Planeswalker { cost, loyalty } supplied by M03; do not duplicate or add fake permanent type",
+    "counters": "CounterKind::Loyalty in M03 State objects; missing entry means zero",
+    "initialization": "M03 initializes printed loyalty in setup and ordinary entry",
+    "zone_identity": "M03 resets counters and creates fresh IDs on zone changes",
+    "sba": "M03 existing state_based_actions handles zero loyalty; no SBA inside pay_loyalty_cost"
+  },
+  "activation_order_contract": [
+    "Stage a transaction using ordinary snapshot/random/observation rollback",
+    "Validate exact source ID, genuine battlefield planeswalker, actor=current controller, priority, active-player main-phase empty-stack timing, activation restrictions and once-per-object-per-turn use",
+    "Validate choices/targets with saved source controller/card colors through M01 before costs",
+    "Call the stable M03 pay_loyalty_cost exactly once with metadata delta i16; never edit loyalty counters directly",
+    "Mark this exact object used for the turn, create the source-bound ability on the stack with captured controller/card identity",
+    "Run existing state_based_actions only after the ability is on the stack; paying final loyalty removes source without erasing ability"
+  ],
+  "primitive_test_contract": {
+    "positive_delta": "adds exact amount",
+    "negative_delta": "pays exact amount",
+    "zero_delta": "valid cost; activation still consumes use",
+    "wrong_type_zone_stale_error": "IllegalObject",
+    "insufficient_or_u16_overflow_error": "Payment",
+    "failure_atomicity": "State unchanged",
+    "primitive_runs_sba": false,
+    "i16_minimum": "-32768 uses signed wide arithmetic; enough loyalty pays exactly, insufficient is Payment"
+  },
+  "metadata_seam_after_integration": {
+    "storage": "additive per-card loyalty ability metadata in existing Definitions; no new counter or planeswalker definition",
+    "cost_type": "i16",
+    "ownership": "VEIL owns activation metadata/action/prompts and real bounded Liliana +1/-2 after parent integrates stable M03 seam",
+    "lifecycle_tests": [
+      "disjoint registration preserves metadata",
+      "replacement/removal clears prior metadata",
+      "retain prunes metadata",
+      "metadata and active per-object turn-use state bind content/source/replay/observations",
+      "invalid targets/payment/stale host revision preserve entire staged transaction"
+    ],
+    "runtime_implementation_started": false
+  }
 }

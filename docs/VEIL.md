@@ -202,3 +202,10 @@ After M03 is integrated, re-check the existing compiled-source list against the
 new foundation before building the authored probe; a changed source/module set
 must update compile-time bindings honestly and receives fresh receipts. This
 follow-up does not preempt M03's interface or claim its implementation state.
+
+M03 stable API update: commit `8b8b2ee9d48cc3f54db7b7522dce2dc259d450b8`
+exports `pay_loyalty_cost` from `game/damageable.rs`. It is available locally but
+not integrated here. The independent companion contracts now bind its exact
+signature/errors/atomicity and require validation, primitive payment, source-bound
+stack creation, then existing SBA. No runtime, metadata/action or counter edits
+started ahead of parent integration. See `docs/veil-m03-seam-receipt.json`.

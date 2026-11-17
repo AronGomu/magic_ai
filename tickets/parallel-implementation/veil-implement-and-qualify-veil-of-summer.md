@@ -123,3 +123,10 @@ All three required originals remain blockers; no original scope was narrowed and
 no completion/qualification was claimed. Current coordination, validation commands
 and evidence are in [the report](../../docs/VEIL_ORIGINAL_CLOSURE.md) and
 [contract readiness receipt](../../docs/veil-original-contract-readiness.json).
+
+Stable M03 cost API receipt: `8b8b2ee9d48cc3f54db7b7522dce2dc259d450b8`
+is present locally but not integrated into this VEIL checkout. Independent test
+contracts bind `pay_loyalty_cost` in `game/damageable.rs`, its exact atomic/error
+semantics and validate-pay-stack-SBA ordering. No M03 definition/state/counter
+code was copied, no runtime edits/merge/build were started. Parent integration
+remains the boundary before VEIL activation/discard/search/companion work.

@@ -338,10 +338,12 @@
   "qualification_gate": "Open: preserve requested scope and all three required exact-original blockers until actual runtime/native/host checks and companion closures pass.",
   "coordination": {
     "foundation_owner": "M03",
-    "foundation_integration_status": "awaiting stable parent-integrated seam",
+    "foundation_integration_status": "API available at pinned commit; not an ancestor of this VEIL checkout; await parent integration",
     "veil_runtime_companion_edits_allowed_now": false,
     "permitted_now": "Exact-original fixtures, attribution/provenance gates and independent test contracts only",
     "build_owner": "U02",
-    "scope_reduction_authorized": false
+    "scope_reduction_authorized": false,
+    "m03_stable_api_commit": "8b8b2ee9d48cc3f54db7b7522dce2dc259d450b8",
+    "m03_api_acknowledged": true
   }
 }

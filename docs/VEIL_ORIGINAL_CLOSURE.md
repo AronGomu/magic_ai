@@ -147,3 +147,29 @@ target-player choice across the full hand including lands, private mandatory
 unqualified search, shared-tape shuffle then chosen-card top, and ordinary host/
 replay boundaries. It binds native discard/search sources. These test contracts
 are pending implementation/execution and allow no direct-state shortcuts.
+
+## Stable M03 cost API acknowledged
+
+M03 advertises stable API commit `8b8b2ee9d48cc3f54db7b7522dce2dc259d450b8`.
+The implementation is in `crates/mtg-core/src/game/damageable.rs`, exported as
+`mtg_core::game::pay_loyalty_cost(&Definitions, &mut State, ObjectId, i16)`.
+This commit exists locally but is **not an ancestor** of this VEIL checkout.
+Parent integration remains the prerequisite for overlapping companion runtime
+changes; acknowledgement does not authorize compilation or a local M03 merge.
+
+The independent companion contract now binds the commit/full source/function
+hashes and exact error semantics. It requires reuse of M03's genuine planeswalker,
+State, Loyalty counters, entry initialization and zero-loyalty SBA path. Positive
+costs add, negative costs pay exactly, zero is valid. Wrong type/zone/stale IDs
+return `IllegalObject`; insufficient counters/u16 overflow return `Payment`;
+failures leave State unchanged. The primitive runs no SBA.
+
+The future staged VEIL activation validates source/controller/priority/timing/
+restriction/use/target choices, calls this primitive once, records object turn use,
+pushes the captured source-bound ability, **then** invokes existing SBAs. Paying
+the last loyalty must leave that stacked ability intact. Activation metadata lives
+in an additive Definitions table, with lifecycle/serialization contracts, instead
+of duplicating the planeswalker variant or counter state. No runtime implementation
+or default API shape is preempted here. M03 may revise battle source around this
+stable function; this receipt binds the advertised commit without asserting the
+current working state of that worker.
