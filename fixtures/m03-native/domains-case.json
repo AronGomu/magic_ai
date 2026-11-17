@@ -1,0 +1,147 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "M03 authored paid Bolt Heat domains",
+  "source": {
+    "engine": "authored",
+    "revision": "M03",
+    "file": "fixtures/m03-native/domains-case.json",
+    "method": "paidDomains",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Mountain",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Unholy Heat",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Jace Beleren",
+        "owner": "Two",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Invasion of Belenon",
+        "owner": "One",
+        "zone": "Battlefield"
+      },
+      {
+        "card": "Grizzly Bears",
+        "owner": "Two",
+        "zone": "Battlefield"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 1,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 4,
+          "target": {
+            "Object": 6
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "TapLand": {
+          "source": 2,
+          "mana": "Red"
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 5,
+          "target": {
+            "Object": 7
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 8,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active",
+      "step": "PrecombatMain"
+    }
+  ]
+}

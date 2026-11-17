@@ -94,7 +94,7 @@ pub(super) fn state_based_actions(
     if s.legends.is_some() {
         return Ok(true);
     }
-    let mut changed = false;
+    let mut changed = siege::repair_protectors(defs, s);
     loop {
         let groups = groups(defs, s);
         if !groups.is_empty() && kept.is_none() {
@@ -142,7 +142,7 @@ pub(super) fn state_based_actions(
                 .objects
                 .keys()
                 .copied()
-                .filter(|id| damageable::zero_counter_sba(defs, &s.state, *id)),
+                .filter(|id| damageable::zero_counter_sba(defs, s, *id)),
         );
         if dying.is_empty() {
             break;

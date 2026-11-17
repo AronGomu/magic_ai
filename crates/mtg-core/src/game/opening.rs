@@ -127,7 +127,8 @@ impl<'a> Game<'a> {
                         | Definition::TargetedSpell { .. }
                         | Definition::ModalSpell { .. }
                         | Definition::Planeswalker { .. }
-                        | Definition::Battle { .. }
+                        | Definition::NonSiegeBattle { .. }
+                        | Definition::Siege { .. }
                         | Definition::Enchantment { .. }
                         | Definition::Class { .. }
                         | Definition::Equipment { .. }

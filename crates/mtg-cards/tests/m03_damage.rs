@@ -24,7 +24,7 @@ fn bolt_and_heat_use_real_target_types_and_resolution_time_delirium() {
         );
         defs.insert(
             "battle".into(),
-            Definition::Battle {
+            Definition::NonSiegeBattle {
                 cost: ManaCost::default(),
                 defense: 7,
             },
@@ -59,11 +59,6 @@ fn bolt_and_heat_use_real_target_types_and_resolution_time_delirium() {
             },
         )
         .unwrap();
-        let prompt = g.cast_prompt(A, ObjectId(2)).unwrap();
-        assert!(prompt.targets.contains(&Target::Object(ObjectId(3))));
-        if spell == "Unholy Heat" {
-            assert!(!prompt.targets.contains(&Target::Player(B)));
-        }
         g.act(
             A,
             &Action::TapLand {
@@ -72,6 +67,11 @@ fn bolt_and_heat_use_real_target_types_and_resolution_time_delirium() {
             },
         )
         .unwrap();
+        let prompt = g.cast_prompt(A, ObjectId(2)).unwrap();
+        assert!(prompt.targets.contains(&Target::Object(ObjectId(3))));
+        if spell == "Unholy Heat" {
+            assert!(!prompt.targets.contains(&Target::Player(B)));
+        }
         g.act(
             A,
             &Action::Cast {

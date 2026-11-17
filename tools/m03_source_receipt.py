@@ -19,7 +19,7 @@ def receipt(reference_root):
     rules = rules_path.read_text().splitlines()
     prefixes = ['115.4.', '120.3c ', '120.3e ', '120.3h ', '306.5', '310.4', '310.7.', '310.8.', '606.', '704.5i ', '704.5v ', '704.5w ']
     oracle_path = ROOT / 'data/oracle/oracle-cards-20261114220204.jsonl.gz'
-    names = {'Lightning Bolt', 'Unholy Heat', 'Boomerang Basics', 'Liliana Vess', 'Gideon Jura', 'Invasion of Belenon', 'Invasion of Kaladesh'}
+    names = {'Lightning Bolt', 'Unholy Heat', 'Boomerang Basics', 'Liliana Vess', 'Gideon Jura', 'Invasion of Belenon', 'Invasion of Kaladesh', 'Jace Beleren', 'Grizzly Bears', 'Explosive Impact', 'Stifle', 'Volcanic Island'}
     oracle = {}
     with gzip.open(oracle_path, 'rt') as stream:
         for line in stream:
@@ -36,10 +36,10 @@ def receipt(reference_root):
         path = reference_root / 'xmage' / relative
         text = path.read_text()
         assert all('void ' + m + '(' in text for m in methods)
-        refs.append(dict(engine='xmage', revision=subprocess.check_output(['git', '-C', str(reference_root/'xmage'), 'rev-parse', 'HEAD'], text=True).strip(), path=relative, sha256=sha(path), methods=methods, disposition=disposition, executed=False))
+        refs.append(dict(engine='xmage', revision=subprocess.check_output(['git', '-C', str(reference_root/'xmage'), 'rev-parse', 'HEAD'], text=True).strip(), path=relative, sha256=sha(path), methods=methods, disposition=disposition, execution_receipts_separate=True))
     assert all(r['revision'] == '688ee53a9a2dc4646bf0588cd900f2ab91ca45e8' for r in refs)
-    sources = sorted([*ROOT.glob('crates/mtg-core/src/**/*.rs'), ROOT/'crates/mtg-replay/src/rules.rs', ROOT/'crates/mtg-replay/tests/m03_damage.rs', ROOT/'crates/mtg-cards/tests/m03_damage.rs', ROOT/'fixtures/m03/damage.json', ROOT/'tools/m03_source_receipt.py'])
-    return dict(status='source inspection only; no native execution or qualification', source_base=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(), build={'status':'pending U02 BUILD grant', 'Cargo.lock_sha256':sha(ROOT/'Cargo.lock')}, source_sha256={str(p.relative_to(ROOT)):sha(p) for p in sources}, rules={'path':str(rules_path.relative_to(ROOT)), 'sha256':sha(rules_path), 'paragraphs':[line for line in rules if any(line.startswith(p) for p in prefixes)]}, oracle={'path':str(oracle_path.relative_to(ROOT)), 'sha256':sha(oracle_path), 'cards':oracle}, originals=refs, qualifications_granted=0, historical_evidence_modified=False)
+    sources = sorted([*ROOT.glob('crates/mtg-core/src/**/*.rs'), ROOT/'crates/mtg-replay/src/rules.rs', ROOT/'crates/mtg-replay/tests/m03_damage.rs', ROOT/'crates/mtg-cards/tests/m03_damage.rs', ROOT/'crates/mtg-replay/tests/m03_originals.rs', ROOT/'fixtures/m03/damage.json', *ROOT.glob('fixtures/m03-native/*.json'), *ROOT.glob('tools/m03-adapters/*/*.java'), ROOT/'tools/m03_source_receipt.py'])
+    return dict(status='source inspection only; no native execution or qualification', source_base=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(), build={'status':'parent granted M03 exclusive BUILD; execution receipts recorded separately', 'Cargo.lock_sha256':sha(ROOT/'Cargo.lock')}, source_sha256={str(p.relative_to(ROOT)):sha(p) for p in sources}, rules={'path':str(rules_path.relative_to(ROOT)), 'sha256':sha(rules_path), 'paragraphs':[line for line in rules if any(line.startswith(p) for p in prefixes)]}, oracle={'path':str(oracle_path.relative_to(ROOT)), 'sha256':sha(oracle_path), 'cards':oracle}, originals=refs, qualifications_granted=0, historical_evidence_modified=False)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()

@@ -96,6 +96,7 @@ fn enter_batch_with_names(
             .add_permanent_counters(id, crate::CounterKind::PlusOnePlusOne, count)
             .map_err(|_| Error::Capacity)?;
         damageable::initialize(defs, &mut s.state, id)?;
+        siege::initialize_protector(defs, s, id);
         entered.push(id);
     }
     detect_batch(defs, s, &entered)?;
@@ -185,7 +186,8 @@ fn detect_batch(defs: &Definitions, s: &mut Snapshot, entered: &[ObjectId]) -> R
             continue;
         }
         let own = match &defs[&object.card] {
-            Definition::TriggeredLand { enter_triggers, .. }
+            Definition::Siege { enter_triggers, .. }
+            | Definition::TriggeredLand { enter_triggers, .. }
             | Definition::Artifact { enter_triggers, .. }
             | Definition::Class { enter_triggers, .. }
             | Definition::Enchantment { enter_triggers, .. } => enter_triggers

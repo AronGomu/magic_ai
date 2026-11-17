@@ -12,7 +12,7 @@ fn defs() -> Definitions {
         ),
         (
             "battle".into(),
-            Definition::Battle {
+            Definition::NonSiegeBattle {
                 cost: ManaCost::default(),
                 defense: 3,
             },

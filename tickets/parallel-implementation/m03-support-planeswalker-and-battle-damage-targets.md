@@ -41,3 +41,21 @@ an exact scope dependency (see receipt). A non-Siege battle cannot substitute fo
 Invasion of Belenon/Kaladesh originals. VEIL owns real Liliana Vess activations
 and search using M03's real loyalty state/cost seam; no fake companion or card
 qualification is claimed. Historical evidence and discrepancies remain untouched.
+
+## Parent-review continuation and blocking batches
+
+The initial non-Siege increment did not meet full M03 acceptance. The continuation
+adds actual Siege lifecycle code and executable/native comparisons; it does not
+close host/combat/remaining-original obligations. `NonSiegeBattle` is now an
+explicitly named untyped-battle variant, never a substitute for a real Siege.
+
+Full M03 is blocked on all of the following, each with a reciprocal backlink:
+
+- [M03A — spell-damage/state domain; parent acceptance pending](m03a-validate-spell-damage-target-state-domain.md)
+- [M03B — shared Siege cast host decisions](m03b-route-siege-casts-through-shared-host-decisions.md)
+- [M03C — permanent combat destinations/protector routing](m03c-support-battle-and-planeswalker-combat-destinations.md)
+- [M03D — real successful-original companions and DFC characteristics](m03d-close-successful-siege-original-companions.md)
+
+Acceptance checkboxes remain open. This split requires parent review and is not
+an acceptance reduction. CARD03/CARD17/CARD30 remain blocked on full M03; no card
+or deck status was promoted. Current evidence/readiness is in `docs/M03.md`.

@@ -15,7 +15,9 @@ pub(super) fn initialize(defs: &Definitions, state: &mut State, id: ObjectId) ->
     let object = state.objects.get(&id).ok_or(Error::Object)?;
     let (kind, count) = match &defs[&object.card] {
         Definition::Planeswalker { loyalty, .. } => (CounterKind::Loyalty, *loyalty),
-        Definition::Battle { defense, .. } => (CounterKind::Defense, *defense),
+        Definition::NonSiegeBattle { defense, .. } | Definition::Siege { defense, .. } => {
+            (CounterKind::Defense, *defense)
+        }
         _ => return Ok(()),
     };
     state
@@ -80,7 +82,8 @@ pub fn pay_loyalty_cost(
     Ok(())
 }
 
-pub(super) fn zero_counter_sba(defs: &Definitions, state: &State, id: ObjectId) -> bool {
+pub(super) fn zero_counter_sba(defs: &Definitions, s: &Snapshot, id: ObjectId) -> bool {
+    let state = &s.state;
     [
         (CardType::Planeswalker, CounterKind::Loyalty),
         (CardType::Battle, CounterKind::Defense),
@@ -89,8 +92,15 @@ pub(super) fn zero_counter_sba(defs: &Definitions, state: &State, id: ObjectId) 
     .any(|(card_type, kind)| {
         is_type(defs, state, id, card_type)
             && state.objects[&id].counters.get(&kind).copied().unwrap_or(0) == 0
+            && !(card_type == CardType::Battle
+                && siege::is_siege(defs, state, id)
+                && siege::source_trigger_pending(s, id))
     })
 }
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+#[path = "damageable_shared_native_tests.rs"]
+mod shared_native_tests;

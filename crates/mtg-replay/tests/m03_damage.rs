@@ -13,7 +13,7 @@ fn m03_replays_public_loyalty_defense_and_rejects_counter_tampering() {
         ),
         (
             "battle".into(),
-            Definition::Battle {
+            Definition::NonSiegeBattle {
                 cost: ManaCost::default(),
                 defense: 3,
             },
