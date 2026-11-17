@@ -1,6 +1,6 @@
 # M03B — Route Siege casts through shared host decisions
 
-Status: implemented and executed; parent acceptance review pending. Full M03 remains gated on parent review and M03C/D. Owner: P03 with M03.
+Status: accepted after parent source/evidence review and merged to main. Full M03 remains gated on M03C/D. Owner: P03 with M03.
 
 ## Required implementation
 
@@ -73,3 +73,7 @@ See [native report](../../docs/M03B_NATIVE.md),
 [pre-VEIL receipt](../../docs/m03b-native-pre-veil.json). All failed attempts remain
 retained. Matched helper/clients/test executables are frozen. BUILD released;
 no main merge, remote PR, whole-card/deck promotion or unapplied retro.
+
+## Parent acceptance — 2026-11-17
+
+Reviewed shared prompt ordering, bounded policy routing, paid human forms, replay presentation and actual Worker/Session parity coverage against accepted VEIL/U02. Independently verified receipt/log/export hashes and reran the frozen lifecycle tests (2), both-seat complete Session test (1), and host-parser tests (5), all passing. No compilation or host graphical input was used for parent checks. Preserved the complete worker evidence at `artifacts/m03b-completed-20261117/`. Accepted M03B only; M03C/D and whole-card/deck qualification remain open. Earlier handoff sections retain their historical pending states.
