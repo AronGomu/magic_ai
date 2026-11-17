@@ -4,7 +4,7 @@
 
 Implement the reusable targeting restrictions required by the Veil investigation and prove they work through legal choices, live input and replay.
 
-Execution lane: Rules. Status: implementation and compiled validation complete; parent acceptance pending. No card/deck qualification.
+Execution lane: Rules. Status: implementation, compiled validation and shared native mechanic evidence complete; parent acceptance pending. No card/deck qualification.
 
 ## Acceptance criteria
 
@@ -50,3 +50,21 @@ prompts, invalid/stale target atomicity, inspector neutrality and verified repla
 export equality. U02 desktop runtime files remain untouched. Native original
 translations are explicitly dispositioned in the report; no whole-card promotion.
 Parent retains acceptance authority; acceptance boxes are not self-promoted.
+
+## Shared native gap follow-up — 2026-11-17
+
+Parent-requested native mechanic evidence is complete for review: two authored
+exact-input Rust/XMage/Forge cases pass at **14 checkpoints and 113 candidate sets**.
+Both native engines ran both cases with zero failures/errors/skips, using pinned
+pristine source and actual targeting, continuous effects, control/zone/cleanup
+machinery and ordinary native Pyrokinesis casting/resolution. All declared initial
+characteristics match; complete native enumeration agrees with native predicates;
+committed allocations are read back from native/Rust stack objects.
+
+See [native scope and original dispositions](../../docs/M01_NATIVE.md) and
+[exact receipts/check commands](../../docs/m01-native-validation.json).
+Integrated main `0a996439`; 628 workspace tests, latest 264 core/policy/replay tests,
+strict Clippy, formatting and 426 integrated Python tests pass. Earlier receipts
+remain unchanged. Production runtime/schema 42 and U02 runtime files are unchanged
+in this follow-up. No original translation, whole-card/deck qualification, global
+seal, main merge or PR is claimed. Parent retains final acceptance authority.
