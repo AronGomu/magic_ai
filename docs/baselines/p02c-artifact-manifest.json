@@ -1,0 +1,1481 @@
+{
+  "directory": "/home/aron/.t3/worktrees/Magic_AI/t3-5afa4aec-89eb5eeccebe7088/artifacts/p02c",
+  "files": {
+    "after-native-01/admission.json": {
+      "sha256": "476f3bd0b11eb53c4f63e042e399a9278f680c8718c8385d874747974939e7a5",
+      "bytes": 37207
+    },
+    "after-native-01/damage-definitions.json": {
+      "sha256": "31035fa5a3dc9ab3b515362e46684beea12e92285e2bb0bb6d2e37b286b7ac78",
+      "bytes": 540
+    },
+    "after-native-01/fixtures/bauble/baubleEmptyTarget.json": {
+      "sha256": "f1d70bbcb56089e9a569404eb19db4f95e0b0e27be6986e59d1c480ff80cf88d",
+      "bytes": 47447
+    },
+    "after-native-01/fixtures/bauble/baubleLookOpponent.json": {
+      "sha256": "045911808844ad860df36b382b4996d8d8a9fa28c577c68d266d86a4534517de",
+      "bytes": 50175
+    },
+    "after-native-01/fixtures/bauble/baubleStifleActivation.json": {
+      "sha256": "1a6f863a4302107bbdd031dd507db2a7660d638e9f63bb0c589819213fadbd71",
+      "bytes": 52946
+    },
+    "after-native-01/fixtures/bauble/baubleStifleDelayed.json": {
+      "sha256": "a32d18a394734e2c14dee21bdb27dab90e06308218bc45356ca8b59fbc90e74b",
+      "bytes": 59134
+    },
+    "after-native-01/fixtures/beanstalk/beanEntry.json": {
+      "sha256": "5754acab5906141138efd87f02e5f178a9853a55389903c735874412bc41e8e9",
+      "bytes": 21542
+    },
+    "after-native-01/fixtures/beanstalk/beanEntryOrb.json": {
+      "sha256": "1ea5cd8381599c1a9a68d2c01b5a54522647537af7bab91a7768b87be87c77f8",
+      "bytes": 23957
+    },
+    "after-native-01/fixtures/beanstalk/beanEntryThrull.json": {
+      "sha256": "f0f3d1d17015af9a221bfb3d924db06d95968df96983bb426021e430a563fa70",
+      "bytes": 24834
+    },
+    "after-native-01/fixtures/beanstalk/beanForceAlternate.json": {
+      "sha256": "55dc7f11b953109b9b0924d090ed59c498d1e3a75dd5d498b4813b0b3c2c9eec",
+      "bytes": 31162
+    },
+    "after-native-01/fixtures/beanstalk/beanForcePaid.json": {
+      "sha256": "f29b07d03595033a4a4eaa45bcf80dda88c284f12d780e1d8433168bd8e259d7",
+      "bytes": 67101
+    },
+    "after-native-01/fixtures/beanstalk/beanMultipleForce.json": {
+      "sha256": "bdc3ffc8d648b3eed71e0f9ec60550b445286d17e66b310b776645837d2ea758",
+      "bytes": 47425
+    },
+    "after-native-01/fixtures/beanstalk/beanNegationAlternate.json": {
+      "sha256": "3806efb5ba796173fcf11e660b79970c0d7eb39b327128810d73853710998c00",
+      "bytes": 23290
+    },
+    "after-native-01/fixtures/beanstalk/beanOpponentForce.json": {
+      "sha256": "19e5befc61ac0f09f22be02551eebbe6f6639ff59f634e60a989e983cbf1a3eb",
+      "bytes": 23170
+    },
+    "after-native-01/fixtures/bowmasters/bowDamagedArmy.json": {
+      "sha256": "e397ef25991b1bfb7b912dd1bd7f9f11e2a2e9282d50a6b831aa78059239a8b9",
+      "bytes": 64877
+    },
+    "after-native-01/fixtures/bowmasters/bowEntry.json": {
+      "sha256": "1f0f85df6af21ca0640d99a4d9152e28bc765117fe2dd705593ba397fd349d59",
+      "bytes": 25204
+    },
+    "after-native-01/fixtures/bowmasters/bowMultipleArmies.json": {
+      "sha256": "1a3859f88313118eba4dd712b34926f7e7944f07a675276e4afe12bf47b56029",
+      "bytes": 204552
+    },
+    "after-native-01/fixtures/bowmasters/bowOrbDraws.json": {
+      "sha256": "084039c789e92d3968c6c4aa088924ca05bd50ceeb0b025107a1e3b01f08b2ce",
+      "bytes": 60670
+    },
+    "after-native-01/fixtures/bowmasters/bowOrbEntry.json": {
+      "sha256": "dd4de87b8f2c2b88f83b7909b7b7ed9cc891d43fdb4dbd8f9d8646fdf6cdade6",
+      "bytes": 17608
+    },
+    "after-native-01/fixtures/bowmasters/bowOwnDraws.json": {
+      "sha256": "83b9152be58b5c1cd169395080532771e30f186164bb5cf88454c11274d785b6",
+      "bytes": 17681
+    },
+    "after-native-01/fixtures/bowmasters/bowSourceGoneAfterDraw.json": {
+      "sha256": "43b4368ae4df87cee2ec327a2122ea47074dd91a4487e816c93c66eec86913ae",
+      "bytes": 87782
+    },
+    "after-native-01/fixtures/bowmasters/bowSourceGoneBeforeDraw.json": {
+      "sha256": "dac3a0e8d40b96cc9cad7b8a62fdc04748336cf339cfef44635d3885beafadaf",
+      "bytes": 38049
+    },
+    "after-native-01/fixtures/bowmasters/bowTargetGone.json": {
+      "sha256": "0a17d4ec954d789cb1bf926d0d484a9506a03b6a89a5cfbb3ce85db97d0fbebe",
+      "bytes": 49487
+    },
+    "after-native-01/fixtures/bowmasters/bowThreeDraws.json": {
+      "sha256": "285b5bd2a5dd5a185c4e30ecf26511b46e537ddf60cebd2a606ed395425f096b",
+      "bytes": 55910
+    },
+    "after-native-01/fixtures/bowmasters-boundaries/bowEntryAfterFirstDraw.json": {
+      "sha256": "764b9727fa1de87da7b1d19487a98f24dff6ebe5d176d1a1a8763ed69fb5a1a3",
+      "bytes": 152275
+    },
+    "after-native-01/fixtures/bowmasters-boundaries/bowFirstDrawExempt.json": {
+      "sha256": "7551597b7b5b0fdaf851de5398d1e0329f14e7ccdef249bead65960972f4d61e",
+      "bytes": 43470
+    },
+    "after-native-01/fixtures/bowmasters-boundaries/bowForeignDrawStep.json": {
+      "sha256": "755262ecd55fb604bac7285ef99fe9fe178ef4efeb01e95759dbe3d1136434a9",
+      "bytes": 152055
+    },
+    "after-native-01/fixtures/bowmasters-boundaries/bowOwnDrawStep.json": {
+      "sha256": "6dfef45fdf092af5f17bfac449f6b675ddcfa31541b98a024a5de67a09f88c84",
+      "bytes": 61842
+    },
+    "after-native-01/fixtures/bowmasters-boundaries/bowRetainsZombieArmy.json": {
+      "sha256": "a5d047ce436acbf0ee0f4f10778068c08a13ea60bd116c6579438538f486f60f",
+      "bytes": 61505
+    },
+    "after-native-01/fixtures/bowmasters-boundaries/bowUpkeepThenFirstDraw.json": {
+      "sha256": "14294b043a52f53cdc6ad8876415cf134c9c96baaba4cfe36a7cf25ecb5ec262",
+      "bytes": 101516
+    },
+    "after-native-01/fixtures/cantrips/brainstormOne.json": {
+      "sha256": "7291676e5e052746ecebb16b9c84e603a642b95c213b2f7693030b942826daef",
+      "bytes": 14344
+    },
+    "after-native-01/fixtures/cantrips/brainstormReturn.json": {
+      "sha256": "0bdeea22c27d8d00e5d1cf74fa17fdae468576ca60a249dd06a26568bc07e0ab",
+      "bytes": 16066
+    },
+    "after-native-01/fixtures/cantrips/brainstormShort.json": {
+      "sha256": "f803b7f8f5c24aa143376c55fa9d2e906facff29db1ceea5abdaa894a32fc11f",
+      "bytes": 15094
+    },
+    "after-native-01/fixtures/cantrips/ponderEmpty.json": {
+      "sha256": "ee8408429c9216eee3ee67e38a51102d84cb1d1fac7d79583f53fc37559ad3be",
+      "bytes": 14257
+    },
+    "after-native-01/fixtures/cantrips/ponderExplicitShuffle.json": {
+      "sha256": "4ac1a3decf65bb719dec0d23cfe3864e63cf1d254f5b43623c6a8e767818eefb",
+      "bytes": 21861
+    },
+    "after-native-01/fixtures/cantrips/ponderReorder.json": {
+      "sha256": "4a07b7428d035ed46909ae063674ccf0b057c83eca25d911beb8c00810440235",
+      "bytes": 17680
+    },
+    "after-native-01/fixtures/cantrips/ponderShort.json": {
+      "sha256": "5ee1f6d494200eb084ca20777210640c279530e8c8f696c2d1b7f7a191509ee9",
+      "bytes": 17220
+    },
+    "after-native-01/fixtures/cantrips/ponderShuffle.json": {
+      "sha256": "eba9280a33364277955964944d55cb7b178299726b18ebf0ff9d5cf82d227f0f",
+      "bytes": 17680
+    },
+    "after-native-01/fixtures/channeler/channelerMustAttack.json": {
+      "sha256": "90923b095853762f9a15993124929d85d0157c17f44faf22717e3634b0054889",
+      "bytes": 33471
+    },
+    "after-native-01/fixtures/channeler/channelerStifled.json": {
+      "sha256": "b560261a514bb68f374d3d9fe82a2e8b8dc547089473b7b54f30d2a1ddbe12a5",
+      "bytes": 45013
+    },
+    "after-native-01/fixtures/channeler/channelerSurveilDelirium.json": {
+      "sha256": "7b32fc6223a0c4784ee07dd92f80bae97dd13b48f12b5b1de77caab5214a7145",
+      "bytes": 32142
+    },
+    "after-native-01/fixtures/combat/firstStrikeBoth.json": {
+      "sha256": "a191e17a1305d970689be36d676dfb3f8dc1316f92efc0839543892d62fd3cfb",
+      "bytes": 53274
+    },
+    "after-native-01/fixtures/control/drakeExchange.json": {
+      "sha256": "b8a15ab5bcc4294d9c243553e7306209708a0dbd9d09fd5d2c279de2d290760f",
+      "bytes": 27888
+    },
+    "after-native-01/fixtures/control/drakeNoCandidates.json": {
+      "sha256": "49e270f47ca45263b985ee2b11d4505f1f6357e3be325abdc1fbe36e8fa3d775",
+      "bytes": 26759
+    },
+    "after-native-01/fixtures/control/drakeNoTarget.json": {
+      "sha256": "fee758f425121a5f84b0fbd847d59d5ab4f0575773fce6f3f461f57655da50d8",
+      "bytes": 27746
+    },
+    "after-native-01/fixtures/control/drakeSourceDies.json": {
+      "sha256": "9fb986ed03d63d1ff1e3916867a48b48ebc556db6e0f4a17bf642b544993ee95",
+      "bytes": 51876
+    },
+    "after-native-01/fixtures/control/drakeStifled.json": {
+      "sha256": "f81a48988e42e1ff64c99b569bb7d07dc3567a7b8743d292da71cc9eb8018797",
+      "bytes": 44099
+    },
+    "after-native-01/fixtures/control/drakeTargetDies.json": {
+      "sha256": "e5cd4af5a61203c37da43393a4a9ddd79c8f4b36243f7068ac933b367cc3ee85",
+      "bytes": 51778
+    },
+    "after-native-01/fixtures/control/orbDoesNotStopTalent.json": {
+      "sha256": "9259a056158f81b22ad84fb0c0567c29542068f7f4dfdf574fc7497aa1f55af0",
+      "bytes": 19709
+    },
+    "after-native-01/fixtures/control/orbRemovedAfterEntry.json": {
+      "sha256": "23e0cf73168115f080ec9609ee899033e7abd323bb0f3094702ee9ef8994ceca",
+      "bytes": 45530
+    },
+    "after-native-01/fixtures/control/orbRemovedBeforeEntry.json": {
+      "sha256": "4e3c226b11fbd84d22e3032dd900f7ddafc75391b34ffe9b12192c9916a700ad",
+      "bytes": 58855
+    },
+    "after-native-01/fixtures/control/orbSuppressesOpponent.json": {
+      "sha256": "ae902cc0bd09b131b6082d75a0422849d0b1807d4af8ec83c194b41df50c6170",
+      "bytes": 20089
+    },
+    "after-native-01/fixtures/control/orbSuppressesOwn.json": {
+      "sha256": "f9c3eb276a1cd5e486f38757cdcd97069af26ef4a5bd761de64d16c5b14c1327",
+      "bytes": 20079
+    },
+    "after-native-01/fixtures/counter/counterLightningBolt.json": {
+      "sha256": "90bd3016f651dd971b61c4d0a7849ddf2b66f12019ac537aca4dd4875cffd472",
+      "bytes": 29686
+    },
+    "after-native-01/fixtures/cutter/cutterAttach.json": {
+      "sha256": "cbff9847d1f877e70bba7cdbf6d57549bf74f4a168f4614da08465d2fa2faf62",
+      "bytes": 41998
+    },
+    "after-native-01/fixtures/cutter/cutterBounceToken.json": {
+      "sha256": "38fd25e7ba7601d88f51d8f560914ab9960fd1bd89c3b5a120f6952f3587b2a3",
+      "bytes": 73482
+    },
+    "after-native-01/fixtures/cutter/cutterDecline.json": {
+      "sha256": "a02e1c1c74a7b28f20a7495b8cfca703e0010e0a9d51208627af7c5ea4687390",
+      "bytes": 42013
+    },
+    "after-native-01/fixtures/cutter/cutterEquip.json": {
+      "sha256": "d1409d489a5330f8b606f21f9c3f8806c6e86a19edfffb1af24f0b00ce7b2f13",
+      "bytes": 70238
+    },
+    "after-native-01/fixtures/cutter/cutterProwess.json": {
+      "sha256": "581d8b553c5095c5c57097396021ae7a72b2c6776e42531a7085459e036c5249",
+      "bytes": 73980
+    },
+    "after-native-01/fixtures/cutter/cutterStifled.json": {
+      "sha256": "ca4a6dd814c7de7e9a44c3d3da19fe849f9cf4c19484973a0f4c59314fb8e6c4",
+      "bytes": 55319
+    },
+    "after-native-01/fixtures/dauthi/dauthiBattlefield.json": {
+      "sha256": "197f714d17e2535dcd9e56fbb2870410f916160f55220da5f480620626b6ed54",
+      "bytes": 38830
+    },
+    "after-native-01/fixtures/dauthi/dauthiStack.json": {
+      "sha256": "ef3297bbc147a95b3b71962cfd2a651393d5bf9d70480a9b4be5c8291d7575df",
+      "bytes": 107277
+    },
+    "after-native-01/fixtures/dauthi/dauthiWrongZone.json": {
+      "sha256": "4f61286af218b1dbdacd8b82ff967f6c99ea13e34558798898bf97592159928b",
+      "bytes": 15071
+    },
+    "after-native-01/fixtures/dauthi-boundary/dauthiBoundaryEmpty.json": {
+      "sha256": "1b31b297765773cd0461295b75508032952ad9e78ffe7d205cc934071c72ad65",
+      "bytes": 9436
+    },
+    "after-native-01/fixtures/dauthi-boundary/dauthiBoundaryExpires.json": {
+      "sha256": "82ac669abc3dca1e2b67b597035492c8927a5a5e9e35624c8898cbf649051f35",
+      "bytes": 68603
+    },
+    "after-native-01/fixtures/dauthi-boundary/dauthiBoundaryReexiled.json": {
+      "sha256": "87a4bde007d9a1589e668ec59302137b5244752794ff0aaad8841e4579a36c82",
+      "bytes": 62095
+    },
+    "after-native-01/fixtures/dauthi-boundary/dauthiBoundaryStifled.json": {
+      "sha256": "e5f7185d4cb5d1f3980c2de3964a47e6a6339aff4bd9793707807be24df13922",
+      "bytes": 41924
+    },
+    "after-native-01/fixtures/dauthi-readiness/dauthiReadyNew.json": {
+      "sha256": "009a3bb574cc83e810fb976a649c7aa0c9bd62a783772ff977c0c30a278f258f",
+      "bytes": 104565
+    },
+    "after-native-01/fixtures/dauthi-readiness/dauthiReadyOffTurn.json": {
+      "sha256": "2022a4d5c2ec6febc3e77907db2fefb3782d9268dcf17212f094f6373ca3346f",
+      "bytes": 11474
+    },
+    "after-native-01/fixtures/dauthi-readiness/dauthiReadyTapped.json": {
+      "sha256": "cf1dc9b0c8a2126433951b286b4f012dbfe1f1483f323447cfae9323c2685457",
+      "bytes": 36040
+    },
+    "after-native-01/fixtures/dauthi-replacement/dauthiReplaceCombat.json": {
+      "sha256": "f88d90829de6ac03fe054a8624740bc40efb288ba3cba6095f643275323c39c6",
+      "bytes": 42980
+    },
+    "after-native-01/fixtures/dauthi-replacement/dauthiReplaceLeylineDauthi.json": {
+      "sha256": "53bc8e0b7ef323b2ca9d75b7a1d158538ddaf78fa64857815c13459911af8049",
+      "bytes": 22127
+    },
+    "after-native-01/fixtures/dauthi-replacement/dauthiReplaceLeylineOther.json": {
+      "sha256": "944c67f91af4ba7a81b1e638077a08b4603e4c9dbcca0a9dde9ade96c69049af",
+      "bytes": 22081
+    },
+    "after-native-01/fixtures/dauthi-replacement/dauthiReplaceRipDauthi.json": {
+      "sha256": "523724083e960b60e392e35fe5ffa1ba394a1ed7a213c725a643c1503eef0163",
+      "bytes": 22019
+    },
+    "after-native-01/fixtures/dauthi-replacement/dauthiReplaceRipOther.json": {
+      "sha256": "49b85b4421f27866df44fd67360038c882e080838ef8c0b199919f59062943a9",
+      "bytes": 21973
+    },
+    "after-native-01/fixtures/dauthi-replacement/dauthiReplaceSourceExiled.json": {
+      "sha256": "2e7f328e9d1372e34b2042a28a5e91755a88e25be7903a630a585377fb9b7c94",
+      "bytes": 44896
+    },
+    "after-native-01/fixtures/daze/dazeDeclined.json": {
+      "sha256": "4c3ffba456a5285312aedf57cd650869966c6dcba87da9e224f83261464af5b7",
+      "bytes": 26704
+    },
+    "after-native-01/fixtures/daze/dazePaidWithLandMana.json": {
+      "sha256": "81faad3be802367f754fa696d69a9812ffa406678451d2e91e9c0b177a521aaf",
+      "bytes": 36361
+    },
+    "after-native-01/fixtures/devour/devourDecline.json": {
+      "sha256": "15afda6d556dc0465ab76cbc4c8a46fe1b8887da932eb4dcce01985f1b2628ef",
+      "bytes": 37083
+    },
+    "after-native-01/fixtures/devour/devourExiled.json": {
+      "sha256": "3f6770fb707df451a7ed4fa1fdb1d9f021a62261e7ccd078344d1164f18ed052",
+      "bytes": 39731
+    },
+    "after-native-01/fixtures/devour/devourFlash.json": {
+      "sha256": "cf4be957d086f1c60312ab654412ac5f12837557a28be88f8b859d0dae752e42",
+      "bytes": 60253
+    },
+    "after-native-01/fixtures/devour/devourNoGain.json": {
+      "sha256": "cb723a058af98098cf032b0a3d1d5c5824626f15513b782e79e52004d01ca244",
+      "bytes": 61302
+    },
+    "after-native-01/fixtures/devour/devourOverlap.json": {
+      "sha256": "231421bf377b4e6529b1c3d3cdfe13da59ba5fa2dfcd8253afa2781a2bda772f",
+      "bytes": 51638
+    },
+    "after-native-01/fixtures/devour/devourPartial.json": {
+      "sha256": "86cc9bd2007ed3d022dc2fcd5dbcbdc54bde4a477f6a5f480a5d24ac45ba608b",
+      "bytes": 44998
+    },
+    "after-native-01/fixtures/devour/zulaportDevoured.json": {
+      "sha256": "309e7b06e58ddb6b4f6f9bf8ccb408e1f7f825ce5700d950d3f6739e81b9099d",
+      "bytes": 56905
+    },
+    "after-native-01/fixtures/devour/zulaportDies.json": {
+      "sha256": "d5dc223ffb86a3e094b3c9aa278b05565c835f131b8984a077562ad7d681fa2d",
+      "bytes": 27646
+    },
+    "after-native-01/fixtures/divided/pyroAllGone.json": {
+      "sha256": "e15e96b0c3ba91cc855afff6e4612ba2a23348f37b5ce8eff86f78345eff346c",
+      "bytes": 34425
+    },
+    "after-native-01/fixtures/divided/pyroCountered.json": {
+      "sha256": "25af0e4cf2bf98f7cbdcb0256ddc0e9546d3290b2a8381315b0d8f82c2e63980",
+      "bytes": 23091
+    },
+    "after-native-01/fixtures/divided/pyroFour.json": {
+      "sha256": "5a93a74dde9b04f77db388fe0f68bc2da01590b1f2f89815cc4cf9c1c9481279",
+      "bytes": 16892
+    },
+    "after-native-01/fixtures/divided/pyroFriendly.json": {
+      "sha256": "f60947be97f646af593401ed744a1f4e5fe33996be5854471cc4c2004a7356cf",
+      "bytes": 13170
+    },
+    "after-native-01/fixtures/divided/pyroMana.json": {
+      "sha256": "a8c33d0722362a1037c9aa48dfae22aebd69b5af262316e97e50122fa06fa595",
+      "bytes": 48062
+    },
+    "after-native-01/fixtures/divided/pyroNoCandidates.json": {
+      "sha256": "ea447de8d9a258778382af814581117b764bd9d852dc8a085a025bdc19e13fd2",
+      "bytes": 9867
+    },
+    "after-native-01/fixtures/divided/pyroOneTarget.json": {
+      "sha256": "f2aab4f4aa17e4da87dbacda659e803f7236aebf8250bca6624b3dba066c428b",
+      "bytes": 13116
+    },
+    "after-native-01/fixtures/divided/pyroOpponentTurn.json": {
+      "sha256": "fae08ffae023523173e269de9c5be7c1521f8fcb7cd3d73f09033441219fa12f",
+      "bytes": 16043
+    },
+    "after-native-01/fixtures/divided/pyroPartialGone.json": {
+      "sha256": "580db8d3edcf3fbb39f2464bd904c079e6f153c99879e8354f1d79e8d917fa39",
+      "bytes": 34793
+    },
+    "after-native-01/fixtures/divided/pyroSplit.json": {
+      "sha256": "8a20450da8bef30083b21e58e491e5b17f6973dfcd943137dcb6729273179480",
+      "bytes": 13330
+    },
+    "after-native-01/fixtures/divided/pyroZeroTargets.json": {
+      "sha256": "8fc57ec1d87780be912e813a6a08c61b073119eea0a0db3fd629e1f76f673a60",
+      "bytes": 13107
+    },
+    "after-native-01/fixtures/entry/wardenAPNAP.json": {
+      "sha256": "f13f85febffd3242235b9f60498abe7d8475ba085bc78d7960c95d4bba068356",
+      "bytes": 36036
+    },
+    "after-native-01/fixtures/entry/wardenDiesAfter.json": {
+      "sha256": "36700dccd5e59d8e4d518c7a0fc7f90790d5b4151281d162388003172c9eb265",
+      "bytes": 44506
+    },
+    "after-native-01/fixtures/entry/wardenDiesBefore.json": {
+      "sha256": "381c66af4ff107fbfb9621d09c9614f6fd0e51b98971baab19ad25cb97d71076",
+      "bytes": 35843
+    },
+    "after-native-01/fixtures/entry/wardenEnteringThrull.json": {
+      "sha256": "dca5eff81fd4950e325324ebf383edfaf033d11aac95f0c77ffc7941fca9a16b",
+      "bytes": 18325
+    },
+    "after-native-01/fixtures/entry/wardenOpponent.json": {
+      "sha256": "cbc5dedeb801dfd9ca07e44df3593e66030989bf63237573f75452959cb0d37c",
+      "bytes": 24843
+    },
+    "after-native-01/fixtures/entry/wardenOrb.json": {
+      "sha256": "daf96b1906c27852fbccd02ab9dcf64ff0bdbf95ab7d10196e1c98c44b68934d",
+      "bytes": 20084
+    },
+    "after-native-01/fixtures/entry/wardenOwn.json": {
+      "sha256": "db79141c5228eaa01bff101ba5a37722e8641b33c7df0857f91d3ad45a36fb35",
+      "bytes": 24833
+    },
+    "after-native-01/fixtures/entry/wardenSelf.json": {
+      "sha256": "55ad06c19548b73783c46211eb821d58f336b5cdbd141240961d3ecd1c57fcca",
+      "bytes": 11991
+    },
+    "after-native-01/fixtures/entry/wardenThrull.json": {
+      "sha256": "e868cd8eb4a8bff32c80dc2c88983299d858d8633ea2b0ada4329a2ddcc932c9",
+      "bytes": 20757
+    },
+    "after-native-01/fixtures/entry/wardenTokens.json": {
+      "sha256": "2cbbbc13ee01d4ca7291488dbcc0b4a79b53454e35d44a8da65349ff9507ff8c",
+      "bytes": 39572
+    },
+    "after-native-01/fixtures/entry/wardenTokensSuppressed.json": {
+      "sha256": "90af3aefeff6926252d18b2060d2a18309d84b4f278e68c7e419b64b366a3e2f",
+      "bytes": 21794
+    },
+    "after-native-01/fixtures/fetch/floodedStrandFailToFind.json": {
+      "sha256": "237d2f83caaa1f743e77b6e235cb1069467d23526ec546553f4fb5c30860a926",
+      "bytes": 11954
+    },
+    "after-native-01/fixtures/fetch/floodedStrandToTundra.json": {
+      "sha256": "c29bb6c3b582721b170c3ac076417868f41ebe8f27d6887ee51832f17000c95b",
+      "bytes": 12234
+    },
+    "after-native-01/fixtures/fetch/stifleFetchAbility.json": {
+      "sha256": "bb0b9f5aacb26edd7ef7ce91f11619660c2871a9ba2aec4e8f2b64ad198e1bc2",
+      "bytes": 20166
+    },
+    "after-native-01/fixtures/flash/thrullDoesNotStopTalent.json": {
+      "sha256": "1adc9c707b8aa662d9c6936ab76dc88b040fd010b28f6a4d09251be4883c85c9",
+      "bytes": 20476
+    },
+    "after-native-01/fixtures/flash/thrullFlashAfterEntry.json": {
+      "sha256": "a176c1bd4fbe7ad81c155265a11229e6ee59973fd7f50a64a58436f34b09240c",
+      "bytes": 60142
+    },
+    "after-native-01/fixtures/flash/thrullFlashBeforeEntry.json": {
+      "sha256": "79d01af8e7b5f7d3f335eb12daddaa0952e5bcae2110261d89a3540dfd28e3a8",
+      "bytes": 46278
+    },
+    "after-native-01/fixtures/flash/thrullRemovedAfterEntry.json": {
+      "sha256": "21cb0f1452b9a76f8e2d75b7ee83645e5dbd972fcec6667b2c287c95a9af194d",
+      "bytes": 39881
+    },
+    "after-native-01/fixtures/flash/thrullRemovedBeforeEntry.json": {
+      "sha256": "98fc2c774c58142ddb82b09912cfbf6dbf425070a153c4c983e8814933c0ab21",
+      "bytes": 52276
+    },
+    "after-native-01/fixtures/flash/thrullSuppressesOpponent.json": {
+      "sha256": "cfbb14f6216af3057cf9f75a7e0727a2a34b059c0564d672555738ca601d9168",
+      "bytes": 20758
+    },
+    "after-native-01/fixtures/flash/thrullSuppressesOwn.json": {
+      "sha256": "c6ef7ea21e2bd04a9e1930551482b3a72b8a31eca39efc8315cf67996030387d",
+      "bytes": 20748
+    },
+    "after-native-01/fixtures/flute/fluteAlternativeForce.json": {
+      "sha256": "dd7336fc32661f7b1ac275c9611412cdb3a8e14143bc7e0f53fb5abfe260f841",
+      "bytes": 69669
+    },
+    "after-native-01/fixtures/flute/fluteBoltUnpayable.json": {
+      "sha256": "d28a82e178cba99ceb5157c1c9626641ce305fb915393f12d634cd3d38dd3cf2",
+      "bytes": 20064
+    },
+    "after-native-01/fixtures/flute/fluteDoubleTax.json": {
+      "sha256": "92a4a5a2c8583286c5ed65cf489c15738544fed806b914e400a0558a78da87da",
+      "bytes": 113873
+    },
+    "after-native-01/fixtures/flute/fluteManaPetal.json": {
+      "sha256": "7617816462498f7a237972e51c9b444cafb332388d3ee212dabb31933eb0c233",
+      "bytes": 19014
+    },
+    "after-native-01/fixtures/flute/fluteNamesFace.json": {
+      "sha256": "970317e0e9a7fde20c3e8205ebaf8e9b853233903c957a282333374bd990f745",
+      "bytes": 14331
+    },
+    "after-native-01/fixtures/flute/fluteNamesUnsupported.json": {
+      "sha256": "ca2978180dc12a96c31f31cf759c6bc60a6f70b933799113af079df56559fe3d",
+      "bytes": 14355
+    },
+    "after-native-01/fixtures/flute/fluteRemoved.json": {
+      "sha256": "89b99c0635bac358e26a60702a194c775f2f5755272460ecaeef30972520959d",
+      "bytes": 48380
+    },
+    "after-native-01/fixtures/flute/fluteStopsWasteland.json": {
+      "sha256": "8f1804eb1ec9be00f3b913fbfa259e20ae09b28c2c0855671991b320e405d870",
+      "bytes": 18372
+    },
+    "after-native-01/fixtures/flute/fluteTaxesBolt.json": {
+      "sha256": "9793b6d756edf4ad13b18e97e9656b7d7d4322ad267a8337553b58df8de7a5b5",
+      "bytes": 50355
+    },
+    "after-native-01/fixtures/flute/fluteTaxesOpponent.json": {
+      "sha256": "f4d73db138bdcb3ebb61a8a02e122d5d51c79a62cface61e6010165b0a2f5bd0",
+      "bytes": 54173
+    },
+    "after-native-01/fixtures/flute/fluteUnderOrb.json": {
+      "sha256": "ebec7cb75a229f5894cebfbd819c89c73b8d627622b220be43e10f998a8b6d1d",
+      "bytes": 16200
+    },
+    "after-native-01/fixtures/flute/fluteUnderThrull.json": {
+      "sha256": "b83160d39c4215ca97683aab5a9ab7aa9658c49bc00bfb509bf9f64e35e34b98",
+      "bytes": 16861
+    },
+    "after-native-01/fixtures/force/forceCountersBolt.json": {
+      "sha256": "66dcf2b6532370e54923d12be4198176a63cc3dd39a0a3ef4f26930a09cb9d0b",
+      "bytes": 20979
+    },
+    "after-native-01/fixtures/force/forceIsCountered.json": {
+      "sha256": "78bbeed4dd0cc9cfc071a61ba1a68b591d3783ed72e7790f798ed2e28e771751",
+      "bytes": 50678
+    },
+    "after-native-01/fixtures/force/forcePaysLastLife.json": {
+      "sha256": "000786c0eb5a5ed92fbb3969f2cea4b14f472e4042145802d73154062c3bc273",
+      "bytes": 14748
+    },
+    "after-native-01/fixtures/graveyard-replacements/leylineOpening.json": {
+      "sha256": "d2c30b0e1b837c0cb328fc33643c859618f23acf925e4a60b506e7a92ab20f71",
+      "bytes": 17312
+    },
+    "after-native-01/fixtures/graveyard-replacements/replacementManaCost.json": {
+      "sha256": "ff38d9fb87e23363649bfdbde5f364c1f995eacdf89e1e052460b95c980180c1",
+      "bytes": 8474
+    },
+    "after-native-01/fixtures/graveyard-replacements-native/replaceLeylineDeaths.json": {
+      "sha256": "0a63e0b6d05f64743ae3c6c5de61690420f91b046d136a46f802b873a1081bb9",
+      "bytes": 36482
+    },
+    "after-native-01/fixtures/graveyard-replacements-native/replaceLeylineManaOpponent.json": {
+      "sha256": "c904285fd8c1136423f2c59b89446193686a955f4fb43fa966913bf970feafb0",
+      "bytes": 5322
+    },
+    "after-native-01/fixtures/graveyard-replacements-native/replaceLeylineManaOwn.json": {
+      "sha256": "0fa25d24f9b107a20054c657d45d1ae386d238dcb9b7f8afb0d392d30608bca0",
+      "bytes": 5320
+    },
+    "after-native-01/fixtures/graveyard-replacements-native/replaceRipCounteredSpell.json": {
+      "sha256": "7e0c793dc6c7903bff1d502c391d0266e1546e75ca89cd65a22e2dc2486880a5",
+      "bytes": 32492
+    },
+    "after-native-01/fixtures/graveyard-replacements-native/replaceRipDeaths.json": {
+      "sha256": "664d1d35a11694eb80d5fd653ef7b057c6ffbf7f4a90ed4dace19051cfd4d9b9",
+      "bytes": 36272
+    },
+    "after-native-01/fixtures/graveyard-replacements-native/replaceRipDiscard.json": {
+      "sha256": "f3834d93c88cf2d63131e722071b4aee1d4b582a48c43694419a4e07f69350f3",
+      "bytes": 30528
+    },
+    "after-native-01/fixtures/graveyard-replacements-native/replaceRipEntry.json": {
+      "sha256": "458299273b5856c2c715f371a1eb2c2e8a9801ab2942c996b4b1c136a26ae2ba",
+      "bytes": 29534
+    },
+    "after-native-01/fixtures/graveyard-replacements-native/replaceRipEntryCounter.json": {
+      "sha256": "d5d9c8dbba998f26d1d8c92fa63836c0d07129b771948f7ec52e175385f970d6",
+      "bytes": 42347
+    },
+    "after-native-01/fixtures/graveyard-replacements-native/replaceRipLeaves.json": {
+      "sha256": "eaa1822d7995acb77b34f6d7a32677877e38fada27d816b55cef255422f341b6",
+      "bytes": 32088
+    },
+    "after-native-01/fixtures/graveyard-replacements-native/replaceRipMana.json": {
+      "sha256": "cc7939912b6740eae5fe0e5a7dca20ffc4be5e820e11cf5815b253ed4cc10fd9",
+      "bytes": 8479
+    },
+    "after-native-01/fixtures/gust/gustCountered.json": {
+      "sha256": "1c2704ca40b6765d932efef6e444298d94e68dfedcd47b28784c588a09c10a76",
+      "bytes": 61226
+    },
+    "after-native-01/fixtures/gust/gustCreatureLeaves.json": {
+      "sha256": "0351eb853e94f31f228c3abf376abe3b6e4dffe5bd8f2a729732154e4a6f49e6",
+      "bytes": 62214
+    },
+    "after-native-01/fixtures/gust/gustDeath.json": {
+      "sha256": "36df73b0c7e700e51280450f2e86b77857757f24d74dfb7f012e5a7a11fb359b",
+      "bytes": 42568
+    },
+    "after-native-01/fixtures/gust/gustEmpty.json": {
+      "sha256": "f04fb49b3be9a2009c53beddfb2fff171042b219da46b362b9e1dfadf9f0241c",
+      "bytes": 30971
+    },
+    "after-native-01/fixtures/gust/gustGreenWhite.json": {
+      "sha256": "b9169e66393357d2d3a2470ce5439ea3ef5215128cce667e0311ab78095a1b9e",
+      "bytes": 34449
+    },
+    "after-native-01/fixtures/gust/gustIndestructible.json": {
+      "sha256": "f6f1ccd3ffeeb70e03c9fdbd4497f7c81b0128b5a88e4cd93f45bca03e0810a5",
+      "bytes": 34798
+    },
+    "after-native-01/fixtures/gust/gustMixed.json": {
+      "sha256": "2809f32f99ea1d490284f8e72e67bc5cff04cc220a97d89cddc041e60a7ea5da",
+      "bytes": 58963
+    },
+    "after-native-01/fixtures/gust/gustOpposingGuardian.json": {
+      "sha256": "20e7ee8a85c50d929552bcec03662960dc3f4b5c66e3355194913cf5759a912a",
+      "bytes": 42519
+    },
+    "after-native-01/fixtures/gust/gustOverlap.json": {
+      "sha256": "39823c77783363dedf65ed30971619099662d5d73db68ac931544227df849a6c",
+      "bytes": 54013
+    },
+    "after-native-01/fixtures/gust/gustRip.json": {
+      "sha256": "ddc3d148d58eb1bae53981872f92d1ebb50a2b5231399d9dbeb9a60e3d0faf48",
+      "bytes": 37250
+    },
+    "after-native-01/fixtures/gust/gustStatic.json": {
+      "sha256": "766f9ba35929ec30812ab0ada61f787aa87576ec0176bfa36c10b468d32b0e30",
+      "bytes": 33740
+    },
+    "after-native-01/fixtures/gust/gustStifledDeath.json": {
+      "sha256": "e8affa5709fff5aa734373058d474041a96d3d44f7434385b65c7875bfae5817",
+      "bytes": 61655
+    },
+    "after-native-01/fixtures/gust/gustTwoGuardians.json": {
+      "sha256": "2d237e060db242d67df53547a074a8ab2a4e855ae872216bb877c36f5375cb54",
+      "bytes": 55894
+    },
+    "after-native-01/fixtures/gust/gustWhite.json": {
+      "sha256": "727a198fb8e031a3d27ab2e0c16262bde527d2718a73cbf1c7d4cff5b1791ab2",
+      "bytes": 34439
+    },
+    "after-native-01/fixtures/gust/gustWhiteGreen.json": {
+      "sha256": "ed11564d72996c1befb466aa4187fcfc998a10207e6ae68a882c0978a980a1eb",
+      "bytes": 34449
+    },
+    "after-native-01/fixtures/gust/witchCycle.json": {
+      "sha256": "935a4d5399020ff2b566ed34d7e964849a1255dd6a07b486564ae9d86fbef394",
+      "bytes": 81175
+    },
+    "after-native-01/fixtures/gust/witchDestroyedEnd.json": {
+      "sha256": "8f3b852b1e2c00a3aaa9a65c67d29e280b4bae415156939f6c7e846e18ec7fd5",
+      "bytes": 82681
+    },
+    "after-native-01/fixtures/gust/witchDestroyedUpkeep.json": {
+      "sha256": "57353b086b3aafa7b952b4b2c1aab3c8b39ad395de027a737bbc2ede3ebac131",
+      "bytes": 93765
+    },
+    "after-native-01/fixtures/gust/witchStifledEnd.json": {
+      "sha256": "79dfc396d7669b92cd21852a3cc28d4065e594e143cf793090ec28f532b75b91",
+      "bytes": 40860
+    },
+    "after-native-01/fixtures/heat/heatNoDelirium.json": {
+      "sha256": "ab48f7c13d91f0699d940b76a4c538669c681f3db9fe4a19513dccd6c886c6d1",
+      "bytes": 19194
+    },
+    "after-native-01/fixtures/heat/heatStifled.json": {
+      "sha256": "7c020068e795df8be8e1d2d7a4af46f5ab70085f5f98308cc15a162e17f26648",
+      "bytes": 50606
+    },
+    "after-native-01/fixtures/heat/heatSurveilDelirium.json": {
+      "sha256": "6b3ae2a42ce18b33d2eb4c297f6bf0f9d0ed3f759d3a3b81dd75504b6f5f6dfe",
+      "bytes": 36342
+    },
+    "after-native-01/fixtures/karakas/karakasBothControllers.json": {
+      "sha256": "6f1bb6e3b4e7f09bee493ca47745ac4a5e9a65648bccee6c873f53b295b662ca",
+      "bytes": 9663
+    },
+    "after-native-01/fixtures/karakas/karakasBounceEnemy.json": {
+      "sha256": "f52840f4a765be5d389b13ca84c0c7ed7d6c4f647937ab6f0944c897e7970330",
+      "bytes": 10575
+    },
+    "after-native-01/fixtures/karakas/karakasBounceOwn.json": {
+      "sha256": "d5ca2f22ec83dcab47c7443c2926e0b69e8a6f686e703096668e5c2787ee82c4",
+      "bytes": 10571
+    },
+    "after-native-01/fixtures/karakas/karakasLegendNew.json": {
+      "sha256": "ae86ff109c6b69e2e6f8df5bcefa75b967d546f11e1144243266b5cb7958bc68",
+      "bytes": 11409
+    },
+    "after-native-01/fixtures/karakas/karakasLegendOld.json": {
+      "sha256": "7d3e670b7af678827f00c9648ecdef3a86c4a6e8936d41976c38ac90836a7c95",
+      "bytes": 9172
+    },
+    "after-native-01/fixtures/karakas/karakasMana.json": {
+      "sha256": "38162ea73ed4c7acb0f1fac101056793256baecd29eaa99f8c3680ac8adf413e",
+      "bytes": 6347
+    },
+    "after-native-01/fixtures/karakas/karakasSourceGone.json": {
+      "sha256": "aabec257b643f37610c14dcda5708a28179c40a028121b78da9c9b920e1ae1ac",
+      "bytes": 24212
+    },
+    "after-native-01/fixtures/karakas/karakasStifled.json": {
+      "sha256": "247a9090ebe2b15d2975642c3119cb4e01e2c50975b4087638872a6e32075432",
+      "bytes": 22875
+    },
+    "after-native-01/fixtures/karakas/karakasTargetGone.json": {
+      "sha256": "8a32267376e9450fe64053990b82494bd0e1fd4d7fde4be20f9d5ffeca1191e4",
+      "bytes": 29213
+    },
+    "after-native-01/fixtures/karakas/legendCreatures.json": {
+      "sha256": "6137f28f7aba3460afd25b93057735ec6cee5ff1c687b0ffd8b2441e3c43d90d",
+      "bytes": 28966
+    },
+    "after-native-01/fixtures/lands/fetchRespondsToWasteland.json": {
+      "sha256": "99f183b7795ba855050a7f0968826c741a60fbd324b41fe2752539fac4286d8a",
+      "bytes": 25168
+    },
+    "after-native-01/fixtures/lands/stifleWasteland.json": {
+      "sha256": "96888f5509326650220a0706fb70191d59fd76f9e8baa11312ade9dc54e749bf",
+      "bytes": 22176
+    },
+    "after-native-01/fixtures/lands/wastelandDestroysDual.json": {
+      "sha256": "9e8e5a25e111b597b7dba80b26f860dc8f1c8d42838823542f3b7704ce3b14bc",
+      "bytes": 10525
+    },
+    "after-native-01/fixtures/lessons/bounceGone.json": {
+      "sha256": "7cafb62da591ca3bbdc026964825e7d7c55c83dd7b11477089ff1e801bead4b4",
+      "bytes": 34318
+    },
+    "after-native-01/fixtures/lessons/bounceOpponent.json": {
+      "sha256": "c97e0d698523dd2ce7383f41f947d01d1f10872a4fd14ba841e5ad4290245f52",
+      "bytes": 14131
+    },
+    "after-native-01/fixtures/lessons/bounceOwn.json": {
+      "sha256": "243763b608698fc0db0b8f7fa69d2b0442c0a800d702e7aae5ca1953052fcfd8",
+      "bytes": 14257
+    },
+    "after-native-01/fixtures/lessons/flowOne.json": {
+      "sha256": "c3f7453368f094b2100c1873b914bb96cedff7ce0148fc4bf1258070ce19160a",
+      "bytes": 20300
+    },
+    "after-native-01/fixtures/lessons/flowSurveil.json": {
+      "sha256": "7ca4cc2ae9b817eee448eb2995417ce2b35b30c1c19b88c6ebcbc93e3fee5ee2",
+      "bytes": 39248
+    },
+    "after-native-01/fixtures/lessons/flowTwo.json": {
+      "sha256": "8aaa97a847d9e491afdf08e10943bd910cc282f2b3917f0c7c63a1032bb66eac",
+      "bytes": 24616
+    },
+    "after-native-01/fixtures/leyline-opening/leylineAbsent.json": {
+      "sha256": "492c8e6340fa5b4da28d29f588b6467139fbd914e165f980785768fbb3008816",
+      "bytes": 10548
+    },
+    "after-native-01/fixtures/leyline-opening/leylineBothStartOne.json": {
+      "sha256": "81263e9e200f34c94830e1ad7cf1069fbba7d4b5c20da328d2d6c7d6f89b96a3",
+      "bytes": 24936
+    },
+    "after-native-01/fixtures/leyline-opening/leylineBothStartTwo.json": {
+      "sha256": "25b7d18c9d79804bddf067bc3cd6d1337046bb9f74756b40d9385a8458e507d6",
+      "bytes": 24936
+    },
+    "after-native-01/fixtures/leyline-opening/leylineBottomStartOne.json": {
+      "sha256": "40f57ec2d2ea3eedc964d03246ad0280b065ab716e7145c2e7006defb920ac6e",
+      "bytes": 23090
+    },
+    "after-native-01/fixtures/leyline-opening/leylineBottomStartTwo.json": {
+      "sha256": "33113592652ead959252e75e189fc9bc4d75d24f496ac040eb663f1a2c902229",
+      "bytes": 23090
+    },
+    "after-native-01/fixtures/leyline-opening/leylineDeclineAll.json": {
+      "sha256": "9fbf2c2256645f950ea78fa003cddfa29da3cca0bdb4c1fbbf9f68d48d69a33c",
+      "bytes": 17128
+    },
+    "after-native-01/fixtures/leyline-opening/leylineMulliganRetained.json": {
+      "sha256": "8eace02569cce174ce632bcb523d8cd3cb488bfd2d1dc3d6b0fad7b89bf232d7",
+      "bytes": 23150
+    },
+    "after-native-01/fixtures/leyline-opening/leylineOpponentOnly.json": {
+      "sha256": "f27c4b206a2c03dd57c40e0d13f7da4299b5b42bb03948f157e2a6dc610aefa7",
+      "bytes": 13905
+    },
+    "after-native-01/fixtures/mana/petalBlack.json": {
+      "sha256": "99cb2bf36572d5b187a3613dbf54137ac1f2fb02ed497fd3156e3ae7c164fcfe",
+      "bytes": 4713
+    },
+    "after-native-01/fixtures/mana/petalBlue.json": {
+      "sha256": "c548ad1fb69797afa7f2dbe5188042e504a1228361c0fe04ec3254a338bd605b",
+      "bytes": 4710
+    },
+    "after-native-01/fixtures/mana/petalCastsBolt.json": {
+      "sha256": "24f89023474d0c2243f658cf9b2b64a55e9406f3446b20de2a4dbc9682d04fa6",
+      "bytes": 18695
+    },
+    "after-native-01/fixtures/mana/petalGreen.json": {
+      "sha256": "9d1b278bee41b666f20e8e0b5637006850e7828a0443306d9a53ddc52cae6b5b",
+      "bytes": 4713
+    },
+    "after-native-01/fixtures/mana/petalRed.json": {
+      "sha256": "fd2ef21110172ce8df0a6ec2049a738f32c1dd77ccc2ec86690cfad343c569fd",
+      "bytes": 4707
+    },
+    "after-native-01/fixtures/mana/petalWhite.json": {
+      "sha256": "30a4c5d69ec45b3d08f77d29076b01b740c5f6ceacdbddffba472db81f639968",
+      "bytes": 4713
+    },
+    "after-native-01/fixtures/mana/tombCastsOrb.json": {
+      "sha256": "71fab26713f466a869c2ebcddb61a38366715c0ca1707ed2b7fc707f902282ec",
+      "bytes": 11947
+    },
+    "after-native-01/fixtures/mana/tombTwoColorless.json": {
+      "sha256": "0e1708419b907a21fced0b7ed0e187bcec546e67986524fa0bd0a461ac2cf224",
+      "bytes": 4738
+    },
+    "after-native-01/fixtures/mill-watchers/glowingMillNoGain.json": {
+      "sha256": "078f625731358c13a4233010739427abd9b0720b9228a8a6194a3e9f48efa416",
+      "bytes": 52180
+    },
+    "after-native-01/fixtures/mill-watchers/glowingMillOpponent.json": {
+      "sha256": "4b119af48af2522002b08a1c1a4135908f61d9e37b0e883c5e19a7b9bfbfd14a",
+      "bytes": 75359
+    },
+    "after-native-01/fixtures/mill-watchers/glowingMillSelf.json": {
+      "sha256": "aa6b8b3c65442e741f1bce9e46bb44577642c6c89ea77b64a59ad6f022338dbd",
+      "bytes": 48050
+    },
+    "after-native-01/fixtures/mill-watchers/glowingMillVoid.json": {
+      "sha256": "38d734efb1664164208d932b8c3747e7787ee35ecdac18a0b2596c3140cc75ff",
+      "bytes": 89471
+    },
+    "after-native-01/fixtures/mill-watchers/radroachMillDecline.json": {
+      "sha256": "624d0b83b694dc1c0f126df0bdbca8f28ae8577882fd9d88f416dbce85c3634d",
+      "bytes": 92732
+    },
+    "after-native-01/fixtures/mill-watchers/radroachMillExiled.json": {
+      "sha256": "05e51f63881cd96faf8c4a53d3e677d9101a01fe0a5706a8eacceaaf436d67fd",
+      "bytes": 98059
+    },
+    "after-native-01/fixtures/mill-watchers/radroachMillOpponent.json": {
+      "sha256": "b374aa94613553c369f67a1c970ba874b5341246f0d14b56a07207b1006a1536",
+      "bytes": 88237
+    },
+    "after-native-01/fixtures/mill-watchers/radroachMillSelf.json": {
+      "sha256": "2289adcba406425ab966b7d2be2f47c0a3472563fee7bd7418837359251f9fe4",
+      "bytes": 27491
+    },
+    "after-native-01/fixtures/modals/abradeArtifact.json": {
+      "sha256": "bb209482443939224f0bfe4d9a5cb300891b6cda4f8b5699255a8886991f0430",
+      "bytes": 17863
+    },
+    "after-native-01/fixtures/modals/abradeCreature.json": {
+      "sha256": "d0fd36e4217d5f6e8ba2568f25e7bd7cf734445bc617220a658bf193f511dcf6",
+      "bytes": 18362
+    },
+    "after-native-01/fixtures/modals/abradeLostTarget.json": {
+      "sha256": "b5acf5d1c092e63387012cd732ac72a3ca587d6ee2f5b9a151338dad53c7bfe7",
+      "bytes": 40141
+    },
+    "after-native-01/fixtures/modals/hydroCounterRed.json": {
+      "sha256": "d6f9ec006066c52d8fd74e32d47bea77351e0f68fa65c8ba03ce7c934a91324a",
+      "bytes": 24233
+    },
+    "after-native-01/fixtures/modals/hydroCounterWrongColorCreature.json": {
+      "sha256": "bf1f38bf7a669834aa3286503fac56ed1685fecf3db0aa21bdc73866e63512bd",
+      "bytes": 34908
+    },
+    "after-native-01/fixtures/modals/hydroDestroyRed.json": {
+      "sha256": "9903bb05d735b4eb4535234fe091381b139ae2c98ed9d63554b068b9242e0479",
+      "bytes": 14239
+    },
+    "after-native-01/fixtures/modals/hydroDestroyWrongColorArtifact.json": {
+      "sha256": "292dfb3fe2ba57ce12710d65d163590c64488efb5ffa9219a6b3789472dc5efb",
+      "bytes": 13812
+    },
+    "after-native-01/fixtures/modals/pyroCounterBlue.json": {
+      "sha256": "964331f2996cc05f41164a51f5103eb54ef207496d82423e798227651c9e1161",
+      "bytes": 24254
+    },
+    "after-native-01/fixtures/modals/pyroCounterWrongColor.json": {
+      "sha256": "56ec5a7eef728bcbc2a90e4bae178117454f80a9079aa0feea75962281ed23fe",
+      "bytes": 30293
+    },
+    "after-native-01/fixtures/modals/pyroDestroyBlue.json": {
+      "sha256": "29805a00a2b6e5232b29418b1a768ff7f59714e0d82d4a8a2f6ede6cf1c8d052",
+      "bytes": 13847
+    },
+    "after-native-01/fixtures/modals/pyroDestroyWrongColorLand.json": {
+      "sha256": "1576534c5ce788e717fff5e0360cedee8aa8dcc3cd71d587b84c6becc90396f9",
+      "bytes": 13720
+    },
+    "after-native-01/fixtures/negation/negationArtifact.json": {
+      "sha256": "c45d36bb632dcc8281aee1db0975c999bce2f0030655d673c02ba5c6449f0d83",
+      "bytes": 17955
+    },
+    "after-native-01/fixtures/negation/negationIsCountered.json": {
+      "sha256": "c9c867c03dce97d238e54c5421ac7d0cc111f42f315b9e3ef9b426ea999bc1eb",
+      "bytes": 50932
+    },
+    "after-native-01/fixtures/negation/negationLostTarget.json": {
+      "sha256": "bada2170de0fc81dca7d1b8d7fa91976a2b6f06e886af509dc4ff15d90bcdb09",
+      "bytes": 50937
+    },
+    "after-native-01/fixtures/negation/negationManaOwnTurn.json": {
+      "sha256": "2d3ea14ee76059c5a60a1d3705f091e5e01e59e9af894507f69a22977cc3bcf5",
+      "bytes": 40698
+    },
+    "after-native-01/fixtures/negation/negationPitchBolt.json": {
+      "sha256": "fb673b09de4b9daf7c87b3817190a7dafb5232f74d56b94083292aa71f12af89",
+      "bytes": 21020
+    },
+    "after-native-01/fixtures/opening/londonMulliganIntoFirstTurn.json": {
+      "sha256": "aa7acb4c4258ff46469530eb268c1b7a679785e39a43daac461b5028cc763e79",
+      "bytes": 25950
+    },
+    "after-native-01/fixtures/pashalik/pashalikCastThenSacrifice.json": {
+      "sha256": "a3b0c64fe00a578e64834f3c600de7da8818162bfd28c079195bc00ffa084ce3",
+      "bytes": 72092
+    },
+    "after-native-01/fixtures/pashalik/pashalikCounterActivation.json": {
+      "sha256": "d9836f3d686f243c20a9ab6438cbbfe1cc8b9a7bbc37db1f207b4405c9c63d60",
+      "bytes": 56586
+    },
+    "after-native-01/fixtures/pashalik/pashalikCounterDeath.json": {
+      "sha256": "5bfb12b20d117c7835b8db85d83b824601e9512a8cb8955e22fbbe7ec89a9ddb",
+      "bytes": 57472
+    },
+    "after-native-01/fixtures/pashalik/pashalikNamedActivationDisabled.json": {
+      "sha256": "02a9c37b5f44fedac5b3e97dcdd8334704b6974bdd36f70c55b8f108dfee8b50",
+      "bytes": 98492
+    },
+    "after-native-01/fixtures/pashalik/pashalikNonGoblinDies.json": {
+      "sha256": "e284944293532a15e9b28a601774a550219a8254ecb440da766092d4dc6f1697",
+      "bytes": 26352
+    },
+    "after-native-01/fixtures/pashalik/pashalikOpponentGoblinDies.json": {
+      "sha256": "99690f9a1e97448491b58888c3a8a282034f9f8db0fe02f6dc6ff43db916c3f4",
+      "bytes": 26043
+    },
+    "after-native-01/fixtures/pashalik/pashalikOverlap.json": {
+      "sha256": "3a587408aa22a63c608e383ddc4548e58b4a29eb8e32e1e9a1e667ff199f1534",
+      "bytes": 37130
+    },
+    "after-native-01/fixtures/pashalik/pashalikSelf.json": {
+      "sha256": "bc9f835cd978f9842059d27b8731cf10558d4f9039683152fe13a4312fde3982",
+      "bytes": 38850
+    },
+    "after-native-01/fixtures/pashalik/pashalikSelfLeyline.json": {
+      "sha256": "6156d28705bf0f10b571d7363fd3d321c151237648811c22f2af8c8bfe576b42",
+      "bytes": 30528
+    },
+    "after-native-01/fixtures/pashalik/pashalikSelfRip.json": {
+      "sha256": "e321d1e590e356cacd6bb0851374ab908c01f119ae0157e151f79ec277aec4bc",
+      "bytes": 30418
+    },
+    "after-native-01/fixtures/pashalik/pashalikSourceDies.json": {
+      "sha256": "84480c113b2743fd4947d1d0679d5bf8c42410bce53f138af89b1b697292ab3e",
+      "bytes": 35548
+    },
+    "after-native-01/fixtures/pashalik/pashalikToken.json": {
+      "sha256": "8d4f12e27ba6910b486146e87f3efaf9c58c91e4a2e81beebb346da846c85235",
+      "bytes": 41529
+    },
+    "after-native-01/fixtures/pashalik/pashalikTokenLeyline.json": {
+      "sha256": "db6e957108a9bdef15f8b467c1778666e4af3ef17261e27e1c62ab173c54dffa",
+      "bytes": 45047
+    },
+    "after-native-01/fixtures/pashalik/pashalikTokenRip.json": {
+      "sha256": "a543c437b64e2214dfbb0237e7e4734394e9e095fa325db3de75bcd8ea3eba66",
+      "bytes": 32814
+    },
+    "after-native-01/fixtures/price/priceBasics.json": {
+      "sha256": "b1be0c7de11ff24f2e77fc642e6990ecb71b7deb5875fdb6021b4b1b1762005f",
+      "bytes": 23225
+    },
+    "after-native-01/fixtures/price/priceCasterLoses.json": {
+      "sha256": "da98f31baf9554292e79f700dd3e8b859e7e62d1adcb8281e7031c11a42e9899",
+      "bytes": 19563
+    },
+    "after-native-01/fixtures/price/priceCountered.json": {
+      "sha256": "c71794700753d745658a4c163ccd9acfe0dcee20535fc9de32a91ece71d69f56",
+      "bytes": 35648
+    },
+    "after-native-01/fixtures/price/priceDraw.json": {
+      "sha256": "ce1a8180b49399adce8cfacc36c0af2612d0277ecaad684be1eeb9b922594ff4",
+      "bytes": 19519
+    },
+    "after-native-01/fixtures/price/priceDualTypes.json": {
+      "sha256": "710ecf7cdd0fbdf64dc77c81b04611ebc01de38596c942a5e57d057a361c9fa9",
+      "bytes": 21595
+    },
+    "after-native-01/fixtures/price/priceMixed.json": {
+      "sha256": "98b82f2b59218bcba97e85007ac74a0c9135ebef46b08674861ca32b8cfbe5c7",
+      "bytes": 29382
+    },
+    "after-native-01/fixtures/price/priceOpponentLoses.json": {
+      "sha256": "4b5d14151b890a29b67b8315cdbeb2307955a3e29971e75d95d7e4b807f3348e",
+      "bytes": 19567
+    },
+    "after-native-01/fixtures/price/priceOpponentTurn.json": {
+      "sha256": "12d35a3df778477987883f7d78289603cecb356c41edcf94fe5c923e4c8f8406",
+      "bytes": 20584
+    },
+    "after-native-01/fixtures/price/priceWastelandResponse.json": {
+      "sha256": "c9c82fb50f0a3a8b47b7109432dc6ef4df83e46b96062f8bbeafeba489be7e4f",
+      "bytes": 34041
+    },
+    "after-native-01/fixtures/radiation/glowingRadiation.json": {
+      "sha256": "c23145330fd83a6e4a845605d35fb242e2f20a1138c77973d3c4b10d1928f1e9",
+      "bytes": 89637
+    },
+    "after-native-01/fixtures/radiation/radiationEmptyLibrary.json": {
+      "sha256": "732f55890539bd2029d6d561a02af3fb8da399e41223368d9a33f32162712a72",
+      "bytes": 67735
+    },
+    "after-native-01/fixtures/radiation/radiationExiled.json": {
+      "sha256": "ed742134dca034bca274c77b9db5306a40d94db84cc2ad33df882bb7b0164185",
+      "bytes": 100681
+    },
+    "after-native-01/fixtures/radiation/radiationNoGain.json": {
+      "sha256": "ea45b18b0f728db5a3c119c6eb1ad588d5874219dc02da1dc761cf3d8e6daf3c",
+      "bytes": 111037
+    },
+    "after-native-01/fixtures/radiation/radiationShortLibrary.json": {
+      "sha256": "7b2dbf17ef863ed04f73bae362c4026004e24f172a291770b6d2d368f4054efd",
+      "bytes": 73805
+    },
+    "after-native-01/fixtures/radiation/radiationStifled.json": {
+      "sha256": "472e0e11a117dbb9f020f09fe2d8c96b564ac35a6ef6c0ea1aa6043fbbfde27b",
+      "bytes": 90846
+    },
+    "after-native-01/fixtures/radiation/radroachDamage.json": {
+      "sha256": "e4300624ae4d43423e173ba65589f8f179f015a152d7965ae590eca7dc219866",
+      "bytes": 36785
+    },
+    "after-native-01/fixtures/radiation/radroachRadiation.json": {
+      "sha256": "78aa4c681ad7963a7e01950180a2be8af096985e9123ba027fcaed3d6051a6fe",
+      "bytes": 69552
+    },
+    "after-native-01/fixtures/removal/swordsBears.json": {
+      "sha256": "2175df77009fe7759f4e84a6272ef4c2cbc8f9ae5eeb19db507bdfae57bc7381",
+      "bytes": 14401
+    },
+    "after-native-01/fixtures/removal/swordsOwnWurm.json": {
+      "sha256": "c54837edc5d02e7a4eeeac081dbba7a8ae254789513d630cb80900bcf8423c20",
+      "bytes": 14359
+    },
+    "after-native-01/fixtures/removal/swordsTargetDiesInResponse.json": {
+      "sha256": "2b8c21b7f6f4ab13a98a57f992676df228823335e3574aa9d1d81682d3fbade3",
+      "bytes": 34319
+    },
+    "after-native-01/fixtures/replicate/consignCopyCountered.json": {
+      "sha256": "39cf559f2dc1e2acde8f943c794c66a9c5ad9b6dedc6f35566fbe0e63fe53e7d",
+      "bytes": 87376
+    },
+    "after-native-01/fixtures/replicate/consignCopyKeep.json": {
+      "sha256": "b76c181636c277887943b9d61c4621b91f08f667ab6bbf38bfee10b009121bc5",
+      "bytes": 68149
+    },
+    "after-native-01/fixtures/replicate/consignOriginalGone.json": {
+      "sha256": "e6c35110e5bc7dd9249743b5b4c9faa3ed8758f41cabdb62ba01d3556fb23a9b",
+      "bytes": 82369
+    },
+    "after-native-01/fixtures/replicate/consignResolvingTrigger.json": {
+      "sha256": "1a01f6642498ef9a4d360a568936453e1313cdb83e78d75d1244695c60fbf85a",
+      "bytes": 68362
+    },
+    "after-native-01/fixtures/replicate/consignRetarget.json": {
+      "sha256": "6d4344b707bed5b1a6bf3fdf922d6d0cb3e5442d7b0d746a3fe3d68f22a2ff80",
+      "bytes": 59963
+    },
+    "after-native-01/fixtures/replicate/consignTrigger.json": {
+      "sha256": "f9895d6ede5f8618a5df65df39b890c6961960df8bc382bef82055a2ada8f8dc",
+      "bytes": 43281
+    },
+    "after-native-01/fixtures/replicate/consignTwoCopies.json": {
+      "sha256": "ed0471002f317f4e6b9ed63c878f5f97d4d35dd47d1b01b3251a4f8a786f7b2a",
+      "bytes": 76217
+    },
+    "after-native-01/fixtures/replicate/consignZero.json": {
+      "sha256": "15047ec9161a49622694fa8ba35619a860925cb3f0f9e3e041dcaa5b9e5c4631",
+      "bytes": 43765
+    },
+    "after-native-01/fixtures/revolt/pushBears.json": {
+      "sha256": "4866078d8cb6ef991f94f888b3db9431f84ed29f0ad4d01d4f694fea2c02c355",
+      "bytes": 14352
+    },
+    "after-native-01/fixtures/revolt/pushFourNoRevolt.json": {
+      "sha256": "c7d24f275412cef4e564d1e5cb6821ba3ede8a8cef21c5fb02a512a39a14eba4",
+      "bytes": 14488
+    },
+    "after-native-01/fixtures/revolt/pushFourRevolt.json": {
+      "sha256": "827ddbe5bdf3479ca61d5ce64a721b86a5604e33b86822069af9b1bef88bf385",
+      "bytes": 18677
+    },
+    "after-native-01/fixtures/revolt/pushFourRevoltResponse.json": {
+      "sha256": "53459096d1eebcf6b9947067c30d3fcd7939a7473525f46bcd686ba746c413e1",
+      "bytes": 19143
+    },
+    "after-native-01/fixtures/revolt/pushOpponentDeparture.json": {
+      "sha256": "c3f9272cdf712345780399fb59b40e18d0bd35fa07038a63926586ce3482f4e3",
+      "bytes": 22425
+    },
+    "after-native-01/fixtures/revolt/pushOwnBears.json": {
+      "sha256": "917d82f9aa2ca5200be90f374c5defb8f94f7b7473b7711d1de4ca20fc578e91",
+      "bytes": 14358
+    },
+    "after-native-01/fixtures/revolt/pushSixRevolt.json": {
+      "sha256": "9537150dbac5e5a2e55ca2ea5e6c24abab2038d105113bf5d682262c3a819186",
+      "bytes": 18697
+    },
+    "after-native-01/fixtures/revolt/pushTargetGone.json": {
+      "sha256": "285c154cbc647d71da2ccd14e6cff2a0c5f0150d908d214bfc8e27a5b12658ea",
+      "bytes": 34527
+    },
+    "after-native-01/fixtures/rules/testDamageBigCreature.json": {
+      "sha256": "8f61d0f974bf0c097a30a04fd9d31c7d776b179c4322600b95b909b2007ae4fd",
+      "bytes": 16397
+    },
+    "after-native-01/fixtures/rules/testDamageBigCreatureTwice.json": {
+      "sha256": "8fa4c6b080f02bb1c19ff3779cf1541b9649c1bf58397a509f667e27ecc775e2",
+      "bytes": 31476
+    },
+    "after-native-01/fixtures/rules/testDamageOpponent.json": {
+      "sha256": "c0dc5b10db159ce8574d199d1c9b72d11e6478dbfa39f000fa3dda64fb9ebee9",
+      "bytes": 13775
+    },
+    "after-native-01/fixtures/rules/testDamageSelf.json": {
+      "sha256": "7fbeff19138df91eaa03dd55bfcd74db72581abb9565c42d49ce6a472ec842a5",
+      "bytes": 13767
+    },
+    "after-native-01/fixtures/rules/testDamageSmallCreature.json": {
+      "sha256": "2d2bd281c2538136803ac55c319e3c021c669785ac51b2fe206aae8d5144aa56",
+      "bytes": 16176
+    },
+    "after-native-01/fixtures/rules/testDamageTarmagoyf.json": {
+      "sha256": "d780dc928b0530b910bed0b873bae715f2bc9af004cab8f9d50ab12721f3ab8d",
+      "bytes": 20533
+    },
+    "after-native-01/fixtures/simultaneous-deaths/deathBatchBothPlayers.json": {
+      "sha256": "b9abbda02f56a092e0dc8ca180ac9f13e60903b645b83bfbd39d0a6e1a3dc402",
+      "bytes": 77870
+    },
+    "after-native-01/fixtures/simultaneous-deaths/deathBatchBothPlayersActiveTwo.json": {
+      "sha256": "720c5030afedfae8efa1e3215b3bf604c36898ef806a6c801e25f76d39386534",
+      "bytes": 73585
+    },
+    "after-native-01/fixtures/simultaneous-deaths/deathBatchBothPlayersLeyline.json": {
+      "sha256": "62332a9b688e3fc4d07adc424b84c0fde60ced4ba4764a787df32b0eb722fe74",
+      "bytes": 67937
+    },
+    "after-native-01/fixtures/simultaneous-deaths/deathBatchBothPlayersRip.json": {
+      "sha256": "813c417c65f6c2a8f2fe6f90d838cd51234dedbc46746b9ae05d4aef81e172cf",
+      "bytes": 53450
+    },
+    "after-native-01/fixtures/simultaneous-deaths/deathBatchLeyline.json": {
+      "sha256": "587bd2552c0210fd2d92a269badc4da719c87e975f486dd67a26506168e20c7e",
+      "bytes": 66147
+    },
+    "after-native-01/fixtures/simultaneous-deaths/deathBatchOpponentToken.json": {
+      "sha256": "4dce81f9ae191bfd8284c834d77ed6ca21cd74805abd501e13fb90d55c12a30e",
+      "bytes": 61721
+    },
+    "after-native-01/fixtures/simultaneous-deaths/deathBatchOverlap.json": {
+      "sha256": "04eef8ce4b9ed6d23ce44a94920b4ba3e3c5dd4f5a2aad120f4e08cdaa7900f9",
+      "bytes": 61166
+    },
+    "after-native-01/fixtures/simultaneous-deaths/deathBatchRip.json": {
+      "sha256": "6c9869c6f9a77f840638995360c8e67f95abf1ca13ad40b3abddc4d487351d38",
+      "bytes": 52556
+    },
+    "after-native-01/fixtures/simultaneous-deaths/deathBatchSelfToken.json": {
+      "sha256": "42ad7ff1c3c9570b15e54ba284d64d3a7a2780c536bc8fcd3aa8f58f84b6fa36",
+      "bytes": 79247
+    },
+    "after-native-01/fixtures/supplier/supplierCountered.json": {
+      "sha256": "5851438bf508417e30f6b10e0d978d777f4756d20aad1e2c7e8cc2daf5990fdc",
+      "bytes": 33165
+    },
+    "after-native-01/fixtures/supplier/supplierEmpty.json": {
+      "sha256": "5a2ab18b068ac2bc8af9b01a93404430ec2570f6a3d0bbfcf507b61b5cd7a312",
+      "bytes": 41333
+    },
+    "after-native-01/fixtures/supplier/supplierEntryDeath.json": {
+      "sha256": "b3dfa4a2fc3098b43793349b9231e939bc00fee95b8861b728cfc9d6c556651d",
+      "bytes": 49413
+    },
+    "after-native-01/fixtures/supplier/supplierLeylineOpponent.json": {
+      "sha256": "15605235074a5c509a023edae3f4dd4ba7cd9aabd69aaf56b27827e21a9c13ba",
+      "bytes": 44323
+    },
+    "after-native-01/fixtures/supplier/supplierLeylineOwn.json": {
+      "sha256": "3317cc4b699985cd484419bed71ae7b8e4ce7725a647f1c1c7451d085e9e4ab1",
+      "bytes": 53851
+    },
+    "after-native-01/fixtures/supplier/supplierOverlap.json": {
+      "sha256": "a2e30f67453b9bedcd717506c5d7e5f6b7ef96403a1323c6be6152f400ed0eff",
+      "bytes": 63633
+    },
+    "after-native-01/fixtures/supplier/supplierRip.json": {
+      "sha256": "ca827610bb6ac561bf268638c44507a607ca4b2d756e21a4c8b38267819428de",
+      "bytes": 44141
+    },
+    "after-native-01/fixtures/supplier/supplierShort.json": {
+      "sha256": "423c5ecdf3720a15bd4e96d60d68c22866d3160c961492bb312fca79e57ff9ac",
+      "bytes": 46023
+    },
+    "after-native-01/fixtures/supplier/supplierSuppression.json": {
+      "sha256": "990d5ac705f89b36124f11d15a2b42f632c7702dd1a112b0810397023b892849",
+      "bytes": 39943
+    },
+    "after-native-01/fixtures/supplier/supplierTriggerCountered.json": {
+      "sha256": "b80c1ce3c28855c0cee16cac6847f685fa5b2ad558e3068807f518286dd6ef9d",
+      "bytes": 66738
+    },
+    "after-native-01/fixtures/supplier-control/supplierNewController.json": {
+      "sha256": "dbc008352f93d0140a5acedb5d5c139b8000eec5c3d86d0e34b58216923ed542",
+      "bytes": 59062
+    },
+    "after-native-01/fixtures/supplier-control/supplierNewControllerLeylineController.json": {
+      "sha256": "6b5d649fe6219654e9887e48bb24f9f0f8a41b281a84840030882476f37ca784",
+      "bytes": 55116
+    },
+    "after-native-01/fixtures/supplier-control/supplierNewControllerLeylineOwner.json": {
+      "sha256": "a2786eab9dc186e7ef07ea8713ae3d294630f2d6f2bd3d5b49c845d0d8bbc618",
+      "bytes": 64152
+    },
+    "after-native-01/fixtures/supplier-control/supplierNewControllerRip.json": {
+      "sha256": "c7c6ea617ac9273d86bdb944f508417949a6b98f517433457ead6deb6b5cdb2b",
+      "bytes": 54914
+    },
+    "after-native-01/fixtures/supplier-control-overlap/supplierNewControllerOverlap.json": {
+      "sha256": "7702f58626d47b70d37eee8297db85dad975994dec6838fa24ec7085842d927c",
+      "bytes": 67863
+    },
+    "after-native-01/fixtures/surgical/surgicalAllBlack.json": {
+      "sha256": "ccb98c01f28a8d4a77ae38253f916b6484a8a35030c8490d3a4b38131c979526",
+      "bytes": 23959
+    },
+    "after-native-01/fixtures/surgical/surgicalLastLife.json": {
+      "sha256": "dde242c0f61e9d61561ef7a53e29aa7dfe02cd704542ec55fd08a1acd06d2855",
+      "bytes": 7550
+    },
+    "after-native-01/fixtures/surgical/surgicalNonbasic.json": {
+      "sha256": "138436c7ca6fc3b75780d465319ffba4951cdd8fb5885995458d6a99c179dc80",
+      "bytes": 14683
+    },
+    "after-native-01/fixtures/surgical/surgicalPartial.json": {
+      "sha256": "72f4f70db17aa43ab2f8edc0cd7844e9c989a2c157c67a92b4acff3bf030fcbd",
+      "bytes": 19005
+    },
+    "after-native-01/fixtures/surgical/surgicalSelf.json": {
+      "sha256": "a97bce2aced1b2abe846ba7116dd06a6780d8d71fc0e48560e1db86a297f038c",
+      "bytes": 18561
+    },
+    "after-native-01/fixtures/surgical/surgicalSingleZero.json": {
+      "sha256": "99049f903f5c0c77d2c72644ed529d721a29df0695081e924ccd6a1c8eb28ab4",
+      "bytes": 12917
+    },
+    "after-native-01/fixtures/surgical/surgicalTargetGone.json": {
+      "sha256": "58e840536f1a8a51fb88c67b308b36e37bcc119f67e32ee9d29342a392e5480d",
+      "bytes": 35280
+    },
+    "after-native-01/fixtures/surgical/surgicalTax.json": {
+      "sha256": "254d70691657b07f2761dacc5d7d71819d58fa1573abf1c88011dc71d753147f",
+      "bytes": 59395
+    },
+    "after-native-01/fixtures/surgical/surgicalZero.json": {
+      "sha256": "e0635e30e2f220833213ccbe45ec1d4d5229ad1a76f6ee28927aa2b8cb7f1ccd",
+      "bytes": 18558
+    },
+    "after-native-01/fixtures/surveil/fetchThenSurveil.json": {
+      "sha256": "1e7b0a4edd461fdf1a167a3aa8aa4f4d713a6c22b5845f37962f69ab712c4394",
+      "bytes": 20067
+    },
+    "after-native-01/fixtures/surveil/stifleSurveil.json": {
+      "sha256": "7a82f28e3b807f1e5b9d907fd05ef0a0cd3414b0c81ffa6e9d57439f6171c7fe",
+      "bytes": 19934
+    },
+    "after-native-01/fixtures/surveil/surveilKeepTop.json": {
+      "sha256": "efd7d026d8be229fb0fd8e8038808e5c942c878233e103e592177953e700b44a",
+      "bytes": 11398
+    },
+    "after-native-01/fixtures/surveil/surveilToGraveyard.json": {
+      "sha256": "a6bfb737af78bb917273a283bb8e3ff76e9d69bc70a4d669ee9ae6de5d281048",
+      "bytes": 11704
+    },
+    "after-native-01/fixtures/talent/talentEntry.json": {
+      "sha256": "5c016621858c6dbe8f0e720ca99d5a8234ab612f61d4a87d4eef319739f70666",
+      "bytes": 17474
+    },
+    "after-native-01/fixtures/talent/talentEntryStifled.json": {
+      "sha256": "8723d14227029e5e28a0cbe8280677ef64804dfec4cc13f97aec609cb8dbc8ba",
+      "bytes": 30295
+    },
+    "after-native-01/fixtures/talent/talentLevelStifled.json": {
+      "sha256": "dc26fffe267e58669c2cbdacc9c7d221306d9fa9abbac836fcb9d5af663cac9f",
+      "bytes": 45638
+    },
+    "after-native-01/fixtures/talent/talentLevelThree.json": {
+      "sha256": "fe0170d20c94ed352a89659224fadd30917278ae7a9dcc10d60fb90776c2a17e",
+      "bytes": 162333
+    },
+    "after-native-01/fixtures/talent/talentReturn.json": {
+      "sha256": "76da7be72fa975847863bd0278e6d779ad1dc81d97621ff0e702389e31e61a2c",
+      "bytes": 49293
+    },
+    "after-native-01/fixtures/talent/talentReturnStifled.json": {
+      "sha256": "dbdc188b1c8dc84d101eb3e3dc2cdd5667482bbeb0ab51c71ddd93b950ae4a84",
+      "bytes": 57804
+    },
+    "after-native-01/fixtures/thoughtseize/seizeArtifact.json": {
+      "sha256": "6207f5759f7c918dbddc842692860013eef927a0f8782e8fa9fb1ff876fab3c2",
+      "bytes": 17516
+    },
+    "after-native-01/fixtures/thoughtseize/seizeChoosePonder.json": {
+      "sha256": "c39212673ba6a35c26aa90ec16d6a1cd83feeb2de84d66959f4b0d316fcd074d",
+      "bytes": 18821
+    },
+    "after-native-01/fixtures/thoughtseize/seizeCountered.json": {
+      "sha256": "7aa38c2c8dc23b4d9814b98cfa39b37ffe903a056ffcef728062c14e66c6ebac",
+      "bytes": 31222
+    },
+    "after-native-01/fixtures/thoughtseize/seizeCreature.json": {
+      "sha256": "8b6a0f23002ba6e2c5da8266492cfe22ea16767a438efca816f0728d45c890b8",
+      "bytes": 17648
+    },
+    "after-native-01/fixtures/thoughtseize/seizeEmpty.json": {
+      "sha256": "6d2e55abbffbc846f9a6c4d20110cf73d5a8206d7161d65a791ba012fc6dc214",
+      "bytes": 12309
+    },
+    "after-native-01/fixtures/thoughtseize/seizeLands.json": {
+      "sha256": "4fed4b97b52a9d3a2cb3e75407e885bc4cb49a13f1f3e86c365ad366a8ffb382",
+      "bytes": 17401
+    },
+    "after-native-01/fixtures/thoughtseize/seizeOpponent.json": {
+      "sha256": "6c72aadea211c08366e3894f52dcefdb8189f524a7fa59a6c2cdb5dc61d2d5a9",
+      "bytes": 17549
+    },
+    "after-native-01/fixtures/thoughtseize/seizeSelf.json": {
+      "sha256": "f8a192a826756d02bf7458f372dcacb68afdae2cdc1382d2020e74694be2711c",
+      "bytes": 17546
+    },
+    "after-native-01/results.json": {
+      "sha256": "907e37c1d0c94d2a91ff371eece6a8bf9cfb94b0e5bff59d62fceb3220df79bb",
+      "bytes": 19529
+    },
+    "after-native-01/turn-definitions.json": {
+      "sha256": "c41a79d689af229b521e21555cb23c16ae1d8c1fc7f57c91639282fd791a02f3",
+      "bytes": 719316
+    },
+    "binaries/audit_revolt_upgrade": {
+      "sha256": "596867a210f291cdf2ad0ff21c0c4c41df568cc7c15efdd4ae97cb1416de02ba",
+      "bytes": 53854360
+    },
+    "binaries/mtg-runner": {
+      "sha256": "50fc24dfb32f938ce08fdc1237c3769271f671ac4257cb39e09921901774403a",
+      "bytes": 79720640
+    },
+    "binaries/p02b_registration_evidence": {
+      "sha256": "fdf6469d6ca18b61fa4a6fed1c575914ede687cb7fd7203c3a757e5349f36e3b",
+      "bytes": 53013992
+    },
+    "build-native-01.log": {
+      "sha256": "8c233a54790c4800d3dd585436af679aa838da259bfdb129412e2d51cdb75cdc",
+      "bytes": 72
+    },
+    "capture-native-01.log": {
+      "sha256": "df7e1ca2eb6f8733632de7bb21baefdf79a33099619a6c2e564771baf8e3f44a",
+      "bytes": 130
+    },
+    "clippy-native-01.log": {
+      "sha256": "ca5940f77a1df6488e077130b8910cf2a778150d43032aafba1d05d2f8c7cfa4",
+      "bytes": 1203
+    },
+    "coverage-focused-01.log": {
+      "sha256": "8cabc7a38e44f8919aad2ba6323b48cfd0efc14d667a9e65d331434abaad075f",
+      "bytes": 104
+    },
+    "final-attempts-01.json": {
+      "sha256": "e1bbc06775a93a8de070bb1b3a54e2220ad227265f76bbff0a691c1690d5aecb",
+      "bytes": 3564
+    },
+    "fmt-native-01.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "focused-native-01.log": {
+      "sha256": "45e04c3fba9451fe4a5c6d3324ceb99ef1058e88a95218efd930a3b0c78874d5",
+      "bytes": 1799
+    },
+    "historical-final-01.json": {
+      "sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb",
+      "bytes": 492
+    },
+    "historical-source-bindings.json": {
+      "sha256": "c78e4c7db7a379a4849ef75b208ad238608e43a7d68893bafe9a537f90c121d9",
+      "bytes": 20778
+    },
+    "historical-verification.json": {
+      "sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb",
+      "bytes": 492
+    },
+    "historical-verification.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "legacy-inventory.json": {
+      "sha256": "530a39ee5f741112966f6fef8f2637131fbaaa9c6cfea06fa2aba2723e820295",
+      "bytes": 2788
+    },
+    "native-attempts-01.json": {
+      "sha256": "432a263dd11320eb0579d4e0dfb91334a899344289953188d28295a7934aa896",
+      "bytes": 1292
+    },
+    "native-tool-versions.json": {
+      "sha256": "f94e79d3ad3a73b81566379a4432c7dfd0a84db07b0510f5a313db0e1051125e",
+      "bytes": 191
+    },
+    "p02b-preserved-input-verification.json": {
+      "sha256": "ce90b26b93c0e45a0443024f6d8b4296d1c76023017701d513ad0e4e8295e2b6",
+      "bytes": 61396
+    },
+    "p02b-test-anchor-check.json": {
+      "sha256": "1cf1d9101fe16677294d2cddca3c9e501c1b1bfd299d040aeb831a921c7dfaa8",
+      "bytes": 85
+    },
+    "pre-native-validation-receipt.json": {
+      "sha256": "1b8914cc85cffd6c9230eb645359e6b57b10f7bec9a57e2099a436405d8d9e71",
+      "bytes": 3570
+    },
+    "preservation-native-01.json": {
+      "sha256": "e678dfc084ebe3a3cb35496885d720d040506d25cfddd8a05fb8aea68009edfc",
+      "bytes": 79851
+    },
+    "python-full-01.log": {
+      "sha256": "677336a87ff20eeac5ad11d0de14ef87db300e91cb5f87ba6dbf0398f97f29f8",
+      "bytes": 664
+    },
+    "python-full-final-01.log": {
+      "sha256": "3ef69ca2d3b93f32148fd19b2eb32db94180c93f9f6f3fca0d0f7b487ed7dcfa",
+      "bytes": 663
+    },
+    "run-final-checks-01.py": {
+      "sha256": "3fc22d2021ce980c5917e1b9ae35d9cb2749b512ce3c0cf1fbab951ee4184ca1",
+      "bytes": 3601
+    },
+    "rustfmt-apply.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "rustfmt-check-final.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "rustfmt-check.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "strict-current-exit.json": {
+      "sha256": "dfc484972a8b33f02c94cc51845356de124ea096e29e7ac3987b31aafdebf666",
+      "bytes": 165
+    },
+    "strict-current-final-01.log": {
+      "sha256": "f0680f8f3328958c8451a9f0034700239372659d51184f09391faf9b963d18c5",
+      "bytes": 885
+    },
+    "strict-current.stderr": {
+      "sha256": "f0680f8f3328958c8451a9f0034700239372659d51184f09391faf9b963d18c5",
+      "bytes": 885
+    },
+    "strict-current.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "workspace-native-01.log": {
+      "sha256": "64c16e1739f0872ad0a058e90acb91bfde5b1035a26ad904cd0c91aad4a976a9",
+      "bytes": 69202
+    },
+    "workspace-summary-native-01.json": {
+      "sha256": "ef4b1edb981c95d4b11b9e2209fd17b37c3a238475a1495f3880cdf72cc65baf",
+      "bytes": 127
+    }
+  }
+}

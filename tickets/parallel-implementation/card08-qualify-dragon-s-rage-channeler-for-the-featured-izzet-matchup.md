@@ -41,3 +41,30 @@ Every pinned Oracle line, exact reference source identities, rule paragraphs, ex
 Required cross-card checks: Noncreature cast triggers before spell resolves, including countered spell; Consign can counter surveil trigger; four distinct graveyard types recompute on fetch/Bauble sacrifice, surveil and Talent return; prowess cleanup/attack requirement/flying after type loss; no trigger on copies.
 
 Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
+
+<!-- C03 generated dependencies: begin -->
+## C03 frozen identity and dependency backlinks
+
+Oracle identity: `0c016ccc-a341-4b76-87ba-69c639d2746d`. Definition hash: `6112648a169a931b3429747fa6589a03f24e4478d0c8de493f2dddb8bdc81dde`.
+
+Full pinned row (source binding, exact faces/clauses, rules/keyword hashes, source-list usage, bounded evidence/test bindings and unclosed per-ability obligations): [C03 identity record](../../docs/coverage/c03/backlog.json), key `identities.0c016ccc-a341-4b76-87ba-69c639d2746d`.
+
+Semantic object references are definition relations, not extra deck membership. Object definitions are tested in isolation; consuming cards qualify the transitive interactions. Self/meld references remain in the semantic graph without circular readiness blockers.
+
+## Blocked by
+
+- [m06-complete-characteristic-and-control-layer-dependencies](m06-complete-characteristic-and-control-layer-dependencies.md)
+- [m08-close-trigger-event-and-token-lifecycle-interactions](m08-close-trigger-event-and-token-lifecycle-interactions.md)
+- [m09-complete-copy-and-cast-identity-interactions](m09-complete-copy-and-cast-identity-interactions.md)
+- [p01-reconcile-card-implementation-and-qualification-coverage](p01-reconcile-card-implementation-and-qualification-coverage.md)
+- [p02a-expand-deterministic-family-registration-alongside-current-registration](p02a-expand-deterministic-family-registration-alongside-current-registration.md)
+- [p03-verify-shared-decision-contracts-across-headless-and-live-play](p03-verify-shared-decision-contracts-across-headless-and-live-play.md)
+- [q01-audit-qualification-gaps-in-the-featured-izzet-matchup](q01-audit-qualification-gaps-in-the-featured-izzet-matchup.md)
+- [r01-resolve-retained-cross-engine-rule-disagreements](r01-resolve-retained-cross-engine-rule-disagreements.md)
+- [mechanic-combat-life-damage-and-counters](selected/mechanic-combat-life-damage-and-counters.md)
+- [mechanic-continuous-replacement-and-prohibition](selected/mechanic-continuous-replacement-and-prohibition.md)
+- [mechanic-costs-permissions-and-mana](selected/mechanic-costs-permissions-and-mana.md)
+- [mechanic-definitions-and-characteristics](selected/mechanic-definitions-and-characteristics.md)
+- [mechanic-triggers-activation-and-linkage](selected/mechanic-triggers-activation-and-linkage.md)
+- [mechanic-zones-library-and-decisions](selected/mechanic-zones-library-and-decisions.md)
+<!-- C03 generated dependencies: end -->

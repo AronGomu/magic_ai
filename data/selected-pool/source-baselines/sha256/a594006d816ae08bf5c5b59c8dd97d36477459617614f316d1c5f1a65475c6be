@@ -1,0 +1,247 @@
+#![cfg(feature = "gui-tests")]
+use eframe::egui::accesskit::Role;
+use egui_kittest::{Harness, kittest::Queryable};
+use mtg_core::{Player, game::*};
+use mtg_desktop::{
+    decisions::{Form, Intent},
+    ui::configure,
+};
+use mtg_replay::rules::{Case, Flow};
+use mtg_runner::session::{Control, Frame, Prompt, Response, Session, Status};
+
+struct FormState {
+    form: Form,
+    frame: Frame,
+    prompt: Prompt,
+    output: Option<Intent>,
+}
+fn exercise(
+    file: &str,
+    index: usize,
+    choose: impl Fn(&Game<'_>, Player) -> Prompt,
+    interact: impl Fn(&mut Harness<'_, FormState>),
+) {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../fixtures")
+        .join(file);
+    let case: Case = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+    let defs = mtg_cards::turn_scenario_definitions();
+    let mut game = match case.flow {
+        Flow::Turns => {
+            Game::with_turns_and_random(&defs, case.setup.as_ref().unwrap(), &case.random_outcomes)
+        }
+        Flow::Opening => Game::start(&defs, case.opening.as_ref().unwrap()),
+        _ => unreachable!(),
+    }
+    .unwrap();
+    for decision in &case.decisions[..index] {
+        game.act(decision.actor, &decision.action).unwrap();
+    }
+    let expected = &case.decisions[index];
+    let actor = expected.actor;
+    let prompt = choose(&game, actor);
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    let frame = Frame {
+        revision: 0,
+        status: Status::Decision {
+            actor,
+            control: Control::Human,
+        },
+        match_view: session.observe(actor).unwrap().match_view,
+        game: Some(game.observe(actor)),
+        prompt: Some(prompt.clone()),
+    };
+    let mut h = Harness::builder()
+        .with_size([600.0, 1100.0])
+        .with_context_setup(configure)
+        .build_ui_state(
+            |ui, s: &mut FormState| {
+                if let Some(intent) = s.form.show(ui, &s.frame, &s.prompt) {
+                    s.output = Some(intent);
+                }
+            },
+            FormState {
+                form: Form::default(),
+                frame,
+                prompt,
+                output: None,
+            },
+        );
+    h.run();
+    interact(&mut h);
+    let Some(Intent::Submit(Response::Game(action))) = &h.state().output else {
+        panic!("form did not submit a game action: {file} at {index}")
+    };
+    assert_eq!(action, &expected.action);
+    game.act(actor, action).unwrap();
+}
+fn click(h: &mut Harness<'_, FormState>, role: Role, label: &str) {
+    h.get_by_role_and_label(role, label).click_accesskit();
+    h.run();
+}
+
+#[test]
+fn overlapping_replacements_require_a_choice_and_submit_the_selected_source() {
+    use egui_kittest::kittest::NodeT;
+    exercise(
+        "graveyard-replacements/replacementManaCost.json",
+        1,
+        |g, p| Prompt::Replacement(g.replacement_prompt(p).unwrap().unwrap()),
+        |h| {
+            assert!(
+                h.get_by_role_and_label(Role::Button, "Apply replacement")
+                    .accesskit_node()
+                    .is_disabled()
+            );
+            click(h, Role::RadioButton, "Rest in Peace (#1)");
+            click(h, Role::RadioButton, "Rest in Peace (#2)");
+            click(h, Role::Button, "Apply replacement");
+        },
+    );
+}
+
+#[test]
+fn opening_permanent_controls_allow_placement_or_declining() {
+    for (index, label) in [
+        (2, "Begin with Leyline of the Void on the battlefield"),
+        (3, "Keep remaining cards in hand"),
+    ] {
+        exercise(
+            "graveyard-replacements/leylineOpening.json",
+            index,
+            |g, p| Prompt::Opening(g.opening_prompt(p).unwrap().unwrap()),
+            |h| click(h, Role::Button, label),
+        );
+    }
+}
+
+#[test]
+fn revealed_hand_discard_and_lands_only_acknowledgment_submit_engine_choices() {
+    exercise(
+        "thoughtseize/seizeChoosePonder.json",
+        4,
+        |g, p| Prompt::Resolution(g.resolution_prompt(p).unwrap().unwrap()),
+        |h| {
+            click(h, Role::RadioButton, "Ponder");
+            click(h, Role::Button, "Confirm choice");
+        },
+    );
+    exercise(
+        "thoughtseize/seizeLands.json",
+        4,
+        |g, p| Prompt::Resolution(g.resolution_prompt(p).unwrap().unwrap()),
+        |h| {
+            click(h, Role::Button, "Confirm choice");
+        },
+    );
+}
+
+#[test]
+fn alternative_cost_and_divided_damage_controls_submit_the_engine_actions() {
+    exercise(
+        "force/forceCountersBolt.json",
+        3,
+        |g, p| Prompt::TargetedCast(g.cast_prompt(p, mtg_core::ObjectId(3)).unwrap()),
+        |h| {
+            click(h, Role::RadioButton, "Lightning Bolt");
+            click(h, Role::RadioButton, "Brainstorm");
+            click(h, Role::Button, "Cast spell");
+        },
+    );
+    exercise(
+        "divided/pyroSplit.json",
+        0,
+        |g, p| Prompt::DividedDamage(g.divided_damage_prompt(p, mtg_core::ObjectId(1)).unwrap()),
+        |h| {
+            h.get_by_role_and_label(Role::SpinButton, "Grizzly Bears")
+                .set_value_accesskit(1.0);
+            h.get_by_role_and_label(Role::SpinButton, "Craw Wurm")
+                .set_value_accesskit(3.0);
+            h.run();
+            click(h, Role::RadioButton, "Lightning Bolt");
+            click(h, Role::Button, "Cast divided damage");
+        },
+    );
+}
+#[test]
+fn private_surveil_and_ordered_library_choices_submit_the_selected_cards() {
+    exercise(
+        "surveil/surveilToGraveyard.json",
+        3,
+        |g, p| Prompt::Resolution(g.resolution_prompt(p).unwrap().unwrap()),
+        |h| {
+            click(h, Role::CheckBox, "Lightning Bolt");
+            click(h, Role::Button, "Confirm choice");
+        },
+    );
+    exercise(
+        "cantrips/ponderReorder.json",
+        4,
+        |g, p| Prompt::Resolution(g.resolution_prompt(p).unwrap().unwrap()),
+        |h| {
+            h.query_all_by_role_and_label(Role::Button, "Up")
+                .nth(2)
+                .unwrap()
+                .click_accesskit();
+            h.run();
+            h.query_all_by_role_and_label(Role::Button, "Up")
+                .nth(1)
+                .unwrap()
+                .click_accesskit();
+            h.run();
+            click(h, Role::Button, "Confirm choice");
+        },
+    );
+}
+#[test]
+fn replicate_count_updates_the_payment_before_committing_a_cast() {
+    exercise(
+        "replicate/consignTwoCopies.json",
+        5,
+        |g, p| Prompt::TargetedCast(g.cast_prompt(p, mtg_core::ObjectId(3)).unwrap()),
+        |h| {
+            h.query_all_by_role(Role::RadioButton)
+                .next()
+                .unwrap()
+                .click_accesskit();
+            h.run();
+            h.get_by_role_and_label(Role::SpinButton, "Additional copies (replicate)")
+                .set_value_accesskit(2.0);
+            h.run();
+            click(h, Role::Button, "Cast spell");
+        },
+    );
+}
+
+#[test]
+fn flute_name_and_taxed_alternative_controls_submit_engine_validated_choices() {
+    exercise(
+        "flute/fluteNamesUnsupported.json",
+        4,
+        |g, p| Prompt::Resolution(g.resolution_prompt(p).unwrap().unwrap()),
+        |h| {
+            h.get_by_role_and_label(Role::TextInput, "Card name")
+                .focus();
+            h.run();
+            h.get_by_role_and_label(Role::TextInput, "Card name")
+                .type_text("Black Lotus");
+            h.run();
+            click(h, Role::Button, "Confirm choice");
+        },
+    );
+    exercise(
+        "flute/fluteAlternativeForce.json",
+        12,
+        |g, p| Prompt::TargetedCast(g.cast_prompt(p, mtg_core::ObjectId(3)).unwrap()),
+        |h| {
+            click(h, Role::RadioButton, "Lightning Bolt");
+            click(h, Role::RadioButton, "Ponder");
+            h.get_by_label("Additional mana required");
+            click(h, Role::Button, "Cast spell");
+        },
+    );
+}

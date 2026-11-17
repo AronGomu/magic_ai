@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/aron/.t3/worktrees/Magic_AI/t3-f4f0a6a6-0163530ff89cafab/tools/build_selected_pool.py", line 493, in <module>
+    main()
+    ~~~~^^
+  File "/home/aron/.t3/worktrees/Magic_AI/t3-f4f0a6a6-0163530ff89cafab/tools/build_selected_pool.py", line 479, in main
+    result = build()
+  File "/home/aron/.t3/worktrees/Magic_AI/t3-f4f0a6a6-0163530ff89cafab/tools/build_selected_pool.py", line 290, in build
+    ledger = ban_ledger(announcements, (root / 'data/rules/MTG_MTR_2026_Feb27_EN.txt').read_text(), banned)
+  File "/home/aron/.t3/worktrees/Magic_AI/t3-f4f0a6a6-0163530ff89cafab/tools/selected_pool_review.py", line 68, in ban_ledger
+    raise ValueError('Official effective date not found: ' + date)
+ValueError: Official effective date not found: 2026-03-23

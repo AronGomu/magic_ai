@@ -20,7 +20,7 @@ fn local_bowmasters_cases_replay_and_reject_counter_subtype_and_choice_tampering
         .unwrap();
         assert_eq!(case, saved);
         let record = rules::execute(&case, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         rules::verify(&record, &defs).unwrap();
         assert_eq!(record, rules::execute(&case, &defs).unwrap());
         if let Some(index) = record.checkpoints.iter().position(|c| {

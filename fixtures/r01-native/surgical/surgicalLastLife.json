@@ -1,0 +1,113 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "surgicalLastLife",
+  "source": {
+    "engine": "project",
+    "revision": "surgical-v1",
+    "file": "crates/mtg-runner/tests/surgical.rs",
+    "method": "surgicalLastLife",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      2,
+      20
+    ],
+    "objects": [
+      {
+        "card": "Surgical Extraction",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "Two",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "Two",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Forest",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "Forest",
+        "owner": "Two",
+        "zone": "Library"
+      },
+      {
+        "card": "Lightning Bolt",
+        "owner": "One",
+        "zone": "Graveyard"
+      },
+      {
+        "card": "Island",
+        "owner": "Two",
+        "zone": "Library"
+      }
+    ]
+  },
+  "opening": null,
+  "random_outcomes": [],
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "CastPaid": {
+          "spell": 1,
+          "target": {
+            "Object": 2
+          },
+          "payment": {
+            "Phyrexian": {
+              "life_symbols": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "payment": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 1,
+      "life": [
+        0,
+        20
+      ],
+      "stack_size": 1,
+      "progress": {
+        "Winner": "Two"
+      }
+    }
+  ]
+}

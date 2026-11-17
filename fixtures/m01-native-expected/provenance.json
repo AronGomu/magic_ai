@@ -1,0 +1,21 @@
+{
+  "kind": "authored native mechanic goldens, not originals or card qualification",
+  "source_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+  "native_receipt": "artifacts/m01/shared-native-01/runs/xmage/sixth/receipt.json",
+  "native_receipt_sha256": "22df9d4ff823b28b8db62bdaaa99a5841210fcb00a15b961cff3bead23c04c27",
+  "paired_comparison": "artifacts/m01/shared-comparison-03/comparison.json",
+  "cases": {
+    "blueBlackFixedObjects": {
+      "golden_sha256": "91331c4d235526d956e2898eaabf2dd045f960b32da0e8141a6c3593ad5f0820",
+      "input_sha256": "7e6fb87ccdb83c873f22c612751ba3decf707fc828d01ccb365870dfe67787f2",
+      "native_output": "artifacts/m01/shared-native-01/runs/xmage/sixth/results/blueBlackFixedObjects.json",
+      "native_output_sha256": "91331c4d235526d956e2898eaabf2dd045f960b32da0e8141a6c3593ad5f0820"
+    },
+    "partialMultiTarget": {
+      "golden_sha256": "1acad57fa7c09d96bb88e9012cf69dda9e8e095758c555e89a41b0f1c023ef99",
+      "input_sha256": "872aef650f4933a9f931af9fd83ec8f0b0a8bfe0708d52bc90a59562388d5834",
+      "native_output": "artifacts/m01/shared-native-01/runs/xmage/sixth/results/partialMultiTarget.json",
+      "native_output_sha256": "1acad57fa7c09d96bb88e9012cf69dda9e8e095758c555e89a41b0f1c023ef99"
+    }
+  }
+}

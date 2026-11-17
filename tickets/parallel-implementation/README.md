@@ -90,3 +90,9 @@ qualification gates and later-ticket statuses are unchanged.
 ## Paused implementation handoff
 
 The original implementation owner stopped on request on November 16. Read [the resume checkpoint](RESUME_2026_11_16.md) before P00/P01 or M01/M02/VEIL. Those tickets now contain completed evidence and remaining work; acceptance gates remain open.
+
+<!-- C03 generated dependencies: begin -->
+## Frozen selected backlog (C03)
+
+[Complete 745-card / 67-object index](selected/README.md) and [dependency and deck priority report](../../docs/coverage/c03/REPORT.md). The initial unfrozen-backlog note above is historical; the frozen selected subset now has concrete prerequisites. Expansion candidates remain outside release membership. A01/F02 additive sections are the discovered blocking graph; original table cells describe initial drafting dependencies.
+<!-- C03 generated dependencies: end -->

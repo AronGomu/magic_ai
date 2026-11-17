@@ -10,6 +10,8 @@ pub use artifacts::{ArtifactAbility, ArtifactActivationPrompt};
 mod sacrifice;
 pub use sacrifice::{SacrificeAbility, SacrificeActivationPrompt};
 mod casting;
+mod targeting;
+pub use targeting::{TargetingGrant, TargetingRestriction};
 mod definitions;
 mod destruction;
 mod life;
@@ -122,6 +124,10 @@ impl ManaCost {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Effect {
+    LookAndDelayedDraw {
+        look: usize,
+        draw: usize,
+    },
     /// A targeted source ability; control changes preserve battlefield identity.
     GainControlOfSource,
     DamageThen {
@@ -441,6 +447,8 @@ pub enum Progress {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Snapshot {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    targeting_grants: Vec<TargetingGrant>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     devour: Option<devour::Pending>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -473,6 +481,9 @@ pub struct Snapshot {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct View {
+    /// Public active targeting restrictions, including printed permanent abilities.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub targeting_restrictions: Vec<TargetingGrant>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub exile_play_permissions: Vec<ExilePlayPermission>,
     #[serde(default)]
@@ -775,6 +786,7 @@ impl<'a> Game<'a> {
         let mut game = Self {
             definitions,
             snapshot: Snapshot {
+                targeting_grants: vec![],
                 devour: None,
                 exile_play_permissions: vec![],
                 tap_unready: BTreeSet::new(),
@@ -807,6 +819,7 @@ impl<'a> Game<'a> {
     }
     pub fn observe(&self, actor: Player) -> View {
         View {
+            targeting_restrictions: targeting::visible(self.definitions, &self.snapshot),
             exile_play_permissions: self.snapshot.exile_play_permissions.clone(),
             permanent_left_battlefield_this_turn: self
                 .snapshot
@@ -1165,6 +1178,7 @@ impl<'a> Game<'a> {
                 }
                 s.passes = 0;
                 if let Some(mut spell) = s.stack.pop() {
+                    let targeting_source = targeting::Source::stack(self.definitions, s, &spell);
                     if let SpellKind::Targeted {
                         target,
                         effect: Effect::CounterUnlessPay { amount },
@@ -1189,7 +1203,13 @@ impl<'a> Game<'a> {
                         effect: Effect::CounterUnlessPay { amount },
                         ..
                     } = &spell.kind
-                        && spell_target(self.definitions, s, &Effect::Counter, *target)
+                        && spell_target(
+                            self.definitions,
+                            s,
+                            &targeting_source,
+                            &Effect::Counter,
+                            *target,
+                        )
                     {
                         let Target::Object(target) = *target else {
                             unreachable!()
@@ -1207,12 +1227,15 @@ impl<'a> Game<'a> {
                         ..
                     } = &spell.kind
                     {
+                        let legal_target = target.filter(|t| {
+                            targeting::permits(self.definitions, s, &targeting_source, *t)
+                        });
                         control::exchange_or_sacrifice(
                             self.definitions,
                             s,
                             spell.controller,
                             *source,
-                            *target,
+                            legal_target,
                         )?;
                         state_based_actions(self.definitions, s)?;
                         s.state.priority = s.active;
@@ -1242,7 +1265,8 @@ impl<'a> Game<'a> {
                         | SpellKind::ReplicatedTargeted { target, effect, .. }
                         | SpellKind::Modal { target, effect, .. }
                         | SpellKind::TargetedAbility { target, effect, .. } => {
-                            if spell_target(self.definitions, s, &effect, target) {
+                            if spell_target(self.definitions, s, &targeting_source, &effect, target)
+                            {
                                 match effect {
                                     Effect::DamageThen {
                                         amount,
@@ -1286,6 +1310,27 @@ impl<'a> Game<'a> {
                                             vec![
                                                 Instruction::RevealHandDiscardNonland { player },
                                                 Instruction::LoseLife { amount: life_loss },
+                                            ],
+                                        );
+                                    }
+                                    Effect::LookAndDelayedDraw { look, draw } => {
+                                        let Target::Player(player) = target else {
+                                            unreachable!()
+                                        };
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![
+                                                Instruction::LookAtLibrary {
+                                                    player,
+                                                    count: look,
+                                                },
+                                                Instruction::NextTurnUpkeep {
+                                                    instructions: vec![Instruction::Draw {
+                                                        count: draw,
+                                                    }],
+                                                },
                                             ],
                                         );
                                     }
@@ -1457,7 +1502,7 @@ impl<'a> Game<'a> {
                             return Err(Error::PendingDecision);
                         }
                         SpellKind::DividedCreatureDamage { assignments } => {
-                            divided::resolve(self.definitions, s, &assignments)?;
+                            divided::resolve(self.definitions, s, &targeting_source, &assignments)?;
                             zones::move_object(self.definitions, s, spell.object, Zone::Graveyard)?;
                         }
                         SpellKind::Creature | SpellKind::Permanent => {
@@ -1559,10 +1604,22 @@ fn counter_target(
     }
     Ok(())
 }
-fn spell_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, target: Target) -> bool {
+fn spell_target(
+    definitions: &Definitions,
+    s: &Snapshot,
+    source: &targeting::Source,
+    effect: &Effect,
+    target: Target,
+) -> bool {
+    targeting::permits(definitions, s, source, target)
+        && effect_target(definitions, s, effect, target)
+}
+fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, target: Target) -> bool {
     match effect {
         Effect::SearchGraveyardCardName => named_search::legal_target(definitions, s, target),
-        Effect::RevealHandDiscardNonland { .. } | Effect::GainControlOfSource => {
+        Effect::LookAndDelayedDraw { .. }
+        | Effect::RevealHandDiscardNonland { .. }
+        | Effect::GainControlOfSource => {
             matches!(target, Target::Player(_))
         }
         Effect::ReturnLegendaryCreature => matches!(target, Target::Object(id)

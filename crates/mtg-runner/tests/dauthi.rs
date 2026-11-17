@@ -71,7 +71,7 @@ fn three_original_dauthi_scenarios_reexecute_and_reject_tampered_permissions() {
     assert_eq!(cases.len(), 3);
     for case in cases {
         let record = mtg_replay::rules::execute(&case, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         mtg_replay::rules::verify(&record, &defs).unwrap();
         assert_eq!(record, mtg_replay::rules::execute(&case, &defs).unwrap());
         if let Some(i) = record

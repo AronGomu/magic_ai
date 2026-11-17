@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/aron/.t3/worktrees/Magic_AI/t3-f4f0a6a6-0163530ff89cafab/tools/recover_selected_pool.py", line 145, in <module>
+    main()
+    ~~~~^^
+  File "/home/aron/.t3/worktrees/Magic_AI/t3-f4f0a6a6-0163530ff89cafab/tools/recover_selected_pool.py", line 130, in main
+    raise ValueError('Oracle printing search returned a different identity')
+ValueError: Oracle printing search returned a different identity

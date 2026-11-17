@@ -1,0 +1,249 @@
+//! Bounded development self-play over controlled fixtures, not certified decks.
+pub mod gauntlet;
+pub mod matches;
+mod recording;
+mod seeded;
+pub mod session;
+use mtg_core::game::Game;
+use mtg_policy::{
+    WorkBudget,
+    controlled::{Choice, ControlledPolicy, Prompt},
+};
+use mtg_replay::rules::{Case, Decision, Flow, Recording};
+
+/// Select through the ordinary host routing, then validate/apply the action.
+pub fn policy_step(
+    game: &mut Game<'_>,
+    policy: &mut ControlledPolicy,
+    budget: &mut WorkBudget,
+) -> Result<Decision, String> {
+    let decision = choose_decision(game, policy, budget)?;
+    game.act(decision.actor, &decision.action)
+        .map_err(|e| e.to_string())?;
+    Ok(decision)
+}
+
+/// Host routing reads the game; the policy sees only the decision actor's view
+/// and engine-generated prompts. Selection may update policy bookkeeping and
+/// consume work, but cannot mutate the game. The caller must apply the returned
+/// decision through `Game::act`; selection alone does not establish legality.
+pub fn choose_decision(
+    game: &Game<'_>,
+    policy: &mut ControlledPolicy,
+    budget: &mut WorkBudget,
+) -> Result<Decision, String> {
+    let actor = game.decision_actor().ok_or("game has no decision actor")?;
+    let view = game.observe(actor);
+    let choice = if let Some(p) = game.replacement_prompt(actor).map_err(|e| e.to_string())? {
+        policy.choose(&view, Prompt::Replacement(&p), budget)?
+    } else if let Some(p) = game.legend_prompt(actor).map_err(|e| e.to_string())? {
+        policy.choose(&view, Prompt::Legend(&p), budget)?
+    } else if let Some(p) = game.opening_prompt(actor).map_err(|e| e.to_string())? {
+        policy.choose(&view, Prompt::Opening(&p), budget)?
+    } else if let Some(p) = game
+        .trigger_target_prompt(actor)
+        .map_err(|e| e.to_string())?
+    {
+        policy.choose(&view, Prompt::TriggerTarget(&p), budget)?
+    } else if let Some(p) = game.trigger_prompt(actor).map_err(|e| e.to_string())? {
+        policy.choose(&view, Prompt::Triggers(&p), budget)?
+    } else if let Some(p) = game.resolution_prompt(actor).map_err(|e| e.to_string())? {
+        policy.choose(&view, Prompt::Resolution(&p), budget)?
+    } else if let Some(p) = game.turn_prompt(actor).map_err(|e| e.to_string())? {
+        policy.choose(&view, Prompt::Turn(&p), budget)?
+    } else {
+        let p = game.priority_prompt(actor).map_err(|e| e.to_string())?;
+        policy.choose(&view, Prompt::Priority(&p), budget)?
+    };
+    let choice = match choice {
+        Choice::ModalCast(id) => policy.choose(
+            &view,
+            Prompt::Modal(&game.modal_prompt(actor, id).map_err(|e| e.to_string())?),
+            budget,
+        )?,
+        other => other,
+    };
+    let choice = match choice {
+        Choice::DividedDamageCast(id) => policy.choose(
+            &view,
+            Prompt::DividedDamage(
+                &game
+                    .divided_damage_prompt(actor, id)
+                    .map_err(|e| e.to_string())?,
+            ),
+            budget,
+        )?,
+        Choice::ModeCast { spell, mode } => policy.choose(
+            &view,
+            Prompt::ModeCast {
+                mode,
+                cast: &game
+                    .mode_cast_prompt(actor, spell, mode)
+                    .map_err(|e| e.to_string())?,
+            },
+            budget,
+        )?,
+        Choice::ClassSource(id) => policy.choose(
+            &view,
+            Prompt::ClassLevel(
+                &game
+                    .class_level_prompt(actor, id)
+                    .map_err(|e| e.to_string())?,
+            ),
+            budget,
+        )?,
+        Choice::EquipSource(id) => policy.choose(
+            &view,
+            Prompt::Equip(&game.equip_prompt(actor, id).map_err(|e| e.to_string())?),
+            budget,
+        )?,
+        Choice::SacrificeSource(id) => policy.choose(
+            &view,
+            Prompt::SacrificeActivation(
+                &game
+                    .sacrifice_activation_prompt(actor, id)
+                    .map_err(|e| e.to_string())?,
+            ),
+            budget,
+        )?,
+        Choice::ArtifactSource(id) => policy.choose(
+            &view,
+            Prompt::ArtifactActivation(
+                &game
+                    .artifact_activation_prompt(actor, id)
+                    .map_err(|e| e.to_string())?,
+            ),
+            budget,
+        )?,
+        Choice::AbilitySource(id) => policy.choose(
+            &view,
+            Prompt::Activation(
+                &game
+                    .activation_prompt(actor, id)
+                    .map_err(|e| e.to_string())?,
+            ),
+            budget,
+        )?,
+        Choice::ManaSource(id) => policy.choose(
+            &view,
+            Prompt::Mana(&game.mana_prompt(actor, id).map_err(|e| e.to_string())?),
+            budget,
+        )?,
+        Choice::TargetedCast(id) => policy.choose(
+            &view,
+            Prompt::TargetedCast(&game.cast_prompt(actor, id).map_err(|e| e.to_string())?),
+            budget,
+        )?,
+        Choice::CreatureCast(id) => policy.choose(
+            &view,
+            Prompt::CreatureCast(
+                &game
+                    .creature_cast_prompt(actor, id)
+                    .map_err(|e| e.to_string())?,
+            ),
+            budget,
+        )?,
+        Choice::SpellCast(id) => policy.choose(
+            &view,
+            Prompt::SpellCast(
+                &game
+                    .spell_cast_prompt(actor, id)
+                    .map_err(|e| e.to_string())?,
+            ),
+            budget,
+        )?,
+        action => action,
+    };
+    let Choice::Action(action) = choice else {
+        return Err("policy did not finish selecting an action".into());
+    };
+    Ok(Decision { actor, action })
+}
+
+/// Replaces a fixture's scripted choices with bounded autonomous decisions.
+/// The resulting replay proves reproducibility, not independent rules correctness.
+pub fn self_play(
+    case: Case,
+    definitions: &mtg_core::game::Definitions,
+    max_decisions: usize,
+    work_per_decision: u64,
+) -> Result<Recording, String> {
+    let game = match (case.flow, &case.setup, &case.opening) {
+        (Flow::Turns, Some(s), None) => {
+            Game::with_turns_and_random(definitions, s, &case.random_outcomes)
+        }
+        (Flow::Opening, None, Some(s)) => Game::start(definitions, s),
+        _ => return Err("self-play requires a Turns or Opening fixture".into()),
+    }
+    .map_err(|e| e.to_string())?;
+    finish_self_play(
+        case,
+        definitions,
+        game,
+        max_decisions,
+        work_per_decision,
+        false,
+    )
+}
+
+/// Explore an opening game with a separate seeded game stream, then bind every
+/// generated outcome into an ordinary explicit-tape recording. This remains a
+/// development fixture entry point, not a deck qualification bypass for real play.
+pub fn self_play_seeded(
+    case: Case,
+    definitions: &mtg_core::game::Definitions,
+    seed: u64,
+    max_decisions: usize,
+    work_per_decision: u64,
+) -> Result<Recording, String> {
+    if case.flow != Flow::Opening || case.setup.is_some() || !case.random_outcomes.is_empty() {
+        return Err(
+            "seeded self-play requires an Opening fixture without explicit outcomes".into(),
+        );
+    }
+    let opening = case
+        .opening
+        .as_ref()
+        .ok_or("seeded self-play requires opening decks")?;
+    let game = Game::start_seeded(definitions, opening, seed).map_err(|e| e.to_string())?;
+    finish_self_play(
+        case,
+        definitions,
+        game,
+        max_decisions,
+        work_per_decision,
+        true,
+    )
+}
+
+fn finish_self_play(
+    case: Case,
+    definitions: &mtg_core::game::Definitions,
+    mut game: Game<'_>,
+    max_decisions: usize,
+    work_per_decision: u64,
+    export_random: bool,
+) -> Result<Recording, String> {
+    let mut log = recording::GameLog::new(case, &game)?;
+    let mut policy = ControlledPolicy::new(definitions);
+    while game.decision_actor().is_some() {
+        if log.len() == max_decisions {
+            return Err(format!(
+                "self-play decision limit exhausted after {} decisions; no game result",
+                log.len()
+            ));
+        }
+        let index = log.len();
+        let actor = game.decision_actor();
+        let decision = policy_step(
+            &mut game,
+            &mut policy,
+            &mut WorkBudget {
+                remaining: work_per_decision,
+            },
+        )
+        .map_err(|e| format!("self-play decision {index}, actor {actor:?}: {e}"))?;
+        log.push(decision, &game)?;
+    }
+    log.finish(&game, definitions, export_random, false)
+}

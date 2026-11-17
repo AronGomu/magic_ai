@@ -36,7 +36,7 @@ fn surgical_shared_cases_reexecute_and_reject_private_search_and_payment_tamperi
         let record = rules::execute(&case, &defs).unwrap();
         rules::verify(&record, &defs).unwrap();
         assert_eq!(record, rules::execute(&case, &defs).unwrap());
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         let mut old = record.clone();
         old.schema = 29;
         assert!(rules::verify(&old, &defs).is_err());

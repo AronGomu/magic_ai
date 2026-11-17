@@ -1,0 +1,31 @@
+//! Policy contract. Full generalist strategy awaits a playable rules slice.
+pub mod controlled;
+pub mod decisions;
+pub mod match_play;
+pub mod opening;
+pub mod rules;
+use serde::{Deserialize, Serialize};
+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+pub struct WorkBudget {
+    pub remaining: u64,
+}
+impl WorkBudget {
+    pub fn spend(&mut self, units: u64) -> Result<(), &'static str> {
+        self.remaining = self
+            .remaining
+            .checked_sub(units)
+            .ok_or("policy work budget exhausted")?;
+        Ok(())
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn budget_is_work_not_time() {
+        let mut b = WorkBudget { remaining: 3 };
+        assert!(b.spend(4).is_err());
+        assert_eq!(b.remaining, 3);
+        assert!(b.spend(3).is_ok());
+    }
+}

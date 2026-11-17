@@ -1,0 +1,21 @@
+.....E................................................0/1 names
+.{"names": 0, "objects": 0, "failures": 1, "acquisition_complete": false}
+HTTP 429: acquisition stopped; respect Retry-After before retrying
+.
+======================================================================
+ERROR: test_nonempty_envelope_exact_roundtrip_and_open_acceptance (test_selected_pool.CapturedPoolIntegration.test_nonempty_envelope_exact_roundtrip_and_open_acceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/aron/.t3/worktrees/Magic_AI/t3-f4f0a6a6-0163530ff89cafab/tools/test_selected_pool.py", line 142, in test_nonempty_envelope_exact_roundtrip_and_open_acceptance
+    outputs = build()
+  File "/home/aron/.t3/worktrees/Magic_AI/t3-f4f0a6a6-0163530ff89cafab/tools/build_selected_pool.py", line 290, in build
+    ledger = ban_ledger(announcements, (root / 'data/rules/MTG_MTR_2026_Feb27_EN.txt').read_text(), banned)
+  File "/home/aron/.t3/worktrees/Magic_AI/t3-f4f0a6a6-0163530ff89cafab/tools/selected_pool_review.py", line 68, in ban_ledger
+    raise ValueError('Official effective date not found: ' + date)
+ValueError: Official effective date not found: 2026-03-23
+
+----------------------------------------------------------------------
+Ran 56 tests in 3.725s
+
+FAILED (errors=1)
+{"names": 0, "objects": 0, "failures": 1, "acquisition_complete": false}

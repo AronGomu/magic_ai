@@ -32,7 +32,9 @@ class RevoltAuditTests(unittest.TestCase):
             source.write_text(json.dumps(baseline))
             result = subprocess.run(command, cwd=ROOT, capture_output=True)
             self.assertEqual(result.returncode, 0, result.stderr.decode())
-            self.assertEqual(json.loads(output.read_text())['schema'], 41)
+            # Fresh audit output uses M01's current recording schema; the
+            # original schema-28 input above is never relabeled.
+            self.assertEqual(json.loads(output.read_text())['schema'], 42)
             output.unlink()
             for changed in mutations:
                 source.write_text(json.dumps(changed))
