@@ -66,3 +66,7 @@ without overwriting. No subagents, shell worktrees, remote PR or main merge were
 used. No host focus/workspace/global input changed. BUILD is released with no
 owned native process. The report records one unapplied mechanical-check retro
 proposal; no retro change was applied.
+
+## Parent acceptance — 2026-11-17
+
+Accepted and merged after reviewing actor-view-only policy selection, bounded work, shared host dispatch, source identity coverage and real Worker/export tests. Parent verified stage receipt and current-source hashes and independently reran one frozen CLI case: two identical complete runs, both human seats with inspection on/off, and all seven replay/parity commands passed. The worker retains four complete seed/chooser cases and 28 CLI commands under their exact receipts; parent does not claim an independent rerun of all four. Complete evidence preserved at `artifacts/b01-completed-20261117/`; the independent case remains in worker `artifacts/b01-parent-cli/`. Acceptance is bounded supported-engine policy behavior only; no card/deck qualification, manual human session or full uninterrupted workspace pass is promoted. Historical pending-review notes remain unchanged.
