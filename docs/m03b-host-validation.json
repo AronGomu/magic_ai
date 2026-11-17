@@ -1,0 +1,138 @@
+{
+  "base_head": "b1413527f8035a06bb44856f18ce3b0ae8c82216",
+  "time_utc": "2026-11-17T11:50:36.925289+00:00",
+  "evidence_root": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/continuation-03",
+  "checks": [
+    {
+      "argv": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--check",
+        "crates/mtg-desktop/src/play.rs",
+        "crates/mtg-desktop/tests/m03b.rs",
+        "crates/mtg-desktop/tests/m03b_live.rs",
+        "crates/mtg-runner/tests/common/m03b.rs",
+        "crates/mtg-runner/tests/common/m03b_host.rs",
+        "crates/mtg-runner/tests/common/m03b_lifecycle.rs",
+        "crates/mtg-runner/tests/m03b.rs",
+        "crates/mtg-runner/tests/m03b_session.rs"
+      ],
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/continuation-03/check-01.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/continuation-03/check-02.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_u02_focus_harness.py"
+      ],
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/continuation-03/check-03.log",
+      "sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_u02_x11_safety.py"
+      ],
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/continuation-03/check-04.log",
+      "sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_m03_native.py"
+      ],
+      "exit_code": 0,
+      "log": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/continuation-03/check-05.log",
+      "sha256": "921b60a7fd52e978fbb551cacd29df2d6708879400278e1fcc70fceeb0c6f8e0"
+    }
+  ],
+  "source_sha256": {
+    "crates/mtg-desktop/src/play.rs": "10331badb7301b6b40769c8d1ee6a6fd35510ac124ff1d1514dbbd9bd7633abf",
+    "crates/mtg-desktop/tests/m03b.rs": "0a42e17fc5dd573c595355ad9afd04774dc30646c1ca115f1e4e7c325c1c9247",
+    "crates/mtg-desktop/tests/m03b_live.rs": "91cd7ab62711a9c1bf9bc56a3a95a48c0923974363a60976079a82c51108e50e",
+    "crates/mtg-runner/tests/common/m03b.rs": "161c1f9756e9059aa33350e3cfeecc9c6f92c68b47b415830a1761c6cff481e0",
+    "crates/mtg-runner/tests/common/m03b_host.rs": "0c5672fac00f004d1c048c12c97ee43d3d78d117cc6dfae935058ac30af97d63",
+    "crates/mtg-runner/tests/common/m03b_lifecycle.rs": "f5837b338ac2e7a27d3d11a3115d88d3685574d3a475472cd56dab67f8d9f6b8",
+    "crates/mtg-runner/tests/m03b.rs": "319575d79274d56ce624a3f8ea00742d13d37d6946b15ee7fcffc76204d4c856",
+    "crates/mtg-runner/tests/m03b_session.rs": "8e39a15433a28649efc9e1067f6ddcad99fefb23c3493868c114565c0a5948ae",
+    "docs/M03B.md": "8f89c5b5e32153ac0fa535eac83c8e8004a6d0034a7ea1ce11fd49d33cb49193",
+    "tickets/parallel-implementation/m03b-route-siege-casts-through-shared-host-decisions.md": "e3cc960129cb3e4f45ded25ce2dd6905f6639d2af91d0f28993ff0a24029794a"
+  },
+  "previous_receipt": {
+    "path": "docs/m03b-validation.json",
+    "sha256": "04ec7355e1c34900c0d7dd44a0b8172e0849271c9c6b6e84db7e3e8b748768c8",
+    "unchanged_from_base": true
+  },
+  "preserved_attempts": [
+    {
+      "path": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/attempt-01",
+      "receipt_sha256": "1e51a8fb8970ecf4f134913083d9ab9ca98699d041dd1145803e31b87e4e150d",
+      "log_and_snapshot_hashes": "verified"
+    },
+    {
+      "path": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/attempt-02",
+      "receipt_sha256": "04ec7355e1c34900c0d7dd44a0b8172e0849271c9c6b6e84db7e3e8b748768c8",
+      "log_and_snapshot_hashes": "verified"
+    },
+    {
+      "path": "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/continuation-02",
+      "receipt_sha256": "5274c90d2b50e956982cb1d650bcac61913c2dab710003e940960bd91d1e1384",
+      "checks": "earlier-source passing checks; retained unchanged"
+    }
+  ],
+  "retained_failure": {
+    "argv": [
+      "rustfmt",
+      "--edition",
+      "2024",
+      "crates/mtg-runner/tests/common/m03b_host.rs",
+      "crates/mtg-runner/tests/m03b_session.rs",
+      "crates/mtg-desktop/tests/m03b_live.rs"
+    ],
+    "exit_code": 1,
+    "reason": "inner attribute placed after module item; corrected before passing check",
+    "files_sha256": {
+      "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/continuation-01/rustfmt-failed.log": "97949de5460608085264091bb6ca7e29744b6e5f2caf5034b02cf8351af56012",
+      "/home/aron/.t3/worktrees/Magic_AI/t3-97fc3121-e3ea87fc402a5bb7/artifacts/m03b/continuation-01/m03b_host-before-fix.rs": "003bb2fd53698f951ce83a5b154cb2598e92b3e779168bb31a4b1723fafb942c"
+    }
+  },
+  "python_tests_passed": 9,
+  "native_build_executed": false,
+  "rust_behavior_tests_executed": false,
+  "graphical_execution": false,
+  "host_focus_or_workspace_or_input_changed": false,
+  "remaining": "compile/run all new seeded Session/actual Worker/export, cancellation/recovery, lifecycle replay and actual paid-cast GUI tests; full regression, parent review and host/native comparison",
+  "unapplied_retrospective_proposals": []
+}

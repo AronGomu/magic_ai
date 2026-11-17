@@ -5,7 +5,7 @@ use std::collections::BTreeSet;
 pub const A: Player = Player::One;
 pub const B: Player = Player::Two;
 pub fn definitions() -> Definitions {
-    Definitions::from([
+    let mut defs = Definitions::from([
         (
             "counter".into(),
             Definition::Instant {
@@ -59,7 +59,11 @@ pub fn definitions() -> Definitions {
                 }]),
             },
         ),
-    ])
+    ]);
+    // Authored naming metadata is separate from implementation registration.
+    // The ordinary tax entry choice must admit the back-face name explicitly.
+    defs.set_nameable_cards(["back".into()]);
+    defs
 }
 pub fn case(tax: bool) -> Case {
     let mut objects = vec![

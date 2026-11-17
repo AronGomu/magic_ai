@@ -63,3 +63,13 @@ fn host_selected_siege_back_is_counterable_and_replays_to_front_owner_graveyard(
         assert!(!view.state.public_objects.iter().any(|o| o.card == "back"));
     }
 }
+
+#[path = "common/m03b_lifecycle.rs"]
+mod lifecycle;
+#[test]
+fn source_leave_reentry_and_destroyed_source_are_replayed_through_host() {
+    for transformed in [false, true] {
+        lifecycle::reentry_record(transformed);
+    }
+    lifecycle::destroyed_record();
+}

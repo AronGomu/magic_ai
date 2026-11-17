@@ -1,6 +1,6 @@
 # M03B — Route Siege casts through shared host decisions
 
-Status: implementation prepared; native checks, full host parity and parent review pending. Full-M03 blocker remains open. Owner: P03 with M03.
+Status: implementation prepared; required host coverage prepared; execution, host parity proof and parent review pending. Full-M03 blocker remains open. Owner: P03 with M03.
 
 ## Required implementation
 
@@ -47,3 +47,16 @@ with focused Session/replay/identity/forms assertions. See [M03B report](../../d
 and [non-native receipt](../../docs/m03b-validation.json) for exact executed checks
 and explicit remaining test/acceptance gaps. No native build or acceptance claim:
 VEIL retains exclusive BUILD. No main merge or remote PR. No unapplied retro.
+
+## Parent-review continuation
+
+Added complete seeded, admitted Siege Session vs actual U02 Worker/export tests
+for both human seats, invalid/stale/inspection parity, cancellation and fresh
+recovery, real source-destruction/front-return/transformed-return reentry replay,
+and actual PlayApp paid-cast mana refresh. The original private-checkpoint tests
+remain focused supplements. Required assertions are now written; none of these
+new Rust tests has executed while VEIL owns BUILD. Source review may still expose
+compile/runtime defects. Exact pending commands and provenance are in the
+[M03B continuation report](../../docs/M03B.md#parent-review-continuation-concrete-host-coverage);
+[new non-native evidence](../../docs/m03b-host-validation.json) preserves the
+formatting failure and later passing checks without overwriting prior receipts.

@@ -131,3 +131,59 @@ fn siege_human_form_submits_cast_decline_and_resolution_mana() {
         game.act(A, action).unwrap();
     }
 }
+
+#[path = "../../mtg-runner/tests/common/m03b_lifecycle.rs"]
+mod lifecycle;
+#[test]
+fn source_death_and_reentry_lifecycle_loads_actual_desktop_replay_for_both_observers() {
+    let mut defs = fixture::definitions();
+    defs.insert(
+        "bounce".into(),
+        Definition::Instant {
+            cost: ManaCost::default(),
+            effect: Effect::ReturnNonlandPermanentAndDrawIfControlled,
+        },
+    );
+    for transformed in [false, true] {
+        let record = lifecycle::reentry_record(transformed);
+        check_lifecycle_replay(&record, &defs);
+    }
+    let Definition::Siege { cost, .. } = defs.get_mut("siege").unwrap() else {
+        unreachable!()
+    };
+    cost.required[3] = 1;
+    defs.insert(
+        "destroy-red".into(),
+        Definition::Instant {
+            cost: ManaCost::default(),
+            effect: Effect::DestroyIfColor { color: Color::Red },
+        },
+    );
+    check_lifecycle_replay(&lifecycle::destroyed_record(), &defs);
+}
+fn check_lifecycle_replay(record: &mtg_replay::rules::Recording, defs: &Definitions) {
+    let mut replay = Replay::from_json(&serde_json::to_string(record).unwrap(), defs).unwrap();
+    for (i, checkpoint) in record.checkpoints.iter().enumerate() {
+        replay.seek_game(1, i).unwrap();
+        for perspective in [A, B] {
+            replay.set_perspective(perspective);
+            let ordinary = serde_json::to_vec(&replay.frame()).unwrap();
+            let Content::Game(frame) = replay.frame().content else {
+                panic!("game frame")
+            };
+            assert_eq!(
+                frame.observation,
+                &checkpoint.observations[perspective.index()]
+            );
+            if let Some(prompt) = &checkpoint.siege_cast_prompt {
+                assert_eq!(
+                    matches!(frame.prompt, Some(GamePrompt::SiegeCast(_))),
+                    prompt.actor == perspective
+                );
+            }
+            replay.set_inspection(true);
+            assert_eq!(ordinary, serde_json::to_vec(&replay.frame()).unwrap());
+            replay.set_inspection(false);
+        }
+    }
+}
