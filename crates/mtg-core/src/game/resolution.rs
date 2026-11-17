@@ -11,6 +11,8 @@ pub enum SpellTiming {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Instruction {
+    /// A rules change for the resolving controller, including future spells/copies.
+    SpellsCantBeCounteredUntilEndOfTurn,
     /// Fixed current objects (CR 611.2c); later entrants are not included.
     GrantTargetingRestrictionUntilEndOfTurn {
         restriction: TargetingRestriction,
@@ -699,6 +701,10 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     loop {
         let actor = s.resolving.as_ref().unwrap().spell.controller;
         let pending = match s.resolving.as_mut().unwrap().instructions.pop_front() {
+            Some(Instruction::SpellsCantBeCounteredUntilEndOfTurn) => {
+                countering::grant_until_cleanup(s, actor);
+                None
+            }
             Some(Instruction::AddPlayerCounters {
                 player,
                 kind,
@@ -1112,14 +1118,7 @@ pub(super) fn choose(
                     *pool -= spent;
                 }
             } else {
-                let target = *target;
-                let index = s
-                    .stack
-                    .iter()
-                    .position(|item| item.object == target)
-                    .ok_or(Error::Target)?;
-                s.stack.remove(index);
-                zones::move_object(defs, s, target, Zone::Graveyard)?;
+                counter_target(defs, s, Target::Object(*target), &Effect::Counter)?;
             }
         }
         (Pending::SearchLand { types }, ResolutionChoice::SearchLand { card }) => {

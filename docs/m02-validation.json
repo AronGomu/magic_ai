@@ -1,0 +1,98 @@
+{
+  "status": "prepared; native BUILD not granted; acceptance pending",
+  "base_commit": "df9f1fba90dd45fc4126e9ecd8eb1841a41cfbdf",
+  "rules_schema": 42,
+  "scenario_schema": 5,
+  "checks": [
+    {
+      "command": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--check",
+        "crates/mtg-core/src/game.rs",
+        "crates/mtg-replay/src/rules.rs",
+        "crates/mtg-replay/tests/m02_countering.rs"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m02/final-non-native-01/check-0.log"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_m01_source_manifest.py"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m02/final-non-native-01/check-1.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m02/final-non-native-01/check-2.log"
+    }
+  ],
+  "python_tests_passed": {
+    "runtime_source_manifest": 3,
+    "original_provenance_checker": 3
+  },
+  "original_provenance_log": "artifacts/m02/pre-native-02/original-checker-tests.log",
+  "original_provenance_receipt": "artifacts/m02/pre-native-02/loxodon-provenance.json",
+  "preserved_failures": [
+    "artifacts/m02/pre-native-01/loxodon-provenance-failure.log",
+    "artifacts/m02/pre-native-01/original-checker-tests.log"
+  ],
+  "prepared_unexecuted": {
+    "core_tests": 10,
+    "replay_tests": 1,
+    "native_tests_per_engine": 3
+  },
+  "pending": [
+    "Rust compile/tests",
+    "Clippy",
+    "workspace/GUI/Session/Worker regressions",
+    "Java compile/native execution",
+    "shared native counterpart traces and comparator",
+    "full Python suite",
+    "independent review and parent compatibility/acceptance"
+  ],
+  "native_reference_components": {
+    "xmage": {
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "path": "Mage/src/main/java/mage/abilities/effects/common/CantBeCounteredControlledEffect.java",
+      "pinned_sha256": "27fc63b4a9057d305e6356dfcbeb00c952df15e838118ff0b63af6e135e968c3"
+    },
+    "forge": {
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "path": "forge-gui/res/cardsfolder/v/veil_of_summer.txt",
+      "pinned_sha256": "dffba2329b5d946625412df1d1fb7648fef1f925ee436d9e4076b5780476034d"
+    }
+  },
+  "source_and_input_sha256": {
+    "crates/mtg-core/src/game.rs": "fb7251ba859a64294dde4f227a7e67b8ae7c65c66161eb23e695d6a82d353819",
+    "crates/mtg-core/src/game/resolution.rs": "e3c58546900c4d67ade3eba12d47dad3136fa6f85d78828139b4fcf6c58189db",
+    "crates/mtg-core/src/game/turns.rs": "8c17425899fa65c2f2ff2397e7f798086e4713b6700fdb52eca3eb6651367293",
+    "crates/mtg-replay/src/rules.rs": "2b23b00c74cc5d7be03e9062e72f763f1f6ec8a0ed3988517c9a9d8ae342bbb3",
+    "tickets/parallel-implementation/m02-enforce-turn-scoped-uncounterability-in-ordinary-spell-resolution.md": "d7f0849bff684620fb6211035bad5fec03f2a222d91a03abe5ccd6d6f649c4d4",
+    "crates/mtg-core/src/game/countering.rs": "8978ee0fd69bb496c5224283de362733681fe05a39d67f440fd57b9135306afa",
+    "crates/mtg-core/src/game/countering_tests.rs": "e7a2bbc7388e755fe38e875644e805ec3362eb92607308cc9853556cfcbb0190",
+    "crates/mtg-replay/tests/m02_countering.rs": "b1a39ad90621a4c85bc2614e54c2e23ecbfa7db181e557b64a7828cbb2fc1dcd",
+    "docs/M02.md": "9ea574c0038a69b9b1cfad60be16617e4d0c715624d46befc65c2e6fcc3a4700",
+    "fixtures/m02-native/probes.json": "4ee6621de63e4df7e171d0f53890060895dedbb09e93a7939c56e796b4a64b2f",
+    "fixtures/m02/grantAboveCounter.json": "dd702dab18532c5c19579341ad15bafbbc8d7fe29f3d55f445c6fa8e7740c028",
+    "tools/m02-adapters/forge/MagicAiM02CounteringTest.java": "2ebac681e776b63ea151f16d1c933707f75c946b4ea93e58b843531638efd754",
+    "tools/m02-adapters/xmage/MagicAiM02CounteringTest.java": "cb9d44c710f11b0843617bfbf9c81bde321aeaf9a17558ac9e459efc728bf175"
+  },
+  "executed_native_builds": 0,
+  "original_translation_credit": 0,
+  "qualification_promoted": false
+}

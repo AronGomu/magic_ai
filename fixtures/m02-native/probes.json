@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "scope": "Authored native component preparation. Adapter constants match this setup; no shared trace comparator or native execution yet.",
+  "pins": {
+    "xmage": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "forge": "75a77f431f84c32dda05c43a44980acbaef872f0"
+  },
+  "setup": {
+    "active": "One", "step": "PrecombatMain", "life": [20,20],
+    "one_hand": ["Giant Growth", "Lightning Bolt"],
+    "one_battlefield": ["Mountain"],
+    "two_hand": ["Counterspell"], "two_battlefield": ["Island", "Island"]
+  },
+  "grant": "Only native turn-scoped Counter prohibition for One; authored Giant Growth source context. No Veil cast, draw/history or targeting grant.",
+  "cases": [
+    {"method": "existingSpell", "grant": "after Bolt cast, before counter cast", "legal_counter_target": true, "final_life": [20,17]},
+    {"method": "futureSpell", "grant": "before Bolt cast", "legal_counter_target": true, "final_life": [20,17]},
+    {"method": "ordinaryCounter", "grant": "none", "legal_counter_target": true, "final_life": [20,20]}
+  ],
+  "pending": ["compile and execute both adapters", "checkpoint traces and fail-closed comparator", "Rust matching-cost native probe", "native copies, controller changes, expiry, conditional payment and exile outcomes"],
+  "original_translation_credit": 0
+}

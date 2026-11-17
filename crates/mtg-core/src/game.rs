@@ -10,6 +10,7 @@ pub use artifacts::{ArtifactAbility, ArtifactActivationPrompt};
 mod sacrifice;
 pub use sacrifice::{SacrificeAbility, SacrificeActivationPrompt};
 mod casting;
+mod countering;
 mod targeting;
 pub use targeting::{TargetingGrant, TargetingRestriction};
 mod definitions;
@@ -447,6 +448,8 @@ pub enum Progress {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Snapshot {
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    uncounterable_players: BTreeSet<Player>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     targeting_grants: Vec<TargetingGrant>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -481,6 +484,9 @@ pub struct Snapshot {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct View {
+    /// Players whose controlled spells cannot be countered until cleanup.
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub uncounterable_players: BTreeSet<Player>,
     /// Public active targeting restrictions, including printed permanent abilities.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub targeting_restrictions: Vec<TargetingGrant>,
@@ -787,6 +793,7 @@ impl<'a> Game<'a> {
             definitions,
             snapshot: Snapshot {
                 targeting_grants: vec![],
+                uncounterable_players: BTreeSet::new(),
                 devour: None,
                 exile_play_permissions: vec![],
                 tap_unready: BTreeSet::new(),
@@ -820,6 +827,7 @@ impl<'a> Game<'a> {
     pub fn observe(&self, actor: Player) -> View {
         View {
             targeting_restrictions: targeting::visible(self.definitions, &self.snapshot),
+            uncounterable_players: self.snapshot.uncounterable_players.clone(),
             exile_play_permissions: self.snapshot.exile_play_permissions.clone(),
             permanent_left_battlefield_this_turn: self
                 .snapshot
@@ -1589,6 +1597,9 @@ fn counter_target(
         .iter()
         .position(|spell| spell.object == id)
         .ok_or(Error::Target)?;
+    if !countering::permits(s, &s.stack[index]) {
+        return Ok(());
+    }
     let removed = s.stack.remove(index);
     if !removed.kind.is_ability() {
         zones::move_object(
