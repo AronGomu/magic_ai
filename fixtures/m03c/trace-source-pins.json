@@ -1,0 +1,17 @@
+{
+  "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+  "sources": {
+    "Mage.Tests/src/test/java/org/mage/test/cards/battle/BattleDuelTest.java": "f6aeab2c63723e80ea6983e67243f57988aa20da9806c74b427fa30bda939f22",
+    "Mage.Tests/src/test/java/org/mage/test/cards/battle/BattleBaseTest.java": "c6a2acb0961260e45d50d48b40ea0e7b0ee920d521d3c6df74e437ac67d85dbc",
+    "Mage.Tests/src/test/java/org/mage/test/player/TestPlayer.java": "c3a208cac908b46ca4f6c1206a7823cb8715a545e94598a170d3127ea2071572",
+    "Mage/src/main/java/mage/game/combat/CombatGroup.java": "a3f6a37d332831855cdc9b7900cc400554331a3a82598438b5c307a7b0e42bc7",
+    "Mage/src/main/java/mage/game/combat/Combat.java": "f1fb4d256fa8ad071eb67be9a508a98b9425da571e3b97e107a568e8dc0a7d30",
+    "Mage/src/main/java/mage/game/turn/CombatDamageStep.java": "1868fc00da0ea2968f927ae31beb964f0e7cfaf7e93db0d78b4b98034afcc884",
+    "Mage/src/main/java/mage/game/permanent/PermanentImpl.java": "3521b2ebc90cb79443cca31e164a0bc2f1dd3119210a62d1e6ad81e11a4d4a46",
+    "Mage/src/main/java/mage/game/GameImpl.java": "7aba04ead0ef0af12e4ffd15faec649d5c3c114a0e5e64f840f5b0c8a1989e0e",
+    "Mage.Sets/src/mage/cards/i/InvasionOfBelenon.java": "8218a18f12f881a7024f79c05474ee249e4668a8c0cb6276712f89142ef589c0",
+    "Mage/src/main/java/mage/game/permanent/token/KnightToken.java": "eabedaf281de48b7cf2444ff3d93ef89085ed74a6dd2f4f269834a6f97502062",
+    "Mage/src/main/java/mage/game/turn/Phase.java": "dff07267dd78e413d7e7959909d2bd64361a52bf74c313554449198fb773637b"
+  },
+  "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d"
+}

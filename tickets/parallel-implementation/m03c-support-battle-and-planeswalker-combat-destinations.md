@@ -30,3 +30,14 @@ acceptance follow `docs/TEST_FOCUS_POLICY.md`; no host focus/input changes.
 ## Blocks
 
 - [M03](m03-support-planeswalker-and-battle-damage-targets.md)
+
+## Parent-review follow-up
+
+Prepared V2 intermediate native/Rust combat comparison and strict receipt,
+source/archive, JUnit, input, compiled artifact and replay gates; see
+[trace handoff](../../docs/M03C_TRACE.md). The first two original branches compare
+actual declarations/identities, protector/defender, legal blocker sets/accepted
+blocks, damage events and pre/post damage/SBA state. Third original is a narrowly
+source-backed illegal-script discrepancy with captured predicate/atomicity
+requirements, not an original pass. 34 non-native tests pass; native/GUI/replay
+execution remains pending (M03B owns BUILD). No whole-card/M03D credit.
