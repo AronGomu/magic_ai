@@ -82,6 +82,7 @@ impl Drop for Files {
 
 #[test]
 fn rejected_imports_report_card_errors_and_never_offer_start() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let files = Files::new();
     let deck = files.write("forest.txt", "60 Forest\n");
     let catalog = files.write("catalog.json", r#"{"cards":{}}"#);
@@ -109,6 +110,7 @@ fn rejected_imports_report_card_errors_and_never_offer_start() {
 
 #[test]
 fn review_is_invalidated_by_edits_and_development_start_and_return_are_explicit() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let mut h = harness();
     click(&mut h, "Development fixture");
     let p = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -146,6 +148,7 @@ fn review_is_invalidated_by_edits_and_development_start_and_return_are_explicit(
 
 #[test]
 fn catalog_admitted_snapshot_starts_through_the_same_native_session() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let files = Files::new();
     let deck = files.write("forest.txt", "60 Forest\n");
     // Synthetic test evidence only. No production support flags are changed.
