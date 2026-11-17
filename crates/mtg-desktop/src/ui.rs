@@ -935,6 +935,7 @@ fn prompt_label(prompt: Option<GamePrompt<'_>>, actor: Option<Player>) -> String
         Some(GamePrompt::Opening(_)) => "opening-hand choice",
         Some(GamePrompt::Replacement(_)) => "choose a replacement effect",
         Some(GamePrompt::Legend(_)) => "choose which legendary permanent to keep",
+        Some(GamePrompt::SiegeCast(_)) => "cast the defeated Siege transformed or decline",
         Some(GamePrompt::Resolution(_)) => "resolve a spell or ability",
         Some(GamePrompt::TriggerTarget(_)) => "choose a triggered ability's target",
         Some(GamePrompt::Triggers(_)) => "order triggered abilities",

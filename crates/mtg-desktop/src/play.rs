@@ -62,6 +62,13 @@ impl PlayApp {
             replay: None,
         }
     }
+    /// Test-only shell around an already running real process. Does not inject
+    /// Session state, frames, revisions or responses.
+    #[cfg(all(test, feature = "gui-tests"))]
+    #[allow(dead_code)] // Used by the exact-source integration shell, not lib unit tests.
+    pub(crate) fn siege_test_worker(worker: Worker, human: Player) -> Self {
+        Self::new(worker, human, true)
+    }
     pub fn update(&self) -> &Update {
         &self.update
     }
@@ -418,6 +425,7 @@ fn replay_prompt(p: &Prompt) -> Option<GamePrompt<'_>> {
         Prompt::Replacement(p) => GamePrompt::Replacement(p),
         Prompt::Legend(p) => GamePrompt::Legend(p),
         Prompt::Opening(p) => GamePrompt::Opening(p),
+        Prompt::SiegeCast(p) => GamePrompt::SiegeCast(p),
         Prompt::Resolution(p) => GamePrompt::Resolution(p),
         Prompt::TriggerTarget(p) => GamePrompt::TriggerTarget(p),
         Prompt::Triggers(p) => GamePrompt::Triggers(p),

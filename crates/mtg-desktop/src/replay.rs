@@ -56,6 +56,7 @@ pub enum GamePrompt<'a> {
     Replacement(&'a ReplacementPrompt),
     Legend(&'a LegendPrompt),
     Opening(&'a OpeningPrompt),
+    SiegeCast(&'a SiegeCastPrompt),
     Resolution(&'a ResolutionPrompt),
     TriggerTarget(&'a TriggerTargetPrompt),
     Triggers(&'a TriggerPrompt),
@@ -74,6 +75,7 @@ impl GamePrompt<'_> {
             Self::Replacement(p) => p.actor,
             Self::Legend(p) => p.actor,
             Self::Opening(p) => p.actor(),
+            Self::SiegeCast(p) => p.actor,
             Self::Resolution(p) => p.actor(),
             Self::TriggerTarget(p) => p.actor,
             Self::Triggers(p) => p.actor,
@@ -492,6 +494,7 @@ fn prompt(c: &Checkpoint) -> Option<GamePrompt<'_>> {
         .map(GamePrompt::Replacement)
         .or_else(|| c.legend_prompt.as_ref().map(GamePrompt::Legend))
         .or_else(|| c.opening_prompt.as_ref().map(GamePrompt::Opening))
+        .or_else(|| c.siege_cast_prompt.as_ref().map(GamePrompt::SiegeCast))
         .or_else(|| c.resolution_prompt.as_ref().map(GamePrompt::Resolution))
         .or_else(|| {
             c.trigger_target_prompt

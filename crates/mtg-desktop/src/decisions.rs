@@ -875,6 +875,50 @@ impl Form {
                     ),
                 )
             }
+            Prompt::SiegeCast(p) => {
+                ui.heading(format!("Cast {} transformed?", p.front_face));
+                ui.label(format!("Back face: {}", p.back_face));
+                ui.label("Declining leaves the front face in exile. This permission ends with this choice.");
+                for source in &p.mana_sources {
+                    for mana in &source.choices {
+                        if let Some(intent) = submit(
+                            ui,
+                            &format!(
+                                "{}: {}",
+                                mana_label(source, *mana),
+                                name(&names, source.source)
+                            ),
+                            Some(Action::Resolve {
+                                choice: ResolutionChoice::TapMana {
+                                    source: source.source,
+                                    mana: *mana,
+                                },
+                            }),
+                        ) {
+                            return Some(intent);
+                        }
+                    }
+                }
+                let payment = self.mana(ui, &p.cost, p.available);
+                if let Some(intent) = submit(
+                    ui,
+                    "Cast transformed",
+                    payment.map(|payment| Action::ResolveSiege {
+                        cast: true,
+                        payment,
+                    }),
+                ) {
+                    return Some(intent);
+                }
+                submit(
+                    ui,
+                    "Decline transformed cast",
+                    Some(Action::ResolveSiege {
+                        cast: false,
+                        payment: [0; 6],
+                    }),
+                )
+            }
             Prompt::Resolution(p) => self.resolution(ui, p, &names),
             Prompt::Turn(p) => self.turn(ui, p, &names),
         }

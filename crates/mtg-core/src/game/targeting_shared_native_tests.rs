@@ -410,7 +410,181 @@ fn m01_shared_native_mechanic_traces() {
             assert_eq!(damage(3, "other"), 2);
             assert_eq!(damage(4, "other"), 0);
         }
-        let result = json!({"compiled_core_sources":{"crates/mtg-core/src/game/countering.rs":format!("{:x}",Sha256::digest(include_str!("countering.rs").as_bytes())),"crates/mtg-core/src/game/amass.rs":format!("{:x}",Sha256::digest(include_str!("amass.rs").as_bytes())),"crates/mtg-core/src/game/artifacts.rs":format!("{:x}",Sha256::digest(include_str!("artifacts.rs").as_bytes())),"crates/mtg-core/src/game/casting.rs":format!("{:x}",Sha256::digest(include_str!("casting.rs").as_bytes())),"crates/mtg-core/src/game/characteristics.rs":format!("{:x}",Sha256::digest(include_str!("characteristics.rs").as_bytes())),"crates/mtg-core/src/game/classes.rs":format!("{:x}",Sha256::digest(include_str!("classes.rs").as_bytes())),"crates/mtg-core/src/game/combat.rs":format!("{:x}",Sha256::digest(include_str!("combat.rs").as_bytes())),"crates/mtg-core/src/game/combat_triggers.rs":format!("{:x}",Sha256::digest(include_str!("combat_triggers.rs").as_bytes())),"crates/mtg-core/src/game/control.rs":format!("{:x}",Sha256::digest(include_str!("control.rs").as_bytes())),"crates/mtg-core/src/game/deaths.rs":format!("{:x}",Sha256::digest(include_str!("deaths.rs").as_bytes())),"crates/mtg-core/src/game/definitions.rs":format!("{:x}",Sha256::digest(include_str!("definitions.rs").as_bytes())),"crates/mtg-core/src/game/destruction.rs":format!("{:x}",Sha256::digest(include_str!("destruction.rs").as_bytes())),"crates/mtg-core/src/game/devour.rs":format!("{:x}",Sha256::digest(include_str!("devour.rs").as_bytes())),"crates/mtg-core/src/game/divided.rs":format!("{:x}",Sha256::digest(include_str!("divided.rs").as_bytes())),"crates/mtg-core/src/game/draws.rs":format!("{:x}",Sha256::digest(include_str!("draws.rs").as_bytes())),"crates/mtg-core/src/game/entries.rs":format!("{:x}",Sha256::digest(include_str!("entries.rs").as_bytes())),"crates/mtg-core/src/game/equipment.rs":format!("{:x}",Sha256::digest(include_str!("equipment.rs").as_bytes())),"crates/mtg-core/src/game/lands.rs":format!("{:x}",Sha256::digest(include_str!("lands.rs").as_bytes())),"crates/mtg-core/src/game/legends.rs":format!("{:x}",Sha256::digest(include_str!("legends.rs").as_bytes())),"crates/mtg-core/src/game/life.rs":format!("{:x}",Sha256::digest(include_str!("life.rs").as_bytes())),"crates/mtg-core/src/game/mana.rs":format!("{:x}",Sha256::digest(include_str!("mana.rs").as_bytes())),"crates/mtg-core/src/game/mills.rs":format!("{:x}",Sha256::digest(include_str!("mills.rs").as_bytes())),"crates/mtg-core/src/game/named.rs":format!("{:x}",Sha256::digest(include_str!("named.rs").as_bytes())),"crates/mtg-core/src/game/named_search.rs":format!("{:x}",Sha256::digest(include_str!("named_search.rs").as_bytes())),"crates/mtg-core/src/game/opening.rs":format!("{:x}",Sha256::digest(include_str!("opening.rs").as_bytes())),"crates/mtg-core/src/game/payments.rs":format!("{:x}",Sha256::digest(include_str!("payments.rs").as_bytes())),"crates/mtg-core/src/game/permissions.rs":format!("{:x}",Sha256::digest(include_str!("permissions.rs").as_bytes())),"crates/mtg-core/src/game/phase_triggers.rs":format!("{:x}",Sha256::digest(include_str!("phase_triggers.rs").as_bytes())),"crates/mtg-core/src/game/phyrexian.rs":format!("{:x}",Sha256::digest(include_str!("phyrexian.rs").as_bytes())),"crates/mtg-core/src/game/radiation.rs":format!("{:x}",Sha256::digest(include_str!("radiation.rs").as_bytes())),"crates/mtg-core/src/game/replicate.rs":format!("{:x}",Sha256::digest(include_str!("replicate.rs").as_bytes())),"crates/mtg-core/src/game/resolution.rs":format!("{:x}",Sha256::digest(include_str!("resolution.rs").as_bytes())),"crates/mtg-core/src/game/sacrifice.rs":format!("{:x}",Sha256::digest(include_str!("sacrifice.rs").as_bytes())),"crates/mtg-core/src/game/targeting.rs":format!("{:x}",Sha256::digest(include_str!("targeting.rs").as_bytes())),"crates/mtg-core/src/game/triggers.rs":format!("{:x}",Sha256::digest(include_str!("triggers.rs").as_bytes())),"crates/mtg-core/src/game/turns.rs":format!("{:x}",Sha256::digest(include_str!("turns.rs").as_bytes())),"crates/mtg-core/src/game/zones.rs":format!("{:x}",Sha256::digest(include_str!("zones.rs").as_bytes())),"crates/mtg-core/src/game.rs":format!("{:x}",Sha256::digest(include_str!("../game.rs").as_bytes())),"crates/mtg-core/src/lib.rs":format!("{:x}",Sha256::digest(include_str!("../lib.rs").as_bytes()))},"compiled_probe_sha256":format!("{:x}",Sha256::digest(include_str!("targeting_shared_native_tests.rs").as_bytes())),"projection":{"name":name,"checkpoints":rows},"input_sha256":format!("{:x}",Sha256::digest(&bytes)),"snapshot_hashes":hashes,"definitions_sha256":format!("{:x}",Sha256::digest(serde_json::to_vec(&defs).unwrap())),"trace_kind":"test-only mechanic trace; not a production rules recording"});
+        let compiled_core_sources = BTreeMap::from([
+            (
+                "crates/mtg-core/src/game/amass.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("amass.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/artifacts.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("artifacts.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/casting.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("casting.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/characteristics.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("characteristics.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/classes.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("classes.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/combat.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("combat.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/combat_triggers.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("combat_triggers.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/control.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("control.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/countering.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("countering.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/damageable.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("damageable.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/deaths.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("deaths.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/definitions.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("definitions.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/destruction.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("destruction.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/devour.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("devour.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/divided.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("divided.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/draws.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("draws.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/entries.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("entries.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/equipment.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("equipment.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/lands.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("lands.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/legends.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("legends.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/life.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("life.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/loyalty.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("loyalty.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/mana.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("mana.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/mills.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("mills.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/named.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("named.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/named_search.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("named_search.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/opening.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("opening.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/payments.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("payments.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/permissions.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("permissions.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/phase_triggers.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("phase_triggers.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/phyrexian.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("phyrexian.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/qualification.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("qualification.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/radiation.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("radiation.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/replicate.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("replicate.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/resolution.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("resolution.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/sacrifice.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("sacrifice.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/siege.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("siege.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/targeting.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("targeting.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/triggers.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("triggers.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/turns.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("turns.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game/zones.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("zones.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/game.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("../game.rs"))),
+            ),
+            (
+                "crates/mtg-core/src/lib.rs",
+                format!("{:x}", Sha256::digest(include_bytes!("../lib.rs"))),
+            ),
+        ]);
+        let result = json!({"compiled_core_sources":compiled_core_sources,"compiled_probe_sha256":format!("{:x}",Sha256::digest(include_str!("targeting_shared_native_tests.rs").as_bytes())),"projection":{"name":name,"checkpoints":rows},"input_sha256":format!("{:x}",Sha256::digest(&bytes)),"snapshot_hashes":hashes,"definitions_sha256":format!("{:x}",Sha256::digest(serde_json::to_vec(&defs).unwrap())),"trace_kind":"test-only mechanic trace; not a production rules recording"});
         use std::io::Write;
         if let Some(output) = &output {
             std::fs::OpenOptions::new()
