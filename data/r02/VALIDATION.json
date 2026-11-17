@@ -1,0 +1,81 @@
+{
+  "status": "R02 bounded acceptance complete; parent review pending",
+  "accepted_main": "4cf7f67",
+  "merged_source_head": "0faa13225684e93fdbc29e2c5462a0d5a1227076",
+  "runtime": {
+    "schema": 42,
+    "engine": "608b079dacc858b6ff469cd882ced1bb0457d7cce8ace581f7a1d76e9f9cf878",
+    "content": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+    "runner_sha256": "e5cb1d4f287019930cf1e84dfb32bd705ddb497f4305050a77c5bbe075fbe26c"
+  },
+  "checks": {
+    "rust_libraries": 287,
+    "rust_selected_host_tests": 34,
+    "rust_fetch_surveil_cards": 11,
+    "rust_total": 332,
+    "python_receipt_tests": 10,
+    "native_shared_fixture_runs": 4,
+    "native_original_methods": 56,
+    "executed_negative_guards": 17,
+    "fmt": "passed",
+    "clippy": "passed with -D warnings"
+  },
+  "evidence": {
+    "root": "artifacts/r02-resume",
+    "manifest": {
+      "path": "artifacts/r02-resume/manifest-final.json",
+      "sha256": "a6e74977e585163eb65fc56ebf1c8152e236bdcef91b618db201e557d3c48f56"
+    },
+    "completion_gate": {
+      "path": "data/r02/completion-receipt.json",
+      "sha256": "764fe821c2df2dbccad434b24c0760eede012f5afda36f17502f094ec8400f65"
+    },
+    "rust_build": {
+      "path": "artifacts/r02-resume/rust-build/focused/receipt.json",
+      "sha256": "fe4d4284de7ba689ec2dbb6d11d4aa69ec148b4cd5f1a107ab44e4aa91506b71"
+    },
+    "native_preparation": {
+      "path": "artifacts/r02-resume/native/first/preparation.json",
+      "sha256": "61e65cf3a6b92406dab95b14da5279f30d4cb6a1c9fcefb3418b2bebbc7a4350"
+    },
+    "toolchains": {
+      "path": "artifacts/r02-resume/toolchains/receipt.json",
+      "sha256": "8a9f8b5dd1153d3b2ef57663ca56b89164a90b24e8b668e3d46ec6558c2dad3c"
+    }
+  },
+  "failures_preserved": [
+    {
+      "path": "artifacts/r02-resume/rust-build/first/interruption.json",
+      "observed_wrapper_exit_code": 143,
+      "completed_suite": false,
+      "disposition": "unrelated broad gauntlet run interrupted; focused host suite and explicit R02 regression passed separately"
+    }
+  ],
+  "focus_policy": {
+    "read": [
+      "AGENTS.md",
+      "docs/TEST_FOCUS_POLICY.md"
+    ],
+    "mechanism": "headless Rust/Java only; display, D-Bus and Xauthority removed; Java headless; no graphical/input/workspace operations",
+    "graphical_acceptance_claimed": false
+  },
+  "remaining_gaps": [
+    "Parent review and integration; no main merge or remote PR",
+    "Whole-card/deck qualification, privacy/both-seat UI, fail-to-find, restrictions/replacements, response/counter branches remain with linked CARD tickets"
+  ],
+  "tool_sources": {
+    "tools/r02.py": "0e1c2b77f93eef80c1e17b34e601ae471c006d03372045473650c39124b56e3d",
+    "tools/prepare_r02_native.py": "060f65f9eca6dc633d4465f703c3ef8babb319157bba7705db320ec3c22676d8",
+    "tools/test_r02.py": "b1cf6766ee0614916194d874c3a9953220815c3d8aa1c0df1dfa4d3b1dfe648c",
+    "tools/run_r02_originals.py": "539d440b41496b5f5e4fc92cb48dc9eda89aa020ecceaff9b53b26b3ec3b633d",
+    "tools/build_r02_rust.py": "10322dc2c7be1297b231875d2494a8e8a987ce650cc44a22d1331167865d91b4",
+    "tools/r02_provenance.py": "21f11185027048d79133f757faa440a2c791a3c2bacc26435174ecb93ceee4e5",
+    "tools/verify_r02_complete.py": "0685fb797b2ad4c6a929eb144784921f2efc56d06597351f77b824ff59a5ad76"
+  },
+  "BUILD": {
+    "observed_at": "2026-11-17T16:21:09.942350+00:00",
+    "owned_build_or_test_processes": [],
+    "BUILD": "released",
+    "method": "read-only /proc command/cwd inventory for this checkout; no process or desktop manipulation"
+  }
+}

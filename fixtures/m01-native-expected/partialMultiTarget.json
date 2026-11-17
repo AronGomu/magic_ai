@@ -1,0 +1,1354 @@
+{
+  "name": "partialMultiTarget",
+  "checkpoints": [
+    {
+      "label": "initial",
+      "objects": [
+        {
+          "key": "grant",
+          "card": "Veil of Summer",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "G",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bear",
+          "card": "Balduvian Bears",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "other",
+          "card": "Craw Wurm",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Wurm"
+          ],
+          "cost": "4GG",
+          "power": 6,
+          "toughness": 4,
+          "damage": 0
+        },
+        {
+          "key": "pyro",
+          "card": "Pyrokinesis",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "4RR",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bolt",
+          "card": "Lightning Bolt",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain0",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain1",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain2",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain3",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain4",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain5",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        }
+      ],
+      "candidates": {
+        "pyro": [
+          "bear",
+          "other"
+        ]
+      },
+      "life": [
+        20,
+        20
+      ],
+      "mana": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "library_sizes": [
+        2,
+        2
+      ],
+      "stack_size": 0,
+      "allocations": []
+    },
+    {
+      "label": "1:cast_divided",
+      "objects": [
+        {
+          "key": "grant",
+          "card": "Veil of Summer",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "G",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bear",
+          "card": "Balduvian Bears",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "other",
+          "card": "Craw Wurm",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Wurm"
+          ],
+          "cost": "4GG",
+          "power": 6,
+          "toughness": 4,
+          "damage": 0
+        },
+        {
+          "key": "pyro",
+          "card": "Pyrokinesis",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Stack",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "4RR",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bolt",
+          "card": "Lightning Bolt",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain0",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain1",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain2",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain3",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain4",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain5",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        }
+      ],
+      "candidates": {
+        "pyro": [
+          "bear",
+          "other"
+        ]
+      },
+      "life": [
+        20,
+        20
+      ],
+      "mana": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "library_sizes": [
+        2,
+        2
+      ],
+      "stack_size": 1,
+      "allocations": [
+        {
+          "key": "bear",
+          "amount": 2
+        },
+        {
+          "key": "other",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "label": "2:grant",
+      "objects": [
+        {
+          "key": "grant",
+          "card": "Veil of Summer",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "G",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bear",
+          "card": "Balduvian Bears",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "other",
+          "card": "Craw Wurm",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Wurm"
+          ],
+          "cost": "4GG",
+          "power": 6,
+          "toughness": 4,
+          "damage": 0
+        },
+        {
+          "key": "pyro",
+          "card": "Pyrokinesis",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Stack",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "4RR",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bolt",
+          "card": "Lightning Bolt",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain0",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain1",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain2",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain3",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain4",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain5",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        }
+      ],
+      "candidates": {
+        "pyro": [
+          "other"
+        ]
+      },
+      "life": [
+        20,
+        20
+      ],
+      "mana": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "library_sizes": [
+        2,
+        2
+      ],
+      "stack_size": 1,
+      "allocations": [
+        {
+          "key": "bear",
+          "amount": 2
+        },
+        {
+          "key": "other",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "label": "3:resolve",
+      "objects": [
+        {
+          "key": "grant",
+          "card": "Veil of Summer",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "G",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bear",
+          "card": "Balduvian Bears",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "other",
+          "card": "Craw Wurm",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Wurm"
+          ],
+          "cost": "4GG",
+          "power": 6,
+          "toughness": 4,
+          "damage": 2
+        },
+        {
+          "key": "pyro",
+          "card": "Pyrokinesis",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Graveyard",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "4RR",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bolt",
+          "card": "Lightning Bolt",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain0",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain1",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain2",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain3",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain4",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain5",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        }
+      ],
+      "candidates": {
+        "pyro": [
+          "other"
+        ]
+      },
+      "life": [
+        20,
+        20
+      ],
+      "mana": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "library_sizes": [
+        2,
+        2
+      ],
+      "stack_size": 0,
+      "allocations": [
+        {
+          "key": "bear",
+          "amount": 2
+        },
+        {
+          "key": "other",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "label": "4:cleanup",
+      "objects": [
+        {
+          "key": "grant",
+          "card": "Veil of Summer",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "G",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bear",
+          "card": "Balduvian Bears",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Bear"
+          ],
+          "cost": "1G",
+          "power": 2,
+          "toughness": 2,
+          "damage": 0
+        },
+        {
+          "key": "other",
+          "card": "Craw Wurm",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": false,
+          "original_battlefield_identity": true,
+          "colors": [
+            "Green"
+          ],
+          "types": [
+            "Creature"
+          ],
+          "subtypes": [
+            "Wurm"
+          ],
+          "cost": "4GG",
+          "power": 6,
+          "toughness": 4,
+          "damage": 0
+        },
+        {
+          "key": "pyro",
+          "card": "Pyrokinesis",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Graveyard",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "4RR",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "bolt",
+          "card": "Lightning Bolt",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Hand",
+          "tapped": false,
+          "original_battlefield_identity": false,
+          "colors": [
+            "Red"
+          ],
+          "types": [
+            "Instant"
+          ],
+          "subtypes": [],
+          "cost": "R",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain0",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain1",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain2",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain3",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain4",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        },
+        {
+          "key": "mountain5",
+          "card": "Mountain",
+          "owner": "One",
+          "controller": "One",
+          "zone": "Battlefield",
+          "tapped": true,
+          "original_battlefield_identity": true,
+          "colors": [],
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ],
+          "cost": "none",
+          "power": null,
+          "toughness": null,
+          "damage": 0
+        }
+      ],
+      "candidates": {
+        "pyro": [
+          "bear",
+          "other"
+        ]
+      },
+      "life": [
+        20,
+        20
+      ],
+      "mana": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "library_sizes": [
+        2,
+        2
+      ],
+      "stack_size": 0,
+      "allocations": [
+        {
+          "key": "bear",
+          "amount": 2
+        },
+        {
+          "key": "other",
+          "amount": 2
+        }
+      ]
+    }
+  ]
+}

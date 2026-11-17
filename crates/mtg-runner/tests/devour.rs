@@ -9,7 +9,7 @@ fn devour_cases_repeat_replay_and_reject_choice_counter_and_actor_tampering() {
     assert_eq!(cases.len(), 8);
     for case in cases {
         let record = mtg_replay::rules::execute(&case, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         mtg_replay::rules::verify(&record, &defs).unwrap();
         assert_eq!(record, mtg_replay::rules::execute(&case, &defs).unwrap());
         if let Some(i) = record
@@ -130,6 +130,8 @@ fn policy_declines_devour_with_public_prompt_and_bounded_work() {
 #[test]
 fn devour_catalogue_delta_preserves_all_previous_definitions() {
     let mut defs = mtg_cards::turn_scenario_definitions();
+    // Exclude the later Veil registration from this frozen historical projection.
+    defs.remove("Veil of Summer").unwrap();
     assert_eq!(defs.death_watchers("Zulaport Cutthroat").len(), 1);
     defs.remove("Zulaport Cutthroat").unwrap();
     defs.remove("Gluttonous Slime").unwrap();

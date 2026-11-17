@@ -48,6 +48,8 @@ pub fn choose_decision(
         policy.choose(&view, Prompt::TriggerTarget(&p), budget)?
     } else if let Some(p) = game.trigger_prompt(actor).map_err(|e| e.to_string())? {
         policy.choose(&view, Prompt::Triggers(&p), budget)?
+    } else if let Some(p) = game.siege_cast_prompt(actor).map_err(|e| e.to_string())? {
+        policy.choose(&view, Prompt::SiegeCast(&p), budget)?
     } else if let Some(p) = game.resolution_prompt(actor).map_err(|e| e.to_string())? {
         policy.choose(&view, Prompt::Resolution(&p), budget)?
     } else if let Some(p) = game.turn_prompt(actor).map_err(|e| e.to_string())? {

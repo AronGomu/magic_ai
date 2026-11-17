@@ -1,0 +1,420 @@
+{
+  "status": "Native process recovery and offscreen GUI validated; parent review and isolated real-window acceptance pending.",
+  "validated_source_commit": "df4cea79e0de3c897b943d849e6738052f2d086b",
+  "merged_main": "449a527d",
+  "checks": {
+    "process-unit": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/unit-04/receipt.json",
+      "receipt_sha256": "328bfa31d91b1efc15fe1b4d42faba45b024a924726bcd2a05b340b2008bcd7e",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-desktop",
+        "--lib",
+        "worker_process::tests",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "source_commit": "95a1e1978e2c916d462be8c6f5d33c71519fdb42",
+      "passes": 7,
+      "ignored_child_fixtures": 8,
+      "helper_identity": null
+    },
+    "live-hosts-replay": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/batch-01/live/receipt.json",
+      "receipt_sha256": "62e83ab75d6cf6ff5acee01bc06cfbf3cefc04795d2fe1cace8e8ce1801828c3",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-desktop",
+        "--test",
+        "live",
+        "--test",
+        "replay",
+        "--test",
+        "m01_live",
+        "--test",
+        "m02_live",
+        "--test",
+        "process_shutdown",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "source_commit": "d4ea913ec18f9eee62bbec8a476e5cf685940ad8",
+      "passes": 30,
+      "ignored_child_fixtures": 16,
+      "helper_identity": null
+    },
+    "session-hosts": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/batch-01/runner/receipt.json",
+      "receipt_sha256": "0c2bb574a106b5c9fc80a2c443db4267f336e6ddb7a6634402de6ad6563459b3",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "decision_contract",
+        "--test",
+        "session",
+        "--test",
+        "policy_routing",
+        "--test",
+        "m01_session",
+        "--test",
+        "m02_session",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "source_commit": "d4ea913ec18f9eee62bbec8a476e5cf685940ad8",
+      "passes": 8,
+      "ignored_child_fixtures": 0,
+      "helper_identity": null
+    },
+    "core": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/batch-01/m01-m02-core/receipt.json",
+      "receipt_sha256": "14b64f7f9adb30dd465dd3c33f36c5115c0d1a80a0b6557ccdf0407ff667cac3",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-core",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "source_commit": "df4cea79e0de3c897b943d849e6738052f2d086b",
+      "passes": 238,
+      "ignored_child_fixtures": 0,
+      "helper_identity": null
+    },
+    "policy-replay-contracts": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/batch-01/m01-m02-replay-policy/receipt.json",
+      "receipt_sha256": "047e9f69af56ff3697ef82dd4cf39f015060d9c4da97e61d10e0e0e01d90d0ab",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-replay",
+        "-p",
+        "mtg-policy",
+        "--test",
+        "m01_targeting",
+        "--test",
+        "m02_countering",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "source_commit": "df4cea79e0de3c897b943d849e6738052f2d086b",
+      "passes": 4,
+      "ignored_child_fixtures": 0,
+      "helper_identity": null
+    },
+    "fmt": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/batch-01/fmt/receipt.json",
+      "receipt_sha256": "d4aa3145c6655dc947c0cc4e0c3ac59ffde086834c612184d50e087e7575c82f",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "source_commit": "df4cea79e0de3c897b943d849e6738052f2d086b",
+      "passes": 0,
+      "ignored_child_fixtures": 0,
+      "helper_identity": null
+    },
+    "clippy": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/batch-01/clippy/receipt.json",
+      "receipt_sha256": "a5449ce0a131d7c48254706bf0e4325cb039e4785b0fbe0c00ff7c41d16dffc5",
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui-tests",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "source_commit": "df4cea79e0de3c897b943d849e6738052f2d086b",
+      "passes": 0,
+      "ignored_child_fixtures": 0,
+      "helper_identity": null
+    },
+    "workspace": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/workspace-01/execution/receipt.json",
+      "receipt_sha256": "829c4d4f47a1325303a395a4230d2e27144ee7b0748ad947d169b7932a35ebe5",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "source_commit": "df4cea79e0de3c897b943d849e6738052f2d086b",
+      "passes": 666,
+      "ignored_child_fixtures": 24,
+      "helper_identity": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/workspace-01/execution/runtime/mtg-desktop-worker",
+        "sha256": "70460b1d002c883deb5fc58258cb0318b7580a8aa667cfa007634b3084646351"
+      }
+    },
+    "python": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/python-full-01/receipt.json",
+      "receipt_sha256": "82345fa6c2175591ee01b302d64a5ed5d32a56584cf517b514a911160bd64cad",
+      "command": [
+        "bwrap",
+        "--ro-bind",
+        "/",
+        "/",
+        "--dev-bind",
+        "/dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--tmpfs",
+        "/tmp",
+        "--bind",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/artifacts",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/.tmp",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/.tmp",
+        "--chdir",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77",
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "source_commit": "df4cea79e0de3c897b943d849e6738052f2d086b",
+      "passes": 0,
+      "ignored_child_fixtures": 0,
+      "helper_identity": null
+    },
+    "frozen-gui-export-verify": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/frozen-verify-01/receipt.json",
+      "receipt_sha256": "8d8f93ce27152019f4a403cd37135cd9f35dab74c748199464f6b5271b036acc",
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/frozen-01/mtg-runner",
+        "match-verify",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/play_gui/live-ui/completed-match.json"
+      ],
+      "exit_code": 0,
+      "source_commit": "df4cea79e0de3c897b943d849e6738052f2d086b",
+      "passes": 0,
+      "ignored_child_fixtures": 0,
+      "helper_identity": null
+    },
+    "frozen-p03-verify": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/frozen-verify-02/receipt.json",
+      "receipt_sha256": "b8f70bbd196ed61a9dbb9e6b77a37ef166c8a8c8ac1a0e14bdbb772802e90776",
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/frozen-01/mtg-runner",
+        "match-verify",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/workspace-01/records/p03-live/ordinary.json"
+      ],
+      "exit_code": 0,
+      "source_commit": "df4cea79e0de3c897b943d849e6738052f2d086b",
+      "passes": 0,
+      "ignored_child_fixtures": 0,
+      "helper_identity": null
+    }
+  },
+  "headless_gui": {
+    "client_gui": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/client_gui/receipt.json",
+      "receipt_sha256": "b6c9ce0b369853e74ca3242c0eebc5edc469efdb749169992572f8fe33e40517",
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/binaries/client_gui-41408f4e570b06ce",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "source_commit": "df4cea79e0de3c897b943d849e6738052f2d086b",
+      "passes": 3,
+      "ignored_child_fixtures": 0,
+      "helper_identity": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/client_gui/runtime/mtg-desktop-worker",
+        "sha256": "70460b1d002c883deb5fc58258cb0318b7580a8aa667cfa007634b3084646351"
+      }
+    },
+    "decision_forms": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/decision_forms/receipt.json",
+      "receipt_sha256": "f92272e6993e1bee22f637a1e1df1deb1c0bf20e97a9c82c079efaab78651051",
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/binaries/decision_forms-7133f7ed39d0dfbf",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "source_commit": "df4cea79e0de3c897b943d849e6738052f2d086b",
+      "passes": 7,
+      "ignored_child_fixtures": 0,
+      "helper_identity": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/decision_forms/runtime/mtg-desktop-worker",
+        "sha256": "70460b1d002c883deb5fc58258cb0318b7580a8aa667cfa007634b3084646351"
+      }
+    },
+    "m01_forms": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/m01_forms/receipt.json",
+      "receipt_sha256": "dde273b3ce9c9014c7b6e44c55e48b4240eb2974a48947c6654586483d309ac7",
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/binaries/m01_forms-cf703b03481ba498",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "source_commit": "df4cea79e0de3c897b943d849e6738052f2d086b",
+      "passes": 1,
+      "ignored_child_fixtures": 0,
+      "helper_identity": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/m01_forms/runtime/mtg-desktop-worker",
+        "sha256": "70460b1d002c883deb5fc58258cb0318b7580a8aa667cfa007634b3084646351"
+      }
+    },
+    "play_gui": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/play_gui/receipt.json",
+      "receipt_sha256": "8fd74a2f5574bf8fa51e8e94f0005848888ce5bacb4e990a4a5416e644533e8e",
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/binaries/play_gui-8178e459855992bf",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "source_commit": "df4cea79e0de3c897b943d849e6738052f2d086b",
+      "passes": 3,
+      "ignored_child_fixtures": 0,
+      "helper_identity": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/play_gui/runtime/mtg-desktop-worker",
+        "sha256": "70460b1d002c883deb5fc58258cb0318b7580a8aa667cfa007634b3084646351"
+      }
+    },
+    "replay_process_gui": {
+      "receipt": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/replay_process_gui/receipt.json",
+      "receipt_sha256": "39896f52a552f5241db2f251298013949dca6bbbcd750bc65c657a82677977c7",
+      "command": [
+        "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/binaries/replay_process_gui-5aaa73ee96eae13c",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "source_commit": "df4cea79e0de3c897b943d849e6738052f2d086b",
+      "passes": 1,
+      "ignored_child_fixtures": 0,
+      "helper_identity": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/replay_process_gui/runtime/mtg-desktop-worker",
+        "sha256": "70460b1d002c883deb5fc58258cb0318b7580a8aa667cfa007634b3084646351"
+      }
+    }
+  },
+  "python_tests": 436,
+  "workspace_tests": 666,
+  "intentional_ignored_entries": "24 child-only fixture entries = 8 functions compiled into library/M01/M02 harnesses. Controlling tests explicitly launch the fixtures, including actual nonreturning children; a healthy fixture supplies fresh Session/replay work. No production test is silently skipped.",
+  "source_fixes": [
+    "Correct fixture Mana import to mtg_core::game::Mana (unit-01 retained).",
+    "Preserve the initial checkpoint assertion in the strengthened fresh-replay case instead of clearing all assertions (unit-03 retained).",
+    "Bind M02 exact-source Worker harness to the shared process/replay sources.",
+    "Exercise actual fresh verified replay after a confirmed nonreturning FIFO child, and fresh Session after root shutdown.",
+    "Restrict GUI-only transfer consumers to GUI/test builds to remove default-build dead-code warnings."
+  ],
+  "failed_attempts": {
+    "unit-01": "Compiler import error, exit 101; exact 245 source files recovered and hash-verified against original receipt.",
+    "unit-03": "New recovery-test fixture lacked required assertion, exit 101; exact 245 source files recovered and hash-verified.",
+    "unit-02": "Seven original process assertions passed before strengthening replay recovery.",
+    "unit-04": "Seven strengthened assertions passed; no gated returning-thread substitute."
+  },
+  "host_preservation": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/batch-01/host-preservation.json",
+  "schema": {
+    "rules": 42,
+    "match": 1,
+    "engine_source_hash": "b4f98a732f058ac966a23f54f9df16f4c2d87729435e4e60afabf474d9aa2984",
+    "scope": "M01/M02 accepted core/policy/catalogue/replay-schema sources unchanged by U02. Match fingerprint changes for additive Session/display deserialization derives; old recordings not relabeled."
+  },
+  "focus_isolation": {
+    "policy": "docs/TEST_FOCUS_POLICY.md",
+    "surface": "Empty in-memory egui contexts and offscreen WGPU textures; no native windows",
+    "input": "Harness-local egui/AccessKit events, never global keys/pointer/activation",
+    "environment": "Per-target private fresh HOME/cache/mode0700 XDG_RUNTIME_DIR; allowlisted environment, no inherited host display/session/input endpoints. Exact environments in GUI receipts.",
+    "inspected_captures": [
+      "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/replay_process_gui/replay-ui/cancelled-replay-load.png",
+      "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/replay_process_gui/replay-ui/replay-recovered.png",
+      "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/gui-run-01/play_gui/live-ui/u02-cancelled-choice.png"
+    ],
+    "host_focus_or_workspace_changes": false,
+    "graphical_window_check": {
+      "policy": "docs/TEST_FOCUS_POLICY.md",
+      "tools": {
+        "Xvfb": null,
+        "xauth": "/usr/bin/xauth",
+        "xdpyinfo": null
+      },
+      "input": "Application-local probe calls only; no OS input tool",
+      "workspace": "New empty Xvfb virtual screen, no physical output",
+      "host_focus_or_workspace_changes": false,
+      "executed": false,
+      "status": "pending: missing isolated-display prerequisites; no graphical invocation"
+    },
+    "preflight_exit": 77,
+    "pending": "Prepared authenticated private-Xvfb window probe cannot run because Xvfb and xdpyinfo are missing; no install/sudo/config change or fallback. No manual/real-window acceptance credit."
+  },
+  "frozen_manifest": {
+    "path": "/home/aron/.t3/worktrees/Magic_AI/t3-22bbb026-0e32448a6c5f9e77/artifacts/u02-process-native/frozen-01/manifest.json",
+    "sha256": "ee3085960ea219cbc7736cfe3e7413ec0eda80b02a2b9a17b179683a856f5d9d",
+    "runtime_and_probe_binaries": 6,
+    "executed_test_executables": 101
+  },
+  "read_only_history": "Full Python used bwrap with historical artifacts and .tmp mounted read-only; previous U02/M01/M02 artifacts and receipts preserved.",
+  "remaining_limits": [
+    "Isolated real-window input/repaint/cancel/close checks pending missing prerequisites.",
+    "Uninterruptible kernel/filesystem failures can delay SIGKILL/reaping or parent staging metadata cleanup; no unconditional real-time kernel guarantee.",
+    "Abrupt parent death can leave staging/socket files; normal cancel/watchdog/application shutdown cleanup was executed.",
+    "No human manual session, M6/full-release certification, card/deck qualification or original-reference promotion.",
+    "Parent independent source/acceptance review before merge remains required."
+  ],
+  "build_slot": "released; no build/test/GUI/helper process remains",
+  "remote_pr": null
+}

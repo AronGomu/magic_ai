@@ -62,6 +62,13 @@ impl PlayApp {
             replay: None,
         }
     }
+    /// Test-only shell around an already running real process. Does not inject
+    /// Session state, frames, revisions or responses.
+    #[cfg(all(test, feature = "gui-tests"))]
+    #[allow(dead_code)] // Used by the exact-source integration shell, not lib unit tests.
+    pub(crate) fn siege_test_worker(worker: Worker, human: Player) -> Self {
+        Self::new(worker, human, true)
+    }
     pub fn update(&self) -> &Update {
         &self.update
     }
@@ -69,10 +76,18 @@ impl PlayApp {
         self.cancelling = true;
         self.inspect = false;
         self.selected = None;
+        self.pending = None;
+        self.form = Form::default();
+        self.form_key = None;
+        self.replay = None;
         self.worker.cancel();
+        self.receive();
     }
     pub fn is_stopped(&self) -> bool {
         self.worker.is_stopped()
+    }
+    pub fn can_leave(&self) -> bool {
+        self.worker.can_leave()
     }
     pub fn is_busy(&self) -> bool {
         self.pending.is_some()
@@ -142,7 +157,10 @@ impl PlayApp {
                 if ui
                     .add_enabled(
                         !self.cancelling
-                            && matches!(self.update.state, State::Starting | State::Running),
+                            && matches!(
+                                self.update.state,
+                                State::Starting | State::Running | State::Finished
+                            ),
                         egui::Button::new("Cancel session"),
                     )
                     .clicked()
@@ -168,7 +186,12 @@ impl PlayApp {
         });
         let Some(frame) = self.update.frame.clone() else {
             egui::CentralPanel::default().show(root, |ui| {
-                if self.update.state == State::Failed {
+                if self.update.state == State::Cancelled {
+                    ui.heading("Session cancelled");
+                    ui.label(
+                        "No result was created by cancellation. You can choose another match.",
+                    );
+                } else if self.update.state == State::Failed {
                     ui.label("Could not start this match.");
                 } else {
                     ui.spinner();
@@ -402,6 +425,7 @@ fn replay_prompt(p: &Prompt) -> Option<GamePrompt<'_>> {
         Prompt::Replacement(p) => GamePrompt::Replacement(p),
         Prompt::Legend(p) => GamePrompt::Legend(p),
         Prompt::Opening(p) => GamePrompt::Opening(p),
+        Prompt::SiegeCast(p) => GamePrompt::SiegeCast(p),
         Prompt::Resolution(p) => GamePrompt::Resolution(p),
         Prompt::TriggerTarget(p) => GamePrompt::TriggerTarget(p),
         Prompt::Triggers(p) => GamePrompt::Triggers(p),

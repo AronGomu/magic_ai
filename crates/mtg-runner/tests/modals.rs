@@ -44,7 +44,7 @@ fn modal_reference_cases_replay_with_committed_modes_and_expected_outcomes() {
         let record = rules::execute(&case, &defs).unwrap();
         rules::verify(&record, &defs).unwrap();
         assert_eq!(record, rules::execute(&case, &defs).unwrap());
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         let mut g = before_cast(&defs, &case);
         let i = modal_index(&case);
         let action = &case.decisions[i];

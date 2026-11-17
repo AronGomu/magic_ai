@@ -20,7 +20,7 @@ fn local_bowmasters_cases_replay_and_reject_counter_subtype_and_choice_tampering
         .unwrap();
         assert_eq!(case, saved);
         let record = rules::execute(&case, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         rules::verify(&record, &defs).unwrap();
         assert_eq!(record, rules::execute(&case, &defs).unwrap());
         if let Some(index) = record.checkpoints.iter().position(|c| {
@@ -159,6 +159,8 @@ fn bowmasters_policy_targets_opponent_in_both_seats_and_selects_a_legal_army() {
 #[test]
 fn bowmasters_catalogue_delta_is_bounded_to_the_card_and_army_token() {
     let mut defs = mtg_cards::turn_scenario_definitions();
+    // Veil was registered after this frozen historical catalogue delta.
+    defs.remove("Veil of Summer").unwrap();
     // Remove the later devour catalogue additions before the historical hash.
     defs.remove("Zulaport Cutthroat").unwrap();
     defs.remove("Gluttonous Slime").unwrap();

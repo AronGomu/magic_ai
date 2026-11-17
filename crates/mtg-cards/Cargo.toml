@@ -10,3 +10,10 @@ serde_json.workspace = true
 sha2.workspace = true
 thiserror.workspace = true
 mtg-core = { path = "../mtg-core" }
+
+[features]
+qualification = ["mtg-core/qualification"]
+
+[[test]]
+name = "veil_native"
+required-features = ["qualification"]

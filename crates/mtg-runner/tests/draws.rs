@@ -126,7 +126,7 @@ fn draw_damage_triggers_replay_and_policy_targets_the_opponent_in_both_seats() {
             library_sizes: Some([0; 2]),
         });
         let record = rules::execute(&case, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         rules::verify(&record, &defs).unwrap();
         assert_eq!(record, rules::execute(&case, &defs).unwrap());
         let mut altered = record;

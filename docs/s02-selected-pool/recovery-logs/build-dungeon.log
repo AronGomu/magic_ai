@@ -1,0 +1,23 @@
+{
+  "accepted_lists": 0,
+  "accepted_pool": false,
+  "dependency_edges": 169,
+  "dependency_objects": 92,
+  "eligible_observed_variants": 1584,
+  "event_legality_counts": {
+    "legal_in_reviewed_window": 4595,
+    "requires_review": 183
+  },
+  "faces": 110,
+  "legality": {
+    "historical_requires_review": 433,
+    "legal_in_reviewed_window": 876
+  },
+  "missing_dependencies": 0,
+  "proposed_cards": 1309,
+  "proposed_variants": 2577,
+  "scope_observation_counts": {
+    "eligible_observed": 2365,
+    "unresolved": 2413
+  }
+}

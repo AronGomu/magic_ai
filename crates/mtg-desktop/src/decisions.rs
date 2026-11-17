@@ -41,6 +41,7 @@ pub struct Form {
     repetitions: u16,
     amounts: BTreeMap<(ObjectId, usize), u32>,
     blocks: BTreeMap<ObjectId, Option<ObjectId>>,
+    attack_destinations: BTreeMap<ObjectId, Target>,
     sideboard: Option<match_play::Counts>,
 }
 fn player(p: Player) -> &'static str {
@@ -61,7 +62,9 @@ fn names(frame: &Frame, prompt: &Prompt) -> BTreeMap<ObjectId, String> {
         }
     }
     if let Prompt::Resolution(
-        ResolutionPrompt::ExilePlayPermission { cards, .. }
+        ResolutionPrompt::DiscardHand { cards, .. }
+        | ResolutionPrompt::SearchLibrary { cards, .. }
+        | ResolutionPrompt::ExilePlayPermission { cards, .. }
         | ResolutionPrompt::SearchNameAndExile { cards, .. }
         | ResolutionPrompt::RevealHandDiscardNonland { cards, .. }
         | ResolutionPrompt::LookAtLibrary { cards, .. }
@@ -445,6 +448,27 @@ impl Form {
                 )
             }
             Prompt::Priority(p) => {
+                for action in &p.loyalty_actions {
+                    let Action::ActivateLoyalty {
+                        source,
+                        ability,
+                        target: chosen,
+                    } = action
+                    else {
+                        continue;
+                    };
+                    let description = format!(
+                        "Activate {} ability {}{}",
+                        name(&names, *source),
+                        ability + 1,
+                        chosen
+                            .map(|t| format!(" targeting {}", target_name(&names, t)))
+                            .unwrap_or_default()
+                    );
+                    if let Some(intent) = submit(ui, &description, Some(action.clone())) {
+                        return Some(intent);
+                    }
+                }
                 ui.heading("Your priority");
                 if let Some(intent) = submit(ui, "Pass priority", Some(Action::Pass)) {
                     return Some(intent);
@@ -851,6 +875,50 @@ impl Form {
                     ),
                 )
             }
+            Prompt::SiegeCast(p) => {
+                ui.heading(format!("Cast {} transformed?", p.front_face));
+                ui.label(format!("Back face: {}", p.back_face));
+                ui.label("Declining leaves the front face in exile. This permission ends with this choice.");
+                for source in &p.mana_sources {
+                    for mana in &source.choices {
+                        if let Some(intent) = submit(
+                            ui,
+                            &format!(
+                                "{}: {}",
+                                mana_label(source, *mana),
+                                name(&names, source.source)
+                            ),
+                            Some(Action::Resolve {
+                                choice: ResolutionChoice::TapMana {
+                                    source: source.source,
+                                    mana: *mana,
+                                },
+                            }),
+                        ) {
+                            return Some(intent);
+                        }
+                    }
+                }
+                let payment = self.mana(ui, &p.cost, p.available);
+                if let Some(intent) = submit(
+                    ui,
+                    "Cast transformed",
+                    payment.map(|payment| Action::ResolveSiege {
+                        cast: true,
+                        payment,
+                    }),
+                ) {
+                    return Some(intent);
+                }
+                submit(
+                    ui,
+                    "Decline transformed cast",
+                    Some(Action::ResolveSiege {
+                        cast: false,
+                        payment: [0; 6],
+                    }),
+                )
+            }
             Prompt::Resolution(p) => self.resolution(ui, p, &names),
             Prompt::Turn(p) => self.turn(ui, p, &names),
         }
@@ -1124,6 +1192,26 @@ impl Form {
                     }),
                 );
             }
+            ResolutionPrompt::DiscardHand { cards, count, .. } => {
+                ui.heading(format!("Discard {count} card(s)"));
+                let ids: Vec<_> = cards.iter().map(|o| o.id).collect();
+                select(ui, &mut self.selected, &ids, names);
+                (self.selected.len() == *count).then(|| ResolutionChoice::DiscardCards {
+                    cards: self.selected.clone(),
+                })
+            }
+            ResolutionPrompt::SearchLibrary { cards, .. } => {
+                ui.heading("Search privately, shuffle, put chosen card on top");
+                let targets: Vec<_> = cards.iter().map(|c| Target::Object(c.id)).collect();
+                target(ui, &mut self.target, &targets, names);
+                self.target.and_then(|t| {
+                    if let Target::Object(id) = t {
+                        Some(ResolutionChoice::SearchLibrary { card: Some(id) })
+                    } else {
+                        None
+                    }
+                })
+            }
             ResolutionPrompt::SearchLand { cards, .. } => {
                 ui.heading("Search your library");
                 ui.radio_value(&mut self.target, None, "Find no card");
@@ -1226,14 +1314,54 @@ impl Form {
                         ui.label(format!("Must attack: {}", name(names, *id)));
                     }
                 }
+                for id in &self.selected {
+                    let destination = self
+                        .attack_destinations
+                        .entry(*id)
+                        .or_insert(Target::Player(p.actor.opponent()));
+                    if !p.destinations.contains(destination) {
+                        *destination = Target::Player(p.actor.opponent());
+                    }
+                    let label = ui.label(format!("{} attacks", name(names, *id)));
+                    egui::ComboBox::from_id_salt(("attack-destination", id.0))
+                        .selected_text(target_name(names, *destination))
+                        .show_ui(ui, |ui| {
+                            for candidate in &p.destinations {
+                                ui.selectable_value(
+                                    destination,
+                                    *candidate,
+                                    target_name(names, *candidate),
+                                );
+                            }
+                        })
+                        .response
+                        .labelled_by(label.id);
+                }
                 submit(
                     ui,
                     "Confirm attackers",
                     p.required
                         .iter()
                         .all(|id| self.selected.contains(id))
-                        .then(|| Action::DeclareAttackers {
-                            attackers: self.selected.clone(),
+                        .then(|| {
+                            let attacks: Vec<_> = self
+                                .selected
+                                .iter()
+                                .map(|id| Attack {
+                                    attacker: *id,
+                                    destination: self.attack_destinations[id],
+                                })
+                                .collect();
+                            if attacks
+                                .iter()
+                                .all(|a| a.destination == Target::Player(p.actor.opponent()))
+                            {
+                                Action::DeclareAttackers {
+                                    attackers: self.selected.clone(),
+                                }
+                            } else {
+                                Action::DeclareAttacks { attacks }
+                            }
                         }),
                 )
             }

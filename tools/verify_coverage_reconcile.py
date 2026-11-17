@@ -1,4 +1,5 @@
 """Reconcile seven completed translations and Supplier coverage without certifying cards."""
+import argparse
 import copy
 import json
 from compare_damage_scenarios import ROOT, sha
@@ -87,11 +88,47 @@ def validate_matrix(old_matrix,old_reviews,matrix,reviews):
     for path,digest in matrix['input_hashes'].items():assert sha(ROOT/path)==digest
 
 
-def verify():
+def validate_historical_sources(baseline):
+    """Verify original runtime bytes through the sealed devour-local archive.
+
+    The three non-runtime inputs absent from that archive remain individually
+    hash-bound to the historical seal. Never substitute current runtime files.
+    """
+    manifest_path = 'artifacts/checkpoint-archives/devour-local/manifest.json'
+    assert sha(ROOT/manifest_path) == baseline['evidence'][manifest_path]
+    archived = read(manifest_path)
+    bindings = {}
+    for logical, expected in baseline['runtime_sources'].items():
+        if logical in archived:
+            binding = archived[logical]
+            assert binding['sha256'] == expected, logical
+            assert binding['path'].startswith('artifacts/checkpoint-archives/devour-local/'), logical
+            path = binding['path']
+        else:
+            # Only these unchanged ancillary inputs were outside the runtime archive.
+            assert logical in (
+                'tools/run_featured_self_play.py',
+                'fixtures/self-play/featured-izzet-mirror.json',
+                'docs/GRILL_2026_11_14_rust_mtg/legacy-scope/featured-decks/legacy-izzet-delver.txt',
+            ), f'Missing archived runtime source: {logical}'
+            path = logical
+        assert sha(ROOT/path) == expected, f'Tampered historical input: {logical}'
+        bindings[logical] = {'path': path, 'sha256': expected}
+    return bindings
+
+
+def validate_current_sources(baseline):
+    """Separate strict invariance gate, including added/deleted runtime inputs."""
+    assert source_hashes() == baseline['runtime_sources'], 'Current runtime differs from historical seal'
+
+
+def verify(*, strict_current=True):
     before=read('artifacts/checkpoint-archives/before-coverage-reconcile/manifest.json')
     for row in before.values():assert sha(ROOT/row['path'])==row['sha256']
     baseline=read('artifacts/devour-native-evidence.json')
-    assert source_hashes()==baseline['runtime_sources']
+    historical_sources = validate_historical_sources(baseline)
+    if strict_current:
+        validate_current_sources(baseline)
     ledger=read('data/references/completed-mill-death-ledger.json')
     count=validate_ledger(ledger)
     validate_matrix(read(before['data/card-matrix.json']['path']),read(before['data/card-mechanic-reviews.json']['path']),read('data/card-matrix.json'),read('data/card-mechanic-reviews.json'))
@@ -110,8 +147,13 @@ def verify():
     for row in supplier['subsequent_evidence']:assert sha(ROOT/row['path'])==row['sha256']
     return {'completed_original_translations':count,'candidate_identities':1309,'reviewed_cards':68,'other_candidate_rows_preserved':1308,
             'changed_card':SUPPLIER,'metadata_only_references':119,'native_scenarios':329,'exact_in_both':314,'retained_discrepancies':15,
-            'runtime_unchanged':True,'whole_card_or_deck_certified':False,'full_goal_complete':False}
+            'historical_sources_verified':len(historical_sources),'verification_mode':'strict' if strict_current else 'historical',
+            'runtime_unchanged':True if strict_current else None,'whole_card_or_deck_certified':False,'full_goal_complete':False}
 
 
 if __name__=='__main__':
-    print(json.dumps(verify(),indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--mode', choices=('strict', 'historical'), default='strict',
+                        help='strict also requires current sources to equal the historical seal')
+    args = parser.parse_args()
+    print(json.dumps(verify(strict_current=args.mode == 'strict'),indent=2))

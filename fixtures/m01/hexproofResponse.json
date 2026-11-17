@@ -1,0 +1,99 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "m01-authored-hexproof-response",
+  "source": {
+    "engine": "official-rules",
+    "revision": "2026-11-06",
+    "file": "data/rules/MagicCompRules-20261106.txt",
+    "method": "608.2b, 611.2c, 702.11; authored fixture, not native original translation",
+    "license": "Project-owned scenario; rules referenced"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "damage",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "grant",
+        "owner": "Two",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 1,
+          "target": {
+            "Player": "Two"
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "CastSpell": {
+          "spell": 2,
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 7,
+      "life": [
+        20,
+        20
+      ],
+      "stack_size": 0,
+      "progress": "Active"
+    }
+  ]
+}

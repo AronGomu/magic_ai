@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "method": "veilOfSummerOpponentCantTargetTest",
+  "disposition": "original assertion passes but scripted illegal announcement is not a valid legal-play translation",
+  "original_translation_credit": 0,
+  "waived_valid_rules_behavior": false,
+  "native_pin": {
+    "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d"
+  },
+  "native_helpers": {
+    "Mage.Tests/src/test/java/org/mage/test/cards/targets/HexproofPlayerTest.java": {
+      "source_sha256": "ca70db12b7ec6f518982f150873361abb0aaebf0a35102e0d31ef61f3627768a",
+      "excerpts": [
+        {
+          "first_line": 55,
+          "last_line": 72,
+          "purpose": "unchanged original deliberately scripts protected player",
+          "sha256": "355ae61b2f0b84eb558d358ba6927e835bbfd9a4828a18ae7af3c12ca27e0c92"
+        }
+      ]
+    },
+    "Mage.Tests/src/test/java/org/mage/test/serverside/base/impl/CardTestPlayerAPIImpl.java": {
+      "source_sha256": "bcc897723ef1b48c40837cebbc0be1a4e63c6b5e4eb6c7a57c2d259d93e54cd1",
+      "excerpts": [
+        {
+          "first_line": 2172,
+          "last_line": 2176,
+          "purpose": "encode targetPlayer command",
+          "sha256": "74e22b770f33c7083d0cf2c5b8a210ac2f0308718dd8bd4bfc1d2ef7e3bb9d7b"
+        }
+      ]
+    },
+    "Mage.Tests/src/test/java/org/mage/test/player/TestPlayer.java": {
+      "source_sha256": "c3a208cac908b46ca4f6c1206a7823cb8715a545e94598a170d3127ea2071572",
+      "excerpts": [
+        {
+          "first_line": 348,
+          "last_line": 370,
+          "purpose": "addTargets routes scripted target",
+          "sha256": "4addc68fec0e4af48487ea053822d33cb17ff7a677dfd4720d468c60e8f1d792"
+        },
+        {
+          "first_line": 373,
+          "last_line": 398,
+          "purpose": "handlePlayerTarget injects without canTarget",
+          "sha256": "6823200ed634efcc3292788c7545697a88e48f5dee0355de9ed29b64a0f384ac"
+        },
+        {
+          "first_line": 636,
+          "last_line": 665,
+          "purpose": "priority copies ability and activates with scripted target groups",
+          "sha256": "65647166259819849c68aea531babf7c2a93532a37f873d81467608e21046224"
+        }
+      ]
+    },
+    "Mage/src/main/java/mage/target/TargetImpl.java": {
+      "source_sha256": "acef6abf5042f0c526b41a3f5d0ffa73b1f10e9cae8922b6fa4e8eec91943acb",
+      "excerpts": [
+        {
+          "first_line": 258,
+          "last_line": 275,
+          "purpose": "isChosen checks cardinality",
+          "sha256": "9a98056d0cf87353f42bf42ef7bb77629a07871b96f64158d466e1429a3527bf"
+        },
+        {
+          "first_line": 348,
+          "last_line": 374,
+          "purpose": "addTarget injects and marks chosen without canTarget",
+          "sha256": "601feb46c17b0fe45fa18d86c87073d212905b243f3360a18d6b5ddbba92fc03"
+        }
+      ]
+    },
+    "Mage/src/main/java/mage/target/Targets.java": {
+      "source_sha256": "ccdfdeda4831ca20f47694b2926468f83f4e537f3b2472625ef08e8b15fea755",
+      "excerpts": [
+        {
+          "first_line": 89,
+          "last_line": 142,
+          "purpose": "makeChoice skips already-selected targets and returns isChosen",
+          "sha256": "c917d6e189287c5c6618600484eb4dbd9583c9f44181655b3a1bc6a285eadcdd"
+        }
+      ]
+    },
+    "Mage/src/main/java/mage/target/TargetPlayer.java": {
+      "source_sha256": "36179d4a02c9e6216c0844db52d312bde0be07181238041064691b98d92a6eba",
+      "excerpts": [
+        {
+          "first_line": 81,
+          "last_line": 97,
+          "purpose": "legal canTarget path calls player.canBeTargetedBy",
+          "sha256": "e35fa296d8d84abf751d20c82c26c1e97d128a6b51dcce0bf7a50f425d8aa1e7"
+        }
+      ]
+    },
+    "Mage/src/main/java/mage/abilities/AbilityImpl.java": {
+      "source_sha256": "f9f76a8d188987dc5923166e2d3edb98f63ac9b4c1a20af77d110b0128b6672b",
+      "excerpts": [
+        {
+          "first_line": 394,
+          "last_line": 404,
+          "purpose": "test-mode addTargets injection precedes ordinary selection",
+          "sha256": "56e19c14278e7ab6a00c436440272db4c304ec1236f3fe5bc8f4f586efd057aa"
+        },
+        {
+          "first_line": 426,
+          "last_line": 470,
+          "purpose": "chooseTargets then cost payment",
+          "sha256": "dcfb02ff5d6c9f484a213883433bc717e28090fc7f266da101b86f0ad9ca5f28"
+        }
+      ]
+    },
+    "Mage/src/main/java/mage/players/PlayerImpl.java": {
+      "source_sha256": "b55972f2c7ff3caf033c662c36d1d61b0b4060af94e1c6c80ee6118403628286",
+      "excerpts": [
+        {
+          "first_line": 1602,
+          "last_line": 1631,
+          "purpose": "playAbility stacks then activates and rolls back on failure",
+          "sha256": "9e468a2c6996c8a041c65efedd3a509a1a9d250d5ef006b62ff539fd5564dadd"
+        }
+      ]
+    },
+    "Mage/src/main/java/mage/abilities/costs/common/PayLoyaltyCost.java": {
+      "source_sha256": "efe5edc4c58c5a3d697a1448642d7e251141eb54f3704ffee201f6ba3ed51365",
+      "excerpts": [
+        {
+          "first_line": 64,
+          "last_line": 85,
+          "purpose": "pay changes loyalty and marks use",
+          "sha256": "24344acbfa1ff3b2cd26363868a38fd6e29b0510a197900fe2eb18c0f564b68a"
+        }
+      ]
+    }
+  },
+  "retained_compiled_classes": {
+    "Mage.Tests/target/test-classes/org/mage/test/cards/targets/HexproofPlayerTest.class": "c5571e85806a11c8fe6c28c63d6606d46091cb19ae56cf997eff5b010efddba7",
+    "Mage.Tests/target/test-classes/org/mage/test/serverside/base/impl/CardTestPlayerAPIImpl.class": "202e8d6998d7e41270a7e85e1ce3981827f2f8efde0f0b57c0910bb72b0fafb9",
+    "Mage.Tests/target/test-classes/org/mage/test/player/TestPlayer.class": "0b2e953b93c005c2cadec0db1cdb300a6325318f50715c49f024248fc1ad4dc7",
+    "Mage/target/classes/mage/target/TargetImpl.class": "49fe94c8507a081dba378ebe644708b954a60ccf1e18241d3d22d90b7856f45b",
+    "Mage/target/classes/mage/target/Targets.class": "77054c61f5d074560e703b5bcbbbcf9587d4e887a28b2c6dcbd06f9d6b2baa4b",
+    "Mage/target/classes/mage/target/TargetPlayer.class": "306145c7d53a8f0b15dcc074bfccecd08c8f5de18b3a8790667c87262f6bb2c6",
+    "Mage/target/classes/mage/abilities/AbilityImpl.class": "417f219c7c914db502ed9fa4cb7104dfdb0fc1c97124f5cba04e3448110ac7ca",
+    "Mage/target/classes/mage/players/PlayerImpl.class": "f9aa8bfd67557211073c4b402c82ee26a59d2642b636d28d2d5b173e377ee1ad",
+    "Mage/target/classes/mage/abilities/costs/common/PayLoyaltyCost.class": "a68b63a84adcd7932e2ef2f8e2fcef313e004679c7a378de47640aac0db461c7"
+  },
+  "compiled_class_attribution": "Read-only hashes of retained build classes; these helper hashes were not separately captured by the JVM observer. Existing observer/engine loaded-class provenance remains independently required.",
+  "rules": {
+    "path": "data/rules/MagicCompRules-20261106.txt",
+    "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "clauses": {
+      "601.2. ": "8e4cd1971f74c2fd34ecc6c02588e000e999bf02f666c56b9b8d34aae459e50d",
+      "601.2c ": "a8ab8edf6bb22de4d1bd4ebd7c307eab82ebeb3814b6cad210cde038b3e8add4",
+      "601.2e ": "8a16ecfe83f4ab7b1bdd2ef8f7b28227fcc4a338e4b34bcc95a2086cbc5fc6e1",
+      "602.2b ": "f0a16e3ce2fac18af759d224abeece814647353ca0c62bece4b6ce3787ce6db5",
+      "606.3. ": "b9cf94bd2cee4b9886006cb27c44c2d60b8c3ea20ad58593d073e3efc670f47f",
+      "606.4. ": "78f2b3dde770ccd3b4fbd9335af0ef00fd6694927ccb1d6abfc325e77ef4eaaa",
+      "702.11c ": "7d1940a72b2c4b37990eec800f1ecc13c7fc2381e4e4fb42f870b46d0a6392dd",
+      "702.11d ": "c94216d88f82ee49552fc631722e986a5f8ea443ed5e5fbab66696092a1d2a65",
+      "734.1. ": "6ae6305cf5456e8c66effbccd70ddef4419cd40b8214939b5e5600766b618c31",
+      "734.2. ": "e34402194cd2420102eee07aefc9ed1ba807ed6e9d54f4deafd85c47373bdf28"
+    }
+  },
+  "signature": {
+    "native_projection_sha256": "31687b1b31d1e608fd8536db0fb1381c79efb142e6a7141257d693077f3c1bcf",
+    "rust_projection_sha256": "fb0fb7b00064723a700c63687f6dba879e0f30fee0bd2faa0adaacb913bd159f",
+    "rust_atomic_rejection": {
+      "action": {
+        "ActivateLoyalty": {
+          "ability": 0,
+          "source": 2,
+          "target": {
+            "Player": "One"
+          }
+        }
+      },
+      "actor": "Two",
+      "after_sha256": "704e439aa9eca652af1db0fd78b95975ff8922c48b299d767edd5e6118feb843",
+      "before_sha256": "704e439aa9eca652af1db0fd78b95975ff8922c48b299d767edd5e6118feb843",
+      "error": "Target"
+    },
+    "rust_before_checkpoint": 33,
+    "rust_before_checkpoint_sha256": "262601ae04dfdb8ee7b102867644926701d940a13c881155aab56a4beacaba96"
+  },
+  "reference_evidence": {
+    "native_trace": {
+      "path": "artifacts/veil/exact-originals-01/runs/third/results/veilOfSummerOpponentCantTargetTest.json",
+      "sha256": "7f845b3987c1ee4cdb81a395aaaf78fdbb38f23be1568df3709b51d0622561b0"
+    },
+    "rust_result": {
+      "path": "artifacts/veil/exact-rust-05/results/veilOfSummerOpponentCantTargetTest.json",
+      "sha256": "bf31b93a6adae68fa011f3e290f5ccd3bc3ae43b09a812258a402caaffc67bd0"
+    },
+    "native_receipt": {
+      "path": "artifacts/veil/exact-originals-01/runs/third/receipt.json",
+      "sha256": "e41ac96d81f7313890f1ee8840be0a5edc846b7aec855bfd013ca7d72547240f"
+    }
+  },
+  "scope": "Only this unchanged scripted illegal-announcement trace. Both legal candidate rejection and atomic legal-play rejection must agree; every other difference requires re-adjudication. Two genuine exact original translations retain their credit; this method always receives zero."
+}

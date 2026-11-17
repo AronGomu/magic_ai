@@ -1,0 +1,18 @@
+{
+  "commit": "d063ebf58ee9780a41e7c0004d297d069e1ed185",
+  "input_hashes": {
+    "data/corpus/s01-reconciliation/inventory.json": "0d78522e14151db8489c2ef6b332cc9cae2baf8654e7be3666eaabea3e2eb8e3",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/recovered-proposal/pool.json": "2a102cb2035dfdf265cfa4448b57ca17d2a382d59b756d0d9b59dea5fc39a465",
+    "data/selected-pool/review/oracle-inspection-packet.json": "75a40e51df319cd4cc2fb7499eb7da407b46a570b2522afd64a3b5d0a095cc9a",
+    "data/selected-pool/review/review-manifest.json": "ff655e80ce08b6f991eab35e9f6d3c15c00123ae884c11e80186f5b85e587e9a",
+    "data/selected-pool/review/sources/92da2c56613bec12f210302ce2ed43938930806206ccd428406f244169a027c3.json": "56f0b5ba77f76b9fa8233c0a40234b1c5d9c368a1e36cfcf558a2427db7c3e45",
+    "data/selected-pool/review/sources/manifest.json": "a756ef4e741db2494959af1bd769d60d124282f5fd124173892f8e00028b1289",
+    "docs/GRILL_2026_11_14_rust_mtg/ANSWERS.md": "240edc778fb593a98260306d5dfead14d42974cc024e98a2803ae2ff925e8964",
+    "docs/s02-selected-pool/FAMILY_REVIEW.md": "b9c778108b449f31ead552c437575e6b6c4e7a1c2c5faac845e9d1cc87f49b71",
+    "tools/freeze_selected_pool.py": "9590d5dd11284339ad78e86c93fb5a6b454e8b76e9051dff4ca47c172c861427",
+    "tools/test_selected_pool_freeze.py": "96c7f2387e6ae9868fcc95514e0c4f6257dc74f79a44470a944ecbfd457329a0"
+  },
+  "pool_sha256": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13"
+}

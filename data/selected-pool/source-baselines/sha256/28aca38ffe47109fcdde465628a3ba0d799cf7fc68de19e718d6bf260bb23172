@@ -1,0 +1,1010 @@
+//! Entry, Class-level and cast triggers. Collect during events; stack only at priority
+//! boundaries, after resolution and SBAs (CR 603.2–603.3).
+use super::*;
+
+#[cfg(test)]
+mod suppression_tests {
+    use super::*;
+    use Player::{One as A, Two as B};
+
+    fn creature(abilities: CreatureAbilities) -> Definition {
+        Definition::Creature {
+            additional_types: Default::default(),
+            cost: ManaCost::default(),
+            stats: Stats::Fixed {
+                power: 1,
+                toughness: 2,
+            },
+            keywords: BTreeSet::new(),
+            abilities,
+        }
+    }
+
+    #[test]
+    fn entry_suppression_depends_on_entering_type_and_live_battlefield_source() {
+        // Synthetic artifacts and lands let the suppression predicate be tested
+        // without pretending a partially implemented real card is supported.
+        for ability in [
+            StaticAbility::SuppressCreatureEntryTriggers,
+            StaticAbility::SuppressArtifactAndCreatureEntryTriggers,
+        ] {
+            for source_zone in [Zone::Battlefield, Zone::Hand, Zone::Graveyard, Zone::Exile] {
+                for controller in [A, B] {
+                    for source_is_creature in [false, true] {
+                        for kind in [
+                            CardType::Creature,
+                            CardType::Artifact,
+                            CardType::Enchantment,
+                            CardType::Land,
+                        ] {
+                            let instruction = Instruction::Draw { count: 1 };
+                            let trigger = TriggeredAbility {
+                                instructions: vec![instruction.clone()],
+                            };
+                            let entering = match kind {
+                                CardType::Creature => creature(CreatureAbilities {
+                                    enter_triggers: vec![EntryTrigger::Instructions(vec![
+                                        instruction,
+                                    ])],
+                                    ..Default::default()
+                                }),
+                                CardType::Artifact => Definition::Artifact {
+                                    mana_ability: None,
+                                    cost: ManaCost::default(),
+                                    enter_triggers: vec![trigger],
+                                    static_abilities: BTreeSet::new(),
+                                    ability: None,
+                                },
+                                CardType::Enchantment => Definition::Class {
+                                    cost: ManaCost::default(),
+                                    enter_triggers: vec![trigger],
+                                    levels: vec![],
+                                },
+                                CardType::Land => Definition::TriggeredLand {
+                                    types: BTreeSet::new(),
+                                    enters_tapped: false,
+                                    enter_triggers: vec![trigger],
+                                },
+                                _ => unreachable!(),
+                            };
+                            let suppressor = if source_is_creature {
+                                creature(CreatureAbilities {
+                                    static_abilities: [ability].into(),
+                                    ..Default::default()
+                                })
+                            } else {
+                                Definition::Artifact {
+                                    mana_ability: None,
+                                    cost: ManaCost::default(),
+                                    enter_triggers: vec![],
+                                    static_abilities: [ability].into(),
+                                    ability: None,
+                                }
+                            };
+                            let defs = Definitions::from([
+                                ("entering".into(), entering),
+                                ("suppressor".into(), suppressor),
+                            ]);
+                            let mut game = Game::with_turns(
+                                &defs,
+                                &Setup {
+                                    active: A,
+                                    life: [20, 20],
+                                    objects: vec![
+                                        SetupObject {
+                                            card: "entering".into(),
+                                            owner: A,
+                                            zone: Zone::Hand,
+                                        },
+                                        SetupObject {
+                                            card: "suppressor".into(),
+                                            owner: controller,
+                                            zone: source_zone,
+                                        },
+                                    ],
+                                },
+                            )
+                            .unwrap();
+                            enter_battlefield(&defs, &mut game.snapshot, ObjectId(1)).unwrap();
+                            let suppressed = source_zone == Zone::Battlefield && (kind == CardType::Creature || (kind == CardType::Artifact && ability == StaticAbility::SuppressArtifactAndCreatureEntryTriggers));
+                            assert_eq!(
+                                game.snapshot.waiting_triggers.len(),
+                                usize::from(!suppressed),
+                                "{ability:?} {source_zone:?} {controller:?} {source_is_creature} {kind:?}"
+                            );
+                            // Changing the suppressor's zone cannot retroactively
+                            // create or remove the trigger for an earlier event.
+                            game.snapshot
+                                .state
+                                .move_object(
+                                    ObjectId(2),
+                                    if source_zone == Zone::Battlefield {
+                                        Zone::Graveyard
+                                    } else {
+                                        Zone::Battlefield
+                                    },
+                                )
+                                .unwrap();
+                            assert_eq!(
+                                game.snapshot.waiting_triggers.len(),
+                                usize::from(!suppressed)
+                            );
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn entering_suppressor_applies_to_its_own_trigger_including_tokens() {
+        for token in [false, true] {
+            let abilities = CreatureAbilities {
+                static_abilities: [StaticAbility::SuppressArtifactAndCreatureEntryTriggers].into(),
+                enter_triggers: vec![EntryTrigger::Instructions(vec![Instruction::Draw {
+                    count: 1,
+                }])],
+                ..Default::default()
+            };
+            let definition = if token {
+                Definition::TokenCreature {
+                    additional_types: Default::default(),
+                    stats: Stats::Fixed {
+                        power: 1,
+                        toughness: 2,
+                    },
+                    colors: BTreeSet::new(),
+                    subtypes: BTreeSet::new(),
+                    keywords: BTreeSet::new(),
+                    abilities,
+                }
+            } else {
+                creature(abilities)
+            };
+            let defs = Definitions::from([("newcomer".into(), definition)]);
+            let mut game = Game::with_turns(
+                &defs,
+                &Setup {
+                    active: A,
+                    life: [20, 20],
+                    objects: vec![],
+                },
+            )
+            .unwrap();
+            // This is the entry-event boundary also used after token creation.
+            let id = game
+                .snapshot
+                .state
+                .insert("newcomer".into(), A, Zone::Battlefield)
+                .unwrap();
+            game.snapshot.state.objects.get_mut(&id).unwrap().token = token;
+            detect_entry(&defs, &mut game.snapshot, id).unwrap();
+            assert!(game.snapshot.waiting_triggers.is_empty());
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub enum StaticAbility {
+    Devour {
+        multiplier: u16,
+    },
+    CantBlock,
+    PlayersCantGainLife,
+    Flash,
+    /// Choose a name as this permanent enters; restrictions apply while present.
+    NamedCardRules {
+        spell_tax: u16,
+        disable_nonmana: bool,
+    },
+    SuppressCreatureEntryTriggers,
+    SuppressArtifactAndCreatureEntryTriggers,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum EntryTrigger {
+    Instructions(Vec<Instruction>),
+    Targeted(Effect),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TriggeredAbility {
+    pub instructions: Vec<Instruction>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum CastFilter {
+    ManaValueAtLeast { minimum: u32 },
+    InstantOrSorcery,
+    SecondSpell,
+    AnySpell,
+    NoncreatureSpell,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CastTrigger {
+    pub filter: CastFilter,
+    pub ability: TriggeredAbility,
+}
+
+/// Public delayed effect created by a resolved spell or ability. Its controller
+/// and source identity are captured even when the source is no longer present.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DelayedTrigger {
+    pub source: ObjectId,
+    pub source_card: String,
+    pub controller: Player,
+    pub created_turn: u32,
+    pub instructions: Vec<Instruction>,
+}
+pub(super) fn delay(
+    s: &mut Snapshot,
+    spell: &Spell,
+    instructions: Vec<Instruction>,
+) -> Result<(), Error> {
+    let created_turn = s.turn.as_ref().ok_or(Error::Timing)?.number;
+    let (source, source_card) = match &spell.kind {
+        SpellKind::PendingTargetedTrigger {
+            source,
+            source_card,
+            ..
+        }
+        | SpellKind::TargetedTrigger {
+            source,
+            source_card,
+            ..
+        }
+        | SpellKind::Ability {
+            source,
+            source_card,
+            ..
+        }
+        | SpellKind::TriggeredAbility {
+            source,
+            source_card,
+            ..
+        }
+        | SpellKind::TargetedAbility {
+            source,
+            source_card,
+            ..
+        } => (*source, source_card.clone()),
+        _ => (
+            spell.object,
+            s.state
+                .objects
+                .get(&spell.object)
+                .ok_or(Error::Object)?
+                .card
+                .clone(),
+        ),
+    };
+    s.delayed_triggers.push(DelayedTrigger {
+        source,
+        source_card,
+        controller: spell.controller,
+        created_turn,
+        instructions,
+    });
+    Ok(())
+}
+pub(super) fn upkeep(s: &mut Snapshot) -> Result<(), Error> {
+    let number = s.turn.as_ref().ok_or(Error::Timing)?.number;
+    for trigger in std::mem::take(&mut s.delayed_triggers) {
+        if trigger.created_turn < number {
+            queue(
+                s,
+                trigger.source,
+                trigger.source_card,
+                trigger.controller,
+                trigger.instructions,
+            )?;
+        } else {
+            s.delayed_triggers.push(trigger);
+        }
+    }
+    Ok(())
+}
+
+/// The spell has finished casting and paying its costs. Capture sources and
+/// controllers now, before SBAs can remove a source (CR 601.2i, 603.3a).
+pub(super) fn spell_cast(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    spell: ObjectId,
+) -> Result<(), Error> {
+    let object = s.state.objects.get(&spell).ok_or(Error::Object)?;
+    if object.zone != Zone::Stack {
+        return Err(Error::IllegalObject);
+    }
+    let instant_or_sorcery = characteristics::card_types(&defs[&object.card])
+        .iter()
+        .any(|t| matches!(t, CardType::Instant | CardType::Sorcery));
+    let noncreature =
+        !characteristics::card_types(&defs[&object.card]).contains(&CardType::Creature);
+    let mana_value = defs[&object.card].mana_value();
+    let cast_count = if let Some(turn) = s.turn.as_mut() {
+        let count = &mut turn.spells_cast[actor.index()];
+        *count = count.checked_add(1).ok_or(Error::Capacity)?;
+        *count
+    } else {
+        0
+    };
+    let mut detected = vec![];
+    for source in s
+        .state
+        .objects
+        .values()
+        .filter(|o| o.zone == Zone::Battlefield && o.controller == actor)
+    {
+        let class_triggers;
+        let triggers = match &defs[&source.card] {
+            Definition::Class { levels, .. } => {
+                class_triggers = levels
+                    .iter()
+                    .take(usize::from(source.class_level.saturating_sub(1)))
+                    .flat_map(|l| l.cast_triggers.iter().cloned())
+                    .collect::<Vec<_>>();
+                &class_triggers[..]
+            }
+            Definition::Creature { abilities, .. }
+            | Definition::TokenCreature { abilities, .. } => &abilities.cast_triggers[..],
+            Definition::Equipment { cast_triggers, .. }
+            | Definition::Enchantment { cast_triggers, .. } => &cast_triggers[..],
+            _ => &[],
+        };
+        {
+            for trigger in triggers {
+                if match trigger.filter {
+                    CastFilter::ManaValueAtLeast { minimum } => mana_value >= minimum,
+                    CastFilter::InstantOrSorcery => instant_or_sorcery,
+                    CastFilter::AnySpell => true,
+                    CastFilter::NoncreatureSpell => noncreature,
+                    CastFilter::SecondSpell => cast_count == 2,
+                } {
+                    detected.push((
+                        source.id,
+                        source.card.clone(),
+                        source.controller,
+                        trigger.ability.instructions.clone(),
+                    ));
+                }
+            }
+        }
+    }
+    for (source, source_card, controller, instructions) in detected {
+        queue(s, source, source_card, controller, instructions)?;
+    }
+    Ok(())
+}
+
+pub(super) fn queue(
+    s: &mut Snapshot,
+    source: ObjectId,
+    source_card: String,
+    controller: Player,
+    instructions: Vec<Instruction>,
+) -> Result<(), Error> {
+    let identity = ObjectId(s.state.next_id);
+    s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
+    s.waiting_triggers.push(Spell {
+        object: identity,
+        controller,
+        kind: SpellKind::TriggeredAbility {
+            source,
+            source_card,
+            instructions,
+        },
+    });
+    Ok(())
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TriggerPrompt {
+    pub actor: Player,
+    /// Order all these identities from bottom to top of the stack.
+    pub abilities: Vec<Spell>,
+}
+
+impl Game<'_> {
+    pub fn trigger_prompt(&self, actor: Player) -> Result<Option<TriggerPrompt>, Error> {
+        if self.snapshot.replacement.is_some() || self.snapshot.devour.is_some() {
+            return Ok(None);
+        }
+        if self.snapshot.progress != Progress::Active {
+            return Err(Error::Finished);
+        }
+        if self.snapshot.legends.is_some()
+            || self.snapshot.resolving.is_some()
+            || self.snapshot.opening.is_some()
+            || !self.snapshot.ordered_triggers.is_empty()
+        {
+            return Ok(None);
+        }
+        let Some(expected) = ordering_actor(&self.snapshot) else {
+            return Ok(None);
+        };
+        if actor != expected {
+            return Err(Error::Priority);
+        }
+        Ok(Some(TriggerPrompt {
+            actor,
+            abilities: self
+                .snapshot
+                .waiting_triggers
+                .iter()
+                .filter(|t| t.controller == actor)
+                .cloned()
+                .collect(),
+        }))
+    }
+}
+
+#[cfg(test)]
+pub(super) use super::entries::detect_entry;
+pub(super) use super::entries::enter_battlefield;
+
+pub(super) fn ordering_actor(s: &Snapshot) -> Option<Player> {
+    if let Some(trigger) = s.ordered_triggers.front() {
+        return Some(trigger.controller);
+    }
+    [s.active, s.active.opponent()]
+        .into_iter()
+        .find(|actor| s.waiting_triggers.iter().any(|t| t.controller == *actor))
+}
+
+/// Single abilities have no ordering choice; multiple abilities are an explicit
+/// controller decision. Active player's group is stacked before nonactive's.
+pub(super) fn prepare(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
+    if s.legends.is_some()
+        || s.progress != Progress::Active
+        || s.opening.is_some()
+        || s.resolving.is_some()
+        || s.turn.as_ref().is_some_and(|t| t.pending.is_some())
+    {
+        return Ok(());
+    }
+    state_based_actions(defs, s)?;
+    if s.legends.is_some() || s.progress != Progress::Active {
+        return Ok(());
+    }
+    loop {
+        if !drain_ordered(defs, s) {
+            break;
+        }
+        let Some(actor) = ordering_actor(s) else {
+            break;
+        };
+        let ids: Vec<_> = s
+            .waiting_triggers
+            .iter()
+            .filter(|t| t.controller == actor)
+            .map(|t| t.object)
+            .collect();
+        if ids.len() > 1 {
+            break;
+        }
+        stack_order(s, actor, &ids)?;
+    }
+    Ok(())
+}
+
+pub(super) fn choose(s: &mut Snapshot, actor: Player, order: &[ObjectId]) -> Result<(), Error> {
+    if s.progress != Progress::Active {
+        return Err(Error::Finished);
+    }
+    if s.resolving.is_some() || s.opening.is_some() || !s.ordered_triggers.is_empty() {
+        return Err(Error::PendingDecision);
+    }
+    if ordering_actor(s) != Some(actor) {
+        return Err(Error::Priority);
+    }
+    stack_order(s, actor, order)
+}
+
+fn stack_order(s: &mut Snapshot, actor: Player, order: &[ObjectId]) -> Result<(), Error> {
+    let expected: BTreeSet<_> = s
+        .waiting_triggers
+        .iter()
+        .filter(|t| t.controller == actor)
+        .map(|t| t.object)
+        .collect();
+    if order.len() != expected.len() || order.iter().copied().collect::<BTreeSet<_>>() != expected {
+        return Err(Error::Choice);
+    }
+    for id in order {
+        let index = s
+            .waiting_triggers
+            .iter()
+            .position(|t| t.object == *id)
+            .unwrap();
+        s.ordered_triggers
+            .push_back(s.waiting_triggers.remove(index));
+    }
+    s.passes = 0;
+    Ok(())
+}
+
+/// Stage target selection before stacking. Required targets follow CR 603.3d;
+/// an optional request may commit no target.
+pub(super) fn queue_targeted(
+    s: &mut Snapshot,
+    source: ObjectId,
+    source_card: String,
+    controller: Player,
+    effect: Effect,
+) -> Result<(), Error> {
+    let object = ObjectId(s.state.next_id);
+    s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
+    s.waiting_triggers.push(Spell {
+        object,
+        controller,
+        kind: SpellKind::PendingTargetedTrigger {
+            source,
+            source_card,
+            effect,
+        },
+    });
+    Ok(())
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TriggerTargetPrompt {
+    pub actor: Player,
+    pub ability: Spell,
+    pub targets: Vec<Target>,
+    pub minimum: usize,
+}
+fn minimum(trigger: &Spell) -> usize {
+    usize::from(!matches!(
+        &trigger.kind,
+        SpellKind::PendingTargetedTrigger {
+            effect: Effect::ExchangeControlOrSacrificeSource,
+            ..
+        }
+    ))
+}
+fn targets(defs: &Definitions, s: &Snapshot, trigger: &Spell) -> Vec<Target> {
+    let SpellKind::PendingTargetedTrigger { effect, .. } = &trigger.kind else {
+        return vec![];
+    };
+    casting::legal_targets(defs, s, effect)
+        .into_iter()
+        .filter(|target| match (effect, target) {
+            (Effect::ReturnGraveyardSpell, Target::Object(id)) => s
+                .state
+                .objects
+                .get(id)
+                .is_some_and(|o| o.owner == trigger.controller),
+            (Effect::ExchangeControlOrSacrificeSource, Target::Object(id)) => s
+                .state
+                .objects
+                .get(id)
+                .is_some_and(|o| o.controller != trigger.controller),
+            _ => true,
+        })
+        .collect()
+}
+fn drain_ordered(defs: &Definitions, s: &mut Snapshot) -> bool {
+    while let Some(trigger) = s.ordered_triggers.front() {
+        if matches!(trigger.kind, SpellKind::PendingTargetedTrigger { .. }) {
+            if minimum(trigger) == 0 || !targets(defs, s, trigger).is_empty() {
+                return false;
+            }
+            // No legal choices: remove the trigger, retaining the level gained.
+            s.ordered_triggers.pop_front();
+        } else {
+            s.stack.push(s.ordered_triggers.pop_front().unwrap());
+        }
+    }
+    true
+}
+impl Game<'_> {
+    pub fn trigger_target_prompt(
+        &self,
+        actor: Player,
+    ) -> Result<Option<TriggerTargetPrompt>, Error> {
+        if self.snapshot.replacement.is_some() || self.snapshot.devour.is_some() {
+            return Ok(None);
+        }
+        if self.snapshot.progress != Progress::Active {
+            return Err(Error::Finished);
+        }
+        if self.snapshot.legends.is_some() {
+            return Ok(None);
+        }
+        let Some(trigger) = self.snapshot.ordered_triggers.front() else {
+            return Ok(None);
+        };
+        if actor != trigger.controller {
+            return Err(Error::Priority);
+        }
+        Ok(Some(TriggerTargetPrompt {
+            actor,
+            ability: trigger.clone(),
+            targets: targets(self.definitions, &self.snapshot, trigger),
+            minimum: minimum(trigger),
+        }))
+    }
+}
+pub(super) fn choose_target(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    ability: ObjectId,
+    target: Option<Target>,
+) -> Result<(), Error> {
+    if s.progress != Progress::Active {
+        return Err(Error::Finished);
+    }
+    let trigger = s.ordered_triggers.front().ok_or(Error::PendingDecision)?;
+    if trigger.controller != actor {
+        return Err(Error::Priority);
+    }
+    if trigger.object != ability
+        || match target {
+            Some(target) => !targets(defs, s, trigger).contains(&target),
+            None => minimum(trigger) != 0,
+        }
+    {
+        return Err(Error::Target);
+    }
+    let mut trigger = s.ordered_triggers.pop_front().unwrap();
+    let SpellKind::PendingTargetedTrigger {
+        source,
+        source_card,
+        effect,
+    } = trigger.kind
+    else {
+        return Err(Error::Choice);
+    };
+    trigger.kind = SpellKind::TargetedTrigger {
+        source,
+        source_card,
+        target,
+        effect,
+    };
+    s.stack.push(trigger);
+    s.passes = 0;
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use Player::{One as A, Two as B};
+    fn definitions(triggers: usize) -> Definitions {
+        Definitions::from([
+            (
+                "land".into(),
+                Definition::TriggeredLand {
+                    types: [BasicLandType::Island].into(),
+                    enters_tapped: true,
+                    enter_triggers: vec![
+                        TriggeredAbility {
+                            instructions: vec![Instruction::Draw { count: 1 }]
+                        };
+                        triggers
+                    ],
+                },
+            ),
+            ("plain".into(), Definition::BasicLand { mana: Mana::White }),
+        ])
+    }
+    fn object(card: &str, owner: Player, zone: Zone) -> SetupObject {
+        SetupObject {
+            card: card.into(),
+            owner,
+            zone,
+        }
+    }
+    #[test]
+    fn simultaneous_controller_groups_stack_in_apnap_order() {
+        let defs = definitions(2);
+        let mut game = Game::with_turns(
+            &defs,
+            &Setup {
+                active: A,
+                life: [20, 20],
+                objects: vec![object("land", B, Zone::Hand), object("land", A, Zone::Hand)],
+            },
+        )
+        .unwrap();
+        // Controlled simultaneous entry fixture, deliberately detected NAP first.
+        enter_battlefield(&defs, &mut game.snapshot, ObjectId(1)).unwrap();
+        enter_battlefield(&defs, &mut game.snapshot, ObjectId(2)).unwrap();
+        prepare(&defs, &mut game.snapshot).unwrap();
+        assert_eq!(game.decision_actor(), Some(A));
+        let a = game.trigger_prompt(A).unwrap().unwrap();
+        let order_a: Vec<_> = a.abilities.iter().rev().map(|t| t.object).collect();
+        game.act(
+            A,
+            &Action::OrderTriggers {
+                abilities: order_a.clone(),
+            },
+        )
+        .unwrap();
+        assert_eq!(game.decision_actor(), Some(B));
+        assert!(game.priority_prompt(A).is_err());
+        let b = game.trigger_prompt(B).unwrap().unwrap();
+        let order_b: Vec<_> = b.abilities.iter().rev().map(|t| t.object).collect();
+        game.act(
+            B,
+            &Action::OrderTriggers {
+                abilities: order_b.clone(),
+            },
+        )
+        .unwrap();
+        assert_eq!(game.decision_actor(), Some(A));
+        assert_eq!(
+            game.observe(A)
+                .stack
+                .iter()
+                .map(|t| t.object)
+                .collect::<Vec<_>>(),
+            order_a.into_iter().chain(order_b).collect::<Vec<_>>()
+        );
+        assert_eq!(
+            game.observe(A)
+                .stack
+                .iter()
+                .map(|t| t.controller)
+                .collect::<Vec<_>>(),
+            vec![A, A, B, B]
+        );
+    }
+    #[test]
+    fn entry_and_waiting_abilities_roll_back_if_identity_allocation_fails() {
+        let defs = definitions(1);
+        let mut game = Game::with_turns(
+            &defs,
+            &Setup {
+                active: A,
+                life: [20, 20],
+                objects: vec![object("land", A, Zone::Hand)],
+            },
+        )
+        .unwrap();
+        game.snapshot.state.next_id = u64::MAX - 1;
+        let before = game.snapshot.clone();
+        assert_eq!(
+            game.act(A, &Action::PlayLand { land: ObjectId(1) }),
+            Err(Error::Capacity)
+        );
+        assert_eq!(game.snapshot, before);
+    }
+    #[test]
+    fn triggers_wait_through_resolution_and_cannot_prevent_sba_loss() {
+        let defs = definitions(1);
+        for lose in [false, true] {
+            let mut game = Game::with_turns(
+                &defs,
+                &Setup {
+                    active: A,
+                    life: [20, 20],
+                    objects: vec![
+                        object("land", A, Zone::Library),
+                        object("plain", A, Zone::Library),
+                    ],
+                },
+            )
+            .unwrap();
+            let mut instructions = vec![
+                Instruction::SearchLand {
+                    types: [BasicLandType::Island].into(),
+                },
+                Instruction::Look {
+                    count: 1,
+                    choice: LookChoice::OrderTop,
+                },
+            ];
+            if lose {
+                instructions.push(Instruction::Draw { count: 2 });
+            }
+            let ability = Spell {
+                object: ObjectId(99),
+                controller: A,
+                kind: SpellKind::Ability {
+                    source: ObjectId(98),
+                    source_card: "fixture".into(),
+                    instructions: instructions.clone(),
+                },
+            };
+            resolution::begin(&defs, &mut game.snapshot, ability, instructions).unwrap();
+            game.act(
+                A,
+                &Action::Resolve {
+                    choice: ResolutionChoice::SearchLand {
+                        card: Some(ObjectId(1)),
+                    },
+                },
+            )
+            .unwrap();
+            assert_eq!(game.observe(A).stack.len(), 1);
+            assert_eq!(game.observe(A).stack[0].object, ObjectId(99));
+            assert!(game.trigger_prompt(A).unwrap().is_none());
+            assert_eq!(game.snapshot.waiting_triggers.len(), 1);
+            assert!(game.act(A, &Action::Pass).is_err());
+            game.act(
+                A,
+                &Action::Resolve {
+                    choice: ResolutionChoice::Order {
+                        cards: vec![ObjectId(2)],
+                    },
+                },
+            )
+            .unwrap();
+            if lose {
+                assert_eq!(game.observe(A).progress, Progress::Winner(B));
+                assert!(game.observe(A).stack.is_empty());
+            } else {
+                assert_eq!(game.observe(A).stack.len(), 1);
+                assert!(game.snapshot.waiting_triggers.is_empty());
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod cast_tests {
+    use super::*;
+    use Player::{One as A, Two as B};
+    fn creature() -> Definition {
+        Definition::Creature {
+            additional_types: Default::default(),
+            cost: ManaCost::default(),
+            stats: Stats::Fixed {
+                power: 1,
+                toughness: 1,
+            },
+            keywords: BTreeSet::new(),
+            abilities: CreatureAbilities {
+                draw_watchers: vec![],
+                entry_watchers: vec![],
+                static_abilities: Default::default(),
+                enter_triggers: vec![],
+                cast_triggers: vec![CastTrigger {
+                    filter: CastFilter::NoncreatureSpell,
+                    ability: TriggeredAbility {
+                        instructions: vec![Instruction::Draw { count: 0 }],
+                    },
+                }],
+                conditional: None,
+            },
+        }
+    }
+    fn object(card: &str, owner: Player, zone: Zone) -> SetupObject {
+        SetupObject {
+            card: card.into(),
+            owner,
+            zone,
+        }
+    }
+    #[test]
+    fn cast_costs_and_spell_entry_roll_back_when_trigger_identity_is_exhausted() {
+        let defs = Definitions::from([
+            ("creature".into(), creature()),
+            ("Mountain".into(), Definition::BasicLand { mana: Mana::Red }),
+            (
+                "spell".into(),
+                Definition::Instant {
+                    cost: ManaCost {
+                        hybrid: [0; 10],
+                        phyrexian: [0; 5],
+                        required: [0, 0, 0, 1, 0, 0],
+                        generic: 0,
+                    },
+                    effect: Effect::Damage { amount: 1 },
+                },
+            ),
+        ]);
+        let mut game = Game::with_turns(
+            &defs,
+            &Setup {
+                active: A,
+                life: [20, 20],
+                objects: vec![
+                    object("creature", A, Zone::Battlefield),
+                    object("Mountain", A, Zone::Battlefield),
+                    object("spell", A, Zone::Hand),
+                ],
+            },
+        )
+        .unwrap();
+        game.act(
+            A,
+            &Action::TapLand {
+                source: ObjectId(2),
+                mana: Mana::Red,
+            },
+        )
+        .unwrap();
+        game.snapshot.state.next_id = u64::MAX - 1;
+        let before = game.snapshot.clone();
+        assert_eq!(
+            game.act(
+                A,
+                &Action::Cast {
+                    spell: ObjectId(3),
+                    target: Target::Player(B),
+                    payment: [0, 0, 0, 1, 0, 0]
+                }
+            ),
+            Err(Error::Capacity)
+        );
+        assert_eq!(game.snapshot, before);
+    }
+    #[test]
+    fn last_life_cast_detects_trigger_before_sbas_but_game_ends_before_stacking_it() {
+        let defs = Definitions::from([
+            ("creature".into(), creature()),
+            (
+                "target".into(),
+                Definition::Instant {
+                    cost: ManaCost::default(),
+                    effect: Effect::Damage { amount: 1 },
+                },
+            ),
+            (
+                "counter".into(),
+                Definition::AlternativeInstant {
+                    cost: ManaCost::default(),
+                    effect: Effect::Counter,
+                    alternative: AlternativeCost::PayLifeAndExile {
+                        life: 1,
+                        color: Color::Blue,
+                    },
+                },
+            ),
+            (
+                "blue".into(),
+                Definition::Spell {
+                    cost: ManaCost {
+                        hybrid: [0; 10],
+                        phyrexian: [0; 5],
+                        required: [0, 1, 0, 0, 0, 0],
+                        generic: 0,
+                    },
+                    timing: SpellTiming::Instant,
+                    instructions: vec![],
+                },
+            ),
+        ]);
+        let mut game = Game::with_turns(
+            &defs,
+            &Setup {
+                active: B,
+                life: [1, 20],
+                objects: vec![
+                    object("creature", A, Zone::Battlefield),
+                    object("target", B, Zone::Hand),
+                    object("counter", A, Zone::Hand),
+                    object("blue", A, Zone::Hand),
+                ],
+            },
+        )
+        .unwrap();
+        game.act(
+            B,
+            &Action::Cast {
+                spell: ObjectId(2),
+                target: Target::Player(A),
+                payment: [0; 6],
+            },
+        )
+        .unwrap();
+        let target = game.observe(A).stack[0].object;
+        game.act(B, &Action::Pass).unwrap();
+        game.act(
+            A,
+            &Action::CastAlternative {
+                spell: ObjectId(3),
+                target: Target::Object(target),
+                alternative: AlternativePayment::ExileCard { card: ObjectId(4) },
+            },
+        )
+        .unwrap();
+        assert_eq!(game.observe(A).progress, Progress::Winner(B));
+        assert_eq!(game.observe(A).stack.len(), 2);
+        assert_eq!(game.snapshot.waiting_triggers.len(), 1);
+        assert!(game.decision_actor().is_none());
+    }
+}

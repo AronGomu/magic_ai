@@ -1,0 +1,119 @@
+{
+  "cards": {
+    "Volcanic Island": {
+      "TypedLand": {
+        "types": [
+          "Island",
+          "Mountain"
+        ]
+      }
+    },
+    "Invasion of Kaladesh": {
+      "Siege": {
+        "cost": {
+          "required": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "generic": 1
+        },
+        "defense": 4,
+        "back_face": "Aetherwing, Golden-Scale Flagship",
+        "enter_triggers": [
+          {
+            "instructions": [
+              {
+                "CreateTokens": {
+                  "token": "Thopter Token",
+                  "count": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Aetherwing, Golden-Scale Flagship": {
+      "Artifact": {
+        "cost": {
+          "required": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "generic": 0
+        },
+        "mana_ability": null,
+        "ability": null
+      }
+    },
+    "Thopter Token": {
+      "TokenCreature": {
+        "additional_types": [
+          "Artifact"
+        ],
+        "stats": {
+          "Fixed": {
+            "power": 1,
+            "toughness": 1
+          }
+        },
+        "colors": [],
+        "subtypes": [
+          "Thopter"
+        ],
+        "keywords": [
+          "Flying"
+        ],
+        "abilities": {
+          "cast_triggers": [],
+          "conditional": null
+        }
+      }
+    },
+    "Explosive Impact": {
+      "Instant": {
+        "cost": {
+          "required": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "generic": 5
+        },
+        "effect": {
+          "Damage": {
+            "amount": 5
+          }
+        }
+      }
+    },
+    "Stifle": {
+      "Instant": {
+        "cost": {
+          "required": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "generic": 0
+        },
+        "effect": "CounterAbility"
+      }
+    }
+  },
+  "legendary": []
+}

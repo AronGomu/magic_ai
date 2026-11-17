@@ -1,0 +1,1992 @@
+[
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A01c8a554-45a6-46ca-b40a-af0fd4529e40&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:06.936144+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "9986e350a51b479f407211b30b9165525dc5fb198fa4e3b583e22b7d5e27f0e5.json",
+    "sha256": "d2b037216cfa8d780d033790f0d190041fbc87f135ffbe52883f84012b413d16",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A01c8a554-45a6-46ca-b40a-af0fd4529e40&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/9986e350a51b479f407211b30b9165525dc5fb198fa4e3b583e22b7d5e27f0e5.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A02090581-61aa-4348-ad57-451be8ee91c2&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:08.947824+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "1158ab678a5c892566f9f6960ce4cc85c9d05c97d614f5d383c48351421334c6.json",
+    "sha256": "141afefc3dd32054d6e5f94f4bf27bb5ec444a7b383783494619a3a046c2a3a9",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A02090581-61aa-4348-ad57-451be8ee91c2&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/1158ab678a5c892566f9f6960ce4cc85c9d05c97d614f5d383c48351421334c6.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A0230de18-8d15-4cfa-9d42-7ccddd9f9570&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:09.930421+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "e2c36821ddb20f8b539eb69800f5e82f81e0500084ab30b9e2bbe7410f5cad26.json",
+    "sha256": "a100b5421e7cf4ec5ae47fbba513232181c3254894ba3d57b3ca48492dc08860",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A0230de18-8d15-4cfa-9d42-7ccddd9f9570&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/e2c36821ddb20f8b539eb69800f5e82f81e0500084ab30b9e2bbe7410f5cad26.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A02418479-9455-417f-a6a1-004356faff37&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:10.508738+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "e5036ee6e259f704e5de7e08beccc2d5f35ffcb4f33e8bf364757f3fbc11368e.json",
+    "sha256": "bc1d230a6695eff97032ec0e6d56f1c896c667d6e01bf62e69549ebca748e6c6",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A02418479-9455-417f-a6a1-004356faff37&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/e5036ee6e259f704e5de7e08beccc2d5f35ffcb4f33e8bf364757f3fbc11368e.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A04858b93-0a2a-44d0-942d-7fadf589cbb7&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:11.265972+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "f74c3ac5d53e969b9bf2c186f66c7e25b528b873d50597e4d55765f5d2e7679b.json",
+    "sha256": "bb616acd544151e2b6e2eeab1599911d295bb61c8c503a0427fa19178b0989e6",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A04858b93-0a2a-44d0-942d-7fadf589cbb7&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/f74c3ac5d53e969b9bf2c186f66c7e25b528b873d50597e4d55765f5d2e7679b.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A04dd449f-ff3a-4ed7-8241-244d58b371dc&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:12.177105+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "c5fa494111b124c70030d19eff6ffd6d7bd1eebeeb3307c61e0af1319f440ba2.json",
+    "sha256": "142619176cd1fb4611231c1ded1c8faab773574df126b296af81741593d3f3ba",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A04dd449f-ff3a-4ed7-8241-244d58b371dc&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/c5fa494111b124c70030d19eff6ffd6d7bd1eebeeb3307c61e0af1319f440ba2.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A072db429-3838-42ba-89b6-e26cbce22af9&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:13.715395+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "b5edc55a27e701ded6ba76f5569d4570cdea0d324f14047f295c40dd8096aeba.json",
+    "sha256": "f67c2e877511a18eef7ff8c914d89e4be3768eec320b45ee4225fa7031ec3697",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A072db429-3838-42ba-89b6-e26cbce22af9&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/b5edc55a27e701ded6ba76f5569d4570cdea0d324f14047f295c40dd8096aeba.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A09496421-74e4-466a-9546-56f2a0c8eef4&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:14.723390+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "f484b61651af9df57a97f8f98e0887479fa075df7d8e4f72170e3f8543aa72ce.json",
+    "sha256": "09a16cf49461e6c7c639866cb65bd514184f1ad4da023ef577c8666d492a5de5",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A09496421-74e4-466a-9546-56f2a0c8eef4&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/f484b61651af9df57a97f8f98e0887479fa075df7d8e4f72170e3f8543aa72ce.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A09c96077-3804-4f12-a613-5bebc5e0413f&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:16.124751+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "787bd842e7437af83088570a7d6c3439e1e0cd3cd3b993a25fc6df6d4963b5c8.json",
+    "sha256": "3682d287d55b8c18e482301a5c6c9ca20c51035cb110a50dd38c57da8fdb6151",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A09c96077-3804-4f12-a613-5bebc5e0413f&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/787bd842e7437af83088570a7d6c3439e1e0cd3cd3b993a25fc6df6d4963b5c8.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A0b035f3c-ba21-4a73-b4df-11a7e8c19056&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:17.001082+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "bd79b96ea2b4912a8287ea5a7a2d0ff3a1b316d06513d8d8048088d2965f5052.json",
+    "sha256": "a51a2a38a6b3e591707e1b359b397de090c7172fdb7044e9bbc51fa98fd72220",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A0b035f3c-ba21-4a73-b4df-11a7e8c19056&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/bd79b96ea2b4912a8287ea5a7a2d0ff3a1b316d06513d8d8048088d2965f5052.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A0ba86a50-13df-4b26-8b3a-9e3917ff850f&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:18.035346+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "e4581b78d6a63be588c97fa03603df45a34ebaed46fba5b3a881210dc6544fc6.json",
+    "sha256": "6dc8931081203c2d62603237182ea4d9a25f9c1065b762950c781e11f6e45c41",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A0ba86a50-13df-4b26-8b3a-9e3917ff850f&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/e4581b78d6a63be588c97fa03603df45a34ebaed46fba5b3a881210dc6544fc6.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A0c2841bb-038c-4fbf-8360-bc0a1522b58d&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:18.963231+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "5552092a345356220364594cf2f36c2ffd3a424032ed70ab10fc69f6d51c01e2.json",
+    "sha256": "dd251700360b91f3bf1f2b096b16a0b64f4e5d19e0ef7eecb78b4218be4d9fb2",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A0c2841bb-038c-4fbf-8360-bc0a1522b58d&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/5552092a345356220364594cf2f36c2ffd3a424032ed70ab10fc69f6d51c01e2.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A0d2fa39a-9cac-4a1f-bb1e-b6162e6d5169&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:19.963705+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "93e9091400d7270d69354eb91c910e17cb543a2e78fa5a0faceb2c8151d1fcf4.json",
+    "sha256": "266a6612d3137645e5eae8f15ca24a4744ae498a2c7912e5f9bbf798b0e366ae",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A0d2fa39a-9cac-4a1f-bb1e-b6162e6d5169&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/93e9091400d7270d69354eb91c910e17cb543a2e78fa5a0faceb2c8151d1fcf4.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A0f264e5b-264e-4e97-9a8d-8ae1d6a286ce&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:20.593434+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "53e11ab1f8d38bd04eed23880bc948304e835e34c8728a8fe621575a50ef7b18.json",
+    "sha256": "9ce7f99e4f52b206a5b1e284c4935d14ce13911cb2ddefb649bcb3480640184b",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A0f264e5b-264e-4e97-9a8d-8ae1d6a286ce&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/53e11ab1f8d38bd04eed23880bc948304e835e34c8728a8fe621575a50ef7b18.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A101b2387-58a1-4ef9-8395-0024713e217b&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:21.517869+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "e9ca54e6f995765f191f5969b791586c05791cb0bee04fd58bf2810b0d46c444.json",
+    "sha256": "8b2b102875c136a5625c2be7c7d1b58b8c0e3fe9a086ee5eede38f3825cc8c79",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A101b2387-58a1-4ef9-8395-0024713e217b&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/e9ca54e6f995765f191f5969b791586c05791cb0bee04fd58bf2810b0d46c444.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A112322ad-8f66-4cd4-98a1-f425d61a69ce&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:22.047968+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "1ec3d5cab2bdfad1cf1a109e11cdcd093ff24e3604ae9d9a40a29a229f54d6dd.json",
+    "sha256": "2ed0bdac397caa5e4f79abe3403cb31d8bb67baa62b36e6490eb41b53a6f8967",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A112322ad-8f66-4cd4-98a1-f425d61a69ce&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/1ec3d5cab2bdfad1cf1a109e11cdcd093ff24e3604ae9d9a40a29a229f54d6dd.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A13a884b5-8970-4d71-9082-a8b6c8db9a01&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:22.832435+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "a7e84139274822d8bd2d7d462822274eb6271ca58be9e7dcf08664a8090dd1dd.json",
+    "sha256": "0be662a7cb0de0810ea84fac30d460408bbb298d9a700b2a146bf1c8809bef62",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A13a884b5-8970-4d71-9082-a8b6c8db9a01&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/a7e84139274822d8bd2d7d462822274eb6271ca58be9e7dcf08664a8090dd1dd.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A13ff3222-91cb-4796-a34e-899ed817694c&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:23.417823+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "53e701e58df5571a88661f02d51a363d4a17205531d38088578063cc731fcd37.json",
+    "sha256": "afb1cb2138550b2dcbc59c1290b714d3b746cab215d4e333bd97a2a4338836d9",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A13ff3222-91cb-4796-a34e-899ed817694c&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/53e701e58df5571a88661f02d51a363d4a17205531d38088578063cc731fcd37.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A15d5b198-edbe-40f3-87e2-d72f7f0c58ab&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:24.103493+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "01c5278573edcb6acaf6728c8d0d2fd6ce0e02168414e6bb61f6b32618f89728.json",
+    "sha256": "ffa93ea946952d56412656da8a93f87900bfd1912dd4c90b9a14d72355a54d2c",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A15d5b198-edbe-40f3-87e2-d72f7f0c58ab&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/01c5278573edcb6acaf6728c8d0d2fd6ce0e02168414e6bb61f6b32618f89728.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A16052b52-ade1-406f-a06b-ce7ea607fb63&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:25.099662+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "3a0f4580fa7c6ce6d7e3c32a1471beef3cf83fd905e7d92f07e9721296f39624.json",
+    "sha256": "2d014b2ec5861ad7b7a32fcb1e2bbb0d65200d1db43549369f231928ef0ffefc",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A16052b52-ade1-406f-a06b-ce7ea607fb63&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/3a0f4580fa7c6ce6d7e3c32a1471beef3cf83fd905e7d92f07e9721296f39624.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A16cadebf-c484-41f8-9e38-5c2c528f5b54&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:25.821514+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "78085026776f29d2e2a2649d0e5ea904597ab5e8efdbdc4a704b9c01d1ed5d0e.json",
+    "sha256": "b6bfbeef8fe52187095a807e6789795dfd92562e9c04e8801560668fe0bc00a0",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A16cadebf-c484-41f8-9e38-5c2c528f5b54&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/78085026776f29d2e2a2649d0e5ea904597ab5e8efdbdc4a704b9c01d1ed5d0e.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A17039058-822d-409f-938c-b727a366ba63&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:30:26.669448+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "d9f6e7890dc9f0dbc3e86c12cab6aab2e4b8769e9b6c5121a989b29756d1128e.json",
+    "sha256": "fdfd3fad686426ae04ad23ac405d2e6e1b87c3d7ee08f34de60d0f17988f10b1",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A17039058-822d-409f-938c-b727a366ba63&order=released&dir=asc&unique=prints&include_extras=true",
+    "reused_from": "data/selected-pool/recovery/printings/d9f6e7890dc9f0dbc3e86c12cab6aab2e4b8769e9b6c5121a989b29756d1128e.json"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A17dbbca3-ac1c-4d4e-9618-3e66ac3ccd24&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:30.116273+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "5116a04db3dc9492c31b4e6f070a5e87900852661bd884b1a905a6af2c2a8ae7.json",
+    "sha256": "6be85de41a6ea90c34a2f297c00c9124a93dc0cfb072a134defd2ac7707fce64",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A17dbbca3-ac1c-4d4e-9618-3e66ac3ccd24&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A20283c4a-f1f0-42f0-bc08-6da87474426b&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:31.318828+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "d04b0abfad89e8ad148a626654ca0119c1d20e0945c545ef3a1d5791703f268b.json",
+    "sha256": "eab784129d3ce103c449d8c89be0195eeb275929734e7c2c8fd735cfaa9bcd10",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A20283c4a-f1f0-42f0-bc08-6da87474426b&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A213fbbdd-f1bc-4bba-9124-7b26e9a706c8&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:32.189805+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "9a96d571028610ddeb6d6f8c83327f991615b00c92dfa459f93b463f71008c8b.json",
+    "sha256": "a446f3efa820a6d417b11e2b3cac6d64858f14afc9286ad591bcac27faf6b12b",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A213fbbdd-f1bc-4bba-9124-7b26e9a706c8&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A2167ac25-d042-4b48-b770-8b94acc1a965&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:32.933773+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "84c7b2dd5b1530afe32a28857942e9424c8fd40ea9223a31b90343c04ed5cd0b.json",
+    "sha256": "2c61b70e5b00b37605e7eaad2a8b6c3f7d3f54581478080723cdbb43e9bc4680",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A2167ac25-d042-4b48-b770-8b94acc1a965&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A22113051-c971-4108-953b-95356d21323a&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:33.622662+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "4d683222f982fb2ef953f7b42442294ef700235aa4bc42d01cfc4e4c35fa1206.json",
+    "sha256": "9c0146d67814a53b92b20c96aa88c0c55216c4545e7b5831683b9da19847fedf",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A22113051-c971-4108-953b-95356d21323a&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A22e3cf1d-3559-4ce1-954c-8dc815342979&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:34.351216+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "687ce2f87aaea06717ac4ba9bb94a9c50651113ab604a09eb6f38d8fa9a2e224.json",
+    "sha256": "1858fd362bf92746e8be162879aa491a8aac6a716a2712238996eeefef78b88a",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A22e3cf1d-3559-4ce1-954c-8dc815342979&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A23d3e5fe-3f82-44cf-91a1-6646a12a0255&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:34.904979+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "8acaa86431a9abbff18a2c92c329349cf2f14ac7814b22c52e9f7b4b1b51e0de.json",
+    "sha256": "1c0343b11caed806df932ffbcabab999e19404a708fa6a375b7a64887786e13d",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A23d3e5fe-3f82-44cf-91a1-6646a12a0255&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A2ec4288e-34c6-4831-a2c0-ba1ca1d9d1dc&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:35.813915+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "2d024d9f2ecae6831b545033bc4a0ff50470b8a913f00728b9de7226b50f1d99.json",
+    "sha256": "da4d7923758e1a3ccc9b5e88a353c9546b6adbb2b49046ad9906178fb504d98f",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A2ec4288e-34c6-4831-a2c0-ba1ca1d9d1dc&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A2f092562-9e17-43cd-aeb8-d0567f99363e&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:36.807392+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "caea045d1d97461acc3e8119d67ea54b77412ada99614f70b3922444438272d2.json",
+    "sha256": "f89253b90b366757e64921d04a587da2a486e6980cb074a065e907d7a379b230",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A2f092562-9e17-43cd-aeb8-d0567f99363e&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A2f83ca86-e23d-40f7-8085-6928d8cfef9b&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:37.762488+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "b7201b1602d99fd7cf0b3a44138d08cd77a73c6e9bd424a59ca975c22f1a6e24.json",
+    "sha256": "123bebc51e82de617a00f137a00669e6714c8e7215ffa0d910f6b8aa9548f145",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A2f83ca86-e23d-40f7-8085-6928d8cfef9b&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A324824cb-f938-401c-b9b5-d8908b431ef0&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:38.513930+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "a79bc71de3b0c0fae9728cdc937a53573370214dadc5ac41ff2d609749935647.json",
+    "sha256": "e1809d766d88bb78dd261a11154fd2247eeb8defc55e95e79e8f19aae0670bcd",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A324824cb-f938-401c-b9b5-d8908b431ef0&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A32e5339e-9e4f-46f8-b305-f9d6d3ba8bb5&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:39.345628+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "9ace2989f9c9c15bc4d54f0d6a0324adcb23ab0bcc0ade64b4d2146627a1fd20.json",
+    "sha256": "0e9a2d618fec6c60e09d56c3c25e3b4cbec914bd6503fa9e72eb56a4948e5bca",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A32e5339e-9e4f-46f8-b305-f9d6d3ba8bb5&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A33c722cf-b4bf-431f-aefd-ee96241a7fbf&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:40.627426+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "1122528f3d9350096afad5cb78b81d0542f48e7a8687bdaac27dc3f64d5ae106.json",
+    "sha256": "c2480118eea95cc7c047400d3c8e789e33b578104a298b2a09b713345cc9edbf",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A33c722cf-b4bf-431f-aefd-ee96241a7fbf&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A34515b16-c9a4-4f98-8c77-416a7a523407&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:41.252128+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "49687def2cf667736d2d846cadb7d923ed342666a097300af923c1a92cacc079.json",
+    "sha256": "463bb02608b8e98b24d6adc3712c4a92352d95d2609a2a031cf3a26a1a611b48",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A34515b16-c9a4-4f98-8c77-416a7a523407&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A36cd2364-d113-47d1-b2c4-b088d9eb88dd&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:42.027601+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "5830f30e73a2e02ca338f453988be99b3eac55140fc5b8581682bf2fd4f8256a.json",
+    "sha256": "917b247926ae820b4de7c162b24e62450794f433e0f93e79e41c175d1d8cc4aa",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A36cd2364-d113-47d1-b2c4-b088d9eb88dd&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A370c37f7-2484-40e8-8fd9-c10cf6f5d5f2&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:43.363617+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "156864c627dc7670ae768bd0d86a7fed8a0547f1bee436b01920313b49172bb2.json",
+    "sha256": "22bc6e45c5f62aed247129657aae9b8a67d079270f839544d152d254dde9171d",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A370c37f7-2484-40e8-8fd9-c10cf6f5d5f2&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A383e9005-5869-4d1d-917d-30e5f214fbd9&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:44.685677+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "957a8568189f69c3b2fda8b119a3b74f9b3398126f7340ddde8de818d157f45f.json",
+    "sha256": "4242b4930994559c200d469627893e2d3ded953f8844d13d66e2ccffe56ec43f",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A383e9005-5869-4d1d-917d-30e5f214fbd9&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A39b4a47a-df51-4bd9-9a20-43ac80a5d352&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:45.276496+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "a3c04a6ec92667bff99770a1422cdc3db823934bf9352e354afa1afe87562e89.json",
+    "sha256": "b75358087ade08d46295f797af5abf283497e5839bf4152218765f0354ce7fa7",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A39b4a47a-df51-4bd9-9a20-43ac80a5d352&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A3a19a959-ea83-404b-89f7-e5dbf4cb7995&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:45.979477+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "933c86fd8fc46febb31e52b1ead454295fd9e1fbb9bf2e39c74e533d9115c36b.json",
+    "sha256": "613d50b4f49f90231bc5bbbc09762124c9f7661ef4b9f09c674469084e30a695",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A3a19a959-ea83-404b-89f7-e5dbf4cb7995&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A3a59c882-8bb8-49ba-862f-125020dd5bec&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:46.697614+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "69959a957fe8f2e3f0a316ce054b335bdc9de3a029c7bed7663df9f95df81e2a.json",
+    "sha256": "52689ffdca77779a146392877dd7744a4b3a4e366d15ae6245c90706c7c95927",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A3a59c882-8bb8-49ba-862f-125020dd5bec&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A3c9faba7-f2d3-4978-be94-020dc8003dc0&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:48.107943+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "5f3fc4fed92bf686b96e00be7573f8495c799895f4868d3d7470efc136569510.json",
+    "sha256": "81280437e3344c1432738faaf9f4c2572b804c55e8cc8f97949071fd1e44c175",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A3c9faba7-f2d3-4978-be94-020dc8003dc0&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A41960d32-ddb5-42be-94b2-3a2e77ca148d&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:48.926422+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "80b1a18400e1c7f2b522b754797abe5db0fea14b6c724740b0f2b36c8bb6b40e.json",
+    "sha256": "97abcaebacb1ee3e83ee6d427e663b735ba6c450f8f128307f120c1e78423d9f",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A41960d32-ddb5-42be-94b2-3a2e77ca148d&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A43985bbc-a0f6-4812-984e-392bc8562633&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:49.585037+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "4be5beade66e2fef03023a1eeff956527e5555c764b2ab9c731ccdb70687b01c.json",
+    "sha256": "5970418fb5345fe4554113764463de99b1a1e89ef42fd0a483836699c993374b",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A43985bbc-a0f6-4812-984e-392bc8562633&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A44e02e70-07ab-4795-8037-55185bd11d54&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:50.523976+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "907fb5e15c89b5bd6af7a339b187e40cae588b4bbe11e3d2ce3c3e6bcda5041d.json",
+    "sha256": "65da5ff4a3721ce49986ef2ad14a5b1acaf8325af51669f06c326df8da15f77d",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A44e02e70-07ab-4795-8037-55185bd11d54&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A45181cb8-2090-4471-ba90-e5a8f04d525f&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:51.146232+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "7beb44e3562892b3e03923d45b662929da8bda874248d39eb7beaf64ffe1c3d7.json",
+    "sha256": "5a014d8c1c3227f390131e695612f9d03ce153703af9406bfd5fefca4065c08b",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A45181cb8-2090-4471-ba90-e5a8f04d525f&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A482006a0-bb2a-4533-891b-2195da5e0f01&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:51.914775+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "5fc73942807a6810d5a2a203e119295b5c3240a56dee106cf465d9d9ee672b4b.json",
+    "sha256": "2b8e1959f789ea6558167ad9390739802a78dba272a10aba1df23fee62441eb0",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A482006a0-bb2a-4533-891b-2195da5e0f01&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A4b033a0a-c1ae-44d7-9662-72cbbfda024b&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:52.529827+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "ba1a7bd355cbba1e1850e00e0ce6496200cca34e6050e0808d9042a65f902374.json",
+    "sha256": "6d9858268f3e1b970c72262c93b97c66d99663963479cc01d023bd221d53bf2f",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A4b033a0a-c1ae-44d7-9662-72cbbfda024b&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A4b22be3a-8ce1-47d1-b82e-6c3ccfb0548b&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:53.526918+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "abbdb3ea8287bec67e3d8c7fce2833b884c69fd7c20181274f6f1b761b7ef27b.json",
+    "sha256": "81dff75d82c3a9ee3c094becdd1950f672fe55b27319f2e348f7bcf563967e0e",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A4b22be3a-8ce1-47d1-b82e-6c3ccfb0548b&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A4d022f53-b1fb-4071-afcc-0af3214fe604&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:54.090650+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "10fef9fc2ae692492151f6f15c66ea3e5aba1bdc2d3795d8d01b07f2856e18ae.json",
+    "sha256": "8e135332d41dbb32316ff2133f110a40bb88f593f93a5ce7753288526d2cc250",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A4d022f53-b1fb-4071-afcc-0af3214fe604&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A535c0280-fdb5-4ff8-8608-c2f98b8a7ffc&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:54.675968+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "a3834c5bd3c1fbb564a28f5940d1ec9f86e11f749976b22fb56859d5c2808959.json",
+    "sha256": "d8815df65abb4d4c73b12a8985ee2820623fc3748979cb0f74e9a2706acd17fd",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A535c0280-fdb5-4ff8-8608-c2f98b8a7ffc&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A53bab610-1d27-4897-a4ad-cfecca82b811&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:55.473483+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "50f47027ddbe780fbca6702da0d52f70fc4fe7bcd4eb20f2191e24b9bd1c2287.json",
+    "sha256": "f316f2edfc426b67965e67201fc7159f50cb9476161ee504c8851fa83fee2885",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A53bab610-1d27-4897-a4ad-cfecca82b811&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A55a519b4-61cb-448a-875b-4d6dbe00580f&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:56.270214+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "1dcb2848f7a08c28febf445b22095b3a65d649fe8e5bc75b95f4a91803525831.json",
+    "sha256": "f8b2c7add3f174563bd06d8aa92673d5e87d41054a9cbda846c70bbe22f0242a",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A55a519b4-61cb-448a-875b-4d6dbe00580f&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A56719f6a-1a6c-4c0a-8d21-18f7d7350b68&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:31:57.036721+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "4a377261151b7d3a5504caa79d3fa51574f034d1cca922b005b499e80deaae48.json",
+    "sha256": "a7e80398759ad4cc890e1f3795d5deaca1e679402d3d734c090893e7124c31c3",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A56719f6a-1a6c-4c0a-8d21-18f7d7350b68&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=2&q=oracleid%3A56719f6a-1a6c-4c0a-8d21-18f7d7350b68&unique=prints",
+    "captured_at": "2026-11-16T19:31:58.492792+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "5f99b72d21b7b68247f7c4d244c2315036c6bbc446e9684f478096b9ed40f61c.json",
+    "sha256": "8b8837e50cf2b7ed7252895a40746a0d2a3b9afd28cd9ce36f6fbbfd1f53abdd",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=2&q=oracleid%3A56719f6a-1a6c-4c0a-8d21-18f7d7350b68&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=3&q=oracleid%3A56719f6a-1a6c-4c0a-8d21-18f7d7350b68&unique=prints",
+    "captured_at": "2026-11-16T19:31:59.591364+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "de089706f673484af4e9a7075b2f223eb04e56781e12bdc6aa970208441bbc6a.json",
+    "sha256": "1cf2542eee6129de5d7f586b4a368c8184f7dc7972d9ce95bb0ee2fbb0f38701",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=3&q=oracleid%3A56719f6a-1a6c-4c0a-8d21-18f7d7350b68&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=4&q=oracleid%3A56719f6a-1a6c-4c0a-8d21-18f7d7350b68&unique=prints",
+    "captured_at": "2026-11-16T19:32:00.945825+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "362e3adbd3f0a30d2a1085da6887d6cb6328ba2993557d7677378fd20a048611.json",
+    "sha256": "ab5d404f6828557d996cab498429071e48f9b30a6aed302101ddfe108ba8d0b7",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=4&q=oracleid%3A56719f6a-1a6c-4c0a-8d21-18f7d7350b68&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=5&q=oracleid%3A56719f6a-1a6c-4c0a-8d21-18f7d7350b68&unique=prints",
+    "captured_at": "2026-11-16T19:32:02.268149+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "9ee7faacae9603c33d2356e9492d81ee215f566c2b4737bd5be8ea30b62c3999.json",
+    "sha256": "85a7e6769ecdea7dc5b60ae36a7a45ed53e2bca8cdb3ba24fd14bffb74cdeed2",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=5&q=oracleid%3A56719f6a-1a6c-4c0a-8d21-18f7d7350b68&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=6&q=oracleid%3A56719f6a-1a6c-4c0a-8d21-18f7d7350b68&unique=prints",
+    "captured_at": "2026-11-16T19:32:03.362843+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "461d790d9df84501acecfa8dcb6cf1832ee88111864232ceaacb35bf9cd05a95.json",
+    "sha256": "ebdc163a0476485d095a470598f2f6f79f014eaa0fa7437d86b12ede2208f1bf",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=6&q=oracleid%3A56719f6a-1a6c-4c0a-8d21-18f7d7350b68&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A584cf0fd-112a-4ca6-9c0e-1f3228a7d325&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:04.207052+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "d3dbd65acfdd440a0e536c2e9873931bdd776775067f75663e60ed46ce2a7a95.json",
+    "sha256": "7507613de2f7ab1cea288caaea615699bdd70eff98eabb28cf098eafe68caa62",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A584cf0fd-112a-4ca6-9c0e-1f3228a7d325&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A5b5bf1fa-6502-4790-b66b-f0f8504ebc7c&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:04.909917+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "45fae068c4c7b7149a02475d2bf7bdd130d297fa737f52190b3c45c84777d1e6.json",
+    "sha256": "38bae7fc8fb9bf39598342efd991ede272721f5529964a8d3e9c193d1d3e13a2",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A5b5bf1fa-6502-4790-b66b-f0f8504ebc7c&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A6130f22d-7901-4f9f-b777-27bb0dacc063&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:05.460057+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "45759712568b55b30846141bfae1b87b377ca9fb90c9060973400319499166e1.json",
+    "sha256": "aa9366e5aac6295006524b0ed9bb51e0a3eec38c276b06e32cdcf57c96b94102",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A6130f22d-7901-4f9f-b777-27bb0dacc063&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A616d6013-24f4-4999-9bf3-5b0764e52fa6&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:06.167681+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "2beb1edf590842692ad882a6c71886ae5c2d1c7bc7059ee7a61d958be4a94728.json",
+    "sha256": "135f8d98b6d2a788a9b82353ab2d799f401b8bbe3fc6cb09cb14cc4588ca7fa5",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A616d6013-24f4-4999-9bf3-5b0764e52fa6&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A69b409b3-fa16-4c79-8b46-215a7036ed46&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:07.107618+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "e66c36a8f07fac4c18ba3e11fa3c56a18a106bf2b879a3f914daeb12695d1f6c.json",
+    "sha256": "b61880c7350f1fd0099010d867f2c4ee40ff0422ad8a09c245b8f9e1dd1c24f3",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A69b409b3-fa16-4c79-8b46-215a7036ed46&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A6ca2a89e-7032-4864-b4e9-66f3178f90ab&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:08.057152+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "55109bd0d41542d276fd7a36d0b5a225336f5da17131da2d36892065020f85aa.json",
+    "sha256": "f8de20d0a0e3a7041f8adf76918e573a2b773deac73477195bdd1715befab295",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A6ca2a89e-7032-4864-b4e9-66f3178f90ab&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A703243f0-8cb3-420f-958f-5fd4bde30293&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:08.579341+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "e46ac3fd072f0dc666287dc0f764fffee9c2315e0274a24258e8a3225b235cea.json",
+    "sha256": "6415da0697f70e6a44d807f27002aa845f06cff9a0e95d6fea3e38b47c5b1207",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A703243f0-8cb3-420f-958f-5fd4bde30293&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A7192ff07-9a84-49ad-a40c-ce255ce21544&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:09.291520+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "f41d825fd5369aa2e9e99e6deb12c4954d4f3a3a551e4d5d2fdfefb11b52a50c.json",
+    "sha256": "08fe8682d4463118aedcc563f642bc10936f4d151821c8e4fc0f9b6fcae47a22",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A7192ff07-9a84-49ad-a40c-ce255ce21544&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A72a7faa0-cb0c-4841-84f3-e340b19fe045&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:10.221256+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "6f78ab2e515c0f4e6ccf6319d83758643c56bc376e21a0dd2f0f066bd36ef4a1.json",
+    "sha256": "45e9e24ae0c3489570b16efcca4025390e9fa17a19db5c28327f513f8d13d447",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A72a7faa0-cb0c-4841-84f3-e340b19fe045&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A73864fcc-1bde-4bc0-831e-2b93e546e417&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:10.909138+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "28a3e56bca8ab8f86a992fdf105ba9af0b0ba9dd1d84be8c874aee411e321e81.json",
+    "sha256": "019f6d6c4bebfb90b7f71783a796279a0d602b3dbe671e683af9330ef72a00a2",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A73864fcc-1bde-4bc0-831e-2b93e546e417&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A73e7a2ad-d11c-4867-b97d-f971809da778&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:12.202501+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "9d9b96e06dfb4964988465752571fb77b9b1dfecba12be1f0f6b167be17ea8ae.json",
+    "sha256": "f39ab19dd1080a8e5fea11b16a93f637f01ffe8749b0febf586ad223091226af",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A73e7a2ad-d11c-4867-b97d-f971809da778&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A74b7fe23-5d3a-4092-8d78-7c0eba8f6f73&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:12.617295+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "0a05c45d5fdf5b98095d5806a78709e2726978939cc70395ebc88974dbb19aef.json",
+    "sha256": "1f548c94fdeaec22fb80b0207dee1cc20c8733bb0b11963d02168ee2502a1bcd",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A74b7fe23-5d3a-4092-8d78-7c0eba8f6f73&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A74c0164c-130f-4572-9066-626c77f6e2ff&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:13.540670+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "2198d9bbc637a025a0c53e704752eec6d9a87f988b2f16c7b97929555ab8e84c.json",
+    "sha256": "fc82eb597bb0256cecf0784c04eb55dc765f82b227411b789aebb8b9b029cc7c",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A74c0164c-130f-4572-9066-626c77f6e2ff&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A776341cb-d2ec-423f-9250-92dc8bd8d503&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:14.533036+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "be4d77578e827a2711cd37940296906445ce3cb934c764d6fda60e9b6e6aecf1.json",
+    "sha256": "14c316156c6e5df2a54f15f38e4a69ec60fb8d49403b3d8e5b32215a163dc0bc",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A776341cb-d2ec-423f-9250-92dc8bd8d503&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A7777fab1-df3f-467f-b9e2-46dd2bd2166e&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:15.115044+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "af3c4bc4a6e13d962ec36dda963380dbfed2be0f0c7b5615e81e9746045d740c.json",
+    "sha256": "fb0b548f402be57cf762c9e9afc76d8be9971ee06710b1c3f0933ed3320d9cbc",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A7777fab1-df3f-467f-b9e2-46dd2bd2166e&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A78db3190-59bc-4033-95bc-32d8ed872b6a&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:15.646795+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "e3b31042e31840781e243c349210c84235a8d713230dd21209090192b28aecaa.json",
+    "sha256": "6a5513d3aaf185d430b0c0f880e2cbe091845ea8bce049aaf5b9089d7498674c",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A78db3190-59bc-4033-95bc-32d8ed872b6a&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A79d290ea-c095-4135-9711-f3ce089dae43&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:16.404819+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "0ac48001224e7c70196067a9a824e7fdcdc13d3b7e04bf0745603c42593b6a7c.json",
+    "sha256": "6e0c1b7a3bbb0527b647751d63463aa5b8c160ef14be642477214bfb7c3b26a8",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A79d290ea-c095-4135-9711-f3ce089dae43&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A7a756cd1-29a8-4edf-bb74-fbb5b4020022&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:17.148427+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "fe0aa2f5c635d7a204a5c38ff9586213f537bb5c55ab3c7ad810e8bfa0218fbc.json",
+    "sha256": "474f29755da0e16b33cfeb2e9dc4c0790be8ab3e91a38f1bcecdfefaef810655",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A7a756cd1-29a8-4edf-bb74-fbb5b4020022&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A7fd7457a-388d-4cca-a7cf-86b4ea922037&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:18.046075+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "a48dbd731c9ed3b42f0227bd382138bc5080b816deda409a8981d87076371723.json",
+    "sha256": "274da94d2044df20ff50f39570eb767fc38b09f4b4ae41866d829610cbe12588",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A7fd7457a-388d-4cca-a7cf-86b4ea922037&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A7ffae8f8-3006-4969-a339-6d30678f87ea&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:18.770550+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "8206d8d501c4cf2e17b02573ce8ce7b9a508adfcb00fa465ca32f1785b5a7392.json",
+    "sha256": "8c70a818eaf97c9f4bb9d375ff82698a5d71a6db19de9c9eff8779ad7777c4b7",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A7ffae8f8-3006-4969-a339-6d30678f87ea&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A80bc56a9-40e0-48da-ae86-190e39c8a4a3&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:20.117674+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "8efc629d7bf5771c735f21c0302173855ca2edf0383a49245267ce681e0db969.json",
+    "sha256": "6c6a7e5abace37732a316427563485f934225f673653d2182d0f4c918879a547",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A80bc56a9-40e0-48da-ae86-190e39c8a4a3&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A81fe7c5e-503e-488c-b06c-1615ed38e5a3&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:20.960081+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "0ebf9caa368561942b3b575ff22918095c2cbdcfd7138b0ee352e99c0734c626.json",
+    "sha256": "b30cf9d42925affdf1984510094e6101b3d750eded314516e5de82642366e6db",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A81fe7c5e-503e-488c-b06c-1615ed38e5a3&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A8b67d192-9a05-4a47-82ae-5fc4b7834d88&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:22.079154+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "72c3dcc6cc1311e953a0e6f1dd2d085f2d29d4b83a5311d890fbf32f927964fd.json",
+    "sha256": "e5af8b044b5ccbe4f264e0c3b64e45266a17d821d2c45c6f7dc7fca9dc1f90d4",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A8b67d192-9a05-4a47-82ae-5fc4b7834d88&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A8bf8e846-9d10-4dbc-a379-df37bb9fb6d4&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:23.013110+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "e132945264a0de76512c2ab46eec5aaa328aa6ca70a31308d0d5b37d9eada14e.json",
+    "sha256": "cfadc2957644ce36ed598d4668cf0d74841b47b233b1269566bff2b050bf9cf0",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A8bf8e846-9d10-4dbc-a379-df37bb9fb6d4&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A8c45bf9d-a017-43bf-9e32-67810a8a217b&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:23.843831+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "362cc952193cf51747ac2b1664692cb8e90f59cf38507a3a77f3ceca01ec55b6.json",
+    "sha256": "9a5ea3c116e5afe921f1a3832e2eb274c85d3857bf33bdea0818b23407710ffc",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A8c45bf9d-a017-43bf-9e32-67810a8a217b&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A917f2b4b-79ec-4ded-b4c8-cbcf363cb23b&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:24.780925+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "30d7a89c8e6390ab45b30d366a080597760be0dea421867e90bef04c5bb3585b.json",
+    "sha256": "5111d798b0e4c36cbf363506e3f1934a0b7a5c3eea70036ba449156fc0f1de96",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A917f2b4b-79ec-4ded-b4c8-cbcf363cb23b&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A944a52d9-bb14-43c5-8d05-2afaf023dc9f&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:25.597080+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "4eb190f90fca0d3414970b5be93b184999fe1811cb87bb337703a5d84789d147.json",
+    "sha256": "31e7e8fcbd2b3fcdc43da052e2c940619ebd70bcb35a320554a78b76f1161714",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A944a52d9-bb14-43c5-8d05-2afaf023dc9f&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A95fd897e-9086-42c4-8e0d-61bb02333c5f&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:26.281028+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "d379bce3ad1d4a37acfeb612701154da4ddef567f059ee4f93ff1fb33346ce09.json",
+    "sha256": "5dc28ab40fa297707647f359570be10d01e60a79b39fb8762ba1bc83bddcc13e",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A95fd897e-9086-42c4-8e0d-61bb02333c5f&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A97560adc-814e-450c-9ca7-f9364e910a0b&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:27.017915+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "f2099114ab263ff364a8a0f98531ff65494bb0051ed436e8e14542f18769a750.json",
+    "sha256": "d8f539ae0ef3d9517eb7b5d25df2a6db6e416382c75f6cf8e9d4fc72467f03e6",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A97560adc-814e-450c-9ca7-f9364e910a0b&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A9a8c8d52-1701-4ae0-9d2d-cce4e476673b&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:27.819737+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "09da65b321aa6a96d712374f00a105add911896a0dce77ca2929fa4148c97ee0.json",
+    "sha256": "e9b9d9170174cce52aae280eb00bc9a9fd3f29851a0ba4506a57ddd13596a6f6",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A9a8c8d52-1701-4ae0-9d2d-cce4e476673b&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A9dc65ffe-17fc-4280-b4bd-78073ac7e12b&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:28.703767+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "8d50de7cccee15e0576dfbef8e67978e3b5d2cb21e1e3372814f4890d764e261.json",
+    "sha256": "d0360a8dc760d1d51f3d775dc15e1d6bc91f487232241e813566944d120b7753",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A9dc65ffe-17fc-4280-b4bd-78073ac7e12b&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3A9fc28e1f-f4ea-4bf8-9442-a36dba3b3b29&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:29.341608+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "603d4744d17e74f4698bff644f8850932630ebf06266075e02c06b16d2f23ee2.json",
+    "sha256": "1fd1269c0002f6689483c5d3563636e050426cd036345a0ca1151417a03a37e2",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3A9fc28e1f-f4ea-4bf8-9442-a36dba3b3b29&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Aa3f2c946-409f-4093-b4db-c954d3480a72&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:29.841946+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "827ffe351407b51e39784fd93403fce32e72398db4c0629384413c154bb77978.json",
+    "sha256": "64cf8f5379f9d97fbda252e956683e76d4e5af749575d7592b9d7a8cc207d787",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Aa3f2c946-409f-4093-b4db-c954d3480a72&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Aa3fb7228-e76b-4e96-a40e-20b5fed75685&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:30.637823+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "5933da3c634784eb5f39f771f237087582e1896e81af7d7aadc48c4c4342a18b.json",
+    "sha256": "50a25b40f7a86e31112310e061c18cebc48950db9ac7fc0fc0b33fb72e21c52c",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Aa3fb7228-e76b-4e96-a40e-20b5fed75685&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=2&q=oracleid%3Aa3fb7228-e76b-4e96-a40e-20b5fed75685&unique=prints",
+    "captured_at": "2026-11-16T19:32:31.721840+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "0672a7792a8c58f457ee136a82e52b6e45436dafd4588c86b0794cf30b803829.json",
+    "sha256": "bc756b458f84c54576190ea6480cbf545c9a9b21317b362bd5e5bffee1b66e42",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=2&q=oracleid%3Aa3fb7228-e76b-4e96-a40e-20b5fed75685&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=3&q=oracleid%3Aa3fb7228-e76b-4e96-a40e-20b5fed75685&unique=prints",
+    "captured_at": "2026-11-16T19:32:32.859030+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "2f6a5be9bf2008000bf965fc1b5acd4938a2581c244901bb080e1993f63f2008.json",
+    "sha256": "55db2dbd54f7a1b5e29c8c3b880a13d6203c5f83f58512479aa740e352c26463",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=3&q=oracleid%3Aa3fb7228-e76b-4e96-a40e-20b5fed75685&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=4&q=oracleid%3Aa3fb7228-e76b-4e96-a40e-20b5fed75685&unique=prints",
+    "captured_at": "2026-11-16T19:32:34.176748+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "7ebfeb544909db672a0979fc1630149b9d95965b86c06e82e7008293cbf641a3.json",
+    "sha256": "5faca9628423f5e9e282b6435c8f4aac6e129b499706523bb7f95a64d0aa0069",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=4&q=oracleid%3Aa3fb7228-e76b-4e96-a40e-20b5fed75685&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=5&q=oracleid%3Aa3fb7228-e76b-4e96-a40e-20b5fed75685&unique=prints",
+    "captured_at": "2026-11-16T19:32:35.184182+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "6153e464de63f6285b1e14c3a3c5c1bb782f490724c834b9295a6b5d84ea763c.json",
+    "sha256": "2367e0df63ed49665c027c991016d1fec23c477e0797756ffa502e528beeb33f",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=5&q=oracleid%3Aa3fb7228-e76b-4e96-a40e-20b5fed75685&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=6&q=oracleid%3Aa3fb7228-e76b-4e96-a40e-20b5fed75685&unique=prints",
+    "captured_at": "2026-11-16T19:32:36.493389+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "4a49c2d32dcb134b2ee07280394e9617cd61d7b01ca4dfaa97f3acff9af7722e.json",
+    "sha256": "04e2e669f8ea28379987619ffb7cbde42f05557e5cfb5e7b932e255473cf4510",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=6&q=oracleid%3Aa3fb7228-e76b-4e96-a40e-20b5fed75685&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Aa6b599db-8d45-4a11-9765-ae7eb235b4b2&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:37.365667+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "af65ab66b26ec4bf03aa58fb208445bb538d4d32b44ff5a12ad3c18b275d453e.json",
+    "sha256": "49b979d13582f4f5e06279743fb2655886088bc11dbd9d4afeadb71276400a1e",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Aa6b599db-8d45-4a11-9765-ae7eb235b4b2&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Aae1f2ab5-c6a5-4d49-a746-3cb4668bf805&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:38.078833+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "cef1c0516b3c450c28b92462d305cf57d00774e51fb77c20a74499aa0629447a.json",
+    "sha256": "c7417f9bf08a87103b43cae803e8f55839f314d73bbcfda693c7b92e125a3765",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Aae1f2ab5-c6a5-4d49-a746-3cb4668bf805&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Aafaef788-34d1-460b-b884-9d7ae6ddeb18&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:38.777233+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "cd4c2f5fa34ed38839b6240e4bf65bbde9a51c3a438557b9d39febce5a60927d.json",
+    "sha256": "1dc8c285f593acde607c4d410ce490961253f2825222484cc8b673c3308b2e9f",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Aafaef788-34d1-460b-b884-9d7ae6ddeb18&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab1544f21-7e98-461b-aed5-e748b0168c52&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:39.180531+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "3bbd2e0d5a49e29f2d2d738bb8729bdef0ae211a10a440b95ad88e82d7fff64b.json",
+    "sha256": "188654b6f38598b0886d339150e0bb085bfbb3afe53fad654d7d4d4d3c5d29c1",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab1544f21-7e98-461b-aed5-e748b0168c52&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab2c6aa39-2d2a-459c-a555-fb48ba993373&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:40.314038+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "68882e21a90e010d3c54b361569eefc91ddac0250139552da7fe8435040ce8db.json",
+    "sha256": "39205648936127eaf5ea3238803165b3283301acb6edc98777fb9ca3a2b1dda5",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab2c6aa39-2d2a-459c-a555-fb48ba993373&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=2&q=oracleid%3Ab2c6aa39-2d2a-459c-a555-fb48ba993373&unique=prints",
+    "captured_at": "2026-11-16T19:32:41.370357+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "8fe88371473404d7dcb98cf7466d4961dc6f88898854a9669e3a5553f6bbc09c.json",
+    "sha256": "0902c0d042954052c7728f27abb011a3889cd3c9c32717d619b74841f2d1ca83",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=2&q=oracleid%3Ab2c6aa39-2d2a-459c-a555-fb48ba993373&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=3&q=oracleid%3Ab2c6aa39-2d2a-459c-a555-fb48ba993373&unique=prints",
+    "captured_at": "2026-11-16T19:32:42.547725+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "d029ccc0af3167d5bae8afacf3aa5097fc43a2cf882b8568a768fd26c1c5b942.json",
+    "sha256": "8a7882be7b59490fb9a7345dc989650c8e82c0ae0b83b9427c4885997d2826c2",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=3&q=oracleid%3Ab2c6aa39-2d2a-459c-a555-fb48ba993373&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=4&q=oracleid%3Ab2c6aa39-2d2a-459c-a555-fb48ba993373&unique=prints",
+    "captured_at": "2026-11-16T19:32:43.738998+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "3cfe83454d32fb6d16fe53298a4b44299bce9c243f9af58117c06b2c6fcb82ba.json",
+    "sha256": "a025c0b27eb278beea84096d79fee5deec67339b744f2012ad1dc5fc3a002adf",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=4&q=oracleid%3Ab2c6aa39-2d2a-459c-a555-fb48ba993373&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=5&q=oracleid%3Ab2c6aa39-2d2a-459c-a555-fb48ba993373&unique=prints",
+    "captured_at": "2026-11-16T19:32:44.757094+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "8c71d17b332b19671532545c02d13c7e95e0fa3be50709efeb507a18e46333c0.json",
+    "sha256": "14112869de64d430e2f9d52ba2f04b2f5fa6d2fa4e41a5fb9c177e2995007785",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=5&q=oracleid%3Ab2c6aa39-2d2a-459c-a555-fb48ba993373&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=6&q=oracleid%3Ab2c6aa39-2d2a-459c-a555-fb48ba993373&unique=prints",
+    "captured_at": "2026-11-16T19:32:45.829823+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "cba4cc3c81a1006003eda77cc39a3a77521c0dd54a6b3dcc946617c8e2928ed6.json",
+    "sha256": "163457e6e88b721d376bd6c7d5b8ae77d88bf5d10b514a6743c083f4e296cd30",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=6&q=oracleid%3Ab2c6aa39-2d2a-459c-a555-fb48ba993373&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab34b5b3f-7f17-4292-814e-634408a5d7a5&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:46.797477+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "bde8419979a0a8ca79428e07d9916a9cd27b68e3d0089fd83631e1c85f57ddb9.json",
+    "sha256": "cf2ef6cced759b07ee3c6a226e75f8463fcf5d0ce5b58a74ca6d4e36e035cc78",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab34b5b3f-7f17-4292-814e-634408a5d7a5&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:32:47.443261+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "eb75e54d8f2c4177edac53772f157c42ba5813e623d8b7abd0206139d12bb42f.json",
+    "sha256": "d07b2718efc2228178e9d89c3be7c785a982dd0d95de1d255653e3e9a5e95dfe",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=2&q=oracleid%3Ab34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6&unique=prints",
+    "captured_at": "2026-11-16T19:32:50.277991+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "eef50b81e3d940aeb0daf2cbe64b26090dd9374c98a0346baefa8037106438b2.json",
+    "sha256": "decd5cbaaafe55664d10da28f984cb1a4ecc7de5e8366ed0fc3fbbaf2c0a0bc9",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=2&q=oracleid%3Ab34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=3&q=oracleid%3Ab34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6&unique=prints",
+    "captured_at": "2026-11-16T19:32:53.335190+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "7007c5fd58def1c46e6b6d41c0661013a7a8cda1b302f15ce76bc42fdac0f6ca.json",
+    "sha256": "53dc25dadb2b380045704a274f2fa4dd2c21acf5f0a4dadcea73da86992e15e5",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=3&q=oracleid%3Ab34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=4&q=oracleid%3Ab34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6&unique=prints",
+    "captured_at": "2026-11-16T19:32:56.516042+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "13f2e1cd67b9c26ad8d1f818e88154eab1b50a2537e64ed99f1224e38b9a03ab.json",
+    "sha256": "efddde5ead5eb91d837b29b5d1f1fbd3a518d65fad31faf81f636c4498b312f8",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=4&q=oracleid%3Ab34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=5&q=oracleid%3Ab34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6&unique=prints",
+    "captured_at": "2026-11-16T19:32:59.818336+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "56a1600a47522ab3f04c0289487199abb61177990649da163d973b1080465d05.json",
+    "sha256": "2f0cedc8497baa81f63228c5983883788e644a28d6b34d029b5d580cbcbd3f5a",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=5&q=oracleid%3Ab34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=6&q=oracleid%3Ab34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6&unique=prints",
+    "captured_at": "2026-11-16T19:33:03.041093+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "7b54620c2766446076df28cf649f77156c4063331a2c22aa3bae0a6fa146e629.json",
+    "sha256": "239ba60a5c6c2b6ba01a02841bc756772cb435267f88e5fb1e5c9b5c48acf5ac",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=6&q=oracleid%3Ab34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab3b00911-ece7-4484-bc36-f211ce72b6cc&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:05.108880+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "8b5094379cfa18f796e68c610d73504029aae3abbd4e391488cd92a826435774.json",
+    "sha256": "27eda3ff2a12ca318af32f10f363f332b29d5842609d3dc158f5198183636f52",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab3b00911-ece7-4484-bc36-f211ce72b6cc&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab3d81980-76f2-44e2-b1c9-01e30c726312&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:06.174233+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "ef9c9fed4e378c2df34986d333cba83fbe6d2cc0ba3aa95177ec68633a79e9b1.json",
+    "sha256": "846455d71b7cce0e57f05651bd63a0f58d2aa2b52f77f95acdf437e53065e214",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab3d81980-76f2-44e2-b1c9-01e30c726312&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab431a73b-cf4c-4154-810f-82b7c6099e66&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:06.878242+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "4b5873ccc0facdb01b11382922d4797bcfad674ebe90685c9310f465fde3dee5.json",
+    "sha256": "b73599c80b7234a0d05ade4d8652f70ac74eaf300de9d903bdec5a30d9b4c497",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab431a73b-cf4c-4154-810f-82b7c6099e66&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab76d1ae6-ad1d-4bac-b4c3-2e03e0e84d9b&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:07.790928+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "d0b5687c5859149814bfa2cfb6c1af190b89fd59f4187164d722300c846d8efe.json",
+    "sha256": "ce48d3b751adeaeb32744d3094d29f1f64e05310063e45c94a16303184d1fbb8",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab76d1ae6-ad1d-4bac-b4c3-2e03e0e84d9b&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab7b51ab1-403e-4640-8827-b04965aa6760&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:08.403545+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "521dec2e281650b54dab2fee9bd2e1d26a6eef13c1474aa2558e7f3bad603a26.json",
+    "sha256": "5214ee979c0ee4bca03936ce606e72413b691722c9e4f553f24c5ee61299f26f",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab7b51ab1-403e-4640-8827-b04965aa6760&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab83a3ba0-249e-4c39-bbf0-cb005413f7d2&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:09.317273+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "39e4c3ca2ddf5bd88937c89818e5b0c00d8b06d6a3facb324b4fae914d9098f9.json",
+    "sha256": "0e8cbf6950ed2c3f3a63c0675b39c8a4c6013925da40b931222cec37c8594b09",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab83a3ba0-249e-4c39-bbf0-cb005413f7d2&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab8d395a3-0bfe-45c3-bb3a-820d4f235b88&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:10.211547+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "958e851d58aef017173141d10b3d2b5b977890f923ef8ddfd9ce80e6529e7867.json",
+    "sha256": "4e200e1eed147c0b1cac5255874d1e3168a61fad67b182566c4f2fb296a2b8ed",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab8d395a3-0bfe-45c3-bb3a-820d4f235b88&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab91ed762-9232-4b77-abf4-97f66637f49c&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:12.509498+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "973277197d34f17bf3b04b27ca10f2f5cda7e2dfdb51b686f9b7093bee79c47b.json",
+    "sha256": "55d786a038b25beaeac300a56630d1b63e1324109937160ee4b5942e8b39c83a",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ab91ed762-9232-4b77-abf4-97f66637f49c&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Abc71ebf6-2056-41f7-be35-b2e5c34afa99&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:13.123983+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "dc7e04574532c381913dcc7b68452572ca5077344587ff79160fb32734893a16.json",
+    "sha256": "c9b8a50fb4e619e4a2956f1f1966458e654cc5098d92e6546b9d3a197e4467b3",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Abc71ebf6-2056-41f7-be35-b2e5c34afa99&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=2&q=oracleid%3Abc71ebf6-2056-41f7-be35-b2e5c34afa99&unique=prints",
+    "captured_at": "2026-11-16T19:33:14.979051+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "c94355a124e67949a5cc22ce180c0fb48ea3e71ca358d2f35b4218517fc65e63.json",
+    "sha256": "3bad6d52afaeeae302fcc5562ebd1e04b595287b66fdb120cb581e0d2e099c4a",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=2&q=oracleid%3Abc71ebf6-2056-41f7-be35-b2e5c34afa99&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=3&q=oracleid%3Abc71ebf6-2056-41f7-be35-b2e5c34afa99&unique=prints",
+    "captured_at": "2026-11-16T19:33:16.829074+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "2af98e4e35cde778c23270cdfd1ac48339e0cbaf85586f1f6b1d4304eeabe7e2.json",
+    "sha256": "f68188d2100483d46bea0d5753a34693fe0fec52f5aada1e883741be90418806",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=3&q=oracleid%3Abc71ebf6-2056-41f7-be35-b2e5c34afa99&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=4&q=oracleid%3Abc71ebf6-2056-41f7-be35-b2e5c34afa99&unique=prints",
+    "captured_at": "2026-11-16T19:33:17.996485+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "7e35b91cc965ac9ea32db81be02ca575a0777abc009c011bb1ed126e8c2fd110.json",
+    "sha256": "c63fdc1c435cc7cfe181b90b1d79520e00dbe222e961fa94ef3389890dbbc09c",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=4&q=oracleid%3Abc71ebf6-2056-41f7-be35-b2e5c34afa99&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=5&q=oracleid%3Abc71ebf6-2056-41f7-be35-b2e5c34afa99&unique=prints",
+    "captured_at": "2026-11-16T19:33:19.220280+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "ab6a18eb59d246ccacbcacce6483f191799d6af3818e684e3003d2a8bb85ce7b.json",
+    "sha256": "2e05234478a07802251e03dc5756dd8e097eae1bf792bb87538e854f0c7f80ba",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=5&q=oracleid%3Abc71ebf6-2056-41f7-be35-b2e5c34afa99&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=6&q=oracleid%3Abc71ebf6-2056-41f7-be35-b2e5c34afa99&unique=prints",
+    "captured_at": "2026-11-16T19:33:20.478628+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "59af9436d1a889dc6162c55b0e3bc7c80f37c8cb0359402843165084ae1ca591.json",
+    "sha256": "7e3b02c9c6d9849c9ecaa653ffd78aa1fb58b4d23970338a86badbae920ba094",
+    "final_url": "https://api.scryfall.com/cards/search?dir=asc&format=json&include_extras=true&include_multilingual=false&include_variations=false&order=released&page=6&q=oracleid%3Abc71ebf6-2056-41f7-be35-b2e5c34afa99&unique=prints"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Abf5765e0-def0-4ddf-9cd7-083feae71660&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:21.349743+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "2e9f834c91f20df352cc8246f0d7eb249bbd33775b57fb5938f39cccde1097d5.json",
+    "sha256": "6bfbe3453b214176e452a78ab6e82bbd992a4ff841931694db859ce9b312fb29",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Abf5765e0-def0-4ddf-9cd7-083feae71660&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac0f69063-9079-4e7a-98dc-c29da8171d33&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:21.940048+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "da3fbe63b34a5546b5f7999974d88855f7ff0922852bcf15b5d54d1a7a1a23c2.json",
+    "sha256": "f816f0367060ecf1617f40af3021a2e224534bf8820b560750450b8cc8759049",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac0f69063-9079-4e7a-98dc-c29da8171d33&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac17d799f-adc9-4c41-87cf-b243b5ea3be1&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:22.584471+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "dfa817c661668b013a98661dea14cf3238e15bc4d63ce4cb511fca16fead8027.json",
+    "sha256": "1fdedb927fd4295c66631c90dea9d91828b66269383757ef4208027c970c67a3",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac17d799f-adc9-4c41-87cf-b243b5ea3be1&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac39e5fb0-6de3-4105-ad3c-0ecb8951a1d5&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:23.279815+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "061a58b5be08e2851533f57fda5f2daf4f9105e7f555dcd9e642bc7bb0f3d915.json",
+    "sha256": "8c5b9b6cb2f5a31424add1b993dd6aa043fef3dac6fd893cb02d1a62082c2966",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac39e5fb0-6de3-4105-ad3c-0ecb8951a1d5&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac5782f70-05c6-4df9-812d-7ecbe2dbaaff&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:23.977959+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "5e57c632b3239c1e43d50c6d0df2479a36be3db49ebed6e3d72efda3c9ff2d33.json",
+    "sha256": "515bd2ccb79019aee20fbc37bd57ea313a367c8c312449449e73793084860627",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac5782f70-05c6-4df9-812d-7ecbe2dbaaff&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac718911c-c955-4eb9-9e16-be4bd49a4e4e&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:24.611915+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "94fc6ef7b2dbae847acd7d3a87d3d057f944c78dfd6465246b3a8bd3bd018714.json",
+    "sha256": "4ead88c8e449e37cb12a13ac5593eb6a2da9f16e7125a70a9f12118e01b4d90a",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac718911c-c955-4eb9-9e16-be4bd49a4e4e&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac7a15ca4-085f-4d92-8387-c3711c04c8fa&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:25.217976+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "d76afa9732db647d11a01813e726b57306911f58cff09f93bf21472d64c5b5ea.json",
+    "sha256": "32e7478647940b1a1a75578052643eacc21fadee7fbdf9241fed296cdff02da2",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac7a15ca4-085f-4d92-8387-c3711c04c8fa&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac7d8beb6-472c-4758-9876-e8cbf98f4f72&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:25.761279+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "916bd9cd0884cdfabc09b94423282d8f39f58761ea95926691453771a5bb4bab.json",
+    "sha256": "28e13c9496107e89beebc189e402f09e5ec8087b12eb05826cb60343f85a64d5",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac7d8beb6-472c-4758-9876-e8cbf98f4f72&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac8d95ca8-7d12-4072-aeaf-e20f248c7e39&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:26.443610+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "4361167700bef57746b38054a9fad21b85b4f0be040fabcf6e7ff55716e05640.json",
+    "sha256": "eefe04cffd3a2faf82c0852dd0aac8a69ed8acdda2678849aebd2e1e744675c5",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac8d95ca8-7d12-4072-aeaf-e20f248c7e39&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac9b1557b-70b1-44f2-9fc2-7aa0b035b187&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:27.121439+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "86d911b2eea5855bf4f1c8a9ffffdcdab17a4f3d5dc77eacc9fcff2ebe5107ad.json",
+    "sha256": "09cdc801e75b3a1285868e2b6543a4721aab71a3333c0de8e723a7a9550763ba",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ac9b1557b-70b1-44f2-9fc2-7aa0b035b187&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Acbef6ad5-717f-4b02-9c62-e5deba407ad1&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:27.630735+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "3f251f58f52bbab434bbb29774786f43f2391792c799cd3bcd430453faf8d91e.json",
+    "sha256": "cc3d5db889a2e6755b818c38d3d059be60e641920fae230a50472a3be34f1ddb",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Acbef6ad5-717f-4b02-9c62-e5deba407ad1&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Acce9bbff-82dc-4b2f-addd-d6715588de20&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:28.205827+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "d574482fdab433d79e4f6fe1a7f76e8799283ee543e391f8592ffa1a8c088999.json",
+    "sha256": "650eed9d727eda4679171f61e9360ea8eda6e89374c9c7ea61e371a5e9f0988f",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Acce9bbff-82dc-4b2f-addd-d6715588de20&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Acd854e00-c9da-4593-8402-4bae637f5185&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:29.404223+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "364699d2273de5dc8b6bfb4c18f45cbcb49c5e472762276a3e429d45fb5a8ea1.json",
+    "sha256": "d4205a4cafdf86ab3c2be5261a4e0818d8a394f47971e01d6ad11b00b99f4b20",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Acd854e00-c9da-4593-8402-4bae637f5185&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ad683d985-9888-4d21-8b5f-69e69ce4a03b&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:30.529736+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "54d5b8f5add590c0249252ec1357bae1fae2a8cdbf38c9c730289ae9c6f44839.json",
+    "sha256": "cb29df757b42768f1bed1c61e81d9164d391457b24ac8219a0240bf5c0d6ab37",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ad683d985-9888-4d21-8b5f-69e69ce4a03b&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ad901e17f-a5f4-49d9-8a6d-ab771949af24&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:31.299966+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "0a4bfe4a66a0348c03f38fee30299c759b2bad7bf98602e286e843b83ebe07a4.json",
+    "sha256": "4e447b87c9d5ba435a1d0c932d630673452e8b07d07002b2258e682768fa5d5e",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ad901e17f-a5f4-49d9-8a6d-ab771949af24&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Adbe792f9-22be-4972-b418-99a6190c4421&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:31.939791+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "8c5431ba4dcc38c6bd3abc0cec41322714495c09ec1a03fd6318e5e43c2743da.json",
+    "sha256": "2e346674206a2617adf52e1c684c24cbb70614c790c8bd3dc2631855e00eba01",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Adbe792f9-22be-4972-b418-99a6190c4421&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Add2f698c-b3b4-4dc8-9950-9be03ca7dc9e&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:32.500715+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "7a2d4f5db0c9e375e110cc63900bba6aa986d66934705bb869f85f0a21af3bca.json",
+    "sha256": "e51c0959c3aef04e098a7007c8b8ada8b809f16249c3cdf2703f4da8df4fe7b5",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Add2f698c-b3b4-4dc8-9950-9be03ca7dc9e&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ae005bc76-4985-4ec6-b9f6-cf6d0d9f5df4&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:33.185222+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "9a666bad037c9aadc37b3b510a09848f6212cdadbbbe322d12ae89cb53e57f9e.json",
+    "sha256": "6d25164642950f77f953f09a4bf870a0a221b2d6c3f3a59e376924ec262f0d84",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ae005bc76-4985-4ec6-b9f6-cf6d0d9f5df4&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ae1a2bd31-b800-47cd-8866-1b849a601b09&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:33.890463+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "0b3fc7797c227684c528b763d5f891af84d8320285b79c1c279cb7b661676ab5.json",
+    "sha256": "5564e7e04f3c3be61cfdd04c32e4a19a4fec36e24b8c6da4fa397c0618abceae",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ae1a2bd31-b800-47cd-8866-1b849a601b09&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ae2ad4b4d-d5fe-4a64-9b40-296c8fc8bcce&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:34.585499+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "d9872cc82a33550bd90fad58cde3e2d17f4ba30460eb09adc954ed1891835f0e.json",
+    "sha256": "de8e915c2ee696b809d23f21ff66dc3019efe5c632504bdf6ac6d837336a9cc1",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ae2ad4b4d-d5fe-4a64-9b40-296c8fc8bcce&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Ae3b9c9e3-5a35-4dd2-ab17-d1b6a140b185&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:35.201437+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "ecb96b374944e3993e8c54aa365fb46d01bbf14798be76067bd98ee49c0f73af.json",
+    "sha256": "8012d264c8d6e74d17d80816faae527946697167d941afbd10c2e38570a8deec",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Ae3b9c9e3-5a35-4dd2-ab17-d1b6a140b185&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Aeae87919-6322-4bd2-ae9c-b1ce25d686da&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:35.780905+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "9500e8cdb51b0d63b46b4d1e7c9dc2ace12c6b550d17a491a971a3ee5f0727fa.json",
+    "sha256": "46f726a3e7c15bd9c01d6d18a8945d2d1272dcf1c393c0b16ad69c8e15b1772f",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Aeae87919-6322-4bd2-ae9c-b1ce25d686da&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Aed7bdb3e-5c51-4547-9266-76a791e0b2b0&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:36.521654+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "dc4ab9411ccd51e0555be5dd0d6d56be5ded2b54968ffa1dc915c8d89d8441aa.json",
+    "sha256": "a0aa35fe545fcaec89b66d3f0eec934cfd0db92e83c3a4b9038b120795175a03",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Aed7bdb3e-5c51-4547-9266-76a791e0b2b0&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Aee6099b0-fb1f-42f1-b862-7708c6e36d05&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:37.057551+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "70849804e35a8e7e05d72eb8ae502f9de2187625689d5208493ed22582e4124f.json",
+    "sha256": "90bdc0543cb402ea910dc64f098eb9c3eff79b70af803a84c1eda5c2220f1d6c",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Aee6099b0-fb1f-42f1-b862-7708c6e36d05&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Aef693b9f-11e3-49bf-8387-b8f480b9007a&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:37.774142+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "0c2ebc79edc3a4c719f6cb20c3f241c02014bef56df834e2f27e64ab81e69683.json",
+    "sha256": "afebe501882955dfd5b846e16335df7d2e73f9b145a96faf02c0502502669ed1",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Aef693b9f-11e3-49bf-8387-b8f480b9007a&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Af161111d-9747-47b3-bb10-3c8bded32e21&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:38.383174+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "e96e67512f26837553bb0f9ffd0600a97db40067bdaaf0b7a1e74b4ca17f79b5.json",
+    "sha256": "6c79c4f45b6abf2c22085d8aa8cc08106bd737dbbbaf5c20da40c1c9d4fa981c",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Af161111d-9747-47b3-bb10-3c8bded32e21&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Af1750962-a87c-49f6-b731-02ae971ac6ea&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:39.292263+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "5e2f2b8843581ace1faa2630bb1e17ed6414eaa202a243f5f5d7f47bc816f47d.json",
+    "sha256": "10df546adb061e8c1d850520ecab0978ec4fbaaaf57618c8ad88b6d809eb5bf7",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Af1750962-a87c-49f6-b731-02ae971ac6ea&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Af3c5978a-70fa-431f-933b-b954bd0db0ea&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:39.880230+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "a3444ae99f390d08683337426219d5693b67579b62f37918485df5fbe9228d1e.json",
+    "sha256": "d0d3f6a7ac083f75b6cc78f8d3853770f533dc07199b43361e5703c33dff7d52",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Af3c5978a-70fa-431f-933b-b954bd0db0ea&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Af413a83d-a40d-434c-b20a-4c707c0527fa&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:40.499543+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "54869e67de42ec507ebee9fd8c934a37446f3a8335b73b28289cd919bdac2c4d.json",
+    "sha256": "e73940ba5156d90416a93ec946d44ddc4574c63178e885393062c7b6169696df",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Af413a83d-a40d-434c-b20a-4c707c0527fa&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Af4bdc551-c2eb-4a34-a3e3-b4a017c925af&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:41.238615+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "2bab2b909df9ffdc767012c0b922b2547c95f31cbe0a55072a0946012eefe3fb.json",
+    "sha256": "50af5d925c37f80f356a7a3d4f11fc1a58809111098e0a9e8d8087aa98b50ef0",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Af4bdc551-c2eb-4a34-a3e3-b4a017c925af&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Af9db72dc-9a5b-48a4-a86e-7464d9a2166a&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:42.100192+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "eee29d5cf31181d285846d372ffccb5ae6bec5317b5c1add66f3123327ae2e73.json",
+    "sha256": "1f29f3c4684f5e07db61e59ffe025b4caf97a1b86e517257d2dad2da96201dbf",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Af9db72dc-9a5b-48a4-a86e-7464d9a2166a&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Afc070e97-73ac-4028-9432-ff2012f2e778&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:43.152690+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "c6807263aa25602c60639dacec5894392f59131a3e7dd42ee6448111061eb54d.json",
+    "sha256": "16f68cac7b7b14a3adc32c2a0c3ffcc163554b324475d1c761afc4f82f1b7ce8",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Afc070e97-73ac-4028-9432-ff2012f2e778&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Afc9ec820-4245-4a96-b009-5308a818ca58&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:43.816546+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "1ba7b37eecd77610e78094f179a09ef592ece2c1bf210adf97697a0464aa1f52.json",
+    "sha256": "87d169c5f35282164a669726e08d201bcd172166ebff8325d7d60fb7a4633410",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Afc9ec820-4245-4a96-b009-5308a818ca58&order=released&dir=asc&unique=prints&include_extras=true"
+  },
+  {
+    "url": "https://api.scryfall.com/cards/search?q=oracleid%3Afda61506-ed79-47fd-badd-639185297913&order=released&dir=asc&unique=prints&include_extras=true",
+    "captured_at": "2026-11-16T19:33:44.579550+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "991d6e0d3bc0fc4c24590af0b4321d3ab62eb16e1c9b533a6c00e8bc87be767a.json",
+    "sha256": "4891397d965f93caa5095c6f9bf638e0d354f76bda099667d4acf6b13880b167",
+    "final_url": "https://api.scryfall.com/cards/search?q=oracleid%3Afda61506-ed79-47fd-badd-639185297913&order=released&dir=asc&unique=prints&include_extras=true"
+  }
+]

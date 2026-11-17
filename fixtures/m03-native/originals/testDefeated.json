@@ -1,0 +1,7 @@
+{
+  "engine": "xmage",
+  "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+  "path": "Mage.Tests/src/test/java/org/mage/test/cards/battle/BattleDuelTest.java",
+  "method": "testDefeated",
+  "translation_status": "native original plus checkpoints; Rust full companion comparison pending"
+}

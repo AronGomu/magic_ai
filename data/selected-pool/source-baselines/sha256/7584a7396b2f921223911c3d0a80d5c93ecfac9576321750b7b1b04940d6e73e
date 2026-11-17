@@ -1,0 +1,656 @@
+use super::*;
+use std::collections::VecDeque;
+
+#[cfg(test)]
+mod flash_timing_tests {
+    use super::*;
+    use Player::{One as A, Two as B};
+
+    #[test]
+    fn departure_history_expires_only_when_the_next_turn_begins() {
+        let defs = Definitions::default();
+        let mut g = Game::with_turns(
+            &defs,
+            &Setup {
+                active: A,
+                life: [20, 20],
+                objects: vec![],
+            },
+        )
+        .unwrap();
+        g.snapshot.state.permanent_left_battlefield_this_turn = [true, true];
+        g.snapshot.turn.as_mut().unwrap().step = Step::End;
+        assert_eq!(
+            g.observe(A).permanent_left_battlefield_this_turn,
+            [true, true]
+        );
+        assert_eq!(
+            g.observe(B).permanent_left_battlefield_this_turn,
+            [true, true]
+        );
+        finish_cleanup(&defs, &mut g.snapshot).unwrap();
+        assert_eq!(
+            g.observe(A).permanent_left_battlefield_this_turn,
+            [false; 2]
+        );
+        assert_eq!(g.snapshot.active, B);
+        assert_eq!(g.snapshot.turn.as_ref().unwrap().number, 2);
+    }
+
+    fn definitions() -> Definitions {
+        [false, true]
+            .into_iter()
+            .map(|flash| {
+                (
+                    if flash { "flash" } else { "ordinary" }.into(),
+                    Definition::Creature {
+                        additional_types: Default::default(),
+                        cost: ManaCost::default(),
+                        stats: Stats::Fixed {
+                            power: 1,
+                            toughness: 1,
+                        },
+                        keywords: if flash {
+                            [Keyword::Flash].into()
+                        } else {
+                            BTreeSet::new()
+                        },
+                        abilities: Default::default(),
+                    },
+                )
+            })
+            .collect()
+    }
+
+    #[test]
+    fn flash_and_normal_casts_agree_between_prompts_and_actions_at_priority_steps() {
+        let defs = definitions();
+        for step in [
+            Step::Upkeep,
+            Step::Draw,
+            Step::PrecombatMain,
+            Step::BeginningCombat,
+            Step::DeclareAttackers,
+            Step::DeclareBlockers,
+            Step::FirstStrikeDamage,
+            Step::CombatDamage,
+            Step::EndCombat,
+            Step::PostcombatMain,
+            Step::End,
+        ] {
+            for actor in [A, B] {
+                for flash in [false, true] {
+                    let setup = Setup {
+                        active: A,
+                        life: [20, 20],
+                        objects: vec![SetupObject {
+                            card: if flash { "flash" } else { "ordinary" }.into(),
+                            owner: actor,
+                            zone: Zone::Hand,
+                        }],
+                    };
+                    let mut g = Game::with_turns(&defs, &setup).unwrap();
+                    g.snapshot.turn.as_mut().unwrap().step = step;
+                    g.snapshot.state.priority = actor;
+                    let allowed = flash
+                        || (actor == A
+                            && matches!(step, Step::PrecombatMain | Step::PostcombatMain));
+                    let before = g.snapshot.clone();
+                    assert_eq!(g.creature_cast_prompt(actor, ObjectId(1)).is_ok(), allowed);
+                    assert_eq!(
+                        g.priority_prompt(actor)
+                            .unwrap()
+                            .creature_spells
+                            .contains(&ObjectId(1)),
+                        allowed
+                    );
+                    assert_eq!(
+                        g.act(
+                            actor,
+                            &Action::CastCreature {
+                                spell: ObjectId(1),
+                                payment: [0; 6]
+                            }
+                        )
+                        .is_ok(),
+                        allowed
+                    );
+                    if !allowed {
+                        assert_eq!(g.snapshot, before);
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn flash_cannot_interrupt_a_turn_based_choice_or_skip_summoning_sickness() {
+        let defs = definitions();
+        let setup = Setup {
+            active: A,
+            life: [20, 20],
+            objects: vec![SetupObject {
+                card: "flash".into(),
+                owner: A,
+                zone: Zone::Hand,
+            }],
+        };
+        let mut g = Game::with_turns(&defs, &setup).unwrap();
+        g.snapshot.turn.as_mut().unwrap().pending = Some(Pending::Attackers);
+        let before = g.snapshot.clone();
+        assert!(
+            g.act(
+                A,
+                &Action::CastCreature {
+                    spell: ObjectId(1),
+                    payment: [0; 6]
+                }
+            )
+            .is_err()
+        );
+        assert!(g.creature_cast_prompt(A, ObjectId(1)).is_err());
+        assert_eq!(g.snapshot, before);
+        g.snapshot.turn.as_mut().unwrap().pending = None;
+        g.act(
+            A,
+            &Action::CastCreature {
+                spell: ObjectId(1),
+                payment: [0; 6],
+            },
+        )
+        .unwrap();
+        g.act(A, &Action::Pass).unwrap();
+        g.act(B, &Action::Pass).unwrap();
+        let permanent = g
+            .snapshot
+            .state
+            .objects
+            .values()
+            .find(|o| o.zone == Zone::Battlefield)
+            .unwrap()
+            .id;
+        assert!(!g.snapshot.turn.as_ref().unwrap().ready.contains(&permanent));
+        // Damage-boundary fixture mode has no normal turn/casting window.
+        let mut g = Game::new(&defs, &setup).unwrap();
+        assert!(
+            g.act(
+                A,
+                &Action::CastCreature {
+                    spell: ObjectId(1),
+                    payment: [0; 6]
+                }
+            )
+            .is_err()
+        );
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Step {
+    Upkeep,
+    Draw,
+    PrecombatMain,
+    BeginningCombat,
+    DeclareAttackers,
+    DeclareBlockers,
+    FirstStrikeDamage,
+    CombatDamage,
+    EndCombat,
+    PostcombatMain,
+    End,
+    Cleanup,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TurnView {
+    #[serde(default, skip_serializing_if = "no_draws")]
+    pub draws_this_draw_step: [u32; 2],
+    pub spells_cast: [u32; 2],
+    pub number: u32,
+    pub active: Player,
+    pub step: Step,
+    pub lands_played: u16,
+    pub combat: Combat,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DiscardPrompt {
+    pub actor: Player,
+    pub candidates: Vec<ObjectId>,
+    pub count: usize,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum TurnPrompt {
+    Attackers(AttackPrompt),
+    Blockers(BlockPrompt),
+    CombatDamage(DamagePrompt),
+    Discard(DiscardPrompt),
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub(super) enum Pending {
+    Attackers,
+    Blockers,
+    Damage(Player),
+    Discard,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub(super) struct TurnState {
+    #[serde(default, skip_serializing_if = "no_draws")]
+    pub draws_this_draw_step: [u32; 2],
+    pub spells_cast: [u32; 2],
+    pub number: u32,
+    pub step: Step,
+    pub lands_played: u16,
+    pub ready: BTreeSet<ObjectId>,
+    pub libraries: [VecDeque<ObjectId>; 2],
+    pub combat: Combat,
+    pub pending: Option<Pending>,
+}
+impl TurnState {
+    pub fn view(&self, active: Player) -> TurnView {
+        TurnView {
+            draws_this_draw_step: self.draws_this_draw_step,
+            spells_cast: self.spells_cast,
+            number: self.number,
+            active,
+            step: self.step,
+            lands_played: self.lands_played,
+            combat: self.combat.public_view(),
+        }
+    }
+}
+impl Game<'_> {
+    /// Controlled setup at the first precombat main phase. Ordered library
+    /// entries are top-first. Initial battlefield objects predate this turn.
+    /// Use Game::start for opening-hand generation and mulligans.
+    pub fn with_turns<'a>(definitions: &'a Definitions, setup: &Setup) -> Result<Game<'a>, Error> {
+        for object in &setup.objects {
+            if matches!(
+                definitions.get(&object.card),
+                Some(Definition::CreatureFixture { .. })
+            ) && matches!(object.zone, Zone::Battlefield | Zone::Hand | Zone::Library)
+            {
+                return Err(Error::Unsupported(format!(
+                    "{} is a damage-only fixture",
+                    object.card
+                )));
+            }
+        }
+        let mut game = Game::new(definitions, setup)?;
+        let mut libraries = [VecDeque::new(), VecDeque::new()];
+        for object in game.snapshot.state.objects.values() {
+            if object.zone == Zone::Library {
+                libraries[object.owner.index()].push_back(object.id);
+            }
+        }
+        let ready = game
+            .snapshot
+            .state
+            .objects
+            .values()
+            .filter(|o| o.zone == Zone::Battlefield && o.controller == setup.active)
+            .map(|o| o.id)
+            .collect();
+        game.snapshot.turn = Some(TurnState {
+            draws_this_draw_step: [0; 2],
+            spells_cast: [0; 2],
+            number: 1,
+            step: Step::PrecombatMain,
+            lands_played: 0,
+            ready,
+            libraries,
+            combat: Combat::default(),
+            pending: None,
+        });
+        Ok(game)
+    }
+    /// Turn-based decisions have their own actor and happen before priority.
+    pub fn turn_prompt(&self, actor: Player) -> Result<Option<TurnPrompt>, Error> {
+        if self.snapshot.replacement.is_some() || self.snapshot.devour.is_some() {
+            return Ok(None);
+        }
+        if self.snapshot.progress != Progress::Active {
+            return Err(Error::Finished);
+        }
+        if self.snapshot.legends.is_some() {
+            return Ok(None);
+        }
+        let Some(turn) = &self.snapshot.turn else {
+            return Ok(None);
+        };
+        let Some(pending) = turn.pending else {
+            return Ok(None);
+        };
+        let expected = pending_actor(&self.snapshot, pending);
+        if actor != expected {
+            return Err(Error::Priority);
+        }
+        Ok(Some(match pending {
+            Pending::Attackers => {
+                TurnPrompt::Attackers(combat::attack_prompt(self.definitions, &self.snapshot))
+            }
+            Pending::Blockers => {
+                TurnPrompt::Blockers(combat::block_prompt(self.definitions, &self.snapshot))
+            }
+            Pending::Damage(_) => TurnPrompt::CombatDamage(combat::damage_prompt(
+                self.definitions,
+                &self.snapshot,
+                actor,
+            )),
+            Pending::Discard => {
+                let candidates: Vec<_> = self
+                    .snapshot
+                    .state
+                    .objects
+                    .values()
+                    .filter(|o| o.zone == Zone::Hand && o.owner == actor)
+                    .map(|o| o.id)
+                    .collect();
+                TurnPrompt::Discard(DiscardPrompt {
+                    actor,
+                    count: candidates.len().saturating_sub(7),
+                    candidates,
+                })
+            }
+        }))
+    }
+    pub fn decision_actor(&self) -> Option<Player> {
+        if let Some(p) = &self.snapshot.replacement {
+            return Some(p.prompt.actor);
+        }
+        if self.snapshot.progress != Progress::Active {
+            return None;
+        }
+        if let Some(p) = &self.snapshot.devour {
+            return Some(p.prompt.actor);
+        }
+        if let Some(pending) = &self.snapshot.legends {
+            return Some(pending.prompt().actor);
+        }
+        if let Some(opening) = &self.snapshot.opening {
+            return Some(opening.actor);
+        }
+        if let Some(resolving) = &self.snapshot.resolving {
+            return Some(resolving.actor());
+        }
+        if let Some(actor) = triggers::ordering_actor(&self.snapshot) {
+            return Some(actor);
+        }
+        Some(
+            self.snapshot
+                .turn
+                .as_ref()
+                .and_then(|t| t.pending)
+                .map_or(self.snapshot.state.priority, |p| {
+                    pending_actor(&self.snapshot, p)
+                }),
+        )
+    }
+    pub fn creature_cast_prompt(
+        &self,
+        actor: Player,
+        spell: ObjectId,
+    ) -> Result<CreatureCastPrompt, Error> {
+        self.require_priority(actor)?;
+        let cost = creature_cost(self.definitions, &self.snapshot, actor, spell)?;
+        let available = self.snapshot.mana[actor.index()];
+        let cost = permissions::spell_cost(self.definitions, &self.snapshot, actor, spell, cost)?;
+        if !can_pay(&cost, &available) {
+            return Err(Error::Payment);
+        }
+        Ok(CreatureCastPrompt {
+            actor,
+            spell,
+            cost: cost.clone(),
+            available,
+        })
+    }
+}
+fn pending_actor(s: &Snapshot, pending: Pending) -> Player {
+    match pending {
+        Pending::Attackers | Pending::Discard => s.active,
+        Pending::Blockers => s.active.opponent(),
+        Pending::Damage(actor) => actor,
+    }
+}
+pub(super) fn sorcery_timing(s: &Snapshot, actor: Player) -> bool {
+    s.active == actor
+        && s.stack.is_empty()
+        && s.turn.as_ref().is_some_and(|t| {
+            t.pending.is_none() && matches!(t.step, Step::PrecombatMain | Step::PostcombatMain)
+        })
+}
+pub(super) fn can_play_land(s: &Snapshot, actor: Player) -> bool {
+    sorcery_timing(s, actor) && s.turn.as_ref().is_some_and(|t| t.lands_played == 0)
+}
+pub(super) fn play_land(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    id: ObjectId,
+) -> Result<(), Error> {
+    if !can_play_land(s, actor) {
+        return Err(Error::Timing);
+    }
+    let object = s.state.objects.get(&id).ok_or(Error::Object)?;
+    permissions::require_origin(s, actor, id)?;
+    if !matches!(
+        defs[&object.card],
+        Definition::BasicLand { .. }
+            | Definition::ManaLand { .. }
+            | Definition::TypedLand { .. }
+            | Definition::TriggeredLand { .. }
+            | Definition::FetchLand { .. }
+            | Definition::ActivatedLand { .. }
+    ) {
+        return Err(Error::IllegalObject);
+    }
+    s.state.objects.get_mut(&id).unwrap().controller = actor;
+    triggers::enter_battlefield(defs, s, id)?;
+    s.turn.as_mut().unwrap().lands_played += 1;
+    s.passes = 0;
+    Ok(())
+}
+fn creature_cost<'a>(
+    defs: &'a Definitions,
+    s: &Snapshot,
+    actor: Player,
+    id: ObjectId,
+) -> Result<&'a ManaCost, Error> {
+    let object = s.state.objects.get(&id).ok_or(Error::Object)?;
+    permissions::require_origin(s, actor, id)?;
+    match &defs[&object.card] {
+        definition @ Definition::Creature { cost, .. } => {
+            if !sorcery_timing(s, actor) && !(s.turn.is_some() && definition.has_flash()) {
+                return Err(Error::Timing);
+            }
+            Ok(cost)
+        }
+        _ => Err(Error::IllegalObject),
+    }
+}
+pub(super) fn cast_creature(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    id: ObjectId,
+    payment: &[u16; 6],
+) -> Result<(), Error> {
+    let cost = creature_cost(defs, s, actor, id)?;
+    casting::pay_cost(defs, s, actor, id, cost, None, &CastPayment::Mana(*payment))?;
+    let object = casting::move_to_stack(defs, s, actor, id)?;
+    s.stack.push(Spell {
+        object,
+        controller: actor,
+        kind: SpellKind::Creature,
+    });
+    triggers::spell_cast(defs, s, actor, object)?;
+    s.passes = 0;
+    Ok(())
+}
+pub(super) fn apply_choice(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    action: &Action,
+) -> Result<(), Error> {
+    if s.progress != Progress::Active {
+        return Err(Error::Finished);
+    }
+    let pending = s
+        .turn
+        .as_ref()
+        .and_then(|t| t.pending)
+        .ok_or(Error::Timing)?;
+    if actor != pending_actor(s, pending) {
+        return Err(Error::Priority);
+    }
+    match (pending, action) {
+        (Pending::Attackers, Action::DeclareAttackers { attackers }) => {
+            combat::declare_attackers(defs, s, attackers)
+        }
+        (Pending::Blockers, Action::DeclareBlockers { blocks }) => {
+            combat::declare_blockers(defs, s, blocks)
+        }
+        (Pending::Damage(_), Action::AssignCombatDamage { assignments }) => {
+            combat::assign_damage(defs, s, actor, assignments)
+        }
+        (Pending::Discard, Action::Discard { cards }) => {
+            let hand: BTreeSet<_> = s
+                .state
+                .objects
+                .values()
+                .filter(|o| o.owner == actor && o.zone == Zone::Hand)
+                .map(|o| o.id)
+                .collect();
+            let selected: BTreeSet<_> = cards.iter().copied().collect();
+            if selected.len() != cards.len()
+                || selected.len() != hand.len().saturating_sub(7)
+                || !selected.is_subset(&hand)
+            {
+                return Err(Error::Choice);
+            }
+            zones::move_batch(
+                defs,
+                s,
+                &selected.into_iter().collect::<Vec<_>>(),
+                Zone::Graveyard,
+            )?;
+            s.turn.as_mut().unwrap().pending = None;
+            finish_cleanup(defs, s)
+        }
+        _ => Err(Error::Choice),
+    }
+}
+pub(super) fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
+    let step = s.turn.as_ref().unwrap().step;
+    s.state.priority = s.active;
+    match step {
+        Step::Upkeep => {
+            if s.turn.as_ref().unwrap().number == 1 {
+                s.turn.as_mut().unwrap().step = Step::PrecombatMain; // CR 103.8a
+                radiation::precombat_main(s)?;
+            } else {
+                s.turn.as_mut().unwrap().step = Step::Draw;
+                s.turn.as_mut().unwrap().draws_this_draw_step = [0; 2];
+                resolution::draw_cards(defs, s, s.active, 1)?;
+                state_based_actions(defs, s)?;
+            }
+        }
+        Step::Draw => {
+            let turn = s.turn.as_mut().unwrap();
+            turn.step = Step::PrecombatMain;
+            turn.draws_this_draw_step = [0; 2];
+            radiation::precombat_main(s)?;
+        }
+        Step::PrecombatMain => s.turn.as_mut().unwrap().step = Step::BeginningCombat,
+        Step::BeginningCombat => {
+            let turn = s.turn.as_mut().unwrap();
+            turn.step = Step::DeclareAttackers;
+            turn.pending = Some(Pending::Attackers);
+            turn.combat = Combat::default();
+        }
+        Step::DeclareAttackers => {
+            let turn = s.turn.as_mut().unwrap();
+            if turn.combat.attackers_were_declared {
+                turn.step = Step::DeclareBlockers;
+                turn.pending = Some(Pending::Blockers);
+            } else {
+                turn.step = Step::EndCombat;
+            }
+        }
+        Step::DeclareBlockers => combat::begin_damage(defs, s, true),
+        Step::FirstStrikeDamage => combat::begin_damage(defs, s, false),
+        Step::CombatDamage => s.turn.as_mut().unwrap().step = Step::EndCombat,
+        Step::EndCombat => {
+            let turn = s.turn.as_mut().unwrap();
+            turn.combat = Combat::default();
+            turn.step = Step::PostcombatMain;
+        }
+        Step::PostcombatMain => {
+            s.turn.as_mut().unwrap().step = Step::End;
+            phase_triggers::detect(defs, s, PhaseEvent::EndStep)?;
+        }
+        Step::End | Step::Cleanup => begin_cleanup(defs, s)?,
+    }
+    Ok(())
+}
+fn begin_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
+    s.turn.as_mut().unwrap().step = Step::Cleanup;
+    let hand_size = s
+        .state
+        .objects
+        .values()
+        .filter(|o| o.zone == Zone::Hand && o.owner == s.active)
+        .count();
+    if hand_size > 7 {
+        s.turn.as_mut().unwrap().pending = Some(Pending::Discard);
+        Ok(())
+    } else {
+        finish_cleanup(defs, s)
+    }
+}
+fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
+    s.exile_play_permissions.clear();
+    for object in s.state.objects.values_mut() {
+        object.temporary_stats = [0; 2];
+    }
+    s.damage.clear();
+    s.deathtouch_damage.clear();
+    if state_based_actions(defs, s)? {
+        // CR 514.3a: when cleanup causes SBAs, give priority and repeat cleanup.
+        s.state.priority = s.active;
+        return Ok(());
+    }
+    if s.progress != Progress::Active {
+        return Ok(());
+    }
+    s.active = s.active.opponent();
+    s.state.permanent_left_battlefield_this_turn = [false; 2];
+    s.state.priority = s.active;
+    s.passes = 0;
+    s.mana = [[0; 6]; 2];
+    let turn = s.turn.as_mut().unwrap();
+    turn.number = turn.number.checked_add(1).ok_or(Error::Capacity)?;
+    turn.step = Step::Upkeep;
+    turn.lands_played = 0;
+    turn.spells_cast = [0; 2];
+    turn.pending = None;
+    turn.ready.clear();
+    // Untap is automatic and grants no priority (CR 502.3–4).
+    for object in s
+        .state
+        .objects
+        .values_mut()
+        .filter(|o| o.zone == Zone::Battlefield && o.controller == s.active)
+    {
+        object.tapped = false;
+        turn.ready.insert(object.id);
+        s.tap_unready.remove(&object.id);
+    }
+    triggers::upkeep(s)?;
+    phase_triggers::detect(defs, s, PhaseEvent::Upkeep)?;
+    Ok(())
+}
+
+fn no_draws(counts: &[u32; 2]) -> bool {
+    *counts == [0; 2]
+}

@@ -1,0 +1,107 @@
+{
+  "checks": [
+    {
+      "name": "contracts",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_veil_implementation.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "b6a161abed43b9a0dba9259cd451b39b20b10425ac13cc14786554c0e6fac7f1"
+    },
+    {
+      "name": "source-manifest",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_m01_source_manifest.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "84dbcfbd93c2e150575c8a7e87755c99b2eddb13977f74381ea8dd07d51844d5"
+    },
+    {
+      "name": "m02-tooling-regression",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_m02_native.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "f8971c099203b8051e66bc762eae4c9a2f9d4fd2071c639e8731db6c6d39befa"
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "format",
+      "command": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--check",
+        "crates/mtg-core/src/game/veil_tests.rs",
+        "crates/mtg-cards/src/veil_family.rs",
+        "crates/mtg-cards/tests/veil.rs",
+        "crates/mtg-replay/tests/veil.rs",
+        "crates/mtg-runner/tests/common/veil.rs",
+        "crates/mtg-runner/tests/veil_session.rs",
+        "crates/mtg-desktop/tests/veil_live.rs"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "native_builds": 0,
+  "rust_tests_executed": false,
+  "whole_card_qualified": false,
+  "status": "implementation-prepared-executable-validation-pending",
+  "base_commit": "449a527d",
+  "rules_schema": 42,
+  "python_tests_passed": 14,
+  "historical_original_methods_revalidated": 15,
+  "original_translation_credit": 0,
+  "build_slot_owner": "U02",
+  "source_typechecked": false,
+  "provisional_release_membership_changed": false,
+  "focus_isolation": "No graphical execution/input; test subprocess DISPLAY/WAYLAND_DISPLAY removed. Native CLI help only; no compiler invoked.",
+  "limitations": [
+    "Rust/card/replay/Session/Worker tests uncompiled and unexecuted",
+    "Native adapters uncompiled and unexecuted",
+    "Rust native projection exporter and execution provenance verifier pending",
+    "Exact original companion/AI closures pending"
+  ],
+  "evidence_directory": "artifacts/veil/non-native-02",
+  "extra_logs": {
+    "contracts.log": "b6a161abed43b9a0dba9259cd451b39b20b10425ac13cc14786554c0e6fac7f1",
+    "source-manifest.log": "84dbcfbd93c2e150575c8a7e87755c99b2eddb13977f74381ea8dd07d51844d5",
+    "m02-tooling-regression.log": "f8971c099203b8051e66bc762eae4c9a2f9d4fd2071c639e8731db6c6d39befa",
+    "diff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "original-revalidation.log": "54055ba3ab325d316563f985d7a7c4b6f08e92f4b9ddd834066524e298da1bff",
+    "native-cli-help.log": "2924eae31692fa4546e4f6ffc8a2722f69f3a0a1b1a40c8941d76fbfd1caf71d",
+    "contracts-extracted.log": "b6a161abed43b9a0dba9259cd451b39b20b10425ac13cc14786554c0e6fac7f1"
+  }
+}

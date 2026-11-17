@@ -48,7 +48,15 @@ impl Game<'_> {
                 .keys()
                 .copied()
                 .map(Target::Object)
-                .filter(|target| spell_target(self.definitions, &self.snapshot, effect, *target))
+                .filter(|target| {
+                    spell_target(
+                        self.definitions,
+                        &self.snapshot,
+                        &targeting::Source::object(self.definitions, &self.snapshot, actor, source),
+                        effect,
+                        *target,
+                    )
+                })
                 .collect(),
         })
     }
@@ -83,7 +91,13 @@ pub(super) fn activate(
 ) -> Result<(), Error> {
     let effect = activation_effect(defs, s, actor, source)?.clone();
     // Targets are selected before paying costs: targeting the source itself is legal.
-    if !spell_target(defs, s, &effect, target) {
+    if !spell_target(
+        defs,
+        s,
+        &targeting::Source::object(defs, s, actor, source),
+        &effect,
+        target,
+    ) {
         return Err(Error::Target);
     }
     let source_card = s.state.objects[&source].card.clone();

@@ -1,0 +1,7 @@
+{
+  "status": "Superseded preparation outline; not a runner input or validation receipt",
+  "canonical_inputs": "scenarios/*.json",
+  "runner": "tools/run_m02_native.py",
+  "comparator": "tools/verify_m02_native.py",
+  "original_translation_credit": 0
+}

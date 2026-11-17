@@ -10,7 +10,7 @@ use mtg_core::{
 };
 use serde::{Deserialize, Serialize};
 
-pub const SCHEMA_VERSION: u32 = 41;
+pub const SCHEMA_VERSION: u32 = 42;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Decision {
@@ -64,11 +64,14 @@ pub enum Flow {
     #[default]
     DamageBoundary,
     Turns,
+    BeginningTurns,
     Opening,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Checkpoint {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub siege_cast_prompt: Option<mtg_core::game::SiegeCastPrompt>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub replacement_prompt: Option<mtg_core::game::ReplacementPrompt>,
     pub state_hash: String,
@@ -114,6 +117,11 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-core/src/game/combat_triggers.rs"),
             include_str!("../../mtg-core/src/game/legends.rs"),
             include_str!("../../mtg-core/src/game/casting.rs"),
+            include_str!("../../mtg-core/src/game/targeting.rs"),
+            include_str!("../../mtg-core/src/game/countering.rs"),
+            include_str!("../../mtg-core/src/game/qualification.rs"),
+            include_str!("../../mtg-core/src/game/damageable.rs"),
+            include_str!("../../mtg-core/src/game/siege.rs"),
             include_str!("../../mtg-core/src/game/phyrexian.rs"),
             include_str!("../../mtg-core/src/game/payments.rs"),
             include_str!("../../mtg-core/src/game/divided.rs"),
@@ -127,6 +135,7 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-core/src/game/deaths.rs"),
             include_str!("../../mtg-core/src/game/devour.rs"),
             include_str!("../../mtg-core/src/game/classes.rs"),
+            include_str!("../../mtg-core/src/game/loyalty.rs"),
             include_str!("../../mtg-core/src/game/triggers.rs"),
             include_str!("../../mtg-core/src/game/characteristics.rs"),
             include_str!("../../mtg-core/src/game/turns.rs"),
@@ -144,6 +153,8 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-cards/src/cantrip_family.rs"),
             include_str!("../../mtg-cards/src/lib.rs"),
             include_str!("../../mtg-cards/src/interaction_family.rs"),
+            include_str!("../../mtg-cards/src/veil_family.rs"),
+            include_str!("../../mtg-cards/src/veil_companions.rs"),
             include_str!("../../mtg-cards/src/combat_family.rs"),
             include_str!("../../mtg-cards/src/damage_family.rs"),
             include_str!("../../mtg-cards/src/spells_tokens_family.rs"),
@@ -164,7 +175,9 @@ pub fn execute(case: &Case, definitions: &Definitions) -> Result<Recording, Stri
     ) {
         return Err("unsupported rules scenario version".into());
     }
-    if !case.random_outcomes.is_empty() && (case.schema < 5 || case.flow != Flow::Turns) {
+    if !case.random_outcomes.is_empty()
+        && (case.schema < 5 || !matches!(case.flow, Flow::Turns | Flow::BeginningTurns))
+    {
         return Err("prepared random outcomes require a schema-5 Turns scenario".into());
     }
     if case.assertions.is_empty() {
@@ -181,6 +194,9 @@ pub fn execute(case: &Case, definitions: &Definitions) -> Result<Recording, Stri
         (Flow::DamageBoundary, Some(setup), None) => Game::new(definitions, setup),
         (Flow::Turns, Some(setup), None) => {
             Game::with_turns_and_random(definitions, setup, &case.random_outcomes)
+        }
+        (Flow::BeginningTurns, Some(setup), None) => {
+            Game::with_beginning_turns(definitions, setup, &case.random_outcomes)
         }
         (Flow::Opening, None, Some(setup)) => Game::start(definitions, setup),
         _ => return Err("scenario must have exactly the setup required by its flow".into()),
@@ -214,6 +230,11 @@ fn checkpoint(game: &Game<'_>) -> Result<Checkpoint, String> {
         .transpose()
         .map_err(|e| e.to_string())?
         .flatten();
+    let siege_cast_prompt = actor
+        .map(|p| game.siege_cast_prompt(p))
+        .transpose()
+        .map_err(|e| e.to_string())?
+        .flatten();
     let resolution_prompt = actor
         .map(|p| game.resolution_prompt(p))
         .transpose()
@@ -240,7 +261,8 @@ fn checkpoint(game: &Game<'_>) -> Result<Checkpoint, String> {
         .map_err(|e| e.to_string())?
         .flatten();
     let priority_prompt = if let Some(actor) = actor.filter(|_| {
-        replacement_prompt.is_none()
+        siege_cast_prompt.is_none()
+            && replacement_prompt.is_none()
             && legend_prompt.is_none()
             && turn_prompt.is_none()
             && opening_prompt.is_none()
@@ -289,6 +311,7 @@ fn checkpoint(game: &Game<'_>) -> Result<Checkpoint, String> {
         .transpose()?
         .unwrap_or_default();
     Ok(Checkpoint {
+        siege_cast_prompt,
         sacrifice_activation_prompts,
         replacement_prompt,
         state_hash: hash(game.snapshot()).map_err(|e| e.to_string())?,
@@ -330,8 +353,13 @@ fn check(case: &Case, index: usize, game: &Game<'_>) -> Result<(), String> {
     Ok(())
 }
 pub fn verify(recording: &Recording, definitions: &Definitions) -> Result<(), String> {
-    if recording.schema != SCHEMA_VERSION
-        || recording.engine_source_hash != engine_source_hash()
+    if recording.schema != SCHEMA_VERSION {
+        return Err(format!(
+            "incompatible rules recording schema {}; expected {} (schema-41 evidence requires its frozen verifier)",
+            recording.schema, SCHEMA_VERSION
+        ));
+    }
+    if recording.engine_source_hash != engine_source_hash()
         || recording.content_hash != hash(definitions).map_err(|e| e.to_string())?
     {
         return Err("incompatible rules recording version, engine source, or content".into());
@@ -484,7 +512,7 @@ mod tests {
     fn replay_checks_priority_prompt_and_boundary_has_no_prompt() {
         let defs = mtg_cards::damage_scenario_definitions();
         let mut recording = execute(&case(), &defs).unwrap();
-        assert_eq!(recording.schema, 41);
+        assert_eq!(recording.schema, SCHEMA_VERSION);
         assert!(
             recording
                 .checkpoints
@@ -833,7 +861,7 @@ mod surveil_tests {
         case.assertions[0].hand_sizes = Some([1, 0]);
         let record = execute(&case, &defs).unwrap();
         verify(&record, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, SCHEMA_VERSION);
         assert_eq!(
             record.checkpoints[1]
                 .trigger_prompt
@@ -941,7 +969,7 @@ mod bauble_tests {
             let case: Case = serde_json::from_str(json).unwrap();
             let record = execute(&case, &defs).unwrap();
             verify(&record, &defs).unwrap();
-            assert_eq!(record.schema, 41);
+            assert_eq!(record.schema, SCHEMA_VERSION);
             let mut changed = record.clone();
             changed.schema = 13;
             assert!(verify(&changed, &defs).is_err());
@@ -1048,7 +1076,7 @@ mod cutter_tests {
             let case: Case = serde_json::from_str(json).unwrap();
             let record = execute(&case, &defs).unwrap();
             verify(&record, &defs).unwrap();
-            assert_eq!(record.schema, 41);
+            assert_eq!(record.schema, SCHEMA_VERSION);
             let mut changed = record.clone();
             changed.checkpoints[6].observations[0]
                 .turn
@@ -1108,7 +1136,7 @@ mod talent_tests {
             let case: Case = serde_json::from_str(input).unwrap();
             let record = execute(&case, &defs).unwrap();
             verify(&record, &defs).unwrap();
-            assert_eq!(record.schema, 41);
+            assert_eq!(record.schema, SCHEMA_VERSION);
             let mut altered = record.clone();
             let last = altered.checkpoints.last_mut().unwrap();
             last.observations[0]

@@ -1,0 +1,187 @@
+{
+  "status": "mechanic native evidence complete; parent acceptance pending",
+  "integrated_main": "0a996439",
+  "integration_commit": "bc6e1a506931c980593aef0dcda2784b563f8907",
+  "prior_stop_commit": "037c35fe9fc7a76db73bffa15031f8cf33ba3b92",
+  "production_runtime_changed_this_followup": false,
+  "rules_recording_schema": 42,
+  "native_trace_contract": 1,
+  "trace_kind": "test-only mechanic traces, not production rules recordings",
+  "comparison_receipt": "artifacts/m01/shared-comparison-03/comparison.json",
+  "comparison_sha256": "58126b0683f6ced6b96ddd0eded99ef582db5c3d53218d9a6855142a2f957da8",
+  "cases": [
+    {
+      "scenario": "blueBlackFixedObjects",
+      "exact": true,
+      "checkpoints": 9,
+      "candidate_sets": 108,
+      "input_scope": "Authored mechanic component comparison; not an upstream original translation or whole-card equivalence. Printed source/target characteristics and target predicates are compared. Predicate-only spell bodies are not executed. Veil targeting clause only; no draw or uncounterability."
+    },
+    {
+      "scenario": "partialMultiTarget",
+      "exact": true,
+      "checkpoints": 5,
+      "candidate_sets": 5,
+      "input_scope": "Authored exact normal-cost Pyrokinesis cast/resolution with an authored native red-hexproof component grant (not Veil printed text). Not an upstream original translation. Actual native card target allocation, cost and stack resolution."
+    }
+  ],
+  "native_receipts": {
+    "forge": "/home/aron/.t3/worktrees/Magic_AI/t3-23d15819-a85b2e2dd3f55e05/artifacts/m01/shared-native-01/runs/forge/seventh/receipt.json",
+    "xmage": "/home/aron/.t3/worktrees/Magic_AI/t3-23d15819-a85b2e2dd3f55e05/artifacts/m01/shared-native-01/runs/xmage/sixth/receipt.json"
+  },
+  "native_junit": {
+    "forge": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "xmage": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "pristine_original_files": {
+    "forge": 59604,
+    "xmage": 42395
+  },
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace"
+      ],
+      "exit_code": 0,
+      "passed": 628,
+      "receipt": "artifacts/m01/resume-final-01/workspace-exit.json",
+      "scope": "Same production runtime; before final test-only allocation-readback refinement. Cargo child exit 0 captured, irrespective of later host-shell status."
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-core",
+        "-p",
+        "mtg-policy",
+        "-p",
+        "mtg-replay"
+      ],
+      "environment": {
+        "MAGIC_M01_NATIVE_RUST": "/home/aron/.t3/worktrees/Magic_AI/t3-23d15819-a85b2e2dd3f55e05/artifacts/m01/shared-rust-03/results"
+      },
+      "exit_code": 0,
+      "passed": 264,
+      "log": "artifacts/m01/shared-rust-03/cargo.log",
+      "scope": "Final readback probe and all latest core/policy/replay tests."
+    },
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m01/resume-final-01/fmt.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/m01/resume-final-01/clippy.log"
+    },
+    {
+      "command": [
+        "bwrap",
+        "--ro-bind",
+        "/",
+        "/",
+        "--dev-bind",
+        "/dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--tmpfs",
+        "/tmp",
+        "--bind",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-23d15819-a85b2e2dd3f55e05",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-23d15819-a85b2e2dd3f55e05",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/artifacts",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-23d15819-a85b2e2dd3f55e05/artifacts",
+        "--ro-bind",
+        "/home/aron/Projects/Magic_AI/.tmp",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-23d15819-a85b2e2dd3f55e05/.tmp",
+        "--chdir",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-23d15819-a85b2e2dd3f55e05",
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "passed": 426,
+      "receipt": "artifacts/m01/resume-python-01/exit.json",
+      "scope": "Final integrated S02/C03/historical-source fixes; read-only historical inputs."
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_m01_native.py"
+      ],
+      "exit_code": 0,
+      "passed": 8,
+      "log": "artifacts/m01/m01-native-unit-02.log"
+    }
+  ],
+  "preservation": {
+    "old_schema41_originals_unchanged": true,
+    "prior_passes_unchanged": true,
+    "generic_native_source_patches": false,
+    "shared_tmp_and_artifacts": "read only",
+    "maven_source_and_cache": "ticket-local copies",
+    "subagents": false
+  },
+  "credits": {
+    "authored_shared_scenarios": 2,
+    "original_translations_added": 0,
+    "whole_card_or_deck_qualification": false
+  },
+  "report": "docs/M01_NATIVE.md",
+  "original_dispositions": "docs/M01.md#native-original-dispositions",
+  "remaining": "parent review/acceptance; explicitly deferred original companion/AI closure, no silent qualification waiver"
+}

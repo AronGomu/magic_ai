@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://magic.wizards.com/en/news/announcements/banned-and-restricted-march-23-2026",
+    "captured_at": "2026-11-16T19:30:19.312685+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "31a03fd4414b3272fb6b4daf45d38dc1cdde10f190cbfdd0018f3edac8628f55.json",
+    "sha256": "97a3a08faef6147a8af768138b4c2069eebb65decb8e1b0c560104d0d6e78c00",
+    "final_url": "https://magic.wizards.com/en/news/announcements/banned-and-restricted-march-23-2026"
+  },
+  {
+    "url": "https://magic.wizards.com/en/news/announcements/banned-and-restricted-may-18-2026",
+    "captured_at": "2026-11-16T19:30:22.144499+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "ed283ab9b25727b5e162400f3c894c8f93898b85f6aad2e98f7b26908c072dc0.json",
+    "sha256": "9df2209e475e2e7ec17b188e40a222ad1d02f4a03f12648d25e04ef05c3d8018",
+    "final_url": "https://magic.wizards.com/en/news/announcements/banned-and-restricted-may-18-2026"
+  },
+  {
+    "url": "https://magic.wizards.com/en/news/announcements/banned-and-restricted-june-29-2026",
+    "captured_at": "2026-11-16T19:30:23.672634+00:00",
+    "request_headers": {
+      "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (research corpus and reference verification)",
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "path": "4174f4527e95b63858aa858139376e8d960ce50fd786514ce3cd65333643f2bb.json",
+    "sha256": "36a7a0ec51237313c2bdafb65a321464e8d5e2d9ba981e57e34caf3a4b6dbb3a",
+    "final_url": "https://magic.wizards.com/en/news/announcements/banned-and-restricted-june-29-2026"
+  }
+]

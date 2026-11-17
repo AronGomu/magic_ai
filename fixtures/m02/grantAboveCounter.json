@@ -1,0 +1,135 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "m02-authored-grant-above-counter",
+  "source": {
+    "engine": "official-rules",
+    "revision": "2026-11-06",
+    "file": "data/rules/MagicCompRules-20261106.txt",
+    "method": "611.2c, 701.6, 514.2; authored mechanic fixture, not Loxodon translation",
+    "license": "Project-owned scenario; rules referenced"
+  },
+  "setup": {
+    "active": "One",
+    "life": [
+      20,
+      20
+    ],
+    "objects": [
+      {
+        "card": "damage",
+        "owner": "One",
+        "zone": "Hand"
+      },
+      {
+        "card": "counter",
+        "owner": "Two",
+        "zone": "Hand"
+      },
+      {
+        "card": "grant",
+        "owner": "One",
+        "zone": "Hand"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "actor": "One",
+      "action": {
+        "Cast": {
+          "spell": 1,
+          "target": {
+            "Player": "Two"
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": {
+        "Cast": {
+          "spell": 2,
+          "target": {
+            "Object": 4
+          },
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": {
+        "CastSpell": {
+          "spell": 3,
+          "payment": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    },
+    {
+      "actor": "One",
+      "action": "Pass"
+    },
+    {
+      "actor": "Two",
+      "action": "Pass"
+    }
+  ],
+  "assertions": [
+    {
+      "checkpoint": 11,
+      "life": [
+        20,
+        17
+      ],
+      "stack_size": 0,
+      "progress": "Active"
+    }
+  ]
+}

@@ -116,6 +116,7 @@ fn select(h: &mut Harness<'_, PlayApp>, ids: &[ObjectId]) {
 }
 #[test]
 fn native_controls_drive_a_complete_development_match_and_export_a_verified_replay() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let mut h = harness();
     let mut mulligan = false;
     let mut decisions = 0;
@@ -264,10 +265,31 @@ fn native_controls_drive_a_complete_development_match_and_export_a_verified_repl
         .unwrap();
         std::fs::write(dir.join("match-inputs.json"),serde_json::to_vec_pretty(&serde_json::json!({"ui_choices":decisions,"creature_casts":creature_casts,"damage_choices":damage_choices,"games":record.result.games,"interaction":"Accessibility clicks and numeric input through PlayApp; automated development fixture acceptance"})).unwrap()).unwrap();
     }
+    // Exercise the ordinary verified replay path after export, then return to
+    // the completed session and cancel it without retaining private/old choices.
+    click(&mut h, "Open replay");
+    let deadline = Instant::now() + Duration::from_secs(40);
+    while h.query_by_label("Follow every decision.").is_some()
+        || h.query_by_label("Verifying recording…").is_some()
+    {
+        assert!(Instant::now() < deadline, "exported replay did not load");
+        h.run_steps(2);
+        thread::sleep(Duration::from_millis(2));
+    }
+    assert!(h.query_by_label("Back to finished match").is_some());
+    capture(&mut h, "u02-exported-replay");
+    click(&mut h, "Back to finished match");
+    assert_eq!(h.state().update().state, State::Finished);
+    click(&mut h, "Cancel session");
+    assert!(h.state().update().frame.is_none());
+    assert!(!h.state().is_busy());
+    assert_eq!(h.state().update().saved.as_deref(), Some(path.as_path()));
+    assert!(path.exists(), "cancellation removed a published recording");
     std::fs::remove_file(path).unwrap();
 }
 #[test]
 fn live_inspector_toggle_and_cancel_work_in_a_narrow_window() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let mut h = harness();
     wait(&mut h);
     click(&mut h, "Play first");
@@ -287,4 +309,22 @@ fn live_inspector_toggle_and_cancel_work_in_a_narrow_window() {
     wait(&mut h);
     assert_eq!(h.state().update().state, State::Cancelled);
     assert!(h.state().update().saved.is_none());
+}
+
+#[test]
+fn cancellation_removes_human_controls_immediately() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
+    let mut h = harness();
+    wait(&mut h);
+    assert!(h.state().update().frame.is_some());
+    click(&mut h, "Cancel session");
+    assert_eq!(h.state().update().state, State::Cancelled);
+    assert!(h.state().update().frame.is_none());
+    assert!(!h.state().is_busy());
+    assert!(h.query_by_label("Session cancelled").is_some());
+    assert!(
+        h.query_by_role_and_label(Role::Button, "Save verified replay")
+            .is_none()
+    );
+    capture(&mut h, "u02-cancelled-choice");
 }

@@ -1,0 +1,12 @@
+{
+  "url": "https://api.scryfall.com/cards/007c828b-5854-41ac-9c18-f9d41c69ed33",
+  "request_headers": {
+    "User-Agent": "MagicAI-S02-CorpusAudit/1.0 (offline research corpus; contact via repository owner)",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept": "application/json",
+    "Connection": "keep-alive"
+  },
+  "status": 200,
+  "captured_at": "2026-11-16T19:28:47.323090+00:00",
+  "sha256": "bfbfdd8015ca932682f1aa343873cb08b5989581d50035c197454bd3c631d6c2"
+}

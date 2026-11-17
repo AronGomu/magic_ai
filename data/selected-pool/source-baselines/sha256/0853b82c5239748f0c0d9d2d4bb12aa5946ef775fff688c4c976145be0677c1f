@@ -1,0 +1,2131 @@
+//! Authoritative rules state, transactional decisions, turns and combat.
+//! Definitions represent supported mechanics, not a claim of full scoped decks.
+mod amass;
+mod zones;
+pub use zones::{
+    GraveyardReplacement, ReplacementId, ReplacementOption, ReplacementPlayer, ReplacementPrompt,
+};
+mod artifacts;
+pub use artifacts::{ArtifactAbility, ArtifactActivationPrompt};
+mod sacrifice;
+pub use sacrifice::{SacrificeAbility, SacrificeActivationPrompt};
+mod casting;
+mod definitions;
+mod destruction;
+mod life;
+mod permissions;
+mod phase_triggers;
+pub use definitions::Definitions;
+pub use permissions::ExilePlayPermission;
+pub use phase_triggers::{PhaseAbility, PhaseEvent, PhaseWatcher};
+mod legends;
+pub use legends::LegendPrompt;
+mod mana;
+mod named;
+mod named_search;
+pub use mana::{ManaAbility, ManaActivationCost, ManaPrompt};
+pub use named::{
+    NamedCardRestriction, nonmana_activation_restricted, spell_cost_with_restrictions,
+};
+mod divided;
+pub use divided::{DamageAllocation, DividedDamagePrompt};
+mod characteristics;
+use characteristics::creature_stats;
+pub use characteristics::{Condition, ConditionalCreatureEffect, CreatureAbilities, DamageAmount};
+mod classes;
+mod combat;
+mod combat_triggers;
+mod radiation;
+pub use combat_triggers::{CombatDamageAmount, CombatDamagePlayerAbility};
+pub use radiation::PlayerTriggeredAbility;
+mod control;
+mod deaths;
+mod devour;
+mod draws;
+mod mills;
+pub use deaths::{DeathSubject, DeathWatcher};
+pub use devour::DevourPrompt;
+pub use mills::{MillAbility, MillPlayer, MillSourceZone, MillWatcher};
+mod entries;
+pub use draws::{DrawPlayer, DrawWatcher};
+mod equipment;
+pub use casting::{AlternativeCost, AlternativePayment, AlternativePrompt, CastPayment, Color};
+pub use classes::{ClassLevel, ClassLevelPrompt};
+pub use entries::{EntryController, EntryWatcher};
+pub use equipment::EquipPrompt;
+mod lands;
+pub use lands::{ActivationPrompt, BasicLandType, LandActivationCost};
+mod opening;
+mod payments;
+pub use payments::HYBRID_COLORS;
+mod phyrexian;
+pub use phyrexian::{PhyrexianPayment, PhyrexianPrompt};
+mod replicate;
+mod resolution;
+pub use replicate::{ReplicatePrompt, total_cost as replicate_total_cost};
+mod triggers;
+mod turns;
+use crate::{ObjectId, Observation, Player, State, Zone};
+pub use combat::{
+    AttackPrompt, Block, BlockPrompt, Combat, DamageAssignment, DamagePortion, DamagePrompt,
+    DamageSource, Keyword,
+};
+pub use opening::{OpeningPrompt, OpeningSetup, OpeningStage, OpeningView};
+pub use resolution::{
+    Instruction, LookChoice, ResolutionChoice, ResolutionPrompt, ResolutionView, SpellTiming,
+};
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, BTreeSet};
+pub use triggers::{
+    CastFilter, CastTrigger, DelayedTrigger, EntryTrigger, StaticAbility, TriggerPrompt,
+    TriggerTargetPrompt, TriggeredAbility,
+};
+pub use turns::{DiscardPrompt, Step, TurnPrompt, TurnView};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub enum Mana {
+    White,
+    Blue,
+    Black,
+    Red,
+    Green,
+    Colorless,
+}
+impl Mana {
+    fn index(self) -> usize {
+        match self {
+            Self::White => 0,
+            Self::Blue => 1,
+            Self::Black => 2,
+            Self::Red => 3,
+            Self::Green => 4,
+            Self::Colorless => 5,
+        }
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub struct ManaCost {
+    /// Ordinary two-colored hybrid counts in HYBRID_COLORS order.
+    #[serde(default, skip_serializing_if = "payments::no_hybrid")]
+    pub hybrid: [u16; 10],
+    pub required: [u16; 6],
+    pub generic: u16,
+    /// Ordinary colored Phyrexian symbols in W/U/B/R/G order, separate from
+    /// non-Phyrexian required mana. Hybrid Phyrexian symbols are not modeled.
+    #[serde(default, skip_serializing_if = "phyrexian::no_symbols")]
+    pub phyrexian: [u16; 5],
+}
+impl ManaCost {
+    pub fn is_zero(&self) -> bool {
+        self.generic == 0 && self.required == [0; 6] && !self.has_phyrexian() && !self.has_hybrid()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Effect {
+    /// A targeted source ability; control changes preserve battlefield identity.
+    GainControlOfSource,
+    DamageThen {
+        amount: u16,
+        instructions: Vec<Instruction>,
+    },
+    /// Target a non-basic-land card in a graveyard; search its owner's zones.
+    SearchGraveyardCardName,
+    DestroyCreatureByManaValue {
+        maximum: u32,
+        revolt_maximum: u32,
+    },
+    RevealHandDiscardNonland {
+        life_loss: u16,
+    },
+    ExchangeControlOrSacrificeSource,
+    ReturnGraveyardSpell,
+    ReturnLegendaryCreature,
+    Equip,
+    Damage {
+        amount: u16,
+    },
+    /// Creature targets are implemented; planeswalker objects/loyalty remain unsupported.
+    DamageToCreatureOrPlaneswalker {
+        amount: DamageAmount,
+    },
+    Counter,
+    CounterNoncreatureAndExile,
+    CounterIfColor {
+        color: Color,
+    },
+    DestroyIfColor {
+        color: Color,
+    },
+    DestroyArtifact,
+    DamageCreature {
+        amount: u16,
+    },
+    CounterAbility,
+    CounterTriggeredOrColorless,
+    DestroyNonbasicLand,
+    ExileCreatureAndGainLife,
+    ReturnNonlandPermanentAndDrawIfControlled,
+    CounterUnlessPay {
+        amount: u16,
+    },
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub enum CardType {
+    Artifact,
+    Battle,
+    Creature,
+    Enchantment,
+    Instant,
+    Kindred,
+    Land,
+    Planeswalker,
+    Sorcery,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Stats {
+    Fixed {
+        power: i16,
+        toughness: i16,
+    },
+    GraveyardCardTypes {
+        power_offset: i16,
+        toughness_offset: i16,
+    },
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Target {
+    Player(Player),
+    Object(ObjectId),
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CreatureState {
+    pub object: ObjectId,
+    pub power: i32,
+    pub toughness: i32,
+    pub damage: u32,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Definition {
+    ManaLand {
+        ability: ManaAbility,
+    },
+    Enchantment {
+        #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+        static_abilities: BTreeSet<StaticAbility>,
+        cost: ManaCost,
+        enter_triggers: Vec<TriggeredAbility>,
+        cast_triggers: Vec<CastTrigger>,
+    },
+    ReplicateSpell {
+        cost: ManaCost,
+        timing: SpellTiming,
+        effect: Effect,
+        replicate: ManaCost,
+    },
+    /// Damage divided among creature targets, chosen before costs are paid.
+    DividedCreatureDamage {
+        cost: ManaCost,
+        timing: SpellTiming,
+        amount: u16,
+        minimum_targets: u16,
+        alternative: Option<AlternativeCost>,
+    },
+    ModalSpell {
+        cost: ManaCost,
+        timing: SpellTiming,
+        modes: Vec<Effect>,
+    },
+    Class {
+        cost: ManaCost,
+        enter_triggers: Vec<TriggeredAbility>,
+        levels: Vec<ClassLevel>,
+    },
+    Equipment {
+        cost: ManaCost,
+        equip_cost: ManaCost,
+        power: i16,
+        toughness: i16,
+        keywords: BTreeSet<Keyword>,
+        cast_triggers: Vec<CastTrigger>,
+    },
+    TokenCreature {
+        /// Additional printed types, such as Artifact or Enchantment.
+        #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+        additional_types: BTreeSet<CardType>,
+        stats: Stats,
+        colors: BTreeSet<Color>,
+        subtypes: BTreeSet<String>,
+        keywords: BTreeSet<Keyword>,
+        abilities: CreatureAbilities,
+    },
+    TargetedSpell {
+        cost: ManaCost,
+        timing: SpellTiming,
+        effect: Effect,
+    },
+    Artifact {
+        cost: ManaCost,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        mana_ability: Option<ManaAbility>,
+        #[serde(default)]
+        enter_triggers: Vec<TriggeredAbility>,
+        #[serde(default)]
+        static_abilities: BTreeSet<StaticAbility>,
+        ability: Option<ArtifactAbility>,
+    },
+    TriggeredLand {
+        types: BTreeSet<BasicLandType>,
+        enters_tapped: bool,
+        enter_triggers: Vec<TriggeredAbility>,
+    },
+    AlternativeInstant {
+        cost: ManaCost,
+        effect: Effect,
+        alternative: AlternativeCost,
+    },
+    /// A nonbasic land with a mana ability and a targeted activated ability.
+    ActivatedLand {
+        cost: LandActivationCost,
+        mana: Mana,
+        effect: Effect,
+    },
+    FetchLand {
+        types: BTreeSet<BasicLandType>,
+    },
+    TypedLand {
+        types: BTreeSet<BasicLandType>,
+    },
+    BasicLand {
+        mana: Mana,
+    },
+    Instant {
+        cost: ManaCost,
+        effect: Effect,
+    },
+    Spell {
+        cost: ManaCost,
+        timing: SpellTiming,
+        instructions: Vec<Instruction>,
+    },
+    CreatureFixture {
+        stats: Stats,
+    },
+    Creature {
+        /// Additional printed types, such as Artifact or Enchantment.
+        #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+        additional_types: BTreeSet<CardType>,
+        #[serde(default)]
+        abilities: CreatureAbilities,
+        cost: ManaCost,
+        stats: Stats,
+        keywords: BTreeSet<Keyword>,
+    },
+    /// Metadata only for out-of-pool reference fixtures; cannot be cast.
+    GraveyardFixture {
+        types: Vec<CardType>,
+    },
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SetupObject {
+    pub card: String,
+    pub owner: Player,
+    pub zone: Zone,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Setup {
+    pub active: Player,
+    pub life: [i32; 2],
+    pub objects: Vec<SetupObject>,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Spell {
+    pub object: ObjectId,
+    pub controller: Player,
+    pub kind: SpellKind,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum SpellKind {
+    /// Inherent player abilities have a stack identity but no source object.
+    PlayerTrigger {
+        ability: PlayerTriggeredAbility,
+    },
+    ReplicatedTargeted {
+        target: Target,
+        effect: Effect,
+        replicate_count: u16,
+    },
+    DividedCreatureDamage {
+        assignments: Vec<DamageAllocation>,
+    },
+    Modal {
+        mode: usize,
+        target: Target,
+        effect: Effect,
+    },
+    PendingTargetedTrigger {
+        source: ObjectId,
+        source_card: String,
+        effect: Effect,
+    },
+    TargetedTrigger {
+        source: ObjectId,
+        source_card: String,
+        target: Option<Target>,
+        effect: Effect,
+    },
+    TriggeredAbility {
+        source: ObjectId,
+        source_card: String,
+        instructions: Vec<Instruction>,
+    },
+    TargetedAbility {
+        source: ObjectId,
+        source_card: String,
+        target: Target,
+        effect: Effect,
+    },
+    Ability {
+        source: ObjectId,
+        source_card: String,
+        instructions: Vec<Instruction>,
+    },
+    Targeted {
+        target: Target,
+        effect: Effect,
+    },
+    Creature,
+    Permanent,
+    Instructions {
+        instructions: Vec<Instruction>,
+    },
+}
+impl SpellKind {
+    fn source(&self) -> Option<ObjectId> {
+        match self {
+            Self::PendingTargetedTrigger { source, .. }
+            | Self::TargetedTrigger { source, .. }
+            | Self::Ability { source, .. }
+            | Self::TriggeredAbility { source, .. }
+            | Self::TargetedAbility { source, .. } => Some(*source),
+            _ => None,
+        }
+    }
+    pub fn is_triggered_ability(&self) -> bool {
+        matches!(
+            self,
+            Self::PlayerTrigger { .. }
+                | Self::PendingTargetedTrigger { .. }
+                | Self::TargetedTrigger { .. }
+                | Self::TriggeredAbility { .. }
+        )
+    }
+    pub fn is_ability(&self) -> bool {
+        matches!(
+            self,
+            Self::PlayerTrigger { .. }
+                | Self::PendingTargetedTrigger { .. }
+                | Self::TargetedTrigger { .. }
+                | Self::Ability { .. }
+                | Self::TargetedAbility { .. }
+                | Self::TriggeredAbility { .. }
+        )
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Progress {
+    Active,
+    BeginningCombat,
+    Winner(Player),
+    Draw,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Snapshot {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    devour: Option<devour::Pending>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    exile_play_permissions: Vec<ExilePlayPermission>,
+    /// Creatures that have not been controlled since their controller's most recent turn began.
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    tap_unready: BTreeSet<ObjectId>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    replacement: Option<zones::Pending>,
+    #[serde(skip)]
+    zone_decisions: std::collections::VecDeque<zones::Decision>,
+    state: State,
+    active: Player,
+    mana: [[u16; 6]; 2],
+    stack: Vec<Spell>,
+    waiting_triggers: Vec<Spell>,
+    ordered_triggers: std::collections::VecDeque<Spell>,
+    delayed_triggers: Vec<DelayedTrigger>,
+    passes: u8,
+    damage: BTreeMap<ObjectId, u32>,
+    progress: Progress,
+    turn: Option<turns::TurnState>,
+    deathtouch_damage: BTreeSet<ObjectId>,
+    opening: Option<opening::OpeningState>,
+    game_random: Option<crate::RandomTape>,
+    resolving: Option<resolution::Resolution>,
+    failed_draw: [bool; 2],
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    legends: Option<legends::Pending>,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct View {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub exile_play_permissions: Vec<ExilePlayPermission>,
+    #[serde(default)]
+    pub permanent_left_battlefield_this_turn: [bool; 2],
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub named_card_restrictions: Vec<NamedCardRestriction>,
+    /// Public reveal during a resolving choice. Past knowledge belongs in the
+    /// decision history; this does not expose future draws or private looks.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub revealed_hand: Vec<crate::PublicObject>,
+    pub delayed_triggers: Vec<DelayedTrigger>,
+    pub state: Observation,
+    pub mana: [[u16; 6]; 2],
+    pub stack: Vec<Spell>,
+    pub creatures: Vec<CreatureState>,
+    pub progress: Progress,
+    pub turn: Option<TurnView>,
+    pub opening: Option<OpeningView>,
+    pub resolving: Option<ResolutionView>,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Action {
+    BeginOnBattlefield {
+        card: Option<ObjectId>,
+    },
+    ChooseReplacement {
+        effect: ReplacementId,
+    },
+    /// Explicit alternative plus additional mana, through the shared casting path.
+    CastPaid {
+        spell: ObjectId,
+        target: Target,
+        payment: CastPayment,
+    },
+    KeepLegend {
+        object: ObjectId,
+    },
+    CastReplicate {
+        spell: ObjectId,
+        target: Target,
+        times: u16,
+        payment: [u16; 6],
+    },
+    CastDividedDamage {
+        spell: ObjectId,
+        assignments: Vec<DamageAllocation>,
+        payment: CastPayment,
+    },
+    CastMode {
+        spell: ObjectId,
+        mode: usize,
+        target: Target,
+        payment: [u16; 6],
+    },
+    GainClassLevel {
+        source: ObjectId,
+        payment: [u16; 6],
+    },
+    ChooseTriggerTarget {
+        ability: ObjectId,
+        target: Option<Target>,
+    },
+    Equip {
+        source: ObjectId,
+        target: ObjectId,
+        payment: [u16; 6],
+    },
+    ActivateArtifact {
+        source: ObjectId,
+        target: Player,
+    },
+    ActivateSacrifice {
+        source: ObjectId,
+        sacrifice: ObjectId,
+        payment: [u16; 6],
+    },
+    OrderTriggers {
+        abilities: Vec<ObjectId>,
+    },
+    CastAlternative {
+        spell: ObjectId,
+        target: Target,
+        alternative: AlternativePayment,
+    },
+    ActivateLand {
+        source: ObjectId,
+        target: Target,
+    },
+    ActivateFetch {
+        source: ObjectId,
+    },
+    /// Legacy action name: activate a supported permanent's mana ability.
+    TapLand {
+        source: ObjectId,
+        mana: Mana,
+    },
+    CastSpell {
+        spell: ObjectId,
+        payment: [u16; 6],
+    },
+    Resolve {
+        choice: ResolutionChoice,
+    },
+    Mulligan {
+        take: bool,
+    },
+    Bottom {
+        cards: Vec<ObjectId>,
+    },
+    TapForMana {
+        source: ObjectId,
+    },
+    Cast {
+        spell: ObjectId,
+        target: Target,
+        payment: [u16; 6],
+    },
+    CastCreature {
+        spell: ObjectId,
+        payment: [u16; 6],
+    },
+    PlayLand {
+        land: ObjectId,
+    },
+    DeclareAttackers {
+        attackers: Vec<ObjectId>,
+    },
+    DeclareBlockers {
+        blocks: Vec<Block>,
+    },
+    AssignCombatDamage {
+        assignments: Vec<DamageAssignment>,
+    },
+    Discard {
+        cards: Vec<ObjectId>,
+    },
+    Pass,
+}
+/// First choose a source or spell. Targets and payment are requested separately;
+/// the engine never builds a Cartesian product of complete casting actions.
+/// This describes the implemented scenario slice, not all Magic actions.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PriorityPrompt {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub sacrifice_ability_sources: Vec<ObjectId>,
+    pub class_sources: Vec<ObjectId>,
+    pub equip_sources: Vec<ObjectId>,
+    pub artifact_ability_sources: Vec<ObjectId>,
+    pub actor: Player,
+    pub mana_sources: Vec<ObjectId>,
+    #[serde(default)]
+    pub fetch_sources: Vec<ObjectId>,
+    #[serde(default)]
+    pub targeted_ability_sources: Vec<ObjectId>,
+    /// Casts payable from the current pool. Mana abilities may be used first.
+    pub spells: Vec<ObjectId>,
+    #[serde(default)]
+    pub modal_spells: Vec<ObjectId>,
+    #[serde(default)]
+    pub divided_damage_spells: Vec<ObjectId>,
+    pub creature_spells: Vec<ObjectId>,
+    pub untargeted_spells: Vec<ObjectId>,
+    pub lands: Vec<ObjectId>,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CastPrompt {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub phyrexian: Option<PhyrexianPrompt>,
+    #[serde(default, skip_serializing_if = "ManaCost::is_zero")]
+    pub alternative_mana: ManaCost,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub replicate: Option<ReplicatePrompt>,
+    pub mana_payable: bool,
+    pub alternative: Option<AlternativePrompt>,
+    pub actor: Player,
+    pub spell: ObjectId,
+    pub targets: Vec<Target>,
+    pub cost: ManaCost,
+    pub available: [u16; 6],
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ModeOption {
+    pub index: usize,
+    pub effect: Effect,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ModalPrompt {
+    pub actor: Player,
+    pub spell: ObjectId,
+    pub modes: Vec<ModeOption>,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CostPrompt {
+    pub actor: Player,
+    pub spell: ObjectId,
+    pub cost: ManaCost,
+    pub available: [u16; 6],
+}
+pub type CreatureCastPrompt = CostPrompt;
+#[derive(Debug, thiserror::Error, PartialEq, Eq)]
+pub enum Error {
+    #[error("devour entry choice required")]
+    DevourRequired(Box<DevourPrompt>),
+    #[error("replacement effect choice required")]
+    ReplacementRequired(Box<ReplacementPrompt>),
+    #[error("unsupported scenario definition or setup: {0}")]
+    Unsupported(String),
+    #[error("actor does not have priority")]
+    Priority,
+    #[error("scenario has reached a boundary or game outcome")]
+    Finished,
+    #[error("unknown or stale object identity")]
+    Object,
+    #[error("object cannot be used for this action")]
+    IllegalObject,
+    #[error("invalid or insufficient mana payment")]
+    Payment,
+    #[error("illegal target")]
+    Target,
+    #[error("invalid spell mode")]
+    Mode,
+    #[error("state capacity exceeded")]
+    Capacity,
+    #[error("a turn-based decision is required before priority actions")]
+    PendingDecision,
+    #[error("action is not allowed at this time")]
+    Timing,
+    #[error("illegal turn-based decision")]
+    Choice,
+    #[error("invalid or exhausted game random-outcome tape: {0}")]
+    Random(String),
+}
+/// Immutable definitions are supplied by mtg-cards; decisions stay in-process.
+pub struct Game<'a> {
+    definitions: &'a Definitions,
+    snapshot: Snapshot,
+}
+impl<'a> Game<'a> {
+    pub fn new(definitions: &'a Definitions, setup: &Setup) -> Result<Self, Error> {
+        if setup.life.iter().any(|life| *life <= 0) {
+            return Err(Error::Unsupported("initial life must be positive".into()));
+        }
+        let mut state = State {
+            life: setup.life,
+            priority: setup.active,
+            ..State::default()
+        };
+        for entry in &setup.objects {
+            if !definitions.contains_key(&entry.card) {
+                return Err(Error::Unsupported(entry.card.clone()));
+            }
+            if entry.zone == Zone::Stack {
+                return Err(Error::Unsupported(
+                    "initial stack objects require spell context".into(),
+                ));
+            }
+            if entry.zone == Zone::Battlefield && definitions[&entry.card].chooses_card_name() {
+                return Err(Error::Unsupported("initial named permanents require an entry choice; cast the card in the scenario".into()));
+            }
+            if entry.zone == Zone::Battlefield
+                && !matches!(
+                    definitions[&entry.card],
+                    Definition::BasicLand { .. }
+                        | Definition::TokenCreature { .. }
+                        | Definition::Enchantment { .. }
+                        | Definition::Class { .. }
+                        | Definition::Equipment { .. }
+                        | Definition::Artifact { .. }
+                        | Definition::ManaLand { .. }
+                        | Definition::TypedLand { .. }
+                        | Definition::TriggeredLand { .. }
+                        | Definition::FetchLand { .. }
+                        | Definition::ActivatedLand { .. }
+                        | Definition::CreatureFixture { .. }
+                        | Definition::Creature { .. }
+                )
+            {
+                return Err(Error::Unsupported("nonpermanent on battlefield".into()));
+            }
+            if matches!(
+                definitions[&entry.card],
+                Definition::GraveyardFixture { .. }
+            ) && entry.zone != Zone::Graveyard
+            {
+                return Err(Error::Unsupported(
+                    "fixture-only card must stay in graveyard".into(),
+                ));
+            }
+            let token = matches!(definitions[&entry.card], Definition::TokenCreature { .. });
+            if token && entry.zone != Zone::Battlefield {
+                return Err(Error::Unsupported(
+                    "token fixture must start on battlefield".into(),
+                ));
+            }
+            let id = state
+                .insert(entry.card.clone(), entry.owner, entry.zone)
+                .map_err(|_| Error::Capacity)?;
+            state.objects.get_mut(&id).unwrap().token = token;
+        }
+        let mut game = Self {
+            definitions,
+            snapshot: Snapshot {
+                devour: None,
+                exile_play_permissions: vec![],
+                tap_unready: BTreeSet::new(),
+                replacement: None,
+                zone_decisions: Default::default(),
+                state,
+                active: setup.active,
+                mana: [[0; 6]; 2],
+                stack: vec![],
+                waiting_triggers: vec![],
+                ordered_triggers: Default::default(),
+                delayed_triggers: vec![],
+                passes: 0,
+                damage: BTreeMap::new(),
+                progress: Progress::Active,
+                turn: None,
+                deathtouch_damage: BTreeSet::new(),
+                opening: None,
+                game_random: None,
+                resolving: None,
+                failed_draw: [false; 2],
+                legends: None,
+            },
+        };
+        state_based_actions(game.definitions, &mut game.snapshot)?;
+        Ok(game)
+    }
+    pub fn snapshot(&self) -> &Snapshot {
+        &self.snapshot
+    }
+    pub fn observe(&self, actor: Player) -> View {
+        View {
+            exile_play_permissions: self.snapshot.exile_play_permissions.clone(),
+            permanent_left_battlefield_this_turn: self
+                .snapshot
+                .state
+                .permanent_left_battlefield_this_turn,
+            named_card_restrictions: named::restrictions(self.definitions, &self.snapshot),
+            revealed_hand: resolution::revealed_hand(&self.snapshot),
+            delayed_triggers: self.snapshot.delayed_triggers.clone(),
+            state: self.snapshot.state.observe(actor),
+            mana: self.snapshot.mana,
+            stack: self.snapshot.stack.clone(),
+            creatures: self
+                .snapshot
+                .state
+                .objects
+                .keys()
+                .filter_map(|id| {
+                    creature_stats(self.definitions, &self.snapshot.state, *id).map(
+                        |(power, toughness)| CreatureState {
+                            object: *id,
+                            power,
+                            toughness,
+                            damage: *self.snapshot.damage.get(id).unwrap_or(&0),
+                        },
+                    )
+                })
+                .collect(),
+            progress: self.snapshot.progress.clone(),
+            turn: self
+                .snapshot
+                .turn
+                .as_ref()
+                .filter(|_| self.snapshot.opening.is_none())
+                .map(|turn| turn.view(self.snapshot.active)),
+            opening: self.snapshot.opening.as_ref().map(|o| o.view()),
+            resolving: self.snapshot.resolving.as_ref().map(|r| {
+                let mut view = r.view();
+                if let Some(p) = &self.snapshot.devour {
+                    view.decision_actor = p.prompt.actor;
+                }
+                view
+            }),
+        }
+    }
+    /// Prompts reveal only the priority player's hand and public objects.
+    /// A stale prompt is never authorization: `act` revalidates the entire action.
+    pub fn priority_prompt(&self, actor: Player) -> Result<PriorityPrompt, Error> {
+        self.require_priority(actor)?;
+        let mut prompt = PriorityPrompt {
+            sacrifice_ability_sources: vec![],
+            class_sources: vec![],
+            equip_sources: vec![],
+            artifact_ability_sources: vec![],
+            actor,
+            mana_sources: vec![],
+            fetch_sources: vec![],
+            targeted_ability_sources: vec![],
+            spells: vec![],
+            modal_spells: vec![],
+            divided_damage_spells: vec![],
+            creature_spells: vec![],
+            untargeted_spells: vec![],
+            lands: vec![],
+        };
+        for (id, object) in &self.snapshot.state.objects {
+            if self.sacrifice_activation_prompt(actor, *id).is_ok() {
+                prompt.sacrifice_ability_sources.push(*id);
+            }
+            if self.class_level_prompt(actor, *id).is_ok() {
+                prompt.class_sources.push(*id);
+            }
+            if self
+                .equip_prompt(actor, *id)
+                .is_ok_and(|p| !p.targets.is_empty())
+            {
+                prompt.equip_sources.push(*id);
+            }
+            if matches!(
+                self.definitions[&object.card],
+                Definition::Artifact { .. }
+                    | Definition::Enchantment { .. }
+                    | Definition::Class { .. }
+                    | Definition::Equipment { .. }
+            ) {
+                if self.artifact_activation_prompt(actor, *id).is_ok() {
+                    prompt.artifact_ability_sources.push(*id);
+                }
+                if self.spell_cast_prompt(actor, *id).is_ok() {
+                    prompt.untargeted_spells.push(*id);
+                }
+            }
+            if matches!(
+                self.definitions[&object.card],
+                Definition::ActivatedLand { .. }
+            ) && self
+                .activation_prompt(actor, *id)
+                .is_ok_and(|p| !p.targets.is_empty())
+            {
+                prompt.targeted_ability_sources.push(*id);
+            }
+            match &self.definitions[&object.card] {
+                Definition::FetchLand { .. }
+                    if object.zone == Zone::Battlefield
+                        && object.controller == actor
+                        && !object.tapped
+                        && self.snapshot.turn.is_some()
+                        && self.snapshot.state.life[actor.index()] >= 1
+                        && named::require_nonmana_activation(
+                            self.definitions,
+                            &self.snapshot,
+                            *id,
+                        )
+                        .is_ok() =>
+                {
+                    prompt.fetch_sources.push(*id);
+                }
+
+                Definition::Artifact { .. }
+                | Definition::ManaLand { .. }
+                | Definition::TypedLand { .. }
+                | Definition::TriggeredLand { .. }
+                | Definition::ActivatedLand { .. }
+                    if self.mana_prompt(actor, *id).is_ok() =>
+                {
+                    prompt.mana_sources.push(*id);
+                }
+                Definition::BasicLand { mana }
+                    if object.zone == Zone::Battlefield
+                        && object.controller == actor
+                        && !object.tapped
+                        && self.snapshot.mana[actor.index()][mana.index()] < u16::MAX =>
+                {
+                    prompt.mana_sources.push(*id);
+                }
+                Definition::ReplicateSpell { .. }
+                | Definition::Instant { .. }
+                | Definition::AlternativeInstant { .. }
+                | Definition::TargetedSpell { .. }
+                    if permissions::require_origin(&self.snapshot, actor, *id).is_ok()
+                        && self
+                            .cast_prompt(actor, *id)
+                            .is_ok_and(|p| !p.targets.is_empty()) =>
+                {
+                    prompt.spells.push(*id);
+                }
+                Definition::DividedCreatureDamage { .. }
+                    if self.divided_damage_prompt(actor, *id).is_ok() =>
+                {
+                    prompt.divided_damage_spells.push(*id);
+                }
+                Definition::ModalSpell { .. }
+                    if self
+                        .modal_prompt(actor, *id)
+                        .is_ok_and(|p| !p.modes.is_empty()) =>
+                {
+                    prompt.modal_spells.push(*id);
+                }
+                Definition::Creature { .. } if self.creature_cast_prompt(actor, *id).is_ok() => {
+                    prompt.creature_spells.push(*id);
+                }
+                Definition::Spell { .. } if self.spell_cast_prompt(actor, *id).is_ok() => {
+                    prompt.untargeted_spells.push(*id);
+                }
+                Definition::BasicLand { .. }
+                | Definition::ManaLand { .. }
+                | Definition::TypedLand { .. }
+                | Definition::TriggeredLand { .. }
+                | Definition::FetchLand { .. }
+                | Definition::ActivatedLand { .. }
+                    if permissions::require_origin(&self.snapshot, actor, *id).is_ok()
+                        && turns::can_play_land(&self.snapshot, actor) =>
+                {
+                    prompt.lands.push(*id);
+                }
+                _ => {}
+            }
+        }
+        Ok(prompt)
+    }
+    fn require_priority(&self, actor: Player) -> Result<(), Error> {
+        if self.snapshot.progress != Progress::Active {
+            return Err(Error::Finished);
+        }
+        if self.snapshot.replacement.is_some()
+            || self.snapshot.devour.is_some()
+            || self.snapshot.legends.is_some()
+            || self.snapshot.opening.is_some()
+            || self.snapshot.resolving.is_some()
+            || !self.snapshot.waiting_triggers.is_empty()
+            || !self.snapshot.ordered_triggers.is_empty()
+        {
+            return Err(Error::PendingDecision);
+        }
+        if self.snapshot.state.priority != actor {
+            return Err(Error::Priority);
+        }
+        if self
+            .snapshot
+            .turn
+            .as_ref()
+            .is_some_and(|turn| turn.pending.is_some())
+        {
+            return Err(Error::PendingDecision);
+        }
+        Ok(())
+    }
+    /// Validate and execute transactionally. Copying is intentional until profiling
+    /// justifies a different rollback representation.
+    pub fn act(&mut self, actor: Player, action: &Action) -> Result<(), Error> {
+        zones::act(self, actor, action)
+    }
+    fn apply(&mut self, actor: Player, action: &Action) -> Result<(), Error> {
+        if let Action::KeepLegend { object } = action {
+            return legends::choose(self.definitions, &mut self.snapshot, actor, *object);
+        }
+        if self.snapshot.legends.is_some() {
+            return Err(Error::PendingDecision);
+        }
+        if let Action::ChooseTriggerTarget { ability, target } = action {
+            return triggers::choose_target(
+                self.definitions,
+                &mut self.snapshot,
+                actor,
+                *ability,
+                *target,
+            );
+        }
+        if let Action::OrderTriggers { abilities } = action {
+            return triggers::choose(&mut self.snapshot, actor, abilities);
+        }
+        if let Action::Resolve { choice } = action {
+            return resolution::choose(self.definitions, &mut self.snapshot, actor, choice);
+        }
+        if matches!(
+            action,
+            Action::Mulligan { .. } | Action::Bottom { .. } | Action::BeginOnBattlefield { .. }
+        ) {
+            return opening::apply_choice(self.definitions, &mut self.snapshot, actor, action);
+        }
+        if matches!(
+            action,
+            Action::DeclareAttackers { .. }
+                | Action::DeclareBlockers { .. }
+                | Action::AssignCombatDamage { .. }
+                | Action::Discard { .. }
+        ) {
+            return turns::apply_choice(self.definitions, &mut self.snapshot, actor, action);
+        }
+        self.require_priority(actor)?;
+        let s = &mut self.snapshot;
+        match action {
+            Action::ChooseReplacement { .. } | Action::BeginOnBattlefield { .. } => {
+                return Err(Error::Choice);
+            }
+            Action::GainClassLevel { source, payment } => {
+                classes::activate(self.definitions, s, actor, *source, payment)?
+            }
+            Action::Equip {
+                source,
+                target,
+                payment,
+            } => equipment::activate(self.definitions, s, actor, *source, *target, payment)?,
+            Action::ActivateArtifact { source, target } => {
+                artifacts::activate(self.definitions, s, actor, *source, *target)?
+            }
+            Action::ActivateSacrifice {
+                source,
+                sacrifice,
+                payment,
+            } => sacrifice::activate(self.definitions, s, actor, *source, *sacrifice, payment)?,
+            Action::ActivateLand { source, target } => {
+                lands::activate(self.definitions, s, actor, *source, *target)?
+            }
+            Action::ActivateFetch { source } => lands::fetch(self.definitions, s, actor, *source)?,
+            Action::TapLand { source, mana } => {
+                mana::activate(self.definitions, s, actor, *source, *mana)?;
+                s.passes = 0;
+            }
+            Action::TapForMana { source } => {
+                let object = s.state.objects.get_mut(source).ok_or(Error::Object)?;
+                if object.zone != Zone::Battlefield || object.controller != actor || object.tapped {
+                    return Err(Error::IllegalObject);
+                }
+                let Definition::BasicLand { mana } = self.definitions[&object.card] else {
+                    return Err(Error::IllegalObject);
+                };
+                let pool = &mut s.mana[actor.index()][mana.index()];
+                *pool = pool.checked_add(1).ok_or(Error::Capacity)?;
+                object.tapped = true;
+                s.passes = 0;
+            }
+            Action::CastPaid {
+                spell,
+                target,
+                payment,
+            } => casting::cast_paid(self.definitions, s, actor, *spell, *target, payment)?,
+            Action::Cast {
+                spell,
+                target,
+                payment,
+            } => casting::cast(
+                self.definitions,
+                s,
+                actor,
+                *spell,
+                *target,
+                Some(payment),
+                None,
+            )?,
+            Action::CastReplicate {
+                spell,
+                target,
+                times,
+                payment,
+            } => {
+                replicate::cast(self.definitions, s, actor, *spell, *target, *times, payment)?;
+            }
+            Action::CastDividedDamage {
+                spell,
+                assignments,
+                payment,
+            } => {
+                divided::cast(self.definitions, s, actor, *spell, assignments, payment)?;
+            }
+            Action::CastMode {
+                spell,
+                mode,
+                target,
+                payment,
+            } => casting::cast_mode(self.definitions, s, actor, *spell, *mode, *target, payment)?,
+            Action::CastAlternative {
+                spell,
+                target,
+                alternative,
+            } => casting::cast(
+                self.definitions,
+                s,
+                actor,
+                *spell,
+                *target,
+                None,
+                Some(alternative),
+            )?,
+            Action::PlayLand { land } => turns::play_land(self.definitions, s, actor, *land)?,
+            Action::CastCreature { spell, payment } => {
+                turns::cast_creature(self.definitions, s, actor, *spell, payment)?
+            }
+            Action::CastSpell { spell, payment } => {
+                resolution::cast(self.definitions, s, actor, *spell, payment)?
+            }
+            Action::Pass => {
+                s.passes += 1;
+                if s.passes == 1 {
+                    s.state.priority = actor.opponent();
+                    return Ok(());
+                }
+                s.passes = 0;
+                if let Some(mut spell) = s.stack.pop() {
+                    if let SpellKind::Targeted {
+                        target,
+                        effect: Effect::CounterUnlessPay { amount },
+                    }
+                    | SpellKind::ReplicatedTargeted {
+                        target,
+                        effect: Effect::CounterUnlessPay { amount },
+                        ..
+                    }
+                    | SpellKind::Modal {
+                        target,
+                        effect: Effect::CounterUnlessPay { amount },
+                        ..
+                    }
+                    | SpellKind::TargetedAbility {
+                        target,
+                        effect: Effect::CounterUnlessPay { amount },
+                        ..
+                    }
+                    | SpellKind::TargetedTrigger {
+                        target: Some(target),
+                        effect: Effect::CounterUnlessPay { amount },
+                        ..
+                    } = &spell.kind
+                        && spell_target(self.definitions, s, &Effect::Counter, *target)
+                    {
+                        let Target::Object(target) = *target else {
+                            unreachable!()
+                        };
+                        let instruction = Instruction::CounterUnlessPay {
+                            target,
+                            amount: *amount,
+                        };
+                        return resolution::begin(self.definitions, s, spell, vec![instruction]);
+                    }
+                    if let SpellKind::TargetedTrigger {
+                        source,
+                        target,
+                        effect: Effect::ExchangeControlOrSacrificeSource,
+                        ..
+                    } = &spell.kind
+                    {
+                        control::exchange_or_sacrifice(
+                            self.definitions,
+                            s,
+                            spell.controller,
+                            *source,
+                            *target,
+                        )?;
+                        state_based_actions(self.definitions, s)?;
+                        s.state.priority = s.active;
+                        return Ok(());
+                    }
+                    let is_ability = spell.kind.is_ability();
+                    let ability_source = spell.kind.source();
+                    let resolving_spell = spell.clone();
+                    if let SpellKind::TargetedTrigger { target, effect, .. } = &spell.kind {
+                        spell.kind = SpellKind::Targeted {
+                            target: target.ok_or(Error::Target)?,
+                            effect: effect.clone(),
+                        };
+                    }
+                    match spell.kind {
+                        SpellKind::PlayerTrigger {
+                            ability: PlayerTriggeredAbility::Radiation,
+                        } => {
+                            return resolution::begin(
+                                self.definitions,
+                                s,
+                                spell,
+                                vec![Instruction::Radiation],
+                            );
+                        }
+                        SpellKind::Targeted { target, effect }
+                        | SpellKind::ReplicatedTargeted { target, effect, .. }
+                        | SpellKind::Modal { target, effect, .. }
+                        | SpellKind::TargetedAbility { target, effect, .. } => {
+                            if spell_target(self.definitions, s, &effect, target) {
+                                match effect {
+                                    Effect::DamageThen {
+                                        amount,
+                                        mut instructions,
+                                    } => {
+                                        instructions
+                                            .insert(0, Instruction::Damage { target, amount });
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            instructions,
+                                        );
+                                    }
+                                    Effect::SearchGraveyardCardName => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        let object = &s.state.objects[&id];
+                                        let instruction = Instruction::SearchNameAndExile {
+                                            player: object.owner,
+                                            name: object.card.clone(),
+                                        };
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![instruction],
+                                        );
+                                    }
+                                    Effect::RevealHandDiscardNonland { life_loss } => {
+                                        let Target::Player(player) = target else {
+                                            unreachable!()
+                                        };
+                                        // Keep the source on the stack until both instructions
+                                        // finish, including when there is no eligible discard.
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![
+                                                Instruction::RevealHandDiscardNonland { player },
+                                                Instruction::LoseLife { amount: life_loss },
+                                            ],
+                                        );
+                                    }
+                                    Effect::GainControlOfSource => {
+                                        let Target::Player(player) = target else {
+                                            unreachable!()
+                                        };
+                                        let source = ability_source.ok_or_else(|| {
+                                            Error::Unsupported(
+                                                "control change requires an ability source".into(),
+                                            )
+                                        })?;
+                                        control::gain(s, source, player);
+                                    }
+                                    Effect::ExchangeControlOrSacrificeSource => {
+                                        return Err(Error::Unsupported(
+                                            "control exchange requires a source trigger".into(),
+                                        ));
+                                    }
+                                    Effect::ReturnGraveyardSpell => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        if s.state.objects[&id].owner == spell.controller {
+                                            zones::move_object(
+                                                self.definitions,
+                                                s,
+                                                id,
+                                                Zone::Hand,
+                                            )?;
+                                        }
+                                    }
+                                    Effect::Equip => {
+                                        if let (Some(source), Target::Object(target)) =
+                                            (ability_source, target)
+                                            && s.state.objects[&target].controller
+                                                == spell.controller
+                                        {
+                                            equipment::attach(self.definitions, s, source, target);
+                                        }
+                                    }
+                                    Effect::CounterUnlessPay { .. } => {
+                                        unreachable!("handled by resumable resolution")
+                                    }
+                                    Effect::Damage { amount } => {
+                                        deal_damage(s, target, u32::from(amount))?
+                                    }
+                                    Effect::DamageCreature { amount } => {
+                                        deal_damage(s, target, u32::from(amount))?
+                                    }
+                                    Effect::DestroyArtifact
+                                    | Effect::DestroyIfColor { .. }
+                                    | Effect::DestroyCreatureByManaValue { .. } => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        let applies = match effect {
+                                            Effect::DestroyCreatureByManaValue {
+                                                maximum,
+                                                revolt_maximum,
+                                            } => {
+                                                let limit =
+                                                    if s.state.permanent_left_battlefield_this_turn
+                                                        [spell.controller.index()]
+                                                    {
+                                                        revolt_maximum
+                                                    } else {
+                                                        maximum
+                                                    };
+                                                self.definitions[&s.state.objects[&id].card]
+                                                    .mana_value()
+                                                    <= limit
+                                            }
+                                            Effect::DestroyIfColor { color } => self.definitions
+                                                [&s.state.objects[&id].card]
+                                                .colors()
+                                                .contains(&color),
+                                            _ => true,
+                                        };
+                                        if applies {
+                                            destruction::destroy(self.definitions, s, &[id])?;
+                                        }
+                                    }
+                                    Effect::DamageToCreatureOrPlaneswalker { amount } => {
+                                        // CR 608.2h: evaluate now, while the resolving spell is
+                                        // still on the stack and before its own graveyard move.
+                                        let damage = amount.evaluate(
+                                            self.definitions,
+                                            &s.state,
+                                            spell.controller,
+                                        );
+                                        deal_damage(s, target, u32::from(damage))?;
+                                    }
+                                    Effect::ReturnNonlandPermanentAndDrawIfControlled => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        // Check controller while the target is still a permanent.
+                                        // The zone change resets it to its owner (CR 400.7, 608.2h).
+                                        let controlled =
+                                            s.state.objects[&id].controller == spell.controller;
+                                        zones::move_object(self.definitions, s, id, Zone::Hand)?;
+                                        s.damage.remove(&id);
+                                        s.deathtouch_damage.remove(&id);
+                                        if controlled {
+                                            resolution::draw_cards(
+                                                self.definitions,
+                                                s,
+                                                spell.controller,
+                                                1,
+                                            )?;
+                                        }
+                                    }
+                                    Effect::ReturnLegendaryCreature => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        zones::move_object(self.definitions, s, id, Zone::Hand)?;
+                                        s.damage.remove(&id);
+                                        s.deathtouch_damage.remove(&id);
+                                    }
+                                    Effect::ExileCreatureAndGainLife => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        // Capture battlefield characteristics and controller before
+                                        // zone change resets identity/controller (CR 608.2h).
+                                        let (power, _) =
+                                            creature_stats(self.definitions, &s.state, id)
+                                                .ok_or(Error::Target)?;
+                                        let controller = s.state.objects[&id].controller;
+                                        zones::move_object(self.definitions, s, id, Zone::Exile)?;
+                                        s.damage.remove(&id);
+                                        life::gain(
+                                            self.definitions,
+                                            s,
+                                            controller,
+                                            power.max(0) as u32,
+                                        )?;
+                                    }
+                                    Effect::DestroyNonbasicLand => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        destruction::destroy(self.definitions, s, &[id])?;
+                                    }
+                                    Effect::Counter
+                                    | Effect::CounterTriggeredOrColorless
+                                    | Effect::CounterAbility
+                                    | Effect::CounterNoncreatureAndExile => {
+                                        counter_target(self.definitions, s, target, &effect)?;
+                                    }
+                                    Effect::CounterIfColor { .. } => {
+                                        counter_target(self.definitions, s, target, &effect)?;
+                                    }
+                                }
+                            }
+                            if !is_ability {
+                                zones::move_object(
+                                    self.definitions,
+                                    s,
+                                    spell.object,
+                                    Zone::Graveyard,
+                                )?;
+                            }
+                        }
+                        SpellKind::TargetedTrigger { .. }
+                        | SpellKind::PendingTargetedTrigger { .. } => {
+                            return Err(Error::PendingDecision);
+                        }
+                        SpellKind::DividedCreatureDamage { assignments } => {
+                            divided::resolve(self.definitions, s, &assignments)?;
+                            zones::move_object(self.definitions, s, spell.object, Zone::Graveyard)?;
+                        }
+                        SpellKind::Creature | SpellKind::Permanent => {
+                            if self.definitions[&s.state.objects[&spell.object].card]
+                                .chooses_card_name()
+                                || devour::has(
+                                    &self.definitions[&s.state.objects[&spell.object].card],
+                                )
+                            {
+                                return resolution::begin(
+                                    self.definitions,
+                                    s,
+                                    spell,
+                                    vec![Instruction::EnterPermanent],
+                                );
+                            }
+                            triggers::enter_battlefield(self.definitions, s, spell.object)?;
+                        }
+                        SpellKind::Instructions { ref instructions }
+                        | SpellKind::TriggeredAbility {
+                            ref instructions, ..
+                        }
+                        | SpellKind::Ability {
+                            ref instructions, ..
+                        } => {
+                            let instructions = instructions.clone();
+                            return resolution::begin(self.definitions, s, spell, instructions);
+                        }
+                    }
+                    state_based_actions(self.definitions, s)?;
+                    s.state.priority = s.active;
+                } else {
+                    s.mana = [[0; 6]; 2];
+                    if s.turn.is_some() {
+                        turns::advance(self.definitions, s)?;
+                    } else {
+                        s.progress = Progress::BeginningCombat;
+                    }
+                }
+            }
+            Action::DeclareAttackers { .. }
+            | Action::DeclareBlockers { .. }
+            | Action::AssignCombatDamage { .. }
+            | Action::Discard { .. }
+            | Action::Mulligan { .. }
+            | Action::Bottom { .. } => unreachable!("handled before priority"),
+            Action::KeepLegend { .. }
+            | Action::ChooseTriggerTarget { .. }
+            | Action::OrderTriggers { .. }
+            | Action::Resolve { .. } => {
+                unreachable!("handled before priority")
+            }
+        }
+        Ok(())
+    }
+}
+fn can_pay(cost: &ManaCost, available: &[u16; 6]) -> bool {
+    cost.mana_payment(*available).is_some()
+}
+fn legal_target(definitions: &Definitions, state: &State, target: Target) -> bool {
+    match target {
+        Target::Player(_) => true,
+        Target::Object(id) => creature_stats(definitions, state, id).is_some(),
+    }
+}
+fn counter_target(
+    definitions: &Definitions,
+    s: &mut Snapshot,
+    target: Target,
+    effect: &Effect,
+) -> Result<(), Error> {
+    let Target::Object(id) = target else {
+        return Err(Error::Target);
+    };
+    if let Effect::CounterIfColor { color } = effect
+        && !definitions[&s.state.objects.get(&id).ok_or(Error::Target)?.card]
+            .colors()
+            .contains(color)
+    {
+        return Ok(());
+    }
+    let index = s
+        .stack
+        .iter()
+        .position(|spell| spell.object == id)
+        .ok_or(Error::Target)?;
+    let removed = s.stack.remove(index);
+    if !removed.kind.is_ability() {
+        zones::move_object(
+            definitions,
+            s,
+            id,
+            if *effect == Effect::CounterNoncreatureAndExile {
+                Zone::Exile
+            } else {
+                Zone::Graveyard
+            },
+        )?;
+    }
+    Ok(())
+}
+fn spell_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, target: Target) -> bool {
+    match effect {
+        Effect::SearchGraveyardCardName => named_search::legal_target(definitions, s, target),
+        Effect::RevealHandDiscardNonland { .. } | Effect::GainControlOfSource => {
+            matches!(target, Target::Player(_))
+        }
+        Effect::ReturnLegendaryCreature => matches!(target, Target::Object(id)
+            if creature_stats(definitions, &s.state, id).is_some()
+            && s.state.objects.get(&id).is_some_and(|o| definitions.is_legendary(&o.card))),
+        Effect::ReturnGraveyardSpell => {
+            matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && !o.token && !o.spell_copy && characteristics::card_types(&definitions[&o.card]).iter().any(|t| matches!(t, CardType::Instant | CardType::Sorcery))))
+        }
+        Effect::Damage { .. } | Effect::DamageThen { .. } => {
+            legal_target(definitions, &s.state, target)
+        }
+        Effect::Equip
+        | Effect::DestroyCreatureByManaValue { .. }
+        | Effect::ExchangeControlOrSacrificeSource
+        | Effect::DamageCreature { .. }
+        | Effect::DamageToCreatureOrPlaneswalker { .. }
+        | Effect::ExileCreatureAndGainLife => {
+            matches!(target, Target::Object(id)
+            if creature_stats(definitions, &s.state, id).is_some())
+        }
+        Effect::ReturnNonlandPermanentAndDrawIfControlled => matches!(target,Target::Object(id)
+            if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield
+                && !characteristics::card_types(&definitions[&o.card]).contains(&CardType::Land))),
+        Effect::DestroyNonbasicLand => matches!(target, Target::Object(id)
+            if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Battlefield
+                && definitions[&o.card].is_nonbasic_land())),
+        Effect::DestroyArtifact => {
+            matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield && characteristics::card_types(&definitions[&o.card]).contains(&CardType::Artifact)))
+        }
+        // Blasts target any permanent; their color condition is checked only on resolution.
+        Effect::DestroyIfColor { .. } => {
+            matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield))
+        }
+        Effect::CounterTriggeredOrColorless => {
+            matches!(target, Target::Object(id) if s.stack.iter().any(|item| item.object == id && (item.kind.is_triggered_ability() || (!item.kind.is_ability() && s.state.objects.get(&id).is_some_and(|o| definitions[&o.card].colors().is_empty())))))
+        }
+        Effect::CounterAbility => {
+            matches!(target,Target::Object(id) if s.stack.iter().any(|item|item.object==id && item.kind.is_ability()))
+        }
+        Effect::CounterNoncreatureAndExile => {
+            matches!(target, Target::Object(id) if s.stack.iter().any(|spell| spell.object == id && !spell.kind.is_ability())
+                && s.state.objects.get(&id).is_some_and(|o| !characteristics::card_types(&definitions[&o.card]).contains(&CardType::Creature)))
+        }
+        Effect::Counter | Effect::CounterUnlessPay { .. } | Effect::CounterIfColor { .. } => {
+            matches!(target,Target::Object(id) if s.stack.iter().any(|spell|spell.object==id && !spell.kind.is_ability()))
+        }
+    }
+}
+fn state_based_actions(definitions: &Definitions, s: &mut Snapshot) -> Result<bool, Error> {
+    legends::state_based_actions(definitions, s, None)
+}
+
+fn deal_damage(s: &mut Snapshot, target: Target, amount: u32) -> Result<(), Error> {
+    if amount == 0 {
+        return Ok(());
+    }
+    match target {
+        Target::Player(player) => {
+            s.state.life[player.index()] =
+                i32::try_from(i64::from(s.state.life[player.index()]) - i64::from(amount))
+                    .map_err(|_| Error::Capacity)?;
+        }
+        Target::Object(id) => {
+            let damage = s.damage.entry(id).or_default();
+            *damage = damage.checked_add(amount).ok_or(Error::Capacity)?;
+        }
+    }
+    Ok(())
+}
+fn validate_payment(
+    cost: &ManaCost,
+    payment: &[u16; 6],
+    available: &[u16; 6],
+) -> Result<(), Error> {
+    cost.validate_mana_payment(*payment, *available)
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn definitions() -> Definitions {
+        Definitions::from([
+            ("Mountain".into(), Definition::BasicLand { mana: Mana::Red }),
+            (
+                "Lightning Bolt".into(),
+                Definition::Instant {
+                    cost: ManaCost {
+                        hybrid: [0; 10],
+                        phyrexian: [0; 5],
+                        required: [0, 0, 0, 1, 0, 0],
+                        generic: 0,
+                    },
+                    effect: Effect::Damage { amount: 3 },
+                },
+            ),
+        ])
+    }
+    fn setup() -> Setup {
+        Setup {
+            active: Player::One,
+            life: [20, 20],
+            objects: vec![
+                SetupObject {
+                    card: "Mountain".into(),
+                    owner: Player::One,
+                    zone: Zone::Battlefield,
+                },
+                SetupObject {
+                    card: "Lightning Bolt".into(),
+                    owner: Player::One,
+                    zone: Zone::Hand,
+                },
+            ],
+        }
+    }
+    fn cast(game: &mut Game<'_>, target: Player) {
+        game.act(
+            Player::One,
+            &Action::TapForMana {
+                source: ObjectId(1),
+            },
+        )
+        .unwrap();
+        game.act(
+            Player::One,
+            &Action::Cast {
+                spell: ObjectId(2),
+                target: Target::Player(target),
+                payment: [0, 0, 0, 1, 0, 0],
+            },
+        )
+        .unwrap();
+    }
+    #[test]
+    fn spell_waits_for_both_passes_and_changes_identity() {
+        let defs = definitions();
+        let mut game = Game::new(&defs, &setup()).unwrap();
+        cast(&mut game, Player::Two);
+        assert_eq!(game.observe(Player::One).state.life, [20, 20]);
+        assert_eq!(game.observe(Player::One).state.priority, Player::One);
+        game.act(Player::One, &Action::Pass).unwrap();
+        assert_eq!(game.observe(Player::Two).state.life, [20, 20]);
+        game.act(Player::Two, &Action::Pass).unwrap();
+        let view = game.observe(Player::One);
+        assert_eq!(view.state.life, [20, 17]);
+        assert!(view.stack.is_empty());
+        assert!(
+            view.state
+                .public_objects
+                .iter()
+                .any(|o| o.id == ObjectId(4) && o.zone == Zone::Graveyard)
+        );
+    }
+    #[test]
+    fn unpaid_cast_and_out_of_priority_actions_are_atomic() {
+        let defs = definitions();
+        let mut game = Game::new(&defs, &setup()).unwrap();
+        let before = game.snapshot().clone();
+        assert_eq!(
+            game.act(
+                Player::One,
+                &Action::Cast {
+                    spell: ObjectId(2),
+                    target: Target::Player(Player::Two),
+                    payment: [0; 6]
+                }
+            ),
+            Err(Error::Payment)
+        );
+        assert_eq!(game.snapshot(), &before);
+        assert_eq!(game.act(Player::Two, &Action::Pass), Err(Error::Priority));
+        assert_eq!(game.snapshot(), &before);
+    }
+    #[test]
+    fn damage_can_target_self() {
+        let defs = definitions();
+        let mut game = Game::new(&defs, &setup()).unwrap();
+        cast(&mut game, Player::One);
+        game.act(Player::One, &Action::Pass).unwrap();
+        game.act(Player::Two, &Action::Pass).unwrap();
+        assert_eq!(game.observe(Player::One).state.life, [17, 20]);
+    }
+    #[test]
+    fn phase_boundary_is_not_a_draw() {
+        let defs = definitions();
+        let mut game = Game::new(&defs, &setup()).unwrap();
+        game.act(
+            Player::One,
+            &Action::TapForMana {
+                source: ObjectId(1),
+            },
+        )
+        .unwrap();
+        game.act(Player::One, &Action::Pass).unwrap();
+        game.act(Player::Two, &Action::Pass).unwrap();
+        let view = game.observe(Player::One);
+        assert_eq!(view.progress, Progress::BeginningCombat);
+        assert_eq!(view.mana, [[0; 6]; 2]);
+        assert_eq!(game.act(Player::One, &Action::Pass), Err(Error::Finished));
+    }
+    #[test]
+    fn lethal_damage_finishes_after_resolution() {
+        let defs = definitions();
+        let mut initial = setup();
+        initial.life[1] = 3;
+        let mut game = Game::new(&defs, &initial).unwrap();
+        cast(&mut game, Player::Two);
+        game.act(Player::One, &Action::Pass).unwrap();
+        game.act(Player::Two, &Action::Pass).unwrap();
+        assert_eq!(
+            game.observe(Player::One).progress,
+            Progress::Winner(Player::One)
+        );
+    }
+    #[test]
+    fn responding_spell_resolves_first_and_active_player_regains_priority() {
+        let defs = definitions();
+        let mut initial = setup();
+        initial.objects.extend([
+            SetupObject {
+                card: "Mountain".into(),
+                owner: Player::Two,
+                zone: Zone::Battlefield,
+            },
+            SetupObject {
+                card: "Lightning Bolt".into(),
+                owner: Player::Two,
+                zone: Zone::Hand,
+            },
+        ]);
+        let mut game = Game::new(&defs, &initial).unwrap();
+        cast(&mut game, Player::Two);
+        game.act(Player::One, &Action::Pass).unwrap();
+        game.act(
+            Player::Two,
+            &Action::TapForMana {
+                source: ObjectId(3),
+            },
+        )
+        .unwrap();
+        game.act(
+            Player::Two,
+            &Action::Cast {
+                spell: ObjectId(4),
+                target: Target::Player(Player::One),
+                payment: [0, 0, 0, 1, 0, 0],
+            },
+        )
+        .unwrap();
+        game.act(Player::Two, &Action::Pass).unwrap();
+        game.act(Player::One, &Action::Pass).unwrap();
+        let view = game.observe(Player::One);
+        assert_eq!(view.state.life, [17, 20]);
+        assert_eq!(view.state.priority, Player::One);
+        assert_eq!(view.stack.len(), 1);
+        game.act(Player::One, &Action::Pass).unwrap();
+        game.act(Player::Two, &Action::Pass).unwrap();
+        assert_eq!(game.observe(Player::One).state.life, [17, 17]);
+    }
+    #[test]
+    fn explicit_generic_payment_cannot_overpay() {
+        let cost = ManaCost {
+            hybrid: [0; 10],
+            phyrexian: [0; 5],
+            generic: 2,
+            required: [0, 1, 0, 0, 0, 0],
+        };
+        assert!(validate_payment(&cost, &[1, 1, 0, 1, 0, 0], &[1, 2, 0, 1, 0, 0]).is_ok());
+        assert_eq!(
+            validate_payment(&cost, &[1, 2, 0, 1, 0, 0], &[1, 2, 0, 1, 0, 0]),
+            Err(Error::Payment)
+        );
+    }
+    #[test]
+    fn incremental_prompts_follow_priority_payment_and_object_identity() {
+        let defs = definitions();
+        let mut game = Game::new(&defs, &setup()).unwrap();
+        assert_eq!(game.priority_prompt(Player::Two), Err(Error::Priority));
+        assert_eq!(
+            game.cast_prompt(Player::One, ObjectId(2)),
+            Err(Error::Payment)
+        );
+        let initial = game.priority_prompt(Player::One).unwrap();
+        assert_eq!(initial.mana_sources, vec![ObjectId(1)]);
+        assert!(initial.spells.is_empty());
+        game.act(
+            Player::One,
+            &Action::TapForMana {
+                source: ObjectId(1),
+            },
+        )
+        .unwrap();
+        let ready = game.priority_prompt(Player::One).unwrap();
+        assert!(ready.mana_sources.is_empty());
+        assert_eq!(ready.spells, vec![ObjectId(2)]);
+        let cast = game.cast_prompt(Player::One, ObjectId(2)).unwrap();
+        assert_eq!(
+            cast.targets,
+            vec![Target::Player(Player::One), Target::Player(Player::Two)]
+        );
+        let action = Action::Cast {
+            spell: cast.spell,
+            target: cast.targets[1],
+            payment: cast.cost.required,
+        };
+        game.act(Player::One, &action).unwrap();
+        let before = game.snapshot().clone();
+        assert_eq!(game.act(Player::One, &action), Err(Error::Object));
+        assert_eq!(game.snapshot(), &before);
+        assert_eq!(
+            game.cast_prompt(Player::One, cast.spell),
+            Err(Error::Object)
+        );
+        for _ in 0..2 {
+            game.act(Player::One, &Action::Pass).unwrap();
+            game.act(Player::Two, &Action::Pass).unwrap();
+        }
+        assert_eq!(game.priority_prompt(Player::One), Err(Error::Finished));
+    }
+    #[test]
+    fn prompts_and_observations_do_not_depend_on_hidden_card_names() {
+        let defs = definitions();
+        let mut a = setup();
+        a.objects.extend([
+            SetupObject {
+                card: "Mountain".into(),
+                owner: Player::Two,
+                zone: Zone::Hand,
+            },
+            SetupObject {
+                card: "Lightning Bolt".into(),
+                owner: Player::One,
+                zone: Zone::Library,
+            },
+        ]);
+        let mut b = a.clone();
+        b.objects[2].card = "Lightning Bolt".into();
+        b.objects[3].card = "Mountain".into();
+        let first = Game::new(&defs, &a).unwrap();
+        let second = Game::new(&defs, &b).unwrap();
+        assert_ne!(first.snapshot(), second.snapshot());
+        assert_eq!(first.observe(Player::One), second.observe(Player::One));
+        assert_eq!(
+            first.priority_prompt(Player::One),
+            second.priority_prompt(Player::One)
+        );
+        let before = first.snapshot().clone();
+        assert_eq!(first.snapshot().state.inspect().len(), 4);
+        assert_eq!(first.snapshot(), &before);
+        assert_eq!(first.observe(Player::One), second.observe(Player::One));
+    }
+    #[test]
+    fn affordable_prompt_matches_exhaustive_small_pool_payments() {
+        // Independent bounded enumeration tests the cheap existence check without
+        // putting this combinatorial work in the decision interface.
+        for encoded in 0u32..729 {
+            let mut available = [0; 6];
+            let mut n = encoded;
+            for slot in &mut available {
+                *slot = (n % 3) as u16;
+                n /= 3;
+            }
+            for generic in 0..5 {
+                let cost = ManaCost {
+                    hybrid: [0; 10],
+                    phyrexian: [0; 5],
+                    required: [0, 1, 0, 1, 0, 0],
+                    generic,
+                };
+                let mut payment = [0; 6];
+                let mut found = false;
+                loop {
+                    found |= validate_payment(&cost, &payment, &available).is_ok();
+                    let mut index = 0;
+                    while index < 6 && payment[index] == available[index] {
+                        payment[index] = 0;
+                        index += 1;
+                    }
+                    if index == 6 {
+                        break;
+                    }
+                    payment[index] += 1;
+                }
+                assert_eq!(can_pay(&cost, &available), found, "{cost:?} {available:?}");
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod removal_tests {
+    use super::*;
+    #[test]
+    fn bounce_checks_current_controller_returns_to_owner_and_rolls_back_failed_draw_allocation() {
+        let defs = Definitions::from([
+            (
+                "bounce".into(),
+                Definition::TargetedSpell {
+                    cost: ManaCost::default(),
+                    timing: SpellTiming::Sorcery,
+                    effect: Effect::ReturnNonlandPermanentAndDrawIfControlled,
+                },
+            ),
+            (
+                "creature".into(),
+                Definition::Creature {
+                    additional_types: Default::default(),
+                    abilities: Default::default(),
+                    cost: ManaCost::default(),
+                    stats: Stats::Fixed {
+                        power: 3,
+                        toughness: 4,
+                    },
+                    keywords: BTreeSet::new(),
+                },
+            ),
+        ]);
+        for controller in [Player::One, Player::Two] {
+            for capacity_failure in [false, true] {
+                let mut g = Game::with_turns(
+                    &defs,
+                    &Setup {
+                        active: Player::One,
+                        life: [20, 20],
+                        objects: vec![
+                            SetupObject {
+                                card: "bounce".into(),
+                                owner: Player::One,
+                                zone: Zone::Hand,
+                            },
+                            SetupObject {
+                                card: "creature".into(),
+                                owner: Player::Two,
+                                zone: Zone::Battlefield,
+                            },
+                            SetupObject {
+                                card: "creature".into(),
+                                owner: Player::One,
+                                zone: Zone::Library,
+                            },
+                        ],
+                    },
+                )
+                .unwrap();
+                g.act(
+                    Player::One,
+                    &Action::Cast {
+                        spell: ObjectId(1),
+                        target: Target::Object(ObjectId(2)),
+                        payment: [0; 6],
+                    },
+                )
+                .unwrap();
+                // Fixture-only changes in response: no control-changing card is certified.
+                let target = g.snapshot.state.objects.get_mut(&ObjectId(2)).unwrap();
+                target.controller = controller;
+                target.tapped = true;
+                g.snapshot.damage.insert(ObjectId(2), 2);
+                g.act(Player::One, &Action::Pass).unwrap();
+                if capacity_failure {
+                    g.snapshot.state.next_id = u64::MAX - 1;
+                }
+                let before = g.snapshot().clone();
+                let result = g.act(Player::Two, &Action::Pass);
+                if capacity_failure {
+                    // Bounce allocates successfully; draw (or spell graveyard move) fails.
+                    assert_eq!(result, Err(Error::Capacity));
+                    assert_eq!(g.snapshot(), &before);
+                } else {
+                    result.unwrap();
+                    let owner_view = g.observe(Player::Two);
+                    let returned = &owner_view.state.own_hand[0];
+                    assert_eq!(returned.controller, Player::Two);
+                    assert_ne!(returned.id, ObjectId(2));
+                    assert!(!returned.tapped);
+                    assert!(!g.snapshot.damage.contains_key(&ObjectId(2)));
+                    assert_eq!(
+                        g.observe(Player::One).state.hand_sizes,
+                        [usize::from(controller == Player::One), 1]
+                    );
+                }
+            }
+        }
+    }
+    #[test]
+    fn exile_uses_previous_controller_and_life_overflow_rolls_back_resolution() {
+        let defs = Definitions::from([
+            (
+                "removal".into(),
+                Definition::Instant {
+                    cost: ManaCost::default(),
+                    effect: Effect::ExileCreatureAndGainLife,
+                },
+            ),
+            (
+                "creature".into(),
+                Definition::Creature {
+                    additional_types: Default::default(),
+                    abilities: Default::default(),
+                    cost: ManaCost::default(),
+                    stats: Stats::Fixed {
+                        power: 3,
+                        toughness: 4,
+                    },
+                    keywords: BTreeSet::new(),
+                },
+            ),
+        ]);
+        for initial_life in [20, i32::MAX] {
+            let mut g = Game::with_turns(
+                &defs,
+                &Setup {
+                    active: Player::One,
+                    life: [20, initial_life],
+                    objects: vec![
+                        SetupObject {
+                            card: "removal".into(),
+                            owner: Player::One,
+                            zone: Zone::Hand,
+                        },
+                        SetupObject {
+                            card: "creature".into(),
+                            owner: Player::One,
+                            zone: Zone::Battlefield,
+                        },
+                    ],
+                },
+            )
+            .unwrap();
+            // Fixture-only control change: no control-changing card is claimed supported.
+            g.snapshot
+                .state
+                .objects
+                .get_mut(&ObjectId(2))
+                .unwrap()
+                .controller = Player::Two;
+            g.act(
+                Player::One,
+                &Action::Cast {
+                    spell: ObjectId(1),
+                    target: Target::Object(ObjectId(2)),
+                    payment: [0; 6],
+                },
+            )
+            .unwrap();
+            g.act(Player::One, &Action::Pass).unwrap();
+            let before = g.snapshot().clone();
+            let result = g.act(Player::Two, &Action::Pass);
+            if initial_life == i32::MAX {
+                assert_eq!(result, Err(Error::Capacity));
+                assert_eq!(g.snapshot(), &before);
+            } else {
+                result.unwrap();
+                let view = g.observe(Player::One);
+                assert_eq!(view.state.life, [20, 23]);
+                let exiled = view
+                    .state
+                    .public_objects
+                    .iter()
+                    .find(|o| o.zone == Zone::Exile)
+                    .unwrap();
+                assert_eq!(exiled.owner, Player::One);
+                assert_eq!(exiled.controller, Player::One);
+            }
+        }
+    }
+}

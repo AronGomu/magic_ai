@@ -71,7 +71,7 @@ fn three_original_dauthi_scenarios_reexecute_and_reject_tampered_permissions() {
     assert_eq!(cases.len(), 3);
     for case in cases {
         let record = mtg_replay::rules::execute(&case, &defs).unwrap();
-        assert_eq!(record.schema, 41);
+        assert_eq!(record.schema, mtg_replay::rules::SCHEMA_VERSION);
         mtg_replay::rules::verify(&record, &defs).unwrap();
         assert_eq!(record, mtg_replay::rules::execute(&case, &defs).unwrap());
         if let Some(i) = record
@@ -97,6 +97,8 @@ fn three_original_dauthi_scenarios_reexecute_and_reject_tampered_permissions() {
 #[test]
 fn dauthi_catalogue_delta_is_three_and_old_definitions_are_byte_equivalent() {
     let mut defs = mtg_cards::turn_scenario_definitions();
+    // Exclude the later Veil registration from this frozen historical projection.
+    defs.remove("Veil of Summer").unwrap();
     // Remove the later devour catalogue additions before the historical hash.
     defs.remove("Zulaport Cutthroat").unwrap();
     defs.remove("Gluttonous Slime").unwrap();
