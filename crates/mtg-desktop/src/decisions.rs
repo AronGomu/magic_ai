@@ -61,7 +61,9 @@ fn names(frame: &Frame, prompt: &Prompt) -> BTreeMap<ObjectId, String> {
         }
     }
     if let Prompt::Resolution(
-        ResolutionPrompt::ExilePlayPermission { cards, .. }
+        ResolutionPrompt::DiscardHand { cards, .. }
+        | ResolutionPrompt::SearchLibrary { cards, .. }
+        | ResolutionPrompt::ExilePlayPermission { cards, .. }
         | ResolutionPrompt::SearchNameAndExile { cards, .. }
         | ResolutionPrompt::RevealHandDiscardNonland { cards, .. }
         | ResolutionPrompt::LookAtLibrary { cards, .. }
@@ -445,6 +447,27 @@ impl Form {
                 )
             }
             Prompt::Priority(p) => {
+                for action in &p.loyalty_actions {
+                    let Action::ActivateLoyalty {
+                        source,
+                        ability,
+                        target: chosen,
+                    } = action
+                    else {
+                        continue;
+                    };
+                    let description = format!(
+                        "Activate {} ability {}{}",
+                        name(&names, *source),
+                        ability + 1,
+                        chosen
+                            .map(|t| format!(" targeting {}", target_name(&names, t)))
+                            .unwrap_or_default()
+                    );
+                    if let Some(intent) = submit(ui, &description, Some(action.clone())) {
+                        return Some(intent);
+                    }
+                }
                 ui.heading("Your priority");
                 if let Some(intent) = submit(ui, "Pass priority", Some(Action::Pass)) {
                     return Some(intent);
@@ -1123,6 +1146,26 @@ impl Form {
                         choice: ResolutionChoice::PayMana { payment: None },
                     }),
                 );
+            }
+            ResolutionPrompt::DiscardHand { cards, count, .. } => {
+                ui.heading(format!("Discard {count} card(s)"));
+                let ids: Vec<_> = cards.iter().map(|o| o.id).collect();
+                select(ui, &mut self.selected, &ids, names);
+                (self.selected.len() == *count).then(|| ResolutionChoice::DiscardCards {
+                    cards: self.selected.clone(),
+                })
+            }
+            ResolutionPrompt::SearchLibrary { cards, .. } => {
+                ui.heading("Search privately, shuffle, put chosen card on top");
+                let targets: Vec<_> = cards.iter().map(|c| Target::Object(c.id)).collect();
+                target(ui, &mut self.target, &targets, names);
+                self.target.and_then(|t| {
+                    if let Target::Object(id) = t {
+                        Some(ResolutionChoice::SearchLibrary { card: Some(id) })
+                    } else {
+                        None
+                    }
+                })
             }
             ResolutionPrompt::SearchLand { cards, .. } => {
                 ui.heading("Search your library");

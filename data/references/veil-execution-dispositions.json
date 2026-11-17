@@ -1,0 +1,560 @@
+{
+  "schema": 2,
+  "oracle_id": "002965be-a36f-4a09-9ce0-c6535bca1703",
+  "oracle_sha256": "526248e7843f769d7a443876f4845762b0113403283101d215f3764f1737d7cd",
+  "definition_sha256": "f3833572144d5d1e89d5af98d6b57d0a97ea3b3209e22fb26248fbdfff792cd5",
+  "reference_pins": {
+    "forge": {
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source": "https://github.com/Card-Forge/forge",
+      "baseline_evidence": "artifacts/reference-tests/forge-baseline-result.json",
+      "full_applicability_review_complete": false,
+      "opening_baseline_evidence": "artifacts/reference-tests/forge-opening-baseline-result.json"
+    },
+    "xmage": {
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source": "https://github.com/magefree/mage",
+      "baseline_evidence": "artifacts/reference-tests/xmage-lightning-bolt-result.json",
+      "full_applicability_review_complete": false,
+      "combat_baseline_evidence": "artifacts/reference-tests/xmage-combat-baseline-result.json",
+      "opening_baseline_evidence": "artifacts/reference-tests/xmage-opening-baseline-result.json",
+      "counterspell_baseline_evidence": "artifacts/reference-tests/xmage-counterspell-baseline-result.json",
+      "search_shuffle_baseline_evidence": "artifacts/reference-tests/xmage-search-shuffle-baseline-result.json",
+      "surveil_baseline_evidence": "artifacts/reference-tests/xmage-surveil-baseline-result.json",
+      "delirium_baseline_evidence": "artifacts/reference-tests/xmage-delirium-baseline-result.json",
+      "control_baseline_evidence": "artifacts/reference-tests/xmage-control-baseline-result.json",
+      "price_baseline_evidence": "artifacts/reference-tests/xmage-price-baseline-result.json",
+      "divided_baseline_evidence": "artifacts/reference-tests/xmage-divided-baseline-result.json",
+      "replicate_baseline_evidence": "artifacts/reference-tests/xmage-replicate-baseline-result.json",
+      "karakas_baseline_evidence": "artifacts/reference-tests/xmage-karakas-baseline-result.json"
+    }
+  },
+  "original_methods": [
+    {
+      "original_class": "org.mage.test.cards.targets.HexproofPlayerTest",
+      "original_method": "leyLineOfSanctityOpponentCantTargetTest",
+      "historical_result": "passed",
+      "owner": "M01",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Static Leyline player hexproof and Liliana +1; no Veil cast. Exact static-ability/Liliana/Memnite translation stays M01; authored Veil tests cannot credit it.",
+      "rust_translation": "pending",
+      "shared_native_comparison": "pending",
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/targets/HexproofPlayerTest.java",
+        "sha256": "ca70db12b7ec6f518982f150873361abb0aaebf0a35102e0d31ef61f3627768a",
+        "method_sha256": "4d05cd494423e070c5f405ce4301163b1ce19cc786feece703ac4b6bf07b121d"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Static Leyline player hexproof and Liliana +1; no Veil cast. Exact static-ability/Liliana/Memnite translation stays M01; authored Veil tests cannot credit it.",
+      "current_execution_disposition": "prior applicability/owner/unrelated-slice disposition retained; no new translation credit"
+    },
+    {
+      "original_class": "org.mage.test.cards.targets.HexproofPlayerTest",
+      "original_method": "leyLineOfSanctityControllerCanTargetThemselfTest",
+      "historical_result": "passed",
+      "owner": "M01",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Static Leyline own-source exception and Liliana +1; no Veil cast. Keep exact source/loyalty/discard closure with M01.",
+      "rust_translation": "pending",
+      "shared_native_comparison": "pending",
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/targets/HexproofPlayerTest.java",
+        "sha256": "ca70db12b7ec6f518982f150873361abb0aaebf0a35102e0d31ef61f3627768a",
+        "method_sha256": "e191420a9ee723d06c753ed4fa70c056d74e5fef44de7fcca49328d7c2810e55"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Static Leyline own-source exception and Liliana +1; no Veil cast. Keep exact source/loyalty/discard closure with M01.",
+      "current_execution_disposition": "prior applicability/owner/unrelated-slice disposition retained; no new translation credit"
+    },
+    {
+      "original_class": "org.mage.test.cards.targets.HexproofPlayerTest",
+      "original_method": "veilOfSummerControllerCanTargetThemselfTest",
+      "historical_result": "passed",
+      "owner": "VEIL",
+      "disposition": "required-exact-original-executed",
+      "companion_closure": "Real M03 planeswalker/loyalty activation, full-hand discard and private search/shuffle/top implemented; unexercised -8/death/combat slices receive no whole-card credit.",
+      "rust_translation": "executed bounded exact translation",
+      "shared_native_comparison": "exact normalized observed stages",
+      "original_translation_credit": 1,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/targets/HexproofPlayerTest.java",
+        "sha256": "ca70db12b7ec6f518982f150873361abb0aaebf0a35102e0d31ef61f3627768a",
+        "method_sha256": "593e2da72f846dacbf2927cfe4a4f15259adb1e51b1446f5a4f5fb9770c0f04e"
+      },
+      "veil_applicability": "required-exact-translation",
+      "required_for_veil_original_closure": true,
+      "closure_plan": "docs/VEIL_EXECUTION.md",
+      "acceptance": "Must execute exact setup/timing/actual loyalty or AI action/discard assertions; no fixture substitute. Whole-card gate remains open.",
+      "translation_contract": "fixtures/veil-original/contracts/veilOfSummerControllerCanTargetThemselfTest.json",
+      "runtime_dependency": "M03A integrated; reuses the actual pay_loyalty_cost/state/counter/SBA seam.",
+      "execution": {
+        "method": "veilOfSummerControllerCanTargetThemselfTest",
+        "native_operations_test_inspector_only": [
+          {
+            "kind": "discard",
+            "actor": "One",
+            "success": true,
+            "selected_test_inspector_only": [
+              "Memnite"
+            ]
+          }
+        ],
+        "exact": true,
+        "stages": 11,
+        "original_translation_credit": 1,
+        "status": "executed bounded exact original native-choice translation",
+        "differences": [],
+        "attribution": "actual original source timeline; no script-only illegal target injection"
+      }
+    },
+    {
+      "original_class": "org.mage.test.cards.targets.HexproofPlayerTest",
+      "original_method": "veilOfSummerOpponentCantTargetTest",
+      "historical_result": "passed",
+      "owner": "VEIL",
+      "disposition": "original assertion passes but scripted illegal announcement is not a valid legal-play translation",
+      "companion_closure": "Real M03 planeswalker/loyalty activation, full-hand discard and private search/shuffle/top implemented; unexercised -8/death/combat slices receive no whole-card credit.",
+      "rust_translation": "No exact legal-play translation of the scripted illegal announcement; actual atomic rejection agrees with native legal candidates",
+      "shared_native_comparison": "Strict frozen harness disposition; raw 19/17-stage mismatch retained",
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/targets/HexproofPlayerTest.java",
+        "sha256": "ca70db12b7ec6f518982f150873361abb0aaebf0a35102e0d31ef61f3627768a",
+        "method_sha256": "2b781c30db37d753327599b7836bf3cc3f1366ee2304cd6a7ff44443449a98df"
+      },
+      "veil_applicability": "required-exact-translation",
+      "required_for_veil_original_closure": true,
+      "closure_plan": "docs/VEIL_HARNESS_ADJUDICATION.md",
+      "acceptance": "Must execute exact setup/timing/actual loyalty or AI action/discard assertions; no fixture substitute. Whole-card gate remains open.",
+      "translation_contract": "fixtures/veil-original/contracts/veilOfSummerOpponentCantTargetTest.json",
+      "runtime_dependency": "M03A integrated; reuses the actual pay_loyalty_cost/state/counter/SBA seam.",
+      "execution": {
+        "exact": false,
+        "original_translation_credit": 0,
+        "status": "original assertion passes but scripted illegal announcement is not a valid legal-play translation",
+        "harness_disposition_satisfied": true,
+        "legal_play_agreement": true,
+        "raw_mismatch_retained": true,
+        "evidence": {
+          "original_provenance": {
+            "path": "artifacts/veil/adjudication-03/original-provenance/comparison.json",
+            "sha256": "fe0118337cf6adc243f85d91ec51ba3322276ea5f313c1719d81d2e32e7db486"
+          },
+          "harness_before_after": {
+            "path": "artifacts/veil/adjudication-03/original-provenance/harness-adjudication.json",
+            "sha256": "acc547d06aae0d47dbe7d9dc40579f0c121ab04cd0140b1ab0f4a5b454197fae"
+          },
+          "native_recheck": {
+            "path": "artifacts/veil/adjudication-03/native-provenance/comparison.json",
+            "sha256": "8eceb826fad88de4062d4ea8f47b8152a6d34c5928ba5886074c156cf1ba90c0"
+          },
+          "focused_tests": {
+            "path": "artifacts/veil/adjudication-03/focused-tests/receipt.json",
+            "sha256": "fbc462394fc62f28657560bac123432ce799ab76f5da5c82acfabc9202bad571"
+          },
+          "signature": {
+            "path": "data/references/veil-opponent-harness-disposition.json",
+            "sha256": "94ce2b438f4bc557b2617f12c4e43ad0ff52dd8c0705d6f53ee25142102c0950"
+          }
+        }
+      }
+    },
+    {
+      "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
+      "original_method": "test_RulesModificationForPlayers",
+      "historical_result": "passed",
+      "owner": "M01",
+      "disposition": "justified-unrelated-to-Veil-no-translation-credit",
+      "companion_closure": "Peace Talks prevents attacks, restricts spells and activated abilities but not triggers, and lasts this turn plus next turn. None is Veil colored hexproof/EOT duration; implementing Peace Talks is not needed for Veil.",
+      "rust_translation": "pending",
+      "shared_native_comparison": "pending",
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "450276e838828013b738a20e896cb825b4b43944e2eae49580fadab0960327c8"
+      },
+      "veil_applicability": "unrelated-to-Veil",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Peace Talks prevents attacks, restricts spells and activated abilities but not triggers, and lasts this turn plus next turn. None is Veil colored hexproof/EOT duration; implementing Peace Talks is not needed for Veil.",
+      "current_execution_disposition": "prior applicability/owner/unrelated-slice disposition retained; no new translation credit"
+    },
+    {
+      "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
+      "original_method": "test_AI_Logs",
+      "historical_result": "passed",
+      "owner": "M01",
+      "disposition": "justified-unrelated-to-Veil-no-translation-credit",
+      "companion_closure": "Native AI casts three Lightning Bolts for nine damage; no restriction/Veil source. AI damage/log behavior does not exercise any Veil clause and is not a Veil qualification requirement.",
+      "rust_translation": "pending",
+      "shared_native_comparison": "pending",
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "034b57294b8477d4785633cb8de484084b2d545cd227874a1857b45951cae127"
+      },
+      "veil_applicability": "unrelated-to-Veil",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Native AI casts three Lightning Bolts for nine damage; no restriction/Veil source. AI damage/log behavior does not exercise any Veil clause and is not a Veil qualification requirement.",
+      "current_execution_disposition": "prior applicability/owner/unrelated-slice disposition retained; no new translation credit"
+    },
+    {
+      "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
+      "original_method": "test_Human_CanTargetValid",
+      "historical_result": "passed",
+      "owner": "M01",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Liliana +1, Leyline, exact Swamp discard and loyalty6. No Veil; same planned loyalty/discard seam can later serve M01 without claiming this translation now.",
+      "rust_translation": "pending",
+      "shared_native_comparison": "pending",
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "2e45853c15e62878484782701e86560d6e6f8e1e5c8dfc62e17143124b6f03a6"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Liliana +1, Leyline, exact Swamp discard and loyalty6. No Veil; same planned loyalty/discard seam can later serve M01 without claiming this translation now.",
+      "current_execution_disposition": "prior applicability/owner/unrelated-slice disposition retained; no new translation credit"
+    },
+    {
+      "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
+      "original_method": "testHexproofFromColorOpponentSpells",
+      "historical_result": "passed",
+      "owner": "M01",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Murder versus Knight of Grace/Knight of Malice printed colored hexproof. Relevant color predicate; static knights and Murder text not Veil effects.",
+      "rust_translation": "pending",
+      "shared_native_comparison": "pending",
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "5a0fae9b8c837620ed00be4ea2eccefb93ef8c21eeb0224e023b08fbde27d52d"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Murder versus Knight of Grace/Knight of Malice printed colored hexproof. Relevant color predicate; static knights and Murder text not Veil effects.",
+      "current_execution_disposition": "prior applicability/owner/unrelated-slice disposition retained; no new translation credit"
+    },
+    {
+      "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
+      "original_method": "testOneTargetOneGainingHexproof",
+      "historical_result": "passed",
+      "owner": "M01",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Ranger's Guile full hexproof and +1/+1 responding to Into the Void on Elder of Laurels. Relevant target recheck primitive; different card/color/stats grant, no direct Veil translation.",
+      "rust_translation": "pending",
+      "shared_native_comparison": "pending",
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "dac12b9aff0cad0f3a3cdd876c6e05058a90a30d3fba8abd9e7854b9e7945c0c"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Ranger's Guile full hexproof and +1/+1 responding to Into the Void on Elder of Laurels. Relevant target recheck primitive; different card/color/stats grant, no direct Veil translation.",
+      "current_execution_disposition": "prior applicability/owner/unrelated-slice disposition retained; no new translation credit"
+    },
+    {
+      "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
+      "original_method": "test_AI_MustTargetOnlyValid_1",
+      "historical_result": "passed",
+      "owner": "M01",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Leyline/Liliana native AI -2/no discard/loyalty3 behavior. Relevant shared source targeting; no Veil. Exact engine AI and companion closure stay M01.",
+      "rust_translation": "pending",
+      "shared_native_comparison": "pending",
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "a5530afd200b6a686672c1c497ab6249dc76eabb43f569d61b68b0534dafb453"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Leyline/Liliana native AI -2/no discard/loyalty3 behavior. Relevant shared source targeting; no Veil. Exact engine AI and companion closure stay M01.",
+      "current_execution_disposition": "prior applicability/owner/unrelated-slice disposition retained; no new translation credit"
+    },
+    {
+      "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
+      "original_method": "test_AI_MustTargetOnlyValid_2",
+      "historical_result": "passed",
+      "owner": "VEIL",
+      "disposition": "required-exact-original-executed",
+      "companion_closure": "Real M03 planeswalker/loyalty activation, full-hand discard and private search/shuffle/top implemented; unexercised -8/death/combat slices receive no whole-card credit.",
+      "rust_translation": "executed bounded exact translation",
+      "shared_native_comparison": "exact normalized observed stages",
+      "original_translation_credit": 1,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "081c75933f562977e66468657d403b1322b7c681206765229cb02a960833e1b3"
+      },
+      "veil_applicability": "required-exact-translation",
+      "required_for_veil_original_closure": true,
+      "closure_plan": "docs/VEIL_EXECUTION.md",
+      "acceptance": "Must execute exact setup/timing/actual loyalty or AI action/discard assertions; no fixture substitute. Whole-card gate remains open.",
+      "assertion_comment_disagreement": "Source comment says no activated abilities, but original asserts final loyalty 5-2. Historical JUnit confirms that assertion only; a new exact native trace must capture the inferred -2 action before replaying it in Rust.",
+      "translation_contract": "fixtures/veil-original/contracts/test_AI_MustTargetOnlyValid_2.json",
+      "runtime_dependency": "M03A integrated; reuses the actual pay_loyalty_cost/state/counter/SBA seam.",
+      "execution": {
+        "method": "test_AI_MustTargetOnlyValid_2",
+        "native_operations_test_inspector_only": [
+          {
+            "kind": "search_chosen",
+            "actor": "One",
+            "success": true,
+            "selected_test_inspector_only": [
+              "Mountain"
+            ]
+          },
+          {
+            "kind": "shuffle",
+            "actor": "One",
+            "success": true,
+            "selected_test_inspector_only": []
+          },
+          {
+            "kind": "top",
+            "actor": "One",
+            "success": true,
+            "selected_test_inspector_only": [
+              "Mountain"
+            ]
+          }
+        ],
+        "exact": true,
+        "stages": 12,
+        "original_translation_credit": 1,
+        "status": "executed bounded exact original native-choice translation",
+        "differences": [],
+        "attribution": "observed native AI Swamp/-2 choice replay; not local-policy equivalence; identical Mountain library identities normalized"
+      }
+    },
+    {
+      "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
+      "original_method": "testHexproofFromColorOwnSpells",
+      "historical_result": "passed",
+      "owner": "M01",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Murder versus own Knight of Grace; related own-source predicate, different static card. Exact original stays M01.",
+      "rust_translation": "pending",
+      "shared_native_comparison": "pending",
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "45523af897f04751f702fcc75ebd5e2befe4430025b158036af635b29dbe2153"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Murder versus own Knight of Grace; related own-source predicate, different static card. Exact original stays M01.",
+      "current_execution_disposition": "prior applicability/owner/unrelated-slice disposition retained; no new translation credit"
+    },
+    {
+      "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
+      "original_method": "testTwoTargetsOneGainingHexproof",
+      "historical_result": "passed",
+      "owner": "M01",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Into the Void two-target bounce plus Ranger's Guile/Elder/Arbor Elf; relevant partial-target resolution regression. No Veil cast; actual bounce/companions stay M01.",
+      "rust_translation": "pending",
+      "shared_native_comparison": "pending",
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "bbe3ab2695ce5ebd780d8c283e219f4537973c5ccf30dce14a129dada2854879"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Into the Void two-target bounce plus Ranger's Guile/Elder/Arbor Elf; relevant partial-target resolution regression. No Veil cast; actual bounce/companions stay M01.",
+      "current_execution_disposition": "prior applicability/owner/unrelated-slice disposition retained; no new translation credit"
+    },
+    {
+      "original_class": "org.mage.test.cards.abilities.keywords.HexproofTest",
+      "original_method": "test_Human_CantTargetInvalid",
+      "historical_result": "passed",
+      "owner": "M01",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Original expects native script error about setup good targets against Leyline. Related target legality; native script error is not equivalent to a local runtime exception. No Veil cast.",
+      "rust_translation": "pending",
+      "shared_native_comparison": "pending",
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/HexproofTest.java",
+        "sha256": "a86317377c958919e5f4cf4d5afb6bfefceee1d13edb3608e2f2c9760764e8a6",
+        "method_sha256": "e0f37528e95a61851499c37fddc0a111ce36bd572c75c7fcedc075c5686f7420"
+      },
+      "veil_applicability": "related-M01-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Original expects native script error about setup good targets against Leyline. Related target legality; native script error is not equivalent to a local runtime exception. No Veil cast.",
+      "current_execution_disposition": "prior applicability/owner/unrelated-slice disposition retained; no new translation credit"
+    },
+    {
+      "original_class": "org.mage.test.cards.abilities.oneshot.counterspell.CantCounterTest",
+      "original_method": "testCantCounterLoxodon",
+      "historical_result": "passed",
+      "owner": "M02",
+      "disposition": "separate-owner-obligation-no-Veil-translation-credit",
+      "companion_closure": "Printed static Loxodon Smiter uncounterability, not a resolving player grant. Keep static-card translation with M02; cannot rename authored Veil/prohibition cases as this original.",
+      "rust_translation": "pending",
+      "shared_native_comparison": "pending",
+      "original_translation_credit": 0,
+      "pinned_source": {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/oneshot/counterspell/CantCounterTest.java",
+        "sha256": "fd311c8d119935a32c6bb3607a14e935152770830e89e2c4973c08637e06fe37",
+        "method_sha256": "a113c48de38923354f9da2b916b6c4634881e0b6de963677a0a3456f0251a14c"
+      },
+      "veil_applicability": "related-M02-regression",
+      "required_for_veil_original_closure": false,
+      "veil_scope_justification": "Printed static Loxodon Smiter uncounterability, not a resolving player grant. Keep static-card translation with M02; cannot rename authored Veil/prohibition cases as this original.",
+      "current_execution_disposition": "prior applicability/owner/unrelated-slice disposition retained; no new translation credit"
+    }
+  ],
+  "whole_card_qualified": false,
+  "provisional_release_membership_changed": false,
+  "closure_plan": "docs/VEIL_HARNESS_ADJUDICATION.md",
+  "ticket_complete": false,
+  "qualification_gate": "Proposed parent acceptance: two exact translations plus one strictly pinned non-legal scripted-announcement disposition; zero exact credit for that method; no valid rules behavior waived.",
+  "coordination": {
+    "foundation_owner": "M03",
+    "foundation_integration_status": "Accepted M03A and U02 main integrated at 66f9b4c589cd9e24230117fc0bc13e0cb920d508",
+    "veil_runtime_companion_edits_allowed_now": true,
+    "veil_companion_implementation": "completed in this handoff",
+    "full_M03_B_C_D": "remain outside this lane / blocked",
+    "build_slot": "released"
+  },
+  "status": "proposed parent acceptance in pinned supported model",
+  "supersedes_execution_status": {
+    "path": "data/references/veil-implementation-dispositions.json",
+    "sha256": "df3a07085ab9ac70394b5e4b362944ec2d9f45db36287ed20362077e78a2b035"
+  },
+  "required_originals": 3,
+  "executed_exact_originals": 2,
+  "remaining_required_originals": 0,
+  "evidence": {
+    "pipeline": {
+      "path": "artifacts/veil/final-04/receipt.json",
+      "sha256": "40e6fa6102ebe8a5d4c52434df023037824c94fcc5616ffd8d43302f784db2a3"
+    },
+    "clippy": {
+      "path": "artifacts/veil/final-04/clippy/receipt.json",
+      "sha256": "26a6aa1f64d33a432eb65bfdb6f6a1d5d85740b5afe48146f2f5882e67351f07"
+    },
+    "sessions": {
+      "path": "artifacts/veil/final-04/sessions/receipt.json",
+      "sha256": "f208f4f41ada4793515c44b4b63eb719f1993c043c0c58901198ff2cd4824392"
+    },
+    "full_regression": {
+      "path": "artifacts/veil/final-03/workspace/receipt.json",
+      "sha256": "0c92ec88c9f500a7a206411b235f66de139f15386dd4e18afed9ed4dd277e32c"
+    },
+    "paired_package": {
+      "path": "artifacts/veil/final-04/package/receipt.json",
+      "sha256": "d40aa308b6080b182514724d72d9a4660fe59035e5f6f8b0c6665283020565ed"
+    },
+    "desktop_execution": {
+      "path": "artifacts/veil/final-04/desktop/receipt.json",
+      "sha256": "8f0fe221ae6722c8e09d14fc6fd3c406f052beb445d70b3fa34010d89f714347"
+    },
+    "desktop_comparison": {
+      "path": "artifacts/veil/final-04/desktop-comparison/comparison.json",
+      "sha256": "f8cc8950ad3967211f942dea1704ad5d22999f7595e5e3f6b6a7f152487b2a53"
+    },
+    "authored_rust_build": {
+      "path": "artifacts/veil/final-04/shared-build/receipt.json",
+      "sha256": "59c007f0344221dfa917fabfe64605c78c6870f375cf8039ed80ba057c67dab2"
+    },
+    "authored_rust_execution": {
+      "path": "artifacts/veil/final-04/shared-rust/receipt.json",
+      "sha256": "014ea2d2930af89849f97c9f90fe83f8de636dc10796f6aa2deaea2ec34b7dbe"
+    },
+    "authored_native_comparison": {
+      "path": "artifacts/veil/final-04/shared-comparison/comparison.json",
+      "sha256": "8eceb826fad88de4062d4ea8f47b8152a6d34c5928ba5886074c156cf1ba90c0"
+    },
+    "forge": {
+      "path": "artifacts/veil/native-exec-01/runs/forge/first/receipt.json",
+      "sha256": "35cbf11944637464b1701093d62ef7b6f32e0dfaeff6d38eb01d03d5dc033bf6"
+    },
+    "xmage": {
+      "path": "artifacts/veil/native-exec-01/runs/xmage/sixth/receipt.json",
+      "sha256": "7f71ba47510c924af7e716681f0db7aaff2395a19fa099d19bf5633aaba9f0fb"
+    },
+    "original_xmage": {
+      "path": "artifacts/veil/exact-originals-01/runs/third/receipt.json",
+      "sha256": "e41ac96d81f7313890f1ee8840be0a5edc846b7aec855bfd013ca7d72547240f"
+    },
+    "original_rust": {
+      "path": "artifacts/veil/exact-rust-05/receipt.json",
+      "sha256": "d21881fcacab6258446f40ae0c2f5cb55af34edf81388eeb7210ba20e32f0d21"
+    },
+    "original_comparison": {
+      "path": "artifacts/veil/final-04/original-comparison/comparison.json",
+      "sha256": "96083cdeb862c0022880199437113acbef97ffed290cab1ea7a0919336551712"
+    },
+    "tooling": {
+      "path": "artifacts/veil/final-04/tooling/receipt.json",
+      "sha256": "1f2dae3b805a6250fb0853011cd61bee7dccadf00cf2aad31abfcb4375ede13a"
+    },
+    "format": {
+      "path": "artifacts/veil/final-04/format/receipt.json",
+      "sha256": "d230f47cf3af70376d2475b446139556356bc91236afed25fc113628bf5d23b0"
+    },
+    "diff": {
+      "path": "artifacts/veil/final-04/diff/receipt.json",
+      "sha256": "5b855a2d1df27dfbb94c0600b9a0510e51e18ba508a0869cb4d1fc5a4b4e34a3"
+    }
+  },
+  "scope_waivers": [],
+  "explicit_harness_dispositions": 1,
+  "original_method_gate_satisfied": true,
+  "adjudication": {
+    "original_provenance": {
+      "path": "artifacts/veil/adjudication-03/original-provenance/comparison.json",
+      "sha256": "fe0118337cf6adc243f85d91ec51ba3322276ea5f313c1719d81d2e32e7db486"
+    },
+    "harness_before_after": {
+      "path": "artifacts/veil/adjudication-03/original-provenance/harness-adjudication.json",
+      "sha256": "acc547d06aae0d47dbe7d9dc40579f0c121ab04cd0140b1ab0f4a5b454197fae"
+    },
+    "native_recheck": {
+      "path": "artifacts/veil/adjudication-03/native-provenance/comparison.json",
+      "sha256": "8eceb826fad88de4062d4ea8f47b8152a6d34c5928ba5886074c156cf1ba90c0"
+    },
+    "focused_tests": {
+      "path": "artifacts/veil/adjudication-03/focused-tests/receipt.json",
+      "sha256": "fbc462394fc62f28657560bac123432ce799ab76f5da5c82acfabc9202bad571"
+    },
+    "signature": {
+      "path": "data/references/veil-opponent-harness-disposition.json",
+      "sha256": "94ce2b438f4bc557b2617f12c4e43ad0ff52dd8c0705d6f53ee25142102c0950"
+    }
+  },
+  "required_original_methods": [
+    "test_AI_MustTargetOnlyValid_2",
+    "veilOfSummerControllerCanTargetThemselfTest",
+    "veilOfSummerOpponentCantTargetTest"
+  ],
+  "required_legal_play_exact_methods": [
+    "test_AI_MustTargetOnlyValid_2",
+    "veilOfSummerControllerCanTargetThemselfTest"
+  ],
+  "required_harness_disposition_methods": [
+    "veilOfSummerOpponentCantTargetTest"
+  ],
+  "required_exact_methods_at_preparation_checkpoint": [
+    "test_AI_MustTargetOnlyValid_2",
+    "veilOfSummerControllerCanTargetThemselfTest",
+    "veilOfSummerOpponentCantTargetTest"
+  ]
+}

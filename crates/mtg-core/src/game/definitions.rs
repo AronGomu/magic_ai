@@ -4,6 +4,8 @@ use super::*;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub struct Definitions {
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    loyalty_abilities: BTreeMap<String, Vec<LoyaltyAbility>>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     targeting_restrictions: BTreeMap<String, Vec<TargetingRestriction>>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     combat_damage_player_abilities: BTreeMap<String, Vec<CombatDamagePlayerAbility>>,
@@ -33,6 +35,32 @@ impl std::ops::Deref for Definitions {
     }
 }
 impl Definitions {
+    pub fn set_loyalty_abilities(
+        &mut self,
+        name: &str,
+        abilities: Vec<LoyaltyAbility>,
+    ) -> Result<(), Error> {
+        if !matches!(self.cards.get(name), Some(Definition::Planeswalker { .. })) {
+            return Err(Error::IllegalObject);
+        }
+        if abilities
+            .iter()
+            .any(|a| a.effect.is_some() && !a.instructions.is_empty())
+        {
+            return Err(Error::Unsupported(
+                "targeted loyalty instructions must use the targeted effect".into(),
+            ));
+        }
+        self.loyalty_abilities.insert(name.into(), abilities);
+        Ok(())
+    }
+    pub fn loyalty_abilities(&self, name: &str) -> &[LoyaltyAbility] {
+        self.loyalty_abilities
+            .get(name)
+            .map(Vec::as_slice)
+            .unwrap_or_default()
+    }
+
     /// Printed hexproof/shroud of a permanent, not a continuous aura to future objects.
     pub fn set_targeting_restrictions(
         &mut self,
@@ -82,6 +110,7 @@ impl Definitions {
         // Exhaustive destructuring deliberately makes new metadata a compile-time
         // obligation here rather than silently dropping it during registration.
         let Self {
+            loyalty_abilities,
             targeting_restrictions,
             combat_damage_player_abilities,
             mill_watchers,
@@ -95,6 +124,11 @@ impl Definitions {
             legendary,
             nameable_cards,
         } = source;
+        for name in loyalty_abilities.keys() {
+            if !cards.contains_key(name) {
+                return Err(name.clone());
+            }
+        }
         for name in targeting_restrictions.keys() {
             if !cards.contains_key(name) {
                 return Err(name.clone());
@@ -145,6 +179,7 @@ impl Definitions {
                 return Err(name.clone());
             }
         }
+        self.loyalty_abilities.extend(loyalty_abilities.clone());
         self.targeting_restrictions
             .extend(targeting_restrictions.clone());
         self.combat_damage_player_abilities
@@ -419,6 +454,7 @@ impl Definitions {
         self.nameable_cards.iter().map(String::as_str)
     }
     pub fn insert(&mut self, name: String, definition: Definition) -> Option<Definition> {
+        self.loyalty_abilities.remove(&name);
         self.targeting_restrictions.remove(&name);
         self.combat_damage_player_abilities.remove(&name);
         self.mill_watchers.remove(&name);
@@ -432,6 +468,7 @@ impl Definitions {
         self.cards.insert(name, definition)
     }
     pub fn remove(&mut self, name: &str) -> Option<Definition> {
+        self.loyalty_abilities.remove(name);
         self.targeting_restrictions.remove(name);
         self.combat_damage_player_abilities.remove(name);
         self.mill_watchers.remove(name);
@@ -449,6 +486,8 @@ impl Definitions {
     }
     pub fn retain(&mut self, mut keep: impl FnMut(&String, &mut Definition) -> bool) {
         self.cards.retain(|name, definition| keep(name, definition));
+        self.loyalty_abilities
+            .retain(|name, _| self.cards.contains_key(name));
         self.combat_damage_player_abilities
             .retain(|name, _| self.cards.contains_key(name));
         self.mill_watchers
@@ -501,6 +540,7 @@ impl<const N: usize> From<[(String, Definition); N]> for Definitions {
 impl FromIterator<(String, Definition)> for Definitions {
     fn from_iter<T: IntoIterator<Item = (String, Definition)>>(cards: T) -> Self {
         Self {
+            loyalty_abilities: BTreeMap::new(),
             targeting_restrictions: BTreeMap::new(),
             combat_damage_player_abilities: BTreeMap::new(),
             mill_watchers: BTreeMap::new(),

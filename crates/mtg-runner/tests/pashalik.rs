@@ -115,6 +115,8 @@ fn self_and_token_sacrifice_stack_death_damage_before_independent_token_creation
 #[test]
 fn pashalik_catalogue_addition_preserves_prior_content() {
     let mut defs = mtg_cards::turn_scenario_definitions();
+    // Exclude the later Veil registration from this frozen historical projection.
+    defs.remove("Veil of Summer").unwrap();
     // Remove the later devour catalogue additions before the historical hash.
     defs.remove("Zulaport Cutthroat").unwrap();
     defs.remove("Gluttonous Slime").unwrap();

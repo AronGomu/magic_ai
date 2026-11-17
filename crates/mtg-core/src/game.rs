@@ -12,6 +12,8 @@ pub use sacrifice::{SacrificeAbility, SacrificeActivationPrompt};
 mod casting;
 mod countering;
 mod damageable;
+#[cfg(feature = "qualification")]
+mod qualification;
 mod siege;
 pub use damageable::pay_loyalty_cost;
 pub use siege::{BattleState, SiegeCastPrompt};
@@ -40,6 +42,8 @@ mod characteristics;
 use characteristics::creature_stats;
 pub use characteristics::{Condition, ConditionalCreatureEffect, CreatureAbilities, DamageAmount};
 mod classes;
+mod loyalty;
+pub use loyalty::LoyaltyAbility;
 mod combat;
 mod combat_triggers;
 mod radiation;
@@ -129,6 +133,9 @@ impl ManaCost {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Effect {
+    TargetPlayerDiscard {
+        count: usize,
+    },
     LookAndDelayedDraw {
         look: usize,
         draw: usize,
@@ -469,6 +476,11 @@ pub enum Progress {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Snapshot {
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    loyalty_used: BTreeSet<ObjectId>,
+    /// Public cast-time colors per caster; independent of later object identity/control.
+    #[serde(default)]
+    cast_colors_this_turn: [BTreeSet<Color>; 2],
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     battle_protectors: BTreeMap<ObjectId, Player>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -509,6 +521,11 @@ pub struct Snapshot {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct View {
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub loyalty_used: BTreeSet<ObjectId>,
+    /// Union of public spell colors at cast time, indexed by casting player.
+    #[serde(default)]
+    pub cast_colors_this_turn: [BTreeSet<Color>; 2],
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub battles: Vec<BattleState>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -543,6 +560,11 @@ pub struct View {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Action {
+    ActivateLoyalty {
+        source: ObjectId,
+        ability: usize,
+        target: Option<Target>,
+    },
     /// The momentary optional cast during a Siege defeat trigger's resolution.
     ResolveSiege {
         cast: bool,
@@ -669,6 +691,8 @@ pub enum Action {
 /// This describes the implemented scenario slice, not all Magic actions.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PriorityPrompt {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub loyalty_actions: Vec<Action>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub sacrifice_ability_sources: Vec<ObjectId>,
     pub class_sources: Vec<ObjectId>,
@@ -835,9 +859,11 @@ impl<'a> Game<'a> {
         let mut game = Self {
             definitions,
             snapshot: Snapshot {
+                loyalty_used: BTreeSet::new(),
                 battle_protectors: BTreeMap::new(),
                 transformed_fronts: BTreeMap::new(),
                 targeting_grants: vec![],
+                cast_colors_this_turn: Default::default(),
                 uncounterable_players: BTreeSet::new(),
                 devour: None,
                 exile_play_permissions: vec![],
@@ -872,10 +898,12 @@ impl<'a> Game<'a> {
     }
     pub fn observe(&self, actor: Player) -> View {
         View {
+            loyalty_used: self.snapshot.loyalty_used.clone(),
             battles: siege::visible(self.definitions, &self.snapshot),
             siege_cast: resolution::siege_prompt(self.definitions, &self.snapshot),
             transformed_fronts: self.snapshot.transformed_fronts.clone(),
             targeting_restrictions: targeting::visible(self.definitions, &self.snapshot),
+            cast_colors_this_turn: self.snapshot.cast_colors_this_turn.clone(),
             uncounterable_players: self.snapshot.uncounterable_players.clone(),
             exile_play_permissions: self.snapshot.exile_play_permissions.clone(),
             permanent_left_battlefield_this_turn: self
@@ -926,6 +954,7 @@ impl<'a> Game<'a> {
     pub fn priority_prompt(&self, actor: Player) -> Result<PriorityPrompt, Error> {
         self.require_priority(actor)?;
         let mut prompt = PriorityPrompt {
+            loyalty_actions: loyalty::actions(self.definitions, &self.snapshot, actor),
             sacrifice_ability_sources: vec![],
             class_sources: vec![],
             equip_sources: vec![],
@@ -1140,6 +1169,11 @@ impl<'a> Game<'a> {
         self.require_priority(actor)?;
         let s = &mut self.snapshot;
         match action {
+            Action::ActivateLoyalty {
+                source,
+                ability,
+                target,
+            } => loyalty::activate(self.definitions, s, actor, *source, *ability, *target)?,
             Action::ChooseReplacement { .. } | Action::BeginOnBattlefield { .. } => {
                 return Err(Error::Choice);
             }
@@ -1364,6 +1398,17 @@ impl<'a> Game<'a> {
                                             s,
                                             resolving_spell,
                                             vec![instruction],
+                                        );
+                                    }
+                                    Effect::TargetPlayerDiscard { count } => {
+                                        let Target::Player(player) = target else {
+                                            unreachable!()
+                                        };
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![Instruction::DiscardHand { player, count }],
                                         );
                                     }
                                     Effect::RevealHandDiscardNonland { life_loss } => {
@@ -1699,7 +1744,8 @@ fn spell_target(
 fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, target: Target) -> bool {
     match effect {
         Effect::SearchGraveyardCardName => named_search::legal_target(definitions, s, target),
-        Effect::LookAndDelayedDraw { .. }
+        Effect::TargetPlayerDiscard { .. }
+        | Effect::LookAndDelayedDraw { .. }
         | Effect::RevealHandDiscardNonland { .. }
         | Effect::GainControlOfSource => {
             matches!(target, Target::Player(_))
@@ -2296,3 +2342,7 @@ mod removal_tests {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "game/veil_tests.rs"]
+mod veil_tests;

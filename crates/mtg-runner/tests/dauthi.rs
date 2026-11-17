@@ -97,6 +97,8 @@ fn three_original_dauthi_scenarios_reexecute_and_reject_tampered_permissions() {
 #[test]
 fn dauthi_catalogue_delta_is_three_and_old_definitions_are_byte_equivalent() {
     let mut defs = mtg_cards::turn_scenario_definitions();
+    // Exclude the later Veil registration from this frozen historical projection.
+    defs.remove("Veil of Summer").unwrap();
     // Remove the later devour catalogue additions before the historical hash.
     defs.remove("Zulaport Cutthroat").unwrap();
     defs.remove("Gluttonous Slime").unwrap();

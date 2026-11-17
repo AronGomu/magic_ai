@@ -1,0 +1,57 @@
+{
+  "status": "stable M03 API acknowledged and contract-bound; awaiting parent integration",
+  "m03_commit": "8b8b2ee9d48cc3f54db7b7522dce2dc259d450b8",
+  "m03_integrated_here": false,
+  "ancestor_check_exit": 1,
+  "base_commit": "9553bf56e65661398c455c3c18241979526b534e",
+  "checks": [
+    {
+      "name": "focused",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "test_veil_original_contracts",
+        "test_veil_implementation",
+        "test_veil_native",
+        "test_m01_source_manifest",
+        "test_m02_native"
+      ],
+      "exit_code": 0,
+      "log_sha256": "bcc25e8078581bea1f6f2c3495c150980f04a4e1ae14b6bb14a8d1922377304f"
+    },
+    {
+      "name": "original-contracts",
+      "command": [
+        "python3",
+        "tools/verify_veil_original_contracts.py",
+        "artifacts/veil/m03-seam-contract-01/original-gate"
+      ],
+      "exit_code": 0,
+      "log_sha256": "557444a1d1f14cd8298db87f1a750cbcc74c60b4449ba81d2928ec6ba04d7bc0"
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "focused_python_tests_passed": 32,
+  "runtime_edits": false,
+  "foundation_duplicated": false,
+  "local_integration_performed": false,
+  "companion_activation_implemented": false,
+  "builds": 0,
+  "build_owner": "U02",
+  "original_translation_credit": 0,
+  "whole_card_qualified": false,
+  "ticket_complete": false,
+  "lookup_correction": "Initial read tried game/loyalty.rs, which does not exist in advertised commit. Correct damageable.rs was then read and bound; failed path lookup was not accepted evidence.",
+  "focus": "Read-only Git/Python checks only; child display variables removed; no host input/focus/workspace changes.",
+  "evidence": "artifacts/veil/m03-seam-contract-01"
+}

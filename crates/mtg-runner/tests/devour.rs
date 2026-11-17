@@ -130,6 +130,8 @@ fn policy_declines_devour_with_public_prompt_and_bounded_work() {
 #[test]
 fn devour_catalogue_delta_preserves_all_previous_definitions() {
     let mut defs = mtg_cards::turn_scenario_definitions();
+    // Exclude the later Veil registration from this frozen historical projection.
+    defs.remove("Veil of Summer").unwrap();
     assert_eq!(defs.death_watchers("Zulaport Cutthroat").len(), 1);
     defs.remove("Zulaport Cutthroat").unwrap();
     defs.remove("Gluttonous Slime").unwrap();
