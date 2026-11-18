@@ -1,0 +1,280 @@
+{
+  "ticket": "M09",
+  "base_commit": "f7995ec463dad26a08cb9654480fc9b48a7045dc",
+  "tested_source": {
+    "commit": "a1d14a36ee312e238dc743d04936f50f5e0c2f04",
+    "crates_tree": "587aef05c0fbca55e69cd0830df37c6074e9777c",
+    "engine_source_hash": "56bac54b9871a7bbe3ca9f7dd1ea7f5a95ab6bb0f13e332e8d4c5566086090bf"
+  },
+  "rules_recording_schema": 57,
+  "case_schema": 5,
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/m09-card-copy-vsr2gY",
+  "artifact_manifest": {
+    "path": "SHA256SUMS",
+    "sha256": "f3a4ddc1f455c2563e1d67f97b8d883f24c851860a3fabec646f6fe86261a338",
+    "bytes": 13515
+  },
+  "fixture_executable": {
+    "path": "m09-card-copy-test",
+    "sha256": "6a185941c8b0533542a72f477223d967e1bc4b4cc2eeeeea68150fd7bb2c23e4",
+    "bytes": 107744128
+  },
+  "recordings": [
+    "final-recordings/alternative_copy_and_ward-definitions.json",
+    "final-recordings/alternative_copy_and_ward.json",
+    "final-recordings/decline_and_missing_card-definitions.json",
+    "final-recordings/decline_and_missing_card.json",
+    "final-recordings/divided_card_copy_pays_life-definitions.json",
+    "final-recordings/divided_card_copy_pays_life.json",
+    "final-recordings/exile_copy_replicates-definitions.json",
+    "final-recordings/exile_copy_replicates.json",
+    "final-recordings/modal_copy_pays_tax_and_is_countered-definitions.json",
+    "final-recordings/modal_copy_pays_tax_and_is_countered.json",
+    "final-recordings/session-One.json",
+    "final-recordings/session-Two.json",
+    "final-recordings/untargeted_copy_waits_for_producer-definitions.json",
+    "final-recordings/untargeted_copy_waits_for_producer.json"
+  ],
+  "pinned_inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00"
+  },
+  "headless": {
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XDG_RUNTIME_DIR"
+    ],
+    "desktop_workspace": null,
+    "desktop_input": null,
+    "desktop_validation": "Workspace all-target Clippy compile check"
+  },
+  "serial_build": {
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "jobs": 1,
+    "released": true
+  },
+  "runs": {
+    "fmt-apply": {
+      "command": "cargo fmt --all",
+      "exit": 0,
+      "log": {
+        "path": "fmt-apply.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "fmt": {
+      "command": "cargo fmt --all --check",
+      "exit": 0,
+      "log": {
+        "path": "fmt.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "fixture": {
+      "command": "env MTG_M09_CARD_COPY_EVIDENCE=/home/aron/Projects/Magic_AI/artifacts/m09-card-copy-vsr2gY/final-recordings cargo test --locked --offline -j 1 -p mtg-runner --test m09_card_copy -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "fixture.log",
+        "sha256": "f90e423ab08417e2fd00a2320220cc68e0371ebf3dd0252daf9160e9835917f9",
+        "bytes": 1427
+      },
+      "tests": {
+        "passed": 7,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "core-replay-policy": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-core -p mtg-replay -p mtg-policy -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "core-replay-policy.log",
+        "sha256": "25ef726af3da59c86c635882f2bf1b73d663074b8d6b7a5ee9cbb83641cd2cf6",
+        "bytes": 43252
+      },
+      "tests": {
+        "passed": 399,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "runner-regression": {
+      "command": "env MTG_M09_STACK_COPY_EVIDENCE=/home/aron/Projects/Magic_AI/artifacts/m09-card-copy-vsr2gY/new-stack-recordings cargo test --locked --offline -j 1 -p mtg-runner --test m09_stack_copy --test replicate --test divided --test mana --test decision_contract --test session --test m07_session -- --test-threads=1",
+      "exit": 101,
+      "log": {
+        "path": "runner-regression.log",
+        "sha256": "7a40cfebc999a79f81f8da032dbfddfc02f03997ed3817f61f8d36abd37749dc",
+        "bytes": 3516
+      },
+      "tests": {
+        "passed": 19,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "repeat": {
+      "command": "env MTG_M09_CARD_COPY_EVIDENCE=/home/aron/Projects/Magic_AI/artifacts/m09-card-copy-vsr2gY/repeated-recordings /home/aron/Projects/Magic_AI/artifacts/m09-card-copy-vsr2gY/m09-card-copy-test --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "repeat.log",
+        "sha256": "1859d5abf807aa4cdd5f63f94392c2c4d9c3b3f4bf0d0d3bf6c1b9e4cc46f33c",
+        "bytes": 674
+      },
+      "tests": {
+        "passed": 7,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "repeat-compare": {
+      "command": "diff -rq /home/aron/Projects/Magic_AI/artifacts/m09-card-copy-vsr2gY/final-recordings /home/aron/Projects/Magic_AI/artifacts/m09-card-copy-vsr2gY/repeated-recordings",
+      "exit": 0,
+      "log": {
+        "path": "repeat-compare.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "current-m04-session": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-runner --test m04_session -- --test-threads=1",
+      "exit": 101,
+      "log": {
+        "path": "current-m04-session.log",
+        "sha256": "2ea0b0e0e8635f6f4780e910e851893e6e179e293f9c1e6c162b2881b1d425b0",
+        "bytes": 1084
+      },
+      "tests": {
+        "passed": 0,
+        "failed": 1,
+        "ignored": 0
+      }
+    },
+    "baseline-m04-session": {
+      "command": "cargo test --manifest-path /home/aron/Projects/Magic_AI/artifacts/m09-card-copy-vsr2gY/base-source/Cargo.toml --locked --offline -j 1 -p mtg-runner --test m04_session -- --test-threads=1",
+      "exit": 101,
+      "log": {
+        "path": "baseline-m04-session.log",
+        "sha256": "d8f06e9eb2e5fe89b9f84a720cccdcb5000f6d594e939aec19a0a737917fee7c",
+        "bytes": 1580
+      },
+      "tests": {
+        "passed": 0,
+        "failed": 1,
+        "ignored": 0
+      }
+    },
+    "pin-inputs": {
+      "command": "sha256sum Cargo.lock data/rules/MagicCompRules-20261106.txt data/oracle/oracle-cards-20261114220204.jsonl.gz",
+      "exit": 0,
+      "log": {
+        "path": "pin-inputs.log",
+        "sha256": "9b772ecdea63bc068a5b7c1d8bfa657eb84a18f32fe1da54b4407ee8e4b83498",
+        "bytes": 297
+      }
+    },
+    "toolchain": {
+      "command": "bash -c rustc\\ -Vv\\ \\&\\&\\ cargo\\ --version\\ \\&\\&\\ cargo\\ clippy\\ --version",
+      "exit": 0,
+      "log": {
+        "path": "toolchain.log",
+        "sha256": "119f8236ba2cbe0bc3077560ae13ae7a8ab3e891cc1dc08f0f5d933b7660e347",
+        "bytes": 304
+      }
+    },
+    "compare-stack-recordings": {
+      "command": "python /tmp/m09-card-copy-history.py /home/aron/Projects/Magic_AI/artifacts/m09-card-copy-vsr2gY/new-stack-recordings",
+      "exit": 0,
+      "log": {
+        "path": "compare-stack-recordings.log",
+        "sha256": "585f27d3df8c70456bc4d2044604867b8777fe0a161fed45c73a5017ece6a29c",
+        "bytes": 469
+      }
+    },
+    "runner-regression-targeted": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-runner --test m09_stack_copy --test replicate --test divided --test mana --test decision_contract --test m07_session -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "runner-regression-targeted.log",
+        "sha256": "6ff013c38c43ea03e8cf1b056d02b4c324ef8ac591bbf2943eb3888215e88831",
+        "bytes": 3044
+      },
+      "tests": {
+        "passed": 19,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "session-targeted": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-runner --test session human_waits_and_invalid_actions_queries_and_revisions_are_atomic -- --exact --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "session-targeted.log",
+        "sha256": "01da9f6a962b6b5305a0acd10596b21132c6d302fa4843f0f29dde99f85b0943",
+        "bytes": 707
+      },
+      "tests": {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "clippy": {
+      "command": "cargo clippy --locked --offline -j 1 --workspace --all-targets -- -D warnings",
+      "exit": 0,
+      "log": {
+        "path": "clippy.log",
+        "sha256": "b28ac1fbd7faeca9e5fd6822584ee868cf1112110cafcc5872c7f523c01ede39",
+        "bytes": 753
+      }
+    },
+    "held-probe": {
+      "command": "flock -n /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock true (expected failure while held)",
+      "exit": 0,
+      "log": {
+        "path": "held-probe.log",
+        "sha256": "2d089e7836bc2b251b75b700af4929918b7efdcf428eef1f7ddb65ba3794e24e",
+        "bytes": 30
+      }
+    },
+    "isolation": {
+      "command": "Check documented display variables in the BUILD shell",
+      "exit": 0,
+      "log": {
+        "path": "isolation.log",
+        "sha256": "30b32f96b09273e103599a09ea64aa43216140f9924fd26996d052d8a57c2b73",
+        "bytes": 79
+      }
+    },
+    "release-probe": {
+      "command": "flock -n /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock true",
+      "exit": 0,
+      "log": {
+        "path": "release-probe.log",
+        "sha256": "5215682f5f14d6d14873100f1801a0883a53dbd689af733054e27614753c5f24",
+        "bytes": 27
+      }
+    }
+  },
+  "history": {
+    "stack_copy_recordings_matched": 5,
+    "recording_header_changes": [
+      "schema",
+      "engine_source_hash"
+    ],
+    "pre_existing_m04_session": "The Ward policy response assertion failed identically at the base and tested source.",
+    "retained_attempts": [
+      "initial-fixture.log",
+      "second-fixture.log",
+      "pre-atomic",
+      "atomic-initial"
+    ]
+  },
+  "native_comparison": "Pending",
+  "interactive_desktop_acceptance": "Pending",
+  "qualification_credit": false
+}
