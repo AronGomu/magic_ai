@@ -178,3 +178,17 @@ ordinary turn setup. The second reused a form across payment drafts.
 The passing form test uses normal creature definitions and mirrors the
 client's fresh form for each changed payment prompt. Both harness failures
 are retained in the local logs.
+
+## Generalist planeswalker targeting follow-up
+
+Merge `9f69f53f` closes the covered Heat policy gap. The Generalist uses
+current actor-visible characteristics to consider opposing planeswalkers
+and selects from the engine's legal target prompt. The both-seat replay
+test exercised staged red mana and a legal Heat cast against an opposing
+planeswalker. A policy regression confirmed that a friendly-only target
+is declined. The merged branch passed both removal-policy tests, the
+staged Heat replay test, and the existing staged Abrade test headlessly.
+
+Local log: `artifacts/heat-planeswalker-integration-rbDLQu/test.log`.
+SHA-256 `34c30664b854139bbdb3e0f8980dea99e4555e38d2ac795f0360b0c95c1b004d`.
+The native and whole-card acceptance gaps above still apply.
