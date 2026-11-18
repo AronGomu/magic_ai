@@ -1,0 +1,114 @@
+{
+  "hydroblast-0-keep-color": {
+    "actor": "Two",
+    "mode": 0,
+    "target": "Mishra's Bauble",
+    "matched_at_cast": true,
+    "matched_at_resolution": true,
+    "painter_exiled": false,
+    "target_zone": "Graveyard",
+    "blast_in_graveyard": true,
+    "life": [
+      20,
+      20
+    ]
+  },
+  "hydroblast-0-lose-color": {
+    "actor": "Two",
+    "mode": 0,
+    "target": "Mishra's Bauble",
+    "matched_at_cast": true,
+    "matched_at_resolution": false,
+    "painter_exiled": true,
+    "target_zone": "Battlefield",
+    "blast_in_graveyard": true,
+    "life": [
+      21,
+      20
+    ]
+  },
+  "hydroblast-1-keep-color": {
+    "actor": "Two",
+    "mode": 1,
+    "target": "Forest",
+    "matched_at_cast": true,
+    "matched_at_resolution": true,
+    "painter_exiled": false,
+    "target_zone": "Graveyard",
+    "blast_in_graveyard": true,
+    "life": [
+      20,
+      20
+    ]
+  },
+  "hydroblast-1-lose-color": {
+    "actor": "Two",
+    "mode": 1,
+    "target": "Forest",
+    "matched_at_cast": true,
+    "matched_at_resolution": false,
+    "painter_exiled": true,
+    "target_zone": "Battlefield",
+    "blast_in_graveyard": true,
+    "life": [
+      21,
+      20
+    ]
+  },
+  "pyroblast-0-keep-color": {
+    "actor": "Two",
+    "mode": 0,
+    "target": "Mishra's Bauble",
+    "matched_at_cast": true,
+    "matched_at_resolution": true,
+    "painter_exiled": false,
+    "target_zone": "Graveyard",
+    "blast_in_graveyard": true,
+    "life": [
+      20,
+      20
+    ]
+  },
+  "pyroblast-0-lose-color": {
+    "actor": "Two",
+    "mode": 0,
+    "target": "Mishra's Bauble",
+    "matched_at_cast": true,
+    "matched_at_resolution": false,
+    "painter_exiled": true,
+    "target_zone": "Battlefield",
+    "blast_in_graveyard": true,
+    "life": [
+      21,
+      20
+    ]
+  },
+  "pyroblast-1-keep-color": {
+    "actor": "Two",
+    "mode": 1,
+    "target": "Forest",
+    "matched_at_cast": true,
+    "matched_at_resolution": true,
+    "painter_exiled": false,
+    "target_zone": "Graveyard",
+    "blast_in_graveyard": true,
+    "life": [
+      20,
+      20
+    ]
+  },
+  "pyroblast-1-lose-color": {
+    "actor": "Two",
+    "mode": 1,
+    "target": "Forest",
+    "matched_at_cast": true,
+    "matched_at_resolution": false,
+    "painter_exiled": true,
+    "target_zone": "Battlefield",
+    "blast_in_graveyard": true,
+    "life": [
+      21,
+      20
+    ]
+  }
+}

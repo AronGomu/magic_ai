@@ -1,0 +1,263 @@
+{
+  "scope": "Bounded Q02 shared modal decisions, staged payment, current characteristics, target loss, native color recheck and headless replay",
+  "base_commit": "92b6e970538818bf6e2754a7c02d6738079637e2",
+  "tested_crates_tree": "bd44b5a09863f5ccb3cc50d2ff83428f1a30ba8f",
+  "cards": {
+    "CARD01": {
+      "name": "Abrade",
+      "oracle_id": "f9db72dc-9a5b-48a4-a86e-7464d9a2166a",
+      "definition_hash": "6f953b6243498b2a40981d4a8a84cf2ff910e980da3568571e1b85b8fba5c854",
+      "whole_card_qualified": false
+    },
+    "CARD14": {
+      "name": "Hydroblast",
+      "oracle_id": "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+      "definition_hash": "ef2f096e698df26407cdf7878cab8801eb3492738a8c962347aa60e7e9e6aa33",
+      "whole_card_qualified": false
+    },
+    "CARD24": {
+      "name": "Pyroblast",
+      "oracle_id": "ecc435e2-deb1-420a-a79f-01dd08747314",
+      "definition_hash": "3d887988e1a10ca359156281916677e6512b44dd66b498449e8c2a1d0fb647f8",
+      "whole_card_qualified": false
+    }
+  },
+  "tracked_inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-policy/src/controlled.rs": "f7cdaf7c238e64ac27431748bf543d051d3324be12053eb695bf815747704df1",
+    "crates/mtg-runner/tests/featured_modals.rs": "1bd2145e30b8bd9e4054e3de79e394d8c387a507655989494b96c04202593a7c",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/references/modals-fixtures.json": "0412d907c1502c326bcbfb3cbf46f2288fedf864c0f1fd34cd3cfa8bfe48dbd7",
+    "docs/coverage/q01/checklist.json": "ed6c97753e5c6b47aa4bb96d184fd3df446c1984ede224ee529f63551eed524e",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/matches/featured-izzet-mirror.json": "ebd89fe57b7a2181aa68626935cdaed3545c78928281492382c2c85a86820690",
+    "fixtures/featured-modals/xmage-color-projections.json": "18639f44752b9e124e4ad8bc5847f0d49ca753164d0e692828856318b203eba2",
+    "tools/adapters/xmage/MagicAiFeaturedModalColorTest.java": "f5b7f17a6162c39bf58625f0164dfa13fb23130498a8fc4cdde2de5dd9ac6992"
+  },
+  "rust": {
+    "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "engine_source_hash": "49a02ad7ae8305645d3085e1bc14a00a2d5c0d73fe43cfe83cbd616d8e02d24b",
+    "replay_schema": 59,
+    "test_profile": {
+      "debug": 0,
+      "opt_level": 1,
+      "target_dir": "target/featured-modal-validation"
+    },
+    "test_executable_sha256": "121befefd739f1d1cd6f6e6ec8a203a073527f44e5ecb7c2a8dd7e83c9c5d6bd",
+    "test_counts": {
+      "featured_modals": 7,
+      "runner_modals": 4,
+      "cards_modals": 7
+    },
+    "clippy_warnings_denied": "passed",
+    "session_recording_bytes_reproduced": 3,
+    "commands": [
+      "cargo test --locked --offline -p mtg-runner --test featured_modals --test modals -- --nocapture",
+      "cargo test --locked --offline -p mtg-runner --test featured_modals blasts_check_live_color_after_the_source_leaves -- --exact",
+      "cargo test --locked --offline -p mtg-cards --test modals",
+      "cargo clippy --locked --offline -p mtg-runner --test featured_modals -- -D warnings"
+    ],
+    "rules_recordings": {
+      "abrade-current-artifact.json": {
+        "content_hash": "8950ee44316738a4d6f6530830009979cea973fc811211f4fb4ddd35a5d363b4",
+        "sha256": "c91d9e42fd1bdc97e1da0b9f38356661076b148a31349d0b44c5aa96ca8ce97f"
+      },
+      "abrade-equipped-monk-0.json": {
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "sha256": "2185ae554234520bc2c02597e116a7815989aa2e0bef1787ecd5be435c7114ce"
+      },
+      "abrade-equipped-monk-1.json": {
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "sha256": "1c9431731c10f3ff20894b9e80f6a96b7354539b7d66a1482b035e421a46de42"
+      },
+      "abrade-lost-permanent.json": {
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "sha256": "91f3322a9356c7cff2e0fc9eb694c96e9e9eccd9220df00fef0bb1e3f9b056e7"
+      },
+      "hydroblast-0-keep-color.json": {
+        "content_hash": "9574096e683f8a8c65fc66a94284694f840213d52e37808e81532729ff5d3dcf",
+        "sha256": "e1f927b306a07a8fc39d5c41d21e386c8994ef659a37dbb8191ff57a86839240"
+      },
+      "hydroblast-0-lose-color.json": {
+        "content_hash": "9574096e683f8a8c65fc66a94284694f840213d52e37808e81532729ff5d3dcf",
+        "sha256": "30e31c10641de662f23cf21e2f1d198e904d0168def32ae74c9de427ddbdf4f4"
+      },
+      "hydroblast-1-keep-color.json": {
+        "content_hash": "b985cf3e10841cd8c9622e59849aab113ae293096f69803e0cf075e839fb7266",
+        "sha256": "226d9881b944506a2922da6205858f5c6676604e99f37d83a768b68a2aa67133"
+      },
+      "hydroblast-1-lose-color.json": {
+        "content_hash": "b985cf3e10841cd8c9622e59849aab113ae293096f69803e0cf075e839fb7266",
+        "sha256": "bd315e9abcff205e5d50cb76bbc6ae0c921fc2cb3d962e950288fa4c37511493"
+      },
+      "hydroblast-lost-permanent.json": {
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "sha256": "f1aebdc1dbf52da24927c70f44df226a41267192fd6d9fde5ab91e878cdd1f86"
+      },
+      "hydroblast-lost-spell.json": {
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "sha256": "1088ca9ef61a086d8c871e5ffbc8f2618e8f7416ca90b9e1ccc72d93cd114272"
+      },
+      "hydroblast-own-Monk Token.json": {
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "sha256": "666437cf5a9b03bbab5e8d0fb6d9c21d15ef4094c91b56287689443719a2114c"
+      },
+      "hydroblast-own-Otter Token.json": {
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "sha256": "a1b947a5cfb95e043247f6142d33a66ee25da01455c28a2f843dbf83b1029ceb"
+      },
+      "pyroblast-0-keep-color.json": {
+        "content_hash": "1cae516e1d277ca1b4bba78ce9fefe5421419c67c66957b17ce8d3a43739f1cc",
+        "sha256": "65624c96d19589f22f47137902bec59f8f2519b1116d3d4b9ff4820d70073c28"
+      },
+      "pyroblast-0-lose-color.json": {
+        "content_hash": "1cae516e1d277ca1b4bba78ce9fefe5421419c67c66957b17ce8d3a43739f1cc",
+        "sha256": "ab68712a66885dc5551e35a2ed72cd6e056d29484b6f4290142f9856d8f81681"
+      },
+      "pyroblast-1-keep-color.json": {
+        "content_hash": "1c9d509487fb081cb07edcdf9bdb98516dc106029da220b749627157772945cc",
+        "sha256": "50d52e4c0bfd63cfcfd9354d53154a58201a8f7ea3980876dbc57d0e9c3571e7"
+      },
+      "pyroblast-1-lose-color.json": {
+        "content_hash": "1c9d509487fb081cb07edcdf9bdb98516dc106029da220b749627157772945cc",
+        "sha256": "4f36f7812f691ef782105bd91332ed370f1ae755a9f80eb4fa1a643267e2b3ff"
+      },
+      "pyroblast-lost-permanent.json": {
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "sha256": "1638671e7991628aae044f4b8ea84851e220d258e76977156f3ffdc7eb7c2b8e"
+      },
+      "pyroblast-lost-spell.json": {
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "sha256": "190eab6047f31b59748950983f4459f991865435e575026aa18ae4c642394bcc"
+      },
+      "pyroblast-own-Monk Token.json": {
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "sha256": "42a3977f87e9497df1aa59e54c8900dc4e50d814332ec9128cbcdc61e78c1f77"
+      },
+      "pyroblast-own-Otter Token.json": {
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "sha256": "3923b4645cfe6ca089144df5c63e2aa54a8776e134acc702a322bb4a70104e9a"
+      },
+      "pyroblast-own-bolt.json": {
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "sha256": "80d3c1acff1479735e3972717c54eb9e54598be32c80745758c5ccd57febc1b4"
+      }
+    },
+    "session_recordings": {
+      "session-17-One.json": {
+        "games": 3,
+        "actual_human_announcements": {
+          "Abrade mode 0": 1
+        },
+        "funded_using_staged_mana": 1,
+        "sha256": "10e108cf9a3f7f9c061a9bef2195b37d1ce828910e6d47ead0db5f5f7c1fa3c5"
+      },
+      "session-17-Two.json": {
+        "games": 3,
+        "actual_human_announcements": {
+          "Abrade mode 0": 1,
+          "Abrade mode 1": 1,
+          "Pyroblast mode 1": 2
+        },
+        "funded_using_staged_mana": 4,
+        "sha256": "10e108cf9a3f7f9c061a9bef2195b37d1ce828910e6d47ead0db5f5f7c1fa3c5"
+      },
+      "session-7-One.json": {
+        "games": 3,
+        "actual_human_announcements": {
+          "Hydroblast mode 1": 1
+        },
+        "funded_using_staged_mana": 1,
+        "sha256": "f07f3aaa7418d64d8c83afd5388b691ac7e4bb7aa3bfb893e0f496a7ed051005"
+      }
+    }
+  },
+  "native": {
+    "pins": {
+      "xmage": {
+        "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+        "source_sha256": {
+          "Mage.Sets/src/mage/cards/a/Abrade.java": "b122ca96bc1b36e16b73a438cefd8af275db38532d9a1efa3d80a5740183a878",
+          "Mage.Sets/src/mage/cards/h/Hydroblast.java": "4677c3fc3595041447746d3e2eb6a189f85c7f8e07cca53cda4c61e2b01f7519",
+          "Mage.Sets/src/mage/cards/p/Pyroblast.java": "fad1c04dd75454ffdab6d2f1b88a6267739f249deb28b977b9e6aef64d0e5f89",
+          "Mage.Tests/src/test/java/org/mage/test/cards/continuous/PaintersServantTest.java": "c2e6fa104cbda6615de41b96c7c874b12654cf468b9e2b34cdded3189449ba70"
+        }
+      },
+      "forge": {
+        "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+        "source_sha256": {
+          "forge-gui/res/cardsfolder/a/abrade.txt": "32f5de563702438651e5b7472b27cc7a19ac5c2dfb9a62aeb3d5f8cd02856d5e",
+          "forge-gui/res/cardsfolder/h/hydroblast.txt": "484ef87315027825f5feb42cdc6b70205e97efe5b7003036fdaf3b92e593af5e",
+          "forge-gui/res/cardsfolder/p/pyroblast.txt": "545b69d35bbf12d5308733db715a10fd00cbe5404fe345bce443651a8c05c2f4",
+          "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloComboTest.java": "9a286d23d81634af0e2c935caaf61b6e1638ffe768d65929d83649cb586a4b3b"
+        }
+      }
+    },
+    "headless_jvm": "openjdk version \"27\" 2026-09-15",
+    "xmage_command": "mvn -B -ntp -o -Dmaven.repo.local=<project cache> -pl Mage.Tests -am -Dtest=MagicAiFeaturedModalColorTest,PaintersServantTest#testColorSpellEnds -Dsurefire.failIfNoSpecifiedTests=false -Djava.awt.headless=true -Dmagicai.output=<fresh directory> test",
+    "xmage_junit": {
+      "org.mage.test.cards.continuous.PaintersServantTest": {
+        "counts": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "sha256": "0a1a54ad9619ef9c19b6639c1e3ba882c8b61640402538c34ee2b0388609779a"
+      },
+      "org.mage.test.magicai.MagicAiFeaturedModalColorTest": {
+        "counts": {
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "sha256": "bcf3ec60647d145cf31a6fca3e4f62a3cf790e9d6b068e743ed37724e5230837"
+      }
+    },
+    "xmage_exact_color_projections_sha256": {
+      "hydroblast-0-keep-color": "d282370394b58cec25e2e8223d40c4dcd0b89a68e0c553f461dfc28e2b3fd701",
+      "hydroblast-0-lose-color": "5a16f309608d4993c5c58675770ffc7ff8d91efbe9d89966d730ec6b6c3ab777",
+      "hydroblast-1-keep-color": "6e74e72243a70e60fad912c594c99f6ed58e73744836f25c2db492b73194dc17",
+      "hydroblast-1-lose-color": "eccbc9d08fc04d86b04fc2ac95ebce2b3bc9fff9758de3d60c6b19d18af15282",
+      "pyroblast-0-keep-color": "d282370394b58cec25e2e8223d40c4dcd0b89a68e0c553f461dfc28e2b3fd701",
+      "pyroblast-0-lose-color": "5a16f309608d4993c5c58675770ffc7ff8d91efbe9d89966d730ec6b6c3ab777",
+      "pyroblast-1-keep-color": "6e74e72243a70e60fad912c594c99f6ed58e73744836f25c2db492b73194dc17",
+      "pyroblast-1-lose-color": "eccbc9d08fc04d86b04fc2ac95ebce2b3bc9fff9758de3d60c6b19d18af15282"
+    },
+    "retained_native_receipts_sha256": {
+      "artifacts/differential/modals/forge/receipt.json": "35e428448f71c656d1fea1c5932b3412bb17e0cb4575053e2ddf4c00ff04ccd9",
+      "artifacts/differential/modals/xmage/receipt.json": "8863a1ef909d78d0600c3c0ad3145af506b9122695b33977bb93692bbf7d26c7"
+    },
+    "historical_replay_cases_compared": 11,
+    "historical_comparison_runner_sha256": "7785d77fa5d3e3b35c5e9683b76de511e09bebf86b8e22fcea194967f582b3b2"
+  },
+  "focus": {
+    "build_lock": "git-common-dir/magic-ai-serial-build.lock",
+    "removed_environment": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "native": "Maven Surefire with java.awt.headless=true and scripted XMage TestPlayer",
+    "rust": "headless engine and Session with validated API calls",
+    "desktop_surface": null,
+    "global_input": false,
+    "lock_released": "Accepted process exited successfully; the next queued build owned the lock."
+  },
+  "local_artifacts": "artifacts/featured-modals-validation",
+  "logs_sha256": {
+    "final-checks.log": "7a77cbad8d739cc78a27537ae5e5a57680c3cd303a97f957fb4d4be644dd5f46",
+    "historical.log": "212208582c1c5e687e40d16f0b6f8dd00bcc976510b2c989b2f162d24ef49897",
+    "rust-first-session.log": "a011770260edf066a148cf9d8d60ff97c6775b9beef001aed4b9d80c9002cd18",
+    "rust-initial.log": "427e92ec3549b03ac9ead6723f76966b9a16a0f731e5264626a6404edfdff2de",
+    "rust-shared-target.log": "93e5db37e71a6e0e463cd8c5c6d000bd34b3594bd68bdf7a3a92b67064a6dcc0",
+    "rust.log": "911ea74d2f422b3b2b0ea4302ba19bb10f55da89a0d7525dac8e6b4ea4b15d68",
+    "xmage.log": "c8fa693bf622cf8fbe418a42e5228866dc5dbd2d8b1ef38d7f3dfec6154724d0"
+  },
+  "qualification": "Held. See VALIDATION.md for individual and shared gaps."
+}
