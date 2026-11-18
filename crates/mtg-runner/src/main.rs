@@ -1,6 +1,38 @@
 use mtg_cards::{Catalog, Deck};
 use mtg_replay::{Recording, Scenario};
-use std::{env, fs, path::Path};
+use std::{env, fs, path::Path, time::Duration};
+
+fn match_gauntlet(
+    config: &str,
+    catalog: Option<Catalog>,
+    dir: &str,
+    workers: &str,
+    watchdog: &str,
+) -> Result<(), String> {
+    use mtg_runner::gauntlet;
+    let config = serde_json::from_str(&read(config)?).map_err(|e| e.to_string())?;
+    let workers = workers.parse::<usize>().map_err(|e| e.to_string())?;
+    let watchdog = Duration::from_millis(watchdog.parse::<u64>().map_err(|e| e.to_string())?);
+    let dir = Path::new(dir);
+    let executable = env::current_exe().map_err(|e| e.to_string())?;
+    let result = match catalog {
+        Some(catalog) => {
+            gauntlet::run_qualified_matches(config, catalog, dir, &executable, workers, watchdog)
+        }
+        None => gauntlet::run_matches(config, dir, &executable, workers, watchdog),
+    }?;
+    println!(
+        "{}",
+        serde_json::to_string(&result).map_err(|e| e.to_string())?
+    );
+    if result.cancelled || result.remaining > 0 {
+        return Err(
+            "campaign has unfinished jobs; technical incidents are not match results".into(),
+        );
+    }
+    Ok(())
+}
+
 fn run() -> Result<(), String> {
     let args: Vec<String> = env::args().skip(1).collect();
     match args.as_slice() {
@@ -20,15 +52,20 @@ fn run() -> Result<(), String> {
             mtg_runner::matches::verify(&recording,&mtg_cards::turn_scenario_definitions())?;
             println!("Match replay verified");
         }
+        [command,path,catalog] if command=="match-verify"=>{
+            let recording = serde_json::from_str(&read(path)?).map_err(|e| e.to_string())?;
+            let catalog = serde_json::from_str(&read(catalog)?).map_err(|e| e.to_string())?;
+            mtg_runner::matches::verify_qualified(&recording, &mtg_cards::turn_scenario_definitions(), &catalog)?;
+            println!("Match replay verified with catalog admission");
+        }
         [command] if command=="gauntlet-worker"=>mtg_runner::gauntlet::worker()?,
         [command,dir] if command=="cancel-gauntlet"=>mtg_runner::gauntlet::cancel(Path::new(dir))?,
         [command,config,dir,workers,watchdog] if command=="match-gauntlet"=>{
-            let config:mtg_runner::gauntlet::MatchConfig=serde_json::from_str(&read(config)?).map_err(|e|e.to_string())?;
-            let workers=workers.parse::<usize>().map_err(|e|e.to_string())?;
-            let watchdog=std::time::Duration::from_millis(watchdog.parse::<u64>().map_err(|e|e.to_string())?);
-            let result=mtg_runner::gauntlet::run_matches(config,Path::new(dir),&env::current_exe().map_err(|e|e.to_string())?,workers,watchdog)?;
-            println!("{}",serde_json::to_string(&result).map_err(|e|e.to_string())?);
-            if result.cancelled || result.technical_failures>0 {return Err("campaign has unfinished jobs; technical incidents are not match results".into());}
+            match_gauntlet(config, None, dir, workers, watchdog)?;
+        }
+        [command,config,catalog,dir,workers,watchdog] if command=="qualified-match-gauntlet"=>{
+            let catalog = serde_json::from_str(&read(catalog)?).map_err(|e| e.to_string())?;
+            match_gauntlet(config, Some(catalog), dir, workers, watchdog)?;
         }
         [command,config,dir,workers,watchdog] if command=="gauntlet"=>{
             let config:mtg_runner::gauntlet::Config=serde_json::from_str(&read(config)?).map_err(|e|e.to_string())?;
@@ -99,7 +136,7 @@ fn run() -> Result<(), String> {
             let recording:Recording=serde_json::from_str(&read(path)?).map_err(|e|e.to_string())?;
             mtg_replay::verify(&recording)?;println!("Replay verified");
         }
-        _=>return Err("usage: mtg-runner import DECK | validate DECK CATALOG | scenario INPUT OUTPUT | verify RECORDING | rules-scenario INPUT OUTPUT | rules-verify RECORDING | controlled-self-play INPUT OUTPUT | seeded-self-play INPUT SEED OUTPUT | controlled-match CONFIG OUTPUT | match-verify RECORDING | gauntlet CONFIG DIRECTORY WORKERS WATCHDOG_MS | match-gauntlet CONFIG DIRECTORY WORKERS WATCHDOG_MS | cancel-gauntlet DIRECTORY".into()),
+        _=>return Err("usage: mtg-runner import DECK | validate DECK CATALOG | scenario INPUT OUTPUT | verify RECORDING | rules-scenario INPUT OUTPUT | rules-verify RECORDING | controlled-self-play INPUT OUTPUT | seeded-self-play INPUT SEED OUTPUT | controlled-match CONFIG OUTPUT | match-verify RECORDING [CATALOG] | gauntlet CONFIG DIRECTORY WORKERS WATCHDOG_MS | match-gauntlet CONFIG DIRECTORY WORKERS WATCHDOG_MS | qualified-match-gauntlet CONFIG CATALOG DIRECTORY WORKERS WATCHDOG_MS | cancel-gauntlet DIRECTORY".into()),
     }
     Ok(())
 }

@@ -1,5 +1,5 @@
 //! Persistent process workers and durable, source-bound game and match campaigns.
-//! This development entry point accepts fixtures; it does not certify decks.
+use mtg_cards::Catalog;
 use mtg_core::{
     Player,
     game::{Game, Progress},
@@ -10,7 +10,7 @@ use sha2::{Digest, Sha256};
 use std::{
     collections::{BTreeSet, VecDeque},
     fs::{self, File, OpenOptions},
-    io::{BufRead, BufReader, Write},
+    io::{BufRead, BufReader, ErrorKind, Write},
     path::{Path, PathBuf},
     process::{Child, ChildStdin, Command, Stdio},
     sync::mpsc::{self, Receiver},
@@ -75,6 +75,7 @@ struct Request {
     input: Input,
     output: PathBuf,
     verify_only: bool,
+    catalog: Option<Catalog>,
 }
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -87,6 +88,8 @@ struct Response {
 struct Campaign {
     schema: u32,
     config: CampaignConfig,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    catalog: Option<Catalog>,
     executable_sha256: String,
     engine_source_hash: String,
     content_hash: String,
@@ -111,11 +114,41 @@ struct Attempt {
 }
 #[derive(Debug, Serialize)]
 pub struct Report {
+    pub requested: usize,
     pub completed: usize,
     pub resumed: usize,
     pub remaining: usize,
     pub technical_failures: usize,
     pub cancelled: bool,
+    pub cancelled_jobs: usize,
+    pub unstarted: usize,
+    pub outcomes: Outcomes,
+}
+
+#[derive(Debug, Default, PartialEq, Eq, Serialize)]
+pub struct Outcomes {
+    pub match_wins: [usize; 2],
+    pub game_wins: [usize; 2],
+    pub game_draws: usize,
+}
+
+impl Outcomes {
+    fn add(&mut self, outcome: &Outcome) {
+        match outcome {
+            Outcome::Game(Progress::Winner(player)) => self.game_wins[player.index()] += 1,
+            Outcome::Game(Progress::Draw) => self.game_draws += 1,
+            Outcome::Game(_) => unreachable!("recordings only contain terminal outcomes"),
+            Outcome::Match(summary) => {
+                let winner = summary.winner.expect("completed match has a winner");
+                self.match_wins[winner.index()] += 1;
+                for player in [Player::One, Player::Two] {
+                    let i = player.index();
+                    self.game_wins[i] += usize::from(summary.wins[i]);
+                }
+                self.game_draws += summary.draws as usize;
+            }
+        }
+    }
 }
 
 fn bytes_hash(bytes: &[u8]) -> String {
@@ -142,14 +175,32 @@ fn sync_dir(path: &Path) -> Result<()> {
         .and_then(|f| f.sync_all())
         .map_err(|e| e.to_string())
 }
-fn atomic<T: Serialize>(path: &Path, value: &T) -> Result<()> {
+fn stage_json<T: Serialize>(path: &Path, value: &T) -> Result<PathBuf> {
     let temporary = path.with_extension("pending");
-    let mut file = File::create(&temporary).map_err(|e| e.to_string())?;
+    // A crashed receipt publication can leave a second name for a committed
+    // inode. Unlink the pending name before writing any new bytes.
+    match fs::remove_file(&temporary) {
+        Ok(()) => {}
+        Err(e) if e.kind() == ErrorKind::NotFound => {}
+        Err(e) => return Err(e.to_string()),
+    }
+    let mut file = File::create_new(&temporary).map_err(|e| e.to_string())?;
     file.write_all(&encode(value)?)
         .and_then(|_| file.sync_all())
         .map_err(|e| e.to_string())?;
+    Ok(temporary)
+}
+fn atomic<T: Serialize>(path: &Path, value: &T) -> Result<()> {
+    let temporary = stage_json(path, value)?;
     fs::rename(&temporary, path).map_err(|e| e.to_string())?;
     sync_dir(path.parent().ok_or("missing parent directory")?)
+}
+fn publish_receipt(path: &Path, receipt: &Receipt) -> Result<()> {
+    let temporary = stage_json(path, receipt)?;
+    // A receipt is immutable once linked. Rename would replace an existing hit.
+    fs::hard_link(&temporary, path).map_err(|e| format!("publish {}: {e}", path.display()))?;
+    fs::remove_file(&temporary).map_err(|e| e.to_string())?;
+    sync_dir(path.parent().ok_or("missing receipt directory")?)
 }
 fn outcome(record: &Recording) -> Result<Progress> {
     let result = record
@@ -165,7 +216,12 @@ fn outcome(record: &Recording) -> Result<Progress> {
     }
 }
 impl Input {
-    fn verify(&self, bytes: &[u8], definitions: &mtg_core::game::Definitions) -> Result<()> {
+    fn verify(
+        &self,
+        bytes: &[u8],
+        definitions: &mtg_core::game::Definitions,
+        catalog: Option<&Catalog>,
+    ) -> Result<()> {
         match self {
             Self::Game(input) => {
                 let record: Recording = serde_json::from_slice(bytes).map_err(|e| e.to_string())?;
@@ -183,11 +239,15 @@ impl Input {
                 if record.config != **config {
                     return Err("match recording differs from issued job".into());
                 }
-                crate::matches::verify(&record, definitions)
+                crate::matches::verify_with_admission(&record, definitions, catalog)
             }
         }
     }
-    fn execute(&self, definitions: &mtg_core::game::Definitions) -> Result<Vec<u8>> {
+    fn execute(
+        &self,
+        definitions: &mtg_core::game::Definitions,
+        catalog: Option<&Catalog>,
+    ) -> Result<Vec<u8>> {
         match self {
             Self::Game(input) => encode(&crate::self_play_seeded(
                 input.case.clone(),
@@ -197,8 +257,8 @@ impl Input {
                 input.work_per_decision,
             )?),
             Self::Match(config) => {
-                let record = crate::matches::play_development(*config.clone(), definitions)?;
-                crate::matches::verify(&record, definitions)?;
+                let record = crate::matches::play(*config.clone(), definitions, catalog)?;
+                crate::matches::verify_with_admission(&record, definitions, catalog)?;
                 encode(&record)
             }
         }
@@ -268,10 +328,14 @@ pub fn worker() -> Result<()> {
         let result = (|| {
             if request.verify_only {
                 let bytes = fs::read(&request.output).map_err(|e| e.to_string())?;
-                request.input.verify(&bytes, &definitions)?;
+                request
+                    .input
+                    .verify(&bytes, &definitions, request.catalog.as_ref())?;
                 return Ok(bytes_hash(&bytes));
             }
-            let bytes = request.input.execute(&definitions)?;
+            let bytes = request
+                .input
+                .execute(&definitions, request.catalog.as_ref())?;
             let mut file = OpenOptions::new()
                 .write(true)
                 .create_new(true)
@@ -339,7 +403,7 @@ impl Worker {
             running: None,
         })
     }
-    fn submit(&mut self, job: Job, dir: &Path) -> Result<()> {
+    fn submit(&mut self, job: Job, dir: &Path, catalog: Option<&Catalog>) -> Result<()> {
         let mut index = 0;
         let attempt = loop {
             let path = dir
@@ -373,6 +437,7 @@ impl Worker {
             input: job.input.clone(),
             output: partial.clone(),
             verify_only: false,
+            catalog: catalog.cloned(),
         };
         self.running = Some(Running {
             job,
@@ -445,7 +510,7 @@ fn game_jobs(config: &Config) -> Result<VecDeque<Job>> {
     }
     Ok(jobs)
 }
-fn jobs(config: &CampaignConfig) -> Result<VecDeque<Job>> {
+fn jobs(config: &CampaignConfig, catalog: Option<&Catalog>) -> Result<VecDeque<Job>> {
     let CampaignConfig::Match(config) = config else {
         let CampaignConfig::Game(config) = config else {
             unreachable!()
@@ -461,6 +526,15 @@ fn jobs(config: &CampaignConfig) -> Result<VecDeque<Job>> {
         return Err("unique seeds and positive deterministic match budgets required".into());
     }
     let definitions = mtg_cards::turn_scenario_definitions();
+    let setup = crate::matches::Setup {
+        decks: config.decks.clone(),
+        first_chooser: Player::One,
+        seed: config.seeds[0],
+    };
+    match catalog {
+        Some(catalog) => crate::matches::Match::new(setup, catalog, &definitions)?,
+        None => crate::matches::Match::development(setup, &definitions)?,
+    };
     let mut jobs = VecDeque::new();
     for seed in &config.seeds {
         for chooser in [Player::One, Player::Two] {
@@ -475,7 +549,6 @@ fn jobs(config: &CampaignConfig) -> Result<VecDeque<Job>> {
                 max_decisions: config.max_decisions,
                 work_per_decision: config.work_per_decision,
             };
-            crate::matches::Match::development(input.setup.clone(), &definitions)?;
             jobs.push_back(Job {
                 id: format!("{seed}-{chooser:?}"),
                 input: Input::Match(Box::new(input)),
@@ -487,10 +560,11 @@ fn jobs(config: &CampaignConfig) -> Result<VecDeque<Job>> {
 fn verify_receipt(
     dir: &Path,
     job: &Job,
+    campaign: &Campaign,
     campaign_hash: &str,
     worker: &mut Worker,
     watchdog: Duration,
-) -> Result<()> {
+) -> Result<Outcome> {
     let receipt: Receipt = read(&dir.join("receipts").join(format!("{}.json", job.id)))?;
     let bytes = fs::read(dir.join("recordings").join(format!("{}.json", job.id)))
         .map_err(|e| e.to_string())?;
@@ -501,10 +575,16 @@ fn verify_receipt(
         return Err(format!("stale or corrupt receipt for {}", job.id));
     }
     let record = job.input.inspect(&bytes)?;
+    if record.engine_source_hash != campaign.engine_source_hash
+        || record.content_hash != campaign.content_hash
+    {
+        return Err("receipt engine or content mismatch".into());
+    }
     let request = Request {
         input: job.input.clone(),
         output: dir.join("recordings").join(format!("{}.json", job.id)),
         verify_only: true,
+        catalog: campaign.catalog.clone(),
     };
     serde_json::to_writer(&mut worker.stdin, &request).map_err(|e| e.to_string())?;
     worker
@@ -534,7 +614,7 @@ fn verify_receipt(
     if receipt.result != record.outcome || receipt.decisions != record.decisions {
         return Err("receipt summary mismatch".into());
     }
-    Ok(())
+    Ok(record.outcome)
 }
 /// Run or resume all paired seed/seat jobs. A per-directory OS lock prevents two
 /// schedulers writing concurrently. Only verified completion receipts skip work.
@@ -548,13 +628,14 @@ pub fn run(
 ) -> Result<Report> {
     run_campaign(
         CampaignConfig::Game(Box::new(config)),
+        None,
         dir,
         executable,
         workers,
         watchdog,
     )
 }
-/// Whole-match jobs, paired by root seed and initial play/draw chooser.
+/// Development whole-match jobs, paired by root seed and initial play/draw chooser.
 pub fn run_matches(
     config: MatchConfig,
     dir: &Path,
@@ -564,6 +645,25 @@ pub fn run_matches(
 ) -> Result<Report> {
     run_campaign(
         CampaignConfig::Match(Box::new(config)),
+        None,
+        dir,
+        executable,
+        workers,
+        watchdog,
+    )
+}
+/// Admit both registered pools against the supplied play catalog before running.
+pub fn run_qualified_matches(
+    config: MatchConfig,
+    catalog: Catalog,
+    dir: &Path,
+    executable: &Path,
+    workers: usize,
+    watchdog: Duration,
+) -> Result<Report> {
+    run_campaign(
+        CampaignConfig::Match(Box::new(config)),
+        Some(catalog),
         dir,
         executable,
         workers,
@@ -572,6 +672,7 @@ pub fn run_matches(
 }
 fn run_campaign(
     config: CampaignConfig,
+    catalog: Option<Catalog>,
     dir: &Path,
     executable: &Path,
     workers: usize,
@@ -580,7 +681,7 @@ fn run_campaign(
     if workers == 0 || workers > 64 || watchdog.is_zero() {
         return Err("workers must be 1..64 and watchdog positive".into());
     }
-    let mut pending = jobs(&config)?;
+    let mut pending = jobs(&config, catalog.as_ref())?;
     fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     let dir = fs::canonicalize(dir).map_err(|e| e.to_string())?;
     let lock = OpenOptions::new()
@@ -593,8 +694,9 @@ fn run_campaign(
     lock.try_lock()
         .map_err(|e| format!("campaign already running or unavailable: {e}"))?;
     let campaign = Campaign {
-        schema: 2,
+        schema: if catalog.is_some() { 3 } else { 2 },
         config,
+        catalog,
         executable_sha256: bytes_hash(&fs::read(executable).map_err(|e| e.to_string())?),
         engine_source_hash: rules::engine_source_hash(),
         content_hash: mtg_replay::hash(&mtg_cards::turn_scenario_definitions())
@@ -606,30 +708,45 @@ fn run_campaign(
             return Err("campaign inputs or executable changed; use a new directory".into());
         }
     } else {
-        if fs::read_dir(&dir).map_err(|e| e.to_string())?.count() != 1 {
-            return Err("new campaign directory must be empty".into());
+        for entry in fs::read_dir(&dir).map_err(|e| e.to_string())? {
+            let entry = entry.map_err(|e| e.to_string())?;
+            if entry.file_name() != "LOCK"
+                && !(entry.file_name() == "campaign.pending"
+                    && entry.file_type().map_err(|e| e.to_string())?.is_file())
+            {
+                return Err("new campaign directory must be empty".into());
+            }
         }
         atomic(&manifest, &campaign)?;
     }
     for sub in ["attempts", "staging", "receipts", "recordings"] {
         fs::create_dir_all(dir.join(sub)).map_err(|e| e.to_string())?;
     }
-    let campaign_hash = hash(&campaign)?;
+    sync_dir(&dir)?;
+    let campaign_hash = bytes_hash(&fs::read(&manifest).map_err(|e| e.to_string())?);
     let expected: BTreeSet<_> = pending.iter().map(|j| format!("{}.json", j.id)).collect();
     for path in fs::read_dir(dir.join("receipts")).map_err(|e| e.to_string())? {
-        let p = path.map_err(|e| e.to_string())?.path();
-        if p.extension().is_some_and(|e| e == "json")
-            && !expected.contains(&p.file_name().unwrap().to_string_lossy().to_string())
+        let entry = path.map_err(|e| e.to_string())?;
+        let p = entry.path();
+        if p.extension().is_some_and(|e| e == "pending") {
+            continue;
+        }
+        if !entry.file_type().map_err(|e| e.to_string())?.is_file()
+            || !expected.contains(entry.file_name().to_string_lossy().as_ref())
         {
             return Err("unexpected completion receipt".into());
         }
     }
     let mut report = Report {
+        requested: expected.len(),
         completed: 0,
         resumed: 0,
         remaining: expected.len(),
         technical_failures: 0,
         cancelled: false,
+        cancelled_jobs: 0,
+        unstarted: 0,
+        outcomes: Outcomes::default(),
     };
     let cancel = dir.join("CANCEL");
     if cancel.exists() {
@@ -646,15 +763,17 @@ fn run_campaign(
             if verifier.is_none() {
                 verifier = Some(Worker::start(executable)?);
             }
-            verify_receipt(
+            let outcome = verify_receipt(
                 &dir,
                 &job,
+                &campaign,
                 &campaign_hash,
                 verifier.as_mut().unwrap(),
                 watchdog,
             )?;
             report.completed += 1;
             report.resumed += 1;
+            report.outcomes.add(&outcome);
         } else {
             uncompleted.push_back(job);
         }
@@ -694,6 +813,7 @@ fn run_campaign(
                         "cancelled",
                         Some("explicit cancellation; no game result".into()),
                     )?;
+                    report.cancelled_jobs += 1;
                 }
             }
             break;
@@ -706,7 +826,7 @@ fn run_campaign(
             let Some(worker) = slot else { continue };
             if worker.running.is_none() {
                 if let Some(job) = pending.pop_front() {
-                    worker.submit(job, &dir)?;
+                    worker.submit(job, &dir, campaign.catalog.as_ref())?;
                 } else {
                     continue;
                 }
@@ -743,6 +863,14 @@ fn run_campaign(
                     return Err("worker engine or content mismatch".into());
                 }
                 verify_executable(executable, &campaign)?;
+                let receipt_path = dir
+                    .join("receipts")
+                    .join(format!("{}.json", running.job.id));
+                match receipt_path.symlink_metadata() {
+                    Err(e) if e.kind() == ErrorKind::NotFound => {}
+                    Err(e) => return Err(e.to_string()),
+                    Ok(_) => return Err("completion receipt already exists".into()),
+                }
                 fs::rename(
                     &running.partial,
                     dir.join("recordings")
@@ -750,21 +878,22 @@ fn run_campaign(
                 )
                 .map_err(|e| e.to_string())?;
                 sync_dir(&dir.join("recordings"))?;
-                atomic(
-                    &dir.join("receipts")
-                        .join(format!("{}.json", running.job.id)),
-                    &Receipt {
+                Ok((
+                    receipt_path,
+                    Receipt {
                         campaign_sha256: campaign_hash.clone(),
-                        input_hash: hash(&running.job.input)?,
+                        input_hash: response.input_hash,
                         recording_sha256: digest,
                         result: record.outcome,
                         decisions: record.decisions,
                     },
-                )
+                ))
             })();
             match completed {
-                Ok(()) => {
+                Ok((path, receipt)) => {
+                    publish_receipt(&path, &receipt)?;
                     report.completed += 1;
+                    report.outcomes.add(&receipt.result);
                     finish_attempt(&running.attempt, "completed", None)?;
                 }
                 Err(error) => {
@@ -780,7 +909,8 @@ fn run_campaign(
         thread::sleep(Duration::from_millis(10));
     }
     drop(pool);
-    report.remaining = expected.len() - report.completed;
+    report.remaining = report.requested - report.completed;
+    report.unstarted = pending.len();
     // A resume-only run publishes nothing, so also guard its verification window.
     verify_executable(executable, &campaign)?;
     Ok(report)
@@ -792,4 +922,33 @@ pub fn cancel(dir: &Path) -> Result<()> {
     let file = File::create(dir.join("CANCEL")).map_err(|e| e.to_string())?;
     file.sync_all().map_err(|e| e.to_string())?;
     sync_dir(dir)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn receipt_publication_cannot_overwrite_a_committed_receipt() {
+        let dir = std::env::temp_dir().join(format!("magic-b02-receipt-{}", std::process::id()));
+        fs::create_dir(&dir).unwrap();
+        let path = dir.join("job.json");
+        let mut receipt = Receipt {
+            campaign_sha256: "campaign".into(),
+            input_hash: "job".into(),
+            recording_sha256: "recording".into(),
+            result: Outcome::Game(Progress::Draw),
+            decisions: 1,
+        };
+        publish_receipt(&path, &receipt).unwrap();
+        let original = fs::read(&path).unwrap();
+        // Crash after linking, before unlinking the staged name.
+        fs::hard_link(&path, path.with_extension("pending")).unwrap();
+        receipt.decisions = 2;
+        let duplicate = publish_receipt(&path, &receipt);
+        let after = fs::read(&path).unwrap();
+        fs::remove_dir_all(dir).unwrap();
+        assert!(duplicate.unwrap_err().starts_with("publish "));
+        assert_eq!(after, original);
+    }
 }

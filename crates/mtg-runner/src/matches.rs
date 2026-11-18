@@ -378,11 +378,20 @@ pub fn play_development(
     config: Config,
     definitions: &Definitions,
 ) -> Result<MatchRecording, String> {
-    let mut session = crate::session::Session::development(
-        config,
-        definitions,
-        [crate::session::Control::Bot; 2],
-    )?;
+    play(config, definitions, None)
+}
+
+pub(crate) fn play(
+    config: Config,
+    definitions: &Definitions,
+    catalog: Option<&Catalog>,
+) -> Result<MatchRecording, String> {
+    use crate::session::{Control, Session};
+    let controls = [Control::Bot; 2];
+    let mut session = match catalog {
+        Some(catalog) => Session::new(config, catalog, definitions, controls)?,
+        None => Session::development(config, definitions, controls)?,
+    };
     while session.recording().is_none() {
         session.advance()?;
     }
@@ -392,6 +401,22 @@ pub fn play_development(
 }
 
 pub fn verify(record: &MatchRecording, definitions: &Definitions) -> Result<(), String> {
+    verify_with_admission(record, definitions, None)
+}
+
+pub fn verify_qualified(
+    record: &MatchRecording,
+    definitions: &Definitions,
+    catalog: &Catalog,
+) -> Result<(), String> {
+    verify_with_admission(record, definitions, Some(catalog))
+}
+
+pub(crate) fn verify_with_admission(
+    record: &MatchRecording,
+    definitions: &Definitions,
+    catalog: Option<&Catalog>,
+) -> Result<(), String> {
     if record.schema != 1
         || record.match_source_hash != source_hash()?
         || record.engine_source_hash != rules::engine_source_hash()
@@ -405,7 +430,11 @@ pub fn verify(record: &MatchRecording, definitions: &Definitions) -> Result<(), 
     {
         return Err("invalid match budgets".into());
     }
-    let mut game_match = Match::development(record.config.setup.clone(), definitions)?;
+    let setup = record.config.setup.clone();
+    let mut game_match = match catalog {
+        Some(catalog) => Match::new(setup, catalog, definitions)?,
+        None => Match::development(setup, definitions)?,
+    };
     for event in &record.events {
         match event {
             Event::Decision { actor, action } => game_match.act(*actor, action)?,
