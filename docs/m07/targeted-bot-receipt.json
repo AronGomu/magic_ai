@@ -1,0 +1,181 @@
+{
+  "ticket": "M07",
+  "base_commit": "45e002d24493ac7b108f4d509f4c2291a23e0350",
+  "tested_source": {
+    "commit": "fe01bd505cd09d61ffdc8d067a5a3c89dba9c19b",
+    "crates_tree": "7f5935c9cb7ee422ccd9160a8863fe3fdfb61065",
+    "engine_source_hash": "a953bf73f14ebe69d994e0acc922936237fdb7689718fcba22eaacd1795e924d",
+    "replay_schema": 59
+  },
+  "pinned_inputs": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00"
+  },
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/m07-targeted-bot-iMrWYO",
+  "isolation": {
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XDG_RUNTIME_DIR"
+    ],
+    "execution": "Headless Rust game, Session and replay tests. No desktop surface, input injection, workspace switch or focus change.",
+    "targeted_evidence_environment": {
+      "M07_TARGETED_BOT_EVIDENCE_DIR": "/home/aron/Projects/Magic_AI/artifacts/m07-targeted-bot-iMrWYO/final"
+    }
+  },
+  "build": {
+    "target_dir": "/home/aron/Projects/Magic_AI/target",
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "concurrent_probe_exit": 1,
+    "release_probe_exit": 0,
+    "acquisition_log": {
+      "path": "lock-held.log",
+      "sha256": "c009e52210e26ae65382a3a8874a53919e3464e2d0049f59676a14f79817a53f",
+      "bytes": 25
+    },
+    "release_log": {
+      "path": "final/baseline-fresh-release.log",
+      "sha256": "aa7f2307e8306c5e146d538820a8137b2b11f8e72f4390f7b102c455b6edb036",
+      "bytes": 22
+    },
+    "toolchain_log": {
+      "path": "final/toolchain.log",
+      "sha256": "dc8de213d4203bfaee7f1ae7ea66de464fadc4ffb9ade1db5c69db38c42de288",
+      "bytes": 683
+    }
+  },
+  "checks": {
+    "fmt": {
+      "command": "cargo fmt --all --check",
+      "exit": 0,
+      "log": {
+        "path": "final/fmt.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "headless": {
+      "command": "cargo test --locked --offline -j 1 --no-fail-fast -p mtg-core -p mtg-policy -p mtg-runner -p mtg-replay --lib --test mana --test m07_payment --test m07_cost_modifiers --test m07_session --test m07_workflows --test m04_attachment_session --test m09_card_copy --test modals --test replicate --test policy_routing --test decision_contract --test hybrid --test m01_targeting --test m03c -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "final/scoped.log",
+        "sha256": "3db21f79953ed5949a5e063ea7e26944f60e770db3106b4c64c22f90cc47325d",
+        "bytes": 40790
+      },
+      "passed": 379,
+      "failed": 0,
+      "ignored": 0
+    },
+    "focused_session": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-runner --test session -- --test-threads=1 --skip b01_seed_ --skip both_human_seats_finish --skip featured_human_match",
+      "exit": 0,
+      "log": {
+        "path": "final/session-focused.log",
+        "sha256": "8a9b75e36a4300920220dbeea8e18042c6e73137b70c5b079f3724259cc10f8d",
+        "bytes": 531
+      }
+    },
+    "clippy": {
+      "command": "cargo clippy --locked --offline -j 1 --workspace --all-targets --features mtg-desktop/gui-tests -- -D warnings",
+      "exit": 0,
+      "log": {
+        "path": "final/clippy.log",
+        "sha256": "81884a57bb873b541a2fdfa4abaef688f735592aa58d3a2bd097abcc3504cc6a",
+        "bytes": 753
+      }
+    }
+  },
+  "additional_check": {
+    "expanded_run": {
+      "command": "cargo test --locked --offline -j 1 --no-fail-fast -p mtg-core -p mtg-policy -p mtg-runner -p mtg-replay --lib --test mana --test m07_payment --test m07_cost_modifiers --test m07_session --test m07_workflows --test m04_attachment_session --test m09_card_copy --test divided --test modals --test replicate --test session --test policy_routing --test decision_contract --test hybrid --test m01_targeting --test m03c -- --test-threads=1",
+      "exit": 101,
+      "log": {
+        "path": "final/headless.log",
+        "sha256": "e842ea1562f5029ebb9fa3cf62046b092e0066cfc5e19c7f3863a6a88d593e01",
+        "bytes": 43130
+      }
+    },
+    "base_divided": {
+      "command": "CARGO_TARGET_DIR=/home/aron/Projects/Magic_AI/artifacts/m07-targeted-bot-iMrWYO/baseline-target cargo test --manifest-path /home/aron/Projects/Magic_AI/Cargo.toml --locked --offline -j 1 -p mtg-runner --test divided -- --test-threads=1",
+      "exit": 101,
+      "log": {
+        "path": "final/baseline-fresh.log",
+        "sha256": "7f9c2cd47998f20b154156cf42c1e7368deedeffba4e9799b9b626ea62449585",
+        "bytes": 2507
+      }
+    },
+    "base_source": {
+      "path": "final/baseline-source.log",
+      "sha256": "46b4668235492bed62d3d1c96409224c95b72cb0c92c2de4cc6d53bc0924eb95",
+      "bytes": 82
+    },
+    "findings": [
+      "The expanded run and base commit reproduce the legacy divided suite failures in replay checkpoint tamper detection for zero targets and in the empty-target prompt expectation.",
+      "The expanded Session run was stopped during the first B01 seeded scenario. The focused Session run covers work exhaustion and revision/actor/atomicity checks."
+    ],
+    "intermediate_release_probe": {
+      "path": "release.log",
+      "sha256": "50605d95c75097ceda39b9ebf176ff32826b21f22efd1b73e288af5b2fc2a562",
+      "bytes": 22
+    },
+    "intermediate_release_note": "The scoped follow-up acquired the lock before the earlier release probe. The final probe succeeded."
+  },
+  "recordings": [
+    {
+      "path": "final/m07-bot-Echoing Beacon.json",
+      "sha256": "bc6bd7d7222d01a3458d79be148ecc452abaa1a332138bb9548b33c99875a607",
+      "bytes": 88907,
+      "decisions": 11
+    },
+    {
+      "path": "final/m07-bot-Ember Signal.json",
+      "sha256": "f8753c614728c2ac15d9efd51200acebf6e1a312e822ea92e258c4be4f6cfee4",
+      "bytes": 94423,
+      "decisions": 18
+    },
+    {
+      "path": "final/m07-bot-Relay Override.json",
+      "sha256": "1fa9ce7cd5b0a047caed5534506e755240ca742a1b91cc2313d75744c57d44ab",
+      "bytes": 106901,
+      "decisions": 18
+    },
+    {
+      "path": "final/m07-bot-Relay Recall.json",
+      "sha256": "ca0c1aa36ce49a1509c733c410d22239d7a292bfb7ae03458ca5cd4799560d9a",
+      "bytes": 112928,
+      "decisions": 19
+    },
+    {
+      "path": "final/m07-bot-Scarlet Gauge.json",
+      "sha256": "28df41e0e064ae626a1615eae864e893996cdc5f600956b7a9373fb8f7285fa4",
+      "bytes": 95249,
+      "decisions": 18
+    },
+    {
+      "path": "final/m07-bot-Splayed Cinders.json",
+      "sha256": "23b36d37fdb2f4861d1a378e3ec5e56cb84a2291fd4f34b5dcdb52b6a9b437b9",
+      "bytes": 109866,
+      "decisions": 19
+    }
+  ],
+  "definitions": {
+    "path": "final/definitions.json",
+    "sha256": "2922c465753dfeff5317bb7dc0e04be822e661e1e114f9318150ca9a9e9cf59a",
+    "bytes": 2081
+  },
+  "earlier_run": {
+    "command": "cargo test --locked --offline -j 1 -p mtg-runner --lib m07_targeted_tests -- --test-threads=1",
+    "status": "Two tests passed on an earlier source with five scenarios.",
+    "log": {
+      "path": "attempt-1/test.log",
+      "sha256": "197a13c7ab403d08b14ae25aa6736c9fbda725dff756b23da9001fb19d3bb1ad",
+      "bytes": 1062
+    }
+  },
+  "open_scope": [
+    "Native-window acceptance and full live human-session evidence.",
+    "Broader M07 cost and funding branches, whole-card, deck and release qualification."
+  ]
+}
