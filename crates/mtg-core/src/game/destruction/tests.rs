@@ -198,7 +198,9 @@ fn overlapping_departing_replacements_keep_the_whole_batch_uncommitted_until_cho
     for expected in [ObjectId(2), ObjectId(4)] {
         let prompt = g.replacement_prompt(A).unwrap().unwrap();
         assert_eq!(prompt.actor, A);
-        assert_eq!(prompt.object, expected);
+        assert!(
+            matches!(prompt.event, ReplacementEvent::Zone { object, .. } if object == expected)
+        );
         assert_eq!(prompt.effects.len(), 2);
         assert_eq!(g.snapshot.state.life, [20; 2]);
         for card in ["mortal", "lock", "rip", "leyline"] {
@@ -339,5 +341,82 @@ fn swords_uses_the_shared_life_rule_after_exiling_its_target() {
         .unwrap();
         resolve(&mut g);
         assert_eq!(g.snapshot.state.life, expected);
+    }
+}
+
+#[test]
+fn regeneration_shield_does_not_replace_zero_toughness_or_survive_cleanup() {
+    let mut defs = defs();
+    let mut warded = creature(BTreeSet::new(), BTreeSet::new());
+    let Definition::Creature { abilities, .. } = &mut warded else {
+        unreachable!()
+    };
+    abilities
+        .enter_triggers
+        .push(EntryTrigger::Instructions(vec![
+            Instruction::RegenerateSource,
+        ]));
+    defs.insert("warded".into(), warded);
+    // Setup orders the original hand objects first and allocates a fresh
+    // identity for the cast, the entrant, and then the entry trigger.
+    let initial = Setup {
+        active: A,
+        life: [20; 2],
+        objects: ["warded", "shrink"]
+            .into_iter()
+            .map(|card| SetupObject {
+                card: card.into(),
+                owner: A,
+                zone: Zone::Hand,
+            })
+            .collect(),
+    };
+    defs.insert(
+        "shrink".into(),
+        Definition::Spell {
+            cost: ManaCost::default(),
+            timing: SpellTiming::Instant,
+            instructions: vec![Instruction::ContinuousEffect {
+                selection: continuous::Selection::Object(ObjectId(4)),
+                changes: vec![layers::Change::BaseStats(0, 0)],
+                duration: continuous::Duration::UntilCleanup,
+            }],
+        },
+    );
+    for shrink in [true, false] {
+        let mut g = Game::with_turns(&defs, &initial).unwrap();
+        g.act(
+            A,
+            &Action::CastCreature {
+                spell: ObjectId(1),
+                payment: [0; 6],
+            },
+        )
+        .unwrap();
+        resolve(&mut g);
+        resolve(&mut g);
+        assert_eq!(g.snapshot.regeneration_shields[0].target, ObjectId(4));
+        if shrink {
+            g.act(
+                A,
+                &Action::CastSpell {
+                    spell: ObjectId(2),
+                    payment: [0; 6],
+                },
+            )
+            .unwrap();
+        } else {
+            g.snapshot.turn.as_mut().unwrap().step = Step::End;
+        }
+        resolve(&mut g);
+        assert!(g.snapshot.regeneration_shields.is_empty());
+        assert_eq!(
+            zone(&g, "warded"),
+            Some(if shrink {
+                Zone::Graveyard
+            } else {
+                Zone::Battlefield
+            })
+        );
     }
 }

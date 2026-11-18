@@ -197,7 +197,13 @@ fn competing_mill_replacements_do_not_repeat_loss_or_counter_removal() {
     pass(&mut g);
     for index in 0..2 {
         let prompt = g.replacement_prompt(A).unwrap().unwrap();
-        assert_eq!(prompt.from, Zone::Library);
+        assert!(matches!(
+            prompt.event,
+            ReplacementEvent::Zone {
+                from: Zone::Library,
+                ..
+            }
+        ));
         assert_eq!(g.snapshot.state.life, [20; 2]);
         assert_eq!(g.snapshot.state.player_counter(A, Rad), 3);
         assert!(g.snapshot.waiting_triggers.is_empty());

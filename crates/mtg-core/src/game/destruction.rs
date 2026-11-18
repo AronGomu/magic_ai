@@ -1,12 +1,96 @@
 //! Destruction is a single simultaneous zone-change event. Replacement effects
 //! may exile a successfully destroyed permanent; indestructible prevents it.
-//! Regeneration and destruction-specific replacement effects are not modeled.
 use super::*;
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RegenerationShield {
+    pub target: ObjectId,
+    pub source: ObjectId,
+    pub source_card: String,
+}
+
+pub(super) fn shield(s: &mut Snapshot, spell: &Spell, target: ObjectId) {
+    if s.state
+        .objects
+        .get(&target)
+        .is_some_and(|o| o.zone == Zone::Battlefield)
+    {
+        let (source, card) = match &spell.kind {
+            SpellKind::Ability {
+                source,
+                source_card,
+                ..
+            }
+            | SpellKind::TargetedAbility {
+                source,
+                source_card,
+                ..
+            }
+            | SpellKind::TriggeredAbility {
+                source,
+                source_card,
+                ..
+            }
+            | SpellKind::TargetedTrigger {
+                source,
+                source_card,
+                ..
+            } => (*source, source_card),
+            _ => (spell.object, &s.state.objects[&spell.object].card),
+        };
+        s.regeneration_shields.push(RegenerationShield {
+            target,
+            source,
+            source_card: card.clone(),
+        });
+    }
+}
+
+pub(super) fn choose_shield(s: &mut Snapshot, object: ObjectId) -> Result<Option<usize>, Error> {
+    let actor = s.state.objects[&object].controller;
+    let options = s
+        .regeneration_shields
+        .iter()
+        .enumerate()
+        .filter(|(_, shield)| shield.target == object)
+        .map(|(ability, shield)| {
+            let id = ReplacementId {
+                source: shield.source,
+                ability,
+                temporary: true,
+            };
+            zones::option(id, &shield.source_card, "Regenerate")
+        })
+        .collect();
+    Ok(zones::choose(
+        s,
+        actor,
+        ReplacementEvent::Destroy { destroy: object },
+        options,
+    )?
+    .map(|id| id.ability))
+}
+
+pub(super) fn regenerate(s: &mut Snapshot, object: ObjectId) {
+    s.damage.remove(&object);
+    s.deathtouch_damage.remove(&object);
+    s.state.objects.get_mut(&object).unwrap().tapped = true;
+    combat::remove_creature(s, object);
+}
 
 pub(super) fn destroy(
     defs: &Definitions,
     s: &mut Snapshot,
     ids: &[ObjectId],
+) -> Result<usize, Error> {
+    destroy_with_regeneration(defs, s, ids, true)
+}
+
+pub(super) fn destroy_with_regeneration(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    ids: &[ObjectId],
+    can_regenerate: bool,
 ) -> Result<usize, Error> {
     let mut unique = BTreeSet::new();
     let mut destroyed = vec![];
@@ -21,14 +105,12 @@ pub(super) fn destroy(
             destroyed.push(*id);
         }
     }
-    // Decide every destination against the pre-event battlefield, including
-    // replacement sources that are themselves leaving in this event.
-    zones::move_batch(defs, s, &destroyed, Zone::Graveyard)?;
-    for id in &destroyed {
-        s.damage.remove(id);
-        s.deathtouch_damage.remove(id);
-    }
-    Ok(destroyed.len())
+    let regenerable = if can_regenerate {
+        destroyed.iter().copied().collect()
+    } else {
+        BTreeSet::new()
+    };
+    Ok(zones::move_to_graveyard(defs, s, &destroyed, &regenerable)?.len())
 }
 
 pub(super) fn artifacts_and_enchantments(

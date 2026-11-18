@@ -5,11 +5,25 @@
 use super::*;
 use std::collections::VecDeque;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum ReplacementPlayer {
     Any,
     Opponent,
 }
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub enum HandMoveOrigin {
+    Battlefield,
+    Library,
+}
+impl HandMoveOrigin {
+    fn matches(self, zone: Zone) -> bool {
+        matches!(
+            (self, zone),
+            (Self::Battlefield, Zone::Battlefield) | (Self::Library, Zone::Library)
+        )
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct GraveyardReplacement {
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -21,20 +35,118 @@ pub struct GraveyardReplacement {
 pub struct ReplacementId {
     pub source: ObjectId,
     pub ability: usize,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub temporary: bool,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ReplacementOption {
     pub id: ReplacementId,
     pub source_card: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ReplacementPrompt {
     pub actor: Player,
-    /// Identity only: a library card's face is not revealed by this prompt.
-    pub object: ObjectId,
-    pub from: Zone,
-    pub destination: Zone,
+    #[serde(flatten)]
+    pub event: ReplacementEvent,
     pub effects: Vec<ReplacementOption>,
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ReplacementEvent {
+    // Preserve the existing zone prompt wire shape. Never include a hidden card face.
+    Zone {
+        object: ObjectId,
+        from: Zone,
+        destination: Zone,
+    },
+    Damage {
+        damage: DamageEvent,
+    },
+    Draw {
+        draw: Player,
+    },
+    Destroy {
+        destroy: ObjectId,
+    },
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DamageEvent {
+    pub source: ObjectId,
+    pub target: Target,
+    pub amount: u32,
+}
+
+pub(super) fn choose(
+    s: &mut Snapshot,
+    actor: Player,
+    event: ReplacementEvent,
+    effects: Vec<ReplacementOption>,
+) -> Result<Option<ReplacementId>, Error> {
+    match effects.as_slice() {
+        [] => return Ok(None),
+        [effect] => return Ok(Some(effect.id)),
+        _ => {}
+    }
+    let prompt = ReplacementPrompt {
+        actor,
+        event,
+        effects,
+    };
+    match s.zone_decisions.pop_front() {
+        Some(Decision::Replacement {
+            prompt: previous,
+            effect,
+        }) if previous == prompt && prompt.effects.iter().any(|e| e.id == effect) => {
+            Ok(Some(effect))
+        }
+        Some(_) => Err(Error::Choice),
+        None => Err(Error::ReplacementRequired(Box::new(prompt))),
+    }
+}
+
+/// Static replacement sources are evaluated with current abilities.
+pub(super) fn static_replacements<'a>(
+    defs: &'a Definitions,
+    s: &'a Snapshot,
+) -> impl Iterator<Item = (&'a crate::Object, ReplacementId, StaticAbility)> + 'a {
+    s.state
+        .objects
+        .values()
+        .filter(|o| {
+            o.zone == Zone::Battlefield && continuous::printed_abilities(defs, &s.state, o.id)
+        })
+        .flat_map(move |o| {
+            defs[&o.card]
+                .static_abilities()
+                .into_iter()
+                .flatten()
+                .enumerate()
+                .map(move |(ability, rule)| {
+                    (
+                        o,
+                        ReplacementId {
+                            source: o.id,
+                            ability,
+                            temporary: false,
+                        },
+                        *rule,
+                    )
+                })
+        })
+}
+
+pub(super) fn option(
+    id: ReplacementId,
+    source_card: &str,
+    description: impl Into<String>,
+) -> ReplacementOption {
+    ReplacementOption {
+        id,
+        source_card: source_card.into(),
+        description: Some(description.into()),
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -181,6 +293,35 @@ pub(super) fn move_batch(
     ids: &[ObjectId],
     destination: Zone,
 ) -> Result<Vec<ObjectId>, Error> {
+    plan_and_move(defs, s, ids, destination, &BTreeSet::new(), false)
+}
+
+pub(super) fn move_to_graveyard(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    ids: &[ObjectId],
+    regenerable: &BTreeSet<ObjectId>,
+) -> Result<Vec<ObjectId>, Error> {
+    plan_and_move(defs, s, ids, Zone::Graveyard, regenerable, false)
+}
+
+pub(super) fn move_drawn_card(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    id: ObjectId,
+) -> Result<(), Error> {
+    plan_and_move(defs, s, &[id], Zone::Hand, &BTreeSet::new(), true)?;
+    Ok(())
+}
+
+fn plan_and_move(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    ids: &[ObjectId],
+    destination: Zone,
+    regenerable: &BTreeSet<ObjectId>,
+    drawing: bool,
+) -> Result<Vec<ObjectId>, Error> {
     let mut seen = BTreeSet::new();
     for id in ids {
         if !seen.insert(*id) {
@@ -194,85 +335,81 @@ pub(super) fn move_batch(
             return Err(Error::IllegalObject);
         }
     }
-    s.state
-        .next_id
-        .checked_add(u64::try_from(ids.len()).map_err(|_| Error::Capacity)?)
-        .ok_or(Error::Capacity)?;
+    let mut regenerated = BTreeMap::new();
     let mut destinations = vec![destination; ids.len()];
     let mut counters = vec![None; ids.len()];
-    if destination == Zone::Graveyard {
+    if matches!(destination, Zone::Graveyard | Zone::Hand) {
         let mut order: Vec<_> = (0..ids.len()).collect();
         order.sort_by_key(|i| affected(&s.state.objects[&ids[*i]]) != s.active);
         for index in order {
-            let object = &s.state.objects[&ids[index]];
-            let mut effects = vec![];
-            for source in s
-                .state
-                .objects
-                .values()
-                .filter(|o| o.zone == Zone::Battlefield)
+            let id = ids[index];
+            // Regeneration replaces destruction, which contains the zone move
+            // (CR 616.1g). Decide it before considering graveyard replacement.
+            if regenerable.contains(&id)
+                && let Some(shield) = destruction::choose_shield(s, id)?
             {
-                for (ability, rule) in defs.graveyard_replacements(&source.card).iter().enumerate()
-                {
-                    if object.spell_copy || (!rule.include_tokens && object.token) {
-                        continue;
-                    }
-                    if rule.player == ReplacementPlayer::Opponent
-                        && object.owner == source.controller
-                    {
-                        continue;
-                    }
-                    effects.push(ReplacementOption {
-                        id: ReplacementId {
-                            source: source.id,
-                            ability,
-                        },
-                        source_card: source.card.clone(),
-                    });
-                }
-            }
-            if effects.is_empty() {
+                regenerated.insert(id, shield);
                 continue;
             }
-            let chosen = if effects.len() > 1 {
-                let prompt = ReplacementPrompt {
-                    actor: affected(object),
-                    object: object.id,
-                    from: object.zone,
-                    destination,
-                    effects,
-                };
-                if let Some(decision) = s.zone_decisions.pop_front() {
-                    let Decision::Replacement {
-                        prompt: previous,
-                        effect,
-                    } = decision
-                    else {
-                        return Err(Error::Choice);
-                    };
-                    if previous != prompt || !prompt.effects.iter().any(|e| e.id == effect) {
-                        return Err(Error::Choice);
-                    }
-                    effect
-                } else {
-                    return Err(Error::ReplacementRequired(Box::new(prompt)));
-                }
-            } else {
-                effects[0].id
+            let object = &s.state.objects[&ids[index]];
+            let actor = affected(object);
+            let event = ReplacementEvent::Zone {
+                object: object.id,
+                from: object.zone,
+                destination,
             };
-            let source = &s.state.objects[&chosen.source];
-            counters[index] = defs.graveyard_replacements(&source.card)[chosen.ability].counter;
-            // These supported effects replace the entire graveyard destination
-            // with exile. No graveyard replacer is applicable to the new event,
-            // so neither the chosen effect nor another source applies again.
+            let effects = match destination {
+                Zone::Graveyard => graveyard_options(defs, s, object),
+                Zone::Hand if !drawing && matches!(object.zone, Zone::Battlefield | Zone::Library) =>
+                    static_replacements(defs, s)
+                        .filter(|(source, _, rule)| matches!(rule,
+                            StaticAbility::ExileInsteadOfPuttingInHand { from, player }
+                            if from.matches(object.zone)
+                                && (*player == ReplacementPlayer::Any || object.owner != source.controller)))
+                        .map(|(source, id, _)| option(id, &source.card, "Exile instead of moving to hand"))
+                        .collect(),
+                _ => continue,
+            };
+            let Some(chosen) = choose(s, actor, event, effects)? else {
+                continue;
+            };
+            if destination == Zone::Graveyard {
+                let source = &s.state.objects[&chosen.source];
+                counters[index] = defs.graveyard_replacements(&source.card)[chosen.ability].counter;
+            }
+            // The changed destination no longer matches either supported rule.
             destinations[index] = Zone::Exile;
         }
     }
-    // Leaves-the-battlefield triggers use the sources, types and controllers
-    // before any member of this simultaneous event moves (CR 603.10a).
-    let death_triggers = deaths::collect(defs, s, ids, &destinations);
-    let mut moved = Vec::with_capacity(ids.len());
-    for ((id, destination), counter) in ids.iter().zip(destinations).zip(counters) {
+    let movers: Vec<_> = ids
+        .iter()
+        .copied()
+        .zip(destinations)
+        .zip(counters)
+        .filter(|((id, _), _)| !regenerated.contains_key(id))
+        .collect();
+    s.state
+        .next_id
+        .checked_add(u64::try_from(movers.len()).map_err(|_| Error::Capacity)?)
+        .ok_or(Error::Capacity)?;
+    // Leaves-the-battlefield triggers see the pre-event state (CR 603.10a).
+    let (mover_ids, destinations): (Vec<_>, Vec<_>) =
+        movers.iter().map(|(movement, _)| *movement).unzip();
+    let death_triggers = deaths::collect(defs, s, &mover_ids, &destinations);
+    let mut moved = Vec::with_capacity(movers.len());
+    for &id in regenerated.keys() {
+        destruction::regenerate(s, id);
+    }
+    let consumed: BTreeSet<_> = regenerated.values().copied().collect();
+    let mut index = 0;
+    s.regeneration_shields.retain(|shield| {
+        let keep = !consumed.contains(&index)
+            && (!seen.contains(&shield.target) || regenerated.contains_key(&shield.target));
+        index += 1;
+        keep
+    });
+    for ((id, destination), counter) in &movers {
+        let destination = *destination;
         let front = s.transformed_fronts.get(id).cloned();
         let from = s.state.objects[id].zone;
         let fresh = s
@@ -289,13 +426,15 @@ pub(super) fn move_batch(
                 s.state.objects.get_mut(&fresh).unwrap().card = front;
             }
         }
-        if let Some(counter) = counter {
+        if let Some(&counter) = counter.as_ref() {
             s.state
                 .add_counters(fresh, counter, 1)
                 .map_err(|_| Error::Capacity)?;
         }
         s.exile_play_permissions.retain(|p| p.card != *id);
         s.tap_unready.remove(id);
+        s.damage.remove(id);
+        s.deathtouch_damage.remove(id);
         moved.push(fresh);
     }
     if moved
@@ -309,7 +448,39 @@ pub(super) fn move_batch(
     }
     Ok(moved)
 }
-fn affected(object: &crate::Object) -> Player {
+fn graveyard_options(
+    defs: &Definitions,
+    s: &Snapshot,
+    object: &crate::Object,
+) -> Vec<ReplacementOption> {
+    let mut effects = vec![];
+    for source in s
+        .state
+        .objects
+        .values()
+        .filter(|o| o.zone == Zone::Battlefield)
+    {
+        for (ability, rule) in defs.graveyard_replacements(&source.card).iter().enumerate() {
+            if object.spell_copy || (!rule.include_tokens && object.token) {
+                continue;
+            }
+            if rule.player == ReplacementPlayer::Opponent && object.owner == source.controller {
+                continue;
+            }
+            effects.push(ReplacementOption {
+                id: ReplacementId {
+                    source: source.id,
+                    ability,
+                    temporary: false,
+                },
+                source_card: source.card.clone(),
+                description: None,
+            });
+        }
+    }
+    effects
+}
+pub(super) fn affected(object: &crate::Object) -> Player {
     if matches!(object.zone, Zone::Battlefield | Zone::Stack) {
         object.controller
     } else {

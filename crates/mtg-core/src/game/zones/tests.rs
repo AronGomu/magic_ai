@@ -90,7 +90,9 @@ fn simultaneous_dying_sources_choose_apnap_and_remain_applicable_until_commit() 
     ] {
         let prompt = game.replacement_prompt(actor).unwrap().unwrap();
         assert_eq!(game.decision_actor(), Some(actor));
-        assert_eq!(prompt.object, object);
+        assert!(
+            matches!(prompt.event, ReplacementEvent::Zone { object: moved, .. } if moved == object)
+        );
         assert_eq!(prompt.effects.len(), 2);
         assert_eq!(
             game.replacement_prompt(actor.opponent()),
@@ -104,6 +106,7 @@ fn simultaneous_dying_sources_choose_apnap_and_remain_applicable_until_commit() 
         let effect = ReplacementId {
             source: selected,
             ability: 0,
+            temporary: false,
         };
         assert_eq!(
             game.act(actor.opponent(), &Action::ChooseReplacement { effect }),
@@ -116,7 +119,8 @@ fn simultaneous_dying_sources_choose_apnap_and_remain_applicable_until_commit() 
                 &Action::ChooseReplacement {
                     effect: ReplacementId {
                         source: ObjectId(999),
-                        ability: 0
+                        ability: 0,
+                        temporary: false,
                     }
                 }
             ),

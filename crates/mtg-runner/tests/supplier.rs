@@ -206,12 +206,21 @@ fn mill_replacement_choices_suspend_without_moving_or_milling_cards_twice() {
     let mut chosen = vec![];
     for _ in 0..3 {
         let prompt = g.replacement_prompt(A).unwrap().unwrap();
-        assert_eq!(prompt.from, Zone::Library);
+        assert!(matches!(
+            prompt.event,
+            mtg_core::game::ReplacementEvent::Zone {
+                from: Zone::Library,
+                ..
+            }
+        ));
         assert_eq!(prompt.effects.len(), 2);
         assert_eq!(g.observe(A).state.library_sizes, [4, 0]);
         assert_eq!(count(&g, "Forest", Zone::Exile), 0);
-        assert!(!chosen.contains(&prompt.object));
-        chosen.push(prompt.object);
+        let ReplacementEvent::Zone { object, .. } = prompt.event else {
+            panic!()
+        };
+        assert!(!chosen.contains(&object));
+        chosen.push(object);
         let before = g.snapshot().clone();
         assert_eq!(
             g.act(

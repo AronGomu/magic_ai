@@ -13,6 +13,7 @@ pub enum SpellTiming {
 pub enum Instruction {
     /// Fixed source identity; prevention lasts through this turn's cleanup.
     PreventDamageToSourceUntilEndOfTurn,
+    RegenerateSource,
     ContinuousEffect {
         selection: continuous::Selection,
         changes: Vec<layers::Change>,
@@ -707,13 +708,16 @@ pub(super) fn draw_cards(
     count: usize,
 ) -> Result<(), Error> {
     for _ in 0..count {
+        if draws::replace(defs, s, actor)? {
+            continue;
+        }
         if let Some(id) = s.turn.as_mut().ok_or(Error::Timing)?.libraries[actor.index()].pop_front()
         {
             let o = s.state.objects.get(&id).ok_or(Error::Object)?;
             if o.owner != actor || o.zone != Zone::Library {
                 return Err(Error::IllegalObject);
             }
-            zones::move_object(defs, s, id, Zone::Hand)?;
+            zones::move_drawn_card(defs, s, id)?;
             draws::card_drawn(defs, s, actor)?;
         } else {
             s.failed_draw[actor.index()] = true;
@@ -770,6 +774,12 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     target: Target::Object(source),
                     from_colors: None,
                 });
+                None
+            }
+            Some(Instruction::RegenerateSource) => {
+                let spell = s.resolving.as_ref().unwrap().spell.clone();
+                let source = spell.kind.source().unwrap_or(spell.object);
+                destruction::shield(s, &spell, source);
                 None
             }
             Some(Instruction::ContinuousEffect {
@@ -1045,15 +1055,12 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 // All recipients share the resolving source and finish before SBAs.
                 let source =
                     prevention::Source::spell(defs, s, &s.resolving.as_ref().unwrap().spell);
-                for player in [Player::One, Player::Two] {
-                    deal_damage(
-                        defs,
-                        s,
-                        &source,
-                        Target::Player(player),
-                        amounts[player.index()],
-                    )?;
-                }
+                let events = [Player::One, Player::Two].map(|player| prevention::Damage {
+                    source: &source,
+                    target: Target::Player(player),
+                    amount: amounts[player.index()],
+                });
+                deal_damage_batch(defs, s, &events)?;
                 None
             }
             Some(Instruction::CreateTokens { token, count }) => {
@@ -1326,9 +1333,8 @@ pub(super) fn choose(
             for _ in 0..cards.len() {
                 library.pop_front();
             }
-            for id in unique(hand) {
-                zones::move_object(defs, s, id, Zone::Hand)?;
-            }
+            let hand: Vec<_> = unique(hand).into_iter().collect();
+            zones::move_batch(defs, s, &hand, Zone::Hand)?;
             s.turn.as_mut().unwrap().libraries[actor.index()].extend(bottom);
         }
         (

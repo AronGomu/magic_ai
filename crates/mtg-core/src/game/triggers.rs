@@ -189,6 +189,20 @@ pub enum StaticAbility {
     DamageCantBePrevented,
     /// Prevent damage to this permanent from sources of the specified colors.
     PreventDamageFromColor(Color),
+    /// Prevent this much of each damage event dealt to this permanent.
+    PreventDamageToThis {
+        amount: u16,
+    },
+    DoubleDamage,
+    ReplaceDraw {
+        player: DrawPlayer,
+        replacement: DrawReplacement,
+    },
+    /// Match the permanent's owner for the player filter.
+    ExileInsteadOfPuttingInHand {
+        from: HandMoveOrigin,
+        player: ReplacementPlayer,
+    },
     Devour {
         multiplier: u16,
     },

@@ -252,7 +252,7 @@ fn shuffle_and_draw(defs: &Definitions, s: &mut Snapshot, actor: Player) -> Resu
         let id = s.turn.as_mut().unwrap().libraries[actor.index()]
             .pop_front()
             .ok_or(Error::Choice)?;
-        zones::move_object(defs, s, id, Zone::Hand)?;
+        zones::move_drawn_card(defs, s, id)?;
     }
     Ok(())
 }
