@@ -57,8 +57,9 @@ break ties. It probes at most four priority announcements, with up to 24
 projections and eight activations per announcement. Projections and allocation
 consume an allotment of the decision's remaining work budget. Desktop users
 can choose additional engine-supported colors, damaging sources, and tap-and-sacrifice sources.
-Interactive replacements during a funding ability are still rejected. Current
-targeted, modal, divided-damage, replicate, alternative and Phyrexian desktop
+The [funding replacement continuation](FUNDING_REPLACEMENTS.md) supports one
+bounded sacrifice choice during priority funding. Current targeted, modal,
+divided-damage, replicate, alternative and Phyrexian desktop
 and bot forms use their existing workflows. The underlying transaction supports
 their staged announcements where documented above. Standalone mana activation
 remains available at priority, including to fund the existing workflows.
@@ -68,9 +69,10 @@ remains available at priority, including to fund the existing workflows.
 - [Fixed generic spell modifiers](GENERIC_COST_MODIFIERS.md) now compose with
   name taxes, alternatives, free casts and replicate. That continuation lists
   the remaining modifier and additional-cost families.
-- Funding mana abilities that require interactive replacement choices during
-  the activation fail closed. Deterministic replacements are supported.
-  Choices on subsequent cost movements use the existing replacement flow.
+- Other interactive funding replacements, including damage replacements and
+  choices during resolution-time funding, fail closed. Choices on subsequent
+  cost movements still use the existing replacement flow when funding itself
+  needs no choice.
 - Full M07 and affected whole-card qualification require their own evidence.
   Historical seals and discrepancy dispositions are retained as historical
   evidence. Current recordings bind the new engine source.

@@ -209,4 +209,62 @@ fn resolution_records_funding_order_even_when_both_perspectives_match() {
         left.checkpoints[5].resolution_prompt,
         Some(ResolutionPrompt::PayMana { actor: A, .. })
     ));
+
+    let mut with_replacements = defs.clone();
+    with_replacements.insert(
+        "Stillwater Cell".into(),
+        Definition::ManaLand {
+            ability: ManaAbility {
+                choices: vec![Mana::Blue],
+                amount: 2,
+                cost: ManaActivationCost::TapSacrifice,
+                damage_controller: 0,
+            },
+        },
+    );
+    with_replacements
+        .set_graveyard_replacements(
+            "Stillwater Cell",
+            vec![GraveyardReplacement {
+                counter: None,
+                player: ReplacementPlayer::Any,
+                include_tokens: false,
+            }],
+        )
+        .unwrap();
+    let mut resolving = Game::with_turns(&with_replacements, &setup).unwrap();
+    for decision in &decisions {
+        resolving.act(decision.actor, &decision.action).unwrap();
+    }
+    let before = resolving.snapshot().clone();
+    assert!(matches!(
+        resolving.mana_payment_prompt(A, &pay, &[first]),
+        Err(Error::Unsupported(_))
+    ));
+    assert!(matches!(
+        resolving.act(A, &stage(pay.clone(), vec![first])),
+        Err(Error::Unsupported(_))
+    ));
+    assert_eq!(resolving.snapshot(), &before);
+    resolving
+        .act(
+            A,
+            &Action::Resolve {
+                choice: ResolutionChoice::TapMana {
+                    source: first.source,
+                    mana: first.mana,
+                },
+            },
+        )
+        .unwrap();
+    let prompt = resolving.replacement_prompt(A).unwrap().unwrap();
+    resolving
+        .act(
+            A,
+            &Action::ChooseReplacement {
+                effect: prompt.effects[0].id,
+            },
+        )
+        .unwrap();
+    resolving.act(A, &pay).unwrap();
 }

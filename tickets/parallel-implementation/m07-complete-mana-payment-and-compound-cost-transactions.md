@@ -23,6 +23,11 @@ tests and focused regressions to the tested source and pinned inputs.
 The [fixed generic spell cost continuation](../../docs/m07/GENERIC_COST_MODIFIERS.md)
 extends the locked cost calculation and records the remaining modifier scope.
 
+The [funding replacement continuation](../../docs/m07/FUNDING_REPLACEMENTS.md)
+uses the shared journal for one verified sacrifice replacement during staged
+priority funding. It records the ordering constraints and links the headless
+action, Session and replay evidence.
+
 ## Blocked by
 
 - [Q01 — qualification audit](q01-audit-qualification-gaps-in-the-featured-izzet-matchup.md)

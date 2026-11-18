@@ -333,6 +333,7 @@ fn compound_activation_rejects_double_spending_and_marks_cost_replacement() {
             ("Ash Sieve", B, Zone::Battlefield),
             ("Furnace Lever", A, Zone::Battlefield),
             ("Passing Ember", A, Zone::Hand),
+            ("Ash Wick", A, Zone::Battlefield),
         ],
     );
     g.snapshot
@@ -352,8 +353,14 @@ fn compound_activation_rejects_double_spending_and_marks_cost_replacement() {
         g.act(A, &funded(activate.clone(), &[tap(1, Mana::Red)])),
         Err(Error::IllegalObject)
     );
-    assert!(matches!(
+    assert_eq!(
         g.act(A, &funded(activate.clone(), &[tap(2, Mana::Red)])),
+        Err(Error::IllegalObject)
+    );
+    // One choice during funding and a second during the compound cost would
+    // need a larger proof. Reject the entire action before opening either.
+    assert!(matches!(
+        g.act(A, &funded(activate.clone(), &[tap(7, Mana::Red)])),
         Err(Error::Unsupported(_))
     ));
     assert_eq!(g.snapshot, before);

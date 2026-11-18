@@ -35,8 +35,10 @@ and match verifiers and included in the desktop worker protocol identity.
 Mana paid to activate an ability or to satisfy a resolving effect keeps its
 existing cost rules. A spell cast during resolution uses the spell calculation.
 Colored or colorless modifiers, spell-quality and variable modifiers,
-minimum-cost effects, dynamic additional costs, distinct pre-funding hybrid
-announcements and interactive replacements during mana funding remain open.
+minimum-cost effects, dynamic additional costs and distinct pre-funding hybrid
+announcements remain open. The [funding replacement continuation](FUNDING_REPLACEMENTS.md)
+covers one bounded interactive sacrifice replacement and describes the remaining
+funding cases.
 The [staged payment report](STAGED_MANA_PAYMENT.md) records the existing live and
 bot funding windows. Native desktop acceptance and the affected whole-card
 qualification remain open. Earlier recordings and discrepancy dispositions are

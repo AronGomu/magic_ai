@@ -1,0 +1,269 @@
+{
+  "ticket": "M07",
+  "base_commit": "567ce53cf8741b5cb8b1302a56f30fd53182a3c7",
+  "tested_source": {
+    "commit": "dd4bdf2a5964633bdca9bcabb4cf9746c2c55c39",
+    "crates_tree": "2227c34b432a4af473895d5ef4eadf33effbd766",
+    "engine_source_hash": "c4fb6233f946b56f48195bf0f09ad624fc56058d5285d83f01e8cec511c4628b"
+  },
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/m07-funding-choices-BlBAv5",
+  "pinned_inputs": [
+    {
+      "path": "Cargo.lock",
+      "sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f"
+    },
+    {
+      "path": "data/rules/MagicCompRules-20261106.txt",
+      "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+    },
+    {
+      "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+      "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00"
+    }
+  ],
+  "toolchain": {
+    "path": "toolchain.log",
+    "sha256": "119f8236ba2cbe0bc3077560ae13ae7a8ab3e891cc1dc08f0f5d933b7660e347",
+    "bytes": 304
+  },
+  "checks": {
+    "fmt": {
+      "command": "cargo fmt --all --check",
+      "exit": 0,
+      "log": {
+        "path": "fmt.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "core": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-core --lib -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "core.log",
+        "sha256": "173f74b855d4e3d55444ff780810bad69b840b643152a791dda3f6a8a2e71aae",
+        "bytes": 30087
+      },
+      "passed": 300
+    },
+    "session": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-runner --lib -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "session.log",
+        "sha256": "a2e629ec44feed8dca77701b139ba78af18e766f022ece66259b87cbac4f33d0",
+        "bytes": 1083
+      },
+      "passed": 7
+    },
+    "replay": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-replay --test m07_payment --test m07_cost_modifiers --test m05_mechanics --test m05_prevention -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "replay.log",
+        "sha256": "e768752e2706cc1ec4391b9f250e04b328aff8721ce2531dc4986238fdef3010",
+        "bytes": 2904
+      },
+      "passed": 23
+    },
+    "runner": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-runner --test mana --test m05_mechanics -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "runner.log",
+        "sha256": "41f997b87061f55aa830afb301d32c4313848e8c6af2aadd1da0671e74d7615a",
+        "bytes": 1398
+      },
+      "passed": 10
+    },
+    "strict_clippy": {
+      "command": "cargo clippy --locked --offline -j 1 --workspace --all-targets --features mtg-desktop/gui -- -D warnings",
+      "exit": 0,
+      "log": {
+        "path": "clippy.log",
+        "sha256": "5154be11b77399ba6187c93c29408e695d4f61d0c33c413afeb91b2950bbac93",
+        "bytes": 753
+      }
+    },
+    "repeat": {
+      "command": "M07_FUNDING_EVIDENCE_DIR=<artifact_root>/repeat <artifact_root>/session-test staged_funding_replacement --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "repeat.log",
+        "sha256": "df74df27a1cd74e02e335e792c50803766bdd2953b405c46492be0a28e650d1d",
+        "bytes": 214
+      },
+      "passed": 1
+    },
+    "repeat_compare": {
+      "command": "diff -qr <artifact_root>/recordings <artifact_root>/repeat",
+      "exit": 0,
+      "log": {
+        "path": "repeat-compare.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  },
+  "recordings": [
+    {
+      "artifact": {
+        "path": "recordings/funding-choice-0.json",
+        "sha256": "92b84c04512d6905e93a95af2f62a2348c6a792880c7d06727a1dd82cfdbb3a3",
+        "bytes": 100880
+      },
+      "rules_recording_schema": 59,
+      "case_schema": 5,
+      "checkpoints": 6,
+      "submission": {
+        "PayWithManaAbilities": {
+          "action": {
+            "Cast": {
+              "spell": 6,
+              "target": {
+                "Player": "Two"
+              },
+              "payment": [
+                1,
+                0,
+                0,
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          "abilities": [
+            {
+              "source": 1,
+              "mana": "Red"
+            },
+            {
+              "source": 2,
+              "mana": "White"
+            },
+            {
+              "source": 3,
+              "mana": "Blue"
+            }
+          ]
+        }
+      },
+      "response": {
+        "ChooseReplacement": {
+          "effect": {
+            "source": 4,
+            "ability": 0
+          }
+        }
+      }
+    },
+    {
+      "artifact": {
+        "path": "recordings/funding-choice-1.json",
+        "sha256": "c4a91917e4b70cc3e6130a2ee1a6fd1966ca2cd1ab2f28a217253987ba51d57d",
+        "bytes": 100264
+      },
+      "rules_recording_schema": 59,
+      "case_schema": 5,
+      "checkpoints": 6,
+      "submission": {
+        "PayWithManaAbilities": {
+          "action": {
+            "Cast": {
+              "spell": 6,
+              "target": {
+                "Player": "Two"
+              },
+              "payment": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          "abilities": [
+            {
+              "source": 1,
+              "mana": "Red"
+            },
+            {
+              "source": 2,
+              "mana": "White"
+            },
+            {
+              "source": 3,
+              "mana": "Blue"
+            }
+          ]
+        }
+      },
+      "response": {
+        "ChooseReplacement": {
+          "effect": {
+            "source": 5,
+            "ability": 0
+          }
+        }
+      }
+    }
+  ],
+  "recording_definitions": {
+    "path": "recordings/definitions.json",
+    "sha256": "8d949330009e78269aed786b1f879388d6604102898218bfaca5eb99b6f048a6",
+    "bytes": 933167
+  },
+  "fixture_executable": {
+    "path": "session-test",
+    "sha256": "bef6f7e907ebd3dc1704447e1a2b5ef71a1410ac28b8248b0944d6bf317f2bb2",
+    "bytes": 103372304
+  },
+  "initial_attempt": {
+    "command": "cargo test --locked --offline -j 1 -p mtg-runner --lib staged_funding_replacement -- --test-threads=1",
+    "exit": 101,
+    "log": {
+      "path": "initial-session.log",
+      "sha256": "c95026673a83f6b8bb4a868c1aa300f3b0b0644b105c7975a8b5b4ba7ede49f2",
+      "bytes": 1577
+    },
+    "cause": "The fixture expected the win before answering the separate replacement for moving the resolved spell from the stack to the graveyard. The final fixture answers that ordinary replacement."
+  },
+  "headless": {
+    "isolation": {
+      "path": "isolation.log",
+      "sha256": "30b32f96b09273e103599a09ea64aa43216140f9924fd26996d052d8a57c2b73",
+      "bytes": 79
+    },
+    "environment_unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XDG_RUNTIME_DIR"
+    ],
+    "host_focus_changes": false,
+    "host_workspace_changes": false,
+    "global_input": false,
+    "desktop_gui_compile_checked": true
+  },
+  "serial_build": {
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "concurrent_probe": {
+      "path": "held.log",
+      "sha256": "ee1d6a90b7f8a1ddc63fd349ef881210d291fb71959bf1415fb03b854b56bbd3",
+      "bytes": 37
+    },
+    "release_probe": {
+      "command": "flock -n /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock true",
+      "exit": 0,
+      "log": {
+        "path": "release.log",
+        "sha256": "82b18de7b37ea67c76df672967ce69a63314a318f3edae2fd9175fa921eca20b",
+        "bytes": 62
+      }
+    }
+  },
+  "qualification": "One mandatory sacrifice replacement during staged priority funding. Multiple journal choices, interactive damage replacements, resolution-time funding replacements, graphical acceptance and full M07 qualification remain open."
+}
