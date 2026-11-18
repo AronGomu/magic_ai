@@ -39,6 +39,10 @@ Required cross-card checks: Land Island Mountain, intrinsic U/R choice without s
 
 Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
 
+## Featured land validation
+
+The [CARD31 validation record](../../docs/featured-lands/VALIDATION.md#card31) records current bounded coverage, pinned comparisons and the remaining qualification gates.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

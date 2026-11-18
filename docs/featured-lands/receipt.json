@@ -1,0 +1,237 @@
+{
+  "scope": "Bounded Volcanic Island and Wasteland play, mana, target and response coverage",
+  "base_commit": "efcc639e9156eaf99ded175dc86b457f87347142",
+  "tested_crates_tree": "9561250096ccbbd658d0039c61f69e653d163d0b",
+  "cards": {
+    "CARD31": {
+      "name": "Volcanic Island",
+      "oracle_id": "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+      "definition_hash": "767a65c0247e6ac20a4d42aa36a0cd9a400b29cceb09dac4921dee98fac07a1f",
+      "main": 4,
+      "sideboard": 0,
+      "whole_card_qualified": false
+    },
+    "CARD32": {
+      "name": "Wasteland",
+      "oracle_id": "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+      "definition_hash": "48cdb9620c6bbe47f1284134481c3959c0d4d50fdb7fb4f383da383416d13d3d",
+      "main": 4,
+      "sideboard": 0,
+      "whole_card_qualified": false
+    }
+  },
+  "tracked_inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-core/src/game/characteristics.rs": "cf2733bd492432af1632571b20d8631f6699d5a668fd40557ff5dd3fdb7444b2",
+    "crates/mtg-runner/tests/featured_lands.rs": "bad6504441ba7e00181910c892b6e4a48af6a8436a039e5934c7247c2af38349",
+    "crates/mtg-runner/tests/featured_fetch.rs": "b344f603088a034ad21185d34db4ac6a9a15b2c705d0949bcb1110df1bdfa4ca",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "docs/coverage/q01/checklist.json": "ed6c97753e5c6b47aa4bb96d184fd3df446c1984ede224ee529f63551eed524e",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "docs/coverage/Q02.md": "62d74717cdb10ef6d367cde2c111b2f2dfc9fa96b955cd04a44a8589e9bc947d",
+    "docs/featured-fetch/receipt.json": "418d4337d2d17a126dbb5057cf42fb02e8c50bd05f11a261f71bd153341551fa",
+    "fixtures/featured-fetch/search.json": "d8803b3a36444165bd44ec90ce4c9ed41a4d58a2ff3609efeec2dfe90c6e18e6",
+    "fixtures/matches/featured-izzet-mirror.json": "ebd89fe57b7a2181aa68626935cdaed3545c78928281492382c2c85a86820690",
+    "fixtures/lands/fetchRespondsToWasteland.json": "e62092d53bce51b55383f57fbc434acbf92e3e5974681187767a5649468ff5ae",
+    "fixtures/lands/stifleWasteland.json": "ff6fb4ee2a612a1765a8a66caba7ad2eb93c812cca2d40d8f76d6fcb48b90e50",
+    "fixtures/lands/wastelandDestroysDual.json": "ebca9de91a7494d096855e6dba5490a8791ada7920cdb1004ddc9f7210d2a171"
+  },
+  "native_comparisons": {
+    "reference_revisions": {
+      "forge": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "xmage": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+    },
+    "historical_wasteland_cases": [
+      "fetchRespondsToWasteland.json",
+      "stifleWasteland.json",
+      "wastelandDestroysDual.json"
+    ],
+    "wasteland_reference_receipts_sha256": {
+      "xmage": "d57685a385d50c7cab6609516a3840bb7c6821d67acd69f42b9ccb686d8dbc14",
+      "forge": "2cf90fb8a60704ed6a27b51d090fd1c82d94f2697908d4a407b2f0470f99afbf"
+    },
+    "historical_featured_fetch_cases": 10,
+    "scope": "Fresh Rust projections against retained native projections. Original methods retain their prior execution status.",
+    "pinned_definition_sources_checked": 4,
+    "candidate_files_checked": {
+      "CARD31": 32,
+      "CARD32": 2
+    },
+    "historical_artifacts_sha256": {
+      "artifacts/q01-audit/accepted/audit.json": "5339c1a299d30962dba96215c1c314bef493e06f3c3aea6e786aec1dcc6922b8",
+      "artifacts/differential/lands-comparison.json": "f173cb3d04d03d880bf884e7e4eae56c58ec06dec2c49f862a83be28ecfe4621",
+      "artifacts/featured-fetch-gqr5zf/native-accepted/xmage.xml": "6a2e06e49df406a9b861eee94cbd6b90a1dc845db4d489a4b91ec630607ac6ef",
+      "artifacts/featured-fetch-gqr5zf/native-accepted/forge.xml": "6f708a61379de5b62fbb4e120bb75e3982ff99c56cd812c88952112c7a21d344"
+    }
+  },
+  "rust": {
+    "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "replay_schema": 59,
+    "engine_source_hash": "49a02ad7ae8305645d3085e1bc14a00a2d5c0d73fe43cfe83cbd616d8e02d24b",
+    "featured_definitions_content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+    "authored_companion_definition_content_hashes": {
+      "20abaaf82e4838b6fb8dc9cbf26bd151af86feeb6d9953d05520b47c90246d99": [
+        "basic-response-One.json",
+        "basic-response-Two.json"
+      ],
+      "cc05010a26459c60ac055df211554748483413e7334edbfb1b1fb5da0a326283": [
+        "indestructible-response-One.json",
+        "indestructible-response-Two.json"
+      ],
+      "c54a6f61db4b8935b468c6e4a20e5545271d73c211df04dffcb0ac0b1abb7086": [
+        "regeneration-response-One.json",
+        "regeneration-response-Two.json"
+      ],
+      "1ef99487c5afbd1083237914fafe9a4968108d4cbf108f40baf1bed7ba53e022": [
+        "wasteland-controller-One.json"
+      ],
+      "e2b9e59680941b551fb5a45976955da8ef6a468a686ff742235c987890622079": [
+        "wasteland-controller-Two.json"
+      ],
+      "3fce88e75eaa5bdd0f033e1d5ce5c99488f7ac78d2bf8be0149ce077f3ad5f7f": [
+        "wasteland-zone-replacements-One.json",
+        "wasteland-zone-replacements-Two.json"
+      ]
+    },
+    "unique_focused_tests_passed": 66,
+    "core_and_replay_unit_tests_passed": 326,
+    "land_recordings_verified": 31,
+    "featured_fetch_recordings_verified": 20,
+    "fmt_exit": 0,
+    "scoped_clippy_exit": 0
+  },
+  "offline_audit": {
+    "unittest_passed": 30,
+    "c03_generator_files_verified": 846
+  },
+  "commands": [
+    "cargo test --locked --offline -p mtg-runner --test featured_lands --test featured_fetch",
+    "cargo test --locked --offline -p mtg-cards --test lands --test wasteland --test daze --test price --test replicate",
+    "cargo test --locked --offline -p mtg-replay --test m04_targeting --test m05_mechanics --test m05_prevention --test m06_consumers --test m06_runtime",
+    "cargo test --locked --offline -p mtg-core -p mtg-replay --lib",
+    "cargo test --locked --offline -p mtg-runner --test featured_lands",
+    "cargo clippy --locked --offline -p mtg-runner --test featured_lands -- -D warnings",
+    "cargo fmt --all --check",
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=tools python3 -m unittest test_q01 test_c03_backlog test_r02 test_r02_recording_schema",
+    "PYTHONDONTWRITEBYTECODE=1 python3 tools/generate_c03_backlog.py --verify",
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=tools python3 <artifact_root>/compare-lands.py <artifact_root> <project_root>",
+    "PYTHONDONTWRITEBYTECODE=1 python3 tools/featured-fetch/compare.py <artifact_root>/fetch-projections <merged_native_attempt> <merged_native_attempt>"
+  ],
+  "retained_iterations": {
+    "first.log": "Bot correctly played its hand land before attempting Wasteland. Moved the off-zone target control to the opponent's hand.",
+    "second.log": "Volcanic Island showed Indestructible but moved to the graveyard. Destruction queried a creature-only keyword predicate.",
+    "lock-release-final.log": "The queued replacement test acquired BUILD before the core/replay command's immediate reacquisition probe.",
+    "lock-release-handoff.log": "The replacement command had exited and its release probe passed. A later shared lock probe was busy."
+  },
+  "isolation": {
+    "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "lock_prefix": "flock -x <build_lock>",
+    "concurrent_probe_exit_while_held": 1,
+    "release_probe_exit_codes": {
+      "lock-release.log": 0,
+      "lock-release-final.log": 1,
+      "lock-release-replacements.log": 0,
+      "lock-release-handoff.log": 1
+    },
+    "own_final_build_release_verified": true,
+    "display": "headless, no GUI features, windows or desktop workspace",
+    "removed_environment": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR",
+      "SWAYSOCK",
+      "HYPRLAND_INSTANCE_SIGNATURE"
+    ],
+    "input": "direct game actions and policy routing in test process",
+    "cargo_target_directory": "/home/aron/Projects/Magic_AI/artifacts/featured-lands-Ic0N77/rust-target",
+    "cargo_profile_test_debug": 0,
+    "cargo_incremental": 0
+  },
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/featured-lands-Ic0N77",
+  "artifacts_sha256": {
+    "first.log": "fe5806f354a8a6d9c3755520134cd86efdc57a1dca3f5da5a54834d1c6fe3265",
+    "second.log": "1e1af41a240cb0db6c9dc328f037439b048154c2afa58dccb9ac5be872b5d37e",
+    "accepted.log": "ad7a2a5bf12db409f00b7bcc878b1431e452cd123196c824d27b3d4729b28635",
+    "core-and-replay.log": "f5fdd88c0740785c4e251009ab18a8bf06bcc4b51fb56067b0fc6f38ec1d2251",
+    "added-replacements.log": "ad7f8c82390f6ca9daa61519c77653e9a102f8c252b7b09f9dcda3ad20b041bf",
+    "fmt.log": "8c178533943c88e460bbb56acc2eb4d00780a70f3db041df7fa5d01274ff9d3a",
+    "c03-verify.log": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367",
+    "q02-audit-tests.log": "89f9eeb591465e4d18f53fd52535aae565959a05448308f44d68a13975c6e4d3",
+    "lock-release.log": "3ceca85af13df723751ae9db4524bb0708e4fbe48d4462363e1586bf68b23548",
+    "lock-release-final.log": "6483db97fcf73da29421ede94edfeaa9c4bce621ab583347a08308d30c1fc294",
+    "lock-release-replacements.log": "3ceca85af13df723751ae9db4524bb0708e4fbe48d4462363e1586bf68b23548",
+    "lock-release-handoff.log": "834758e5f312abe6269740ec18f5d48b2bbff4da4c343e524b35ccf21f89b8a4",
+    "lands-comparison.log": "93f9e4c3f269b3dfb7b7f47a4d1c14fac0592347d056bc8426bedd644d901edc",
+    "lands-comparison.json": "fd0c323b44a3eacab40cbe16f63e04e6630cb2985026244484b048681fb8d3a0",
+    "fetch-comparison.log": "9c282c648fbfc7d017362617f0f9d046413e30021c8553f287c215518862c17e",
+    "compare-lands.py": "a6a95434d664dda4fa33c54b64358cb6c7b0d6a96d902fd7b1a16a2f67a247fe",
+    "reference-source-pins.json": "3da60f1a1d83b5cbd53232605ec62028ae5e24673cd5bb3165d3813a98125ba7",
+    "rust-target/debug/deps/featured_fetch-e74bab77973c7386": "a460b856cc8fe47c31921022efcaf3cf079ef40b4baabc997bb65250bd22d3ef",
+    "rust-target/debug/deps/featured_lands-bb936d101c2c5248": "66d39f885de8d17ad504ac2c5df704a5699b4032ef4a749014190681da8dbf4f",
+    "accepted-recordings/Brainstorm-One.json": "3fac9d039fe483fe298db58768d63a1f329fd553206af06805d0a7167269de57",
+    "accepted-recordings/Brainstorm-Two.json": "4d4236dad7fde17c94a74ffdd956428551a739d37cb193f0ab0cac02c32260cc",
+    "accepted-recordings/Lightning Bolt-One.json": "947500fb41005d5858a806d109e3726c7dc23fba06f8af6c1e11b7ff5d175df5",
+    "accepted-recordings/Lightning Bolt-Two.json": "9ffa48b516d4fd6adb9538cf2b03360da2471b416ba7a9e99e89b03fc7df6aed",
+    "accepted-recordings/basic-response-One.json": "d317cd6417094374db5243a8c62ffe8920d82fe4ab3001c37897d3855f42ebc5",
+    "accepted-recordings/basic-response-Two.json": "c0474ea0dbe5191bf20d1ccd0a3af33144b6f31044458184bff81225ecc3aaae",
+    "accepted-recordings/fetchRespondsToWasteland.json": "02793bb924bab2b69c4d743ffc4aea9a36c51ba442b2967a3d6cd62088ad2f62",
+    "accepted-recordings/indestructible-response-One.json": "b36f5e89034a01b301336d1faed43f6ef85315236138181d515a1720098ddc74",
+    "accepted-recordings/indestructible-response-Two.json": "9e04ca7476ac88d40e13155e288b9785a4c976f73c89658d9510cc62b350d62f",
+    "accepted-recordings/play-Blue-One.json": "751f82317c5d4c1be4c233551f399040173bdef3fa26c674c0c8dfe6d560fa4b",
+    "accepted-recordings/play-Blue-Two.json": "8dab7d936d76eed8d7bd23c4f366f211ba26215e22da46b397fc7882e62dde77",
+    "accepted-recordings/play-Colorless-One.json": "7bd2d0262b0af77150b1484c279e06b5ed064563890edbd150c07f4676a99619",
+    "accepted-recordings/play-Colorless-Two.json": "d5f43c1658f40ec0dcaed6a6d981ebe1b86fd2301fe2e453b717cf0f965b4bf9",
+    "accepted-recordings/play-Red-One.json": "f26babbc0bdb158a57c4e37bbcee643ba968237433de29b8e60d5044ce0b7e53",
+    "accepted-recordings/play-Red-Two.json": "776235389bea6e7d6c370d0b3650bc7472858229a64c41722ac7870a0b43d22d",
+    "accepted-recordings/price-payment-One.json": "97cab89fb7a0cc1a2c4d0c8bf73b8538088dd256753d1dbf805c86a1a8b7e589",
+    "accepted-recordings/price-payment-Two.json": "59dc0464e49a8a7b2e615e04bb717f3911879e588766e5f3239be5eacda3acd1",
+    "accepted-recordings/regeneration-response-One.json": "28940b68284a429790355d969b573de7324904e9d4c00456faf7adca80c29f63",
+    "accepted-recordings/regeneration-response-Two.json": "6b48841ecabbc23e67fba9a40dd4320a04a1f876725022996299450d904ebf89",
+    "accepted-recordings/stifleWasteland.json": "c835545b196bab0e0496ad5f2726af06a66638cbd33f4dfa5f6122dea3c0a877",
+    "accepted-recordings/wasteland-controller-One.json": "7d9261997b07c2e5cd9cf526d777b9a10b7ded7c563268b647d46576a23a2b58",
+    "accepted-recordings/wasteland-controller-Two.json": "3d649cdddeae2b51d8f0041ba0cb528716aca233b7fd9aef749c12b16cc2945c",
+    "accepted-recordings/wasteland-daze-One.json": "85f6f950a09990902f066bfa5f4e3daffd11beb52d4ba309343dd28c0325f44b",
+    "accepted-recordings/wasteland-daze-Two.json": "15da679b25db49b6f376fd00be112b43ae006b057660915742d5a2d9de9939ac",
+    "accepted-recordings/wasteland-destroy-One.json": "b5b2804ba5791106c151030a4e6ef358262a4feeaf6a8eddc9ffb2fc469510f9",
+    "accepted-recordings/wasteland-destroy-Two.json": "0267dddb5b38db874abb3ad00d439f9253d33545da031e48c27b6e98b1099f8e",
+    "accepted-recordings/wasteland-self-One.json": "b1b70556b1620dd3830f0d258b9c36dafc0f5f76980ff2c5daf0b60ff1254736",
+    "accepted-recordings/wasteland-self-Two.json": "06e50ada3fbb75337164ddaa8c8caca5107626c101baf4ab7f9bbbef24e4de89",
+    "accepted-recordings/wasteland-zone-replacements-One.json": "893a22223fb33a7ab0e7fe80396e5e28593cb2236b346ae7c4f9da4a7dccb1cd",
+    "accepted-recordings/wasteland-zone-replacements-Two.json": "3a6758fbfe1cfd54afe7f67a01bd51da2fb7b54dccf1cf7e91f6c6568d042ed7",
+    "accepted-recordings/wastelandDestroysDual.json": "a0a5bf968de1afb3c66ada7a219610302c371126154c1c19c5a9f00ac85181c9",
+    "fetch-recordings/CARD02-decline-One.json": "15302e8190c09293c15e69ef2bb2cf480ffa1c6e1ccc06a8fe3454ac5bcf450f",
+    "fetch-recordings/CARD02-decline-Two.json": "688a64302c6c30388feb339b41788a60f53b3dda484c12327f413279c7623241",
+    "fetch-recordings/CARD02-falls-One.json": "ca2569024a6e3c44550e4e3f9efa9d782a3ad1dbcbbd7ff84287e90ea2ea0a90",
+    "fetch-recordings/CARD02-falls-Two.json": "0fdd74d0b6c4106d4f40a59061ffb38cdb5127b887fe9a02d5b8fbf4c7693b68",
+    "fetch-recordings/CARD09-decline-One.json": "09a41c875de15822da1d821ca31f94e653d638f34db968927cd135da456cc2a7",
+    "fetch-recordings/CARD09-decline-Two.json": "3ae00aed16a6300a1489ebb90965e1c2eb0afe8145903b36c793e608b7ac21cc",
+    "fetch-recordings/CARD09-falls-One.json": "12e84f0494fdaba7b0071cc31667feaf99b1dea917a6b79aee4269b6885db89e",
+    "fetch-recordings/CARD09-falls-Two.json": "c6027d6498933066766fcf50232c7413054e782cf4ea2968c3d862cee2e65f8a",
+    "fetch-recordings/CARD19-decline-One.json": "e2d5816c4626e835e65481df96e073bcac3db38f024d7a4886c5a711caa513da",
+    "fetch-recordings/CARD19-decline-Two.json": "8f7d8111bf1bf14b91fedd16f3353519937654adbb4bf43adaaf88fe2216c880",
+    "fetch-recordings/CARD19-falls-One.json": "2ca5d9d025dcc60ceeab6b0ebabbe88661159e380d4375c1b0a5850e5d6f0ed6",
+    "fetch-recordings/CARD19-falls-Two.json": "c3aca17bbc3d79216c9b648b4a2b06992c72d5d26b729300a93c06f99abfcb53",
+    "fetch-recordings/CARD21-decline-One.json": "de972a757ac5a9e7eb3d1b37aac2e2f4c8b83694e2cd2a23a2b3ec7348dbab3e",
+    "fetch-recordings/CARD21-decline-Two.json": "990b3c57302779b7e563904833710ee3e43e85f9377e440c40d25023d9c25b6e",
+    "fetch-recordings/CARD21-falls-One.json": "aa4dd838a23e7fca2663e866c22511633dd6727b6db376dda693b2a890a45088",
+    "fetch-recordings/CARD21-falls-Two.json": "e15a1e98a15e514d550b9a1c9ec9bb757f595ce9f809a7ffdaf06ded8c902664",
+    "fetch-recordings/CARD26-decline-One.json": "29c6bf1bcaf6d75dc0d664e287902bfb2a355d9b6b73b596efc4ef0420ef1c74",
+    "fetch-recordings/CARD26-decline-Two.json": "feea04edbd21054b7196976d380f29f8fe822e98af32a3ec2bf5e1ee5f962304",
+    "fetch-recordings/CARD26-falls-One.json": "5657146e66c861f33fc5105137dccf4ca814f34da2510f5bfa9dc65ce3c637ba",
+    "fetch-recordings/CARD26-falls-Two.json": "d26e72b5332ec23edde2e0e9a1225fc2b21bf93aaf8eff5dbdee76fea0a177d2",
+    "fetch-projections/CARD02-decline.json": "4883739c1a13dc98d2acf0d11f91b3cafdac146670ef951d4e3d5694536dbba0",
+    "fetch-projections/CARD02-falls.json": "341f24ded814f4cee420d547442305a962026fe2d61d060f5b0b1022aadc3593",
+    "fetch-projections/CARD09-decline.json": "54ed5e4e7cb15975ae0e51581b5dd1598d513bbeddf361381a12c57e309f609b",
+    "fetch-projections/CARD09-falls.json": "7ab41d4ae90d55d9fa363fc71dbc1bf35753524110a7b17e4a6797cfc6d17504",
+    "fetch-projections/CARD19-decline.json": "827cb718510822bbd9d95688ea5621bd28762287208352e884aa63975039033f",
+    "fetch-projections/CARD19-falls.json": "0c77f833beb500659347b771d4c196f3b0d35df7ef0df364c127fbd2c7f9cc02",
+    "fetch-projections/CARD21-decline.json": "d9033109eb641983764d4c2149f1dff6e3b64016d888593477adfc5d89d4a203",
+    "fetch-projections/CARD21-falls.json": "cef8b57c89ff4bb61f4b3390f69d18e448eb1e3848b77316e3f1cff2602eb9b6",
+    "fetch-projections/CARD26-decline.json": "a6fc502b83940ad9820f68f125d0d01a3842fe76e0374096517e896c244348f7",
+    "fetch-projections/CARD26-falls.json": "bfd997394a0c4d936e59f4de08847da02bb2af7c1ed52103f72f4324c210a7b2"
+  }
+}
