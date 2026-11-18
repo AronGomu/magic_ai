@@ -33,6 +33,8 @@ pub use permissions::ExilePlayPermission;
 pub use phase_triggers::{PhaseAbility, PhaseEvent, PhaseWatcher};
 mod legends;
 pub use legends::LegendPrompt;
+mod library_search;
+pub use library_search::SearchPlayer;
 mod mana;
 mod mana_payment;
 mod named;

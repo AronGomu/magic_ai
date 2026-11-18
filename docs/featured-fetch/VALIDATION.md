@@ -87,14 +87,38 @@ review remain open for all five tickets.
 ## Qualification limits
 
 All five tickets remain open. The new native matrix covers unconstrained
-search, decline and Falls keep. Search restrictions and replacements, native
-sacrifice redirection and Wasteland/counter responses, broader entry/trigger
-interactions, and whole-card original dispositions still need evidence.
+search, decline and Falls keep. Native search restriction comparisons, search
+replacements, native sacrifice redirection and Wasteland/counter responses,
+broader entry/trigger interactions, and whole-card original dispositions still
+need evidence.
 Rust exercises one replacement choice and the Wasteland response through the
 ordinary game path. The controlled bot choice and ordinary headless replay
 cover the cases described above. The graphical human form, manual acceptance
 and whole featured-match qualification remain pending. P02A registration and
 the global production gate retain their existing qualification requirements.
+
+## M05 library search prohibition
+
+The [shared search check](../../crates/mtg-core/src/game/library_search.rs)
+applies CR 101.2 and 609.3 at resolution using the source's current controller
+and printed abilities. A prohibited fetch has no private search prompt or card
+entry. Its activation costs stay paid and its shuffle runs. Search followed by
+shuffle and placement on top shuffles the entire library when prohibited. A
+named search of several zones can still offer cards from hand and graveyard
+and shuffle the affected owner's library.
+
+The [project-original regression scenarios](../../crates/mtg-runner/tests/common/library_search.rs)
+cover prohibited activation and resolution for all five fetch names in both
+seats. They check both observations, rejected choices, exact shuffle draws and
+order, rollback on an exhausted tape, and serialized replay. Removing the
+source, removing its abilities, or changing its controller before resolution
+restores the normal fetch prompt, including its subtype filter and explicit
+decline. The other library search consumers have scoped headless cases.
+
+Search replacements, including searching a restricted portion of a library or
+changing who controls the search decision and sees the cards, remain open.
+The native comparison and qualification evidence below retain their original
+scope.
 
 ## Verification
 
