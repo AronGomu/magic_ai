@@ -468,8 +468,9 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
             if !decisions.is_empty() {
                 return Err(mana_payment::unsupported_replacement());
             }
-            // Before soliciting a choice, prove that every offered answer can
-            // complete this exact action with no further journal decisions.
+            // Prove that each answer can complete payment. After a terminal
+            // resolution payment the spell can have its own effect event, which
+            // the ordinary journal can open once the sacrifice is committed.
             for choice in mana_payment::replacement_branches(&prompt) {
                 let (branch, trial) = stage_action(
                     game.definitions,
@@ -479,6 +480,10 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
                     VecDeque::from([choice]),
                 );
                 match trial {
+                    Err(Error::ReplacementRequired(effect))
+                        if before.resolving.is_some()
+                            && branch.snapshot.resolving.is_none()
+                            && effect.cost.is_none() => {}
                     Err(
                         Error::FundingReplacementRequired(_)
                         | Error::ReplacementRequired(_)

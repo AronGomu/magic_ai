@@ -23,18 +23,35 @@ Hybrid payments still use the exact allocation supplied with the announcement.
 For rules context, see CR 601.2f–h, 605.3a, 616.1 and 734.1 in the
 [pinned Comprehensive Rules](../../data/rules/MagicCompRules-20261106.txt).
 
+## Resolution-time funding
+
+The same journal supports the final payment choice of a resolving spell or
+ability, including counter-unless-pay, ward, and the supported momentary Siege
+and card-copy casts. Each offered sacrifice replacement is checked against the
+entire submitted funding plan and exact allocation. The payer receives the
+prompt while both seats keep their pre-payment observations. Priority stays
+closed, including when the payer differs from the resolving spell's controller.
+
+Once funding and payment succeed, a separate event at the end of resolution
+can use the ordinary journal. For example, moving the resolving spell from the
+stack to the graveyard has no cost marker and its controller chooses the
+replacement. The journal reexecutes from the saved snapshot with the ordered
+answers, so mana production, incidental damage and payment each affect the
+committed game once. Session revision checks cover both choices. See CR 118.11,
+605.3a, 608.2g and 608.2n in the pinned rules.
+
 ## Remaining ordering constraints
 
 The journal normally pauses at the proposed event, before later activations
 and the final payment check. Publishing that pause for unrestricted funding
 could expose partial effects and leave a valid reply unable to complete the
-submitted action. Multiple journal choices need validation across combinations,
-and resolving effects can continue into library or other hidden information
-after funding. This slice rejects those cases before a funding prompt opens.
-Interactive damage replacements during funding also remain outside this slice.
-An ordinary standalone mana activation still uses the existing replacement
-flow. A resolution payment that already offers a separate mana activation
-can continue through that action and then pay from the pool.
+submitted action. Multiple choices within funding need validation across
+combinations. A payment followed by further resolution instructions also
+needs a boundary that keeps hidden information and randomness out of branch
+validation. Both cases, along with interactive damage replacements during
+funding, fail before a funding prompt opens. A resolution payment that offers
+a standalone mana activation can still use that action and then pay from the
+pool.
 
 ## Evidence
 
@@ -45,7 +62,14 @@ exile outcomes, wrong-color and excessive allocations, hidden and absent
 identities, late invalid mana sources, chained choices, and stale, invalid and
 wrong-seat responses. It compares the live observations against ordinary
 engine actions and verifies the replay including the pending prompt. The
-resolution regression exercises the standalone fallback.
+older resolution regression exercised the standalone fallback.
+
+The [resolution validation receipt](resolution-funding-replacements-receipt.json)
+covers both sacrifice outcomes through Session and ordinary replay, with the
+payer and resolving spell controller on different seats. It also covers the
+later effect replacement, stale revisions, invalid allocations and choices,
+duplicate activation, unchanged views while waiting, the taxed Siege and
+card-copy windows, and the standalone fallback when instructions remain.
 
 The checks used no display, desktop workspace or global input. Strict Clippy
 compiled the desktop GUI targets. Graphical acceptance and full M07 and

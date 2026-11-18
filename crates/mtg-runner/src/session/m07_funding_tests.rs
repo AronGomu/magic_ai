@@ -142,6 +142,25 @@ fn staged(action: Action, abilities: &[ManaUse]) -> Action {
     }
 }
 
+fn funding_session<'a>(defs: &'a Definitions, case: &rules::Case) -> Session<'a> {
+    let mut session = Session::development(
+        serde_json::from_str(include_str!(
+            "../../../../fixtures/matches/forest-creatures.json"
+        ))
+        .unwrap(),
+        defs,
+        [Control::Human; 2],
+    )
+    .unwrap();
+    let game = Game::with_turns(defs, case.setup.as_ref().unwrap()).unwrap();
+    session.game = Some(ActiveGame {
+        log: GameLog::new(case.clone(), &game).unwrap(),
+        game,
+        policy: GeneralistPolicy::new(defs),
+    });
+    session
+}
+
 #[test]
 fn staged_funding_replacement_through_actions_session_and_replay() {
     let (defs, case) = fixture();
@@ -149,21 +168,7 @@ fn staged_funding_replacement_through_actions_session_and_replay() {
     for (index, payment) in [WHITE_RED, BLUE_RED].into_iter().enumerate() {
         let mut direct = Game::with_turns(&defs, setup).unwrap();
         let initial = direct.snapshot().clone();
-        let mut session = Session::development(
-            serde_json::from_str(include_str!(
-                "../../../../fixtures/matches/forest-creatures.json"
-            ))
-            .unwrap(),
-            &defs,
-            [Control::Human; 2],
-        )
-        .unwrap();
-        let game = Game::with_turns(&defs, setup).unwrap();
-        session.game = Some(ActiveGame {
-            log: GameLog::new(case.clone(), &game).unwrap(),
-            game,
-            policy: GeneralistPolicy::new(&defs),
-        });
+        let mut session = funding_session(&defs, &case);
 
         let before = session.inspect().unwrap();
         let query = Query::ManaPayment {
@@ -368,6 +373,357 @@ fn staged_funding_replacement_through_actions_session_and_replay() {
             std::fs::write(root.join(format!("funding-choice-{index}.json")), bytes).unwrap();
             std::fs::write(
                 root.join("definitions.json"),
+                serde_json::to_vec_pretty(&defs).unwrap(),
+            )
+            .unwrap();
+        }
+    }
+}
+
+fn pay_during_resolution(payment: [u16; 6]) -> Action {
+    Action::Resolve {
+        choice: ResolutionChoice::PayMana {
+            payment: Some(payment),
+        },
+    }
+}
+
+#[test]
+fn resolution_funding_replacement_through_session_and_replay() {
+    let (mut defs, mut case) = fixture();
+    case.name = "m07-resolution-funding-replacement".into();
+    defs.extend_disjoint(&Definitions::from([
+        (
+            "Held Ember".into(),
+            Definition::Instant {
+                cost: ManaCost::default(),
+                effect: Effect::Damage { amount: 3 },
+            },
+        ),
+        (
+            "Closing Meter".into(),
+            Definition::Instant {
+                cost: ManaCost::default(),
+                effect: Effect::CounterUnlessPay { amount: 2 },
+            },
+        ),
+    ]))
+    .unwrap();
+    let setup = case.setup.as_mut().unwrap();
+    setup.life[0] = 3;
+    for object in &mut setup.objects[..3] {
+        object.owner = B;
+    }
+    for (card, owner) in [("Held Ember", B), ("Closing Meter", A)] {
+        setup.objects.push(SetupObject {
+            card: card.into(),
+            owner,
+            zone: Zone::Hand,
+        });
+    }
+    let setup = case.setup.as_ref().unwrap();
+    let mut baseline = Game::with_turns(&defs, setup).unwrap();
+    let prefix = [
+        (A, Action::Pass),
+        (
+            B,
+            Action::Cast {
+                spell: Id(9),
+                target: Target::Player(A),
+                payment: [0; 6],
+            },
+        ),
+        (B, Action::Pass),
+        (
+            A,
+            Action::Cast {
+                spell: Id(10),
+                target: Target::Object(Id(11)),
+                payment: [0; 6],
+            },
+        ),
+        (A, Action::Pass),
+        (B, Action::Pass),
+    ];
+    for (actor, action) in &prefix {
+        baseline.act(*actor, action).unwrap();
+    }
+    assert_eq!(baseline.observe(A).resolving.unwrap().controller, A);
+    let original_stack = baseline.observe(A).stack;
+    let before = baseline.snapshot().clone();
+    let revision = prefix.len() as u64;
+
+    for (index, payment) in [WHITE_RED, BLUE_RED].into_iter().enumerate() {
+        let mut session = funding_session(&defs, &case);
+        for (revision, (actor, action)) in prefix.iter().enumerate() {
+            session
+                .submit(revision as u64, *actor, Response::Game(action.clone()))
+                .unwrap();
+        }
+        let initial = session.inspect().unwrap();
+        assert!(initial[0].prompt.is_none());
+        assert!(matches!(
+            initial[1].prompt,
+            Some(Prompt::Resolution(ResolutionPrompt::PayMana {
+                actor: B,
+                ..
+            }))
+        ));
+        let query = Query::ManaPayment {
+            action: Box::new(pay_during_resolution([u16::MAX; 6])),
+            abilities: ABILITIES.to_vec(),
+        };
+        let projection = baseline
+            .mana_payment_prompt(B, &pay_during_resolution(payment), &ABILITIES)
+            .unwrap();
+        assert_eq!(projection.cost.generic, 2);
+        assert_eq!(projection.available, PROJECTED);
+        assert_eq!(
+            projection
+                .mana_sources
+                .iter()
+                .map(|source| source.source)
+                .collect::<Vec<_>>(),
+            [Id(4), Id(5)]
+        );
+        assert_eq!(
+            session.query(revision, B, query.clone()).unwrap(),
+            Prompt::ManaPayment(projection)
+        );
+        assert!(session.query(revision, A, query.clone()).is_err());
+
+        for (allocation, abilities, expected) in [
+            ([0; 6], ABILITIES.to_vec(), Error::Payment),
+            (PROJECTED, ABILITIES.to_vec(), Error::Payment),
+            (
+                payment,
+                [ABILITIES.as_slice(), &[ABILITIES[1]]].concat(),
+                Error::IllegalObject,
+            ),
+            (
+                payment,
+                vec![
+                    ABILITIES[0],
+                    ABILITIES[1],
+                    ManaUse {
+                        source: Id(3),
+                        mana: Mana::Black,
+                    },
+                ],
+                Error::Choice,
+            ),
+        ] {
+            let action = staged(pay_during_resolution(allocation), &abilities);
+            assert_eq!(baseline.act(B, &action), Err(expected));
+            assert!(session.submit(revision, B, Response::Game(action)).is_err());
+            assert_eq!(baseline.snapshot(), &before);
+            assert_eq!(session.inspect().unwrap(), initial);
+        }
+
+        session
+            .submit(
+                revision,
+                B,
+                Response::Game(staged(pay_during_resolution(payment), &ABILITIES)),
+            )
+            .unwrap();
+        let waiting = session.inspect().unwrap();
+        let Some(Prompt::Replacement(sacrifice)) = &waiting[1].prompt else {
+            panic!("payer should choose the sacrifice replacement");
+        };
+        assert!(waiting[0].prompt.is_none());
+        assert_eq!(sacrifice.actor, B);
+        assert_eq!(sacrifice.cost, Some(ZoneCost::Sacrifice));
+        assert_eq!(
+            sacrifice.event,
+            ReplacementEvent::Zone {
+                object: Id(2),
+                from: Zone::Battlefield,
+                destination: Zone::Graveyard,
+            }
+        );
+        assert_eq!(sacrifice.effects.len(), 2);
+        for (frame, baseline) in waiting.iter().zip(&initial) {
+            assert_eq!(frame.game, baseline.game);
+        }
+        let game = &session.game.as_ref().unwrap().game;
+        assert_eq!(game.replacement_prompt(A), Err(Error::Priority));
+        assert_eq!(game.resolution_prompt(B), Ok(None));
+        let pending = game.snapshot().clone();
+
+        let choice = Action::ChooseReplacement {
+            effect: sacrifice.effects[index].id,
+        };
+        assert!(
+            session
+                .submit(revision, B, Response::Game(choice.clone()))
+                .unwrap_err()
+                .contains("stale")
+        );
+        assert!(
+            session
+                .submit(revision + 1, A, Response::Game(choice.clone()))
+                .is_err()
+        );
+        assert!(
+            session
+                .submit(
+                    revision + 1,
+                    B,
+                    Response::Game(Action::ChooseReplacement {
+                        effect: ReplacementId {
+                            source: Id(999),
+                            ..sacrifice.effects[index].id
+                        },
+                    }),
+                )
+                .is_err()
+        );
+        assert!(
+            session
+                .submit(revision + 1, B, Response::Game(Action::Pass))
+                .is_err()
+        );
+        assert!(session.query(revision + 1, B, query).is_err());
+        assert_eq!(session.game.as_ref().unwrap().game.snapshot(), &pending);
+        assert_eq!(session.inspect().unwrap(), waiting);
+
+        // The ordinary resolution activations and payment give the same state
+        // at the spell's independent replacement choice.
+        let mut ordinary = Game::with_turns(&defs, setup).unwrap();
+        for (actor, action) in &prefix {
+            ordinary.act(*actor, action).unwrap();
+        }
+        for ability in ABILITIES {
+            ordinary
+                .act(
+                    B,
+                    &Action::Resolve {
+                        choice: ResolutionChoice::TapMana {
+                            source: ability.source,
+                            mana: ability.mana,
+                        },
+                    },
+                )
+                .unwrap();
+            if ability.source == Id(2) {
+                assert_eq!(
+                    ordinary.replacement_prompt(B).unwrap().as_ref(),
+                    Some(sacrifice)
+                );
+                ordinary.act(B, &choice).unwrap();
+            }
+        }
+        ordinary.act(B, &pay_during_resolution(payment)).unwrap();
+        session
+            .submit(revision + 1, B, Response::Game(choice.clone()))
+            .unwrap();
+        let followup = session.inspect().unwrap();
+        let Some(Prompt::Replacement(effect)) = &followup[0].prompt else {
+            panic!("resolving spell controller should choose the effect replacement");
+        };
+        assert!(followup[1].prompt.is_none());
+        assert_eq!(effect.cost, None);
+        assert_eq!(effect.actor, A);
+        assert_eq!(
+            effect.event,
+            ReplacementEvent::Zone {
+                object: original_stack[1].object,
+                from: Zone::Stack,
+                destination: Zone::Graveyard,
+            }
+        );
+        assert_eq!(
+            ordinary.replacement_prompt(A).unwrap().as_ref(),
+            Some(effect)
+        );
+        let view = followup[0].game.as_ref().unwrap();
+        assert_eq!(view.stack, original_stack[..1]);
+        assert_eq!(view.state.life, [3, 2]);
+        assert_eq!(
+            view.mana,
+            [[0; 6], if index == 0 { BLUE_RED } else { WHITE_RED }]
+        );
+        assert_eq!(view, &ordinary.observe(A));
+        assert!(
+            session
+                .submit(revision + 1, B, Response::Game(choice))
+                .unwrap_err()
+                .contains("stale")
+        );
+        assert!(
+            session
+                .submit(revision + 2, A, Response::Game(Action::Pass))
+                .is_err()
+        );
+        assert_eq!(session.inspect().unwrap(), followup);
+
+        for (offset, actor, action) in [
+            (
+                2,
+                A,
+                Action::ChooseReplacement {
+                    effect: effect.effects[0].id,
+                },
+            ),
+            (3, A, Action::Pass),
+            (4, B, Action::Pass),
+        ] {
+            ordinary.act(actor, &action).unwrap();
+            session
+                .submit(revision + offset, actor, Response::Game(action))
+                .unwrap();
+        }
+        let finish = Action::ChooseReplacement {
+            effect: ordinary.replacement_prompt(B).unwrap().unwrap().effects[1].id,
+        };
+        ordinary.act(B, &finish).unwrap();
+        session
+            .submit(revision + 5, B, Response::Game(finish))
+            .unwrap();
+        for actor in [A, B] {
+            assert_eq!(
+                session.observe(actor).unwrap().game.unwrap(),
+                ordinary.observe(actor)
+            );
+        }
+        let view = ordinary.observe(A);
+        assert_eq!(view.progress, Progress::Winner(B));
+        assert_eq!(view.state.life, [0, 2]);
+        let fuse = view
+            .state
+            .public_objects
+            .iter()
+            .find(|object| object.card == "Porcelain Fuse" && object.zone == Zone::Exile)
+            .unwrap();
+        assert_eq!(
+            fuse.counters.get(&CounterKind::Void),
+            (index == 0).then_some(&1)
+        );
+
+        let active = session.game.as_ref().unwrap();
+        let recording = active.log.finish(&active.game, &defs, false, true).unwrap();
+        let checkpoints = &recording.checkpoints[prefix.len()..];
+        assert_eq!(checkpoints[0].observations, checkpoints[1].observations);
+        assert_eq!(checkpoints[1].replacement_prompt.as_ref(), Some(sacrifice));
+        assert!(checkpoints[1].resolution_prompt.is_none());
+        assert_eq!(checkpoints[2].replacement_prompt.as_ref(), Some(effect));
+        let bytes = serde_json::to_vec_pretty(&recording).unwrap();
+        rules::verify(&serde_json::from_slice(&bytes).unwrap(), &defs).unwrap();
+        let mut changed = recording;
+        changed.case.decisions[prefix.len() + 1].action = Action::ChooseReplacement {
+            effect: sacrifice.effects[1 - index].id,
+        };
+        assert!(rules::verify(&changed, &defs).is_err());
+        if let Some(root) = std::env::var_os("M07_FUNDING_EVIDENCE_DIR") {
+            let root = std::path::PathBuf::from(root);
+            std::fs::write(
+                root.join(format!("resolution-funding-choice-{index}.json")),
+                bytes,
+            )
+            .unwrap();
+            std::fs::write(
+                root.join("resolution-definitions.json"),
                 serde_json::to_vec_pretty(&defs).unwrap(),
             )
             .unwrap();

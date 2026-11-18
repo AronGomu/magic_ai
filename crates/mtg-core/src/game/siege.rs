@@ -25,6 +25,9 @@ pub struct SiegeCastPrompt {
 }
 impl Game<'_> {
     pub fn siege_cast_prompt(&self, actor: Player) -> Result<Option<SiegeCastPrompt>, Error> {
+        if self.snapshot.replacement.is_some() {
+            return Ok(None);
+        }
         if self.snapshot.progress != Progress::Active {
             return Err(Error::Finished);
         }

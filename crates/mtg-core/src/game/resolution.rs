@@ -499,6 +499,10 @@ pub(super) struct Resolution {
     pending: Option<Pending>,
 }
 impl Resolution {
+    pub(super) fn is_final_choice(&self) -> bool {
+        self.instructions.is_empty()
+    }
+
     pub(super) fn actor(&self) -> Player {
         match &self.pending {
             Some(Pending::DiscardHand { player, .. }) => *player,

@@ -1048,3 +1048,89 @@ fn targeted_copy_can_pay_an_alternative_cost_and_ward_uses_its_stack_identity() 
     );
     script.record("alternative_copy_and_ward", &defs, [17, 20]);
 }
+
+#[test]
+fn paid_card_copy_cast_can_fund_through_a_sacrifice_replacement() {
+    let mut defs = Definitions::from([
+        (PRODUCER.into(), producer(CardCopyZone::Graveyard, false)),
+        (
+            MODAL.into(),
+            modal(
+                ManaCost {
+                    required: BLUE,
+                    ..ManaCost::default()
+                },
+                3,
+            ),
+        ),
+        (
+            LAND.into(),
+            Definition::ManaLand {
+                ability: ManaAbility {
+                    choices: vec![Mana::Blue],
+                    amount: 2,
+                    cost: ManaActivationCost::TapSacrifice,
+                    damage_controller: 0,
+                },
+            },
+        ),
+    ]);
+    defs.set_graveyard_replacements(
+        LAND,
+        vec![GraveyardReplacement {
+            counter: None,
+            player: ReplacementPlayer::Any,
+            include_tokens: false,
+        }],
+    )
+    .unwrap();
+    let mut script = Script::new(
+        &defs,
+        &[
+            (PRODUCER, A, Zone::Hand),
+            (MODAL, B, Zone::Graveyard),
+            (LAND, A, Zone::Battlefield),
+            (LAND, B, Zone::Battlefield),
+            (LAND, B, Zone::Battlefield),
+        ],
+    );
+    script.apply(targeted(Id(1), Target::Object(Id(2))));
+    script.passes();
+    let copy = offer(&script.game, A).copy;
+    let announcement = choose(Some(Action::CastMode {
+        spell: copy,
+        mode: 1,
+        target: Target::Player(B),
+        payment: BLUE,
+    }));
+    let abilities = vec![ManaUse {
+        source: Id(3),
+        mana: Mana::Blue,
+    }];
+    assert_eq!(
+        script
+            .game
+            .mana_payment_prompt(A, &announcement, &abilities)
+            .unwrap()
+            .cost
+            .required,
+        BLUE
+    );
+    script.apply(Action::PayWithManaAbilities {
+        action: Box::new(announcement),
+        abilities,
+    });
+    let sacrifice = script.game.replacement_prompt(A).unwrap().unwrap();
+    assert_eq!(sacrifice.cost, Some(ZoneCost::Sacrifice));
+    script.apply(Action::ChooseReplacement {
+        effect: sacrifice.effects[0].id,
+    });
+    let effect = script.game.replacement_prompt(A).unwrap().unwrap();
+    assert_eq!(effect.cost, None);
+    script.apply(Action::ChooseReplacement {
+        effect: effect.effects[0].id,
+    });
+    assert_eq!(script.game.observe(A).mana[0], BLUE);
+    script.passes();
+    script.record("resolution-funding-copy-sacrifice", &defs, [20, 17]);
+}

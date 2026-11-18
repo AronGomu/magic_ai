@@ -290,6 +290,95 @@ fn transformed_permission_retains_additional_tax_and_failed_choice_is_atomic() {
     .unwrap();
     assert_eq!(g.snapshot.stack.len(), 1);
 }
+
+#[test]
+fn taxed_siege_cast_can_fund_through_a_sacrifice_replacement() {
+    let mut defs = defs();
+    defs.insert(
+        "Mountain".into(),
+        Definition::ManaLand {
+            ability: ManaAbility {
+                choices: vec![Mana::Red],
+                amount: 2,
+                cost: ManaActivationCost::TapSacrifice,
+                damage_controller: 0,
+            },
+        },
+    );
+    let mut game = Game::with_turns(&defs, &setup()).unwrap();
+    defeat(&mut game);
+    resolve(&mut game);
+    // Install the tax and the competing replacements after the initial damage
+    // spell has resolved, so this fixture isolates the momentary cast window.
+    let snapshot = game.snapshot;
+    defs.set_graveyard_replacements(
+        "tax",
+        vec![GraveyardReplacement {
+            counter: None,
+            player: ReplacementPlayer::Any,
+            include_tokens: false,
+        }],
+    )
+    .unwrap();
+    let mut game = Game {
+        definitions: &defs,
+        snapshot,
+    };
+    for name in [Some("back"), None] {
+        let tax = game
+            .snapshot
+            .state
+            .insert("tax".into(), B, Zone::Battlefield)
+            .unwrap();
+        game.snapshot
+            .state
+            .objects
+            .get_mut(&tax)
+            .unwrap()
+            .chosen_name = name.map(str::to_owned);
+    }
+    let announcement = Action::ResolveSiege {
+        cast: true,
+        payment: [0, 0, 0, 1, 0, 0],
+    };
+    let abilities = vec![ManaUse {
+        source: ObjectId(5),
+        mana: Mana::Red,
+    }];
+    assert_eq!(
+        game.mana_payment_prompt(A, &announcement, &abilities)
+            .unwrap()
+            .cost
+            .generic,
+        1
+    );
+    let before = [game.observe(A), game.observe(B)];
+    game.act(
+        A,
+        &Action::PayWithManaAbilities {
+            action: Box::new(announcement),
+            abilities,
+        },
+    )
+    .unwrap();
+    let sacrifice = game.replacement_prompt(A).unwrap().unwrap();
+    assert_eq!(sacrifice.cost, Some(ZoneCost::Sacrifice));
+    assert_eq!(game.siege_cast_prompt(A), Ok(None));
+    assert_eq!([game.observe(A), game.observe(B)], before);
+    game.act(
+        A,
+        &Action::ChooseReplacement {
+            effect: sacrifice.effects[0].id,
+        },
+    )
+    .unwrap();
+    let view = game.observe(A);
+    assert_eq!(view.mana[0], [0, 0, 0, 1, 0, 0]);
+    assert_eq!(view.stack.len(), 1);
+    assert_eq!(view.transformed_fronts[&view.stack[0].object], "siege");
+    assert!(view.resolving.is_none());
+}
+
 #[test]
 fn unknown_or_spell_back_faces_fail_closed_before_play() {
     let mut d = defs();
