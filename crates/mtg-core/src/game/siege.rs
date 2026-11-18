@@ -205,21 +205,19 @@ pub(super) fn cast(
     if expected != back_face {
         return Err(Error::IllegalObject);
     }
-    let front = o.card.clone();
     // This mutation is inside Game::act's staged snapshot; cost/capacity failures
     // roll back the entire choice, including exile identity and the permission.
-    s.state.objects.get_mut(&card).unwrap().card = back_face.into();
+    let object = casting::move_to_stack(defs, s, actor, card)?;
+    s.state.set_back_face(object, back_face);
     casting::pay_cost(
         defs,
         s,
         actor,
-        card,
+        object,
         &ManaCost::default(),
         None,
         &CastPayment::Mana(*payment),
     )?;
-    let object = casting::move_to_stack(defs, s, actor, card)?;
-    s.transformed_fronts.insert(object, front);
     s.stack.push(Spell {
         object,
         controller: actor,

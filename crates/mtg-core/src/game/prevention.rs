@@ -72,7 +72,7 @@ pub(super) fn prepare(
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub(super) struct Source {
     object: ObjectId,
-    colors: BTreeSet<Color>,
+    pub(super) colors: BTreeSet<Color>,
     controller: Player,
     lifelink: bool,
     deathtouch: bool,

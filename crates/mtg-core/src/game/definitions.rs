@@ -75,9 +75,11 @@ impl Definitions {
         self.color_indicators.insert(name.into(), colors);
         Ok(())
     }
+    pub(super) fn color_indicator(&self, name: &str) -> Option<&BTreeSet<Color>> {
+        self.color_indicators.get(name)
+    }
     pub fn colors(&self, name: &str) -> BTreeSet<Color> {
-        self.color_indicators
-            .get(name)
+        self.color_indicator(name)
             .cloned()
             .unwrap_or_else(|| self[name].colors())
     }

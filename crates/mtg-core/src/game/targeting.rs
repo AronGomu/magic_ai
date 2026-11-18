@@ -39,12 +39,41 @@ impl Source {
     }
     pub(super) fn stack(defs: &Definitions, s: &Snapshot, spell: &Spell) -> Self {
         match &spell.kind {
-            SpellKind::PendingTargetedTrigger { source_card, .. }
-            | SpellKind::TargetedTrigger { source_card, .. }
-            | SpellKind::TriggeredAbility { source_card, .. }
-            | SpellKind::TargetedAbility { source_card, .. }
-            | SpellKind::Ability { source_card, .. } => {
-                Self::card(defs, spell.controller, source_card)
+            SpellKind::PendingTargetedTrigger {
+                source,
+                source_card,
+                ..
+            }
+            | SpellKind::TargetedTrigger {
+                source,
+                source_card,
+                ..
+            }
+            | SpellKind::TriggeredAbility {
+                source,
+                source_card,
+                ..
+            }
+            | SpellKind::TargetedAbility {
+                source,
+                source_card,
+                ..
+            }
+            | SpellKind::Ability {
+                source,
+                source_card,
+                ..
+            } => {
+                if s.state.objects.contains_key(source) {
+                    Self::object(defs, s, spell.controller, *source)
+                } else if let Some(last_known) = s.departed_damage_sources.get(source) {
+                    Self {
+                        controller: spell.controller,
+                        colors: last_known.colors.clone(),
+                    }
+                } else {
+                    Self::card(defs, spell.controller, source_card)
+                }
             }
             SpellKind::PlayerTrigger { .. } => Self {
                 controller: spell.controller,

@@ -367,7 +367,7 @@ pub(super) fn spell_cast(
         .iter()
         .any(|t| matches!(t, CardType::Instant | CardType::Sorcery));
     let noncreature = !continuous::types(defs, &s.state, object.id).contains(&CardType::Creature);
-    let mana_value = defs[&object.card].mana_value();
+    let mana_value = s.state.faces(object).mana_value(defs);
     let cast_count = if let Some(turn) = s.turn.as_mut() {
         let count = &mut turn.spells_cast[actor.index()];
         *count = count.checked_add(1).ok_or(Error::Capacity)?;

@@ -72,6 +72,9 @@ pub struct Object {
     /// the effective definition while the copy lasts.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub uncopied_face: Option<String>,
+    /// The copied values come from a nonmodal back face (CR 202.3b).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub copies_back_face: bool,
     pub card: String,
     pub owner: Player,
     pub controller: Player,
@@ -94,6 +97,9 @@ pub struct PublicObject {
     pub id: ObjectId,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub uncopied_face: Option<String>,
+    /// The copied values come from a nonmodal back face (CR 202.3b).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub copies_back_face: bool,
     pub card: String,
     pub owner: Player,
     pub controller: Player,
@@ -124,6 +130,8 @@ pub struct State {
     #[serde(default)]
     permanent_left_battlefield_this_turn: [bool; 2],
     objects: BTreeMap<ObjectId, Object>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    transformed_fronts: BTreeMap<ObjectId, String>,
     next_id: u64,
     life: [i32; 2],
     priority: Player,
@@ -152,6 +160,7 @@ impl Default for State {
             player_counters: Default::default(),
             permanent_left_battlefield_this_turn: [false; 2],
             objects: BTreeMap::new(),
+            transformed_fronts: BTreeMap::new(),
             next_id: 1,
             life: [20, 20],
             priority: Player::One,
@@ -218,6 +227,7 @@ impl State {
                 temporary_stats: [0; 2],
                 id,
                 uncopied_face: None,
+                copies_back_face: false,
                 card,
                 owner,
                 controller: owner,
@@ -251,6 +261,14 @@ impl State {
         object.id = new_id;
         if let Some(face) = object.uncopied_face.take() {
             object.card = face;
+        }
+        object.copies_back_face = false;
+        if let Some(front) = self.transformed_fronts.remove(&id) {
+            if object.zone == Zone::Stack && zone == Zone::Battlefield {
+                self.transformed_fronts.insert(new_id, front);
+            } else {
+                object.card = front;
+            }
         }
         object.zone = zone;
         object.tapped = false;
@@ -325,6 +343,7 @@ impl State {
                 attached_to: object.attached_to,
                 id: object.id,
                 uncopied_face: object.uncopied_face.clone(),
+                copies_back_face: object.copies_back_face,
                 card: object.card.clone(),
                 owner: object.owner,
                 controller: object.controller,

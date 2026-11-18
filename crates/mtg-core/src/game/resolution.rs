@@ -480,6 +480,7 @@ impl<'a> Game<'a> {
                 attached_to: o.attached_to,
                 id: *id,
                 uncopied_face: o.uncopied_face.clone(),
+                copies_back_face: o.copies_back_face,
                 card: o.card.clone(),
                 owner: o.owner,
                 controller: o.controller,
@@ -1643,9 +1644,12 @@ pub(super) fn siege_prompt(defs: &Definitions, s: &Snapshot) -> Option<SiegeCast
         return None;
     }
     let actor = r.actor();
-    let mut probe = s.clone();
-    probe.state.objects.get_mut(card)?.card = back_face.clone();
-    let cost = named::spell_cost(defs, &probe, *card, &ManaCost::default()).ok()?;
+    let cost = named::spell_cost_with_restrictions(
+        back_face,
+        &ManaCost::default(),
+        &named::restrictions(defs, s),
+    )
+    .ok()?;
     let mana_sources = s
         .state
         .objects

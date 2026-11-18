@@ -72,14 +72,12 @@ pub struct ControlledPolicy {
     sacrifice_abilities: std::collections::BTreeMap<String, SacrificeAbility>,
     subtypes: std::collections::BTreeMap<String, std::collections::BTreeSet<String>>,
     graveyard_exile: std::collections::BTreeSet<String>,
-    mana_values: std::collections::BTreeMap<String, u32>,
     conditional_removal: std::collections::BTreeMap<String, (u32, u32)>,
     mana_abilities: std::collections::BTreeMap<String, ManaAbility>,
     land_effects: std::collections::BTreeMap<String, Effect>,
     legendary: std::collections::BTreeSet<String>,
     nonbasic_damage: std::collections::BTreeMap<String, u16>,
     modes: std::collections::BTreeMap<String, Vec<Effect>>,
-    colors: std::collections::BTreeMap<String, std::collections::BTreeSet<Color>>,
     types: std::collections::BTreeMap<String, std::collections::BTreeSet<CardType>>,
     opening: LandCountPolicy,
     costs: std::collections::BTreeMap<String, ManaCost>,
@@ -99,12 +97,7 @@ enum CounterKind {
     TriggeredOrColorless,
 }
 impl CounterKind {
-    fn accepts(
-        self,
-        spell: &Spell,
-        view: &View,
-        colors: &std::collections::BTreeMap<String, std::collections::BTreeSet<Color>>,
-    ) -> bool {
+    fn accepts(self, spell: &Spell, view: &View) -> bool {
         let kind = &spell.kind;
         match self {
             Self::Spell => !kind.is_ability(),
@@ -113,10 +106,10 @@ impl CounterKind {
             Self::TriggeredOrColorless => {
                 kind.is_triggered_ability()
                     || (!kind.is_ability()
-                        && view.state.public_objects.iter().any(|o| {
-                            o.id == spell.object
-                                && colors.get(&o.card).is_some_and(|c| c.is_empty())
-                        }))
+                        && view
+                            .characteristics
+                            .get(&spell.object)
+                            .is_some_and(|c| c.colors.is_empty()))
             }
         }
     }
@@ -136,8 +129,8 @@ impl ControlledPolicy {
                 } else {
                     normal
                 };
-                self.mana_values
-                    .get(&object.card)
+                view.mana_values
+                    .get(&object.id)
                     .is_some_and(|value| *value <= limit)
             })
     }
@@ -156,9 +149,9 @@ impl ControlledPolicy {
             let useful = match effect {
                 Effect::CounterIfColor { color } => {
                     budget.spend(view.stack.len() as u64)?;
-                    self.colors
-                        .get(&object.card)
-                        .is_some_and(|c| c.contains(color))
+                    view.characteristics
+                        .get(&object.id)
+                        .is_some_and(|c| c.colors.contains(color))
                         && view.stack.iter().any(|s| {
                             s.object == object.id
                                 && !s.kind.is_ability()
@@ -167,10 +160,10 @@ impl ControlledPolicy {
                 }
                 Effect::DestroyIfColor { color } => {
                     object.zone == mtg_core::Zone::Battlefield
-                        && self
-                            .colors
-                            .get(&object.card)
-                            .is_some_and(|c| c.contains(color))
+                        && view
+                            .characteristics
+                            .get(&object.id)
+                            .is_some_and(|c| c.colors.contains(color))
                 }
                 Effect::DestroyArtifact => {
                     object.zone == mtg_core::Zone::Battlefield
@@ -283,9 +276,11 @@ impl ControlledPolicy {
                 budget.spend(
                     view.stack.len() as u64 * (1 + view.state.public_objects.len() as u64),
                 )?;
-                if !view.stack.iter().any(|spell| {
-                    spell.controller != actor && kind.accepts(spell, view, &self.colors)
-                }) {
+                if !view
+                    .stack
+                    .iter()
+                    .any(|spell| spell.controller != actor && kind.accepts(spell, view))
+                {
                     continue;
                 }
             }
@@ -466,10 +461,6 @@ impl ControlledPolicy {
                     .then_some(name.clone())
                 })
                 .collect(),
-            mana_values: definitions
-                .iter()
-                .map(|(name, def)| (name.clone(), def.mana_value()))
-                .collect(),
             conditional_removal: definitions
                 .iter()
                 .filter_map(|(name, def)| {
@@ -529,10 +520,6 @@ impl ControlledPolicy {
                         None
                     }
                 })
-                .collect(),
-            colors: definitions
-                .iter()
-                .map(|(n, d)| (n.clone(), d.colors()))
                 .collect(),
             types: definitions
                 .iter()
@@ -1037,11 +1024,9 @@ impl ControlledPolicy {
                     .candidates
                     .iter()
                     .min_by_key(|id| {
-                        let o = view.state.public_objects.iter().find(|o| o.id == **id);
                         (
                             **id == p.source,
-                            o.map(|o| *self.mana_values.get(&o.card).unwrap_or(&0))
-                                .unwrap_or(u32::MAX),
+                            view.mana_values.get(id).copied().unwrap_or(u32::MAX),
                             **id,
                         )
                     })

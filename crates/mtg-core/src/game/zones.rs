@@ -666,22 +666,12 @@ fn plan_and_move(
     });
     for ((id, destination), counter) in &movers {
         let destination = *destination;
-        let front = s.transformed_fronts.get(id).cloned();
-        let from = s.state.objects[id].zone;
         let fresh = s
             .state
             .move_object(*id, destination)
             .map_err(|_| Error::Capacity)?;
         combat::remove_destination(s, *id);
         s.battle_protectors.remove(id);
-        s.transformed_fronts.remove(id);
-        if let Some(front) = front {
-            if from == Zone::Stack && destination == Zone::Battlefield {
-                s.transformed_fronts.insert(fresh, front);
-            } else {
-                s.state.objects.get_mut(&fresh).unwrap().card = front;
-            }
-        }
         if let Some(&counter) = counter.as_ref() {
             s.state
                 .add_counters(fresh, counter, 1)
