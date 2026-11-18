@@ -793,7 +793,7 @@ fn staged_equip_rechecks_protection_and_source_or_target_departure() {
             for illegal in [Id(7), Id(8), Id(9), cutter] {
                 s.reject(caster, staged(illegal, MIXED, abilities.clone()));
             }
-            s.reject(caster, staged(monk, MIXED, vec![abilities[0].clone(); 2]));
+            s.reject(caster, staged(monk, MIXED, vec![abilities[0]; 2]));
             s.reject(caster, staged(monk, FREE, abilities.clone()));
             let preview = s
                 .game
