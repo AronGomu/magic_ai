@@ -1,0 +1,118 @@
+{
+  "flow_on_stack": {
+    "seats": [
+      {
+        "hand": [],
+        "graveyard": [
+          "Lightning Bolt",
+          "Ponder"
+        ],
+        "library": [
+          "Island",
+          "Daze",
+          "Force of Will"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Island|true",
+          "Island|true"
+        ]
+      },
+      {
+        "hand": [
+          "Daze"
+        ],
+        "graveyard": [],
+        "library": [
+          "Ponder",
+          "Brainstorm"
+        ],
+        "life": 20,
+        "battlefield": []
+      }
+    ],
+    "stack_size": 1
+  },
+  "keep": {
+    "actor": "One",
+    "cards": [
+      "Island",
+      "Daze",
+      "Force of Will"
+    ],
+    "count": 2
+  },
+  "native_keep_minimum": 2,
+  "after_flow": {
+    "seats": [
+      {
+        "hand": [
+          "Force of Will",
+          "Island"
+        ],
+        "graveyard": [
+          "Flow State",
+          "Lightning Bolt",
+          "Ponder"
+        ],
+        "library": [
+          "Daze"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Island|true",
+          "Island|true"
+        ]
+      },
+      {
+        "hand": [
+          "Daze"
+        ],
+        "graveyard": [],
+        "library": [
+          "Ponder",
+          "Brainstorm"
+        ],
+        "life": 20,
+        "battlefield": []
+      }
+    ],
+    "stack_size": 0
+  },
+  "final": {
+    "seats": [
+      {
+        "hand": [
+          "Force of Will",
+          "Island"
+        ],
+        "graveyard": [
+          "Flow State",
+          "Lightning Bolt",
+          "Ponder"
+        ],
+        "library": [
+          "Daze"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Island|true",
+          "Island|true"
+        ]
+      },
+      {
+        "hand": [
+          "Daze"
+        ],
+        "graveyard": [],
+        "library": [
+          "Ponder",
+          "Brainstorm"
+        ],
+        "life": 20,
+        "battlefield": []
+      }
+    ],
+    "stack_size": 0
+  }
+}

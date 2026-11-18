@@ -1,0 +1,112 @@
+{
+  "target": {
+    "candidates": [
+      "Stormchaser\u0027s Talent"
+    ],
+    "selected": "Stormchaser\u0027s Talent",
+    "controller": "One",
+    "owner": "One"
+  },
+  "bounce_on_stack": {
+    "seats": [
+      {
+        "hand": [
+          "Ponder"
+        ],
+        "graveyard": [],
+        "library": [
+          "Daze"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Island|false",
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Stormchaser\u0027s Talent|false"
+        ]
+      },
+      {
+        "hand": [],
+        "graveyard": [],
+        "library": [],
+        "life": 20,
+        "battlefield": []
+      }
+    ],
+    "stack_size": 1
+  },
+  "old_class_level": 2,
+  "after_bounce": {
+    "seats": [
+      {
+        "hand": [
+          "Daze",
+          "Ponder",
+          "Stormchaser\u0027s Talent"
+        ],
+        "graveyard": [
+          "Boomerang Basics"
+        ],
+        "library": [],
+        "life": 20,
+        "battlefield": [
+          "Island|false",
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Island|true"
+        ]
+      },
+      {
+        "hand": [],
+        "graveyard": [],
+        "library": [],
+        "life": 20,
+        "battlefield": []
+      }
+    ],
+    "stack_size": 0
+  },
+  "fresh_return": true,
+  "class_reentered": {
+    "level": 1,
+    "otters": 1
+  },
+  "final": {
+    "seats": [
+      {
+        "hand": [
+          "Daze",
+          "Ponder"
+        ],
+        "graveyard": [
+          "Boomerang Basics"
+        ],
+        "library": [],
+        "life": 20,
+        "battlefield": [
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Otter Token|false",
+          "Stormchaser\u0027s Talent|false"
+        ]
+      },
+      {
+        "hand": [],
+        "graveyard": [],
+        "library": [],
+        "life": 20,
+        "battlefield": []
+      }
+    ],
+    "stack_size": 0
+  }
+}

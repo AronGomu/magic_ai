@@ -232,6 +232,48 @@ fn private_cantrip_forms_submit_top_first_order_and_explicit_shuffle_choice() {
 }
 
 #[test]
+fn bounce_and_flow_forms_submit_nonland_target_and_ordered_partition() {
+    use egui_kittest::kittest::NodeT;
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
+    exercise(
+        "lessons/bounceOwn.json",
+        1,
+        |game, actor| Prompt::TargetedCast(game.cast_prompt(actor, mtg_core::ObjectId(2)).unwrap()),
+        |h| {
+            click(h, Role::RadioButton, "Grizzly Bears");
+            click(h, Role::Button, "Cast spell");
+        },
+    );
+    let resolution = |game: &Game<'_>, actor| {
+        Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap())
+    };
+    exercise("lessons/flowOne.json", 5, resolution, |h| {
+        assert!(
+            h.get_by_role_and_label(Role::Button, "Confirm choice")
+                .accesskit_node()
+                .is_disabled()
+        );
+        click(h, Role::CheckBox, "Forest");
+        h.query_all_by_role_and_label(Role::Button, "Up")
+            .nth(1)
+            .unwrap()
+            .click_accesskit();
+        h.run();
+        click(h, Role::Button, "Confirm choice");
+    });
+    exercise("lessons/flowTwo.json", 5, resolution, |h| {
+        click(h, Role::CheckBox, "Forest");
+        assert!(
+            h.get_by_role_and_label(Role::Button, "Confirm choice")
+                .accesskit_node()
+                .is_disabled()
+        );
+        click(h, Role::CheckBox, "Mountain");
+        click(h, Role::Button, "Confirm choice");
+    });
+}
+
+#[test]
 fn replicate_count_updates_the_payment_before_committing_a_cast() {
     let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     exercise(

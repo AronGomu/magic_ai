@@ -1,0 +1,246 @@
+{
+  "qualification": "bounded",
+  "baseline": "e170cb989fd6ed02c40ac7fb7d197b5bd2a322d3",
+  "baseline_crates_tree": "346e86e5b20f9f58d7be2ec594634b3f183e2084",
+  "tested_crates_tree": "5f55f614cf3e0ff82ce2668701abcd415190ec87",
+  "oracle": {
+    "snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "CARD03": {
+      "name": "Boomerang Basics",
+      "id": "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+      "c03_definition_hash": "561a725f0d911c5d1208826e41fa9195c289b4a989942114fe7b9f95f04d5681"
+    },
+    "CARD10": {
+      "name": "Flow State",
+      "id": "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+      "c03_definition_hash": "279488a8af01e2527b0e32a30a8c8a3341832e1776f63d707a5c8911663e85f5"
+    }
+  },
+  "isolation": {
+    "lock": "absolute common Git directory/magic-ai-serial-build.lock",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "native": "AWT headless, isolated archive and Maven cache",
+    "desktop": "Private in-process egui harness, AccessKit events sent to the harness",
+    "session_and_rules": "In-process typed decisions"
+  },
+  "inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "fixtures/matches/featured-izzet-mirror.json": "ebd89fe57b7a2181aa68626935cdaed3545c78928281492382c2c85a86820690",
+    "fixtures/m03-native/domains-definitions.json": "b5df395d5ba6a00a9e9b7de1a50e518fce857a92fbac62fd8f84e5254ab0f120",
+    "fixtures/card03-card10/zones.json": "07b2c262fc928fe331f4d7f0a2c713ce03cabe919038c86d9533d64c9ad6347a",
+    "tools/card03-card10/MagicAiBounceAndFlowTest.java": "5ec703be2f553435ae424dd5f579dc7c82b85b714743b7cf77661a2f062d38f1",
+    "tools/card03-card10/run-xmage.sh": "3bd57a425b4478be07ca4a8be1694cf2d574275ef2c7ca6bcda326d9351cdab4",
+    "tools/card03-card10/check-lesson-baseline.py": "953142b7758fd3f499b00bdf3d640eb983d335be9b5c197ad2cca8d98be694a9"
+  },
+  "fresh_xmage": {
+    "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+    "toolchain": "Apache Maven 3.9.11 and OpenJDK 27",
+    "junit_runs": {
+      "xmage": {
+        "tests": 10,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "a883d3792bd82a7ecff8b8628fe2f201cdb3331dc7e093ee29566f5bf8fb16d3",
+        "maven_log_sha256": "3f8c4f9250c3a87fe88da3366c448e36faf33a0d0a3e8117d57562d22fc4347f",
+        "verified_archive_files": 42479
+      },
+      "xmage-retry": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "a7dc2af94d0241b8cad0c8ede5af81a0af8f143fda5ee52326c2a16239632b50",
+        "maven_log_sha256": "11f669c651f2aca1069474843710901ab2c40f3671f58cd05e1b08f059aff9d1",
+        "verified_archive_files": 42479
+      }
+    },
+    "initial_adapter_failures": "Two double-faced targets needed the physical main-card ID for the hand check. The sealed retry uses that ID and compares zone generation.",
+    "tracked_native_projections_sha256": {
+      "borrowedDelver.json": "2ed40d1614b36684ad14e625189abbb2bfcba83383181528dc8447c695f14eac",
+      "borrowedDrake.json": "98f6139dbd7ea066a4761ecaab1d323b5aeac738ef0b92be15a2bc7257d761e1",
+      "bounceBattle.json": "65f07348e399266373e4a0bba5243ed5a77463616b0d206f3ff023439e2fc882",
+      "bounceClass.json": "3631b84d0254057726f0eb4af61c2ba4528c394e7cb51271e2ba6d2330f157c7",
+      "bounceWalker.json": "02126ed2a62d192b371f9dfd2c43e38bdff6e09731911fd80c997e344d65916b",
+      "emptyEnhanced.json": "0a7702d9a59a7bfe2669a7201c18e3522fccdcad9ac9fa0d65e51aac82999a19",
+      "enhancedThree.json": "19ec902f260edcbbb44c0e33a9f872559d8499d7081b521f648bd3bfc7b09096",
+      "lostDrake.json": "106784dc50ff390e2f5cf2fe4a16d84690c0201873b32a03bd04476bda8b97b7",
+      "orderedPutThenDraw.json": "7a055a855f22878114f00642489b42cd292c2fea4e3b955a63cdf08f6644d53a",
+      "shortEnhanced.json": "bf5b11327fa0732c494f84f8e068086ed230711e3eac4f5315708ef5c5241351"
+    },
+    "role_normalized_rust_comparisons": 20
+  },
+  "historical_lesson_baseline": {
+    "runner_sha256": "fab50330ab62f25767d9c5d69c835bc22e0737b12a00b6b0e689d68a8595cdbe",
+    "historical_receipt_sha256": {
+      "xmage": "f68773b3e1b5087f7ad46487d631c108879cbbb226277b9885ee78c0e3a139b8",
+      "forge": "0e1415b59860974d2014fe394abd18254df9f1b2c67bc7be503958e71c6ab65c"
+    },
+    "compared": {
+      "bounceGone.json": {
+        "matches": {
+          "xmage": true,
+          "forge": true
+        },
+        "differences": {
+          "xmage": [],
+          "forge": []
+        },
+        "recording_sha256": "69335e93af1bba2c2ab1c091bedfddfdcdded2370d955a201199e6d36dbce7b7"
+      },
+      "bounceOpponent.json": {
+        "matches": {
+          "xmage": true,
+          "forge": true
+        },
+        "differences": {
+          "xmage": [],
+          "forge": []
+        },
+        "recording_sha256": "bd123cf896894da02433043417c1c4195f732063f4e0af28b0197fd116caf5d4"
+      },
+      "bounceOwn.json": {
+        "matches": {
+          "xmage": true,
+          "forge": true
+        },
+        "differences": {
+          "xmage": [],
+          "forge": []
+        },
+        "recording_sha256": "4519252eb53b0e20078e72ead7ca7ad5f83f21e78d0c8ba36e3647191edc9dc2"
+      },
+      "flowOne.json": {
+        "matches": {
+          "xmage": true,
+          "forge": true
+        },
+        "differences": {
+          "xmage": [],
+          "forge": []
+        },
+        "recording_sha256": "c2d1cff1ca280ffbe2ada99353f40caf1d393e4a09b2bee4bd5342857e3c1a13"
+      },
+      "flowSurveil.json": {
+        "matches": {
+          "xmage": true,
+          "forge": true
+        },
+        "differences": {
+          "xmage": [],
+          "forge": []
+        },
+        "recording_sha256": "196e229af73763eacf9ea25f2743718389f322177519a5309da30cbc69f70bab"
+      },
+      "flowTwo.json": {
+        "matches": {
+          "xmage": true,
+          "forge": true
+        },
+        "differences": {
+          "xmage": [],
+          "forge": []
+        },
+        "recording_sha256": "28758df7718e40c1958c9462e1dee1999879e7208e8bf3b6e5eeb578e420ca0e"
+      }
+    }
+  },
+  "rust": {
+    "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "executable_sha256": {
+      "boomerang_basics": "e261e79ff6bbd885a3462eca23cf65e76c2186ec912d8639400dbbda5c779351",
+      "control": "5878b7084921dc8e5fcddd15922e3b5ea798100d3bdd45bf06663998dfafa07e",
+      "flow_state": "3b63f3d36ed4b9c26cdfb56862115d5afc06a8e548eb3a4a03831448fe570596",
+      "talent": "70c38a97acec5cbf47b9f282fd94bd1608b04806c01389b8e34208814d695870",
+      "decision_forms": "f8d5f5868e4b7a746f73884822bb9c39110ebfeb92fb4021e6c2447e92943746",
+      "replay": "f1469b25f827d95b1144bfbe64963ed13619f2d6fec534f0e9113ce379232daf",
+      "bounce_and_flow": "ec6e7fc323b63d63bc2ad2e839ba4f72c94602a57891c041aaca2715ae077202",
+      "session": "7328f719a918f0df76bd670fe7abf0a296c792ad4abc5868650f6e2a4134dc09",
+      "private_library": "3ae773f602f2b4a6103967817b61c06613296b06f36b70c2ff1a3a026ecc0c5c"
+    },
+    "validation_log_sha256": {
+      "regressions.log": "c9414231b3a88bbbb9f937a2a996f5234bba919613432b516fbfdc91c4a44cba",
+      "lesson-baseline.log": "2c0d93854cd6901dc5e9468f9d5c0dd38e32842e8744bb6c2f4bad90f8cae44f",
+      "rust.log": "084636a47379c914799a2fd53b38c20bb09d66ac9dfc594a5e976dd1d0381b12",
+      "rust-retry.log": "59de2b443c0d8b20787d01494fa232fcb8ac5ceb59dde3e9cae9b81a1b80a604",
+      "clippy.log": "550565163d609cceeabe43b84d1ceffcfb9aaedc2d8c17172053c65114442233"
+    },
+    "initial_fixture_error": "Delver of Secrets is outside the registered pools. The retry uses an explicit front-face test companion.",
+    "authored_rules": {
+      "schema": 59,
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "content_hash": "739f1a15deb6954ee8582bee1bc297b6b430a7a866ea2138a1fad31d3882c01c",
+      "recordings_sha256": {
+        "borrowedDelver-One.json": "2c2c21312b8358381c6480098d07c35e4b4c40a5bd530cf38ec7fc87e1d783b2",
+        "borrowedDelver-Two.json": "bc820fb2785a834e6d1a7096b35005af0ccb504661378f8737a4ebbd4cc2e51f",
+        "borrowedDrake-One.json": "5849be8e2f3f979b973434164c4cc1d2439d8dc52e0bb18c30b7c3547eb7cd7e",
+        "borrowedDrake-Two.json": "64d3915755214c6b2d6a1d75bf85542575402fb0b72146caa4367de0e80a0b7a",
+        "bounceBattle-One.json": "4daa8e223d5acc1e0c63d7978a5e52048c47ec17b56a44d7b5301ffe4211293c",
+        "bounceBattle-Two.json": "91136a9dbafd78f7faa485c40ae970b2c8957ccfb029fabc8576385883f6c4a3",
+        "bounceClass-One.json": "e4769b26cb8bb53eca6cb7d8d9e0674668f11e0d31d37d7bcdb83d4c2fae680d",
+        "bounceClass-Two.json": "ea45a56f33e6852a949a79c911c0905f904ea0670c5380c2b3d2455ffcaf3c43",
+        "bounceWalker-One.json": "29a9ccf4a68e446551052d296465438b16163f5c70fb4195158c1d666aa44557",
+        "bounceWalker-Two.json": "858f1cbb2a3cc0427229ebdc055dc79748d2597a2367f6e7e1449c94a4e2b2e1",
+        "emptyEnhanced-One.json": "144419a4526b829c8562c963f752b52cd42ed8806d350569f708c408fc4367a1",
+        "emptyEnhanced-Two.json": "3129bc04b69d9256fbfd46b120ba5db185c42d82a4448498daefafd7aaeb0c7e",
+        "enhancedThree-One.json": "050c7940d6e5cc63090ea022242f0a52ff74624e5202e8fc8216218cb58e5a96",
+        "enhancedThree-Two.json": "65433491883a4eac6d0402ab480175e5607d87e7114a09381df3e965531dd551",
+        "lostDrake-One.json": "3d03238b9a20d66f33164b23f5c035f3326f91bf7f9e9448ba3ed59fefff784f",
+        "lostDrake-Two.json": "a36f3f8a5ca5516a9c26f3b998a62cad6a34076c1932294dd35577d1f8dcb4bd",
+        "orderedPutThenDraw-One.json": "db6db8a5fcde218c9a03811065cdb02a36b20b7b3c46a16ade3d9c145b55213a",
+        "orderedPutThenDraw-Two.json": "7234d57c0c0ce103ba1300cdb987039080f2392882ed3d179066cb83b697651b",
+        "shortEnhanced-One.json": "9f641c078e647e2ffae3e18791d8c624eabaac1d72e068de41a762dbd41e3412",
+        "shortEnhanced-Two.json": "1226a18bc12bdee41af90b92a31ad293395d67539074f6b9dce3da6a1766ee4d"
+      }
+    },
+    "featured_session": {
+      "schema": 1,
+      "match_source_hash": "35ffc291cd6c1737d49b21de5f4a99a5b2d817607eb7609ac277f159472c0531",
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+      "seed": 17,
+      "first_chooser": "One",
+      "final": {
+        "wins": [
+          2,
+          1
+        ],
+        "draws": 0,
+        "games": 3,
+        "winner": "One"
+      },
+      "ordinary_witnesses": {
+        "One": {
+          "boomerang_casts": 2,
+          "flow_state_partitions": 4
+        },
+        "Two": {
+          "boomerang_casts": 1,
+          "flow_state_partitions": 4
+        }
+      },
+      "export_sha256": {
+        "featured-seed-17-chooser-One-One-inspection-true-receipt.json": "4c15e8efe93b4a4264a65122f4a6e822275f75057100a7a92254d38bfb6a4c0a",
+        "featured-seed-17-chooser-One-One-inspection-true.json": "43d598550b3c393fb23897a34cd56ba2f4d32a1619ab5d5c55975edc340ec7f9",
+        "featured-seed-17-chooser-One-Two-inspection-true-receipt.json": "d10b239596002fbf8b1b38fa53305c939d5a59559ce0abce1b55d99f584d4dbd",
+        "featured-seed-17-chooser-One-Two-inspection-true.json": "43d598550b3c393fb23897a34cd56ba2f4d32a1619ab5d5c55975edc340ec7f9"
+      }
+    },
+    "other_passing_tests": {
+      "card_regressions": 24,
+      "private_library": 2,
+      "desktop_forms": 9,
+      "desktop_replay": 9
+    }
+  }
+}

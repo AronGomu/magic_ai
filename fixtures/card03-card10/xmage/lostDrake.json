@@ -1,0 +1,78 @@
+{
+  "target": {
+    "candidates": [
+      "Delver of Secrets",
+      "Gilded Drake"
+    ],
+    "selected": "Gilded Drake",
+    "controller": "Two",
+    "owner": "One"
+  },
+  "bounce_on_stack": {
+    "seats": [
+      {
+        "hand": [],
+        "graveyard": [],
+        "library": [
+          "Ponder",
+          "Daze"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Delver of Secrets|false",
+          "Island|true",
+          "Island|true",
+          "Island|true"
+        ]
+      },
+      {
+        "hand": [],
+        "graveyard": [],
+        "library": [
+          "Brainstorm",
+          "Force of Will"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Gilded Drake|false"
+        ]
+      }
+    ],
+    "stack_size": 1
+  },
+  "fresh_return": true,
+  "final": {
+    "seats": [
+      {
+        "hand": [
+          "Gilded Drake"
+        ],
+        "graveyard": [
+          "Boomerang Basics"
+        ],
+        "library": [
+          "Ponder",
+          "Daze"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Delver of Secrets|false",
+          "Island|true",
+          "Island|true",
+          "Island|true"
+        ]
+      },
+      {
+        "hand": [],
+        "graveyard": [],
+        "library": [
+          "Brainstorm",
+          "Force of Will"
+        ],
+        "life": 20,
+        "battlefield": []
+      }
+    ],
+    "stack_size": 0
+  }
+}
