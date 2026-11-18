@@ -6,6 +6,13 @@ Partial primitive: `game/triggers.rs`, `entries`, `classes` and `equipment` cove
 
 Status: proposed; missing or partial reusable behavior, not a claim that every branch is absent. Q01 is an audit, not a new runtime failure reproduction. Whole-card acceptance retains these gaps even where the featured mirror has no producer. No card catalogue or decision-contract ownership transfers here.
 
+Engine slice on `1ba707ce` adds noncreature entry and successful-draw watcher
+sources through the existing trigger queues. The [watcher report and validation
+receipt](../../docs/m08/BATTLEFIELD_WATCHERS.md) record project-original fixtures,
+both observations, and replay comparisons against the base engine. Token
+creation replacement, trigger multiplication, extra/skipped turns and upkeeps,
+native acceptance, and whole-card qualification remain open.
+
 ## Acceptance criteria
 
 - [ ] Preserve APNAP and controller ordering across Channeler/prowess/flurry/Class triggers, and independent targeted/optional trigger identities Consign can counter.
