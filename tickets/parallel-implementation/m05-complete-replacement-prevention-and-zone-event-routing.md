@@ -53,3 +53,12 @@ entry replacement ordering, pre-entry tapped and devour handling, additional
 zone interception, and chained draw routing. The shared journal covers
 synthetic entry, fetch, and draw decisions. Full acceptance and qualification
 remain open.
+
+## Optional replacements and damage attribution continuation
+
+The [optional replacement report](../../docs/m05/OPTIONAL_REPLACEMENTS.md)
+records shared consent, including legal decline and competing draw effects,
+plus battlefield damage-source attribution and source-specific unpreventability.
+The headless runner and desktop worker exercise the shared response. Entry-copy
+and DFC priority, general event coverage, native evidence, and card
+qualification remain open.
