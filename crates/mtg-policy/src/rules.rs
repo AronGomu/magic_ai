@@ -33,6 +33,30 @@ pub trait RulesPolicy {
 
 #[derive(Default)]
 pub struct DamagePolicy;
+impl DamagePolicy {
+    pub(crate) fn target(
+        view: &View,
+        prompt: &CastPrompt,
+        budget: &mut WorkBudget,
+    ) -> Result<Target, String> {
+        budget.spend(1)?;
+        if view.state.actor != prompt.actor || view.state.priority != prompt.actor {
+            return Err("prompt actor does not match observation/priority".into());
+        }
+        let opponent = Target::Player(prompt.actor.opponent());
+        let mut target = None;
+        for candidate in &prompt.targets {
+            budget.spend(1)?;
+            if target.is_none() || *candidate == opponent {
+                target = Some(*candidate);
+            }
+            if *candidate == opponent {
+                break;
+            }
+        }
+        target.ok_or_else(|| "no legal target".into())
+    }
+}
 impl RulesPolicy for DamagePolicy {
     fn priority(
         &mut self,
@@ -60,22 +84,7 @@ impl RulesPolicy for DamagePolicy {
         prompt: &CastPrompt,
         budget: &mut WorkBudget,
     ) -> Result<Action, String> {
-        budget.spend(1)?;
-        if view.state.actor != prompt.actor || view.state.priority != prompt.actor {
-            return Err("prompt actor does not match observation/priority".into());
-        }
-        let opponent = Target::Player(prompt.actor.opponent());
-        let mut target = None;
-        for candidate in &prompt.targets {
-            budget.spend(1)?;
-            if target.is_none() || *candidate == opponent {
-                target = Some(*candidate);
-            }
-            if *candidate == opponent {
-                break;
-            }
-        }
-        let target = target.ok_or("no legal target")?;
+        let target = Self::target(view, prompt, budget)?;
         if !prompt.mana_payable {
             budget.spend(1)?;
             if prompt.phyrexian.is_some() {

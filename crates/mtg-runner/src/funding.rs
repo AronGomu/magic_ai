@@ -19,24 +19,44 @@ pub(crate) fn priority(
     budget: &mut WorkBudget,
 ) -> Result<Choice, String> {
     let fallback = policy.choose(view, Prompt::Priority(pooled), budget)?;
-    if !policy.stages_mana()
-        || pooled.mana_sources.is_empty()
-        || !matches!(
-            fallback,
-            Choice::ManaSource(_) | Choice::Action(Action::Pass)
-        )
-    {
+    if !policy.stages_mana() || pooled.mana_sources.is_empty() {
+        return Ok(fallback);
+    }
+    // Finish the ordinary decision before spending optional search work.
+    // A typed cast choice can itself decline after inspecting legal targets.
+    let fallback = crate::finish_choice(game, view, policy, fallback, budget, false)?;
+    if !matches!(
+        fallback,
+        Choice::Action(Action::TapLand { .. } | Action::Pass)
+    ) {
         return Ok(fallback);
     }
 
-    let actor = pooled.actor;
-    budget.spend(1 + view.state.public_objects.len() as u64 + view.state.own_hand.len() as u64)?;
+    match priority_plan(game, view, policy, budget) {
+        Ok(Some(action)) => Ok(Choice::Action(action)),
+        Ok(None) => Ok(fallback),
+        Err(error) if error == WorkBudget::EXHAUSTED => Ok(fallback),
+        Err(error) => Err(error),
+    }
+}
+
+fn priority_plan(
+    game: &Game<'_>,
+    view: &View,
+    policy: &mut impl DecisionPolicy,
+    budget: &mut WorkBudget,
+) -> Result<Option<Action>, String> {
+    let prompt_work = 1 + view.state.public_objects.len() as u64 + view.state.own_hand.len() as u64;
+    budget.spend(prompt_work)?;
     let mut staged = game
-        .priority_prompt_for_payment(actor, true)
+        .priority_prompt_for_payment(view.state.actor, true)
         .map_err(|e| e.to_string())?;
     for _ in 0..MAX_ANNOUNCEMENTS {
         let choice = policy.announce_payment(view, Prompt::Priority(&staged), budget)?;
         let (selected, list) = match choice {
+            Choice::TargetedCast(id) => (id, &mut staged.spells),
+            Choice::ModalCast(id) => (id, &mut staged.modal_spells),
+            Choice::DividedDamageCast(id) => (id, &mut staged.divided_damage_spells),
             Choice::CreatureCast(id) => (id, &mut staged.creature_spells),
             Choice::SpellCast(id) => (id, &mut staged.untargeted_spells),
             Choice::EquipSource(id) => (id, &mut staged.equip_sources),
@@ -45,17 +65,20 @@ pub(crate) fn priority(
             Choice::SacrificeSource(id) => (id, &mut staged.sacrifice_ability_sources),
             _ => break,
         };
+        budget.spend(prompt_work)?;
         let Choice::Action(action) =
             crate::finish_choice(game, view, policy, choice, budget, true)?
         else {
             return Err("policy did not finish its payment announcement".into());
         };
-        if let Some(action) = plan(game, view, &action, budget)? {
-            return Ok(Choice::Action(action));
-        }
         list.retain(|&id| id != selected);
+        if action != Action::Pass
+            && let Some(action) = plan(game, view, &action, budget)?
+        {
+            return Ok(Some(action));
+        }
     }
-    Ok(fallback)
+    Ok(None)
 }
 
 pub(crate) fn resolution(
