@@ -36,6 +36,13 @@ Pinned ability text to audit:
 - [M08 — Close trigger event and token lifecycle interactions](m08-close-trigger-event-and-token-lifecycle-interactions.md)
 - [P03 — shared decision contracts](p03-verify-shared-decision-contracts-across-headless-and-live-play.md)
 
+## Q02 bounded evidence
+
+The [CARD06 and Monk validation packet](../../docs/card06/VALIDATION.md) records the
+generated token's identity, flurry response decisions, staged equip, prowess,
+control exchange and zone lifecycle with current replay and native pins.
+See its open gates for the remaining qualification work.
+
 ## Q01 audited handoff
 
 Every pinned Oracle line, exact reference source identities, rule paragraphs, existing evidence hashes, original-test candidates and retained review gaps: [Q01 CARD06](../../docs/coverage/q01/CARDS.md#card06--cori-steel-cutter). Machine-readable entry: `docs/coverage/q01/checklist.json`, key `CARD06`; expanded evidence: `artifacts/q01-audit/accepted/audit.json`. No whole-card qualification.

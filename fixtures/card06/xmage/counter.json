@@ -1,0 +1,78 @@
+{
+  "flurry": {
+    "counts": [
+      2,
+      0
+    ],
+    "life": [
+      20,
+      17
+    ],
+    "stack_size": 2,
+    "cutter_on_board": true,
+    "bolts_in_graveyard": 1,
+    "tokens": []
+  },
+  "response": {
+    "counts": [
+      2,
+      1
+    ],
+    "life": [
+      20,
+      17
+    ],
+    "stack_size": 3,
+    "cutter_on_board": true,
+    "bolts_in_graveyard": 1,
+    "tokens": []
+  },
+  "tax": [
+    "One",
+    1,
+    false
+  ],
+  "response_resolved": {
+    "counts": [
+      2,
+      1
+    ],
+    "life": [
+      20,
+      17
+    ],
+    "stack_size": 1,
+    "cutter_on_board": true,
+    "bolts_in_graveyard": 2,
+    "tokens": []
+  },
+  "attach": [
+    "One",
+    "Cori-Steel Cutter",
+    "Monk Token",
+    true
+  ],
+  "finished": {
+    "counts": [
+      2,
+      1
+    ],
+    "life": [
+      20,
+      17
+    ],
+    "stack_size": 0,
+    "cutter_on_board": true,
+    "bolts_in_graveyard": 2,
+    "tokens": [
+      [
+        "Monk Token",
+        2,
+        2,
+        true,
+        true,
+        true
+      ]
+    ]
+  }
+}

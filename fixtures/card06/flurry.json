@@ -1,0 +1,22 @@
+{
+  "setup": {
+    "active": "One",
+    "life": [20, 20],
+    "objects": [
+      {"card": "Cori-Steel Cutter", "owner": "One", "zone": "Battlefield"},
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Lightning Bolt", "owner": "One", "zone": "Hand"},
+      {"card": "Lightning Bolt", "owner": "One", "zone": "Hand"}
+    ]
+  },
+  "destroy": [
+    {"card": "Mountain", "owner": "Two", "zone": "Battlefield"},
+    {"card": "Mountain", "owner": "Two", "zone": "Battlefield"},
+    {"card": "Abrade", "owner": "Two", "zone": "Hand"}
+  ],
+  "counter": [
+    {"card": "Island", "owner": "Two", "zone": "Battlefield"},
+    {"card": "Daze", "owner": "Two", "zone": "Hand"}
+  ]
+}
