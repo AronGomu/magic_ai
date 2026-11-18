@@ -322,9 +322,31 @@ fn m01_shroud_applies_to_new_types_at_cast_and_resolution() {
 fn zero_counter_sbas_are_simultaneous_and_excess_damage_cannot_underflow() {
     let d = defs();
     let mut g = Game::new(&d, &setup()).unwrap();
-    deal_damage(&d, &mut g.snapshot, Target::Object(ObjectId(3)), u32::MAX).unwrap();
-    deal_damage(&d, &mut g.snapshot, Target::Object(ObjectId(4)), u32::MAX).unwrap();
-    deal_damage(&d, &mut g.snapshot, Target::Object(ObjectId(5)), 3).unwrap();
+    let damage_source = prevention::Source::object(&d, &g.snapshot, ObjectId(3));
+    deal_damage(
+        &d,
+        &mut g.snapshot,
+        &damage_source,
+        Target::Object(ObjectId(3)),
+        u32::MAX,
+    )
+    .unwrap();
+    deal_damage(
+        &d,
+        &mut g.snapshot,
+        &damage_source,
+        Target::Object(ObjectId(4)),
+        u32::MAX,
+    )
+    .unwrap();
+    deal_damage(
+        &d,
+        &mut g.snapshot,
+        &damage_source,
+        Target::Object(ObjectId(5)),
+        3,
+    )
+    .unwrap();
     assert!(g.snapshot.state.objects.contains_key(&ObjectId(3)));
     assert!(g.snapshot.state.objects.contains_key(&ObjectId(4)));
     state_based_actions(&d, &mut g.snapshot).unwrap();

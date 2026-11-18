@@ -520,19 +520,20 @@ pub(super) fn assign_damage(
         let owner = s.state.objects[&assignment.source].controller;
         let lifelink = has_keyword(defs, &s.state, assignment.source, Keyword::Lifelink);
         let deathtouch = has_keyword(defs, &s.state, assignment.source, Keyword::Deathtouch);
+        let source = prevention::Source::object(defs, s, assignment.source);
         for part in assignment.damage {
-            deal_damage(defs, s, part.recipient, part.amount)?;
-            if part.amount > 0 {
+            let dealt = deal_damage(defs, s, &source, part.recipient, part.amount)?;
+            if dealt > 0 {
                 if let Target::Object(id) = part.recipient
                     && deathtouch
                 {
                     s.deathtouch_damage.insert(id);
                 }
                 if lifelink {
-                    life::gain(defs, s, owner, part.amount)?;
+                    life::gain(defs, s, owner, dealt)?;
                 }
                 if let Target::Player(player) = part.recipient {
-                    combat_triggers::detect(defs, s, assignment.source, player, part.amount)?;
+                    combat_triggers::detect(defs, s, assignment.source, player, dealt)?;
                 }
             }
         }

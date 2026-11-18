@@ -172,6 +172,7 @@ pub(super) fn activate(
     mana: Mana,
 ) -> Result<(), Error> {
     let p = prompt(defs, s, actor, source)?;
+    let damage_source = prevention::Source::object(defs, s, source);
     if !p.choices.contains(&mana) {
         return Err(Error::Choice);
     }
@@ -184,6 +185,7 @@ pub(super) fn activate(
         deal_damage(
             defs,
             s,
+            &damage_source,
             Target::Player(actor),
             u32::from(p.damage_controller),
         )?;

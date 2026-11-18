@@ -1,0 +1,21 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "mtg-desktop",
+    "--no-default-features",
+    "--test",
+    "m02_live",
+    "m02_live_legal_counter_queries_rejections_and_inspection_preserve_verified_export",
+    "--",
+    "--exact"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794976042.8651586,
+  "source_manifest_sha256": "8ba0457d53bfaf2dcfd888eac1fdd2d554356cfdb7c0fb9430cb98f6210cc0e0",
+  "log_sha256": "d0dae6a22cf2ce4431bbfc633218fd62eac1361775e3a8236f3c1bfc0ccaeb1c",
+  "binaries": {
+    "artifacts/m05/host-m02-final/binaries/debug/deps/m02_live-f7eb22400e80a417": "80e63bf005e9dac76d073831250d1972f069bfcf878c035dda20ded5ea3f6234"
+  }
+}

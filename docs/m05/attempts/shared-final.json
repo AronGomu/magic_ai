@@ -1,0 +1,17 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "mtg-runner",
+    "--test",
+    "decision_contract"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794976399.32806,
+  "source_manifest_sha256": "ebba0866cbd4f363d7db71fe98e091c13229cf54c2f07a5b1a3d7c63fbbbe6d6",
+  "log_sha256": "03af5779e1f413c126cfc5fdd0e39979b54d81775e16b18554ca31d98f37ca43",
+  "binaries": {
+    "artifacts/m05/shared-final/binaries/debug/deps/decision_contract-227a73f8ba3ea792": "d1c898222de40c22fab9ad54b575824a1c81aa8abb386ea4dcaaaa5e389febdb"
+  }
+}

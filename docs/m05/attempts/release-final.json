@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python",
+    "tools/m05_receipt.py"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794976435.197787,
+  "source_manifest_sha256": "3da40f20a9088dd6c7b40daab6a20977b4f237f3c0ed3434790946036811f2eb",
+  "log_sha256": "07a6dd7b1f345d21b9eec1a5f1f3ea8055b71731dd4f2ebc645c994f77f924da",
+  "binaries": {}
+}

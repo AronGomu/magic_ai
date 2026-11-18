@@ -1,0 +1,11 @@
+{
+  "shell_pid": 56974,
+  "action": "stopped queue shell only; current loyalty test continues",
+  "reason": "run remaining shared suites in separate command envelopes to avoid another outer-shell interruption",
+  "cancelled_queued_command": "shared-final (not yet started)",
+  "active_suite_completed": true,
+  "active_suite_exit_code": 0,
+  "queue_shell_released": true,
+  "queue_shell_signal": "SIGKILL after completed child receipt; no test interrupted",
+  "remaining_scope": "decision_contract only; redundant full M01/M02/Veil session suites not rerun after passed worker/core/replay checks"
+}

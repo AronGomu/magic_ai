@@ -1,0 +1,19 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "mtg-runner",
+    "--test",
+    "m03b_session"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794976136.495929,
+  "source_manifest_sha256": "1d4e9bf3f7f0c0bc0ef13a3011a433f8c2e861bbe0409f0c7abb2671968881c9",
+  "log_sha256": "d03580cb05723277e392f08e3d884c6263772c117683f3daaa64a1315008ec28",
+  "binaries": {
+    "artifacts/m05/host-siege-final/binaries/debug/mtg-runner": "cdb98b5d30787937b2073b48e645ab5eb58316715777670ea3105ed5d4453d52",
+    "artifacts/m05/host-siege-final/binaries/debug/deps/m03b_session-aa82ce8af5d7f0f1": "4416d8f19cd62a36ed57953720aa65039b7f9f556317d88001d8ee52fe30f312",
+    "artifacts/m05/host-siege-final/binaries/debug/deps/mtg_runner-507b993f6d133a8c": "cdb98b5d30787937b2073b48e645ab5eb58316715777670ea3105ed5d4453d52"
+  }
+}

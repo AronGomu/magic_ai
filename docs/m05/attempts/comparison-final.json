@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python",
+    "tools/verify_m05.py"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794975733.188603,
+  "source_manifest_sha256": "c7e7669b8cc6d797f0bf19e82889c2fc49f69f3b211224f8838fe5025dd9398a",
+  "log_sha256": "7c4de198c6ff264d53d0bf7e0d452183a14c50a9ca175aa78ed692b2336ad728",
+  "binaries": {}
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "cargo",
+    "clippy",
+    "--workspace",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794975662.4780152,
+  "source_manifest_sha256": "5fa240317b1228445518aab45963a982f771417cc894480a31e2573037114a48",
+  "log_sha256": "589ebfb26e1dcea3174a12d9bef523c0d663036a4eca3412b3575154727b91cb",
+  "binaries": {}
+}

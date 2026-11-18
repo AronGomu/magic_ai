@@ -182,6 +182,7 @@ pub(super) fn resolve(
     defs: &Definitions,
     s: &mut Snapshot,
     source: &targeting::Source,
+    damage_source: &prevention::Source,
     assignments: &[DamageAllocation],
 ) -> Result<(), Error> {
     // Resolve only against still-legal original identities. No redistribution.
@@ -199,6 +200,7 @@ pub(super) fn resolve(
             deal_damage(
                 defs,
                 s,
+                damage_source,
                 Target::Object(assignment.target),
                 u32::from(assignment.amount),
             )?;

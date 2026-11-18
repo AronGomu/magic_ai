@@ -1,0 +1,16 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "mtg-runner",
+    "--lib"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794975140.7486656,
+  "source_manifest_sha256": "b6d3a8529efd6963671ef4f6cc63e778d3623db033f38994f174440aab3bf8b3",
+  "log_sha256": "2c7ef4d51a99362ea5f686115ee8efb8d03eb63339a1cada734a9a5103ac2c35",
+  "binaries": {
+    "artifacts/m05/host-01/binaries/debug/deps/mtg_runner-9decd69242f15dfc": "d27d19d4e32173f0e5955d085eee29cd63be1498a24c9e3106d394fca5291db6"
+  }
+}
