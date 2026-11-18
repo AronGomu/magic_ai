@@ -432,7 +432,7 @@ pub(super) fn has_keyword(
 ) -> bool {
     if let Some(value) = continuous::current(defs, state, id) {
         return value.zone == Zone::Battlefield
-            && value.types.contains(&CardType::Creature)
+            && (keyword == Keyword::Indestructible || value.types.contains(&CardType::Creature))
             && value.abilities.contains(&format!("{keyword:?}"));
     }
     state.objects.get(&id).is_some_and(|o| {
