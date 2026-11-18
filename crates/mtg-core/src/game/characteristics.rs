@@ -11,6 +11,7 @@ pub struct ObjectFaces<'a> {
     pub effective: &'a str,
     pub copying: bool,
     pub copies_back_face: bool,
+    pub permanent_copy: Option<PermanentCopyProvenance>,
 }
 
 impl ObjectFaces<'_> {
@@ -80,6 +81,7 @@ impl State {
             effective: if face_up { &object.card } else { original },
             copying: face_up && object.uncopied_face.is_some(),
             copies_back_face: face_up && object.copies_back_face,
+            permanent_copy: object.permanent_copy.filter(|_| face_up),
         }
     }
 

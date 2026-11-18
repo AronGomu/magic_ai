@@ -89,9 +89,11 @@ mod phyrexian;
 pub use phyrexian::{PhyrexianPayment, PhyrexianPrompt};
 mod card_copy;
 pub use card_copy::{CardCopyCastPrompt, CardCopyOptions, CardCopyZone};
+mod permanent_copy;
 mod replicate;
 mod resolution;
 mod stack_copy;
+pub use permanent_copy::{PermanentCopyEffect, PermanentCopyProvenance};
 pub use replicate::{ReplicatePrompt, total_cost as replicate_total_cost};
 mod triggers;
 mod turns;
@@ -162,6 +164,10 @@ pub enum Effect {
     CopyCardAndMayCast {
         zone: CardCopyZone,
         without_mana_cost: bool,
+    },
+    /// This ability's source becomes a copy of another supported permanent.
+    CopyPermanentToSource {
+        template_type: Option<CardType>,
     },
     ChangeCharacteristics {
         target_type: Option<CardType>,
@@ -1570,6 +1576,23 @@ impl<'a> Game<'a> {
                                             }],
                                         );
                                     }
+                                    Effect::CopyPermanentToSource { .. } => {
+                                        let Target::Object(template) = target else {
+                                            unreachable!()
+                                        };
+                                        let source = ability_source.ok_or_else(|| {
+                                            Error::Unsupported(
+                                                "permanent copy requires an ability source".into(),
+                                            )
+                                        })?;
+                                        permanent_copy::resolve(
+                                            self.definitions,
+                                            s,
+                                            source,
+                                            template,
+                                            spell.object,
+                                        )?;
+                                    }
                                     Effect::ChangeCharacteristics {
                                         changes, duration, ..
                                     } => {
@@ -2043,6 +2066,12 @@ fn spell_target(
 ) -> bool {
     targeting::permits(definitions, s, source, target)
         && match (effect, target) {
+            (Effect::CopyPermanentToSource { .. }, Target::Object(target)) => {
+                source
+                    .object
+                    .is_none_or(|id| id != target && s.state.objects[&id].zone == Zone::Battlefield)
+                    && effect_target(definitions, s, effect, Target::Object(target))
+            }
             (Effect::Enchant, Target::Object(target)) => source.object.is_some_and(|id| {
                 attachments::spell_recipient(definitions, s, id, source.controller, target)
             }),
@@ -2056,6 +2085,10 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         }
         Effect::CopyCardAndMayCast { zone, .. } => {
             matches!(target, Target::Object(id) if card_copy::template(definitions, s, id, *zone).is_some())
+        }
+        Effect::CopyPermanentToSource { template_type } => {
+            matches!(target, Target::Object(id)
+                if permanent_copy::template(definitions, s, id, *template_type))
         }
         Effect::Enchant => false, // The recipient restriction belongs to the Aura.
         Effect::Fortify => matches!(target, Target::Object(id)

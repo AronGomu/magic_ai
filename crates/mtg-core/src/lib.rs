@@ -78,6 +78,9 @@ pub struct Object {
     /// The copied values come from a nonmodal back face (CR 202.3b).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub copies_back_face: bool,
+    /// The effect and immediate template that supplied the copied values.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub permanent_copy: Option<game::PermanentCopyProvenance>,
     pub card: String,
     pub owner: Player,
     pub controller: Player,
@@ -105,6 +108,9 @@ pub struct PublicObject {
     /// The copied values come from a nonmodal back face (CR 202.3b).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub copies_back_face: bool,
+    /// The effect and immediate template that supplied the copied values.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub permanent_copy: Option<game::PermanentCopyProvenance>,
     pub card: String,
     pub owner: Player,
     pub controller: Player,
@@ -234,6 +240,7 @@ impl State {
                 id,
                 uncopied_face: None,
                 copies_back_face: false,
+                permanent_copy: None,
                 card,
                 owner,
                 controller: owner,
@@ -271,6 +278,7 @@ impl State {
             object.card = face;
         }
         object.copies_back_face = false;
+        object.permanent_copy = None;
         if let Some(front) = self.transformed_fronts.remove(&id) {
             if object.zone == Zone::Stack && zone == Zone::Battlefield {
                 self.transformed_fronts.insert(new_id, front);
@@ -353,6 +361,7 @@ impl State {
                 id: object.id,
                 uncopied_face: object.uncopied_face.clone(),
                 copies_back_face: object.copies_back_face,
+                permanent_copy: object.permanent_copy,
                 card: object.card.clone(),
                 owner: object.owner,
                 controller: object.controller,

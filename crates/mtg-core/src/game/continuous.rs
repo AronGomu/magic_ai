@@ -48,6 +48,8 @@ pub(crate) struct Runtime {
     effects: Vec<Instance>,
     objects: BTreeMap<ObjectId, ObjectStamp>,
     bases: BTreeMap<ObjectId, Player>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    permanent_copy_timestamps: BTreeMap<ObjectId, u64>,
     controlled: BTreeSet<ObjectId>,
 }
 fn error(e: layers::LayerError) -> Error {
@@ -170,6 +172,33 @@ pub(super) fn install(
     });
     refresh(defs, s)
 }
+/// The permanent retains its own timestamp. The copy receives a new one
+/// for the static abilities it grants (CR 613.7a–b).
+pub(super) fn record_permanent_copy(
+    defs: &Definitions,
+    state: &mut State,
+    id: ObjectId,
+) -> Result<(), Error> {
+    let runtime = &mut state.layers;
+    let timestamp = runtime.tick()?;
+    runtime.permanent_copy_timestamps.insert(id, timestamp);
+    if runtime.objects.contains_key(&id) {
+        for index in 0..defs.continuous_effects(&state.objects[&id].card).len() {
+            let key = format!("definition:{index}");
+            if !runtime.objects[&id].ids.contains_key(&key) {
+                let effect = runtime.identity()?;
+                runtime
+                    .objects
+                    .get_mut(&id)
+                    .unwrap()
+                    .ids
+                    .insert(key, effect);
+            }
+        }
+    }
+    Ok(())
+}
+
 pub(super) fn record_control(
     s: &mut Snapshot,
     source: ObjectId,
@@ -223,6 +252,10 @@ pub(super) fn refresh(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error>
     });
     s.state.layers.controlled.retain(|id| live.contains(id));
     s.state.layers.bases.retain(|id, _| live.contains(id));
+    s.state
+        .layers
+        .permanent_copy_timestamps
+        .retain(|id, _| live.contains(id));
     s.state.layers.objects.retain(|id, _| {
         s.state
             .objects
@@ -411,6 +444,16 @@ fn add(
     }
     Ok(())
 }
+fn printed_timestamp(state: &State, id: ObjectId, stamp: &ObjectStamp) -> u64 {
+    stamp.timestamp.max(
+        state
+            .layers
+            .permanent_copy_timestamps
+            .get(&id)
+            .copied()
+            .unwrap_or(0),
+    )
+}
 pub(super) fn evaluate_state(
     defs: &Definitions,
     state: &State,
@@ -451,7 +494,7 @@ pub(super) fn evaluate_state(
             add(
                 &mut components,
                 stamp.ids[&format!("definition:{i}")],
-                stamp.timestamp,
+                printed_timestamp(state, *id, stamp),
                 Some((*id, "printed".into())),
                 affected(&effect.selection, *id),
                 &effect.changes,
@@ -527,7 +570,7 @@ pub(super) fn evaluate_state(
                 add(
                     &mut components,
                     stamp.ids["conditional"],
-                    stamp.timestamp,
+                    printed_timestamp(state, id, stamp),
                     Some((id, "printed".into())),
                     Affected::Object(id),
                     &changes,
@@ -547,7 +590,7 @@ pub(super) fn evaluate_state(
             add(
                 &mut components,
                 stamp.ids["equipment"],
-                stamp.timestamp,
+                printed_timestamp(state, id, stamp),
                 Some((id, "printed".into())),
                 Affected::Object(target),
                 &changes,
@@ -557,7 +600,7 @@ pub(super) fn evaluate_state(
             add(
                 &mut components,
                 stamp.ids["anthem"],
-                stamp.timestamp,
+                printed_timestamp(state, id, stamp),
                 Some((id, "printed".into())),
                 Affected::CreaturesControlledBySource,
                 &[Change::ModifyStats(p, t)],
