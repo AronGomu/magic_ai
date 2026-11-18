@@ -46,3 +46,9 @@ No whole-card, deck, M03D exact-original or full-M06 qualification is granted.
 ## Parent bounded integration acceptance — 2026-11-18
 
 Accepted and merged the authoritative runtime-effect/layer/consumer batch, including explicit schema43 replay and completed finalization receipts. This does **not** close full M06 or M03D. See `docs/m06-integration/REPORT.md` for the remaining matrix and `docs/m06-finalization/REPORT.md` for exact final checks. Parent independently verified the prior runtime/native and 23-case mirror comparators and all14 integrity tests, then reviewed the test-only finalization delta, verified every final packet/log/frozen-binary hash and reran the five narrow schema/source-manifest tests. The previously interrupted Veil Session now has its own successful frozen receipt; earlier interruptions remain unchanged. Production runtime sources are identical to the reviewed `2db55440` batch. Complete final evidence preserved at `artifacts/m06-finalized-20261118/`. No card/deck/release promotion.
+
+## Land subtype-setting continuation
+
+[Land subtype-setting validation](../../docs/m06-integration/LAND_SUBTYPE_SETTING.md)
+records the bounded CR 305.7 implementation, the project-authored runtime and
+replay cases, and the remaining native, Session and qualification gates.
