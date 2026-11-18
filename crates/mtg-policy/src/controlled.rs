@@ -319,16 +319,17 @@ impl ControlledPolicy {
             if let Some(cost) = self.costs.get(&card.card) {
                 budget.spend(view.named_card_restrictions.len() as u64)?;
                 costs.push(
-                    mtg_core::game::spell_cost_with_restrictions(
-                        &card.card,
-                        &if card.zone == mtg_core::Zone::Exile {
-                            ManaCost::default()
-                        } else {
-                            cost.clone()
-                        },
-                        &view.named_card_restrictions,
-                    )
-                    .map_err(|e| e.to_string())?,
+                    view.spell_cost_modifiers
+                        .spell_cost(
+                            &card.card,
+                            &if card.zone == mtg_core::Zone::Exile {
+                                ManaCost::default()
+                            } else {
+                                cost.clone()
+                            },
+                            &view.named_card_restrictions,
+                        )
+                        .map_err(|e| e.to_string())?,
                 );
             }
         }
@@ -1061,7 +1062,8 @@ impl ControlledPolicy {
                         let useful = u16::try_from(filtered.targets.len().saturating_sub(1))
                             .unwrap_or(u16::MAX);
                         let times = useful.min(replicate.maximum);
-                        let cost = replicate_total_cost(&filtered.cost, &replicate.cost, times)
+                        let cost = replicate
+                            .total_cost(&filtered.cost, times)
                             .map_err(|e| e.to_string())?;
                         Action::CastReplicate {
                             spell: *spell,

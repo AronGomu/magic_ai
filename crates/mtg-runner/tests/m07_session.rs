@@ -13,14 +13,23 @@ use serde_json::json;
 
 #[test]
 fn staged_cast_query_is_private_and_revision_bound_on_the_shared_host() {
+    staged_cast_query(false);
+}
+
+#[test]
+fn modified_cast_query_is_private_and_revision_bound_on_the_shared_host() {
+    staged_cast_query(true);
+}
+
+fn staged_cast_query(modified: bool) {
     let flash = Definition::Instant {
         cost: ManaCost {
-            generic: 1,
+            generic: if modified { 2 } else { 1 },
             ..Default::default()
         },
         effect: Effect::Damage { amount: 1 },
     };
-    let defs = Definitions::from([
+    let mut defs = Definitions::from([
         (
             "Signal Shoal".into(),
             Definition::BasicLand { mana: Mana::Red },
@@ -30,12 +39,31 @@ fn staged_cast_query_is_private_and_revision_bound_on_the_shared_host() {
         ("Beacon Spark".into(), flash.clone()),
         ("Beacon Ray".into(), flash),
     ]);
-    let deck = json!({"main": {
+    let mut deck = json!({"main": {
         "Signal Shoal": 44, "Beacon Flash": 4, "Beacon Flare": 4,
         "Beacon Spark": 4, "Beacon Ray": 4
     }, "sideboard": {}});
+    if modified {
+        defs.insert(
+            "Signal Calibrator".into(),
+            Definition::Artifact {
+                cost: ManaCost::default(),
+                mana_ability: None,
+                enter_triggers: vec![],
+                ability: None,
+                static_abilities: [StaticAbility::ModifySpellCost {
+                    player: SpellCostPlayer::Controller,
+                    change: GenericCostChange::Reduce(1),
+                }]
+                .into(),
+            },
+        );
+        defs.mark_opening_battlefield("Signal Calibrator").unwrap();
+        deck["main"]["Signal Shoal"] = json!(40);
+        deck["main"]["Signal Calibrator"] = json!(4);
+    }
     let config: Config = serde_json::from_value(json!({
-        "setup": {"decks": [deck, deck], "first_chooser": "One", "seed": 1},
+        "setup": {"decks": [deck, deck], "first_chooser": "One", "seed": if modified { 7 } else { 1 }},
         "plans": [{"play_first": true, "rules": []}, {"play_first": true, "rules": []}],
         "max_games": 3, "max_decisions": 200, "work_per_decision": 10000
     }))
@@ -53,8 +81,16 @@ fn staged_cast_query_is_private_and_revision_bound_on_the_shared_host() {
         let actor = direct.decision_actor().unwrap();
         let frame = session.observe(actor).unwrap();
         let view = frame.game.as_ref().unwrap();
+        let has_calibrator = view.state.public_objects.iter().any(|o| {
+            o.card == "Signal Calibrator" && o.zone == Zone::Battlefield && o.controller == actor
+        });
         let action = match frame.prompt.as_ref().unwrap() {
             Prompt::Opening(OpeningPrompt::Mulligan { .. }) => Action::Mulligan { take: false },
+            Prompt::Opening(OpeningPrompt::BeginOnBattlefield { candidates, .. }) => {
+                Action::BeginOnBattlefield {
+                    card: candidates.first().copied().filter(|_| !has_calibrator),
+                }
+            }
             Prompt::Priority(p) => {
                 if let Some((spell, source)) = view
                     .state
@@ -62,6 +98,7 @@ fn staged_cast_query_is_private_and_revision_bound_on_the_shared_host() {
                     .iter()
                     .find(|o| o.card.starts_with("Beacon "))
                     .zip(p.mana_sources.first())
+                    .filter(|_| !modified || has_calibrator)
                 {
                     let announce = |payment| Action::Cast {
                         spell: spell.id,
@@ -90,6 +127,13 @@ fn staged_cast_query_is_private_and_revision_bound_on_the_shared_host() {
                         panic!("missing staged payment prompt")
                     };
                     assert_eq!(empty.actor, actor);
+                    assert_eq!(
+                        empty.cost,
+                        ManaCost {
+                            generic: 1,
+                            ..Default::default()
+                        }
+                    );
                     assert_eq!(empty.available, [0; 6]);
                     assert_eq!(empty.mana_sources[0].choices, [Mana::Red]);
                     let ability = ManaUse {

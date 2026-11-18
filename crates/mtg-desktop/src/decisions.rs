@@ -707,7 +707,7 @@ impl Form {
                         &mut self.repetitions,
                         replicate.maximum,
                     );
-                    replicate_total_cost(&p.cost, &replicate.cost, self.repetitions).ok()?
+                    replicate.total_cost(&p.cost, self.repetitions).ok()?
                 } else {
                     p.cost.clone()
                 };

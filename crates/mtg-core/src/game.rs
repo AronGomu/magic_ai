@@ -37,10 +37,12 @@ mod mana;
 mod mana_payment;
 mod named;
 mod named_search;
+mod spell_costs;
 pub use mana::{ManaAbility, ManaActivationCost, ManaPrompt};
 pub use named::{
     NamedCardRestriction, nonmana_activation_restricted, spell_cost_with_restrictions,
 };
+pub use spell_costs::{GenericCostChange, SpellCostModifiers, SpellCostPlayer};
 mod divided;
 pub use divided::{DamageAllocation, DividedDamagePrompt};
 mod characteristics;
@@ -602,6 +604,9 @@ pub struct View {
     pub permanent_left_battlefield_this_turn: [bool; 2],
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub named_card_restrictions: Vec<NamedCardRestriction>,
+    /// Fixed generic modifiers applicable to spells cast by this viewer.
+    #[serde(default, skip_serializing_if = "SpellCostModifiers::is_empty")]
+    pub spell_cost_modifiers: SpellCostModifiers,
     /// Public reveal during a resolving choice. Past knowledge belongs in the
     /// decision history; this does not expose future draws or private looks.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -1032,6 +1037,7 @@ impl<'a> Game<'a> {
                 .state
                 .permanent_left_battlefield_this_turn,
             named_card_restrictions: named::restrictions(self.definitions, &self.snapshot),
+            spell_cost_modifiers: spell_costs::modifiers(self.definitions, &self.snapshot, actor),
             revealed_hand: resolution::revealed_hand(&self.snapshot),
             delayed_triggers: self.snapshot.delayed_triggers.clone(),
             state: self.snapshot.state.observe(actor),

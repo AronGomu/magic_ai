@@ -112,6 +112,12 @@ fn replay_rejects_tampered_seed_actions_order_results_and_limits() {
     bad.match_source_hash.clear();
     changes.push(bad);
     let mut bad = r.clone();
+    bad.engine_source_hash.clear();
+    assert_eq!(
+        matches::verify(&bad, &defs).unwrap_err(),
+        "incompatible match recording"
+    );
+    let mut bad = r.clone();
     bad.result.wins = [0, 0];
     changes.push(bad);
     let mut bad = r.clone();

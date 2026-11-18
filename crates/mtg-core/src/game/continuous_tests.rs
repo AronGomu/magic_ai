@@ -98,6 +98,57 @@ fn defs() -> Definitions {
         ),
     ])
 }
+
+#[test]
+fn cost_modifier_tracks_current_control_and_printed_abilities() {
+    let mut defs = defs();
+    defs.insert(
+        "Refraction Coil".into(),
+        Definition::Enchantment {
+            static_abilities: [StaticAbility::ModifySpellCost {
+                player: SpellCostPlayer::Controller,
+                change: GenericCostChange::Reduce(3),
+            }]
+            .into(),
+            cost: ManaCost::default(),
+            enter_triggers: vec![],
+            cast_triggers: vec![],
+        },
+    );
+    defs.insert(
+        "Rewire Coil".into(),
+        targeted(vec![Change::Control(A)], Duration::UntilCleanup),
+    );
+    let mut game = Game::with_turns(
+        &defs,
+        &setup(vec![
+            ("Refraction Coil", B, Zone::Battlefield),
+            ("Rewire Coil", A, Zone::Hand),
+            ("erase", A, Zone::Hand),
+        ]),
+    )
+    .unwrap();
+    let cost = |game: &Game<'_>, viewer| {
+        game.observe(viewer)
+            .spell_cost_modifiers
+            .spell_cost(
+                "specimen",
+                &ManaCost {
+                    generic: 2,
+                    ..Default::default()
+                },
+                &[],
+            )
+            .unwrap()
+            .generic
+    };
+    assert_eq!([cost(&game, A), cost(&game, B)], [2, 0]);
+    cast(&mut game, 2, Some(1));
+    assert_eq!([cost(&game, A), cost(&game, B)], [0, 2]);
+    cast(&mut game, 3, Some(1));
+    assert_eq!([cost(&game, A), cost(&game, B)], [2, 2]);
+}
+
 #[test]
 fn runtime_discovers_type_dependency_in_both_timestamp_orders() {
     for reverse in [false, true] {

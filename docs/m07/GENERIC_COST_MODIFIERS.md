@@ -1,0 +1,45 @@
+# M07 fixed generic spell cost modifiers
+
+Battlefield permanents with `StaticAbility::ModifySpellCost` can add or subtract
+a fixed amount of generic mana from spells cast by any player, their controller,
+or their opponent. The engine uses the source's current controller and effective
+printed abilities. A source in another zone or one that has lost its abilities
+contributes nothing. Multiple sources can contribute to the same cast.
+
+The engine starts with the chosen mana or alternative cost, adds replicate
+repetitions and applicable increases (including name taxes), then applies
+reductions to the generic component down to zero. Fixed colored and colorless
+requirements and hybrid and Phyrexian symbols keep their existing payment rules.
+The final generic component must fit the existing `u16` cost model. The total
+locks before any staged mana abilities run as specified by the pinned rules
+118.7a and 601.2f–h.
+
+An alternative that requires a nonmana payment starts with a zero mana base.
+Any generic amount left after modifiers is paid in addition to the announced
+nonmana cost. The same calculation applies to existing cast-without-paying
+permissions. A cast whose locked mana cost is zero uses ordinary submission.
+Replicate prompts report the affordable repetition limit and compute the exact
+cost for a chosen count. The shared engine, desktop form and controlled policy
+use that result.
+
+Project-original fixtures exercise pooled and staged casts, including an
+alternative that sacrifices its discount source during funding. They check that
+rejected funding leaves the full snapshot intact. The Session fixture compares
+the revision-bound query and submission with direct engine calls. Rules
+recordings retain the announced payment, funding sources and order. The engine
+fingerprint includes the modifier implementation and is checked by the rules
+and match verifiers and included in the desktop worker protocol identity.
+
+## Remaining M07 scope
+
+Mana paid to activate an ability or to satisfy a resolving effect keeps its
+existing cost rules. A spell cast during resolution uses the spell calculation.
+Colored or colorless modifiers, spell-quality and variable modifiers,
+minimum-cost effects, dynamic additional costs, distinct pre-funding hybrid
+announcements and interactive replacements during mana funding remain open.
+The [staged payment report](STAGED_MANA_PAYMENT.md) records the existing live and
+bot funding windows. Native desktop acceptance and the affected whole-card
+qualification remain open. Earlier recordings and discrepancy dispositions are
+retained against their original source.
+
+[Validation receipt](cost-modifiers-receipt.json)

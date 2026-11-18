@@ -7,9 +7,46 @@ pub struct ReplicatePrompt {
     pub cost: ManaCost,
     /// Affordable repetitions using the current pool, within the u16 cost model.
     pub maximum: u16,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    adjustment: Option<GenericAdjustment>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+struct GenericAdjustment {
+    base: u16,
+    modifiers: SpellCostModifiers,
+}
+
+impl ReplicatePrompt {
+    /// Compute the announced total from the cast prompt's zero-repetition cost.
+    pub fn total_cost(&self, base: &ManaCost, times: u16) -> Result<ManaCost, Error> {
+        let (generic, modifiers) = self
+            .adjustment
+            .as_ref()
+            .map_or((base.generic, SpellCostModifiers::default()), |cost| {
+                (cost.base, cost.modifiers)
+            });
+        adjusted_cost(base, generic, &self.cost, times, modifiers)
+    }
 }
 
 pub fn total_cost(base: &ManaCost, replicate: &ManaCost, times: u16) -> Result<ManaCost, Error> {
+    adjusted_cost(
+        base,
+        base.generic,
+        replicate,
+        times,
+        SpellCostModifiers::default(),
+    )
+}
+
+fn adjusted_cost(
+    base: &ManaCost,
+    base_generic: u16,
+    replicate: &ManaCost,
+    times: u16,
+    modifiers: SpellCostModifiers,
+) -> Result<ManaCost, Error> {
     let mut result = base.clone();
     for (total, extra) in result.hybrid.iter_mut().zip(replicate.hybrid) {
         *total = extra
@@ -29,19 +66,23 @@ pub fn total_cost(base: &ManaCost, replicate: &ManaCost, times: u16) -> Result<M
             .and_then(|n| total.checked_add(n))
             .ok_or(Error::Capacity)?;
     }
-    result.generic = replicate
-        .generic
-        .checked_mul(times)
-        .and_then(|n| base.generic.checked_add(n))
-        .ok_or(Error::Capacity)?;
+    let generic = u64::from(base_generic) + u64::from(replicate.generic) * u64::from(times);
+    result.generic = modifiers.generic(generic)?;
     Ok(result)
 }
 
-pub(super) fn prompt(base: &ManaCost, cost: &ManaCost, available: &[u16; 6]) -> ReplicatePrompt {
+pub(super) fn prompt(
+    base: &ManaCost,
+    cost: &ManaCost,
+    modifiers: SpellCostModifiers,
+    available: &[u16; 6],
+) -> ReplicatePrompt {
     let (mut low, mut high) = (0u32, u32::from(u16::MAX));
     while low < high {
         let mid = low + (high - low).div_ceil(2);
-        if total_cost(base, cost, mid as u16).is_ok_and(|total| can_pay(&total, available)) {
+        if adjusted_cost(base, base.generic, cost, mid as u16, modifiers)
+            .is_ok_and(|total| can_pay(&total, available))
+        {
             low = mid;
         } else {
             high = mid - 1;
@@ -50,6 +91,10 @@ pub(super) fn prompt(base: &ManaCost, cost: &ManaCost, available: &[u16; 6]) -> 
     ReplicatePrompt {
         cost: cost.clone(),
         maximum: low as u16,
+        adjustment: (!modifiers.is_empty()).then_some(GenericAdjustment {
+            base: base.generic,
+            modifiers,
+        }),
     }
 }
 
@@ -88,8 +133,8 @@ pub(super) fn cast(
     let wards = targeting::wards(defs, s, actor, [target]);
     let card = object.card.clone();
     let base = permissions::mana_cost(s, actor, id, cost);
-    let cost = total_cost(&base, replicate, times)?;
-    let total = named::spell_cost(defs, s, id, &cost)?;
+    let modifiers = spell_costs::for_spell(defs, s, actor, id)?;
+    let total = adjusted_cost(&base, base.generic, replicate, times, modifiers)?;
     mana_payment::spend(defs, s, actor, &total, payment)?;
     let object = casting::move_to_stack(defs, s, actor, id)?;
     let spell = Spell {
@@ -199,11 +244,24 @@ mod tests {
                 generic: 5
             }
         );
-        assert_eq!(prompt(&base, &extra, &[0, 3, 0, 5, 0, 0]).maximum, 2);
-        assert_eq!(prompt(&base, &extra, &[0, 2, 0, 9, 0, 0]).maximum, 1);
+        let no_modifiers = SpellCostModifiers::default();
+        assert_eq!(
+            prompt(&base, &extra, no_modifiers, &[0, 3, 0, 5, 0, 0]).maximum,
+            2
+        );
+        assert_eq!(
+            prompt(&base, &extra, no_modifiers, &[0, 2, 0, 9, 0, 0]).maximum,
+            1
+        );
         assert_eq!(total_cost(&base, &extra, u16::MAX), Err(Error::Capacity));
         assert_eq!(
-            prompt(&ManaCost::default(), &ManaCost::default(), &[0; 6]).maximum,
+            prompt(
+                &ManaCost::default(),
+                &ManaCost::default(),
+                no_modifiers,
+                &[0; 6]
+            )
+            .maximum,
             u16::MAX
         );
     }

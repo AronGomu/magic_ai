@@ -222,6 +222,11 @@ pub enum StaticAbility {
         spell_tax: u16,
         disable_nonmana: bool,
     },
+    /// While this permanent's printed abilities apply, adjust generic spell costs.
+    ModifySpellCost {
+        player: SpellCostPlayer,
+        change: GenericCostChange,
+    },
     SuppressCreatureEntryTriggers,
     SuppressArtifactAndCreatureEntryTriggers,
     /// Matching creatures enter under this source's control.
