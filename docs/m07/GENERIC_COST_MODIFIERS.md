@@ -68,3 +68,11 @@ preserves the returned land's owner and the unspent pool, and verifies the
 recorded funding sequence. Both complete replay files and their definitions
 reproduced byte for byte. The logs, including the initial fixture failures,
 are in `artifacts/m07-alternative-required-A5nhXE/`.
+
+The Generalist Session fixture also funds required red mana alongside
+land-return alternatives for a single-target spell and a divided-damage
+spell. The Siege fixture compares its normal offer with the staged payment
+query, then pays the named generic tax and two required red symbols through a
+sacrifice replacement. The 11 focused tests and strict Clippy passed
+headlessly. Logs and bot replay recordings are in
+`artifacts/m07-required-hosts-tq9cCz/`.

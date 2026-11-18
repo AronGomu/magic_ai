@@ -68,7 +68,10 @@ fn definitions() -> Definitions {
             artifact(
                 [StaticAbility::ModifySpellCost {
                     player: SpellCostPlayer::Controller,
-                    change: GenericCostChange::Increase(1),
+                    change: GenericCostChange::IncreaseRequired {
+                        mana: Mana::Red,
+                        amount: 1,
+                    },
                 }]
                 .into(),
             ),
@@ -280,6 +283,14 @@ fn targeted_bot_announcements_through_session_and_replay() {
             direct.priority_prompt_for_payment(B, true),
             Err(Error::Priority)
         );
+
+        if matches!(card, ALTERNATIVE | DIVIDED) {
+            let funding = direct
+                .mana_payment_prompt(A, &announcement, &abilities)
+                .unwrap();
+            assert_eq!(funding.cost.required, red(1));
+            assert_eq!(funding.cost.generic, 0);
+        }
 
         let expected = Decision {
             actor: A,

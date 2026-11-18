@@ -294,12 +294,27 @@ fn transformed_permission_retains_additional_tax_and_failed_choice_is_atomic() {
 #[test]
 fn taxed_siege_cast_can_fund_through_a_sacrifice_replacement() {
     let mut defs = defs();
+    let mut changed = defs["tax"].clone();
+    let Definition::Artifact {
+        static_abilities, ..
+    } = &mut changed
+    else {
+        unreachable!()
+    };
+    static_abilities.insert(StaticAbility::ModifySpellCost {
+        player: SpellCostPlayer::Opponent,
+        change: GenericCostChange::IncreaseRequired {
+            mana: Mana::Red,
+            amount: 1,
+        },
+    });
+    defs.insert("tax".into(), changed);
     defs.insert(
         "Mountain".into(),
         Definition::ManaLand {
             ability: ManaAbility {
                 choices: vec![Mana::Red],
-                amount: 2,
+                amount: 4,
                 cost: ManaActivationCost::TapSacrifice,
                 damage_controller: 0,
             },
@@ -339,18 +354,20 @@ fn taxed_siege_cast_can_fund_through_a_sacrifice_replacement() {
     }
     let announcement = Action::ResolveSiege {
         cast: true,
-        payment: [0, 0, 0, 1, 0, 0],
+        payment: [0, 0, 0, 3, 0, 0],
     };
     let abilities = vec![ManaUse {
         source: ObjectId(5),
         mana: Mana::Red,
     }];
+    let projected = game
+        .mana_payment_prompt(A, &announcement, &abilities)
+        .unwrap();
+    assert_eq!(projected.cost.generic, 1);
+    assert_eq!(projected.cost.required, [0, 0, 0, 2, 0, 0]);
     assert_eq!(
-        game.mana_payment_prompt(A, &announcement, &abilities)
-            .unwrap()
-            .cost
-            .generic,
-        1
+        game.siege_cast_prompt(A).unwrap().unwrap().cost,
+        projected.cost
     );
     let before = [game.observe(A), game.observe(B)];
     game.act(
