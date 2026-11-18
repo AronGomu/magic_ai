@@ -23,7 +23,8 @@ The [F01 harness](../../docs/PERFORMANCE.md#f01-complete-game-benchmark) measure
 a pinned, complete interactive Rust game in repeated warm processes. It gates
 the trace, per-decision work and durable verified recording before accepting
 samples. The historical Java and Rust pilots retain their original scope.
-Forge and XMage lack adapters that meet the F01 workload contract, so equivalent
-cross-engine measurements remain unavailable. See the
+The pinned Forge and XMage engines lack the two-seat combat damage assignment
+boundary required by the F01 trace, so equivalent cross-engine measurements
+remain unavailable. See the [pinned-engine probes](../../docs/f01/CROSS_ENGINE.md),
 [measurement receipt](../../docs/f01/measurement-receipt.json) and
 [validation receipt](../../docs/f01/validation-receipt.json).

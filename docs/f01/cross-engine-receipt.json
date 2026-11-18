@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "base_revision": "41b7d8cedd1b3a9f01ef0c7fa1adab389c288612",
+  "plan_sha256": "7af06b5ae8ee1d5f5030211cd2ef098d4b69218242ab44ef9e2b26f8e21d3406",
+  "reference_pins_sha256": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+  "comparison_eligible": false,
+  "new_timing_samples": 0,
+  "environment": {
+    "headless": true,
+    "display_or_test_workspace": null,
+    "global_input": false,
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "java_awt_headless": true,
+    "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "build_lock_release_probe_exit": 0
+  },
+  "native_probe": {
+    "argv": [
+      "bash",
+      "tools/f01-probes/run.sh"
+    ],
+    "runner_sha256": "6c22ec62e9f65a22382f038c1db74ac5a504e1ca6ac088e304b2ce4ddcf80e82",
+    "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/f01-cross-engine-tV2yLd",
+    "boundary_log_sha256": "32170f9b1d3fa0252175a7911960bf04bb4524406b05994ab5e48d4182113f11",
+    "engines": {
+      "forge": {
+        "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+        "probe_sha256": "cb48189bd72486413a0cd6bfc6e9c48b4c53f4d8d0c814a1451251d8938195bb",
+        "surefire_counts": {
+          "tests": 1,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0
+        },
+        "report_sha256": "a69c892a722747a6fd3f17090538001ff0be7a9cbe809daa4b43d7758f8cd70d",
+        "log_sha256": "97204c7ee8a0f8a712958357f43bb6c88f3cd734ac76a1fcc5c6fe2d517f7f02",
+        "defender_life": [
+          19,
+          16
+        ],
+        "assignment_callback_count": 0
+      },
+      "xmage": {
+        "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+        "probe_sha256": "1a73f93b87928bedeead7b5b70995354ab1ddf80a3e7a4d1b604c4e3bcf2a6c8",
+        "surefire_counts": {
+          "tests": 1,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0
+        },
+        "report_sha256": "0ae380c48749a3ca31da3ef478477eeb1b9837915ab86a48f58d0a026b34f921",
+        "log_sha256": "4817db9215abcc733b0187e4612af218e907f723f8a7bd5ddadd1170fcf734c2",
+        "defender_life": [
+          19,
+          16
+        ],
+        "assignment_callback_count": 0
+      }
+    }
+  },
+  "archived_rust": {
+    "measurement_receipt_sha256": "62755158f237f996b828ff0d8cdada7251da98aa0af6f385375b6182007b9a0a",
+    "offline_audit_exit": 0,
+    "offline_audit_log_sha256": "1a640e804901ea2b1ee2e70919772cefc12a57d021830f1e49a00542ff83038e",
+    "recordings_verified": 15,
+    "example_recording_sha256": "cde7bbf75cb57f9222fb83bf1b48c2a1051f0ded3d41455a3084011ad8ebf872",
+    "checkpoint_58_to_60_state_hashes": [
+      "3ab3181b416ff19b20eada1d1a0f3a5aaab21a0b0037d3723478a6466d9c56f2",
+      "a461167c6c68b30776de63dedccb96289e753c5986defbef0ce1143bc69ea8cf",
+      "87d36b32c65ea8a1a54a8504aff6193a532694a29f234ce5c0e55ab1b0ff3728"
+    ]
+  },
+  "current_rust_preflight": {
+    "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/f01-cross-engine-b0ltMb",
+    "build_argv": [
+      "cargo",
+      "build",
+      "--locked",
+      "--offline",
+      "--release",
+      "--target-dir",
+      "/home/aron/Projects/Magic_AI/target",
+      "-p",
+      "mtg-runner",
+      "--example",
+      "profile_complete"
+    ],
+    "build_exit": 0,
+    "binary_sha256": "381484aeaa57d07b80ab7fc2126180f96be02c9638729ee733e882be85b633e7",
+    "argv": [
+      "env",
+      "-i",
+      "LC_ALL=C",
+      "TZ=UTC",
+      "/home/aron/Projects/Magic_AI/target/release/examples/profile_complete",
+      "preflight",
+      "fixtures/performance/f01"
+    ],
+    "exit": 1,
+    "stderr": "workload lacks a winner or interactive play: Winner(One), casts [4, 0], targeted 1, blocks 0"
+  },
+  "historical_pilots": {
+    "warm-initial": {
+      "files": 62,
+      "inventory_sha256": "4a561a3e242d82d8a15de606b5fb66e1d4f60e613177046d74dc36155efb1482"
+    },
+    "warm-all": {
+      "files": 317,
+      "inventory_sha256": "8e7f55725517c14e0db33fe50f463a9686a9ff2e79b461210dd457c825f43e73"
+    },
+    "preserved": true
+  }
+}

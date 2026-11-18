@@ -115,11 +115,11 @@ The numerical acceptance gate remains unset until that evidence exists.
 
 ## F01 complete-game benchmark
 
-F01 exercises a project-authored opening game with asymmetric decks, its own
-definitions and a seeded shuffle. Both players cast creatures, combat includes
-blocks, and a spell targets a creature. The workload ends with a rules winner.
-This is a development fixture with custom deck composition. F02 owns release
-deck qualification and numerical performance gates.
+The retained F01 baseline exercises a project-authored opening game with
+asymmetric decks, its own definitions and a seeded shuffle. Both players cast
+creatures, combat includes blocks, and a spell targets a creature. The workload
+ends with a rules winner. This is a development fixture with custom deck
+composition. F02 owns release deck qualification and numerical performance gates.
 
 The [workload plan](../fixtures/performance/f01/plan.json) pins the ordered decks,
 definitions, seed, initial seat and budgets by SHA-256. It also pins the semantic
@@ -167,8 +167,13 @@ observations at each checkpoint, the random tape and exact replay. It runs
 separately from the production timer. Process wall includes startup and audit
 work. Compare production wall directly across equivalent runs.
 
-Forge and XMage have no F01 adapter for the authored definitions, seeded game,
-bounded policy and complete verified durable recording. The driver records an
-unavailable verdict for each pinned reference revision and emits no cross-engine
-ratio. The historical `warm-initial` and `warm-all` evidence above retains its
-original sources, workloads and measurement boundaries.
+The pinned Forge and XMage controller seams cannot reproduce F01's required
+combat damage decisions. At the first unblocked attack, Rust accepts an
+attacking-seat assignment, records pending damage, then accepts the defending
+seat's empty assignment before applying damage. Both native engines apply the
+damage on step entry without either assignment callback. The
+[boundary probes](f01/CROSS_ENGINE.md) reproduce this on the pinned revisions.
+Adapting this step requires a native decision and validation seam that preserves
+the checkpoint between the two assignments. The driver keeps both references
+ineligible for F01 timings. The historical `warm-initial` and `warm-all` evidence
+retains its original sources, workloads and measurement boundaries.
