@@ -7,6 +7,9 @@ use mtg_replay::rules::{self, Case, Decision, Expected, Flow, Source};
 use serde::Deserialize;
 use serde_json::json;
 
+#[path = "common/library_search.rs"]
+mod library_search;
+
 #[derive(Deserialize)]
 struct Input {
     library: Vec<String>,
@@ -70,15 +73,16 @@ fn resolve(card: Option<Id>) -> Action {
         choice: ResolutionChoice::SearchLand { card },
     }
 }
-fn rejected(game: &mut Game<'_>, actor: Player, action: &Action) {
+fn rejected(game: &mut Game<'_>, actor: Player, action: &Action) -> Error {
     let before = game.snapshot().clone();
     let views = [game.observe(Player::One), game.observe(Player::Two)];
-    assert!(game.act(actor, action).is_err(), "{action:?} by {actor:?}");
+    let error = game.act(actor, action).expect_err("decision must fail");
     assert_eq!(game.snapshot(), &before);
     assert_eq!(
         views,
         [game.observe(Player::One), game.observe(Player::Two)]
     );
+    error
 }
 fn verify(game: &Game<'_>, case: &Case, defs: &Definitions) -> rules::Recording {
     let view = game.observe(Player::One);

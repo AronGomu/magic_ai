@@ -667,16 +667,18 @@ impl<'a> Game<'a> {
                 amount: *amount,
                 armies: armies.clone(),
             },
-            Pending::SearchNameAndExile { player, name } => ResolutionPrompt::SearchNameAndExile {
-                actor,
-                player: *player,
-                name: name.clone(),
-                cards: named_search::cards(&self.snapshot, *player)
-                    .iter()
-                    .map(public)
-                    .collect(),
-                candidates: named_search::candidates(&self.snapshot, *player, name),
-            },
+            Pending::SearchNameAndExile { player, name } => {
+                let include_library =
+                    library_search::permitted(self.definitions, &self.snapshot, actor);
+                let cards = named_search::cards(&self.snapshot, *player, include_library);
+                ResolutionPrompt::SearchNameAndExile {
+                    actor,
+                    player: *player,
+                    name: name.clone(),
+                    candidates: named_search::matching(&self.snapshot, name, &cards).collect(),
+                    cards: cards.iter().map(public).collect(),
+                }
+            }
             Pending::NameCard { source } => ResolutionPrompt::NameCard {
                 actor,
                 source: *source,
@@ -1006,7 +1008,9 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 (count > 0).then_some(Pending::DiscardHand { player, count })
             }
             Some(Instruction::SearchLibraryShuffleTop) => {
-                if s.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()].is_empty() {
+                if !library_search::permitted(defs, s, actor)
+                    || s.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()].is_empty()
+                {
                     shuffle_library(s, actor)?;
                     None
                 } else {
@@ -1403,7 +1407,9 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     .collect();
                 (!cards.is_empty()).then_some(Pending::Look { cards, choice })
             }
-            Some(Instruction::SearchLand { types }) => Some(Pending::SearchLand { types }),
+            Some(Instruction::SearchLand { types }) => {
+                library_search::permitted(defs, s, actor).then_some(Pending::SearchLand { types })
+            }
             Some(Instruction::Shuffle) => {
                 shuffle_library(s, actor)?;
                 None
@@ -1501,7 +1507,8 @@ pub(super) fn choose(
         }
         (Pending::SearchNameAndExile { player, name }, ResolutionChoice::ExileNamed { cards }) => {
             let (player, name) = (*player, name.clone());
-            named_search::choose(defs, s, player, &name, cards)?;
+            let include_library = library_search::permitted(defs, s, actor);
+            named_search::choose(defs, s, player, &name, cards, include_library)?;
         }
         (Pending::NameCard { source }, ResolutionChoice::NameCard { name }) => {
             if !defs.can_name_card(name) {

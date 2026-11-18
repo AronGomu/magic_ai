@@ -8,13 +8,14 @@ pub(super) fn legal_target(defs: &Definitions, s: &Snapshot, target: Target) -> 
         && !matches!(defs[&o.card], Definition::BasicLand { .. })))
 }
 
-pub(super) fn cards(s: &Snapshot, player: Player) -> Vec<ObjectId> {
+pub(super) fn cards(s: &Snapshot, player: Player, include_library: bool) -> Vec<ObjectId> {
     s.state
         .objects
         .values()
         .filter(|o| {
             o.owner == player
-                && matches!(o.zone, Zone::Graveyard | Zone::Hand | Zone::Library)
+                && (matches!(o.zone, Zone::Graveyard | Zone::Hand)
+                    || (include_library && o.zone == Zone::Library))
                 && !o.token
                 && !o.spell_copy
                 && !o.card_copy
@@ -23,11 +24,15 @@ pub(super) fn cards(s: &Snapshot, player: Player) -> Vec<ObjectId> {
         .collect()
 }
 
-pub(super) fn candidates(s: &Snapshot, player: Player, name: &str) -> Vec<ObjectId> {
-    cards(s, player)
-        .into_iter()
-        .filter(|id| s.state.objects[id].card == name)
-        .collect()
+pub(super) fn matching<'a>(
+    s: &'a Snapshot,
+    name: &'a str,
+    cards: &'a [ObjectId],
+) -> impl Iterator<Item = ObjectId> + 'a {
+    cards
+        .iter()
+        .copied()
+        .filter(move |id| s.state.objects[id].card == name)
 }
 
 pub(super) fn choose(
@@ -35,11 +40,12 @@ pub(super) fn choose(
     s: &mut Snapshot,
     player: Player,
     name: &str,
-    cards: &[ObjectId],
+    selection: &[ObjectId],
+    include_library: bool,
 ) -> Result<(), Error> {
-    let selected: BTreeSet<_> = cards.iter().copied().collect();
-    let candidates: BTreeSet<_> = candidates(s, player, name).into_iter().collect();
-    if selected.len() != cards.len() || !selected.is_subset(&candidates) {
+    let selected: BTreeSet<_> = selection.iter().copied().collect();
+    let candidates: BTreeSet<_> = matching(s, name, &cards(s, player, include_library)).collect();
+    if selected.len() != selection.len() || !selected.is_subset(&candidates) {
         return Err(Error::Choice);
     }
     let library = &mut s.turn.as_mut().ok_or(Error::Timing)?.libraries[player.index()];
