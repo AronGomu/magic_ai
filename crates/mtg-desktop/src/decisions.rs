@@ -374,11 +374,15 @@ impl Form {
             let alternative = alternative?;
             let candidates = match alternative {
                 AlternativePrompt::ExileCard { life, candidates } => {
-                    ui.label(format!("Pay {life} life and exile a card"));
+                    if *life == 0 {
+                        ui.label("Exile a card from your hand");
+                    } else {
+                        ui.label(format!("Pay {life} life and exile a card from your hand"));
+                    }
                     candidates
                 }
                 AlternativePrompt::ReturnLand { candidates } => {
-                    ui.label("Return a land to your hand");
+                    ui.label("Return a land you control to its owner's hand");
                     candidates
                 }
             };

@@ -486,3 +486,6 @@ mod m07_funding_tests;
 mod m07_targeted_tests;
 #[cfg(test)]
 mod siege_tests;
+
+#[cfg(test)]
+mod q02_counter_tests;

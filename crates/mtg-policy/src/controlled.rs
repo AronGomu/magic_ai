@@ -199,7 +199,13 @@ impl CounterKind {
         let kind = &spell.kind;
         match self {
             Self::Spell => !kind.is_ability(),
-            Self::Noncreature => !kind.is_ability() && !matches!(kind, SpellKind::Creature),
+            Self::Noncreature => {
+                !kind.is_ability()
+                    && view
+                        .characteristics
+                        .get(&spell.object)
+                        .is_some_and(|c| !c.types.contains(&CardType::Creature))
+            }
             Self::Ability => kind.is_ability(),
             Self::TriggeredOrColorless => {
                 kind.is_triggered_ability()
@@ -1157,6 +1163,18 @@ impl ControlledPolicy {
                     })
                 });
                 let mut filtered = p.clone();
+                // A legal life payment can still lose the game before the
+                // counter resolves. Leave it to humans, and let staged
+                // funding try the printed mana cost instead.
+                if matches!(&filtered.alternative, Some(AlternativePrompt::ExileCard { life, .. })
+                    if *life > 0 && i32::from(*life) >= view.state.life[p.actor.index()])
+                {
+                    filtered.alternative = None;
+                    if !p.mana_payable && p.phyrexian.is_none() && funding != FundingMode::Announce
+                    {
+                        return Ok(Choice::Action(Action::Pass));
+                    }
+                }
                 filtered.targets.retain(|target| {
                     if creature_or_planeswalker {
                         return matches!(target, Target::Object(id)
