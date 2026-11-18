@@ -401,6 +401,7 @@ fn ward_applies_to_a_copy_but_respects_uncounterability_and_own_targets() {
         .unwrap();
     let mut g = game(&d);
     let original = Spell {
+        cost_choice: None,
         object: ObjectId(100),
         controller: A,
         kind: SpellKind::ReplicatedTargeted {
@@ -409,12 +410,12 @@ fn ward_applies_to_a_copy_but_respects_uncounterability_and_own_targets() {
             replicate_count: 1,
         },
     };
-    replicate::copy(&d, &mut g.snapshot, A, &original, "blue", None).unwrap();
+    stack_copy::copy_single(&d, &mut g.snapshot, A, &original, "blue", None).unwrap();
     assert_eq!(g.snapshot.stack.len(), 1);
     assert!(g.snapshot.waiting_triggers.is_empty());
     passes(&mut g);
     countering::grant_until_cleanup(&mut g.snapshot, A);
-    replicate::copy(
+    stack_copy::copy_single(
         &d,
         &mut g.snapshot,
         A,

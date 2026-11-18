@@ -119,6 +119,7 @@ pub(super) fn activate(
     targeting::stack(
         s,
         Spell {
+            cost_choice: None,
             object,
             controller: actor,
             kind,

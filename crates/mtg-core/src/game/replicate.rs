@@ -132,12 +132,14 @@ pub(super) fn cast(
     }
     let wards = targeting::wards(defs, s, actor, [target]);
     let card = object.card.clone();
+    let cost_choice = permissions::free(s, actor, id).then_some(CastCostChoice::WithoutManaCost);
     let base = permissions::mana_cost(s, actor, id, cost);
     let modifiers = spell_costs::for_spell(defs, s, actor, id)?;
     let total = adjusted_cost(&base, base.generic, replicate, times, modifiers)?;
     mana_payment::spend(defs, s, actor, &total, payment)?;
     let object = casting::move_to_stack(defs, s, actor, id)?;
     let spell = Spell {
+        cost_choice,
         object,
         controller: actor,
         kind: SpellKind::ReplicatedTargeted {
@@ -164,58 +166,6 @@ pub(super) fn cast(
     s.passes = 0;
     state_based_actions(defs, s)?;
     Ok(())
-}
-
-pub(super) fn target(spell: &Spell) -> Result<(&Effect, Target), Error> {
-    match &spell.kind {
-        SpellKind::ReplicatedTargeted { effect, target, .. } => Ok((effect, *target)),
-        _ => Err(Error::Unsupported(
-            "replicate requires a supported targeted spell".into(),
-        )),
-    }
-}
-
-pub(super) fn copy(
-    defs: &Definitions,
-    s: &mut Snapshot,
-    actor: Player,
-    original: &Spell,
-    card: &str,
-    new_target: Option<Target>,
-) -> Result<(), Error> {
-    let (effect, old_target) = target(original)?;
-    if let Some(target) = new_target
-        && !spell_target(
-            defs,
-            s,
-            &targeting::Source::card(defs, actor, card),
-            effect,
-            target,
-        )
-    {
-        return Err(Error::Target);
-    }
-    let wards = targeting::wards(defs, s, actor, [new_target.unwrap_or(old_target)]);
-    let mut kind = original.kind.clone();
-    if let (SpellKind::ReplicatedTargeted { target, .. }, Some(new)) = (&mut kind, new_target) {
-        *target = new;
-    }
-    // A copy is a spell, but not a card or a token. Its printed characteristics
-    // are represented by this immutable definition; no casting event occurs.
-    let object = s
-        .state
-        .insert(card.into(), actor, Zone::Stack)
-        .map_err(|_| Error::Capacity)?;
-    s.state.objects.get_mut(&object).unwrap().spell_copy = true;
-    targeting::stack(
-        s,
-        Spell {
-            object,
-            controller: actor,
-            kind,
-        },
-        wards,
-    )
 }
 
 #[cfg(test)]
@@ -287,6 +237,7 @@ mod tests {
         )
         .unwrap();
         let spell = Spell {
+            cost_choice: None,
             object: ObjectId(90),
             controller: Player::One,
             kind: SpellKind::ReplicatedTargeted {
@@ -296,6 +247,7 @@ mod tests {
             },
         };
         let trigger = Spell {
+            cost_choice: None,
             object: ObjectId(92),
             controller: Player::One,
             kind: SpellKind::TriggeredAbility {

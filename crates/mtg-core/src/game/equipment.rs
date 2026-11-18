@@ -135,6 +135,7 @@ pub(super) fn activate(
     let identity = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
     s.stack.push(Spell {
+        cost_choice: None,
         object: identity,
         controller: actor,
         kind: SpellKind::TargetedAbility {

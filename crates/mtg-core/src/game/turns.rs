@@ -612,6 +612,7 @@ pub(super) fn cast_creature(
     casting::pay_cost(defs, s, actor, id, cost, None, &CastPayment::Mana(*payment))?;
     let object = casting::move_to_stack(defs, s, actor, id)?;
     s.stack.push(Spell {
+        cost_choice: None,
         object,
         controller: actor,
         kind: SpellKind::Creature,

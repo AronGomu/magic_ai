@@ -219,6 +219,7 @@ pub(super) fn cast(
         &CastPayment::Mana(*payment),
     )?;
     s.stack.push(Spell {
+        cost_choice: None,
         object,
         controller: actor,
         kind: if matches!(defs[back_face], Definition::Creature { .. }) {

@@ -122,6 +122,7 @@ pub(super) fn activate(
     targeting::stack(
         s,
         Spell {
+            cost_choice: None,
             object: ability_id,
             controller: actor,
             kind: SpellKind::TargetedAbility {
@@ -180,6 +181,7 @@ pub(super) fn fetch(
     life::pay(defs, s, actor, 1)?;
     zones::move_cost(defs, s, source, ZoneCost::Sacrifice)?;
     s.stack.push(Spell {
+        cost_choice: None,
         object: ability_id,
         controller: actor,
         kind: SpellKind::Ability {

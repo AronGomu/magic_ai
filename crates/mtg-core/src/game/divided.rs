@@ -172,11 +172,13 @@ pub(super) fn cast(
         actor,
         assignments.iter().map(|a| Target::Object(a.target)),
     );
-    casting::pay_cost(defs, s, actor, spell, cost, alternative.as_ref(), payment)?;
+    let cost_choice =
+        casting::pay_cost(defs, s, actor, spell, cost, alternative.as_ref(), payment)?;
     let object = casting::move_to_stack(defs, s, actor, spell)?;
     targeting::stack(
         s,
         Spell {
+            cost_choice,
             object,
             controller: actor,
             kind: SpellKind::DividedCreatureDamage {

@@ -3,7 +3,7 @@ use eframe::egui::{self, Ui};
 use mtg_core::{ObjectId, Player, game::*};
 use mtg_policy::match_play;
 use mtg_runner::session::{Frame, Prompt, Query, Response};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 fn count_input<N: egui::emath::Numeric>(
     ui: &mut Ui,
@@ -54,6 +54,7 @@ pub struct Form {
     selected: Vec<ObjectId>,
     order: Option<Vec<ObjectId>>,
     target: Option<Target>,
+    copy_targets: Vec<Option<ObjectId>>,
     alternative: Option<ObjectId>,
     use_alternative: bool,
     life_symbols: [u16; 5],
@@ -1268,6 +1269,47 @@ impl Form {
                     }),
                 );
             }
+            ResolutionPrompt::CopyDividedTargets {
+                original,
+                candidates,
+                ..
+            } => {
+                let SpellKind::DividedCreatureDamage { assignments } = &original.kind else {
+                    return None;
+                };
+                ui.heading("Choose targets for the copy");
+                self.copy_targets.resize(assignments.len(), None);
+                let mut chosen = BTreeSet::new();
+                let mut valid = true;
+                for (index, (assignment, target)) in
+                    assignments.iter().zip(&mut self.copy_targets).enumerate()
+                {
+                    egui::ComboBox::from_id_salt(("copy-target", index))
+                        .selected_text(format!(
+                            "{} damage to {}",
+                            assignment.amount,
+                            target_name(names, Target::Object(target.unwrap_or(assignment.target)))
+                        ))
+                        .show_ui(ui, |ui| {
+                            ui.selectable_value(target, None, "Keep the original target");
+                            for candidate in candidates {
+                                ui.selectable_value(
+                                    target,
+                                    Some(*candidate),
+                                    target_name(names, Target::Object(*candidate)),
+                                );
+                            }
+                        });
+                    valid &= target.is_none_or(|id| candidates.contains(&id))
+                        && chosen.insert(target.unwrap_or(assignment.target));
+                }
+                if !valid {
+                    ui.label("Choose distinct targets for each allocation.");
+                }
+                valid.then(|| ResolutionChoice::CopyDividedTargets {
+                    targets: self.copy_targets.clone(),
+                })
+            }
             ResolutionPrompt::Attach {
                 equipment,
                 creature,
@@ -1768,6 +1810,7 @@ mod tests {
     fn sourceless_radiation_has_a_human_readable_name() {
         assert_eq!(
             spell_name(&Spell {
+                cost_choice: None,
                 object: ObjectId(9),
                 controller: Player::Two,
                 kind: SpellKind::PlayerTrigger {

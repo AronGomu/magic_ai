@@ -58,6 +58,7 @@ pub(super) fn detect(defs: &Definitions, s: &mut Snapshot, event: PhaseEvent) ->
                 let object = ObjectId(s.state.next_id);
                 s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
                 s.waiting_triggers.push(Spell {
+                    cost_choice: None,
                     object,
                     controller,
                     kind: SpellKind::TargetedTrigger {
