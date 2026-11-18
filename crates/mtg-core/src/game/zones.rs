@@ -456,26 +456,56 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
             ) => return Err(Error::Choice),
             (None, None, _) => (&game.snapshot, actor, action, vec![]),
         };
-    let mut staged = Game {
-        definitions: game.definitions,
-        snapshot: before.clone(),
+    let (mut staged, result) = stage_action(
+        game.definitions,
+        before,
+        original_actor,
+        original_action,
+        VecDeque::from(decisions.clone()),
+    );
+    let result = match result {
+        Err(Error::FundingReplacementRequired(prompt)) => {
+            if !decisions.is_empty() {
+                return Err(mana_payment::unsupported_replacement());
+            }
+            // Before soliciting a choice, prove that every offered answer can
+            // complete this exact action with no further journal decisions.
+            for choice in mana_payment::replacement_branches(&prompt) {
+                let (branch, trial) = stage_action(
+                    game.definitions,
+                    before,
+                    original_actor,
+                    original_action,
+                    VecDeque::from([choice]),
+                );
+                match trial {
+                    Err(
+                        Error::FundingReplacementRequired(_)
+                        | Error::ReplacementRequired(_)
+                        | Error::DevourRequired(_),
+                    ) => {
+                        return Err(mana_payment::unsupported_replacement());
+                    }
+                    result => result?,
+                }
+                if !branch.snapshot.zone_decisions.is_empty() {
+                    return Err(Error::Choice);
+                }
+            }
+            // Neither seat observes partial funding or a tentative announcement.
+            staged.snapshot = before.clone();
+            Err(Error::ReplacementRequired(prompt))
+        }
+        result => result,
     };
-    staged.snapshot.zone_decisions = VecDeque::from(decisions.clone());
-    let result = staged
-        .apply(original_actor, original_action)
-        .and_then(|()| continuous::refresh(staged.definitions, &mut staged.snapshot))
-        .and_then(|()| triggers::prepare(staged.definitions, &mut staged.snapshot));
+    if !staged.snapshot.zone_decisions.is_empty() {
+        return Err(Error::Choice);
+    }
     match result {
         Ok(()) => {
-            if !staged.snapshot.zone_decisions.is_empty() {
-                return Err(Error::Choice);
-            }
             prevention::retain_departed_sources(&mut staged.snapshot);
         }
         Err(Error::ReplacementRequired(prompt)) => {
-            if !staged.snapshot.zone_decisions.is_empty() {
-                return Err(Error::Choice);
-            }
             staged.snapshot.replacement = Some(Pending {
                 before: Box::new(before.clone()),
                 actor: original_actor,
@@ -485,9 +515,6 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
             });
         }
         Err(Error::DevourRequired(prompt)) => {
-            if !staged.snapshot.zone_decisions.is_empty() {
-                return Err(Error::Choice);
-            }
             staged.snapshot.devour = Some(devour::Pending {
                 before: Box::new(before.clone()),
                 actor: original_actor,
@@ -500,6 +527,25 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
     }
     game.snapshot = staged.snapshot;
     Ok(())
+}
+
+fn stage_action<'a>(
+    definitions: &'a Definitions,
+    before: &Snapshot,
+    actor: Player,
+    action: &Action,
+    decisions: VecDeque<Decision>,
+) -> (Game<'a>, Result<(), Error>) {
+    let mut staged = Game {
+        definitions,
+        snapshot: before.clone(),
+    };
+    staged.snapshot.zone_decisions = decisions;
+    let result = staged
+        .apply(actor, action)
+        .and_then(|()| continuous::refresh(definitions, &mut staged.snapshot))
+        .and_then(|()| triggers::prepare(definitions, &mut staged.snapshot));
+    (staged, result)
 }
 
 pub(super) fn move_object(

@@ -464,4 +464,6 @@ fn root_prompt(game: &Game<'_>, actor: Player, staged: bool) -> Result<Prompt, S
 }
 
 #[cfg(test)]
+mod m07_funding_tests;
+#[cfg(test)]
 mod siege_tests;

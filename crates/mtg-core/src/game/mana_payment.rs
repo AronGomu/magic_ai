@@ -83,6 +83,40 @@ impl Action {
 pub(super) struct Funding {
     abilities: Vec<ManaUse>,
     preview: bool,
+    allow_replacement: bool,
+}
+
+impl Funding {
+    fn new(action: &Action, abilities: &[ManaUse], preview: bool) -> Self {
+        Self {
+            abilities: abilities.to_vec(),
+            preview,
+            // Continuing resolution can encounter hidden information after
+            // payment. Only probe the public continuation of priority actions.
+            allow_replacement: !matches!(
+                action,
+                Action::Resolve { .. } | Action::ResolveSiege { .. }
+            ),
+        }
+    }
+}
+
+const MAX_REPLACEMENT_OPTIONS: usize = 8;
+
+pub(super) fn unsupported_replacement() -> Error {
+    Error::Unsupported("interactive replacement during staged mana activation".into())
+}
+
+pub(super) fn replacement_branches(
+    prompt: &ReplacementPrompt,
+) -> impl Iterator<Item = zones::Decision> + '_ {
+    prompt
+        .effects
+        .iter()
+        .map(|option| zones::Decision::Replacement {
+            prompt: prompt.clone(),
+            effect: option.id,
+        })
 }
 
 fn check_window(game: &Game<'_>, actor: Player, action: &Action) -> Result<(), Error> {
@@ -130,18 +164,43 @@ impl Game<'_> {
         abilities: &[ManaUse],
     ) -> Result<ManaPaymentPrompt, Error> {
         check_window(self, actor, action)?;
-        let mut draft = Game {
-            definitions: self.definitions,
-            snapshot: self.snapshot.clone(),
+        let project = |decision| {
+            let mut draft = Game {
+                definitions: self.definitions,
+                snapshot: self.snapshot.clone(),
+            };
+            draft.snapshot.mana_payment = Some(Funding::new(action, abilities, true));
+            draft.snapshot.zone_decisions.extend(decision);
+            let result = draft.apply(actor, action);
+            if !draft.snapshot.zone_decisions.is_empty() {
+                return Err(Error::Choice);
+            }
+            match result {
+                Err(Error::ManaPaymentPreview(prompt)) => Ok(prompt),
+                Err(error) => Err(funding_error(error)),
+                Ok(()) => Err(Error::Choice),
+            }
         };
-        draft.snapshot.mana_payment = Some(Funding {
-            abilities: abilities.to_vec(),
-            preview: true,
-        });
-        match draft.apply(actor, action) {
-            Err(Error::ManaPaymentPreview(prompt)) => Ok(*prompt),
-            Err(error) => Err(funding_error(error)),
-            Ok(()) => Err(Error::Choice),
+        match project(None) {
+            Ok(prompt) => Ok(*prompt),
+            Err(Error::FundingReplacementRequired(prompt)) => {
+                let mut common = None;
+                for decision in replacement_branches(&prompt) {
+                    let projection = project(Some(decision)).map_err(|error| match error {
+                        Error::FundingReplacementRequired(_) => unsupported_replacement(),
+                        _ => error,
+                    })?;
+                    if common
+                        .as_ref()
+                        .is_some_and(|previous| *previous != projection)
+                    {
+                        return Err(unsupported_replacement());
+                    }
+                    common = Some(projection);
+                }
+                Ok(*common.ok_or(Error::Choice)?)
+            }
+            Err(error) => Err(error),
         }
     }
 }
@@ -153,10 +212,7 @@ pub(super) fn commit(
     abilities: &[ManaUse],
 ) -> Result<(), Error> {
     check_window(game, actor, action)?;
-    game.snapshot.mana_payment = Some(Funding {
-        abilities: abilities.to_vec(),
-        preview: false,
-    });
+    game.snapshot.mana_payment = Some(Funding::new(action, abilities, false));
     game.apply(actor, action).map_err(funding_error)?;
     if game.snapshot.mana_payment.is_some() {
         return Err(Error::Choice);
@@ -202,13 +258,19 @@ pub(super) fn prepare<T>(
         }
         for ability in funding.abilities {
             match mana::activate(defs, s, actor, ability.source, ability.mana) {
-                // Interactive replacements can commit information before the
-                // proposed payment is known to be legal. Keep these outside
-                // the staged slice until funding can carry a choice journal.
+                Err(Error::ReplacementRequired(prompt))
+                    if funding.allow_replacement
+                        && prompt.actor == actor
+                        && prompt.cost == Some(ZoneCost::Sacrifice)
+                        && matches!(prompt.event, ReplacementEvent::Zone {
+                            object, from: Zone::Battlefield, destination: Zone::Graveyard,
+                        } if object == ability.source)
+                        && prompt.effects.len() <= MAX_REPLACEMENT_OPTIONS =>
+                {
+                    return Err(Error::FundingReplacementRequired(prompt));
+                }
                 Err(Error::ReplacementRequired(_)) => {
-                    return Err(Error::Unsupported(
-                        "interactive replacement during staged mana activation".into(),
-                    ));
+                    return Err(unsupported_replacement());
                 }
                 result => result?,
             }

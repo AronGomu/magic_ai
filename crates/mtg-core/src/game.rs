@@ -872,6 +872,9 @@ pub enum Error {
     #[doc(hidden)]
     #[error("mana payment preview")]
     ManaPaymentPreview(Box<ManaPaymentPrompt>),
+    #[doc(hidden)]
+    #[error("funding replacement effect choice required")]
+    FundingReplacementRequired(Box<ReplacementPrompt>),
     #[error("devour entry choice required")]
     DevourRequired(Box<DevourPrompt>),
     #[error("replacement effect choice required")]
