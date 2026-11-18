@@ -28,13 +28,13 @@ pub enum DrawReplacement {
 }
 
 /// Route one draw before inspecting any library, including when it is empty.
-/// Changing the drawer keeps the event's applied effects (CR 614.5).
+/// Each effect gets one opportunity per draw, including across a drawer change (CR 614.5).
 pub(super) fn route(
     defs: &Definitions,
     s: &mut Snapshot,
     mut player: Player,
 ) -> Result<Option<Player>, Error> {
-    let mut applied = BTreeSet::new();
+    let mut considered = BTreeSet::new();
     loop {
         let first_in_own_draw_step = player == s.active
             && s.turn.as_ref().is_some_and(|turn| {
@@ -43,14 +43,18 @@ pub(super) fn route(
         let mut replacements = BTreeMap::new();
         let mut options = vec![];
         for (source, id, rule) in zones::static_replacements(defs, s) {
-            let StaticAbility::ReplaceDraw {
-                player: filter,
-                replacement,
-            } = rule
-            else {
-                continue;
+            let (filter, replacement, optional) = match rule {
+                StaticAbility::ReplaceDraw {
+                    player,
+                    replacement,
+                } => (player, replacement, false),
+                StaticAbility::MayReplaceDraw {
+                    player,
+                    replacement,
+                } => (player, replacement, true),
+                _ => continue,
             };
-            if applied.contains(&id) || !filter.matches(player, source.controller) {
+            if considered.contains(&id) || !filter.matches(player, source.controller) {
                 continue;
             }
             let description = match replacement {
@@ -68,15 +72,32 @@ pub(super) fn route(
                     format!("{:?} draws instead", source.controller)
                 }
             };
-            options.push(zones::option(id, &source.card, description));
-            replacements.insert(id, (replacement, source.controller));
+            let option = zones::option(
+                id,
+                &source.card,
+                if optional {
+                    format!("Optional: {description}")
+                } else {
+                    description
+                },
+            );
+            options.push(option.clone());
+            replacements.insert(
+                id,
+                (replacement, source.controller, optional.then_some(option)),
+            );
         }
-        let Some(chosen) =
-            zones::choose(s, player, ReplacementEvent::Draw { draw: player }, options)?
-        else {
+        let event = ReplacementEvent::Draw { draw: player };
+        let Some(chosen) = zones::choose(s, player, event.clone(), options)? else {
             return Ok(Some(player));
         };
-        let (replacement, controller) = replacements[&chosen];
+        let (replacement, controller, optional) = replacements.remove(&chosen).unwrap();
+        considered.insert(chosen);
+        if let Some(option) = optional
+            && !zones::confirm(s, player, event, option)?
+        {
+            continue;
+        }
         match replacement {
             DrawReplacement::Skip => return Ok(None),
             DrawReplacement::Mill { count } => {
@@ -90,7 +111,6 @@ pub(super) fn route(
                 return Ok(None);
             }
             DrawReplacement::DrawForController { .. } => {
-                applied.insert(chosen);
                 player = controller;
             }
         }

@@ -57,6 +57,15 @@ pub struct ReplacementPrompt {
     #[serde(flatten)]
     pub event: ReplacementEvent,
     pub effects: Vec<ReplacementOption>,
+    /// The selected optional effect is awaiting consent from this actor.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub confirm: bool,
+}
+
+impl ReplacementPrompt {
+    pub fn accepts_confirmation(&self, effect: ReplacementId) -> bool {
+        self.confirm && matches!(self.effects.as_slice(), [option] if option.id == effect)
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -123,6 +132,7 @@ pub(super) fn allocate_damage_shield(
         actor,
         event: ReplacementEvent::DamageShield { damage_shield },
         effects: vec![option],
+        confirm: false,
     };
     match s.zone_decisions.pop_front() {
         Some(Decision::DamageShield {
@@ -154,6 +164,7 @@ pub(super) fn choose(
         actor,
         event,
         effects,
+        confirm: false,
     };
     match s.zone_decisions.pop_front() {
         Some(Decision::Replacement {
@@ -162,6 +173,29 @@ pub(super) fn choose(
         }) if previous == prompt && prompt.effects.iter().any(|e| e.id == effect) => {
             Ok(Some(effect))
         }
+        Some(_) => Err(Error::Choice),
+        None => Err(Error::ReplacementRequired(Box::new(prompt))),
+    }
+}
+
+pub(super) fn confirm(
+    s: &mut Snapshot,
+    actor: Player,
+    event: ReplacementEvent,
+    option: ReplacementOption,
+) -> Result<bool, Error> {
+    let prompt = ReplacementPrompt {
+        actor,
+        event,
+        effects: vec![option],
+        confirm: true,
+    };
+    match s.zone_decisions.pop_front() {
+        Some(Decision::OptionalReplacement {
+            prompt: previous,
+            effect,
+            accept,
+        }) if previous == prompt && prompt.accepts_confirmation(effect) => Ok(accept),
         Some(_) => Err(Error::Choice),
         None => Err(Error::ReplacementRequired(Box::new(prompt))),
     }
@@ -217,7 +251,12 @@ pub(super) fn option(
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub(super) enum Decision {
-    // Retain the existing serialized replacement decision shape.
+    // Match consent first because the legacy ordering shape has no `accept` field.
+    OptionalReplacement {
+        prompt: ReplacementPrompt,
+        effect: ReplacementId,
+        accept: bool,
+    },
     Replacement {
         prompt: ReplacementPrompt,
         effect: ReplacementId,
@@ -262,7 +301,8 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
                 if actor != p.prompt.actor {
                     return Err(Error::Priority);
                 }
-                if matches!(p.prompt.event, ReplacementEvent::DamageShield { .. })
+                if p.prompt.confirm
+                    || matches!(p.prompt.event, ReplacementEvent::DamageShield { .. })
                     || !p.prompt.effects.iter().any(|e| e.id == *effect)
                 {
                     return Err(Error::Choice);
@@ -271,6 +311,21 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
                 decisions.push(Decision::Replacement {
                     prompt: p.prompt.clone(),
                     effect: *effect,
+                });
+                (&*p.before, p.actor, &*p.action, decisions)
+            }
+            (Some(p), None, Action::ConfirmReplacement { effect, accept }) => {
+                if actor != p.prompt.actor {
+                    return Err(Error::Priority);
+                }
+                if !p.prompt.accepts_confirmation(*effect) {
+                    return Err(Error::Choice);
+                }
+                let mut decisions = p.decisions.clone();
+                decisions.push(Decision::OptionalReplacement {
+                    prompt: p.prompt.clone(),
+                    effect: *effect,
+                    accept: *accept,
                 });
                 (&*p.before, p.actor, &*p.action, decisions)
             }
@@ -311,6 +366,7 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
                 None,
                 None,
                 Action::ChooseReplacement { .. }
+                | Action::ConfirmReplacement { .. }
                 | Action::AllocateDamageShield { .. }
                 | Action::Resolve {
                     choice: ResolutionChoice::Devour { .. },
@@ -332,6 +388,7 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
             if !staged.snapshot.zone_decisions.is_empty() {
                 return Err(Error::Choice);
             }
+            prevention::retain_departed_sources(&mut staged.snapshot);
         }
         Err(Error::ReplacementRequired(prompt)) => {
             if !staged.snapshot.zone_decisions.is_empty() {
@@ -529,6 +586,13 @@ fn plan_and_move(
     let (mover_ids, destinations): (Vec<_>, Vec<_>) =
         movers.iter().map(|(movement, _)| *movement).unzip();
     let death_triggers = deaths::collect(defs, s, &mover_ids, &destinations);
+    // Capture all simultaneous departures against the same pre-move state.
+    let departed = mover_ids
+        .iter()
+        .filter(|id| s.state.objects[id].zone == Zone::Battlefield)
+        .map(|&id| (id, prevention::Source::object(defs, s, id)))
+        .collect::<Vec<_>>();
+    s.departed_damage_sources.extend(departed);
     let mut moved = Vec::with_capacity(movers.len());
     for &id in regenerated.keys() {
         destruction::regenerate(s, id);

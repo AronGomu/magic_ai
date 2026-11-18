@@ -1089,6 +1089,14 @@ impl ControlledPolicy {
                         return Err("invalid shield allocation prompt".into());
                     }
                     Action::AllocateDamageShield { amounts }
+                } else if p.confirm {
+                    let [option] = p.effects.as_slice() else {
+                        return Err("invalid optional replacement prompt".into());
+                    };
+                    Action::ConfirmReplacement {
+                        effect: option.id,
+                        accept: false,
+                    }
                 } else {
                     // Deterministic development policy using public information.
                     if p.effects.len() < 2 {
