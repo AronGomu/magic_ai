@@ -1,0 +1,360 @@
+[
+  {
+    "id": "bolt-player",
+    "spell": "Lightning Bolt",
+    "target": "Player:Two",
+    "response": "none",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Lightning Bolt", "owner": "One", "zone": "Hand"},
+      {"card": "Ambush Viper", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"}
+    ]}
+  },
+  {
+    "id": "bolt-creature",
+    "spell": "Lightning Bolt",
+    "target": "Ambush Viper",
+    "response": "none",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Lightning Bolt", "owner": "One", "zone": "Hand"},
+      {"card": "Ambush Viper", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"}
+    ]}
+  },
+  {
+    "id": "bolt-loyalty",
+    "spell": "Lightning Bolt",
+    "target": "Jace Beleren",
+    "response": "none",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Lightning Bolt", "owner": "One", "zone": "Hand"},
+      {"card": "Ambush Viper", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"}
+    ]}
+  },
+  {
+    "id": "bolt-defense",
+    "spell": "Lightning Bolt",
+    "target": "Invasion of Belenon",
+    "response": "none",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Lightning Bolt", "owner": "One", "zone": "Hand"},
+      {"card": "Ambush Viper", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"}
+    ]}
+  },
+  {
+    "id": "heat-three-types",
+    "spell": "Unholy Heat",
+    "target": "Jace Beleren",
+    "response": "none",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Unholy Heat", "owner": "One", "zone": "Hand"},
+      {"card": "Ambush Viper", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Grizzly Bears", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"}
+    ]}
+  },
+  {
+    "id": "heat-four-types",
+    "spell": "Unholy Heat",
+    "target": "Jace Beleren",
+    "response": "none",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Unholy Heat", "owner": "One", "zone": "Hand"},
+      {"card": "Ambush Viper", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Grizzly Bears", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Mishra's Bauble", "owner": "One", "zone": "Graveyard"}
+    ]}
+  },
+  {
+    "id": "bolt-bounce",
+    "spell": "Lightning Bolt",
+    "target": "Ambush Viper",
+    "response": "bounce",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Lightning Bolt", "owner": "One", "zone": "Hand"},
+      {"card": "Ambush Viper", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Battlefield"},
+      {"card": "Unsummon", "owner": "One", "zone": "Hand"}
+    ]}
+  },
+  {
+    "id": "bolt-reenter",
+    "spell": "Lightning Bolt",
+    "target": "Ambush Viper",
+    "response": "reenter",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Lightning Bolt", "owner": "One", "zone": "Hand"},
+      {"card": "Ambush Viper", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Battlefield"},
+      {"card": "Unsummon", "owner": "One", "zone": "Hand"},
+      {"card": "Forest", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Forest", "owner": "Two", "zone": "Battlefield"}
+    ]}
+  },
+  {
+    "id": "bolt-protection-red",
+    "spell": "Lightning Bolt",
+    "target": "Elite Vanguard",
+    "response": "protect-red",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Lightning Bolt", "owner": "One", "zone": "Hand"},
+      {"card": "Elite Vanguard", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "One", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"},
+      {"card": "Plains", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Brave the Elements", "owner": "Two", "zone": "Hand"}
+    ]}
+  },
+  {
+    "id": "bolt-protection-blue",
+    "spell": "Lightning Bolt",
+    "target": "Elite Vanguard",
+    "response": "protect-blue",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Lightning Bolt", "owner": "One", "zone": "Hand"},
+      {"card": "Elite Vanguard", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "One", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"},
+      {"card": "Plains", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Brave the Elements", "owner": "Two", "zone": "Hand"}
+    ]}
+  },
+  {
+    "id": "bolt-shield",
+    "spell": "Lightning Bolt",
+    "target": "Craw Wurm",
+    "response": "shield",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Lightning Bolt", "owner": "One", "zone": "Hand"},
+      {"card": "Craw Wurm", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"},
+      {"card": "Plains", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Mending Hands", "owner": "Two", "zone": "Hand"}
+    ]}
+  },
+  {
+    "id": "heat-bounce",
+    "spell": "Unholy Heat",
+    "target": "Ambush Viper",
+    "response": "bounce",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Unholy Heat", "owner": "One", "zone": "Hand"},
+      {"card": "Ambush Viper", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Grizzly Bears", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Mishra's Bauble", "owner": "One", "zone": "Graveyard"},
+      {"card": "Island", "owner": "One", "zone": "Battlefield"},
+      {"card": "Unsummon", "owner": "One", "zone": "Hand"}
+    ]}
+  },
+  {
+    "id": "heat-reenter",
+    "spell": "Unholy Heat",
+    "target": "Ambush Viper",
+    "response": "reenter",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Unholy Heat", "owner": "One", "zone": "Hand"},
+      {"card": "Ambush Viper", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Grizzly Bears", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Mishra's Bauble", "owner": "One", "zone": "Graveyard"},
+      {"card": "Island", "owner": "One", "zone": "Battlefield"},
+      {"card": "Unsummon", "owner": "One", "zone": "Hand"},
+      {"card": "Forest", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Forest", "owner": "Two", "zone": "Battlefield"}
+    ]}
+  },
+  {
+    "id": "heat-protection-red",
+    "spell": "Unholy Heat",
+    "target": "Elite Vanguard",
+    "response": "protect-red",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Unholy Heat", "owner": "One", "zone": "Hand"},
+      {"card": "Elite Vanguard", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "One", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Grizzly Bears", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Mishra's Bauble", "owner": "One", "zone": "Graveyard"},
+      {"card": "Plains", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Brave the Elements", "owner": "Two", "zone": "Hand"}
+    ]}
+  },
+  {
+    "id": "heat-protection-blue",
+    "spell": "Unholy Heat",
+    "target": "Elite Vanguard",
+    "response": "protect-blue",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Unholy Heat", "owner": "One", "zone": "Hand"},
+      {"card": "Elite Vanguard", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "One", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Grizzly Bears", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Mishra's Bauble", "owner": "One", "zone": "Graveyard"},
+      {"card": "Plains", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Brave the Elements", "owner": "Two", "zone": "Hand"}
+    ]}
+  },
+  {
+    "id": "heat-shield",
+    "spell": "Unholy Heat",
+    "target": "Craw Wurm",
+    "response": "shield",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Unholy Heat", "owner": "One", "zone": "Hand"},
+      {"card": "Craw Wurm", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Grizzly Bears", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Mishra's Bauble", "owner": "One", "zone": "Graveyard"},
+      {"card": "Plains", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Mending Hands", "owner": "Two", "zone": "Hand"}
+    ]}
+  },
+  {
+    "id": "bolt-current-toughness",
+    "spell": "Lightning Bolt",
+    "target": "Ambush Viper",
+    "response": "growth",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Lightning Bolt", "owner": "One", "zone": "Hand"},
+      {"card": "Ambush Viper", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"},
+      {"card": "Forest", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Giant Growth", "owner": "Two", "zone": "Hand"}
+    ]}
+  },
+  {
+    "id": "heat-bauble-fourth-type",
+    "spell": "Unholy Heat",
+    "target": "Jace Beleren",
+    "response": "bauble",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Unholy Heat", "owner": "One", "zone": "Hand"},
+      {"card": "Ambush Viper", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Grizzly Bears", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Mishra's Bauble", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "Two", "zone": "Library"}
+    ]}
+  },
+  {
+    "id": "heat-below-threshold-at-resolution",
+    "spell": "Unholy Heat",
+    "target": "Jace Beleren",
+    "response": "extraction",
+    "setup": {"active": "One", "life": [20, 20], "objects": [
+      {"card": "Mountain", "owner": "One", "zone": "Battlefield"},
+      {"card": "Unholy Heat", "owner": "One", "zone": "Hand"},
+      {"card": "Ambush Viper", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Jace Beleren", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Invasion of Belenon", "owner": "One", "zone": "Battlefield"},
+      {"card": "Silver Knight", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Grizzly Bears", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Mishra's Bauble", "owner": "One", "zone": "Graveyard"},
+      {"card": "Swamp", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Surgical Extraction", "owner": "Two", "zone": "Hand"}
+    ]}
+  }
+]

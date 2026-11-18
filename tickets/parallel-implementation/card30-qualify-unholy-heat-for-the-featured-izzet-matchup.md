@@ -44,6 +44,12 @@ Required cross-card checks: Creature OR planeswalker target (not player/battle);
 
 Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
 
+## Q02 bounded decision evidence
+
+The [CARD17/CARD30 validation receipt](../../docs/card17-card30/VALIDATION.md)
+records the new Unholy Heat target, damage, payment and replay comparisons.
+Whole-card qualification remains pending the open cases and independent review.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 
