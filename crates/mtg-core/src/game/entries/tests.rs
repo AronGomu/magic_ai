@@ -340,3 +340,68 @@ fn entry_uses_prospective_land_abilities_and_ignores_simultaneous_new_sources() 
     let later = enter_battlefield(&defs, &mut g.snapshot, ObjectId(4)).unwrap();
     assert!(g.snapshot.state.objects[&later].tapped);
 }
+
+#[test]
+fn simultaneous_entry_orders_replacement_choices_by_player_before_committing() {
+    let defs = Definitions::from([
+        ("land".into(), Definition::BasicLand { mana: Mana::Green }),
+        (
+            "terrain".into(),
+            Definition::Enchantment {
+                cost: ManaCost::default(),
+                static_abilities: [StaticAbility::PermanentsEnterTapped {
+                    card_type: None,
+                    controller: EntryController::Any,
+                }]
+                .into(),
+                cast_triggers: vec![],
+                enter_triggers: vec![],
+            },
+        ),
+    ]);
+    let mut g = game(
+        &defs,
+        &[
+            ("terrain", B, Zone::Battlefield),
+            ("terrain", A, Zone::Battlefield),
+            ("land", B, Zone::Hand),
+            ("land", A, Zone::Hand),
+        ],
+    );
+    let ids = [ObjectId(3), ObjectId(4)];
+    let mut decisions = vec![];
+    for (actor, object) in [(A, ids[1]), (B, ids[0])] {
+        g.snapshot.zone_decisions = decisions.clone().into();
+        let Err(Error::ReplacementRequired(prompt)) = enter_batch(&defs, &mut g.snapshot, &ids)
+        else {
+            panic!("expected a replacement choice");
+        };
+        assert_eq!(prompt.actor, actor);
+        assert_eq!(
+            prompt.event,
+            ReplacementEvent::Zone {
+                object,
+                from: Zone::Hand,
+                destination: Zone::Battlefield,
+            }
+        );
+        assert!(
+            ids.iter()
+                .all(|id| g.snapshot.state.objects[id].zone == Zone::Hand)
+        );
+        let effect = prompt.effects[0].id;
+        decisions.push(zones::Decision::Replacement {
+            prompt: *prompt,
+            effect,
+        });
+    }
+    g.snapshot.zone_decisions = decisions.into();
+    let entered = enter_batch(&defs, &mut g.snapshot, &ids).unwrap();
+    for (id, owner) in entered.into_iter().zip([B, A]) {
+        let object = &g.snapshot.state.objects[&id];
+        assert_eq!(
+            (object.owner, object.zone, object.tapped),
+            (owner, Zone::Battlefield, true)
+        );
+    }
+}

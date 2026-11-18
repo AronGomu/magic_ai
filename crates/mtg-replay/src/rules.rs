@@ -134,6 +134,7 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-core/src/game/amass.rs"),
             include_str!("../../mtg-core/src/game/equipment.rs"),
             include_str!("../../mtg-core/src/game/entries.rs"),
+            include_str!("../../mtg-core/src/game/entries/replacements.rs"),
             include_str!("../../mtg-core/src/game/draws.rs"),
             include_str!("../../mtg-core/src/game/deaths.rs"),
             include_str!("../../mtg-core/src/game/devour.rs"),

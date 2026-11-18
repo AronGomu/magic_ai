@@ -1217,9 +1217,10 @@ fn redirected_draw_rechecks_the_new_drawer_and_attributes_empty_draw_at_sba() {
         ),
         ("Land".into(), Definition::BasicLand { mana: Mana::Green }),
     ]);
-    for (chooser, suffix, progress) in [
-        (false, "empty-exile", Progress::Active),
-        (true, "empty-loss", Progress::Winner(A)),
+    for (exile_draw, has_top_card, suffix, progress) in [
+        (true, false, "empty-exile", Progress::Active),
+        (true, true, "exile-top", Progress::Active),
+        (false, false, "empty-loss", Progress::Winner(A)),
     ] {
         let mut objects = vec![
             object("Take", B, Zone::Battlefield),
@@ -1227,18 +1228,21 @@ fn redirected_draw_rechecks_the_new_drawer_and_attributes_empty_draw_at_sba() {
             object("Draw", A, Zone::Hand),
             object("Land", A, Zone::Library),
         ];
-        if !chooser {
+        if exile_draw {
             objects.extend([
                 object("Divert", B, Zone::Battlefield),
                 object("Divert", B, Zone::Battlefield),
             ]);
+        }
+        if has_top_card {
+            objects.push(object("Land", B, Zone::Library));
         }
         let mut case = Scenario::new(&defs, A, objects);
         case.cast_instructions(3);
         let first = case.prompt(A);
         assert_eq!(first.event, ReplacementEvent::Draw { draw: A });
         case.choose(&first, first.effects[0].id);
-        if !chooser {
+        if exile_draw {
             let second = case.prompt(B);
             assert_eq!(second.event, ReplacementEvent::Draw { draw: B });
             assert_eq!(case.game.observe(A).progress, Progress::Active);
@@ -1248,6 +1252,15 @@ fn redirected_draw_rechecks_the_new_drawer_and_attributes_empty_draw_at_sba() {
         assert_eq!(view.state.library_sizes, [1, 0]);
         assert_eq!(view.state.hand_sizes, [0, 0]);
         assert_eq!(view.state.life, [22, 20]);
+        assert_eq!(
+            view.state
+                .public_objects
+                .iter()
+                .any(|object| object.owner == B
+                    && object.card == "Land"
+                    && object.zone == Zone::Exile),
+            has_top_card
+        );
         case.verify(&format!("redirected-draw-{suffix}"), progress);
     }
 }
