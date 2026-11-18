@@ -1,6 +1,9 @@
 #![cfg(feature = "gui-tests")]
 use eframe::egui::{self, accesskit::Role};
-use egui_kittest::{Harness, kittest::Queryable};
+use egui_kittest::{
+    Harness,
+    kittest::{NodeT, Queryable},
+};
 use mtg_core::{ObjectId, Player, game::*};
 use mtg_desktop::{live::State, play::PlayApp, ui::configure};
 use mtg_runner::{
@@ -139,11 +142,29 @@ fn native_controls_drive_a_complete_development_match_and_export_a_verified_repl
                 click(&mut h, "Play first")
             }
             Prompt::Match(mtg_policy::match_play::Prompt::Sideboard { .. }) => {
-                h.get_by_role_and_label(Role::SpinButton, "Forest")
-                    .set_value_accesskit(54.0);
+                h.get_by_role_and_label(Role::SpinButton, "Forest").focus();
+                h.run();
+                h.key_press(egui::Key::ArrowUp);
+                h.run();
+                h.get_by_label("Main: 60 · Sideboard: 4");
+                for _ in 0..2 {
+                    h.key_press(egui::Key::ArrowDown);
+                    h.run();
+                }
+                h.get_by_label("Main: 58 · Sideboard: 6");
+                assert!(
+                    h.get_by_role_and_label(Role::Button, "Submit sideboard")
+                        .accesskit_node()
+                        .is_disabled()
+                );
                 h.get_by_role_and_label(Role::SpinButton, "Grizzly Bears")
-                    .set_value_accesskit(4.0);
-                h.run_steps(2);
+                    .focus();
+                h.run();
+                for _ in 0..2 {
+                    h.key_press(egui::Key::ArrowUp);
+                    h.run();
+                }
+                h.get_by_label("Main: 60 · Sideboard: 4");
                 capture(&mut h, "sideboarding");
                 click(&mut h, "Submit sideboard");
             }
@@ -283,6 +304,13 @@ fn native_controls_drive_a_complete_development_match_and_export_a_verified_repl
     let record: matches::MatchRecording =
         serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
     matches::verify(&record, &mtg_cards::turn_scenario_definitions()).unwrap();
+    assert!(record.events.iter().any(|event| matches!(
+        event,
+        matches::Event::Decision {
+            actor: Player::One,
+            action: mtg_policy::match_play::Action::Sideboard { main },
+        } if main.get("Forest") == Some(&54) && main.get("Grizzly Bears") == Some(&4)
+    )));
     eprintln!(
         "Live GUI match: {decisions} UI choices, {creature_casts} creature casts, {damage_choices} combat damage choices, {} games",
         record.result.games

@@ -5,6 +5,27 @@ use mtg_policy::match_play;
 use mtg_runner::session::{Frame, Prompt, Query, Response};
 use std::collections::BTreeMap;
 
+fn count_input<N: egui::emath::Numeric>(
+    ui: &mut Ui,
+    label: impl Into<egui::WidgetText>,
+    count: &mut N,
+    max: N,
+) {
+    let label = ui.label(label);
+    // The default quarter-unit step rounds away individual arrow presses for integers.
+    ui.add(
+        egui::DragValue::new(count)
+            .range(N::from_f64(0.0)..=max)
+            .speed(1.0),
+    )
+    .labelled_by(label.id);
+    // DragValue applies keyboard increments after its range check.
+    if *count > max {
+        *count = max;
+        ui.ctx().request_repaint();
+    }
+}
+
 fn mana_label(p: &ManaPrompt, mana: Mana) -> String {
     let mut label = if p.amount == 1 {
         format!("Add {mana:?}")
@@ -243,9 +264,12 @@ impl Form {
             .enumerate()
         {
             ui.horizontal(|ui| {
-                let label = ui.label(format!("{label} ({} available)", available[i]));
-                ui.add(egui::DragValue::new(&mut self.payment[i]).range(0..=available[i]))
-                    .labelled_by(label.id);
+                count_input(
+                    ui,
+                    format!("{label} ({} available)", available[i]),
+                    &mut self.payment[i],
+                    available[i],
+                );
             });
         }
         cost.validate_mana_payment(self.payment, available)
@@ -318,10 +342,11 @@ impl Form {
             {
                 if cost.phyrexian[i] > 0 {
                     ui.horizontal(|ui| {
-                        ui.label(format!("{color}: {} symbols", cost.phyrexian[i]));
-                        ui.add(
-                            egui::DragValue::new(&mut self.life_symbols[i])
-                                .range(0..=cost.phyrexian[i]),
+                        count_input(
+                            ui,
+                            format!("{color}: {} symbols", cost.phyrexian[i]),
+                            &mut self.life_symbols[i],
+                            cost.phyrexian[i],
                         );
                     });
                 }
@@ -371,23 +396,18 @@ impl Form {
                     *pool.entry(name.clone()).or_default() += count;
                 }
                 let total: u32 = pool.values().sum();
+                ui.label("Choose the number of each card in your main deck.");
+                for (card, available) in pool {
+                    ui.horizontal(|ui| {
+                        let count = main.entry(card.clone()).or_default();
+                        count_input(ui, card, count, available);
+                    });
+                }
                 let main_size: u32 = main.values().sum();
                 ui.label(format!(
                     "Main: {main_size} · Sideboard: {}",
                     total - main_size
                 ));
-                ui.label("Choose the number of each card in your main deck.");
-                for (card, available) in pool {
-                    ui.horizontal(|ui| {
-                        let label = ui.label(&card);
-                        ui.add(
-                            egui::DragValue::new(main.entry(card).or_default())
-                                .range(0..=available),
-                        )
-                        .labelled_by(label.id);
-                    });
-                }
-                let main_size: u32 = main.values().sum();
                 if ui
                     .add_enabled(
                         main_size >= 60 && total - main_size <= 15,
@@ -574,11 +594,12 @@ impl Form {
                 ui.heading(format!("Cast {}", name(&names, p.spell)));
                 target(ui, &mut self.target, &p.targets, &names);
                 let cost = if let Some(replicate) = &p.replicate {
-                    let label = ui.label("Additional copies (replicate)");
-                    ui.add(
-                        egui::DragValue::new(&mut self.repetitions).range(0..=replicate.maximum),
-                    )
-                    .labelled_by(label.id);
+                    count_input(
+                        ui,
+                        "Additional copies (replicate)",
+                        &mut self.repetitions,
+                        replicate.maximum,
+                    );
                     replicate_total_cost(&p.cost, &replicate.cost, self.repetitions).ok()?
                 } else {
                     p.cost.clone()
@@ -767,9 +788,7 @@ impl Form {
                 for id in &p.candidates {
                     let n = self.amounts.entry((*id, 0)).or_default();
                     ui.horizontal(|ui| {
-                        let label = ui.label(name(&names, *id));
-                        ui.add(egui::DragValue::new(n).range(0..=u32::from(p.total_damage)))
-                            .labelled_by(label.id);
+                        count_input(ui, name(&names, *id), n, u32::from(p.total_damage));
                     });
                     if *n > 0 {
                         assignments.push(DamageAllocation {
@@ -846,8 +865,7 @@ impl Form {
                         damage_shield.packets.iter().zip(&mut self.shield_amounts)
                     {
                         ui.horizontal(|ui| {
-                            ui.label(damage_label(&names, packet));
-                            ui.add(egui::DragValue::new(amount).range(0..=packet.amount));
+                            count_input(ui, damage_label(&names, packet), amount, packet.amount);
                         });
                     }
                     return submit(
@@ -1558,9 +1576,7 @@ impl Form {
                             *n = source.power;
                         }
                         ui.horizontal(|ui| {
-                            let label = ui.label(target_name(names, *recipient));
-                            ui.add(egui::DragValue::new(n).range(0..=source.power))
-                                .labelled_by(label.id);
+                            count_input(ui, target_name(names, *recipient), n, source.power);
                         });
                         total += u64::from(*n);
                         if *n > 0 {
