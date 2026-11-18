@@ -4,7 +4,7 @@ use super::*;
 
 pub(super) fn legal_target(defs: &Definitions, s: &Snapshot, target: Target) -> bool {
     matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|
-        o.zone == Zone::Graveyard && !o.token && !o.spell_copy
+        o.zone == Zone::Graveyard && !o.token && !o.spell_copy && !o.card_copy
         && !matches!(defs[&o.card], Definition::BasicLand { .. })))
 }
 
@@ -17,6 +17,7 @@ pub(super) fn cards(s: &Snapshot, player: Player) -> Vec<ObjectId> {
                 && matches!(o.zone, Zone::Graveyard | Zone::Hand | Zone::Library)
                 && !o.token
                 && !o.spell_copy
+                && !o.card_copy
         })
         .map(|o| o.id)
         .collect()

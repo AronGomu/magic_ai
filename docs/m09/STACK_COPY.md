@@ -1,5 +1,9 @@
 # M09 instant and sorcery stack copies
 
+The [card-copy casting slice](CARD_COPY.md) records the later bounded CR
+707.12 continuation. The obligations and evidence below describe this
+stack-copy slice.
+
 This slice starts from main `4b4dddd4`. A targeted `CopyInstantOrSorcery` effect
 puts the requested number of copies of a live instant or sorcery spell onto the
 stack under the resolving controller. It can copy a spell that is itself a

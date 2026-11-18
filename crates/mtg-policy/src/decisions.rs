@@ -192,6 +192,7 @@ impl TurnPolicy {
                 }
                 ResolutionChoice::CopyTarget { target }
             }
+            ResolutionPrompt::CastCardCopy(_) => ResolutionChoice::CastCardCopy { cast: None },
             ResolutionPrompt::CopyTarget { .. } => ResolutionChoice::CopyTarget { target: None },
             ResolutionPrompt::CopyDividedTargets { original, .. } => {
                 let SpellKind::DividedCreatureDamage { assignments } = &original.kind else {

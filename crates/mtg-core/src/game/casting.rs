@@ -77,7 +77,7 @@ fn definition<'a>(
             timing,
             effect,
         } => {
-            if *timing == SpellTiming::Sorcery && !turns::sorcery_timing(s, actor) {
+            if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, spell) {
                 return Err(Error::Timing);
             }
             Ok((cost, effect, None))
@@ -189,9 +189,18 @@ pub(super) fn legal_targets(
 impl Game<'_> {
     pub fn modal_prompt(&self, actor: Player, spell: ObjectId) -> Result<ModalPrompt, Error> {
         self.require_priority(actor)?;
+        self.modal_prompt_in_window(actor, spell, false)
+    }
+
+    pub(super) fn modal_prompt_in_window(
+        &self,
+        actor: Player,
+        spell: ObjectId,
+        staged: bool,
+    ) -> Result<ModalPrompt, Error> {
         let (cost, modes) = modal_definition(self.definitions, &self.snapshot, actor, spell)?;
         let cost = permissions::spell_cost(self.definitions, &self.snapshot, actor, spell, cost)?;
-        if !can_pay(&cost, &self.snapshot.mana[actor.index()]) {
+        if !staged && !can_pay(&cost, &self.snapshot.mana[actor.index()]) {
             return Err(Error::Payment);
         }
         let modes = modes
@@ -224,11 +233,22 @@ impl Game<'_> {
         mode: usize,
     ) -> Result<CastPrompt, Error> {
         self.require_priority(actor)?;
+        self.mode_cast_prompt_in_window(actor, spell, mode, false)
+    }
+
+    pub(super) fn mode_cast_prompt_in_window(
+        &self,
+        actor: Player,
+        spell: ObjectId,
+        mode: usize,
+        staged: bool,
+    ) -> Result<CastPrompt, Error> {
         let (cost, modes) = modal_definition(self.definitions, &self.snapshot, actor, spell)?;
         let effect = modes.get(mode).ok_or(Error::Mode)?;
         let available = self.snapshot.mana[actor.index()];
         let cost = permissions::spell_cost(self.definitions, &self.snapshot, actor, spell, cost)?;
-        if !can_pay(&cost, &available) {
+        let mana_payable = can_pay(&cost, &available);
+        if !staged && !mana_payable {
             return Err(Error::Payment);
         }
         Ok(CastPrompt {
@@ -239,7 +259,7 @@ impl Game<'_> {
             spell,
             cost: cost.clone(),
             available,
-            mana_payable: true,
+            mana_payable,
             alternative: None,
             targets: legal_targets(
                 self.definitions,
@@ -251,6 +271,15 @@ impl Game<'_> {
     }
     pub fn cast_prompt(&self, actor: Player, spell: ObjectId) -> Result<CastPrompt, Error> {
         self.require_priority(actor)?;
+        self.cast_prompt_in_window(actor, spell, false)
+    }
+
+    pub(super) fn cast_prompt_in_window(
+        &self,
+        actor: Player,
+        spell: ObjectId,
+        staged: bool,
+    ) -> Result<CastPrompt, Error> {
         let s = &self.snapshot;
         let (printed, effect, alternative) = definition(self.definitions, s, actor, spell)?;
         let available = s.mana[actor.index()];
@@ -268,12 +297,18 @@ impl Game<'_> {
             self.definitions[&s.state.objects[&spell].card],
             Definition::ReplicateSpell { .. }
         ))
-        .then(|| phyrexian::prompt(&cost, available, life::payable(self.definitions, s, actor)))
+        .then(|| {
+            phyrexian::prompt(
+                &cost,
+                (!staged).then_some(available),
+                life::payable(self.definitions, s, actor),
+            )
+        })
         .flatten();
         let alternative = alternative
             .and_then(|c| alternative_prompt(self.definitions, s, actor, spell, c))
-            .filter(|_| can_pay(&alternative_mana, &available));
-        if !mana_payable && alternative.is_none() && phyrexian.is_none() {
+            .filter(|_| staged || can_pay(&alternative_mana, &available));
+        if !staged && !mana_payable && alternative.is_none() && phyrexian.is_none() {
             return Err(Error::Payment);
         }
         let targets = legal_targets(
@@ -288,7 +323,12 @@ impl Game<'_> {
             replicate: match &self.definitions[&s.state.objects[&spell].card] {
                 Definition::ReplicateSpell {
                     replicate: extra, ..
-                } => Some(replicate::prompt(&base, extra, modifiers, &available)),
+                } => Some(replicate::prompt(
+                    &base,
+                    extra,
+                    modifiers,
+                    (!staged).then_some(&available),
+                )),
                 _ => None,
             },
             actor,
@@ -317,7 +357,7 @@ fn modal_definition<'a>(
     else {
         return Err(Error::IllegalObject);
     };
-    if *timing == SpellTiming::Sorcery && !turns::sorcery_timing(s, actor) {
+    if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, spell) {
         return Err(Error::Timing);
     }
     Ok((cost, modes))
@@ -368,9 +408,7 @@ pub(super) fn cast_mode(
         wards,
     )?;
     triggers::spell_cast(defs, s, actor, object)?;
-    s.passes = 0;
-    state_based_actions(defs, s)?;
-    Ok(())
+    casting::finish_cast(defs, s)
 }
 pub(super) fn cast(
     defs: &Definitions,
@@ -433,9 +471,7 @@ pub(super) fn cast_paid(
         wards,
     )?;
     triggers::spell_cast(defs, s, actor, object)?;
-    s.passes = 0;
-    state_based_actions(defs, s)?;
-    Ok(())
+    casting::finish_cast(defs, s)
 }
 
 pub(super) fn pay_cost(
@@ -531,6 +567,59 @@ fn alternative_move(
         }
         _ => Err(Error::Payment),
     }
+}
+
+pub(super) fn announce(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    action: &Action,
+) -> Result<(), Error> {
+    match action {
+        Action::CastPaid {
+            spell,
+            target,
+            payment,
+        } => cast_paid(defs, s, actor, *spell, *target, payment),
+        Action::Cast {
+            spell,
+            target,
+            payment,
+        } => cast(defs, s, actor, *spell, *target, Some(payment), None),
+        Action::CastReplicate {
+            spell,
+            target,
+            times,
+            payment,
+        } => replicate::cast(defs, s, actor, *spell, *target, *times, payment),
+        Action::CastDividedDamage {
+            spell,
+            assignments,
+            payment,
+        } => divided::cast(defs, s, actor, *spell, assignments, payment),
+        Action::CastMode {
+            spell,
+            mode,
+            target,
+            payment,
+        } => cast_mode(defs, s, actor, *spell, *mode, *target, payment),
+        Action::CastAlternative {
+            spell,
+            target,
+            alternative,
+        } => cast(defs, s, actor, *spell, *target, None, Some(alternative)),
+        Action::CastSpell { spell, payment } => resolution::cast(defs, s, actor, *spell, payment),
+        _ => Err(Error::Choice),
+    }
+}
+
+pub(super) fn finish_cast(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
+    s.passes = 0;
+    // CR 704.4: a cast during resolution does not open an SBA window.
+    if s.resolving.is_none() {
+        state_based_actions(defs, s)?;
+    }
+    Ok(())
 }
 
 pub(super) fn move_to_stack(

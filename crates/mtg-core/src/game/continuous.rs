@@ -370,7 +370,10 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
                                     .objects
                                     .values()
                                     .filter(|o| {
-                                        o.zone == Zone::Graveyard && !o.token && !o.spell_copy
+                                        o.zone == Zone::Graveyard
+                                            && !o.token
+                                            && !o.spell_copy
+                                            && !o.card_copy
                                     })
                                     .flat_map(|o| state.faces(o).definition(defs).card_types())
                                     .collect::<BTreeSet<_>>()
@@ -464,6 +467,7 @@ pub(super) fn evaluate_state(
                 o.zone == Zone::Graveyard
                     && !o.token
                     && !o.spell_copy
+                    && !o.card_copy
                     && owner.is_none_or(|p| o.owner == p)
             })
             .flat_map(|o| types[&o.id].types.iter().copied())
