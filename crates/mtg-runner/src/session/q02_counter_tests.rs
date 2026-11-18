@@ -2,6 +2,9 @@
 use super::*;
 use mtg_core::{ObjectId as Id, Zone, Zone::*};
 
+#[path = "q02_replicate_divided_tests.rs"]
+mod replicate_divided;
+
 const DAZE: &str = "Daze";
 const NEGATION: &str = "Force of Negation";
 const WILL: &str = "Force of Will";
@@ -20,6 +23,28 @@ impl<'a> Fixture<'a> {
         life: [i32; 2],
         objects: Vec<SetupObject>,
     ) -> Self {
+        Self::with_source(
+            defs,
+            active,
+            life,
+            objects,
+            rules::Source {
+                engine: "project-original".into(),
+                revision: "Q02 counter decisions v1".into(),
+                file: file!().into(),
+                method: name.into(),
+                license: "project".into(),
+            },
+        )
+    }
+
+    fn with_source(
+        defs: &'a Definitions,
+        active: Player,
+        life: [i32; 2],
+        objects: Vec<SetupObject>,
+        source: rules::Source,
+    ) -> Self {
         let config = serde_json::from_str(include_str!(
             "../../../../fixtures/matches/forest-creatures.json"
         ))
@@ -34,14 +59,8 @@ impl<'a> Fixture<'a> {
         let case = rules::Case {
             schema: 5,
             flow: rules::Flow::Turns,
-            name: name.into(),
-            source: rules::Source {
-                engine: "project-original".into(),
-                revision: "Q02 counter decisions v1".into(),
-                file: file!().into(),
-                method: name.into(),
-                license: "project".into(),
-            },
+            name: source.method.clone(),
+            source,
             setup: Some(setup),
             opening: None,
             random_outcomes: vec![],
@@ -132,6 +151,10 @@ impl<'a> Fixture<'a> {
     }
 
     fn replay(&mut self) {
+        self.replay_to("Q02_COUNTER_EVIDENCE_DIR");
+    }
+
+    fn replay_to(&mut self, evidence_dir: &str) {
         // Finish the prepared game normally so the Session log can seal it.
         // Use passes outside mandatory choices and let the empty libraries end it.
         for _ in 0..60 {
@@ -165,7 +188,7 @@ impl<'a> Fixture<'a> {
         let serialized = serde_json::to_vec(&record).unwrap();
         rules::verify(&serde_json::from_slice(&serialized).unwrap(), defs).unwrap();
         assert_eq!(rules::execute(&record.case, defs).unwrap(), record);
-        if let Some(dir) = std::env::var_os("Q02_COUNTER_EVIDENCE_DIR") {
+        if let Some(dir) = std::env::var_os(evidence_dir) {
             let path = std::path::PathBuf::from(dir).join(format!("{}.json", record.case.name));
             std::fs::write(path, serialized).unwrap();
         }

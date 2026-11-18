@@ -21,6 +21,16 @@ fn exercise(
     choose: impl Fn(&Game<'_>, Player) -> Prompt,
     interact: impl Fn(&mut Harness<'_, FormState>),
 ) {
+    exercise_form(file, index, choose, interact, false);
+}
+
+fn exercise_form(
+    file: &str,
+    index: usize,
+    choose: impl Fn(&Game<'_>, Player) -> Prompt,
+    interact: impl Fn(&mut Harness<'_, FormState>),
+    announce: bool,
+) {
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../../fixtures")
         .join(file);
@@ -60,7 +70,12 @@ fn exercise(
         .with_context_setup(configure)
         .build_ui_state(
             |ui, s: &mut FormState| {
-                if let Some(intent) = s.form.show(ui, &s.frame, &s.prompt) {
+                let intent = if announce {
+                    s.form.show_staged(ui, &s.frame, &s.prompt)
+                } else {
+                    s.form.show(ui, &s.frame, &s.prompt)
+                };
+                if let Some(intent) = intent {
                     s.output = Some(intent);
                 }
             },
@@ -73,11 +88,24 @@ fn exercise(
         );
     h.run();
     interact(&mut h);
-    let Some(Intent::Submit(Response::Game(action))) = &h.state().output else {
-        panic!("form did not submit a game action: {file} at {index}")
-    };
-    assert_eq!(action, &expected.action);
-    game.act(actor, action).unwrap();
+    match &h.state().output {
+        Some(Intent::Query(mtg_runner::session::Query::ManaPayment { action, abilities }))
+            if announce =>
+        {
+            assert!(abilities.is_empty());
+            assert_eq!(
+                Some(action.as_ref().clone()),
+                expected.action.clone().with_mana_allocation([0; 6]),
+            );
+            game.mana_payment_prompt(actor, action, abilities).unwrap();
+            game.act(actor, &expected.action).unwrap();
+        }
+        Some(Intent::Submit(Response::Game(action))) => {
+            assert_eq!(action, &expected.action);
+            game.act(actor, action).unwrap();
+        }
+        _ => panic!("form did not submit a game action: {file} at {index}"),
+    }
 }
 fn click(h: &mut Harness<'_, FormState>, role: Role, label: &str) {
     h.get_by_role_and_label(role, label).click_accesskit();
@@ -291,6 +319,68 @@ fn replicate_count_updates_the_payment_before_committing_a_cast() {
             h.run();
             click(h, Role::Button, "Cast spell");
         },
+    );
+}
+
+#[test]
+fn q02_replicate_and_divided_forms_preserve_announcements_and_copy_choices() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
+    use mtg_core::ObjectId;
+    let resolution = |g: &Game<'_>, p| Prompt::Resolution(g.resolution_prompt(p).unwrap().unwrap());
+    let replicate = "replicate/consignTwoCopies.json";
+    exercise_form(
+        replicate,
+        5,
+        |g, p| Prompt::TargetedCast(g.cast_prompt_for_payment(p, ObjectId(3), true).unwrap()),
+        |h| {
+            click(h, Role::RadioButton, "Mishra's Bauble");
+            h.get_by_role_and_label(Role::SpinButton, "Additional copies (replicate)")
+                .set_value_accesskit(2.0);
+            h.run();
+            click(h, Role::Button, "Continue to payment");
+        },
+        true,
+    );
+    exercise(replicate, 8, resolution, |h| {
+        click(
+            h,
+            Role::RadioButton,
+            "Dragon's Rage Channeler — ability (#8)",
+        );
+        click(h, Role::Button, "Confirm copy target");
+    });
+    exercise(replicate, 9, resolution, |h| {
+        click(h, Role::RadioButton, "Keep the original target");
+        click(h, Role::Button, "Confirm copy target");
+    });
+    let divided = |g: &Game<'_>, p| {
+        Prompt::DividedDamage(
+            g.divided_damage_prompt_for_payment(p, ObjectId(1), true)
+                .unwrap(),
+        )
+    };
+    exercise_form(
+        "divided/pyroMana.json",
+        6,
+        divided,
+        |h| {
+            h.get_by_role_and_label(Role::SpinButton, "Craw Wurm")
+                .set_value_accesskit(4.0);
+            h.run();
+            click(h, Role::Button, "Continue to payment");
+        },
+        true,
+    );
+    exercise_form(
+        "divided/pyroZeroTargets.json",
+        0,
+        divided,
+        |h| {
+            click(h, Role::CheckBox, "Use alternative cost");
+            click(h, Role::RadioButton, "Lightning Bolt");
+            click(h, Role::Button, "Cast divided damage");
+        },
+        true,
     );
 }
 
