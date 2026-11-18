@@ -180,6 +180,11 @@ impl Deck {
                     }
                     if let Some(id) = &card.oracle_id {
                         let entry = identities.entry(id).or_insert((0, card));
+                        if entry.1.copy_limit != card.copy_limit {
+                            errors.push(format!(
+                                "{id}: inconsistent copy limits across catalog aliases"
+                            ));
+                        }
                         entry.0 += u64::from(*count);
                     } else {
                         errors.push(format!("{name}: Oracle identity missing"));
@@ -315,6 +320,42 @@ mod tests {
                 .contains("61 copies")
         );
     }
+    #[test]
+    fn unlimited_alias_cannot_bypass_another_alias_copy_limit() {
+        let card = Card {
+            oracle_id: Some("matching-identity".into()),
+            legacy_legal: Some(true),
+            copy_limit: None,
+            implementation: Implementation::Validated,
+        };
+        let catalog = Catalog {
+            cards: BTreeMap::from([
+                ("Front".into(), card.clone()),
+                (
+                    "Front // Back".into(),
+                    Card {
+                        copy_limit: Some(4),
+                        ..card
+                    },
+                ),
+            ]),
+        };
+        for list in [
+            "60 Front\nSideboard\n1 Front // Back",
+            "60 Front // Back\nSideboard\n1 Front",
+        ] {
+            let error = Deck::parse(list)
+                .unwrap()
+                .validate_for_play(&catalog)
+                .unwrap_err()
+                .to_string();
+            assert!(
+                error.contains("inconsistent copy limits across catalog aliases"),
+                "{error}"
+            );
+        }
+    }
+
     #[test]
     fn all_archived_featured_lists_parse() {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
