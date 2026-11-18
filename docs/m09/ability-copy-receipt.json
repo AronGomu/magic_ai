@@ -1,0 +1,315 @@
+{
+  "ticket": "M09",
+  "base_commit": "d5b73dec3b7eacea910ae6892bdeda11a573f583",
+  "tested_source": {
+    "commit": "c6cac4874f48065b4e997b4b9405db9ccc3f843a",
+    "crates_tree": "26f144bf4c59f977c8f9a555c101d098d01361fa",
+    "engine_source_hash": "39f96ef7e7b97696572a47a183fd423b90a4ff56d2b1b767a953feb5affe9827"
+  },
+  "rules_recording_schema": 59,
+  "case_schema": 5,
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/m09-ability-copy-FbE9vN",
+  "artifact_manifest": {
+    "path": "SHA256SUMS",
+    "sha256": "d3751b562161fd234245b229c30a911660e21e987733a467eebea7ab86f32623",
+    "bytes": 23717
+  },
+  "fixture_executable": {
+    "path": "final/ability-copy-test",
+    "sha256": "eb8035db177d0ed5bd0aaa45680eb93e754432490299730475ec0b40861f8f16",
+    "bytes": 77505200
+  },
+  "recordings": [
+    {
+      "recording": {
+        "path": "final/ability/ability-copy-template-countered-first.json",
+        "sha256": "d08a7e430f097ef0e33495d22d654a542193c46a02992638f9403e280a88fcd3",
+        "bytes": 93888
+      },
+      "definitions": {
+        "path": "final/ability/ability-copy-template-countered-first-definitions.json",
+        "sha256": "32b5e86c87bc5de51bc84b4a011d5f3a5ebf7852bdffc49a3d30989d57a55c51",
+        "bytes": 1683
+      },
+      "checkpoints": 8
+    },
+    {
+      "recording": {
+        "path": "final/ability/activated-copy-departed-source.json",
+        "sha256": "b9f5e9dd13ba3b1ba0155c90c5eee0291588e9be108df0c9ac86f5c9395d69b8",
+        "bytes": 364011
+      },
+      "definitions": {
+        "path": "final/ability/activated-copy-departed-source-definitions.json",
+        "sha256": "82109aaeefa05a0ecb4935be4b3acb8333418f332b3246750b6a81d2c3c16975",
+        "bytes": 3534
+      },
+      "checkpoints": 20
+    },
+    {
+      "recording": {
+        "path": "final/ability/activated-copy-live-source.json",
+        "sha256": "9fd580ab9b806135fe562d81f417ee8d68d2864251f8a070adcb7edd90925193",
+        "bytes": 288950
+      },
+      "definitions": {
+        "path": "final/ability/activated-copy-live-source-definitions.json",
+        "sha256": "82109aaeefa05a0ecb4935be4b3acb8333418f332b3246750b6a81d2c3c16975",
+        "bytes": 3534
+      },
+      "checkpoints": 16
+    },
+    {
+      "recording": {
+        "path": "final/ability/targeted-trigger-copies-and-ward.json",
+        "sha256": "bc5acb49f09bdcd9c671e030acd6ec391ef30832c768c0e710ce8a2e6c39ec83",
+        "bytes": 309838
+      },
+      "definitions": {
+        "path": "final/ability/targeted-trigger-copies-and-ward-definitions.json",
+        "sha256": "561f6ef5750bc9f97c73dac6c78ee17c92995dbcf679213f279ad8af3c6bbc80",
+        "bytes": 2843
+      },
+      "checkpoints": 21
+    },
+    {
+      "recording": {
+        "path": "final/ability/untargeted-activated-copy-and-independent-search.json",
+        "sha256": "d39f6eb478a641d6c3a9823f068c1193b8ba798ee4fd0d1daf6113fd89aa4935",
+        "bytes": 110801
+      },
+      "definitions": {
+        "path": "final/ability/untargeted-activated-copy-and-independent-search-definitions.json",
+        "sha256": "7bfd67cdb205b0be86328a92a59d8c21d5de27389e89d96fa69136798fd5a939",
+        "bytes": 603
+      },
+      "checkpoints": 12
+    },
+    {
+      "recording": {
+        "path": "final/ability/untargeted-trigger-copy-of-copy.json",
+        "sha256": "50e8d611c7ebc4a18bbb7368db78bb1c974ad7b4a2b2fd889cd904e9a4efafe7",
+        "bytes": 189381
+      },
+      "definitions": {
+        "path": "final/ability/untargeted-trigger-copy-of-copy-definitions.json",
+        "sha256": "32b5e86c87bc5de51bc84b4a011d5f3a5ebf7852bdffc49a3d30989d57a55c51",
+        "bytes": 1683
+      },
+      "checkpoints": 15
+    }
+  ],
+  "pinned_inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00"
+  },
+  "runs": {
+    "build": {
+      "command": "cargo build --locked --offline -j 1 -p mtg-runner",
+      "exit": 0,
+      "log": {
+        "path": "final/build.log",
+        "sha256": "8c233a54790c4800d3dd585436af679aa838da259bfdb129412e2d51cdb75cdc",
+        "bytes": 72
+      }
+    },
+    "core-replay": {
+      "command": "cargo test --locked --offline -j 1 --no-fail-fast -p mtg-core -p mtg-replay --lib -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "final/core-replay.log",
+        "sha256": "1e62809029c075683d47942d4ad7a6064ad177538684ed8bc4de7705dbe27dab",
+        "bytes": 32328
+      }
+    },
+    "fixtures": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-runner --no-fail-fast --test m09_ability_copy --test m09_stack_copy --test m09_card_copy --test m09_permanent_copy --test m08_watchers -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "final/fixtures.log",
+        "sha256": "daf8f1db3a1b72177c9c70e663b04dc1a53c28d01f891434576217de0e794d19",
+        "bytes": 3154
+      }
+    },
+    "fmt": {
+      "command": "cargo fmt --all --check",
+      "exit": 0,
+      "log": {
+        "path": "final/fmt.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "freeze": {
+      "command": "cp /home/aron/Projects/Magic_AI/target/debug/deps/m09_ability_copy-03f1e88b3bf8d9cd /home/aron/Projects/Magic_AI/artifacts/m09-ability-copy-FbE9vN/final/ability-copy-test",
+      "exit": 0,
+      "log": {
+        "path": "final/freeze.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "historical-compare": {
+      "command": "python3 /home/aron/Projects/Magic_AI/artifacts/m09-ability-copy-FbE9vN/compare.py /home/aron/Projects/Magic_AI/artifacts/m09-ability-copy-FbE9vN/final /home/aron/Projects/Magic_AI/artifacts/m09-permanent-copy-VvTof5/final-validation",
+      "exit": 0,
+      "log": {
+        "path": "final/historical-compare.log",
+        "sha256": "53b1254981f49b8af5083d942d946c46775f7594988bf42c6e6c53a88058d56d",
+        "bytes": 2888
+      }
+    },
+    "isolation": {
+      "command": "bash -c for\\ variable\\ in\\ DISPLAY\\ WAYLAND_DISPLAY\\ WAYLAND_SOCKET\\ XDG_RUNTIME_DIR\\;\\ do\\ \\[\\[\\ \\!\\ -v\\ \\$variable\\ \\]\\]\\ \\|\\|\\ exit\\ 1\\;\\ printf\\ \\\"%s\\ unset\\\\n\\\"\\ \\\"\\$variable\\\"\\;\\ done",
+      "exit": 0,
+      "log": {
+        "path": "final/isolation.log",
+        "sha256": "30b32f96b09273e103599a09ea64aa43216140f9924fd26996d052d8a57c2b73",
+        "bytes": 79
+      }
+    },
+    "pins": {
+      "command": "sha256sum Cargo.lock data/rules/MagicCompRules-20261106.txt data/oracle/oracle-cards-20261114220204.jsonl.gz",
+      "exit": 0,
+      "log": {
+        "path": "final/pins.log",
+        "sha256": "9b772ecdea63bc068a5b7c1d8bfa657eb84a18f32fe1da54b4407ee8e4b83498",
+        "bytes": 297
+      }
+    },
+    "release-probe": {
+      "command": "flock -n /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock true",
+      "exit": 0,
+      "log": {
+        "path": "final/release-probe.log",
+        "sha256": "c5a97d4bf6f4fa1a02622103c17d2a04de701e91f8382c442812797b5620ee47",
+        "bytes": 58
+      }
+    },
+    "repeat-compare": {
+      "command": "diff -rq /home/aron/Projects/Magic_AI/artifacts/m09-ability-copy-FbE9vN/final/ability /home/aron/Projects/Magic_AI/artifacts/m09-ability-copy-FbE9vN/final/repeat",
+      "exit": 0,
+      "log": {
+        "path": "final/repeat-compare.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "repeat": {
+      "command": "env MTG_M09_ABILITY_COPY_EVIDENCE=/home/aron/Projects/Magic_AI/artifacts/m09-ability-copy-FbE9vN/final/repeat /home/aron/Projects/Magic_AI/artifacts/m09-ability-copy-FbE9vN/final/ability-copy-test --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "final/repeat.log",
+        "sha256": "937051c4795653f4cab207df9756dc830efb8ca805700d9d41c8cf3f55c02370",
+        "bytes": 436
+      }
+    },
+    "source": {
+      "command": "git show -s --format=%H\\ %P HEAD",
+      "exit": 0,
+      "log": {
+        "path": "final/source.log",
+        "sha256": "b4ea9c0a37c789e64b48b70306422c2bb22f51eb430ee3a74a5059f9f9985f9a",
+        "bytes": 82
+      }
+    },
+    "strict-clippy": {
+      "command": "cargo clippy --locked --offline -j 1 --workspace --all-targets --features mtg-desktop/gui -- -D warnings",
+      "exit": 0,
+      "log": {
+        "path": "final/strict-clippy.log",
+        "sha256": "2398d7e7b383dead75bbe4ba0aeac69b4e762a098937a198a2acbb101b853eb0",
+        "bytes": 188
+      }
+    },
+    "toolchain": {
+      "command": "bash -c rustc\\ -Vv\\ \\&\\&\\ cargo\\ -V\\ \\&\\&\\ cargo\\ clippy\\ -V",
+      "exit": 0,
+      "log": {
+        "path": "final/toolchain.log",
+        "sha256": "119f8236ba2cbe0bc3077560ae13ae7a8ab3e891cc1dc08f0f5d933b7660e347",
+        "bytes": 304
+      }
+    }
+  },
+  "test_counts": {
+    "mtg-core": 300,
+    "mtg-replay": 26,
+    "runner-fixtures": 24
+  },
+  "serial_build": {
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "acquisition": {
+      "path": "build-lock.log",
+      "sha256": "5a4c9d42e1dac29fa89b922dc4f4cd06120f9336a8b8d09faa36e6a06a055258",
+      "bytes": 15
+    },
+    "concurrent_probe": {
+      "path": "held-probe.log",
+      "sha256": "e0341348f6d80df37586dc98265284f89659fffdba576a919f6797b0650fff58",
+      "bytes": 29
+    },
+    "release_probe": {
+      "command": "flock -n /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock true",
+      "exit": 0,
+      "log": {
+        "path": "final/release-probe.log",
+        "sha256": "c5a97d4bf6f4fa1a02622103c17d2a04de701e91f8382c442812797b5620ee47",
+        "bytes": 58
+      }
+    }
+  },
+  "headless": {
+    "environment_unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XDG_RUNTIME_DIR"
+    ],
+    "host_workspace_changes": false,
+    "host_focus_changes": false,
+    "global_input": false,
+    "desktop_gui_compile_checked": true
+  },
+  "history": {
+    "comparison_source": "/home/aron/Projects/Magic_AI/artifacts/m09-permanent-copy-VvTof5/final-validation",
+    "prior_m09_recordings_matched_except_schema_and_engine_hash": 16,
+    "card_copy_session_traces_byte_identical": 2,
+    "initial_check": {
+      "command": "cargo check --locked --offline -j 1 -p mtg-runner",
+      "exit": 0,
+      "log": {
+        "path": "initial-check.log",
+        "sha256": "03e069e1158f752985c9c9f8d9fcca74c37fcbbccf2bdd12d18cdbd00e57c3db",
+        "bytes": 636
+      }
+    },
+    "initial_three_fixtures": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-runner --test m09_ability_copy -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "initial-fixtures.log",
+        "sha256": "69eceaefdfa8981e121eb0782f0d9ee1ae20bc8b8d3a1bdf41585f1f9ef9663b",
+        "bytes": 1113
+      }
+    },
+    "fetch_fixture_attempt": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-runner --test m09_ability_copy -- --test-threads=1",
+      "exit": 101,
+      "log": {
+        "path": "fetch-fixture.log",
+        "sha256": "8f8a6ea8d879f917e9fbfab2dedd2058ba201719e715e166500530eb581ab675",
+        "bytes": 1778
+      },
+      "disposition": "The fixture expected a decision for mandatory shuffle. The engine executes that instruction automatically. The corrected fixture observes the continuation ending after each search."
+    },
+    "validation_before_stack_labels": {
+      "path": "before-stack-labels/source.log",
+      "sha256": "44cd2418648f7f3975a3ae5b00658da35584dea0127335de83af6dd3d3aa3d69",
+      "bytes": 82
+    }
+  },
+  "native_comparison": "Pending fresh native translations for the project-original ability copy fixtures. Prior skipped cases, discrepancy reports and authoritative-zone diagnosis retain their dispositions.",
+  "interactive_desktop_acceptance": "Pending",
+  "qualification_credit": "None"
+}

@@ -109,6 +109,11 @@ pub enum Instruction {
         count: u16,
         may_choose_new_targets: bool,
     },
+    CopyAbility {
+        target: ObjectId,
+        count: u16,
+        may_choose_new_targets: bool,
+    },
     /// Count on resolution, then damage both players before any SBA/priority.
     DamageEachPlayerForNonbasicLands {
         amount_per_land: u16,
@@ -773,7 +778,8 @@ impl<'a> Game<'a> {
                 remaining,
                 card,
             } => {
-                let source = targeting::Source::card(self.definitions, actor, card);
+                let source =
+                    stack_copy::source(self.definitions, &self.snapshot, actor, original, card);
                 if matches!(original.kind, SpellKind::DividedCreatureDamage { .. }) {
                     ResolutionPrompt::CopyDividedTargets {
                         actor,
@@ -797,7 +803,18 @@ impl<'a> Game<'a> {
                             &self.snapshot,
                             &source,
                             effect,
-                        ),
+                        )
+                        .into_iter()
+                        .filter(|target| {
+                            stack_copy::permits_retarget(
+                                &self.snapshot,
+                                original,
+                                actor,
+                                effect,
+                                *target,
+                            )
+                        })
+                        .collect(),
                     }
                 }
             }
@@ -1153,12 +1170,24 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     without_mana_cost,
                 })
             }
-            Some(Instruction::CopyInstantOrSorcery {
-                target,
-                count,
-                may_choose_new_targets,
-            }) => {
-                let Some((original, card)) = stack_copy::instant_or_sorcery(defs, s, target) else {
+            Some(
+                instruction @ (Instruction::CopyInstantOrSorcery {
+                    target,
+                    count,
+                    may_choose_new_targets,
+                }
+                | Instruction::CopyAbility {
+                    target,
+                    count,
+                    may_choose_new_targets,
+                }),
+            ) => {
+                let template = if matches!(instruction, Instruction::CopyAbility { .. }) {
+                    stack_copy::ability(s, target)
+                } else {
+                    stack_copy::instant_or_sorcery(defs, s, target)
+                };
+                let Some((original, card)) = template else {
                     continue;
                 };
                 if count == 0 {

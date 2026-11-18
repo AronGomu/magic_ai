@@ -82,7 +82,9 @@ fn public_and_hand_names(frame: &Frame) -> BTreeMap<ObjectId, String> {
             result.insert(o.id, o.card.clone());
         }
         for s in &game.stack {
-            result.entry(s.object).or_insert_with(|| spell_name(s));
+            result
+                .entry(s.object)
+                .or_insert_with(|| format!("{} (#{})", spell_name(s), s.object.0));
         }
     }
     result
@@ -138,6 +140,9 @@ fn spell_name(s: &Spell) -> String {
         | SpellKind::TargetedTrigger { source_card, .. }
         | SpellKind::PendingTargetedTrigger { source_card, .. } => {
             format!("{source_card} — ability")
+        }
+        SpellKind::TargetedAbility { source_card, .. } | SpellKind::Ability { source_card, .. } => {
+            format!("{source_card} — activated ability")
         }
         _ => "Stack object".into(),
     }

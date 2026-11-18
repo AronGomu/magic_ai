@@ -8,6 +8,7 @@ Status: proposed; missing or partial reusable behavior, not a claim that every b
 
 The [instant and sorcery stack-copy slice](../../docs/m09/STACK_COPY.md) records the implemented boundary, exact validation, and remaining obligations.
 The [permanent-copy provenance slice](../../docs/m09/PERMANENT_COPY.md) records supported entry and in-place copies, control and Class state, and the remaining comparison gaps.
+The [ability-copy slice](../../docs/m09/ABILITY_COPY.md) records supported activated and triggered copies, inherited source qualities, and the remaining scope.
 
 ## Acceptance criteria
 

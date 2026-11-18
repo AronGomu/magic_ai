@@ -831,6 +831,10 @@ pub(crate) fn details(
                     | SpellKind::TriggeredAbility { source_card, .. } => {
                         format!("{source_card} — triggered ability")
                     }
+                    SpellKind::TargetedAbility { source_card, .. }
+                    | SpellKind::Ability { source_card, .. } => {
+                        format!("{source_card} — activated ability")
+                    }
                     _ => card.map(str::to_string).unwrap_or_else(|| "Ability".into()),
                 };
                 egui::Frame::new()
@@ -839,7 +843,15 @@ pub(crate) fn details(
                     .corner_radius(6)
                     .show(ui, |ui| {
                         ui.label(RichText::new(name).strong());
-                        ui.label(player(spell.controller));
+                        if spell.kind.is_ability() {
+                            ui.label(format!(
+                                "{} · #{}",
+                                player(spell.controller),
+                                spell.object.0
+                            ));
+                        } else {
+                            ui.label(player(spell.controller));
+                        }
                     });
             }
             ui.add_space(18.0);
