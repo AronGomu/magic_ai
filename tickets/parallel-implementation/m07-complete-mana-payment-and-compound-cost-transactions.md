@@ -33,6 +33,11 @@ uses the shared payment flow from ordinary targeted, modal, divided-damage
 and replicate spell forms. It links the revision and actor checks and
 app-local evidence for preserving each announcement through funding.
 
+The [targeted bot continuation](../../docs/m07/TARGETED_BOT_FUNDING.md)
+extends bounded Generalist funding to the same four cast forms. It binds
+the actor-visible choices, exact transaction, fallback and replay to
+project-original headless evidence.
+
 ## Blocked by
 
 - [Q01 — qualification audit](q01-audit-qualification-gaps-in-the-featured-izzet-matchup.md)

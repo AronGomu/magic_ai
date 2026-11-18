@@ -84,7 +84,11 @@ fn finish_choice(
     };
     let choice = match choice {
         Choice::ModalCast(id) => choose(
-            Prompt::Modal(&game.modal_prompt(actor, id).map_err(|e| e.to_string())?),
+            Prompt::Modal(
+                &game
+                    .modal_prompt_for_payment(actor, id, announce)
+                    .map_err(|e| e.to_string())?,
+            ),
             budget,
         )?,
         other => other,
@@ -93,7 +97,7 @@ fn finish_choice(
         Choice::DividedDamageCast(id) => choose(
             Prompt::DividedDamage(
                 &game
-                    .divided_damage_prompt(actor, id)
+                    .divided_damage_prompt_for_payment(actor, id, announce)
                     .map_err(|e| e.to_string())?,
             ),
             budget,
@@ -102,7 +106,7 @@ fn finish_choice(
             Prompt::ModeCast {
                 mode,
                 cast: &game
-                    .mode_cast_prompt(actor, spell, mode)
+                    .mode_cast_prompt_for_payment(actor, spell, mode, announce)
                     .map_err(|e| e.to_string())?,
             },
             budget,
@@ -160,7 +164,11 @@ fn finish_choice(
             budget,
         )?,
         Choice::TargetedCast(id) => choose(
-            Prompt::TargetedCast(&game.cast_prompt(actor, id).map_err(|e| e.to_string())?),
+            Prompt::TargetedCast(
+                &game
+                    .cast_prompt_for_payment(actor, id, announce)
+                    .map_err(|e| e.to_string())?,
+            ),
             budget,
         )?,
         Choice::CreatureCast(id) => choose(

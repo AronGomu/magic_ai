@@ -11,11 +11,10 @@ pub struct WorkBudget {
     pub remaining: u64,
 }
 impl WorkBudget {
+    pub const EXHAUSTED: &'static str = "policy work budget exhausted";
+
     pub fn spend(&mut self, units: u64) -> Result<(), &'static str> {
-        self.remaining = self
-            .remaining
-            .checked_sub(units)
-            .ok_or("policy work budget exhausted")?;
+        self.remaining = self.remaining.checked_sub(units).ok_or(Self::EXHAUSTED)?;
         Ok(())
     }
 }

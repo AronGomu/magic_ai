@@ -77,6 +77,92 @@ pub(crate) enum FundingMode {
     Announce,
 }
 
+fn announce_cast_payment(
+    cost: &ManaCost,
+    available: [u16; 6],
+    mana_payable: bool,
+    phyrexian: Option<&PhyrexianPrompt>,
+    alternative: Option<&AlternativePrompt>,
+    budget: &mut WorkBudget,
+) -> Result<CastPayment, String> {
+    budget.spend(1)?;
+    if !mana_payable {
+        if let Some(phyrexian) = phyrexian {
+            budget.spend(10)?;
+            let mut remaining = phyrexian.maximum_life_symbols;
+            let mut life_symbols = [0; 5];
+            // Prefer symbols that the existing pool cannot cover. Announce
+            // the life choice before the host tries any mana abilities.
+            for i in 0..5 {
+                let surplus = available[i].saturating_sub(cost.required[i]);
+                let unpaid = cost.phyrexian[i].saturating_sub(surplus);
+                life_symbols[i] = remaining.min(u32::from(unpaid)) as u16;
+                remaining -= u32::from(life_symbols[i]);
+            }
+            for (symbols, printed) in life_symbols.iter_mut().zip(cost.phyrexian) {
+                let extra = remaining.min(u32::from(printed - *symbols));
+                *symbols += extra as u16;
+                remaining -= extra;
+            }
+            if life_symbols != [0; 5] {
+                return Ok(CastPayment::Phyrexian {
+                    life_symbols,
+                    payment: [0; 6],
+                });
+            }
+        }
+        if let Some(alternative) = alternative {
+            let alternative = match alternative {
+                AlternativePrompt::ExileCard { candidates, .. } => AlternativePayment::ExileCard {
+                    card: *candidates.first().ok_or("no exile candidate")?,
+                },
+                AlternativePrompt::ReturnLand { candidates } => AlternativePayment::ReturnLand {
+                    land: *candidates.first().ok_or("no return-land candidate")?,
+                },
+            };
+            return Ok(CastPayment::AlternativeAndMana {
+                alternative,
+                payment: [0; 6],
+            });
+        }
+    }
+    Ok(CastPayment::Mana([0; 6]))
+}
+
+fn targeted_action(
+    view: &View,
+    prompt: &CastPrompt,
+    funding: FundingMode,
+    budget: &mut WorkBudget,
+) -> Result<Action, String> {
+    if funding != FundingMode::Announce {
+        return DamagePolicy.cast(view, prompt, budget);
+    }
+    let spell = prompt.spell;
+    let target = DamagePolicy::target(view, prompt, budget)?;
+    Ok(
+        match announce_cast_payment(
+            &prompt.cost,
+            prompt.available,
+            prompt.mana_payable,
+            prompt.phyrexian.as_ref(),
+            prompt.alternative.as_ref(),
+            budget,
+        )? {
+            CastPayment::Mana(payment) => Action::Cast {
+                spell,
+                target,
+                payment,
+            },
+            payment => Action::CastPaid {
+                spell,
+                target,
+                payment,
+            },
+        },
+    )
+}
+
 pub struct ControlledPolicy {
     sacrifice_abilities: std::collections::BTreeMap<String, SacrificeAbility>,
     subtypes: std::collections::BTreeMap<String, std::collections::BTreeSet<String>>,
@@ -792,7 +878,16 @@ impl ControlledPolicy {
                 if assignments.len() < usize::from(p.minimum_targets) {
                     return Ok(Choice::Action(Action::Pass));
                 }
-                let payment = if p.mana_payable {
+                let payment = if funding == FundingMode::Announce {
+                    announce_cast_payment(
+                        &p.cost,
+                        p.available,
+                        p.mana_payable,
+                        p.phyrexian.as_ref(),
+                        p.alternative.as_ref(),
+                        budget,
+                    )?
+                } else if p.mana_payable {
                     CastPayment::Mana(payment(&p.cost, p.available, budget)?)
                 } else if p.phyrexian.is_some() {
                     budget.spend(if p.cost.has_hybrid() { 1024 } else { 18 })?;
@@ -869,19 +964,11 @@ impl ControlledPolicy {
                 if filtered.targets.is_empty() {
                     Action::Pass
                 } else {
-                    let Action::Cast {
-                        spell,
-                        target,
-                        payment,
-                    } = DamagePolicy.cast(view, &filtered, budget)?
-                    else {
-                        return Err("unexpected modal payment".into());
-                    };
                     Action::CastMode {
-                        spell,
+                        spell: cast.spell,
                         mode,
-                        target,
-                        payment,
+                        target: DamagePolicy::target(view, &filtered, budget)?,
+                        payment: allocate(&cast.cost, cast.available, budget)?,
                     }
                 }
             }
@@ -1015,7 +1102,7 @@ impl ControlledPolicy {
                     .find(|o| o.id == p.spell)
                     .map(|o| o.card.as_str());
                 if spell_name.is_some_and(|name| self.auras.contains(name)) {
-                    return Ok(Choice::Action(DamagePolicy.cast(view, p, budget)?));
+                    return Ok(Choice::Action(targeted_action(view, p, funding, budget)?));
                 }
                 let allow_friendly =
                     spell_name.is_some_and(|name| self.friendly_bounce.contains(name));
@@ -1056,7 +1143,7 @@ impl ControlledPolicy {
                 if filtered.targets.is_empty() {
                     Action::Pass
                 } else {
-                    let action = DamagePolicy.cast(view, &filtered, budget)?;
+                    let action = targeted_action(view, &filtered, funding, budget)?;
                     if let (Some(replicate), Action::Cast { spell, target, .. }) =
                         (&filtered.replicate, &action)
                     {
@@ -1070,7 +1157,7 @@ impl ControlledPolicy {
                             spell: *spell,
                             target: *target,
                             times,
-                            payment: payment(&cost, filtered.available, budget)?,
+                            payment: allocate(&cost, filtered.available, budget)?,
                         }
                     } else {
                         action
