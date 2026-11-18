@@ -429,9 +429,21 @@ pub(super) fn queue(
     controller: Player,
     instructions: Vec<Instruction>,
 ) -> Result<(), Error> {
+    let trigger = new_trigger(s, source, source_card, controller, instructions)?;
+    s.waiting_triggers.push(trigger);
+    Ok(())
+}
+
+pub(super) fn new_trigger(
+    s: &mut Snapshot,
+    source: ObjectId,
+    source_card: String,
+    controller: Player,
+    instructions: Vec<Instruction>,
+) -> Result<Spell, Error> {
     let identity = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
-    s.waiting_triggers.push(Spell {
+    Ok(Spell {
         object: identity,
         controller,
         kind: SpellKind::TriggeredAbility {
@@ -439,8 +451,7 @@ pub(super) fn queue(
             source_card,
             instructions,
         },
-    });
-    Ok(())
+    })
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -515,6 +526,9 @@ pub(super) fn prepare(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error>
     loop {
         if !drain_ordered(defs, s) {
             break;
+        }
+        if s.waiting_triggers.is_empty() {
+            s.waiting_triggers = std::mem::take(&mut s.next_trigger_batch);
         }
         let Some(actor) = ordering_actor(s) else {
             break;
@@ -637,7 +651,25 @@ fn drain_ordered(defs: &Definitions, s: &mut Snapshot) -> bool {
             // No legal choices: remove the trigger, retaining the level gained.
             s.ordered_triggers.pop_front();
         } else {
-            s.stack.push(s.ordered_triggers.pop_front().unwrap());
+            let trigger = s.ordered_triggers.pop_front().unwrap();
+            // A preselected target (such as the sole random opponent) still
+            // has to be legal when the trigger is put on the stack.
+            if let SpellKind::TargetedTrigger {
+                target: Some(target),
+                effect,
+                ..
+            } = &trigger.kind
+                && !spell_target(
+                    defs,
+                    s,
+                    &targeting::Source::stack(defs, s, &trigger),
+                    effect,
+                    *target,
+                )
+            {
+                continue;
+            }
+            s.stack.push(trigger);
         }
     }
     true
@@ -707,7 +739,8 @@ pub(super) fn choose_target(
         target,
         effect,
     };
-    s.stack.push(trigger);
+    let wards = targeting::wards(defs, s, actor, target);
+    targeting::stack(s, trigger, wards)?;
     s.passes = 0;
     Ok(())
 }

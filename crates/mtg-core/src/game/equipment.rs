@@ -11,10 +11,11 @@ pub struct EquipPrompt {
 }
 pub(super) fn can_attach(
     defs: &Definitions,
-    state: &State,
+    s: &Snapshot,
     source: ObjectId,
     target: ObjectId,
 ) -> bool {
+    let state = &s.state;
     source != target
         && state.objects.get(&source).is_some_and(|o| {
             o.zone == Zone::Battlefield
@@ -27,12 +28,44 @@ pub(super) fn can_attach(
                     .unwrap_or_else(|| matches!(defs[&o.card], Definition::Equipment { .. }))
         })
         && creature_stats(defs, state, target).is_some()
+        && targeting::protections(
+            defs,
+            s,
+            Target::Object(target),
+            &continuous::colors(defs, state, source),
+        )
+        .next()
+        .is_none()
 }
-pub(super) fn attach(defs: &Definitions, s: &mut Snapshot, source: ObjectId, target: ObjectId) {
-    if can_attach(defs, &s.state, source, target) {
-        continuous::attachment_timestamp(s, source);
-        s.state.objects.get_mut(&source).unwrap().attached_to = Some(target);
+pub(super) fn attach(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    source: ObjectId,
+    target: ObjectId,
+) -> bool {
+    if !can_attach(defs, s, source, target) {
+        return false;
     }
+    continuous::attachment_timestamp(s, source);
+    s.state.objects.get_mut(&source).unwrap().attached_to = Some(target);
+    true
+}
+
+fn equip_target(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    source: ObjectId,
+    target: ObjectId,
+) -> bool {
+    can_attach(defs, s, source, target)
+        && s.state.objects[&target].controller == actor
+        && targeting::permits(
+            defs,
+            s,
+            &targeting::Source::object(defs, s, actor, source),
+            Target::Object(target),
+        )
 }
 pub(super) fn prune(defs: &Definitions, s: &mut Snapshot) -> bool {
     let invalid: Vec<_> = s
@@ -41,7 +74,7 @@ pub(super) fn prune(defs: &Definitions, s: &mut Snapshot) -> bool {
         .values()
         .filter_map(|o| {
             o.attached_to
-                .filter(|target| !can_attach(defs, &s.state, o.id, *target))
+                .filter(|target| !can_attach(defs, s, o.id, *target))
                 .map(|_| o.id)
         })
         .collect();
@@ -67,23 +100,11 @@ impl Game<'_> {
                 .snapshot
                 .state
                 .objects
-                .values()
-                .filter(|o| {
-                    o.controller == actor
-                        && targeting::permits(
-                            self.definitions,
-                            &self.snapshot,
-                            &targeting::Source::object(
-                                self.definitions,
-                                &self.snapshot,
-                                actor,
-                                source,
-                            ),
-                            Target::Object(o.id),
-                        )
-                        && can_attach(self.definitions, &self.snapshot.state, source, o.id)
+                .keys()
+                .copied()
+                .filter(|target| {
+                    equip_target(self.definitions, &self.snapshot, actor, source, *target)
                 })
-                .map(|o| o.id)
                 .collect(),
         })
     }
@@ -118,15 +139,7 @@ pub(super) fn activate(
     payment: &[u16; 6],
 ) -> Result<(), Error> {
     let cost = equip_cost(defs, s, actor, source)?;
-    if !can_attach(defs, &s.state, source, target)
-        || s.state.objects[&target].controller != actor
-        || !targeting::permits(
-            defs,
-            s,
-            &targeting::Source::object(defs, s, actor, source),
-            Target::Object(target),
-        )
-    {
+    if !equip_target(defs, s, actor, source, target) {
         return Err(Error::Target);
     }
     validate_payment(cost, payment, &s.mana[actor.index()])?;

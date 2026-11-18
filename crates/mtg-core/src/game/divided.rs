@@ -164,15 +164,25 @@ pub(super) fn cast(
     if !assignments.is_empty() && sum != u32::from(*amount) {
         return Err(Error::Choice);
     }
+    let wards = targeting::wards(
+        defs,
+        s,
+        actor,
+        assignments.iter().map(|a| Target::Object(a.target)),
+    );
     casting::pay_cost(defs, s, actor, spell, cost, alternative.as_ref(), payment)?;
     let object = casting::move_to_stack(defs, s, actor, spell)?;
-    s.stack.push(Spell {
-        object,
-        controller: actor,
-        kind: SpellKind::DividedCreatureDamage {
-            assignments: assignments.to_vec(),
+    targeting::stack(
+        s,
+        Spell {
+            object,
+            controller: actor,
+            kind: SpellKind::DividedCreatureDamage {
+                assignments: assignments.to_vec(),
+            },
         },
-    });
+        wards,
+    )?;
     triggers::spell_cast(defs, s, actor, object)?;
     s.passes = 0;
     state_based_actions(defs, s)?;

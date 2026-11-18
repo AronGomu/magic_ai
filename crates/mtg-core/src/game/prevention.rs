@@ -133,6 +133,7 @@ pub(super) fn retain_departed_sources(s: &mut Snapshot) {
         .iter()
         .chain(&s.waiting_triggers)
         .chain(&s.ordered_triggers)
+        .chain(&s.next_trigger_batch)
         .chain(s.resolving.iter().map(|r| &r.spell))
         .filter_map(|spell| spell.kind.source())
         .chain(s.delayed_triggers.iter().map(|trigger| trigger.source))
@@ -296,6 +297,26 @@ impl Packet<'_> {
                 description,
                 adjustment,
             );
+        }
+        if !self.unpreventable {
+            let (source, label) = match self.damage.target {
+                Target::Object(id) => (id, s.state.objects[&id].card.as_str()),
+                Target::Player(_) => (self.source.object, "Player"),
+            };
+            for (ability, _) in
+                targeting::protections(defs, s, self.damage.target, &self.source.colors).enumerate()
+            {
+                add(
+                    ReplacementId {
+                        source,
+                        ability: s.damage_prevention.len() + temporary.len() + ability,
+                        temporary: true,
+                    },
+                    label,
+                    "Prevent damage from a source matching protection".into(),
+                    Adjustment::PreventAll,
+                );
+            }
         }
         candidates.sort_by_key(|c| c.option.id);
         candidates

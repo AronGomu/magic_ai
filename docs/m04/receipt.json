@@ -1,0 +1,254 @@
+{
+  "base": "ffb1b87c097d7d3864a74c1a7985521afa1a6e4d",
+  "evidence_root": "/home/aron/.t3/worktrees/Magic_AI/t3-5c0d24f3-4a280b76107b59e3/artifacts/m04",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+  "environment": {
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET"
+    ],
+    "gui_runtime": false,
+    "target_dir": "/home/aron/Projects/Magic_AI/target"
+  },
+  "rules": {
+    "path": "data/rules/MagicCompRules-20261106.txt",
+    "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+  },
+  "oracle": {
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "reference_oracle_ids": {
+      "Gilded Drake": "7f06c098-6482-4bf3-a9a1-110d6d5b5703",
+      "Cori-Steel Cutter": "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+      "Pyrokinesis": "d001febc-d511-4e65-a631-91dc9415056b",
+      "Waterfall Aerialist": "736026b2-84d4-4452-ae0d-5d1b0af0a400",
+      "White Knight": "ddb021df-ae4a-4ac1-8353-d0b375761714"
+    }
+  },
+  "source_manifest": {
+    "path": "final/source-sha256.txt",
+    "sha256": "0d9cfce9ed16023e0a5e54c9a317b617a4bcf55393fff3576f9fbf8c6546a391",
+    "verification_exit": 0
+  },
+  "recording_schema": 51,
+  "engine_source_hash": "f81d53e98b0337f29fc4a68202d00a9de43e9b09f9533cb99cf8b8a14b5a88be",
+  "m04_fixture_content_hash": "4ed3e1930ca0b75537bdffd41978f9f1e65734ef6737adc0b82728cfafaa464c",
+  "recordings": {
+    "m04-ward-One-pay-false.json": {
+      "sha256": "557c7caf03a048ffdd96a7952707cd9d09bce043e8d1e5f6e6e1ea5fde5745d2",
+      "checkpoints": 6
+    },
+    "m04-ward-One-pay-true.json": {
+      "sha256": "16fb09c382df504b60403ce1498a391467c0bbc9f04a59da5c6a72792c236eb7",
+      "checkpoints": 9
+    },
+    "m04-ward-Two-pay-false.json": {
+      "sha256": "209aa355ebaf74e8c76e5638e9480cae52bee3af89b1d5b2236844ad58c394f1",
+      "checkpoints": 6
+    },
+    "m04-ward-Two-pay-true.json": {
+      "sha256": "8bbc3d35c4263cf23f0f69c280101f9ae02264ff376aad022a0c628301319220",
+      "checkpoints": 9
+    }
+  },
+  "m01_regressions": {
+    "m01-session/One": {
+      "equal_recording_sha256": "1c45cd8c8bdc5f98fb182958d163393c10492c832a9cf2c802e28a4f9f0dee32",
+      "counts": {
+        "rejected_target_and_stale_pairs": 2,
+        "restricted_choices": 2
+      }
+    },
+    "m01-session/Two": {
+      "equal_recording_sha256": "1c45cd8c8bdc5f98fb182958d163393c10492c832a9cf2c802e28a4f9f0dee32",
+      "counts": {
+        "rejected_target_and_stale_pairs": 2,
+        "restricted_choices": 2
+      }
+    },
+    "m01-live": {
+      "equal_recording_sha256": "1c45cd8c8bdc5f98fb182958d163393c10492c832a9cf2c802e28a4f9f0dee32",
+      "counts": {
+        "rejected_target_and_stale_pairs": 2,
+        "restricted_choices": 2
+      }
+    }
+  },
+  "validation": {
+    "rust-replay": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-core",
+        "-p",
+        "mtg-cards",
+        "-p",
+        "mtg-policy",
+        "-p",
+        "mtg-replay"
+      ],
+      "exit": 0,
+      "passed": 562,
+      "ignored": 0,
+      "log": "final/rust-replay.log",
+      "sha256": "e02b2f0c9bb629b78608c60301487afc29ecfd4bed04e28ecb59dd98bcdb9bfd"
+    },
+    "sessions": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "m04_session",
+        "--test",
+        "decision_contract",
+        "--test",
+        "m01_session"
+      ],
+      "exit": 0,
+      "passed": 3,
+      "ignored": 0,
+      "log": "final/sessions.log",
+      "sha256": "7e19ef45a271e72dfc3ccd0d872d0d36847c69fcd7587bab3b88a967544e881b"
+    },
+    "desktop": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-desktop",
+        "--no-default-features",
+        "--lib",
+        "--test",
+        "m01_live",
+        "--test",
+        "live"
+      ],
+      "exit": 0,
+      "passed": 19,
+      "ignored": 16,
+      "log": "final/desktop.log",
+      "sha256": "bb23af82fec676a583fffff9b280325619641b6efb19b09f4b1a5bed6d06a950"
+    },
+    "fmt": {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit": 0,
+      "passed": 0,
+      "ignored": 0,
+      "log": "final/fmt.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clippy": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "passed": 0,
+      "ignored": 0,
+      "log": "final/clippy.log",
+      "sha256": "457a1d930c5da4d53465897c48d6ab1fdc531d0486095790d4b10d340d050d27"
+    }
+  },
+  "preserved_earlier_attempts": {
+    "core-targeting-01": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-core",
+        "game::targeting::tests"
+      ],
+      "exit": 0,
+      "passed": 25,
+      "ignored": 0,
+      "log": "core-targeting-01.log",
+      "sha256": "d204d03eb09825bd3a33a9f67899e10675a542d924250a7ecbad16fe6e0cd84d"
+    },
+    "rust-replay-01": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-core",
+        "-p",
+        "mtg-policy",
+        "-p",
+        "mtg-cards",
+        "-p",
+        "mtg-replay"
+      ],
+      "exit": 0,
+      "passed": 561,
+      "ignored": 0,
+      "log": "rust-replay-01.log",
+      "sha256": "3589b57f22e9a6289eea4f5e1e78b6293fbf1ac83975ca18accd178fe967a9e9"
+    },
+    "session-01": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "m04_session",
+        "--test",
+        "decision_contract"
+      ],
+      "exit": 101,
+      "passed": 1,
+      "ignored": 0,
+      "log": "session-01.log",
+      "sha256": "c33b8e89209781d1f834010ad67d6ed0f9ed28471143e9e320556951bad257bb",
+      "test_source": "session-01-test.rs",
+      "test_source_sha256": "5a6872ae1b68d35a499ede2d09e45c63e86a52d2135f35d7a6d4f7837038cde7",
+      "disposition": "Fixture assumed the resolving ward ability had already left the top of the stack. The corrected test checks that the taxed spell remains beneath it."
+    }
+  },
+  "build": {
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "release_probe_exit": 0
+  }
+}

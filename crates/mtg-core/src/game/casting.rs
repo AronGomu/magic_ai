@@ -322,6 +322,7 @@ pub(super) fn cast_mode(
     ) {
         return Err(Error::Target);
     }
+    let wards = targeting::wards(defs, s, actor, [target]);
     pay_cost(
         defs,
         s,
@@ -332,15 +333,19 @@ pub(super) fn cast_mode(
         &CastPayment::Mana(*payment),
     )?;
     let object = casting::move_to_stack(defs, s, actor, spell)?;
-    s.stack.push(Spell {
-        object,
-        controller: actor,
-        kind: SpellKind::Modal {
-            mode,
-            target,
-            effect: effect.clone(),
+    targeting::stack(
+        s,
+        Spell {
+            object,
+            controller: actor,
+            kind: SpellKind::Modal {
+                mode,
+                target,
+                effect: effect.clone(),
+            },
         },
-    });
+        wards,
+    )?;
     triggers::spell_cast(defs, s, actor, object)?;
     s.passes = 0;
     state_based_actions(defs, s)?;
@@ -390,16 +395,21 @@ pub(super) fn cast_paid(
     ) {
         return Err(Error::Target);
     }
+    let wards = targeting::wards(defs, s, actor, [target]);
     pay_cost(defs, s, actor, spell, cost, alternative_cost, payment)?;
     let object = casting::move_to_stack(defs, s, actor, spell)?;
-    s.stack.push(Spell {
-        object,
-        controller: actor,
-        kind: SpellKind::Targeted {
-            target,
-            effect: effect.clone(),
+    targeting::stack(
+        s,
+        Spell {
+            object,
+            controller: actor,
+            kind: SpellKind::Targeted {
+                target,
+                effect: effect.clone(),
+            },
         },
-    });
+        wards,
+    )?;
     triggers::spell_cast(defs, s, actor, object)?;
     s.passes = 0;
     state_based_actions(defs, s)?;
