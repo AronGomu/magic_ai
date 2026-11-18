@@ -53,6 +53,7 @@ const RIGHT: &str = "Linen Sentry";
 const TARGETED: &str = "Chromatic Gauge";
 const MODAL: &str = "Beacon Relay";
 const DIVIDED: &str = "Forking Flare";
+const ZERO_DIVIDED: &str = "Falling Sparks";
 const REPLICATE: &str = "Pulse Array";
 
 fn red(n: u16) -> [u16; 6] {
@@ -123,6 +124,16 @@ pub fn turn_scenario_definitions() -> Definitions {
                 alternative: Some(AlternativeCost::ReturnLand {
                     land_type: BasicLandType::Mountain,
                 }),
+            },
+        ),
+        (
+            ZERO_DIVIDED.into(),
+            Definition::DividedCreatureDamage {
+                cost: red_cost.clone(),
+                timing: SpellTiming::Sorcery,
+                amount: 3,
+                minimum_targets: 0,
+                alternative: None,
             },
         ),
         (
@@ -296,7 +307,7 @@ fn at_cast(worker: &Worker, session: &mut Session<'_>, card: &str) -> (Frame, Ob
             };
             let (staged, pooled, query): (_, _, fn(ObjectId) -> Query) = match card {
                 MODAL => (&p.modal_spells, pooled.modal_spells, Query::Modal),
-                DIVIDED => (
+                DIVIDED | ZERO_DIVIDED => (
                     &p.divided_damage_spells,
                     pooled.divided_damage_spells,
                     Query::DividedDamage,
@@ -427,6 +438,19 @@ fn announce(h: &mut Harness<'_, PlayApp>, before: &Frame, card: &str, spell: Obj
                 },
             }
         }
+        ZERO_DIVIDED => {
+            button(h, &format!("Divide damage: {card}"));
+            let Some(Prompt::DividedDamage(p)) = &h.state().update().query else {
+                panic!("divided prompt")
+            };
+            assert!(p.candidates.is_empty());
+            assert_eq!((p.minimum_targets, p.maximum_targets), (0, 0));
+            Action::CastDividedDamage {
+                spell,
+                assignments: vec![],
+                payment: CastPayment::Mana([0; 6]),
+            }
+        }
         _ => {
             button(h, &format!("Cast: {card}"));
             assert_button_disabled(h, "Continue to payment");
@@ -458,7 +482,7 @@ fn announce(h: &mut Harness<'_, PlayApp>, before: &Frame, card: &str, spell: Obj
 fn ordinary_targeted_forms_stage_edit_cancel_and_commit() {
     let _shutdown = worker_process::ShutdownGuard;
     let defs = turn_scenario_definitions();
-    for card in [TARGETED, MODAL, DIVIDED, REPLICATE] {
+    for card in [TARGETED, MODAL, DIVIDED, ZERO_DIVIDED, REPLICATE] {
         let config = config(card);
         let mut session =
             Session::development(config.clone(), &defs, [Control::Human, Control::Bot]).unwrap();

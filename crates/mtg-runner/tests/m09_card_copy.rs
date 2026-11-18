@@ -528,6 +528,52 @@ fn divided_copy_announces_fresh_allocations_and_pays_phyrexian_cost() {
 }
 
 #[test]
+fn divided_card_copy_without_candidates_can_cast_with_zero_targets() {
+    let defs = Definitions::from([
+        (PRODUCER.into(), producer(CardCopyZone::Graveyard, true)),
+        (
+            DIVIDED.into(),
+            Definition::DividedCreatureDamage {
+                cost: ManaCost {
+                    generic: 3,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                amount: 3,
+                minimum_targets: 0,
+                alternative: None,
+            },
+        ),
+    ]);
+    let mut script = Script::new(
+        &defs,
+        &[(PRODUCER, A, Zone::Hand), (DIVIDED, A, Zone::Graveyard)],
+    );
+    script.apply(targeted(Id(1), Target::Object(Id(2))));
+    script.passes();
+    let prompt = offer(&script.game, A);
+    let Some(CardCopyOptions::DividedDamage(divided)) = prompt.options else {
+        panic!("expected a zero-target allocation prompt");
+    };
+    assert!(divided.candidates.is_empty());
+    assert_eq!((divided.minimum_targets, divided.maximum_targets), (0, 0));
+    assert!(divided.mana_payable);
+    script.apply(choose(Some(Action::CastDividedDamage {
+        spell: prompt.copy,
+        assignments: vec![],
+        payment: CastPayment::Mana(FREE),
+    })));
+    assert_eq!(
+        script.game.observe(A).stack[0].kind,
+        SpellKind::DividedCreatureDamage {
+            assignments: vec![]
+        }
+    );
+    script.passes();
+    script.record("divided_card_copy_zero_targets", &defs, [20, 20]);
+}
+
+#[test]
 fn decline_and_target_loss_leave_no_copy_or_cast_permission() {
     let defs = Definitions::from([
         (PRODUCER.into(), producer(CardCopyZone::Graveyard, true)),

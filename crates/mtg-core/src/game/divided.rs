@@ -123,7 +123,7 @@ impl Game<'_> {
                 )
             })
             .collect();
-        if candidates.len() < usize::from((*minimum_targets).max(1)) {
+        if candidates.len() < usize::from(*minimum_targets) {
             return Err(Error::Target);
         }
         Ok(DividedDamagePrompt {

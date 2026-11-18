@@ -1046,8 +1046,9 @@ impl Form {
                 }
                 let valid = assignments.len() >= usize::from(p.minimum_targets)
                     && assignments.len() <= p.maximum_targets
-                    && assignments.iter().map(|a| u32::from(a.amount)).sum::<u32>()
-                        == u32::from(p.total_damage);
+                    && (assignments.is_empty()
+                        || assignments.iter().map(|a| u32::from(a.amount)).sum::<u32>()
+                            == u32::from(p.total_damage));
                 let payment = self.payment(
                     ui,
                     &p.cost,
