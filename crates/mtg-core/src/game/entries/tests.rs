@@ -724,3 +724,127 @@ fn copy_uses_effective_printed_values_and_projects_them_before_rechecking_abilit
     assert_eq!(g.snapshot.state.objects[&fresh].card, "Wax Press");
     assert_eq!(g.snapshot.state.objects[&fresh].uncopied_face, None);
 }
+
+#[test]
+fn creation_uses_only_existing_sources_with_current_abilities() {
+    let double = StaticAbility::ReplaceTokenCreation {
+        controller: EntryController::You,
+        replacement: TokenCreationReplacement::Double,
+    };
+    let mut defs = Definitions::from([
+        (
+            "Bud".into(),
+            Definition::TokenCreature {
+                additional_types: Default::default(),
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                colors: Default::default(),
+                subtypes: Default::default(),
+                keywords: Default::default(),
+                abilities: CreatureAbilities {
+                    static_abilities: [double].into(),
+                    ..Default::default()
+                },
+            },
+        ),
+        (
+            "Seed Frame".into(),
+            Definition::Artifact {
+                cost: ManaCost::default(),
+                mana_ability: None,
+                enter_triggers: vec![],
+                ability: None,
+                static_abilities: [double].into(),
+            },
+        ),
+        (
+            "Mute Field".into(),
+            Definition::BasicLand { mana: Mana::Blue },
+        ),
+        (
+            "Visitor".into(),
+            watcher([CardType::Land].into(), EntryController::Any, true),
+        ),
+    ]);
+    defs.set_continuous_effects(
+        "Mute Field",
+        vec![continuous::StaticEffect {
+            selection: continuous::Selection::Matching {
+                zone: Zone::Battlefield,
+                card_type: Some(CardType::Artifact),
+                color: None,
+                controller: None,
+            },
+            changes: vec![layers::Change::RemoveAbilities],
+        }],
+    )
+    .unwrap();
+    let mut g = game(
+        &defs,
+        &[
+            ("Seed Frame", A, Zone::Battlefield),
+            ("Mute Field", B, Zone::Battlefield),
+            ("Visitor", A, Zone::Hand),
+        ],
+    );
+
+    // The disabled Frame contributes nothing and the new Bud can only
+    // contribute to later creation events.
+    assert_eq!(
+        create_tokens(&defs, &mut g.snapshot, A, "Bud".into(), 1)
+            .unwrap()
+            .len(),
+        1
+    );
+    assert_eq!(
+        create_tokens(&defs, &mut g.snapshot, A, "Bud".into(), 1)
+            .unwrap()
+            .len(),
+        2
+    );
+    let before = g.snapshot.clone();
+    assert!(
+        create_tokens(&defs, &mut g.snapshot, A, "Bud".into(), 0)
+            .unwrap()
+            .is_empty()
+    );
+    assert_eq!(g.snapshot, before);
+    let entered = enter_battlefield(&defs, &mut g.snapshot, ObjectId(3)).unwrap();
+    assert!(!g.snapshot.state.objects[&entered].token);
+    assert_eq!(
+        g.snapshot
+            .state
+            .objects
+            .values()
+            .filter(|o| o.token)
+            .count(),
+        3
+    );
+}
+
+#[test]
+fn creation_count_overflow_is_rejected_before_entry() {
+    let defs = Definitions::from([(
+        "Seed Frame".into(),
+        Definition::Artifact {
+            cost: ManaCost::default(),
+            mana_ability: None,
+            enter_triggers: vec![],
+            ability: None,
+            static_abilities: [StaticAbility::ReplaceTokenCreation {
+                controller: EntryController::Any,
+                replacement: TokenCreationReplacement::Double,
+            }]
+            .into(),
+        },
+    )]);
+    let mut g = game(&defs, &[("Seed Frame", A, Zone::Battlefield)]);
+    let before = g.snapshot.clone();
+    assert_eq!(
+        replace_creation(&defs, &mut g.snapshot, B, "Bud", u16::MAX),
+        Err(Error::Capacity)
+    );
+    assert_eq!(g.snapshot, before);
+}

@@ -196,6 +196,11 @@ impl TurnPolicy {
                 ResolutionChoice::CopyTarget { target }
             }
             ResolutionPrompt::Attach { .. } => ResolutionChoice::Attach { attach: true },
+            ResolutionPrompt::AttachCreatedToken { creatures, .. } => {
+                ResolutionChoice::AttachCreatedToken {
+                    creature: Some(*creatures.first().ok_or("no eligible created token")?),
+                }
+            }
             ResolutionPrompt::LookAtLibrary { .. } => ResolutionChoice::AcknowledgeLook,
             ResolutionPrompt::SearchNameAndExile {
                 actor,

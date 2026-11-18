@@ -1,0 +1,630 @@
+{
+  "ticket": "M08",
+  "scope": "Bounded homogeneous creature-token creation replacements",
+  "base_commit": "aeda6908282943f01cf6bdfef4fcc10a917fb21c",
+  "tested_source": {
+    "commit": "623a24ea9b77a13fe1b47ae34e0f150d41841e0a",
+    "crates_tree": "e41e5aa7681ba79d28aa769505d19c190993e1c9",
+    "fixtures_tree": "b1d7c26010c9bc62a0a8537f13ce3c06dd8eb191",
+    "engine_source_hash": "08a1c9d8d857e3c3046d6a54c5479fe28fd9588a3e0d26d194063de7344da594",
+    "archive": {
+      "path": "tested-source.tar.gz",
+      "sha256": "e68eb96201343757470061c6dea0f8f4e8e56152a79ded527613e921c38e5fd7",
+      "bytes": 1236601
+    }
+  },
+  "pinned_inputs": {
+    "Cargo.lock": {
+      "sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+      "bytes": 103768
+    },
+    "data/rules/manifest.json": {
+      "sha256": "f907d25820332fe9911c996d09959096bdcb28911d97206d89ace2cc6e241add",
+      "bytes": 185
+    },
+    "data/rules/MagicCompRules-20261106.txt": {
+      "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+      "bytes": 985613,
+      "url": "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt"
+    },
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz.manifest.json": {
+      "sha256": "7b48e41dd27c77ccf75cb496b1f287e5a333098ee3fe850cafd7db4790066960",
+      "bytes": 411
+    },
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": {
+      "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "bytes": 25488485,
+      "url": "https://data.scryfall.io/oracle-cards/oracle-cards-20261114220204.jsonl.gz"
+    },
+    "data/oracle/bulk-index.json": {
+      "sha256": "c98325f16bd335e88dcb75b61981b10956de53b235b2799b47bb6605830e4a10",
+      "bytes": 3472
+    }
+  },
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/m08-token-creation-jGhTAT",
+  "artifact_manifest": {
+    "path": "SHA256SUMS",
+    "sha256": "d5d32ca5e7f911236052728333473b5ea7f4703cc479b9349be58fa778265890",
+    "bytes": 16456
+  },
+  "executables": {
+    "base_runner": {
+      "path": "/home/aron/Projects/Magic_AI/artifacts/m08-entry-multiplicity-dScgX9/mtg-runner",
+      "sha256": "f224fae8fbbfee4eee19590b1d4c457e7caadbadc3b7929b5cfa2c65cdb596d0",
+      "bytes": 112965088
+    },
+    "tested_runner": {
+      "path": "mtg-runner",
+      "sha256": "24806645644247c8ed8f6f838aa844a5ac8ae7610f7c09b965558a0a093e957c",
+      "bytes": 113589360
+    },
+    "fixture": {
+      "path": "test-binaries/m08_watchers-762d0266fa5aa694",
+      "sha256": "ea8bd9d8b5bd0fcdf5173fa631a47bea20663140d2534d57f7abe4425c13ba12",
+      "bytes": 82416320
+    },
+    "test_harnesses": "test-binaries and final-replay-test-binaries are indexed by SHA256SUMS"
+  },
+  "isolation": {
+    "execution": "Headless Rust and CLI. Desktop GUI targets compiled by Clippy.",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XDG_RUNTIME_DIR"
+    ],
+    "display": null,
+    "desktop_workspace": null,
+    "desktop_input": null
+  },
+  "serial_build": {
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "target": "/home/aron/Projects/Magic_AI/target",
+    "cargo_build_jobs": 1,
+    "concurrent_acquire_probe": "held.log",
+    "release_probe": "release.log"
+  },
+  "attempts": {
+    "initial_fixture": "initial.patch and initial-recordings, exit 0",
+    "initial_core_replay": {
+      "commit": "884dacf3b6629485565168f736c7c44a4dc3bbf1",
+      "check": "regression-core",
+      "result": "Exited 101 at legacy attachment replay test's hard-coded verifier version.",
+      "counts_before_stop": {
+        "passed": 358,
+        "failed": 1,
+        "ignored": 0
+      }
+    }
+  },
+  "headless": {
+    "regression-core-final": {
+      "passed": 386,
+      "failed": 0,
+      "ignored": 0
+    },
+    "regression-cards": {
+      "passed": 18,
+      "failed": 0,
+      "ignored": 0
+    },
+    "regression-runner": {
+      "passed": 43,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "recordings": {
+    "token-creation-add-first": {
+      "recording": "recordings/token-creation-add-first.json",
+      "sha256": "18f7a2c5567c99ce3f93ef46315edfcf5dd7f7ec6fb96043cb44e614333cb964",
+      "bytes": 2526022,
+      "definitions": {
+        "path": "recordings/token-creation-add-first-definitions.json",
+        "sha256": "2424ab1e819035bdd71538821bc3b2d25bb0433eef003a42731af393e49dbe6e",
+        "bytes": 5899
+      },
+      "schema": 54,
+      "case_schema": 5,
+      "content_hash": "903afa5fb864de0b505095fc9399eb702549b0b6dbbea9bf90222a040778408e",
+      "decisions": 67,
+      "checkpoints": 68
+    },
+    "token-creation-attach": {
+      "recording": "recordings/token-creation-attach.json",
+      "sha256": "ab29c1cba02a07da80c7ce1e38ea21a145a5fc56324b6ed3e2e24d32385d0ca2",
+      "bytes": 227112,
+      "definitions": {
+        "path": "recordings/token-creation-attach-definitions.json",
+        "sha256": "7f1cc2da4268616fe274b064241ea154a8b90595e56d233a218505f56ae603e0",
+        "bytes": 5115
+      },
+      "schema": 54,
+      "case_schema": 5,
+      "content_hash": "7eb76f76533e942cd6fac235dc5f4b47f87ada802124c8193854c267c389cee6",
+      "decisions": 14,
+      "checkpoints": 15
+    },
+    "token-creation-decline": {
+      "recording": "recordings/token-creation-decline.json",
+      "sha256": "7407c3431ac0b9fb496e72b970c25a3c008320604eace7cd1be1fd3c8de6a517",
+      "bytes": 227147,
+      "definitions": {
+        "path": "recordings/token-creation-decline-definitions.json",
+        "sha256": "7f1cc2da4268616fe274b064241ea154a8b90595e56d233a218505f56ae603e0",
+        "bytes": 5115
+      },
+      "schema": 54,
+      "case_schema": 5,
+      "content_hash": "7eb76f76533e942cd6fac235dc5f4b47f87ada802124c8193854c267c389cee6",
+      "decisions": 14,
+      "checkpoints": 15
+    },
+    "token-creation-double-first": {
+      "recording": "recordings/token-creation-double-first.json",
+      "sha256": "fa40c4b041f7f97f6f91e43d716cadc1ca7c0d1028b33f3d758a3485e9144873",
+      "bytes": 1613268,
+      "definitions": {
+        "path": "recordings/token-creation-double-first-definitions.json",
+        "sha256": "2424ab1e819035bdd71538821bc3b2d25bb0433eef003a42731af393e49dbe6e",
+        "bytes": 5899
+      },
+      "schema": 54,
+      "case_schema": 5,
+      "content_hash": "903afa5fb864de0b505095fc9399eb702549b0b6dbbea9bf90222a040778408e",
+      "decisions": 52,
+      "checkpoints": 53
+    },
+    "token-creation-skip": {
+      "recording": "recordings/token-creation-skip.json",
+      "sha256": "1629b78d9fe53bea0dd12c96b78151ceee3c9b498fdf674e7ee49bfd535e109e",
+      "bytes": 110383,
+      "definitions": {
+        "path": "recordings/token-creation-skip-definitions.json",
+        "sha256": "7a5861bd0b2556b82d96b1bddad0d5df8915aca1b70cf438b041d5b58e731a2d",
+        "bytes": 5113
+      },
+      "schema": 54,
+      "case_schema": 5,
+      "content_hash": "d693e11ed7aff2924cddd3552be533ff1f4d7eb39ef7eb9880caea212264626b",
+      "decisions": 8,
+      "checkpoints": 9
+    },
+    "token-creation-suppressed": {
+      "recording": "recordings/token-creation-suppressed.json",
+      "sha256": "ea8aa36d6f675243df8aed1f98f3fbd32594476d2922e91c5f242244cad3bb9a",
+      "bytes": 264516,
+      "definitions": {
+        "path": "recordings/token-creation-suppressed-definitions.json",
+        "sha256": "af86de76bcbc692a6a22bff1914bffee73acaa326f5063dd3325bf748cba8b93",
+        "bytes": 5954
+      },
+      "schema": 54,
+      "case_schema": 5,
+      "content_hash": "2a65a2cde1e0c8624cc23a764f04fcf7f236e602bb8ad1bde9c53a883b92045c",
+      "decisions": 18,
+      "checkpoints": 19
+    }
+  },
+  "exact_replay_comparisons": 48,
+  "checks": {
+    "build-runner": {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:33:45.043315+00:00",
+      "finished": "2026-11-18T11:33:45.133441+00:00",
+      "exit": 0,
+      "log": "build-runner.log",
+      "log_sha256": "8c233a54790c4800d3dd585436af679aa838da259bfdb129412e2d51cdb75cdc"
+    },
+    "cargo-version": {
+      "argv": [
+        "cargo",
+        "-V"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:30:35.069744+00:00",
+      "finished": "2026-11-18T11:30:35.076460+00:00",
+      "exit": 0,
+      "log": "cargo-version.log",
+      "log_sha256": "592b8e1f7f709dcd433e4e4f6241fbbf25ff44631594700524c6fa0654ad3119"
+    },
+    "clippy": {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui-tests",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:33:18.298103+00:00",
+      "finished": "2026-11-18T11:33:45.022117+00:00",
+      "exit": 0,
+      "log": "clippy.log",
+      "log_sha256": "00179a9fb13935efab069b335c714f205b51504a77cde87539830ab744e97de0"
+    },
+    "compare-replays": {
+      "argv": [
+        "python",
+        "/home/aron/Projects/Magic_AI/artifacts/m08-token-creation-jGhTAT/compare-replays.py",
+        "/home/aron/Projects/Magic_AI/artifacts/m08-entry-multiplicity-dScgX9",
+        "/home/aron/Projects/Magic_AI/artifacts/m08-token-creation-jGhTAT"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:33:46.430305+00:00",
+      "finished": "2026-11-18T11:34:10.048231+00:00",
+      "exit": 0,
+      "log": "compare-replays.log",
+      "log_sha256": "52ce0d1fc5d5edf93487b7dd1948f31264c98585d699cfa7a41f2abd0d2049d5"
+    },
+    "final-source": {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=fuller",
+        "HEAD"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:34:10.179079+00:00",
+      "finished": "2026-11-18T11:34:10.180967+00:00",
+      "exit": 0,
+      "log": "final-source.log",
+      "log_sha256": "9e7696549ef38acd91961ce9fbc029b16c582a12767ebc983be374af83aa53d5"
+    },
+    "fmt-final": {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:34:10.201721+00:00",
+      "finished": "2026-11-18T11:34:10.891284+00:00",
+      "exit": 0,
+      "log": "fmt-final.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fmt-source-initial": {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:29:04.267766+00:00",
+      "finished": "2026-11-18T11:29:04.965249+00:00",
+      "exit": 0,
+      "log": "fmt-source-initial.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fmt-source": {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:30:20.344895+00:00",
+      "finished": "2026-11-18T11:30:21.029322+00:00",
+      "exit": 0,
+      "log": "fmt-source.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fmt": {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:30:35.097932+00:00",
+      "finished": "2026-11-18T11:30:35.793796+00:00",
+      "exit": 0,
+      "log": "fmt.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focused-initial": {
+      "argv": [
+        "env",
+        "MTG_M08_TOKEN_CREATION_EVIDENCE=/home/aron/Projects/Magic_AI/artifacts/m08-token-creation-jGhTAT",
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "m08_watchers"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:29:04.996020+00:00",
+      "finished": "2026-11-18T11:29:34.141213+00:00",
+      "exit": 0,
+      "log": "focused-initial.log",
+      "log_sha256": "57a4652a918bf6fbd8d6e46d0a665444829495729c68f0bc6fb17b20d94ceb5c"
+    },
+    "freeze-final-replay-tests": {
+      "argv": [
+        "python",
+        "/home/aron/Projects/Magic_AI/artifacts/m08-token-creation-jGhTAT/freeze-final-replay-tests.py"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:34:39.317353+00:00",
+      "finished": "2026-11-18T11:34:39.839515+00:00",
+      "exit": 0,
+      "log": "freeze-final-replay-tests.log",
+      "log_sha256": "4361cc16c893cd37d5e7cb05a2a73d3be0942bfc935848ed62498f5af3585ff3"
+    },
+    "freeze-tests": {
+      "argv": [
+        "python",
+        "/home/aron/Projects/Magic_AI/artifacts/m08-token-creation-jGhTAT/freeze-tests.py"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:33:45.181097+00:00",
+      "finished": "2026-11-18T11:33:45.276825+00:00",
+      "exit": 0,
+      "log": "freeze-tests.log",
+      "log_sha256": "cd5d31c5d7ac00cf79c011caf3f7bcdbb80eadce8bfa94ae35b920cb55407a03"
+    },
+    "frozen-fixture": {
+      "argv": [
+        "/home/aron/Projects/Magic_AI/artifacts/m08-token-creation-jGhTAT/test-binaries/m08_watchers-762d0266fa5aa694"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:33:45.299312+00:00",
+      "finished": "2026-11-18T11:33:46.408960+00:00",
+      "exit": 0,
+      "log": "frozen-fixture.log",
+      "log_sha256": "7cd2be33377f7e568241050cd70c8dcbac73c2590b1407eb7d156333c88a062e"
+    },
+    "frozen-initial-fixture": {
+      "argv": [
+        "cp",
+        "--reflink=auto",
+        "/home/aron/Projects/Magic_AI/target/debug/deps/m08_watchers-762d0266fa5aa694",
+        "/home/aron/Projects/Magic_AI/artifacts/m08-token-creation-jGhTAT/m08-watchers-initial"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:30:20.320260+00:00",
+      "finished": "2026-11-18T11:30:20.324325+00:00",
+      "exit": 0,
+      "log": "frozen-initial-fixture.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen-runner": {
+      "argv": [
+        "cp",
+        "--reflink=auto",
+        "/home/aron/Projects/Magic_AI/target/debug/mtg-runner",
+        "/home/aron/Projects/Magic_AI/artifacts/m08-token-creation-jGhTAT/mtg-runner"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:33:45.155233+00:00",
+      "finished": "2026-11-18T11:33:45.160611+00:00",
+      "exit": 0,
+      "log": "frozen-runner.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "held": {
+      "argv": [
+        "bash",
+        "-c",
+        "flock -n \"$M08_LOCK\" true; status=$?; printf \"concurrent acquisition exit=%s\\\\n\" \"$status\"; test \"$status\" -eq 1"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:29:04.245046+00:00",
+      "finished": "2026-11-18T11:29:04.247295+00:00",
+      "exit": 0,
+      "log": "held.log",
+      "log_sha256": "c293800285eb1021725642e63fac01504de9ecfba48f5553494cb7ec06314687"
+    },
+    "isolation": {
+      "argv": [
+        "bash",
+        "-c",
+        "for variable in DISPLAY WAYLAND_DISPLAY WAYLAND_SOCKET XDG_RUNTIME_DIR; do if [[ -v $variable ]]; then exit 1; fi; printf \"%s unset\\\\n\" \"$variable\"; done"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:34:39.862180+00:00",
+      "finished": "2026-11-18T11:34:39.863640+00:00",
+      "exit": 0,
+      "log": "isolation.log",
+      "log_sha256": "30b32f96b09273e103599a09ea64aa43216140f9924fd26996d052d8a57c2b73"
+    },
+    "regression-cards": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-cards",
+        "--test",
+        "cutter",
+        "--test",
+        "talent",
+        "--test",
+        "trigger_payment"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:31:40.625492+00:00",
+      "finished": "2026-11-18T11:31:42.632784+00:00",
+      "exit": 0,
+      "log": "regression-cards.log",
+      "log_sha256": "e995967d5d415bded110de2ce0f7003c7f879cbc43ae79b16634a863a1f654d1"
+    },
+    "regression-core-final": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-core",
+        "-p",
+        "mtg-replay"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:34:10.913055+00:00",
+      "finished": "2026-11-18T11:34:39.295499+00:00",
+      "exit": 0,
+      "log": "regression-core-final.log",
+      "log_sha256": "d96b41cedaa27effb7daf4ba2cab0382d3243e71149b0a5e257428bed0d426e0"
+    },
+    "regression-core": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-core",
+        "-p",
+        "mtg-replay"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:30:35.816410+00:00",
+      "finished": "2026-11-18T11:31:40.603150+00:00",
+      "exit": 101,
+      "log": "regression-core.log",
+      "log_sha256": "68885e1a8374602707809d88cd9d90783fbc9c0ccd9f6b84817ad01b82c56a49"
+    },
+    "regression-runner": {
+      "argv": [
+        "env",
+        "MTG_M08_TOKEN_CREATION_EVIDENCE=/home/aron/Projects/Magic_AI/artifacts/m08-token-creation-jGhTAT/recordings",
+        "MTG_M08_WATCHER_EVIDENCE=/home/aron/Projects/Magic_AI/artifacts/m08-token-creation-jGhTAT/recordings",
+        "MTG_M08_MULTIPLICITY_EVIDENCE=/home/aron/Projects/Magic_AI/artifacts/m08-token-creation-jGhTAT/recordings",
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "m08_watchers",
+        "--test",
+        "entry",
+        "--test",
+        "draws",
+        "--test",
+        "replicate",
+        "--test",
+        "flash",
+        "--test",
+        "self_play"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:31:42.656389+00:00",
+      "finished": "2026-11-18T11:33:18.274812+00:00",
+      "exit": 0,
+      "log": "regression-runner.log",
+      "log_sha256": "26dbb66759d4ba438b6dcfe127a38efb1bb8ab7d1553b55d5b89d4c003bd5076"
+    },
+    "release": {
+      "argv": [
+        "flock",
+        "-n",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "true"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:34:57.888905+00:00",
+      "finished": "2026-11-18T11:34:57.890231+00:00",
+      "exit": 0,
+      "log": "release.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rustc-version": {
+      "argv": [
+        "rustc",
+        "-Vv"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:30:35.039288+00:00",
+      "finished": "2026-11-18T11:30:35.049031+00:00",
+      "exit": 0,
+      "log": "rustc-version.log",
+      "log_sha256": "5ceb9590041aa7c7fac067f941fef4ba7b210666dd5d363a2fa298b490f3cd5e"
+    },
+    "shell-jobs": {
+      "argv": [
+        "bash",
+        "-c",
+        "ps --ppid \"$1\" -o pid=,comm= || test \"$?\" -eq 1",
+        "_",
+        "540247"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:34:52.686643+00:00",
+      "finished": "2026-11-18T11:34:52.700737+00:00",
+      "exit": 0,
+      "log": "shell-jobs.log",
+      "log_sha256": "a50e7ba64a4ba5233949b8bb122555ff7db1600eec457aa5c13be4afec04bbdf"
+    },
+    "source-archive": {
+      "argv": [
+        "bash",
+        "-o",
+        "pipefail",
+        "-c",
+        "git archive HEAD Cargo.toml Cargo.lock crates fixtures | gzip -n > \"$M08_EVIDENCE/tested-source.tar.gz\""
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:34:10.070892+00:00",
+      "finished": "2026-11-18T11:34:10.157548+00:00",
+      "exit": 0,
+      "log": "source-archive.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source": {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=fuller",
+        "HEAD"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-7844a847-e81ef14c3463eec4",
+      "started": "2026-11-18T11:30:35.016683+00:00",
+      "finished": "2026-11-18T11:30:35.018745+00:00",
+      "exit": 0,
+      "log": "source.log",
+      "log_sha256": "4fcb5d960dcbf74651c9ca09372a70e08de9c9fffe2c4eb322344e789974f9be"
+    }
+  }
+}

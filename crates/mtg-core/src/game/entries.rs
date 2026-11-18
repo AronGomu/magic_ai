@@ -34,6 +34,14 @@ pub struct EntryWatcher {
     pub ability: EntryTrigger,
 }
 
+/// Changes one creation event for a homogeneous batch of registered creature tokens.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub enum TokenCreationReplacement {
+    Double,
+    Add { count: u16 },
+    Skip,
+}
+
 pub(super) fn enter_battlefield(
     defs: &Definitions,
     s: &mut Snapshot,
@@ -119,17 +127,74 @@ fn enter_batch_with_names(
 pub(super) fn create_tokens(
     defs: &Definitions,
     s: &mut Snapshot,
-    controller: Player,
+    creator: Player,
     card: String,
     count: u16,
 ) -> Result<Vec<ObjectId>, Error> {
     if !matches!(defs.get(&card), Some(Definition::TokenCreature { .. })) {
         return Err(Error::Unsupported(card));
     }
+    let count = replace_creation(defs, s, creator, &card, count)?;
+    if count == 0 {
+        return Ok(vec![]);
+    }
     let entries = (0..count)
-        .map(|_| replacements::Entry::new(None, card.clone(), controller, controller))
+        .map(|_| replacements::Entry::new(None, card.clone(), creator, creator))
         .collect();
     commit_entries(defs, s, entries, &BTreeMap::new())
+}
+
+/// CR 614.5, 614.16 and 616.1g. Apply each effect once to the entire creation
+/// before planning the resulting individual entries. No token exists yet.
+fn replace_creation(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    creator: Player,
+    card: &str,
+    mut count: u16,
+) -> Result<u16, Error> {
+    let mut applied = BTreeSet::new();
+    while count != 0 {
+        let mut replacements = BTreeMap::new();
+        let mut options = vec![];
+        for (source, id, rule) in zones::static_replacements(defs, s) {
+            let StaticAbility::ReplaceTokenCreation {
+                controller,
+                replacement,
+            } = rule
+            else {
+                continue;
+            };
+            if applied.contains(&id) || !controller.matches(creator, source.controller) {
+                continue;
+            }
+            let description = match replacement {
+                TokenCreationReplacement::Double => "Double the number of tokens".into(),
+                TokenCreationReplacement::Add { count } => {
+                    format!("Create {count} more of those tokens")
+                }
+                TokenCreationReplacement::Skip => "Create no tokens".into(),
+            };
+            options.push(zones::option(id, &source.card, description));
+            replacements.insert(id, replacement);
+        }
+        let event = ReplacementEvent::TokenCreation {
+            token_creation: card.into(),
+            count,
+        };
+        let Some(chosen) = zones::choose(s, creator, event, options)? else {
+            break;
+        };
+        applied.insert(chosen);
+        count = match replacements[&chosen] {
+            TokenCreationReplacement::Double => count.checked_mul(2).ok_or(Error::Capacity)?,
+            TokenCreationReplacement::Add { count: extra } => {
+                count.checked_add(extra).ok_or(Error::Capacity)?
+            }
+            TokenCreationReplacement::Skip => 0,
+        };
+    }
+    Ok(count)
 }
 
 fn commit_entries(

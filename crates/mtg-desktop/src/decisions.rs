@@ -1020,6 +1020,12 @@ impl Form {
                     ReplacementEvent::Draw { .. } => {
                         ui.label("You would draw a card");
                     }
+                    ReplacementEvent::TokenCreation {
+                        token_creation,
+                        count,
+                    } => {
+                        ui.label(format!("You would create {count} × {token_creation}"));
+                    }
                     ReplacementEvent::TokenEntry { token_entry, .. } => {
                         ui.label(format!("{token_entry} entering the battlefield"));
                     }
@@ -1286,6 +1292,47 @@ impl Form {
                     "Leave unattached",
                     Some(Action::Resolve {
                         choice: ResolutionChoice::Attach { attach: false },
+                    }),
+                );
+            }
+            ResolutionPrompt::AttachCreatedToken {
+                equipment,
+                creatures,
+                ..
+            } => {
+                ui.heading(format!(
+                    "Attach {} to a created token?",
+                    name(names, *equipment)
+                ));
+                for id in creatures {
+                    ui.push_id(id.0, |ui| {
+                        ui.radio_value(
+                            &mut self.selected,
+                            vec![*id],
+                            format!("{} #{}", name(names, *id), id.0),
+                        )
+                    });
+                }
+                if let Some(intent) = submit(
+                    ui,
+                    "Attach equipment",
+                    self.selected
+                        .first()
+                        .copied()
+                        .filter(|id| creatures.contains(id))
+                        .map(|creature| Action::Resolve {
+                            choice: ResolutionChoice::AttachCreatedToken {
+                                creature: Some(creature),
+                            },
+                        }),
+                ) {
+                    return Some(intent);
+                }
+                return submit(
+                    ui,
+                    "Skip attachment",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::AttachCreatedToken { creature: None },
                     }),
                 );
             }

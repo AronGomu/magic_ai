@@ -17,8 +17,10 @@ The [entry multiplicity slice](../../docs/m08/ENTRY_MULTIPLICITY.md) continues
 from `ad99915f` with additive modifiers for permanent-entry triggers. It
 verifies simultaneous and journaled entry, suppression, APNAP ordering, and
 separately targetable and counterable trigger identities with project-original
-fixtures. Multiplicity for other event families and token creation replacement
-remain open.
+fixtures. The [token creation slice](../../docs/m08/TOKEN_CREATION.md) adds
+bounded creation replacements through the shared journal, before simultaneous
+entry and its trigger detection. Broader creation replacements and multiplicity
+for other event families remain open.
 
 ## Acceptance criteria
 

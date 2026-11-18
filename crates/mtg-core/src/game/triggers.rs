@@ -256,6 +256,11 @@ pub enum StaticAbility {
         entrant_type: Option<CardType>,
         controller: EntryController,
     },
+    /// The controller filter compares the token creator to this source's controller.
+    ReplaceTokenCreation {
+        controller: EntryController,
+        replacement: TokenCreationReplacement,
+    },
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum EntryTrigger {

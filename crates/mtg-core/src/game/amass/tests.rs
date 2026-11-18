@@ -386,3 +386,46 @@ fn amass_finishes_if_the_created_army_enters_under_the_opponents_control() {
     assert!(game.resolution_prompt(A).unwrap().is_none());
     assert_eq!(view.stack.len(), 0);
 }
+
+#[test]
+fn doubled_amass_chooses_an_army_before_the_other_token_ceases_to_exist() {
+    let mut defs = definitions();
+    defs.insert(
+        "Echo Weave".into(),
+        Definition::Enchantment {
+            cost: ManaCost::default(),
+            static_abilities: [StaticAbility::ReplaceTokenCreation {
+                controller: EntryController::You,
+                replacement: TokenCreationReplacement::Double,
+            }]
+            .into(),
+            cast_triggers: vec![],
+            enter_triggers: vec![],
+        },
+    );
+    let mut game = Game::with_turns(&defs, &setup("amass", &[("Echo Weave", A)])).unwrap();
+    cast(&mut game);
+    let Some(ResolutionPrompt::Amass { armies, .. }) = game.resolution_prompt(A).unwrap() else {
+        panic!("expected both created Armies before state-based actions");
+    };
+    assert_eq!(armies.len(), 2);
+    assert_eq!(game.observe(A).creatures.len(), 2);
+    game.act(
+        A,
+        &Action::Resolve {
+            choice: ResolutionChoice::Amass { army: armies[1] },
+        },
+    )
+    .unwrap();
+    let view = game.observe(A);
+    assert_eq!(view.creatures.len(), 1);
+    assert_eq!(view.creatures[0].object, armies[1]);
+    assert_eq!(view.creatures[0].toughness, 1);
+    assert!(
+        !view
+            .state
+            .public_objects
+            .iter()
+            .any(|o| o.id == armies[0] || (o.token && o.zone != Zone::Battlefield))
+    );
+}
