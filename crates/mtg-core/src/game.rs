@@ -19,7 +19,7 @@ mod siege;
 pub use damageable::pay_loyalty_cost;
 pub use siege::{BattleState, SiegeCastPrompt};
 mod targeting;
-pub use targeting::{TargetingGrant, TargetingRestriction};
+pub use targeting::{TargetingGrant, TargetingRestriction, WardCost};
 mod definitions;
 mod destruction;
 mod prevention;
@@ -111,7 +111,8 @@ pub enum Mana {
     Colorless,
 }
 impl Mana {
-    fn index(self) -> usize {
+    /// Index into a mana pool or the fixed symbols of a mana cost.
+    pub fn index(self) -> usize {
         match self {
             Self::White => 0,
             Self::Blue => 1,

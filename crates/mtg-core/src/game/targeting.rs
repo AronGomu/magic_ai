@@ -1,4 +1,4 @@
-//! Source-aware targeting, color protection, and target-event triggers.
+//! Source-aware targeting, protection, and target-event triggers.
 use super::*;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -8,10 +8,33 @@ pub enum TargetingRestriction {
     /// Any overlapping source color qualifies; an empty set restricts no colors.
     HexproofFromColors(BTreeSet<Color>),
     ProtectionFromColors(BTreeSet<Color>),
+    ProtectionFromCardTypes(BTreeSet<CardType>),
     /// Trigger when targeted by an opponent. The payment is generic mana.
     Ward {
         amount: u16,
     },
+    WardWithCost(WardCost),
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum WardCost {
+    /// Fixed mana in W/U/B/R/G/C order, plus any generic mana.
+    Mana {
+        required: [u16; 6],
+        generic: u16,
+    },
+    Life(u16),
+}
+impl TargetingRestriction {
+    fn ward_cost(&self) -> Option<WardCost> {
+        match self {
+            Self::Ward { amount } => Some(WardCost::Mana {
+                required: [0; 6],
+                generic: *amount,
+            }),
+            Self::WardWithCost(cost) => Some(*cost),
+            _ => None,
+        }
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct TargetingGrant {
@@ -19,15 +42,43 @@ pub struct TargetingGrant {
     pub restriction: TargetingRestriction,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub(super) struct SourceQualities {
+    pub(super) colors: BTreeSet<Color>,
+    types: BTreeSet<CardType>,
+}
+impl SourceQualities {
+    pub(super) fn card(defs: &Definitions, card: &str) -> Self {
+        Self {
+            colors: defs.colors(card),
+            types: defs[card].card_types(),
+        }
+    }
+
+    pub(super) fn object(defs: &Definitions, state: &State, id: ObjectId) -> Self {
+        if let Some(current) = continuous::current(defs, state, id) {
+            return Self {
+                colors: current.colors,
+                types: current.types,
+            };
+        }
+        let faces = state.faces(&state.objects[&id]);
+        Self {
+            colors: faces.colors(defs),
+            types: faces.definition(defs).card_types(),
+        }
+    }
+}
+
 pub(super) struct Source {
     controller: Player,
-    colors: BTreeSet<Color>,
+    qualities: SourceQualities,
 }
 impl Source {
     pub(super) fn card(defs: &Definitions, controller: Player, card: &str) -> Self {
         Self {
             controller,
-            colors: defs.colors(card),
+            qualities: SourceQualities::card(defs, card),
         }
     }
     pub(super) fn object(
@@ -38,7 +89,7 @@ impl Source {
     ) -> Self {
         Self {
             controller,
-            colors: continuous::colors(defs, &s.state, id),
+            qualities: SourceQualities::object(defs, &s.state, id),
         }
     }
     pub(super) fn stack(defs: &Definitions, s: &Snapshot, spell: &Spell) -> Self {
@@ -73,7 +124,7 @@ impl Source {
                 } else if let Some(last_known) = s.departed_damage_sources.get(source) {
                     Self {
                         controller: spell.controller,
-                        colors: last_known.colors.clone(),
+                        qualities: last_known.qualities.clone(),
                     }
                 } else {
                     Self::card(defs, spell.controller, source_card)
@@ -81,7 +132,7 @@ impl Source {
             }
             SpellKind::PlayerTrigger { .. } => Self {
                 controller: spell.controller,
-                colors: BTreeSet::new(),
+                qualities: SourceQualities::default(),
             },
             _ => Self::object(defs, s, spell.controller, spell.object),
         }
@@ -102,22 +153,25 @@ pub(super) fn permits(defs: &Definitions, s: &Snapshot, source: &Source, target:
     let Some(controller) = controller(s, target) else {
         return true;
     };
-    restrictions(defs, s, target).all(|restriction| match restriction {
-        TargetingRestriction::Shroud => false,
-        TargetingRestriction::Hexproof => source.controller == controller,
-        TargetingRestriction::HexproofFromColors(colors) => {
-            source.controller == controller || colors.is_disjoint(&source.colors)
-        }
-        TargetingRestriction::ProtectionFromColors(colors) => colors.is_disjoint(&source.colors),
-        TargetingRestriction::Ward { .. } => true,
-    })
+    let mut active = restrictions(defs, s, target);
+    matching_protections(active.clone(), &source.qualities)
+        .next()
+        .is_none()
+        && active.all(|restriction| match restriction {
+            TargetingRestriction::Shroud => false,
+            TargetingRestriction::Hexproof => source.controller == controller,
+            TargetingRestriction::HexproofFromColors(colors) => {
+                source.controller == controller || colors.is_disjoint(&source.qualities.colors)
+            }
+            _ => true,
+        })
 }
 
 fn restrictions<'a>(
     defs: &'a Definitions,
     s: &'a Snapshot,
     target: Target,
-) -> impl Iterator<Item = &'a TargetingRestriction> {
+) -> impl Iterator<Item = &'a TargetingRestriction> + Clone {
     let current = controller(s, target).is_some();
     let printed = match target {
         Target::Object(id) if current && continuous::printed_abilities(defs, &s.state, id) => {
@@ -138,20 +192,42 @@ pub(super) fn protections<'a>(
     defs: &'a Definitions,
     s: &'a Snapshot,
     target: Target,
-    colors: &'a BTreeSet<Color>,
-) -> impl Iterator<Item = Color> {
-    colors.iter().copied().filter(move |color| {
-        restrictions(defs, s, target).any(|restriction| {
-            matches!(restriction, TargetingRestriction::ProtectionFromColors(from) if from.contains(color))
+    source: &'a SourceQualities,
+) -> impl Iterator<Item = ()> {
+    matching_protections(restrictions(defs, s, target), source)
+}
+
+fn matching_protections<'a>(
+    active: impl Iterator<Item = &'a TargetingRestriction> + Clone + 'a,
+    source: &'a SourceQualities,
+) -> impl Iterator<Item = ()> {
+    // A repeated quality is redundant (CR 702.16m). Keep color effects first
+    // so existing replacement choices retain their ordering.
+    let color_restrictions = active.clone();
+    source
+        .colors
+        .iter()
+        .filter_map(move |color| {
+            color_restrictions.clone()
+                .any(|restriction| {
+                    matches!(restriction, TargetingRestriction::ProtectionFromColors(from) if from.contains(color))
+                })
+                .then_some(())
         })
-    })
+        .chain(source.types.iter().filter_map(move |card_type| {
+            active.clone()
+                .any(|restriction| {
+                    matches!(restriction, TargetingRestriction::ProtectionFromCardTypes(from) if from.contains(card_type))
+                })
+                .then_some(())
+        }))
 }
 
 pub(super) struct Ward {
     source: ObjectId,
     source_card: String,
     controller: Player,
-    amount: u16,
+    cost: WardCost,
 }
 
 /// Capture the abilities when targets are chosen, before costs alter the board.
@@ -171,12 +247,12 @@ pub(super) fn wards(
             continue;
         }
         for restriction in restrictions(defs, s, target) {
-            if let TargetingRestriction::Ward { amount } = restriction {
+            if let Some(cost) = restriction.ward_cost() {
                 wards.push(Ward {
                     source,
                     source_card: s.state.objects[&source].card.clone(),
                     controller: actor.opponent(),
-                    amount: *amount,
+                    cost,
                 });
             }
         }
@@ -190,16 +266,24 @@ pub(super) fn stack(s: &mut Snapshot, spell: Spell, wards: Vec<Ward>) -> Result<
     let is_trigger = spell.kind.is_triggered_ability();
     s.stack.push(spell);
     for ward in wards {
+        let instruction = match ward.cost {
+            WardCost::Mana { required, generic } if required == [0; 6] => Instruction::Ward {
+                target,
+                payer,
+                amount: generic,
+            },
+            cost => Instruction::WardWithCost {
+                target,
+                payer,
+                cost,
+            },
+        };
         let trigger = triggers::new_trigger(
             s,
             ward.source,
             ward.source_card,
             ward.controller,
-            vec![Instruction::Ward {
-                target,
-                payer,
-                amount: ward.amount,
-            }],
+            vec![instruction],
         )?;
         // Ward caused by choosing a trigger's targets goes on the stack
         // after all triggers in the current APNAP batch (CR 603.3b).
@@ -218,7 +302,8 @@ pub(super) fn grant(
     player: bool,
     permanents: bool,
 ) {
-    let targets: Vec<_> = (player && !matches!(restriction, TargetingRestriction::Ward { .. }))
+    let is_ward = restriction.ward_cost().is_some();
+    let targets: Vec<_> = (player && !is_ward)
         .then_some(Target::Player(actor))
         .into_iter()
         .chain(
@@ -234,9 +319,7 @@ pub(super) fn grant(
             target,
             restriction: restriction.clone(),
         };
-        if matches!(grant.restriction, TargetingRestriction::Ward { .. })
-            || !s.targeting_grants.contains(&grant)
-        {
+        if is_ward || !s.targeting_grants.contains(&grant) {
             s.targeting_grants.push(grant);
         }
     }

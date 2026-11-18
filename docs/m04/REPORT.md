@@ -1,5 +1,43 @@
 # M04 source-aware targeting and Equipment
 
+## Card-type protection and fixed ward payments
+
+Continuation from `32095e6f`. Protection can match any supported card type.
+Spell and ability targeting, Equipment attachment and detachment, blocking,
+and the affected player's damage replacement decision use the same predicate.
+The predicate reads current characteristics, including type changes and copies.
+Departing battlefield sources retain their last-known colors and types for
+pending abilities. The ability's controller still governs hexproof and ward.
+
+Ward can request fixed colored or colorless mana alongside generic mana, or a
+fixed amount of life. Mana uses the existing `PayMana` prompt and exact payment
+validator. The policy chooses mana that satisfies a missing fixed requirement
+before spending sources on generic mana. Life uses a shared `PayLife` prompt
+with affordability reported by the engine. The engine accepts payment down to
+zero life and applies state-based actions when ward finishes resolving. The
+policy declines a lethal life payment. Declining either cost uses the existing
+counter path, and a missing stack identity skips the payment request.
+
+The project-authored tests exercise exact replay target sets and both payer
+seats for generic mana, colorless mana and life. Core checks cover mixed mana,
+unaffordable and exact-life payment, type protection against a departed
+source, damage replacement ordering, blocker pairs, and Equipment. The
+Session checks compare both observations against the direct engine and reject
+stale, wrong-seat and invalid payments. Rules recordings use schema 52 and
+reject schema 51. Scenario input remains schema 5.
+
+Other protection qualities, Aura and Fortification, attachment exceptions,
+printed player abilities, generalized target changes, and the prior layer-6
+and Equip boundaries remain open. Ward with variable amounts, hybrid or
+Phyrexian symbols, discard, sacrifice or other payment requirements remains
+open. Native XMage/Forge comparisons, original translations, whole-card and
+deck qualification, and graphical and manual acceptance remain pending.
+The [continuation receipt](source-qualities-receipt.json) records the headless
+checks, source and content hashes, local rules and Oracle pins, and BUILD
+release. Earlier evidence follows below.
+
+## Color protection and generic ward
+
 Base `ffb1b87c`. This advances the [M04 ticket](../../tickets/parallel-implementation/m04-complete-source-aware-targeting-and-attachment-restrictions.md) through a bounded color-protection and generic-mana ward batch. The new fixture definitions belong to the project.
 
 | Area | Behavior at this revision |
@@ -15,7 +53,7 @@ The new replay test covers two seats crossed with pay and decline. It checks exa
 
 The local rules pin is CR 601.2, 603.3, 605.3a, 608.2b, 615–616, 701.3, 702.11, 702.16, 702.18, 702.21, 704.5n and 707.10c. The pinned Oracle archive provides reference rows for Gilded Drake's optional target and illegal-target exception, Cori-Steel Cutter's optional attachment and Equip, Pyrokinesis's division, Waterfall Aerialist's ward and White Knight's color protection. The receipt identifies the exact archive and rows.
 
-## Remaining M04 scope
+### Remaining scope at the color-protection and generic-ward revision
 
 - Color is the supported protection quality. Other qualities, printed player abilities, Aura and Fortification attachment and protection exceptions, and generalized target-changing effects remain open.
 - Ward costs support generic mana. Other mana requirements and nonmana costs remain open. Ward is modeled on battlefield permanents. Temporary grants use M01's fixed-object cleanup model. Layer-6 ordering between temporary grants and later ability-removal effects remains open.

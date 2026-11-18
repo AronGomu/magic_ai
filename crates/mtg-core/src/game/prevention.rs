@@ -72,7 +72,7 @@ pub(super) fn prepare(
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub(super) struct Source {
     object: ObjectId,
-    pub(super) colors: BTreeSet<Color>,
+    pub(super) qualities: targeting::SourceQualities,
     controller: Player,
     lifelink: bool,
     deathtouch: bool,
@@ -83,7 +83,7 @@ impl Source {
         let object = &s.state.objects[&id];
         Self {
             object: id,
-            colors: continuous::colors(defs, &s.state, id),
+            qualities: targeting::SourceQualities::object(defs, &s.state, id),
             controller: object.controller,
             lifelink: combat::has_keyword(defs, &s.state, id, Keyword::Lifelink),
             deathtouch: combat::has_keyword(defs, &s.state, id, Keyword::Deathtouch),
@@ -104,7 +104,7 @@ impl Source {
         if let Some(source) = s.departed_damage_sources.get(&id) {
             return source.clone();
         }
-        // Printed color fallback for sources outside the battlefield LKI path.
+        // Printed characteristics for sources outside the battlefield LKI path.
         let card = match &spell.kind {
             SpellKind::Ability { source_card, .. }
             | SpellKind::TargetedAbility { source_card, .. }
@@ -115,7 +115,9 @@ impl Source {
         };
         Self {
             object: id,
-            colors: card.map_or_else(BTreeSet::new, |card| defs.colors(card)),
+            qualities: card.map_or_else(Default::default, |card| {
+                targeting::SourceQualities::card(defs, card)
+            }),
             controller: spell.controller,
             lifelink: false,
             deathtouch: false,
@@ -221,7 +223,7 @@ impl Packet<'_> {
                 StaticAbility::PreventDamageFromColor(color)
                     if !self.unpreventable
                         && self.damage.target == Target::Object(object.id)
-                        && self.source.colors.contains(&color) =>
+                        && self.source.qualities.colors.contains(&color) =>
                 {
                     add(
                         id,
@@ -303,8 +305,9 @@ impl Packet<'_> {
                 Target::Object(id) => (id, s.state.objects[&id].card.as_str()),
                 Target::Player(_) => (self.source.object, "Player"),
             };
-            for (ability, _) in
-                targeting::protections(defs, s, self.damage.target, &self.source.colors).enumerate()
+            for (ability, ()) in
+                targeting::protections(defs, s, self.damage.target, &self.source.qualities)
+                    .enumerate()
             {
                 add(
                     ReplacementId {
@@ -325,7 +328,7 @@ impl Packet<'_> {
     fn matches(&self, colors: &Option<BTreeSet<Color>>) -> bool {
         colors
             .as_ref()
-            .is_none_or(|colors| !colors.is_disjoint(&self.source.colors))
+            .is_none_or(|colors| !colors.is_disjoint(&self.source.qualities.colors))
     }
 }
 

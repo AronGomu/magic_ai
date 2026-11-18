@@ -150,7 +150,10 @@ fn color_overlap_controller_and_shroud_matrix() {
                     &g.snapshot,
                     &Source {
                         controller: A,
-                        colors: colors.clone()
+                        qualities: SourceQualities {
+                            colors: colors.clone(),
+                            ..Default::default()
+                        }
                     },
                     target
                 ),
@@ -161,7 +164,10 @@ fn color_overlap_controller_and_shroud_matrix() {
                 &g.snapshot,
                 &Source {
                     controller: B,
-                    colors
+                    qualities: SourceQualities {
+                        colors,
+                        ..Default::default()
+                    }
                 },
                 target
             ));

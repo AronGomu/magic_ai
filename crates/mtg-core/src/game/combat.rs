@@ -292,7 +292,7 @@ pub(super) fn block_prompt(defs: &Definitions, s: &Snapshot) -> BlockPrompt {
                 defs,
                 s,
                 Target::Object(*attacker),
-                &continuous::colors(defs, &s.state, blocker.id),
+                &targeting::SourceQualities::object(defs, &s.state, blocker.id),
             )
             .next()
             .is_some()

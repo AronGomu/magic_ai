@@ -136,6 +136,11 @@ pub enum Instruction {
         payer: Player,
         amount: u16,
     },
+    WardWithCost {
+        target: ObjectId,
+        payer: Player,
+        cost: WardCost,
+    },
     SearchLand {
         types: BTreeSet<BasicLandType>,
     },
@@ -204,6 +209,9 @@ pub enum ResolutionChoice {
     },
     PayMana {
         payment: Option<[u16; 6]>,
+    },
+    PayLife {
+        pay: bool,
     },
     TapMana {
         source: ObjectId,
@@ -296,6 +304,12 @@ pub enum ResolutionPrompt {
         available: [u16; 6],
         mana_sources: Vec<ManaPrompt>,
     },
+    PayLife {
+        actor: Player,
+        target: ObjectId,
+        amount: u16,
+        can_pay: bool,
+    },
     SearchLand {
         actor: Player,
         cards: Vec<PublicObject>,
@@ -332,6 +346,7 @@ impl ResolutionPrompt {
             Self::LookAtLibrary { actor, .. }
             | Self::Surveil { actor, .. }
             | Self::PayMana { actor, .. }
+            | Self::PayLife { actor, .. }
             | Self::SearchLand { actor, .. }
             | Self::HandToTop { actor, .. }
             | Self::OrderTop { actor, .. }
@@ -394,6 +409,11 @@ enum Pending {
     PayMana {
         actor: Player,
         target: ObjectId,
+        cost: ManaCost,
+    },
+    PayLife {
+        actor: Player,
+        target: ObjectId,
         amount: u16,
     },
     SearchLand {
@@ -418,7 +438,7 @@ impl Resolution {
     pub(super) fn actor(&self) -> Player {
         match &self.pending {
             Some(Pending::DiscardHand { player, .. }) => *player,
-            Some(Pending::PayMana { actor, .. }) => *actor,
+            Some(Pending::PayMana { actor, .. } | Pending::PayLife { actor, .. }) => *actor,
             _ => self.spell.controller,
         }
     }
@@ -429,6 +449,28 @@ impl Resolution {
             decision_actor: self.actor(),
         }
     }
+}
+
+fn ward_payment(s: &Snapshot, target: ObjectId, actor: Player, cost: WardCost) -> Option<Pending> {
+    s.stack
+        .iter()
+        .any(|item| item.object == target)
+        .then(|| match cost {
+            WardCost::Mana { required, generic } => Pending::PayMana {
+                actor,
+                target,
+                cost: ManaCost {
+                    required,
+                    generic,
+                    ..Default::default()
+                },
+            },
+            WardCost::Life(amount) => Pending::PayLife {
+                actor,
+                target,
+                amount,
+            },
+        })
 }
 impl<'a> Game<'a> {
     pub fn with_turns_and_random(
@@ -564,15 +606,10 @@ impl<'a> Game<'a> {
                 player: *player,
                 cards: cards.iter().map(public).collect(),
             },
-            Pending::PayMana { target, amount, .. } => ResolutionPrompt::PayMana {
+            Pending::PayMana { target, cost, .. } => ResolutionPrompt::PayMana {
                 actor,
                 target: *target,
-                cost: ManaCost {
-                    hybrid: [0; 10],
-                    phyrexian: [0; 5],
-                    required: [0; 6],
-                    generic: *amount,
-                },
+                cost: cost.clone(),
                 available: self.snapshot.mana[actor.index()],
                 mana_sources: self
                     .snapshot
@@ -583,6 +620,12 @@ impl<'a> Game<'a> {
                         mana::prompt(self.definitions, &self.snapshot, actor, *id).ok()
                     })
                     .collect(),
+            },
+            Pending::PayLife { target, amount, .. } => ResolutionPrompt::PayLife {
+                actor,
+                target: *target,
+                amount: *amount,
+                can_pay: life::can_pay(&self.snapshot, actor, *amount),
             },
             Pending::SearchLand { types } => ResolutionPrompt::SearchLand {
                 actor,
@@ -1052,21 +1095,29 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 .map(|item| Pending::PayMana {
                     actor: item.controller,
                     target,
-                    amount,
+                    cost: ManaCost {
+                        generic: amount,
+                        ..Default::default()
+                    },
                 }),
             Some(Instruction::Ward {
                 target,
                 payer,
                 amount,
-            }) => s
-                .stack
-                .iter()
-                .any(|item| item.object == target)
-                .then_some(Pending::PayMana {
-                    actor: payer,
-                    target,
-                    amount,
-                }),
+            }) => ward_payment(
+                s,
+                target,
+                payer,
+                WardCost::Mana {
+                    required: [0; 6],
+                    generic: amount,
+                },
+            ),
+            Some(Instruction::WardWithCost {
+                target,
+                payer,
+                cost,
+            }) => ward_payment(s, target, payer, cost),
             Some(Instruction::DamageEachPlayerForNonbasicLands { amount_per_land }) => {
                 let mut amounts = [0u32; 2];
                 for object in s.state.objects.values() {
@@ -1275,18 +1326,19 @@ pub(super) fn choose(
             // or finish the pending choice (CR 605.3a).
             return Ok(());
         }
-        (Pending::PayMana { target, amount, .. }, ResolutionChoice::PayMana { payment }) => {
+        (Pending::PayMana { target, cost, .. }, ResolutionChoice::PayMana { payment }) => {
             if let Some(payment) = payment {
-                let cost = ManaCost {
-                    hybrid: [0; 10],
-                    phyrexian: [0; 5],
-                    required: [0; 6],
-                    generic: *amount,
-                };
-                validate_payment(&cost, payment, &s.mana[actor.index()])?;
+                validate_payment(cost, payment, &s.mana[actor.index()])?;
                 for (pool, spent) in s.mana[actor.index()].iter_mut().zip(payment) {
                     *pool -= spent;
                 }
+            } else {
+                counter_target(defs, s, Target::Object(*target), &Effect::Counter)?;
+            }
+        }
+        (Pending::PayLife { target, amount, .. }, ResolutionChoice::PayLife { pay }) => {
+            if *pay {
+                life::pay(s, actor, *amount)?;
             } else {
                 counter_target(defs, s, Target::Object(*target), &Effect::Counter)?;
             }

@@ -32,7 +32,7 @@ pub(super) fn can_attach(
             defs,
             s,
             Target::Object(target),
-            &continuous::colors(defs, state, source),
+            &targeting::SourceQualities::object(defs, state, source),
         )
         .next()
         .is_none()

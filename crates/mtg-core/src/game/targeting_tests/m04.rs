@@ -5,6 +5,10 @@ fn blue_protection() -> TargetingRestriction {
     TargetingRestriction::ProtectionFromColors(BTreeSet::from([Color::Blue]))
 }
 
+fn type_protection(card_type: CardType) -> TargetingRestriction {
+    TargetingRestriction::ProtectionFromCardTypes([card_type].into())
+}
+
 #[test]
 fn protection_rejects_own_sources_and_removes_only_illegal_divided_portions() {
     let d = defs();
@@ -51,6 +55,12 @@ fn protection_rejects_own_sources_and_removes_only_illegal_divided_portions() {
 
 #[test]
 fn protection_detaches_matching_equipment_after_exchange_but_shroud_keeps_it() {
+    for protection in [blue_protection(), type_protection(CardType::Artifact)] {
+        protection_detaches_equipment(protection);
+    }
+}
+
+fn protection_detaches_equipment(protection: TargetingRestriction) {
     let mut d = defs();
     d.insert(
         "prism harness".into(),
@@ -74,15 +84,21 @@ fn protection_detaches_matching_equipment_after_exchange_but_shroud_keeps_it() {
         .insert("prism harness".into(), A, Zone::Battlefield)
         .unwrap();
     let creature = ObjectId(4);
-    g.act(
-        A,
-        &Action::Equip {
-            source,
-            target: creature,
-            payment: [0; 6],
-        },
-    )
-    .unwrap();
+    let equip = Action::Equip {
+        source,
+        target: creature,
+        payment: [0; 6],
+    };
+    grant(&mut g.snapshot, A, protection.clone(), false, true);
+    assert!(
+        !g.equip_prompt(A, source)
+            .unwrap()
+            .targets
+            .contains(&creature)
+    );
+    assert_eq!(g.act(A, &equip), Err(Error::Target));
+    g.snapshot.targeting_grants.clear();
+    g.act(A, &equip).unwrap();
     passes(&mut g);
     assert_eq!(
         g.snapshot.state.objects[&source].attached_to,
@@ -132,7 +148,7 @@ fn protection_detaches_matching_equipment_after_exchange_but_shroud_keeps_it() {
         g.snapshot.state.objects[&source].attached_to,
         Some(creature)
     );
-    grant(&mut g.snapshot, B, blue_protection(), false, true);
+    grant(&mut g.snapshot, B, protection, false, true);
     state_based_actions(&d, &mut g.snapshot).unwrap();
     assert_eq!(g.snapshot.state.objects[&source].attached_to, None);
     assert_eq!(g.snapshot.state.objects[&source].zone, Zone::Battlefield);
@@ -141,6 +157,12 @@ fn protection_detaches_matching_equipment_after_exchange_but_shroud_keeps_it() {
 
 #[test]
 fn protection_uses_replacement_ordering_and_respects_unpreventable_damage() {
+    for protection in [blue_protection(), type_protection(CardType::Instant)] {
+        protection_damage_replacement(protection);
+    }
+}
+
+fn protection_damage_replacement(protection: TargetingRestriction) {
     for bypass in [false, true] {
         let mut d = defs();
         d.insert(
@@ -184,7 +206,7 @@ fn protection_uses_replacement_ordering_and_respects_unpreventable_damage() {
             .state
             .insert("amplifier".into(), A, Zone::Battlefield)
             .unwrap();
-        grant(&mut g.snapshot, B, blue_protection(), true, false);
+        grant(&mut g.snapshot, B, protection.clone(), true, false);
         g.act(
             A,
             &Action::CastSpell {
@@ -417,10 +439,16 @@ fn ward_applies_to_a_copy_but_respects_uncounterability_and_own_targets() {
 fn only_blockers_matching_attacker_protection_are_excluded() {
     let mut d = defs();
     let mut blocker = d["creature"].clone();
-    let Definition::Creature { cost, .. } = &mut blocker else {
+    let Definition::Creature {
+        cost,
+        additional_types,
+        ..
+    } = &mut blocker
+    else {
         unreachable!()
     };
     cost.required[Mana::Blue.index()] = 1;
+    additional_types.insert(CardType::Artifact);
     d.insert("azure guard".into(), blocker);
     let mut g = game(&d);
     let attacker = ObjectId(4);
@@ -441,22 +469,212 @@ fn only_blockers_matching_attacker_protection_are_excluded() {
         .combat
         .attackers
         .insert(attacker, attack);
-    grant(&mut g.snapshot, A, blue_protection(), false, true);
+    let ordinary = Block {
+        blocker: ObjectId(3),
+        attacker,
+    };
+    let matching = Block {
+        blocker: blue,
+        attacker,
+    };
     assert_eq!(
         combat::block_prompt(&d, &g.snapshot).legal_pairs,
-        vec![Block {
-            blocker: ObjectId(3),
-            attacker
-        }]
+        vec![ordinary.clone(), matching]
     );
-    assert!(
-        !combat::block_prompt(&d, &g.snapshot)
-            .legal_pairs
-            .contains(&Block {
-                blocker: blue,
-                attacker
+    for protection in [blue_protection(), type_protection(CardType::Artifact)] {
+        g.snapshot.targeting_grants.clear();
+        grant(&mut g.snapshot, A, protection, false, true);
+        assert_eq!(
+            combat::block_prompt(&d, &g.snapshot).legal_pairs.as_slice(),
+            std::slice::from_ref(&ordinary)
+        );
+    }
+}
+
+#[test]
+fn card_type_protection_uses_last_known_types_for_targeting_and_damage() {
+    let d = defs();
+    for artifact in [false, true] {
+        let mut g = game(&d);
+        let source = ObjectId(4);
+        let recipient = ObjectId(3);
+        let target = Target::Object(recipient);
+        if artifact {
+            // The printed creature is only an artifact while on the battlefield.
+            continuous::install(
+                &d,
+                &mut g.snapshot,
+                source,
+                A,
+                continuous::Selection::Source,
+                vec![layers::Change::AddTypesAndSubtypes {
+                    types: [CardType::Artifact].into(),
+                    subtypes: BTreeSet::new(),
+                }],
+                continuous::Duration::UntilSourceLeaves,
+            )
+            .unwrap();
+        }
+        triggers::queue(
+            &mut g.snapshot,
+            source,
+            "creature".into(),
+            A,
+            vec![Instruction::Damage { target, amount: 1 }],
+        )
+        .unwrap();
+        triggers::queue_targeted(
+            &mut g.snapshot,
+            source,
+            "creature".into(),
+            A,
+            Effect::Damage { amount: 2 },
+        )
+        .unwrap();
+        let order = g
+            .snapshot
+            .waiting_triggers
+            .iter()
+            .map(|t| t.object)
+            .collect();
+        triggers::prepare(&d, &mut g.snapshot).unwrap();
+        g.act(A, &Action::OrderTriggers { abilities: order })
+            .unwrap();
+        let ability = g.trigger_target_prompt(A).unwrap().unwrap().ability.object;
+        g.act(
+            A,
+            &Action::ChooseTriggerTarget {
+                ability,
+                target: Some(target),
+            },
+        )
+        .unwrap();
+        grant(
+            &mut g.snapshot,
+            B,
+            type_protection(CardType::Artifact),
+            false,
+            true,
+        );
+        zones::move_object(&d, &mut g.snapshot, source, Zone::Exile).unwrap();
+        passes(&mut g);
+        assert_eq!(g.snapshot.damage.get(&recipient), (!artifact).then_some(&2));
+        passes(&mut g);
+        assert_eq!(g.snapshot.damage.get(&recipient), (!artifact).then_some(&3));
+    }
+}
+
+#[test]
+fn life_ward_rejects_unaffordable_payment_and_accepts_exact_life() {
+    let mut d = defs();
+    d.set_targeting_restrictions(
+        "creature",
+        vec![TargetingRestriction::WardWithCost(WardCost::Life(3))],
+    )
+    .unwrap();
+    for life in [2, 3] {
+        let mut g = game(&d);
+        g.snapshot.state.life[A.index()] = life;
+        let ward_target = Target::Object(ObjectId(3));
+        g.act(
+            A,
+            &Action::Cast {
+                spell: ObjectId(1),
+                target: ward_target,
+                payment: [0, 1, 0, 0, 0, 0],
+            },
+        )
+        .unwrap();
+        let target = g.snapshot.stack[0].object;
+        passes(&mut g);
+        assert_eq!(
+            g.resolution_prompt(A).unwrap(),
+            Some(ResolutionPrompt::PayLife {
+                actor: A,
+                target,
+                amount: 3,
+                can_pay: life == 3
             })
+        );
+        let pay = Action::Resolve {
+            choice: ResolutionChoice::PayLife { pay: true },
+        };
+        if life == 3 {
+            g.act(A, &pay).unwrap();
+            assert_eq!(g.snapshot.state.life[A.index()], 0);
+            assert_eq!(g.snapshot.progress, Progress::Winner(B));
+        } else {
+            let before = g.snapshot.clone();
+            assert_eq!(g.act(A, &pay), Err(Error::Payment));
+            assert_eq!(g.snapshot, before);
+            g.act(
+                A,
+                &Action::Resolve {
+                    choice: ResolutionChoice::PayLife { pay: false },
+                },
+            )
+            .unwrap();
+            assert!(g.snapshot.stack.is_empty());
+            assert_eq!(g.snapshot.state.life[A.index()], life);
+        }
+    }
+}
+
+#[test]
+fn ward_requires_fixed_colors_and_colorless_alongside_generic_mana() {
+    let mut d = defs();
+    let required = [0, 0, 0, 1, 0, 1];
+    d.set_targeting_restrictions(
+        "creature",
+        vec![TargetingRestriction::WardWithCost(WardCost::Mana {
+            required,
+            generic: 1,
+        })],
+    )
+    .unwrap();
+    let mut g = game(&d);
+    g.act(
+        A,
+        &Action::Cast {
+            spell: ObjectId(1),
+            target: Target::Object(ObjectId(3)),
+            payment: [0, 1, 0, 0, 0, 0],
+        },
+    )
+    .unwrap();
+    passes(&mut g);
+    let available = g.snapshot.mana[A.index()];
+    let before = g.snapshot.clone();
+    for payment in [[0, 1, 0, 2, 0, 0], [0, 1, 0, 0, 0, 2], required] {
+        assert_eq!(
+            g.act(
+                A,
+                &Action::Resolve {
+                    choice: ResolutionChoice::PayMana {
+                        payment: Some(payment)
+                    },
+                }
+            ),
+            Err(Error::Payment)
+        );
+        assert_eq!(g.snapshot, before);
+    }
+    let payment = [0, 1, 0, 1, 0, 1];
+    g.act(
+        A,
+        &Action::Resolve {
+            choice: ResolutionChoice::PayMana {
+                payment: Some(payment),
+            },
+        },
+    )
+    .unwrap();
+    assert_eq!(
+        g.snapshot.mana[A.index()],
+        std::array::from_fn(|i| available[i] - payment[i])
     );
+    passes(&mut g);
+    assert_eq!(g.snapshot.damage[&ObjectId(3)], 3);
 }
 
 #[test]

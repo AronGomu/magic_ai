@@ -1,5 +1,17 @@
-//! Shared life gain uses current battlefield prohibitions, after prior effects.
+//! Shared life gain and payment.
 use super::*;
+
+pub(super) fn can_pay(s: &Snapshot, player: Player, amount: u16) -> bool {
+    amount == 0 || s.state.life[player.index()] >= i32::from(amount)
+}
+
+pub(super) fn pay(s: &mut Snapshot, player: Player, amount: u16) -> Result<(), Error> {
+    if !can_pay(s, player, amount) {
+        return Err(Error::Payment);
+    }
+    s.state.life[player.index()] -= i32::from(amount);
+    Ok(())
+}
 
 pub(super) fn gain(
     defs: &Definitions,
