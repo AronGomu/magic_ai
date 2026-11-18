@@ -1,0 +1,281 @@
+{
+  "scope": [
+    "CARD08",
+    "CARD18"
+  ],
+  "qualification_granted": false,
+  "q02_m3": "pending",
+  "source": {
+    "local_main_base": "495a0daa3e3aee6882008ec997c6210c0df6e3e1",
+    "base_crates_tree": "2e8ce13aa3507e9e1e1cb4876dd5cd06283a6122",
+    "rules_recording_schema": 59,
+    "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+    "definition_content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "openjdk": "openjdk version \"27\" 2026-09-15",
+    "maven": "3.9.11",
+    "oracle_ids": {
+      "CARD08": "0c016ccc-a341-4b76-87ba-69c639d2746d",
+      "CARD18": "63afc3d1-7653-476e-838f-fc18d4a62a21"
+    },
+    "pins_sha256": {
+      "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+      "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "docs/coverage/q01/checklist.json": "ed6c97753e5c6b47aa4bb96d184fd3df446c1984ede224ee529f63551eed524e",
+      "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+      "fixtures/matches/featured-izzet-mirror.json": "ebd89fe57b7a2181aa68626935cdaed3545c78928281492382c2c85a86820690",
+      "fixtures/card08-card18/interaction.json": "7215e1d99bb3eb2f751ad091a9164b82db00280cb0ff0e7f2cd780871236449c",
+      "tools/card08-card18/MagicAiChannelerBaubleTest.java": "c19d2dd04e6be07d9551fd5ff3bc7171d40411fcd87eed137b76f1df705f35fe",
+      "tools/card08-card18/run-xmage.sh": "2cd8789d1e0957a0fd69ceed6ce4f9a9f7e986a87739cd3850b432ee2336d393",
+      "crates/mtg-runner/tests/channeler_bauble.rs": "c1ee46f50ab70e32704504b3a5ac02cca53647da5bdf75675b8836e30c3f4beb",
+      "crates/mtg-runner/tests/session.rs": "82e5b6938866e0f3233425f386648d923a227ca84fe22ebb16fc75d37dfdee0f"
+    }
+  },
+  "native": {
+    "engine": "XMage",
+    "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+    "pristine_archive_files_verified": 42479,
+    "test_reports": [
+      {
+        "suite": "org.mage.test.magicai.MagicAiChannelerBaubleTest",
+        "tests": 3,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "path": "artifacts/card08-card18/xmage-final/test-results.xml",
+        "sha256": "5e9e21b0c805803aee04993c7fcdfc6503ea925a9c11d57a3c6b381d28e9020e"
+      },
+      {
+        "suite": "org.mage.test.cards.abilities.keywords.DeliriumTest",
+        "tests": 5,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "path": "artifacts/card08-card18/xmage-final/delirium-original-results.xml",
+        "sha256": "9ceceb9c8a2589c7c38d3350ebfb8a48b959752a0ff028f20a5c178d7e8646aa"
+      }
+    ],
+    "trace_sha256": {
+      "fixtures/card08-card18/xmage/copy.json": "dc7c5dd3c627b71fa90e603f50a8758652ec49d40104641bdcb61774edd6e768",
+      "fixtures/card08-card18/xmage/keep-draw.json": "0764d4bbe389bf4909d241a85188d11f9542b969afb081f5c6e5e7d02f6f05e7",
+      "fixtures/card08-card18/xmage/mill-counter.json": "18e96eadc818489f08d6f87f61877a5e813b9cc6e5033649c5077189442bdc39"
+    },
+    "comparison_scope": "Exact JSON equality for all named priority and decision projections, with roles normalized for both Rust seats"
+  },
+  "rust": {
+    "recordings": {
+      "copy-One": {
+        "decisions": 14,
+        "checkpoints": 15,
+        "native_projection_entries": 8,
+        "recording": "artifacts/card08-card18/rust/copy-One.rules.json",
+        "recording_sha256": "4d6b7b6719af16b0cd90b57b69077167e3ae43178d7650d1fff85876fe00916a",
+        "rust_projection_sha256": "21ff03286e8e1d7e77a83fa1a8536ddc4a9be2867f3b7ce6b7af125ef3c09e22",
+        "native_projection": "fixtures/card08-card18/xmage/copy.json"
+      },
+      "copy-Two": {
+        "decisions": 14,
+        "checkpoints": 15,
+        "native_projection_entries": 8,
+        "recording": "artifacts/card08-card18/rust/copy-Two.rules.json",
+        "recording_sha256": "55a00222fd1b615354d3c5b8f7681b51caaae33d32431d24f9ec454ecc06f3f4",
+        "rust_projection_sha256": "21ff03286e8e1d7e77a83fa1a8536ddc4a9be2867f3b7ce6b7af125ef3c09e22",
+        "native_projection": "fixtures/card08-card18/xmage/copy.json"
+      },
+      "keep-draw-One": {
+        "decisions": 32,
+        "checkpoints": 33,
+        "native_projection_entries": 9,
+        "recording": "artifacts/card08-card18/rust/keep-draw-One.rules.json",
+        "recording_sha256": "9bd8ce21c0ad354b7af20b1369dd74437e7268e171ce4ec055a8fab60cffd6b3",
+        "rust_projection_sha256": "c686eceea3a5cabb2ebd324b77d6712e25111f61406be5868ea692c84865f4e4",
+        "native_projection": "fixtures/card08-card18/xmage/keep-draw.json"
+      },
+      "keep-draw-Two": {
+        "decisions": 32,
+        "checkpoints": 33,
+        "native_projection_entries": 9,
+        "recording": "artifacts/card08-card18/rust/keep-draw-Two.rules.json",
+        "recording_sha256": "f82b3678931b1ecabb65956806c7f8c008db9417d9cb0c40fca2253b80458525",
+        "rust_projection_sha256": "c686eceea3a5cabb2ebd324b77d6712e25111f61406be5868ea692c84865f4e4",
+        "native_projection": "fixtures/card08-card18/xmage/keep-draw.json"
+      },
+      "mill-counter-One": {
+        "decisions": 33,
+        "checkpoints": 34,
+        "native_projection_entries": 11,
+        "recording": "artifacts/card08-card18/rust/mill-counter-One.rules.json",
+        "recording_sha256": "190f93237e1f0ce96acd2105d7d686d08c7986afef53baf6ba3ed9bf715c79b8",
+        "rust_projection_sha256": "ed794b88a2d3fefbf881caf132888a87ce07d7c14ba0620fe4b1ec15aefb10b7",
+        "native_projection": "fixtures/card08-card18/xmage/mill-counter.json"
+      },
+      "mill-counter-Two": {
+        "decisions": 33,
+        "checkpoints": 34,
+        "native_projection_entries": 11,
+        "recording": "artifacts/card08-card18/rust/mill-counter-Two.rules.json",
+        "recording_sha256": "8baf4a4434b0525a6fd18a6d00ae3208462629c9e497d742dc253498bcb90ef1",
+        "rust_projection_sha256": "ed794b88a2d3fefbf881caf132888a87ce07d7c14ba0620fe4b1ec15aefb10b7",
+        "native_projection": "fixtures/card08-card18/xmage/mill-counter.json"
+      }
+    },
+    "joint_test_executable": {
+      "local_path": "/home/aron/Projects/Magic_AI/target/debug/deps/channeler_bauble-d4e9c8a3ec8686c1",
+      "sha256": "fcd27306dfe4fca69d82d43fcded376a61513b652a1827ba1e9729be10f9f577"
+    },
+    "session_test_executable": {
+      "local_path": "/home/aron/Projects/Magic_AI/target/debug/deps/session-bd9e12fab9e6e0de",
+      "sha256": "002d539e56721cb118d8268ab0d0347062c3290334e800e93033be78d4d0e280"
+    },
+    "development_session": {
+      "seed": 7,
+      "games": 3,
+      "starting_config": "fixtures/matches/featured-izzet-mirror.json",
+      "human_response_witnesses": {
+        "One": {
+          "hand_to_top": 5,
+          "order_top": 4,
+          "decline_shuffle": 4,
+          "bauble_look": 4,
+          "channeler_surveil": 5,
+          "bauble_cast": 4,
+          "bauble_activate": 4,
+          "bauble_upkeep_trigger": 4
+        },
+        "Two": {
+          "hand_to_top": 2,
+          "order_top": 2,
+          "decline_shuffle": 2,
+          "bauble_look": 3,
+          "channeler_surveil": 10,
+          "bauble_cast": 4,
+          "bauble_activate": 3,
+          "bauble_upkeep_trigger": 3
+        }
+      },
+      "export_sha256": "a71518387a6d6f2fc7daaad8011e83c58bbfffe6a523b63c4540642361d4e331",
+      "exports": [
+        "artifacts/card08-card18/current-main-sessions/featured-seed-7-chooser-One-One-inspection-false.json",
+        "artifacts/card08-card18/current-main-sessions/featured-seed-7-chooser-One-One-inspection-true.json",
+        "artifacts/card08-card18/current-main-sessions/featured-seed-7-chooser-One-Two-inspection-false.json",
+        "artifacts/card08-card18/current-main-sessions/featured-seed-7-chooser-One-Two-inspection-true.json"
+      ],
+      "response_receipts": {
+        "artifacts/card08-card18/current-main-sessions/featured-seed-7-chooser-One-One-inspection-false-receipt.json": "9691c127eb086c812c35f6d8779735b9dded3c7b6a4c829be97fd6c25eb9b4f4",
+        "artifacts/card08-card18/current-main-sessions/featured-seed-7-chooser-One-One-inspection-true-receipt.json": "60574e4b87c40bed5738574a1e7be2b88124d751b78fd588b01b6719f3870f7a",
+        "artifacts/card08-card18/current-main-sessions/featured-seed-7-chooser-One-Two-inspection-false-receipt.json": "ca01adb92ee62966f4018106676c6fc6e4e4381fc923443e8a380e07a6baeb8c",
+        "artifacts/card08-card18/current-main-sessions/featured-seed-7-chooser-One-Two-inspection-true-receipt.json": "9564b9f6d4943681f899b10e21261a81dd388ab623036730c6ffbbbc2f6e612f"
+      },
+      "inspection": "Checked both viewers on every action, wrong-seat and stale submissions, malformed private choices, and byte parity with inspection disabled"
+    }
+  },
+  "verification": {
+    "headless": {
+      "unset": [
+        "DISPLAY",
+        "WAYLAND_DISPLAY",
+        "WAYLAND_SOCKET",
+        "XAUTHORITY",
+        "DBUS_SESSION_BUS_ADDRESS",
+        "XDG_RUNTIME_DIR"
+      ],
+      "jvm": "-Djava.awt.headless=true",
+      "host_focus_workspace_and_input_operations": 0
+    },
+    "cargo_test_profile": {
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_PROFILE_TEST_OPT_LEVEL": "1"
+    },
+    "commands": [
+      {
+        "command": "tools/card08-card18/run-xmage.sh artifacts/card08-card18/xmage-final",
+        "passing_tests": 8,
+        "log": "artifacts/card08-card18/xmage-final/maven.log"
+      },
+      {
+        "command": "cargo test --locked --offline -j 2 -p mtg-runner --test channeler_bauble",
+        "passing_tests": 1,
+        "log": "artifacts/card08-card18/rust-final.log"
+      },
+      {
+        "command": "cargo test --locked --offline -j 2 -p mtg-runner --test session featured_private_library_choices_round_trip_for_each_human_seat -- --exact --nocapture",
+        "passing_tests": 1,
+        "log": "artifacts/card08-card18/session-current-main.log"
+      },
+      {
+        "command": "cargo test --locked --offline -j 2 -p mtg-cards --test channeler --test bauble --test replicate",
+        "passing_tests": 28,
+        "log": "artifacts/card08-card18/cards.log"
+      },
+      {
+        "command": "cargo test --locked --offline -j 2 -p mtg-runner --test m08_turn_schedule --test m09_card_copy --test m09_ability_copy --test private_library",
+        "passing_tests": 16,
+        "log": "artifacts/card08-card18/regressions.log"
+      },
+      {
+        "command": "cargo clippy --locked --offline -j 2 -p mtg-runner --test channeler_bauble --test session -- -D warnings",
+        "log": "artifacts/card08-card18/clippy.log"
+      },
+      {
+        "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=tools python3 -m unittest test_q01 test_c03_backlog",
+        "passing_tests": 19,
+        "log": "artifacts/card08-card18/audit-final.log"
+      },
+      {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 tools/generate_c03_backlog.py --verify",
+        "verified_generated_files": 846,
+        "log": "artifacts/card08-card18/c03-final.log"
+      }
+    ],
+    "build_lock": {
+      "path": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "mode": "exclusive flock",
+      "second_nonblocking_acquisition_while_held": "rejected",
+      "release": "flock -u 9 and close fd 9 after the final Rust suite",
+      "release_probe": "flock -n <lock> true",
+      "release_probe_status": 1,
+      "release_probe_disposition": "Peer holder PID 918650 and two peer waiters in lslocks. /proc cwd identified separate worktrees. This worktree had no holder or waiter and all build/test subprocesses exited.",
+      "verified_utc": "2026-11-18T18:00:40.782273+00:00"
+    },
+    "retained_attempts": [
+      {
+        "log": "artifacts/card08-card18/rust.log",
+        "disposition": "Delver lacked a registered definition. The final setup uses Gilded Drake."
+      },
+      {
+        "log": "artifacts/card08-card18/rust2.log",
+        "disposition": "The script needed to answer the ordinary combat damage decision."
+      },
+      {
+        "log": "artifacts/card08-card18/rust3.log",
+        "disposition": "The defending seat also receives the empty combat damage assignment."
+      },
+      {
+        "log": "artifacts/card08-card18/rust4.log",
+        "disposition": "The replay case required an explicit terminal checkpoint expectation."
+      },
+      {
+        "log": "artifacts/card08-card18/rust5.log",
+        "disposition": "The follow-up still omitted the checkpoint expectation in Case. The final case binds independent life, hand, library, stack and step expectations."
+      },
+      {
+        "log": "artifacts/card08-card18/rust6.log",
+        "disposition": "Live snapshots used the seeded RNG container while replay used the prepared tape. Both now start with the same explicit empty tape, and every snapshot hash matches."
+      },
+      {
+        "log": "artifacts/card08-card18/xmage/maven.log",
+        "disposition": "First adapter used APIs newer than the upstream Java 8 compiler target."
+      },
+      {
+        "log": "artifacts/card08-card18/xmage2/maven.log",
+        "disposition": "Eight native tests passed. The old adapter sampled a stale post-action characteristic before the priority refresh."
+      },
+      {
+        "log": "artifacts/card08-card18/xmage2/maven-priority.log",
+        "disposition": "Warm rerun confirmed exact decision-window sampling. A fresh pinned-archive run reproduced all three corrected traces byte for byte."
+      }
+    ]
+  },
+  "remaining_gate_report": "docs/card08-card18/VALIDATION.md#retained-and-open-work"
+}

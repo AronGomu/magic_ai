@@ -1,0 +1,321 @@
+{
+  "cast": {
+    "turn": 1,
+    "active": "One",
+    "step": "PrecombatMain",
+    "spells_cast": [
+      1,
+      0
+    ],
+    "life": [
+      20,
+      20
+    ],
+    "library_sizes": [
+      2,
+      2
+    ],
+    "players": [
+      {
+        "hand": [],
+        "graveyard": [
+          "Island",
+          "Lightning Bolt",
+          "Mountain",
+          "Ponder"
+        ],
+        "battlefield": [
+          "Dragon\u0027s Rage Channeler|false"
+        ],
+        "channeler": [
+          1,
+          1,
+          false
+        ]
+      },
+      {
+        "hand": [
+          "Consign to Memory"
+        ],
+        "graveyard": [],
+        "battlefield": [
+          "Dragon\u0027s Rage Channeler|false",
+          "Island|false",
+          "Mountain|false"
+        ],
+        "channeler": [
+          1,
+          1,
+          false
+        ]
+      }
+    ],
+    "stack": [
+      "Mishra\u0027s Bauble|One|spell",
+      "Dragon\u0027s Rage Channeler|One|surveil"
+    ],
+    "targets": []
+  },
+  "cast_targets": [
+    "Dragon\u0027s Rage Channeler|One|surveil",
+    "Mishra\u0027s Bauble|One|spell"
+  ],
+  "ordered_cast": {
+    "turn": 1,
+    "active": "One",
+    "step": "PrecombatMain",
+    "spells_cast": [
+      1,
+      1
+    ],
+    "life": [
+      20,
+      20
+    ],
+    "library_sizes": [
+      2,
+      2
+    ],
+    "players": [
+      {
+        "hand": [],
+        "graveyard": [
+          "Island",
+          "Lightning Bolt",
+          "Mountain",
+          "Ponder"
+        ],
+        "battlefield": [
+          "Dragon\u0027s Rage Channeler|false"
+        ],
+        "channeler": [
+          1,
+          1,
+          false
+        ]
+      },
+      {
+        "hand": [],
+        "graveyard": [],
+        "battlefield": [
+          "Dragon\u0027s Rage Channeler|false",
+          "Island|true",
+          "Mountain|true"
+        ],
+        "channeler": [
+          1,
+          1,
+          false
+        ]
+      }
+    ],
+    "stack": [
+      "Mishra\u0027s Bauble|One|spell",
+      "Dragon\u0027s Rage Channeler|One|surveil",
+      "Consign to Memory|Two|spell",
+      "Dragon\u0027s Rage Channeler|Two|surveil",
+      "Consign to Memory|Two|replicate"
+    ],
+    "targets": [
+      [
+        "Consign to Memory|Two|spell",
+        "Dragon\u0027s Rage Channeler|One|surveil"
+      ]
+    ]
+  },
+  "copy_targets": [
+    "Consign to Memory|Two|replicate",
+    "Dragon\u0027s Rage Channeler|One|surveil",
+    "Dragon\u0027s Rage Channeler|Two|surveil",
+    "Mishra\u0027s Bauble|One|spell"
+  ],
+  "copy_created": {
+    "turn": 1,
+    "active": "One",
+    "step": "PrecombatMain",
+    "spells_cast": [
+      1,
+      1
+    ],
+    "life": [
+      20,
+      20
+    ],
+    "library_sizes": [
+      2,
+      2
+    ],
+    "players": [
+      {
+        "hand": [],
+        "graveyard": [
+          "Island",
+          "Lightning Bolt",
+          "Mountain",
+          "Ponder"
+        ],
+        "battlefield": [
+          "Dragon\u0027s Rage Channeler|false"
+        ],
+        "channeler": [
+          1,
+          1,
+          false
+        ]
+      },
+      {
+        "hand": [],
+        "graveyard": [],
+        "battlefield": [
+          "Dragon\u0027s Rage Channeler|false",
+          "Island|true",
+          "Mountain|true"
+        ],
+        "channeler": [
+          1,
+          1,
+          false
+        ]
+      }
+    ],
+    "stack": [
+      "Mishra\u0027s Bauble|One|spell",
+      "Dragon\u0027s Rage Channeler|One|surveil",
+      "Consign to Memory|Two|spell",
+      "Dragon\u0027s Rage Channeler|Two|surveil",
+      "Consign to Memory|Two|copy"
+    ],
+    "targets": [
+      [
+        "Consign to Memory|Two|spell",
+        "Dragon\u0027s Rage Channeler|One|surveil"
+      ],
+      [
+        "Consign to Memory|Two|copy",
+        "Mishra\u0027s Bauble|One|spell"
+      ]
+    ]
+  },
+  "artifact_countered": {
+    "turn": 1,
+    "active": "One",
+    "step": "PrecombatMain",
+    "spells_cast": [
+      1,
+      1
+    ],
+    "life": [
+      20,
+      20
+    ],
+    "library_sizes": [
+      2,
+      2
+    ],
+    "players": [
+      {
+        "hand": [],
+        "graveyard": [
+          "Island",
+          "Lightning Bolt",
+          "Mishra\u0027s Bauble",
+          "Mountain",
+          "Ponder"
+        ],
+        "battlefield": [
+          "Dragon\u0027s Rage Channeler|false"
+        ],
+        "channeler": [
+          3,
+          3,
+          true
+        ]
+      },
+      {
+        "hand": [],
+        "graveyard": [],
+        "battlefield": [
+          "Dragon\u0027s Rage Channeler|false",
+          "Island|true",
+          "Mountain|true"
+        ],
+        "channeler": [
+          1,
+          1,
+          false
+        ]
+      }
+    ],
+    "stack": [
+      "Dragon\u0027s Rage Channeler|One|surveil",
+      "Consign to Memory|Two|spell",
+      "Dragon\u0027s Rage Channeler|Two|surveil"
+    ],
+    "targets": [
+      [
+        "Consign to Memory|Two|spell",
+        "Dragon\u0027s Rage Channeler|One|surveil"
+      ]
+    ]
+  },
+  "surveil": {
+    "actor": "Two",
+    "card": "Brainstorm",
+    "mill": false
+  },
+  "finished": {
+    "turn": 1,
+    "active": "One",
+    "step": "PrecombatMain",
+    "spells_cast": [
+      1,
+      1
+    ],
+    "life": [
+      20,
+      20
+    ],
+    "library_sizes": [
+      2,
+      2
+    ],
+    "players": [
+      {
+        "hand": [],
+        "graveyard": [
+          "Island",
+          "Lightning Bolt",
+          "Mishra\u0027s Bauble",
+          "Mountain",
+          "Ponder"
+        ],
+        "battlefield": [
+          "Dragon\u0027s Rage Channeler|false"
+        ],
+        "channeler": [
+          3,
+          3,
+          true
+        ]
+      },
+      {
+        "hand": [],
+        "graveyard": [
+          "Consign to Memory"
+        ],
+        "battlefield": [
+          "Dragon\u0027s Rage Channeler|false",
+          "Island|true",
+          "Mountain|true"
+        ],
+        "channeler": [
+          1,
+          1,
+          false
+        ]
+      }
+    ],
+    "stack": [],
+    "targets": []
+  }
+}
