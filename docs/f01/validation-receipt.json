@@ -1,0 +1,191 @@
+{
+  "base": "ea233dec947233215623b5cad1cbe364fd80acaa",
+  "implementation": "b98308c5c04d7b209bed61ec9c15aff2dae2fe54",
+  "implementation_tree": "2569bb23fa3f27d631c377fed31a8e15f54cf932",
+  "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec",
+  "worktree": "/home/aron/.t3/worktrees/Magic_AI/t3-4bf28ba7-7e52ad37f1903bb5",
+  "environment": {
+    "headless": true,
+    "display_or_test_workspace": null,
+    "global_input": false,
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY"
+    ],
+    "cargo_target_dir_for_quality_checks": "/home/aron/Projects/Magic_AI/target",
+    "cargo_build_jobs": 1
+  },
+  "checks": {
+    "measurement": {
+      "argv": [
+        "python3",
+        "tools/run_complete_profile.py",
+        "--output",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement",
+        "--cpu",
+        "4"
+      ],
+      "started_utc": "2026-11-18T06:57:57+00:00",
+      "finished_utc": "2026-11-18T07:00:15+00:00",
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "01b02a8f250e6a5009b84936c160d1694db537d6f99a10547ca2f438a8c1871b"
+    },
+    "offline-audit": {
+      "argv": [
+        "python3",
+        "tools/run_complete_profile.py",
+        "--verify",
+        "--output",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement"
+      ],
+      "started_utc": "2026-11-18T07:00:15+00:00",
+      "finished_utc": "2026-11-18T07:00:15+00:00",
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "1a640e804901ea2b1ee2e70919772cefc12a57d021830f1e49a00542ff83038e"
+    },
+    "reject-preflight": {
+      "argv": [
+        "/usr/bin/env",
+        "-i",
+        "LC_ALL=C",
+        "TZ=UTC",
+        "/usr/bin/taskset",
+        "-c",
+        "4",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/target/release/examples/profile_complete",
+        "measure",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/inputs",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/bad-preflight.json",
+        "1",
+        "1",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/rejected-process"
+      ],
+      "started_utc": "2026-11-18T07:00:15+00:00",
+      "finished_utc": "2026-11-18T07:00:16+00:00",
+      "exit": 1,
+      "expected_exit": 1,
+      "log_sha256": "d229eee617a1c262a89145446a5c62556cf732de1d74d2e3b453135263425fb5"
+    },
+    "python": {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_complete_profile.py",
+        "-v"
+      ],
+      "started_utc": "2026-11-18T07:00:16+00:00",
+      "finished_utc": "2026-11-18T07:00:16+00:00",
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "c2d7798d05012a9dcd23d9b5b6f3638f68c2b96f9f01cc4d13800881185d6b46"
+    },
+    "pilot-python": {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_performance_evidence.py",
+        "-v"
+      ],
+      "started_utc": "2026-11-18T07:00:16+00:00",
+      "finished_utc": "2026-11-18T07:00:16+00:00",
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "489d91fe08debf6c809ed3c7fec6c73ac9f5b6fe4d428883e17a4ff15bf3bd3a"
+    },
+    "fmt": {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "started_utc": "2026-11-18T07:00:16+00:00",
+      "finished_utc": "2026-11-18T07:00:16+00:00",
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runner-tests": {
+      "argv": [
+        "flock",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-runner",
+        "--lib",
+        "--",
+        "--test-threads=1"
+      ],
+      "started_utc": "2026-11-18T07:00:16+00:00",
+      "finished_utc": "2026-11-18T07:00:37+00:00",
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "46c23e0d1c82c8af3b5b0a2dfb9a360111e9f1495bdbed5503bd4e1df51fc80b"
+    },
+    "clippy": {
+      "argv": [
+        "flock",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "started_utc": "2026-11-18T07:00:37+00:00",
+      "finished_utc": "2026-11-18T07:01:03+00:00",
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "0e985ce0f424bbade5896012677dbfa45c4a6eec44efd2920e6987b79751b22e"
+    },
+    "release": {
+      "argv": [
+        "flock",
+        "-n",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "true"
+      ],
+      "started_utc": "2026-11-18T07:01:03+00:00",
+      "finished_utc": "2026-11-18T07:01:03+00:00",
+      "exit": 0,
+      "expected_exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "rejected_process_output_created": false,
+  "historical_pilots": {
+    "warm-initial": {
+      "files": 62,
+      "inventory_sha256": "4a561a3e242d82d8a15de606b5fb66e1d4f60e613177046d74dc36155efb1482"
+    },
+    "warm-all": {
+      "files": 317,
+      "inventory_sha256": "8e7f55725517c14e0db33fe50f463a9686a9ff2e79b461210dd457c825f43e73"
+    },
+    "preserved": true
+  },
+  "measurement_receipt_sha256": "62755158f237f996b828ff0d8cdada7251da98aa0af6f385375b6182007b9a0a"
+}
