@@ -137,3 +137,14 @@ runs reproduced the retained projections for those inputs. The raw XMage
 zone projection matches. The comparison command accepts the built runner,
 the root holding historical native artifacts and a fresh output directory.
 [Comparison tool](../../../tools/compare_q02_replicate_divided.py)
+
+## Merged verification
+
+The first integration run on `3d2c187f` reused the shared Cargo target and
+failed the two counter-policy regressions with behavior from before their
+fixes. A fresh, isolated Cargo target on the same commit passed all eleven
+Q02 counter, replicate and divided-damage Session tests, all three Orb and
+Talent tests, and runner test-target Clippy with warnings denied. Both runs
+were headless under the serial BUILD lock. The local logs are
+`artifacts/q02-joined-session-rEAyEP/test.log` and
+`artifacts/q02-joined-isolated-3LEksj/test.log`.
