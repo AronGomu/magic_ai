@@ -75,7 +75,7 @@ mod equipment;
 pub use attachments::Enchant;
 pub use casting::{AlternativeCost, AlternativePayment, AlternativePrompt, CastPayment, Color};
 pub use classes::{ClassLevel, ClassLevelPrompt};
-pub use entries::{EntryController, EntryWatcher};
+pub use entries::{EntryController, EntryWatcher, TokenCreationReplacement};
 pub use equipment::{EquipPrompt, FortifyPrompt};
 pub use mana_payment::{ManaPaymentPrompt, ManaUse};
 mod lands;

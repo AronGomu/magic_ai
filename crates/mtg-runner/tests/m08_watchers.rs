@@ -587,3 +587,443 @@ fn extra_entry_triggers_follow_journaled_entry_and_keep_independent_identities()
         .unwrap();
     }
 }
+
+fn replacement_rule(
+    controller: EntryController,
+    replacement: TokenCreationReplacement,
+) -> StaticAbility {
+    StaticAbility::ReplaceTokenCreation {
+        controller,
+        replacement,
+    }
+}
+
+fn artifact(static_abilities: impl IntoIterator<Item = StaticAbility>) -> Definition {
+    Definition::Artifact {
+        cost: ManaCost::default(),
+        mana_ability: None,
+        enter_triggers: vec![],
+        ability: None,
+        static_abilities: static_abilities.into_iter().collect(),
+    }
+}
+
+fn setup_objects<const N: usize>(objects: [(&str, mtg_core::Player, Zone); N]) -> Setup {
+    Setup {
+        active: B,
+        life: [20; 2],
+        objects: objects
+            .into_iter()
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .collect(),
+    }
+}
+
+fn token_creation_case(setup: Setup, name: &str, decisions: Vec<Decision>, life: [i32; 2]) -> Case {
+    Case {
+        schema: 5,
+        flow: Flow::Turns,
+        name: name.into(),
+        source: Source {
+            engine: "project".into(),
+            revision: "m08-token-creation-v1".into(),
+            file: "crates/mtg-runner/tests/m08_watchers.rs".into(),
+            method: "scripted public engine actions".into(),
+            license: "project-original".into(),
+        },
+        setup: Some(setup),
+        opening: None,
+        random_outcomes: vec![],
+        assertions: vec![Expected {
+            checkpoint: decisions.len(),
+            life,
+            stack_size: 0,
+            progress: Progress::Active,
+            step: Some(Step::PrecombatMain),
+            creatures: None,
+            hand_sizes: None,
+            library_sizes: None,
+        }],
+        decisions,
+    }
+}
+
+fn token_creation_record(case: &Case, defs: &Definitions, game: &Game<'_>) -> rules::Recording {
+    let record = rules::execute(case, defs).unwrap();
+    let bytes = serde_json::to_vec_pretty(&record).unwrap();
+    let decoded = serde_json::from_slice(&bytes).unwrap();
+    rules::verify(&decoded, defs).unwrap();
+    assert_eq!(record, decoded);
+    assert_eq!(
+        record.checkpoints.last().unwrap().observations,
+        [game.observe(A), game.observe(B)],
+    );
+    if let Some(dir) = std::env::var_os("MTG_M08_TOKEN_CREATION_EVIDENCE") {
+        let dir = std::path::PathBuf::from(dir);
+        std::fs::write(dir.join(format!("{}.json", case.name)), bytes).unwrap();
+        std::fs::write(
+            dir.join(format!("{}-definitions.json", case.name)),
+            serde_json::to_vec_pretty(defs).unwrap(),
+        )
+        .unwrap();
+    }
+    record
+}
+
+#[test]
+fn creation_order_changes_batch_size_before_entry_control_and_triggers() {
+    use EntryController::You;
+    use TokenCreationReplacement::{Add, Double};
+
+    for (name, addition_first, suppressed, total) in [
+        ("token-creation-double-first", false, false, 9usize),
+        ("token-creation-add-first", true, false, 12),
+        ("token-creation-suppressed", true, true, 12),
+    ] {
+        let mut defs = definitions();
+        defs.insert("Spindle".into(), artifact([replacement_rule(You, Double)]));
+        defs.insert(
+            "Spindle and Bobbin".into(),
+            artifact([
+                replacement_rule(You, Double),
+                replacement_rule(You, Add { count: 1 }),
+            ]),
+        );
+        defs.insert(
+            "Claim and Echo".into(),
+            artifact([
+                replacement_rule(You, Double),
+                StaticAbility::ControlOpponentCreatureEntry,
+                StaticAbility::AdditionalEntryTrigger {
+                    entrant_type: Some(CardType::Creature),
+                    controller: You,
+                },
+                StaticAbility::MayCopyPermanentEntry {
+                    entrant_type: CardType::Creature,
+                    template_type: CardType::Artifact,
+                    controller: You,
+                },
+            ]),
+        );
+        defs.insert(
+            "Watch Them Enter".into(),
+            Definition::Spell {
+                cost: ManaCost::default(),
+                timing: SpellTiming::Instant,
+                instructions: vec![Instruction::CreateTokens {
+                    token: "Threadling".into(),
+                    count: 2,
+                }],
+            },
+        );
+        if suppressed {
+            let mut token = defs["Threadling"].clone();
+            let Definition::TokenCreature { abilities, .. } = &mut token else {
+                unreachable!()
+            };
+            abilities
+                .static_abilities
+                .insert(StaticAbility::SuppressCreatureEntryTriggers);
+            defs.insert("Threadling".into(), token);
+        }
+        let setup = setup_objects([
+            ("Spindle", A, Zone::Battlefield),
+            ("Spindle and Bobbin", A, Zone::Battlefield),
+            ("Claim and Echo", B, Zone::Battlefield),
+            ("Counting Lamp", B, Zone::Battlefield),
+            ("Watch Them Enter", A, Zone::Hand),
+        ]);
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        let mut decisions = vec![];
+        apply(&mut game, &mut decisions, Action::Pass);
+        apply(
+            &mut game,
+            &mut decisions,
+            Action::CastSpell {
+                spell: Id(5),
+                payment: [0; 6],
+            },
+        );
+        pass_pair(&mut game, &mut decisions);
+
+        let prompt = game.replacement_prompt(A).unwrap().unwrap();
+        assert_eq!(game.replacement_prompt(B), Err(Error::Priority));
+        assert_eq!(prompt.actor, A);
+        assert_eq!(
+            prompt.event,
+            ReplacementEvent::TokenCreation {
+                token_creation: "Threadling".into(),
+                count: 2,
+            }
+        );
+        let [spindle, other_spindle, bobbin] = prompt.effects.as_slice() else {
+            panic!("expected two doubling effects and one addition")
+        };
+        assert_eq!(
+            [spindle.id.source, other_spindle.id.source, bobbin.id.source],
+            [Id(1), Id(2), Id(2)]
+        );
+        assert_ne!(other_spindle.id.ability, bobbin.id.ability);
+        let (first, second, intermediate) = if addition_first {
+            (bobbin.id, other_spindle.id, 3)
+        } else {
+            (spindle.id, other_spindle.id, 4)
+        };
+        apply(
+            &mut game,
+            &mut decisions,
+            Action::ChooseReplacement { effect: first },
+        );
+        let prompt = game.replacement_prompt(A).unwrap().unwrap();
+        assert_eq!(
+            prompt.event,
+            ReplacementEvent::TokenCreation {
+                token_creation: "Threadling".into(),
+                count: intermediate,
+            }
+        );
+        assert_eq!(prompt.effects.len(), 2);
+        assert!(!prompt.effects.iter().any(|option| option.id == first));
+        assert!(prompt.effects.iter().any(|option| option.id == second));
+        let before = game.snapshot().clone();
+        for (actor, effect, error) in [(A, first, Error::Choice), (B, second, Error::Priority)] {
+            assert_eq!(
+                game.act(actor, &Action::ChooseReplacement { effect }),
+                Err(error)
+            );
+        }
+        assert_eq!(game.snapshot(), &before);
+        apply(
+            &mut game,
+            &mut decisions,
+            Action::ChooseReplacement { effect: second },
+        );
+
+        for entry_index in 0..total {
+            let prompt = game.replacement_prompt(B).unwrap().unwrap();
+            assert_eq!(prompt.actor, B);
+            assert_eq!(
+                prompt.event,
+                ReplacementEvent::EntryCopy {
+                    entry_copy: vec![Id(1), Id(2), Id(3), Id(4)],
+                    entry_object: None,
+                    entry_index,
+                }
+            );
+            assert_eq!(game.replacement_prompt(A), Err(Error::Priority));
+            for seat in [A, B] {
+                assert!(game.observe(seat).creatures.is_empty());
+            }
+            apply(
+                &mut game,
+                &mut decisions,
+                Action::ChooseEntryCopy { template: None },
+            );
+        }
+        let committed = decisions.len();
+        let committed_views = [game.observe(A), game.observe(B)];
+        assert_eq!(
+            committed_views[0].state.public_objects,
+            committed_views[1].state.public_objects
+        );
+        let tokens: Vec<_> = committed_views[0]
+            .state
+            .public_objects
+            .iter()
+            .filter(|o| o.token)
+            .collect();
+        assert_eq!(tokens.len(), total);
+        assert!(
+            tokens
+                .iter()
+                .all(|o| o.owner == A && o.controller == B && o.card == "Threadling")
+        );
+
+        let mut life = [20, 20];
+        if suppressed {
+            assert!(game.trigger_prompt(B).unwrap().is_none());
+            assert!(game.observe(B).stack.is_empty());
+        } else {
+            let trigger = game.trigger_prompt(B).unwrap().unwrap();
+            assert_eq!(trigger.abilities.len(), total * 2);
+            let abilities: Vec<_> = trigger.abilities.iter().rev().map(|t| t.object).collect();
+            assert_eq!(
+                abilities
+                    .iter()
+                    .collect::<std::collections::BTreeSet<_>>()
+                    .len(),
+                total * 2
+            );
+            apply(
+                &mut game,
+                &mut decisions,
+                Action::OrderTriggers { abilities },
+            );
+            for _ in 0..total * 2 {
+                pass_pair(&mut game, &mut decisions);
+                life[B.index()] += 1;
+            }
+        }
+        let case = token_creation_case(setup, name, decisions, life);
+        let record = token_creation_record(&case, &defs, &game);
+        assert_eq!(record.checkpoints[committed].observations, committed_views);
+        let mut tampered = record.clone();
+        let checkpoint = tampered
+            .checkpoints
+            .iter_mut()
+            .find_map(|c| c.replacement_prompt.as_mut())
+            .unwrap();
+        let ReplacementEvent::TokenCreation { count, .. } = &mut checkpoint.event else {
+            panic!("expected creation before entry")
+        };
+        *count += 1;
+        assert!(rules::verify(&tampered, &defs).is_err());
+        let mut stale = record;
+        stale.schema = 53;
+        assert!(rules::verify(&stale, &defs).unwrap_err().contains("schema"));
+    }
+}
+
+#[test]
+fn a_single_token_instruction_can_attach_to_any_eligible_result_or_decline() {
+    use TokenCreationReplacement::{Double, Skip};
+
+    for (name, replacement, attach) in [
+        ("token-creation-attach", Double, true),
+        ("token-creation-decline", Double, false),
+        ("token-creation-skip", Skip, false),
+    ] {
+        let mut defs = definitions();
+        defs.insert(
+            "Spindle".into(),
+            artifact([replacement_rule(EntryController::You, replacement)]),
+        );
+        defs.insert(
+            "Thread Hook".into(),
+            Definition::Equipment {
+                cost: ManaCost::default(),
+                equip_cost: ManaCost::default(),
+                power: 1,
+                toughness: 1,
+                keywords: Default::default(),
+                cast_triggers: vec![CastTrigger {
+                    filter: CastFilter::SecondSpell,
+                    ability: TriggeredAbility {
+                        instructions: vec![Instruction::CreateToken {
+                            token: "Threadling".into(),
+                            may_attach_source: true,
+                        }],
+                    },
+                }],
+            },
+        );
+        defs.insert(
+            "Faint Pulse".into(),
+            Definition::Spell {
+                cost: ManaCost::default(),
+                timing: SpellTiming::Instant,
+                instructions: vec![Instruction::GainLife { amount: 1 }],
+            },
+        );
+        let setup = setup_objects([
+            ("Spindle", B, Zone::Battlefield),
+            ("Thread Hook", B, Zone::Battlefield),
+            ("Counting Lamp", B, Zone::Battlefield),
+            ("Faint Pulse", B, Zone::Hand),
+            ("Faint Pulse", B, Zone::Hand),
+        ]);
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        let mut decisions = vec![];
+        for spell in [Id(4), Id(5)] {
+            apply(
+                &mut game,
+                &mut decisions,
+                Action::CastSpell {
+                    spell,
+                    payment: [0; 6],
+                },
+            );
+            pass_pair(&mut game, &mut decisions);
+        }
+        let mut chosen = None;
+        let mut life = [20, 22];
+        if replacement == Double {
+            let Some(ResolutionPrompt::AttachCreatedToken {
+                actor,
+                equipment,
+                creatures,
+            }) = game.resolution_prompt(B).unwrap()
+            else {
+                panic!("expected the attachment choice")
+            };
+            assert_eq!((actor, equipment), (B, Id(2)));
+            assert_eq!(creatures.len(), 2);
+            assert_eq!(game.trigger_prompt(B).unwrap(), None);
+            let before = game.snapshot().clone();
+            assert_eq!(
+                game.act(
+                    B,
+                    &Action::Resolve {
+                        choice: ResolutionChoice::AttachCreatedToken {
+                            creature: Some(Id(3))
+                        },
+                    }
+                ),
+                Err(Error::Choice),
+            );
+            assert_eq!(game.snapshot(), &before);
+            chosen = attach.then_some(creatures[1]);
+            apply(
+                &mut game,
+                &mut decisions,
+                Action::Resolve {
+                    choice: ResolutionChoice::AttachCreatedToken { creature: chosen },
+                },
+            );
+            let abilities = game
+                .trigger_prompt(B)
+                .unwrap()
+                .unwrap()
+                .abilities
+                .iter()
+                .map(|t| t.object)
+                .collect::<Vec<_>>();
+            assert_eq!(abilities.len(), 2);
+            apply(
+                &mut game,
+                &mut decisions,
+                Action::OrderTriggers { abilities },
+            );
+            pass_pair(&mut game, &mut decisions);
+            pass_pair(&mut game, &mut decisions);
+            life[B.index()] += 2;
+        } else {
+            assert_eq!(game.resolution_prompt(B).unwrap(), None);
+            assert_eq!(game.trigger_prompt(B).unwrap(), None);
+            assert!(game.observe(B).creatures.is_empty());
+        }
+        pass_pair(&mut game, &mut decisions);
+        for observer in [A, B] {
+            let view = game.observe(observer);
+            assert_eq!(
+                view.state
+                    .public_objects
+                    .iter()
+                    .find(|o| o.id == Id(2))
+                    .unwrap()
+                    .attached_to,
+                chosen
+            );
+            assert_eq!(
+                view.creatures.len(),
+                if replacement == Double { 2 } else { 0 }
+            );
+        }
+        let case = token_creation_case(setup, name, decisions, life);
+        token_creation_record(&case, &defs, &game);
+    }
+}

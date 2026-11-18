@@ -201,6 +201,9 @@ pub enum ResolutionChoice {
     Attach {
         attach: bool,
     },
+    AttachCreatedToken {
+        creature: Option<ObjectId>,
+    },
     AcknowledgeLook,
     Surveil {
         graveyard: Vec<ObjectId>,
@@ -288,6 +291,11 @@ pub enum ResolutionPrompt {
         equipment: ObjectId,
         creature: ObjectId,
     },
+    AttachCreatedToken {
+        actor: Player,
+        equipment: ObjectId,
+        creatures: Vec<ObjectId>,
+    },
     LookAtLibrary {
         actor: Player,
         player: Player,
@@ -342,7 +350,9 @@ impl ResolutionPrompt {
             Self::Amass { actor, .. } | Self::SearchNameAndExile { actor, .. } => *actor,
             Self::NameCard { actor, .. } => *actor,
             Self::RevealHandDiscardNonland { actor, .. } => *actor,
-            Self::CopyTarget { actor, .. } | Self::Attach { actor, .. } => *actor,
+            Self::CopyTarget { actor, .. }
+            | Self::Attach { actor, .. }
+            | Self::AttachCreatedToken { actor, .. } => *actor,
             Self::LookAtLibrary { actor, .. }
             | Self::Surveil { actor, .. }
             | Self::PayMana { actor, .. }
@@ -401,6 +411,10 @@ enum Pending {
     Attach {
         equipment: ObjectId,
         creature: ObjectId,
+    },
+    AttachCreatedToken {
+        equipment: ObjectId,
+        creatures: Vec<ObjectId>,
     },
     LookAtLibrary {
         player: Player,
@@ -610,6 +624,14 @@ impl<'a> Game<'a> {
                 actor,
                 equipment: *equipment,
                 creature: *creature,
+            },
+            Pending::AttachCreatedToken {
+                equipment,
+                creatures,
+            } => ResolutionPrompt::AttachCreatedToken {
+                actor,
+                equipment: *equipment,
+                creatures: creatures.clone(),
             },
             Pending::LookAtLibrary { player, cards } => ResolutionPrompt::LookAtLibrary {
                 actor,
@@ -1045,27 +1067,32 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 token,
                 may_attach_source,
             }) => {
-                let creature = entries::create_tokens(defs, s, actor, token, 1)?[0];
-                s.resolving
-                    .as_ref()
-                    .unwrap()
-                    .spell
-                    .kind
-                    .source()
-                    .filter(|source| {
-                        may_attach_source
-                            && attachments::can_attach(
-                                defs,
-                                s,
-                                *source,
-                                creature,
-                                attachments::Kind::Equipment,
-                            )
-                    })
-                    .map(|equipment| Pending::Attach {
-                        equipment,
-                        creature,
-                    })
+                let mut creatures = entries::create_tokens(defs, s, actor, token, 1)?;
+                let equipment = s.resolving.as_ref().unwrap().spell.kind.source();
+                if let Some(equipment) = equipment.filter(|_| may_attach_source) {
+                    creatures.retain(|&creature| {
+                        attachments::can_attach(
+                            defs,
+                            s,
+                            equipment,
+                            creature,
+                            attachments::Kind::Equipment,
+                        )
+                    });
+                    match creatures.as_slice() {
+                        [] => None,
+                        [creature] => Some(Pending::Attach {
+                            equipment,
+                            creature: *creature,
+                        }),
+                        _ => Some(Pending::AttachCreatedToken {
+                            equipment,
+                            creatures,
+                        }),
+                    }
+                } else {
+                    None
+                }
             }
             Some(Instruction::Conditional {
                 condition,
@@ -1314,6 +1341,28 @@ pub(super) fn choose(
                 )
             {
                 return Err(Error::Target);
+            }
+        }
+        (
+            Pending::AttachCreatedToken {
+                equipment,
+                creatures,
+            },
+            ResolutionChoice::AttachCreatedToken { creature },
+        ) => {
+            if let Some(creature) = creature {
+                if !creatures.contains(creature) {
+                    return Err(Error::Choice);
+                }
+                if !attachments::attach(
+                    defs,
+                    s,
+                    *equipment,
+                    *creature,
+                    attachments::Kind::Equipment,
+                ) {
+                    return Err(Error::Target);
+                }
             }
         }
         (
