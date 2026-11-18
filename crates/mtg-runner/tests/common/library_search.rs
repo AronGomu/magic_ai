@@ -384,3 +384,234 @@ fn named_search_excludes_only_the_library_and_checks_the_searchers_permission() 
         verify_serialized(&game, &case, &defs);
     }
 }
+
+#[derive(Deserialize)]
+struct ProhibitionInput {
+    gate: String,
+    remover: String,
+    reopen: String,
+    choose: String,
+    opponent_library: Vec<String>,
+}
+
+#[test]
+fn forbidden_fetch_native_projection() {
+    let fixture_input: ProhibitionInput = serde_json::from_str(include_str!(
+        "../../../../fixtures/featured-fetch/prohibition.json"
+    ))
+    .unwrap();
+    let mut defs = mtg_cards::turn_scenario_definitions();
+    assert_eq!(fixture_input.gate, GATE);
+    gate(&mut defs, SearchPlayer::Opponent);
+    defs.insert(
+        fixture_input.remover.clone(),
+        Definition::Instant {
+            cost: ManaCost::default(),
+            effect: Effect::DestroyPermanent {
+                can_regenerate: true,
+            },
+        },
+    );
+    let input = input();
+    let a = Player::One;
+    let b = Player::Two;
+    assert!(
+        input
+            .fetches
+            .iter()
+            .any(|fetch| fetch.ticket == fixture_input.reopen)
+    );
+    for fetch in &input.fetches {
+        for reopen in [false, true] {
+            if reopen && fetch.ticket != fixture_input.reopen {
+                continue;
+            }
+            let branch = if reopen { "reopen" } else { "blocked" };
+            let scenario = format!("{}-{branch}", fetch.ticket);
+            let mut objects = vec![
+                object(&fetch.name, a, Zone::Battlefield),
+                object(GATE, b, Zone::Battlefield),
+                object(&fixture_input.remover, a, Zone::Hand),
+            ];
+            let hidden_one: Vec<_> = (4..4 + input.library.len() as u64).map(Id).collect();
+            objects.extend(input.library.iter().map(|n| object(n, a, Zone::Library)));
+            let hidden_two: Vec<_> = (4 + input.library.len() as u64
+                ..4 + (input.library.len() + fixture_input.opponent_library.len()) as u64)
+                .map(Id)
+                .collect();
+            objects.extend(
+                fixture_input
+                    .opponent_library
+                    .iter()
+                    .map(|n| object(n, b, Zone::Library)),
+            );
+            let mut case = fixture(
+                scenario.clone(),
+                a,
+                objects,
+                vec![0; input.library.len() - 1 - usize::from(reopen)],
+            );
+            case.source.file = "fixtures/featured-fetch/prohibition.json".into();
+            let mut game = start(&defs, &case);
+            act(
+                &mut game,
+                &mut case,
+                Action::ActivateFetch { source: Id(1) },
+            );
+            let activated = game.observe(a);
+            let grave = |view: &View, owner| {
+                view.state
+                    .public_objects
+                    .iter()
+                    .filter(|o| o.owner == owner && o.zone == Zone::Graveyard)
+                    .map(|o| o.card.clone())
+                    .collect::<Vec<_>>()
+            };
+            assert_eq!(activated.state.life, [19, 20]);
+            assert_eq!(activated.stack.len(), 1);
+            assert_eq!(grave(&activated, a), [fetch.name.as_str()]);
+            assert_eq!(library(&game, a), hidden_one);
+            assert!(game.recorded_random_outcomes().is_empty());
+            no_search(&game, &hidden_one);
+
+            let response_stack = if reopen {
+                act(
+                    &mut game,
+                    &mut case,
+                    Action::Cast {
+                        spell: Id(3),
+                        target: Target::Object(Id(2)),
+                        payment: [0; 6],
+                    },
+                );
+                let count = game.observe(a).stack.len();
+                assert_eq!(count, 2);
+                passes(&mut game, &mut case);
+                Some(count)
+            } else {
+                None
+            };
+            let before = game.observe(a);
+            let gate_on_battlefield = before
+                .state
+                .public_objects
+                .iter()
+                .any(|o| o.owner == b && o.card == GATE && o.zone == Zone::Battlefield);
+            assert_ne!(gate_on_battlefield, reopen);
+            assert_eq!(before.stack, activated.stack);
+            assert!(game.recorded_random_outcomes().is_empty());
+            no_search(&game, &hidden_one);
+
+            passes(&mut game, &mut case);
+            let (mut candidates, selected) = if reopen {
+                let Some(ResolutionPrompt::SearchLand { cards, actor }) =
+                    game.resolution_prompt(a).unwrap()
+                else {
+                    panic!("missing reopened decision for {scenario}");
+                };
+                assert_eq!(actor, a);
+                assert_eq!(game.resolution_prompt(b), Err(Error::Priority));
+                assert_eq!(
+                    cards.iter().map(|c| &c.card).collect::<Vec<_>>(),
+                    fetch.candidates.iter().collect::<Vec<_>>()
+                );
+                let selected = cards
+                    .iter()
+                    .find(|c| c.card == fixture_input.choose)
+                    .unwrap();
+                rejected(&mut game, b, &resolve(Some(selected.id)));
+                act(&mut game, &mut case, resolve(Some(selected.id)));
+                (
+                    cards.into_iter().map(|c| c.card).collect::<Vec<_>>(),
+                    Some(fixture_input.choose.as_str()),
+                )
+            } else {
+                let hidden = [hidden_one.clone(), hidden_two.clone()].concat();
+                no_search(&game, &hidden);
+                for seat in SEATS {
+                    rejected(&mut game, seat, &resolve(Some(hidden_one[0])));
+                }
+                (vec![], None)
+            };
+            candidates.sort();
+            assert_eq!(game.recorded_random_outcomes(), case.random_outcomes);
+            let order: Vec<_> = library(&game, a)
+                .iter()
+                .map(|id| input.library[id.0 as usize - 4].as_str())
+                .collect();
+            let mut expected: Vec<_> = input
+                .library
+                .iter()
+                .map(String::as_str)
+                .filter(|name| Some(*name) != selected)
+                .collect();
+            expected.rotate_left(1);
+            assert_eq!(order, expected);
+            assert_eq!(library(&game, b), hidden_two);
+
+            let end = game.observe(a);
+            let battlefield: Vec<_> = end
+                .state
+                .public_objects
+                .iter()
+                .filter(|o| o.owner == a && o.zone == Zone::Battlefield)
+                .map(|o| format!("{}|{}", o.card, o.tapped))
+                .collect();
+            assert_eq!(
+                battlefield,
+                if reopen {
+                    vec![format!("{}|false", fixture_input.choose)]
+                } else {
+                    vec![]
+                }
+            );
+            assert!(end.stack.is_empty());
+            assert_eq!(end.state.life, activated.state.life);
+            assert_eq!(
+                grave(&end, a),
+                if reopen {
+                    vec![fetch.name.as_str(), fixture_input.remover.as_str()]
+                } else {
+                    vec![fetch.name.as_str()]
+                }
+            );
+            assert_eq!(grave(&end, b), if reopen { vec![GATE] } else { vec![] });
+            let replay = verify_serialized(&game, &case, &defs);
+            let prompts = replay
+                .checkpoints
+                .iter()
+                .filter(|cp| cp.resolution_prompt.is_some())
+                .count();
+            assert_eq!(prompts, usize::from(reopen));
+            if let Some(dir) = std::env::var_os("MAGIC_AI_FORBIDDEN_FETCH_EVIDENCE") {
+                let path = std::path::Path::new(&dir);
+                std::fs::write(
+                    path.join(format!("{scenario}.json")),
+                    serde_json::to_vec_pretty(&json!({
+                        "activation": [activated.state.life[0], activated.state.life[1],
+                            activated.stack.len(), grave(&activated, a), activated.state.library_sizes[0]],
+                        "response_stack": response_stack,
+                        "gate_on_battlefield_before_fetch": gate_on_battlefield,
+                        "candidates": candidates,
+                        "private_search_offer": prompts > 0,
+                        "selected": selected,
+                        "shuffle_calls": 1,
+                        "entry_stack": end.stack.len(),
+                        "battlefield": battlefield,
+                        "library": order,
+                        "opponent_library": fixture_input.opponent_library,
+                        "life": end.state.life,
+                        "graveyard": [grave(&end, a), grave(&end, b)],
+                    }))
+                    .unwrap(),
+                )
+                .unwrap();
+                std::fs::write(
+                    path.join(format!("{scenario}.recording.json")),
+                    serde_json::to_vec(&replay).unwrap(),
+                )
+                .unwrap();
+            }
+        }
+    }
+}

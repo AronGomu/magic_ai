@@ -11,27 +11,32 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "fixtures/featured-fetch/search.json"
 
 
-def compare(rust, xmage, forge):
+def check_native(engine, attempt, class_name, count):
     inputs = FIXTURE.read_bytes()
     pins = json.loads((ROOT / "data/reference-engines.json").read_bytes())
+    if (attempt / "input.json").read_bytes() != inputs:
+        raise ValueError(f"{engine} fixture differs from the current input")
+    if (attempt / f"{engine}.revision").read_text().strip() != pins[engine]["revision"]:
+        raise ValueError(f"{engine} reference revision differs from the pin")
+    adapter = ROOT / f"tools/featured-fetch/{engine}/{class_name}.java"
+    hashes = [line.split()[0] for line in (attempt / f"{engine}-inputs.sha256").read_text().splitlines()]
+    if hashes != [hashlib.sha256(blob).hexdigest() for blob in (adapter.read_bytes(), inputs)]:
+        raise ValueError(f"{engine} adapter or fixture digest differs from the recorded run")
+    suite = ET.parse(attempt / f"{engine}.xml").getroot()
+    counts = tuple(int(suite.attrib[key]) for key in ("tests", "failures", "errors", "skipped"))
+    if counts != (count, 0, 0, 0):
+        raise ValueError(f"{engine} tests/failures/errors/skips: {counts}")
+
+
+def compare(rust, xmage, forge):
+    inputs = FIXTURE.read_bytes()
     expected = {
         f"{row['ticket']}-{branch}.json"
         for row in json.loads(inputs)["fetches"]
         for branch in ("falls", "decline")
     }
     for engine, attempt in (("xmage", xmage), ("forge", forge)):
-        if (attempt / "input.json").read_bytes() != inputs:
-            raise ValueError(f"{engine} fixture differs from the current input")
-        if (attempt / f"{engine}.revision").read_text().strip() != pins[engine]["revision"]:
-            raise ValueError(f"{engine} reference revision differs from the pin")
-        adapter = ROOT / f"tools/featured-fetch/{engine}/MagicAiFeaturedFetchTest.java"
-        hashes = [line.split()[0] for line in (attempt / f"{engine}-inputs.sha256").read_text().splitlines()]
-        if hashes != [hashlib.sha256(blob).hexdigest() for blob in (adapter.read_bytes(), inputs)]:
-            raise ValueError(f"{engine} adapter or fixture digest differs from the recorded run")
-        suite = ET.parse(attempt / f"{engine}.xml").getroot()
-        counts = tuple(int(suite.attrib[key]) for key in ("tests", "failures", "errors", "skipped"))
-        if counts != (len(expected), 0, 0, 0):
-            raise ValueError(f"{engine} tests/failures/errors/skips: {counts}")
+        check_native(engine, attempt, "MagicAiFeaturedFetchTest", len(expected))
     outputs = (rust, xmage / "xmage", forge / "forge")
     for directory in outputs:
         if {path.name for path in directory.glob("*.json")} != expected:

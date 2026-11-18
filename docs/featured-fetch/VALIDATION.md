@@ -117,6 +117,9 @@ decline. The other library search consumers have scoped headless cases.
 
 Search replacements, including searching a restricted portion of a library or
 changing who controls the search decision and sees the cards, remain open.
+The [pinned prohibition comparison](search-prohibition-native/REPORT.md)
+adds fresh cross-engine evidence for all five prohibited fetches and one
+removal response.
 The native comparison and qualification evidence below retain their original
 scope.
 
