@@ -4,7 +4,9 @@
 
 Deliver a packaged Linux client that supports the accepted match/replay flow under the target desktop.
 
-Execution lane: Desktop and release. Linux development packaging validated. Featured and accessibility acceptance remain open.
+Execution lane: Desktop and release. Linux development packaging, automated
+Wayland runtime and keyboard paths, and selected AT-SPI controls validated.
+Qualified featured play and manual screen-reader acceptance remain open.
 
 ## Acceptance criteria
 
@@ -24,3 +26,7 @@ The [installation report](../../docs/u03/INSTALLATION_REPORT.md) records the
 package rebuild, isolated install, headless development play and replay, and
 the checks still needed for featured Wayland acceptance. The archive and its
 identity are recorded in the [receipt](../../docs/u03/validation-receipt.json).
+
+The [Wayland validation](../../docs/u03/WAYLAND_VALIDATION.md) records the
+packaged follow-up on the original Forest Creatures fixture, including the
+integer keyboard input fix and independent checks of the U01 replay changes.
