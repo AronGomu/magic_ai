@@ -1,0 +1,22 @@
+{
+  "setup": {
+    "active": "One",
+    "life": [20, 20],
+    "objects": [
+      {"card": "Dragon's Rage Channeler", "owner": "One", "zone": "Battlefield"},
+      {"card": "Mishra's Bauble", "owner": "One", "zone": "Hand"},
+      {"card": "Island", "owner": "One", "zone": "Graveyard"},
+      {"card": "Lightning Bolt", "owner": "One", "zone": "Graveyard"},
+      {"card": "Ponder", "owner": "One", "zone": "Graveyard"},
+      {"card": "Mountain", "owner": "One", "zone": "Graveyard"},
+      {"card": "Gilded Drake", "owner": "One", "zone": "Library"},
+      {"card": "Mountain", "owner": "One", "zone": "Library"},
+      {"card": "Consign to Memory", "owner": "Two", "zone": "Hand"},
+      {"card": "Island", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Mountain", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Brainstorm", "owner": "Two", "zone": "Library"},
+      {"card": "Daze", "owner": "Two", "zone": "Library"}
+    ]
+  },
+  "copy_extra": {"card": "Dragon's Rage Channeler", "owner": "Two", "zone": "Battlefield"}
+}

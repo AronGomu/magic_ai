@@ -1,0 +1,327 @@
+{
+  "cast": {
+    "turn": 1,
+    "active": "One",
+    "step": "PrecombatMain",
+    "spells_cast": [
+      1,
+      0
+    ],
+    "life": [
+      20,
+      20
+    ],
+    "library_sizes": [
+      2,
+      2
+    ],
+    "players": [
+      {
+        "hand": [],
+        "graveyard": [
+          "Island",
+          "Lightning Bolt",
+          "Mountain",
+          "Ponder"
+        ],
+        "battlefield": [
+          "Dragon\u0027s Rage Channeler|false"
+        ],
+        "channeler": [
+          1,
+          1,
+          false
+        ]
+      },
+      {
+        "hand": [
+          "Consign to Memory"
+        ],
+        "graveyard": [],
+        "battlefield": [
+          "Island|false",
+          "Mountain|false"
+        ],
+        "channeler": null
+      }
+    ],
+    "stack": [
+      "Mishra\u0027s Bauble|One|spell",
+      "Dragon\u0027s Rage Channeler|One|surveil"
+    ],
+    "targets": []
+  },
+  "surveil": {
+    "actor": "One",
+    "card": "Gilded Drake",
+    "mill": false
+  },
+  "surveil_resolved": {
+    "turn": 1,
+    "active": "One",
+    "step": "PrecombatMain",
+    "spells_cast": [
+      1,
+      0
+    ],
+    "life": [
+      20,
+      20
+    ],
+    "library_sizes": [
+      2,
+      2
+    ],
+    "players": [
+      {
+        "hand": [],
+        "graveyard": [
+          "Island",
+          "Lightning Bolt",
+          "Mountain",
+          "Ponder"
+        ],
+        "battlefield": [
+          "Dragon\u0027s Rage Channeler|false"
+        ],
+        "channeler": [
+          1,
+          1,
+          false
+        ]
+      },
+      {
+        "hand": [
+          "Consign to Memory"
+        ],
+        "graveyard": [],
+        "battlefield": [
+          "Island|false",
+          "Mountain|false"
+        ],
+        "channeler": null
+      }
+    ],
+    "stack": [
+      "Mishra\u0027s Bauble|One|spell"
+    ],
+    "targets": []
+  },
+  "activated": {
+    "turn": 1,
+    "active": "One",
+    "step": "PrecombatMain",
+    "spells_cast": [
+      1,
+      0
+    ],
+    "life": [
+      20,
+      20
+    ],
+    "library_sizes": [
+      2,
+      2
+    ],
+    "players": [
+      {
+        "hand": [],
+        "graveyard": [
+          "Island",
+          "Lightning Bolt",
+          "Mishra\u0027s Bauble",
+          "Mountain",
+          "Ponder"
+        ],
+        "battlefield": [
+          "Dragon\u0027s Rage Channeler|false"
+        ],
+        "channeler": [
+          3,
+          3,
+          true
+        ]
+      },
+      {
+        "hand": [
+          "Consign to Memory"
+        ],
+        "graveyard": [],
+        "battlefield": [
+          "Island|false",
+          "Mountain|false"
+        ],
+        "channeler": null
+      }
+    ],
+    "stack": [
+      "Mishra\u0027s Bauble|One|look"
+    ],
+    "targets": [
+      [
+        "Mishra\u0027s Bauble|One|look",
+        "Two"
+      ]
+    ]
+  },
+  "activation_counter_targets": [],
+  "look": {
+    "actor": "One",
+    "player": "Two",
+    "card": "Brainstorm"
+  },
+  "look_resolved": {
+    "turn": 1,
+    "active": "One",
+    "step": "PrecombatMain",
+    "spells_cast": [
+      1,
+      0
+    ],
+    "life": [
+      20,
+      20
+    ],
+    "library_sizes": [
+      2,
+      2
+    ],
+    "players": [
+      {
+        "hand": [],
+        "graveyard": [
+          "Island",
+          "Lightning Bolt",
+          "Mishra\u0027s Bauble",
+          "Mountain",
+          "Ponder"
+        ],
+        "battlefield": [
+          "Dragon\u0027s Rage Channeler|false"
+        ],
+        "channeler": [
+          3,
+          3,
+          true
+        ]
+      },
+      {
+        "hand": [
+          "Consign to Memory"
+        ],
+        "graveyard": [],
+        "battlefield": [
+          "Island|false",
+          "Mountain|false"
+        ],
+        "channeler": null
+      }
+    ],
+    "stack": [],
+    "targets": []
+  },
+  "upkeep_pending": {
+    "turn": 2,
+    "active": "Two",
+    "step": "Upkeep",
+    "spells_cast": [
+      0,
+      0
+    ],
+    "life": [
+      20,
+      17
+    ],
+    "library_sizes": [
+      2,
+      2
+    ],
+    "players": [
+      {
+        "hand": [],
+        "graveyard": [
+          "Island",
+          "Lightning Bolt",
+          "Mishra\u0027s Bauble",
+          "Mountain",
+          "Ponder"
+        ],
+        "battlefield": [
+          "Dragon\u0027s Rage Channeler|true"
+        ],
+        "channeler": [
+          3,
+          3,
+          true
+        ]
+      },
+      {
+        "hand": [
+          "Consign to Memory"
+        ],
+        "graveyard": [],
+        "battlefield": [
+          "Island|false",
+          "Mountain|false"
+        ],
+        "channeler": null
+      }
+    ],
+    "stack": [
+      "Mishra\u0027s Bauble|One|draw"
+    ],
+    "targets": []
+  },
+  "finished": {
+    "turn": 2,
+    "active": "Two",
+    "step": "Upkeep",
+    "spells_cast": [
+      0,
+      0
+    ],
+    "life": [
+      20,
+      17
+    ],
+    "library_sizes": [
+      1,
+      2
+    ],
+    "players": [
+      {
+        "hand": [
+          "Gilded Drake"
+        ],
+        "graveyard": [
+          "Island",
+          "Lightning Bolt",
+          "Mishra\u0027s Bauble",
+          "Mountain",
+          "Ponder"
+        ],
+        "battlefield": [
+          "Dragon\u0027s Rage Channeler|true"
+        ],
+        "channeler": [
+          3,
+          3,
+          true
+        ]
+      },
+      {
+        "hand": [
+          "Consign to Memory"
+        ],
+        "graveyard": [],
+        "battlefield": [
+          "Island|false",
+          "Mountain|false"
+        ],
+        "channeler": null
+      }
+    ],
+    "stack": [],
+    "targets": []
+  }
+}

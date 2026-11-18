@@ -40,6 +40,10 @@ Required cross-card checks: Zero-cost artifact still cast for second-spell/prowe
 
 Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
 
+## Q02 joint interaction evidence
+
+[CARD08/CARD18 validation](../../docs/card08-card18/VALIDATION.md) records the cast, copy, surveil, sacrifice, private look and delayed Consign branches. The card remains at controlled-slice status.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

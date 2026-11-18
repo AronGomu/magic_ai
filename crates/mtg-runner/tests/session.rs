@@ -92,6 +92,12 @@ fn reject_private_library_choices(session: &mut Session<'_>, actor: Player, prom
         Prompt::Resolution(ResolutionPrompt::LookAtLibrary { .. }) => {
             vec![ResolutionChoice::Shuffle { shuffle: true }]
         }
+        Prompt::Resolution(ResolutionPrompt::Surveil { cards, .. }) if !cards.is_empty() => {
+            vec![ResolutionChoice::Surveil {
+                graveyard: vec![cards[0].id],
+                top: vec![cards[0].id],
+            }]
+        }
         Prompt::Resolution(ResolutionPrompt::Keep { cards, count, .. }) => {
             assert!(*count > 0);
             assert!(*count <= cards.len());
@@ -328,10 +334,27 @@ fn featured_private_library_choices_round_trip_for_each_human_seat() {
         let decoded = serde_json::from_slice(&bytes).unwrap();
         matches::verify(&decoded, &defs).unwrap();
 
-        let mut counts = [0; 4];
+        let mut counts = [0; 7];
+        let mut upkeep_draws = 0;
         for event in &probed.events {
             if let Event::Game(game) = event {
-                for (checkpoint, decision) in game.checkpoints.iter().zip(&game.case.decisions) {
+                for (index, decision) in game.case.decisions.iter().enumerate() {
+                    let checkpoint = &game.checkpoints[index];
+                    let view = &checkpoint.observations[human.index()];
+                    let after = &game.checkpoints[index + 1].observations[human.index()];
+                    if after.stack.iter().any(|spell| {
+                        spell.controller == human
+                            && matches!(&spell.kind,
+                            mtg_core::game::SpellKind::TriggeredAbility { source_card, .. }
+                                if source_card == "Mishra's Bauble")
+                    }) && view.stack.is_empty()
+                    {
+                        assert_eq!(
+                            after.turn.as_ref().unwrap().step,
+                            mtg_core::game::Step::Upkeep
+                        );
+                        upkeep_draws += 1;
+                    }
                     if decision.actor != human {
                         continue;
                     }
@@ -360,15 +383,46 @@ fn featured_private_library_choices_round_trip_for_each_human_seat() {
                                 choice: ResolutionChoice::AcknowledgeLook,
                             },
                         ) => counts[3] += 1,
+                        (
+                            Some(ResolutionPrompt::Surveil { .. }),
+                            Action::Resolve {
+                                choice: ResolutionChoice::Surveil { .. },
+                            },
+                        ) if view.resolving.as_ref().is_some_and(|resolving| {
+                            view.stack.iter().any(|spell| {
+                                spell.object == resolving.object
+                                    && matches!(&spell.kind,
+                                    mtg_core::game::SpellKind::TriggeredAbility { source_card, .. }
+                                        if source_card == "Dragon's Rage Channeler")
+                            })
+                        }) =>
+                        {
+                            counts[4] += 1
+                        }
+                        (_, Action::CastSpell { spell, .. })
+                            if view.state.own_hand.iter().any(|card| {
+                                card.id == *spell && card.card == "Mishra's Bauble"
+                            }) =>
+                        {
+                            counts[5] += 1
+                        }
+                        (_, Action::ActivateArtifact { source, .. })
+                            if view.state.public_objects.iter().any(|card| {
+                                card.id == *source && card.card == "Mishra's Bauble"
+                            }) =>
+                        {
+                            counts[6] += 1
+                        }
                         _ => {}
                     }
                 }
             }
         }
         eprintln!(
-            "{human:?} private library witnesses (hand to top, order top, decline shuffle, look): {counts:?}"
+            "{human:?} witnesses (hand to top, order top, decline shuffle, look, surveil, Bauble cast, Bauble activate): {counts:?}; upkeep triggers: {upkeep_draws}"
         );
         assert!(counts.into_iter().all(|count| count > 0));
+        assert!(upkeep_draws > 0);
     }
 }
 
