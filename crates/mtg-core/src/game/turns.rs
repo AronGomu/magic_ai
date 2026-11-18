@@ -252,6 +252,8 @@ pub enum Step {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct TurnView {
+    #[serde(default, skip_serializing_if = "TurnSchedule::is_empty")]
+    pub schedule: TurnSchedule,
     #[serde(default, skip_serializing_if = "no_draws")]
     pub draws_this_draw_step: [u32; 2],
     pub spells_cast: [u32; 2],
@@ -260,6 +262,46 @@ pub struct TurnView {
     pub step: Step,
     pub lands_played: u16,
     pub combat: Combat,
+}
+
+/// Public turn and upkeep changes that have yet to be used.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TurnSchedule {
+    /// Extra turns are taken from the end of this list (CR 500.7).
+    pub extra_turns: Vec<Player>,
+    /// The regular turn to resume with after the extra turns, if one is deferred.
+    pub next_regular_turn: Option<Player>,
+    /// One effect is consumed for each skipped occurrence (CR 614.10a).
+    pub skip_turns: [u16; 2],
+    pub skip_upkeeps: [u16; 2],
+    /// Additional upkeep steps remaining before the current turn's draw step.
+    pub extra_upkeeps: u16,
+}
+
+impl TurnSchedule {
+    fn is_empty(&self) -> bool {
+        *self == Self::default()
+    }
+
+    fn next_player(&mut self, active: Player) -> Player {
+        let mut regular = self.next_regular_turn.take().unwrap_or(active.opponent());
+        while let Some(extra) = self.extra_turns.pop() {
+            if !consume_skip(&mut self.skip_turns[extra.index()]) {
+                self.next_regular_turn = Some(regular);
+                return extra;
+            }
+        }
+        while consume_skip(&mut self.skip_turns[regular.index()]) {
+            regular = regular.opponent();
+        }
+        regular
+    }
+}
+
+fn consume_skip(count: &mut u16) -> bool {
+    let skip = *count != 0;
+    *count = count.saturating_sub(1);
+    skip
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DiscardPrompt {
@@ -283,6 +325,8 @@ pub(super) enum Pending {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub(super) struct TurnState {
+    #[serde(default, skip_serializing_if = "TurnSchedule::is_empty")]
+    pub schedule: TurnSchedule,
     #[serde(default, skip_serializing_if = "no_draws")]
     pub draws_this_draw_step: [u32; 2],
     pub spells_cast: [u32; 2],
@@ -297,6 +341,7 @@ pub(super) struct TurnState {
 impl TurnState {
     pub fn view(&self, active: Player) -> TurnView {
         TurnView {
+            schedule: self.schedule.clone(),
             draws_this_draw_step: self.draws_this_draw_step,
             spells_cast: self.spells_cast,
             number: self.number,
@@ -323,8 +368,7 @@ impl Game<'_> {
     ) -> Result<Game<'a>, Error> {
         let mut game = Self::with_turn_start(definitions, setup, true)?;
         game.snapshot.game_random = Some(crate::RandomTape::new(outcomes.to_vec()));
-        triggers::upkeep(&mut game.snapshot)?;
-        phase_triggers::detect(definitions, &mut game.snapshot, PhaseEvent::Upkeep)?;
+        begin_upkeep(definitions, &mut game.snapshot)?;
         Ok(game)
     }
     fn with_turn_start<'a>(
@@ -360,6 +404,7 @@ impl Game<'_> {
             .map(|o| o.id)
             .collect();
         game.snapshot.turn = Some(TurnState {
+            schedule: TurnSchedule::default(),
             draws_this_draw_step: [0; 2],
             spells_cast: [0; 2],
             number: 1,
@@ -636,17 +681,7 @@ pub(super) fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error>
     let step = s.turn.as_ref().unwrap().step;
     s.state.priority = s.active;
     match step {
-        Step::Upkeep => {
-            if s.turn.as_ref().unwrap().number == 1 {
-                s.turn.as_mut().unwrap().step = Step::PrecombatMain; // CR 103.8a
-                radiation::precombat_main(s)?;
-            } else {
-                s.turn.as_mut().unwrap().step = Step::Draw;
-                s.turn.as_mut().unwrap().draws_this_draw_step = [0; 2];
-                resolution::draw_cards(defs, s, s.active, 1)?;
-                state_based_actions(defs, s)?;
-            }
-        }
+        Step::Upkeep => next_upkeep_or_draw(defs, s)?,
         Step::Draw => {
             let turn = s.turn.as_mut().unwrap();
             turn.step = Step::PrecombatMain;
@@ -683,6 +718,34 @@ pub(super) fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error>
             phase_triggers::detect(defs, s, PhaseEvent::EndStep)?;
         }
         Step::End | Step::Cleanup => begin_cleanup(defs, s)?,
+    }
+    Ok(())
+}
+
+fn begin_upkeep(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
+    s.turn.as_mut().unwrap().step = Step::Upkeep;
+    triggers::upkeep(s)?;
+    phase_triggers::detect(defs, s, PhaseEvent::Upkeep)
+}
+
+fn next_upkeep_or_draw(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
+    let turn = s.turn.as_mut().unwrap();
+    let skip = &mut turn.schedule.skip_upkeeps[s.active.index()];
+    let skipped = (*skip).min(turn.schedule.extra_upkeeps);
+    *skip -= skipped;
+    turn.schedule.extra_upkeeps -= skipped;
+    if turn.schedule.extra_upkeeps != 0 {
+        turn.schedule.extra_upkeeps -= 1;
+        return begin_upkeep(defs, s);
+    }
+    if turn.number == 1 {
+        turn.step = Step::PrecombatMain; // CR 103.8a
+        radiation::precombat_main(s)?;
+    } else {
+        turn.step = Step::Draw;
+        turn.draws_this_draw_step = [0; 2];
+        resolution::draw_cards(defs, s, s.active, 1)?;
+        state_based_actions(defs, s)?;
     }
     Ok(())
 }
@@ -724,14 +787,13 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     }
     s.loyalty_used.clear();
     s.cast_colors_this_turn = Default::default();
-    s.active = s.active.opponent();
+    let turn = s.turn.as_mut().unwrap();
+    s.active = turn.schedule.next_player(s.active);
     s.state.permanent_left_battlefield_this_turn = [false; 2];
     s.state.priority = s.active;
     s.passes = 0;
     s.mana = [[0; 6]; 2];
-    let turn = s.turn.as_mut().unwrap();
     turn.number = turn.number.checked_add(1).ok_or(Error::Capacity)?;
-    turn.step = Step::Upkeep;
     turn.lands_played = 0;
     turn.spells_cast = [0; 2];
     turn.pending = None;
@@ -747,9 +809,11 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
         turn.ready.insert(object.id);
         s.tap_unready.remove(&object.id);
     }
-    triggers::upkeep(s)?;
-    phase_triggers::detect(defs, s, PhaseEvent::Upkeep)?;
-    Ok(())
+    if consume_skip(&mut turn.schedule.skip_upkeeps[s.active.index()]) {
+        next_upkeep_or_draw(defs, s)
+    } else {
+        begin_upkeep(defs, s)
+    }
 }
 
 fn no_draws(counts: &[u32; 2]) -> bool {

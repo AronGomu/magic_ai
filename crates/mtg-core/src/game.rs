@@ -105,7 +105,7 @@ pub use triggers::{
     CastFilter, CastTrigger, DelayedTrigger, EntryTrigger, StaticAbility, TriggerPrompt,
     TriggerTargetPrompt, TriggeredAbility,
 };
-pub use turns::{DiscardPrompt, Step, TurnPrompt, TurnView};
+pub use turns::{DiscardPrompt, Step, TurnPrompt, TurnSchedule, TurnView};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum Mana {
