@@ -63,3 +63,12 @@ persisted/recorded under rules schema 43. This provides an executable companion
 API, not an exact Gideon or Belenon original translation. The prevention bypass,
 complete real card definitions, DFC/MV and original intermediate comparisons
 remain this ticket's explicit obligations.
+
+## Supported face identity and mana value handoff
+
+The [face identity report](../../docs/m03d/FACE_IDENTITY.md) records the
+object-aware implementation and validation for registered nonmodal permanent
+faces, including transformed casts, copies and off-zone resets. This increments
+the generic face acceptance within the supported model. The original companion
+comparisons, qualification and unsupported face branches retain their prior
+dispositions.

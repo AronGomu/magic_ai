@@ -2,10 +2,10 @@
 //! pending entry makes choices even if an earlier replacement changed that seat.
 use super::*;
 
-pub(super) struct Entry {
+pub(in crate::game) struct Entry {
     pub source: Option<ObjectId>,
     pub face: String,
-    pub copy: Option<String>,
+    copy: Option<CopiedFace>,
     pub owner: Player,
     pub controller: Player,
     pub tapped: bool,
@@ -13,6 +13,11 @@ pub(super) struct Entry {
     pub counters: u16,
     done: bool,
     applied: BTreeSet<(ReplacementId, Option<String>)>,
+}
+
+struct CopiedFace {
+    name: String,
+    back: bool,
 }
 
 impl Entry {
@@ -32,7 +37,26 @@ impl Entry {
     }
 
     pub fn card(&self) -> &str {
-        self.copy.as_deref().unwrap_or(&self.face)
+        self.copy.as_ref().map_or(&self.face, |copy| &copy.name)
+    }
+
+    pub fn is_copy(&self) -> bool {
+        self.copy.is_some()
+    }
+
+    /// Project or commit the same face, copy and controller on a fresh object.
+    pub fn apply(&self, state: &mut State, id: ObjectId) {
+        if state.objects[&id].card != self.face {
+            state.set_back_face(id, &self.face);
+        }
+        let object = state.objects.get_mut(&id).unwrap();
+        if let Some(copy) = &self.copy {
+            object.uncopied_face = Some(self.face.clone());
+            object.card.clone_from(&copy.name);
+            object.copies_back_face = copy.back;
+        }
+        object.controller = self.controller;
+        object.token = self.source.is_none();
     }
 
     fn effect_key(&self, id: ReplacementId) -> (ReplacementId, Option<String>) {
@@ -143,7 +167,11 @@ pub(super) fn plan(
                 if let Some(template) =
                     zones::choose_entry_copy(s, entry.controller, event, option)?
                 {
-                    entry.copy = Some(s.state.objects[&template].card.clone());
+                    let faces = s.state.object_faces(template).unwrap();
+                    entry.copy = Some(CopiedFace {
+                        name: faces.effective.into(),
+                        back: faces.effective_back_face(),
+                    });
                 }
             }
             Change::BackFace(face) => entry.face = face,
@@ -168,7 +196,7 @@ fn copy_templates(defs: &Definitions, s: &Snapshot, template_type: CardType) -> 
         .filter(|o| {
             o.zone == Zone::Battlefield
                 && matches!(
-                    defs[&o.card],
+                    s.state.faces(o).definition(defs),
                     Definition::Creature { .. }
                         | Definition::CreatureFixture { .. }
                         | Definition::TokenCreature { .. }
@@ -176,7 +204,7 @@ fn copy_templates(defs: &Definitions, s: &Snapshot, template_type: CardType) -> 
                         | Definition::Enchantment { .. }
                         | Definition::Equipment { .. }
                 )
-                && !defs[&o.card].chooses_card_name()
+                && !s.state.faces(o).definition(defs).chooses_card_name()
                 && continuous::types(defs, &s.state, o.id).contains(&template_type)
         })
         .map(|o| o.id)
@@ -212,8 +240,7 @@ fn options(
         return Ok(vec![]);
     }
     let object = entry.source.map(|id| &s.state.objects[&id]);
-    let (types, printed) =
-        continuous::entering(defs, s, entry.source, card, entry.owner, entry.controller)?;
+    let (types, printed) = continuous::entering(defs, s, entry)?;
     let creature = types.contains(&CardType::Creature);
     let mut choices = vec![];
     for &External {
@@ -343,4 +370,72 @@ fn options(
         choices.push((zones::option(id, source_card, description), change));
     }
     Ok(choices)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn copied_values_override_a_physical_back_face_until_departure() {
+        let permanent = |generic| Definition::Enchantment {
+            cost: ManaCost {
+                generic,
+                ..Default::default()
+            },
+            static_abilities: Default::default(),
+            cast_triggers: vec![],
+            enter_triggers: vec![],
+        };
+        let defs = Definitions::from([
+            (
+                "Highwater Lock".into(),
+                Definition::Siege {
+                    cost: ManaCost {
+                        generic: 5,
+                        ..Default::default()
+                    },
+                    defense: 3,
+                    back_face: "Highwater Revetment".into(),
+                    enter_triggers: vec![],
+                },
+            ),
+            ("Highwater Revetment".into(), permanent(7)),
+            ("Tidal Brace".into(), permanent(2)),
+        ]);
+
+        for (template, expected) in [
+            (None, 5),
+            (Some(("Highwater Revetment", true)), 0),
+            (Some(("Tidal Brace", false)), 2),
+        ] {
+            let mut state = State::default();
+            let id = state
+                .insert("Highwater Lock".into(), Player::One, Zone::Battlefield)
+                .unwrap();
+            let mut entry = Entry::new(
+                Some(id),
+                "Highwater Revetment".into(),
+                Player::One,
+                Player::Two,
+            );
+            entry.copy = template.map(|(name, back)| CopiedFace {
+                name: name.into(),
+                back,
+            });
+            entry.apply(&mut state, id);
+            let faces = state.object_faces(id).unwrap();
+            assert_eq!(faces.original, "Highwater Lock");
+            assert_eq!(faces.underlying, "Highwater Revetment");
+            assert!(faces.is_back_face_up());
+            assert_eq!(faces.mana_value(&defs), expected);
+
+            let fresh = state.move_object(id, Zone::Exile).unwrap();
+            let reset = state.object_faces(fresh).unwrap();
+            assert!(!reset.copying && !reset.copies_back_face && !reset.is_back_face_up());
+            assert_eq!(reset.effective, "Highwater Lock");
+            assert_eq!(reset.mana_value(&defs), 5);
+            assert_eq!(state.objects[&fresh].controller, Player::One);
+        }
+    }
 }

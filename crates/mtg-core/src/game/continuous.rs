@@ -294,7 +294,8 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
         .objects
         .values()
         .map(|o| {
-            let def = &defs[&o.card];
+            let faces = state.faces(o);
+            let def = faces.definition(defs);
             let mut abilities = BTreeSet::from(["printed".into()]);
             if def.has_flash() {
                 abilities.insert("Flash".into());
@@ -304,7 +305,7 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
             {
                 abilities.extend(keywords.iter().map(|k| format!("{k:?}")));
             }
-            let mut subtypes = defs.creature_subtypes(&o.card);
+            let mut subtypes = defs.creature_subtypes(faces.effective);
             if matches!(def, Definition::Equipment { .. }) {
                 subtypes.insert("Equipment".into());
             }
@@ -335,14 +336,14 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
             if matches!(def, Definition::BasicLand { .. }) {
                 supertypes.insert("Basic".into());
             }
-            if defs.is_legendary(&o.card) {
+            if defs.is_legendary(faces.effective) {
                 supertypes.insert("Legendary".into());
             }
             (
                 o.id,
                 Characteristics {
                     zone: o.zone,
-                    name: o.card.clone(),
+                    name: faces.effective.into(),
                     controller: state
                         .layers
                         .bases
@@ -352,7 +353,7 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
                     types: def.card_types(),
                     supertypes,
                     subtypes,
-                    colors: defs.colors(&o.card),
+                    colors: faces.colors(defs),
                     abilities,
                     stats: match def {
                         Definition::Creature { stats, .. }
@@ -371,7 +372,7 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
                                     .filter(|o| {
                                         o.zone == Zone::Graveyard && !o.token && !o.spell_copy
                                     })
-                                    .flat_map(|o| defs[&o.card].card_types())
+                                    .flat_map(|o| state.faces(o).definition(defs).card_types())
                                     .collect::<BTreeSet<_>>()
                                     .len() as i32;
                                 (
@@ -470,7 +471,7 @@ fn evaluate_state(
     };
     for object in state.objects.values() {
         let id = object.id;
-        let def = &defs[&object.card];
+        let def = state.faces(object).definition(defs);
         let stats = match def {
             Definition::Creature { stats, .. }
             | Definition::TokenCreature { stats, .. }
@@ -618,26 +619,20 @@ pub(super) fn current(defs: &Definitions, state: &State, id: ObjectId) -> Option
 pub(super) fn entering(
     defs: &Definitions,
     s: &Snapshot,
-    source: Option<ObjectId>,
-    card: &str,
-    owner: Player,
-    controller: Player,
+    entry: &entries::Entry,
 ) -> Result<(BTreeSet<CardType>, bool), Error> {
     if !active(defs, &s.state) {
-        return Ok((defs[card].card_types(), true));
+        return Ok((defs[entry.card()].card_types(), true));
     }
     let mut projected = s.clone();
-    let id = match source {
+    let id = match entry.source {
         Some(source) => projected.state.move_object(source, Zone::Battlefield),
         None => projected
             .state
-            .insert(card.into(), owner, Zone::Battlefield),
+            .insert(entry.face.clone(), entry.owner, Zone::Battlefield),
     }
     .map_err(|_| Error::Capacity)?;
-    let object = projected.state.objects.get_mut(&id).unwrap();
-    object.card = card.into();
-    object.controller = controller;
-    object.token = source.is_none();
+    entry.apply(&mut projected.state, id);
     refresh(defs, &mut projected)?;
     let value = evaluate_state(defs, &projected.state)?.remove(&id).unwrap();
     Ok((value.types, value.abilities.contains("printed")))
@@ -649,17 +644,27 @@ pub(super) fn printed_abilities(defs: &Definitions, state: &State, id: ObjectId)
 pub(super) fn types(defs: &Definitions, state: &State, id: ObjectId) -> BTreeSet<CardType> {
     current(defs, state, id)
         .map(|v| v.types)
-        .unwrap_or_else(|| defs[&state.objects[&id].card].card_types())
+        .unwrap_or_else(|| {
+            state
+                .faces(&state.objects[&id])
+                .definition(defs)
+                .card_types()
+        })
 }
 pub(super) fn colors(defs: &Definitions, state: &State, id: ObjectId) -> BTreeSet<Color> {
     current(defs, state, id)
         .map(|v| v.colors)
-        .unwrap_or_else(|| defs.colors(&state.objects[&id].card))
+        .unwrap_or_else(|| state.faces(&state.objects[&id]).colors(defs))
 }
 pub(super) fn nonbasic(defs: &Definitions, state: &State, id: ObjectId) -> bool {
     current(defs, state, id)
         .map(|v| v.types.contains(&CardType::Land) && !v.supertypes.contains("Basic"))
-        .unwrap_or_else(|| defs[&state.objects[&id].card].is_nonbasic_land())
+        .unwrap_or_else(|| {
+            state
+                .faces(&state.objects[&id])
+                .definition(defs)
+                .is_nonbasic_land()
+        })
 }
 pub(super) fn visible(
     defs: &Definitions,
@@ -677,7 +682,8 @@ pub(super) fn visible(
             if state.objects[id].zone == Zone::Battlefield {
                 let object = &state.objects[id];
                 if let Definition::Creature { abilities, .. }
-                | Definition::TokenCreature { abilities, .. } = &defs[&object.card]
+                | Definition::TokenCreature { abilities, .. } =
+                    state.faces(object).definition(defs)
                     && let Some(effect) = &abilities.conditional
                     && effect.condition.evaluate(defs, state, object.controller)
                 {
@@ -689,7 +695,9 @@ pub(super) fn visible(
                     .values()
                     .filter(|e| e.zone == Zone::Battlefield && e.attached_to == Some(*id))
                 {
-                    if let Definition::Equipment { keywords, .. } = &defs[&equipment.card] {
+                    if let Definition::Equipment { keywords, .. } =
+                        state.faces(equipment).definition(defs)
+                    {
                         v.abilities
                             .extend(keywords.iter().map(|k| format!("{k:?}")));
                     }

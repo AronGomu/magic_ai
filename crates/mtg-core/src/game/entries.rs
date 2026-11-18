@@ -2,6 +2,7 @@
 //! only queues abilities; ordering, SBAs and resolution remain in their modules.
 use super::*;
 mod replacements;
+pub(super) use replacements::Entry;
 
 #[cfg(test)]
 mod tests;
@@ -118,7 +119,7 @@ fn commit_entries(
                 let source = &s.state.objects[&id];
                 names.contains_key(&id)
                     && (source.controller != entry.controller
-                        || entry.copy.is_some()
+                        || entry.is_copy()
                         || source.card != entry.face)
             })
     }) {
@@ -145,10 +146,6 @@ fn commit_entries(
             moved.push(zones::move_entry(defs, s, source, Zone::Exile)?);
             continue;
         }
-        let front = entry.source.and_then(|id| {
-            let source = &s.state.objects[&id];
-            (source.card != entry.face).then(|| source.card.clone())
-        });
         let id = match entry.source {
             Some(source) => zones::move_entry(defs, s, source, Zone::Battlefield)?,
             None => s
@@ -156,15 +153,9 @@ fn commit_entries(
                 .insert(entry.face.clone(), entry.owner, Zone::Battlefield)
                 .map_err(|_| Error::Capacity)?,
         };
-        if let Some(front) = front {
-            s.transformed_fronts.insert(id, front);
-        }
+        entry.apply(&mut s.state, id);
         let object = s.state.objects.get_mut(&id).unwrap();
-        object.card = entry.card().into();
-        object.uncopied_face = entry.copy.map(|_| entry.face);
-        object.token = entry.source.is_none();
         object.chosen_name = chosen_name;
-        object.controller = entry.controller;
         object.tapped = entry.tapped;
         if defs[&object.card]
             .card_types()

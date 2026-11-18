@@ -171,7 +171,7 @@ impl<'a> Scenario<'a> {
         let bytes = serde_json::to_vec(&recording).unwrap();
         let decoded: Recording = serde_json::from_slice(&bytes).unwrap();
         rules::verify(&decoded, self.defs).unwrap();
-        for schema in [44, 45, 46, 47, 48] {
+        for schema in [44, 45, 46, 47, 48, 49] {
             let mut old = decoded.clone();
             old.schema = schema;
             assert!(
@@ -1944,5 +1944,213 @@ fn copy_and_face_priorities_recheck_control_and_intrinsic_abilities() {
                 assert!(rules::verify(&corrupt, &defs).is_err());
             }
         }
+    }
+}
+
+#[test]
+fn transformed_and_copied_back_faces_use_object_mana_value() {
+    let mut back = creature(CreatureAbilities::default());
+    let Definition::Creature { cost, .. } = &mut back else {
+        unreachable!()
+    };
+    cost.generic = 7;
+    cost.required[4] = 1;
+    let mut defs = Definitions::from([
+        (
+            "Glasswater Bastion".into(),
+            Definition::Siege {
+                cost: ManaCost {
+                    generic: 4,
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                defense: 3,
+                back_face: "Glasswater Sentinel".into(),
+                enter_triggers: vec![],
+            },
+        ),
+        ("Glasswater Sentinel".into(), back),
+        (
+            "Toll Archivist".into(),
+            creature(CreatureAbilities {
+                cast_triggers: [5, 6]
+                    .map(|minimum| CastTrigger {
+                        filter: CastFilter::ManaValueAtLeast { minimum },
+                        ability: TriggeredAbility {
+                            instructions: vec![Instruction::GainLife { amount: 2 }],
+                        },
+                    })
+                    .into(),
+                ..Default::default()
+            }),
+        ),
+        (
+            "Mirror Lattice".into(),
+            creature(CreatureAbilities {
+                static_abilities: [StaticAbility::MayEnterAsCopy {
+                    template_type: CardType::Creature,
+                }]
+                .into(),
+                ..Default::default()
+            }),
+        ),
+        (
+            "Breaking Wave".into(),
+            instant(Effect::Damage { amount: 3 }),
+        ),
+        (
+            "Cull the Shallows".into(),
+            instant(Effect::DestroyCreatureByManaValue {
+                maximum: 2,
+                revolt_maximum: 4,
+            }),
+        ),
+    ]);
+    defs.set_color_indicator("Glasswater Sentinel", [Color::Blue].into())
+        .unwrap();
+    let mut case = Scenario::new(
+        &defs,
+        A,
+        vec![
+            object("Glasswater Bastion", A, Zone::Battlefield),
+            object("Toll Archivist", A, Zone::Battlefield),
+            object("Breaking Wave", A, Zone::Hand),
+            object("Mirror Lattice", A, Zone::Hand),
+            object("Mirror Lattice", A, Zone::Hand),
+            object("Cull the Shallows", A, Zone::Hand),
+            object("Cull the Shallows", A, Zone::Hand),
+            object("Glasswater Sentinel", B, Zone::Battlefield),
+            object("Glasswater Bastion", B, Zone::Hand),
+            object("Breaking Wave", A, Zone::Library),
+        ],
+    );
+    case.cast(3, 1);
+    case.resolve();
+    let exiled = case.game.siege_cast_prompt(A).unwrap().unwrap().card;
+    for viewer in [A, B] {
+        let view = case.game.observe(viewer);
+        assert_eq!(view.mana_values[&exiled], 5);
+        assert_eq!(
+            view.characteristics[&exiled].types,
+            [CardType::Battle].into()
+        );
+        assert_eq!(view.characteristics[&exiled].colors, [Color::Red].into());
+        assert!(!view.mana_values.contains_key(&ObjectId(10)));
+        assert_eq!(view.mana_values.contains_key(&ObjectId(9)), viewer == B);
+    }
+    case.act(
+        A,
+        Action::ResolveSiege {
+            cast: true,
+            payment: [0; 6],
+        },
+    );
+    let spell = case.game.observe(A).stack[0].object;
+    for viewer in [A, B] {
+        let view = case.game.observe(viewer);
+        assert_eq!(view.mana_values[&spell], 5);
+        assert_eq!(
+            view.characteristics[&spell].types,
+            [CardType::Creature].into()
+        );
+        assert_eq!(view.characteristics[&spell].colors, [Color::Blue].into());
+        assert_eq!(view.transformed_fronts[&spell], "Glasswater Bastion");
+        assert_eq!(view.cast_colors_this_turn[A.index()], [Color::Blue].into());
+        assert_eq!(view.stack.len(), 2);
+        assert!(view.stack[1].kind.is_triggered_ability());
+    }
+    case.resolve();
+    case.resolve();
+    let (&back_id, _) = case
+        .game
+        .observe(A)
+        .transformed_fronts
+        .iter()
+        .next()
+        .unwrap();
+    assert_ne!(back_id, spell);
+    assert_eq!(case.game.observe(A).state.life[A.index()], 22);
+
+    let mut template = back_id;
+    let mut copies = vec![];
+    for hand in [4, 5] {
+        case.act(
+            A,
+            Action::CastCreature {
+                spell: ObjectId(hand),
+                payment: [0; 6],
+            },
+        );
+        case.resolve();
+        let prompt = case.prompt(A);
+        assert!(
+            matches!(&prompt.event, ReplacementEvent::EntryCopy { entry_copy, .. } if entry_copy.contains(&template))
+        );
+        let spell = case.game.observe(A).stack[0].object;
+        case.act(
+            A,
+            Action::ChooseEntryCopy {
+                template: Some(template),
+            },
+        );
+        template = case
+            .game
+            .observe(A)
+            .state
+            .public_objects
+            .iter()
+            .filter(|o| o.zone == Zone::Battlefield && o.copies_back_face)
+            .map(|o| o.id)
+            .max()
+            .unwrap();
+        assert_ne!(template, spell);
+        copies.push(template);
+    }
+    for viewer in [A, B] {
+        let view = case.game.observe(viewer);
+        assert_eq!(view.mana_values[&back_id], 5);
+        assert_eq!(view.mana_values[&ObjectId(8)], 8);
+        for &copy in &copies {
+            let faces = case.game.object_faces(copy).unwrap();
+            assert_eq!(faces.original, "Mirror Lattice");
+            assert_eq!(faces.underlying, "Mirror Lattice");
+            assert_eq!(faces.effective, "Glasswater Sentinel");
+            assert!(faces.copying && faces.copies_back_face && !faces.is_back_face_up());
+            assert_eq!(faces.mana_cost(&defs), None);
+            assert_eq!(view.mana_values[&copy], 0);
+            assert_eq!(view.characteristics[&copy].colors, [Color::Blue].into());
+        }
+    }
+    case.cast(6, back_id.0);
+    assert!(case.game.object_faces(back_id).is_some());
+    case.cast(7, copies[0].0);
+    assert!(case.game.object_faces(copies[0]).is_none());
+    let view = case.game.observe(B);
+    let grave = view
+        .state
+        .public_objects
+        .iter()
+        .find(|o| o.zone == Zone::Graveyard && o.card == "Mirror Lattice")
+        .unwrap();
+    assert_eq!(
+        (grave.owner, grave.controller, grave.copies_back_face),
+        (A, A, false)
+    );
+    assert!(grave.uncopied_face.is_none());
+    assert_eq!(view.mana_values[&copies[1]], 0);
+    let recording = case.verify("transformed-and-copied-face-mana-value", Progress::Active);
+    for viewer in [A, B] {
+        let mut tampered = recording.clone();
+        let value = tampered
+            .checkpoints
+            .iter_mut()
+            .find_map(|cp| {
+                cp.observations[viewer.index()]
+                    .mana_values
+                    .get_mut(&back_id)
+            })
+            .unwrap();
+        *value = 0;
+        assert!(rules::verify(&tampered, &defs).is_err());
     }
 }

@@ -46,7 +46,9 @@ mod characteristics;
 pub mod continuous;
 pub mod layers;
 use characteristics::creature_stats;
-pub use characteristics::{Condition, ConditionalCreatureEffect, CreatureAbilities, DamageAmount};
+pub use characteristics::{
+    Condition, ConditionalCreatureEffect, CreatureAbilities, DamageAmount, ObjectFaces,
+};
 mod classes;
 mod loyalty;
 pub use loyalty::LoyaltyAbility;
@@ -509,8 +511,6 @@ pub struct Snapshot {
     cast_colors_this_turn: [BTreeSet<Color>; 2],
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     battle_protectors: BTreeMap<ObjectId, Player>,
-    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-    transformed_fronts: BTreeMap<ObjectId, String>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     uncounterable_players: BTreeSet<Player>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -556,6 +556,9 @@ pub struct View {
     /// Current characteristics visible to this viewer, never opponent hidden zones.
     #[serde(default)]
     pub characteristics: BTreeMap<ObjectId, layers::Characteristics>,
+    /// Mana values for the same objects as `characteristics`.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub mana_values: BTreeMap<ObjectId, u32>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     pub loyalty_used: BTreeSet<ObjectId>,
     /// Union of public spell colors at cast time, indexed by casting player.
@@ -914,7 +917,6 @@ impl<'a> Game<'a> {
                 regeneration_shields: vec![],
                 loyalty_used: BTreeSet::new(),
                 battle_protectors: BTreeMap::new(),
-                transformed_fronts: BTreeMap::new(),
                 targeting_grants: vec![],
                 cast_colors_this_turn: Default::default(),
                 uncounterable_players: BTreeSet::new(),
@@ -949,16 +951,33 @@ impl<'a> Game<'a> {
     pub fn snapshot(&self) -> &Snapshot {
         &self.snapshot
     }
+    pub fn object_faces(&self, id: ObjectId) -> Option<ObjectFaces<'_>> {
+        self.snapshot.state.object_faces(id)
+    }
     pub fn observe(&self, actor: Player) -> View {
+        let state = &self.snapshot.state;
+        let characteristics = continuous::visible(self.definitions, state, actor);
+        let mana_values = characteristics
+            .keys()
+            .map(|&id| {
+                (
+                    id,
+                    state
+                        .faces(&state.objects[&id])
+                        .mana_value(self.definitions),
+                )
+            })
+            .collect();
         View {
             damage_prevention: self.snapshot.damage_prevention.clone(),
             damage_replacements: self.snapshot.damage_replacements.clone(),
             regeneration_shields: self.snapshot.regeneration_shields.clone(),
-            characteristics: continuous::visible(self.definitions, &self.snapshot.state, actor),
+            characteristics,
+            mana_values,
             loyalty_used: self.snapshot.loyalty_used.clone(),
             battles: siege::visible(self.definitions, &self.snapshot),
             siege_cast: resolution::siege_prompt(self.definitions, &self.snapshot),
-            transformed_fronts: self.snapshot.transformed_fronts.clone(),
+            transformed_fronts: state.transformed_fronts.clone(),
             targeting_restrictions: targeting::visible(self.definitions, &self.snapshot),
             cast_colors_this_turn: self.snapshot.cast_colors_this_turn.clone(),
             uncounterable_players: self.snapshot.uncounterable_players.clone(),
@@ -1630,8 +1649,9 @@ impl<'a> Game<'a> {
                                                     } else {
                                                         maximum
                                                     };
-                                                self.definitions[&s.state.objects[&id].card]
-                                                    .mana_value()
+                                                s.state
+                                                    .faces(&s.state.objects[&id])
+                                                    .mana_value(self.definitions)
                                                     <= limit
                                             }
                                             Effect::DestroyIfColor { color } => {

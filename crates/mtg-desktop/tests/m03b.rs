@@ -189,3 +189,44 @@ fn check_lifecycle_replay(record: &mtg_replay::rules::Recording, defs: &Definiti
         }
     }
 }
+
+#[test]
+fn desktop_replay_reads_transformed_mana_value_for_both_seats() {
+    let mut defs = fixture::definitions();
+    let Definition::Siege { cost, .. } = defs.get_mut("siege").unwrap() else {
+        unreachable!()
+    };
+    cost.generic = 5;
+    let (mut game, mut case) = fixture::pending(&defs, false);
+    fixture::apply(
+        &mut game,
+        &mut case,
+        Action::ResolveSiege {
+            cast: true,
+            payment: [0; 6],
+        },
+    );
+    let stack_checkpoint = case.decisions.len();
+    let spell = game.observe(A).stack[0].object;
+    fixture::apply(&mut game, &mut case, Action::Pass);
+    fixture::apply(&mut game, &mut case, Action::Pass);
+    let permanent_checkpoint = case.decisions.len();
+    let permanent = *game.observe(A).transformed_fronts.keys().next().unwrap();
+    assert_ne!(permanent, spell);
+
+    let recording = mtg_replay::rules::execute(&case, &defs).unwrap();
+    let mut replay = Replay::from_json(&serde_json::to_string(&recording).unwrap(), &defs).unwrap();
+    for (checkpoint, id) in [(stack_checkpoint, spell), (permanent_checkpoint, permanent)] {
+        replay.seek_game(1, checkpoint).unwrap();
+        for viewer in [A, B] {
+            replay.set_perspective(viewer);
+            let Content::Game(frame) = replay.frame().content else {
+                panic!("game frame")
+            };
+            assert_eq!(frame.observation.state.actor, viewer);
+            assert_eq!(frame.observation.mana_values[&id], 5);
+            assert_eq!(frame.observation.transformed_fronts[&id], "siege");
+            assert_eq!(frame.observation.characteristics[&id].name, "back");
+        }
+    }
+}

@@ -2,6 +2,97 @@
 //! evaluated by `continuous`; the bounded legacy path remains the fast fallback.
 use super::*;
 
+/// The represented card or token, its current physical face, and the definition
+/// supplying its copiable values. Names identify entries in `Definitions`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ObjectFaces<'a> {
+    pub original: &'a str,
+    pub underlying: &'a str,
+    pub effective: &'a str,
+    pub copying: bool,
+    pub copies_back_face: bool,
+}
+
+impl ObjectFaces<'_> {
+    pub fn definition(self, defs: &Definitions) -> &Definition {
+        &defs[self.effective]
+    }
+
+    pub fn is_back_face_up(self) -> bool {
+        self.underlying != self.original
+    }
+
+    pub(super) fn effective_back_face(self) -> bool {
+        if self.copying {
+            self.copies_back_face
+        } else {
+            self.is_back_face_up()
+        }
+    }
+
+    pub fn mana_cost(self, defs: &Definitions) -> Option<&ManaCost> {
+        if self.effective_back_face() {
+            None
+        } else {
+            self.definition(defs).mana_cost()
+        }
+    }
+
+    /// CR 202.3b and 712.6. An actual back face borrows the front's value,
+    /// while a permanent copying a back face has no mana value contribution.
+    pub fn mana_value(self, defs: &Definitions) -> u32 {
+        if self.copying {
+            if self.copies_back_face {
+                return 0;
+            }
+            defs[self.effective].mana_value()
+        } else {
+            defs[self.original].mana_value()
+        }
+    }
+
+    pub fn colors(self, defs: &Definitions) -> BTreeSet<Color> {
+        if self.effective_back_face() {
+            defs.color_indicator(self.effective)
+                .cloned()
+                .unwrap_or_default()
+        } else {
+            defs.colors(self.effective)
+        }
+    }
+}
+
+impl State {
+    pub fn object_faces(&self, id: ObjectId) -> Option<ObjectFaces<'_>> {
+        self.objects.get(&id).map(|o| self.faces(o))
+    }
+
+    pub(super) fn faces<'a>(&'a self, object: &'a crate::Object) -> ObjectFaces<'a> {
+        let uncopied = object.uncopied_face.as_deref().unwrap_or(&object.card);
+        let original = self
+            .transformed_fronts
+            .get(&object.id)
+            .map_or(uncopied, String::as_str);
+        let face_up = matches!(object.zone, Zone::Stack | Zone::Battlefield);
+        ObjectFaces {
+            original,
+            underlying: if face_up { uncopied } else { original },
+            effective: if face_up { &object.card } else { original },
+            copying: face_up && object.uncopied_face.is_some(),
+            copies_back_face: face_up && object.copies_back_face,
+        }
+    }
+
+    pub(super) fn set_back_face(&mut self, id: ObjectId, back: &str) {
+        let object = self.objects.get_mut(&id).unwrap();
+        debug_assert!(matches!(object.zone, Zone::Stack | Zone::Battlefield));
+        debug_assert!(object.uncopied_face.is_none());
+        debug_assert!(!self.transformed_fronts.contains_key(&id));
+        let front = std::mem::replace(&mut object.card, back.into());
+        self.transformed_fronts.insert(id, front);
+    }
+}
+
 impl Definition {
     /// Printed mana cost in the supported fixed-symbol model. Alternative and
     /// additional payments do not change this characteristic (CR 202.3, 118.9c).
@@ -226,7 +317,7 @@ fn modifier<'a>(
         return None;
     }
     let (Definition::Creature { abilities, .. } | Definition::TokenCreature { abilities, .. }) =
-        &defs[&object.card]
+        state.faces(object).definition(defs)
     else {
         return None;
     };
@@ -249,7 +340,7 @@ pub(super) fn creature_stats(
             .flatten();
     }
 
-    let stats = match &defs[&object.card] {
+    let stats = match state.faces(object).definition(defs) {
         Definition::TokenCreature { stats, .. }
         | Definition::CreatureFixture { stats }
         | Definition::Creature { stats, .. } => stats,
@@ -292,7 +383,7 @@ pub(super) fn creature_stats(
             power: p,
             toughness: t,
             ..
-        } = defs[&equipment.card]
+        } = *state.faces(equipment).definition(defs)
         {
             power += i32::from(p);
             toughness += i32::from(t);
@@ -302,7 +393,7 @@ pub(super) fn creature_stats(
         for source in state.objects.values().filter(|source| {
             source.zone == Zone::Battlefield && source.controller == object.controller
         }) {
-            if let Some([p, t]) = defs.controller_anthem(&source.card) {
+            if let Some([p, t]) = defs.controller_anthem(state.faces(source).effective) {
                 power += i32::from(p);
                 toughness += i32::from(t);
             }
@@ -320,7 +411,7 @@ pub(super) fn creature_subtypes(
     if let Some(value) = continuous::current(defs, state, id) {
         return Some(value.subtypes);
     }
-    let mut types = defs.creature_subtypes(&object.card);
+    let mut types = defs.creature_subtypes(state.faces(object).effective);
     types.extend(object.added_subtypes.iter().cloned());
     Some(types)
 }
@@ -337,10 +428,10 @@ pub(super) fn has_keyword(
     }
     state.objects.get(&id).is_some_and(|o| {
         o.zone == Zone::Battlefield
-            && match &defs[&o.card] {
+            && match state.faces(o).definition(defs) {
                 Definition::TokenCreature { keywords, .. } | Definition::Creature { keywords, .. } => {
                     state.objects.values().any(|equipment| equipment.zone == Zone::Battlefield && equipment.attached_to == Some(id)
-                        && matches!(&defs[&equipment.card], Definition::Equipment {keywords, ..} if keywords.contains(&keyword)))
+                        && matches!(state.faces(equipment).definition(defs), Definition::Equipment {keywords, ..} if keywords.contains(&keyword)))
                         || keywords.contains(&keyword)
                         || modifier(defs, state, id)
                             .is_some_and(|effect| effect.keywords.contains(&keyword))

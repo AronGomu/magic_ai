@@ -135,7 +135,7 @@ fn zero_defense_siege_survives_trigger_then_optional_cast_is_momentary() {
             assert_eq!(g.snapshot.stack.len(), 1);
             let id = g.snapshot.stack[0].object;
             assert_eq!(g.snapshot.state.objects[&id].card, "back");
-            assert_eq!(g.snapshot.transformed_fronts[&id], "siege");
+            assert_eq!(g.snapshot.state.transformed_fronts[&id], "siege");
             resolve(&mut g);
             let back = g
                 .snapshot
@@ -148,7 +148,7 @@ fn zero_defense_siege_survives_trigger_then_optional_cast_is_momentary() {
             let id = back.id;
             let hand = zones::move_object(&d, &mut g.snapshot, id, Zone::Hand).unwrap();
             assert_eq!(g.snapshot.state.objects[&hand].card, "siege");
-            assert!(g.snapshot.transformed_fronts.is_empty());
+            assert!(g.snapshot.state.transformed_fronts.is_empty());
         } else {
             assert_eq!(g.snapshot.state.objects[&p.card].card, "siege");
             assert!(g.spell_cast_prompt(A, p.card).is_err());
@@ -301,4 +301,72 @@ fn unknown_or_spell_back_faces_fail_closed_before_play() {
         Game::new(&d, &setup()),
         Err(Error::Unsupported(_))
     ));
+}
+
+#[test]
+fn front_and_back_characteristics_follow_fresh_stack_and_zone_identities() {
+    let mut d = defs();
+    let Definition::Siege { cost, .. } = d.get_mut("siege").unwrap() else {
+        unreachable!()
+    };
+    cost.required[3] = 1;
+    cost.generic = 4;
+    d.set_color_indicator("back", [Color::Blue].into()).unwrap();
+    let mut game = Game::with_turns(&d, &setup()).unwrap();
+    let front = game.object_faces(ObjectId(2)).unwrap();
+    assert_eq!(
+        (front.original, front.underlying, front.effective),
+        ("siege", "siege", "siege")
+    );
+    assert_eq!(front.mana_value(&d), 5);
+    assert_eq!(front.colors(&d), [Color::Red].into());
+
+    defeat(&mut game);
+    resolve(&mut game);
+    let exiled = game.siege_cast_prompt(A).unwrap().unwrap().card;
+    let front = game.object_faces(exiled).unwrap();
+    assert_eq!(front.definition(&d).card_types(), [CardType::Battle].into());
+    assert_eq!(front.mana_cost(&d).unwrap().generic, 4);
+    game.act(
+        A,
+        &Action::ResolveSiege {
+            cast: true,
+            payment: [0; 6],
+        },
+    )
+    .unwrap();
+    let stack = game.snapshot.stack[0].object;
+    assert_ne!(stack, exiled);
+    let back = game.object_faces(stack).unwrap();
+    assert!(back.is_back_face_up());
+    assert_eq!(
+        (back.original, back.underlying, back.effective),
+        ("siege", "back", "back")
+    );
+    assert_eq!(
+        back.definition(&d).card_types(),
+        [CardType::Creature].into()
+    );
+    assert_eq!(back.mana_value(&d), 5);
+    assert_eq!(back.mana_cost(&d), None);
+    assert_eq!(back.colors(&d), [Color::Blue].into());
+
+    for zone in [Zone::Exile, Zone::Graveyard, Zone::Hand, Zone::Library] {
+        let mut snapshot = game.snapshot.clone();
+        let fresh = zones::move_object(&d, &mut snapshot, stack, zone).unwrap();
+        assert!(snapshot.state.object_faces(stack).is_none());
+        let restored = snapshot.state.object_faces(fresh).unwrap();
+        assert_eq!(
+            (restored.original, restored.underlying, restored.effective),
+            ("siege", "siege", "siege")
+        );
+        assert_eq!(restored.mana_value(&d), 5);
+        assert_eq!(
+            restored.definition(&d).card_types(),
+            [CardType::Battle].into()
+        );
+        assert_eq!(restored.colors(&d), [Color::Red].into());
+        let object = &snapshot.state.objects[&fresh];
+        assert_eq!((object.zone, object.owner, object.controller), (zone, A, A));
+    }
 }
