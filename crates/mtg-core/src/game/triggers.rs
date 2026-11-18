@@ -249,6 +249,13 @@ pub enum StaticAbility {
         controller: EntryController,
     },
     ExileUncastCreatureEntry,
+    /// Each matching entry causes a permanent's triggered ability to trigger
+    /// one additional time. The controller filter applies to the permanent
+    /// with the triggered ability, relative to this static ability's source.
+    AdditionalEntryTrigger {
+        entrant_type: Option<CardType>,
+        controller: EntryController,
+    },
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum EntryTrigger {

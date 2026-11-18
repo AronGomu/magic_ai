@@ -224,22 +224,47 @@ pub(super) fn detect_entry(
     detect_batch(defs, s, &[entered])
 }
 
-fn suppressed(defs: &Definitions, s: &Snapshot, types: &BTreeSet<CardType>) -> bool {
-    s.state.objects.values().any(|o| {
-        if o.zone != Zone::Battlefield || !continuous::printed_abilities(defs, &s.state, o.id) {
-            return false;
-        }
-        let Some(abilities) = defs[&o.card].static_abilities() else {
-            return false;
+/// CR 603.2d: each effect adds to the number of times the original ability
+/// triggers. Suppression wins even if a different source added triggers.
+fn trigger_counts(
+    defs: &Definitions,
+    s: &Snapshot,
+    types: &BTreeSet<CardType>,
+) -> Option<[usize; 2]> {
+    let creature = types.contains(&CardType::Creature);
+    let artifact = types.contains(&CardType::Artifact);
+    let mut counts = [1, 1];
+    for source in s
+        .state
+        .objects
+        .values()
+        .filter(|o| o.zone == Zone::Battlefield)
+    {
+        let Some(abilities) = defs[&source.card].static_abilities().filter(|abilities| {
+            !abilities.is_empty() && continuous::printed_abilities(defs, &s.state, source.id)
+        }) else {
+            continue;
         };
-        abilities.iter().any(|ability| match ability {
-            StaticAbility::SuppressCreatureEntryTriggers => types.contains(&CardType::Creature),
-            StaticAbility::SuppressArtifactAndCreatureEntryTriggers => {
-                types.contains(&CardType::Creature) || types.contains(&CardType::Artifact)
+        for ability in abilities {
+            match ability {
+                StaticAbility::SuppressCreatureEntryTriggers if creature => return None,
+                StaticAbility::SuppressArtifactAndCreatureEntryTriggers if creature || artifact => {
+                    return None;
+                }
+                StaticAbility::AdditionalEntryTrigger {
+                    entrant_type,
+                    controller,
+                } if entrant_type.is_none_or(|kind| types.contains(&kind)) => {
+                    for player in [Player::One, Player::Two] {
+                        counts[player.index()] +=
+                            usize::from(controller.matches(player, source.controller));
+                    }
+                }
+                _ => {}
             }
-            _ => false,
-        })
-    })
+        }
+    }
+    Some(counts)
 }
 
 fn detect_batch(defs: &Definitions, s: &mut Snapshot, entered: &[ObjectId]) -> Result<(), Error> {
@@ -251,9 +276,9 @@ fn detect_batch(defs: &Definitions, s: &mut Snapshot, entered: &[ObjectId]) -> R
             return Err(Error::IllegalObject);
         }
         let types = continuous::types(defs, &s.state, *id);
-        if suppressed(defs, s, &types) {
+        let Some(counts) = trigger_counts(defs, s, &types) else {
             continue;
-        }
+        };
         let own = match &defs[&object.card] {
             Definition::Siege { enter_triggers, .. }
             | Definition::TriggeredLand { enter_triggers, .. }
@@ -271,7 +296,10 @@ fn detect_batch(defs: &Definitions, s: &mut Snapshot, entered: &[ObjectId]) -> R
             .into_iter()
             .filter(|_| continuous::printed_abilities(defs, &s.state, *id))
         {
-            detected.push((*id, object.card.clone(), object.controller, trigger));
+            detected.extend(std::iter::repeat_n(
+                (*id, object.card.clone(), object.controller, trigger),
+                counts[object.controller.index()],
+            ));
         }
         for source in s.state.objects.values().filter(|o| {
             o.zone == Zone::Battlefield && continuous::printed_abilities(defs, &s.state, o.id)
@@ -285,11 +313,14 @@ fn detect_batch(defs: &Definitions, s: &mut Snapshot, entered: &[ObjectId]) -> R
                 {
                     continue;
                 }
-                detected.push((
-                    source.id,
-                    source.card.clone(),
-                    source.controller,
-                    watcher.ability.clone(),
+                detected.extend(std::iter::repeat_n(
+                    (
+                        source.id,
+                        source.card.clone(),
+                        source.controller,
+                        watcher.ability.clone(),
+                    ),
+                    counts[source.controller.index()],
                 ));
             }
         }

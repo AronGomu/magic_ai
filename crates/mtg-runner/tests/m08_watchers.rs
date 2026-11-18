@@ -357,3 +357,233 @@ fn noncreature_watchers_share_apnap_suppression_and_replay() {
         }
     }
 }
+
+#[test]
+fn extra_entry_triggers_follow_journaled_entry_and_keep_independent_identities() {
+    let mut defs = definitions();
+    for (name, rule) in [
+        (
+            "Echo Loom",
+            StaticAbility::AdditionalEntryTrigger {
+                entrant_type: Some(CardType::Creature),
+                controller: EntryController::You,
+            },
+        ),
+        (
+            "Glass Frame",
+            StaticAbility::MayCopyPermanentEntry {
+                entrant_type: CardType::Creature,
+                template_type: CardType::Creature,
+                controller: EntryController::You,
+            },
+        ),
+    ] {
+        defs.insert(
+            name.into(),
+            Definition::Artifact {
+                cost: ManaCost::default(),
+                mana_ability: None,
+                enter_triggers: vec![],
+                ability: None,
+                static_abilities: [rule].into(),
+            },
+        );
+    }
+    defs.insert(
+        "Moss Pattern".into(),
+        Definition::Creature {
+            additional_types: Default::default(),
+            cost: ManaCost::default(),
+            stats: Stats::Fixed {
+                power: 2,
+                toughness: 2,
+            },
+            keywords: Default::default(),
+            abilities: Default::default(),
+        },
+    );
+    let serialized_defs = serde_json::to_vec(&defs).unwrap();
+    let defs: Definitions = serde_json::from_slice(&serialized_defs).unwrap();
+    let setup = Setup {
+        active: A,
+        life: [20, 20],
+        objects: [
+            ("Counting Lamp", A, Zone::Battlefield),
+            ("Bramble Curtain", B, Zone::Battlefield),
+            ("Unspool", A, Zone::Hand),
+            ("Cut Echo", A, Zone::Hand),
+            ("Lantern Yard", A, Zone::Library),
+            ("Lantern Yard", A, Zone::Library),
+            ("Echo Loom", B, Zone::Battlefield),
+            ("Echo Loom", B, Zone::Battlefield),
+            ("Glass Frame", A, Zone::Battlefield),
+            ("Moss Pattern", A, Zone::Battlefield),
+        ]
+        .into_iter()
+        .map(|(card, owner, zone)| SetupObject {
+            card: card.into(),
+            owner,
+            zone,
+        })
+        .collect(),
+    };
+    let mut game = Game::with_turns(&defs, &setup).unwrap();
+    let mut decisions = vec![];
+    apply(
+        &mut game,
+        &mut decisions,
+        Action::CastSpell {
+            spell: Id(3),
+            payment: [0; 6],
+        },
+    );
+    pass_pair(&mut game, &mut decisions);
+    for (entry_index, template) in [Some(Id(10)), None].into_iter().enumerate() {
+        assert_eq!(
+            game.replacement_prompt(A).unwrap().unwrap().event,
+            ReplacementEvent::EntryCopy {
+                entry_copy: vec![Id(10)],
+                entry_object: None,
+                entry_index,
+            },
+        );
+        assert!(game.trigger_prompt(A).unwrap().is_none());
+        for viewer in [A, B] {
+            assert_eq!(game.observe(viewer).creatures.len(), 1);
+        }
+        apply(
+            &mut game,
+            &mut decisions,
+            Action::ChooseEntryCopy { template },
+        );
+    }
+    let committed = decisions.len();
+    let [a_view, b_view] = [game.observe(A), game.observe(B)];
+    assert_eq!(a_view.state.public_objects, b_view.state.public_objects);
+    assert_eq!(
+        a_view
+            .state
+            .public_objects
+            .iter()
+            .filter(|o| o.token)
+            .map(|o| o.card.as_str())
+            .collect::<Vec<_>>(),
+        ["Moss Pattern", "Threadling"]
+    );
+    let mut ordered = vec![];
+    for (player, count) in [(A, 4), (B, 6)] {
+        assert_eq!(game.decision_actor(), Some(player));
+        let prompt = game.trigger_prompt(player).unwrap().unwrap();
+        assert_eq!(prompt.abilities.len(), count);
+        let order: Vec<_> = prompt.abilities.iter().rev().map(|t| t.object).collect();
+        apply(
+            &mut game,
+            &mut decisions,
+            Action::OrderTriggers {
+                abilities: order.clone(),
+            },
+        );
+        if player == B {
+            for (&ability, player) in order.iter().zip([B, A].into_iter().cycle()) {
+                let prompt = game.trigger_target_prompt(B).unwrap().unwrap();
+                assert_eq!(prompt.ability.object, ability);
+                assert!(matches!(
+                    prompt.ability.kind,
+                    SpellKind::PendingTargetedTrigger { source: Id(2), ref source_card, .. }
+                        if source_card == "Bramble Curtain"
+                ));
+                apply(
+                    &mut game,
+                    &mut decisions,
+                    Action::ChooseTriggerTarget {
+                        ability,
+                        target: Some(Target::Player(player)),
+                    },
+                );
+            }
+        }
+        ordered.extend(order);
+    }
+    assert_eq!(
+        ordered
+            .iter()
+            .collect::<std::collections::BTreeSet<_>>()
+            .len(),
+        10
+    );
+    let stack_ids = |game: &Game<'_>, viewer| {
+        game.observe(viewer)
+            .stack
+            .iter()
+            .map(|spell| spell.object)
+            .collect::<Vec<_>>()
+    };
+    for viewer in [A, B] {
+        assert_eq!(stack_ids(&game, viewer), ordered);
+    }
+    let countered = ordered.pop().unwrap();
+    apply(
+        &mut game,
+        &mut decisions,
+        Action::Cast {
+            spell: Id(4),
+            payment: [0; 6],
+            target: Target::Object(countered),
+        },
+    );
+    pass_pair(&mut game, &mut decisions);
+    for viewer in [A, B] {
+        assert_eq!(stack_ids(&game, viewer), ordered);
+    }
+    for _ in ordered {
+        pass_pair(&mut game, &mut decisions);
+    }
+    let case = Case {
+        schema: 5,
+        flow: Flow::Turns,
+        name: "additive-entry-triggers".into(),
+        source: Source {
+            engine: "project".into(),
+            revision: "m08-entry-multiplicity-v1".into(),
+            file: "crates/mtg-runner/tests/m08_watchers.rs".into(),
+            method: "scripted public engine actions".into(),
+            license: "project".into(),
+        },
+        setup: Some(setup),
+        opening: None,
+        random_outcomes: vec![],
+        assertions: vec![Expected {
+            checkpoint: decisions.len(),
+            life: [24, 17],
+            stack_size: 0,
+            progress: Progress::Active,
+            step: Some(Step::PrecombatMain),
+            creatures: None,
+            hand_sizes: Some([2, 0]),
+            library_sizes: Some([0, 0]),
+        }],
+        decisions,
+    };
+    let record = rules::execute(&case, &defs).unwrap();
+    rules::verify(&record, &defs).unwrap();
+    assert_eq!(record.engine_source_hash, rules::engine_source_hash());
+    assert_eq!(record.content_hash, mtg_replay::hash(&defs).unwrap());
+    assert_eq!(record.checkpoints[committed].observations, [a_view, b_view]);
+    assert_eq!(
+        record.checkpoints.last().unwrap().observations,
+        [game.observe(A), game.observe(B)],
+    );
+    let mut unrelated_definitions = defs.clone();
+    unrelated_definitions.remove("Echo Loom");
+    assert!(rules::verify(&record, &unrelated_definitions).is_err());
+
+    if let Some(dir) = std::env::var_os("MTG_M08_MULTIPLICITY_EVIDENCE") {
+        let dir = std::path::PathBuf::from(dir);
+        std::fs::write(dir.join("definitions.json"), serialized_defs).unwrap();
+        std::fs::write(
+            dir.join("additive-entry-triggers.json"),
+            serde_json::to_vec_pretty(&record).unwrap(),
+        )
+        .unwrap();
+    }
+}

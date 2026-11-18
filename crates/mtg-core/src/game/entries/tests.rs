@@ -103,6 +103,108 @@ fn simultaneous_newcomers_see_one_another_and_a_new_suppressor_sees_the_whole_ba
 }
 
 #[test]
+fn simultaneous_modifier_counts_entry_triggers_from_the_committed_battlefield() {
+    let mut newcomer = watcher([CardType::Creature].into(), EntryController::Any, true);
+    let Definition::Creature { abilities, .. } = &mut newcomer else {
+        unreachable!();
+    };
+    abilities
+        .enter_triggers
+        .push(EntryTrigger::Instructions(vec![Instruction::GainLife {
+            amount: 2,
+        }]));
+    let modifier = |static_abilities| Definition::Artifact {
+        cost: ManaCost::default(),
+        mana_ability: None,
+        enter_triggers: vec![],
+        static_abilities,
+        ability: None,
+    };
+    let mut defs = Definitions::from([
+        ("Newcomer".into(), newcomer),
+        (
+            "Resonator".into(),
+            modifier(
+                [
+                    StaticAbility::AdditionalEntryTrigger {
+                        entrant_type: Some(CardType::Creature),
+                        controller: EntryController::You,
+                    },
+                    StaticAbility::AdditionalEntryTrigger {
+                        entrant_type: Some(CardType::Land),
+                        controller: EntryController::Any,
+                    },
+                ]
+                .into(),
+            ),
+        ),
+        (
+            "Silencer".into(),
+            modifier([StaticAbility::SuppressCreatureEntryTriggers].into()),
+        ),
+        ("Blanket".into(), Definition::BasicLand { mana: Mana::Blue }),
+    ]);
+    defs.set_continuous_effects(
+        "Blanket",
+        vec![continuous::StaticEffect {
+            selection: continuous::Selection::Matching {
+                zone: Zone::Battlefield,
+                card_type: Some(CardType::Artifact),
+                color: None,
+                controller: Some(B),
+            },
+            changes: vec![layers::Change::RemoveAbilities],
+        }],
+    )
+    .unwrap();
+    for (extra, expected) in [(None, [2, 4]), (Some(4), [0, 0]), (Some(5), [2, 2])] {
+        for order in [[1, 2, 3], [3, 2, 1]] {
+            let mut g = game(
+                &defs,
+                &[
+                    ("Newcomer", A, Zone::Hand),
+                    ("Newcomer", B, Zone::Hand),
+                    ("Resonator", A, Zone::Hand),
+                    ("Silencer", A, Zone::Hand),
+                    ("Blanket", A, Zone::Hand),
+                ],
+            );
+            // The entering modifier's controller differs from its owner.
+            g.snapshot
+                .state
+                .objects
+                .get_mut(&ObjectId(3))
+                .unwrap()
+                .controller = B;
+            let batch: Vec<_> = order.into_iter().chain(extra).map(ObjectId).collect();
+            let entered = enter_batch(&defs, &mut g.snapshot, &batch).unwrap();
+            let resonator = entered[order.iter().position(|id| *id == 3).unwrap()];
+            zones::move_object(&defs, &mut g.snapshot, resonator, Zone::Graveyard).unwrap();
+            for player in [A, B] {
+                let mut amounts: Vec<_> = g
+                    .snapshot
+                    .waiting_triggers
+                    .iter()
+                    .filter(|t| t.controller == player)
+                    .map(|t| match &t.kind {
+                        SpellKind::TriggeredAbility { instructions, .. } => {
+                            let [Instruction::GainLife { amount }] = instructions.as_slice() else {
+                                panic!("unexpected instructions");
+                            };
+                            *amount
+                        }
+                        _ => panic!("unexpected trigger"),
+                    })
+                    .collect();
+                amounts.sort_unstable();
+                let copies = expected[player.index()] / 2;
+                assert_eq!(amounts, [vec![1; copies], vec![2; copies]].concat());
+            }
+        }
+    }
+}
+
+#[test]
 fn a_simultaneous_artifact_watcher_uses_the_committed_battlefield() {
     let lamp = |static_abilities| Definition::Artifact {
         cost: ManaCost::default(),
