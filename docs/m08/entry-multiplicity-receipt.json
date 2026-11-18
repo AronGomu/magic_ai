@@ -1,0 +1,218 @@
+{
+  "ticket": "M08",
+  "scope": "Additive permanent-entry trigger multiplicity",
+  "base_commit": "ad99915fe51b260bbc9b4ce2e1121f15fdad3102",
+  "tested_source": {
+    "commit": "eafecc71b904fd29dea1d75ed0d42a83db25c1a3",
+    "crates_tree": "fb7b171cf865e7623dd817fe8415d6d9c69e841f",
+    "fixtures_tree": "b1d7c26010c9bc62a0a8537f13ce3c06dd8eb191",
+    "engine_source_hash": "c5933ad8b4af46fc22f42632016a8340b841d9e5da597b8fa390fd68f28172d1"
+  },
+  "pinned_inputs": {
+    "Cargo.lock": {
+      "sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+      "bytes": 103768
+    },
+    "data/rules/manifest.json": {
+      "sha256": "f907d25820332fe9911c996d09959096bdcb28911d97206d89ace2cc6e241add",
+      "bytes": 185
+    },
+    "data/rules/MagicCompRules-20261106.txt": {
+      "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+      "bytes": 985613,
+      "url": "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt"
+    },
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz.manifest.json": {
+      "sha256": "7b48e41dd27c77ccf75cb496b1f287e5a333098ee3fe850cafd7db4790066960",
+      "bytes": 411
+    },
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": {
+      "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "bytes": 25488485,
+      "url": "https://data.scryfall.io/oracle-cards/oracle-cards-20261114220204.jsonl.gz"
+    },
+    "data/oracle/bulk-index.json": {
+      "sha256": "c98325f16bd335e88dcb75b61981b10956de53b235b2799b47bb6605830e4a10",
+      "bytes": 3472
+    }
+  },
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/m08-entry-multiplicity-dScgX9",
+  "artifact_manifest": {
+    "path": "SHA256SUMS",
+    "sha256": "11b4c886e642c3b753be2cb441d81a8de60bfcaf78427b1fb4b1deb1add4c989",
+    "bytes": 7331
+  },
+  "executables": {
+    "base": {
+      "path": "/home/aron/Projects/Magic_AI/artifacts/m08-watchers-IOeEuz/mtg-runner",
+      "sha256": "4e6642a86bc5f0b3058b16499b6ddbc396e33519cd46c00151721048118bd131",
+      "bytes": 112889464
+    },
+    "tested": {
+      "path": "mtg-runner",
+      "sha256": "f224fae8fbbfee4eee19590b1d4c457e7caadbadc3b7929b5cfa2c65cdb596d0",
+      "bytes": 112965088
+    },
+    "fixture": {
+      "path": "m08-watchers-test",
+      "sha256": "4b871f2e5b33390d010fa6fbd7b3b7485769d2ab1643c9bc4c919c0823014c9e",
+      "bytes": 71573464
+    }
+  },
+  "fixture": {
+    "definitions": "definitions.json",
+    "recording": "additive-entry-triggers.json",
+    "recording_schema": 53,
+    "case_schema": 5,
+    "content_hash": "4da5ee3ec2f2bc09f546262e02b21dcbc2dc9d70736fbf2d7ec6767501f5d3a7",
+    "checkpoints": 35,
+    "decisions": 34
+  },
+  "isolation": {
+    "execution": "Headless Rust tests and CLI. GUI targets compiled for Clippy.",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XDG_RUNTIME_DIR"
+    ],
+    "display": null,
+    "desktop_workspace": null,
+    "desktop_input": null
+  },
+  "serial_build": {
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "target": "/home/aron/Projects/Magic_AI/target",
+    "held_probe": "held.log",
+    "release_probe": "release.log"
+  },
+  "headless": {
+    "regression-core": {
+      "passed": 383,
+      "failed": 0,
+      "ignored": 0
+    },
+    "regression-cards": {
+      "passed": 18,
+      "failed": 0,
+      "ignored": 0
+    },
+    "regression-runner": {
+      "passed": 41,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "optional_workspace_sweep": {
+    "status": "stopped deliberately during M02 session",
+    "note": "workspace-sweep-note.txt",
+    "completed_test_results": {
+      "passed": 657,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "exact_replay_comparisons": 47,
+  "checks": {
+    "build-runner": {
+      "command": "cargo build --locked --offline -p mtg-runner",
+      "exit": 0,
+      "log": "build-runner.log"
+    },
+    "cargo-version": {
+      "command": "cargo -V",
+      "exit": 0,
+      "log": "cargo-version.log"
+    },
+    "clippy": {
+      "command": "cargo clippy --locked --offline --workspace --all-targets --features mtg-desktop/gui-tests -- -D warnings",
+      "exit": 0,
+      "log": "clippy.log"
+    },
+    "compare-replays": {
+      "command": "python /home/aron/Projects/Magic_AI/artifacts/m08-entry-multiplicity-dScgX9/compare_replays.py /home/aron/Projects/Magic_AI/artifacts/m08-watchers-IOeEuz /home/aron/Projects/Magic_AI/artifacts/m08-entry-multiplicity-dScgX9 /home/aron/Projects/Magic_AI/artifacts/m08-entry-multiplicity-dScgX9/mtg-runner /home/aron/Projects/Magic_AI/artifacts/m08-entry-multiplicity-dScgX9/comparison",
+      "exit": 0,
+      "log": "compare-replays.log"
+    },
+    "fixture-evidence": {
+      "command": "env MTG_M08_WATCHER_EVIDENCE=/home/aron/Projects/Magic_AI/artifacts/m08-entry-multiplicity-dScgX9 cargo test --locked --offline -p mtg-runner --test m08_watchers",
+      "exit": 0,
+      "log": "fixture-evidence.log"
+    },
+    "fmt-source": {
+      "command": "cargo fmt --all",
+      "exit": 0,
+      "log": "fmt-source.log"
+    },
+    "fmt": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log": "fmt.log"
+    },
+    "focused-core": {
+      "command": "cargo test --locked --offline -p mtg-core --lib simultaneous_modifier_counts",
+      "exit": 0,
+      "log": "focused-core.log"
+    },
+    "focused-runner": {
+      "command": "cargo test --locked --offline -p mtg-runner --test m08_watchers",
+      "exit": 0,
+      "log": "focused-runner.log"
+    },
+    "frozen-fixture-verify": {
+      "command": "/home/aron/Projects/Magic_AI/artifacts/m08-entry-multiplicity-dScgX9/m08-watchers-test --exact extra_entry_triggers_follow_journaled_entry_and_keep_independent_identities",
+      "exit": 0,
+      "log": "frozen-fixture-verify.log"
+    },
+    "frozen-fixture": {
+      "command": "cp --reflink=auto /home/aron/Projects/Magic_AI/target/debug/deps/m08_watchers-762d0266fa5aa694 /home/aron/Projects/Magic_AI/artifacts/m08-entry-multiplicity-dScgX9/m08-watchers-test",
+      "exit": 0,
+      "log": "frozen-fixture.log"
+    },
+    "frozen-runner": {
+      "command": "cp --reflink=auto /home/aron/Projects/Magic_AI/target/debug/mtg-runner /home/aron/Projects/Magic_AI/artifacts/m08-entry-multiplicity-dScgX9/mtg-runner",
+      "exit": 0,
+      "log": "frozen-runner.log"
+    },
+    "headless": {
+      "command": "cargo test --locked --offline --workspace --exclude mtg-desktop",
+      "exit": 101,
+      "log": "headless.log"
+    },
+    "held": {
+      "command": "bash -c flock\\ -n\\ \\\"\\$1\\\"\\ true\\;\\ result=\\$\\?\\;\\ printf\\ \\\"parallel\\ lock\\ acquisition\\ exit=%s\\\\n\\\"\\ \\\"\\$result\\\"\\;\\ test\\ \\\"\\$result\\\"\\ -eq\\ 1 _ /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "exit": 0,
+      "log": "held.log"
+    },
+    "regression-cards": {
+      "command": "cargo test --locked --offline -p mtg-cards --test cutter --test talent --test trigger_payment",
+      "exit": 0,
+      "log": "regression-cards.log"
+    },
+    "regression-core": {
+      "command": "cargo test --locked --offline -p mtg-core -p mtg-replay",
+      "exit": 0,
+      "log": "regression-core.log"
+    },
+    "regression-runner": {
+      "command": "cargo test --locked --offline -p mtg-runner --test m08_watchers --test entry --test draws --test replicate --test flash --test self_play",
+      "exit": 0,
+      "log": "regression-runner.log"
+    },
+    "release": {
+      "command": "flock -n /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock true",
+      "exit": 0,
+      "log": "release.log"
+    },
+    "rustc-version": {
+      "command": "rustc -Vv",
+      "exit": 0,
+      "log": "rustc-version.log"
+    },
+    "source": {
+      "command": "git show -s --format=fuller HEAD",
+      "exit": 0,
+      "log": "source.log"
+    }
+  }
+}

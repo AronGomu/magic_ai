@@ -13,6 +13,13 @@ both observations, and replay comparisons against the base engine. Token
 creation replacement, trigger multiplication, extra/skipped turns and upkeeps,
 native acceptance, and whole-card qualification remain open.
 
+The [entry multiplicity slice](../../docs/m08/ENTRY_MULTIPLICITY.md) continues
+from `ad99915f` with additive modifiers for permanent-entry triggers. It
+verifies simultaneous and journaled entry, suppression, APNAP ordering, and
+separately targetable and counterable trigger identities with project-original
+fixtures. Multiplicity for other event families and token creation replacement
+remain open.
+
 ## Acceptance criteria
 
 - [ ] Preserve APNAP and controller ordering across Channeler/prowess/flurry/Class triggers, and independent targeted/optional trigger identities Consign can counter.
