@@ -80,8 +80,12 @@ The priority funding fixture now sacrifices two sources in the same
 transaction. It checks both orders of exile replacement selection, rejects
 an invalid answer at each prompt, compares both observers against the original
 board, and verifies that the cast reaches the stack after the second answer.
-The multiple-choice branch exercises the engine directly. Existing Session and
-replay checks still cover single funding choices and subsequent effect choices.
+The same fixture submits both choices through Session, rejects malformed,
+stale and wrong-seat replies at each step, and records the second prompt
+with the unchanged board views. Replay verifies the complete game and rejects
+a substituted second answer. Both multiple-choice recordings reproduced
+byte for byte in two headless runs under the shared BUILD lock. Logs and
+recordings are in `artifacts/m07-multiple-funding-session-uNPg3R/`.
 
 The headless checks ran under the shared BUILD lock. The two funding tests,
 one payment replay test, nine card-copy tests, formatting and strict all-target

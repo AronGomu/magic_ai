@@ -199,17 +199,31 @@ fn staged_funding_replacement_through_actions_session_and_replay() {
             .mana_payment_prompt(A, &cast(Id(6), payment), &twice)
             .unwrap();
         assert_eq!(projected.available, [2, 1, 0, 2, 0, 0]);
-        multiple
-            .act(A, &staged(cast(Id(6), payment), &twice))
+        let mut multi_session = funding_session(&defs, &case);
+        let announcement = staged(cast(Id(6), payment), &twice);
+        multiple.act(A, &announcement).unwrap();
+        multi_session
+            .submit(0, A, Response::Game(announcement))
             .unwrap();
-        for (source, selection) in [(Id(2), index), (Id(7), 1 - index)] {
+        for (revision, source, selection) in [(1, Id(2), index), (2, Id(7), 1 - index)] {
             let prompt = multiple.replacement_prompt(A).unwrap().unwrap();
             assert!(
                 matches!(prompt.event, ReplacementEvent::Zone { object, .. } if object == source)
             );
             assert_eq!(multiple.replacement_prompt(B), Err(Error::Priority));
-            assert_eq!(multiple.observe(A), direct.observe(A));
-            assert_eq!(multiple.observe(B), direct.observe(B));
+            let before_choice = multi_session.inspect().unwrap();
+            assert_eq!(
+                before_choice[0].prompt,
+                Some(Prompt::Replacement(prompt.clone()))
+            );
+            assert!(before_choice[1].prompt.is_none());
+            for actor in [A, B] {
+                assert_eq!(multiple.observe(actor), direct.observe(actor));
+                assert_eq!(
+                    multi_session.observe(actor).unwrap().game.unwrap(),
+                    direct.observe(actor)
+                );
+            }
             let waiting = multiple.snapshot().clone();
             let malformed = Action::ChooseReplacement {
                 effect: ReplacementId {
@@ -217,19 +231,94 @@ fn staged_funding_replacement_through_actions_session_and_replay() {
                     ..prompt.effects[selection].id
                 },
             };
+            let answer = Action::ChooseReplacement {
+                effect: prompt.effects[selection].id,
+            };
             assert_eq!(multiple.act(A, &malformed), Err(Error::Choice));
             assert_eq!(multiple.snapshot(), &waiting);
-            multiple
-                .act(
-                    A,
-                    &Action::ChooseReplacement {
-                        effect: prompt.effects[selection].id,
-                    },
-                )
+            assert!(
+                multi_session
+                    .submit(revision, A, Response::Game(malformed))
+                    .is_err()
+            );
+            assert!(
+                multi_session
+                    .submit(revision - 1, A, Response::Game(answer.clone()))
+                    .is_err()
+            );
+            assert!(
+                multi_session
+                    .submit(revision, B, Response::Game(answer.clone()))
+                    .is_err()
+            );
+            assert_eq!(multi_session.inspect().unwrap(), before_choice);
+            multiple.act(A, &answer).unwrap();
+            multi_session
+                .submit(revision, A, Response::Game(answer))
                 .unwrap();
         }
         assert!(multiple.replacement_prompt(A).unwrap().is_none());
         assert_eq!(multiple.observe(A).stack.len(), 1);
+        multi_session
+            .submit(3, A, Response::Game(Action::Pass))
+            .unwrap();
+        multi_session
+            .submit(4, B, Response::Game(Action::Pass))
+            .unwrap();
+        let effect = multi_session
+            .game
+            .as_ref()
+            .unwrap()
+            .game
+            .replacement_prompt(A)
+            .unwrap()
+            .unwrap();
+        assert_eq!(effect.cost, None);
+        multi_session
+            .submit(
+                5,
+                A,
+                Response::Game(Action::ChooseReplacement {
+                    effect: effect.effects[0].id,
+                }),
+            )
+            .unwrap();
+        let active = multi_session.game.as_ref().unwrap();
+        assert_eq!(active.game.observe(A).state.life, [19, 0]);
+        let recording = active.log.finish(&active.game, &defs, false, true).unwrap();
+        assert!(matches!(
+            recording.checkpoints[2]
+                .replacement_prompt
+                .as_ref()
+                .unwrap()
+                .event,
+            ReplacementEvent::Zone { object: Id(7), .. }
+        ));
+        assert_eq!(
+            recording.checkpoints[0].observations,
+            recording.checkpoints[2].observations
+        );
+        let bytes = serde_json::to_vec_pretty(&recording).unwrap();
+        rules::verify(&serde_json::from_slice(&bytes).unwrap(), &defs).unwrap();
+        let other_effect = recording.checkpoints[2]
+            .replacement_prompt
+            .as_ref()
+            .unwrap()
+            .effects[index]
+            .id;
+        let mut tampered = recording;
+        tampered.case.decisions[2].action = Action::ChooseReplacement {
+            effect: other_effect,
+        };
+        assert!(rules::verify(&tampered, &defs).is_err());
+        if let Some(root) = std::env::var_os("M07_FUNDING_EVIDENCE_DIR") {
+            let root = std::path::PathBuf::from(root);
+            std::fs::write(
+                root.join(format!("multiple-funding-choices-{index}.json")),
+                bytes,
+            )
+            .unwrap();
+        }
 
         let mut wrong_later = ABILITIES;
         wrong_later[2].mana = Mana::Black;
