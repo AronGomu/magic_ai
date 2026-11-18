@@ -17,6 +17,15 @@ pub struct Characteristics {
     pub abilities: BTreeSet<String>,
     pub stats: Option<(i32, i32)>,
 }
+impl Characteristics {
+    pub(super) fn is_nonbasic_land(&self) -> bool {
+        self.types.contains(&CardType::Land) && !self.supertypes.contains("Basic")
+    }
+
+    pub(super) fn has_basic_land_type(&self, land_type: BasicLandType) -> bool {
+        self.types.contains(&CardType::Land) && self.subtypes.contains(land_type.subtype())
+    }
+}
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Layer {
     Control,
@@ -50,6 +59,9 @@ pub enum Change {
         add: BTreeSet<String>,
         remove: BTreeSet<String>,
     },
+    /// CR 305.7. Replace a land's land subtypes and suppress its copiable
+    /// abilities in layer 4. Each new basic land type gives intrinsic mana.
+    SetBasicLandTypes(BTreeSet<BasicLandType>),
     Colors(BTreeSet<Color>),
     RemoveAbilities,
     Ability(String),
@@ -67,7 +79,8 @@ impl Change {
             Self::AddTypesAndSubtypes { .. }
             | Self::Types { .. }
             | Self::Supertypes { .. }
-            | Self::Subtypes { .. } => Layer::Type,
+            | Self::Subtypes { .. }
+            | Self::SetBasicLandTypes(_) => Layer::Type,
             Self::Colors(_) => Layer::Color,
             Self::RemoveAbilities | Self::Ability(_) => Layer::Ability,
             Self::BaseStats(..) => Layer::BaseStats,
@@ -75,12 +88,23 @@ impl Change {
             Self::SwitchStats => Layer::SwitchStats,
         }
     }
-    fn apply(&self, value: &mut Characteristics) -> Result<(), LayerError> {
+    fn only_sets_land_types(&self) -> bool {
+        match self {
+            Self::SetBasicLandTypes(_) => true,
+            Self::Batch(changes) => changes.iter().all(Self::only_sets_land_types),
+            _ => false,
+        }
+    }
+
+    /// Returns whether a land type was set, for deriving its mana in layer 4.
+    fn apply(&self, value: &mut Characteristics) -> Result<bool, LayerError> {
         match self {
             Self::Batch(changes) => {
+                let mut set_land_types = false;
                 for change in changes {
-                    change.apply(value)?;
+                    set_land_types |= change.apply(value)?;
                 }
+                return Ok(set_land_types);
             }
             Self::LoseAbility(ability) => {
                 value.abilities.remove(ability);
@@ -102,6 +126,18 @@ impl Change {
             Self::Subtypes { add, remove } => {
                 value.subtypes.retain(|t| !remove.contains(t));
                 value.subtypes.extend(add.iter().cloned());
+            }
+            Self::SetBasicLandTypes(types) => {
+                if value.types.contains(&CardType::Land) {
+                    value.subtypes.retain(|name| !lands::is_land_subtype(name));
+                    value
+                        .subtypes
+                        .extend(types.iter().map(|t| t.subtype().into()));
+                    // At layer 4, rules-text/copiable abilities are the only
+                    // abilities present. Independent grants apply in layer 6.
+                    value.abilities.clear();
+                    return Ok(true);
+                }
             }
             Self::Colors(c) => value.colors.clone_from(c),
             Self::RemoveAbilities => value.abilities.clear(),
@@ -127,7 +163,7 @@ impl Change {
                 }
             }
         }
-        Ok(())
+        Ok(false)
     }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -141,6 +177,7 @@ pub enum Affected {
     },
     Object(ObjectId),
     CreaturesControlledBySource,
+    NonbasicLands,
     Type(CardType),
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -225,6 +262,7 @@ fn evaluate_impl(
         Layer::ModifyStats,
         Layer::SwitchStats,
     ] {
+        let mut lands_with_set_types = BTreeSet::new();
         let mut pending: BTreeMap<_, _> = components
             .iter()
             .filter(|c| c.change.layer() == layer)
@@ -280,8 +318,20 @@ fn evaluate_impl(
             started.insert(c.effect);
             for id in affected {
                 let value = values.get_mut(&id).unwrap();
-                c.change.apply(value)?;
+                if c.change.apply(value)? {
+                    lands_with_set_types.insert(id);
+                }
             }
+        }
+        // Include any subsequent type-layer changes before layer 6 can
+        // remove the mana abilities.
+        for id in lands_with_set_types {
+            let value = values.get_mut(&id).unwrap();
+            value.abilities = BasicLandType::ALL
+                .into_iter()
+                .filter(|t| value.has_basic_land_type(*t))
+                .map(|t| t.intrinsic_ability().into())
+                .collect();
         }
     }
     Ok(values)
@@ -303,9 +353,11 @@ fn plan(
         return None;
     }
     let source_controller = c.source.as_ref().map(|(id, _)| values[id].controller);
+    let only_sets_land_types = c.change.only_sets_land_types();
     Some(
         values
             .iter()
+            .filter(|(_, v)| !only_sets_land_types || v.types.contains(&CardType::Land))
             .filter(|(id, v)| match &c.affected {
                 Affected::Object(target) => **id == *target,
                 Affected::Objects(ids) => ids.contains(id),
@@ -321,6 +373,7 @@ fn plan(
                         && controller.is_none_or(|p| v.controller == p)
                 }
                 Affected::Type(t) => v.types.contains(t),
+                Affected::NonbasicLands => v.zone == Zone::Battlefield && v.is_nonbasic_land(),
                 Affected::CreaturesControlledBySource => {
                     v.zone == Zone::Battlefield
                         && Some(v.controller) == source_controller
@@ -332,6 +385,9 @@ fn plan(
     )
 }
 pub(super) fn validate_change(change: &Change) -> Result<(), LayerError> {
+    if matches!(change, Change::SetBasicLandTypes(types) if types.is_empty()) {
+        return Err(LayerError::InvalidChange);
+    }
     if let Change::Batch(changes) = change {
         let Some(first) = changes.first() else {
             return Err(LayerError::InvalidChange);

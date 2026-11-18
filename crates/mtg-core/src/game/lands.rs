@@ -9,6 +9,34 @@ pub enum BasicLandType {
     Forest,
 }
 impl BasicLandType {
+    pub(super) const ALL: [Self; 5] = [
+        Self::Plains,
+        Self::Island,
+        Self::Swamp,
+        Self::Mountain,
+        Self::Forest,
+    ];
+
+    pub fn subtype(self) -> &'static str {
+        match self {
+            Self::Plains => "Plains",
+            Self::Island => "Island",
+            Self::Swamp => "Swamp",
+            Self::Mountain => "Mountain",
+            Self::Forest => "Forest",
+        }
+    }
+
+    pub(super) fn intrinsic_ability(self) -> &'static str {
+        match self {
+            Self::Plains => "{T}: Add {W}",
+            Self::Island => "{T}: Add {U}",
+            Self::Swamp => "{T}: Add {B}",
+            Self::Mountain => "{T}: Add {R}",
+            Self::Forest => "{T}: Add {G}",
+        }
+    }
+
     pub fn mana(self) -> Mana {
         match self {
             Self::Plains => Mana::White,
@@ -18,6 +46,27 @@ impl BasicLandType {
             Self::Forest => Mana::Green,
         }
     }
+}
+
+/// Land subtype names in CR 205.3i. Other subtype families survive CR 305.7.
+pub(super) fn is_land_subtype(name: &str) -> bool {
+    BasicLandType::ALL.iter().any(|t| t.subtype() == name)
+        || matches!(
+            name,
+            "Cave"
+                | "Desert"
+                | "Gate"
+                | "Lair"
+                | "Locus"
+                | "Mine"
+                | "Planet"
+                | "Power-Plant"
+                | "Sphere"
+                | "Tower"
+                | "Town"
+                | "Urza’s"
+                | "Urza's"
+        )
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ActivationPrompt {
@@ -83,9 +132,6 @@ fn activation_effect<'a>(
     let Definition::ActivatedLand { effect, .. } = &defs[&object.card] else {
         return Err(Error::IllegalObject);
     };
-    if !continuous::printed_abilities(defs, &s.state, source) {
-        return Err(Error::IllegalObject);
-    }
     named::require_nonmana_activation(defs, s, source)?;
     Ok(effect)
 }
@@ -209,10 +255,7 @@ pub(super) fn matches_current(
     requested: &BTreeSet<BasicLandType>,
 ) -> bool {
     if let Some(value) = continuous::current(defs, state, id) {
-        return value.types.contains(&CardType::Land)
-            && requested
-                .iter()
-                .any(|t| value.subtypes.contains(&format!("{t:?}")));
+        return requested.iter().any(|t| value.has_basic_land_type(*t));
     }
     matches_types(&defs[&state.objects[&id].card], requested)
 }

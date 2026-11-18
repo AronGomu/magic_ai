@@ -1197,29 +1197,14 @@ impl<'a> Game<'a> {
             {
                 prompt.targeted_ability_sources.push(*id);
             }
+            if self.mana_prompt(actor, *id).is_ok() {
+                prompt.mana_sources.push(*id);
+            }
             match &self.definitions[&object.card] {
                 Definition::FetchLand { .. }
                     if lands::fetch_types(self.definitions, &self.snapshot, actor, *id).is_ok() =>
                 {
                     prompt.fetch_sources.push(*id);
-                }
-
-                Definition::Artifact { .. }
-                | Definition::ManaLand { .. }
-                | Definition::TypedLand { .. }
-                | Definition::TriggeredLand { .. }
-                | Definition::ActivatedLand { .. }
-                    if self.mana_prompt(actor, *id).is_ok() =>
-                {
-                    prompt.mana_sources.push(*id);
-                }
-                Definition::BasicLand { mana }
-                    if object.zone == Zone::Battlefield
-                        && object.controller == actor
-                        && !object.tapped
-                        && self.snapshot.mana[actor.index()][mana.index()] < u16::MAX =>
-                {
-                    prompt.mana_sources.push(*id);
                 }
                 Definition::ReplicateSpell { .. }
                 | Definition::Instant { .. }

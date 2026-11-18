@@ -71,31 +71,25 @@ fn current_ability(defs: &Definitions, s: &Snapshot, source: ObjectId) -> Option
     let Some(value) = continuous::current(defs, &s.state, source) else {
         return printed;
     };
-    if !value.abilities.contains("printed") {
-        return None;
-    }
-    let intrinsic = matches!(
+    let has_printed = value.abilities.contains("printed");
+    let printed_mana_is_intrinsic = matches!(
         defs[&object.card],
-        Definition::BasicLand { .. }
-            | Definition::TypedLand { .. }
-            | Definition::TriggeredLand { .. }
+        Definition::TypedLand { .. } | Definition::TriggeredLand { .. }
+    ) || matches!(defs[&object.card], Definition::BasicLand { mana }
+        if BasicLandType::ALL.iter().any(|t| t.mana() == mana)
     );
-    let mut choices: Vec<_> = if value.types.contains(&CardType::Land) {
-        [
-            BasicLandType::Plains,
-            BasicLandType::Island,
-            BasicLandType::Swamp,
-            BasicLandType::Mountain,
-            BasicLandType::Forest,
-        ]
+    let mut choices: Vec<_> = BasicLandType::ALL
         .into_iter()
-        .filter(|t| value.subtypes.contains(&format!("{t:?}")))
+        .filter(|t| {
+            value.has_basic_land_type(*t)
+                && (has_printed || value.abilities.contains(t.intrinsic_ability()))
+        })
         .map(BasicLandType::mana)
-        .collect()
-    } else {
-        vec![]
-    };
-    if !intrinsic && let Some(ability) = printed {
+        .collect();
+    if has_printed
+        && !printed_mana_is_intrinsic
+        && let Some(ability) = printed
+    {
         if choices.is_empty() {
             return Some(ability);
         }
@@ -129,15 +123,11 @@ pub(super) fn prompt(
     source: ObjectId,
 ) -> Result<ManaPrompt, Error> {
     let object = s.state.objects.get(&source).ok_or(Error::Object)?;
-    if object.zone != Zone::Battlefield
-        || object.controller != actor
-        || object.tapped
-        || !continuous::tap_ready(defs, s, source)
-    {
+    if object.zone != Zone::Battlefield || object.controller != actor || object.tapped {
         return Err(Error::IllegalObject);
     }
     let ability = current_ability(defs, s, source).ok_or(Error::IllegalObject)?;
-    if ability.amount == 0 {
+    if ability.amount == 0 || !continuous::tap_ready(defs, s, source) {
         return Err(Error::IllegalObject);
     }
     s.state.life[actor.index()]

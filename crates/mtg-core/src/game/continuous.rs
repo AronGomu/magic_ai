@@ -8,6 +8,7 @@ pub enum Selection {
     Object(ObjectId),
     Source,
     CreaturesYouControl,
+    NonbasicLands,
     Matching {
         zone: Zone,
         card_type: Option<CardType>,
@@ -94,6 +95,7 @@ fn affected(selection: &Selection, source: ObjectId) -> Affected {
         Selection::Object(id) => Affected::Object(*id),
         Selection::Source => Affected::Object(source),
         Selection::CreaturesYouControl => Affected::CreaturesControlledBySource,
+        Selection::NonbasicLands => Affected::NonbasicLands,
         Selection::Matching {
             zone,
             card_type,
@@ -123,6 +125,7 @@ fn selected(
                     && v.controller == actor
                     && v.types.contains(&CardType::Creature)
             }
+            Selection::NonbasicLands => v.zone == Zone::Battlefield && v.is_nonbasic_land(),
             Selection::Matching {
                 zone,
                 card_type,
@@ -348,20 +351,15 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
             subtypes.extend(o.added_subtypes.iter().cloned());
             match def {
                 Definition::TypedLand { types } | Definition::TriggeredLand { types, .. } => {
-                    subtypes.extend(types.iter().map(|t| format!("{t:?}")))
+                    subtypes.extend(types.iter().map(|t| t.subtype().into()))
                 }
                 Definition::BasicLand { mana } => {
-                    for t in [
-                        BasicLandType::Plains,
-                        BasicLandType::Island,
-                        BasicLandType::Swamp,
-                        BasicLandType::Mountain,
-                        BasicLandType::Forest,
-                    ] {
-                        if t.mana() == *mana {
-                            subtypes.insert(format!("{t:?}"));
-                        }
-                    }
+                    subtypes.extend(
+                        BasicLandType::ALL
+                            .into_iter()
+                            .filter(|t| t.mana() == *mana)
+                            .map(|t| t.subtype().into()),
+                    );
                 }
                 _ => {}
             }
@@ -705,7 +703,7 @@ pub(super) fn colors(defs: &Definitions, state: &State, id: ObjectId) -> BTreeSe
 }
 pub(super) fn nonbasic(defs: &Definitions, state: &State, id: ObjectId) -> bool {
     current(defs, state, id)
-        .map(|v| v.types.contains(&CardType::Land) && !v.supertypes.contains("Basic"))
+        .map(|v| v.is_nonbasic_land())
         .unwrap_or_else(|| {
             state
                 .faces(&state.objects[&id])
