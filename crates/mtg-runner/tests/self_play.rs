@@ -606,16 +606,31 @@ fn heat_policy_casts_against_opposing_creatures_and_keeps_it_with_only_friendly_
             record.checkpoints.last().unwrap().observations[0].progress,
             Progress::Winner(Player::One)
         );
-        assert_eq!(
-            record.case.decisions.iter().any(|d| matches!(
-                d.action,
-                Action::Cast {
-                    spell: mtg_core::ObjectId(3),
-                    ..
+        let heat_targets: Vec<_> = record
+            .case
+            .decisions
+            .iter()
+            .filter_map(|decision| {
+                let action = match &decision.action {
+                    Action::PayWithManaAbilities { action, .. } => action.as_ref(),
+                    action => action,
+                };
+                match action {
+                    Action::Cast {
+                        spell: mtg_core::ObjectId(3),
+                        target,
+                        ..
+                    } => Some(target.clone()),
+                    _ => None,
                 }
-            )),
-            opponent
-        );
+            })
+            .collect();
+        let expected = if opponent {
+            vec![Target::Object(mtg_core::ObjectId(4))]
+        } else {
+            vec![]
+        };
+        assert_eq!(heat_targets, expected);
     }
 }
 
