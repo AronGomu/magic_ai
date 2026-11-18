@@ -1,0 +1,37 @@
+{
+  "search_library": ["Island", "Mountain", "Volcanic Island", "Thundering Falls", "Wasteland"],
+  "search_choice": "Thundering Falls",
+  "expected": {
+    "timestamps": {
+      "initial": ["-|C|destroy", "Island,Mountain|RU|-", "Island|U|basic", "Mountain|R|basic"],
+      "multi_set": ["Forest,Mountain,Plains|GRW|-", "Island,Mountain|RU|-", "Island|U|basic", "Mountain|R|basic"],
+      "later_global": ["Mountain|R|-", "Mountain|R|-", "Island|U|basic", "Mountain|R|basic"],
+      "later_targeted": ["Island|U|-", "Mountain|R|-", "Island|U|basic", "Mountain|R|basic"],
+      "later_add": ["Forest,Island,Mountain,Plains,Swamp|BGRUW|-", "Forest,Island,Mountain,Plains,Swamp|BGRUW|-", "Forest,Island,Mountain,Plains,Swamp|BGRUW|basic", "Forest,Island,Mountain,Plains,Swamp|BGRUW|basic"],
+      "without_add": ["Island|U|-", "Mountain|R|-", "Island|U|basic", "Mountain|R|basic"],
+      "without_targeted": ["Mountain|R|-", "Mountain|R|-", "Island|U|basic", "Mountain|R|basic"],
+      "without_global": ["Forest,Mountain,Plains|GRW|-", "Island,Mountain|RU|-", "Island|U|basic", "Mountain|R|basic"],
+      "restored": ["-|C|destroy", "Island,Mountain|RU|-", "Island|U|basic", "Mountain|R|basic"],
+      "daze_during_global": ["Island"],
+      "daze_after_targeted": ["Island", "Wasteland"],
+      "daze_restored": ["Island", "Volcanic Island"]
+    },
+    "dependency": {
+      "older_source": ["Swamp|B|-", "Island,Swamp|BU|basic", "not-land"],
+      "source_suppressed": ["Mountain|R|-", "Island|U|basic", "not-land"],
+      "new_land_in_set": ["Mountain|R|-", "Island|U|basic", "Mountain|R|-"],
+      "restored": ["Swamp|B|-", "Island,Swamp|BU|basic", "Forest,Swamp|BG|-"]
+    },
+    "consumers": {
+      "fetch_paid": [19, 1],
+      "during_global": ["Mountain|R|-", "Mountain|R|-", "Mountain|R|-"],
+      "search_candidates": ["Island", "Mountain", "Thundering Falls", "Volcanic Island"],
+      "shuffle_calls": [1],
+      "entry": [false, false],
+      "price_life": [11, 18],
+      "restored": ["-|C|destroy", "-|none|fetch", "Island,Mountain|RU|-", "Island,Mountain|RU|-"],
+      "wasteland_targets": ["Scalding Tarn", "Thundering Falls", "Volcanic Island", "Volcanic Island", "Wasteland"],
+      "resolved": [true, true]
+    }
+  }
+}

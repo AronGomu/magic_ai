@@ -1,0 +1,22 @@
+{
+  "new_land_in_set": [
+    "Mountain|R|-",
+    "Island|U|basic",
+    "Mountain|R|-"
+  ],
+  "older_source": [
+    "Swamp|B|-",
+    "Island,Swamp|BU|basic",
+    "not-land"
+  ],
+  "restored": [
+    "Swamp|B|-",
+    "Island,Swamp|BU|basic",
+    "Forest,Swamp|BG|-"
+  ],
+  "source_suppressed": [
+    "Mountain|R|-",
+    "Island|U|basic",
+    "not-land"
+  ]
+}

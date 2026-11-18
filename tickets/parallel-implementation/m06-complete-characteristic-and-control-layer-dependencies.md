@@ -52,3 +52,7 @@ Accepted and merged the authoritative runtime-effect/layer/consumer batch, inclu
 [Land subtype-setting validation](../../docs/m06-integration/LAND_SUBTYPE_SETTING.md)
 records the bounded CR 305.7 implementation, the project-authored runtime and
 replay cases, and the remaining native, Session and qualification gates.
+
+The [pinned subtype-setting comparisons](../../docs/m06-integration/LAND_SUBTYPE_NATIVE.md)
+record the matching native boundaries, the XMage entry and Forge affected-set
+differences, and the remaining Session, layer and qualification gates.

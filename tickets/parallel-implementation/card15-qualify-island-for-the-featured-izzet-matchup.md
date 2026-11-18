@@ -71,3 +71,8 @@ Semantic object references are definition relations, not extra deck membership. 
 - [mechanic-definitions-and-characteristics](selected/mechanic-definitions-and-characteristics.md)
 - [mechanic-triggers-activation-and-linkage](selected/mechanic-triggers-activation-and-linkage.md)
 <!-- C03 generated dependencies: end -->
+
+## M06 native subtype-setting evidence
+
+See the [pinned layer-4 and consumer comparisons](../../docs/m06-integration/LAND_SUBTYPE_NATIVE.md)
+for the shared checkpoints and remaining card-specific qualification gates.

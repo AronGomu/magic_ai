@@ -1,0 +1,190 @@
+{
+  "scope": "Project-authored M06, CARD15, CARD20, CARD31 and CARD32 layer-4 checkpoints",
+  "base_revision": "0d1e50a2a713665eeeef6b21dc1f09774c5bea38",
+  "implementation_revision": "a1ab293a456c62e758d1d92f62fe0a4d01fa5cba",
+  "fixture": {
+    "path": "fixtures/m06-land-native/checkpoints.json",
+    "sha256": "5a84e2dfac7e4188404fff50bb3cb7a29a105c4f37ffec8dd673e8cf0850ef54"
+  },
+  "related_registered_definitions": {
+    "CARD15": {
+      "name": "Island",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "definition_hash": "29f573f33bc479f580f69df01241688d8cda0cad1bc9ceecdd4986c239574fc7"
+    },
+    "CARD20": {
+      "name": "Mountain",
+      "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+      "definition_hash": "730eb795a5d2171f2f6d7ab5b3482e386c7ce79b3e3a8413e88ad89a600c8ac4"
+    },
+    "CARD31": {
+      "name": "Volcanic Island",
+      "oracle_id": "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+      "definition_hash": "767a65c0247e6ac20a4d42aa36a0cd9a400b29cceb09dac4921dee98fac07a1f"
+    },
+    "CARD32": {
+      "name": "Wasteland",
+      "oracle_id": "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+      "definition_hash": "48cdb9620c6bbe47f1284134481c3959c0d4d50fdb7fb4f383da383416d13d3d"
+    }
+  },
+  "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "headless": {
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "java_awt_headless": true,
+    "host_display_or_input_used": false
+  },
+  "java_version": [
+    "openjdk version \"27\" 2026-09-15",
+    "OpenJDK Runtime Environment (build 27)",
+    "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+  ],
+  "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+  "native_runner_sha256": "b1f9a8e02ddda89d4590ea5a8a8e494b94b46eb7f129ce43b95ec15af5f68275",
+  "comparator_sha256": "b3a9a0027f841c1568a9da384526f7a057a8c8a55765965b1205e742a722396b",
+  "native": {
+    "xmage": {
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "adapter": "tools/m06-land-native/xmage/MagicAiLandSubtypeSettingTest.java",
+      "adapter_sha256": "6269e64e8bc367e5f5172817bba24e0b00c171d894206185f31d4394e8faa173",
+      "class_name": "org.mage.test.magicai.MagicAiLandSubtypeSettingTest",
+      "maven_exit": 0,
+      "junit": {
+        "tests": 3,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "java_home": "/home/aron/.t3/worktrees/Magic_AI/t3-278ee14e-0953a22aa71316f2/.tmp/m06-land-l5IsVa/native/build-13dgz0/xmage-home",
+      "local_maven_cache": "/home/aron/.t3/worktrees/Magic_AI/t3-278ee14e-0953a22aa71316f2/.tmp/m06-land-l5IsVa/native/build-13dgz0/m2",
+      "isolated_checkout": "/home/aron/.t3/worktrees/Magic_AI/t3-278ee14e-0953a22aa71316f2/.tmp/m06-land-l5IsVa/native/build-13dgz0/xmage/Mage.Tests",
+      "build_lock": [
+        "Acquired shared BUILD lock /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock at 2026-11-18T17:16:13Z",
+        "Released shared BUILD lock at 2026-11-18T17:17:42Z"
+      ]
+    },
+    "forge": {
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "adapter": "tools/m06-land-native/forge/MagicAiLandSubtypeSettingTest.java",
+      "adapter_sha256": "73ee3c333097c83243a85a7c441660905717fc63cd21cc98482a1e93bf15f90d",
+      "class_name": "forge.ai.simulation.MagicAiLandSubtypeSettingTest",
+      "maven_exit": 0,
+      "junit": {
+        "tests": 3,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "java_home": "/home/aron/.t3/worktrees/Magic_AI/t3-278ee14e-0953a22aa71316f2/.tmp/m06-land-ppiHaq/native/build-LTSLhz/forge-home",
+      "local_maven_cache": "/home/aron/.t3/worktrees/Magic_AI/t3-278ee14e-0953a22aa71316f2/.tmp/m06-land-ppiHaq/native/build-LTSLhz/m2",
+      "isolated_checkout": "/home/aron/.t3/worktrees/Magic_AI/t3-278ee14e-0953a22aa71316f2/.tmp/m06-land-ppiHaq/native/build-LTSLhz/forge/forge-gui-desktop",
+      "build_lock": [
+        "Acquired shared BUILD lock /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock at 2026-11-18T17:17:42Z",
+        "Released shared BUILD lock at 2026-11-18T17:18:18Z"
+      ]
+    }
+  },
+  "xmage_original_companion": {
+    "source": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/enters/BloodMoonTest.java",
+    "git_blob": "342b3c92df026a21bf9cd730958051f8e7ba7884",
+    "tapped_entry_with_trigger_suppressed": "testBloodMoonDoesNotPreventETBReplacementButPreventsTriggeredEffects",
+    "ignored_untapped_entry": "testBloodMoonMadblindMountain"
+  },
+  "fixture_development_attempts": [
+    {
+      "engine": "xmage",
+      "purpose": "First fixture integration. Dependency passed. Timestamp needed an explicit green mana choice and the Wasteland script needed the native ability prefix and a target alias.",
+      "log_sha256": "52b1d4b41434d6b3c5d691a7d691f28ea958b37e5b708b585789ebaac6c7ec26",
+      "junit_sha256": "ce4271a3d9ebca7e7143f8b620d1e40bf4b508d047638263c8a719290c512f55",
+      "adapter_sha256": "43a27c42d4622d8456da61748c60b6772458ea0a9f64c1e92bf41a81c6612c09",
+      "exit": 1
+    },
+    {
+      "engine": "forge",
+      "purpose": "Initial run already exhibited both affected-set differences. Later fixture made the converted Tarn mana use and shuffle count explicit.",
+      "log_sha256": "1c9b434ad3d91e6e601b5ee8e27ba22d82f3f4fff55710963045b4f58a3c74b4",
+      "junit_sha256": "ec8b0a83d7d0364cfbda88e6a9e1aa1972060acf058674e3f619b5fae8b2ab92",
+      "adapter_sha256": "6a4d0360c3edc2f22d3d5e07d98e04ec490a0731fac586dd9a19d42b3eb0209b",
+      "exit": 0
+    }
+  ],
+  "rust": {
+    "command": "cargo test --locked --offline -p mtg-replay --test m06_land_subtypes",
+    "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "test_profiles": {
+      "debug": 0,
+      "incremental": false
+    },
+    "tests": 6,
+    "exit": 0,
+    "rules_replay_schema": 59,
+    "sources_sha256": {
+      "crates/mtg-replay/tests/m06_land_subtypes.rs": "65944b2ad311d7d076c06bd1c4c1894375d485c03ab8d6a696187109d33e9e06",
+      "crates/mtg-replay/tests/common/m06_land_native.rs": "d2962a2b162f8a7d3c9b7c21e3d6049d75a86b23fc87d7dde7696a439f940647",
+      "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f"
+    },
+    "test_binary_sha256": "e5facc463e98715d329bc193b05c6eae86575497c4f89b400416ebe5594e26ca"
+  },
+  "retained_outputs": {
+    "comparison.json": {
+      "sha256": "791ce1e1d6738e0c9cca3513c5ad1756d739084c23d26f9d5867fcb9a803b742"
+    },
+    "xmage/consumers.json": {
+      "sha256": "f64151dffcf3f566de6d443b98cff73ffd330796e47d0f6d22778bcb70877c22"
+    },
+    "xmage/dependency.json": {
+      "sha256": "cfad970ade50cf3a026b4080b9130c1eccb74fc8e6ec3900036d0260ffa40dcb"
+    },
+    "xmage/timestamps.json": {
+      "sha256": "6e21fe59c6b6443bde951bfe6303736430991124b68186b37bde5811ffcf6dc8"
+    },
+    "xmage/maven.log.gz": {
+      "sha256": "52abe2a9b583ec3be56e4b416e62d8777e0dd5c9ab85880056c59aa7812a94f7",
+      "uncompressed_sha256": "6b254dc4b81a76459cdb9417a2d75b48542a40c1daacb5b016366a8733776871"
+    },
+    "xmage/junit.xml.gz": {
+      "sha256": "6a10fa9271acbee30cab49122017f05a2f29f42086580db8f2297b8689a800cc",
+      "uncompressed_sha256": "3d90ef2cd8943d64ce7e6b87b436da896278f0037988cc67b3bb350e383f133d"
+    },
+    "forge/consumers.json": {
+      "sha256": "c323ee8b13b012f4e301bdac9374ff5df29025985ba881a3d8f3c1f7e4df8d8c"
+    },
+    "forge/dependency.json": {
+      "sha256": "0db0e2dabc55e7326c812e8ef898f5fd960000f75c571fd739659201a5df2ffa"
+    },
+    "forge/timestamps.json": {
+      "sha256": "69ff69abe45d85c1608f1543917fe9909bd3d45c26a7accfd4f00a2101986bc9"
+    },
+    "forge/maven.log.gz": {
+      "sha256": "dac6bd6391fe158494a5105f7bd1b0fa1f0deeefa40815e5d94975a528c5f418",
+      "uncompressed_sha256": "bc1216e2e568b7fb648c57165716ccb055cb0fd11a2e7cc7a241dc00c0f4f68d"
+    },
+    "forge/junit.xml.gz": {
+      "sha256": "708644694d17a01c2eabb0e38565ecbe3b3ec808861507284372151546cc7895",
+      "uncompressed_sha256": "c2b7e7f844be26b3b6a3abc77fd083e2b4a3786a850e1acb888b571deb5c88cf"
+    },
+    "rust/consumers.json": {
+      "sha256": "4f42d87dc79d0cd4a28fd9eeac4b4aecb5b07172c4e427fd2db1a06da72ce32a"
+    },
+    "rust/dependency.json": {
+      "sha256": "8d9f2674889b43e2066e017e3693574fb0485c2284cf4991db3673de31fde864"
+    },
+    "rust/timestamps.json": {
+      "sha256": "6b0b0c1cfb8147952bffd81109c5dcebbd1ced58ecd5f35242b349b99d1a75ff"
+    },
+    "rust/cargo.log.gz": {
+      "sha256": "681eef1f98705cf66a57ab4f1253f692365734843ed500d1d43e74127ff41a94",
+      "uncompressed_sha256": "d9ec020ffd51da819b92488fc7a541342f38f02815ef9827e96a86acb2a94942"
+    }
+  }
+}
