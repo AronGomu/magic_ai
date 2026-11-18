@@ -489,3 +489,6 @@ mod siege_tests;
 
 #[cfg(test)]
 mod q02_counter_tests;
+
+#[cfg(test)]
+mod q02_cutter_tests;

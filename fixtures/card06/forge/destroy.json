@@ -1,0 +1,71 @@
+{
+  "flurry": {
+    "counts": [
+      2,
+      0
+    ],
+    "life": [
+      20,
+      17
+    ],
+    "stack_size": 2,
+    "cutter_on_board": true,
+    "bolts_in_graveyard": 1,
+    "tokens": []
+  },
+  "mode": [
+    "Two",
+    1
+  ],
+  "response": {
+    "counts": [
+      2,
+      1
+    ],
+    "life": [
+      20,
+      17
+    ],
+    "stack_size": 3,
+    "cutter_on_board": true,
+    "bolts_in_graveyard": 1,
+    "tokens": []
+  },
+  "response_resolved": {
+    "counts": [
+      2,
+      1
+    ],
+    "life": [
+      20,
+      17
+    ],
+    "stack_size": 2,
+    "cutter_on_board": false,
+    "bolts_in_graveyard": 1,
+    "tokens": []
+  },
+  "finished": {
+    "counts": [
+      2,
+      1
+    ],
+    "life": [
+      20,
+      14
+    ],
+    "stack_size": 0,
+    "cutter_on_board": false,
+    "bolts_in_graveyard": 2,
+    "tokens": [
+      [
+        "Monk Token",
+        1,
+        1,
+        true,
+        false,
+        false
+      ]
+    ]
+  }
+}
