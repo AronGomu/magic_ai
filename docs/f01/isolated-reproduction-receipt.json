@@ -1,0 +1,22 @@
+{
+  "source_revision": "b5c53eaa7055d6f585332c8161e9e90d1dfecf8a",
+  "command": [
+    "bash",
+    "tools/f01-probes/run.sh"
+  ],
+  "exit": 0,
+  "artifact_directory": "artifacts/f01-cross-engine-c1X4vk",
+  "files": {
+    "boundary.log": "32170f9b1d3fa0252175a7911960bf04bb4524406b05994ab5e48d4182113f11",
+    "forge.xml": "f33d71efffa057b6c605df7332216725b57caabbb6d905be75aa1645c3a623f0",
+    "forge.log": "340e00d05ff0d109f405ecdae23d4f405528addac36a826ba5d7f86df36afa2d",
+    "xmage.xml": "9fbb93646a5628637897d4f692dfed0c453cd78e8decf02910073c81f2c9f505",
+    "xmage.log": "ef301a26e77455ddf9658604e3c51fe7a01c5cc4cc8bb572c8c0365bc2a7b241",
+    "rust-audit.log": "1a640e804901ea2b1ee2e70919772cefc12a57d021830f1e49a00542ff83038e"
+  },
+  "rust_exploration": [
+    "artifacts/f01-rust-preflight-OzHIv1",
+    "artifacts/f01-rust-variant-mFLOsA"
+  ],
+  "new_timing_samples": 0
+}
