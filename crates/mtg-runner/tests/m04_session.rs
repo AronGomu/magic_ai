@@ -2,13 +2,16 @@
 mod fixture;
 
 use fixture::{COLORLESS, LIFE, Toll};
-use mtg_core::{Player, Zone, game::*};
+use mtg_core::{ObjectId, Player, Zone, game::*};
 use mtg_policy::{WorkBudget, generalist::GeneralistPolicy, match_play};
+use mtg_replay::rules::{self, Case, Decision, Expected, Flow, Source};
 use mtg_runner::{
     choose_decision,
     matches::{Config, Match},
     session::{Control, Frame, Prompt, Query, Response, Session},
 };
+
+const BLUE: [u16; 6] = [0, 1, 0, 0, 0, 0];
 
 fn config(toll: Toll) -> Config {
     let mut deck = serde_json::json!({
@@ -42,7 +45,7 @@ fn cast(ordinary: &PriorityPrompt, view: &View, caster: Player, toll: Toll) -> O
         return Some(Action::Cast {
             spell: *spell,
             target: Target::Object(target),
-            payment: [0, 1, 0, 0, 0, 0],
+            payment: BLUE,
         });
     }
     let have_spell = view.state.own_hand.iter().any(|o| o.card == fixture::SPELL);
@@ -70,7 +73,7 @@ fn submit(
     frame: &Frame,
     actor: Player,
     action: Action,
-) {
+) -> Decision {
     session
         .submit(frame.revision, actor, Response::Game(action.clone()))
         .unwrap();
@@ -80,31 +83,114 @@ fn submit(
         assert_eq!(after.revision, frame.revision + 1);
         assert_eq!(after.game, Some(engine.observe(seat)));
     }
+    Decision { actor, action }
+}
+
+fn pay_mana(payment: Option<[u16; 6]>) -> Action {
+    Action::Resolve {
+        choice: ResolutionChoice::PayMana { payment },
+    }
 }
 
 fn check_rejected(
     session: &mut Session<'_>,
     frame: &Frame,
     actor: Player,
-    decline: ResolutionChoice,
-    invalid: ResolutionChoice,
+    valid: &Action,
+    invalid: &[Action],
 ) {
     let before = session.inspect().unwrap();
     assert!(before[actor.opponent().index()].prompt.is_none());
-    for (revision, who, choice) in [
-        (frame.revision - 1, actor, decline.clone()),
-        (frame.revision, actor.opponent(), decline),
-        (frame.revision, actor, invalid),
-    ] {
+    for (revision, who, action) in [
+        (frame.revision - 1, actor, valid),
+        (frame.revision, actor.opponent(), valid),
+    ]
+    .into_iter()
+    .chain(invalid.iter().map(|action| (frame.revision, actor, action)))
+    {
         assert!(
             session
-                .submit(revision, who, Response::Game(Action::Resolve { choice }))
+                .submit(revision, who, Response::Game(action.clone()))
                 .is_err()
         );
         assert_eq!(session.inspect().unwrap(), before);
     }
     session.advance().unwrap();
     assert_eq!(session.inspect().unwrap(), before);
+}
+
+fn check_ward_resolution(view: &View, caster: Player, target: ObjectId) {
+    let (ward, stack) = view.stack.split_last().unwrap();
+    let spell = stack.last().unwrap();
+    assert_eq!((spell.object, spell.controller), (target, caster));
+    assert!(matches!(
+        &ward.kind,
+        SpellKind::TriggeredAbility { instructions, .. }
+            if match instructions.as_slice() {
+                [Instruction::Ward { target: ward_target, .. }]
+                | [Instruction::WardWithCost { target: ward_target, .. }] => *ward_target == target,
+                _ => false,
+            }
+    ));
+    let resolving = view.resolving.as_ref().unwrap();
+    assert_eq!(resolving.object, ward.object);
+    assert_eq!(resolving.controller, caster.opponent());
+    assert_eq!(resolving.decision_actor, caster);
+}
+
+fn check_paid(before: &View, after: &View, mana: [[u16; 6]; 2], life: [i32; 2]) {
+    assert_eq!(after.stack, before.stack[..before.stack.len() - 1]);
+    assert!(after.resolving.is_none());
+    assert_eq!(after.mana, mana);
+    assert_eq!(after.state.life, life);
+}
+
+fn check_replay(
+    defs: &Definitions,
+    opening: OpeningSetup,
+    decisions: Vec<Decision>,
+    paid_prompt: ResolutionPrompt,
+    session: &Session<'_>,
+) {
+    // Replay through the payment checkpoint. The surrounding match is still active.
+    let observations = session.inspect().unwrap().map(|frame| frame.game.unwrap());
+    let end = &observations[0];
+    let case = Case {
+        schema: 5,
+        flow: Flow::Opening,
+        name: "m04-session-ward-payment".into(),
+        source: Source {
+            engine: "project-original".into(),
+            revision: "development".into(),
+            file: file!().into(),
+            method: "accepted Session game decisions through Ward payment".into(),
+            license: "project-authored".into(),
+        },
+        setup: None,
+        opening: Some(opening),
+        random_outcomes: vec![],
+        assertions: vec![Expected {
+            checkpoint: decisions.len(),
+            life: end.state.life,
+            stack_size: end.stack.len(),
+            progress: Progress::Active,
+            step: None,
+            creatures: None,
+            hand_sizes: None,
+            library_sizes: None,
+        }],
+        decisions,
+    };
+    let recording = rules::execute(&case, defs).unwrap();
+    let recording = serde_json::from_slice(&serde_json::to_vec(&recording).unwrap()).unwrap();
+    rules::verify(&recording, defs).unwrap();
+    let paid_at = case.decisions.len();
+    assert_eq!(
+        recording.checkpoints[paid_at - 1].resolution_prompt,
+        Some(paid_prompt)
+    );
+    assert!(recording.checkpoints[paid_at].resolution_prompt.is_none());
+    assert_eq!(recording.checkpoints[paid_at].observations, observations);
 }
 
 #[test]
@@ -132,7 +218,8 @@ fn verify_toll_sessions(toll: Toll) {
             .unwrap();
         session.advance().unwrap();
 
-        let mut payments = 0;
+        let mut decisions = Vec::new();
+        let mut paid_prompt = None;
         for _ in 0..800 {
             let actor = engine.decision_actor().unwrap_or_else(|| {
                 let view = engine.observe(caster);
@@ -146,14 +233,15 @@ fn verify_toll_sessions(toll: Toll) {
             let action = match frame.prompt.as_ref().unwrap() {
                 Prompt::Resolution(
                     prompt @ ResolutionPrompt::PayMana {
+                        actor: payer,
                         target,
                         cost,
                         available,
                         mana_sources,
-                        ..
                     },
                 ) => {
                     assert_eq!(actor, caster);
+                    assert_eq!(*payer, caster);
                     assert_eq!(
                         *cost,
                         ManaCost {
@@ -170,38 +258,11 @@ fn verify_toll_sessions(toll: Toll) {
                         engine.resolution_prompt(actor).unwrap().as_ref(),
                         Some(prompt)
                     );
-                    assert!(view.stack.iter().any(|spell| spell.object == *target));
-                    assert!(matches!(
-                        &view.stack.last().unwrap().kind,
-                        SpellKind::TriggeredAbility { instructions, .. }
-                            if match instructions.as_slice() {
-                                [Instruction::Ward { target: ward_target, .. }]
-                                | [Instruction::WardWithCost { target: ward_target, .. }] => ward_target == target,
-                                _ => false,
-                            }
-                    ));
-                    assert_eq!(
-                        view.resolving.as_ref().unwrap().controller,
-                        caster.opponent()
-                    );
+                    check_ward_resolution(view, caster, *target);
 
-                    let blue = [0, 1, 0, 0, 0, 0];
-                    check_rejected(
-                        &mut session,
-                        &frame,
-                        actor,
-                        ResolutionChoice::PayMana { payment: None },
-                        ResolutionChoice::PayMana {
-                            payment: Some(if toll == Toll::Colorless {
-                                blue
-                            } else {
-                                [u16::MAX; 6]
-                            }),
-                        },
-                    );
                     if toll == Toll::Colorless && available[Mana::Blue.index()] == 0 {
                         // Give the policy enough total mana but none of the required kind.
-                        submit(
+                        decisions.push(submit(
                             &mut session,
                             &mut engine,
                             &frame,
@@ -216,93 +277,137 @@ fn verify_toll_sessions(toll: Toll) {
                                     mana: Mana::Blue,
                                 },
                             },
-                        );
+                        ));
                         continue;
                     }
 
-                    let response = choose_decision(
+                    let (pool, payment, mana, land) = if toll == Toll::Colorless {
+                        (BLUE, COLORLESS, Mana::Colorless, fixture::FORK)
+                    } else {
+                        assert_eq!(toll, Toll::Generic);
+                        ([0; 6], BLUE, Mana::Blue, fixture::LAND)
+                    };
+                    assert_eq!(*available, pool);
+                    let decision = choose_decision(
                         &engine,
                         &mut policy,
                         &mut WorkBudget { remaining: 100000 },
                     )
-                    .unwrap()
-                    .action;
-                    if matches!(
-                        response,
-                        Action::Resolve {
-                            choice: ResolutionChoice::PayMana { payment: Some(_) }
-                        }
-                    ) {
-                        submit(&mut session, &mut engine, &frame, actor, response);
-                        assert_eq!(engine.observe(actor).stack.last().unwrap().object, *target);
-                        assert!(engine.resolution_prompt(actor).unwrap().is_none());
-                        if toll == Toll::Colorless {
-                            assert_eq!(engine.observe(actor).mana[actor.index()], blue);
-                        }
-                        payments += 1;
-                        break;
-                    }
-                    assert!(matches!(
-                        response,
-                        Action::Resolve {
-                            choice: ResolutionChoice::TapMana { .. }
-                        }
+                    .unwrap();
+                    assert_eq!(decision.actor, caster);
+                    let Action::PayWithManaAbilities { action, abilities } = &decision.action
+                    else {
+                        panic!(
+                            "expected staged {toll:?} Ward payment from {caster:?}, got {decision:?}"
+                        );
+                    };
+                    assert_eq!(**action, pay_mana(Some(payment)));
+                    let [ability] = abilities.as_slice() else {
+                        panic!("expected exactly one Ward mana activation, got {abilities:?}");
+                    };
+                    let source = ability.source;
+                    assert_eq!(ability.mana, mana);
+                    assert!(mana_sources.iter().any(|s| s.source == source
+                        && s.actor == caster
+                        && s.choices.contains(&mana)
+                        && s.amount == 1
+                        && s.cost == ManaActivationCost::Tap
+                        && s.damage_controller == 0));
+                    let mut expected_land = view
+                        .state
+                        .public_objects
+                        .iter()
+                        .find(|o| o.id == source)
+                        .unwrap()
+                        .clone();
+                    assert_eq!(expected_land.card, land);
+                    assert_eq!(expected_land.zone, Zone::Battlefield);
+                    assert_eq!(expected_land.controller, caster);
+                    assert!(!expected_land.tapped);
+                    expected_land.tapped = true;
+
+                    check_rejected(
+                        &mut session,
+                        &frame,
+                        caster,
+                        &decision.action,
+                        &[
+                            pay_mana(Some(if toll == Toll::Colorless {
+                                BLUE
+                            } else {
+                                [u16::MAX; 6]
+                            })),
+                            Action::PayWithManaAbilities {
+                                action: Box::new(pay_mana(Some([0; 6]))),
+                                abilities: abilities.clone(),
+                            },
+                        ],
+                    );
+                    decisions.push(submit(
+                        &mut session,
+                        &mut engine,
+                        &frame,
+                        decision.actor,
+                        decision.action,
                     ));
-                    if toll == Toll::Colorless {
-                        assert!(matches!(
-                            response,
-                            Action::Resolve {
-                                choice: ResolutionChoice::TapMana {
-                                    mana: Mana::Colorless,
-                                    ..
-                                }
-                            }
-                        ));
-                    }
-                    response
+                    let after = engine.observe(caster);
+                    assert!(after.state.public_objects.contains(&expected_land));
+                    let mut expected_mana = view.mana;
+                    expected_mana[caster.index()] = pool;
+                    check_paid(view, &after, expected_mana, view.state.life);
+                    paid_prompt = Some(prompt.clone());
+                    break;
                 }
                 Prompt::Resolution(
                     prompt @ ResolutionPrompt::PayLife {
+                        actor: payer,
                         target,
                         amount,
                         can_pay,
-                        ..
                     },
                 ) => {
                     assert_eq!(toll, Toll::Life);
                     assert_eq!(actor, caster);
+                    assert_eq!(*payer, caster);
                     assert_eq!(*amount, LIFE);
                     assert!(*can_pay);
                     assert_eq!(
                         engine.resolution_prompt(actor).unwrap().as_ref(),
                         Some(prompt)
                     );
-                    check_rejected(
-                        &mut session,
-                        &frame,
-                        actor,
-                        ResolutionChoice::PayLife { pay: false },
-                        ResolutionChoice::PayMana { payment: None },
-                    );
-                    let response = choose_decision(
+                    check_ward_resolution(view, caster, *target);
+                    let decision = choose_decision(
                         &engine,
                         &mut policy,
                         &mut WorkBudget { remaining: 100000 },
                     )
-                    .unwrap()
-                    .action;
+                    .unwrap();
+                    assert_eq!(decision.actor, caster);
                     assert_eq!(
-                        response,
+                        decision.action,
                         Action::Resolve {
                             choice: ResolutionChoice::PayLife { pay: true }
                         }
                     );
-                    let life = view.state.life[actor.index()];
-                    submit(&mut session, &mut engine, &frame, actor, response);
+                    check_rejected(
+                        &mut session,
+                        &frame,
+                        actor,
+                        &decision.action,
+                        &[pay_mana(None)],
+                    );
+                    let mut expected_life = view.state.life;
+                    expected_life[caster.index()] -= i32::from(LIFE);
+                    decisions.push(submit(
+                        &mut session,
+                        &mut engine,
+                        &frame,
+                        decision.actor,
+                        decision.action,
+                    ));
                     let after = engine.observe(actor);
-                    assert_eq!(after.state.life[actor.index()], life - i32::from(LIFE));
-                    assert_eq!(after.stack.last().unwrap().object, *target);
-                    payments += 1;
+                    check_paid(view, &after, view.mana, expected_life);
+                    paid_prompt = Some(prompt.clone());
                     break;
                 }
                 Prompt::Priority(prompt) => {
@@ -345,8 +450,12 @@ fn verify_toll_sessions(toll: Toll) {
                     assert!(!prompt.targets.contains(&Target::Object(permanent.id)));
                 }
             }
-            submit(&mut session, &mut engine, &frame, actor, action);
+            decisions.push(submit(&mut session, &mut engine, &frame, actor, action));
         }
-        assert_eq!(payments, 1, "did not pay {toll:?} ward for {caster:?}");
+        let paid_prompt =
+            paid_prompt.unwrap_or_else(|| panic!("did not pay {toll:?} ward for {caster:?}"));
+        let mut opening = request.opening;
+        opening.random_outcomes = engine.recorded_random_outcomes().to_vec();
+        check_replay(&defs, opening, decisions, paid_prompt, &session);
     }
 }
