@@ -103,6 +103,90 @@ fn simultaneous_newcomers_see_one_another_and_a_new_suppressor_sees_the_whole_ba
 }
 
 #[test]
+fn a_simultaneous_artifact_watcher_uses_the_committed_battlefield() {
+    let lamp = |static_abilities| Definition::Artifact {
+        cost: ManaCost::default(),
+        mana_ability: None,
+        enter_triggers: vec![],
+        static_abilities,
+        ability: None,
+    };
+    let mut defs = Definitions::from([
+        ("observer".into(), lamp(Default::default())),
+        (
+            "silencer".into(),
+            lamp([StaticAbility::SuppressCreatureEntryTriggers].into()),
+        ),
+        (
+            "blanket".into(),
+            Definition::BasicLand { mana: Mana::Green },
+        ),
+        (
+            "creature".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost::default(),
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                keywords: Default::default(),
+                abilities: Default::default(),
+            },
+        ),
+    ]);
+    defs.set_battlefield_watchers(
+        "observer",
+        BattlefieldWatchers {
+            entry: vec![EntryWatcher {
+                types: [CardType::Creature].into(),
+                controller: EntryController::Opponent,
+                another: true,
+                ability: EntryTrigger::Instructions(vec![Instruction::GainLife { amount: 1 }]),
+            }],
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    defs.set_continuous_effects(
+        "blanket",
+        vec![continuous::StaticEffect {
+            selection: continuous::Selection::Matching {
+                zone: Zone::Battlefield,
+                card_type: Some(CardType::Artifact),
+                color: None,
+                controller: Some(B),
+            },
+            changes: vec![layers::Change::RemoveAbilities],
+        }],
+    )
+    .unwrap();
+    for (batch, blanket, expected) in [
+        (vec![ObjectId(1), ObjectId(2)], Zone::Hand, 1),
+        (vec![ObjectId(1), ObjectId(2), ObjectId(3)], Zone::Hand, 0),
+        (vec![ObjectId(1), ObjectId(2)], Zone::Battlefield, 0),
+    ] {
+        let mut g = game(
+            &defs,
+            &[
+                ("creature", A, Zone::Hand),
+                ("observer", B, Zone::Hand),
+                ("silencer", A, Zone::Hand),
+                ("blanket", A, blanket),
+            ],
+        );
+        let moved = enter_batch(&defs, &mut g.snapshot, &batch).unwrap();
+        let waiting = &g.snapshot.waiting_triggers;
+        assert_eq!(waiting.len(), expected);
+        if let Some(trigger) = waiting.first() {
+            assert_eq!(trigger.kind.source(), Some(moved[1]));
+            assert_eq!(trigger.controller, B);
+            assert_ne!(trigger.kind.source(), Some(ObjectId(2)));
+        }
+    }
+}
+
+#[test]
 fn suppression_uses_event_type_and_watchers_filter_current_controller() {
     for filter in [
         EntryController::Any,

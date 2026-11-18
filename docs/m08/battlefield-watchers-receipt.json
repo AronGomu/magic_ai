@@ -1,0 +1,388 @@
+{
+  "ticket": "M08",
+  "scope": "Battlefield entry and draw watcher sources",
+  "base_commit": "1ba707ceaa66cd4264f944a0ccd583f2685b6bfd",
+  "tested_source": {
+    "commit": "8f706ff4de0698fd0945c54b3547949356bc7c60",
+    "crates_tree": "2c04743a3b5b1ea5210089dec0957bce2f144fc9",
+    "fixtures_tree": "b1d7c26010c9bc62a0a8537f13ce3c06dd8eb191",
+    "engine_source_hash": "11e8ca7e6cd8bbbd361b66f55b6aff12b986f7a72ccfdb6cf01fdcc09665cb61"
+  },
+  "earlier_attempt": {
+    "source_commit": "ee2ef1c0c79bcccc788a78621a303224924a2c9f",
+    "source_patch": "initial-source.patch",
+    "checks": [
+      "fmt-source",
+      "watcher-attempt-1",
+      "fmt",
+      "core",
+      "runner"
+    ],
+    "fix": "Use a normal creature in the turn fixture. The core engine rejects a damage-only CreatureFixture in hand."
+  },
+  "intermediate_attempt": {
+    "source_commit": "7510e9e735f911ade1bb4d0fd97c8020d8776c60",
+    "source_patch": "clippy-source.patch",
+    "checks": [
+      "clippy",
+      "build-runner",
+      "replay-compare",
+      "stale-replay-rejected",
+      "final-source",
+      "final-fmt",
+      "final-core"
+    ],
+    "fix": "Remove a literal Option unwrap from the runner fixture. The mtg-core and mtg-replay source trees and runner executable inputs are identical at the tested source."
+  },
+  "pinned_inputs": {
+    "Cargo.lock": {
+      "sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+      "bytes": 103768
+    },
+    "data/rules/manifest.json": {
+      "sha256": "f907d25820332fe9911c996d09959096bdcb28911d97206d89ace2cc6e241add",
+      "bytes": 185
+    },
+    "data/rules/MagicCompRules-20261106.txt": {
+      "url": "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt",
+      "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+      "bytes": 985613
+    },
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz.manifest.json": {
+      "sha256": "7b48e41dd27c77ccf75cb496b1f287e5a333098ee3fe850cafd7db4790066960",
+      "bytes": 411
+    },
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": {
+      "url": "https://data.scryfall.io/oracle-cards/oracle-cards-20261114220204.jsonl.gz",
+      "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "bytes": 25488485
+    },
+    "data/oracle/bulk-index.json": {
+      "sha256": "c98325f16bd335e88dcb75b61981b10956de53b235b2799b47bb6605830e4a10",
+      "bytes": 3472
+    }
+  },
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/m08-watchers-IOeEuz",
+  "artifact_manifest": {
+    "path": "SHA256SUMS",
+    "sha256": "280557e7fd2d691d6dad4cd3bb35d0a9e9bb6143dd12ea6d0b77931957c1e894",
+    "bytes": 12865
+  },
+  "toolchain_target": "/home/aron/Projects/Magic_AI/target",
+  "isolation": {
+    "execution": "Headless Rust tests and CLI. GUI targets compiled for Clippy only.",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XDG_RUNTIME_DIR"
+    ],
+    "display": null,
+    "desktop_workspace": null,
+    "desktop_input": null
+  },
+  "serial_build": {
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "held_probe": "held.log",
+    "release_probe": "release.log"
+  },
+  "checks": {
+    "build-runner": {
+      "command": "cargo build --locked --offline -p mtg-runner",
+      "exit": 0,
+      "log": {
+        "path": "build-runner.log",
+        "sha256": "ef4fd86405f50812fd7c938c4a69c9f849b30f70a62072b472c564a41bb4892b",
+        "bytes": 125
+      }
+    },
+    "cargo-version": {
+      "command": "cargo -V",
+      "exit": 0,
+      "log": {
+        "path": "cargo-version.log",
+        "sha256": "1fca8de837ba9cb03a2f4e8d221ebf6e528b6e52802b6f13f432a7dc932d1e39",
+        "bytes": 82
+      }
+    },
+    "clippy": {
+      "command": "cargo clippy --locked --offline --workspace --all-targets --features mtg-desktop/gui-tests -- -D warnings",
+      "exit": 101,
+      "log": {
+        "path": "clippy.log",
+        "sha256": "df3dcea4572cb41512955de788c75cd96287167c64a64f94b900c5c9ceeb0585",
+        "bytes": 1716
+      }
+    },
+    "core": {
+      "command": "cargo test --locked --offline -p mtg-core -p mtg-replay",
+      "exit": 101,
+      "log": {
+        "path": "core.log",
+        "sha256": "a3fa2115f4ad70c61d8d84949a30e1a4b7fb0a41d1d32120a57a5e3c101b8220",
+        "bytes": 30494
+      },
+      "tests": {
+        "passed": 295,
+        "failed": 1,
+        "ignored": 0
+      }
+    },
+    "final-core": {
+      "command": "cargo test --locked --offline -p mtg-core -p mtg-replay",
+      "exit": 0,
+      "log": {
+        "path": "final-core.log",
+        "sha256": "505563299d34adda5b809f15dbdf037e20b4cbb206b569822a7f389919e0ceae",
+        "bytes": 40579
+      },
+      "tests": {
+        "passed": 382,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "final-fmt": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log": {
+        "path": "final-fmt.log",
+        "sha256": "c80b649fe00ab973acdbe64008d9acffed132086d7aa871a12772932a66318c1",
+        "bytes": 35
+      }
+    },
+    "final-runner": {
+      "command": "cargo test --locked --offline -p mtg-runner --test m08_watchers --test entry --test draws --test replicate --test flash",
+      "exit": 0,
+      "log": {
+        "path": "final-runner.log",
+        "sha256": "e0c4e32e071cf6b33d84ea70b73662e39bacec0ee41196736c1109b8e66121dd",
+        "bytes": 2443
+      },
+      "tests": {
+        "passed": 13,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "final-source": {
+      "command": "git rev-parse HEAD HEAD:crates HEAD:fixtures",
+      "exit": 0,
+      "log": {
+        "path": "final-source.log",
+        "sha256": "c63ee3c5b5bda4bd487bcf068888c049e16fa30b877091a394b3f8a62a04d665",
+        "bytes": 176
+      }
+    },
+    "fmt-source": {
+      "command": "cargo fmt --all",
+      "exit": 0,
+      "log": {
+        "path": "fmt-source.log",
+        "sha256": "d91a33f0b4342f8570bf43215f5bc631154c5ebc9b6b5533e9ff1d74ed3d23c9",
+        "bytes": 24
+      }
+    },
+    "fmt": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log": {
+        "path": "fmt.log",
+        "sha256": "c80b649fe00ab973acdbe64008d9acffed132086d7aa871a12772932a66318c1",
+        "bytes": 35
+      }
+    },
+    "freeze-fixture-test": {
+      "command": "bash -c test_path=\\$\\(sed\\ -n\\ \\\"s/\\^.\\*Running\\ tests\\\\/m08_watchers.rs\\ \\(\\\\\\(.\\*\\\\\\)\\)\\$/\\\\1/p\\\"\\ \\\"\\$MTG_M08_WATCHER_EVIDENCE/final-runner.log\\\"\\)\\;\\ test\\ -f\\ \\\"\\$test_path\\\"\\ \\&\\&\\ cp\\ --reflink=auto\\ \\\"\\$test_path\\\"\\ \\\"\\$MTG_M08_WATCHER_EVIDENCE/m08-watchers-test\\\"",
+      "exit": 0,
+      "log": {
+        "path": "freeze-fixture-test.log",
+        "sha256": "30c56336d550790220977017801e3967d60a2855512ba38a4713c7fb17be3f98",
+        "bytes": 281
+      }
+    },
+    "freeze-runner": {
+      "command": "cp --reflink=auto /home/aron/Projects/Magic_AI/target/debug/mtg-runner /home/aron/Projects/Magic_AI/artifacts/m08-watchers-IOeEuz/mtg-runner",
+      "exit": 0,
+      "log": {
+        "path": "freeze-runner.log",
+        "sha256": "b5fb7b8f8c852986605d693a98224a14ca2ff12cb93a217cbd286467d824897a",
+        "bytes": 149
+      }
+    },
+    "frozen-regression-verify": {
+      "command": "/home/aron/Projects/Magic_AI/artifacts/m08-watchers-IOeEuz/mtg-runner rules-verify /home/aron/Projects/Magic_AI/artifacts/m08-watchers-IOeEuz/comparison/entry/wardenAPNAP/slice.json",
+      "exit": 0,
+      "log": {
+        "path": "frozen-regression-verify.log",
+        "sha256": "890b4d323f562d80b0bfb05316eb385cc353408b4bacd45a8ee1607d3ee46dda",
+        "bytes": 212
+      }
+    },
+    "held": {
+      "command": "bash -c flock\\ -n\\ \\\"\\$M08_LOCK\\\"\\ true\\;\\ result=\\$\\?\\;\\ printf\\ \\\"parallel\\ lock\\ acquisition\\ exit=%s\\\\n\\\"\\ \\\"\\$result\\\"\\;\\ test\\ \\\"\\$result\\\"\\ -eq\\ 1",
+      "exit": 0,
+      "log": {
+        "path": "held.log",
+        "sha256": "9b93d1be2ca9a1e3ad20924167a114688f484d894fa298a2ad81f2504530d373",
+        "bytes": 195
+      }
+    },
+    "isolation": {
+      "command": "bash -c for\\ key\\ in\\ DISPLAY\\ WAYLAND_DISPLAY\\ WAYLAND_SOCKET\\ XDG_RUNTIME_DIR\\;\\ do\\ test\\ -z\\ \\\"\\$\\{\\!key+x\\}\\\"\\ \\|\\|\\ exit\\ 1\\;\\ printf\\ \\\"%s\\ unset\\\\n\\\"\\ \\\"\\$key\\\"\\;\\ done\\;\\ printf\\ \\\"headless\\ Rust\\ and\\ CLI\\ only\\\\n\\\"",
+      "exit": 0,
+      "log": {
+        "path": "isolation.log",
+        "sha256": "2638bce7807f6b6446816bc7a9095a92fcc5e2e56ca74e0d5bb528ed15646adb",
+        "bytes": 340
+      }
+    },
+    "release": {
+      "command": "flock -n /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock true",
+      "exit": 0,
+      "log": {
+        "path": "release.log",
+        "sha256": "a7782af72b2420b57b56105134542321398d208e0831dedf1d3e90c5d3e5a0fb",
+        "bytes": 82
+      }
+    },
+    "replay-compare": {
+      "command": "python /home/aron/Projects/Magic_AI/artifacts/m08-watchers-IOeEuz/compare_replays.py /home/aron/Projects/Magic_AI/artifacts/m07-cost-modifiers-X1l5ro/final/binaries/mtg-runner /home/aron/Projects/Magic_AI/target/debug/mtg-runner /home/aron/Projects/Magic_AI/artifacts/m08-watchers-IOeEuz/comparison",
+      "exit": 0,
+      "log": {
+        "path": "replay-compare.log",
+        "sha256": "4fbe28b8f09a6e1c6e3790fa3423c40ce87be4c00f860825a9fba28e825bceaa",
+        "bytes": 9389
+      }
+    },
+    "runner": {
+      "command": "cargo test --locked --offline -p mtg-runner --test m08_watchers --test entry --test draws --test replicate --test flash --test self_play",
+      "exit": 0,
+      "log": {
+        "path": "runner.log",
+        "sha256": "c523305c41cfad45645449cebdb8b689c53e80c044fb745e52dd235b76fba32f",
+        "bytes": 4851
+      },
+      "tests": {
+        "passed": 40,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "rustc-version": {
+      "command": "rustc -Vv",
+      "exit": 0,
+      "log": {
+        "path": "rustc-version.log",
+        "sha256": "91706b58bfe9348e65051305306561f6f370eefbf995e7f4175f8c4487d165ea",
+        "bytes": 243
+      }
+    },
+    "stale-replay-rejected": {
+      "command": "bash -c \\\"\\$CARGO_TARGET_DIR/debug/mtg-runner\\\"\\ rules-verify\\ \\\"\\$MTG_M08_WATCHER_EVIDENCE/comparison/entry/wardenAPNAP/base.json\\\"\\;\\ result=\\$\\?\\;\\ printf\\ \\\"verifier\\ exit=%s\\\\n\\\"\\ \\\"\\$result\\\"\\;\\ test\\ \\\"\\$result\\\"\\ -eq\\ 1",
+      "exit": 0,
+      "log": {
+        "path": "stale-replay-rejected.log",
+        "sha256": "579fc2d5dc4a66b6ffb100efb7aaa4831430b73f58e84ffc7f714041f45bb745",
+        "bytes": 316
+      }
+    },
+    "tested-clippy": {
+      "command": "cargo clippy --locked --offline --workspace --all-targets --features mtg-desktop/gui-tests -- -D warnings",
+      "exit": 0,
+      "log": {
+        "path": "tested-clippy.log",
+        "sha256": "e2512bde43fe15b59fc3a74f9f5a0d909c42ff563fa7d307346d03571ac9afd1",
+        "bytes": 416
+      }
+    },
+    "tested-fmt": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log": {
+        "path": "tested-fmt.log",
+        "sha256": "c80b649fe00ab973acdbe64008d9acffed132086d7aa871a12772932a66318c1",
+        "bytes": 35
+      }
+    },
+    "tested-source": {
+      "command": "git rev-parse HEAD HEAD:crates HEAD:fixtures",
+      "exit": 0,
+      "log": {
+        "path": "tested-source.log",
+        "sha256": "45950b62a6b282130c15040d37ceab1eb514e61a6c7f5f7739ebe3e2a8d50510",
+        "bytes": 176
+      }
+    },
+    "watcher-attempt-1": {
+      "command": "cargo test --locked --offline -p mtg-runner --test m08_watchers",
+      "exit": 0,
+      "log": {
+        "path": "watcher-attempt-1.log",
+        "sha256": "543e419b627e89e0596a2559344564527578a91cb1f7963d231e37dc324227d2",
+        "bytes": 1004
+      },
+      "tests": {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0
+      }
+    }
+  },
+  "watcher_definitions": {
+    "path": "watcher-definitions.json",
+    "sha256": "ebaf30d8ecac40b7029309e74c0e13acc16250695e3b1f321ec2ebaf7c6cfdfb",
+    "bytes": 1421
+  },
+  "witnesses": [
+    {
+      "path": "watchers-open.json",
+      "sha256": "a9f1775c8c8c91dbbd81a51f31bf61c6e8e9b8aa7bf68dba120a7a07c8ac6a69",
+      "bytes": 175576,
+      "schema": 53,
+      "engine_source_hash": "11e8ca7e6cd8bbbd361b66f55b6aff12b986f7a72ccfdb6cf01fdcc09665cb61",
+      "content_hash": "ebaf30d8ecac40b7029309e74c0e13acc16250695e3b1f321ec2ebaf7c6cfdfb",
+      "checkpoints": 24,
+      "final_life": [
+        27,
+        19
+      ]
+    },
+    {
+      "path": "watchers-suppressed.json",
+      "sha256": "b13b94ce7390b40dbb254c20cab40c00f0ac867f5a0d0440a45418c2d013783d",
+      "bytes": 80162,
+      "schema": 53,
+      "engine_source_hash": "11e8ca7e6cd8bbbd361b66f55b6aff12b986f7a72ccfdb6cf01fdcc09665cb61",
+      "content_hash": "ebaf30d8ecac40b7029309e74c0e13acc16250695e3b1f321ec2ebaf7c6cfdfb",
+      "checkpoints": 12,
+      "final_life": [
+        25,
+        20
+      ]
+    }
+  ],
+  "historical_comparison": {
+    "fixtures": 45,
+    "fields": "Schema, case, content hash, and all checkpoints, including both observations. Each recording verified against its corresponding binary.",
+    "base_engine_source_hash": "65bd51b84db837edeeb0df3a759b3f4bfb0c6815ec3b42ac30cb61e789d7ff7f",
+    "base_binary": {
+      "path": "/home/aron/Projects/Magic_AI/artifacts/m07-cost-modifiers-X1l5ro/final/binaries/mtg-runner",
+      "sha256": "5c53d92cf95f9e11f62648399a70ae5e6c7caf7782906eca4bad9dc28a6e587e",
+      "bytes": 111896816
+    },
+    "slice_binary": {
+      "path": "mtg-runner",
+      "sha256": "4e6642a86bc5f0b3058b16499b6ddbc396e33519cd46c00151721048118bd131",
+      "bytes": 112889464
+    },
+    "pairs": "comparison/<family>/<fixture>/{base,slice}.json"
+  },
+  "pending": [
+    "Token-creation replacement and multiplication",
+    "Trigger multiplication and broader watcher conditions",
+    "Extra/skipped turns and upkeeps",
+    "Native and desktop acceptance",
+    "Whole-card qualification"
+  ]
+}

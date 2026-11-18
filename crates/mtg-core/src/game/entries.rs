@@ -276,12 +276,7 @@ fn detect_batch(defs: &Definitions, s: &mut Snapshot, entered: &[ObjectId]) -> R
         for source in s.state.objects.values().filter(|o| {
             o.zone == Zone::Battlefield && continuous::printed_abilities(defs, &s.state, o.id)
         }) {
-            let watchers = match &defs[&source.card] {
-                Definition::Creature { abilities, .. }
-                | Definition::TokenCreature { abilities, .. } => &abilities.entry_watchers,
-                _ => continue,
-            };
-            for watcher in watchers {
+            for watcher in defs.entry_watchers(&source.card) {
                 if (watcher.another && source.id == *id)
                     || (!watcher.types.is_empty() && watcher.types.is_disjoint(&types))
                     || !watcher
