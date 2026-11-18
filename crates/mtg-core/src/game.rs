@@ -28,7 +28,7 @@ pub use prevention::{DamagePrevention, DamageReplacement, DamageReplacementKind}
 mod life;
 mod permissions;
 mod phase_triggers;
-pub use definitions::Definitions;
+pub use definitions::{BattlefieldWatchers, Definitions};
 pub use permissions::ExilePlayPermission;
 pub use phase_triggers::{PhaseAbility, PhaseEvent, PhaseWatcher};
 mod legends;

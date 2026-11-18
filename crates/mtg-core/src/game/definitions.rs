@@ -1,6 +1,16 @@
 //! Printed characteristics shared by different mechanical definitions.
 use super::*;
 
+/// Printed battlefield event abilities that can be registered on any permanent.
+/// Creature and token definitions may also carry their existing inline watchers.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub struct BattlefieldWatchers {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub entry: Vec<EntryWatcher>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub draw: Vec<DrawWatcher>,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub struct Definitions {
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -29,6 +39,8 @@ pub struct Definitions {
     graveyard_replacements: BTreeMap<String, Vec<GraveyardReplacement>>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     creature_subtypes: BTreeMap<String, BTreeSet<String>>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    battlefield_watchers: BTreeMap<String, BattlefieldWatchers>,
     cards: BTreeMap<String, Definition>,
     legendary: BTreeSet<String>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
@@ -185,6 +197,7 @@ impl Definitions {
             opening_battlefield,
             graveyard_replacements,
             creature_subtypes,
+            battlefield_watchers,
             cards,
             legendary,
             nameable_cards,
@@ -243,7 +256,7 @@ impl Definitions {
                 return Err(name.clone());
             }
         }
-        for name in creature_subtypes.keys() {
+        for name in creature_subtypes.keys().chain(battlefield_watchers.keys()) {
             if !cards.contains_key(name) {
                 return Err(name.clone());
             }
@@ -269,6 +282,8 @@ impl Definitions {
         self.graveyard_replacements
             .extend(graveyard_replacements.clone());
         self.creature_subtypes.extend(creature_subtypes.clone());
+        self.battlefield_watchers
+            .extend(battlefield_watchers.clone());
         self.cards.extend(cards.clone());
         self.legendary.extend(legendary.clone());
         self.nameable_cards.extend(nameable_cards.clone());
@@ -429,6 +444,64 @@ impl Definitions {
             .map(Vec::as_slice)
             .unwrap_or_default()
     }
+
+    pub fn set_battlefield_watchers(
+        &mut self,
+        name: &str,
+        watchers: BattlefieldWatchers,
+    ) -> Result<(), Error> {
+        let definition = self.cards.get(name).ok_or(Error::Object)?;
+        if !definition.card_types().iter().any(|t| {
+            matches!(
+                t,
+                CardType::Artifact
+                    | CardType::Creature
+                    | CardType::Enchantment
+                    | CardType::Land
+                    | CardType::Planeswalker
+                    | CardType::Battle
+            )
+        }) {
+            return Err(Error::Unsupported(
+                "battlefield watcher requires a permanent source".into(),
+            ));
+        }
+        if watchers.entry.is_empty() && watchers.draw.is_empty() {
+            self.battlefield_watchers.remove(name);
+        } else {
+            self.battlefield_watchers.insert(name.into(), watchers);
+        }
+        Ok(())
+    }
+
+    pub(super) fn entry_watchers(&self, name: &str) -> impl Iterator<Item = &EntryWatcher> {
+        let inline = match &self[name] {
+            Definition::Creature { abilities, .. }
+            | Definition::TokenCreature { abilities, .. } => abilities.entry_watchers.as_slice(),
+            _ => &[],
+        };
+        inline.iter().chain(
+            self.battlefield_watchers
+                .get(name)
+                .into_iter()
+                .flat_map(|watchers| &watchers.entry),
+        )
+    }
+
+    pub(super) fn draw_watchers(&self, name: &str) -> impl Iterator<Item = &DrawWatcher> {
+        let inline = match &self[name] {
+            Definition::Creature { abilities, .. }
+            | Definition::TokenCreature { abilities, .. } => abilities.draw_watchers.as_slice(),
+            _ => &[],
+        };
+        inline.iter().chain(
+            self.battlefield_watchers
+                .get(name)
+                .into_iter()
+                .flat_map(|watchers| &watchers.draw),
+        )
+    }
+
     /// Supported noncreature permanents that may start on the battlefield from
     /// the kept opening hand (not reveal actions or mulligan-time abilities).
     pub fn mark_opening_battlefield(&mut self, name: &str) -> Result<(), Error> {
@@ -544,6 +617,7 @@ impl Definitions {
         self.opening_battlefield.remove(&name);
         self.graveyard_replacements.remove(&name);
         self.creature_subtypes.remove(&name);
+        self.battlefield_watchers.remove(&name);
         self.legendary.remove(&name);
         self.cards.insert(name, definition)
     }
@@ -561,6 +635,7 @@ impl Definitions {
         self.opening_battlefield.remove(name);
         self.graveyard_replacements.remove(name);
         self.creature_subtypes.remove(name);
+        self.battlefield_watchers.remove(name);
         self.legendary.remove(name);
         self.cards.remove(name)
     }
@@ -595,6 +670,8 @@ impl Definitions {
             .retain(|name, _| self.cards.contains_key(name));
         self.legendary.retain(|name| self.cards.contains_key(name));
         self.creature_subtypes
+            .retain(|name, _| self.cards.contains_key(name));
+        self.battlefield_watchers
             .retain(|name, _| self.cards.contains_key(name));
     }
     /// Printed legendary permanents only. Legendary instant/sorcery casting
@@ -642,6 +719,7 @@ impl FromIterator<(String, Definition)> for Definitions {
             opening_battlefield: BTreeSet::new(),
             graveyard_replacements: BTreeMap::new(),
             creature_subtypes: BTreeMap::new(),
+            battlefield_watchers: BTreeMap::new(),
             cards: cards.into_iter().collect(),
             legendary: BTreeSet::new(),
             nameable_cards: BTreeSet::new(),
@@ -652,6 +730,57 @@ impl FromIterator<(String, Definition)> for Definitions {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn battlefield_watcher_metadata_follows_the_permanent_definition() {
+        let land = Definition::BasicLand { mana: Mana::Green };
+        let mut defs = Definitions::from([("garden".into(), land.clone())]);
+        let plain = serde_json::to_vec(&defs).unwrap();
+        let watchers = BattlefieldWatchers {
+            draw: vec![DrawWatcher {
+                player: DrawPlayer::You,
+                except_first_in_own_draw_step: true,
+                ability: EntryTrigger::Instructions(vec![Instruction::GainLife { amount: 1 }]),
+            }],
+            ..Default::default()
+        };
+        assert_eq!(
+            defs.set_battlefield_watchers("missing", watchers.clone()),
+            Err(Error::Object)
+        );
+        defs.set_battlefield_watchers("garden", watchers.clone())
+            .unwrap();
+        let mut merged = Definitions::default();
+        merged.extend_disjoint(&defs).unwrap();
+        assert_eq!(merged, defs);
+        assert_ne!(serde_json::to_vec(&defs).unwrap(), plain);
+        defs.set_battlefield_watchers("garden", Default::default())
+            .unwrap();
+        assert_eq!(serde_json::to_vec(&defs).unwrap(), plain);
+
+        let mut retained = merged.clone();
+        retained.retain(|_, _| false);
+        retained.insert("garden".into(), land.clone());
+        assert_eq!(retained, defs);
+        let mut removed = merged.clone();
+        removed.remove("garden");
+        assert_eq!(removed, Definitions::default());
+        merged.insert("garden".into(), land);
+        assert_eq!(merged, defs);
+
+        defs.insert(
+            "insight".into(),
+            Definition::Spell {
+                cost: ManaCost::default(),
+                timing: SpellTiming::Instant,
+                instructions: vec![],
+            },
+        );
+        assert!(matches!(
+            defs.set_battlefield_watchers("insight", watchers),
+            Err(Error::Unsupported(_))
+        ));
+    }
+
     #[test]
     fn printed_subtypes_round_trip_and_do_not_survive_definition_replacement() {
         let creature = Definition::CreatureFixture {

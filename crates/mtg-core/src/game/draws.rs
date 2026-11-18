@@ -156,12 +156,7 @@ pub(super) fn card_drawn(
     for source in s.state.objects.values().filter(|o| {
         o.zone == Zone::Battlefield && continuous::printed_abilities(defs, &s.state, o.id)
     }) {
-        let watchers = match &defs[&source.card] {
-            Definition::Creature { abilities, .. }
-            | Definition::TokenCreature { abilities, .. } => &abilities.draw_watchers,
-            _ => continue,
-        };
-        for watcher in watchers {
+        for watcher in defs.draw_watchers(&source.card) {
             if watcher.player.matches(player, source.controller)
                 && !(watcher.except_first_in_own_draw_step && first_in_own_draw_step)
             {
