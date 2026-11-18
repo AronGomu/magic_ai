@@ -212,6 +212,20 @@ fn resolution_records_funding_order_even_when_both_perspectives_match() {
 
     let mut with_replacements = defs.clone();
     with_replacements.insert(
+        "Delay Meter".into(),
+        Definition::Spell {
+            cost: ManaCost::default(),
+            timing: SpellTiming::Instant,
+            instructions: vec![
+                Instruction::CounterUnlessPay {
+                    target: Id(6),
+                    amount: 2,
+                },
+                Instruction::Draw { count: 1 },
+            ],
+        },
+    );
+    with_replacements.insert(
         "Stillwater Cell".into(),
         Definition::ManaLand {
             ability: ManaAbility {
@@ -232,11 +246,24 @@ fn resolution_records_funding_order_even_when_both_perspectives_match() {
             }],
         )
         .unwrap();
-    let mut resolving = Game::with_turns(&with_replacements, &setup).unwrap();
-    for decision in &decisions {
+    let mut hidden_setup = setup.clone();
+    hidden_setup.objects.push(SetupObject {
+        card: "Pulse Burden".into(),
+        owner: B,
+        zone: Zone::Library,
+    });
+    let mut resolving = Game::with_turns(&with_replacements, &hidden_setup).unwrap();
+    let mut with_draw = decisions.clone();
+    with_draw[2].action = Action::CastSpell {
+        spell: Id(2),
+        payment: [0; 6],
+    };
+    for decision in &with_draw {
         resolving.act(decision.actor, &decision.action).unwrap();
     }
     let before = resolving.snapshot().clone();
+    // The payment is followed by another instruction that can inspect hidden
+    // state. The staged branch probe must stop before exposing a choice.
     assert!(matches!(
         resolving.mana_payment_prompt(A, &pay, &[first]),
         Err(Error::Unsupported(_))
@@ -267,4 +294,5 @@ fn resolution_records_funding_order_even_when_both_perspectives_match() {
         )
         .unwrap();
     resolving.act(A, &pay).unwrap();
+    assert_eq!(resolving.observe(B).state.own_hand[0].card, "Pulse Burden");
 }

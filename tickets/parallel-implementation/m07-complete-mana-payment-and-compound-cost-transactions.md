@@ -25,8 +25,8 @@ extends the locked cost calculation and records the remaining modifier scope.
 
 The [funding replacement continuation](../../docs/m07/FUNDING_REPLACEMENTS.md)
 uses the shared journal for one verified sacrifice replacement during staged
-priority funding. It records the ordering constraints and links the headless
-action, Session and replay evidence.
+priority funding or a final resolution payment choice. It records the ordering
+constraints and links the headless action, Session and replay evidence.
 
 The [targeted desktop continuation](../../docs/m07/TARGETED_DESKTOP_FUNDING.md)
 uses the shared payment flow from ordinary targeted, modal, divided-damage

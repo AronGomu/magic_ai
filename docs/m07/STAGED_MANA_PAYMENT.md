@@ -58,7 +58,8 @@ projections and eight activations per announcement. Projections and allocation
 consume an allotment of the decision's remaining work budget. Desktop users
 can choose additional engine-supported colors, damaging sources, and tap-and-sacrifice sources.
 The [funding replacement continuation](FUNDING_REPLACEMENTS.md) supports one
-bounded sacrifice choice during priority funding. The
+bounded sacrifice choice during priority funding and a final resolution
+payment choice. The
 [targeted desktop continuation](TARGETED_DESKTOP_FUNDING.md) adds ordinary
 targeted, modal, divided-damage and replicate announcements to live staged
 funding, including the supported alternative and Phyrexian choices. The bot
@@ -70,10 +71,10 @@ remains available at priority.
 - [Fixed generic spell modifiers](GENERIC_COST_MODIFIERS.md) now compose with
   name taxes, alternatives, free casts and replicate. That continuation lists
   the remaining modifier and additional-cost families.
-- Other interactive funding replacements, including damage replacements and
-  choices during resolution-time funding, fail closed. Choices on subsequent
-  cost movements still use the existing replacement flow when funding itself
-  needs no choice.
+- Interactive damage replacements, multiple choices within funding, and
+  resolution payments followed by further instructions still need separate
+  funding support. Choices on subsequent cost movements still use the
+  ordinary replacement flow when funding itself needs no choice.
 - Full M07 and affected whole-card qualification require their own evidence.
   Historical seals and discrepancy dispositions are retained as historical
   evidence. Current recordings bind the new engine source.

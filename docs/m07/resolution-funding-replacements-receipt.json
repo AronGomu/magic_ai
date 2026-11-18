@@ -1,0 +1,232 @@
+{
+  "ticket": "M07",
+  "base_commit": "f6402f23a69a552e3741fa00f5724f1466fdd630",
+  "tested_source": {
+    "crates_tree": "c3e2d5db0fba75ca03b15e5ff2e615759cb8d2a5",
+    "engine_source_hash": "c4d6c51e5d4dc3f67360509cf7d19cb5783878ca6a333f2e291f69896e619603"
+  },
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/m07-resolution-funding-BkEeTg",
+  "pinned_inputs": [
+    {
+      "path": "Cargo.lock",
+      "sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+      "bytes": 103768
+    },
+    {
+      "path": "data/rules/MagicCompRules-20261106.txt",
+      "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+      "bytes": 985613
+    },
+    {
+      "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+      "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "bytes": 25488485
+    }
+  ],
+  "toolchain": {
+    "path": "toolchain.log",
+    "sha256": "e021a94a6897755b2b8a51f500d4f6ef8c0307aa238f2ec3a17c3f538ca1be99",
+    "bytes": 556
+  },
+  "execution": {
+    "isolation": "Headless Rust tests and compilation with host display socket and X authorization variables unset.",
+    "desktop_workspace": null,
+    "input": "In-process engine and Session actions. No host input or focus changes.",
+    "cargo_target": "/home/aron/Projects/Magic_AI/artifacts/m07-resolution-funding-BkEeTg/cargo-target",
+    "funding_evidence_directories": [
+      "recordings",
+      "repeat"
+    ],
+    "cargo_profile_overrides": {
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0"
+    },
+    "display_variables_unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY"
+    ]
+  },
+  "checks": {
+    "fmt": {
+      "command": "cargo fmt --all --check",
+      "exit": 0,
+      "log": {
+        "path": "fmt.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "core-runner": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-core -p mtg-runner --lib -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "core-runner.log",
+        "sha256": "1e93594f8ed15f410d11b0dab54077afa83eb5f8da97b0646cd2358418561cc7",
+        "bytes": 34260
+      },
+      "passed": 326
+    },
+    "replay": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-replay --test m07_payment --test m07_cost_modifiers --test m05_mechanics --test m05_prevention -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "replay.log",
+        "sha256": "b2dd74e99c16c53a740c4fe25e9e733f146c6768042e48565d62c75fba2037ee",
+        "bytes": 3075
+      },
+      "passed": 23
+    },
+    "runner": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --test basic_land_decisions --test mana --test m05_mechanics -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "runner.log",
+        "sha256": "ba1c14ba9828eeecf88601644e34402c2e9d1df4ccbc30e7a6746d598954fbee",
+        "bytes": 2234
+      },
+      "passed": 16
+    },
+    "repeat": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib m07_funding_tests -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "repeat.log",
+        "sha256": "cbead3987721facc99cced6438b6db3f3b5b2332858b7e5964d55eb96a441ea8",
+        "bytes": 532
+      },
+      "passed": 2
+    },
+    "repeat-compare": {
+      "command": "diff -qr /home/aron/Projects/Magic_AI/artifacts/m07-resolution-funding-BkEeTg/recordings /home/aron/Projects/Magic_AI/artifacts/m07-resolution-funding-BkEeTg/repeat",
+      "exit": 0,
+      "log": {
+        "path": "repeat-compare.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "card-copy": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --test m09_card_copy -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "card-copy.log",
+        "sha256": "8e11633066e8baeb69a9304b1f634efbbb8e7fef7ca755ab22688eedeccc8f1a",
+        "bytes": 1160
+      },
+      "passed": 9
+    },
+    "runner-build": {
+      "command": "cargo build --locked --offline -j 2 -p mtg-runner",
+      "exit": 0,
+      "log": {
+        "path": "runner-build.log",
+        "sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c",
+        "bytes": 60
+      }
+    },
+    "clippy-scoped": {
+      "command": "cargo clippy --locked --offline -j 2 --workspace --lib --bins --test m07_payment --test m09_card_copy --features mtg-desktop/gui -- -D warnings",
+      "exit": 0,
+      "log": {
+        "path": "clippy-scoped.log",
+        "sha256": "7d0864c869f9cc52c4d584bef2481f1a506ff874312bad530a0640b7bf1cba17",
+        "bytes": 460
+      }
+    },
+    "clippy-core": {
+      "command": "cargo clippy --locked --offline -j 2 -p mtg-core --all-targets -- -D warnings",
+      "exit": 0,
+      "log": {
+        "path": "clippy-core.log",
+        "sha256": "b5ca844498776886492649d1918dac4db327c59c1c84f4b08917e69b3632a0f3",
+        "bytes": 229
+      }
+    }
+  },
+  "failed_attempts": {
+    "workspace_all_targets_clippy": {
+      "command": "cargo clippy --locked --offline -j 2 --workspace --all-targets --features mtg-desktop/gui -- -D warnings",
+      "exit": 101,
+      "log": {
+        "path": "clippy.log",
+        "sha256": "947ddcf1189bc98c1748b0dba152152c392838b9321c71af48959b690be72827",
+        "bytes": 8660
+      },
+      "baseline_diagnostic": "clone_on_copy at crates/mtg-runner/tests/q02_cutter.rs:796, present in f6402f23"
+    }
+  },
+  "recordings": [
+    {
+      "artifact": {
+        "path": "recordings/resolution-funding-choice-0.json",
+        "sha256": "986eb696265e1e0b93276964bc397451f78d4522f4fa3b6742aa05fc90c954a7",
+        "bytes": 253314
+      },
+      "rules_recording_schema": 59,
+      "content_hash": "32c8e5a83393b11ef9364afbb6957d261adabf5650438ebc7b1e252964b30fee",
+      "decisions": 12,
+      "funding_checkpoint": 7,
+      "funding_chooser": "Two",
+      "funding_cost": "Sacrifice",
+      "end_of_resolution_checkpoint": 8,
+      "end_of_resolution_chooser": "One",
+      "end_of_resolution_cost": null
+    },
+    {
+      "artifact": {
+        "path": "recordings/resolution-funding-choice-1.json",
+        "sha256": "538dd57379dc60ff070bbc668a3db06d37b995d9cd266cf95d4331cbe451fa87",
+        "bytes": 252544
+      },
+      "rules_recording_schema": 59,
+      "content_hash": "32c8e5a83393b11ef9364afbb6957d261adabf5650438ebc7b1e252964b30fee",
+      "decisions": 12,
+      "funding_checkpoint": 7,
+      "funding_chooser": "Two",
+      "funding_cost": "Sacrifice",
+      "end_of_resolution_checkpoint": 8,
+      "end_of_resolution_chooser": "One",
+      "end_of_resolution_cost": null
+    }
+  ],
+  "definitions": {
+    "path": "recordings/resolution-definitions.json",
+    "sha256": "cc382e6dcc55024fe97dc5490c917e7823adbe622ab22c61166054b3101f169e",
+    "bytes": 933820
+  },
+  "build_lock": {
+    "path": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "mode": "exclusive flock",
+    "runs": [
+      [
+        "2026-11-18T18:53:57Z awaiting BUILD lock",
+        "2026-11-18T19:58:50Z acquired BUILD lock",
+        "2026-11-18T20:01:45Z released BUILD lock"
+      ],
+      [
+        "2026-11-18T19:00:06Z awaiting BUILD lock for copy regression and runner build",
+        "2026-11-18T20:01:45Z acquired BUILD lock",
+        "2026-11-18T20:01:47Z released BUILD lock"
+      ],
+      [
+        "2026-11-18T20:02:02Z awaiting BUILD lock for scoped strict Clippy",
+        "2026-11-18T20:07:27Z acquired BUILD lock",
+        "2026-11-18T20:07:35Z released BUILD lock"
+      ]
+    ],
+    "exclusivity_probe": [
+      "2026-11-18T19:59:12Z concurrent BUILD acquisition probe",
+      "flock           978344 FLOCK        WRITE* 0          0          0 /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "bash            975285 FLOCK        WRITE  0          0          0 /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Concurrent flock -n exit=1 (expected 1 during exclusive ownership)"
+    ],
+    "release_probe": [
+      "2026-11-18T20:07:50Z final BUILD release probe",
+      "flock -n exit=0, shared lock available",
+      "All three validation sessions exited and released this worktree\u2019s lock descriptors."
+    ]
+  },
+  "qualification": "Focused mechanics and ordinary replay. Graphical acceptance and full M07 and whole-card qualification remain open."
+}

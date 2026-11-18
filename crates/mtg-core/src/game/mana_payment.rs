@@ -87,16 +87,19 @@ pub(super) struct Funding {
 }
 
 impl Funding {
-    fn new(action: &Action, abilities: &[ManaUse], preview: bool) -> Self {
+    fn new(s: &Snapshot, action: &Action, abilities: &[ManaUse], preview: bool) -> Self {
         Self {
             abilities: abilities.to_vec(),
             preview,
-            // Continuing resolution can encounter hidden information after
-            // payment. Only probe the public continuation of priority actions.
+            // Preflight can finish a terminal resolution choice. Further
+            // instructions may read hidden information or consume randomness.
             allow_replacement: !matches!(
                 action,
                 Action::Resolve { .. } | Action::ResolveSiege { .. }
-            ),
+            ) || s
+                .resolving
+                .as_ref()
+                .is_some_and(resolution::Resolution::is_final_choice),
         }
     }
 }
@@ -169,7 +172,8 @@ impl Game<'_> {
                 definitions: self.definitions,
                 snapshot: self.snapshot.clone(),
             };
-            draft.snapshot.mana_payment = Some(Funding::new(action, abilities, true));
+            draft.snapshot.mana_payment =
+                Some(Funding::new(&self.snapshot, action, abilities, true));
             draft.snapshot.zone_decisions.extend(decision);
             let result = draft.apply(actor, action);
             if !draft.snapshot.zone_decisions.is_empty() {
@@ -212,7 +216,7 @@ pub(super) fn commit(
     abilities: &[ManaUse],
 ) -> Result<(), Error> {
     check_window(game, actor, action)?;
-    game.snapshot.mana_payment = Some(Funding::new(action, abilities, false));
+    game.snapshot.mana_payment = Some(Funding::new(&game.snapshot, action, abilities, false));
     game.apply(actor, action).map_err(funding_error)?;
     if game.snapshot.mana_payment.is_some() {
         return Err(Error::Choice);
