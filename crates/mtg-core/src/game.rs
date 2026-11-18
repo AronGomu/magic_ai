@@ -1199,17 +1199,7 @@ impl<'a> Game<'a> {
             }
             match &self.definitions[&object.card] {
                 Definition::FetchLand { .. }
-                    if object.zone == Zone::Battlefield
-                        && object.controller == actor
-                        && !object.tapped
-                        && self.snapshot.turn.is_some()
-                        && life::can_pay(self.definitions, &self.snapshot, actor, 1)
-                        && named::require_nonmana_activation(
-                            self.definitions,
-                            &self.snapshot,
-                            *id,
-                        )
-                        .is_ok() =>
+                    if lands::fetch_types(self.definitions, &self.snapshot, actor, *id).is_ok() =>
                 {
                     prompt.fetch_sources.push(*id);
                 }

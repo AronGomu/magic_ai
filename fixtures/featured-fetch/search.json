@@ -1,0 +1,11 @@
+{
+  "library": ["Volcanic Island", "Lightning Bolt", "Island", "Thundering Falls", "Mountain", "Ponder"],
+  "choose": "Thundering Falls",
+  "fetches": [
+    {"ticket": "CARD02", "name": "Bloodstained Mire", "candidates": ["Volcanic Island", "Thundering Falls", "Mountain"]},
+    {"ticket": "CARD09", "name": "Flooded Strand", "candidates": ["Volcanic Island", "Island", "Thundering Falls"]},
+    {"ticket": "CARD19", "name": "Misty Rainforest", "candidates": ["Volcanic Island", "Island", "Thundering Falls"]},
+    {"ticket": "CARD21", "name": "Polluted Delta", "candidates": ["Volcanic Island", "Island", "Thundering Falls"]},
+    {"ticket": "CARD26", "name": "Scalding Tarn", "candidates": ["Volcanic Island", "Island", "Thundering Falls", "Mountain"]}
+  ]
+}
