@@ -44,10 +44,20 @@ impl Game<'_> {
         actor: Player,
         source: ObjectId,
     ) -> Result<ClassLevelPrompt, Error> {
+        self.class_level_prompt_for_payment(actor, source, false)
+    }
+
+    /// Describe the announcement before funding, even if the current pool is short.
+    pub fn class_level_prompt_for_payment(
+        &self,
+        actor: Player,
+        source: ObjectId,
+        staged: bool,
+    ) -> Result<ClassLevelPrompt, Error> {
         self.require_priority(actor)?;
         let (level, cost) = next_level(self.definitions, &self.snapshot, actor, source)?;
         let available = self.snapshot.mana[actor.index()];
-        if !can_pay(cost, &available) {
+        if !staged && !can_pay(cost, &available) {
             return Err(Error::Payment);
         }
         Ok(ClassLevelPrompt {

@@ -70,6 +70,13 @@ fn playable_lookup_work(view: &View) -> u64 {
     view.state.own_hand.len() as u64
         + view.exile_play_permissions.len() as u64 * view.state.public_objects.len() as u64
 }
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum FundingMode {
+    Legacy,
+    Staged,
+    Announce,
+}
+
 pub struct ControlledPolicy {
     sacrifice_abilities: std::collections::BTreeMap<String, SacrificeAbility>,
     subtypes: std::collections::BTreeMap<String, std::collections::BTreeSet<String>>,
@@ -83,6 +90,7 @@ pub struct ControlledPolicy {
     types: std::collections::BTreeMap<String, std::collections::BTreeSet<CardType>>,
     opening: LandCountPolicy,
     costs: std::collections::BTreeMap<String, ManaCost>,
+    staged_casts: std::collections::BTreeSet<String>,
     sorceries: std::collections::BTreeSet<String>,
     counters: std::collections::BTreeMap<String, CounterKind>,
     attachment_costs: std::collections::BTreeMap<String, (CardType, ManaCost)>,
@@ -249,7 +257,12 @@ impl ControlledPolicy {
                     || self.nonbasic_lands.contains(&o.card))
         }))
     }
-    fn pending_costs(&self, view: &View, budget: &mut WorkBudget) -> Result<Vec<ManaCost>, String> {
+    fn pending_costs(
+        &self,
+        view: &View,
+        legacy_only: bool,
+        budget: &mut WorkBudget,
+    ) -> Result<Vec<ManaCost>, String> {
         let actor = view.state.actor;
         let sorcery_window = view.stack.is_empty()
             && view.turn.as_ref().is_some_and(|t| {
@@ -261,6 +274,9 @@ impl ControlledPolicy {
         )?;
         for card in playable_cards(view) {
             budget.spend(1)?;
+            if legacy_only && self.staged_casts.contains(&card.card) {
+                continue;
+            }
             if !self.useful_graveyard_exile(view, &card.card, budget)? {
                 continue;
             }
@@ -315,6 +331,9 @@ impl ControlledPolicy {
                     .map_err(|e| e.to_string())?,
                 );
             }
+        }
+        if legacy_only {
+            return Ok(costs);
         }
         if let Some(cost) = self.pending_attachment_cost(view, budget)? {
             costs.push(cost.clone());
@@ -667,6 +686,25 @@ impl ControlledPolicy {
                 .iter()
                 .filter_map(|(name, d)| d.is_nonbasic_land().then_some(name.clone()))
                 .collect(),
+            staged_casts: definitions
+                .iter()
+                .filter(|(_, def)| {
+                    matches!(
+                        def,
+                        Definition::Creature { .. }
+                            | Definition::Artifact { .. }
+                            | Definition::Planeswalker { .. }
+                            | Definition::NonSiegeBattle { .. }
+                            | Definition::Siege { .. }
+                            | Definition::Enchantment { .. }
+                            | Definition::Class { .. }
+                            | Definition::Equipment { .. }
+                            | Definition::Fortification { .. }
+                            | Definition::Spell { .. }
+                    )
+                })
+                .map(|(name, _)| name.clone())
+                .collect(),
             costs: definitions
                 .iter()
                 .filter_map(|(name, d)| d.mana_cost().map(|cost| (name.clone(), cost.clone())))
@@ -679,6 +717,23 @@ impl ControlledPolicy {
         prompt: Prompt<'_>,
         budget: &mut WorkBudget,
     ) -> Result<Choice, String> {
+        self.choose_with_funding(view, prompt, FundingMode::Legacy, budget)
+    }
+
+    pub(crate) fn choose_with_funding(
+        &mut self,
+        view: &View,
+        prompt: Prompt<'_>,
+        funding: FundingMode,
+        budget: &mut WorkBudget,
+    ) -> Result<Choice, String> {
+        let allocate = |cost: &ManaCost, available, budget: &mut WorkBudget| {
+            if funding == FundingMode::Announce {
+                Ok([0; 6])
+            } else {
+                payment(cost, available, budget)
+            }
+        };
         let action = match prompt {
             Prompt::DividedDamage(p) => {
                 if p.actor != view.state.actor || p.actor != view.state.priority {
@@ -864,7 +919,7 @@ impl ControlledPolicy {
                 }
                 Action::GainClassLevel {
                     source: p.source,
-                    payment: payment(&p.cost, p.available, budget)?,
+                    payment: allocate(&p.cost, p.available, budget)?,
                 }
             }
 
@@ -930,7 +985,7 @@ impl ControlledPolicy {
                     return Err("attachment prompt does not match actor observation".into());
                 }
                 let target = *p.targets.first().ok_or("no attachment target")?;
-                let payment = payment(&p.cost, p.available, budget)?;
+                let payment = allocate(&p.cost, p.available, budget)?;
                 if matches!(prompt, Prompt::Fortify(_)) {
                     Action::Fortify {
                         source: p.source,
@@ -1024,7 +1079,7 @@ impl ControlledPolicy {
                 if view.state.actor != p.actor || view.state.priority != p.actor {
                     return Err("cast prompt does not match actor observation".into());
                 }
-                let payment = payment(&p.cost, p.available, budget)?;
+                let payment = allocate(&p.cost, p.available, budget)?;
                 if matches!(prompt, Prompt::CreatureCast(_)) {
                     Action::CastCreature {
                         spell: p.spell,
@@ -1067,7 +1122,7 @@ impl ControlledPolicy {
                 Action::ActivateSacrifice {
                     source: p.source,
                     sacrifice: *sacrifice,
-                    payment: payment(&p.cost, p.available, budget)?,
+                    payment: allocate(&p.cost, p.available, budget)?,
                 }
             }
             Prompt::ArtifactActivation(p) => {
@@ -1191,7 +1246,7 @@ impl ControlledPolicy {
                     return Err("mana prompt does not match actor observation".into());
                 }
                 let mut choice = p.choices[0];
-                let costs = self.pending_costs(view, budget)?;
+                let costs = self.pending_costs(view, funding == FundingMode::Staged, budget)?;
                 'costs: for cost in costs {
                     if cost.has_hybrid() {
                         budget.spend(1024)?;
@@ -1421,7 +1476,11 @@ impl ControlledPolicy {
                         return Ok(Choice::FortifySource(*source));
                     }
                 }
-                if !self.pending_costs(view, budget)?.is_empty() {
+                if funding != FundingMode::Announce
+                    && !self
+                        .pending_costs(view, funding == FundingMode::Staged, budget)?
+                        .is_empty()
+                {
                     budget
                         .spend((p.mana_sources.len() + view.state.public_objects.len()) as u64)?;
                     let sources: std::collections::BTreeMap<_, _> = view

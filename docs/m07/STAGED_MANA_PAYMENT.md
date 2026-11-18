@@ -1,6 +1,6 @@
 # M07 staged mana payment
 
-This implementation advances the generic payment slice from main `5fd3c95c`. The [M07 ticket](../../tickets/parallel-implementation/m07-complete-mana-payment-and-compound-cost-transactions.md) remains open for the branches below.
+The shared transaction landed on main at `14c9ba5a`. This continuation connects it to live desktop play and the Generalist bot. The [M07 ticket](../../tickets/parallel-implementation/m07-complete-mana-payment-and-compound-cost-transactions.md) remains open.
 
 | Window | Entry points and payment behavior |
 | --- | --- |
@@ -35,6 +35,34 @@ the basis for this sequence. See 118.3, 118.8–11, 601.2f–h, 602.2b, 605.3a,
 608.2g, 704.5a and 734.1. The pinned Oracle corpus identifies the existing
 real-card regression subjects. New fixtures use project-original definitions.
 
+## Live desktop and bot workflows
+
+| Announcement | Desktop | Generalist bot |
+| --- | --- | --- |
+| Creature and untargeted casts | Choose the card before funding from the hand or a supported exile permission. The query locks the applicable mana cost, including a supported name tax. | Uses its normal cast preferences and tries staged funding when a candidate needs more mana and the pooled choice would be to pass or float mana. |
+| Equip, Fortify, Class and mana-plus-sacrifice | Choose the ability and any target or sacrifice before funding. | Reuses its ordinary target and sacrifice preferences. A rejected plan can be followed by a different candidate. |
+| Counter-unless-pay, ward and a taxed momentary Siege cast | Choose to pay, stage mana and confirm. Returning to actions drops the draft and leaves the ordinary decline choice available. | Pays directly from an adequate pool or tries a whole staged payment. Declines when the bounded search finds no plan. |
+
+The live worker keeps the last accepted draft and projected pool together.
+Adding or undoing a mana ability produces another revision-checked query. The
+board keeps displaying the committed state. A rejected edit or submission
+preserves the accepted preview. Back to actions discards the draft. The form
+submits the chosen exact allocation and ordered abilities together. Zero-cost
+actions use the ordinary submission. An absent object identity and an
+unauthorized hidden identity produce the same staged payment error.
+
+The bot only tries tap abilities that neither sacrifice their source nor deal
+damage. It prioritizes missing fixed colors and uses engine source order to
+break ties. It probes at most four priority announcements, with up to 24
+projections and eight activations per announcement. Projections and allocation
+consume an allotment of the decision's remaining work budget. Desktop users
+can choose additional engine-supported colors, damaging sources, and tap-and-sacrifice sources.
+Interactive replacements during a funding ability are still rejected. Current
+targeted, modal, divided-damage, replicate, alternative and Phyrexian desktop
+and bot forms use their existing workflows. The underlying transaction supports
+their staged announcements where documented above. Standalone mana activation
+remains available at priority, including to fund the existing workflows.
+
 ## Open branches
 
 - General cost increases and reductions beyond the existing name-based tax,
@@ -44,19 +72,15 @@ real-card regression subjects. New fixtures use project-original definitions.
 - Funding mana abilities that require interactive replacement choices during
   the activation fail closed. Deterministic replacements are supported.
   Choices on subsequent cost movements use the existing replacement flow.
-- The session query and submit protocol supports staging. Desktop forms and
-  bot policy still use their existing pool-first workflows for priority
-  actions. Legacy resolution actions can commit individual mana activations.
-  Graphical acceptance remains pending.
 - Full M07 and affected whole-card qualification require their own evidence.
   Historical seals and discrepancy dispositions are retained as historical
   evidence. Current recordings bind the new engine source.
 
 ## Validation
 
-Engine, replay, shared Session and desktop worker IPC checks used no graphical
-surface or input injection. The harness unset `DISPLAY`, `WAYLAND_DISPLAY`
-and `WAYLAND_SOCKET` and used the project serial BUILD lock. GUI code was
-compiled by Clippy. The [test focus policy](../TEST_FOCUS_POLICY.md) governed
-the run. The receipt lists the retained build logs, failed fixture attempts,
-source and content hashes, and paired fresh replay recordings.
+The [workflow receipt](workflow-receipt.json) binds scoped Rust checks,
+project-original fixture recordings, and worker and app-local checks. The
+application-local harness uses its own egui context and AccessKit events with
+host display sockets removed under the [test focus policy](../TEST_FOCUS_POLICY.md).
+Host-window acceptance and full qualification remain pending. The [transaction receipt](receipt.json) retains the earlier
+engine, replay and Session evidence against its original source.

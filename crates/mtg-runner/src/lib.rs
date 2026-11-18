@@ -1,4 +1,5 @@
 //! Bounded development self-play over controlled fixtures, not certified decks.
+mod funding;
 pub mod gauntlet;
 pub mod matches;
 mod recording;
@@ -49,26 +50,47 @@ pub fn choose_decision(
     } else if let Some(p) = game.trigger_prompt(actor).map_err(|e| e.to_string())? {
         policy.choose(&view, Prompt::Triggers(&p), budget)?
     } else if let Some(p) = game.siege_cast_prompt(actor).map_err(|e| e.to_string())? {
-        policy.choose(&view, Prompt::SiegeCast(&p), budget)?
+        funding::resolution(game, &view, policy, Prompt::SiegeCast(&p), budget)?
     } else if let Some(p) = game.resolution_prompt(actor).map_err(|e| e.to_string())? {
-        policy.choose(&view, Prompt::Resolution(&p), budget)?
+        funding::resolution(game, &view, policy, Prompt::Resolution(&p), budget)?
     } else if let Some(p) = game.turn_prompt(actor).map_err(|e| e.to_string())? {
         policy.choose(&view, Prompt::Turn(&p), budget)?
     } else {
         let p = game.priority_prompt(actor).map_err(|e| e.to_string())?;
-        policy.choose(&view, Prompt::Priority(&p), budget)?
+        funding::priority(game, &view, policy, &p, budget)?
+    };
+    let choice = finish_choice(game, &view, policy, choice, budget, false)?;
+    let Choice::Action(action) = choice else {
+        return Err("policy did not finish selecting an action".into());
+    };
+    Ok(Decision { actor, action })
+}
+
+fn finish_choice(
+    game: &Game<'_>,
+    view: &mtg_core::game::View,
+    policy: &mut impl DecisionPolicy,
+    choice: Choice,
+    budget: &mut WorkBudget,
+    announce: bool,
+) -> Result<Choice, String> {
+    let actor = view.state.actor;
+    let mut choose = |prompt: Prompt<'_>, budget: &mut WorkBudget| {
+        if announce {
+            policy.announce_payment(view, prompt, budget)
+        } else {
+            policy.choose(view, prompt, budget)
+        }
     };
     let choice = match choice {
-        Choice::ModalCast(id) => policy.choose(
-            &view,
+        Choice::ModalCast(id) => choose(
             Prompt::Modal(&game.modal_prompt(actor, id).map_err(|e| e.to_string())?),
             budget,
         )?,
         other => other,
     };
-    let choice = match choice {
-        Choice::DividedDamageCast(id) => policy.choose(
-            &view,
+    Ok(match choice {
+        Choice::DividedDamageCast(id) => choose(
             Prompt::DividedDamage(
                 &game
                     .divided_damage_prompt(actor, id)
@@ -76,8 +98,7 @@ pub fn choose_decision(
             ),
             budget,
         )?,
-        Choice::ModeCast { spell, mode } => policy.choose(
-            &view,
+        Choice::ModeCast { spell, mode } => choose(
             Prompt::ModeCast {
                 mode,
                 cast: &game
@@ -86,36 +107,39 @@ pub fn choose_decision(
             },
             budget,
         )?,
-        Choice::ClassSource(id) => policy.choose(
-            &view,
+        Choice::ClassSource(id) => choose(
             Prompt::ClassLevel(
                 &game
-                    .class_level_prompt(actor, id)
+                    .class_level_prompt_for_payment(actor, id, announce)
                     .map_err(|e| e.to_string())?,
             ),
             budget,
         )?,
-        Choice::EquipSource(id) => policy.choose(
-            &view,
-            Prompt::Equip(&game.equip_prompt(actor, id).map_err(|e| e.to_string())?),
+        Choice::EquipSource(id) => choose(
+            Prompt::Equip(
+                &game
+                    .equip_prompt_for_payment(actor, id, announce)
+                    .map_err(|e| e.to_string())?,
+            ),
             budget,
         )?,
-        Choice::FortifySource(id) => policy.choose(
-            &view,
-            Prompt::Fortify(&game.fortify_prompt(actor, id).map_err(|e| e.to_string())?),
+        Choice::FortifySource(id) => choose(
+            Prompt::Fortify(
+                &game
+                    .fortify_prompt_for_payment(actor, id, announce)
+                    .map_err(|e| e.to_string())?,
+            ),
             budget,
         )?,
-        Choice::SacrificeSource(id) => policy.choose(
-            &view,
+        Choice::SacrificeSource(id) => choose(
             Prompt::SacrificeActivation(
                 &game
-                    .sacrifice_activation_prompt(actor, id)
+                    .sacrifice_activation_prompt_for_payment(actor, id, announce)
                     .map_err(|e| e.to_string())?,
             ),
             budget,
         )?,
-        Choice::ArtifactSource(id) => policy.choose(
-            &view,
+        Choice::ArtifactSource(id) => choose(
             Prompt::ArtifactActivation(
                 &game
                     .artifact_activation_prompt(actor, id)
@@ -123,8 +147,7 @@ pub fn choose_decision(
             ),
             budget,
         )?,
-        Choice::AbilitySource(id) => policy.choose(
-            &view,
+        Choice::AbilitySource(id) => choose(
             Prompt::Activation(
                 &game
                     .activation_prompt(actor, id)
@@ -132,40 +155,32 @@ pub fn choose_decision(
             ),
             budget,
         )?,
-        Choice::ManaSource(id) => policy.choose(
-            &view,
+        Choice::ManaSource(id) => choose(
             Prompt::Mana(&game.mana_prompt(actor, id).map_err(|e| e.to_string())?),
             budget,
         )?,
-        Choice::TargetedCast(id) => policy.choose(
-            &view,
+        Choice::TargetedCast(id) => choose(
             Prompt::TargetedCast(&game.cast_prompt(actor, id).map_err(|e| e.to_string())?),
             budget,
         )?,
-        Choice::CreatureCast(id) => policy.choose(
-            &view,
+        Choice::CreatureCast(id) => choose(
             Prompt::CreatureCast(
                 &game
-                    .creature_cast_prompt(actor, id)
+                    .creature_cast_prompt_for_payment(actor, id, announce)
                     .map_err(|e| e.to_string())?,
             ),
             budget,
         )?,
-        Choice::SpellCast(id) => policy.choose(
-            &view,
+        Choice::SpellCast(id) => choose(
             Prompt::SpellCast(
                 &game
-                    .spell_cast_prompt(actor, id)
+                    .spell_cast_prompt_for_payment(actor, id, announce)
                     .map_err(|e| e.to_string())?,
             ),
             budget,
         )?,
         action => action,
-    };
-    let Choice::Action(action) = choice else {
-        return Err("policy did not finish selecting an action".into());
-    };
-    Ok(Decision { actor, action })
+    })
 }
 
 /// Replaces a fixture's scripted choices with bounded autonomous decisions.

@@ -1,4 +1,5 @@
 use mtg_core::{
+    ObjectId,
     Player::{One as A, Two as B},
     Zone,
     game::*,
@@ -113,10 +114,54 @@ fn staged_cast_query_is_private_and_revision_bound_on_the_shared_host() {
                         action: Box::new(announce(payment)),
                         abilities: vec![ability],
                     };
+                    let hidden = before[actor.opponent().index()]
+                        .game
+                        .as_ref()
+                        .unwrap()
+                        .state
+                        .own_hand[0]
+                        .id;
+                    let bad_source = |id| {
+                        vec![ManaUse {
+                            source: id,
+                            mana: Mana::Red,
+                        }]
+                    };
+                    let absent = ObjectId(u64::MAX);
+                    let wrong_source = |source| {
+                        session
+                            .query(frame.revision, actor, query(bad_source(source)))
+                            .unwrap_err()
+                    };
+                    assert_eq!(wrong_source(hidden), wrong_source(absent));
+                    let mut rejected = |source| {
+                        session
+                            .submit(
+                                frame.revision,
+                                actor,
+                                Response::Game(Action::PayWithManaAbilities {
+                                    action: Box::new(announce(draft.available)),
+                                    abilities: bad_source(source),
+                                }),
+                            )
+                            .unwrap_err()
+                    };
+                    assert_eq!(rejected(hidden), rejected(absent));
+                    assert_eq!(session.inspect().unwrap(), before);
                     let invalid = Response::Game(staged([0, 1, 0, 0, 0, 0]));
                     assert!(session.submit(frame.revision, actor, invalid).is_err());
                     assert_eq!(session.inspect().unwrap(), before);
                     let success = staged(draft.available);
+                    assert!(
+                        session
+                            .submit(
+                                frame.revision,
+                                actor.opponent(),
+                                Response::Game(success.clone())
+                            )
+                            .is_err()
+                    );
+                    assert_eq!(session.inspect().unwrap(), before);
                     session
                         .submit(frame.revision, actor, Response::Game(success.clone()))
                         .unwrap();
@@ -137,7 +182,14 @@ fn staged_cast_query_is_private_and_revision_bound_on_the_shared_host() {
                                     && o.tapped)
                         );
                     }
+                    let committed = session.inspect().unwrap();
                     assert!(session.query(frame.revision, actor, query(vec![])).is_err());
+                    assert!(
+                        session
+                            .submit(frame.revision, actor, Response::Game(success))
+                            .is_err()
+                    );
+                    assert_eq!(session.inspect().unwrap(), committed);
                     return;
                 }
                 if let Some(land) = p.lands.first() {

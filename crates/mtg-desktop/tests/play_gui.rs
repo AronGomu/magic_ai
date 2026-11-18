@@ -121,6 +121,7 @@ fn select(h: &mut Harness<'_, PlayApp>, ids: &[ObjectId]) {
 fn native_controls_drive_a_complete_development_match_and_export_a_verified_replay() {
     let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let mut h = harness();
+    let defs = mtg_cards::turn_scenario_definitions();
     let mut mulligan = false;
     let mut decisions = 0;
     let mut captured = false;
@@ -199,27 +200,34 @@ fn native_controls_drive_a_complete_development_match_and_export_a_verified_repl
                     capture(&mut h, "board");
                     captured = true;
                 }
-                if let Some(id) = p.creature_spells.first() {
-                    click(&mut h, &format!("Cast creature: {}", name(*id)));
-                } else if let Some(id) = p.lands.first() {
+                if let Some(id) = p.lands.first() {
                     click(&mut h, &format!("Play {}", name(*id)));
-                } else if view.turn.as_ref().is_some_and(|t| {
-                    t.active == Player::One
-                        && matches!(t.step, Step::PrecombatMain | Step::PostcombatMain)
-                }) && !p.mana_sources.is_empty()
-                {
-                    click(&mut h, &format!("Mana: {}", name(p.mana_sources[0])));
+                } else if let Some(id) = p.creature_spells.iter().find(|id| {
+                    let mut available = view.mana[Player::One.index()];
+                    available[Mana::Green.index()] += u16::try_from(p.mana_sources.len()).unwrap();
+                    defs[&name(**id)]
+                        .mana_cost()
+                        .is_some_and(|cost| cost.mana_payment(available).is_some())
+                }) {
+                    click(&mut h, &format!("Cast creature: {}", name(*id)));
                 } else {
                     click(&mut h, "Pass priority");
                 }
             }
-            Prompt::Mana(_) => click(&mut h, "Add Green"),
-            Prompt::CreatureCast(_) => {
-                if creature_casts == 0 {
-                    capture(&mut h, "payment");
+            Prompt::CreatureCast(_) => click(&mut h, "Cast spell"),
+            Prompt::ManaPayment(p) => {
+                if p.cost.mana_payment(p.available).is_some() {
+                    if creature_casts == 0 {
+                        capture(&mut h, "payment");
+                    }
+                    creature_casts += 1;
+                    click(&mut h, "Confirm payment");
+                } else {
+                    click(
+                        &mut h,
+                        &format!("Forest (#{}): Add Green", p.mana_sources[0].source.0),
+                    );
                 }
-                creature_casts += 1;
-                click(&mut h, "Cast spell");
             }
             Prompt::Turn(TurnPrompt::Attackers(p)) => {
                 select(&mut h, &p.candidates);

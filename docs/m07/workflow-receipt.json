@@ -1,0 +1,115 @@
+{
+  "ticket": "M07",
+  "base_commit": "14c9ba5ae9de2c2723330423a9c3e18f3d95cacd",
+  "crates_tree": "83aa59a7063c3850ef8aad9d3a3e88fd03f4d97d",
+  "cargo_lock_sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+  "engine_source_hash": "abe3314332db668beadc43d7353632dc0acaa29e167805d740cc5d2b58eb951d",
+  "replay_schema": 53,
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/m07-workflows-14c9ba5a/final",
+  "build": {
+    "target_dir": "/home/aron/Projects/Magic_AI/target",
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "release_probe": "flock -n <lock> true",
+    "release_probe_exit": 0,
+    "release_log_sha256": "0d07d41c00efd8fdedd37ecc9d1a3ecf1d1a24b1dbc9abba59462b3ec027eca7"
+  },
+  "isolation": {
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XDG_RUNTIME_DIR"
+    ],
+    "headless": "Rust tests and desktop worker subprocess IPC",
+    "app_local": "Isolated egui context and AccessKit events. Offscreen test snapshots used WGPU_BACKEND=vulkan without a display surface. No host windows or global input."
+  },
+  "checks": {
+    "fmt": {
+      "command": "cargo fmt --all --check",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clippy": {
+      "command": "cargo clippy --locked --offline --workspace --all-targets --features mtg-desktop/gui-tests -- -D warnings",
+      "exit": 0,
+      "log_sha256": "6ccdf83d2b6aa9c459d1f03cf7e0b5f74532833987db3232d09425bdca447a20"
+    },
+    "focused-host": {
+      "command": "cargo test --locked --offline --no-fail-fast -p mtg-runner --lib --test m07_workflows --test m07_session --test policy_routing --test m04_attachment_session --test mana",
+      "exit": 0,
+      "log_sha256": "5e54a22a5009d12aab135096d48cbba389f42c8860603cba736fc4e000cf810c",
+      "passed": 16,
+      "ignored": 0
+    },
+    "session": {
+      "command": "cargo test --locked --offline -p mtg-runner --test session both_human_seats_finish_matches_with_mulligans_sideboarding_and_identical_bot_choices",
+      "exit": 0,
+      "log_sha256": "ea6d804b90b1f812f6eec8c0b0ed3562577f43ae7fa983f15d2cea4a0686a563",
+      "passed": 1,
+      "ignored": 0
+    },
+    "desktop": {
+      "command": "cargo test --locked --offline --no-fail-fast -p mtg-desktop --features gui-tests --test m05_live --test m03b --test process_shutdown",
+      "exit": 0,
+      "log_sha256": "2f4f36abe19f6ae3e6591cf72b18b5ffed057ace5bd961b86b06c8ad6a81b7db",
+      "passed": 15,
+      "ignored": 8
+    },
+    "app-local": {
+      "command": "cargo test --locked --offline -p mtg-desktop --features gui-tests --test m03b_live seeded_paid_siege_play_form_stages_undoes_and_commits_exact_cast",
+      "exit": 0,
+      "log_sha256": "3fc098f9b344ac600884aed88360fcbe854e15b8f83a7db02be9e24f502a23e1",
+      "passed": 1,
+      "ignored": 0
+    },
+    "engine": {
+      "command": "cargo test --locked --offline -p mtg-core -p mtg-policy",
+      "exit": 0,
+      "log_sha256": "00b01db493595559406de228bfc0ce8af8494d788cd10e5704cab66ef73020cb",
+      "passed": 329,
+      "ignored": 0
+    },
+    "replay": {
+      "command": "cargo test --locked --offline -p mtg-replay --test m07_payment --test m04_attachments",
+      "exit": 0,
+      "log_sha256": "c57c98f6a4290948895eb2eb47117fb767a60f91d0935800bb08cb81648e1952",
+      "passed": 4,
+      "ignored": 0
+    },
+    "self-play": {
+      "command": "cargo test --locked --offline -p mtg-runner --test self_play",
+      "exit": 0,
+      "log_sha256": "ccb01e54c7693b4af96740f678b44b86e017d52d1188a5c50dd83270ac40b7f9",
+      "passed": 27,
+      "ignored": 0
+    },
+    "play-gui": {
+      "command": "cargo test --locked --offline -p mtg-desktop --features gui-tests --test play_gui -- --test-threads=1",
+      "exit": 0,
+      "log_sha256": "be1ea6cf5d81d59a862ce8a14c1ff739094fc0b919f040aa8d1950a82650f3a4",
+      "passed": 3,
+      "ignored": 0
+    }
+  },
+  "evidence": {
+    "actor_privacy": "Opposing seat cannot query or submit. Hidden and absent source guesses produce the same error. Opposing observation stays unchanged throughout the draft.",
+    "desktop": "Back and Undo discard projected funding. Stale queries/submits, repeated sources and invalid allocations leave the frame and accepted draft intact. Confirmation commits one revision.",
+    "bot": "Original fixtures exercise a funded creature cast, Class level, and successful or declined counter-unless-pay. The resolution recordings verify both perspectives.",
+    "artefact_sha256": {
+      "original-bot-payment-1.json": "8c140cae047c085423d6c9c7f89aa13a445077cc8e1395c0459ddc03a1fd2b86",
+      "original-bot-payment-2.json": "247d491f9e009fc715ff21578688d41c03c953079061c5d47ef23aa730fab613",
+      "resolution-first-then-second.json": "55ba358e5807466c6bbb66945faebd6a55b727d978a186c51a025d5e1f861fb4",
+      "resolution-second-then-first.json": "02c7daf277427ea58e350ee31cfccdb43e64c133ec7fab95845e69108420410a",
+      "original-bot-payment-definitions.json": "1c7779c407f2562bc3f1be00682a4c73f9086c844fbb4101fd94151ae7de5ce5",
+      "replay-definitions.json": "87fbd47066c8396863e428201acb3222db5da1a5a92a0e629304c64686c584e8",
+      "offscreen/payment.png": "36558a6da5f88bfd274c4a086c31a3f63432475e7a2a6ab11cfe171b1108cfa6",
+      "offscreen/completed-match.json": "aa6d0763da60d54a9709e891999cc7c9931070534baba6766f6af77a58a03dfa",
+      "offscreen/match-inputs.json": "5fc3d6c919724f0f8d17d5cadd6f68d58f9826af7a873db0747388f17582efa2"
+    }
+  },
+  "superseded_attempts": {
+    "host.log": "Caught search budget exhaustion and old separate-action assertions. Final focused, Session and self-play checks cover the corrections.",
+    "play-gui-parallel.log": "ShutdownGuard cancelled another test worker in the same process. The full app-local suite passed with one test thread."
+  },
+  "qualification": "Partial M07 workflow coverage. Full modifiers, the remaining staged desktop and bot forms, host-window acceptance, and whole-card and deck qualification remain open."
+}
