@@ -1,0 +1,5 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running tests/veil_session.rs (target/debug/deps/veil_session-ce377decf4fec362)
+
+running 1 test
+test veil_both_human_seats_target_protected_spells_and_rejections_preserve_verified_replay ... 

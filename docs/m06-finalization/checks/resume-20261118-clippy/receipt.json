@@ -1,0 +1,26 @@
+{
+  "command": [
+    "cargo",
+    "clippy",
+    "--locked",
+    "--offline",
+    "-j",
+    "1",
+    "-p",
+    "mtg-replay",
+    "-p",
+    "mtg-runner",
+    "--test",
+    "m06_runtime",
+    "--test",
+    "veil_session",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794974445.3487093,
+  "source_manifest_sha256": "89ae5bdb8031a4ff79058956479f5d8e3475328603488b5a4ddeba2a27ea904f",
+  "log_sha256": "e64f67600ab60e2093a406dde7f239df89bc2c8c13dbfe990fa73d7eb3ab3226",
+  "binaries": {}
+}

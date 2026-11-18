@@ -1,0 +1,26 @@
+{
+  "command": [
+    "env",
+    "-u",
+    "MAGIC_M06_RUNTIME_OUTPUT",
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "-j",
+    "1",
+    "-p",
+    "mtg-replay",
+    "--test",
+    "m06_runtime",
+    "--",
+    "--test-threads=1"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794974443.0996528,
+  "source_manifest_sha256": "89ae5bdb8031a4ff79058956479f5d8e3475328603488b5a4ddeba2a27ea904f",
+  "log_sha256": "515e424443694a87944added01604a0d023ccb800101e5f2f3997bca719a335c",
+  "binaries": {
+    "artifacts/m06-integration/resume-20261118-m06-runtime/binaries/debug/deps/m06_runtime-c5d0f41a747de178": "efcac6c1f9d754b433c4c2d859c5da2ff6686ec978ba539c0b6f296553db7655"
+  }
+}

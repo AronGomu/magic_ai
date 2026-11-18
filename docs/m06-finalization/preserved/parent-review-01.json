@@ -1,0 +1,203 @@
+{
+  "runtime": {
+    "exact_runtime_intermediate": true,
+    "seats": 2,
+    "checkpoints_per_seat": 5,
+    "ordinary_replay_schema": 43,
+    "original_translation_credit": 0,
+    "card_qualification_credit": 0,
+    "native_receipt_sha256": "ff99eccc5adf86964c2b325346f03467e263fa2a99c4bdb332625c01b8867a17",
+    "rust_receipt_sha256": "34cd426add3cae4c6fad5780aa6a59b727d888b9a130d4b8c45c8927635f49a6",
+    "rust_result_receipt_sha256": "6acf5e04d6e5d272fe78d09a258a5ef113b6daade17ea8c91a0f5d539f06b19e"
+  },
+  "mirrors": {
+    "cases": [
+      {
+        "family": "control",
+        "case": "drakeExchange.json",
+        "equal": true,
+        "native_receipt_sha256": "54331d557b6c079207012c9d1ed1ad28b005e2ea6d902240d76d503e99cdadb5",
+        "input_sha256": "8ba06d253d71c1515e1eecb6bde8fa46f378957ff28f9ed163d9859c2202f785",
+        "recording_sha256": "25747a3aee314c6469297ff11a4324dc24a3653a51f47425114474d83282050f"
+      },
+      {
+        "family": "control",
+        "case": "drakeNoCandidates.json",
+        "equal": true,
+        "native_receipt_sha256": "54331d557b6c079207012c9d1ed1ad28b005e2ea6d902240d76d503e99cdadb5",
+        "input_sha256": "eea6a5338705519e1fd6d41a05e384ae1bd269ec3927a49f07a254bd739a65f7",
+        "recording_sha256": "808bbd8dbd87fe15eab5308f758d22d6163a382e566be744698525d160e9535d"
+      },
+      {
+        "family": "control",
+        "case": "drakeNoTarget.json",
+        "equal": true,
+        "native_receipt_sha256": "54331d557b6c079207012c9d1ed1ad28b005e2ea6d902240d76d503e99cdadb5",
+        "input_sha256": "44e0aa5ebde99a925a0e611a63576a432d1804a0885ce54356b56479a9e09c5d",
+        "recording_sha256": "d7112eec03299615cbef03117e89ed4f652187f858aab42c5b2dc1e626dd2233"
+      },
+      {
+        "family": "control",
+        "case": "drakeSourceDies.json",
+        "equal": true,
+        "native_receipt_sha256": "54331d557b6c079207012c9d1ed1ad28b005e2ea6d902240d76d503e99cdadb5",
+        "input_sha256": "e108b4ca02e992217f053a4be2a437f83fcdf781f179bfd58f0ede9ec77311ae",
+        "recording_sha256": "101287a67b22beb4fa7a3095a3136188664060d1825afeb13132d24ad43a3273"
+      },
+      {
+        "family": "control",
+        "case": "drakeStifled.json",
+        "equal": true,
+        "native_receipt_sha256": "54331d557b6c079207012c9d1ed1ad28b005e2ea6d902240d76d503e99cdadb5",
+        "input_sha256": "04e83b390e057676ed35bac6a2d5e57af34880d3139559cc6c3ff29d856c8dad",
+        "recording_sha256": "f5e6938e61d57a493755ac78ea6a5ab79e659bc85c6ce12894e0f87719df0e7c"
+      },
+      {
+        "family": "control",
+        "case": "drakeTargetDies.json",
+        "equal": true,
+        "native_receipt_sha256": "54331d557b6c079207012c9d1ed1ad28b005e2ea6d902240d76d503e99cdadb5",
+        "input_sha256": "775d5dc697eb11f0e9e356393c8176c71a3ec77026f24e91bea8d866fe0a087c",
+        "recording_sha256": "38363bde8fc25b6264f0c457c03cf20af8ff288d4c92089e8028e3cb3e6acd9a"
+      },
+      {
+        "family": "control",
+        "case": "orbDoesNotStopTalent.json",
+        "equal": true,
+        "native_receipt_sha256": "54331d557b6c079207012c9d1ed1ad28b005e2ea6d902240d76d503e99cdadb5",
+        "input_sha256": "d496e78788e1adc8878c3c98fbbbe2ea2ab084d41eb389d3217f576e1beab51e",
+        "recording_sha256": "156fdafe8ae6022339791177f2e500994905c6b50b24993cfd552ca2404d6bfc"
+      },
+      {
+        "family": "control",
+        "case": "orbRemovedAfterEntry.json",
+        "equal": true,
+        "native_receipt_sha256": "54331d557b6c079207012c9d1ed1ad28b005e2ea6d902240d76d503e99cdadb5",
+        "input_sha256": "fb0104346fcd071bec9714f4b74a1942703953665f836ef6af1d6cbe2f70f5a4",
+        "recording_sha256": "2904dc5688588f1bfe678bc1a68a411374d262155f369f5b4c41207034acd935"
+      },
+      {
+        "family": "control",
+        "case": "orbRemovedBeforeEntry.json",
+        "equal": true,
+        "native_receipt_sha256": "54331d557b6c079207012c9d1ed1ad28b005e2ea6d902240d76d503e99cdadb5",
+        "input_sha256": "25cb98abb2798d49a69c930f410c5e71f4c599fc2f28d3a77c2263d46a43bb9f",
+        "recording_sha256": "2c4443ad5ed122de0b14616d4c5dc58b2d69d414e6b8e5aacdbb67e5e6f6b723"
+      },
+      {
+        "family": "control",
+        "case": "orbSuppressesOpponent.json",
+        "equal": true,
+        "native_receipt_sha256": "54331d557b6c079207012c9d1ed1ad28b005e2ea6d902240d76d503e99cdadb5",
+        "input_sha256": "69ad06a19389ce6aba2d580dc3bddf83fcb96602efbda4a7b9f608ccfa2106ba",
+        "recording_sha256": "3b9675fc7b51e7c2ee8af5aec86e23d00bf134e3165e782db977d5d6afd52876"
+      },
+      {
+        "family": "control",
+        "case": "orbSuppressesOwn.json",
+        "equal": true,
+        "native_receipt_sha256": "54331d557b6c079207012c9d1ed1ad28b005e2ea6d902240d76d503e99cdadb5",
+        "input_sha256": "357359d118f1f06ce1d821940f93e3ad1e95683804b952e2785eb1e1b22e2057",
+        "recording_sha256": "4eb38f6656e7ab547a756389ea5dc65af6236ae714ffc9ec6c0fcb2a9dbee999"
+      },
+      {
+        "family": "talent",
+        "case": "talentEntry.json",
+        "equal": true,
+        "native_receipt_sha256": "39354fe38d2318c00d0e53b327ab366103c9b43844dce89ea17afa35098e6bca",
+        "input_sha256": "b4697cac33acf87485b102dc3c94345efe9f437625165b8d11d74944634a2919",
+        "recording_sha256": "2dd963422e2f16f3cac1ecab90dec43805bc2d46c08f9b28dec8afd97134a25a"
+      },
+      {
+        "family": "talent",
+        "case": "talentEntryStifled.json",
+        "equal": true,
+        "native_receipt_sha256": "39354fe38d2318c00d0e53b327ab366103c9b43844dce89ea17afa35098e6bca",
+        "input_sha256": "44ec1afa2252d14204605939511628e16e15726391277628c8f383ffa697851b",
+        "recording_sha256": "85afd2f90f2dbac662d292f6481fb7978fd37fb94b6410552f71f2ca869a6334"
+      },
+      {
+        "family": "talent",
+        "case": "talentLevelStifled.json",
+        "equal": true,
+        "native_receipt_sha256": "39354fe38d2318c00d0e53b327ab366103c9b43844dce89ea17afa35098e6bca",
+        "input_sha256": "e5224817640deb45f07311921016cbb10a5edb0b735e5b3c695129e50c48cc37",
+        "recording_sha256": "1eca6279f85efb8a39c763ef1f90854633774a3658ca48f2ce282debda470fd9"
+      },
+      {
+        "family": "talent",
+        "case": "talentLevelThree.json",
+        "equal": true,
+        "native_receipt_sha256": "39354fe38d2318c00d0e53b327ab366103c9b43844dce89ea17afa35098e6bca",
+        "input_sha256": "c199167941d5e82254fd06cb4a426894301ed060410899ff7f6ea5d12c5f0f53",
+        "recording_sha256": "67cdd68dd3eb23fac3d65d1ef51cbb01b27027af43c9cf568192f8ae8c499e46"
+      },
+      {
+        "family": "talent",
+        "case": "talentReturn.json",
+        "equal": true,
+        "native_receipt_sha256": "39354fe38d2318c00d0e53b327ab366103c9b43844dce89ea17afa35098e6bca",
+        "input_sha256": "acfe5da1cdc6f56fc12507486871af38773b21ddca6fae6350bfd955d6d81fcc",
+        "recording_sha256": "a0510879fb26486d9e10f42ebac153419b3d82605b3bd9fa615f3aacf5e566cc"
+      },
+      {
+        "family": "talent",
+        "case": "talentReturnStifled.json",
+        "equal": true,
+        "native_receipt_sha256": "39354fe38d2318c00d0e53b327ab366103c9b43844dce89ea17afa35098e6bca",
+        "input_sha256": "90b4415308e4e6bfaa01ce6c62a17a9c02218c29a3b79ee53f054567e6f0c377",
+        "recording_sha256": "1413dfd211cb515ee5045134199aec5c261fc9f6bf37c5508a58ebbc6cf2a367"
+      },
+      {
+        "family": "cutter",
+        "case": "cutterAttach.json",
+        "equal": true,
+        "native_receipt_sha256": "8818778c3a2f3ca2d89cf0d4ea395e24827aa0e27eeb6354dae09915959550fe",
+        "input_sha256": "6ea55aa662eb368a4df228ffb2bb192f464b207b8321a22c2181d04bf74ea12a",
+        "recording_sha256": "ddbff1988ace55d3660513f1643b53b78e39b7b8df4a9eb2bfa73f67d25a3c29"
+      },
+      {
+        "family": "cutter",
+        "case": "cutterBounceToken.json",
+        "equal": true,
+        "native_receipt_sha256": "8818778c3a2f3ca2d89cf0d4ea395e24827aa0e27eeb6354dae09915959550fe",
+        "input_sha256": "00a6bc0e1e2b35d63f020d569d9cb14064232c78c1245e684454dc9cc54983f7",
+        "recording_sha256": "30a2faeb88deeea6d3ef3e74ab0103dba212684d55fffd6a230e475a123787fa"
+      },
+      {
+        "family": "cutter",
+        "case": "cutterDecline.json",
+        "equal": true,
+        "native_receipt_sha256": "8818778c3a2f3ca2d89cf0d4ea395e24827aa0e27eeb6354dae09915959550fe",
+        "input_sha256": "67fe1d026652e74c8f0f9a2768acc3eff9c3cad082970dd8fff5df1596c00590",
+        "recording_sha256": "13013d095343fd76e8b9f5757b3232dbd73e80181b5956ca13a1744647457036"
+      },
+      {
+        "family": "cutter",
+        "case": "cutterEquip.json",
+        "equal": true,
+        "native_receipt_sha256": "8818778c3a2f3ca2d89cf0d4ea395e24827aa0e27eeb6354dae09915959550fe",
+        "input_sha256": "9be6c99c57e574877a071eb859b27be40c424cab5f4901dc4f27add8e862aa26",
+        "recording_sha256": "901fa16795e11e89144b98b8d7d8783c07e45a806547d7f1cb9af3467baab8f0"
+      },
+      {
+        "family": "cutter",
+        "case": "cutterProwess.json",
+        "equal": true,
+        "native_receipt_sha256": "8818778c3a2f3ca2d89cf0d4ea395e24827aa0e27eeb6354dae09915959550fe",
+        "input_sha256": "e1cb86ed53dda2bb975733a83670f64eccff84d2183c664230b4600f8cae1a8f",
+        "recording_sha256": "73445202342a9bd93c21e995f100e60998958dc40782f251ece2346935cc55a6"
+      },
+      {
+        "family": "cutter",
+        "case": "cutterStifled.json",
+        "equal": true,
+        "native_receipt_sha256": "8818778c3a2f3ca2d89cf0d4ea395e24827aa0e27eeb6354dae09915959550fe",
+        "input_sha256": "1d9417f5823c2cab7b582b0636a23173a59d71e1eb62160ae3716ce8e472c316",
+        "recording_sha256": "c7703482c62aaa03d5f3e058740ba84e0510d127e190de7ccc5142e6cdcc20c9"
+      }
+    ],
+    "qualification_credit": 0,
+    "scope": "Existing bounded real-card projections and intermediate callbacks; not full lifecycle/original closure"
+  }
+}

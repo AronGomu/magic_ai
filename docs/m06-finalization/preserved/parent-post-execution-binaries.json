@@ -1,0 +1,33 @@
+{
+  "capture": "Post-execution binary capture only; no parent pre-attempt inventory supplied. Parent command exited 101 after Veil Session SIGTERM, not a complete pass.",
+  "binaries": {
+    "target/debug/deps/m01_targeting-7444bbef24e625d9": {
+      "copy": "artifacts/m06-integration/post-review-parent-capture/m01_targeting-7444bbef24e625d9",
+      "sha256": "06021ed922129e0d4368f188be84565987aa0e44c4d4f9c82008a9f477c42f22"
+    },
+    "target/debug/deps/m02_countering-a85c43a79cf24be1": {
+      "copy": "artifacts/m06-integration/post-review-parent-capture/m02_countering-a85c43a79cf24be1",
+      "sha256": "d31d82050ada24c18072f46245cc5654745e155e8d7f9092f656737b731cc5fd"
+    },
+    "target/debug/deps/veil-a4e77e11520907fd": {
+      "copy": "artifacts/m06-integration/post-review-parent-capture/veil-a4e77e11520907fd",
+      "sha256": "a8c99d01b25e070439697f29fd59c265d513e4ee9881bccfb198f8377999a463"
+    },
+    "target/debug/deps/m01_session-bc694db159383aef": {
+      "copy": "artifacts/m06-integration/post-review-parent-capture/m01_session-bc694db159383aef",
+      "sha256": "f8fbec8e684757aef9f5c556f85b31806855bc34aff0af4bae6bbbcadd2154dc"
+    },
+    "target/debug/deps/m02_session-5bf7f2f02436224b": {
+      "copy": "artifacts/m06-integration/post-review-parent-capture/m02_session-5bf7f2f02436224b",
+      "sha256": "ef7e0a78f4a438f860dba0add5c783f140efbb7b34aae338bb5b7a00747fa1f3"
+    },
+    "target/debug/deps/r02-0c0dc6da23f2dc1a": {
+      "copy": "artifacts/m06-integration/post-review-parent-capture/r02-0c0dc6da23f2dc1a",
+      "sha256": "bdfd4d0930fb09663ebbae0622165154e62a6d7515b1ef9f722c9a839212e743"
+    },
+    "target/debug/deps/veil_session-ce377decf4fec362": {
+      "copy": "artifacts/m06-integration/post-review-parent-capture/veil_session-ce377decf4fec362",
+      "sha256": "6372379e57a10e6a31bd3253c62a66822a126c72c7293f04a0311e9089944b02"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "-j",
+    "1",
+    "-p",
+    "mtg-runner",
+    "--test",
+    "veil_session",
+    "--",
+    "--test-threads=1"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794974410.9173172,
+  "source_manifest_sha256": "fb971273c622c5de051e80f9fe7c4fb2961b3f57ea3b07e0bdbcf83229c4fc9f",
+  "log_sha256": "c093ed1d485559b93cae0ae422e63721cd15ad1a3b95fbc3712e2923f16fe064",
+  "binaries": {
+    "artifacts/m06-integration/resume-20261118-veil-session/binaries/debug/deps/veil_session-ce377decf4fec362": "6372379e57a10e6a31bd3253c62a66822a126c72c7293f04a0311e9089944b02"
+  }
+}

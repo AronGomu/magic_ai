@@ -1,0 +1,199 @@
+{
+  "resumed_from": "7247ee660c621107ac68b29a3771f1d48ccb126e",
+  "production_commit": "2db55440a772632262186a6ac8528ec07f6b6811",
+  "parent_test_commit": "ae662d3c019cf9650f2031037954a25204bfbb15",
+  "evidence_root": "/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration",
+  "checks": [
+    {
+      "attempt": "resume-20261118-veil-session",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "veil_session",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "finished_at": 1794974410.9173172,
+      "source_manifest_sha256": "fb971273c622c5de051e80f9fe7c4fb2961b3f57ea3b07e0bdbcf83229c4fc9f",
+      "log_sha256": "c093ed1d485559b93cae0ae422e63721cd15ad1a3b95fbc3712e2923f16fe064",
+      "binaries": {
+        "artifacts/m06-integration/resume-20261118-veil-session/binaries/debug/deps/veil_session-ce377decf4fec362": "6372379e57a10e6a31bd3253c62a66822a126c72c7293f04a0311e9089944b02"
+      }
+    },
+    {
+      "attempt": "resume-20261118-schema-tooling",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_m01_source_manifest.py"
+      ],
+      "exit_code": 0,
+      "finished_at": 1794973833.807077,
+      "source_manifest_sha256": "fb971273c622c5de051e80f9fe7c4fb2961b3f57ea3b07e0bdbcf83229c4fc9f",
+      "log_sha256": "64c0d05846a892805230c3c008d74072cc915ae42176d6cb416f1a2e82ed2e76",
+      "binaries": {}
+    },
+    {
+      "attempt": "resume-20261118-r02-schema",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_r02_recording_schema.py"
+      ],
+      "exit_code": 0,
+      "finished_at": 1794973834.6341083,
+      "source_manifest_sha256": "fb971273c622c5de051e80f9fe7c4fb2961b3f57ea3b07e0bdbcf83229c4fc9f",
+      "log_sha256": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da",
+      "binaries": {}
+    },
+    {
+      "attempt": "resume-20261118-m06-runtime",
+      "command": [
+        "env",
+        "-u",
+        "MAGIC_M06_RUNTIME_OUTPUT",
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-replay",
+        "--test",
+        "m06_runtime",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "finished_at": 1794974443.0996528,
+      "source_manifest_sha256": "89ae5bdb8031a4ff79058956479f5d8e3475328603488b5a4ddeba2a27ea904f",
+      "log_sha256": "515e424443694a87944added01604a0d023ccb800101e5f2f3997bca719a335c",
+      "binaries": {
+        "artifacts/m06-integration/resume-20261118-m06-runtime/binaries/debug/deps/m06_runtime-c5d0f41a747de178": "efcac6c1f9d754b433c4c2d859c5da2ff6686ec978ba539c0b6f296553db7655"
+      }
+    },
+    {
+      "attempt": "resume-20261118-fmt",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "finished_at": 1794974444.3993032,
+      "source_manifest_sha256": "89ae5bdb8031a4ff79058956479f5d8e3475328603488b5a4ddeba2a27ea904f",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "binaries": {}
+    },
+    {
+      "attempt": "resume-20261118-clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-replay",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "m06_runtime",
+        "--test",
+        "veil_session",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "finished_at": 1794974445.3487093,
+      "source_manifest_sha256": "89ae5bdb8031a4ff79058956479f5d8e3475328603488b5a4ddeba2a27ea904f",
+      "log_sha256": "e64f67600ab60e2093a406dde7f239df89bc2c8c13dbfe990fa73d7eb3ab3226",
+      "binaries": {}
+    }
+  ],
+  "parent_combined_command": {
+    "status": "interrupted, not a complete pass",
+    "exit_code": 101,
+    "exit_code_source": "parent handoff; original log confirms SIGTERM",
+    "completed_tests": 7,
+    "command_verbatim": null
+  },
+  "prior_worker_veil": {
+    "status": "user-interrupted, not passed",
+    "exit_code": null,
+    "machine_completion_receipt_present": false
+  },
+  "prior_native_scope": "Parent independently passed runtime+23 mirrors+14 integrity checks before the eight test-only source corrections. No unchanged Java run repeated; no old source manifests/recordings resealed.",
+  "review": "bounded parent integration acceptance; final receipt review pending",
+  "full_m06_m03d_card_deck_qualified": false,
+  "files": {
+    "REPORT.md": "518b9f15146b72d379a4614378f3fe89e7c02e59fdd782b6f7830dc5a5a68ce5",
+    "handoff.json": "f309fe8b4a9433e3f953fff6c93718d37fc158f412942aa25a2cafa1bea52475",
+    "source-delta.json": "732556041d897d9d775c16889266263c4bd94da5a4a03f3f950041b6d80cd5a9",
+    "preserved/parent-review-01.json": "33a708e4e1d0aae3601eedf8baa12eeacec7a88362e105b71be0af888687c80b",
+    "preserved/parent-schema-stop.json": "6a505aff4a9d5209f240d7a8e518941fc47dc11a19cee8dba11993f226cad7af",
+    "preserved/parent-schema-tests.log": "7a4432d30f6edfc9eea3a33ecaeaee8e21da7e0e858b8211c1a82f6969b5e3ad",
+    "preserved/worker-interrupted-command.json": "dc50d7a1f225fe7c7e9aee42255ac38610f763a2b7f033ea48b4f9cba02c01b7",
+    "preserved/worker-interrupted-sources.json.gz": "9e797cbcffd2cb9dd8a3627e6aab6ef60145aadf8e029a84cdce5763a19a9533",
+    "preserved/worker-interrupted-output.log": "249c63eb50134265f4f436cb842b6e8ad7000dbf7a7cb17235e20510c843c038",
+    "preserved/parent-post-execution-binaries.json": "81cac3de7f2a3b99840f09f3f01bead8616e1df2d64a69924f4dcb365fb15eeb",
+    "tool-source/tools/test_m01_source_manifest.py": "e5d5c4eed7907827d19c796655ce2ebcffaf9d2978116f9b58978a7ede81de51",
+    "tool-source/tools/test_r02_recording_schema.py": "39e122275dc85743b8e6ead804c04a797ddc2b613c502e519de033ad25add25e",
+    "tool-source/tools/verify_r02_complete.py": "8cc32d013df871624d736a6f94f30a687578ba96a1806625f362dcff2811dbee",
+    "test-source/crates/mtg-runner/tests/m01_session.rs": "1855550df45ebd303889a5bf8a8de22e741462f3e57fced21d30e25e9037c8da",
+    "test-source/crates/mtg-runner/tests/m02_session.rs": "c60860c3e5c35a85a2a574416abd1ba628b6351eec33f32885a527dc27c90570",
+    "test-source/crates/mtg-runner/tests/r02.rs": "e72fcff1a3927d368b9e396a58c041ebfe804bbc3a8e0c997f96f3b6690f97a3",
+    "test-source/crates/mtg-runner/tests/veil_session.rs": "e047a860dc33db96c72822a70fd30fc37ed6928cb84e8fc44dbae0f15e7fa252",
+    "test-source/crates/mtg-replay/tests/m01_targeting.rs": "10ceb1131747531b9f5b164b27cca0ea1f1353f02ffb54357cb4dae47fb6cbcd",
+    "test-source/crates/mtg-replay/tests/m02_countering.rs": "1d1f98373509d4a69d4c802695fea5eba38b04af310da3c94e0ec59b231a5e73",
+    "test-source/crates/mtg-replay/tests/m06_runtime.rs": "3a0a9cfe65a78e30500da84b372e44144a455b2480a40d67ef813b05b18f7e8c",
+    "test-source/crates/mtg-replay/tests/veil.rs": "bfb34c8254c1d2321879c4404d4237b2aee58b33df454458f02603a3a871ea8a",
+    "checks/resume-20261118-veil-session/command.json": "7e14a67c532fb5576112d51717b70ba74f2a23fb316232d00c8b02b0cbaf110e",
+    "checks/resume-20261118-veil-session/receipt.json": "567f062abdedd1698ecbe607c8e9a72637d6b4275f826e83cca9aaa93137caa9",
+    "checks/resume-20261118-veil-session/output.log": "c093ed1d485559b93cae0ae422e63721cd15ad1a3b95fbc3712e2923f16fe064",
+    "checks/resume-20261118-veil-session/sources.json.gz": "07eaee378304c131de36f12ce20b7a1de78db203a192419fa3eedd345d3ce31d",
+    "checks/resume-20261118-schema-tooling/command.json": "a7e2c3a87a7e5d9a9eedeb0b67f4da9135d9589eef7c1b934cb7952a21991430",
+    "checks/resume-20261118-schema-tooling/receipt.json": "b315551a4339f51c6949477f080983b99781240cb45548f70dd7b0098910176a",
+    "checks/resume-20261118-schema-tooling/output.log": "64c0d05846a892805230c3c008d74072cc915ae42176d6cb416f1a2e82ed2e76",
+    "checks/resume-20261118-schema-tooling/sources.json.gz": "07eaee378304c131de36f12ce20b7a1de78db203a192419fa3eedd345d3ce31d",
+    "checks/resume-20261118-r02-schema/command.json": "30027ecceb7406447a6233cd1a9acccc5954f13260d2bcc8d9a927c84c64a514",
+    "checks/resume-20261118-r02-schema/receipt.json": "666e2c3183b0d82f1e8a445ff020a9da1112a8ee057a01107c0d7dfec7e2ad01",
+    "checks/resume-20261118-r02-schema/output.log": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da",
+    "checks/resume-20261118-r02-schema/sources.json.gz": "07eaee378304c131de36f12ce20b7a1de78db203a192419fa3eedd345d3ce31d",
+    "checks/resume-20261118-m06-runtime/command.json": "d2eea322565cd763f39374de1114070d24f85cb7a53eea47459b82c179283a41",
+    "checks/resume-20261118-m06-runtime/receipt.json": "d52df1bf8d003e39a01e4651e92cb6e965967f4252ba18cc0b862ebb65955c3f",
+    "checks/resume-20261118-m06-runtime/output.log": "515e424443694a87944added01604a0d023ccb800101e5f2f3997bca719a335c",
+    "checks/resume-20261118-m06-runtime/sources.json.gz": "904e12e5d2fc7585e97e7225cad1eb80026cde9b368558cbdd81d20c467bcd11",
+    "checks/resume-20261118-fmt/command.json": "9c434aedc4b26fca9ece591ccc1bf50f9d09c53857617f1e68ec6f7563d90f78",
+    "checks/resume-20261118-fmt/receipt.json": "510deefd438c1f00bbcda11f0ae6a219831d98db1802b76610fe52a17cea8af1",
+    "checks/resume-20261118-fmt/output.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checks/resume-20261118-fmt/sources.json.gz": "904e12e5d2fc7585e97e7225cad1eb80026cde9b368558cbdd81d20c467bcd11",
+    "checks/resume-20261118-clippy/command.json": "e85b603a2a26e5c4a6955486e1928034bfec9d48d1e2a8af82bff15f8fbec1a9",
+    "checks/resume-20261118-clippy/receipt.json": "421a198f1b731562ada59d2d9293b7a7c5b1e0efc2dd9f961c338cd495117cf5",
+    "checks/resume-20261118-clippy/output.log": "e64f67600ab60e2093a406dde7f239df89bc2c8c13dbfe990fa73d7eb3ab3226",
+    "checks/resume-20261118-clippy/sources.json.gz": "904e12e5d2fc7585e97e7225cad1eb80026cde9b368558cbdd81d20c467bcd11"
+  }
+}

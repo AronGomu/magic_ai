@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools",
+    "-p",
+    "test_r02_recording_schema.py"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794973834.6341083,
+  "source_manifest_sha256": "fb971273c622c5de051e80f9fe7c4fb2961b3f57ea3b07e0bdbcf83229c4fc9f",
+  "log_sha256": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da",
+  "binaries": {}
+}

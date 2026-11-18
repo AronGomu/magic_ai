@@ -1,0 +1,53 @@
+   Compiling mtg-runner v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-runner)
+   Compiling mtg-replay v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-replay)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.48s
+     Running tests/m01_targeting.rs (target/debug/deps/m01_targeting-7444bbef24e625d9)
+
+running 1 test
+test m01_response_records_public_grants_and_rejects_tampered_observation_or_decision ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running tests/m02_countering.rs (target/debug/deps/m02_countering-a85c43a79cf24be1)
+
+running 2 tests
+test m02_rejects_actual_prior_schema42_recording_when_supplied ... ok
+test m02_replays_grant_counter_failure_and_ordinary_damage_and_rejects_tampering ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+     Running tests/veil.rs (target/debug/deps/veil-a4e77e11520907fd)
+
+running 1 test
+test veil_full_card_replay_binds_history_and_rejects_observation_tampering ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.89s
+
+     Running tests/m01_session.rs (target/debug/deps/m01_session-bc694db159383aef)
+
+running 1 test
+test m01_both_human_seats_reject_restricted_and_stale_targets_without_affecting_verified_replay ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 71.72s
+
+     Running tests/m02_session.rs (target/debug/deps/m02_session-5bf7f2f02436224b)
+
+running 1 test
+test m02_both_human_seats_target_protected_spells_and_rejections_preserve_verified_replay ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 313.96s
+
+     Running tests/r02.rs (target/debug/deps/r02-0c0dc6da23f2dc1a)
+
+running 1 test
+test mire_falls_real_choices_reject_illegal_inputs_atomically_and_replay_both_branches ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s
+
+     Running tests/veil_session.rs (target/debug/deps/veil_session-ce377decf4fec362)
+
+running 1 test
+test veil_both_human_seats_target_protected_spells_and_rejections_preserve_verified_replay ... error: test failed, to rerun pass `-p mtg-runner --test veil_session`
+
+Caused by:
+  process didn't exit successfully: `/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/target/debug/deps/veil_session-ce377decf4fec362 --test-threads=1` (signal: 15, SIGTERM: termination signal)

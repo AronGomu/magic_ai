@@ -1,0 +1,21 @@
+{
+  "command": [
+    "env",
+    "-u",
+    "MAGIC_M06_RUNTIME_OUTPUT",
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "-j",
+    "1",
+    "-p",
+    "mtg-replay",
+    "--test",
+    "m06_runtime",
+    "--",
+    "--test-threads=1"
+  ],
+  "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6",
+  "started_at": 1794974437.044548
+}
