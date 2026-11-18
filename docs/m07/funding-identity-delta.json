@@ -1,0 +1,29 @@
+{
+  "ticket": "M07",
+  "base_commit": "cbfbf801637643afc8c80b470477215e1103c917",
+  "scope": "funding.rs was the only new production module. Its bytes enter matches::source_hash and worker_process::protocol_identity.",
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/m07-funding-identity-uvK4px",
+  "serial_build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+  "isolation": "Headless Cargo tests, worker IPC and CLI binaries. DISPLAY, WAYLAND_DISPLAY, WAYLAND_SOCKET and XDG_RUNTIME_DIR were unset.",
+  "checks": {
+    "formatting": "cargo fmt --all --check",
+    "match_rejection": "cargo test --locked --offline -p mtg-runner --test matches replay_rejects_tampered_seed_actions_order_results_and_limits -- --exact",
+    "worker_rejection_and_reaping": "cargo test --locked --offline -p mtg-desktop --lib worker_process::tests::stale_generation_and_closed_ipc_cannot_leave_a_running_child -- --exact",
+    "result": "Passed",
+    "log_sha256": "63629893cad16d63172f2204b2ef73d7d95344ca3d05f44c396719c27099d660"
+  },
+  "comment_only_rebuild_probe": {
+    "match_source_hash": {
+      "baseline": "1a848183c5b3d8d620d6aa429dda4ae56a2c8325c78fd091b7bd80d65ba9b051",
+      "edited": "06bbbc4bee8d3f4b558dc6dbc6a6b422d7e640a4819ce82a8ce3252bd2c840a0"
+    },
+    "worker_protocol_identity": {
+      "baseline": "101cb83fd40b3130e9560f420f4d107f3d2af4d382b3246149142ce461ed9234",
+      "edited": "39f573a6283e93977a174f860c692a347650164094e9f5463a51e6f461daf10f",
+      "restored": "101cb83fd40b3130e9560f420f4d107f3d2af4d382b3246149142ce461ed9234"
+    },
+    "old_recording_on_edited_build": "incompatible match recording",
+    "comparison": "The generated match records differed only in match_source_hash. The restored build verified the baseline match again.",
+    "funding_source_restored": true
+  }
+}

@@ -346,6 +346,7 @@ pub(crate) fn source_hash() -> Result<String, String> {
         include_str!("../../mtg-cards/src/lib.rs"),
         include_str!("../../mtg-policy/src/match_play.rs"),
         include_str!("lib.rs"),
+        include_str!("funding.rs"),
         include_str!("../../mtg-policy/src/generalist.rs"),
         include_str!("../../mtg-policy/src/controlled.rs"),
         include_str!("../../mtg-policy/src/decisions.rs"),
