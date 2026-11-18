@@ -107,5 +107,11 @@ The core regression exercises prevention and redirection to the opposing
 player. It verifies the unchanged board views before submission, wrong-seat
 rejection, and the resulting tapped source, damage, spent mana and spell on
 the stack. Logs are in `artifacts/m07-damage-funding-otQm6B/test.log`.
-Session and replay still need this exact damage sequence. The resolution
-suffix boundary remains open.
+The Session fixture casts a spell to establish the replacement effects, then
+exercises prevention and redirection with either seat paying. All four
+recordings reproduced byte for byte. The payer alone receives the prompt,
+wrong-seat and stale submissions leave the pending transaction unchanged,
+and the verifier rejects a substituted replacement answer. The two headless
+test runs and strict runner Clippy are in
+`artifacts/m07-damage-session-NLvh90/test.log`. The resolution suffix boundary
+remains open.

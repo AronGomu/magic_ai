@@ -848,3 +848,175 @@ fn resolution_funding_replacement_through_session_and_replay() {
         }
     }
 }
+
+#[test]
+fn staged_mana_damage_replacement_through_session_and_replay() {
+    for payer in [A, B] {
+        let opponent = payer.opponent();
+        let target = Target::Player(payer);
+        let (mut defs, mut case) = fixture();
+        defs.extend_disjoint(&Definitions::from([
+            (
+                "Ember Safeguard".into(),
+                Definition::Spell {
+                    timing: SpellTiming::Instant,
+                    cost: ManaCost::default(),
+                    instructions: vec![
+                        Instruction::ReplaceDamageUntilEndOfTurn {
+                            target,
+                            kind: DamageReplacementKind::Shield {
+                                remaining: 1,
+                                from_colors: None,
+                            },
+                        },
+                        Instruction::ReplaceDamageUntilEndOfTurn {
+                            target,
+                            kind: DamageReplacementKind::Redirect {
+                                to: Target::Player(opponent),
+                            },
+                        },
+                    ],
+                },
+            ),
+            (
+                "Ember Strike".into(),
+                Definition::Instant {
+                    cost: ManaCost {
+                        required: [0, 0, 0, 2, 0, 0],
+                        ..ManaCost::default()
+                    },
+                    effect: Effect::Damage { amount: 20 },
+                },
+            ),
+        ]))
+        .unwrap();
+        case.name = format!("m07-funding-damage-{payer:?}");
+        case.source.revision = "M07 mandatory mana damage replacement v1".into();
+        case.source.method = "staged_mana_damage_replacement_through_session_and_replay".into();
+        let setup = case.setup.as_mut().unwrap();
+        setup.active = payer;
+        setup.life = [20; 2];
+        setup.objects = [
+            ("Scorch Gauge", Zone::Battlefield),
+            ("Ember Safeguard", Zone::Hand),
+            ("Ember Strike", Zone::Hand),
+        ]
+        .into_iter()
+        .map(|(name, zone)| SetupObject {
+            card: name.into(),
+            owner: payer,
+            zone,
+        })
+        .collect();
+
+        for choice in 0..2 {
+            let mut session = funding_session(&defs, &case);
+            for (revision, actor, action) in [
+                (
+                    0,
+                    payer,
+                    Action::CastSpell {
+                        spell: Id(2),
+                        payment: [0; 6],
+                    },
+                ),
+                (1, payer, Action::Pass),
+                (2, opponent, Action::Pass),
+            ] {
+                session
+                    .submit(revision, actor, Response::Game(action))
+                    .unwrap();
+            }
+            let payment = [0, 0, 0, 2, 0, 0];
+            let cast = Action::Cast {
+                spell: Id(3),
+                target: Target::Player(opponent),
+                payment,
+            };
+            let funding = &ABILITIES[..1];
+            let before = session.inspect().unwrap();
+            let Prompt::ManaPayment(preview) = session
+                .query(
+                    3,
+                    payer,
+                    Query::ManaPayment {
+                        action: Box::new(cast.clone()),
+                        abilities: funding.to_vec(),
+                    },
+                )
+                .unwrap()
+            else {
+                panic!("expected staged payment projection");
+            };
+            assert_eq!(preview.available, payment);
+            assert_eq!(session.inspect().unwrap(), before);
+            session
+                .submit(3, payer, Response::Game(staged(cast, funding)))
+                .unwrap();
+            let waiting = session.inspect().unwrap();
+            let Some(Prompt::Replacement(prompt)) = &waiting[payer.index()].prompt else {
+                panic!("expected a mana damage prompt");
+            };
+            assert!(matches!(prompt.event, ReplacementEvent::Damage { damage }
+                if damage.source == Id(1) && damage.target == target));
+            assert_eq!(prompt.cost, None);
+            assert!(waiting[opponent.index()].prompt.is_none());
+            for actor in [A, B] {
+                assert_eq!(before[actor.index()].game, waiting[actor.index()].game);
+            }
+            let answer = Action::ChooseReplacement {
+                effect: prompt.effects[choice].id,
+            };
+            assert!(
+                session
+                    .submit(3, payer, Response::Game(answer.clone()))
+                    .is_err()
+            );
+            assert!(
+                session
+                    .submit(4, opponent, Response::Game(answer.clone()))
+                    .is_err()
+            );
+            assert_eq!(session.inspect().unwrap(), waiting);
+            session.submit(4, payer, Response::Game(answer)).unwrap();
+            let view = session.observe(payer).unwrap().game.unwrap();
+            assert_eq!(view.state.life[payer.index()], 20);
+            assert_eq!(view.state.life[opponent.index()], 20 - choice as i32);
+            assert_eq!(view.mana[payer.index()], [0; 6]);
+            assert_eq!(view.stack.len(), 1);
+            session
+                .submit(5, payer, Response::Game(Action::Pass))
+                .unwrap();
+            session
+                .submit(6, opponent, Response::Game(Action::Pass))
+                .unwrap();
+
+            let active = session.game.as_ref().unwrap();
+            assert_eq!(active.game.observe(payer).progress, Progress::Winner(payer));
+            let recording = active.log.finish(&active.game, &defs, false, true).unwrap();
+            assert_eq!(
+                recording.checkpoints[4].replacement_prompt.as_ref(),
+                Some(prompt)
+            );
+            assert_eq!(
+                recording.checkpoints[3].observations,
+                recording.checkpoints[4].observations
+            );
+            let bytes = serde_json::to_vec_pretty(&recording).unwrap();
+            rules::verify(&serde_json::from_slice(&bytes).unwrap(), &defs).unwrap();
+            let mut tampered = recording;
+            tampered.case.decisions[4].action = Action::ChooseReplacement {
+                effect: prompt.effects[1 - choice].id,
+            };
+            assert!(rules::verify(&tampered, &defs).is_err());
+            if let Some(root) = std::env::var_os("M07_FUNDING_EVIDENCE_DIR") {
+                let root = std::path::PathBuf::from(root);
+                std::fs::write(
+                    root.join(format!("damage-funding-{payer:?}-{choice}.json")),
+                    bytes,
+                )
+                .unwrap();
+            }
+        }
+    }
+}
