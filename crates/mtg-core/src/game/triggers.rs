@@ -375,7 +375,7 @@ pub(super) fn spell_cast(
     spell: ObjectId,
 ) -> Result<(), Error> {
     let object = s.state.objects.get(&spell).ok_or(Error::Object)?;
-    if object.zone != Zone::Stack {
+    if object.zone != Zone::Stack || object.spell_copy {
         return Err(Error::IllegalObject);
     }
     // Record every cast path, before the object can resolve, be countered or leave.
@@ -462,6 +462,7 @@ pub(super) fn new_trigger(
     let identity = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
     Ok(Spell {
+        cost_choice: None,
         object: identity,
         controller,
         kind: SpellKind::TriggeredAbility {
@@ -613,6 +614,7 @@ pub(super) fn queue_targeted(
     let object = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
     s.waiting_triggers.push(Spell {
+        cost_choice: None,
         object,
         controller,
         kind: SpellKind::PendingTargetedTrigger {
@@ -896,6 +898,7 @@ mod tests {
                 instructions.push(Instruction::Draw { count: 2 });
             }
             let ability = Spell {
+                cost_choice: None,
                 object: ObjectId(99),
                 controller: A,
                 kind: SpellKind::Ability {

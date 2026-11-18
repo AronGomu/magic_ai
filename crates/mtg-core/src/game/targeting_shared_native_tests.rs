@@ -139,6 +139,7 @@ fn checkpoint(
                 g.definitions,
                 &g.snapshot,
                 &Spell {
+                    cost_choice: None,
                     object: ObjectId(10000),
                     controller: actor,
                     kind: SpellKind::TargetedAbility {

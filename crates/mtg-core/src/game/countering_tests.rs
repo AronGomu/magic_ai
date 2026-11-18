@@ -228,6 +228,7 @@ fn abilities_are_not_spells_even_for_protected_controller() {
     let mut g = game(&defs);
     let id = ObjectId(90);
     g.snapshot.stack.push(Spell {
+        cost_choice: None,
         object: id,
         controller: A,
         kind: SpellKind::TriggeredAbility {
@@ -399,6 +400,7 @@ fn future_copy_uses_its_own_controller_and_can_still_resolve() {
     let mut g = game(&defs);
     let target = cast_damage(&mut g);
     let original = Spell {
+        cost_choice: None,
         object: target,
         controller: A,
         kind: SpellKind::ReplicatedTargeted {
@@ -409,7 +411,7 @@ fn future_copy_uses_its_own_controller_and_can_still_resolve() {
     };
     grant_until_cleanup(&mut g.snapshot, A);
     for actor in [A, B] {
-        replicate::copy(&defs, &mut g.snapshot, actor, &original, "damage", None).unwrap();
+        stack_copy::copy_single(&defs, &mut g.snapshot, actor, &original, "damage", None).unwrap();
         let copy = g.snapshot.stack.last().unwrap().object;
         assert!(g.snapshot.state.objects[&copy].spell_copy);
         assert!(effect_target(

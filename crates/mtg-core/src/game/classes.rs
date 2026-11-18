@@ -82,6 +82,7 @@ pub(super) fn activate(
     let object = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
     s.stack.push(Spell {
+        cost_choice: None,
         object,
         controller: actor,
         kind: SpellKind::Ability {

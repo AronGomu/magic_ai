@@ -99,6 +99,11 @@ pub enum Instruction {
         card: String,
         count: u16,
     },
+    CopyInstantOrSorcery {
+        target: ObjectId,
+        count: u16,
+        may_choose_new_targets: bool,
+    },
     /// Count on resolution, then damage both players before any SBA/priority.
     DamageEachPlayerForNonbasicLands {
         amount_per_land: u16,
@@ -211,6 +216,10 @@ pub enum ResolutionChoice {
     CopyTarget {
         target: Option<Target>,
     },
+    /// One entry per original allocation, in order. None keeps that target.
+    CopyDividedTargets {
+        targets: Vec<Option<ObjectId>>,
+    },
     Attach {
         attach: bool,
     },
@@ -299,6 +308,12 @@ pub enum ResolutionPrompt {
         remaining: u16,
         targets: Vec<Target>,
     },
+    CopyDividedTargets {
+        actor: Player,
+        original: Box<Spell>,
+        remaining: u16,
+        candidates: Vec<ObjectId>,
+    },
     Attach {
         actor: Player,
         equipment: ObjectId,
@@ -364,6 +379,7 @@ impl ResolutionPrompt {
             Self::NameCard { actor, .. } => *actor,
             Self::RevealHandDiscardNonland { actor, .. } => *actor,
             Self::CopyTarget { actor, .. }
+            | Self::CopyDividedTargets { actor, .. }
             | Self::Attach { actor, .. }
             | Self::AttachCreatedToken { actor, .. } => *actor,
             Self::LookAtLibrary { actor, .. }
@@ -706,17 +722,35 @@ impl<'a> Game<'a> {
                 original,
                 remaining,
                 card,
-            } => ResolutionPrompt::CopyTarget {
-                actor,
-                original: original.clone(),
-                remaining: *remaining,
-                targets: casting::legal_targets(
-                    self.definitions,
-                    &self.snapshot,
-                    &targeting::Source::card(self.definitions, actor, card),
-                    replicate::target(original)?.0,
-                ),
-            },
+            } => {
+                let source = targeting::Source::card(self.definitions, actor, card);
+                if matches!(original.kind, SpellKind::DividedCreatureDamage { .. }) {
+                    ResolutionPrompt::CopyDividedTargets {
+                        actor,
+                        original: original.clone(),
+                        remaining: *remaining,
+                        candidates: stack_copy::divided_candidates(
+                            self.definitions,
+                            &self.snapshot,
+                            &source,
+                        ),
+                    }
+                } else {
+                    let (effect, _) =
+                        stack_copy::single_target(&original.kind).ok_or(Error::Choice)?;
+                    ResolutionPrompt::CopyTarget {
+                        actor,
+                        original: original.clone(),
+                        remaining: *remaining,
+                        targets: casting::legal_targets(
+                            self.definitions,
+                            &self.snapshot,
+                            &source,
+                            effect,
+                        ),
+                    }
+                }
+            }
         }))
     }
 }
@@ -768,9 +802,11 @@ pub(super) fn cast(
     payment: &[u16; 6],
 ) -> Result<(), Error> {
     let (cost, instructions) = spell_definition(defs, s, actor, id)?;
-    casting::pay_cost(defs, s, actor, id, cost, None, &CastPayment::Mana(*payment))?;
+    let cost_choice =
+        casting::pay_cost(defs, s, actor, id, cost, None, &CastPayment::Mana(*payment))?;
     let object = casting::move_to_stack(defs, s, actor, id)?;
     s.stack.push(Spell {
+        cost_choice,
         object,
         controller: actor,
         kind: if matches!(
@@ -1048,12 +1084,43 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                         .cloned()
                         .map(Box::new)
                         .unwrap_or(original);
-                    replicate::target(&original)?;
+                    stack_copy::single_target(&original.kind).ok_or(Error::Choice)?;
                     Some(Pending::CopyTarget {
                         original,
                         card,
                         remaining: count,
                     })
+                }
+            }
+            Some(Instruction::CopyInstantOrSorcery {
+                target,
+                count,
+                may_choose_new_targets,
+            }) => {
+                let Some((original, card)) = stack_copy::instant_or_sorcery(defs, s, target) else {
+                    continue;
+                };
+                if count == 0 {
+                    None
+                } else if may_choose_new_targets && stack_copy::can_retarget(&original.kind) {
+                    Some(Pending::CopyTarget {
+                        original: Box::new(original.clone()),
+                        card: card.into(),
+                        remaining: count,
+                    })
+                } else {
+                    let (original, card) = (original.clone(), card.to_owned());
+                    for _ in 0..count {
+                        stack_copy::place(
+                            defs,
+                            s,
+                            actor,
+                            &original,
+                            &card,
+                            stack_copy::NewTargets::Keep,
+                        )?;
+                    }
+                    None
                 }
             }
             Some(Instruction::SetClassLevel { level }) => {
@@ -1409,10 +1476,26 @@ pub(super) fn choose(
                 card,
                 remaining,
             },
-            ResolutionChoice::CopyTarget { target },
+            choice @ (ResolutionChoice::CopyTarget { .. }
+            | ResolutionChoice::CopyDividedTargets { .. }),
         ) => {
             let (original, card, remaining) = (original.clone(), card.clone(), *remaining);
-            replicate::copy(defs, s, actor, &original, &card, *target)?;
+            match choice {
+                ResolutionChoice::CopyTarget { target } => {
+                    stack_copy::copy_single(defs, s, actor, &original, &card, *target)?;
+                }
+                ResolutionChoice::CopyDividedTargets { targets } => {
+                    stack_copy::place(
+                        defs,
+                        s,
+                        actor,
+                        &original,
+                        &card,
+                        stack_copy::NewTargets::Divided(targets),
+                    )?;
+                }
+                _ => unreachable!(),
+            }
             if remaining > 1 {
                 s.resolving.as_mut().unwrap().pending = Some(Pending::CopyTarget {
                     original,
@@ -1681,6 +1764,7 @@ mod revealed_discard_tests {
         )
         .unwrap();
         g.snapshot.stack.push(Spell {
+            cost_choice: None,
             object: ObjectId(1),
             controller: Player::One,
             kind: SpellKind::TargetedAbility {

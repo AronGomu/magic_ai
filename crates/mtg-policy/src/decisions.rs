@@ -175,7 +175,7 @@ impl TurnPolicy {
             }
             ResolutionPrompt::CopyTarget {
                 original, targets, ..
-            } => {
+            } if matches!(original.kind, SpellKind::ReplicatedTargeted { .. }) => {
                 // Spread counter copies over enemy stack entries that the original
                 // and earlier copies do not already target. No hidden inputs.
                 let mut target = None;
@@ -190,10 +190,17 @@ impl TurnPolicy {
                         break;
                     }
                 }
-                if !matches!(original.kind, SpellKind::ReplicatedTargeted { .. }) {
-                    return Err("unsupported copy prompt".into());
-                }
                 ResolutionChoice::CopyTarget { target }
+            }
+            ResolutionPrompt::CopyTarget { .. } => ResolutionChoice::CopyTarget { target: None },
+            ResolutionPrompt::CopyDividedTargets { original, .. } => {
+                let SpellKind::DividedCreatureDamage { assignments } = &original.kind else {
+                    return Err("divided copy prompt requires damage allocations".into());
+                };
+                budget.spend(assignments.len() as u64)?;
+                ResolutionChoice::CopyDividedTargets {
+                    targets: vec![None; assignments.len()],
+                }
             }
             ResolutionPrompt::Attach { .. } => ResolutionChoice::Attach { attach: true },
             ResolutionPrompt::AttachCreatedToken { creatures, .. } => {

@@ -1041,6 +1041,7 @@ mod radiation_tests {
             let mut view = game.observe(perspective);
             view.state.player_counters[1].insert(mtg_core::PlayerCounterKind::Rad, 4);
             view.stack.push(Spell {
+                cost_choice: None,
                 object: ObjectId(9),
                 controller: Player::Two,
                 kind: SpellKind::PlayerTrigger {

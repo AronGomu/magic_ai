@@ -408,6 +408,7 @@ fn ability_uses_source_colors_and_ability_controller_even_when_source_is_gone() 
         false,
     );
     let ability = Spell {
+        cost_choice: None,
         object: ObjectId(99),
         controller: A,
         kind: SpellKind::TargetedAbility {
@@ -504,6 +505,7 @@ fn replicate_keeps_old_illegal_target_but_rejects_illegal_new_target_atomically(
         false,
     );
     let original = Spell {
+        cost_choice: None,
         object: ObjectId(100),
         controller: A,
         kind: SpellKind::ReplicatedTargeted {
@@ -514,7 +516,7 @@ fn replicate_keeps_old_illegal_target_but_rejects_illegal_new_target_atomically(
     };
     let before = g.snapshot.clone();
     assert_eq!(
-        replicate::copy(
+        stack_copy::copy_single(
             &d,
             &mut g.snapshot,
             A,
@@ -525,7 +527,7 @@ fn replicate_keeps_old_illegal_target_but_rejects_illegal_new_target_atomically(
         Err(Error::Target)
     );
     assert_eq!(g.snapshot, before);
-    replicate::copy(&d, &mut g.snapshot, A, &original, "blue", None).unwrap();
+    stack_copy::copy_single(&d, &mut g.snapshot, A, &original, "blue", None).unwrap();
     passes(&mut g);
     assert_eq!(g.snapshot.state.life, [20, 20]);
 }
@@ -534,6 +536,7 @@ fn targeted_trigger_resolution_rechecks_hexproof_using_source_colors() {
     let d = defs();
     let mut g = game(&d);
     let trigger = Spell {
+        cost_choice: None,
         object: ObjectId(100),
         controller: A,
         kind: SpellKind::TargetedTrigger {
@@ -580,6 +583,7 @@ fn live_ability_source_control_change_does_not_change_ability_controller() {
         .insert("source".into(), A, Zone::Battlefield)
         .unwrap();
     g.snapshot.stack.push(Spell {
+        cost_choice: None,
         object: ObjectId(99),
         controller: A,
         kind: SpellKind::TargetedAbility {
@@ -648,6 +652,7 @@ fn pending_trigger_and_modal_prompts_share_restrictions_and_reject_atomically() 
     );
     assert_eq!(g.snapshot, before);
     g.snapshot.ordered_triggers.push_back(Spell {
+        cost_choice: None,
         object: ObjectId(100),
         controller: A,
         kind: SpellKind::PendingTargetedTrigger {
@@ -851,6 +856,7 @@ fn permanent_hexproof_does_not_protect_its_stack_ability_or_turn_it_into_a_spell
         true,
     );
     g.snapshot.stack.push(Spell {
+        cost_choice: None,
         object: ObjectId(99),
         controller: B,
         kind: SpellKind::TargetedAbility {

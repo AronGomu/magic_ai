@@ -35,6 +35,18 @@ pub enum CastPayment {
         payment: [u16; 6],
     },
 }
+/// Cost decisions that can affect a spell after payment (CR 707.10).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum CastCostChoice {
+    WithoutManaCost,
+    Alternative {
+        payment: AlternativePayment,
+        life_paid: u32,
+    },
+    PhyrexianLife {
+        symbols: [u16; 5],
+    },
+}
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum AlternativePrompt {
     ExileCard {
@@ -331,7 +343,7 @@ pub(super) fn cast_mode(
         return Err(Error::Target);
     }
     let wards = targeting::wards(defs, s, actor, [target]);
-    pay_cost(
+    let cost_choice = pay_cost(
         defs,
         s,
         actor,
@@ -344,6 +356,7 @@ pub(super) fn cast_mode(
     targeting::stack(
         s,
         Spell {
+            cost_choice,
             object,
             controller: actor,
             kind: SpellKind::Modal {
@@ -404,11 +417,12 @@ pub(super) fn cast_paid(
         return Err(Error::Target);
     }
     let wards = targeting::wards(defs, s, actor, [target]);
-    pay_cost(defs, s, actor, spell, cost, alternative_cost, payment)?;
+    let cost_choice = pay_cost(defs, s, actor, spell, cost, alternative_cost, payment)?;
     let object = casting::move_to_stack(defs, s, actor, spell)?;
     targeting::stack(
         s,
         Spell {
+            cost_choice,
             object,
             controller: actor,
             kind: SpellKind::Targeted {
@@ -432,7 +446,7 @@ pub(super) fn pay_cost(
     cost: &ManaCost,
     alternative_cost: Option<&AlternativeCost>,
     payment: &CastPayment,
-) -> Result<(), Error> {
+) -> Result<Option<CastCostChoice>, Error> {
     let (mana, alternative, life_symbols) = match payment {
         CastPayment::Mana(mana) => (mana, None, [0; 5]),
         CastPayment::Phyrexian {
@@ -447,7 +461,8 @@ pub(super) fn pay_cost(
     };
     // Determine the total before paying any costs; a paid cost cannot retroactively
     // remove an already locked increase (CR 601.2f-h).
-    let base = if permissions::free(s, actor, spell) {
+    let free = permissions::free(s, actor, spell);
+    let base = if free {
         if alternative.is_some() || life_symbols != [0; 5] {
             return Err(Error::Payment);
         }
@@ -465,22 +480,33 @@ pub(super) fn pay_cost(
         }
         match alternative {
             Some(payment) => {
-                alternative_move(defs, s, actor, spell, alternative_cost, payment).map(Some)
+                let movement = alternative_move(defs, s, actor, spell, alternative_cost, payment)?;
+                Ok(Some((payment, movement)))
             }
             None => Ok(None),
         }
     };
-    if let Some((object, purpose, life)) =
-        mana_payment::prepare(defs, s, actor, &total, mana, check)?
-    {
-        life::pay(defs, s, actor, life)?;
+    let alternative = mana_payment::prepare(defs, s, actor, &total, mana, check)?;
+    let cost_choice = if let Some((payment, (object, purpose, life_paid))) = alternative {
+        life::pay(defs, s, actor, life_paid)?;
         zones::move_cost(defs, s, object, purpose)?;
+        Some(CastCostChoice::Alternative {
+            payment: payment.clone(),
+            life_paid,
+        })
     } else {
         life::pay(defs, s, actor, life_paid)?;
-    }
+        if free {
+            Some(CastCostChoice::WithoutManaCost)
+        } else {
+            (life_symbols != [0; 5]).then_some(CastCostChoice::PhyrexianLife {
+                symbols: life_symbols,
+            })
+        }
+    };
     mana_payment::deduct(s, actor, mana);
 
-    Ok(())
+    Ok(cost_choice)
 }
 
 fn alternative_move(

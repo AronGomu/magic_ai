@@ -73,7 +73,9 @@ pub use draws::{DrawPlayer, DrawReplacement, DrawWatcher};
 mod attachments;
 mod equipment;
 pub use attachments::Enchant;
-pub use casting::{AlternativeCost, AlternativePayment, AlternativePrompt, CastPayment, Color};
+pub use casting::{
+    AlternativeCost, AlternativePayment, AlternativePrompt, CastCostChoice, CastPayment, Color,
+};
 pub use classes::{ClassLevel, ClassLevelPrompt};
 pub use entries::{EntryController, EntryWatcher, TokenCreationReplacement};
 pub use equipment::{EquipPrompt, FortifyPrompt};
@@ -87,6 +89,7 @@ mod phyrexian;
 pub use phyrexian::{PhyrexianPayment, PhyrexianPrompt};
 mod replicate;
 mod resolution;
+mod stack_copy;
 pub use replicate::{ReplicatePrompt, total_cost as replicate_total_cost};
 mod triggers;
 mod turns;
@@ -148,6 +151,11 @@ impl ManaCost {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Effect {
+    /// Put copies of a target instant or sorcery spell directly onto the stack.
+    CopyInstantOrSorcery {
+        count: u16,
+        may_choose_new_targets: bool,
+    },
     ChangeCharacteristics {
         target_type: Option<CardType>,
         changes: Vec<layers::Change>,
@@ -416,6 +424,9 @@ pub struct Spell {
     pub object: ObjectId,
     pub controller: Player,
     pub kind: SpellKind,
+    /// An announced cost choice inherited by copies. Replicate count is in the kind.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cost_choice: Option<CastCostChoice>,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SpellKind {
@@ -1564,6 +1575,24 @@ impl<'a> Game<'a> {
                             if spell_target(self.definitions, s, &targeting_source, &effect, target)
                             {
                                 match effect {
+                                    Effect::CopyInstantOrSorcery {
+                                        count,
+                                        may_choose_new_targets,
+                                    } => {
+                                        let Target::Object(target) = target else {
+                                            unreachable!()
+                                        };
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![Instruction::CopyInstantOrSorcery {
+                                                target,
+                                                count,
+                                                may_choose_new_targets,
+                                            }],
+                                        );
+                                    }
                                     Effect::ChangeCharacteristics {
                                         changes, duration, ..
                                     } => {
@@ -2045,6 +2074,9 @@ fn spell_target(
 }
 fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, target: Target) -> bool {
     match effect {
+        Effect::CopyInstantOrSorcery { .. } => {
+            matches!(target, Target::Object(id) if stack_copy::instant_or_sorcery(definitions, s, id).is_some())
+        }
         Effect::Enchant => false, // The recipient restriction belongs to the Aura.
         Effect::Fortify => matches!(target, Target::Object(id)
             if attachments::Kind::Fortification.recipient(definitions, s, id)),

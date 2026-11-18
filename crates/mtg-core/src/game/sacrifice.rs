@@ -144,6 +144,7 @@ pub(super) fn activate(
         s.state.objects.get_mut(&source).unwrap().tapped = true;
     }
     s.stack.push(Spell {
+        cost_choice: None,
         object,
         controller: actor,
         kind: SpellKind::Ability {
