@@ -28,3 +28,10 @@ boundary required by the F01 trace, so equivalent cross-engine measurements
 remain unavailable. See the [pinned-engine probes](../../docs/f01/CROSS_ENGINE.md),
 [measurement receipt](../../docs/f01/measurement-receipt.json) and
 [validation receipt](../../docs/f01/validation-receipt.json).
+
+The [Quietglass candidate](../../docs/f01/SEAT_TWO.md) passes an untimed
+current-source Rust preflight with 459 decisions and verified replay. It addresses
+the original workload’s interaction failure under current staged funding. Its
+[receipt](../../docs/f01/quietglass-preflight-receipt.json) records two identical
+runs and zero timing samples. Equivalent native decision boundaries and new
+measurements remain open.
