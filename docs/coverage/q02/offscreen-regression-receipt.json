@@ -1,0 +1,30 @@
+{
+  "source_revision": "ffd022262423e53a06176b67c7b6930a0607fa9e",
+  "command": "cargo test --locked --offline -p mtg-desktop --features gui-tests --test decision_forms --test red_damage_forms --test replay -- --test-threads=1",
+  "shared_build_lock": true,
+  "target_directory": "artifacts/q02-workspace-regression-Vy1mHS/target",
+  "environment_unset": [
+    "DISPLAY",
+    "WAYLAND_DISPLAY",
+    "WAYLAND_SOCKET",
+    "XAUTHORITY",
+    "DBUS_SESSION_BUS_ADDRESS",
+    "XDG_RUNTIME_DIR"
+  ],
+  "isolation": "In-process offscreen form harness with application-local events, and headless replay navigation. No desktop window, workspace switch or global input.",
+  "passed_by_suite": {
+    "decision_forms": 11,
+    "red_damage_forms": 1,
+    "replay": 9
+  },
+  "exit_status": 0,
+  "artifact_root": "artifacts/q02-offscreen-OjmSk1",
+  "artifact_sha256": {
+    "source.revision": "51ec55090388ed5cf56563eb8293a65a6b9cb067124bdfdcbd2a0c8b39d9f2c7",
+    "test.log": "f2664dbfbf9f65e839ea275244c7f83d618c5586c4dec98e309fe30e5958625a"
+  },
+  "pending": [
+    "Installed-client acceptance with qualified featured pools",
+    "Manual human acceptance on an isolated surface"
+  ]
+}
