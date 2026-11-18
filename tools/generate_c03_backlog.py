@@ -19,6 +19,7 @@ DOC = 'docs/coverage/c03/'
 START = '<!-- C03 generated dependencies: begin -->'
 END = '<!-- C03 generated dependencies: end -->'
 UUID = r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}'
+REPRESENTATIVE_DECKS = ('Izzet Delver', 'Hogaak Tempo', 'Eldrazi', 'Doomsday')
 # These are reused sub-primitives, NOT complete implementations of a family.
 OWNERS = {
  'combat-life-damage-and-counters': ['M03', 'M05'],
@@ -44,6 +45,11 @@ def strip_block(text):
     return re.sub(r'\n*' + re.escape(START) + r'.*?' + re.escape(END) + r'\n*', '', text, flags=re.S).rstrip() + '\n'
 
 
+def ticket_paths(root):
+    return {p.name.split('-')[0].upper(): p.relative_to(root).as_posix()
+            for p in (root / BASE).glob('*.md')}
+
+
 def build(root=ROOT):
     pool = json.loads((root / 'data/selected-pool/frozen/pool.json').read_text())
     disp = json.loads((root / 'data/selected-pool/frozen/dispositions.json').read_text())
@@ -54,8 +60,7 @@ def build(root=ROOT):
         raise ValueError('Expected reviewed inventory without qualification')
     if set(pool['matrix']) != selected | objects:
         raise ValueError('Matrix membership mismatch')
-    paths = {p.name.split('-')[0].upper(): p.relative_to(root).as_posix()
-             for p in (root / BASE).glob('*.md')}
+    paths = ticket_paths(root)
     existing = {}
     for p in sorted((root / BASE).glob('*.md')):
         if not (p.name.startswith('card') or p.name.startswith('veil-')):
@@ -211,7 +216,7 @@ def build(root=ROOT):
             + blockers(path, [identity_paths[i] for i in ids] + [paths['P03'], paths['B02'], paths['R01'], paths['Q02']]))
 
     # Keep Q01's deliberate first-match choice; do not treat coverage counts as qualification.
-    representative = ['Izzet Delver', 'Hogaak Tempo', 'Eldrazi', 'Doomsday']
+    representative = list(REPRESENTATIVE_DECKS)
     release_deps = sorted(set(identity_paths.values()) | set(family_paths.values()) | {d['ticket'] for d in decks.values()})
     append(paths['A01'], '## C03 discovered release prerequisites\n\nAll 745 card owners, 67 nonplayable object definitions, eight residual mechanic gates and 20 full-variant deck/plan qualifications block release execution. These are pending prerequisites, never certification.\n' + blockers(paths['A01'], release_deps))
     append(paths['F02'], '## C03 representative qualification prerequisites\n\nRetain Q02 as first-match gate. Interactive Izzet Delver, graveyard Hogaak Tempo, permanent-heavy Eldrazi and combo Doomsday are candidate measurement classes. Each entire frozen archetype qualification blocks final measurement; exact workload/seeds/hardware and numerical gate still require F02 evidence. No performance claim is made.\n' + blockers(paths['F02'], [decks[x]['ticket'] for x in representative] + [paths['A01']]))
@@ -286,16 +291,29 @@ def validate(files, data, root=ROOT):
         for owner in ('p01-', 'p02a-', 'p03-', 'r01-'):
             if not any(Path(d).name.startswith(owner) for d in deps):
                 raise ValueError('Missing registration/decision/native prerequisite')
+    paths = ticket_paths(root)
+    if data['next_matchup'] != paths['Q02']:
+        raise ValueError('Featured matchup gate changed')
+    deck_gates = {paths[key] for key in ('P03', 'B02', 'R01', 'Q02')}
     for deck in data['decks'].values():
         expected_ids = {i for v in deck['variants'] for z in pool['variants'][v].values() for i in z}
         if expected_ids != set(deck['oracle_ids']):
             raise ValueError('Deck identity coverage changed')
-        if not {ids[i]['ticket'] for i in expected_ids} <= set(data['blockers'][deck['ticket']]):
+        deps = set(data['blockers'][deck['ticket']])
+        if not {ids[i]['ticket'] for i in expected_ids} <= deps:
             raise ValueError('Missing deck card blockers')
-    a01 = next(p for p in data['blockers'] if Path(p).name.startswith('a01-'))
+        if not deck_gates <= deps:
+            raise ValueError('Missing deck decision, native, campaign or featured matchup blocker')
+    a01 = paths['A01']
     if not ({r['ticket'] for r in ids.values()} | {d['ticket'] for d in data['decks'].values()} |
             {GEN + 'mechanic-' + f + '.md' for f in data['mechanics']}) <= set(data['blockers'][a01]):
         raise ValueError('Missing release blocker')
+    if data['representative_decks'] != list(REPRESENTATIVE_DECKS):
+        raise ValueError('Representative performance roster changed')
+    performance_deps = {data['decks'][name]['ticket'] for name in REPRESENTATIVE_DECKS}
+    performance_deps |= {paths[key] for key in ('A01', 'F01', 'Q02')}
+    if not performance_deps <= set(data['blockers'][paths['F02']]):
+        raise ValueError('Missing release performance blocker')
     graph = dict(data['blockers'])
     # Include existing owners' blocker edges for cycle detection too.
     for p in (root / BASE).glob('*.md'):

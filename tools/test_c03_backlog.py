@@ -76,6 +76,19 @@ class BacklogTests(unittest.TestCase):
                 self.mutate(change)
         self.mutate(lambda d: d['blockers'][next(p for p in d['blockers'] if Path(p).name.startswith('a01-'))].clear())
 
+    def test_missing_deck_and_performance_blockers_fail(self):
+        paths = c03.ticket_paths(c03.ROOT)
+        deck = self.data['decks']['Izzet Delver']['ticket']
+        for key in ('P03', 'B02', 'R01', 'Q02'):
+            with self.subTest(gate=key):
+                self.mutate(lambda d: d['blockers'][deck].remove(paths[key]))
+        self.mutate(lambda d: d.update(next_matchup=paths['R02']))
+        self.mutate(lambda d: d['representative_decks'].remove('Doomsday'))
+        performance = paths['F02']
+        for prerequisite in (deck, paths['A01'], paths['F01'], paths['Q02']):
+            with self.subTest(gate=prerequisite):
+                self.mutate(lambda d: d['blockers'][performance].remove(prerequisite))
+
     def test_variant_omission_and_changed_semantic_graph_fail(self):
         self.mutate(lambda d: next(iter(d['decks'].values()))['variants'].clear())
         self.mutate(lambda d: d['semantic_closure']['edges'].pop())
