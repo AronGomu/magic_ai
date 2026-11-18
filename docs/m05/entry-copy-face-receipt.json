@@ -1,0 +1,251 @@
+{
+  "base": "12ce14dda69eb3d9197d765d81973850d5f0b0e5",
+  "head": "a7d20fadfd6a9dd754b0d803e0555b8541d4f42c",
+  "git_tree": "954bbb906a063d866f5f47bacd2f685b78a0d5cd",
+  "worktree_status_at_start": [],
+  "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-af5fe8ea-e53592880aa67204",
+  "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/m05/entry-copy-ktUyOo/validation-01",
+  "recording_schema": 49,
+  "sources_sha256": "280c084afef1663c93f5058b8914fc94944b0c3e0fa473343229cc16832bacaa",
+  "validation_script_sha256": "8216fc2d23f1739bb84f6d30e55bc9b165b58e6cf0cf4c566dcbff09acc3ea71",
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/aron/Projects/Magic_AI/target",
+    "CARGO_BUILD_JOBS": "1",
+    "QT_QPA_PLATFORM": "offscreen",
+    "MAGIC_M05_MECHANICS_OUTPUT": "/home/aron/Projects/Magic_AI/artifacts/m05/entry-copy-ktUyOo/validation-01/recordings",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET"
+    ],
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ],
+    "runtime_gui_features": false,
+    "graphical_input": false
+  },
+  "checks": {
+    "core": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-core",
+        "--lib",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "seconds": 4.58,
+      "log_sha256": "823747a0ade1179e5a5bad8556a784b85ec29a3a3e9e1eeb5f0bb09a86bda754",
+      "executables_sha256": {
+        "mtg_core-321a3ca29abd93b9": "3834497bcfcdeeddedcafe8d1343ffad57f1963dcb6ca3456c1b226da6ea58a5"
+      },
+      "passed": 274,
+      "failed": 0,
+      "ignored": 0
+    },
+    "replay": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-replay",
+        "--test",
+        "m05_mechanics",
+        "--test",
+        "m03c",
+        "--test",
+        "m03_originals",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "seconds": 10.9,
+      "log_sha256": "19cf3097f5e08c9f411778487d5a20cb80e2d82bc6be00ad7e1be050dcdceb38",
+      "executables_sha256": {
+        "m03_originals-4752411627d0cbfc": "b3b33114d8e9efddc076f395233b01bfb3ca1bc3fcf383cc4c3ba7603d18de7d",
+        "m03c-8b3f2ac7d546ff79": "6e6650bc0f7bcecc4d7d63202780b63d861530da5c2868e8a04941337593dc7f",
+        "m05_mechanics-32ffe28b826e6b45": "8e79a5680bf3687271a7674302b300fdba397be30b9de6c367244ab46db4d9d7"
+      },
+      "passed": 18,
+      "failed": 0,
+      "ignored": 0
+    },
+    "runner": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-runner",
+        "-p",
+        "mtg-policy",
+        "--lib",
+        "--test",
+        "m05_mechanics",
+        "--test",
+        "decision_contract",
+        "--test",
+        "devour",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "seconds": 14.52,
+      "log_sha256": "cf95093d2bd12cd1c43ccae7cf1160106fb321eeac0bc40efd3dd4af8dbfd424",
+      "executables_sha256": {
+        "decision_contract-227a73f8ba3ea792": "b1ecfef464d0e596ca0843a13121358211e137a9ff082e9d0ee870747e6493f4",
+        "devour-08471debd3cb6abc": "fc8ef00d74f8da45338a01adb84f86e1bc48d11190e1be89082c03d4800b95e7",
+        "m05_mechanics-ad6d146a447dcdda": "da44f882fc5d9460810f695c4c050687e85a053fad5c19a128c0b25110e296cb",
+        "mtg_policy-e056aa43087cb9fc": "0a72cd990e2e3eace5ee766e897214861c94d169df19aa5fbca282675cf11ded",
+        "mtg_runner-9decd69242f15dfc": "437f23b162be9efd8825ed8815e7b2f311bce48d55137cb3bfd5b99731eb28e4"
+      },
+      "passed": 24,
+      "failed": 0,
+      "ignored": 0
+    },
+    "desktop": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-desktop",
+        "--lib",
+        "--test",
+        "m05_live",
+        "--test",
+        "replay",
+        "--test",
+        "process_shutdown",
+        "--",
+        "--test-threads=1",
+        "--skip",
+        "featured_registered_seventy_five_match_replays_through_the_presentation_interface"
+      ],
+      "exit": 0,
+      "seconds": 109.69,
+      "log_sha256": "3acedc2a4d2ddd7c906c941f851ffaccc633dfdd43d0ff363c820243bd34ff02",
+      "executables_sha256": {
+        "m05_live-20649a184188069d": "d7add30ba4c97212865794ded1f4635dcd60b32ab805e8c5ef2827f2f15e1df1",
+        "mtg_desktop-94b832197f9f6e15": "ba4559d0bcffceda3a037f6c238655e7ec59ec73953bac4612f9f3f027018e76",
+        "process_shutdown-2439c3175e592b63": "c293344b381ebbeb99bfb45d82374911f332ad1627b4a50b7b4105a363d1f95a",
+        "replay-65770f56f79420da": "a93b78760763eaa713fb299c08de77c2f9f46d10a4d8f480705088d8f2ab1ca3",
+        "mtg-desktop-worker": "aeb9fe923b2b2ecb442a7e005c753a6a53699cfe8f4f188e74c5cc8991753b69"
+      },
+      "passed": 25,
+      "failed": 0,
+      "ignored": 16
+    },
+    "fmt": {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.64,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executables_sha256": {},
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "clippy": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "seconds": 24.07,
+      "log_sha256": "75918178532e782368827f3107040c324e3ab135f97ef7f92e8441dc2a80a93b",
+      "executables_sha256": {},
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "engine_source_hash": "2a8aa260855aade3bc2776645527c6f37239e03d967c06049945484286f8fb21",
+  "recordings_sha256": {
+    "combat-shield-allocation.json": "5d769d4051c5009feabd47cd71a225d0ebdd2768d52e8f6e73fabb2d95c94145",
+    "departed-damage-source-redirect.json": "6e3c504afed0d046a1ab8ab283555c9796a5196e486199df8233c1f193bae720",
+    "draw-replacement-nested-and-empty.json": "b1cbacc20fd07c0a9f762a967f5a6c73ee0be50471e35db4a00c1717ead1276c",
+    "entry-control-priority-and-devour.json": "d4264263657e501e357a58e6b7b6c5ff663d0ecd838faa9073dce667805f462d",
+    "entry-copy-face-One-false.json": "03be5784c12f18a76fca5764353e9e62ecad12d4537a39cff89bb51a3dbffa5c",
+    "entry-copy-face-One-true.json": "213facccfb738664481ddcb72933b4ce8463637710b2bb6711d84265bcc67bc5",
+    "entry-copy-face-Two-false.json": "72e9e77d06046371aa11feac57d805301dc092ed655b238a771f6faedea619e0",
+    "entry-copy-face-Two-true.json": "958eb125f4697bf7415399a0b65152e4b3113804f374bed2a8c7e8c274b26a22",
+    "graveyard-return-to-exile.json": "57b690797556d9d7cca01326d9b835eb30dce8cc23dd5ce31c78f103796c91e5",
+    "optional-draw-accept-empty.json": "f556990a957c2bbb336be296cd7a575072b989cd013717522b303fafc1100051",
+    "optional-draw-accept-over-redirect.json": "45922e645bbbec0badb26d5f96d66a1ba70270edcad043e92c9c74cda96fe510",
+    "optional-draw-decline-empty-loss.json": "3e010e9e804d94118624a4d3c9e4680185fde7ef12b850dff25686c9bcbc51fe",
+    "optional-draw-decline-then-accept.json": "752b6648dc39e4537b5593509d2a497aa2b3021dce6e599f2cff90bfae18d300",
+    "optional-draw-decline-then-redirect.json": "49f0660064151d00a874c01c6ed4b182a6680752830f2857a05a080d52a94e46",
+    "put-bounce-and-draw.json": "41e78a7d2787ea1f6dd5860ffe03cd980ba039f506021eed875215f505fb25f4",
+    "redirected-counters-bypass.json": "700dde41733722434da83e3a300b03614e717659711a93279bd5ace97db6480a",
+    "redirected-counters.json": "d8a9bc131c7f7e950bed028a87d07747f41f041909fded569f1f3e5fecb905d3",
+    "redirected-draw-empty-exile.json": "11facf7d64d00af91cb76d1a504cb4ae67e4165c13063f51a4ca200840c9a199",
+    "redirected-draw-empty-loss.json": "41b581f7d52915069d7d306ee9fc488f250d377716875dc96fd7740ccd6da0e7",
+    "redirected-draw-exile-top.json": "61654bef1a224fa082bce3e8810b20a54a5952c9c00a0d30e7412f7005718a0a",
+    "redirected-indestructible-damage.json": "1553f52ccf84201eb6bd73c1fbd5c5ef17a780fb09586751c85903d1a434768d",
+    "regeneration-choice-and-prohibition.json": "8631de3671724df7c4a53d0e4ed7b4439f6f1a0d3cd43daa6cfa8cc31508a9bf",
+    "simultaneous-damage-apnap.json": "2bbe264056e502a1efa6f43bfd02483905873afbaa8d512f4e45d2dbd87be22e",
+    "simultaneous-token-entry.json": "d514893e59b1664b80be4e491f3a6bad1446e80840f0bad37c23d4ed5321f977"
+  },
+  "validation_receipt_sha256": "e389f8d74f41108418a5b8cfaef5a7701afc7e48bc263bcb59924cb1ce93bdf7",
+  "diagnostic_attempt": {
+    "receipt": "/home/aron/Projects/Magic_AI/artifacts/m05/entry-copy-ktUyOo/diagnostic-01/receipt.json",
+    "sha256": "da20e8976574b18cbed632965aed5893ad77ca5fb5a374442225fa73455ad834",
+    "worktree_patch_sha256": "db837f9f2467b1fccfa15b7e5400feadc8db72906d10a277ff6a43adffc1a8e6",
+    "runner_exit": 101,
+    "disposition": "The runner rejected a damage-only setup fixture. The final implementation uses an ordinary creature definition."
+  },
+  "serial_build": {
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "owner_pid": 207596,
+    "build_jobs": 1,
+    "owned_build_test_and_worker_processes_after_validation": [],
+    "release_check": {
+      "command": [
+        "flock",
+        "-n",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "true"
+      ],
+      "exit": 0,
+      "recorded_at": "2026-11-18T06:07:42.069254+00:00"
+    }
+  },
+  "qualification": {
+    "new_native_comparison": false,
+    "new_original_translations": 0,
+    "new_qualified_cards": 0,
+    "new_qualified_decks": 0,
+    "manual_or_graphical_acceptance": false
+  }
+}

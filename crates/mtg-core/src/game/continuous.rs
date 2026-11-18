@@ -635,6 +635,7 @@ pub(super) fn entering(
     }
     .map_err(|_| Error::Capacity)?;
     let object = projected.state.objects.get_mut(&id).unwrap();
+    object.card = card.into();
     object.controller = controller;
     object.token = source.is_none();
     refresh(defs, &mut projected)?;

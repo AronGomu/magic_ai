@@ -1089,6 +1089,9 @@ impl ControlledPolicy {
                         return Err("invalid shield allocation prompt".into());
                     }
                     Action::AllocateDamageShield { amounts }
+                } else if let ReplacementEvent::EntryCopy { entry_copy, .. } = &p.event {
+                    budget.spend(entry_copy.len() as u64)?;
+                    Action::ChooseEntryCopy { template: None }
                 } else if p.confirm {
                     let [option] = p.effects.as_slice() else {
                         return Err("invalid optional replacement prompt".into());

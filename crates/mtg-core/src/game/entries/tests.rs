@@ -405,3 +405,136 @@ fn simultaneous_entry_orders_replacement_choices_by_player_before_committing() {
         );
     }
 }
+
+#[test]
+fn copy_uses_effective_printed_values_and_projects_them_before_rechecking_abilities() {
+    use continuous::{Selection, StaticEffect};
+    use layers::Change;
+
+    let mut definitions = Definitions::from([
+        (
+            "Wax Press".into(),
+            Definition::Artifact {
+                cost: ManaCost::default(),
+                mana_ability: None,
+                enter_triggers: vec![],
+                static_abilities: [StaticAbility::MayEnterAsCopy {
+                    template_type: CardType::Creature,
+                }]
+                .into(),
+                ability: None,
+            },
+        ),
+        (
+            "Silt Walker".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost::default(),
+                stats: Stats::Fixed {
+                    power: 2,
+                    toughness: 3,
+                },
+                keywords: [Keyword::Vigilance].into(),
+                abilities: CreatureAbilities {
+                    static_abilities: [StaticAbility::Devour { multiplier: 1 }].into(),
+                    ..Default::default()
+                },
+            },
+        ),
+        (
+            "Quiet Field".into(),
+            Definition::Enchantment {
+                cost: ManaCost::default(),
+                static_abilities: Default::default(),
+                enter_triggers: vec![],
+                cast_triggers: vec![],
+            },
+        ),
+    ]);
+    definitions
+        .set_continuous_effects(
+            "Quiet Field",
+            vec![StaticEffect {
+                selection: Selection::Matching {
+                    zone: Zone::Battlefield,
+                    card_type: Some(CardType::Creature),
+                    color: None,
+                    controller: Some(A),
+                },
+                changes: vec![Change::RemoveAbilities],
+            }],
+        )
+        .unwrap();
+
+    let mut g = game(
+        &definitions,
+        &[
+            ("Silt Walker", B, Zone::Battlefield),
+            ("Silt Walker", A, Zone::Battlefield),
+            ("Quiet Field", B, Zone::Battlefield),
+            ("Wax Press", A, Zone::Hand),
+            ("Wax Press", A, Zone::Hand),
+        ],
+    );
+    let original = ObjectId(1);
+    g.snapshot
+        .state
+        .add_permanent_counters(original, crate::CounterKind::PlusOnePlusOne, 4)
+        .unwrap();
+    g.snapshot.state.objects.get_mut(&original).unwrap().tapped = true;
+    g.snapshot
+        .state
+        .objects
+        .get_mut(&original)
+        .unwrap()
+        .added_subtypes
+        .insert("Robot".into());
+    continuous::refresh(&definitions, &mut g.snapshot).unwrap();
+
+    let mut template = original;
+    for spell in [ObjectId(4), ObjectId(5)] {
+        g.act(
+            A,
+            &Action::CastSpell {
+                spell,
+                payment: [0; 6],
+            },
+        )
+        .unwrap();
+        g.act(A, &Action::Pass).unwrap();
+        g.act(B, &Action::Pass).unwrap();
+        let prompt = g.replacement_prompt(A).unwrap().unwrap();
+        let ReplacementEvent::EntryCopy { entry_copy, .. } = prompt.event else {
+            panic!("copy prompt")
+        };
+        assert!(entry_copy.contains(&template));
+        g.act(
+            A,
+            &Action::ChooseEntryCopy {
+                template: Some(template),
+            },
+        )
+        .unwrap();
+        assert!(g.resolution_prompt(A).unwrap().is_none());
+        let view = g.observe(A);
+        let copy = view
+            .state
+            .public_objects
+            .iter()
+            .filter(|o| o.uncopied_face.as_deref() == Some("Wax Press"))
+            .max_by_key(|o| o.id)
+            .unwrap();
+        let value = &view.characteristics[&copy.id];
+        assert!(!copy.tapped && copy.counters.is_empty());
+        assert_eq!(value.stats, Some((2, 3)));
+        assert_eq!(value.types, [CardType::Creature].into());
+        assert!(!value.subtypes.contains("Robot") && value.abilities.is_empty());
+        assert_eq!(copy.card, "Silt Walker");
+        template = copy.id;
+    }
+    let fresh =
+        zones::move_object(&definitions, &mut g.snapshot, template, Zone::Graveyard).unwrap();
+    assert_ne!(fresh, template);
+    assert_eq!(g.snapshot.state.objects[&fresh].card, "Wax Press");
+    assert_eq!(g.snapshot.state.objects[&fresh].uncopied_face, None);
+}

@@ -171,7 +171,7 @@ impl<'a> Scenario<'a> {
         let bytes = serde_json::to_vec(&recording).unwrap();
         let decoded: Recording = serde_json::from_slice(&bytes).unwrap();
         rules::verify(&decoded, self.defs).unwrap();
-        for schema in [44, 45, 46, 47] {
+        for schema in [44, 45, 46, 47, 48] {
             let mut old = decoded.clone();
             old.schema = schema;
             assert!(
@@ -188,6 +188,8 @@ impl<'a> Scenario<'a> {
         {
             if let ReplacementEvent::DamageShield { damage_shield } = &mut prompt.event {
                 damage_shield.packets[0].amount += 1;
+            } else if let ReplacementEvent::EntryCopy { entry_copy, .. } = &mut prompt.event {
+                entry_copy.push(ObjectId(u64::MAX));
             } else if prompt.confirm {
                 prompt.confirm = false;
             } else {
@@ -1677,4 +1679,270 @@ fn departed_ability_source_keeps_controller_and_damage_traits_through_redirectio
             .any(|o| o.card == "Granite Screen" && o.zone == Zone::Graveyard)
     );
     case.verify("departed-damage-source-redirect", Progress::Active);
+}
+
+#[test]
+fn copy_and_face_priorities_recheck_control_and_intrinsic_abilities() {
+    let face_up = StaticAbility::PermanentsEnterBackFaceUp {
+        controller: EntryController::Any,
+    };
+    let mut defs = Definitions::from([
+        (
+            "Pattern Relay".into(),
+            enchantment([StaticAbility::MayCopyPermanentEntry {
+                entrant_type: CardType::Battle,
+                template_type: CardType::Creature,
+                controller: EntryController::Any,
+            }]),
+        ),
+        ("Hinge Array".into(), enchantment([face_up])),
+        (
+            "Claim Array".into(),
+            enchantment([StaticAbility::ControlOpponentCreatureEntry]),
+        ),
+        (
+            "Braking Array".into(),
+            enchantment([StaticAbility::PermanentsEnterTapped {
+                card_type: Some(CardType::Creature),
+                controller: EntryController::Any,
+            }]),
+        ),
+        (
+            "Reservoir Gate".into(),
+            Definition::Siege {
+                cost: ManaCost::default(),
+                defense: 5,
+                back_face: "Reservoir Charter".into(),
+                enter_triggers: vec![],
+            },
+        ),
+        ("Reservoir Charter".into(), enchantment([])),
+        (
+            "Salvage Mast".into(),
+            creature(CreatureAbilities {
+                static_abilities: [StaticAbility::Devour { multiplier: 1 }].into(),
+                enter_triggers: vec![EntryTrigger::Instructions(vec![Instruction::GainLife {
+                    amount: 3,
+                }])],
+                ..Default::default()
+            }),
+        ),
+        ("Spare Buoy".into(), creature(CreatureAbilities::default())),
+        (
+            "Recall Valve".into(),
+            instant(Effect::ReturnNonlandPermanentAndDrawIfControlled),
+        ),
+    ]);
+    defs.set_color_indicator("Reservoir Charter", [Color::Blue].into())
+        .unwrap();
+    defs.set_color_indicator("Salvage Mast", [Color::Green].into())
+        .unwrap();
+
+    for (owner, accept) in [(A, true), (B, true), (A, false), (B, false)] {
+        let claimant = owner.opponent();
+        let mut case = Scenario::new(
+            &defs,
+            owner,
+            vec![
+                object("Pattern Relay", owner, Zone::Battlefield),
+                object("Hinge Array", owner, Zone::Battlefield),
+                object("Hinge Array", claimant, Zone::Battlefield),
+                object("Claim Array", claimant, Zone::Battlefield),
+                object("Claim Array", claimant, Zone::Battlefield),
+                object("Braking Array", claimant, Zone::Battlefield),
+                object("Salvage Mast", owner, Zone::Battlefield),
+                object("Spare Buoy", claimant, Zone::Battlefield),
+                object("Reservoir Gate", owner, Zone::Hand),
+                object("Recall Valve", owner, Zone::Hand),
+                object("Spare Buoy", owner, Zone::Library),
+            ],
+        );
+        case.act(
+            owner,
+            Action::CastSpell {
+                spell: ObjectId(9),
+                payment: [0; 6],
+            },
+        );
+        case.resolve();
+        let copy = case.prompt(owner);
+        assert_eq!(copy.effects[0].id.source, ObjectId(1));
+        let ReplacementEvent::EntryCopy {
+            entry_copy,
+            entry_object,
+            entry_index,
+        } = &copy.event
+        else {
+            panic!("copy must precede the competing back-face effects")
+        };
+        assert_eq!(*entry_copy, [ObjectId(7), ObjectId(8)]);
+        assert_eq!(*entry_index, 0);
+        let spell_id = entry_object.unwrap();
+        for viewer in [A, B] {
+            let view = case.game.observe(viewer);
+            assert_eq!(view.stack.last().unwrap().object, spell_id);
+            assert!(view.transformed_fronts.is_empty());
+        }
+
+        let before = case.game.snapshot().clone();
+        let choose = Action::ChooseEntryCopy {
+            template: accept.then_some(ObjectId(7)),
+        };
+        assert_eq!(case.game.act(claimant, &choose), Err(Error::Priority));
+        assert_eq!(
+            case.game.act(
+                owner,
+                &Action::ChooseEntryCopy {
+                    template: Some(ObjectId(1))
+                }
+            ),
+            Err(Error::Choice)
+        );
+        assert_eq!(
+            case.game.act(
+                owner,
+                &Action::ChooseReplacement {
+                    effect: copy.effects[0].id
+                }
+            ),
+            Err(Error::Choice)
+        );
+        assert_eq!(&before, case.game.snapshot());
+        case.act(owner, choose);
+
+        if accept {
+            let control = case.prompt(owner);
+            assert_eq!(
+                control
+                    .effects
+                    .iter()
+                    .map(|e| e.id.source)
+                    .collect::<Vec<_>>(),
+                [ObjectId(4), ObjectId(5)]
+            );
+            case.choose(&control, control.effects[1].id);
+        }
+        let controller = if accept { claimant } else { owner };
+        let face = case.prompt(controller);
+        assert_eq!(
+            face.effects.iter().map(|e| e.id.source).collect::<Vec<_>>(),
+            [ObjectId(2), ObjectId(3)]
+        );
+        case.choose(&face, face.effects[0].id);
+        if accept {
+            let ordinary = case.prompt(controller);
+            assert_eq!(
+                ordinary
+                    .effects
+                    .iter()
+                    .map(|e| e.id.source)
+                    .collect::<Vec<_>>(),
+                [ObjectId(6), spell_id]
+            );
+            case.choose(&ordinary, ordinary.effects[0].id);
+            let Some(ResolutionPrompt::Devour(devour)) =
+                case.game.resolution_prompt(controller).unwrap()
+            else {
+                panic!("copied devour")
+            };
+            assert_eq!(devour.candidates, [ObjectId(8)]);
+            case.act(
+                controller,
+                Action::Resolve {
+                    choice: ResolutionChoice::Devour {
+                        creatures: devour.candidates,
+                    },
+                },
+            );
+        }
+
+        let mut entrant_id = ObjectId(0);
+        for viewer in [A, B] {
+            let view = case.game.observe(viewer);
+            assert_eq!(view.battles.len(), 0);
+            let (&id, front) = view.transformed_fronts.iter().next().unwrap();
+            entrant_id = id;
+            assert_eq!(front, "Reservoir Gate");
+            let entrant = view
+                .state
+                .public_objects
+                .iter()
+                .find(|o| o.id == id)
+                .unwrap();
+            assert_ne!(id, spell_id);
+            assert_eq!(
+                (entrant.owner, entrant.controller, entrant.tapped),
+                (owner, controller, accept)
+            );
+            assert!(!entrant.token);
+            assert_eq!(
+                entrant.card,
+                if accept {
+                    "Salvage Mast"
+                } else {
+                    "Reservoir Charter"
+                }
+            );
+            assert_eq!(
+                entrant.uncopied_face.as_deref(),
+                accept.then_some("Reservoir Charter")
+            );
+            assert_eq!(
+                view.characteristics[&id].colors,
+                [if accept { Color::Green } else { Color::Blue }].into()
+            );
+            if accept {
+                assert_eq!(entrant.counters[&CounterKind::PlusOnePlusOne], 1);
+                assert!(
+                    matches!(view.stack[0].kind, SpellKind::TriggeredAbility { source, .. } if source == id)
+                );
+                assert_eq!(view.stack[0].controller, controller);
+            }
+        }
+        if accept {
+            case.resolve();
+            assert_eq!(case.game.observe(owner).state.life[claimant.index()], 23);
+        }
+        case.cast(10, entrant_id.0);
+        let after = case.game.observe(owner);
+        let returned = after
+            .state
+            .own_hand
+            .iter()
+            .find(|o| o.card == "Reservoir Gate")
+            .unwrap();
+        assert_ne!(returned.id, entrant_id);
+        assert_eq!(
+            (returned.controller, returned.uncopied_face.as_ref()),
+            (owner, None)
+        );
+        assert!(
+            !case
+                .game
+                .observe(claimant)
+                .state
+                .public_objects
+                .iter()
+                .any(|o| o.id == returned.id)
+        );
+        assert!(after.transformed_fronts.is_empty());
+
+        let recorded = case.verify(
+            &format!("entry-copy-face-{owner:?}-{accept}"),
+            Progress::Active,
+        );
+        if accept {
+            for viewer in [A, B] {
+                let mut corrupt = recorded.clone();
+                let copied = corrupt
+                    .checkpoints
+                    .iter_mut()
+                    .flat_map(|cp| &mut cp.observations[viewer.index()].state.public_objects)
+                    .find(|o| o.id == entrant_id)
+                    .unwrap();
+                copied.uncopied_face = None;
+                assert!(rules::verify(&corrupt, &defs).is_err());
+            }
+        }
+    }
 }

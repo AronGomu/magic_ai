@@ -20,7 +20,7 @@ use live::{Command, State, Update, Worker};
 use mtg_core::{ObjectId, Player, Zone, game::*};
 use mtg_runner::{
     matches,
-    session::{Control, Prompt, Response, Status},
+    session::{Control, Frame, Prompt, Response, Status},
 };
 use std::{
     thread,
@@ -43,6 +43,19 @@ pub fn turn_scenario_definitions() -> Definitions {
                 .into(),
                 enter_triggers: vec![],
                 cast_triggers: vec![],
+            },
+        ),
+        (
+            "Survey Shell".into(),
+            Definition::Artifact {
+                cost: ManaCost::default(),
+                static_abilities: [StaticAbility::MayEnterAsCopy {
+                    template_type: CardType::Enchantment,
+                }]
+                .into(),
+                mana_ability: None,
+                enter_triggers: vec![],
+                ability: None,
             },
         ),
         (
@@ -81,23 +94,11 @@ fn command(worker: &Worker, command: Command) -> Update {
     wait(worker, |u| u.acknowledged >= id)
 }
 
-#[test]
-fn desktop_worker_accepts_and_declines_real_optional_draws_with_private_frames() {
-    let human = Player::One;
-    let config = serde_json::from_value(serde_json::json!({
-        "setup": {
-            "decks": [
-                {"main": {"Meadow": 52, "Chart Lens":4, "Iron Ram": 4}, "sideboard": {}},
-                {"main": {"Meadow": 56, "Iron Ram": 4}, "sideboard": {}}
-            ],
-            "first_chooser": human, "seed": 1
-        },
-        "plans": [{"play_first": true,"rules":[]},{"play_first":true,"rules":[]}],
-        "max_games": 4, "max_decisions": 2000, "work_per_decision": 100000
-    }))
-    .unwrap();
-    let defs = turn_scenario_definitions();
-    let reference = matches::play_development(config, &defs).unwrap();
+fn play_to(
+    reference: &matches::MatchRecording,
+    human: Player,
+    stop_at: impl Fn(&Action) -> bool,
+) -> (Worker, Frame) {
     let mut prefix = vec![];
     for event in &reference.events {
         match event {
@@ -116,46 +117,69 @@ fn desktop_worker_accepts_and_declines_real_optional_draws_with_private_frames()
     }
     let stop = prefix
         .iter()
-        .position(|response| {
-            matches!(
-                response,
-                Response::Game(Action::ConfirmReplacement { accept: false, .. })
-            )
-        })
-        .expect("fixture reaches a human optional draw");
-    for accept in [true, false] {
-        let worker = Worker::development(reference.config.clone(), human, || {});
-        let mut previous = None;
-        for response in &prefix[..stop] {
-            let frame = wait(&worker, |u| {
-                u.frame.as_ref().is_some_and(|f| {
-                    Some(f.revision) != previous
-                        && f.status
-                            == (Status::Decision {
-                                actor: human,
-                                control: Control::Human,
-                            })
-                })
-            })
-            .frame
-            .unwrap();
-            previous = Some(frame.revision);
-            let update = command(
-                &worker,
-                Command::Submit {
-                    revision: frame.revision,
-                    response: response.clone(),
-                },
-            );
-            assert!(update.error.is_none(), "{update:?}");
-        }
+        .position(|response| matches!(response, Response::Game(action) if stop_at(action)))
+        .expect("fixture reaches the requested human choice");
+    let worker = Worker::development(reference.config.clone(), human, || {});
+    let mut previous = None;
+    for response in &prefix[..stop] {
         let frame = wait(&worker, |u| {
-            u.frame
-                .as_ref()
-                .is_some_and(|f| matches!(&f.prompt, Some(Prompt::Replacement(p)) if p.confirm))
+            u.frame.as_ref().is_some_and(|f| {
+                Some(f.revision) != previous
+                    && f.status
+                        == (Status::Decision {
+                            actor: human,
+                            control: Control::Human,
+                        })
+            })
         })
         .frame
         .unwrap();
+        previous = Some(frame.revision);
+        let update = command(
+            &worker,
+            Command::Submit {
+                revision: frame.revision,
+                response: response.clone(),
+            },
+        );
+        assert!(update.error.is_none(), "{update:?}");
+    }
+    let frame = wait(&worker, |u| {
+        u.frame.as_ref().is_some_and(|f| {
+            Some(f.revision) != previous
+                && f.status
+                    == (Status::Decision {
+                        actor: human,
+                        control: Control::Human,
+                    })
+        })
+    })
+    .frame
+    .unwrap();
+    (worker, frame)
+}
+
+#[test]
+fn desktop_worker_accepts_and_declines_real_optional_draws_with_private_frames() {
+    let human = Player::One;
+    let config = serde_json::from_value(serde_json::json!({
+        "setup": {
+            "decks": [
+                {"main": {"Meadow": 52, "Chart Lens":4, "Iron Ram": 4}, "sideboard": {}},
+                {"main": {"Meadow": 56, "Iron Ram": 4}, "sideboard": {}}
+            ],
+            "first_chooser": human, "seed": 1
+        },
+        "plans": [{"play_first": true,"rules":[]},{"play_first":true,"rules":[]}],
+        "max_games": 4, "max_decisions": 2000, "work_per_decision": 100000
+    }))
+    .unwrap();
+    let defs = turn_scenario_definitions();
+    let reference = matches::play_development(config, &defs).unwrap();
+    for accept in [true, false] {
+        let (worker, frame) = play_to(&reference, human, |action| {
+            matches!(action, Action::ConfirmReplacement { accept: false, .. })
+        });
         let Some(Prompt::Replacement(prompt)) = &frame.prompt else {
             unreachable!()
         };
@@ -217,4 +241,76 @@ fn desktop_worker_accepts_and_declines_real_optional_draws_with_private_frames()
         worker.cancel();
         worker.join().unwrap();
     }
+}
+
+#[test]
+fn desktop_worker_accepts_a_public_entry_copy_template() {
+    let human = Player::One;
+    let config = serde_json::from_value(serde_json::json!({
+        "setup": {
+            "decks": [
+                {"main": {"Meadow": 48, "Chart Lens":4, "Survey Shell": 4, "Iron Ram": 4}, "sideboard": {}},
+                {"main": {"Meadow": 56, "Iron Ram": 4}, "sideboard": {}}
+            ],
+            "first_chooser": human, "seed": 1
+        },
+        "plans": [{"play_first": true,"rules":[]},{"play_first":true,"rules":[]}],
+        "max_games": 4, "max_decisions": 2000, "work_per_decision": 100000
+    }))
+    .unwrap();
+    let reference = matches::play_development(config, &turn_scenario_definitions()).unwrap();
+    let (worker, frame) = play_to(&reference, human, |action| {
+        matches!(action, Action::ChooseEntryCopy { template: None })
+    });
+    let Some(Prompt::Replacement(prompt)) = &frame.prompt else {
+        panic!("expected a replacement prompt")
+    };
+    let ReplacementEvent::EntryCopy {
+        entry_copy,
+        entry_object,
+        ..
+    } = &prompt.event
+    else {
+        panic!("expected an entry-copy prompt")
+    };
+    let original = entry_object.unwrap();
+    let template = entry_copy[0];
+    let inspection = command(&worker, Command::Inspect(true)).inspection.unwrap();
+    assert!(inspection.prompt.is_none());
+    assert_eq!(inspection.game.unwrap().state.actor, human.opponent());
+
+    for (revision, template) in [(frame.revision - 1, template), (frame.revision, original)] {
+        let rejected = command(
+            &worker,
+            Command::Submit {
+                revision,
+                response: Response::Game(Action::ChooseEntryCopy {
+                    template: Some(template),
+                }),
+            },
+        );
+        assert!(rejected.error.is_some());
+        assert_eq!(rejected.frame.as_ref(), Some(&frame));
+    }
+
+    let accepted = command(
+        &worker,
+        Command::Submit {
+            revision: frame.revision,
+            response: Response::Game(Action::ChooseEntryCopy {
+                template: Some(template),
+            }),
+        },
+    );
+    assert!(accepted.error.is_none(), "{accepted:?}");
+    let state = accepted.frame.unwrap().game.unwrap().state;
+    assert!(state.public_objects.iter().any(|o| {
+        o.card == "Chart Lens"
+            && o.uncopied_face.as_deref() == Some("Survey Shell")
+            && o.id != original
+            && o.zone == Zone::Battlefield
+            && o.owner == human
+    }));
+    worker.cancel();
+    worker.join().unwrap();
 }
