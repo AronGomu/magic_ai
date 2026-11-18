@@ -123,9 +123,22 @@ pub enum Instruction {
         player: Player,
         count: usize,
     },
+    /// One trigger at the first upkeep that actually begins in a later turn.
     NextTurnUpkeep {
         instructions: Vec<Instruction>,
     },
+    /// Insert a turn immediately after the current turn (CR 500.7).
+    ExtraTurn {
+        player: Player,
+    },
+    SkipNextTurn {
+        player: Player,
+    },
+    SkipNextUpkeep {
+        player: Player,
+    },
+    /// During your upkeep, add another upkeep immediately after this one.
+    ExtraUpkeep,
     CounterUnlessPay {
         target: ObjectId,
         amount: u16,
@@ -1124,6 +1137,31 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             Some(Instruction::NextTurnUpkeep { instructions }) => {
                 let spell = s.resolving.as_ref().unwrap().spell.clone();
                 triggers::delay(s, &spell, instructions)?;
+                None
+            }
+            Some(Instruction::ExtraTurn { player }) => {
+                let turn = s.turn.as_mut().ok_or(Error::Timing)?;
+                turn.schedule.extra_turns.push(player);
+                None
+            }
+            Some(Instruction::SkipNextTurn { player }) => {
+                let count =
+                    &mut s.turn.as_mut().ok_or(Error::Timing)?.schedule.skip_turns[player.index()];
+                *count = count.checked_add(1).ok_or(Error::Capacity)?;
+                None
+            }
+            Some(Instruction::SkipNextUpkeep { player }) => {
+                let count = &mut s.turn.as_mut().ok_or(Error::Timing)?.schedule.skip_upkeeps
+                    [player.index()];
+                *count = count.checked_add(1).ok_or(Error::Capacity)?;
+                None
+            }
+            Some(Instruction::ExtraUpkeep) => {
+                let turn = s.turn.as_mut().ok_or(Error::Timing)?;
+                if turn.step == Step::Upkeep && s.active == actor {
+                    let count = &mut turn.schedule.extra_upkeeps;
+                    *count = count.checked_add(1).ok_or(Error::Capacity)?;
+                }
                 None
             }
             Some(Instruction::CounterUnlessPay { target, amount }) => s
