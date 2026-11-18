@@ -46,6 +46,39 @@ pub enum Intent {
     Query(Query),
     Submit(Response),
 }
+#[derive(Clone, Copy)]
+enum CastForm {
+    Pooled,
+    Staged,
+    Copy,
+}
+
+impl CastForm {
+    fn finish(
+        self,
+        ui: &mut Ui,
+        label: &str,
+        cost: Option<ManaCost>,
+        action: Option<Action>,
+    ) -> Option<Intent> {
+        match self {
+            Self::Pooled => submit(ui, label, action),
+            Self::Staged => {
+                let Some(cost) = cost else {
+                    return submit(ui, "Continue to payment", None);
+                };
+                let label = if cost.is_zero() {
+                    label
+                } else {
+                    "Continue to payment"
+                };
+                announce_payment(ui, label, &cost, action)
+            }
+            Self::Copy => announce_payment(ui, "Cast copy", &cost?, action),
+        }
+    }
+}
+
 #[derive(Default)]
 pub struct Form {
     replacement: Option<ReplacementId>,
@@ -354,10 +387,11 @@ impl Form {
                     ui.radio_value(&mut self.alternative, Some(*id), name(names, *id))
                 });
             }
-            let alternative = self.alternative.map(|id| match alternative {
+            let id = self.alternative.filter(|id| candidates.contains(id))?;
+            let alternative = match alternative {
                 AlternativePrompt::ExileCard { .. } => AlternativePayment::ExileCard { card: id },
                 AlternativePrompt::ReturnLand { .. } => AlternativePayment::ReturnLand { land: id },
-            })?;
+            };
             if additional.is_zero() {
                 Some(CastPayment::Alternative(alternative))
             } else {
@@ -420,7 +454,14 @@ impl Form {
     ) -> Option<Intent> {
         let names = public_and_hand_names(frame);
         let heading = match announcement {
-            Action::CastCreature { spell, .. } | Action::CastSpell { spell, .. } => {
+            Action::CastCreature { spell, .. }
+            | Action::CastSpell { spell, .. }
+            | Action::Cast { spell, .. }
+            | Action::CastPaid { spell, .. }
+            | Action::CastAlternative { spell, .. }
+            | Action::CastMode { spell, .. }
+            | Action::CastReplicate { spell, .. }
+            | Action::CastDividedDamage { spell, .. } => {
                 format!("Fund the cast of {}", name(&names, *spell))
             }
             Action::Equip { target, .. } => {
@@ -442,6 +483,61 @@ impl Form {
             _ => "Fund payment".into(),
         };
         ui.heading(heading);
+        match announcement {
+            Action::Cast { target, .. }
+            | Action::CastPaid { target, .. }
+            | Action::CastAlternative { target, .. }
+            | Action::CastMode { target, .. }
+            | Action::CastReplicate { target, .. } => {
+                ui.label(format!("Target: {}", target_name(&names, *target)));
+            }
+            Action::CastDividedDamage { assignments, .. } => {
+                for a in assignments {
+                    ui.label(format!("{} damage to {}", a.amount, name(&names, a.target)));
+                }
+            }
+            _ => {}
+        }
+        match announcement {
+            Action::CastMode { mode, .. } => {
+                ui.label(format!("Mode {}", mode + 1));
+            }
+            Action::CastReplicate { times, .. } => {
+                ui.label(format!("Replicate {times} times"));
+            }
+            Action::CastAlternative { alternative, .. }
+            | Action::CastPaid {
+                payment:
+                    CastPayment::Alternative(alternative)
+                    | CastPayment::AlternativeAndMana { alternative, .. },
+                ..
+            }
+            | Action::CastDividedDamage {
+                payment:
+                    CastPayment::Alternative(alternative)
+                    | CastPayment::AlternativeAndMana { alternative, .. },
+                ..
+            } => match alternative {
+                AlternativePayment::ExileCard { card } => {
+                    ui.label(format!("Alternative cost: exile {}", name(&names, *card)));
+                }
+                AlternativePayment::ReturnLand { land } => {
+                    ui.label(format!("Alternative cost: return {}", name(&names, *land)));
+                }
+            },
+            Action::CastPaid {
+                payment: CastPayment::Phyrexian { life_symbols, .. },
+                ..
+            }
+            | Action::CastDividedDamage {
+                payment: CastPayment::Phyrexian { life_symbols, .. },
+                ..
+            } => {
+                let life = life_symbols.iter().copied().map(u32::from).sum::<u32>() * 2;
+                ui.label(format!("Pay {life} life for Phyrexian symbols"));
+            }
+            _ => {}
+        }
         let query = |abilities| {
             Intent::Query(Query::ManaPayment {
                 action: Box::new(announcement.clone()),
@@ -492,7 +588,11 @@ impl Form {
     }
 
     pub fn show(&mut self, ui: &mut Ui, frame: &Frame, prompt: &Prompt) -> Option<Intent> {
-        self.show_with_cast_funding(ui, frame, prompt, false)
+        self.show_with_cast_funding(ui, frame, prompt, CastForm::Pooled)
+    }
+
+    pub fn show_staged(&mut self, ui: &mut Ui, frame: &Frame, prompt: &Prompt) -> Option<Intent> {
+        self.show_with_cast_funding(ui, frame, prompt, CastForm::Staged)
     }
 
     fn show_with_cast_funding(
@@ -500,7 +600,7 @@ impl Form {
         ui: &mut Ui,
         frame: &Frame,
         prompt: &Prompt,
-        fund_copy: bool,
+        cast_form: CastForm,
     ) -> Option<Intent> {
         let names = names(frame, prompt);
         match prompt {
@@ -699,7 +799,7 @@ impl Form {
                 }
                 None
             }
-            // Staged plans are currently submitted through the session API.
+            // The live shell supplies the matching accepted draft to show_payment.
             Prompt::ManaPayment(_) => None,
             Prompt::Mana(p) => {
                 ui.heading(format!("Mana from {}", name(&names, p.source)));
@@ -747,7 +847,7 @@ impl Form {
                     ui,
                     &cost,
                     p.available,
-                    (!fund_copy).then_some(p.mana_payable),
+                    matches!(cast_form, CastForm::Pooled).then_some(p.mana_payable),
                     (
                         p.alternative.as_ref(),
                         &p.alternative_mana,
@@ -795,11 +895,7 @@ impl Form {
                             }
                         }
                     });
-                if fund_copy {
-                    announce_payment(ui, "Cast copy", &cost?, action)
-                } else {
-                    submit(ui, "Cast spell", action)
-                }
+                cast_form.finish(ui, "Cast spell", cost, action)
             }
             Prompt::CreatureCast(p) | Prompt::SpellCast(p) => {
                 ui.heading(format!("Cast {}", name(&names, p.spell)));
@@ -956,7 +1052,7 @@ impl Form {
                     ui,
                     &p.cost,
                     p.available,
-                    (!fund_copy).then_some(p.mana_payable),
+                    matches!(cast_form, CastForm::Pooled).then_some(p.mana_payable),
                     (
                         p.alternative.as_ref(),
                         &p.alternative_mana,
@@ -972,11 +1068,7 @@ impl Form {
                         assignments,
                         payment,
                     });
-                if fund_copy {
-                    announce_payment(ui, "Cast copy", &cost?, action)
-                } else {
-                    submit(ui, "Cast divided damage", action)
-                }
+                cast_form.finish(ui, "Cast divided damage", cost, action)
             }
             Prompt::Replacement(p) => {
                 if let ReplacementEvent::EntryCopy {
@@ -1280,7 +1372,7 @@ impl Form {
                 );
             }
         };
-        match self.show_with_cast_funding(ui, frame, &prompt, true) {
+        match self.show_with_cast_funding(ui, frame, &prompt, CastForm::Copy) {
             Some(Intent::Submit(Response::Game(action))) => Some(Intent::Submit(Response::Game(
                 resolve(Some(Box::new(action))),
             ))),

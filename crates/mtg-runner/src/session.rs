@@ -226,8 +226,23 @@ impl<'a> Session<'a> {
     }
     /// Selecting a source, mode, target or payment is read-only until submit.
     pub fn query(&self, revision: u64, actor: Player, query: Query) -> Result<Prompt, String> {
+        self.query_for_payment(revision, actor, query, false)
+    }
+
+    /// Use the same funding policy for a typed cast prompt as for its priority menu.
+    pub fn query_for_payment(
+        &self,
+        revision: u64,
+        actor: Player,
+        query: Query,
+        staged: bool,
+    ) -> Result<Prompt, String> {
         self.require_human(revision, actor)?;
         let game = &self.game.as_ref().ok_or("no active game")?.game;
+        let cast_error = |error| match error {
+            Error::Object if staged => Error::IllegalObject.to_string(),
+            error => error.to_string(),
+        };
         // Engine methods validate timing, ownership and the chosen source.
         Ok(match query {
             Query::SiegeCast => Prompt::SiegeCast(
@@ -235,18 +250,19 @@ impl<'a> Session<'a> {
                     .map_err(|e| e.to_string())?
                     .ok_or("no Siege cast decision")?,
             ),
-            Query::Modal(id) => {
-                Prompt::Modal(game.modal_prompt(actor, id).map_err(|e| e.to_string())?)
-            }
+            Query::Modal(id) => Prompt::Modal(
+                game.modal_prompt_for_payment(actor, id, staged)
+                    .map_err(cast_error)?,
+            ),
             Query::ModeCast { spell, mode } => Prompt::ModeCast {
                 mode,
                 cast: game
-                    .mode_cast_prompt(actor, spell, mode)
-                    .map_err(|e| e.to_string())?,
+                    .mode_cast_prompt_for_payment(actor, spell, mode, staged)
+                    .map_err(cast_error)?,
             },
             Query::DividedDamage(id) => Prompt::DividedDamage(
-                game.divided_damage_prompt(actor, id)
-                    .map_err(|e| e.to_string())?,
+                game.divided_damage_prompt_for_payment(actor, id, staged)
+                    .map_err(cast_error)?,
             ),
             Query::ClassLevel(id) => Prompt::ClassLevel(
                 game.class_level_prompt_for_payment(actor, id, true)
@@ -279,9 +295,10 @@ impl<'a> Session<'a> {
             Query::Mana(id) => {
                 Prompt::Mana(game.mana_prompt(actor, id).map_err(|e| e.to_string())?)
             }
-            Query::TargetedCast(id) => {
-                Prompt::TargetedCast(game.cast_prompt(actor, id).map_err(|e| e.to_string())?)
-            }
+            Query::TargetedCast(id) => Prompt::TargetedCast(
+                game.cast_prompt_for_payment(actor, id, staged)
+                    .map_err(cast_error)?,
+            ),
             Query::CreatureCast(id) => Prompt::CreatureCast(
                 game.creature_cast_prompt_for_payment(actor, id, true)
                     .map_err(|e| e.to_string())?,

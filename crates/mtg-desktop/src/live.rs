@@ -51,6 +51,7 @@ pub struct Update {
 #[derive(Debug, Serialize, Deserialize)]
 pub enum Command {
     Back,
+    EditPayment { revision: u64 },
     Submit { revision: u64, response: Response },
     Query { revision: u64, query: Query },
     Inspect(bool),
@@ -177,6 +178,7 @@ pub(crate) fn child_session(
     };
     let (mut inspect, mut query, mut error, mut saved) = (false, None, None, None);
     let mut payment_draft = None;
+    let mut payment_origin: Option<(u64, Option<Prompt>)> = None;
     let (mut acknowledged, mut sequence) = (0, 0);
     loop {
         let status = session.status();
@@ -222,12 +224,23 @@ pub(crate) fn child_session(
                         Command::Back => {
                             query = None;
                             payment_draft = None;
+                            payment_origin = None;
                             Ok(())
                         }
+                        Command::EditPayment { revision } => match &payment_origin {
+                            Some((origin_revision, _)) if *origin_revision == revision => {
+                                query = payment_origin.take().and_then(|(_, prompt)| prompt);
+                                payment_draft = None;
+                                Ok(())
+                            }
+                            Some(_) => Err("stale session revision; refresh the decision".into()),
+                            None => Err("no payment draft to edit".into()),
+                        },
                         Command::Submit { revision, response } => {
                             session.submit(revision, human, response).map(|()| {
                                 query = None;
                                 payment_draft = None;
+                                payment_origin = None;
                             })
                         }
                         Command::Query {
@@ -241,10 +254,17 @@ pub(crate) fn child_session(
                                 }),
                                 _ => None,
                             };
-                            session.query(revision, human, request).map(|prompt| {
-                                query = Some(prompt);
-                                payment_draft = draft;
-                            })
+                            session
+                                .query_for_payment(revision, human, request, true)
+                                .map(|prompt| {
+                                    if draft.is_none() {
+                                        payment_origin = None;
+                                    } else if payment_draft.is_none() {
+                                        payment_origin = Some((revision, query.take()));
+                                    }
+                                    query = Some(prompt);
+                                    payment_draft = draft;
+                                })
                         }
                         Command::Inspect(enabled) => {
                             inspect = enabled;
@@ -283,6 +303,7 @@ pub(crate) fn child_session(
         } else {
             query = None;
             payment_draft = None;
+            payment_origin = None;
             if let Err(reason) = session.advance() {
                 error = Some(reason);
             }

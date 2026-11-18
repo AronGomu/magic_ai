@@ -57,8 +57,17 @@ impl Game<'_> {
         actor: Player,
         spell: ObjectId,
     ) -> Result<DividedDamagePrompt, Error> {
+        self.divided_damage_prompt_for_payment(actor, spell, false)
+    }
+
+    pub fn divided_damage_prompt_for_payment(
+        &self,
+        actor: Player,
+        spell: ObjectId,
+        staged: bool,
+    ) -> Result<DividedDamagePrompt, Error> {
         self.require_priority(actor)?;
-        self.divided_damage_prompt_in_window(actor, spell, false)
+        self.divided_damage_prompt_in_window(actor, spell, staged)
     }
 
     pub(super) fn divided_damage_prompt_in_window(
@@ -114,7 +123,7 @@ impl Game<'_> {
                 )
             })
             .collect();
-        if candidates.len() < usize::from(*minimum_targets) {
+        if candidates.len() < usize::from((*minimum_targets).max(1)) {
             return Err(Error::Target);
         }
         Ok(DividedDamagePrompt {
