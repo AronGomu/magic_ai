@@ -40,6 +40,10 @@ Required cross-card checks: As CARD02 but search Plains or Island: Volcanic/Fall
 
 Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
 
+## Featured fetch validation
+
+The [CARD09 validation record](../../docs/featured-fetch/VALIDATION.md#card09) tracks the shared search, shuffle and entry evidence for this card and the remaining qualification work.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 
