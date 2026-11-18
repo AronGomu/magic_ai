@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "scope": "U03 isolated packaged Wayland, keyboard and AT-SPI development checks",
+  "starting_commit": "6399bf8f2a195543186c8d2877c2a4e7af9532f4",
+  "fix_commit": "efb18d68eb9873902492dc18a8806ba7b75e0cbb",
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/u03-wayland-6399bf8f.FACwNu",
+  "environment": {
+    "host_platform": "Omarchy 4.5.0, x86-64, glibc 2.44",
+    "namespace": "Bubblewrap with unshare-all, clearenv, private /run, /tmp, /dev and /proc",
+    "compositor": "Sway 1.12 / wlroots 0.20.2, headless, Pixman, Xwayland disabled",
+    "display": "/run/test/wayland-1 in each private namespace",
+    "renderer": "Mesa 26.2.5 Lavapipe Vulkan in the client",
+    "keyboard": "wtype virtual keyboard on private seat0, with idle keyboard between commands",
+    "accessibility": "AT-SPI 2.62.1 over private D-Bus, queried with Python GI",
+    "prerequisite_provenance": "platform-and-tools.log",
+    "build_lock": "build-lock.log"
+  },
+  "packages": {
+    "current": {
+      "archive": "magic-ai-6399bf8f.tar.gz",
+      "archive_sha256": "eaf44c33b028a4835b54c16b339585d74736056a11b6139eb2ec004802dacdd6",
+      "build_log": "package-6399bf8f.log",
+      "manifest": {
+        "schema": 1,
+        "identity": "Magic AI 0.1.0 (source 6399bf8f2a195543186c8d2877c2a4e7af9532f4, worker 82c20d9b05c2ef3b3c3e3670821c24fb1cd3342098308464d61889530ac39d17)",
+        "source_commit": "6399bf8f2a195543186c8d2877c2a4e7af9532f4",
+        "source_date_epoch": 1794988620,
+        "target": "x86_64-unknown-linux-gnu",
+        "cargo_lock_sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+        "embedded_card_names_sha256": "a8a05f947d0374278095e7da558a5083db477e78570b9d8e3224e3b5b1649371",
+        "toolchain": {
+          "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.3",
+          "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+          "cc": "16.2.1",
+          "ld": "GNU ld (GNU Binutils) 2.47",
+          "build_libc": "glibc 2.44"
+        }
+      },
+      "members": {
+        "INSTALL_LINUX.md": "c90659657a7e5e7909d1e76a8b9c985c68adcccfda0fb9334df373361826d39a",
+        "bin/mtg-desktop": "a805293b6acf6e1f6874916487579e9461dd1b7ce13001c327fc85364b8b7686",
+        "bin/mtg-desktop-worker": "e04f7d695e17474eb0dd33b70c11c3a563006dae2b625f9ad8a0e345aab733ae",
+        "bin/mtg-play": "e3b6da6309f1ba65dab029c09d2b5187eeb7d421898dc5def14c13b51687a0a7",
+        "bin/mtg-replay-viewer": "8aa4b68d2828600833e706dd70f841d7d1f6a98e925905fdf51811a9e29beb48",
+        "manifest.json": "3c144e9459459fd012f23eebd024565ffcffad0df185d42fdaf4479121b0cfed",
+        "share/magic-ai/forest-creatures.json": "56d49fbe90012bcc7740b39f8aa3d9db43ce9afe252f8e7df35b152a714be2e7"
+      },
+      "identity_log": "package-identity.log"
+    },
+    "fixed": {
+      "archive": "magic-ai-keyboard-fixed.tar.gz",
+      "archive_sha256": "7b79276472e8bb0d16e8106e39e4857efc2f5c534cac56d4e09224079b7967a8",
+      "build_log": "package-keyboard-fixed.log",
+      "manifest": {
+        "schema": 1,
+        "identity": "Magic AI 0.1.0 (source efb18d68eb9873902492dc18a8806ba7b75e0cbb, worker 0554ce182f1a7a99d64f89687483f8a1e7db1482b5e0b0d51ddbfb6ed7071558)",
+        "source_commit": "efb18d68eb9873902492dc18a8806ba7b75e0cbb",
+        "source_date_epoch": 1794989569,
+        "target": "x86_64-unknown-linux-gnu",
+        "cargo_lock_sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+        "embedded_card_names_sha256": "a8a05f947d0374278095e7da558a5083db477e78570b9d8e3224e3b5b1649371",
+        "toolchain": {
+          "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.3",
+          "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+          "cc": "16.2.1",
+          "ld": "GNU ld (GNU Binutils) 2.47",
+          "build_libc": "glibc 2.44"
+        }
+      },
+      "members": {
+        "INSTALL_LINUX.md": "c90659657a7e5e7909d1e76a8b9c985c68adcccfda0fb9334df373361826d39a",
+        "bin/mtg-desktop": "3bfcf28f04a38e9c1ceb75a1cd034e527118caefcd8ee1576690d502e6e3b9b2",
+        "bin/mtg-desktop-worker": "9688b4c681b94ec9191fdfac34cb698e219c6d4ce786cb1d6404c12d3a926155",
+        "bin/mtg-play": "c5e7a16253121c796c1ab8fb4d039e6945b0f8785c13b0bbdf1332437c720db1",
+        "bin/mtg-replay-viewer": "6fa658d1737861767811ca255c4eed494d1fed2ed5c1b0a2d49648434f4c0699",
+        "manifest.json": "f9b1c3cc4c3d6c3bc19c00497275f40324e13ae8be45180106b8e18a5d920340",
+        "share/magic-ai/forest-creatures.json": "56d49fbe90012bcc7740b39f8aa3d9db43ce9afe252f8e7df35b152a714be2e7"
+      },
+      "identity_log": "fixed-package-identity.log"
+    }
+  },
+  "fixture": {
+    "repository_path": "fixtures/matches/forest-creatures.json",
+    "sha256": "56d49fbe90012bcc7740b39f8aa3d9db43ce9afe252f8e7df35b152a714be2e7"
+  },
+  "native_runs": {
+    "main_6399bf8f": "match-06.log",
+    "main_keyboard_failure": "match-07.log",
+    "main_keyboard_failure_accessible_tree": "match-07/failed-wait.json",
+    "fix": "fixed-match.log",
+    "fixed_command_line_and_accessibility": "fixed-replay-extra.log",
+    "fixed_diagnostics": "fixed-diagnostic.log",
+    "u01_wrap_comparison": {
+      "baseline_package_source": "70c44d4cbf13a93eefed7858e6332d619a5e30a5",
+      "baseline_archive_sha256": "cf02c761a246a145bdf7e0db63151516f6b883faa52d8f15b750fe7760040d1b",
+      "baseline": "wrap-baseline.log",
+      "current": "wrap-current.log",
+      "displayed_frame": 711,
+      "viewport_px": [
+        1500,
+        960
+      ],
+      "input_recording": "u01-forest-recording.json",
+      "input_recording_sha256": "3b71c21c2fe344da44f5e65e37ccda41230bfc35fdadb0411d2d0f447125e02d"
+    }
+  },
+  "recording": {
+    "file": "fixed-match/forest-match.json",
+    "sha256": "2ff8bbc96a56a6a6e358ebc896078531c74539b3c38953de83bfa5473bf3e9c3",
+    "bytes": 8442417,
+    "summary": {
+      "wins": [
+        0,
+        2
+      ],
+      "draws": 0,
+      "games": 2,
+      "winner": "Two"
+    },
+    "human_game_actions": {
+      "Mulligan": 3,
+      "Bottom": 1,
+      "Pass": 285,
+      "PlayLand": 17,
+      "DeclareAttackers": 17,
+      "DeclareBlockers": 9,
+      "AssignCombatDamage": 9
+    },
+    "human_match_actions": [
+      {
+        "ChooseStarter": {
+          "starter": "One"
+        }
+      },
+      {
+        "Sideboard": {
+          "main": {
+            "Craw Wurm": 2,
+            "Forest": 54,
+            "Grizzly Bears": 4
+          }
+        }
+      },
+      {
+        "ChooseStarter": {
+          "starter": "One"
+        }
+      }
+    ],
+    "diagnostics": {
+      "frame-zero": {
+        "stdout": "fixed-diagnostic/diagnostic-frame-zero.log",
+        "position": {
+          "Match": {
+            "applied_events": 0
+          }
+        },
+        "cursor": 0,
+        "frame_count": 743,
+        "at_end": false
+      },
+      "game-two": {
+        "stdout": "fixed-diagnostic/diagnostic-game-two.log",
+        "position": {
+          "Game": {
+            "checkpoint": 0,
+            "number": 2
+          }
+        },
+        "cursor": 388,
+        "frame_count": 743,
+        "at_end": false
+      },
+      "frame-last": {
+        "stdout": "fixed-diagnostic/diagnostic-frame-last.log",
+        "position": {
+          "Match": {
+            "applied_events": 6
+          }
+        },
+        "cursor": 742,
+        "frame_count": 743,
+        "at_end": true
+      }
+    }
+  },
+  "scoped_regressions": {
+    "execution": "Bubblewrap per suite, app-local egui input and software offscreen rendering",
+    "log": "scoped-tests.log",
+    "passed_by_target": {
+      "client_gui": 3,
+      "gui": 5,
+      "decision_forms": 7,
+      "play_gui": 3,
+      "replay_process_gui": 1,
+      "selection": 4,
+      "replay": 9,
+      "live": 4,
+      "process_shutdown": 1
+    },
+    "total_passed": 37,
+    "clippy": "passed",
+    "fmt": "passed",
+    "diff_check": "passed"
+  },
+  "pending": [
+    "Qualified featured Linux Wayland import, play, export and replay",
+    "Manual keyboard navigation and screen-reader announcements/interactions"
+  ]
+}

@@ -36,3 +36,7 @@ Qualified featured import, human play, export and visual replay in a supported
 Wayland session remain pending, along with manual keyboard navigation,
 screen-reader acceptance and any resulting usability fixes. The development
 fixture is outside release deck qualification.
+
+The follow-up [Wayland validation](WAYLAND_VALIDATION.md) covers automated
+Wayland launching, keyboard decisions, export and replay, and AT-SPI checks
+for the packaged Forest Creatures development match.
