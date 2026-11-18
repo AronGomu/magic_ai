@@ -276,46 +276,60 @@ fn qualified_campaign_rejects_every_invalid_registered_pool_before_starting() {
 
 #[test]
 fn featured_campaign_rejects_each_unqualified_card_in_either_registered_pool() {
-    let fixture: matches::Config = serde_json::from_str(include_str!(
-        "../../../fixtures/matches/featured-izzet-mirror.json"
-    ))
-    .unwrap();
-    let config = MatchConfig {
-        decks: fixture.setup.decks,
-        plans: fixture.plans,
-        seeds: vec![7],
-        max_games: fixture.max_games,
-        max_decisions: fixture.max_decisions,
-        work_per_decision: fixture.work_per_decision,
-    };
-    for deck in &config.decks {
-        assert_eq!(deck.main.values().sum::<u32>(), 60);
-        assert_eq!(deck.sideboard.values().sum::<u32>(), 15);
-    }
+    use mtg_runner::session::{Control, Session};
 
-    // This synthetic catalog isolates admission for one missing qualification
-    // at a time. It is used only for rejected runs and is never published.
-    let catalog = test_catalog(&config);
-    assert_eq!(catalog.cards.len(), 32);
+    let definitions = mtg_cards::turn_scenario_definitions();
     let temp = Temp::new();
-    let output = temp.0.join("featured-rejected");
-    for name in catalog.cards.keys() {
-        let mut candidate = catalog.clone();
-        candidate.cards.get_mut(name).unwrap().implementation = Implementation::Implemented;
-        let error = gauntlet::run_qualified_matches(
-            config.clone(),
-            candidate,
-            &output,
-            executable(),
-            1,
-            WATCHDOG,
-        )
-        .unwrap_err();
-        assert!(
-            error.contains(&format!("{name}: implementation is not validated")),
-            "{error}"
-        );
-        assert!(!output.exists());
+    for (index, source) in [
+        include_str!("../../../fixtures/matches/featured-izzet-mirror.json"),
+        include_str!("../../../fixtures/matches/featured-izzet-alternate-sideboard.json"),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let fixture: matches::Config = serde_json::from_str(source).unwrap();
+        let config = MatchConfig {
+            decks: fixture.setup.decks.clone(),
+            plans: fixture.plans.clone(),
+            seeds: vec![fixture.setup.seed],
+            max_games: fixture.max_games,
+            max_decisions: fixture.max_decisions,
+            work_per_decision: fixture.work_per_decision,
+        };
+        for deck in &config.decks {
+            assert_eq!(deck.main.values().sum::<u32>(), 60);
+            assert_eq!(deck.sideboard.values().sum::<u32>(), 15);
+        }
+
+        // The synthetic catalog isolates one failed admission at a time.
+        let catalog = test_catalog(&config);
+        assert_eq!(catalog.cards.len(), 32);
+        let output = temp.0.join(format!("featured-rejected-{index}"));
+        for name in catalog.cards.keys() {
+            let mut candidate = catalog.clone();
+            candidate.cards.get_mut(name).unwrap().implementation = Implementation::Implemented;
+            let expected = format!("{name}: implementation is not validated");
+            let session_error = Session::new(
+                fixture.clone(),
+                &candidate,
+                &definitions,
+                [Control::Human, Control::Bot],
+            )
+            .err()
+            .expect("an unqualified card must reject Session admission");
+            assert!(session_error.contains(&expected), "{session_error}");
+            let campaign_error = gauntlet::run_qualified_matches(
+                config.clone(),
+                candidate,
+                &output,
+                executable(),
+                1,
+                WATCHDOG,
+            )
+            .unwrap_err();
+            assert!(campaign_error.contains(&expected), "{campaign_error}");
+            assert!(!output.exists());
+        }
     }
 }
 
