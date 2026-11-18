@@ -2,6 +2,8 @@
 use super::*;
 use mtg_core::{ObjectId as Id, Zone, Zone::*};
 
+#[path = "q02_falls_tests.rs"]
+mod falls;
 #[path = "q02_replicate_divided_tests.rs"]
 mod replicate_divided;
 

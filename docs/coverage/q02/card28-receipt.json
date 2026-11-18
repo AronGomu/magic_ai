@@ -1,0 +1,338 @@
+{
+  "scope": "CARD28/Q02 development evidence; ordinary Falls land play, independent ability, both mana colors and delirium payoff",
+  "base_commit": "3d2c187f07e6cc09d17674082a5d3b97c1d8af7a",
+  "base_crates_tree": "58f8b299e91f6b94d0447ecf7455a21756a8814c",
+  "local_main_during_validation": "e53cd1c4cda28a72b897dcbd630d237384b3a5e0",
+  "local_main_delta_from_base": "Q02 CARD05/CARD25 documentation only; identical runtime crates tree",
+  "source_files_sha256": {
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "8c4e51f05f99bdac0182abc263226af1ba3789118774575a879bc019e49b4682",
+    "crates/mtg-runner/src/session/q02_falls_tests.rs": "b82b25c6b751a1f527a32de9b577d773a3801334084d97d790d97a887229397e",
+    "crates/mtg-runner/examples/q02_torpor_orb.rs": "b5528ae1e5f37c5e16834733ee4c485ce1fa00d60490c373bcef1e9ed187999d",
+    "crates/mtg-runner/examples/q02_torpor_orb/drake.rs": "d9fed6dd4653fdff563e088a305bf5957004d27aa5bd9751f47676a3686d66db",
+    "fixtures/matches/featured-izzet-alternate-sideboard.json": "43dbc50b86306c92688bd3b7adf864d5181707e54a4b65b5ad199644309ad018",
+    "tools/card28/compare.py": "8b684556d42294a129f67b397ff70e34a560eea18d74ceaf0d1229204cf58b5e",
+    "tools/card28/forge/MagicAiFallsTest.java": "9064557938e85186fd29c8355e7e210676ec49da015bbe36fe531697a8737d66",
+    "tools/card28/run-native.sh": "883eed6c27f7e42497fb582c439d68a303b5d8d7821e128e2c54fef27bbfdb81",
+    "tools/card28/xmage/MagicAiFallsTest.java": "f84d88a695310a047d3a4c4c743194a1ae32d7abc781a817109522c69ed25c3d"
+  },
+  "oracle": {
+    "oracle_id": "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+    "c03_definition_hash": "6d7c8a45bbd7129641d6d2ec7b8a8446839b950b7acaed6985f45f7ec5493102",
+    "snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+  },
+  "artifacts_root_relative_to_primary_checkout": "artifacts/q02-falls-zgs0Gd",
+  "build_lock": {
+    "file_relative_to_git_common_dir": "magic-ai-serial-build.lock",
+    "rust_initial_attempts": [
+      "Acquired:2026-11-18T18:08:20Z",
+      "Released:2026-11-18T18:08:30Z",
+      "Acquired:2026-11-18T18:10:33Z",
+      "Released:2026-11-18T18:10:35Z",
+      "Acquired:2026-11-18T18:10:59Z",
+      "Released:2026-11-18T18:11:02Z",
+      "Acquired:2026-11-18T18:11:51Z",
+      "Released:2026-11-18T18:11:59Z"
+    ],
+    "rust_focused": [
+      "Acquired:2026-11-18T18:23:25Z",
+      "Released:2026-11-18T18:29:43Z"
+    ],
+    "native_attempts": {
+      "native": [
+        "Acquired:2026-11-18T18:11:59Z",
+        "Released:2026-11-18T18:14:05Z"
+      ],
+      "native-xmage": [
+        "Acquired:2026-11-18T18:18:50Z",
+        "Released:2026-11-18T18:20:25Z"
+      ],
+      "native-xmage-retry": [
+        "Acquired:2026-11-18T18:21:49Z",
+        "Released:2026-11-18T18:23:25Z"
+      ]
+    }
+  },
+  "isolation": "Offline Rust and Maven; disposable Cargo target, archives and copied Maven cache; headless AWT, display/Wayland/Xauthority/session-bus variables unset; no desktop surface or input",
+  "rust_build": {
+    "toolchain": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ],
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "profile": "CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 CARGO_INCREMENTAL=0",
+    "cargo_lock_sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f"
+  },
+  "test_commands": [
+    "cargo fmt --all -- --check",
+    "cargo test --locked --offline -p mtg-runner --lib --test r02 --test featured_fetch --test featured_lands --test q02_orb_talent --test red_damage",
+    "cargo test --locked --offline -p mtg-cards --test surveil_lands",
+    "cargo test --locked --offline -p mtg-replay --test m06_land_subtypes",
+    "cargo build --locked --offline -p mtg-runner --example q02_torpor_orb --bin mtg-runner",
+    "mtg-runner rules-verify RECORDING (each of 12)",
+    "q02_torpor_orb RECORDING exchange 13",
+    "mtg-runner match-verify RECORDING"
+  ],
+  "focused_tests": {
+    "runner": {
+      "passed": 44,
+      "log_sha256": "9657e925b489012ebc343760fa6b112ee7ae6bccd9713afa3b93c49a411bbe58"
+    },
+    "cards": {
+      "passed": 6,
+      "log_sha256": "70396625a0be35fb93671f89a7cd4bbf8e73c4d2f03c5e8917c98640c78c23e2"
+    },
+    "replay": {
+      "passed": 6,
+      "log_sha256": "8fd5fadb71030b11f3a51548e9c04972c3ac7a4f56d911cea28bd36d7b1b54ab"
+    }
+  },
+  "executables_sha256": {
+    "target/debug/mtg-runner": "78d9546d7688a1f6993dbd1530616f4000088a8d42f2aa6e950b49ddf298562f",
+    "target/debug/examples/q02_torpor_orb": "fd28b02efed4387bc5b5044ebc58f5f39daf3caaa7a767af985d65f22912bee3",
+    "target/debug/deps/mtg_runner-f73a2baf3c5a23d7": "e125baaa1bbf52694d1e4d54c8cf76e0fa172f0c20b82f44e211a6e9faf0c4db"
+  },
+  "rust_replays": {
+    "falls-consign-One-human-play.json": {
+      "sha256": "ee16475eddbf6eff225401ac50bb2cfc820eb7bd5bd4aa842893a3304aa6aa4c",
+      "schema": 59,
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+      "decisions": 69,
+      "checkpoints": 70
+    },
+    "falls-consign-Two-human-play.json": {
+      "sha256": "5e820e6c96446ec8a80c7cb7a2f24f4d7fa7459103ae812e14b8f390ccc7888e",
+      "schema": 59,
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+      "decisions": 69,
+      "checkpoints": 70
+    },
+    "falls-heat-keep-One-human-play.json": {
+      "sha256": "e9aed6d29e4a52995e9f7692d2e269d6521acefbc4586bd6590ce48ad192403e",
+      "schema": 59,
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+      "decisions": 63,
+      "checkpoints": 64
+    },
+    "falls-heat-keep-Two-human-play.json": {
+      "sha256": "bfbd6e7466344e4039ea668fcde1b1e5e6feaafdda0a8952db4f43fc291d34cc",
+      "schema": 59,
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+      "decisions": 63,
+      "checkpoints": 64
+    },
+    "falls-heat-mill-One-human-play.json": {
+      "sha256": "5688b50eff53ba1b007c2155bf3e475943610b2361784226c4b935cce3ac43ec",
+      "schema": 59,
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+      "decisions": 63,
+      "checkpoints": 64
+    },
+    "falls-heat-mill-Two-human-play.json": {
+      "sha256": "925e6fe5f06a5c3bb79b847295de6fc28a74cfa5fc87a3d13aa00723e09ba12c",
+      "schema": 59,
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+      "decisions": 63,
+      "checkpoints": 64
+    },
+    "falls-keep-One-human-play.json": {
+      "sha256": "63b9d9256c1a8b048df0f1c2ef82990a742af59064cc78239a17f42e2ad64995",
+      "schema": 59,
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+      "decisions": 68,
+      "checkpoints": 69
+    },
+    "falls-keep-Two-human-play.json": {
+      "sha256": "bc3fda8bb29b88b17a48e729dc6a3547c0ac12d2aa56f817883646183cea5494",
+      "schema": 59,
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+      "decisions": 68,
+      "checkpoints": 69
+    },
+    "falls-mill-One-human-play.json": {
+      "sha256": "9cb6b0e1ce6513ac34bec4778ce55ab7d0d2395a5f8b2244b96b0a2072e44d11",
+      "schema": 59,
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+      "decisions": 68,
+      "checkpoints": 69
+    },
+    "falls-mill-Two-human-play.json": {
+      "sha256": "298313b04536277f478142279fb3e40283c4fabd4c6e5fe38c166799291dc266",
+      "schema": 59,
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+      "decisions": 68,
+      "checkpoints": 69
+    },
+    "falls-source-loss-One-human-play.json": {
+      "sha256": "66f71ef02e020bd6eb4ae8c6160c5dbec5b46469759efae0b66ab5fd3bd19497",
+      "schema": 59,
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+      "decisions": 71,
+      "checkpoints": 72
+    },
+    "falls-source-loss-Two-human-play.json": {
+      "sha256": "831461c8fa872300e8cfbdb9ea6c3df5d02510781d42690f6f585afa256f40fe",
+      "schema": 59,
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+      "decisions": 71,
+      "checkpoints": 72
+    }
+  },
+  "registered_match": {
+    "seed": 13,
+    "schema": 1,
+    "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+    "match_source_hash": "f11b079599ef7cb5c1c736fe87e188c74edf08a437260566a476e0d9d5574ba4",
+    "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+    "historical_exchange_receipt": "docs/coverage/q02/card13-card29-receipt.json",
+    "historical_parity": "All decoded fields equal except the match source hash",
+    "result": {
+      "wins": [
+        2,
+        0
+      ],
+      "draws": 0,
+      "games": 2,
+      "winner": "One"
+    },
+    "witnesses": [
+      {
+        "game": 1,
+        "decision": 186,
+        "seat": "One",
+        "turn": 8,
+        "hand_id": 134,
+        "battlefield_id": 220,
+        "trigger_id": 221,
+        "tapped": true,
+        "surveil": {
+          "decision": 189,
+          "card": "Scalding Tarn",
+          "choice": "mill"
+        }
+      },
+      {
+        "game": 2,
+        "decision": 149,
+        "seat": "One",
+        "turn": 7,
+        "hand_id": 160,
+        "battlefield_id": 189,
+        "trigger_id": 190,
+        "tapped": true,
+        "surveil": {
+          "decision": 152,
+          "card": "Boomerang Basics",
+          "choice": "keep"
+        }
+      },
+      {
+        "game": 2,
+        "decision": 275,
+        "seat": "Two",
+        "turn": 12,
+        "hand_id": 191,
+        "battlefield_id": 220,
+        "trigger_id": 221,
+        "tapped": true,
+        "surveil": {
+          "decision": 278,
+          "card": "Scalding Tarn",
+          "choice": "mill"
+        }
+      }
+    ]
+  },
+  "native": {
+    "xmage": {
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "results": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "build_lock": [
+        "Acquired:2026-11-18T18:21:49Z",
+        "Released:2026-11-18T18:23:25Z"
+      ],
+      "java": "openjdk version \"27\" 2026-09-15",
+      "artifacts": {
+        "native-xmage-retry/xmage.log": "e2c3a7344a23f07258ae5a70368eeae75aec7f7fb6153b6fc6fa2afcd0c23bb9",
+        "native-xmage-retry/xmage.xml": "09c3c302f2c6187ffe95d00f26938da46637a807a78662336fabad30c6ef2b85",
+        "native-xmage-retry/xmage.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "native-xmage-retry/xmage-classes.sha256": "dc03b19a653d5d9a9b8ab3377c50810d8fa3d282b7af239b91f3aa846bf81b8c",
+        "native-xmage-retry/xmage-inputs.sha256": "f23e7a50d22cf6a6a59f4b31c12689113c0e5d0290ec02ee6a2912aa80aeffd2",
+        "native-xmage-retry/xmage/falls-consign-One-human-play.json": "e9dae5185d0363d5b4c19190fb61afa5b20d995ba9b4540a9ec44cf5da62b33c",
+        "native-xmage-retry/xmage/falls-keep-One-human-play.json": "9b97c5b7cb220776f0e97d05f119487b14c7f72183207ad53d2964840003a263",
+        "native-xmage-retry/xmage/falls-mill-One-human-play.json": "25e5e7d81473946894cd7538cd7c23eeedbffe04cbbfa4e9c89ada8526c09f84",
+        "native-xmage-retry/xmage/falls-source-loss-One-human-play.json": "726f6abeb1b747de0fbd5ac503ce7001866d5a1db74f69ff0f2a9662f919adb3"
+      }
+    },
+    "forge": {
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "results": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "build_lock": [
+        "Acquired:2026-11-18T18:11:59Z",
+        "Released:2026-11-18T18:14:05Z"
+      ],
+      "java": "openjdk version \"27\" 2026-09-15",
+      "artifacts": {
+        "native/forge.log": "e1d7f156c27590334f5b0c073a96f033755ab0286f44c9fdc0e5a7ca04dee07e",
+        "native/forge.xml": "491a7807e7141b0784c87de9efa40cb34529506df0a929e7e530927c5034ea73",
+        "native/forge.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "native/forge-classes.sha256": "1bd4a4ed677f30a2500afc6b2dc57362e9271082a004beb608dcf4208f7fa52c",
+        "native/forge-inputs.sha256": "c3836da3e6179eb02f02158f879342e0246ce0b9549771242dd000269c826625",
+        "native/forge/falls-consign-One-human-play.json": "e9dae5185d0363d5b4c19190fb61afa5b20d995ba9b4540a9ec44cf5da62b33c",
+        "native/forge/falls-keep-One-human-play.json": "9b97c5b7cb220776f0e97d05f119487b14c7f72183207ad53d2964840003a263",
+        "native/forge/falls-mill-One-human-play.json": "25e5e7d81473946894cd7538cd7c23eeedbffe04cbbfa4e9c89ada8526c09f84",
+        "native/forge/falls-source-loss-One-human-play.json": "726f6abeb1b747de0fbd5ac503ce7001866d5a1db74f69ff0f2a9662f919adb3"
+      }
+    }
+  },
+  "comparison_sha256": "5dffd6b870e93a6cadf74261587635a00c4c0038397faaa1ad9ef599aabd9dc2",
+  "additional_artifacts_sha256": {
+    "fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rules-verify.log": "39e908f46d1968ba0966f81cb3c519239525c9f6ab78a3b2e95629f8fa2d447f",
+    "cli-build.log": "e041e4bafe7b964a2a267d1f4ec8db810758edc709c4b47784e7632e53342a61",
+    "exchange13.log": "ba8ce8deab3520e495f80ecc35c1a5445c401ee807015e2fb8b0a0257f1a5c5b",
+    "exchange13.verify.log": "3fd38e662f1bc009474acb829c44df982319d8813772ee67f31fdf78025154d4",
+    "exchange13.match.json": "143a8461fcf032ec78c7c35414a10df7945caf563fdf71a1faa9b9fbe276e45b",
+    "registered.json": "efbb8561ac277622449f6a49681aa38aaaf4a5ab407617153f35f4c74536099d",
+    "extract-registered.py": "ea917ddea3602658aa89a7dab7a283bbbc79999a108278ae4c39ca490c95bebb",
+    "run-rust.sh": "4908fc5ab749913f8ab440955db201ef73c2302fe0ce5bff3e949a27c59e7500",
+    "comparison-negative.log": "591f1e33bc1d029ead28480a384870168ae00911e158a450e0ec8ab871652abf",
+    "rust-fourth.log": "566dfe2dbf11fac6f5238ac5e738c22fba8131db072af27d4002523b136cc697",
+    "fmt-first.log": "3d179735418a76d208074ec505d436f016b6b57864be9da7c40e3ded6d036b86",
+    "fmt-first-lock.log": "691fb84502b14ab033422f4e89231c3fb1da56dad4349e54fbc5d35f92a34e5c",
+    "native/xmage.log": "56f14dbed011d2c2e01507ab7a74a2928c15b0d548d066f3aa665388f4350a08",
+    "native-xmage/xmage.log": "52248d3492dcc0f08e04523cfc514f159ce15742693cae36164e35504950d7d3",
+    "native-xmage/xmage.xml": "586dbe8f10efe5ee579221b2a37690412eda0dccde50ee30cf8b28d98f0e1e40"
+  },
+  "remaining_gates": "docs/coverage/q02/CARD28.md#remaining-gates",
+  "status": "bounded evidence; whole-card qualification, catalog admission and M3 acceptance remain pending"
+}

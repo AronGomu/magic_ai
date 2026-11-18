@@ -45,6 +45,13 @@ Required cross-card checks: Island Mountain gives U/R, nonbasic and enters tappe
 
 Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
 
+## Ordinary play follow-up
+
+The [CARD28 report](../../docs/coverage/q02/CARD28.md) records ordinary play
+and triggered-surveil evidence, its relationship to R02, fetch, subtype and
+Orb evidence, and the remaining mechanic, reference, client and independent
+qualification gates.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 
