@@ -1,0 +1,20 @@
+{
+  "source_revision": "f6402f23a69a552e3741fa00f5724f1466fdd630",
+  "scope": "Default-feature headless Rust workspace and focused offline evidence audits",
+  "command": "cargo test --workspace --locked --offline --no-fail-fast -j 4",
+  "shared_build_lock": true,
+  "isolated_target": true,
+  "test_summaries": 156,
+  "passed": 967,
+  "failed": 0,
+  "ignored": 56,
+  "offline_audit_tests_passed": 37,
+  "c03_outputs_verified": 846,
+  "artifact_root": "artifacts/q02-workspace-regression-Vy1mHS",
+  "artifact_sha256": {
+    "source.revision": "6681b829998ebdc0227b5180e88fd1e6d43745643196d1b2b6374e79caab2c81",
+    "test.log": "37ef14ce4e57bc15c5fafd2ea2e72ba50876755433869c8bab8df2c52abe876f",
+    "audits.log": "8162fd70728e36a344dbcca753589f0f2c98b38943e516bcbdda69e6d638e692",
+    "c03.log": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+  }
+}
