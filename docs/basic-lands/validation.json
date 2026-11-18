@@ -1,0 +1,1360 @@
+{
+  "scope": [
+    "CARD15",
+    "CARD20"
+  ],
+  "production_base_commit": "117453bc520f854ce7974ea9e36e08dcde43fb84",
+  "test_source": {
+    "path": "crates/mtg-runner/tests/basic_land_decisions.rs",
+    "sha256": "8359a5501ba6a159efe7260c641695fbdbea79487cd627bf1c3c61a39f7ab161"
+  },
+  "cargo_lock": {
+    "path": "Cargo.lock",
+    "sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f"
+  },
+  "toolchains": {
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.3",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "java": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment (build 27)\nOpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)",
+    "xmaven": "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn",
+    "maven_sha256": "f9381d0cb98abaaf9592dae421eddc497e84ed9bfb723b84c111d1350863c3a2"
+  },
+  "working_directory": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b",
+  "headless": {
+    "removed_environment": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "java_awt_headless": true,
+    "surface": "CLI, test binary and Java rules engine only. No compositor, host workspace, GUI window or global input.",
+    "input": "Engine, policy and Session API calls in-process. Authored/selected replay data in CLI and regular JUnit test actions."
+  },
+  "pins": {
+    "rules": {
+      "path": "data/rules/MagicCompRules-20261106.txt",
+      "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+    },
+    "reference_engines": {
+      "path": "data/reference-engines.json",
+      "sha256": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9"
+    },
+    "q01_audit": {
+      "path": "/home/aron/Projects/Magic_AI/artifacts/q01-audit/accepted/audit.json",
+      "sha256": "5339c1a299d30962dba96215c1c314bef493e06f3c3aea6e786aec1dcc6922b8"
+    },
+    "q01_checklist": {
+      "path": "docs/coverage/q01/checklist.json",
+      "sha256": "ed6c97753e5c6b47aa4bb96d184fd3df446c1984ede224ee529f63551eed524e"
+    },
+    "c03_backlog": {
+      "path": "docs/coverage/c03/backlog.json",
+      "sha256": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b"
+    },
+    "frozen_pool": {
+      "path": "data/selected-pool/frozen/pool.json",
+      "sha256": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13"
+    },
+    "frozen_admission": {
+      "path": "data/selected-pool/frozen/admission.json",
+      "sha256": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b"
+    },
+    "featured_config": {
+      "path": "fixtures/matches/featured-izzet-mirror.json",
+      "sha256": "ebd89fe57b7a2181aa68626935cdaed3545c78928281492382c2c85a86820690"
+    },
+    "r02_accepted_completion_receipt": {
+      "path": "data/r02/completion-receipt.json",
+      "sha256": "764fe821c2df2dbccad434b24c0760eede012f5afda36f17502f094ec8400f65"
+    },
+    "p03_integrated_receipt": {
+      "path": "docs/p03-integrated-validation.json",
+      "sha256": "a665aa3a0c4ff66c6636644c0471ee3e4f616a398faab73c8c374613f71880c5"
+    },
+    "r01_disposition_report": {
+      "path": "docs/r01/REPORT.md",
+      "sha256": "6a16a580808b0258645c02cfdb4f9daf70fbd01d6c7600f89771f0a35411feda"
+    }
+  },
+  "identities": {
+    "CARD15": {
+      "name": "Island",
+      "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "type_line": "Basic Land \u2014 Island",
+      "oracle_text": "({T}: Add {U}.)",
+      "oracle_source_binding": {
+        "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+        "object_sha256": "29f573f33bc479f580f69df01241688d8cda0cad1bc9ceecdd4986c239574fc7",
+        "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+        "uri": "https://api.scryfall.com/cards/1335d293-3dd2-4f13-bd2c-22181f4528ee"
+      },
+      "definition_sha256": "29f573f33bc479f580f69df01241688d8cda0cad1bc9ceecdd4986c239574fc7",
+      "clause_paragraph_id": "a6050f1a6c1f21586486a1e21aa8be9bc41340fa0beb2ae1a5952cf26b7f4a57",
+      "registered_copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "references_relative_to_historical_project": {
+        "forge": {
+          "path": ".tmp/references/forge/forge-gui/res/cardsfolder/i/island.txt",
+          "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+          "sha256": "e590434de75aa3e39a03555d0c91788cdabe37f5fdf91ce7c1a189c79f4cade6"
+        },
+        "xmage": {
+          "path": ".tmp/references/xmage/Mage/src/main/java/mage/cards/basiclands/Island.java",
+          "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+          "sha256": "5a9765a9f49e22aa89884834780c0cd7c8e2cc8696daab1d841fd13f40c58c96"
+        }
+      },
+      "q01_literal_candidate_files": 802,
+      "q01_original_disposition_entries": 173,
+      "q01_required_interactions": "Basic Island grants blue intrinsic mana without stack; normal once-per-turn land play; counts as Island for Daze/fetch, not nonbasic for Price/Wasteland; pool empties each step/phase; can pay within casting/resolution without premature priority.",
+      "frozen_legality_statuses": [
+        "legal_in_reviewed_window",
+        "platform_unresolved"
+      ],
+      "frozen_implementation": "controlled slice only",
+      "whole_card_support_certified": false
+    },
+    "CARD20": {
+      "name": "Mountain",
+      "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+      "type_line": "Basic Land \u2014 Mountain",
+      "oracle_text": "({T}: Add {R}.)",
+      "oracle_source_binding": {
+        "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+        "object_sha256": "730eb795a5d2171f2f6d7ab5b3482e386c7ce79b3e3a8413e88ad89a600c8ac4",
+        "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+        "uri": "https://api.scryfall.com/cards/85177bd7-6c50-48da-b692-ae5fe7bd357c"
+      },
+      "definition_sha256": "730eb795a5d2171f2f6d7ab5b3482e386c7ce79b3e3a8413e88ad89a600c8ac4",
+      "clause_paragraph_id": "91e8319d188a3c46e5c83ea1023ab6a453d5b028c8b00254c1168bdc23578e3c",
+      "registered_copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "references_relative_to_historical_project": {
+        "forge": {
+          "path": ".tmp/references/forge/forge-gui/res/cardsfolder/m/mountain.txt",
+          "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+          "sha256": "d421d9639d7b7f2a8c4ed04fa2fa8526cbc768733a92b0a1a453535ee99a3799"
+        },
+        "xmage": {
+          "path": ".tmp/references/xmage/Mage/src/main/java/mage/cards/basiclands/Mountain.java",
+          "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+          "sha256": "be959d0f5a3db621a31d32104ae445a033cd10907a237a4f8630b3457df13a73"
+        }
+      },
+      "q01_literal_candidate_files": 929,
+      "q01_original_disposition_entries": 211,
+      "q01_required_interactions": "Basic Mountain intrinsic red mana and normal land play; fetch via Mountain for Mire/Tarn; not Island for Daze; excluded Price/Wasteland, pool empties and mana ability usable within payments.",
+      "frozen_legality_statuses": [
+        "legal_in_reviewed_window",
+        "platform_unresolved"
+      ],
+      "frozen_implementation": "controlled slice only",
+      "whole_card_support_certified": false
+    }
+  },
+  "runs": {
+    "basic_land_decisions": {
+      "command": [
+        "env",
+        "-u",
+        "DISPLAY",
+        "-u",
+        "WAYLAND_DISPLAY",
+        "-u",
+        "WAYLAND_SOCKET",
+        "-u",
+        "XAUTHORITY",
+        "-u",
+        "DBUS_SESSION_BUS_ADDRESS",
+        "-u",
+        "XDG_RUNTIME_DIR",
+        "MAGIC_BASIC_LAND_ARTIFACTS=/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/recordings",
+        "flock",
+        "-x",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "basic_land_decisions",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "passed_tests": [
+        "bot_and_either_human_seat_share_land_and_mana_decisions_in_ordinary_replay",
+        "daze_returns_an_island_and_both_basics_can_fund_resolution",
+        "featured_fetches_offer_and_enter_the_exact_eligible_basic",
+        "land_play_mana_expiry_and_staged_cast_preserve_priority_and_identity",
+        "price_and_wasteland_distinguish_basic_status_from_land_subtypes"
+      ],
+      "binary": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/basic_land_decisions",
+        "sha256": "1507ca85390e940caa3b5fe9da1ebaecadc23710b5e3f1e8ef115a3d3030c859"
+      },
+      "log": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/cargo.log",
+        "sha256": "a40ee33407009d9f44f2b7f69dd0aa204f032dfd56fdf650810812fb4662fad6"
+      },
+      "recordings": [
+        {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/recordings/Bloodstained Mire-Mountain.json",
+          "sha256": "1655c245417e3c33454f9e210aa220a516c718a92b5af3dcc6a6e63978328137",
+          "schema": 59,
+          "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+          "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+          "checkpoints": 5,
+          "decisions": 4,
+          "random_tape": [
+            0
+          ]
+        },
+        {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/recordings/Island-daze.json",
+          "sha256": "703b907421eafa59416c08ad8b9196e28c260eb5aa15dbd7270313942c59948c",
+          "schema": 59,
+          "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+          "content_hash": "d182a966348727f6ddf54b22453ca1c7b5c1a86c832320880aebf553f6467c78",
+          "checkpoints": 10,
+          "decisions": 9,
+          "random_tape": []
+        },
+        {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/recordings/Island-human-One.json",
+          "sha256": "63424a3971e8e926a023975ead4d5faf72fbe2f925bf57788d46df55dd83f9d4",
+          "schema": 1,
+          "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+          "content_hash": "d182a966348727f6ddf54b22453ca1c7b5c1a86c832320880aebf553f6467c78",
+          "result": {
+            "wins": [
+              2,
+              1
+            ],
+            "draws": 0,
+            "games": 3,
+            "winner": "One"
+          },
+          "match_source_hash": "de2f9e1a7eb151b0cc7060924dee394a422f8bba2f21895c10b46e1e0121aef0",
+          "game_schema": [
+            59
+          ],
+          "decisions_by_seat": {
+            "One": {
+              "PlayLand": 10,
+              "TapLand": 0,
+              "PayWithManaAbilities": 11
+            },
+            "Two": {
+              "PlayLand": 10,
+              "TapLand": 0,
+              "PayWithManaAbilities": 9
+            }
+          }
+        },
+        {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/recordings/Island-human-Two.json",
+          "sha256": "63424a3971e8e926a023975ead4d5faf72fbe2f925bf57788d46df55dd83f9d4",
+          "schema": 1,
+          "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+          "content_hash": "d182a966348727f6ddf54b22453ca1c7b5c1a86c832320880aebf553f6467c78",
+          "result": {
+            "wins": [
+              2,
+              1
+            ],
+            "draws": 0,
+            "games": 3,
+            "winner": "One"
+          },
+          "match_source_hash": "de2f9e1a7eb151b0cc7060924dee394a422f8bba2f21895c10b46e1e0121aef0",
+          "game_schema": [
+            59
+          ],
+          "decisions_by_seat": {
+            "One": {
+              "PlayLand": 10,
+              "TapLand": 0,
+              "PayWithManaAbilities": 11
+            },
+            "Two": {
+              "PlayLand": 10,
+              "TapLand": 0,
+              "PayWithManaAbilities": 9
+            }
+          }
+        },
+        {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/recordings/Island-match.json",
+          "sha256": "cbfd8abd8de4b16937ab886acc3775a9049efcce71db9d9b8f6d2c17610b3c35",
+          "schema": 1,
+          "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+          "content_hash": "d182a966348727f6ddf54b22453ca1c7b5c1a86c832320880aebf553f6467c78",
+          "result": {
+            "wins": [
+              2,
+              1
+            ],
+            "draws": 0,
+            "games": 3,
+            "winner": "One"
+          },
+          "match_source_hash": "de2f9e1a7eb151b0cc7060924dee394a422f8bba2f21895c10b46e1e0121aef0",
+          "game_schema": [
+            59
+          ],
+          "decisions_by_seat": {
+            "One": {
+              "PlayLand": 10,
+              "TapLand": 0,
+              "PayWithManaAbilities": 11
+            },
+            "Two": {
+              "PlayLand": 10,
+              "TapLand": 0,
+              "PayWithManaAbilities": 9
+            }
+          }
+        },
+        {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/recordings/Island-priority.json",
+          "sha256": "989a2c834725036502350363cc1905970bf61deebfdce656da239dceef9815aa",
+          "schema": 59,
+          "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+          "content_hash": "d182a966348727f6ddf54b22453ca1c7b5c1a86c832320880aebf553f6467c78",
+          "checkpoints": 8,
+          "decisions": 7,
+          "random_tape": []
+        },
+        {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/recordings/Mountain-daze.json",
+          "sha256": "e5218a2e1d95a79dd4e258310656c80ebe2e9d4fedbe31177185198f02cef398",
+          "schema": 59,
+          "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+          "content_hash": "d21c3b1dfb37d952fb926c5df6a38898c86852c34d17cc3532cda86311a4ec35",
+          "checkpoints": 10,
+          "decisions": 9,
+          "random_tape": []
+        },
+        {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/recordings/Mountain-human-One.json",
+          "sha256": "72761cae13986c0db9fc51b93c1e7a97ba95c859b0af35122db2b97e5cdb1e58",
+          "schema": 1,
+          "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+          "content_hash": "d21c3b1dfb37d952fb926c5df6a38898c86852c34d17cc3532cda86311a4ec35",
+          "result": {
+            "wins": [
+              2,
+              1
+            ],
+            "draws": 0,
+            "games": 3,
+            "winner": "One"
+          },
+          "match_source_hash": "de2f9e1a7eb151b0cc7060924dee394a422f8bba2f21895c10b46e1e0121aef0",
+          "game_schema": [
+            59
+          ],
+          "decisions_by_seat": {
+            "One": {
+              "PlayLand": 10,
+              "TapLand": 0,
+              "PayWithManaAbilities": 11
+            },
+            "Two": {
+              "PlayLand": 10,
+              "TapLand": 0,
+              "PayWithManaAbilities": 9
+            }
+          }
+        },
+        {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/recordings/Mountain-human-Two.json",
+          "sha256": "72761cae13986c0db9fc51b93c1e7a97ba95c859b0af35122db2b97e5cdb1e58",
+          "schema": 1,
+          "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+          "content_hash": "d21c3b1dfb37d952fb926c5df6a38898c86852c34d17cc3532cda86311a4ec35",
+          "result": {
+            "wins": [
+              2,
+              1
+            ],
+            "draws": 0,
+            "games": 3,
+            "winner": "One"
+          },
+          "match_source_hash": "de2f9e1a7eb151b0cc7060924dee394a422f8bba2f21895c10b46e1e0121aef0",
+          "game_schema": [
+            59
+          ],
+          "decisions_by_seat": {
+            "One": {
+              "PlayLand": 10,
+              "TapLand": 0,
+              "PayWithManaAbilities": 11
+            },
+            "Two": {
+              "PlayLand": 10,
+              "TapLand": 0,
+              "PayWithManaAbilities": 9
+            }
+          }
+        },
+        {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/recordings/Mountain-match.json",
+          "sha256": "f211f91e57af76f7373f614e0ff3cebe1570d543663de0ff4515730775a60269",
+          "schema": 1,
+          "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+          "content_hash": "d21c3b1dfb37d952fb926c5df6a38898c86852c34d17cc3532cda86311a4ec35",
+          "result": {
+            "wins": [
+              2,
+              1
+            ],
+            "draws": 0,
+            "games": 3,
+            "winner": "One"
+          },
+          "match_source_hash": "de2f9e1a7eb151b0cc7060924dee394a422f8bba2f21895c10b46e1e0121aef0",
+          "game_schema": [
+            59
+          ],
+          "decisions_by_seat": {
+            "One": {
+              "PlayLand": 10,
+              "TapLand": 0,
+              "PayWithManaAbilities": 11
+            },
+            "Two": {
+              "PlayLand": 10,
+              "TapLand": 0,
+              "PayWithManaAbilities": 9
+            }
+          }
+        },
+        {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/recordings/Mountain-priority.json",
+          "sha256": "e7f4b0ba8dadbbee29070654596db9077125afb5252ddc2ff48dd10c89899b7d",
+          "schema": 59,
+          "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+          "content_hash": "d21c3b1dfb37d952fb926c5df6a38898c86852c34d17cc3532cda86311a4ec35",
+          "checkpoints": 8,
+          "decisions": 7,
+          "random_tape": []
+        },
+        {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/recordings/Price-and-Wasteland-basics.json",
+          "sha256": "77dd2364b982d8ec1dfc194e7606ae2197f75a7fce86fae4d8dbdd64f8cacf4e",
+          "schema": 59,
+          "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+          "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+          "checkpoints": 4,
+          "decisions": 3,
+          "random_tape": []
+        },
+        {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/recordings/Scalding Tarn-Island.json",
+          "sha256": "eb70f4f37bd8b3080295212e3dce918c29d2cb20aa8598cb735b56d79e2a8103",
+          "schema": 59,
+          "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+          "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+          "checkpoints": 5,
+          "decisions": 4,
+          "random_tape": [
+            0
+          ]
+        },
+        {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-jQ4xgy/recordings/Scalding Tarn-Mountain.json",
+          "sha256": "0e82c36a09dec67fc6af4fd01d94babd40712b1dfd907a1d509195bf3f93f574",
+          "schema": 59,
+          "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+          "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+          "checkpoints": 5,
+          "decisions": 4,
+          "random_tape": [
+            0
+          ]
+        }
+      ]
+    },
+    "earlier_rust_attempts": [
+      {
+        "log": {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-zPvdzO/cargo.log",
+          "sha256": "dcde22a49513cc97a5e59fc10eba433334eb1139c2be7b22549311a3b3193a80"
+        },
+        "exit_code": 101,
+        "result": "Missing rules Decision import."
+      },
+      {
+        "log": {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/rust-Fm7Kr2/cargo.log",
+          "sha256": "ed0af131372dcb73fc2d8396f120b5210492eda504461c8f8004da12a2d1a4b5"
+        },
+        "exit_code": 101,
+        "result": "Fixture needed an explicit expected result and a final Session transition; corrected in subsequent authored run."
+      }
+    ],
+    "related_rust": {
+      "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "headless_environment": [
+        "env",
+        "-u",
+        "DISPLAY",
+        "-u",
+        "WAYLAND_DISPLAY",
+        "-u",
+        "WAYLAND_SOCKET",
+        "-u",
+        "XAUTHORITY",
+        "-u",
+        "DBUS_SESSION_BUS_ADDRESS",
+        "-u",
+        "XDG_RUNTIME_DIR"
+      ],
+      "commands_inside_lock": [
+        [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-j",
+          "1",
+          "-p",
+          "mtg-core",
+          "-p",
+          "mtg-cards",
+          "-p",
+          "mtg-replay",
+          "-p",
+          "mtg-runner",
+          "--test",
+          "turns",
+          "--test",
+          "daze",
+          "--test",
+          "fetchlands",
+          "--test",
+          "wasteland",
+          "--test",
+          "m06_consumers",
+          "--test",
+          "m07_payment",
+          "--test",
+          "decision_contract",
+          "--test",
+          "m07_session",
+          "--test",
+          "price",
+          "--test",
+          "r02",
+          "--",
+          "--test-threads=1"
+        ],
+        [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "-j",
+          "1",
+          "-p",
+          "mtg-runner",
+          "--test",
+          "basic_land_decisions",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        [
+          "cargo",
+          "build",
+          "--locked",
+          "--offline",
+          "-j",
+          "1",
+          "-p",
+          "mtg-runner",
+          "--bin",
+          "mtg-runner"
+        ]
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "passed": 45,
+      "suites": [
+        {
+          "suite": "daze.rs",
+          "executable": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/target/debug/deps/daze-2908454f0287a36a",
+            "sha256": "d46eae0b0c90e123645a967ab91c6b039b2808b339601a4cfd046e9cab361445"
+          },
+          "passed": 5
+        },
+        {
+          "suite": "fetchlands.rs",
+          "executable": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/target/debug/deps/fetchlands-a3d378fec33fcadf",
+            "sha256": "157f42c1b1bcc0b37934a60b3f69f19b6a6b4d890619748eae71e1befa8bb07f"
+          },
+          "passed": 5
+        },
+        {
+          "suite": "price.rs",
+          "executable": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/target/debug/deps/price-2427398e507b4d1e",
+            "sha256": "744795ca3c2db86f63da2bccd468ac4e706efedd370783effbb59ea78fd78c57"
+          },
+          "passed": 6
+        },
+        {
+          "suite": "wasteland.rs",
+          "executable": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/target/debug/deps/wasteland-d735ae12e401add0",
+            "sha256": "75fcb15e6166e8a9d864d879920622a042e30c5adc0582cc0991842c0fb9858c"
+          },
+          "passed": 5
+        },
+        {
+          "suite": "turns.rs",
+          "executable": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/target/debug/deps/turns-2a9228a7d9b05c3f",
+            "sha256": "f9950ebe8fe2a9c016953be6f4e7a3126ae322c6f8d1c874b4a7609f7b7df17d"
+          },
+          "passed": 16
+        },
+        {
+          "suite": "m06_consumers.rs",
+          "executable": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/target/debug/deps/m06_consumers-adcc559e89f19c3b",
+            "sha256": "0b376fcd75f952fa83ef91b839adf543a687d3e23009fe71562a39b9fd08ba5c"
+          },
+          "passed": 1
+        },
+        {
+          "suite": "m07_payment.rs",
+          "executable": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/target/debug/deps/m07_payment-10702b653fbb5d9a",
+            "sha256": "3df1d38fc4fc04489f27369e83eb1703d8cf2cd583eb3781ff5fa6a785f4c9ff"
+          },
+          "passed": 1
+        },
+        {
+          "suite": "decision_contract.rs",
+          "executable": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/target/debug/deps/decision_contract-227a73f8ba3ea792",
+            "sha256": "5712f13c834473856f615d31af66b6af9552304ad23141fbad573e002c7809cf"
+          },
+          "passed": 1
+        },
+        {
+          "suite": "m07_session.rs",
+          "executable": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/target/debug/deps/m07_session-9b0cdd2085d20d2b",
+            "sha256": "64188054fd3d059b0389683494acb3826373a3a6ece4338d581a1fca57a8cdcf"
+          },
+          "passed": 2
+        },
+        {
+          "suite": "price.rs",
+          "executable": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/target/debug/deps/price-831c258b451d47d9",
+            "sha256": "68e7034564c63dc2d73f3c7ff5983f5e5e49b9b5c063c15063fbd407e76569d2"
+          },
+          "passed": 2
+        },
+        {
+          "suite": "r02.rs",
+          "executable": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/target/debug/deps/r02-0c0dc6da23f2dc1a",
+            "sha256": "f070626389788a1b3deb5e3b518e3fe55cd4a3630ad9b002e67dcf22841a15e0"
+          },
+          "passed": 1
+        }
+      ],
+      "test_log": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/cargo.log",
+        "sha256": "e828410a870558cf83f5bcbbd2d105fced011798564b6864ce66a7843672302d"
+      },
+      "clippy_log": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/clippy.log",
+        "sha256": "66a46ef92d1011ef8efa39ecacbe4dfb3d66ff53e25ff4335b21b7b582a5814b"
+      },
+      "build_log": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/build.log",
+        "sha256": "8c233a54790c4800d3dd585436af679aa838da259bfdb129412e2d51cdb75cdc"
+      },
+      "runner": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+        "sha256": "02b94eeda7bc6ececbfb005f1daca92adcccadc51a3b45fc7d2286df1f66072c"
+      },
+      "format": {
+        "command": [
+          "rustfmt",
+          "--edition",
+          "2024",
+          "--check",
+          "crates/mtg-runner/tests/basic_land_decisions.rs"
+        ],
+        "exit_code": 0
+      }
+    },
+    "xmage_originals": {
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source_archive": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/source.tar",
+        "sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d"
+      },
+      "source_export": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/source",
+      "source_license": {
+        "name": "MIT",
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/source/LICENSE.txt",
+        "sha256": "bf696b246e52a279557d991916f7288c3dd296b9998f593c9d133c6906554ba3"
+      },
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/source",
+      "command": [
+        "env",
+        "-u",
+        "DISPLAY",
+        "-u",
+        "WAYLAND_DISPLAY",
+        "-u",
+        "WAYLAND_SOCKET",
+        "-u",
+        "XAUTHORITY",
+        "-u",
+        "DBUS_SESSION_BUS_ADDRESS",
+        "-u",
+        "XDG_RUNTIME_DIR",
+        "JAVA_HOME=/usr/lib/jvm/java-27-openjdk",
+        "flock",
+        "-x",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn",
+        "-B",
+        "-ntp",
+        "-o",
+        "-Dmaven.repo.local=/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/m2",
+        "-pl",
+        "Mage.Tests",
+        "-am",
+        "-Dtest=ManaPoolTest#test_OneMana_OneSpell+test_MultipleMana_OneXPart,ManaFlareTest#testIsland,BloodMoonTest#testBloodMoonAfterSpreadingSea+testBloodMoonBeforeSpreadingSea",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "-Djava.awt.headless=true",
+        "test"
+      ],
+      "log": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/maven.log",
+        "sha256": "7b83eef544c1216c9348c65499aaf82dcae2346f0e8e4e4d9803aed7b168c38c"
+      },
+      "exit_code": 0,
+      "passed": 5,
+      "compiled_engine": [
+        {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/source/Mage/target/classes",
+          "files": 4573,
+          "path_and_content_sha256": "1a72597238914ea207d3ce631693f1e067645858a49771ebf2efabd9fcefc40d"
+        },
+        {
+          "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/source/Mage.Sets/target/classes",
+          "files": 45417,
+          "path_and_content_sha256": "0ac0aa9103278219b15fd8d5c2ab6da92224dc830c52821b75c304cdcfc879e4"
+        }
+      ],
+      "originals": [
+        {
+          "class": "org.mage.test.cards.mana.ManaPoolTest",
+          "source": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/source/Mage.Tests/src/test/java/org/mage/test/cards/mana/ManaPoolTest.java",
+            "sha256": "5d5456bde6290d07aba720912091a905c7472898b3f8ca06c127212746962ed6"
+          },
+          "compiled_test_class": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/source/Mage.Tests/target/test-classes/org/mage/test/cards/mana/ManaPoolTest.class",
+            "sha256": "f54bd4cd34ce9b1dca79b8b68c9198d28af735e6dff9102fc549a98d976d12c2"
+          },
+          "junit": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/source/Mage.Tests/target/surefire-reports/TEST-org.mage.test.cards.mana.ManaPoolTest.xml",
+            "sha256": "a59818b075fadaf8a570795dc932779fff3f06c3655313b638561c9a9e285eeb"
+          },
+          "counts": {
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "methods": [
+            {
+              "method": "test_OneMana_OneSpell",
+              "status": "passed",
+              "applicability": "CARD20. Direct Mountain red tap, one red floating, Bolt spends it, final damage."
+            },
+            {
+              "method": "test_MultipleMana_OneXPart",
+              "status": "passed",
+              "applicability": "CARD15/CARD20. Blue for X counter activation and red for spell/floating payment. Companion, X script lacks a Rust translation."
+            }
+          ]
+        },
+        {
+          "class": "org.mage.test.cards.mana.ManaFlareTest",
+          "source": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/source/Mage.Tests/src/test/java/org/mage/test/cards/mana/ManaFlareTest.java",
+            "sha256": "85824a153c3106cd000d3c694f55855c8e0c6307adefc3b8d06d37cffe9564fc"
+          },
+          "compiled_test_class": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/source/Mage.Tests/target/test-classes/org/mage/test/cards/mana/ManaFlareTest.class",
+            "sha256": "a1db37188fb189821c663ceb4442638c97eb78eab9cd65f31315b61c53313dbf"
+          },
+          "junit": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/source/Mage.Tests/target/surefire-reports/TEST-org.mage.test.cards.mana.ManaFlareTest.xml",
+            "sha256": "f9997a677cadc6604d8cb2532b7038b36bccda9523c0840ed4de6aeeb57e421e"
+          },
+          "counts": {
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "methods": [
+            {
+              "method": "testIsland",
+              "status": "passed",
+              "applicability": "CARD15. Explicit blue tap followed by a two-blue spell funded with the triggered addition. Off-mirror companion; actual Mana Flare trigger is pending in the Rust comparison."
+            }
+          ]
+        },
+        {
+          "class": "org.mage.test.cards.abilities.enters.BloodMoonTest",
+          "source": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/source/Mage.Tests/src/test/java/org/mage/test/cards/abilities/enters/BloodMoonTest.java",
+            "sha256": "a6a4f85429a70392e44d156ee92ea193561f228cc38c07d25633d1f3e8a8d23b"
+          },
+          "compiled_test_class": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/source/Mage.Tests/target/test-classes/org/mage/test/cards/abilities/enters/BloodMoonTest.class",
+            "sha256": "a4eb597e06f2594040618c8c57e18b50fca987fb3f1a525dac4b8f6f60249d43"
+          },
+          "junit": {
+            "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/source/Mage.Tests/target/surefire-reports/TEST-org.mage.test.cards.abilities.enters.BloodMoonTest.xml",
+            "sha256": "3f4aa3cfa92eb56110b4e021034d3e165d4b126d9801fe1f3edb8fae8c0ad784"
+          },
+          "counts": {
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "methods": [
+            {
+              "method": "testBloodMoonAfterSpreadingSea",
+              "status": "passed",
+              "applicability": "CARD15/CARD20 M06 companion. Nonbasic subtype overwrite with Blood Moon later than Spreading Seas."
+            },
+            {
+              "method": "testBloodMoonBeforeSpreadingSea",
+              "status": "passed",
+              "applicability": "CARD15/CARD20 M06 companion. Opposite timestamp order on the nonbasic. The originals' basic lands fund the spells."
+            }
+          ]
+        }
+      ]
+    },
+    "fresh_rust_against_retained_native": {
+      "command": [
+        "env",
+        "-u",
+        "DISPLAY",
+        "-u",
+        "WAYLAND_DISPLAY",
+        "-u",
+        "WAYLAND_SOCKET",
+        "-u",
+        "XAUTHORITY",
+        "-u",
+        "DBUS_SESSION_BUS_ADDRESS",
+        "-u",
+        "XDG_RUNTIME_DIR",
+        "PYTHONPATH=/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/tools",
+        "flock",
+        "-x",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "python3",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/recheck-retained.py",
+        "/home/aron/Projects/Magic_AI",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+        "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co"
+      ],
+      "log": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/comparison.log",
+        "sha256": "b2c78395ac46ba7d4e69fecb63454f8fc0d649f91c94ab5c47f8019144756be8"
+      },
+      "exit_code": 0,
+      "independently_executed_native_source": "/home/aron/Projects/Magic_AI/artifacts/differential",
+      "comparison_driver": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/recheck-retained.py",
+        "sha256": "bb870154c155b75f070f0e320ce277e99859a910278ef4bb537785ccae218c02"
+      },
+      "normalizer": {
+        "path": "tools/compare_damage_scenarios.py",
+        "sha256": "18883b7f4e750e848318b95d4b9e92ec537d63d3a76cf66a56bcee1a1f9d5af0"
+      },
+      "full_projections": {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/comparison.json",
+        "sha256": "3eb72980e7e70d24bd000601b3c4a2da0149570c05938372cd9d31a9dd071385"
+      },
+      "families": {
+        "daze": {
+          "native_receipt_sha256": {
+            "xmage": "908445db8ec3f5ebb24775a33d549ffbd8e3e8600344caa9cb6a490eb28e7861",
+            "forge": "98e6cab7604efb668b1b7dc7044c86427e99fc060e456a5b4daa244719718856"
+          },
+          "cases": {
+            "dazeDeclined": {
+              "scenario_sha256": "e0efde9692e863f609e5d49cc395f5f5fa236e79e493650021a407adeb08a27f",
+              "rust_recording_sha256": "674fa43a8153757b69c35d93ee8ef2b23aae6af3363dc77b8364f14fb366bd4c",
+              "schema": 59,
+              "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+              "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+              "commands": [
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-scenario",
+                  "fixtures/daze/dazeDeclined.json",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/dazeDeclined.json"
+                ],
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-verify",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/dazeDeclined.json"
+                ]
+              ],
+              "equal": true,
+              "matches": {
+                "xmage": true,
+                "forge": true
+              },
+              "differences": {
+                "xmage": [],
+                "forge": []
+              },
+              "rust_recording": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/dazeDeclined.json"
+            },
+            "dazePaidWithLandMana": {
+              "scenario_sha256": "d1f67a25c6ed983a2065704c9ea03690466a5554ade748990f8cb2decd6ddbbc",
+              "rust_recording_sha256": "160a79366e0262d5adb71ffaab05687cdbf03fe35abc774c7a6763f1fa2ff0a3",
+              "schema": 59,
+              "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+              "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+              "commands": [
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-scenario",
+                  "fixtures/daze/dazePaidWithLandMana.json",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/dazePaidWithLandMana.json"
+                ],
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-verify",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/dazePaidWithLandMana.json"
+                ]
+              ],
+              "equal": true,
+              "matches": {
+                "xmage": true,
+                "forge": true
+              },
+              "differences": {
+                "xmage": [],
+                "forge": []
+              },
+              "rust_recording": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/dazePaidWithLandMana.json"
+            }
+          }
+        },
+        "price": {
+          "native_receipt_sha256": {
+            "xmage": "45256436c8b0120530d1a54e970ea69660bdcf0d9ab0291904bb92a34ccbf1b1",
+            "forge": "63f2d19a4108ca9687a04714b5fba52f4521b817e4c4c4579777f50f5c3c653f"
+          },
+          "cases": {
+            "priceBasics": {
+              "scenario_sha256": "93c8060e9339d4c0db7ffddfc0820b4f3bf4d5364489ae4b5259d155f88c9638",
+              "rust_recording_sha256": "4093486c20cb6468717d3ae620100b3696f6e05320736b5b7ddef2f353d9e5df",
+              "schema": 59,
+              "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+              "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+              "commands": [
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-scenario",
+                  "fixtures/price/priceBasics.json",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/priceBasics.json"
+                ],
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-verify",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/priceBasics.json"
+                ]
+              ],
+              "equal": true,
+              "matches": {
+                "xmage": true,
+                "forge": true
+              },
+              "differences": {
+                "xmage": [],
+                "forge": []
+              },
+              "rust_recording": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/priceBasics.json"
+            },
+            "priceMixed": {
+              "scenario_sha256": "df45434f7530ecd160d5c90b69129f5c1ad0b09bf459f2e2aa0b5ecc05ae0016",
+              "rust_recording_sha256": "444855cee98d8a7231bbec1b4f4bcfb75868155a86d45f9caee9463a21f7b597",
+              "schema": 59,
+              "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+              "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+              "commands": [
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-scenario",
+                  "fixtures/price/priceMixed.json",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/priceMixed.json"
+                ],
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-verify",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/priceMixed.json"
+                ]
+              ],
+              "equal": true,
+              "matches": {
+                "xmage": true,
+                "forge": true
+              },
+              "differences": {
+                "xmage": [],
+                "forge": []
+              },
+              "rust_recording": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/priceMixed.json"
+            },
+            "priceDualTypes": {
+              "scenario_sha256": "25952d283af001128cef199c2c5fbe2e362be69b794a17543cf42d9ed2d6d533",
+              "rust_recording_sha256": "0cdc765bf5480605c8d14cee80fff823f15a8eff995fe7cd6510916ded3b2585",
+              "schema": 59,
+              "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+              "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+              "commands": [
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-scenario",
+                  "fixtures/price/priceDualTypes.json",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/priceDualTypes.json"
+                ],
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-verify",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/priceDualTypes.json"
+                ]
+              ],
+              "equal": true,
+              "matches": {
+                "xmage": true,
+                "forge": true
+              },
+              "differences": {
+                "xmage": [],
+                "forge": []
+              },
+              "rust_recording": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/priceDualTypes.json"
+            },
+            "priceCasterLoses": {
+              "scenario_sha256": "cdd26f4a5ddaccae0acb58010510d72da576fc298c9c0f26453a119f5bbc5e61",
+              "rust_recording_sha256": "9b0f7fedc54c13a6998c62bde067fad3f2f96283380eb9ad70ea3fbb3ed67b7e",
+              "schema": 59,
+              "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+              "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+              "commands": [
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-scenario",
+                  "fixtures/price/priceCasterLoses.json",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/priceCasterLoses.json"
+                ],
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-verify",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/priceCasterLoses.json"
+                ]
+              ],
+              "equal": false,
+              "matches": {
+                "xmage": false,
+                "forge": true
+              },
+              "differences": {
+                "xmage": [
+                  {
+                    "path": "/players/0/graveyard",
+                    "actual": [
+                      "Price of Progress"
+                    ],
+                    "expected": []
+                  }
+                ],
+                "forge": []
+              },
+              "rust_recording": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/priceCasterLoses.json"
+            },
+            "priceDraw": {
+              "scenario_sha256": "056473e0a5c0a5a446c3461c4e19f6dc794ff588d271148fcd45ac23c05ba43b",
+              "rust_recording_sha256": "edad31c8b52f6c5b765ae8a4f60dae63c122cfa3f8bf0c04336c456cb6a87223",
+              "schema": 59,
+              "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+              "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+              "commands": [
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-scenario",
+                  "fixtures/price/priceDraw.json",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/priceDraw.json"
+                ],
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-verify",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/priceDraw.json"
+                ]
+              ],
+              "equal": false,
+              "matches": {
+                "xmage": false,
+                "forge": true
+              },
+              "differences": {
+                "xmage": [
+                  {
+                    "path": "/players/0/graveyard",
+                    "actual": [
+                      "Price of Progress"
+                    ],
+                    "expected": []
+                  }
+                ],
+                "forge": []
+              },
+              "rust_recording": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/priceDraw.json"
+            }
+          }
+        },
+        "lands": {
+          "native_receipt_sha256": {
+            "xmage": "d57685a385d50c7cab6609516a3840bb7c6821d67acd69f42b9ccb686d8dbc14",
+            "forge": "2cf90fb8a60704ed6a27b51d090fd1c82d94f2697908d4a407b2f0470f99afbf"
+          },
+          "cases": {
+            "wastelandDestroysDual": {
+              "scenario_sha256": "ebca9de91a7494d096855e6dba5490a8791ada7920cdb1004ddc9f7210d2a171",
+              "rust_recording_sha256": "82cd6483048a081d81e07866b505567573e6f0ab4363d5237dc27cb3b499245f",
+              "schema": 59,
+              "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+              "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+              "commands": [
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-scenario",
+                  "fixtures/lands/wastelandDestroysDual.json",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/wastelandDestroysDual.json"
+                ],
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-verify",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/wastelandDestroysDual.json"
+                ]
+              ],
+              "equal": true,
+              "matches": {
+                "xmage": true,
+                "forge": true
+              },
+              "differences": {
+                "xmage": [],
+                "forge": []
+              },
+              "rust_recording": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/wastelandDestroysDual.json"
+            },
+            "fetchRespondsToWasteland": {
+              "scenario_sha256": "e62092d53bce51b55383f57fbc434acbf92e3e5974681187767a5649468ff5ae",
+              "rust_recording_sha256": "32bcdc74523406987d3572ab367efd2f4961d924d294680455159cb656d3c2e0",
+              "schema": 59,
+              "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+              "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+              "commands": [
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-scenario",
+                  "fixtures/lands/fetchRespondsToWasteland.json",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/fetchRespondsToWasteland.json"
+                ],
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-verify",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/fetchRespondsToWasteland.json"
+                ]
+              ],
+              "equal": true,
+              "matches": {
+                "xmage": true,
+                "forge": true
+              },
+              "differences": {
+                "xmage": [],
+                "forge": []
+              },
+              "rust_recording": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/fetchRespondsToWasteland.json"
+            }
+          }
+        },
+        "fetch": {
+          "native_receipt_sha256": {
+            "xmage": "6d0a5ed6f8a4e65c80a78484bb1411cc46abadc127e710d194956be2a70a2e7a",
+            "forge": "c1af15ba86aa4582444ce18fad48f12e3b94683b9facc15144c4c8a75ec7ab9e"
+          },
+          "cases": {
+            "floodedStrandToTundra": {
+              "scenario_sha256": "523ebd3b7b1493a4a4f5fe4e923914a716a8a52676dcf66d55dd9781547e79eb",
+              "rust_recording_sha256": "913b6f5204e1ed5dc108c4bcc6a4252bea6b5aa3912a620e4c3a2534ee199d94",
+              "schema": 59,
+              "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+              "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+              "commands": [
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-scenario",
+                  "fixtures/fetch/floodedStrandToTundra.json",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/floodedStrandToTundra.json"
+                ],
+                [
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/regression-ikIJYf/mtg-runner",
+                  "rules-verify",
+                  "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/floodedStrandToTundra.json"
+                ]
+              ],
+              "equal": true,
+              "matches": {
+                "xmage": true,
+                "forge": true
+              },
+              "differences": {
+                "xmage": [],
+                "forge": []
+              },
+              "rust_recording": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/comparison-pvQ9Co/floodedStrandToTundra.json"
+            }
+          }
+        }
+      },
+      "scope": "Ten fresh schema-59 replay verifications. Compare exact selected project-authored historical adapter cases using the existing family normalizers. Eight equal across both engines. Price terminal XMage graveyard differences are retained separately from active-game basic exclusion.",
+      "xm_license": {
+        "name": "MIT",
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/xmage-fT1bmO/source/LICENSE.txt",
+        "sha256": "bf696b246e52a279557d991916f7288c3dd296b9998f593c9d133c6906554ba3"
+      },
+      "forge_license": {
+        "name": "GPL-3.0",
+        "path": "/home/aron/Projects/Magic_AI/.tmp/references/forge/LICENSE",
+        "sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b"
+      }
+    }
+  },
+  "production_admission": {
+    "qualifies_whole_cards": false,
+    "qualifies_deck": false,
+    "exact_featured_variant_frozen_rows": {
+      "1f19b4d774998a5cd03faf2ded8d1027d5f9289f62782f6cb2d7caf0b7f91ea6": {
+        "play_accepted": false,
+        "play_errors": [
+          "unsupported_or_unqualified",
+          "whole_card_and_deck_qualification_pending_A01"
+        ],
+        "scope_accepted": true,
+        "scope_errors": []
+      }
+    },
+    "session_and_qualified_verifier_with_missing_catalog": "Rejected by existing Rust gates in basic_land_decisions."
+  },
+  "build_release": {
+    "common_git_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "ticket_lock_released": true,
+    "ownership_check": {
+      "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/build-lock-ownership.json",
+      "sha256": "54f895d66149da375f0886c3b4ccb6d5961f9b05caee5487f2938fa34e2d075f"
+    },
+    "verified_state": {
+      "at_utc": "2026-11-18T16:07:32.068844+00:00",
+      "commands": [
+        [
+          "flock",
+          "-n",
+          "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+          "true"
+        ],
+        [
+          "lslocks",
+          "--json",
+          "-o",
+          "PID,COMMAND,MODE,PATH"
+        ]
+      ],
+      "nonblocking_probe_exit_code": 1,
+      "common_lock_processes": [
+        {
+          "pid": 794830,
+          "command": "flock",
+          "mode": "WRITE*",
+          "path": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+          "cwd": "/home/aron/Projects/Magic_AI"
+        },
+        {
+          "pid": 791727,
+          "command": "bash",
+          "mode": "WRITE",
+          "path": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+          "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-b8fceccb-7d56ab248076d875"
+        }
+      ],
+      "ticket_lock_released": true,
+      "basis": "Every ticket flock/build/test invocation exited. No common-lock holder or waiter belongs to this worktree. If busy, the current exclusive holder belongs to a peer worktree."
+    },
+    "acquisition_probes": [
+      {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/build-release-fBzC41.log",
+        "sha256": "265fd9eb221105642b13facdb63c5138e97c4bc706e4e9019af5f2d809ac5ba7"
+      },
+      {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/build-release-gczupD.log",
+        "sha256": "6289ef91976d3d50f3d4efbe08fb003bc67df91d2e37d3ccd784345b1892601d"
+      },
+      {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/build-release-pxgjPS.log",
+        "sha256": "647eb0350a6f3444566e3559ae1609c6725afe5b470f43b76b1a54ea7615f318"
+      },
+      {
+        "path": "/home/aron/.t3/worktrees/Magic_AI/t3-6c5b97d4-b7910d7168282d2b/artifacts/card15-card20/build-release-rgBBTS.log",
+        "sha256": "ed50905eb33f6ca32dbaeac9c57a9c8cac5611b4fac4f5e82f16089e47910092"
+      }
+    ]
+  }
+}

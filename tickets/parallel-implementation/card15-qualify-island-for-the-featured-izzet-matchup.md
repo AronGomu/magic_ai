@@ -61,3 +61,13 @@ Semantic object references are definition relations, not extra deck membership. 
 - [mechanic-definitions-and-characteristics](selected/mechanic-definitions-and-characteristics.md)
 - [mechanic-triggers-activation-and-linkage](selected/mechanic-triggers-activation-and-linkage.md)
 <!-- C03 generated dependencies: end -->
+
+## Current-source qualification handoff
+
+The [acceptance mapping and remaining gates](../../docs/basic-lands/REPORT.md)
+and [pinned execution receipt](../../docs/basic-lands/validation.json) record
+project-authored land play, intrinsic mana, casting and resolution funding,
+Daze, fetch, Price/Wasteland, both Session perspectives and replay. The
+[reusable regression suite](../../crates/mtg-runner/tests/basic_land_decisions.rs)
+exercises the existing definition. Qualification and production admission
+remain pending on the exact interactions and evidence listed in the report.
