@@ -1,16 +1,17 @@
 # M07 replacement choices during staged funding
 
 This continuation starts from `567ce53c`. A staged cast or activation at
-priority can pause for a single mandatory replacement choice when the payer
+priority can pause for mandatory replacement choices when the payer
 taps and sacrifices a mana source and competing effects would exile it instead
 of sending it to the graveyard. The shared replacement prompt identifies the
 public source, affected player and sacrifice cost.
 
 Before opening the prompt, the engine tries each offered answer on a private
-copy of the pre-action snapshot. The bound is eight options for one choice.
-Each answer must allow the exact submitted allocation and the rest of the
-action to complete without a further transaction-journal decision. A failed
-branch rejects the submission before either seat observes a partial payment.
+copy of the pre-action snapshot. The bounds are eight options per choice and
+128 branch projections per proof. Each branch must allow the exact submitted
+allocation to complete. A failed branch rejects the submission before either
+seat observes a partial payment. Each subsequent funding prompt is proved from
+the same saved snapshot and the journal choices already submitted.
 While waiting, both board views remain at the pre-action state and only the
 chooser receives the prompt. A valid reply reexecutes the original submission
 from the saved snapshot using the chosen journal entry. Priority stays closed
@@ -45,11 +46,9 @@ committed game once. Session revision checks cover both choices. See CR 118.11,
 The journal normally pauses at the proposed event, before later activations
 and the final payment check. Publishing that pause for unrestricted funding
 could expose partial effects and leave a valid reply unable to complete the
-submitted action. Multiple choices within funding need validation across
-combinations. A payment followed by further resolution instructions also
-needs a boundary that keeps hidden information and randomness out of branch
-validation. Both cases, along with interactive damage replacements during
-funding, fail before a funding prompt opens. A resolution payment that offers
+submitted action. A payment followed by further resolution instructions needs a boundary that
+keeps hidden information and randomness out of branch validation. That case
+and interactive damage replacements fail before a funding prompt opens. A resolution payment that offers
 a standalone mana activation can still use that action and then pay from the
 pool.
 
@@ -74,3 +73,18 @@ card-copy windows, and the standalone fallback when instructions remain.
 The checks used no display, desktop workspace or global input. Strict Clippy
 compiled the desktop GUI targets. Graphical acceptance and full M07 and
 whole-card qualification remain open.
+
+## Multiple funding choices
+
+The priority funding fixture now sacrifices two sources in the same
+transaction. It checks both orders of exile replacement selection, rejects
+an invalid answer at each prompt, compares both observers against the original
+board, and verifies that the cast reaches the stack after the second answer.
+The multiple-choice branch exercises the engine directly. Existing Session and
+replay checks still cover single funding choices and subsequent effect choices.
+
+The headless checks ran under the shared BUILD lock. The two funding tests,
+one payment replay test, nine card-copy tests, formatting and strict all-target
+Clippy for core and runner passed. The initial test build failed on an incorrect
+accessor name. The initial log and passing reruns are preserved in
+`artifacts/m07-funding-tree-1uxlMf/`.

@@ -194,10 +194,43 @@ fn staged_funding_replacement_through_actions_session_and_replay() {
             source: Id(7),
             mana: Mana::White,
         });
-        assert!(matches!(
-            direct.mana_payment_prompt(A, &cast(Id(6), payment), &twice),
-            Err(Error::Unsupported(_))
-        ));
+        let mut multiple = Game::with_turns(&defs, setup).unwrap();
+        let projected = multiple
+            .mana_payment_prompt(A, &cast(Id(6), payment), &twice)
+            .unwrap();
+        assert_eq!(projected.available, [2, 1, 0, 2, 0, 0]);
+        multiple
+            .act(A, &staged(cast(Id(6), payment), &twice))
+            .unwrap();
+        for (source, selection) in [(Id(2), index), (Id(7), 1 - index)] {
+            let prompt = multiple.replacement_prompt(A).unwrap().unwrap();
+            assert!(
+                matches!(prompt.event, ReplacementEvent::Zone { object, .. } if object == source)
+            );
+            assert_eq!(multiple.replacement_prompt(B), Err(Error::Priority));
+            assert_eq!(multiple.observe(A), direct.observe(A));
+            assert_eq!(multiple.observe(B), direct.observe(B));
+            let waiting = multiple.snapshot().clone();
+            let malformed = Action::ChooseReplacement {
+                effect: ReplacementId {
+                    source: Id(999),
+                    ..prompt.effects[selection].id
+                },
+            };
+            assert_eq!(multiple.act(A, &malformed), Err(Error::Choice));
+            assert_eq!(multiple.snapshot(), &waiting);
+            multiple
+                .act(
+                    A,
+                    &Action::ChooseReplacement {
+                        effect: prompt.effects[selection].id,
+                    },
+                )
+                .unwrap();
+        }
+        assert!(multiple.replacement_prompt(A).unwrap().is_none());
+        assert_eq!(multiple.observe(A).stack.len(), 1);
+
         let mut wrong_later = ABILITIES;
         wrong_later[2].mana = Mana::Black;
         for (attempt, expected) in [
@@ -207,10 +240,6 @@ fn staged_funding_replacement_through_actions_session_and_replay() {
             ),
             (staged(cast(Id(6), PROJECTED), &ABILITIES), Error::Payment),
             (staged(cast(Id(6), payment), &wrong_later), Error::Choice),
-            (
-                staged(cast(Id(6), payment), &twice),
-                Error::Unsupported("interactive replacement during staged mana activation".into()),
-            ),
             (
                 staged(cast(Id(8), payment), &ABILITIES),
                 Error::IllegalObject,

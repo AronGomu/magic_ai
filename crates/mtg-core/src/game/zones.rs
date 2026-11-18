@@ -465,38 +465,33 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
     );
     let result = match result {
         Err(Error::FundingReplacementRequired(prompt)) => {
-            if !decisions.is_empty() {
-                return Err(mana_payment::unsupported_replacement());
-            }
-            // Prove that each answer can complete payment. After a terminal
-            // resolution payment the spell can have its own effect event, which
-            // the ordinary journal can open once the sacrifice is committed.
-            for choice in mana_payment::replacement_branches(&prompt) {
+            // Prove that each branch can complete payment. After a terminal
+            // resolution payment the spell can have its own effect event.
+            mana_payment::funding_outcomes(&prompt, &decisions, |path| {
                 let (branch, trial) = stage_action(
                     game.definitions,
                     before,
                     original_actor,
                     original_action,
-                    VecDeque::from([choice]),
+                    path.iter().cloned().collect(),
                 );
+                if !branch.snapshot.zone_decisions.is_empty() {
+                    return Err(Error::Choice);
+                }
                 match trial {
                     Err(Error::ReplacementRequired(effect))
                         if before.resolving.is_some()
                             && branch.snapshot.resolving.is_none()
-                            && effect.cost.is_none() => {}
-                    Err(
-                        Error::FundingReplacementRequired(_)
-                        | Error::ReplacementRequired(_)
-                        | Error::DevourRequired(_),
-                    ) => {
-                        return Err(mana_payment::unsupported_replacement());
+                            && effect.cost.is_none() =>
+                    {
+                        Ok(())
                     }
-                    result => result?,
+                    Err(Error::ReplacementRequired(_) | Error::DevourRequired(_)) => {
+                        Err(mana_payment::unsupported_replacement())
+                    }
+                    result => result,
                 }
-                if !branch.snapshot.zone_decisions.is_empty() {
-                    return Err(Error::Choice);
-                }
-            }
+            })?;
             // Neither seat observes partial funding or a tentative announcement.
             staged.snapshot = before.clone();
             Err(Error::ReplacementRequired(prompt))

@@ -110,16 +110,48 @@ pub(super) fn unsupported_replacement() -> Error {
     Error::Unsupported("interactive replacement during staged mana activation".into())
 }
 
-pub(super) fn replacement_branches(
+/// Visit every possible funding outcome before exposing a prompt. Reject
+/// searches that exceed the budget without exposing a partial choice tree.
+pub(super) fn funding_outcomes(
     prompt: &ReplacementPrompt,
-) -> impl Iterator<Item = zones::Decision> + '_ {
-    prompt
-        .effects
-        .iter()
-        .map(|option| zones::Decision::Replacement {
-            prompt: prompt.clone(),
-            effect: option.id,
-        })
+    decisions: &[zones::Decision],
+    mut project: impl FnMut(&[zones::Decision]) -> Result<(), Error>,
+) -> Result<(), Error> {
+    const MAX_PROJECTIONS: usize = 128;
+    let mut pending = Vec::new();
+    let enqueue = |prompt: &ReplacementPrompt,
+                   decisions: &[zones::Decision],
+                   pending: &mut Vec<Vec<zones::Decision>>| {
+        if prompt.effects.is_empty() {
+            return Err(Error::Choice);
+        }
+        for option in prompt.effects.iter().rev() {
+            let mut branch = decisions.to_vec();
+            branch.push(zones::Decision::Replacement {
+                prompt: prompt.clone(),
+                effect: option.id,
+            });
+            pending.push(branch);
+        }
+        Ok(())
+    };
+    enqueue(prompt, decisions, &mut pending)?;
+    for _ in 0..MAX_PROJECTIONS {
+        let Some(branch) = pending.pop() else {
+            return Ok(());
+        };
+        match project(&branch) {
+            Err(Error::FundingReplacementRequired(prompt)) => {
+                enqueue(&prompt, &branch, &mut pending)?;
+            }
+            result => result?,
+        }
+    }
+    if pending.is_empty() {
+        Ok(())
+    } else {
+        Err(unsupported_replacement())
+    }
 }
 
 fn check_window(game: &Game<'_>, actor: Player, action: &Action) -> Result<(), Error> {
@@ -167,14 +199,17 @@ impl Game<'_> {
         abilities: &[ManaUse],
     ) -> Result<ManaPaymentPrompt, Error> {
         check_window(self, actor, action)?;
-        let project = |decision| {
+        let project = |decisions: &[zones::Decision]| {
             let mut draft = Game {
                 definitions: self.definitions,
                 snapshot: self.snapshot.clone(),
             };
             draft.snapshot.mana_payment =
                 Some(Funding::new(&self.snapshot, action, abilities, true));
-            draft.snapshot.zone_decisions.extend(decision);
+            draft
+                .snapshot
+                .zone_decisions
+                .extend(decisions.iter().cloned());
             let result = draft.apply(actor, action);
             if !draft.snapshot.zone_decisions.is_empty() {
                 return Err(Error::Choice);
@@ -185,15 +220,12 @@ impl Game<'_> {
                 Ok(()) => Err(Error::Choice),
             }
         };
-        match project(None) {
+        match project(&[]) {
             Ok(prompt) => Ok(*prompt),
             Err(Error::FundingReplacementRequired(prompt)) => {
                 let mut common = None;
-                for decision in replacement_branches(&prompt) {
-                    let projection = project(Some(decision)).map_err(|error| match error {
-                        Error::FundingReplacementRequired(_) => unsupported_replacement(),
-                        _ => error,
-                    })?;
+                funding_outcomes(&prompt, &[], |decisions| {
+                    let projection = project(decisions)?;
                     if common
                         .as_ref()
                         .is_some_and(|previous| *previous != projection)
@@ -201,7 +233,8 @@ impl Game<'_> {
                         return Err(unsupported_replacement());
                     }
                     common = Some(projection);
-                }
+                    Ok(())
+                })?;
                 Ok(*common.ok_or(Error::Choice)?)
             }
             Err(error) => Err(error),
