@@ -4,16 +4,20 @@ use mtg_core::game::continuous::Duration;
 const GATE: &str = "Silt Archive Gate";
 const SEATS: [Player; 2] = [Player::One, Player::Two];
 
-fn gate(defs: &mut Definitions, player: SearchPlayer) {
+fn archive_rule(defs: &mut Definitions, name: &str, rule: StaticAbility) {
     defs.insert(
-        GATE.into(),
+        name.into(),
         Definition::Enchantment {
             cost: ManaCost::default(),
-            static_abilities: [StaticAbility::CantSearchLibraries(player)].into(),
+            static_abilities: [rule].into(),
             enter_triggers: vec![],
             cast_triggers: vec![],
         },
     );
+}
+
+fn gate(defs: &mut Definitions, player: SearchPlayer) {
+    archive_rule(defs, GATE, StaticAbility::CantSearchLibraries(player));
 }
 
 fn fixture(name: String, actor: Player, objects: Vec<SetupObject>, tape: Vec<u64>) -> Case {
@@ -265,11 +269,23 @@ fn search_then_top_preserves_the_shuffle_and_requires_a_card_when_permitted() {
         "Index a Note",
         vec![Instruction::SearchLibraryShuffleTop],
     );
+    archive_rule(
+        &mut defs,
+        "Archive Seal",
+        StaticAbility::LimitLibrarySearch {
+            player: SearchPlayer::You,
+            cards: 2,
+        },
+    );
     for actor in SEATS {
-        for blocked in [true, false] {
-            let gate_controller = if blocked { actor } else { actor.opponent() };
+        for (gate, gate_controller, window) in [
+            (GATE, actor, 0),
+            ("Archive Seal", actor, 2),
+            (GATE, actor.opponent(), 4),
+        ] {
+            let blocked = window == 0;
             let mut case = fixture(
-                format!("index a note blocked={blocked}"),
+                format!("index a note window={window}"),
                 actor,
                 vec![
                     object("Index a Note", actor, Zone::Hand),
@@ -277,7 +293,7 @@ fn search_then_top_preserves_the_shuffle_and_requires_a_card_when_permitted() {
                     object("Mountain", actor, Zone::Library),
                     object("Plains", actor, Zone::Library),
                     object("Swamp", actor, Zone::Library),
-                    object(GATE, gate_controller, Zone::Battlefield),
+                    object(gate, gate_controller, Zone::Battlefield),
                 ],
                 if blocked { vec![1, 0, 1] } else { vec![1, 0] },
             );
@@ -300,8 +316,11 @@ fn search_then_top_preserves_the_shuffle_and_requires_a_card_when_permitted() {
                 assert_eq!(library(&game, actor), [Id(4), Id(5), Id(2), Id(3)]);
             } else {
                 assert!(matches!(game.resolution_prompt(actor).unwrap(),
-                    Some(ResolutionPrompt::SearchLibrary { cards, .. }) if cards.len() == 4));
+                    Some(ResolutionPrompt::SearchLibrary { cards, .. }) if cards.iter().map(|card| card.id).eq((2..2 + window as u64).map(Id))));
                 rejected(&mut game, actor, &choose(None));
+                if window == 2 {
+                    rejected(&mut game, actor, &choose(Some(Id(4))));
+                }
                 rejected(&mut game, actor.opponent(), &choose(Some(Id(3))));
                 act(&mut game, &mut case, choose(Some(Id(3))));
                 assert_eq!(library(&game, actor), [Id(3), Id(5), Id(2), Id(4)]);
@@ -323,65 +342,95 @@ fn named_search_excludes_only_the_library_and_checks_the_searchers_permission() 
             effect: Effect::SearchGraveyardCardName,
         },
     );
+    archive_rule(
+        &mut defs,
+        "Archive Seal",
+        StaticAbility::LimitLibrarySearch {
+            player: SearchPlayer::Opponent,
+            cards: 2,
+        },
+    );
     for actor in SEATS {
-        let owner = actor.opponent();
-        let mut case = fixture(
-            "collect duplicates from permitted zones".into(),
-            actor,
-            vec![
-                object("Collect Duplicates", actor, Zone::Hand),
-                object(GATE, owner, Zone::Battlefield),
-                object("Collect Duplicates", owner, Zone::Graveyard),
-                object("Collect Duplicates", owner, Zone::Hand),
-                object("Collect Duplicates", owner, Zone::Library),
-                object("Mountain", owner, Zone::Library),
-                object("Island", actor, Zone::Library),
-            ],
-            vec![0],
-        );
-        let mut game = start(&defs, &case);
-        act(
-            &mut game,
-            &mut case,
-            Action::Cast {
-                spell: Id(1),
-                target: Target::Object(Id(3)),
-                payment: [0; 6],
-            },
-        );
-        passes(&mut game, &mut case);
-        let Some(ResolutionPrompt::SearchNameAndExile {
-            player,
-            cards,
-            candidates,
-            ..
-        }) = game.resolution_prompt(actor).unwrap()
-        else {
-            panic!("hand and graveyard should still be searchable");
-        };
-        assert_eq!(player, owner);
-        assert_eq!(candidates, [Id(3), Id(4)]);
-        assert_eq!(cards.iter().map(|c| c.id).collect::<Vec<_>>(), candidates);
-        assert_eq!(game.resolution_prompt(owner), Err(Error::Priority));
-        let choose = |cards| Action::Resolve {
-            choice: ResolutionChoice::ExileNamed { cards },
-        };
-        rejected(&mut game, owner, &choose(vec![Id(3)]));
-        rejected(&mut game, actor, &choose(vec![Id(4), Id(5)]));
-        act(&mut game, &mut case, choose(vec![Id(4)]));
-        assert_eq!(library(&game, owner), [Id(6), Id(5)]);
-        assert_eq!(library(&game, actor), [Id(7)]);
-        assert_eq!(game.recorded_random_outcomes(), [0]);
-        assert!(
-            game.observe(actor)
-                .state
-                .public_objects
-                .iter()
-                .any(|o| o.zone == Zone::Exile
-                    && o.owner == owner
-                    && o.card == "Collect Duplicates")
-        );
-        verify_serialized(&game, &case, &defs);
+        for (restriction, limited) in [(GATE, false), ("Archive Seal", true)] {
+            let owner = actor.opponent();
+            let mut case = fixture(
+                format!("collect duplicates from permitted zones limited={limited}"),
+                actor,
+                vec![
+                    object("Collect Duplicates", actor, Zone::Hand),
+                    object(restriction, owner, Zone::Battlefield),
+                    object("Collect Duplicates", owner, Zone::Graveyard),
+                    object("Collect Duplicates", owner, Zone::Hand),
+                    object("Collect Duplicates", owner, Zone::Library),
+                    object("Mountain", owner, Zone::Library),
+                    object("Island", actor, Zone::Library),
+                    object("Collect Duplicates", owner, Zone::Library),
+                ],
+                vec![0; if limited { 1 } else { 2 }],
+            );
+            let mut game = start(&defs, &case);
+            act(
+                &mut game,
+                &mut case,
+                Action::Cast {
+                    spell: Id(1),
+                    target: Target::Object(Id(3)),
+                    payment: [0; 6],
+                },
+            );
+            passes(&mut game, &mut case);
+            let Some(ResolutionPrompt::SearchNameAndExile {
+                player,
+                cards,
+                candidates,
+                ..
+            }) = game.resolution_prompt(actor).unwrap()
+            else {
+                panic!("hand and graveyard should still be searchable");
+            };
+            assert_eq!(player, owner);
+            let expected_candidates = if limited {
+                vec![Id(3), Id(4), Id(5)]
+            } else {
+                vec![Id(3), Id(4)]
+            };
+            let expected_cards = if limited {
+                vec![Id(3), Id(4), Id(5), Id(6)]
+            } else {
+                expected_candidates.clone()
+            };
+            assert_eq!(candidates, expected_candidates);
+            assert_eq!(
+                cards.iter().map(|c| c.id).collect::<Vec<_>>(),
+                expected_cards
+            );
+            assert_eq!(game.resolution_prompt(owner), Err(Error::Priority));
+            let choose = |cards| Action::Resolve {
+                choice: ResolutionChoice::ExileNamed { cards },
+            };
+            rejected(&mut game, owner, &choose(vec![Id(3)]));
+            rejected(&mut game, actor, &choose(vec![Id(4), Id(8)]));
+            let (selection, shuffled) = if limited {
+                (vec![Id(4), Id(5)], vec![Id(8), Id(6)])
+            } else {
+                rejected(&mut game, actor, &choose(vec![Id(4), Id(5)]));
+                (vec![Id(4)], vec![Id(6), Id(8), Id(5)])
+            };
+            act(&mut game, &mut case, choose(selection));
+            assert_eq!(library(&game, owner), shuffled);
+            assert_eq!(library(&game, actor), [Id(7)]);
+            assert_eq!(game.recorded_random_outcomes(), case.random_outcomes);
+            assert!(
+                game.observe(actor)
+                    .state
+                    .public_objects
+                    .iter()
+                    .any(|o| o.zone == Zone::Exile
+                        && o.owner == owner
+                        && o.card == "Collect Duplicates")
+            );
+            verify_serialized(&game, &case, &defs);
+        }
     }
 }
 
@@ -620,17 +669,12 @@ fn forbidden_fetch_native_projection() {
 fn limited_featured_search_reveals_only_the_top_window_and_shuffles_the_rest() {
     let mut defs = mtg_cards::turn_scenario_definitions();
     for (name, cards) in [("Archive Lattice", 3), ("Archive Seal", 2)] {
-        defs.insert(
-            name.into(),
-            Definition::Enchantment {
-                cost: ManaCost::default(),
-                static_abilities: [StaticAbility::LimitLibrarySearch {
-                    player: SearchPlayer::Opponent,
-                    cards,
-                }]
-                .into(),
-                enter_triggers: vec![],
-                cast_triggers: vec![],
+        archive_rule(
+            &mut defs,
+            name,
+            StaticAbility::LimitLibrarySearch {
+                player: SearchPlayer::Opponent,
+                cards,
             },
         );
     }

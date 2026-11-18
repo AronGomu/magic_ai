@@ -185,3 +185,12 @@ prompts and serialized replay. The [headless test log](../../artifacts/m05-searc
 covers this fixture and the existing forbidden-search and Surgical
 regressions. Fresh native comparison for the finite window and effects that
 change who searches remain open.
+
+The search-then-top regression also checks a two-card window, mandatory
+selection and a whole-library shuffle before the selected card goes on top.
+The multi-zone regression offers the hand, graveyard and top library cards
+to the caster, rejects a matching card below the window, and shuffles only
+the library owner’s remaining cards. Both cases verify serialized replay
+from either caster seat. Fourteen headless tests and strict Clippy passed.
+The [run log](../../artifacts/m05-search-window-continuations-347fSN/test.log)
+retains the results.
