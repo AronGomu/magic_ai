@@ -35,3 +35,10 @@ the original workload’s interaction failure under current staged funding. Its
 [receipt](../../docs/f01/quietglass-preflight-receipt.json) records two identical
 runs and zero timing samples. Equivalent native decision boundaries and new
 measurements remain open.
+
+The [interactive workload compatibility audit](../../docs/f01/WORKLOAD_CONTRACT.md)
+proposes an explicit version that treats forced damage as engine work. The
+pinned Forge phase-entry probe exercised two legal divided allocations and
+showed that the headless callback also applies an invalid under-assignment.
+The audit identifies the native validation, shared policy, and durable
+recording gates that must pass before comparing warm runs.
