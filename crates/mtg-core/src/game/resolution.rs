@@ -668,9 +668,8 @@ impl<'a> Game<'a> {
                 armies: armies.clone(),
             },
             Pending::SearchNameAndExile { player, name } => {
-                let include_library =
-                    library_search::permitted(self.definitions, &self.snapshot, actor);
-                let cards = named_search::cards(&self.snapshot, *player, include_library);
+                let limit = library_search::limit(self.definitions, &self.snapshot, actor);
+                let cards = named_search::cards(&self.snapshot, *player, limit);
                 ResolutionPrompt::SearchNameAndExile {
                     actor,
                     player: *player,
@@ -692,6 +691,11 @@ impl<'a> Game<'a> {
                 actor,
                 cards: self.snapshot.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()]
                     .iter()
+                    .take(library_search::limit(
+                        self.definitions,
+                        &self.snapshot,
+                        actor,
+                    ))
                     .map(public)
                     .collect(),
             },
@@ -741,6 +745,11 @@ impl<'a> Game<'a> {
                 actor,
                 cards: self.snapshot.turn.as_ref().unwrap().libraries[actor.index()]
                     .iter()
+                    .take(library_search::limit(
+                        self.definitions,
+                        &self.snapshot,
+                        actor,
+                    ))
                     .filter(|id| {
                         lands::matches_current(self.definitions, &self.snapshot.state, **id, types)
                     })
@@ -1008,7 +1017,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 (count > 0).then_some(Pending::DiscardHand { player, count })
             }
             Some(Instruction::SearchLibraryShuffleTop) => {
-                if !library_search::permitted(defs, s, actor)
+                if library_search::limit(defs, s, actor) == 0
                     || s.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()].is_empty()
                 {
                     shuffle_library(s, actor)?;
@@ -1407,9 +1416,8 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     .collect();
                 (!cards.is_empty()).then_some(Pending::Look { cards, choice })
             }
-            Some(Instruction::SearchLand { types }) => {
-                library_search::permitted(defs, s, actor).then_some(Pending::SearchLand { types })
-            }
+            Some(Instruction::SearchLand { types }) => (library_search::limit(defs, s, actor) != 0)
+                .then_some(Pending::SearchLand { types }),
             Some(Instruction::Shuffle) => {
                 shuffle_library(s, actor)?;
                 None
@@ -1462,9 +1470,14 @@ pub(super) fn choose(
             zones::move_batch(defs, s, cards, Zone::Graveyard)?;
         }
         (Pending::SearchLibrary, ResolutionChoice::SearchLibrary { card }) => {
+            let limit = library_search::limit(defs, s, actor);
             let library = &mut s.turn.as_mut().ok_or(Error::Timing)?.libraries[actor.index()];
             let id = card.ok_or(Error::Choice)?;
-            let position = library.iter().position(|v| *v == id).ok_or(Error::Choice)?;
+            let position = library
+                .iter()
+                .take(limit)
+                .position(|v| *v == id)
+                .ok_or(Error::Choice)?;
             library.remove(position);
             shuffle_library(s, actor)?;
             s.turn.as_mut().unwrap().libraries[actor.index()].push_front(id);
@@ -1507,8 +1520,8 @@ pub(super) fn choose(
         }
         (Pending::SearchNameAndExile { player, name }, ResolutionChoice::ExileNamed { cards }) => {
             let (player, name) = (*player, name.clone());
-            let include_library = library_search::permitted(defs, s, actor);
-            named_search::choose(defs, s, player, &name, cards, include_library)?;
+            let limit = library_search::limit(defs, s, actor);
+            named_search::choose(defs, s, player, &name, cards, limit)?;
         }
         (Pending::NameCard { source }, ResolutionChoice::NameCard { name }) => {
             if !defs.can_name_card(name) {
@@ -1634,18 +1647,16 @@ pub(super) fn choose(
         }
         (Pending::SearchLand { types }, ResolutionChoice::SearchLand { card }) => {
             if let Some(id) = card {
-                let object = s.state.objects.get(id).ok_or(Error::Object)?;
-                if object.zone != Zone::Library
-                    || object.owner != actor
-                    || !lands::matches_current(defs, &s.state, object.id, types)
-                {
-                    return Err(Error::Choice);
-                }
+                let limit = library_search::limit(defs, s, actor);
                 let library = &mut s.turn.as_mut().ok_or(Error::Timing)?.libraries[actor.index()];
                 let position = library
                     .iter()
+                    .take(limit)
                     .position(|candidate| candidate == id)
                     .ok_or(Error::Choice)?;
+                if !lands::matches_current(defs, &s.state, *id, types) {
+                    return Err(Error::Choice);
+                }
                 library.remove(position);
                 triggers::enter_battlefield(defs, s, *id)?;
             }

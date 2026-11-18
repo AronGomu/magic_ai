@@ -1,4 +1,4 @@
-//! Library search prohibitions apply to the searching player at resolution.
+//! Library search restrictions apply to the searching player at resolution.
 use super::*;
 
 /// Which searching players are affected, relative to the source's controller.
@@ -9,23 +9,42 @@ pub enum SearchPlayer {
     Opponent,
 }
 
-pub(super) fn permitted(defs: &Definitions, s: &Snapshot, actor: Player) -> bool {
-    !s.state.objects.values().any(|source| {
-        source.zone == Zone::Battlefield
-            && defs[&source.card]
-                .static_abilities()
-                .is_some_and(|abilities| {
-                    abilities.iter().any(|ability| match ability {
-                        StaticAbility::CantSearchLibraries(SearchPlayer::Any) => true,
-                        StaticAbility::CantSearchLibraries(SearchPlayer::You) => {
-                            actor == source.controller
-                        }
-                        StaticAbility::CantSearchLibraries(SearchPlayer::Opponent) => {
-                            actor != source.controller
-                        }
-                        _ => false,
-                    })
+impl SearchPlayer {
+    fn applies(self, actor: Player, controller: Player) -> bool {
+        match self {
+            Self::Any => true,
+            Self::You => actor == controller,
+            Self::Opponent => actor != controller,
+        }
+    }
+}
+
+/// The tightest live restriction wins. Zero means skip the library search.
+pub(super) fn limit(defs: &Definitions, s: &Snapshot, actor: Player) -> usize {
+    s.state
+        .objects
+        .values()
+        .filter(|source| source.zone == Zone::Battlefield)
+        .filter_map(|source| {
+            let abilities = s.state.faces(source).definition(defs).static_abilities()?;
+            let limit = abilities
+                .iter()
+                .filter_map(|ability| match *ability {
+                    StaticAbility::CantSearchLibraries(player)
+                        if player.applies(actor, source.controller) =>
+                    {
+                        Some(0)
+                    }
+                    StaticAbility::LimitLibrarySearch { player, cards }
+                        if player.applies(actor, source.controller) =>
+                    {
+                        Some(usize::from(cards))
+                    }
+                    _ => None,
                 })
-            && continuous::printed_abilities(defs, &s.state, source.id)
-    })
+                .min()?;
+            continuous::printed_abilities(defs, &s.state, source.id).then_some(limit)
+        })
+        .min()
+        .unwrap_or(usize::MAX)
 }

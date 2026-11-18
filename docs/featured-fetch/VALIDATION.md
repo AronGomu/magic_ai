@@ -169,3 +169,19 @@ The [main integration receipt](search-prohibition-integration.json) records
 Formatting and strict Cutter test Clippy passed after removing an unnecessary
 clone in that test fixture. The original delegated logs and integration logs
 are retained together.
+
+## Partial library search
+
+An active source can limit affected players to the top cards of a library.
+The tightest live restriction sets the window. Explicit prohibitions still
+skip the search. Fetch, search-then-top and named exile share the limit.
+Named exile continues to offer matching hand and graveyard cards. The
+shuffle covers the entire remaining library, including the unsearched cards.
+
+The new Flooded Strand fixture checks two competing limits, rejects an
+eligible land below the window, and exercises selection and decline in both
+seats. It verifies the paid cost, the complete post-search shuffle, actor-only
+prompts and serialized replay. The [headless test log](../../artifacts/m05-search-window-8a3a9M/test.log)
+covers this fixture and the existing forbidden-search and Surgical
+regressions. Fresh native comparison for the finite window and effects that
+change who searches remain open.

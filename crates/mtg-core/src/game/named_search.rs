@@ -8,14 +8,18 @@ pub(super) fn legal_target(defs: &Definitions, s: &Snapshot, target: Target) -> 
         && !matches!(defs[&o.card], Definition::BasicLand { .. })))
 }
 
-pub(super) fn cards(s: &Snapshot, player: Player, include_library: bool) -> Vec<ObjectId> {
+pub(super) fn cards(s: &Snapshot, player: Player, limit: usize) -> Vec<ObjectId> {
+    let library: BTreeSet<_> = s
+        .turn
+        .iter()
+        .flat_map(|turn| turn.libraries[player.index()].iter().take(limit).copied())
+        .collect();
     s.state
         .objects
         .values()
         .filter(|o| {
             o.owner == player
-                && (matches!(o.zone, Zone::Graveyard | Zone::Hand)
-                    || (include_library && o.zone == Zone::Library))
+                && (matches!(o.zone, Zone::Graveyard | Zone::Hand) || library.contains(&o.id))
                 && !o.token
                 && !o.spell_copy
                 && !o.card_copy
@@ -41,10 +45,10 @@ pub(super) fn choose(
     player: Player,
     name: &str,
     selection: &[ObjectId],
-    include_library: bool,
+    limit: usize,
 ) -> Result<(), Error> {
     let selected: BTreeSet<_> = selection.iter().copied().collect();
-    let candidates: BTreeSet<_> = matching(s, name, &cards(s, player, include_library)).collect();
+    let candidates: BTreeSet<_> = matching(s, name, &cards(s, player, limit)).collect();
     if selected.len() != selection.len() || !selected.is_subset(&candidates) {
         return Err(Error::Choice);
     }

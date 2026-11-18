@@ -615,3 +615,76 @@ fn forbidden_fetch_native_projection() {
         }
     }
 }
+
+#[test]
+fn limited_featured_search_reveals_only_the_top_window_and_shuffles_the_rest() {
+    let mut defs = mtg_cards::turn_scenario_definitions();
+    for (name, cards) in [("Archive Lattice", 3), ("Archive Seal", 2)] {
+        defs.insert(
+            name.into(),
+            Definition::Enchantment {
+                cost: ManaCost::default(),
+                static_abilities: [StaticAbility::LimitLibrarySearch {
+                    player: SearchPlayer::Opponent,
+                    cards,
+                }]
+                .into(),
+                enter_triggers: vec![],
+                cast_triggers: vec![],
+            },
+        );
+    }
+
+    for actor in SEATS {
+        for selected in [Some(Id(5)), None] {
+            let opponent = actor.opponent();
+            let mut case = fixture(
+                format!("limited fetch {actor:?} {selected:?}"),
+                actor,
+                vec![
+                    object("Flooded Strand", actor, Zone::Battlefield),
+                    object("Archive Lattice", opponent, Zone::Battlefield),
+                    object("Archive Seal", opponent, Zone::Battlefield),
+                    object("Lightning Bolt", actor, Zone::Library),
+                    object("Island", actor, Zone::Library),
+                    object("Volcanic Island", actor, Zone::Library),
+                    object("Ponder", actor, Zone::Library),
+                ],
+                vec![0; if selected.is_some() { 2 } else { 3 }],
+            );
+            let mut game = start(&defs, &case);
+            act(
+                &mut game,
+                &mut case,
+                Action::ActivateFetch { source: Id(1) },
+            );
+            passes(&mut game, &mut case);
+            let Some(ResolutionPrompt::SearchLand { cards, .. }) =
+                game.resolution_prompt(actor).unwrap()
+            else {
+                panic!("expected the limited search");
+            };
+            assert_eq!(
+                cards.iter().map(|card| card.id).collect::<Vec<_>>(),
+                [Id(5)]
+            );
+            assert_eq!(game.resolution_prompt(opponent), Err(Error::Priority));
+            for seat in SEATS {
+                assert!(!game.observe(seat).characteristics.contains_key(&Id(6)));
+            }
+            rejected(&mut game, actor, &resolve(Some(Id(6))));
+            rejected(&mut game, actor, &resolve(Some(Id(4))));
+            rejected(&mut game, actor, &resolve(Some(Id(999))));
+            act(&mut game, &mut case, resolve(selected));
+            let mut expected = vec![Id(4), Id(5), Id(6), Id(7)];
+            if let Some(id) = selected {
+                expected.retain(|candidate| *candidate != id);
+            }
+            expected.rotate_left(1);
+            assert_eq!(library(&game, actor), expected);
+            assert_eq!(game.observe(actor).state.life[actor.index()], 19);
+            assert_eq!(game.recorded_random_outcomes(), case.random_outcomes);
+            verify_serialized(&game, &case, &defs);
+        }
+    }
+}

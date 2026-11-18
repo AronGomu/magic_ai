@@ -217,6 +217,10 @@ pub enum StaticAbility {
     PlayersCantGainLife,
     PlayersCantPayLife,
     CantSearchLibraries(SearchPlayer),
+    LimitLibrarySearch {
+        player: SearchPlayer,
+        cards: u16,
+    },
     Flash,
     /// Choose a name as this permanent enters; restrictions apply while present.
     NamedCardRules {
