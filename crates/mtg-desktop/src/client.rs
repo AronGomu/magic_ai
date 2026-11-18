@@ -32,6 +32,12 @@ pub struct ClientApp {
 }
 impl Default for ClientApp {
     fn default() -> Self {
+        let bundled_fixture = std::env::current_exe().ok().and_then(|exe| {
+            let path = exe
+                .parent()?
+                .join("../share/magic-ai/forest-creatures.json");
+            path.is_file().then(|| path.display().to_string())
+        });
         Self {
             mode: Mode::Decks,
             human: Player::One,
@@ -39,7 +45,8 @@ impl Default for ClientApp {
             opponent: String::new(),
             catalog: String::new(),
             plan: String::new(),
-            fixture: "fixtures/matches/featured-izzet-mirror.json".into(),
+            fixture: bundled_fixture
+                .unwrap_or_else(|| "fixtures/matches/featured-izzet-mirror.json".into()),
             seed: "1".into(),
             pending: None,
             prepared: None,

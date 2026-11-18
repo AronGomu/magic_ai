@@ -11,6 +11,20 @@ pub mod selection;
 #[cfg(feature = "gui")]
 pub mod ui;
 pub mod worker_process;
+
+/// Identity probe shared by desktop entry points, before creating windows or IPC.
+pub fn print_version() {
+    println!(
+        "Magic AI {} (source {}, worker {})",
+        env!("CARGO_PKG_VERSION"),
+        worker_process::PACKAGE_SOURCE,
+        worker_process::protocol_identity()
+    );
+}
+
+pub fn version_requested() -> bool {
+    std::env::args_os().skip(1).eq(["--version"])
+}
 use mtg_core::{Observation, Player, State};
 use mtg_replay::{Recording, playback};
 pub struct ReplayModel {

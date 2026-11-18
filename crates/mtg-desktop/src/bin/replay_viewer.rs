@@ -1,4 +1,8 @@
 fn main() -> eframe::Result {
+    if mtg_desktop::version_requested() {
+        mtg_desktop::print_version();
+        return Ok(());
+    }
     let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let mut args = std::env::args().skip(1);
     let path = args.next();

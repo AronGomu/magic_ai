@@ -1,12 +1,64 @@
 //! Diagnostic entry point for the verified presentation model, not the GUI.
 use mtg_core::Player;
+use mtg_desktop::live::{State, Worker};
 use mtg_desktop::replay::load_development;
+use mtg_runner::session::{Control, Status};
+use std::time::{Duration, Instant};
+
+fn check_development(path: &str) -> Result<(), String> {
+    let prepared = mtg_desktop::selection::development(path.into(), Player::One)?;
+    let identity = prepared.files()[0].sha256.clone();
+    let worker = Worker::prepared(prepared, || {});
+    let start = Instant::now();
+    let result = loop {
+        let update = worker.snapshot();
+        if let Some(error) = update.error {
+            break Err(error);
+        }
+        if let Some(frame) = update.frame
+            && matches!(
+                frame.status,
+                Status::Decision {
+                    actor: Player::One,
+                    control: Control::Human
+                }
+            )
+        {
+            break Ok(());
+        }
+        if !matches!(update.state, State::Starting | State::Running) {
+            break Err(format!(
+                "Development worker ended before a human choice: {:?}",
+                update.state
+            ));
+        }
+        if start.elapsed() >= Duration::from_secs(10) {
+            break Err("Timed out waiting for a human choice. Check the matching desktop worker and try the bundled fixture.".into());
+        }
+        std::thread::sleep(Duration::from_millis(10));
+    };
+    worker.cancel();
+    let joined = worker.join();
+    result?;
+    joined?;
+    println!(
+        "Development fixture reached a human choice and the worker was reaped (fixture SHA-256 {identity})"
+    );
+    Ok(())
+}
 
 fn run() -> Result<(), String> {
     let mut args = std::env::args().skip(1);
     let path = args.next().ok_or(
-        "usage: mtg-desktop RECORDING.json [--frame N | --game N --checkpoint N] [--player one|two] [--inspect]",
+        "usage: mtg-desktop RECORDING.json [--frame N | --game N --checkpoint N] [--player one|two] [--inspect]\n       mtg-desktop --check-development MATCH_CONFIG.json\n       mtg-desktop --version",
     )?;
+    if path == "--check-development" {
+        let fixture = args.next().ok_or("Expected a development fixture path")?;
+        if args.next().is_some() {
+            return Err("usage: mtg-desktop --check-development MATCH_CONFIG.json".into());
+        }
+        return check_development(&fixture);
+    }
     let mut frame = None;
     let mut game = None;
     let mut checkpoint = None;
@@ -79,6 +131,10 @@ fn run() -> Result<(), String> {
     Ok(())
 }
 fn main() {
+    if mtg_desktop::version_requested() {
+        mtg_desktop::print_version();
+        return;
+    }
     if let Err(error) = run() {
         eprintln!("{error}");
         std::process::exit(1);
