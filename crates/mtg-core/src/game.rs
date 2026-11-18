@@ -875,6 +875,9 @@ pub enum Error {
     #[error("mana payment preview")]
     ManaPaymentPreview(Box<ManaPaymentPrompt>),
     #[doc(hidden)]
+    #[error("staged resolution payment validated")]
+    FundingPaymentValidated,
+    #[doc(hidden)]
     #[error("funding replacement effect choice required")]
     FundingReplacementRequired(Box<ReplacementPrompt>),
     #[error("devour entry choice required")]
@@ -1298,7 +1301,7 @@ impl<'a> Game<'a> {
     }
     fn apply(&mut self, actor: Player, action: &Action) -> Result<(), Error> {
         if let Action::PayWithManaAbilities { action, abilities } = action {
-            return mana_payment::commit(self, actor, action, abilities);
+            return mana_payment::commit(self, actor, action, abilities, false);
         }
         if let Action::ResolveSiege { cast, payment } = action {
             return resolution::choose_siege(

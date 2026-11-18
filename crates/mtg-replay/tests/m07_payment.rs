@@ -262,37 +262,72 @@ fn resolution_records_funding_order_even_when_both_perspectives_match() {
         resolving.act(decision.actor, &decision.action).unwrap();
     }
     let before = resolving.snapshot().clone();
-    // The payment is followed by another instruction that can inspect hidden
-    // state. The staged branch probe must stop before exposing a choice.
-    assert!(matches!(
-        resolving.mana_payment_prompt(A, &pay, &[first]),
-        Err(Error::Unsupported(_))
-    ));
-    assert!(matches!(
-        resolving.act(A, &stage(pay.clone(), vec![first])),
-        Err(Error::Unsupported(_))
-    ));
+    let views = [resolving.observe(A), resolving.observe(B)];
+    assert_eq!(
+        resolving
+            .mana_payment_prompt(A, &pay, &[first])
+            .unwrap()
+            .available,
+        TWO_BLUE
+    );
     assert_eq!(resolving.snapshot(), &before);
-    resolving
-        .act(
-            A,
-            &Action::Resolve {
-                choice: ResolutionChoice::TapMana {
-                    source: first.source,
-                    mana: first.mana,
-                },
-            },
-        )
-        .unwrap();
+    let action = stage(pay, vec![first]);
+    resolving.act(A, &action).unwrap();
+    assert_eq!([resolving.observe(A), resolving.observe(B)], views);
     let prompt = resolving.replacement_prompt(A).unwrap().unwrap();
-    resolving
-        .act(
-            A,
-            &Action::ChooseReplacement {
-                effect: prompt.effects[0].id,
+    for effect in &prompt.effects {
+        let mut branch = Game::with_turns(&with_replacements, &hidden_setup).unwrap();
+        for decision in &with_draw {
+            branch.act(decision.actor, &decision.action).unwrap();
+        }
+        branch.act(A, &action).unwrap();
+        let answer = Action::ChooseReplacement { effect: effect.id };
+        branch.act(A, &answer).unwrap();
+        assert_eq!(branch.observe(B).state.own_hand[0].card, "Pulse Burden");
+        assert!(branch.observe(A).state.own_hand.is_empty());
+        assert_eq!(branch.observe(A).mana[A.index()], [0; 6]);
+
+        let mut trace = with_draw.clone();
+        trace.extend([
+            Decision {
+                actor: A,
+                action: action.clone(),
             },
-        )
-        .unwrap();
-    resolving.act(A, &pay).unwrap();
-    assert_eq!(resolving.observe(B).state.own_hand[0].card, "Pulse Burden");
+            Decision {
+                actor: A,
+                action: answer,
+            },
+        ]);
+        let view = branch.observe(A);
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: "staged-resolution-payment-before-draw".into(),
+            source: left.case.source.clone(),
+            setup: Some(hidden_setup.clone()),
+            opening: None,
+            random_outcomes: vec![],
+            assertions: vec![Expected {
+                checkpoint: trace.len(),
+                life: view.state.life,
+                stack_size: view.stack.len(),
+                progress: Progress::Active,
+                step: Some(Step::PrecombatMain),
+                creatures: None,
+                hand_sizes: Some([0, 1]),
+                library_sizes: Some([0, 0]),
+            }],
+            decisions: trace,
+        };
+        let recording = rules::execute(&case, &with_replacements).unwrap();
+        assert_eq!(
+            recording.checkpoints[5].observations,
+            recording.checkpoints[6].observations
+        );
+        assert_eq!(
+            recording.checkpoints[6].replacement_prompt.as_ref(),
+            Some(&prompt)
+        );
+        rules::verify(&recording, &with_replacements).unwrap();
+    }
 }

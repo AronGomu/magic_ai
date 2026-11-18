@@ -46,9 +46,11 @@ committed game once. Session revision checks cover both choices. See CR 118.11,
 The journal normally pauses at the proposed event, before later activations
 and the final payment check. Publishing that pause for unrestricted funding
 could expose partial effects and leave a valid reply unable to complete the
-submitted action. A payment followed by further resolution instructions needs a boundary that
-keeps hidden information and randomness out of branch validation. That case
-fails before a funding prompt opens. A resolution payment that offers
+submitted action. Direct requested mana payments validate each branch through the allocation
+check. Projections stop there, before subsequent instructions can read hidden
+cards or consume randomness. The ordinary resolver runs those instructions
+after the last valid funding choice. Offered Siege and card-copy casts retain
+their existing terminal-choice restriction. A resolution payment that offers
 a standalone mana activation can still use that action and then pay from the
 pool.
 
@@ -113,5 +115,15 @@ recordings reproduced byte for byte. The payer alone receives the prompt,
 wrong-seat and stale submissions leave the pending transaction unchanged,
 and the verifier rejects a substituted replacement answer. The two headless
 test runs and strict runner Clippy are in
-`artifacts/m07-damage-session-NLvh90/test.log`. The resolution suffix boundary
-remains open.
+`artifacts/m07-damage-session-NLvh90/test.log`. The separate resolution suffix check is below.
+
+
+## Resolution payment followed by a draw
+
+The payment replay regression now funds the response with either sacrifice
+replacement, keeps both views unchanged while waiting, and draws exactly one
+private card after the choice commits. Both branches execute and verify as
+ordinary rules replays. The existing terminal-payment Session fixtures still
+pass. The focused test and strict Clippy logs are in
+`artifacts/m07-resolution-suffix-e07Z1e/retry.log`. The initial compile log
+retains the fixture's invalid attempt to clone the game.

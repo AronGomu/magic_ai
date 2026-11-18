@@ -462,6 +462,7 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
         original_actor,
         original_action,
         VecDeque::from(decisions.clone()),
+        false,
     );
     let result = match result {
         Err(Error::FundingReplacementRequired(prompt)) => {
@@ -474,11 +475,13 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
                     original_actor,
                     original_action,
                     path.iter().cloned().collect(),
+                    true,
                 );
                 if !branch.snapshot.zone_decisions.is_empty() {
                     return Err(Error::Choice);
                 }
                 match trial {
+                    Err(Error::FundingPaymentValidated) => Ok(()),
                     Err(Error::ReplacementRequired(effect))
                         if before.resolving.is_some()
                             && branch.snapshot.resolving.is_none()
@@ -535,14 +538,20 @@ fn stage_action<'a>(
     actor: Player,
     action: &Action,
     decisions: VecDeque<Decision>,
+    probe_funding: bool,
 ) -> (Game<'a>, Result<(), Error>) {
     let mut staged = Game {
         definitions,
         snapshot: before.clone(),
     };
     staged.snapshot.zone_decisions = decisions;
-    let result = staged
-        .apply(actor, action)
+    let result = match (probe_funding, action) {
+        (true, Action::PayWithManaAbilities { action, abilities }) => {
+            mana_payment::commit(&mut staged, actor, action, abilities, true)
+        }
+        _ => staged.apply(actor, action),
+    };
+    let result = result
         .and_then(|()| continuous::refresh(definitions, &mut staged.snapshot))
         .and_then(|()| triggers::prepare(definitions, &mut staged.snapshot));
     (staged, result)
