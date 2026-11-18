@@ -50,7 +50,7 @@ pub(super) fn spell_cost(
     card: ObjectId,
     printed: &ManaCost,
 ) -> Result<ManaCost, Error> {
-    named::spell_cost(defs, s, card, &mana_cost(s, actor, card, printed))
+    spell_costs::for_spell(defs, s, actor, card)?.apply(&mana_cost(s, actor, card, printed))
 }
 
 pub(super) fn candidates(

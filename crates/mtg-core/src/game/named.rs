@@ -64,36 +64,13 @@ pub(super) fn restrictions(defs: &Definitions, s: &Snapshot) -> Vec<NamedCardRes
         .collect()
 }
 
-/// Shared by engine payment validation and observation-only policy funding.
+/// Apply only name-based taxes.
 pub fn spell_cost_with_restrictions(
     name: &str,
     base: &ManaCost,
     restrictions: &[NamedCardRestriction],
 ) -> Result<ManaCost, Error> {
-    let mut cost = base.clone();
-    for rule in restrictions.iter().filter(|r| r.name == name) {
-        cost.generic = cost
-            .generic
-            .checked_add(rule.spell_tax)
-            .ok_or(Error::Capacity)?;
-    }
-    Ok(cost)
-}
-
-pub(super) fn spell_cost(
-    defs: &Definitions,
-    s: &Snapshot,
-    spell: ObjectId,
-    base: &ManaCost,
-) -> Result<ManaCost, Error> {
-    let object = s.state.objects.get(&spell).ok_or(Error::Object)?;
-    spell_cost_with_restrictions(
-        &continuous::current(defs, &s.state, spell)
-            .map(|v| v.name)
-            .unwrap_or_else(|| object.card.clone()),
-        base,
-        &restrictions(defs, s),
-    )
+    SpellCostModifiers::default().spell_cost(name, base, restrictions)
 }
 
 pub fn nonmana_activation_restricted(name: &str, rules: &[NamedCardRestriction]) -> bool {

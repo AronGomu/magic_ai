@@ -19,6 +19,20 @@ impl Action {
     /// Fill the allocation without changing any announcement choices.
     pub fn with_mana_allocation(mut self, allocation: [u16; 6]) -> Option<Self> {
         let payment = match &mut self {
+            Self::CastAlternative {
+                spell,
+                target,
+                alternative,
+            } => {
+                return Some(Self::CastPaid {
+                    spell: *spell,
+                    target: *target,
+                    payment: CastPayment::AlternativeAndMana {
+                        alternative: alternative.clone(),
+                        payment: allocation,
+                    },
+                });
+            }
             Self::Cast { payment, .. }
             | Self::CastCreature { payment, .. }
             | Self::CastSpell { payment, .. }
@@ -43,7 +57,13 @@ impl Action {
                     CastPayment::Mana(payment)
                     | CastPayment::AlternativeAndMana { payment, .. }
                     | CastPayment::Phyrexian { payment, .. } => payment,
-                    CastPayment::Alternative(_) => return None,
+                    CastPayment::Alternative(alternative) => {
+                        *payment = CastPayment::AlternativeAndMana {
+                            alternative: alternative.clone(),
+                            payment: allocation,
+                        };
+                        return Some(self);
+                    }
                 }
             }
             _ => return None,

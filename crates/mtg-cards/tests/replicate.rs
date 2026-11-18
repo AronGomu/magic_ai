@@ -98,18 +98,15 @@ fn normal_cast_has_no_replicate_trigger_and_metadata_is_blue_instant() {
         let ids = prepare(&mut g);
         let prompt = g.cast_prompt(A, Id(3)).unwrap();
         assert_eq!(prompt.targets, ids.map(Target::Object));
+        let replicate = prompt.replicate.unwrap();
         assert_eq!(
-            prompt.replicate.unwrap(),
-            ReplicatePrompt {
-                cost: ManaCost {
-                    hybrid: [0; 10],
-                    phyrexian: [0; 5],
-                    required: [0; 6],
-                    generic: 1
-                },
-                maximum: 2
+            replicate.cost,
+            ManaCost {
+                generic: 1,
+                ..Default::default()
             }
         );
+        assert_eq!(replicate.maximum, 2);
         assert!(g.cast_prompt(B, Id(3)).is_err());
         if legacy_action {
             g.act(

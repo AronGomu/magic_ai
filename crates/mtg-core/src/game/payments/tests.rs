@@ -164,7 +164,13 @@ fn large_counts_and_replicate_use_checked_aggregated_capacities() {
     let total = replicate_total_cost(&small, &small, 3).unwrap();
     assert_eq!(total.hybrid[3], 4);
     assert_eq!(
-        replicate::prompt(&small, &small, &[2, 0, 0, 0, 3, 0]).maximum,
+        replicate::prompt(
+            &small,
+            &small,
+            SpellCostModifiers::default(),
+            &[2, 0, 0, 0, 3, 0],
+        )
+        .maximum,
         4
     );
 }

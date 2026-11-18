@@ -1731,12 +1731,9 @@ pub(super) fn siege_prompt(defs: &Definitions, s: &Snapshot) -> Option<SiegeCast
         return None;
     }
     let actor = r.actor();
-    let cost = named::spell_cost_with_restrictions(
-        back_face,
-        &ManaCost::default(),
-        &named::restrictions(defs, s),
-    )
-    .ok()?;
+    let cost = spell_costs::for_name(defs, s, actor, back_face)
+        .apply(&ManaCost::default())
+        .ok()?;
     let mana_sources = mana_payment::sources(defs, s, actor);
     Some(SiegeCastPrompt {
         actor,

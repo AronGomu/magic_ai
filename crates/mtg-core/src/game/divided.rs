@@ -70,9 +70,10 @@ impl Game<'_> {
             unreachable!()
         };
         let available = s.mana[actor.index()];
-        let cost = permissions::spell_cost(self.definitions, s, actor, spell, cost)?;
+        let modifiers = spell_costs::for_spell(self.definitions, s, actor, spell)?;
+        let cost = modifiers.apply(&permissions::mana_cost(s, actor, spell, cost))?;
         let alternative_mana = if alternative.is_some() {
-            named::spell_cost(self.definitions, s, spell, &ManaCost::default())?
+            modifiers.apply(&ManaCost::default())?
         } else {
             ManaCost::default()
         };

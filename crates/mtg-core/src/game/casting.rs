@@ -240,11 +240,13 @@ impl Game<'_> {
     pub fn cast_prompt(&self, actor: Player, spell: ObjectId) -> Result<CastPrompt, Error> {
         self.require_priority(actor)?;
         let s = &self.snapshot;
-        let (cost, effect, alternative) = definition(self.definitions, s, actor, spell)?;
+        let (printed, effect, alternative) = definition(self.definitions, s, actor, spell)?;
         let available = s.mana[actor.index()];
-        let cost = permissions::spell_cost(self.definitions, s, actor, spell, cost)?;
+        let base = permissions::mana_cost(s, actor, spell, printed);
+        let modifiers = spell_costs::for_spell(self.definitions, s, actor, spell)?;
+        let cost = modifiers.apply(&base)?;
         let alternative_mana = if alternative.is_some() {
-            named::spell_cost(self.definitions, s, spell, &ManaCost::default())?
+            modifiers.apply(&ManaCost::default())?
         } else {
             ManaCost::default()
         };
@@ -274,7 +276,7 @@ impl Game<'_> {
             replicate: match &self.definitions[&s.state.objects[&spell].card] {
                 Definition::ReplicateSpell {
                     replicate: extra, ..
-                } => Some(replicate::prompt(&cost, extra, &available)),
+                } => Some(replicate::prompt(&base, extra, modifiers, &available)),
                 _ => None,
             },
             actor,
@@ -456,7 +458,7 @@ pub(super) fn pay_cost(
         cost.mana_payment_cost(life_symbols)?
     };
     let life_paid = life_symbols.into_iter().map(u32::from).sum::<u32>() * 2;
-    let total = named::spell_cost(defs, s, spell, &base)?;
+    let total = spell_costs::for_spell(defs, s, actor, spell)?.apply(&base)?;
     let check = |s: &Snapshot| {
         if !life::can_pay(defs, s, actor, life_paid) {
             return Err(Error::Payment);
