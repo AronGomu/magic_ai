@@ -546,25 +546,39 @@ pub(super) fn assign_damage(
             })
         })
         .collect();
-    for result in prevention::plan(defs, s, &events)? {
-        if result.amount == 0 {
-            continue;
+    let results = prevention::plan(defs, s, &events)?;
+    for packets in results.chunk_by(|left, right| left.source == right.source) {
+        // Redirection can bring a source's divided portions back together. Its
+        // combat damage to that recipient is one occurrence with the total dealt.
+        let mut dealt = Vec::<DamageEvent>::new();
+        for packet in packets.iter().filter(|packet| packet.amount > 0) {
+            if let Some(previous) = dealt.iter_mut().find(|d| d.target == packet.target) {
+                previous.amount = previous
+                    .amount
+                    .checked_add(packet.amount)
+                    .ok_or(Error::Capacity)?;
+            } else {
+                dealt.push(*packet);
+            }
         }
-        let controller = s.state.objects[&result.source].controller;
-        let lifelink = has_keyword(defs, &s.state, result.source, Keyword::Lifelink);
-        let deathtouch = has_keyword(defs, &s.state, result.source, Keyword::Deathtouch);
-        apply_damage(defs, s, result.target, result.amount)?;
-        if let Target::Object(id) = result.target
-            && deathtouch
-            && creature_stats(defs, &s.state, id).is_some()
-        {
-            s.deathtouch_damage.insert(id);
-        }
-        if lifelink {
-            life::gain(defs, s, controller, result.amount)?;
-        }
-        if let Target::Player(player) = result.target {
-            combat_triggers::detect(defs, s, result.source, player, result.amount)?;
+        let source = packets[0].source;
+        let controller = s.state.objects[&source].controller;
+        let lifelink = has_keyword(defs, &s.state, source, Keyword::Lifelink);
+        let deathtouch = has_keyword(defs, &s.state, source, Keyword::Deathtouch);
+        for damage in dealt {
+            apply_damage(defs, s, damage.target, damage.amount)?;
+            if let Target::Object(id) = damage.target
+                && deathtouch
+                && creature_stats(defs, &s.state, id).is_some()
+            {
+                s.deathtouch_damage.insert(id);
+            }
+            if lifelink {
+                life::gain(defs, s, controller, damage.amount)?;
+            }
+            if let Target::Player(player) = damage.target {
+                combat_triggers::detect(defs, s, source, player, damage.amount)?;
+            }
         }
     }
     s.turn.as_mut().unwrap().pending = None;
