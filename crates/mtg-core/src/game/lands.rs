@@ -139,14 +139,12 @@ pub(super) fn activate(
     Ok(())
 }
 
-/// Fetchland activation pays costs now; its independent stack ability resolves
-/// later. The synthetic stack identity is not a physical card in any zone.
-pub(super) fn fetch(
-    defs: &Definitions,
-    s: &mut Snapshot,
+pub(super) fn fetch_types<'a>(
+    defs: &'a Definitions,
+    s: &Snapshot,
     actor: Player,
     source: ObjectId,
-) -> Result<(), Error> {
+) -> Result<&'a BTreeSet<BasicLandType>, Error> {
     if s.turn.is_none() {
         return Err(Error::Timing);
     }
@@ -162,22 +160,32 @@ pub(super) fn fetch(
     let Definition::FetchLand { types } = &defs[&object.card] else {
         return Err(Error::IllegalObject);
     };
-    if !continuous::printed_abilities(defs, &s.state, source) {
-        return Err(Error::IllegalObject);
-    }
     named::require_nonmana_activation(defs, s, source)?;
     if !life::can_pay(defs, s, actor, 1) {
         return Err(Error::Payment);
     }
+    Ok(types)
+}
+
+/// Fetchland activation pays costs now; its independent stack ability resolves
+/// later. The synthetic stack identity is not a physical card in any zone.
+pub(super) fn fetch(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    source: ObjectId,
+) -> Result<(), Error> {
+    let types = fetch_types(defs, s, actor, source)?;
     let instructions = vec![
         Instruction::SearchLand {
             types: types.clone(),
         },
         Instruction::Shuffle,
     ];
-    let source_card = object.card.clone();
+    let source_card = s.state.objects[&source].card.clone();
     let ability_id = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
+    s.state.objects.get_mut(&source).unwrap().tapped = true;
     life::pay(defs, s, actor, 1)?;
     zones::move_cost(defs, s, source, ZoneCost::Sacrifice)?;
     s.stack.push(Spell {

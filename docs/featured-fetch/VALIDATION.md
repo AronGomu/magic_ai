@@ -1,0 +1,138 @@
+# Featured fetch validation
+
+This batch starts from local main `117453bc520f854ce7974ea9e36e08dcde43fb84`.
+[R02](../r02/REPORT.md) established two controlled Mire-to-Falls branches,
+including the search and the keep/mill surveil decisions.
+[M05](../m05/EVENT_MECHANICS.md) supplies zone and replacement routing, including
+the ordinary fetch entry route. The existing card tests cover basic subtypes,
+some dual lands, and Strand failure-to-find and Stifle. The new
+[project fixture](../../fixtures/featured-fetch/search.json) exercises all five
+names against the same featured-library card mix, including declining while
+legal candidates are present. The production prompt and action share the full
+activation legality check. Activation taps the source before sacrificing it.
+
+The following evidence applies to each ticket.
+
+| Boundary | Evidence |
+| --- | --- |
+| Activation | The cost takes one life and moves the source to a new graveyard identity before search. The ability has a distinct stack identity. Rust tests exercise one-life loss and Wasteland's target becoming stale when the fetch resolves first. |
+| Search and entry | The private candidate list matches the card's subtype predicate. The two scripted branches choose Falls and keep the surveilled card, or decline with candidates available and shuffle anyway. Rust also checks the generalist's real Volcanic Island decision and untapped entry. |
+| Shuffle | Rust consumes the complete zero-valued tape and verifies library order. Forge supplies zeroes to its seeded random provider and asserts the actual draw count. XMage observes the shuffle callback and seeds its own shuffle for the same bounded draws. All compare the resulting library order. This checks one controlled tape per branch. |
+| Replacement | In Rust, a choice between two project-original graveyard redirects suspends the sacrifice without granting priority. Both observations show the tapped source and one life already paid. Submitting the controller's choice exiles the source and leaves the independent fetch on the stack with no second life payment. |
+| Decisions and replay | Rust exercises both controller seats and both observations through ordinary game actions and rules replay. Wrong-seat, foreign-library and nonland choices leave the snapshot and both observations unchanged. The actor-only search and surveil prompts are obtained separately from the observations. Native adapters exercise seat One and record actual scripted choice callbacks. |
+
+Land play is a special action under CR 305.1. Casting, spell modes, alternate
+spell costs, targeting and duration are inapplicable to the printed fetch
+ability. The source pays tap, life and sacrifice at activation. The printed
+ability uses the stack, is independent of the source, and searches the
+controller's library on resolution under CR 113.7a, 602.2 and 701.23–25.
+The synthetic ability-removal and summoning-sickness regression covers
+priority prompt legality on a newly played fetch.
+
+## Ticket records
+
+### CARD02
+
+**Bloodstained Mire** · Swamp or Mountain · Oracle
+`fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57`.
+The scenario exposes Volcanic Island, Thundering Falls and Mountain.
+R02 remains the source for the earlier Mire keep and mill evidence.
+[Q01 pins and upstream discovery](../coverage/q01/CARDS.md#card02--bloodstained-mire).
+
+### CARD09
+
+**Flooded Strand** · Plains or Island · Oracle
+`f3c7af78-a77d-4134-82a2-a5ce84285a84`.
+The scenario exposes Volcanic Island, Island and Thundering Falls.
+R02 previously executed XMage's `cantPayLifeToActivate` with Strand and Yasharn.
+That original covers a life-payment restriction. Its outcome is separate from
+the search and shuffle comparison. The control/sacrifice originals and Forge
+Needle simulation candidate still require applicability review.
+[Q01 pins and upstream discovery](../coverage/q01/CARDS.md#card09--flooded-strand).
+
+### CARD19
+
+**Misty Rainforest** · Forest or Island · Oracle
+`09dd85aa-47bc-4713-a9b9-8b52ff2285ed`.
+The scenario exposes Volcanic Island, Island and Thundering Falls using Misty's
+own implementation. Forge's deck mana base candidate concerns deck construction.
+[Q01 pins and upstream discovery](../coverage/q01/CARDS.md#card19--misty-rainforest).
+
+### CARD21
+
+**Polluted Delta** · Island or Swamp · Oracle
+`ef86989d-ce80-4e55-aece-7d11710eeffa`.
+The scenario exposes Volcanic Island, Island and Thundering Falls.
+R02 previously ran Forge's graveyard/lands originals, including the Delta
+keep-rule test. That test covers opening-hand evaluation.
+[Q01 pins and upstream discovery](../coverage/q01/CARDS.md#card21--polluted-delta).
+
+### CARD26
+
+**Scalding Tarn** · Island or Mountain · Oracle
+`cb027150-848c-4a66-88ad-e20222304dd8`.
+The scenario exposes Island and Mountain plus one instance of each dual.
+The XMage Tunnel Ignus original is a relevant land-entry watcher candidate
+and remains pending for this ticket.
+[Q01 pins and upstream discovery](../coverage/q01/CARDS.md#card26--scalding-tarn).
+
+The disabled booster test and deck import cases concern card inventory or
+import. The discovered AI combo, Dredge and keep-rule cases exercise decisions
+in their original contexts. They receive no new execution or translation
+credit here. The [R02 original-source manifest](../../data/r02/originals/manifest.json)
+and [completion receipt](../../data/r02/completion-receipt.json) retain their
+original attribution and scope. Further mechanic-level original discovery and
+review remain open for all five tickets.
+
+## Qualification limits
+
+All five tickets remain open. The new native matrix covers unconstrained
+search, decline and Falls keep. Search restrictions and replacements, native
+sacrifice redirection and Wasteland/counter responses, broader entry/trigger
+interactions, and whole-card original dispositions still need evidence.
+Rust exercises one replacement choice and the Wasteland response through the
+ordinary game path. The controlled bot choice and ordinary headless replay
+cover the cases described above. The graphical human form, manual acceptance
+and whole featured-match qualification remain pending. P02A registration and
+the global production gate retain their existing qualification requirements.
+
+## Verification
+
+The [receipt](receipt.json) binds the source commit, pinned tools and card
+identities, local artifact hashes and lock release check. The headless test
+matrix contains ten exact three-engine comparisons and twenty verified Rust
+recordings covering both controller seats. All 27 focused Rust tests and the
+headless session atomicity test passed. The comparator rejects a deliberately
+changed decline shuffle result. Formatting and scoped Clippy passed.
+
+The broader self-play run passed 26 tests and failed the Unholy Heat policy
+assertion at `crates/mtg-runner/tests/self_play.rs:609`. A fresh build of the
+untouched base reproduced the same assertion. That failure remains outside
+this ticket batch.
+
+## Reproduction
+
+Run from the project root. Native attempts use fresh archives of the pinned
+reference revisions and a private Maven cache copied from the local cache.
+Java runs with `-Djava.awt.headless=true`. The native and Rust commands remove
+the display, compositor, Xauthority and session bus endpoints. Rust requires
+no GUI features. No graphical display, workspace switching or input is used.
+
+```bash
+out=$(mktemp -d)
+shared=$(git rev-parse --path-format=absolute --git-common-dir)
+lock="$shared/magic-ai-serial-build.lock"
+tools/featured-fetch/run-native.sh "$out/native-xmage" xmage
+tools/featured-fetch/run-native.sh "$out/native-forge" forge
+mkdir "$out/rust" "$out/recordings"
+env -u DISPLAY -u WAYLAND_DISPLAY -u WAYLAND_SOCKET -u XAUTHORITY \
+    -u DBUS_SESSION_BUS_ADDRESS -u XDG_RUNTIME_DIR \
+    CARGO_TARGET_DIR="$out/rust-target" CARGO_PROFILE_TEST_DEBUG=0 CARGO_INCREMENTAL=0 \
+    MAGIC_AI_FEATURED_FETCH_PROJECTIONS="$out/rust" \
+    MAGIC_AI_FEATURED_FETCH_RECORDINGS="$out/recordings" \
+    flock -x "$lock" cargo test --locked --offline \
+        -p mtg-runner --test featured_fetch --test r02 --test m05_mechanics \
+        -p mtg-cards --test fetchlands --test wasteland --test surveil_lands
+python3 tools/featured-fetch/compare.py "$out/rust" "$out/native-xmage" "$out/native-forge"
+flock -n "$lock" true
+```

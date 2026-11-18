@@ -1,0 +1,191 @@
+{
+  "scope": "Featured fetch selection, decline, shuffle and Falls entry on a controlled fixture",
+  "base_commit": "117453bc520f854ce7974ea9e36e08dcde43fb84",
+  "source_commit": "df57496dd9c72867a60b23c308494f5653db9c53",
+  "cards": {
+    "CARD02": {
+      "name": "Bloodstained Mire",
+      "oracle_id": "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57",
+      "definition_hash": "84cb1c9b4ed2e077b107dd582864909e3d8691e595b3a6561cfeb1a7a385abdc",
+      "library_candidates": [
+        "Volcanic Island",
+        "Thundering Falls",
+        "Mountain"
+      ]
+    },
+    "CARD09": {
+      "name": "Flooded Strand",
+      "oracle_id": "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+      "definition_hash": "2a0ed0e53bd183b5a2764a3ccb2b90900a74687cb36c273b1fa82bfa0cad59e9",
+      "library_candidates": [
+        "Volcanic Island",
+        "Island",
+        "Thundering Falls"
+      ]
+    },
+    "CARD19": {
+      "name": "Misty Rainforest",
+      "oracle_id": "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+      "definition_hash": "04a1c145e82e269c933103bb0f533336020f63743c3b149bc9dccda4315a968a",
+      "library_candidates": [
+        "Volcanic Island",
+        "Island",
+        "Thundering Falls"
+      ]
+    },
+    "CARD21": {
+      "name": "Polluted Delta",
+      "oracle_id": "ef86989d-ce80-4e55-aece-7d11710eeffa",
+      "definition_hash": "8ab8a39714afbe4c3835b338769c9eaac1fb4ba7edaabb4e3a270d89b12b15d5",
+      "library_candidates": [
+        "Volcanic Island",
+        "Island",
+        "Thundering Falls"
+      ]
+    },
+    "CARD26": {
+      "name": "Scalding Tarn",
+      "oracle_id": "cb027150-848c-4a66-88ad-e20222304dd8",
+      "definition_hash": "3dd57904c78998d5e465aafa3fb2471450abf4a8af965c87f915262212247ebe",
+      "library_candidates": [
+        "Volcanic Island",
+        "Island",
+        "Thundering Falls",
+        "Mountain"
+      ]
+    }
+  },
+  "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "fixture": {
+    "path": "fixtures/featured-fetch/search.json",
+    "sha256": "d8803b3a36444165bd44ec90ce4c9ed41a4d58a2ff3609efeec2dfe90c6e18e6"
+  },
+  "rust": {
+    "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "replay_schema": 59,
+    "engine_source_hash": "8512b2b16320515758433a509b80ebedfcd48a47833b82fd21bed4afddca8749",
+    "definitions_content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+    "focused_tests_passed": 27,
+    "session_tests_passed": 1,
+    "verified_recordings": 20,
+    "format_and_scoped_clippy_exit": 0,
+    "broader_self_play": {
+      "passed": 26,
+      "failed": 1,
+      "same_assertion_on_fresh_base": true
+    }
+  },
+  "native": {
+    "java": "OpenJDK 27+27 (Arch Linux)",
+    "maven": "3.9.11",
+    "launcher_exit": 0,
+    "xmage": {
+      "reference_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "adapter_sha256": "a4b8e927b8693ba27f17e45a50ca28ce9bc3cabee329c7a9143510ff5282de4d",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "forge": {
+      "reference_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "adapter_sha256": "c53502f00c786db08e6f8c6325c0a0fcc184204531818b4810232598b76760e0",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "exact_three_engine_comparisons": 10,
+  "comparison_negative": "Misty Rainforest decline shuffle mismatch rejected",
+  "isolation": {
+    "display": "none",
+    "desktop_input": "none",
+    "java_awt_headless": true,
+    "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "earlier_reacquisition_probe_exit": 0,
+    "final_release_verified_by_handoff": true,
+    "final_reacquisition_probe_exit": 1
+  },
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/featured-fetch-gqr5zf",
+  "artifacts_sha256": {
+    "accepted-binaries/featured_fetch-e74bab77973c7386": "1f6f2774cf40a27a78f95aeda987f7844697a089b6af664137c6d54d7bb25f3e",
+    "accepted-binaries/fetchlands-1079690c97a84f5f": "7b6c0d54dc1223be3f8e7760e232ee95113dcdd4c1515e182fe79b76f71dc5ef",
+    "accepted-binaries/m05_mechanics-f7b756e0093c8781": "f294841ec58f587c34bdf9acb168105c58672943ec478b53bf3e0259c856a94f",
+    "accepted-binaries/r02-f34504c88a2c40c4": "3717c584047dbc91d0e35e457fd2dbf97949547b9d2446a30e8acbaeb6c669d5",
+    "accepted-binaries/session-699b10ee9cf3d05e": "0cc3a6fdc91e4ee0554e308aba8d7adf8a4f0a7454eca428ee5ac6fa1ca42a73",
+    "accepted-binaries/surveil_lands-f5587be532cee174": "da705628e8be0e04340230e4c7553969fccf95f71d32583350be21548b8c7838",
+    "accepted-binaries/wasteland-2dee3341e71d35e0": "7f8accfe5f5d691dc8218ec21e6cc2cf0b6ba738097f6464478f771c69a663a1",
+    "accepted-recordings/CARD02-decline-One.json": "b4828cb1665440eea055b0a7014255ade101a81ea8e5f73469e0d20c8e4ea8ee",
+    "accepted-recordings/CARD02-decline-Two.json": "abd88730674964e95db7da626e896cf262d09aa4aea0bb9792e4da792aef12a4",
+    "accepted-recordings/CARD02-falls-One.json": "dccf0640fa4896d25a1589bd64f7066088f850d18c0655bcfcce23fb5642807f",
+    "accepted-recordings/CARD02-falls-Two.json": "94cd7b6ca03d86af6be8a0f019dfe0a1fe9a690f3486ce8392f87b198ad12d17",
+    "accepted-recordings/CARD09-decline-One.json": "76d7a6ad08a929b881a9dd89224100216ddbabedb4fe8ae925e2530172f9f789",
+    "accepted-recordings/CARD09-decline-Two.json": "b86012bc81e7e5acd05aa5e682db38baf17921f4cc7e25ec3005095ca0cc35b3",
+    "accepted-recordings/CARD09-falls-One.json": "65f7e63e434c8879fedd6b41fea7bafe04ba42f8046dea32982328a33bae7ebf",
+    "accepted-recordings/CARD09-falls-Two.json": "1d397be5b88dc62b701835e946223f50753fa58af057180d17a8e79b0b8c032f",
+    "accepted-recordings/CARD19-decline-One.json": "a79abcdeea789e1423145dfc4462209442c9dc41ccc86087a92d69195c510dd2",
+    "accepted-recordings/CARD19-decline-Two.json": "d62c7cb9ad7f38323b7a555be18569a9967fc2480c4b3e1bc3b6a6f173bad0d4",
+    "accepted-recordings/CARD19-falls-One.json": "cdde284f302c3881a6b0fc90255c75630157f990d3a9060631ebb89b327de56d",
+    "accepted-recordings/CARD19-falls-Two.json": "de1d9430f6d0180cdfd6ad93073685fedc8e74e9b306e22825b018176d755195",
+    "accepted-recordings/CARD21-decline-One.json": "ee17b73a2c4484277c0f7af78ea0332d80975c965f95e5a2fe80ff3f7da8aba4",
+    "accepted-recordings/CARD21-decline-Two.json": "267449f7a124d9d6a2e86a8d1ceb65439a0252cec0d6058bc299af914087874f",
+    "accepted-recordings/CARD21-falls-One.json": "f485c11ff11ee6d2c056f57c5470eccb2fe3968bcbcd92538a475f7e4b92730a",
+    "accepted-recordings/CARD21-falls-Two.json": "69435d94d6f028eafa213e14b8c4434c71dc5d33544efa7c8105167af9b22f59",
+    "accepted-recordings/CARD26-decline-One.json": "26047b8ba8b83aaadb577a76ca87282980d02172d13809b344f5b21f11129133",
+    "accepted-recordings/CARD26-decline-Two.json": "b00b2d2f83fe7df71757181b3904b09b5b766f1a42feafc79dad363a4a32c8cb",
+    "accepted-recordings/CARD26-falls-One.json": "976932597a651d77d70816b8d1124c9826ac3c8c3481244af044041492948f37",
+    "accepted-recordings/CARD26-falls-Two.json": "b65c3adfa06546ef1063e9e872f6e496b9c0c0f352753670422430c130dd4eb3",
+    "accepted-rust/CARD02-decline.json": "4883739c1a13dc98d2acf0d11f91b3cafdac146670ef951d4e3d5694536dbba0",
+    "accepted-rust/CARD02-falls.json": "341f24ded814f4cee420d547442305a962026fe2d61d060f5b0b1022aadc3593",
+    "accepted-rust/CARD09-decline.json": "54ed5e4e7cb15975ae0e51581b5dd1598d513bbeddf361381a12c57e309f609b",
+    "accepted-rust/CARD09-falls.json": "7ab41d4ae90d55d9fa363fc71dbc1bf35753524110a7b17e4a6797cfc6d17504",
+    "accepted-rust/CARD19-decline.json": "827cb718510822bbd9d95688ea5621bd28762287208352e884aa63975039033f",
+    "accepted-rust/CARD19-falls.json": "0c77f833beb500659347b771d4c196f3b0d35df7ef0df364c127fbd2c7f9cc02",
+    "accepted-rust/CARD21-decline.json": "d9033109eb641983764d4c2149f1dff6e3b64016d888593477adfc5d89d4a203",
+    "accepted-rust/CARD21-falls.json": "cef8b57c89ff4bb61f4b3390f69d18e448eb1e3848b77316e3f1cff2602eb9b6",
+    "accepted-rust/CARD26-decline.json": "a6fc502b83940ad9820f68f125d0d01a3842fe76e0374096517e896c244348f7",
+    "accepted-rust/CARD26-falls.json": "bfd997394a0c4d936e59f4de08847da02bb2af7c1ed52103f72f4324c210a7b2",
+    "baseline-fresh-heat.exit": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+    "baseline-fresh-heat.log": "48429eee177815ebf68e027bd297cc87b4cc3992faaef4db9182c339c7d10f96",
+    "clippy-accepted.log": "b4fbe219f96f9702c8bb414fc181d8a4bef3537c227ee0d71f3a1f57b6e6c36e",
+    "comparison-final.log": "9c282c648fbfc7d017362617f0f9d046413e30021c8553f287c215518862c17e",
+    "comparison-negative.log": "e0cc07a502fb86b84fb2538b91369a2a435ea55cb3835559d132e10a592bb07b",
+    "lock-release-final.log": "b651b113811fc5942254b457ed02de7080e8c5fd4a00dc075ba885baf64d0a71",
+    "native-accepted/forge/CARD02-decline.json": "da9aefe11f2278d251c7078b8555c09b3eff734657d6d116601edb1168e6b572",
+    "native-accepted/forge/CARD02-falls.json": "73eaa7bce42029a806839f00a5dd0f207eb1f46ddd737e54a3c553d3eaad0964",
+    "native-accepted/forge/CARD09-decline.json": "c7136f5423fc4670a5ffbb6fc8813bde9b6a635e264829d2b2eb9bed773962ab",
+    "native-accepted/forge/CARD09-falls.json": "8e89b9dc6130205fff6adec6532707356fe81e44b11c4ad8c1356f4a767a402b",
+    "native-accepted/forge/CARD19-decline.json": "ff750a51869c2ae0943f535967c76a2b2bc77c222823d516c641da834aa51c7a",
+    "native-accepted/forge/CARD19-falls.json": "c9d53830e2b95bd311dd92eff873fcc7bf4125fa69ceb06f1357831df20e9d7e",
+    "native-accepted/forge/CARD21-decline.json": "f44bc14a0fdda54aa33e50cc5997216de9d4861a8950dfc63e4bd4c2f1cd59da",
+    "native-accepted/forge/CARD21-falls.json": "db7684fe6d131876ccc5245b84e3473615ce81f4821e429bda3e430fbf7ef590",
+    "native-accepted/forge/CARD26-decline.json": "bf6b4fda5311406d9ea6516d38e6cb433a3cfbf57e1998dc849df4a97c282fe0",
+    "native-accepted/forge/CARD26-falls.json": "67594b2242bc9050da9245f7d804cccefd9f771c1a20927455d9bf57f73651c0",
+    "native-accepted/forge-inputs.sha256": "9aea9b22f5a21621539ba73e8aa566e1c3051e05f11d470d9666d09675bc94e9",
+    "native-accepted/forge.log": "cf9fc559b4d3497ea35da889c954dea4806a1d4d505b640dcd2fb084f40d6c94",
+    "native-accepted/forge.revision": "ed7ed56ecb0f1eb58338de7066fbc09f9c5e69398fedae3f8a569b41cfdb3586",
+    "native-accepted/forge.xml": "6f708a61379de5b62fbb4e120bb75e3982ff99c56cd812c88952112c7a21d344",
+    "native-accepted/input.json": "d8803b3a36444165bd44ec90ce4c9ed41a4d58a2ff3609efeec2dfe90c6e18e6",
+    "native-accepted/xmage/CARD02-decline.json": "da9aefe11f2278d251c7078b8555c09b3eff734657d6d116601edb1168e6b572",
+    "native-accepted/xmage/CARD02-falls.json": "73eaa7bce42029a806839f00a5dd0f207eb1f46ddd737e54a3c553d3eaad0964",
+    "native-accepted/xmage/CARD09-decline.json": "c7136f5423fc4670a5ffbb6fc8813bde9b6a635e264829d2b2eb9bed773962ab",
+    "native-accepted/xmage/CARD09-falls.json": "8e89b9dc6130205fff6adec6532707356fe81e44b11c4ad8c1356f4a767a402b",
+    "native-accepted/xmage/CARD19-decline.json": "ff750a51869c2ae0943f535967c76a2b2bc77c222823d516c641da834aa51c7a",
+    "native-accepted/xmage/CARD19-falls.json": "c9d53830e2b95bd311dd92eff873fcc7bf4125fa69ceb06f1357831df20e9d7e",
+    "native-accepted/xmage/CARD21-decline.json": "f44bc14a0fdda54aa33e50cc5997216de9d4861a8950dfc63e4bd4c2f1cd59da",
+    "native-accepted/xmage/CARD21-falls.json": "db7684fe6d131876ccc5245b84e3473615ce81f4821e429bda3e430fbf7ef590",
+    "native-accepted/xmage/CARD26-decline.json": "bf6b4fda5311406d9ea6516d38e6cb433a3cfbf57e1998dc849df4a97c282fe0",
+    "native-accepted/xmage/CARD26-falls.json": "67594b2242bc9050da9245f7d804cccefd9f771c1a20927455d9bf57f73651c0",
+    "native-accepted/xmage-inputs.sha256": "6fbd1b810375d5a8edc4f0a358e0698acbbbf18d9d0fabdd7a5cd395ade1bfe4",
+    "native-accepted/xmage.log": "5021cd460d3c33812fbf954fe585356063e5883f79a97f9f8946f5bdd15c13e2",
+    "native-accepted/xmage.revision": "ee91268f9199bf59c5d2ed9a267e63cd13d6c2327def4132e4d985d50a9b6628",
+    "native-accepted/xmage.xml": "6a2e06e49df406a9b861eee94cbd6b90a1dc845db4d489a4b91ec630607ac6ef",
+    "native-first/xmage.log": "1a8af64abab54107b212811fb617c798fc24f4b62b47fac5a174565938c1d0dc",
+    "rust-accepted.log": "403f8bd873884242f9e3f8cd17f1abb1e5f8151ac418258c808a4a27d09f5682",
+    "rust-final.log": "59c52caefd1cbaae72a070d5a5c4c2638b1aa4e22c5adb2e4b53a565e8bcaa53",
+    "rust-first.log": "ce5660bf8d852a5dbbc425567d3e3d7613089d266c9d13f0b1a198d14bd1dbe9",
+    "rust-second.log": "3a6f005f7197169e766a0586c52209ef31300ac7ad408d1ba7164c3b897945cf",
+    "rust-session.log": "94af3bc4dcbfb165a60002e7c2a20828f4377f99a40a59d89a0b30640232b9de"
+  }
+}
