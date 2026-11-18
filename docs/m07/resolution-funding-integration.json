@@ -1,0 +1,26 @@
+{
+  "source_revision": "7b6c89c78ad1197e9d5437b5c591a0b41c44f046",
+  "delegate_commit": "c2e7a241cf738828ffbfe2749612fec1a1788161",
+  "execution": "Headless, host display and session bus unset, isolated Cargo target, shared BUILD lock.",
+  "commands": [
+    "cargo fmt --all -- --check",
+    "cargo test --locked --offline -p mtg-runner --lib m07_funding_tests",
+    "cargo test --locked --offline -p mtg-runner --test m09_card_copy --test featured_fetch -p mtg-replay --test m07_payment",
+    "cargo clippy --locked --offline -p mtg-runner -p mtg-core --all-targets -- -D warnings",
+    "cargo test --locked --offline -p mtg-core --lib game::siege::tests"
+  ],
+  "passed_by_suite": {
+    "session_funding": 2,
+    "payment_replay": 1,
+    "featured_fetch": 10,
+    "card_copy": 9,
+    "siege": 9
+  },
+  "exit_status": 0,
+  "artifact_root": "artifacts/resolution-funding-integration-b1w28R",
+  "artifact_sha256": {
+    "siege.log": "437d3c363af50f9ee52eee52f97b7e1a1edc250cf0c2faee6ee264aaa1e2451f",
+    "source.revision": "3fd5db5dfbfa190b40dca08a1dd7dd6ea4231f60e3104d20b42d44e636d0a16c",
+    "test.log": "b632f2b93186958556015cd3e38761d570e7ec427448478bad22471ea3cd0870"
+  }
+}
