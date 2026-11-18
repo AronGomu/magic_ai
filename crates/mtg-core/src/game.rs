@@ -615,6 +615,10 @@ pub enum Action {
         effect: ReplacementId,
         accept: bool,
     },
+    /// Choose a public battlefield template, or decline the selected copy effect.
+    ChooseEntryCopy {
+        template: Option<ObjectId>,
+    },
     AllocateDamageShield {
         amounts: Vec<u32>,
     },
@@ -1230,6 +1234,7 @@ impl<'a> Game<'a> {
             } => loyalty::activate(self.definitions, s, actor, *source, *ability, *target)?,
             Action::ChooseReplacement { .. }
             | Action::ConfirmReplacement { .. }
+            | Action::ChooseEntryCopy { .. }
             | Action::AllocateDamageShield { .. }
             | Action::BeginOnBattlefield { .. } => {
                 return Err(Error::Choice);
@@ -1764,20 +1769,12 @@ impl<'a> Game<'a> {
                             zones::move_object(self.definitions, s, spell.object, Zone::Graveyard)?;
                         }
                         SpellKind::Creature | SpellKind::Permanent => {
-                            if self.definitions[&s.state.objects[&spell.object].card]
-                                .chooses_card_name()
-                                || devour::has(
-                                    &self.definitions[&s.state.objects[&spell.object].card],
-                                )
-                            {
-                                return resolution::begin(
-                                    self.definitions,
-                                    s,
-                                    spell,
-                                    vec![Instruction::EnterPermanent],
-                                );
-                            }
-                            triggers::enter_battlefield(self.definitions, s, spell.object)?;
+                            return resolution::begin(
+                                self.definitions,
+                                s,
+                                spell,
+                                vec![Instruction::EnterPermanent],
+                            );
                         }
                         SpellKind::Instructions { ref instructions }
                         | SpellKind::TriggeredAbility {

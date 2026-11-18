@@ -22,14 +22,6 @@ pub(super) struct Pending {
     pub prompt: DevourPrompt,
 }
 
-pub(super) fn has(definition: &Definition) -> bool {
-    definition
-        .static_abilities()
-        .into_iter()
-        .flatten()
-        .any(|a| matches!(a, StaticAbility::Devour { .. }))
-}
-
 pub(super) fn validate(prompt: &DevourPrompt, creatures: &[ObjectId]) -> Result<(), Error> {
     let unique: BTreeSet<_> = creatures.iter().copied().collect();
     if unique.len() != creatures.len() || creatures.iter().any(|id| !prompt.candidates.contains(id))

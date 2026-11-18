@@ -92,6 +92,11 @@ pub enum ReplacementEvent {
         token_entry: String,
         token_index: usize,
     },
+    EntryCopy {
+        entry_copy: Vec<ObjectId>,
+        entry_object: Option<ObjectId>,
+        entry_index: usize,
+    },
     Destroy {
         destroy: ObjectId,
     },
@@ -201,6 +206,33 @@ pub(super) fn confirm(
     }
 }
 
+pub(super) fn choose_entry_copy(
+    s: &mut Snapshot,
+    actor: Player,
+    event: ReplacementEvent,
+    option: ReplacementOption,
+) -> Result<Option<ObjectId>, Error> {
+    let prompt = ReplacementPrompt {
+        actor,
+        event,
+        effects: vec![option],
+        confirm: false,
+    };
+    match s.zone_decisions.pop_front() {
+        Some(Decision::EntryCopy {
+            prompt: previous,
+            template,
+        }) if previous == prompt && accepts_entry_copy(&prompt, template) => Ok(template),
+        Some(_) => Err(Error::Choice),
+        None => Err(Error::ReplacementRequired(Box::new(prompt))),
+    }
+}
+
+fn accepts_entry_copy(prompt: &ReplacementPrompt, template: Option<ObjectId>) -> bool {
+    matches!(&prompt.event, ReplacementEvent::EntryCopy { entry_copy, .. }
+        if template.is_none_or(|id| entry_copy.contains(&id)))
+}
+
 /// Static replacement sources are evaluated with current abilities.
 pub(super) fn static_replacements<'a>(
     defs: &'a Definitions,
@@ -265,6 +297,10 @@ pub(super) enum Decision {
         prompt: ReplacementPrompt,
         amounts: Vec<u32>,
     },
+    EntryCopy {
+        prompt: ReplacementPrompt,
+        template: Option<ObjectId>,
+    },
     Devour {
         prompt: DevourPrompt,
         creatures: Vec<ObjectId>,
@@ -302,7 +338,10 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
                     return Err(Error::Priority);
                 }
                 if p.prompt.confirm
-                    || matches!(p.prompt.event, ReplacementEvent::DamageShield { .. })
+                    || matches!(
+                        p.prompt.event,
+                        ReplacementEvent::DamageShield { .. } | ReplacementEvent::EntryCopy { .. }
+                    )
                     || !p.prompt.effects.iter().any(|e| e.id == *effect)
                 {
                     return Err(Error::Choice);
@@ -343,6 +382,20 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
                 });
                 (&*p.before, p.actor, &*p.action, decisions)
             }
+            (Some(p), None, Action::ChooseEntryCopy { template }) => {
+                if actor != p.prompt.actor {
+                    return Err(Error::Priority);
+                }
+                if !accepts_entry_copy(&p.prompt, *template) {
+                    return Err(Error::Choice);
+                }
+                let mut decisions = p.decisions.clone();
+                decisions.push(Decision::EntryCopy {
+                    prompt: p.prompt.clone(),
+                    template: *template,
+                });
+                (&*p.before, p.actor, &*p.action, decisions)
+            }
             (
                 None,
                 Some(p),
@@ -367,6 +420,7 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
                 None,
                 Action::ChooseReplacement { .. }
                 | Action::ConfirmReplacement { .. }
+                | Action::ChooseEntryCopy { .. }
                 | Action::AllocateDamageShield { .. }
                 | Action::Resolve {
                     choice: ResolutionChoice::Devour { .. },

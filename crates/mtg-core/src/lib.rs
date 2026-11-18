@@ -68,6 +68,10 @@ pub struct Object {
     pub attached_to: Option<ObjectId>,
     pub temporary_stats: [i16; 2],
     pub id: ObjectId,
+    /// The physical face under a battlefield copy effect. `card` supplies
+    /// the effective definition while the copy lasts.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub uncopied_face: Option<String>,
     pub card: String,
     pub owner: Player,
     pub controller: Player,
@@ -88,6 +92,8 @@ pub struct PublicObject {
     pub spell_copy: bool,
     pub attached_to: Option<ObjectId>,
     pub id: ObjectId,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub uncopied_face: Option<String>,
     pub card: String,
     pub owner: Player,
     pub controller: Player,
@@ -211,6 +217,7 @@ impl State {
                 attached_to: None,
                 temporary_stats: [0; 2],
                 id,
+                uncopied_face: None,
                 card,
                 owner,
                 controller: owner,
@@ -242,6 +249,9 @@ impl State {
             self.permanent_left_battlefield_this_turn[object.controller.index()] = true;
         }
         object.id = new_id;
+        if let Some(face) = object.uncopied_face.take() {
+            object.card = face;
+        }
         object.zone = zone;
         object.tapped = false;
         object.class_level = 1;
@@ -314,6 +324,7 @@ impl State {
                 spell_copy: object.spell_copy,
                 attached_to: object.attached_to,
                 id: object.id,
+                uncopied_face: object.uncopied_face.clone(),
                 card: object.card.clone(),
                 owner: object.owner,
                 controller: object.controller,

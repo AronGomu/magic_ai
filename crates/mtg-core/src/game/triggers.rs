@@ -225,6 +225,19 @@ pub enum StaticAbility {
     SuppressArtifactAndCreatureEntryTriggers,
     /// Matching creatures enter under this source's control.
     ControlOpponentCreatureEntry,
+    /// This entrant may copy a matching permanent from the pre-entry battlefield.
+    MayEnterAsCopy {
+        template_type: CardType,
+    },
+    MayCopyPermanentEntry {
+        entrant_type: CardType,
+        template_type: CardType,
+        controller: EntryController,
+    },
+    /// Turn a supported physical front face up to its registered back face.
+    PermanentsEnterBackFaceUp {
+        controller: EntryController,
+    },
     PermanentsEnterTapped {
         card_type: Option<CardType>,
         controller: EntryController,

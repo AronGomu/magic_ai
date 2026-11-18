@@ -115,11 +115,15 @@ fn commit_entries(
     if entries.iter().any(|entry| {
         !entry.exiled
             && entry.source.is_some_and(|id| {
-                names.contains_key(&id) && s.state.objects[&id].controller != entry.controller
+                let source = &s.state.objects[&id];
+                names.contains_key(&id)
+                    && (source.controller != entry.controller
+                        || entry.copy.is_some()
+                        || source.card != entry.face)
             })
     }) {
         return Err(Error::Unsupported(
-            "entry control change with a name choice".into(),
+            "entry control, copy or face change with a name choice".into(),
         ));
     }
     let new_ids = entries
@@ -141,14 +145,23 @@ fn commit_entries(
             moved.push(zones::move_entry(defs, s, source, Zone::Exile)?);
             continue;
         }
+        let front = entry.source.and_then(|id| {
+            let source = &s.state.objects[&id];
+            (source.card != entry.face).then(|| source.card.clone())
+        });
         let id = match entry.source {
             Some(source) => zones::move_entry(defs, s, source, Zone::Battlefield)?,
             None => s
                 .state
-                .insert(entry.card, entry.owner, Zone::Battlefield)
+                .insert(entry.face.clone(), entry.owner, Zone::Battlefield)
                 .map_err(|_| Error::Capacity)?,
         };
+        if let Some(front) = front {
+            s.transformed_fronts.insert(id, front);
+        }
         let object = s.state.objects.get_mut(&id).unwrap();
+        object.card = entry.card().into();
+        object.uncopied_face = entry.copy.map(|_| entry.face);
         object.token = entry.source.is_none();
         object.chosen_name = chosen_name;
         object.controller = entry.controller;

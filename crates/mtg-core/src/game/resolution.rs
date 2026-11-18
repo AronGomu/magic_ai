@@ -479,6 +479,7 @@ impl<'a> Game<'a> {
                 spell_copy: o.spell_copy,
                 attached_to: o.attached_to,
                 id: *id,
+                uncopied_face: o.uncopied_face.clone(),
                 card: o.card.clone(),
                 owner: o.owner,
                 controller: o.controller,

@@ -807,6 +807,32 @@ impl Form {
                 )
             }
             Prompt::Replacement(p) => {
+                if let ReplacementEvent::EntryCopy {
+                    entry_copy,
+                    entry_object,
+                    ..
+                } = &p.event
+                {
+                    ui.heading("Choose an entry copy");
+                    if let Some(name) = entry_object.as_ref().and_then(|id| names.get(id)) {
+                        ui.label(format!("{name} is entering the battlefield"));
+                    }
+                    for &id in entry_copy {
+                        let name = names.get(&id).map(String::as_str).unwrap_or("Permanent");
+                        if let Some(intent) = submit(
+                            ui,
+                            &format!("Copy {name} #{}", id.0),
+                            Some(Action::ChooseEntryCopy { template: Some(id) }),
+                        ) {
+                            return Some(intent);
+                        }
+                    }
+                    return submit(
+                        ui,
+                        "Enter without copying",
+                        Some(Action::ChooseEntryCopy { template: None }),
+                    );
+                }
                 if let ReplacementEvent::DamageShield { damage_shield } = &p.event {
                     ui.heading("Allocate damage prevention");
                     if let [shield] = p.effects.as_slice() {
@@ -856,7 +882,9 @@ impl Form {
                             ui.label(damage_label(&names, damage));
                         }
                     }
-                    ReplacementEvent::DamageShield { .. } => unreachable!(),
+                    ReplacementEvent::DamageShield { .. } | ReplacementEvent::EntryCopy { .. } => {
+                        unreachable!()
+                    }
                     ReplacementEvent::Draw { .. } => {
                         ui.label("You would draw a card");
                     }

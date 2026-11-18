@@ -440,3 +440,79 @@ fn policy_host_orders_then_declines_an_optional_draw_before_mandatory_redirectio
             .contains("Filed Note")
     );
 }
+
+#[test]
+fn generalist_declines_an_entry_copy_through_the_shared_prompt() {
+    let defs = Definitions::from([
+        (
+            "Survey Plate".into(),
+            Definition::Artifact {
+                cost: ManaCost::default(),
+                mana_ability: None,
+                enter_triggers: vec![],
+                static_abilities: [StaticAbility::MayEnterAsCopy {
+                    template_type: CardType::Creature,
+                }]
+                .into(),
+                ability: None,
+            },
+        ),
+        (
+            "Shore Crawler".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                abilities: Default::default(),
+                cost: ManaCost::default(),
+                keywords: Default::default(),
+                stats: Stats::Fixed {
+                    power: 2,
+                    toughness: 3,
+                },
+            },
+        ),
+    ]);
+    let mut game = Game::with_turns(
+        &defs,
+        &Setup {
+            active: B,
+            life: [20; 2],
+            objects: vec![
+                SetupObject {
+                    card: "Survey Plate".into(),
+                    owner: B,
+                    zone: Zone::Hand,
+                },
+                SetupObject {
+                    card: "Shore Crawler".into(),
+                    owner: A,
+                    zone: Zone::Battlefield,
+                },
+            ],
+        },
+    )
+    .unwrap();
+    game.act(
+        B,
+        &Action::CastSpell {
+            spell: ObjectId(1),
+            payment: [0; 6],
+        },
+    )
+    .unwrap();
+    game.act(B, &Action::Pass).unwrap();
+    game.act(A, &Action::Pass).unwrap();
+    assert!(matches!(
+        game.replacement_prompt(B).unwrap().unwrap().event,
+        ReplacementEvent::EntryCopy { entry_copy, .. } if entry_copy == [ObjectId(2)]
+    ));
+    let mut bot = GeneralistPolicy::new(&defs);
+    let mut budget = WorkBudget { remaining: 100 };
+    let choice = mtg_runner::policy_step(&mut game, &mut bot, &mut budget).unwrap();
+    assert_eq!(
+        (choice.actor, choice.action),
+        (B, Action::ChooseEntryCopy { template: None })
+    );
+    assert!(game.observe(A).state.public_objects.iter().any(|o| {
+        o.card == "Survey Plate" && o.uncopied_face.is_none() && o.zone == Zone::Battlefield
+    }));
+}
