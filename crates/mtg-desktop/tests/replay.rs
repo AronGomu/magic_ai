@@ -1,8 +1,5 @@
 use mtg_cards::turn_scenario_definitions;
-use mtg_core::{
-    Player,
-    game::{Progress, ResolutionPrompt},
-};
+use mtg_core::{Player, game::Progress};
 use mtg_desktop::replay::{Content, Error, GamePrompt, Inspection, Position, Replay};
 use mtg_policy::{
     WorkBudget,
@@ -147,45 +144,63 @@ fn navigation_preserves_opening_history_and_distinguishes_end_from_game_result()
 
 #[test]
 fn hidden_resolution_choices_require_the_actor_or_explicit_inspection() {
-    let record = scenario("fixtures/cantrips/ponderExplicitShuffle.json");
-    let i = record
-        .checkpoints
-        .iter()
-        .position(|c| matches!(c.resolution_prompt, Some(ResolutionPrompt::OrderTop { .. })))
-        .unwrap();
-    let mut replay = Replay::game(record.clone(), &turn_scenario_definitions()).unwrap();
-    replay.seek(i).unwrap();
-    replay.set_perspective(Player::Two);
-    let ordinary = serde_json::to_vec(&replay.frame()).unwrap();
-    let Content::Game(frame) = replay.frame().content else {
-        unreachable!()
-    };
-    assert!(frame.prompt.is_none());
-    assert!(frame.next_decision.unwrap().action.is_none());
-    assert!(replay.inspection().is_none());
-    replay.set_inspection(true);
-    assert_eq!(ordinary, serde_json::to_vec(&replay.frame()).unwrap());
-    let Some(Inspection::Game {
-        checkpoint,
-        next_decision,
-        ..
-    }) = replay.inspection()
-    else {
-        unreachable!()
-    };
-    assert!(matches!(
-        checkpoint.resolution_prompt,
-        Some(ResolutionPrompt::OrderTop { .. })
-    ));
-    assert_eq!(next_decision, record.case.decisions.get(i));
-    replay.set_perspective(Player::One);
-    let Content::Game(frame) = replay.frame().content else {
-        unreachable!()
-    };
-    assert!(matches!(
-        frame.prompt,
-        Some(GamePrompt::Resolution(ResolutionPrompt::OrderTop { .. }))
-    ));
+    let defs = turn_scenario_definitions();
+    for file in [
+        "fixtures/cantrips/brainstormReturn.json",
+        "fixtures/cantrips/ponderExplicitShuffle.json",
+    ] {
+        let record = scenario(file);
+        let mut replay = Replay::game(record.clone(), &defs).unwrap();
+        let mut checked = 0;
+        for (i, checkpoint) in record.checkpoints.iter().enumerate() {
+            let Some(prompt) = checkpoint.resolution_prompt.as_ref() else {
+                continue;
+            };
+            let decision = &record.case.decisions[i];
+            let actor = decision.actor;
+            replay.seek(i).unwrap();
+            replay.set_perspective(actor.opponent());
+            replay.set_inspection(false);
+            let ordinary = serde_json::to_vec(&replay.frame()).unwrap();
+            let Content::Game(frame) = replay.frame().content else {
+                unreachable!()
+            };
+            assert!(frame.prompt.is_none());
+            assert!(frame.next_decision.unwrap().action.is_none());
+            assert!(replay.inspection().is_none());
+
+            replay.set_inspection(true);
+            assert_eq!(ordinary, serde_json::to_vec(&replay.frame()).unwrap());
+            let Some(Inspection::Game {
+                checkpoint,
+                next_decision,
+                ..
+            }) = replay.inspection()
+            else {
+                unreachable!()
+            };
+            assert_eq!(checkpoint.resolution_prompt.as_ref(), Some(prompt));
+            assert_eq!(next_decision, Some(decision));
+
+            replay.set_perspective(actor);
+            let Content::Game(frame) = replay.frame().content else {
+                unreachable!()
+            };
+            let Some(GamePrompt::Resolution(actual)) = frame.prompt else {
+                panic!("private resolution prompt missing for the actor");
+            };
+            assert_eq!(actual, prompt);
+            assert_eq!(frame.next_decision.unwrap().action, Some(&decision.action));
+            replay.seek(i + 1).unwrap();
+            replay.set_perspective(actor.opponent());
+            let Content::Game(frame) = replay.frame().content else {
+                unreachable!()
+            };
+            assert!(frame.previous_decision.unwrap().action.is_none());
+            checked += 1;
+        }
+        assert_eq!(checked, if file.contains("brainstorm") { 1 } else { 2 });
+    }
 }
 
 #[test]
