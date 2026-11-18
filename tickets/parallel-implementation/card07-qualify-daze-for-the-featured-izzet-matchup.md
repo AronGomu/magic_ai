@@ -43,6 +43,10 @@ Required cross-card checks: Alternative Island return includes Volcanic/Falls, n
 
 Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
 
+## Q02 decision evidence
+
+The [counterspell decision receipt](../../docs/coverage/q02/COUNTERS.md) records ordinary Session and replay coverage, pinned comparisons and the remaining qualification gates.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

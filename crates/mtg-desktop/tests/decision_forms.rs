@@ -323,3 +323,57 @@ fn flute_name_and_taxed_alternative_controls_submit_engine_validated_choices() {
         },
     );
 }
+
+#[test]
+fn q02_counter_forms_submit_registered_costs_and_daze_decline() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
+    use mtg_core::ObjectId;
+    exercise(
+        "daze/dazeDeclined.json",
+        3,
+        |g, p| Prompt::TargetedCast(g.cast_prompt(p, ObjectId(4)).unwrap()),
+        |h| {
+            h.get_by_label("Return a land you control to its owner's hand");
+            click(h, Role::RadioButton, "Lightning Bolt");
+            click(h, Role::RadioButton, "Island");
+            click(h, Role::Button, "Cast spell");
+        },
+    );
+    exercise(
+        "daze/dazeDeclined.json",
+        6,
+        |g, p| Prompt::Resolution(g.resolution_prompt(p).unwrap().unwrap()),
+        |h| click(h, Role::Button, "Decline payment"),
+    );
+    exercise(
+        "negation/negationPitchBolt.json",
+        3,
+        |g, p| Prompt::TargetedCast(g.cast_prompt(p, ObjectId(3)).unwrap()),
+        |h| {
+            h.get_by_label("Exile a card from your hand");
+            click(h, Role::RadioButton, "Lightning Bolt");
+            click(h, Role::RadioButton, "Brainstorm");
+            click(h, Role::Button, "Cast spell");
+        },
+    );
+    exercise(
+        "negation/negationManaOwnTurn.json",
+        7,
+        |g, p| Prompt::TargetedCast(g.cast_prompt(p, ObjectId(3)).unwrap()),
+        |h| {
+            click(h, Role::RadioButton, "Lightning Bolt");
+            click(h, Role::Button, "Cast spell");
+        },
+    );
+    exercise(
+        "force/forceCountersBolt.json",
+        3,
+        |g, p| Prompt::TargetedCast(g.cast_prompt(p, ObjectId(3)).unwrap()),
+        |h| {
+            h.get_by_label("Pay 1 life and exile a card from your hand");
+            click(h, Role::RadioButton, "Lightning Bolt");
+            click(h, Role::RadioButton, "Brainstorm");
+            click(h, Role::Button, "Cast spell");
+        },
+    );
+}
