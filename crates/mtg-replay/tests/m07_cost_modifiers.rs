@@ -292,7 +292,7 @@ fn alternative_and_name_tax_lock_before_sacrificing_the_discount_source() {
 
 #[test]
 fn replicate_applies_the_reduction_to_the_announcement_once() {
-    use GenericCostChange::{Increase, Reduce};
+    use GenericCostChange::{Increase, IncreaseRequired, Reduce};
     use SpellCostPlayer::{Any, Controller};
 
     let defs = Definitions::from([
@@ -302,11 +302,36 @@ fn replicate_applies_the_reduction_to_the_announcement_once() {
         ),
         (
             "Load Meter".into(),
-            artifact([modifier(Any, Increase(1))], false),
+            artifact(
+                [
+                    modifier(Any, Increase(1)),
+                    modifier(
+                        Any,
+                        IncreaseRequired {
+                            mana: Mana::Blue,
+                            amount: 1,
+                        },
+                    ),
+                    modifier(
+                        Any,
+                        IncreaseRequired {
+                            mana: Mana::Colorless,
+                            amount: 1,
+                        },
+                    ),
+                ],
+                false,
+            ),
         ),
         (
             "Rainline".into(),
             Definition::BasicLand { mana: Mana::Blue },
+        ),
+        (
+            "Colorless Array".into(),
+            Definition::BasicLand {
+                mana: Mana::Colorless,
+            },
         ),
         (
             "Chorus Signal".into(),
@@ -325,6 +350,8 @@ fn replicate_applies_the_reduction_to_the_announcement_once() {
         ("Rainline", Zone::Battlefield),
         ("Rainline", Zone::Battlefield),
         ("Rainline", Zone::Battlefield),
+        ("Rainline", Zone::Battlefield),
+        ("Colorless Array", Zone::Battlefield),
     ]);
     let run = || Game::with_turns(&defs, &setup).unwrap();
     let mut engine = run();
@@ -333,6 +360,8 @@ fn replicate_applies_the_reduction_to_the_announcement_once() {
         use_mana(4, Mana::Blue),
         use_mana(5, Mana::Blue),
         use_mana(6, Mana::Blue),
+        use_mana(7, Mana::Blue),
+        use_mana(8, Mana::Colorless),
     ];
     for ability in abilities {
         pooled
@@ -347,7 +376,12 @@ fn replicate_applies_the_reduction_to_the_announcement_once() {
     }
     let pooled_prompt = pooled.cast_prompt(A, Id(3)).unwrap();
     let replicate = pooled_prompt.replicate.unwrap();
-    assert_eq!(pooled_prompt.cost, mana(0, 1));
+    let taxed = |generic| {
+        let mut cost = mana(generic, 2);
+        cost.required[Mana::Colorless.index()] = 1;
+        cost
+    };
+    assert_eq!(pooled_prompt.cost, taxed(0));
     assert_eq!(replicate.maximum, 2);
     for (times, generic) in [(0, 0), (1, 0), (2, 2), (3, 4)] {
         let announce = Action::CastReplicate {
@@ -359,7 +393,7 @@ fn replicate_applies_the_reduction_to_the_announcement_once() {
         let staged_prompt = engine
             .mana_payment_prompt(A, &announce, &abilities)
             .unwrap();
-        assert_eq!(staged_prompt.cost, mana(generic, 1));
+        assert_eq!(staged_prompt.cost, taxed(generic));
         assert_eq!(
             replicate.total_cost(&pooled_prompt.cost, times),
             Ok(staged_prompt.cost)
@@ -369,7 +403,7 @@ fn replicate_applies_the_reduction_to_the_announcement_once() {
         spell: Id(3),
         target: Target::Player(B),
         times: 2,
-        payment: [0, 3, 0, 0, 0, 0],
+        payment: [0, 4, 0, 0, 0, 1],
     };
     pooled.act(A, &cast).unwrap();
     let action = staged(cast, &abilities);

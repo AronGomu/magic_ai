@@ -34,7 +34,7 @@ and match verifiers and included in the desktop worker protocol identity.
 
 Mana paid to activate an ability or to satisfy a resolving effect keeps its
 existing cost rules. A spell cast during resolution uses the spell calculation.
-Colored or colorless modifiers, spell-quality and variable modifiers,
+Colored or colorless reductions, spell-quality and variable modifiers,
 minimum-cost effects, dynamic additional costs and distinct pre-funding hybrid
 announcements remain open. The [funding replacement continuation](FUNDING_REPLACEMENTS.md)
 covers one bounded interactive sacrifice replacement and describes the remaining
@@ -45,3 +45,18 @@ qualification remain open. Earlier recordings and discrepancy dispositions are
 retained against their original source.
 
 [Validation receipt](cost-modifiers-receipt.json)
+
+## Required colored and colorless increases
+
+A public spell-cost source can now add a fixed required color or colorless
+symbol in addition to generic changes. Cost calculation locks those increases
+with the other spell modifiers. Generic reductions leave the required symbols
+intact. Replicate applies required increases once to the combined announcement
+and preserves the unmodified base for later repetition calculations.
+
+The replicate regression compares the pooled and staged prompts for zero
+through three repetitions, checks the maximum affordable count and verifies
+that a two-repetition cast produces the same committed state and replay.
+The headless validation log is in `artifacts/m07-required-cost-lcwwxu/test.log`.
+Colored and colorless reductions, variable and spell-quality modifiers, and
+minimum-cost effects remain open.

@@ -15,6 +15,8 @@ pub struct ReplicatePrompt {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 struct GenericAdjustment {
     base: u16,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    base_required: Option<[u16; 6]>,
     modifiers: SpellCostModifiers,
 }
 
@@ -27,7 +29,11 @@ impl ReplicatePrompt {
             .map_or((base.generic, SpellCostModifiers::default()), |cost| {
                 (cost.base, cost.modifiers)
             });
-        adjusted_cost(base, generic, &self.cost, times, modifiers)
+        let mut base = base.clone();
+        if let Some(required) = self.adjustment.as_ref().and_then(|cost| cost.base_required) {
+            base.required = required;
+        }
+        adjusted_cost(&base, generic, &self.cost, times, modifiers)
     }
 }
 
@@ -69,6 +75,7 @@ fn adjusted_cost(
     }
     let generic = u64::from(base_generic) + u64::from(replicate.generic) * u64::from(times);
     result.generic = modifiers.generic(generic)?;
+    modifiers.apply_required(&mut result.required)?;
     Ok(result)
 }
 
@@ -94,6 +101,7 @@ pub(super) fn prompt(
         maximum: low as u16,
         adjustment: (!modifiers.is_empty()).then_some(GenericAdjustment {
             base: base.generic,
+            base_required: modifiers.has_required_increase().then_some(base.required),
             modifiers,
         }),
     }
