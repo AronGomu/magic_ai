@@ -44,6 +44,10 @@ Required cross-card checks: Counter triggered ability OR colorless spell, never 
 
 Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
 
+## Q02 decision and native evidence
+
+See the [current validation receipt and open gates](../../docs/coverage/q02/CARD05-CARD25.md#consign-to-memory). The Q01 and C03 qualification requirements still apply.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 
