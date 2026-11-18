@@ -263,7 +263,7 @@ fn attachment_lifecycle_replays_for_both_seats() {
             assert!(
                 rules::verify(&old, &defs)
                     .unwrap_err()
-                    .contains("expected 53")
+                    .contains(&format!("expected {}", rules::SCHEMA_VERSION))
             );
 
             if let Some(dir) = std::env::var_os("MAGIC_M04_ATTACHMENT_RECORDINGS") {
