@@ -184,9 +184,13 @@ impl ReplayApp {
             if ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::End)) {
                 self.seek(last);
             }
-            if ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Space)) {
-                self.playing = !self.playing;
-                self.last_step = Instant::now();
+            // Space activates a focused egui widget. Only use it as a
+            // transport shortcut when focus is on the replay itself.
+            if ctx.memory(|m| m.focused().is_none())
+                && ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Space))
+                && (cursor < last || self.playing)
+            {
+                self.toggle_playback();
             }
         }
         if self.playing {
@@ -228,19 +232,20 @@ impl ReplayApp {
                             .hint_text("Path to a game or match .json"),
                     );
                     self.path_has_focus = entry.has_focus();
+                    let submitted = entry.lost_focus()
+                        && ui.input(|i| i.key_pressed(egui::Key::Enter));
                     entry.labelled_by(label.id);
-                    if ui
-                        .add_enabled(
-                            self.pending.is_none() && !self.path.trim().is_empty(),
-                            egui::Button::new("Open recording"),
-                        )
-                        .clicked()
-                    {
+                    let can_open = self.pending.is_none() && !self.path.trim().is_empty();
+                    let clicked = ui
+                        .add_enabled(can_open, egui::Button::new("Open recording"))
+                        .clicked();
+                    if can_open && (clicked || submitted) {
                         self.open_path(self.path.clone(), &ctx);
                     }
                 });
                 if let Some(error) = &self.error {
                     ui.colored_label(Color32::from_rgb(255, 160, 140), error);
+                    ui.label("Check the recording path. For an incompatible recording, use the Magic AI build that created it.");
                 }
             });
         egui::Panel::bottom("timeline")
@@ -390,6 +395,10 @@ impl ReplayApp {
             }
         }
     }
+    fn toggle_playback(&mut self) {
+        self.playing = !self.playing;
+        self.last_step = Instant::now();
+    }
     fn timeline(&mut self, ui: &mut Ui) {
         let Some(replay) = &self.replay else {
             ui.label("Choose a recording to begin.");
@@ -418,8 +427,7 @@ impl ReplayApp {
                 )
                 .clicked()
             {
-                self.playing = !self.playing;
-                self.last_step = Instant::now();
+                self.toggle_playback();
             }
             for (label, target) in [("Next", (cursor + 1).min(last)), ("Last", last)] {
                 if ui
@@ -487,9 +495,9 @@ impl ReplayApp {
         });
         ui.label(
             RichText::new(if self.inspect {
-                "Private inspection enabled · Arrow keys step · Space plays/pauses"
+                "Private inspection enabled · Arrow keys step · Space plays/pauses when no control is focused"
             } else {
-                "Player view · Arrow keys step · Space plays/pauses"
+                "Player view · Arrow keys step · Space plays/pauses when no control is focused"
             })
             .small()
             .color(if self.inspect { ACCENT } else { MUTED }),
@@ -764,15 +772,22 @@ fn card(
     } else {
         Color32::from_rgb(48, 70, 65)
     };
+    let size = egui::vec2(140.0, 92.0);
+    let id = ui.make_persistent_id(("card", object.id.0));
+    // Reserve the full tile before creating its ID scope so the wrapping
+    // battlefield layout can move it to the next row.
     let response = ui
-        .push_id(object.id.0, |ui| {
-            ui.add_sized(
-                [140.0, 92.0],
-                egui::Button::new(RichText::new(label).color(INK))
-                    .wrap()
-                    .fill(fill)
-                    .selected(*selected == Some(object.id)),
-            )
+        .allocate_ui_with_layout(size, egui::Layout::top_down(egui::Align::Min), |ui| {
+            ui.scope_builder(egui::UiBuilder::new().scope_id(id), |ui| {
+                ui.add_sized(
+                    size,
+                    egui::Button::new(RichText::new(label).color(INK))
+                        .wrap()
+                        .fill(fill)
+                        .selected(*selected == Some(object.id)),
+                )
+            })
+            .inner
         })
         .inner;
     if response.clicked() {
