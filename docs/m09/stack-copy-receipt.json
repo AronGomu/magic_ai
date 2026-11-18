@@ -1,0 +1,852 @@
+{
+  "ticket": "M09",
+  "scope": "Generic instant and sorcery stack copies with optional per-copy retargeting",
+  "base_commit": "4b4dddd42fc39f86f97522772b96aa2a2193141d",
+  "tested_source": {
+    "commit": "0b2de590064d736b9675411827ab8b94b23cc1ba",
+    "crates_tree": "ea6798f0ed16238eb5670bcbfdf6ed4759b200f8",
+    "fixtures_tree": "b1d7c26010c9bc62a0a8537f13ce3c06dd8eb191",
+    "engine_source_hash": "f538666bbba34add75ecb108d757dd4695fa91cc8564a65d8496dcc3037e4f49",
+    "archive": {
+      "path": "tested-source.tar.gz",
+      "sha256": "775e8d4640489c8c927144e31e036f14cc5465c90777db81880cac601b58c6de",
+      "bytes": 1246904
+    }
+  },
+  "rules_recording_schema": 56,
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/m09-stack-copy-V3f51M",
+  "artifact_manifest": {
+    "path": "SHA256SUMS",
+    "sha256": "ef34b02dd677f3bb804d57ff7c5ef1f7ec56257f3c2cd419d59d881775a59bb6",
+    "bytes": 11973
+  },
+  "executables": {
+    "mtg-runner": {
+      "sha256": "b7a6219690b21692b353244c7240f7cbf4def1a43c11bf0c6804c43aa915d0d4",
+      "bytes": 115035376
+    },
+    "m09-stack-copy-test": {
+      "sha256": "22747db2ca716c53c7c32858082748479a3af5ee73bade1967c75a329618d89a",
+      "bytes": 85517056
+    },
+    "m09-stack-copy-initial-test": {
+      "sha256": "35e4f7b61ada0054f82a317acce649624c0a050c32c6a322f8f81a89fc96316d",
+      "bytes": 85361144
+    }
+  },
+  "toolchain": [
+    "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "binary: rustc",
+    "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+    "commit-date: 2026-10-13",
+    "host: x86_64-unknown-linux-gnu",
+    "release: 1.99.1",
+    "LLVM version: 23.1.3",
+    "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "clippy 0.1.99"
+  ],
+  "pinned_inputs": {
+    "inputs": {
+      "Cargo.lock": {
+        "sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+        "bytes": 103768
+      },
+      "data/rules/MagicCompRules-20261106.txt": {
+        "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+        "bytes": 985613,
+        "url": "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt"
+      },
+      "data/oracle/oracle-cards-20261114220204.jsonl.gz": {
+        "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+        "bytes": 25488485,
+        "url": "https://data.scryfall.io/oracle-cards/oracle-cards-20261114220204.jsonl.gz"
+      },
+      "data/rules/manifest.json": {
+        "sha256": "f907d25820332fe9911c996d09959096bdcb28911d97206d89ace2cc6e241add",
+        "bytes": 185
+      },
+      "data/oracle/oracle-cards-20261114220204.jsonl.gz.manifest.json": {
+        "sha256": "7b48e41dd27c77ccf75cb496b1f287e5a333098ee3fe850cafd7db4790066960",
+        "bytes": 411
+      },
+      "data/oracle/bulk-index.json": {
+        "sha256": "c98325f16bd335e88dcb75b61981b10956de53b235b2799b47bb6605830e4a10",
+        "bytes": 3472
+      }
+    },
+    "rules": {
+      "115.5.": "A spell or ability on the stack is an illegal target for itself.",
+      "601.2b": "If the spell is modal, the player announces the mode choice (see rule 700.2). If the player wishes to splice any cards onto the spell (see rule 702.47), they reveal those cards in their hand. If the spell has alternative or additional costs that will be paid as it\u2019s being cast such as buyback or kicker costs (see rules 118.8 and 118.9), the player announces their intentions to pay any or all of those costs (see rule 601.2f). A player can\u2019t apply two alternative methods of casting or two alternative costs to a single spell. If the spell has a variable cost that will be paid as it\u2019s being cast (such as an {X} in its mana cost; see rule 107.3), the player announces the value of that variable. If the value of that variable is defined in the text of the spell by a choice that player would make later in the announcement or resolution of the spell, that player makes that choice at this time instead of that later time. If a cost that will be paid as the spell is being cast includes hybrid mana symbols, the player announces the nonhybrid equivalent cost they intend to pay. If a cost that will be paid as the spell is being cast includes Phyrexian mana symbols, the player announces whether they intend to pay 2 life or a corresponding colored mana cost for each of those symbols. Previously made choices (such as choosing to cast a spell with flashback from a graveyard or choosing to cast a creature with morph face down) may restrict the player\u2019s options when making these choices.",
+      "601.2d": "If the spell requires the player to divide or distribute an effect (such as damage or counters) among one or more targets, the player announces the division. Each of these targets must receive at least one of whatever is being divided.",
+      "601.2f": "The player determines the total cost of the spell. Usually this is just the mana cost. Some spells have additional or alternative costs. Some effects may increase or reduce the cost to pay, or may provide other alternative costs. Costs may include paying mana, tapping permanents, sacrificing permanents, discarding cards, and so on. The total cost is the mana cost or alternative cost (as determined in rule 601.2b), plus all additional costs and cost increases, and minus all cost reductions. If multiple cost reductions apply, the player may apply them in any order. If the mana component of the total cost is reduced to nothing by cost reduction effects, it is considered to be {0}. It can\u2019t be reduced to less than {0}. Once the total cost is determined, any effects that directly affect the total cost are applied. Then the resulting total cost becomes \u201clocked in.\u201d If effects would change the total cost after this time, they have no effect.",
+      "601.2i": "Once the steps described in 601.2a\u2013h are completed, effects that modify the characteristics of the spell as it\u2019s cast are applied, then the spell becomes cast. Any abilities that trigger when a spell is cast or put onto the stack trigger at this time. If the spell\u2019s controller had priority before casting it, they get priority.",
+      "608.2b": "If the spell or ability specifies targets, it checks whether the targets are still legal. A target that\u2019s no longer in the zone it was in when it was targeted is illegal. Other changes to the game state may cause a target to no longer be legal; for example, its characteristics may have changed or an effect may have changed the text of the spell. If the source of an ability has left the zone it was in, its last known information is used during this process. If all its targets, for every instance of the word \u201ctarget,\u201d are now illegal, the spell or ability doesn\u2019t resolve. It\u2019s removed from the stack and, if it\u2019s a spell, put into its owner\u2019s graveyard. Otherwise, the spell or ability will resolve normally. Illegal targets, if any, won\u2019t be affected by parts of a resolving spell\u2019s effect for which they\u2019re illegal. Other parts of the effect for which those targets are not illegal may still affect them. If the spell or ability creates any continuous effects that affect game rules (see rule 613.11), those effects don\u2019t apply to illegal targets. If part of the effect requires information about an illegal target, it fails to determine any such information. Any part of the effect that requires that information won\u2019t happen.",
+      "608.2n": "As the final part of an instant or sorcery spell\u2019s resolution, the spell is put into its owner\u2019s graveyard. As the final part of an ability\u2019s resolution, the ability is removed from the stack and ceases to exist.",
+      "700.2g": "A copy of a modal spell or ability copies the mode(s) chosen for it. The controller of the copy can\u2019t choose a different mode. (See rule 707.10.)",
+      "702.21a": "Ward is a triggered ability. Ward [cost] means \u201cWhenever this permanent becomes the target of a spell or ability an opponent controls, counter that spell or ability unless that player pays [cost].\u201d",
+      "702.56a": "Replicate is a keyword that represents two abilities. The first is a static ability that functions while the spell with replicate is on the stack. The second is a triggered ability that functions while the spell with replicate is on the stack. \u201cReplicate [cost]\u201d means \u201cAs an additional cost to cast this spell, you may pay [cost] any number of times\u201d and \u201cWhen you cast this spell, if a replicate cost was paid for it, copy it for each time its replicate cost was paid. If the spell has any targets, you may choose new targets for any of the copies.\u201d Paying a spell\u2019s replicate cost follows the rules for paying additional costs in rules 601.2b and 601.2f\u2013h.",
+      "704.5e": "If a copy of a spell is in a zone other than the stack, it ceases to exist. If a copy of a card is in any zone other than the stack or the battlefield, it ceases to exist.",
+      "707.10.": "To copy a spell, activated ability, or triggered ability means to put a copy of it onto the stack; a copy of a spell isn\u2019t cast and a copy of an activated ability isn\u2019t activated. A copy of a spell or ability copies both the characteristics of the spell or ability and all decisions made for it, including modes, targets, the value of X, and additional or alternative costs. (See rule 601, \u201cCasting Spells.\u201d) Choices that are normally made on resolution are not copied. If an effect of the copy refers to objects used to pay its costs, it uses the objects used to pay the costs of the original spell or ability. A copy of a spell is owned by the player under whose control it was put on the stack. A copy of a spell or ability is controlled by the player under whose control it was put on the stack. A copy of a spell is itself a spell, even though it has no spell card associated with it. A copy of an ability is itself an ability.",
+      "707.10a": "If a copy of a spell is in a zone other than the stack, it ceases to exist. If a copy of a card is in any zone other than the stack or the battlefield, it ceases to exist. These are state-based actions. See rule 704.",
+      "707.10b": "A copy of an ability has the same source as the original ability. If the ability refers to its source by name, the copy refers to that same object and not to any other object with the same name. The copy is considered to be the same ability by effects that count how many times that ability has resolved during the turn.",
+      "707.10c": "Some effects copy a spell or ability and state that its controller may choose new targets for the copy. The player may leave any number of the targets unchanged, even if those targets would be illegal. If the player chooses to change some or all of the targets, the new targets must be legal. Once the player has decided what the copy\u2019s targets will be, the copy is put onto the stack with those targets.",
+      "707.10f": "Some effects copy a permanent spell. As that copy resolves, it ceases being a copy of a spell and becomes a token permanent. (See rule 608.3f.)",
+      "707.12.": "An effect that instructs a player to cast a copy of an object (and not just copy a spell) follows the rules for casting spells, except that the copy is created in the same zone the object is in and then cast while another spell or ability is resolving. Casting a copy of an object follows steps 601.2a\u2013h of rule 601, \u201cCasting Spells,\u201d and then the copy becomes cast. Once cast, the copy is a spell on the stack, and just like any other spell it can resolve or be countered."
+    },
+    "oracle_reference_rows": {
+      "Stormchaser's Talent": {
+        "oracle_id": "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nWhen this Class enters, create a 1/1 blue and red Otter creature token with prowess.\n{3}{U}: Level 2\nWhen this Class becomes level 2, return target instant or sorcery card from your graveyard to your hand.\n{5}{U}: Level 3\nWhenever you cast an instant or sorcery spell, create a 1/1 blue and red Otter creature token with prowess.",
+        "row_sha256": "e42de1edde325467ca81477cfdb5ac3f1250a66951da0345f6e6b03e4e50a4eb"
+      },
+      "Dragon's Rage Channeler": {
+        "oracle_id": "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "oracle_text": "Whenever you cast a noncreature spell, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\nDelirium \u2014 As long as there are four or more card types among cards in your graveyard, this creature gets +2/+2, has flying, and attacks each combat if able.",
+        "row_sha256": "c0b59730a0f00dd0b1e0c860c2c7d6299794fe53b66c0dbe2aee822bc0d572ac"
+      },
+      "Consign to Memory": {
+        "oracle_id": "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "oracle_text": "Replicate {1} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)\nCounter target triggered ability or colorless spell.",
+        "row_sha256": "1c3e7f520d9956e873ca0b38cbe9e7dec828cfd70ebca5f47a1611f9ce864418"
+      },
+      "Gilded Drake": {
+        "oracle_id": "7f06c098-6482-4bf3-a9a1-110d6d5b5703",
+        "oracle_text": "Flying\nWhen this creature enters, exchange control of this creature and up to one target creature an opponent controls. If you don't or can't make an exchange, sacrifice this creature. This ability still resolves if its target becomes illegal.",
+        "row_sha256": "9dcb67afbeebf821ee0f55f9f35a06c5bf943421a9292a906a336d7ce5e2c098"
+      },
+      "Force of Will": {
+        "oracle_id": "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "oracle_text": "You may pay 1 life and exile a blue card from your hand rather than pay this spell's mana cost.\nCounter target spell.",
+        "row_sha256": "03d4cc0b8554458e8b8070f7045c575266a9f7dc0d95baabaee9239d10750a74"
+      },
+      "Force of Negation": {
+        "oracle_id": "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "oracle_text": "If it's not your turn, you may exile a blue card from your hand rather than pay this spell's mana cost.\nCounter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.",
+        "row_sha256": "ed7b6cac69676f53ef97bf2a8b9bef07144592b89030bc4446354d2143da21a7"
+      },
+      "Pyrokinesis": {
+        "oracle_id": "d001febc-d511-4e65-a631-91dc9415056b",
+        "oracle_text": "You may exile a red card from your hand rather than pay this spell's mana cost.\nPyrokinesis deals 4 damage divided as you choose among any number of target creatures.",
+        "row_sha256": "ee49fd003bf68b6aa290648911161cf71aa4ed333c437fbc132f0ef8da62fd4a"
+      }
+    }
+  },
+  "isolation": {
+    "execution": "Headless Rust and CLI. Desktop GUI targets compile-checked by Clippy.",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XDG_RUNTIME_DIR"
+    ],
+    "display": null,
+    "desktop_workspace": null,
+    "desktop_input": null
+  },
+  "serial_build": {
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "target": "/home/aron/Projects/Magic_AI/target",
+    "jobs": 1,
+    "concurrent_acquisition_probe": "held-final",
+    "release_probe": "release-final"
+  },
+  "initial_attempts": {
+    "source": {
+      "path": "initial.patch",
+      "sha256": "038d9bc696ace435bc4127834c09bd9d20ab286f4041aa6a4c258e10ec794173",
+      "bytes": 63085
+    },
+    "focused": "Four tests passed and their initial recordings were preserved before adding fixed-target Phyrexian coverage.",
+    "pin_inputs": "The first rules-extraction attempt exited 1 on a whitespace-only line. Retained initial script and log. The corrected run verified the same pinned files."
+  },
+  "headless_tests": {
+    "focused-final": {
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    "core-replay-policy": {
+      "passed": 399,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    "card-regression": {
+      "passed": 51,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    "runner-regression": {
+      "passed": 42,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    }
+  },
+  "recordings": {
+    "divided-independent-copies": {
+      "recording": "recordings/divided-independent-copies.json",
+      "sha256": "5922001abf76d2790d2a4ca4336af07788477d78171c91b11b8052c188ec7cb2",
+      "bytes": 465156,
+      "definitions": {
+        "path": "recordings/divided-independent-copies-definitions.json",
+        "sha256": "cc79d676580f5c905a2798e32cecedb9a3889e3e75132f0ae1fa1ad3450d2d1a",
+        "bytes": 4241
+      },
+      "engine_source_hash": "f538666bbba34add75ecb108d757dd4695fa91cc8564a65d8496dcc3037e4f49",
+      "content_hash": "f443814719de8dc11a0b28decd8ffb766bb2a0b601e533465e9c5c56179f191f",
+      "decisions": 18,
+      "checkpoints": 19
+    },
+    "fixed-target-copy-phyrexian-history": {
+      "recording": "recordings/fixed-target-copy-phyrexian-history.json",
+      "sha256": "e8df8df38c974255493001877f9999bdac51ffd6406f851ecfa1f99cbb851dce",
+      "bytes": 91242,
+      "definitions": {
+        "path": "recordings/fixed-target-copy-phyrexian-history-definitions.json",
+        "sha256": "65a7586e9e7495b895c98b8e4fea169562ada01574246fefba4df2c0dd83445f",
+        "bytes": 855
+      },
+      "engine_source_hash": "f538666bbba34add75ecb108d757dd4695fa91cc8564a65d8496dcc3037e4f49",
+      "content_hash": "5bbb5fb0bd0c14444ab3be2ea3661ff6b6246c7417a5308214fe9a0329ac85a3",
+      "decisions": 9,
+      "checkpoints": 10
+    },
+    "generic-copy-lost-target": {
+      "recording": "recordings/generic-copy-lost-target.json",
+      "sha256": "c16a0bda4457b8593c6211fd213961b5d9c454b74b6896f2e7c5d617df45a610",
+      "bytes": 86900,
+      "definitions": {
+        "path": "recordings/generic-copy-lost-target-definitions.json",
+        "sha256": "e6334e07ce89241d42bd5e9eb72c3f32e87234124d972ff85f6d2f2405784854",
+        "bytes": 1022
+      },
+      "engine_source_hash": "f538666bbba34add75ecb108d757dd4695fa91cc8564a65d8496dcc3037e4f49",
+      "content_hash": "ddd910448940f38edadd8b19c35d84f8706a141c0456b376b0fb3f9bd87c6d25",
+      "decisions": 8,
+      "checkpoints": 9
+    },
+    "modal-copy-source-and-ward": {
+      "recording": "recordings/modal-copy-source-and-ward.json",
+      "sha256": "d09018a8dc932a85881def43738ba93450a247e6a864dfb3ef157709127f9f1b",
+      "bytes": 195645,
+      "definitions": {
+        "path": "recordings/modal-copy-source-and-ward-definitions.json",
+        "sha256": "f8d3c17e5a2107b2dd8e470dbc52fd368abc9c0e28fe4aa102dd1cb566bf3c8e",
+        "bytes": 2981
+      },
+      "engine_source_hash": "f538666bbba34add75ecb108d757dd4695fa91cc8564a65d8496dcc3037e4f49",
+      "content_hash": "140ee54a282980c1dfce463090d4078f2d52f404667a1b57c677ac9280519155",
+      "decisions": 11,
+      "checkpoints": 12
+    },
+    "untargeted-copy-of-copy": {
+      "recording": "recordings/untargeted-copy-of-copy.json",
+      "sha256": "61a752d35f7721d0cd5f6da9458c6f2fe6234b7519d2952fb438a15c9dff041a",
+      "bytes": 152904,
+      "definitions": {
+        "path": "recordings/untargeted-copy-of-copy-definitions.json",
+        "sha256": "df6da67b333452133dccd8c76b18ee2766a8982f0f1458c626ac71630a090066",
+        "bytes": 1192
+      },
+      "engine_source_hash": "f538666bbba34add75ecb108d757dd4695fa91cc8564a65d8496dcc3037e4f49",
+      "content_hash": "7ff938ffe66ef86f91d9d2b64f0780e3d4400a8c3ee2d716ba76f4d8881fb6d5",
+      "decisions": 13,
+      "checkpoints": 14
+    }
+  },
+  "historical_comparison": {
+    "evidence": {
+      "path": "comparison-result.json",
+      "sha256": "e995fe2fad650c6424d9019cc84a278b9bc8e177eabcf3765464be54d5b25e9d",
+      "bytes": 17874
+    },
+    "sealed_inputs": {
+      "path": "historical-seals.json",
+      "sha256": "2e103b4f4716aae2badf86ee42c0dbeae9a2065a07230a18008fd30f358eed8d",
+      "bytes": 5447
+    },
+    "legacy_replays": {
+      "consignCopyCountered": {
+        "base_path": "/home/aron/Projects/Magic_AI/artifacts/m08-turn-schedule-MWeEBE/comparison/replicate/consignCopyCountered.json",
+        "base_sha256": "8985365a828a507621b6971cc803ad97c8e954b867b424f3cff6bc9037aa6f6a",
+        "checkpoints": 18,
+        "added_cost_choice_and_changed_state_hash": [
+          11,
+          12
+        ]
+      },
+      "consignCopyKeep": {
+        "base_path": "/home/aron/Projects/Magic_AI/artifacts/m08-turn-schedule-MWeEBE/comparison/replicate/consignCopyKeep.json",
+        "base_sha256": "e89384ae178174a0682573dc305bfb6ac1da9fe04b160a3acb577d6704aa6376",
+        "checkpoints": 16,
+        "added_cost_choice_and_changed_state_hash": []
+      },
+      "consignOriginalGone": {
+        "base_path": "/home/aron/Projects/Magic_AI/artifacts/m08-turn-schedule-MWeEBE/comparison/replicate/consignOriginalGone.json",
+        "base_sha256": "2064ce004a17aed4bc52bf2213e5e9a171cd8a8bec0def25749be64c42807c9d",
+        "checkpoints": 17,
+        "added_cost_choice_and_changed_state_hash": [
+          7,
+          8
+        ]
+      },
+      "consignResolvingTrigger": {
+        "base_path": "/home/aron/Projects/Magic_AI/artifacts/m08-turn-schedule-MWeEBE/comparison/replicate/consignResolvingTrigger.json",
+        "base_sha256": "59709a4ac0fc2f46226c97ec009b06194b29d62d16629b515fc9b68852e2c50c",
+        "checkpoints": 16,
+        "added_cost_choice_and_changed_state_hash": []
+      },
+      "consignRetarget": {
+        "base_path": "/home/aron/Projects/Magic_AI/artifacts/m08-turn-schedule-MWeEBE/comparison/replicate/consignRetarget.json",
+        "base_sha256": "f02fab86bb9c75ac1a58d6f5b99d7e93294089f4fb66a0f774c0308225706134",
+        "checkpoints": 14,
+        "added_cost_choice_and_changed_state_hash": []
+      },
+      "consignTrigger": {
+        "base_path": "/home/aron/Projects/Magic_AI/artifacts/m08-turn-schedule-MWeEBE/comparison/replicate/consignTrigger.json",
+        "base_sha256": "0f253dbd97093bd460dc63e45d8a94619c01f4c44246e263d25887c05ff0834e",
+        "checkpoints": 11,
+        "added_cost_choice_and_changed_state_hash": []
+      },
+      "consignTwoCopies": {
+        "base_path": "/home/aron/Projects/Magic_AI/artifacts/m08-turn-schedule-MWeEBE/comparison/replicate/consignTwoCopies.json",
+        "base_sha256": "fbd4ad779b47f7b1a467a00aec6d897c48dab51683b8003c064556ce0afcd194",
+        "checkpoints": 17,
+        "added_cost_choice_and_changed_state_hash": []
+      },
+      "consignZero": {
+        "base_path": "/home/aron/Projects/Magic_AI/artifacts/m08-turn-schedule-MWeEBE/comparison/replicate/consignZero.json",
+        "base_sha256": "2e0c2e367ad4148d9c96f16ba3b569c232679c2791fd728b9155aad8ebf063eb",
+        "checkpoints": 11,
+        "added_cost_choice_and_changed_state_hash": []
+      }
+    },
+    "native_projections": {
+      "replicate-comparison.json": {
+        "historical_report": "/home/aron/Projects/Magic_AI/artifacts/differential/replicate-comparison.json",
+        "historical_sha256": "e675bbe940bbe5dc3c32b99e252cb56d9927f4c6055c7c089719d7f8a6b2a4b0",
+        "matching": 7,
+        "cases": 8
+      },
+      "replicate-authoritative-zones-comparison.json": {
+        "historical_report": "/home/aron/Projects/Magic_AI/artifacts/differential/replicate-authoritative-zones-comparison.json",
+        "historical_sha256": "483e1748d65d4325c55f3f53648ddbaaec93fe7ba925483fdebe2fce4ca7ede3",
+        "matching": 8,
+        "cases": 8
+      },
+      "divided-comparison.json": {
+        "historical_report": "/home/aron/Projects/Magic_AI/artifacts/differential/divided-comparison.json",
+        "historical_sha256": "8ff39cb5c242988ae14e66e78823e5906ea588dabe305e886152d89c40f1262a",
+        "matching": 11,
+        "cases": 11
+      }
+    }
+  },
+  "remaining": [
+    "Casting a copy of a card and its cast-trigger and lifecycle evidence.",
+    "Ability copies, permanent spell copies, copy/control/Class provenance, unsupported faces, granted replicate and broader copy/characteristic interactions.",
+    "Upstream-disabled testGildedDrakeCopyExchange and seven DamageMultiLifelinkTriggerTest originals remain pending.",
+    "Fresh native comparisons for M09 fixtures and interactive desktop acceptance.",
+    "No whole-card or deck qualification."
+  ],
+  "checks": {
+    "build-runner": {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T12:00:42.223811+00:00",
+      "finished": "2026-11-18T12:00:42.312950+00:00",
+      "exit": 0,
+      "log": "build-runner.log",
+      "log_sha256": "8c233a54790c4800d3dd585436af679aa838da259bfdb129412e2d51cdb75cdc"
+    },
+    "card-regression": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-cards",
+        "--test",
+        "replicate",
+        "--test",
+        "divided",
+        "--test",
+        "bauble",
+        "--test",
+        "flow_state",
+        "--test",
+        "trigger_payment",
+        "--test",
+        "cutter",
+        "--test",
+        "talent"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:58:28.457465+00:00",
+      "finished": "2026-11-18T11:58:33.381342+00:00",
+      "exit": 0,
+      "log": "card-regression.log",
+      "log_sha256": "7e90864898e8e2ea12c10aa9e16f5e67a6046a3872250502fb5151a06d9dde18"
+    },
+    "clippy": {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui-tests",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T12:00:14.722161+00:00",
+      "finished": "2026-11-18T12:00:42.201384+00:00",
+      "exit": 0,
+      "log": "clippy.log",
+      "log_sha256": "27d8ba14af014ea3d1dd1164bd2ece479782cfc47a06486ac89d75ec627fa015"
+    },
+    "compare-frozen-fixture": {
+      "argv": [
+        "diff",
+        "-r",
+        "/home/aron/Projects/Magic_AI/artifacts/m09-stack-copy-V3f51M/recordings",
+        "/home/aron/Projects/Magic_AI/artifacts/m09-stack-copy-V3f51M/reproduced-recordings"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T12:01:13.848635+00:00",
+      "finished": "2026-11-18T12:01:13.852974+00:00",
+      "exit": 0,
+      "log": "compare-frozen-fixture.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compare-replays": {
+      "argv": [
+        "env",
+        "PYTHONPATH=/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa/tools",
+        "python",
+        "/home/aron/Projects/Magic_AI/artifacts/m09-stack-copy-V3f51M/compare-replays.py"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T12:01:13.874102+00:00",
+      "finished": "2026-11-18T12:01:21.928765+00:00",
+      "exit": 0,
+      "log": "compare-replays.log",
+      "log_sha256": "2646f7004d0b17a08064833f9066ccf0a08ef675903e2c11ade0446575db8c27"
+    },
+    "core-replay-policy": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-core",
+        "-p",
+        "mtg-replay",
+        "-p",
+        "mtg-policy"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:56:56.751198+00:00",
+      "finished": "2026-11-18T11:58:28.435452+00:00",
+      "exit": 0,
+      "log": "core-replay-policy.log",
+      "log_sha256": "15ebdb9602b70d5a347aa072b4921f562041f428119abd897de2d5c71c471fc0"
+    },
+    "fmt-final": {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:56:46.231581+00:00",
+      "finished": "2026-11-18T11:56:46.933524+00:00",
+      "exit": 0,
+      "log": "fmt-final.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fmt-initial": {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:55:11.305268+00:00",
+      "finished": "2026-11-18T11:55:12.011049+00:00",
+      "exit": 0,
+      "log": "fmt-initial.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fmt-source-final": {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:56:45.424799+00:00",
+      "finished": "2026-11-18T11:56:46.117467+00:00",
+      "exit": 0,
+      "log": "fmt-source-final.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fmt-source-initial": {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:55:10.511474+00:00",
+      "finished": "2026-11-18T11:55:11.211972+00:00",
+      "exit": 0,
+      "log": "fmt-source-initial.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focused-final": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "m09_stack_copy"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:56:46.954621+00:00",
+      "finished": "2026-11-18T11:56:56.727623+00:00",
+      "exit": 0,
+      "log": "focused-final.log",
+      "log_sha256": "6c0fd006fd9191d596f8e743f9da86dcd93bc88d89c770092a8d348e5f6aa8b2"
+    },
+    "focused-initial": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "m09_stack_copy"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:55:12.033524+00:00",
+      "finished": "2026-11-18T11:55:40.031508+00:00",
+      "exit": 0,
+      "log": "focused-initial.log",
+      "log_sha256": "d55a45be28576afb7d38a738444b15a3371efdb0d95e37880a0b358c0961cbd8"
+    },
+    "freeze-fixture": {
+      "argv": [
+        "bash",
+        "-c",
+        "exe=$(sed -nE \"s/.*Running tests\\/m09_stack_copy.rs \\((.*)\\)$/\\1/p\" \"$1/focused-final.log\"); test -x \"$exe\" && cp --reflink=auto \"$exe\" \"$1/m09-stack-copy-test\"",
+        "_",
+        "/home/aron/Projects/Magic_AI/artifacts/m09-stack-copy-V3f51M"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T12:00:42.359710+00:00",
+      "finished": "2026-11-18T12:00:42.365835+00:00",
+      "exit": 0,
+      "log": "freeze-fixture.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "freeze-initial-fixture": {
+      "argv": [
+        "bash",
+        "-c",
+        "exe=$(sed -nE \"s/.*Running tests\\/m09_stack_copy.rs \\((.*)\\)$/\\1/p\" \"$1/focused-initial.log\"); test -x \"$exe\" && cp --reflink=auto \"$exe\" \"$1/m09-stack-copy-initial-test\"",
+        "_",
+        "/home/aron/Projects/Magic_AI/artifacts/m09-stack-copy-V3f51M"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:56:45.396553+00:00",
+      "finished": "2026-11-18T11:56:45.403075+00:00",
+      "exit": 0,
+      "log": "freeze-initial-fixture.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "freeze-runner": {
+      "argv": [
+        "cp",
+        "--reflink=auto",
+        "/home/aron/Projects/Magic_AI/target/debug/mtg-runner",
+        "/home/aron/Projects/Magic_AI/artifacts/m09-stack-copy-V3f51M/mtg-runner"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T12:00:42.334191+00:00",
+      "finished": "2026-11-18T12:00:42.339271+00:00",
+      "exit": 0,
+      "log": "freeze-runner.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen-fixture": {
+      "argv": [
+        "env",
+        "MTG_M09_STACK_COPY_EVIDENCE=/home/aron/Projects/Magic_AI/artifacts/m09-stack-copy-V3f51M/reproduced-recordings",
+        "/home/aron/Projects/Magic_AI/artifacts/m09-stack-copy-V3f51M/m09-stack-copy-test"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T12:01:13.468174+00:00",
+      "finished": "2026-11-18T12:01:13.826472+00:00",
+      "exit": 0,
+      "log": "frozen-fixture.log",
+      "log_sha256": "7d538876b335dde87d5d856b2c9e14c2e75e1ee47c42e6d9bf72374b15968f3e"
+    },
+    "held-final": {
+      "argv": [
+        "bash",
+        "-c",
+        "flock -n \"$1\" true; result=$?; printf \"Concurrent acquisition exit=%s\\n\" \"$result\"; test \"$result\" -eq 1",
+        "_",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:56:46.188243+00:00",
+      "finished": "2026-11-18T11:56:46.190395+00:00",
+      "exit": 0,
+      "log": "held-final.log",
+      "log_sha256": "875d0b0780cf6eacc7a9036e31b9edeb3f35ea4d208bf97aad394a1398b4ddee"
+    },
+    "held-initial": {
+      "argv": [
+        "bash",
+        "-c",
+        "flock -n \"$1\" true; result=$?; printf \"Concurrent acquisition exit=%s\\n\" \"$result\"; test \"$result\" -eq 1",
+        "_",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:55:11.260026+00:00",
+      "finished": "2026-11-18T11:55:11.262279+00:00",
+      "exit": 0,
+      "log": "held-initial.log",
+      "log_sha256": "875d0b0780cf6eacc7a9036e31b9edeb3f35ea4d208bf97aad394a1398b4ddee"
+    },
+    "isolation-final": {
+      "argv": [
+        "bash",
+        "-c",
+        "for variable in DISPLAY WAYLAND_DISPLAY WAYLAND_SOCKET XDG_RUNTIME_DIR; do if [[ -v $variable ]]; then exit 1; fi; printf \"%s unset\\n\" \"$variable\"; done"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:56:46.210758+00:00",
+      "finished": "2026-11-18T11:56:46.212142+00:00",
+      "exit": 0,
+      "log": "isolation-final.log",
+      "log_sha256": "30b32f96b09273e103599a09ea64aa43216140f9924fd26996d052d8a57c2b73"
+    },
+    "isolation-initial": {
+      "argv": [
+        "bash",
+        "-c",
+        "for variable in DISPLAY WAYLAND_DISPLAY WAYLAND_SOCKET XDG_RUNTIME_DIR; do if [[ -v $variable ]]; then exit 1; fi; printf \"%s unset\\n\" \"$variable\"; done"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:55:11.283366+00:00",
+      "finished": "2026-11-18T11:55:11.284796+00:00",
+      "exit": 0,
+      "log": "isolation-initial.log",
+      "log_sha256": "30b32f96b09273e103599a09ea64aa43216140f9924fd26996d052d8a57c2b73"
+    },
+    "pin-inputs-final": {
+      "argv": [
+        "python",
+        "/home/aron/Projects/Magic_AI/artifacts/m09-stack-copy-V3f51M/pin-inputs.py"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:58:34.450278+00:00",
+      "finished": "2026-11-18T11:58:35.470023+00:00",
+      "exit": 0,
+      "log": "pin-inputs-final.log",
+      "log_sha256": "9cbcd51466e16acfe27083cef1222a726c51b80b34ce92ad02912701b73e87d7"
+    },
+    "pin-inputs": {
+      "argv": [
+        "python",
+        "/home/aron/Projects/Magic_AI/artifacts/m09-stack-copy-V3f51M/pin-inputs.py"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:58:17.558566+00:00",
+      "finished": "2026-11-18T11:58:17.609653+00:00",
+      "exit": 1,
+      "log": "pin-inputs.log",
+      "log_sha256": "2c0f99f6b0aaeac5c45e1f04fe21b850598a012aa14f6009d6689e4dcf70f3f0"
+    },
+    "preserve-history": {
+      "argv": [
+        "python",
+        "/home/aron/Projects/Magic_AI/artifacts/m09-stack-copy-V3f51M/preserve-history.py"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:59:08.910538+00:00",
+      "finished": "2026-11-18T11:59:08.939321+00:00",
+      "exit": 0,
+      "log": "preserve-history.log",
+      "log_sha256": "7c4d505cf2af9f89613ee84c99509ad1ea75b47ef753ba1bae393e4d1df12943"
+    },
+    "release-final": {
+      "argv": [
+        "flock",
+        "-n",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "true"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T12:00:42.386498+00:00",
+      "finished": "2026-11-18T12:00:42.388141+00:00",
+      "exit": 0,
+      "log": "release-final.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "release-initial": {
+      "argv": [
+        "flock",
+        "-n",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "true"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:55:40.054174+00:00",
+      "finished": "2026-11-18T11:55:40.055322+00:00",
+      "exit": 0,
+      "log": "release-initial.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runner-regression": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "replicate",
+        "--test",
+        "divided",
+        "--test",
+        "decision_contract",
+        "--test",
+        "self_play",
+        "--test",
+        "entry",
+        "--test",
+        "flash"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:58:33.402979+00:00",
+      "finished": "2026-11-18T12:00:14.696884+00:00",
+      "exit": 0,
+      "log": "runner-regression.log",
+      "log_sha256": "26cbd1e332ed22ff48a5b0b4e4d017536c2615ab25739b241c9f919c8ebced99"
+    },
+    "source-archive": {
+      "argv": [
+        "bash",
+        "-o",
+        "pipefail",
+        "-c",
+        "git archive HEAD Cargo.toml Cargo.lock crates fixtures | gzip -n > \"$M09_EVIDENCE/tested-source.tar.gz\""
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:58:35.552621+00:00",
+      "finished": "2026-11-18T11:58:35.639843+00:00",
+      "exit": 0,
+      "log": "source-archive.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source-identity": {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=fuller",
+        "HEAD"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:58:35.660562+00:00",
+      "finished": "2026-11-18T11:58:35.662468+00:00",
+      "exit": 0,
+      "log": "source-identity.log",
+      "log_sha256": "1045fd32026709858c1f1ab69549bd11e5f304b123b039f91e1d49a08346a862"
+    },
+    "toolchain": {
+      "argv": [
+        "bash",
+        "-c",
+        "rustc -Vv && cargo -V && cargo clippy -V"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:58:35.492439+00:00",
+      "finished": "2026-11-18T11:58:35.530536+00:00",
+      "exit": 0,
+      "log": "toolchain.log",
+      "log_sha256": "119f8236ba2cbe0bc3077560ae13ae7a8ab3e891cc1dc08f0f5d933b7660e347"
+    },
+    "tracked-history": {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "4b4dddd4",
+        "HEAD",
+        "--",
+        "fixtures",
+        "data/references",
+        "docs/m03d",
+        "docs/m05",
+        "docs/m08",
+        "tools/adapters"
+      ],
+      "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-9394b900-d7a622de34608dfa",
+      "started": "2026-11-18T11:58:35.683875+00:00",
+      "finished": "2026-11-18T11:58:35.685510+00:00",
+      "exit": 0,
+      "log": "tracked-history.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
