@@ -1,9 +1,10 @@
-# Resumable development gauntlet
+# Resumable gauntlet
 
 The Rust runner executes game and whole-match jobs through the same persistent
-worker processes and recovery implementation. These are development campaigns
-over controlled fixtures. Production constructed-deck admission, full sideboard
-mechanics and the complete Legacy roster remain unfinished requirements.
+worker processes and recovery implementation. The fixture commands below use
+development admission. The catalog-gated match command uses the same admission
+gate as a catalog-gated live session. The qualified featured catalog and complete
+featured campaign remain dependent on Q02.
 
 ```sh
 cargo build -p mtg-runner
@@ -28,6 +29,19 @@ registration and a fixed observed-card sideboard plan. The smaller
 `forest-creature-matches.json` fixture retains two seeds and four match jobs.
 [Match rules and private decisions](MATCHES.md)
 use the same implementation as the standalone `controlled-match` command.
+
+To run a catalog-gated campaign, supply a play admission catalog with card
+qualification evidence and use a fresh directory:
+
+```sh
+target/debug/mtg-runner qualified-match-gauntlet CONFIG CATALOG DIRECTORY WORKERS WATCHDOG_MS
+target/debug/mtg-runner match-verify RECORDING CATALOG
+```
+
+Both full registered pools must pass Legacy legality, identity, implementation,
+copy/size and runtime support checks before any job starts. This includes cards
+that never appear in a sideboard plan. Workers use the same catalog for execution
+and receipt replay. Resume requires the same parsed catalog and config.
 
 Run the same command and directory again to resume, optionally changing worker
 count or watchdog. Completed jobs undergo ordinary replay verification and a
@@ -63,9 +77,10 @@ concurrent schedulers in the same directory and releases automatically on death.
 
 - Schema-2 `campaign.json` pins the explicit `Game` or `Match` configuration, unique seeds,
   deterministic budgets, compiled executable hash and engine/content hashes.
+  The catalog-gated path uses schema 3 and also pins the supplied catalog.
   Changed inputs or binary require a new directory. Worker count and watchdog are
   intentionally not part of that identity.
-- `recordings/SEED-SEAT.json` contains the ordinary schema-22 canonical recording.
+- `recordings/SEED-SEAT.json` contains the ordinary canonical rules recording.
   It has no worker PID, elapsed time, wall-clock timestamp or scheduling order.
 - Match campaigns use `recordings/SEED-CHOOSER.json` containing a schema-1 complete
   match recording, with all ordinary game traces and private sideboard decisions.
@@ -73,9 +88,8 @@ concurrent schedulers in the same directory and releases automatically on death.
   recording digest, explicitly typed `Game` or `Match` outcome and decision count.
   Match receipts use the same seed/chooser filename as their recordings. Their
   decision count includes all game decisions plus the between-game match choices.
-  Only this receipt
-  establishes completion. Unknown, corrupt, stale or mismatched receipts fail
-  closed; they are not silently replaced or accepted.
+  Only this receipt establishes completion. Unknown, duplicate, corrupt, stale
+  or mismatched receipts fail closed.
 - `attempts/SEED-SEAT-N.json` records worker PID, start time and attempt status.
   These operational records are outside canonical game hashes. Technical failures,
   watchdogs and cancellation never carry a Magic result. A later invocation retries
@@ -87,17 +101,22 @@ individual decisions remain in-process. Worker communication carries job inputs
 and a small response referring to a file digest. The worker verifies deterministic
 self-play before reporting success. The scheduler checks the response's input
 binding, file digest and engine/content identity, publishes the recording, then
-atomically publishes the receipt using file and directory synchronization. A crash
+atomically links the synced receipt into place with a no-replace operation. A crash
 between these publications leaves a retryable job, not a false completion.
 The executable is checked again before returning, including a resume-only run
 that publishes nothing. Replacement during verification is an error. Schema-1
 campaigns remain historical evidence and require their original executable;
 start a new directory when upgrading to this scheduler.
 
-The JSON summary counts completed jobs (including verified resume hits), remaining
-jobs, failures in this invocation and cancellation. Exit status is nonzero for
-cancellation, technical failures or rejected evidence. All historical incidents
-remain in `attempts`, even when a later run finishes every job.
+A campaign summary accounts for each requested job as completed, technically
+failed, cancelled in flight or unstarted. `remaining` is the sum of the last three
+counts. `resumed` counts verified receipt hits within `completed`. `outcomes`
+totals wins by seat and game draws from completed jobs only. Failed or cancelled
+matches contribute zero games, including matches that played some games before
+interruption. Exit status is nonzero for cancellation, technical failures or
+rejected evidence. Rejected invocations, including failed receipt verification,
+return an error. Historical incidents remain in `attempts`, even when a later run
+finishes every job.
 
 ## Verification
 
@@ -112,11 +131,13 @@ interruption, reject altered input/receipt/recording data and a valid recording
 bound to the wrong seed, distinguish budgets/watchdogs from game outcomes, verify
 cancellation and locking, and kill a real supervisor to check worker exit and
 recovery. Resume verification itself is covered by a watchdog test.
-Six match process tests cover the same recovery contract for whole matches,
+Match process tests cover the same recovery contract for whole matches,
 different-chooser record substitution, tampered constituent game history,
 game/match outcome confusion, complete-config changes, executable replacement
 during resume, and preservation of a committed match after killing the supervisor
-while the next match is running.
+while the next match is running. The B02 fixture tests also cover full-pool strict
+admission, catalog changes, per-job accounting and standalone/campaign byte parity
+across fresh repeats, concurrent workers and a partial cancellation/resume.
 
 The last full schema-22 worker campaign checkpoint is under
 `artifacts/gauntlet-profile-games`; controlled complete-match evidence is under
