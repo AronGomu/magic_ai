@@ -7,6 +7,7 @@ Partial primitive: `game/replicate.rs` has bounded replicate copies. Reviews ret
 Status: proposed; missing or partial reusable behavior, not a claim that every branch is absent. Q01 is an audit, not a new runtime failure reproduction. Whole-card acceptance retains these gaps even where the featured mirror has no producer. No card catalogue or decision-contract ownership transfers here.
 
 The [instant and sorcery stack-copy slice](../../docs/m09/STACK_COPY.md) records the implemented boundary, exact validation, and remaining obligations.
+The [permanent-copy provenance slice](../../docs/m09/PERMANENT_COPY.md) records supported entry and in-place copies, control and Class state, and the remaining comparison gaps.
 
 ## Acceptance criteria
 

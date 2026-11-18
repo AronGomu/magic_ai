@@ -1,0 +1,351 @@
+{
+  "ticket": "M09",
+  "base_commit": "a95b4e796eb86aab52efa29c4d1903ba7095687c",
+  "tested_source": {
+    "commit": "900fec907ce6aee70ee6844be5abf57d6009d307",
+    "crates_tree": "366ea1f86775e2b489e06616b56240e69ae234eb",
+    "engine_source_hash": "a07d07dff502631695f7cbc18c565738e252540ea9c2ebc5ff6215c7ce39097e"
+  },
+  "rules_recording_schema": 58,
+  "case_schema": 5,
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/m09-permanent-copy-VvTof5",
+  "artifact_manifest": {
+    "path": "SHA256SUMS",
+    "sha256": "e0fbb289fb6463c9c9f662f54ad5cff4b669a46bf323a706ea72de44480bd101",
+    "bytes": 23621
+  },
+  "fixture_executable": {
+    "path": "final-validation/permanent-copy-test",
+    "sha256": "0eeea3b972e59b503f5dd173a78d2ebaba2d01b663301369dfc382a892069f7f",
+    "bytes": 77648760
+  },
+  "recordings": [
+    {
+      "recording": {
+        "path": "final-validation/recordings/class-copy-and-recopy.json",
+        "sha256": "9f1cdf0fd6173b4884273e9e830189784fc04fdffcbbb374ec9787826a9b29ad",
+        "bytes": 273587
+      },
+      "definitions": {
+        "path": "final-validation/recordings/class-copy-and-recopy-definitions.json",
+        "sha256": "6ea914855ad1ce4bfdce0baddf3dd80bdb4ae8960e3252b202304c657e329b4b",
+        "bytes": 3317
+      },
+      "checkpoints": 25
+    },
+    {
+      "recording": {
+        "path": "final-validation/recordings/copy-source-departs.json",
+        "sha256": "1a2bf17459f24e51d7caab92dd2fd4eb63964346f2ac557ec37a27f0d92b85ea",
+        "bytes": 105486
+      },
+      "definitions": {
+        "path": "final-validation/recordings/copy-source-departs-definitions.json",
+        "sha256": "73ee388d2e6f7b388a12b3d997e5893d743febb89024ae6fa1070ddfabe9d52c",
+        "bytes": 1656
+      },
+      "checkpoints": 11
+    },
+    {
+      "recording": {
+        "path": "final-validation/recordings/copy-template-departs.json",
+        "sha256": "2f76c2bb13d35b5c9fca95b698fd1706f8fc515f2f7cdddbbfbd29cf4af8a56f",
+        "bytes": 105502
+      },
+      "definitions": {
+        "path": "final-validation/recordings/copy-template-departs-definitions.json",
+        "sha256": "73ee388d2e6f7b388a12b3d997e5893d743febb89024ae6fa1070ddfabe9d52c",
+        "bytes": 1656
+      },
+      "checkpoints": 11
+    },
+    {
+      "recording": {
+        "path": "final-validation/recordings/exchanged-permanent-copies-in-place.json",
+        "sha256": "3b4f1aafd489bdd1a7068194bd174d8fc14b5495640ae3dfff67223957e14fe9",
+        "bytes": 586612
+      },
+      "definitions": {
+        "path": "final-validation/recordings/exchanged-permanent-copies-in-place-definitions.json",
+        "sha256": "be4ddfab3b80f51358348cebd4c9066c73a94bde21154704605b05a56ecd2cf4",
+        "bytes": 4513
+      },
+      "checkpoints": 28
+    },
+    {
+      "recording": {
+        "path": "final-validation/recordings/in-place-copy-of-back-face.json",
+        "sha256": "1bf4521487bbe76ab7914febc568ff71a293913584d3ce49678b0b245794c9df",
+        "bytes": 208539
+      },
+      "definitions": {
+        "path": "final-validation/recordings/in-place-copy-of-back-face-definitions.json",
+        "sha256": "ba7412ccf8597fcd832152564485a3e7961f13ef7b5666ecbbffb2ebc6368086",
+        "bytes": 3188
+      },
+      "checkpoints": 17
+    }
+  ],
+  "pinned_inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00"
+  },
+  "headless": {
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XDG_RUNTIME_DIR"
+    ],
+    "desktop_workspace": null,
+    "desktop_input": null,
+    "desktop_validation": "Strict all-target Clippy with mtg-desktop/gui"
+  },
+  "serial_build": {
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "jobs": 1,
+    "released": true
+  },
+  "runs": {
+    "build": {
+      "command": "cargo build --locked --offline -j 1 -p mtg-runner",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/build.log",
+        "sha256": "8c233a54790c4800d3dd585436af679aa838da259bfdb129412e2d51cdb75cdc",
+        "bytes": 72
+      }
+    },
+    "clippy": {
+      "command": "cargo clippy --locked --offline -j 1 --workspace --all-targets --features mtg-desktop/gui -- -D warnings",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/clippy.log",
+        "sha256": "cba4054223d8823d01d05103ca40ed5f87185a913d86ff534bd7f678c24064d1",
+        "bytes": 753
+      }
+    },
+    "compare-history": {
+      "command": "python3 /home/aron/Projects/Magic_AI/artifacts/m09-permanent-copy-VvTof5/compare-history.py /home/aron/Projects/Magic_AI/artifacts/m09-permanent-copy-VvTof5/final-validation /home/aron/Projects/Magic_AI/artifacts/m09-stack-copy-V3f51M/recordings /home/aron/Projects/Magic_AI/artifacts/m09-card-copy-vsr2gY/final-recordings",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/compare-history.log",
+        "sha256": "d0b78a21b7ffd69050a83cbf9fbb6a243709b8aad8dc540294cb9660b67212ff",
+        "bytes": 1879
+      }
+    },
+    "core-entry": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-core --lib game::entries::replacements::tests -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/core-entry.log",
+        "sha256": "f466796f7b70c5daa1e5fecaa611d990d4a967efcbb7163cd660114193bb89f5",
+        "bytes": 515
+      },
+      "tests": {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "fixtures": {
+      "command": "env MTG_M09_PERMANENT_COPY_EVIDENCE=/home/aron/Projects/Magic_AI/artifacts/m09-permanent-copy-VvTof5/final-validation/recordings cargo test --locked --offline -j 1 -p mtg-runner --test m09_permanent_copy -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/fixtures.log",
+        "sha256": "9eebfa14040e9565dfd906537381e1d52736e29d1b42277cb96b0a1d7fc7b9a6",
+        "bytes": 1186
+      },
+      "tests": {
+        "passed": 4,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "fmt": {
+      "command": "cargo fmt --all --check",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/fmt.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "held-probe": {
+      "command": "bash -c if\\ flock\\ -n\\ \\\"\\$1\\\"\\ true\\;\\ then\\ exit\\ 1\\;\\ else\\ test\\ \\\"\\$\\?\\\"\\ -eq\\ 1\\;\\ fi _ /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/held-probe.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "isolation": {
+      "command": "bash -c for\\ var\\ in\\ DISPLAY\\ WAYLAND_DISPLAY\\ WAYLAND_SOCKET\\ XDG_RUNTIME_DIR\\;\\ do\\ \\[\\[\\ \\!\\ -v\\ \\$var\\ \\]\\]\\ \\|\\|\\ exit\\ 1\\;\\ printf\\ \\\"%s\\ unset\\\\n\\\"\\ \\\"\\$var\\\"\\;\\ done",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/isolation.log",
+        "sha256": "30b32f96b09273e103599a09ea64aa43216140f9924fd26996d052d8a57c2b73",
+        "bytes": 79
+      }
+    },
+    "m03d-face": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-replay --test m05_mechanics transformed_and_copied_back_faces_use_object_mana_value -- --exact --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/m03d-face.log",
+        "sha256": "f6109346bb943794e0face63e2fcee593543b54a1d71a139e2c3967c7ed925ca",
+        "bytes": 370
+      },
+      "tests": {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "m05-entry": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-replay --test m05_mechanics copy_and_face_priorities_recheck_control_and_intrinsic_abilities -- --exact --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/m05-entry.log",
+        "sha256": "8258b8923ed62c01948e53e3a07a254a0794f9f069abc1afd9d9bd2acc96fc50",
+        "bytes": 493
+      },
+      "tests": {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "m09-regression": {
+      "command": "env MTG_M09_STACK_COPY_EVIDENCE=/home/aron/Projects/Magic_AI/artifacts/m09-permanent-copy-VvTof5/final-validation/stack-recordings MTG_M09_CARD_COPY_EVIDENCE=/home/aron/Projects/Magic_AI/artifacts/m09-permanent-copy-VvTof5/final-validation/card-recordings cargo test --locked --offline -j 1 -p mtg-runner --test m09_stack_copy --test m09_card_copy --test m08_watchers -- --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/m09-regression.log",
+        "sha256": "dc5f74414f5153859662c523e4915c607bef8c34b32abffa8d37ef8f75767083",
+        "bytes": 2161
+      },
+      "tests": {
+        "passed": 16,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "pins": {
+      "command": "sha256sum Cargo.lock data/rules/MagicCompRules-20261106.txt data/oracle/oracle-cards-20261114220204.jsonl.gz",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/pins.log",
+        "sha256": "9b772ecdea63bc068a5b7c1d8bfa657eb84a18f32fe1da54b4407ee8e4b83498",
+        "bytes": 297
+      }
+    },
+    "release-probe": {
+      "command": "flock -n /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock true",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/release-probe.log",
+        "sha256": "5672bd6b9d019213fab062e7e843f988d0406835fa7c84cbbc40d3359f2640ed",
+        "bytes": 34
+      }
+    },
+    "repeat-compare": {
+      "command": "diff -rq /home/aron/Projects/Magic_AI/artifacts/m09-permanent-copy-VvTof5/final-validation/recordings /home/aron/Projects/Magic_AI/artifacts/m09-permanent-copy-VvTof5/final-validation/repeated-recordings",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/repeat-compare.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "repeat": {
+      "command": "env MTG_M09_PERMANENT_COPY_EVIDENCE=/home/aron/Projects/Magic_AI/artifacts/m09-permanent-copy-VvTof5/final-validation/repeated-recordings /home/aron/Projects/Magic_AI/artifacts/m09-permanent-copy-VvTof5/final-validation/permanent-copy-test --test-threads=1",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/repeat.log",
+        "sha256": "7dca7bbcd38f67e5ee89771d5990b8996aeb6fda4445f39426261fb9992f5627",
+        "bytes": 423
+      },
+      "tests": {
+        "passed": 4,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "source": {
+      "command": "git show -s --format=%H\\ %P HEAD",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/source.log",
+        "sha256": "94fb17434ccd6dfb67c8118318dc59ea1634b03b6deabbd260ffe7d3709c1add",
+        "bytes": 82
+      }
+    },
+    "toolchain": {
+      "command": "bash -c rustc\\ -Vv\\ \\&\\&\\ cargo\\ --version\\ \\&\\&\\ cargo\\ clippy\\ --version",
+      "exit": 0,
+      "log": {
+        "path": "final-validation/toolchain.log",
+        "sha256": "119f8236ba2cbe0bc3077560ae13ae7a8ab3e891cc1dc08f0f5d933b7660e347",
+        "bytes": 304
+      }
+    }
+  },
+  "history": {
+    "prior_stack_recordings_matched": 5,
+    "prior_card_recordings_matched": 6,
+    "recording_header_changes": [
+      "schema",
+      "engine_source_hash"
+    ],
+    "prior_card_session_traces_matched_byte_for_byte": 2,
+    "retained_attempts": [
+      {
+        "stage": "initial in-place fixtures",
+        "exit": 101,
+        "failure": "Copied printed static effect missing its evaluator slot",
+        "log": {
+          "path": "initial-fixture.log",
+          "sha256": "f32661d0ddba3678df00a9d0ae4e848d14e0c0df4e259bcebe4a71e8c0ae1e8d",
+          "bytes": 1669
+        },
+        "fixture_executable": {
+          "path": "initial-fixture-test",
+          "sha256": "a44303e5313dc847e54979211e6f0e241f655af2c8ead437e82db840e999ca44",
+          "bytes": 77273608
+        },
+        "source_patch": {
+          "path": "initial-source.patch",
+          "sha256": "64a18a23fcc678845f0c3405cb905d718270bbc8f7fbd7f8b7269240d862a1f7",
+          "bytes": 13130
+        },
+        "new_core_source": {
+          "path": "initial-permanent-copy.rs",
+          "sha256": "d7074f6a0f58086710d68e93fefe836bf8f1c391e0f7b6d3c69f18ad86f90353",
+          "bytes": 2723
+        },
+        "new_test_source": {
+          "path": "initial-fixture.rs",
+          "sha256": "447fb1843a66ec6c1dfb8cc6ef6cd635fc144b4ff7347a7c80e9de9343c5be0d",
+          "bytes": 21347
+        }
+      },
+      {
+        "stage": "first all-target Clippy",
+        "tested_commit": "0e007d72130c36e2000768a5ad4bf6954072ab65",
+        "failure": "An entry-copy unit fixture used the retired CopiedFace type",
+        "command": "cargo clippy --locked --offline -j 1 --workspace --all-targets --features mtg-desktop/gui -- -D warnings",
+        "exit": 101,
+        "log": {
+          "path": "clippy.log",
+          "sha256": "9427cb332e107fed5a8bf79e7408e318d25e8e410002aab6afff97d3d61b5dc3",
+          "bytes": 1138
+        }
+      }
+    ]
+  },
+  "native_comparison": "Pending",
+  "interactive_desktop_acceptance": "Pending",
+  "qualification_credit": false
+}
