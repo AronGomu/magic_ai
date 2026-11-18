@@ -64,7 +64,8 @@ fn test_catalog(c: &MatchConfig) -> Catalog {
                     Card {
                         oracle_id: Some(format!("test:{name}")),
                         legacy_legal: Some(true),
-                        copy_limit: (name != "Forest").then_some(4),
+                        copy_limit: (!matches!(name.as_str(), "Forest" | "Island" | "Mountain"))
+                            .then_some(4),
                         implementation: Implementation::Validated,
                     },
                 )
@@ -271,6 +272,51 @@ fn qualified_campaign_rejects_every_invalid_registered_pool_before_starting() {
         .contains("B02 Unsupported Fixture: no supported game definition")
     );
     assert!(!dir.exists());
+}
+
+#[test]
+fn featured_campaign_rejects_each_unqualified_card_in_either_registered_pool() {
+    let fixture: matches::Config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/featured-izzet-mirror.json"
+    ))
+    .unwrap();
+    let config = MatchConfig {
+        decks: fixture.setup.decks,
+        plans: fixture.plans,
+        seeds: vec![7],
+        max_games: fixture.max_games,
+        max_decisions: fixture.max_decisions,
+        work_per_decision: fixture.work_per_decision,
+    };
+    for deck in &config.decks {
+        assert_eq!(deck.main.values().sum::<u32>(), 60);
+        assert_eq!(deck.sideboard.values().sum::<u32>(), 15);
+    }
+
+    // This synthetic catalog isolates admission for one missing qualification
+    // at a time. It is used only for rejected runs and is never published.
+    let catalog = test_catalog(&config);
+    assert_eq!(catalog.cards.len(), 32);
+    let temp = Temp::new();
+    let output = temp.0.join("featured-rejected");
+    for name in catalog.cards.keys() {
+        let mut candidate = catalog.clone();
+        candidate.cards.get_mut(name).unwrap().implementation = Implementation::Implemented;
+        let error = gauntlet::run_qualified_matches(
+            config.clone(),
+            candidate,
+            &output,
+            executable(),
+            1,
+            WATCHDOG,
+        )
+        .unwrap_err();
+        assert!(
+            error.contains(&format!("{name}: implementation is not validated")),
+            "{error}"
+        );
+        assert!(!output.exists());
+    }
 }
 
 #[test]
