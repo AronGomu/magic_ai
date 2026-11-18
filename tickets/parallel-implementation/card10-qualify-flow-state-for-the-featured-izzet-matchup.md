@@ -39,6 +39,10 @@ Required cross-card checks: Look at up to three; put one or two (if BOTH instant
 
 Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
 
+## Q02 bounded evidence
+
+See the [CARD03/CARD10 validation record](../../docs/card03-card10/VALIDATION.md) for the authored comparison, ordinary decision and replay checks, and remaining qualification gates.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

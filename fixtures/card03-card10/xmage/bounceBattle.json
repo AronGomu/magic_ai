@@ -1,0 +1,74 @@
+{
+  "target": {
+    "candidates": [
+      "Invasion of Belenon",
+      "Jace Beleren",
+      "Stormchaser\u0027s Talent"
+    ],
+    "selected": "Invasion of Belenon",
+    "controller": "Two",
+    "owner": "Two"
+  },
+  "bounce_on_stack": {
+    "seats": [
+      {
+        "hand": [],
+        "graveyard": [],
+        "library": [
+          "Ponder"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Island|true",
+          "Jace Beleren|false"
+        ]
+      },
+      {
+        "hand": [],
+        "graveyard": [],
+        "library": [
+          "Brainstorm"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Invasion of Belenon|false",
+          "Stormchaser\u0027s Talent|false"
+        ]
+      }
+    ],
+    "stack_size": 1
+  },
+  "fresh_return": true,
+  "final": {
+    "seats": [
+      {
+        "hand": [],
+        "graveyard": [
+          "Boomerang Basics"
+        ],
+        "library": [
+          "Ponder"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Island|true",
+          "Jace Beleren|false"
+        ]
+      },
+      {
+        "hand": [
+          "Invasion of Belenon"
+        ],
+        "graveyard": [],
+        "library": [
+          "Brainstorm"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Stormchaser\u0027s Talent|false"
+        ]
+      }
+    ],
+    "stack_size": 0
+  }
+}

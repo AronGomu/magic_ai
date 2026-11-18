@@ -92,6 +92,26 @@ fn reject_private_library_choices(session: &mut Session<'_>, actor: Player, prom
         Prompt::Resolution(ResolutionPrompt::LookAtLibrary { .. }) => {
             vec![ResolutionChoice::Shuffle { shuffle: true }]
         }
+        Prompt::Resolution(ResolutionPrompt::Keep { cards, count, .. }) => {
+            assert!(*count > 0);
+            assert!(*count <= cards.len());
+            let bottom: Vec<_> = cards[*count..].iter().map(|card| card.id).collect();
+            let mut foreign: Vec<_> = cards[..*count].iter().map(|card| card.id).collect();
+            foreign[0] = ObjectId(u64::MAX);
+            vec![
+                ResolutionChoice::Keep {
+                    hand: vec![],
+                    bottom: bottom.clone(),
+                },
+                ResolutionChoice::Keep {
+                    hand: foreign,
+                    bottom,
+                },
+                ResolutionChoice::Order {
+                    cards: cards.iter().map(|card| card.id).collect(),
+                },
+            ]
+        }
         _ => return,
     };
     let before = session.inspect().unwrap();
@@ -350,6 +370,67 @@ fn featured_private_library_choices_round_trip_for_each_human_seat() {
         );
         assert!(counts.into_iter().all(|count| count > 0));
     }
+}
+
+#[test]
+fn featured_bounce_and_flow_choices_round_trip_for_each_human_seat() {
+    let defs = turn_scenario_definitions();
+    let mut config: Config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/featured-izzet-mirror.json"
+    ))
+    .unwrap();
+    config.setup.seed = 17;
+    let reference = matches::play_development(config, &defs).unwrap();
+    let exports =
+        [Player::One, Player::Two].map(|human| {
+            let (probed, _, _, _) = drive(&reference, human, true);
+            let bytes = serde_json::to_vec(&probed).unwrap();
+            matches::verify(&serde_json::from_slice(&bytes).unwrap(), &defs).unwrap();
+
+            let mut bounce = 0;
+            let mut keep = 0;
+            for event in &probed.events {
+                let Event::Game(game) = event else { continue };
+                for (checkpoint, decision) in game.checkpoints.iter().zip(&game.case.decisions) {
+                    if decision.actor != human {
+                        continue;
+                    }
+                    let view = &checkpoint.observations[human.index()];
+                    let action = match &decision.action {
+                        Action::PayWithManaAbilities { action, .. } => action.as_ref(),
+                        action => action,
+                    };
+                    match action {
+                        Action::Cast { spell, .. }
+                            if view.state.own_hand.iter().any(|card| {
+                                card.id == *spell && card.card == "Boomerang Basics"
+                            }) =>
+                        {
+                            bounce += 1
+                        }
+                        Action::Resolve {
+                            choice: ResolutionChoice::Keep { .. },
+                        } if view.state.public_objects.iter().any(|card| {
+                            card.zone == mtg_core::Zone::Stack && card.card == "Flow State"
+                        }) =>
+                        {
+                            assert!(matches!(
+                                checkpoint.resolution_prompt,
+                                Some(ResolutionPrompt::Keep { .. })
+                            ));
+                            keep += 1;
+                        }
+                        _ => {}
+                    }
+                }
+            }
+            eprintln!(
+                "{human:?} ordinary witnesses: {bounce} bounce casts, {keep} Flow State partitions"
+            );
+            assert!(bounce > 0 && keep > 0);
+            bytes
+        });
+    assert_eq!(exports[0], exports[1]);
 }
 
 #[test]

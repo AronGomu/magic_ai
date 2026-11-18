@@ -1,0 +1,94 @@
+{
+  "flow_on_stack": {
+    "seats": [
+      {
+        "hand": [],
+        "graveyard": [
+          "Daze",
+          "Ponder"
+        ],
+        "library": [],
+        "life": 20,
+        "battlefield": [
+          "Island|true",
+          "Island|true"
+        ]
+      },
+      {
+        "hand": [
+          "Daze"
+        ],
+        "graveyard": [],
+        "library": [
+          "Ponder",
+          "Brainstorm"
+        ],
+        "life": 20,
+        "battlefield": []
+      }
+    ],
+    "stack_size": 1
+  },
+  "after_flow": {
+    "seats": [
+      {
+        "hand": [],
+        "graveyard": [
+          "Daze",
+          "Flow State",
+          "Ponder"
+        ],
+        "library": [],
+        "life": 20,
+        "battlefield": [
+          "Island|true",
+          "Island|true"
+        ]
+      },
+      {
+        "hand": [
+          "Daze"
+        ],
+        "graveyard": [],
+        "library": [
+          "Ponder",
+          "Brainstorm"
+        ],
+        "life": 20,
+        "battlefield": []
+      }
+    ],
+    "stack_size": 0
+  },
+  "final": {
+    "seats": [
+      {
+        "hand": [],
+        "graveyard": [
+          "Daze",
+          "Flow State",
+          "Ponder"
+        ],
+        "library": [],
+        "life": 20,
+        "battlefield": [
+          "Island|true",
+          "Island|true"
+        ]
+      },
+      {
+        "hand": [
+          "Daze"
+        ],
+        "graveyard": [],
+        "library": [
+          "Ponder",
+          "Brainstorm"
+        ],
+        "life": 20,
+        "battlefield": []
+      }
+    ],
+    "stack_size": 0
+  }
+}

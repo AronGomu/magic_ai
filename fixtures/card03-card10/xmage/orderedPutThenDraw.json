@@ -1,0 +1,184 @@
+{
+  "flow_on_stack": {
+    "seats": [
+      {
+        "hand": [
+          "Boomerang Basics"
+        ],
+        "graveyard": [
+          "Lightning Bolt"
+        ],
+        "library": [
+          "Volcanic Island",
+          "Force of Will",
+          "Unholy Heat",
+          "Mountain"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Island|false",
+          "Island|true",
+          "Island|true",
+          "Mishra\u0027s Bauble|false"
+        ]
+      },
+      {
+        "hand": [
+          "Daze"
+        ],
+        "graveyard": [],
+        "library": [
+          "Ponder",
+          "Brainstorm"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Notion Thief|false"
+        ]
+      }
+    ],
+    "stack_size": 1
+  },
+  "keep": {
+    "actor": "One",
+    "cards": [
+      "Volcanic Island",
+      "Force of Will",
+      "Unholy Heat"
+    ],
+    "count": 1
+  },
+  "native_keep_minimum": 1,
+  "after_flow": {
+    "seats": [
+      {
+        "hand": [
+          "Boomerang Basics",
+          "Force of Will"
+        ],
+        "graveyard": [
+          "Flow State",
+          "Lightning Bolt"
+        ],
+        "library": [
+          "Mountain",
+          "Unholy Heat",
+          "Volcanic Island"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Island|false",
+          "Island|true",
+          "Island|true",
+          "Mishra\u0027s Bauble|false"
+        ]
+      },
+      {
+        "hand": [
+          "Daze"
+        ],
+        "graveyard": [],
+        "library": [
+          "Ponder",
+          "Brainstorm"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Notion Thief|false"
+        ]
+      }
+    ],
+    "stack_size": 0
+  },
+  "target": {
+    "candidates": [
+      "Mishra\u0027s Bauble",
+      "Notion Thief"
+    ],
+    "selected": "Mishra\u0027s Bauble",
+    "controller": "One",
+    "owner": "One"
+  },
+  "bounce_on_stack": {
+    "seats": [
+      {
+        "hand": [
+          "Force of Will"
+        ],
+        "graveyard": [
+          "Flow State",
+          "Lightning Bolt"
+        ],
+        "library": [
+          "Mountain",
+          "Unholy Heat",
+          "Volcanic Island"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Mishra\u0027s Bauble|false"
+        ]
+      },
+      {
+        "hand": [
+          "Daze"
+        ],
+        "graveyard": [],
+        "library": [
+          "Ponder",
+          "Brainstorm"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Notion Thief|false"
+        ]
+      }
+    ],
+    "stack_size": 1
+  },
+  "fresh_return": true,
+  "final": {
+    "seats": [
+      {
+        "hand": [
+          "Force of Will",
+          "Mishra\u0027s Bauble"
+        ],
+        "graveyard": [
+          "Boomerang Basics",
+          "Flow State",
+          "Lightning Bolt"
+        ],
+        "library": [
+          "Mountain",
+          "Unholy Heat",
+          "Volcanic Island"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Island|true",
+          "Island|true",
+          "Island|true"
+        ]
+      },
+      {
+        "hand": [
+          "Daze",
+          "Ponder"
+        ],
+        "graveyard": [],
+        "library": [
+          "Brainstorm"
+        ],
+        "life": 20,
+        "battlefield": [
+          "Notion Thief|false"
+        ]
+      }
+    ],
+    "stack_size": 0
+  }
+}

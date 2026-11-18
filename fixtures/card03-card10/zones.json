@@ -1,0 +1,209 @@
+[
+  {
+    "id": "borrowedDelver",
+    "setup": {
+      "active": "One",
+      "life": [20, 20],
+      "objects": [
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Boomerang Basics", "owner": "One", "zone": "Hand"},
+        {"card": "Gilded Drake", "owner": "One", "zone": "Hand"},
+        {"card": "Delver of Secrets", "owner": "Two", "zone": "Battlefield"},
+        {"card": "Ponder", "owner": "One", "zone": "Library"},
+        {"card": "Daze", "owner": "One", "zone": "Library"},
+        {"card": "Brainstorm", "owner": "Two", "zone": "Library"},
+        {"card": "Force of Will", "owner": "Two", "zone": "Library"}
+      ]
+    },
+    "exchange": "Delver of Secrets",
+    "bounce": "Delver of Secrets"
+  },
+  {
+    "id": "borrowedDrake",
+    "setup": {
+      "active": "One",
+      "life": [20, 20],
+      "objects": [
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Boomerang Basics", "owner": "One", "zone": "Hand"},
+        {"card": "Gilded Drake", "owner": "One", "zone": "Hand"},
+        {"card": "Gilded Drake", "owner": "Two", "zone": "Battlefield"},
+        {"card": "Ponder", "owner": "One", "zone": "Library"},
+        {"card": "Daze", "owner": "One", "zone": "Library"},
+        {"card": "Brainstorm", "owner": "Two", "zone": "Library"},
+        {"card": "Force of Will", "owner": "Two", "zone": "Library"}
+      ]
+    },
+    "exchange": "Gilded Drake",
+    "bounce": "Gilded Drake",
+    "bounce_owner": "Two"
+  },
+  {
+    "id": "lostDrake",
+    "setup": {
+      "active": "One",
+      "life": [20, 20],
+      "objects": [
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Boomerang Basics", "owner": "One", "zone": "Hand"},
+        {"card": "Gilded Drake", "owner": "One", "zone": "Hand"},
+        {"card": "Delver of Secrets", "owner": "Two", "zone": "Battlefield"},
+        {"card": "Ponder", "owner": "One", "zone": "Library"},
+        {"card": "Daze", "owner": "One", "zone": "Library"},
+        {"card": "Brainstorm", "owner": "Two", "zone": "Library"},
+        {"card": "Force of Will", "owner": "Two", "zone": "Library"}
+      ]
+    },
+    "exchange": "Delver of Secrets",
+    "bounce": "Gilded Drake"
+  },
+  {
+    "id": "shortEnhanced",
+    "setup": {
+      "active": "One",
+      "life": [20, 20],
+      "objects": [
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Flow State", "owner": "One", "zone": "Hand"},
+        {"card": "Island", "owner": "One", "zone": "Library"},
+        {"card": "Daze", "owner": "Two", "zone": "Hand"},
+        {"card": "Ponder", "owner": "Two", "zone": "Library"},
+        {"card": "Brainstorm", "owner": "Two", "zone": "Library"},
+        {"card": "Daze", "owner": "One", "zone": "Graveyard"},
+        {"card": "Ponder", "owner": "One", "zone": "Graveyard"}
+      ]
+    },
+    "keep": ["Island"],
+    "bottom": []
+  },
+  {
+    "id": "emptyEnhanced",
+    "setup": {
+      "active": "One",
+      "life": [20, 20],
+      "objects": [
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Flow State", "owner": "One", "zone": "Hand"},
+        {"card": "Daze", "owner": "Two", "zone": "Hand"},
+        {"card": "Ponder", "owner": "Two", "zone": "Library"},
+        {"card": "Brainstorm", "owner": "Two", "zone": "Library"},
+        {"card": "Daze", "owner": "One", "zone": "Graveyard"},
+        {"card": "Ponder", "owner": "One", "zone": "Graveyard"}
+      ]
+    },
+    "keep": [],
+    "bottom": []
+  },
+  {
+    "id": "orderedPutThenDraw",
+    "setup": {
+      "active": "One",
+      "life": [20, 20],
+      "objects": [
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Mishra's Bauble", "owner": "One", "zone": "Battlefield"},
+        {"card": "Notion Thief", "owner": "Two", "zone": "Battlefield"},
+        {"card": "Flow State", "owner": "One", "zone": "Hand"},
+        {"card": "Boomerang Basics", "owner": "One", "zone": "Hand"},
+        {"card": "Volcanic Island", "owner": "One", "zone": "Library"},
+        {"card": "Force of Will", "owner": "One", "zone": "Library"},
+        {"card": "Unholy Heat", "owner": "One", "zone": "Library"},
+        {"card": "Mountain", "owner": "One", "zone": "Library"},
+        {"card": "Daze", "owner": "Two", "zone": "Hand"},
+        {"card": "Ponder", "owner": "Two", "zone": "Library"},
+        {"card": "Brainstorm", "owner": "Two", "zone": "Library"},
+        {"card": "Lightning Bolt", "owner": "One", "zone": "Graveyard"}
+      ]
+    },
+    "keep": ["Force of Will"],
+    "bottom": ["Unholy Heat", "Volcanic Island"],
+    "bounce": "Mishra's Bauble"
+  },
+  {
+    "id": "enhancedThree",
+    "setup": {
+      "active": "One",
+      "life": [20, 20],
+      "objects": [
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Flow State", "owner": "One", "zone": "Hand"},
+        {"card": "Island", "owner": "One", "zone": "Library"},
+        {"card": "Daze", "owner": "One", "zone": "Library"},
+        {"card": "Force of Will", "owner": "One", "zone": "Library"},
+        {"card": "Daze", "owner": "Two", "zone": "Hand"},
+        {"card": "Ponder", "owner": "Two", "zone": "Library"},
+        {"card": "Brainstorm", "owner": "Two", "zone": "Library"},
+        {"card": "Lightning Bolt", "owner": "One", "zone": "Graveyard"},
+        {"card": "Ponder", "owner": "One", "zone": "Graveyard"}
+      ]
+    },
+    "keep": ["Island", "Force of Will"],
+    "bottom": ["Daze"]
+  },
+  {
+    "id": "bounceWalker",
+    "setup": {
+      "active": "One",
+      "life": [20, 20],
+      "objects": [
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Boomerang Basics", "owner": "One", "zone": "Hand"},
+        {"card": "Jace Beleren", "owner": "One", "zone": "Battlefield"},
+        {"card": "Invasion of Belenon", "owner": "Two", "zone": "Battlefield"},
+        {"card": "Stormchaser's Talent", "owner": "Two", "zone": "Battlefield"},
+        {"card": "Ponder", "owner": "One", "zone": "Library"},
+        {"card": "Brainstorm", "owner": "Two", "zone": "Library"}
+      ]
+    },
+    "bounce": "Jace Beleren"
+  },
+  {
+    "id": "bounceBattle",
+    "setup": {
+      "active": "One",
+      "life": [20, 20],
+      "objects": [
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Boomerang Basics", "owner": "One", "zone": "Hand"},
+        {"card": "Jace Beleren", "owner": "One", "zone": "Battlefield"},
+        {"card": "Invasion of Belenon", "owner": "Two", "zone": "Battlefield"},
+        {"card": "Stormchaser's Talent", "owner": "Two", "zone": "Battlefield"},
+        {"card": "Ponder", "owner": "One", "zone": "Library"},
+        {"card": "Brainstorm", "owner": "Two", "zone": "Library"}
+      ]
+    },
+    "bounce": "Invasion of Belenon"
+  },
+  {
+    "id": "bounceClass",
+    "setup": {
+      "active": "One",
+      "life": [20, 20],
+      "objects": [
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Island", "owner": "One", "zone": "Battlefield"},
+        {"card": "Stormchaser's Talent", "owner": "One", "zone": "Battlefield"},
+        {"card": "Boomerang Basics", "owner": "One", "zone": "Hand"},
+        {"card": "Daze", "owner": "One", "zone": "Library"},
+        {"card": "Ponder", "owner": "One", "zone": "Graveyard"}
+      ]
+    },
+    "bounce": "Stormchaser's Talent",
+    "class_reentry": "Stormchaser's Talent"
+  }
+]
