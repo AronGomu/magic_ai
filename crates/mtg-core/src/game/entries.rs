@@ -161,7 +161,9 @@ fn suppressed(defs: &Definitions, s: &Snapshot, types: &BTreeSet<CardType>) -> b
             return false;
         };
         abilities.iter().any(|ability| match ability {
-            StaticAbility::Devour { .. }
+            StaticAbility::DamageCantBePrevented
+            | StaticAbility::PreventDamageFromColor(_)
+            | StaticAbility::Devour { .. }
             | StaticAbility::Flash
             | StaticAbility::CantBlock
             | StaticAbility::NamedCardRules { .. }

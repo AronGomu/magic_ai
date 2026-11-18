@@ -1,0 +1,19 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "mtg-replay",
+    "--test",
+    "m05_prevention",
+    "--",
+    "--nocapture"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794975082.2436576,
+  "source_manifest_sha256": "291dd14b4a052e3407611bc1a33f7f0465a00259bafdfbdd24d329bce0884310",
+  "log_sha256": "298fbd59071b1bc479928af97f6c8801fa5cf23fcc9c79e847ca4441a6a24474",
+  "binaries": {
+    "artifacts/m05/interactions-01/binaries/debug/deps/m05_prevention-d9b991f68b6a4556": "bf9e52d3afd60c710c9855484bba53781a39f50881ebdfcd291cd05c5117cec5"
+  }
+}

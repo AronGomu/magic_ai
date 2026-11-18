@@ -186,6 +186,9 @@ mod suppression_tests {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum StaticAbility {
+    DamageCantBePrevented,
+    /// Prevent damage to this permanent from sources of the specified colors.
+    PreventDamageFromColor(Color),
     Devour {
         multiplier: u16,
     },

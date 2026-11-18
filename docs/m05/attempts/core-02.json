@@ -1,0 +1,14 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "mtg-core",
+    "--lib"
+  ],
+  "exit_code": 101,
+  "finished_at": 1794974881.3884392,
+  "source_manifest_sha256": "827fc04f1cbf624c64c20894188522ce0d695dfaba480c04a674e4309625a83a",
+  "log_sha256": "776c0eb8b53255b85e9ba766c8a68ec2b617899195af3bd42e20df57bd850f12",
+  "binaries": {}
+}

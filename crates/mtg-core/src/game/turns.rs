@@ -695,6 +695,7 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     continuous::cleanup(s);
     s.exile_play_permissions.clear();
     s.targeting_grants.clear();
+    s.damage_prevention.clear();
     s.uncounterable_players.clear();
     for object in s.state.objects.values_mut() {
         object.temporary_stats = [0; 2];

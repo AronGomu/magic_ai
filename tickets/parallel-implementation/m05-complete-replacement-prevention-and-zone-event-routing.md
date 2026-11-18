@@ -21,3 +21,13 @@ Status: proposed; missing or partial reusable behavior, not a claim that every b
 ## Blocks
 
 [CARD01](card01-qualify-abrade-for-the-featured-izzet-matchup.md), [CARD02](card02-qualify-bloodstained-mire-for-the-featured-izzet-matchup.md), [CARD03](card03-qualify-boomerang-basics-for-the-featured-izzet-matchup.md), [CARD04](card04-qualify-brainstorm-for-the-featured-izzet-matchup.md), [CARD07](card07-qualify-daze-for-the-featured-izzet-matchup.md), [CARD09](card09-qualify-flooded-strand-for-the-featured-izzet-matchup.md), [CARD10](card10-qualify-flow-state-for-the-featured-izzet-matchup.md), [CARD11](card11-qualify-force-of-negation-for-the-featured-izzet-matchup.md), [CARD12](card12-qualify-force-of-will-for-the-featured-izzet-matchup.md), [CARD14](card14-qualify-hydroblast-for-the-featured-izzet-matchup.md), [CARD17](card17-qualify-lightning-bolt-for-the-featured-izzet-matchup.md), [CARD18](card18-qualify-mishra-s-bauble-for-the-featured-izzet-matchup.md), [CARD19](card19-qualify-misty-rainforest-for-the-featured-izzet-matchup.md), [CARD21](card21-qualify-polluted-delta-for-the-featured-izzet-matchup.md), [CARD22](card22-qualify-ponder-for-the-featured-izzet-matchup.md), [CARD23](card23-qualify-price-of-progress-for-the-featured-izzet-matchup.md), [CARD24](card24-qualify-pyroblast-for-the-featured-izzet-matchup.md), [CARD25](card25-qualify-pyrokinesis-for-the-featured-izzet-matchup.md), [CARD26](card26-qualify-scalding-tarn-for-the-featured-izzet-matchup.md), [CARD27](card27-qualify-stormchaser-s-talent-for-the-featured-izzet-matchup.md), [CARD28](card28-qualify-thundering-falls-for-the-featured-izzet-matchup.md), [CARD30](card30-qualify-unholy-heat-for-the-featured-izzet-matchup.md), [CARD32](card32-qualify-wasteland-for-the-featured-izzet-matchup.md).
+
+## Bounded implementation handoff
+
+A source-aware prevention batch from accepted main `fda13feb` is documented in
+[the M05 report](../../docs/m05/REPORT.md), including an explicit remaining matrix.
+It installs ordinary runtime prevention, real Gideon-zero/Leyline-bypass seams,
+combat damage-result routing and schema-44 replay integration. General replacement
+ordering, draw/zone replacements and regeneration remain open. No acceptance box,
+whole-card/deck qualification, historical seal or original translation credit is
+promoted by this bounded batch. Parent review remains required.

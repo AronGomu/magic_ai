@@ -1,0 +1,42 @@
+{
+  "command": {
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "mtg-desktop",
+      "--no-default-features",
+      "--lib",
+      "--test",
+      "m01_live",
+      "--test",
+      "m02_live",
+      "--test",
+      "m03b_live",
+      "--test",
+      "veil_loyalty_live",
+      "--test",
+      "b01_live"
+    ],
+    "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-3ba17949-e3b508794fe7332c",
+    "started_at": 1794975141.2751722
+  },
+  "outer_exit_code": 143,
+  "reason": "enclosing shell terminated by signal; cause unconfirmed",
+  "complete": [
+    "desktop lib: 7 passed/8 child-only ignored",
+    "b01_live: 1 passed in 318.16 seconds"
+  ],
+  "incomplete": [
+    "m01_live and later selected tests"
+  ],
+  "binaries": {
+    "artifacts/m05/host-02/binaries/mtg_desktop-94b832197f9f6e15": "6c325e07ce97b1636b0c093a4028f9e018a1777037c28c1cd70d3ef38d66ea4b",
+    "artifacts/m05/host-02/binaries/b01_live-ae87d8de9f5a34bd": "7c18be64124496275b2cb1f3a42a983739b807d1d9c1f3bd78fc6ad63594fb20",
+    "artifacts/m05/host-02/binaries/m01_live-5c75f41f639407c9": "237ad39d0ef0f2d0531ad5b819812a31e0a4510ddfc83c5daca7b7cdfec7ba4e",
+    "artifacts/m05/host-02/binaries/m02_live-f7eb22400e80a417": "80e63bf005e9dac76d073831250d1972f069bfcf878c035dda20ded5ea3f6234",
+    "artifacts/m05/host-02/binaries/m03b_live-9a3208d0293ff9d2": "eaf03c8458dacfd88ea3348126f52104446be8de8c4738791f89e03379b29741",
+    "artifacts/m05/host-02/binaries/veil_loyalty_live-1b25d31944b2dbe1": "5a8fff1774b7c7bd417b2a470d9cafdd7507e0482019d32f086fb7d8352c1990",
+    "artifacts/m05/host-02/binaries/mtg-desktop-worker": "3729ef420de5fd5c2f38fd8a76d31cc2bb6b02d2e2047884e4daaadcd17b69fd"
+  }
+}

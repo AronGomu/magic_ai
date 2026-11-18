@@ -1,0 +1,26 @@
+{
+  "adapter_sha256": "06e6f6bca046a2cdd46efe8d4d03ce9436468f66d61892dab8ca143de064a72e",
+  "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+  "command": [
+    "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn",
+    "-B",
+    "-ntp",
+    "-o",
+    "-Dmaven.repo.local=/home/aron/.t3/worktrees/Magic_AI/t3-3ba17949-e3b508794fe7332c/artifacts/m05/native-03/m2",
+    "-pl",
+    "Mage.Tests",
+    "-am",
+    "-Dtest=MagicAiM05Test",
+    "-Dsurefire.failIfNoSpecifiedTests=false",
+    "-Djava.awt.headless=true",
+    "-Dmagicai.output=/home/aron/.t3/worktrees/Magic_AI/t3-3ba17949-e3b508794fe7332c/artifacts/m05/native-03/results",
+    "test"
+  ],
+  "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-3ba17949-e3b508794fe7332c/artifacts/m05/native-03/xmage",
+  "maven_sha256": "f9381d0cb98abaaf9592dae421eddc497e84ed9bfb723b84c111d1350863c3a2",
+  "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+  "toolchains": {
+    "/usr/lib/jvm/java-27-openjdk/bin/java": "8f9be20e940d4e4fec9497a9179b80bbf3e7f1704df7ea77500b0968c024eaca",
+    "/usr/lib/jvm/java-27-openjdk/bin/javac": "f07b2b3074934540fccbf1a8b906fd6f5a6c15f1b20027e918ff5ef62441f66b"
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "base": "fda13febd7fa860b77c62436528968ba31565dc6",
+  "evidence_root": "/home/aron/.t3/worktrees/Magic_AI/t3-3ba17949-e3b508794fe7332c/artifacts/m05",
+  "recording_schema": 44,
+  "final_checks": [
+    "core-03",
+    "regressions-01",
+    "host-01",
+    "interactions-final",
+    "native-clean-03",
+    "comparison-final",
+    "clippy-final",
+    "fmt-check-final",
+    "host-m01-final",
+    "host-m02-final",
+    "host-siege-final",
+    "host-loyalty-final",
+    "shared-final"
+  ],
+  "attempts": {
+    "clippy-final": {
+      "receipt_sha256": "560cfd88de7eaef67e78b0c0fd19c5df2e7d4b09850fe57d3dd36559a820325b",
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "comparison-final": {
+      "receipt_sha256": "471c853256b1a5207ef34df96493f0c8cf6e3bdb5a6ecd964644c423269bd48f",
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "core-01": {
+      "receipt_sha256": "7912266820ac0a3418981f1eeeea801b9720246b857b4480126d824cf3919e40",
+      "exit_code": 101,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "core-02": {
+      "receipt_sha256": "83c044d91df5b2d94fd3912551dcf74a6e5e1699d1f6b1085cc6b260d0d47eda",
+      "exit_code": 101,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "core-03": {
+      "receipt_sha256": "8bbe59d5d15602a6a2308cf5bc12040e0f214b705e791493868343d65ca46c87",
+      "exit_code": 0,
+      "passed": 262,
+      "failed": 0,
+      "ignored": 0
+    },
+    "fmt-01": {
+      "receipt_sha256": "beda2f806b96dba869cf7b785c212b63b5b5d375faa55c2bcd215eb00b6f7bb8",
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "fmt-02": {
+      "receipt_sha256": "93b94dc5c53e6b242da8e7d03f565b2aa08c67f1d02bf4bce83e5d933a42dd64",
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "fmt-03": {
+      "receipt_sha256": "c2ef95d7f4c09a802f6535ea2f567ab1a7b4fbea0240ed15cfdda5907654c7af",
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "fmt-04": {
+      "receipt_sha256": "d9bbc265092e121a8aebab4191df9d4adee2cfc277a9a0a0c8bfa14e78495555",
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "fmt-05": {
+      "receipt_sha256": "9f2b3eea1707d78591f953df2f737e44ee9cfacaa64497f6f2c47b1a795c1af7",
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "fmt-check-final": {
+      "receipt_sha256": "6c1d41eb94b844cb2f8ad80ca512c69b1a100253ea103ddd8bed10fbe025a25e",
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "fmt-final": {
+      "receipt_sha256": "c7bb6e53cdad60687eccaf9f381dbb5a684f64d3e38b5cfcdc65ad90a75a0410",
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "host-01": {
+      "receipt_sha256": "20c38fbabf4310c0456c832da8fa32604c071cefe390cceb0bf935f0f86e337b",
+      "exit_code": 0,
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    },
+    "host-loyalty-final": {
+      "receipt_sha256": "49a2e3f5f413278a2d9af275e4e0260e9a6efd5eacb6f65794e2127a2398beb6",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    "host-m01-final": {
+      "receipt_sha256": "867aee8c365a3a8c3f55324ec49c9da104cf7c06a2eeffc987c980a4042de4cd",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    "host-m02-final": {
+      "receipt_sha256": "1d99191500b388d862b4a3c8b2b18891b34f045e2ec2e68c7297fec3481d68ea",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    "host-siege-final": {
+      "receipt_sha256": "e657ef0661ff0db402b6dee323854e429361a15d359a4de2a55de8d7a84f2e6f",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    "interactions-01": {
+      "receipt_sha256": "2c2a4833173a544a8d39ec064e0d9bbda28ee3253116c87e1628d92abe0e8871",
+      "exit_code": 0,
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    },
+    "interactions-final": {
+      "receipt_sha256": "dd46a22bec3e6706d9999a80c01995124869d0e6ff74b89d34720f371404992b",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0
+    },
+    "native": {
+      "receipt_sha256": "8f16c9bc35b94066e1f4d05e81bc01353aa4e1602f755f9e2fa45b99dfb89dda",
+      "exit_code": 1,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "native-02": {
+      "receipt_sha256": "d985096d3783607c18ccf816255d2f35b9f081ca80ff406e68cdaf4910898481",
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "native-03": {
+      "receipt_sha256": "199cd4af2fc221324329ae65af9c953ed7309f0df6566044340d7ee964235b99",
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "native-clean-03": {
+      "receipt_sha256": "761783469f396367d8d437752f9cfa8e0973da1502ca68fb0987c8d9914ed8ca",
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "regressions-01": {
+      "receipt_sha256": "332b6fdb1f2df29a82f57c234454e8ca4a297fc3bd83b46d5c407f781d7c2173",
+      "exit_code": 0,
+      "passed": 508,
+      "failed": 0,
+      "ignored": 0
+    },
+    "replay-01": {
+      "receipt_sha256": "b7cb800052060cb8fedb825c7d11736eb9e9932cd8c4d591b1672b8c36dfd3e9",
+      "exit_code": 101,
+      "passed": 0,
+      "failed": 1,
+      "ignored": 0
+    },
+    "replay-02": {
+      "receipt_sha256": "557a92dccbec456170a6ab835afd474caa8fa5180c66011118162b5e66a0d1af",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    "shared-final": {
+      "receipt_sha256": "2e9ab096affe602a94e0e720596a0f5ba9cd387601b9c2b0272f39becec08785",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    "tooling-01": {
+      "receipt_sha256": "f7f373daa62e8ad266831b5ab562cc7b49ba907d45eeb884ebb3708c8e243d56",
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "tooling-final": {
+      "receipt_sha256": "f69f29f596612a3a80f925a4127b15ff929c183bbeb5699abe2193b73d5bb399",
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "interrupted_attempt": {
+    "name": "host-02",
+    "receipt_sha256": "0b946e37a6e8b88ac77b4e078dd421fe8e56358635a3f6afb584c112bba8213a",
+    "b01_passed": true
+  },
+  "comparison_sha256": "71bee1387d1904621ab366229bea098aad247962fecd3cb039103c57f54be34d",
+  "pins_sha256": "d782d004f859a708ca0f1691628382d22d3c7ff8b87f42a2191a6e6d4e9c3b20",
+  "source_manifest_sha256": "5fa240317b1228445518aab45963a982f771417cc894480a31e2573037114a48",
+  "runtime_output_environment": {
+    "MAGIC_M05_OUTPUT": "/home/aron/.t3/worktrees/Magic_AI/t3-3ba17949-e3b508794fe7332c/artifacts/m05/runtime-final"
+  },
+  "build_released": true,
+  "owned_processes": [],
+  "no_agents": true,
+  "no_remote_or_merge": true,
+  "review": "self-reviewed; parent review pending",
+  "full_ticket_closed": false,
+  "card_qualification_credit": 0,
+  "original_translation_credit": 0,
+  "release_receipt_sha256": "1618bdc64d107dfefd73b0b5431eb93925e6f46a90a782c89a9f4b889b11af4a"
+}

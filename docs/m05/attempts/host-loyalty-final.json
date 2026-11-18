@@ -1,0 +1,17 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "mtg-runner",
+    "--test",
+    "veil_loyalty_session"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794976373.4967747,
+  "source_manifest_sha256": "95b316b0254b7ee105fff556905ed9d1e872898dd527052fae21e2dffae94943",
+  "log_sha256": "1799aa3e097a1331db7e8c71808988846acb4ce40fcfe9052e700e0df948560c",
+  "binaries": {
+    "artifacts/m05/host-loyalty-final/binaries/debug/deps/veil_loyalty_session-70d4f43ef4a761f3": "9875f4ec8feaab41d7738585df517d73a64ef7bac02e4a3db1c74bf8728440e8"
+  }
+}

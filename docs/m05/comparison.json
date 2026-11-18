@@ -1,0 +1,29 @@
+{
+  "comparisons": 24,
+  "negatives": [
+    {
+      "mutation": "native-damage",
+      "rejected": "One-true/afterBolt: {'creature': True, 'damage': 3, 'loyalty': 3, 'power': 6, 'toughness': 6} != {'creature': True, 'damage': 0, 'loyalty': 3, 'power': 6, 'toughness': 6}"
+    },
+    {
+      "mutation": "rust-loyalty",
+      "rejected": "One-true/afterBolt: {'creature': True, 'damage': 3, 'loyalty': 6, 'power': 6, 'toughness': 6} != {'creature': True, 'damage': 3, 'loyalty': 3, 'power': 6, 'toughness': 6}"
+    },
+    {
+      "mutation": "schema",
+      "rejected": "schema"
+    },
+    {
+      "mutation": "native-result-bytes",
+      "rejected": "manifest mismatch"
+    }
+  ],
+  "native_receipt_sha256": "199cd4af2fc221324329ae65af9c953ed7309f0df6566044340d7ee964235b99",
+  "rust_records": {
+    "One-true": "3f15a048844932f9d1efcc3d29a72130769ceb7d70bfc51adf35a293143b4cd5",
+    "One-false": "b3ac5d225f70face9e6c7ab2cfd42f02693aa18b30ef18ff86cfa35e622a86d5",
+    "Two-true": "e731d924c125d61e50e435662e426f1bcf7a5ce34092837807fc9215297b523d",
+    "Two-false": "200708e065fcccc6b49373284fd24ec8325ba03e7ea4ff0f862169b210233ea9"
+  },
+  "claim": "bounded companion only; no original translation/card qualification"
+}

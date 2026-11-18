@@ -1,0 +1,13 @@
+{
+  "command": [
+    "python",
+    "tools/m05_native.py",
+    "native-03",
+    "--clean"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794975642.888206,
+  "source_manifest_sha256": "d954ee597435cdef1d313b97525725a3c5ea5fa3b4b58a3e1df149ca5b91cc2c",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "binaries": {}
+}

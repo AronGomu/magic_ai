@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "py_compile",
+    "tools/m05_attempt.py",
+    "tools/m05_freeze.py",
+    "tools/m05_native.py",
+    "tools/m05_receipt.py",
+    "tools/verify_m05.py"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794976400.2032824,
+  "source_manifest_sha256": "ebba0866cbd4f363d7db71fe98e091c13229cf54c2f07a5b1a3d7c63fbbbe6d6",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "binaries": {
+    "artifacts/m05/tooling-final/binaries/debug/deps/decision_contract-227a73f8ba3ea792": "d1c898222de40c22fab9ad54b575824a1c81aa8abb386ea4dcaaaa5e389febdb"
+  }
+}

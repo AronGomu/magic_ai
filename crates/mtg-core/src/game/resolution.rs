@@ -11,6 +11,8 @@ pub enum SpellTiming {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Instruction {
+    /// Fixed source identity; prevention lasts through this turn's cleanup.
+    PreventDamageToSourceUntilEndOfTurn,
     ContinuousEffect {
         selection: continuous::Selection,
         changes: Vec<layers::Change>,
@@ -761,6 +763,15 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
         continuous::refresh(defs, s)?;
         let actor = s.resolving.as_ref().unwrap().spell.controller;
         let pending = match s.resolving.as_mut().unwrap().instructions.pop_front() {
+            Some(Instruction::PreventDamageToSourceUntilEndOfTurn) => {
+                let spell = &s.resolving.as_ref().unwrap().spell;
+                let source = spell.kind.source().unwrap_or(spell.object);
+                s.damage_prevention.push(DamagePrevention {
+                    target: Target::Object(source),
+                    from_colors: None,
+                });
+                None
+            }
             Some(Instruction::ContinuousEffect {
                 selection,
                 changes,
@@ -855,7 +866,9 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::Damage { target, amount }) => {
                 if legal_target(defs, &s.state, target) {
-                    deal_damage(defs, s, target, u32::from(amount))?;
+                    let source =
+                        prevention::Source::spell(defs, s, &s.resolving.as_ref().unwrap().spell);
+                    deal_damage(defs, s, &source, target, u32::from(amount))?;
                 }
                 None
             }
@@ -1029,9 +1042,17 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     }
                 }
                 // One instruction: no intermediate choice, trigger stacking or SBA.
-                // Source-dependent prevention/replacement effects remain unsupported.
+                // All recipients share the resolving source and finish before SBAs.
+                let source =
+                    prevention::Source::spell(defs, s, &s.resolving.as_ref().unwrap().spell);
                 for player in [Player::One, Player::Two] {
-                    deal_damage(defs, s, Target::Player(player), amounts[player.index()])?;
+                    deal_damage(
+                        defs,
+                        s,
+                        &source,
+                        Target::Player(player),
+                        amounts[player.index()],
+                    )?;
                 }
                 None
             }

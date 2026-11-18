@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "log_sha256": "a8e260db1bc4572c8c8432bb5d55e7c10f970ef8bd91ae3181bc028e9f8a83de",
+  "results": {
+    "bypass.json": "8c138379082366daea5cabd652961d11998c57451ae70ae2d9527df760278711",
+    "prevent.json": "4e7debf519c95cc18ca909d05279b105fe2f3b8bb768a37f2793875b15108434"
+  },
+  "sources_unchanged": true
+}

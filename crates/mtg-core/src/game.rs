@@ -21,6 +21,8 @@ mod targeting;
 pub use targeting::{TargetingGrant, TargetingRestriction};
 mod definitions;
 mod destruction;
+mod prevention;
+pub use prevention::DamagePrevention;
 mod life;
 mod permissions;
 mod phase_triggers;
@@ -483,6 +485,8 @@ pub enum Progress {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Snapshot {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    damage_prevention: Vec<DamagePrevention>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     loyalty_used: BTreeSet<ObjectId>,
     /// Public cast-time colors per caster; independent of later object identity/control.
@@ -528,6 +532,8 @@ pub struct Snapshot {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct View {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub damage_prevention: Vec<DamagePrevention>,
     /// Current characteristics visible to this viewer, never opponent hidden zones.
     #[serde(default)]
     pub characteristics: BTreeMap<ObjectId, layers::Characteristics>,
@@ -872,6 +878,7 @@ impl<'a> Game<'a> {
         let mut game = Self {
             definitions,
             snapshot: Snapshot {
+                damage_prevention: vec![],
                 loyalty_used: BTreeSet::new(),
                 battle_protectors: BTreeMap::new(),
                 transformed_fronts: BTreeMap::new(),
@@ -911,6 +918,7 @@ impl<'a> Game<'a> {
     }
     pub fn observe(&self, actor: Player) -> View {
         View {
+            damage_prevention: self.snapshot.damage_prevention.clone(),
             characteristics: continuous::visible(self.definitions, &self.snapshot.state, actor),
             loyalty_used: self.snapshot.loyalty_used.clone(),
             battles: siege::visible(self.definitions, &self.snapshot),
@@ -1528,10 +1536,30 @@ impl<'a> Game<'a> {
                                         unreachable!("handled by resumable resolution")
                                     }
                                     Effect::Damage { amount } => {
-                                        deal_damage(self.definitions, s, target, u32::from(amount))?
+                                        deal_damage(
+                                            self.definitions,
+                                            s,
+                                            &prevention::Source::spell(
+                                                self.definitions,
+                                                s,
+                                                &resolving_spell,
+                                            ),
+                                            target,
+                                            u32::from(amount),
+                                        )?;
                                     }
                                     Effect::DamageCreature { amount } => {
-                                        deal_damage(self.definitions, s, target, u32::from(amount))?
+                                        deal_damage(
+                                            self.definitions,
+                                            s,
+                                            &prevention::Source::spell(
+                                                self.definitions,
+                                                s,
+                                                &resolving_spell,
+                                            ),
+                                            target,
+                                            u32::from(amount),
+                                        )?;
                                     }
                                     Effect::DestroyArtifact
                                     | Effect::DestroyIfColor { .. }
@@ -1577,6 +1605,11 @@ impl<'a> Game<'a> {
                                         deal_damage(
                                             self.definitions,
                                             s,
+                                            &prevention::Source::spell(
+                                                self.definitions,
+                                                s,
+                                                &resolving_spell,
+                                            ),
                                             target,
                                             u32::from(damage),
                                         )?;
@@ -1659,7 +1692,13 @@ impl<'a> Game<'a> {
                             return Err(Error::PendingDecision);
                         }
                         SpellKind::DividedCreatureDamage { assignments } => {
-                            divided::resolve(self.definitions, s, &targeting_source, &assignments)?;
+                            divided::resolve(
+                                self.definitions,
+                                s,
+                                &targeting_source,
+                                &prevention::Source::spell(self.definitions, s, &resolving_spell),
+                                &assignments,
+                            )?;
                             zones::move_object(self.definitions, s, spell.object, Zone::Graveyard)?;
                         }
                         SpellKind::Creature | SpellKind::Permanent => {
@@ -1845,11 +1884,12 @@ fn state_based_actions(definitions: &Definitions, s: &mut Snapshot) -> Result<bo
 fn deal_damage(
     defs: &Definitions,
     s: &mut Snapshot,
+    source: &prevention::Source,
     target: Target,
     amount: u32,
-) -> Result<(), Error> {
-    if amount == 0 {
-        return Ok(());
+) -> Result<u32, Error> {
+    if amount == 0 || prevention::prevents(defs, s, source, target) {
+        return Ok(0);
     }
     match target {
         Target::Player(player) => {
@@ -1883,7 +1923,7 @@ fn deal_damage(
             }
         }
     }
-    Ok(())
+    Ok(amount)
 }
 fn validate_payment(
     cost: &ManaCost,
