@@ -1,0 +1,187 @@
+{
+  "scope": "Q02/M05 project-original opponent search prohibition and one on-stack removal response",
+  "initial_main": "7b6c89c78ad1197e9d5437b5c591a0b41c44f046",
+  "final_rust_main": "29183cd1095a02f9d3f5d07ffaeedbf905cd272a",
+  "final_rust_base_crates_tree": "0f94a224cdb1dd0c7218b93f98da3e551195b499",
+  "includes": [
+    "80b14a8be1aae123288ede2304d5b6849aa954df",
+    "c2e7a241cf738828ffbfe2749612fec1a1788161"
+  ],
+  "source_inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "fixtures/featured-fetch/search.json": "d8803b3a36444165bd44ec90ce4c9ed41a4d58a2ff3609efeec2dfe90c6e18e6",
+    "fixtures/featured-fetch/prohibition.json": "8b18e5c555dcc3b76ddb95502e6f3934f0d4ddb64b641f49790e23b02d6601fb",
+    "crates/mtg-runner/tests/featured_fetch.rs": "51ced19da477eca14cf5c308a4a098284e2d460fdb058a2cf92477e5568a1a2a",
+    "crates/mtg-runner/tests/common/library_search.rs": "7bc2f29e5a0d3e92c6860afabce05a14ed5938d3d155bd155d976b64cc70b68c",
+    "tools/featured-fetch/run-native.sh": "77b9cba32cd90603a8e900f0d9ca754636fc3ebbde3b416e3b454c18c0c5da03",
+    "tools/featured-fetch/compare.py": "64f0d654fec34cf7c734c9f82445ba4a3f6716710892b25d01cf0148b8e65795",
+    "tools/featured-fetch/compare-prohibition.py": "5ec87669d7f346db580cf9428cbc8c8298cb542390098e9081c173020b11a197",
+    "tools/featured-fetch/xmage/MagicAiForbiddenFetchTest.java": "224192819ecaf5458206aa726d1f59bcf7f087651402b24790e0bcfd1d7f9f9a",
+    "tools/featured-fetch/forge/MagicAiForbiddenFetchTest.java": "2acfaf08784c4d4b488c1df333cc41d27fcb48636d73881039095296b781008a"
+  },
+  "historical_inputs_sha256": {
+    "docs/featured-fetch/receipt.json": "418d4337d2d17a126dbb5057cf42fb02e8c50bd05f11a261f71bd153341551fa",
+    "docs/featured-fetch/search-prohibition-integration.json": "a72657b65e26606a862c2eec75cd354a5c5f3bdc5dfe47347c24a4b5ecfe8342",
+    "fixtures/featured-fetch/search.json": "d8803b3a36444165bd44ec90ce4c9ed41a4d58a2ff3609efeec2dfe90c6e18e6",
+    "tools/featured-fetch/xmage/MagicAiFeaturedFetchTest.java": "a4b8e927b8693ba27f17e45a50ca28ce9bc3cabee329c7a9143510ff5282de4d",
+    "tools/featured-fetch/forge/MagicAiFeaturedFetchTest.java": "c53502f00c786db08e6f8c6325c0a0fcc184204531818b4810232598b76760e0"
+  },
+  "isolation": {
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "java_awt_headless": true,
+    "desktop_workspace_or_global_input_used": false,
+    "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "lock_reacquisition_exit": 0,
+    "native": "Separate fresh git archives, per-attempt Maven repository copies and JVM user homes",
+    "rust": "Copied Cargo registry, fresh final target, no incrementals, debug level zero"
+  },
+  "toolchains": {
+    "java": "openjdk version \"27\" 2026-09-15",
+    "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "native": {
+    "xmage": {
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "attempt": "xmage-attempt-1",
+      "command": "tools/featured-fetch/run-native.sh --prohibition /home/aron/Projects/Magic_AI/artifacts/forbidden-fetch-fBKMjN/xmage-attempt-1 xmage",
+      "maven_exit": 0,
+      "suite": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lock_acquisition": "Acquired /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock at 2026-11-18T20:14:05Z"
+    },
+    "forge": {
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "attempt": "forge-attempt-1",
+      "command": "tools/featured-fetch/run-native.sh --prohibition /home/aron/Projects/Magic_AI/artifacts/forbidden-fetch-fBKMjN/forge-attempt-1 forge",
+      "maven_exit": 0,
+      "suite": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lock_acquisition": "Acquired /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock at 2026-11-18T20:15:41Z"
+    }
+  },
+  "rust": {
+    "command": "cargo test --locked --offline -p mtg-runner --test featured_fetch -p mtg-replay --test m05_mechanics",
+    "exit": 0,
+    "passed_by_suite": {
+      "featured_fetch": 11,
+      "mtg-replay/m05_mechanics": 16,
+      "mtg-runner/m05_mechanics": 5
+    },
+    "replay_schema": 59,
+    "engine_source_hash": "ea13d2e8ff434fad11aac8f281776e6f3f1bc28ef384e2536f8b534e0308e83a",
+    "definitions_content_hash": "2daa125db9152c9b1e0917c53f8ebf0b9cd252bdc6330c6b7dbf45f3dc1ab88b",
+    "verified_recordings": 6,
+    "earlier_projection_comparison_identical": true,
+    "failed_build_attempts": [
+      {
+        "log": "rust-attempt-1.log",
+        "exit": 101,
+        "diagnostic": "E0425: Observation type missing in harness"
+      },
+      {
+        "log": "rust-attempt-2.log",
+        "exit": 101,
+        "diagnostic": "E0609: Observation has no state field, changed harness to use game::View"
+      },
+      {
+        "log": "rust-attempt-3.log",
+        "exit": 101,
+        "diagnostic": "E0277: String could not be compared with &String, used &str for graveyard assertions"
+      }
+    ]
+  },
+  "comparison": {
+    "shared_checkpoints_agreed_in_all_engines": 6,
+    "native_callback_difference": "Forge observes one empty callback with no delayed reveal and zero searches in each blocked case, XMage does not invoke a library-target callback.",
+    "historical_projections_still_accepted": 10,
+    "negative_checks": {
+      "negative-fixture.log": "Rejects modified overlay bytes",
+      "negative-reveal.log": "Rejects a delayed reveal in the blocked Forge callback",
+      "negative-shuffle.log": "Rejects a missing mandatory shuffle"
+    },
+    "committed_comparison_sha256": "8dc08041bcd69acfb34629c76701df55eb7ccc2ed0c09d100eeb74d417ffabf2",
+    "qualification_promotion": false
+  },
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/forbidden-fetch-fBKMjN",
+  "artifact_sha256": {
+    "comparison-attempt-1.json": "939e99c4414a1fe371f5af5eb03c53452a1a9933488a1fab0f5825d821c6e5a5",
+    "comparison-final.json": "8dc08041bcd69acfb34629c76701df55eb7ccc2ed0c09d100eeb74d417ffabf2",
+    "comparison.json": "8dc08041bcd69acfb34629c76701df55eb7ccc2ed0c09d100eeb74d417ffabf2",
+    "fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "forge-attempt-1/build-lock.log": "1892b2d2c12970963828bfacace4f9bad23d17862a3cebac8669591a02b54020",
+    "forge-attempt-1/forge/CARD02-blocked.json": "77fbaf29be6c4a009ca80239f8e5719a9a296368770819a9f7020f4b23510b7d",
+    "forge-attempt-1/forge/CARD09-blocked.json": "d74169a68e197e3a1256e68d5df2e31371f25b598d960d7374271918001928e2",
+    "forge-attempt-1/forge/CARD09-reopen.json": "34481ab8ad2f57a2df336a165a5763baf7c1e53b925fdf1dd35955fe43d1a12d",
+    "forge-attempt-1/forge/CARD19-blocked.json": "2a8ea867bedfab6ecc0f96bdc41cfdde9df0b463f534cf01848880af05a298de",
+    "forge-attempt-1/forge/CARD21-blocked.json": "d9e46c5f40732bfad1414f1a1861b37facc94946c0c037c553d3e14c9dccb87a",
+    "forge-attempt-1/forge/CARD26-blocked.json": "826a1df6c438cf256be6dec87d3e129a112ac1759a027f6d54fcc1ebb1f46411",
+    "forge-attempt-1/forge-inputs.sha256": "d6f1927fb267d79cf8cb3b7c9929d6c26c8185a077fcf695e055b457c39c1fa6",
+    "forge-attempt-1/forge.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "forge-attempt-1/forge.log": "ff28271bff532010a001fa87fa2faff004e4b09a24297d9ba35547719460ed2b",
+    "forge-attempt-1/forge.revision": "ed7ed56ecb0f1eb58338de7066fbc09f9c5e69398fedae3f8a569b41cfdb3586",
+    "forge-attempt-1/forge.xml": "cdff818e32578650a7294afb9bd557053042580693a17018ad345fc3670b9a76",
+    "forge-attempt-1/input.json": "d8803b3a36444165bd44ec90ce4c9ed41a4d58a2ff3609efeec2dfe90c6e18e6",
+    "forge-attempt-1/prohibition.json": "8b18e5c555dcc3b76ddb95502e6f3934f0d4ddb64b641f49790e23b02d6601fb",
+    "forge-attempt-1/prohibition.sha256": "1c6e3eeda8203e179e18a48bcf4dabb6036490a3720e0e1e33688e603c441b8f",
+    "historical-comparison.log": "9c282c648fbfc7d017362617f0f9d046413e30021c8553f287c215518862c17e",
+    "lock-release.log": "7c9dfd72462475d252e1dd46cb5fde840680d3a1e14fdf08c0e58069bb8833f3",
+    "negative-fixture.log": "1c21a3e58eaebf2e03d817b2ad50fd5f9cc725c6548c65e54bca5a4182548ca1",
+    "negative-reveal.log": "05662e1d4de7ae1fb4f542c079ccf37d5569facd2d61964fd129d43a1d7859fc",
+    "negative-shuffle.log": "cbfafae9077659bb9af3fb25dc248581856129517ac84d0b3d6a24f76b5849f7",
+    "rust-attempt-1.log": "36c04b03f2c5a9d307612839d655478abc404e8e9a01fbdd0ecb05d8af5d8e2c",
+    "rust-attempt-2.log": "5dde122f0a764e19370cca5a283df0e39ca666109cdfb629592b9d1740569c98",
+    "rust-attempt-3.log": "13fdb491f8fea2f5b4d38ef60d08ee0e35b0f0460c4fc463f161dd57d26e9b53",
+    "rust-attempt-4.log": "bbaba9f93177f37e6e982e9c3c518095af01718d2bae9d428325611ebf0c7add",
+    "rust-final/CARD02-blocked.json": "73687d1bfcd2ca5b7a03962a79d5d6b4ae6f35861ddf76b0d3ff4adb26bb002c",
+    "rust-final/CARD02-blocked.recording.json": "a8eef823ca9d746bc73fce4172ed677ab08199481d43853c5d365a19ac489bcd",
+    "rust-final/CARD09-blocked.json": "5bbc5cc94cddab031d98227558245f2a18292a4c609f8233601030a88f7d96a8",
+    "rust-final/CARD09-blocked.recording.json": "7f037f09b3f101d764b76ba9d49c04392fe4db5eb1de8af47b574832c303f394",
+    "rust-final/CARD09-reopen.json": "594fd4ad963980faca669e2a4530519e1ee851cc682a099b85f82c993275e521",
+    "rust-final/CARD09-reopen.recording.json": "4af795c36f5caa7aae9e01abbef646f37a3d2933e192e3dd93878c79637763c4",
+    "rust-final/CARD19-blocked.json": "98cbe114bcfcf24ad7b35ed3599e1114a70ebade1f8beeeddc20882b6373f25f",
+    "rust-final/CARD19-blocked.recording.json": "7dc3b8a72143470209f7bfcd421588d077de7e0c0bc83c560092c7f21ee15bc2",
+    "rust-final/CARD21-blocked.json": "4b765688313871ac214168578f0b9ac24d52919d0c065d22cf57fe4b7605f8bc",
+    "rust-final/CARD21-blocked.recording.json": "631545bd8f69dba11ce9783bcb6c7b7edd9791763b90a448ee0952b0354d6c02",
+    "rust-final/CARD26-blocked.json": "aa0fee505644c99e27f009cb79fd7555ab32e36d780541c6ab36c62952bdedda",
+    "rust-final/CARD26-blocked.recording.json": "80e178e4686254d1943cb78370d640d94213ee8eea51f8e9b03c48629af4de9e",
+    "rust-final-build-lock.log": "9ef84260c31f23ec660c6529a7ceb32499d471f3599497f03a69657a418adb51",
+    "rust-final.log": "eecd8061357655bf644f3e65590d035b556986e9442ae0171609ba6a0168e6e8",
+    "source-base.revision": "6aded7900152f3519e484c6d4e83fc9e1de505ac8364be2a27c06beb99fe6cc1",
+    "target-final/debug/deps/featured_fetch-e74bab77973c7386": "bfa61ad6599820d12b5c249d0f6eb21ccade3b27f9ecf0da0e02bc5679aca6ea",
+    "target-final/debug/deps/m05_mechanics-204c90728f2cffd0": "52a14cafb72d4fe9575970f7536fb4107e310b9e4ce89cd894a856636b08683f",
+    "target-final/debug/deps/m05_mechanics-f7b756e0093c8781": "bafa14889c050cec8c39cde06fa4402659d7cd1b08627285bbfa5951db026054",
+    "xmage-attempt-1/build-lock.log": "72792e78eb66a10dc27d467d9bba4d335db1f8df4162fd5e3f05ce040d7d09a1",
+    "xmage-attempt-1/input.json": "d8803b3a36444165bd44ec90ce4c9ed41a4d58a2ff3609efeec2dfe90c6e18e6",
+    "xmage-attempt-1/prohibition.json": "8b18e5c555dcc3b76ddb95502e6f3934f0d4ddb64b641f49790e23b02d6601fb",
+    "xmage-attempt-1/prohibition.sha256": "dd68c174033b11564d328644a017a7f133544c14ffb588d16214a3b9027a349c",
+    "xmage-attempt-1/xmage/CARD02-blocked.json": "254381ad958a2c723d0e001f877e50f50e4dd354b25472a3885f8ac198c8da2d",
+    "xmage-attempt-1/xmage/CARD09-blocked.json": "9f7a412bc18778583505577a2c76c5370e26d1aa4e249af04c861f31c2f562a4",
+    "xmage-attempt-1/xmage/CARD09-reopen.json": "519b93aff37da0103326999ddf5ffb8ebe9fe4eed6d2184b416bfff071397092",
+    "xmage-attempt-1/xmage/CARD19-blocked.json": "890a898c742422586116571527541b6817b9a41d6ac8b564b5b6f5c77d2d36e6",
+    "xmage-attempt-1/xmage/CARD21-blocked.json": "c505d36d5d975e50a8ef0cc489ef0ea55241d37992562ad3c907a3d81ba0ad7a",
+    "xmage-attempt-1/xmage/CARD26-blocked.json": "e0c25fd138a07330e899ca06046b80f6883dd53dde0ab24ce6b0acd469deccd4",
+    "xmage-attempt-1/xmage-inputs.sha256": "33087abd3d7e3bae84610d27f091f6854f1c3986ff6606a4f3b44b64f5367ede",
+    "xmage-attempt-1/xmage.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "xmage-attempt-1/xmage.log": "713718e704669b4460e099b8db57bc0b0463c46dcd6f001da863baf12eb78d91",
+    "xmage-attempt-1/xmage.revision": "ee91268f9199bf59c5d2ed9a267e63cd13d6c2327def4132e4d985d50a9b6628",
+    "xmage-attempt-1/xmage.xml": "01dac9c914fe6557b2900f527e707b034412d46d2de863d919bab333cf1a8957"
+  }
+}

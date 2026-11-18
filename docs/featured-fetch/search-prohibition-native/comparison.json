@@ -1,0 +1,356 @@
+{
+  "CARD02-blocked": {
+    "native": {
+      "forge": {
+        "library_searches": 0,
+        "search_callbacks": [
+          {
+            "candidates": [],
+            "delayed_reveal": false
+          }
+        ],
+        "shuffle_draws": 5
+      },
+      "xmage": {
+        "search_callbacks": 0
+      }
+    },
+    "shared": {
+      "activation": [
+        19,
+        20,
+        1,
+        [
+          "Bloodstained Mire"
+        ],
+        6
+      ],
+      "battlefield": [],
+      "candidates": [],
+      "entry_stack": 0,
+      "gate_on_battlefield_before_fetch": true,
+      "graveyard": [
+        [
+          "Bloodstained Mire"
+        ],
+        []
+      ],
+      "library": [
+        "Lightning Bolt",
+        "Island",
+        "Thundering Falls",
+        "Mountain",
+        "Ponder",
+        "Volcanic Island"
+      ],
+      "life": [
+        19,
+        20
+      ],
+      "opponent_library": [
+        "Volcanic Island"
+      ],
+      "private_search_offer": false,
+      "response_stack": null,
+      "selected": null,
+      "shuffle_calls": 1
+    }
+  },
+  "CARD09-blocked": {
+    "native": {
+      "forge": {
+        "library_searches": 0,
+        "search_callbacks": [
+          {
+            "candidates": [],
+            "delayed_reveal": false
+          }
+        ],
+        "shuffle_draws": 5
+      },
+      "xmage": {
+        "search_callbacks": 0
+      }
+    },
+    "shared": {
+      "activation": [
+        19,
+        20,
+        1,
+        [
+          "Flooded Strand"
+        ],
+        6
+      ],
+      "battlefield": [],
+      "candidates": [],
+      "entry_stack": 0,
+      "gate_on_battlefield_before_fetch": true,
+      "graveyard": [
+        [
+          "Flooded Strand"
+        ],
+        []
+      ],
+      "library": [
+        "Lightning Bolt",
+        "Island",
+        "Thundering Falls",
+        "Mountain",
+        "Ponder",
+        "Volcanic Island"
+      ],
+      "life": [
+        19,
+        20
+      ],
+      "opponent_library": [
+        "Volcanic Island"
+      ],
+      "private_search_offer": false,
+      "response_stack": null,
+      "selected": null,
+      "shuffle_calls": 1
+    }
+  },
+  "CARD09-reopen": {
+    "native": {
+      "forge": {
+        "library_searches": 1,
+        "search_callbacks": [
+          {
+            "candidates": [
+              "Island",
+              "Thundering Falls",
+              "Volcanic Island"
+            ],
+            "delayed_reveal": true
+          }
+        ],
+        "shuffle_draws": 4
+      },
+      "xmage": {
+        "search_callbacks": 1
+      }
+    },
+    "shared": {
+      "activation": [
+        19,
+        20,
+        1,
+        [
+          "Flooded Strand"
+        ],
+        6
+      ],
+      "battlefield": [
+        "Volcanic Island|false"
+      ],
+      "candidates": [
+        "Island",
+        "Thundering Falls",
+        "Volcanic Island"
+      ],
+      "entry_stack": 0,
+      "gate_on_battlefield_before_fetch": false,
+      "graveyard": [
+        [
+          "Flooded Strand",
+          "Unseal the Archive"
+        ],
+        [
+          "Silt Archive Gate"
+        ]
+      ],
+      "library": [
+        "Island",
+        "Thundering Falls",
+        "Mountain",
+        "Ponder",
+        "Lightning Bolt"
+      ],
+      "life": [
+        19,
+        20
+      ],
+      "opponent_library": [
+        "Volcanic Island"
+      ],
+      "private_search_offer": true,
+      "response_stack": 2,
+      "selected": "Volcanic Island",
+      "shuffle_calls": 1
+    }
+  },
+  "CARD19-blocked": {
+    "native": {
+      "forge": {
+        "library_searches": 0,
+        "search_callbacks": [
+          {
+            "candidates": [],
+            "delayed_reveal": false
+          }
+        ],
+        "shuffle_draws": 5
+      },
+      "xmage": {
+        "search_callbacks": 0
+      }
+    },
+    "shared": {
+      "activation": [
+        19,
+        20,
+        1,
+        [
+          "Misty Rainforest"
+        ],
+        6
+      ],
+      "battlefield": [],
+      "candidates": [],
+      "entry_stack": 0,
+      "gate_on_battlefield_before_fetch": true,
+      "graveyard": [
+        [
+          "Misty Rainforest"
+        ],
+        []
+      ],
+      "library": [
+        "Lightning Bolt",
+        "Island",
+        "Thundering Falls",
+        "Mountain",
+        "Ponder",
+        "Volcanic Island"
+      ],
+      "life": [
+        19,
+        20
+      ],
+      "opponent_library": [
+        "Volcanic Island"
+      ],
+      "private_search_offer": false,
+      "response_stack": null,
+      "selected": null,
+      "shuffle_calls": 1
+    }
+  },
+  "CARD21-blocked": {
+    "native": {
+      "forge": {
+        "library_searches": 0,
+        "search_callbacks": [
+          {
+            "candidates": [],
+            "delayed_reveal": false
+          }
+        ],
+        "shuffle_draws": 5
+      },
+      "xmage": {
+        "search_callbacks": 0
+      }
+    },
+    "shared": {
+      "activation": [
+        19,
+        20,
+        1,
+        [
+          "Polluted Delta"
+        ],
+        6
+      ],
+      "battlefield": [],
+      "candidates": [],
+      "entry_stack": 0,
+      "gate_on_battlefield_before_fetch": true,
+      "graveyard": [
+        [
+          "Polluted Delta"
+        ],
+        []
+      ],
+      "library": [
+        "Lightning Bolt",
+        "Island",
+        "Thundering Falls",
+        "Mountain",
+        "Ponder",
+        "Volcanic Island"
+      ],
+      "life": [
+        19,
+        20
+      ],
+      "opponent_library": [
+        "Volcanic Island"
+      ],
+      "private_search_offer": false,
+      "response_stack": null,
+      "selected": null,
+      "shuffle_calls": 1
+    }
+  },
+  "CARD26-blocked": {
+    "native": {
+      "forge": {
+        "library_searches": 0,
+        "search_callbacks": [
+          {
+            "candidates": [],
+            "delayed_reveal": false
+          }
+        ],
+        "shuffle_draws": 5
+      },
+      "xmage": {
+        "search_callbacks": 0
+      }
+    },
+    "shared": {
+      "activation": [
+        19,
+        20,
+        1,
+        [
+          "Scalding Tarn"
+        ],
+        6
+      ],
+      "battlefield": [],
+      "candidates": [],
+      "entry_stack": 0,
+      "gate_on_battlefield_before_fetch": true,
+      "graveyard": [
+        [
+          "Scalding Tarn"
+        ],
+        []
+      ],
+      "library": [
+        "Lightning Bolt",
+        "Island",
+        "Thundering Falls",
+        "Mountain",
+        "Ponder",
+        "Volcanic Island"
+      ],
+      "life": [
+        19,
+        20
+      ],
+      "opponent_library": [
+        "Volcanic Island"
+      ],
+      "private_search_offer": false,
+      "response_stack": null,
+      "selected": null,
+      "shuffle_calls": 1
+    }
+  }
+}
