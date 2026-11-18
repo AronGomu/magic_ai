@@ -10,7 +10,7 @@ use mtg_core::{
 };
 use serde::{Deserialize, Serialize};
 
-pub const SCHEMA_VERSION: u32 = 46;
+pub const SCHEMA_VERSION: u32 = 47;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Decision {
@@ -134,6 +134,7 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-core/src/game/amass.rs"),
             include_str!("../../mtg-core/src/game/equipment.rs"),
             include_str!("../../mtg-core/src/game/entries.rs"),
+            include_str!("../../mtg-core/src/game/entries/replacements.rs"),
             include_str!("../../mtg-core/src/game/draws.rs"),
             include_str!("../../mtg-core/src/game/deaths.rs"),
             include_str!("../../mtg-core/src/game/devour.rs"),

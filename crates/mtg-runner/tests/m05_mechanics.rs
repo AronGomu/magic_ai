@@ -227,3 +227,115 @@ fn generalist_submits_shared_finite_shield_allocation() {
     assert_eq!(game.observe(B).state.life, [20, 19]);
     assert!(game.observe(A).damage_replacements.is_empty());
 }
+
+#[test]
+fn host_resumes_a_fetch_entry_before_mandatory_shuffle_without_repaying() {
+    let defs = Definitions::from([
+        (
+            "Chart".into(),
+            Definition::FetchLand {
+                types: [BasicLandType::Island].into(),
+            },
+        ),
+        (
+            "Islet".into(),
+            Definition::TriggeredLand {
+                types: [BasicLandType::Island].into(),
+                enters_tapped: true,
+                enter_triggers: vec![],
+            },
+        ),
+        ("Marker".into(), Definition::BasicLand { mana: Mana::Red }),
+        (
+            "Bank".into(),
+            Definition::Enchantment {
+                cost: ManaCost::default(),
+                static_abilities: [StaticAbility::PermanentsEnterTapped {
+                    card_type: Some(CardType::Land),
+                    controller: EntryController::Opponent,
+                }]
+                .into(),
+                enter_triggers: vec![],
+                cast_triggers: vec![],
+            },
+        ),
+    ]);
+    let setup = Setup {
+        active: A,
+        life: [20; 2],
+        objects: [
+            ("Chart", A, Zone::Battlefield),
+            ("Bank", B, Zone::Battlefield),
+            ("Islet", A, Zone::Library),
+            ("Marker", A, Zone::Library),
+            ("Marker", A, Zone::Library),
+        ]
+        .into_iter()
+        .map(|(card, owner, zone)| SetupObject {
+            card: card.into(),
+            owner,
+            zone,
+        })
+        .collect(),
+    };
+    let pending_fetch = |outcomes: &[u64]| {
+        let mut game = Game::with_turns_and_random(&defs, &setup, outcomes).unwrap();
+        game.act(
+            A,
+            &Action::ActivateFetch {
+                source: ObjectId(1),
+            },
+        )
+        .unwrap();
+        game.act(A, &Action::Pass).unwrap();
+        game.act(B, &Action::Pass).unwrap();
+        game.act(
+            A,
+            &Action::Resolve {
+                choice: ResolutionChoice::SearchLand {
+                    card: Some(ObjectId(3)),
+                },
+            },
+        )
+        .unwrap();
+        game
+    };
+    let mut no_random = pending_fetch(&[]);
+    let prompt = no_random.replacement_prompt(A).unwrap().unwrap();
+    let before = no_random.snapshot().clone();
+    assert!(matches!(
+        no_random.act(
+            A,
+            &Action::ChooseReplacement {
+                effect: prompt.effects[0].id
+            }
+        ),
+        Err(Error::Random(_))
+    ));
+    assert_eq!(no_random.snapshot(), &before);
+    let mut game = pending_fetch(&[0]);
+    let pending = game.replacement_prompt(A).unwrap().unwrap();
+    assert_eq!(pending.effects.len(), 2);
+    assert_eq!(game.observe(A).state.life[0], 19);
+    assert_eq!(game.observe(A).state.library_sizes[0], 3);
+    let mut bot = GeneralistPolicy::new(&defs);
+    let mut budget = WorkBudget { remaining: 100 };
+    let step = mtg_runner::policy_step(&mut game, &mut bot, &mut budget).unwrap();
+    assert_eq!(step.actor, A);
+    assert_eq!(
+        step.action,
+        Action::ChooseReplacement {
+            effect: pending.effects[0].id
+        }
+    );
+    let view = game.observe(B);
+    assert_eq!(view.state.life[0], 19);
+    assert_eq!(view.state.library_sizes[0], 2);
+    assert_eq!(view.turn.unwrap().lands_played, 0);
+    assert!(
+        view.state
+            .public_objects
+            .iter()
+            .any(|o| o.card == "Islet" && o.tapped && o.zone == Zone::Battlefield)
+    );
+}

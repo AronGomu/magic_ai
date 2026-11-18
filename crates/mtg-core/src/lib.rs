@@ -225,7 +225,8 @@ impl State {
     /// Rule exceptions must be implemented by future effect-specific operations.
     pub fn move_object(&mut self, id: ObjectId, zone: Zone) -> Result<ObjectId, RuleError> {
         let object = self.objects.get(&id).ok_or(RuleError::UnknownObject)?;
-        if object.zone == zone {
+        // Re-exiling creates a fresh object even without a zone change (CR 400.8).
+        if object.zone == zone && zone != Zone::Exile {
             return Err(RuleError::SameZone);
         }
         if object.spell_copy && object.zone != Zone::Stack {

@@ -171,7 +171,7 @@ impl<'a> Scenario<'a> {
         let bytes = serde_json::to_vec(&recording).unwrap();
         let decoded: Recording = serde_json::from_slice(&bytes).unwrap();
         rules::verify(&decoded, self.defs).unwrap();
-        for schema in [44, 45] {
+        for schema in [44, 45, 46] {
             let mut old = decoded.clone();
             old.schema = schema;
             assert!(
@@ -1090,4 +1090,305 @@ fn finite_shields_and_redirection_track_counters_bypass_and_departure() {
             Progress::Active,
         );
     }
+}
+
+#[test]
+fn entry_control_priority_changes_the_chooser_before_devour_and_tapped_entry() {
+    let defs = Definitions::from([
+        (
+            "Taker".into(),
+            enchantment([StaticAbility::ControlOpponentCreatureEntry]),
+        ),
+        (
+            "Terrain".into(),
+            enchantment([StaticAbility::PermanentsEnterTapped {
+                card_type: Some(CardType::Creature),
+                controller: EntryController::You,
+            }]),
+        ),
+        ("Body".into(), creature(CreatureAbilities::default())),
+        (
+            "Grazer".into(),
+            creature(CreatureAbilities {
+                static_abilities: [StaticAbility::Devour { multiplier: 2 }].into(),
+                ..Default::default()
+            }),
+        ),
+    ]);
+    let mut case = Scenario::new(
+        &defs,
+        A,
+        vec![
+            object("Taker", B, Zone::Battlefield),
+            object("Taker", B, Zone::Battlefield),
+            object("Terrain", B, Zone::Battlefield),
+            object("Body", A, Zone::Battlefield),
+            object("Body", B, Zone::Battlefield),
+            object("Grazer", A, Zone::Hand),
+        ],
+    );
+    case.act(
+        A,
+        Action::CastCreature {
+            spell: ObjectId(6),
+            payment: [0; 6],
+        },
+    );
+    case.resolve();
+    let first = case.prompt(A);
+    assert_eq!(
+        first
+            .effects
+            .iter()
+            .map(|o| o.id.source)
+            .collect::<Vec<_>>(),
+        [ObjectId(1), ObjectId(2)]
+    );
+    case.choose(&first, first.effects[1].id);
+    let second = case.prompt(B);
+    assert_eq!(second.event, first.event);
+    assert_eq!(second.effects.len(), 2);
+    assert_eq!(second.effects[0].id.source, ObjectId(3));
+    case.choose(&second, second.effects[0].id);
+    let Some(ResolutionPrompt::Devour(devour)) = case.game.resolution_prompt(B).unwrap() else {
+        panic!("the new controller must make the devour choice");
+    };
+    assert_eq!(devour.candidates, vec![ObjectId(5)]);
+    assert!(
+        case.game
+            .observe(A)
+            .state
+            .public_objects
+            .iter()
+            .any(|o| o.id == ObjectId(5))
+    );
+    case.act(
+        B,
+        Action::Resolve {
+            choice: ResolutionChoice::Devour {
+                creatures: devour.candidates,
+            },
+        },
+    );
+    for viewer in [A, B] {
+        let view = case.game.observe(viewer);
+        let entrant = view
+            .state
+            .public_objects
+            .iter()
+            .find(|o| o.card == "Grazer")
+            .unwrap();
+        assert_eq!(
+            (entrant.owner, entrant.controller, entrant.tapped),
+            (A, B, true)
+        );
+        assert_eq!(entrant.counters[&CounterKind::PlusOnePlusOne], 2);
+        assert!(
+            view.state
+                .public_objects
+                .iter()
+                .any(|o| o.id == ObjectId(4))
+        );
+    }
+    case.verify("entry-control-priority-and-devour", Progress::Active);
+}
+
+#[test]
+fn redirected_draw_rechecks_the_new_drawer_and_attributes_empty_draw_at_sba() {
+    let take = StaticAbility::ReplaceDraw {
+        player: DrawPlayer::Opponent,
+        replacement: DrawReplacement::DrawForController {
+            except_first_in_own_draw_step: false,
+        },
+    };
+    let exile = StaticAbility::ReplaceDraw {
+        player: DrawPlayer::You,
+        replacement: DrawReplacement::ExileTop,
+    };
+    let defs = Definitions::from([
+        ("Take".into(), enchantment([take])),
+        ("Divert".into(), enchantment([exile])),
+        (
+            "Draw".into(),
+            spell(vec![
+                Instruction::Draw { count: 1 },
+                Instruction::GainLife { amount: 2 },
+            ]),
+        ),
+        ("Land".into(), Definition::BasicLand { mana: Mana::Green }),
+    ]);
+    for (exile_draw, has_top_card, suffix, progress) in [
+        (true, false, "empty-exile", Progress::Active),
+        (true, true, "exile-top", Progress::Active),
+        (false, false, "empty-loss", Progress::Winner(A)),
+    ] {
+        let mut objects = vec![
+            object("Take", B, Zone::Battlefield),
+            object("Divert", A, Zone::Battlefield),
+            object("Draw", A, Zone::Hand),
+            object("Land", A, Zone::Library),
+        ];
+        if exile_draw {
+            objects.extend([
+                object("Divert", B, Zone::Battlefield),
+                object("Divert", B, Zone::Battlefield),
+            ]);
+        }
+        if has_top_card {
+            objects.push(object("Land", B, Zone::Library));
+        }
+        let mut case = Scenario::new(&defs, A, objects);
+        case.cast_instructions(3);
+        let first = case.prompt(A);
+        assert_eq!(first.event, ReplacementEvent::Draw { draw: A });
+        case.choose(&first, first.effects[0].id);
+        if exile_draw {
+            let second = case.prompt(B);
+            assert_eq!(second.event, ReplacementEvent::Draw { draw: B });
+            assert_eq!(case.game.observe(A).progress, Progress::Active);
+            case.choose(&second, second.effects[0].id);
+        }
+        let view = case.game.observe(A);
+        assert_eq!(view.state.library_sizes, [1, 0]);
+        assert_eq!(view.state.hand_sizes, [0, 0]);
+        assert_eq!(view.state.life, [22, 20]);
+        assert_eq!(
+            view.state
+                .public_objects
+                .iter()
+                .any(|object| object.owner == B
+                    && object.card == "Land"
+                    && object.zone == Zone::Exile),
+            has_top_card
+        );
+        case.verify(&format!("redirected-draw-{suffix}"), progress);
+    }
+}
+
+#[test]
+fn graveyard_return_is_a_replaceable_move_to_hand() {
+    let defs = Definitions::from([
+        (
+            "Diversion".into(),
+            enchantment([StaticAbility::ExileInsteadOfPuttingInHand {
+                from: HandMoveOrigin::Graveyard,
+                player: ReplacementPlayer::Opponent,
+            }]),
+        ),
+        ("Recall".into(), instant(Effect::ReturnGraveyardSpell)),
+        ("Spark".into(), instant(Effect::Damage { amount: 1 })),
+    ]);
+    let mut case = Scenario::new(
+        &defs,
+        A,
+        vec![
+            object("Diversion", B, Zone::Battlefield),
+            object("Diversion", B, Zone::Battlefield),
+            object("Recall", A, Zone::Hand),
+            object("Spark", A, Zone::Graveyard),
+        ],
+    );
+    case.cast(3, 4);
+    let prompt = case.prompt(A);
+    assert_eq!(
+        prompt.event,
+        ReplacementEvent::Zone {
+            object: ObjectId(4),
+            from: Zone::Graveyard,
+            destination: Zone::Hand,
+        }
+    );
+    case.choose(&prompt, prompt.effects[1].id);
+    let view = case.game.observe(B);
+    assert_eq!(view.state.hand_sizes, [0, 0]);
+    assert!(
+        view.state
+            .public_objects
+            .iter()
+            .any(|o| o.card == "Spark" && o.zone == Zone::Exile && o.id != ObjectId(4))
+    );
+    case.verify("graveyard-return-to-exile", Progress::Active);
+}
+
+#[test]
+fn simultaneous_token_entry_choices_use_the_new_controller_and_keep_token_owner() {
+    let defs = Definitions::from([
+        (
+            "Taker".into(),
+            enchantment([StaticAbility::ControlOpponentCreatureEntry]),
+        ),
+        (
+            "Terrain".into(),
+            enchantment([StaticAbility::PermanentsEnterTapped {
+                card_type: Some(CardType::Creature),
+                controller: EntryController::You,
+            }]),
+        ),
+        (
+            "Token".into(),
+            Definition::TokenCreature {
+                additional_types: Default::default(),
+                stats: Stats::Fixed {
+                    power: 2,
+                    toughness: 2,
+                },
+                colors: Default::default(),
+                subtypes: Default::default(),
+                keywords: Default::default(),
+                abilities: Default::default(),
+            },
+        ),
+        (
+            "Maker".into(),
+            spell(vec![Instruction::CreateTokens {
+                token: "Token".into(),
+                count: 2,
+            }]),
+        ),
+    ]);
+    let mut case = Scenario::new(
+        &defs,
+        A,
+        vec![
+            object("Taker", B, Zone::Battlefield),
+            object("Terrain", B, Zone::Battlefield),
+            object("Terrain", B, Zone::Battlefield),
+            object("Maker", A, Zone::Hand),
+        ],
+    );
+    case.cast_instructions(4);
+    for index in 0..2 {
+        let prompt = case.prompt(B);
+        assert_eq!(
+            prompt.event,
+            ReplacementEvent::TokenEntry {
+                token_entry: "Token".into(),
+                token_index: index
+            }
+        );
+        assert!(
+            !case
+                .game
+                .observe(B)
+                .state
+                .public_objects
+                .iter()
+                .any(|o| o.token)
+        );
+        case.choose(&prompt, prompt.effects[index].id);
+    }
+    let view = case.game.observe(A);
+    let tokens: Vec<_> = view
+        .state
+        .public_objects
+        .iter()
+        .filter(|o| o.token)
+        .collect();
+    assert_eq!(tokens.len(), 2);
+    assert!(
+        tokens
+            .iter()
+            .all(|o| o.owner == A && o.controller == B && o.tapped)
+    );
+    case.verify("simultaneous-token-entry", Progress::Active);
 }

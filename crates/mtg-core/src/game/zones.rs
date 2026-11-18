@@ -14,13 +14,17 @@ pub enum ReplacementPlayer {
 pub enum HandMoveOrigin {
     Battlefield,
     Library,
+    Graveyard,
+    Exile,
 }
 impl HandMoveOrigin {
-    fn matches(self, zone: Zone) -> bool {
-        matches!(
-            (self, zone),
-            (Self::Battlefield, Zone::Battlefield) | (Self::Library, Zone::Library)
-        )
+    fn zone(self) -> Zone {
+        match self {
+            Self::Battlefield => Zone::Battlefield,
+            Self::Library => Zone::Library,
+            Self::Graveyard => Zone::Graveyard,
+            Self::Exile => Zone::Exile,
+        }
     }
 }
 
@@ -74,6 +78,10 @@ pub enum ReplacementEvent {
     },
     Draw {
         draw: Player,
+    },
+    TokenEntry {
+        token_entry: String,
+        token_index: usize,
     },
     Destroy {
         destroy: ObjectId,
@@ -168,7 +176,11 @@ pub(super) fn static_replacements<'a>(
         .objects
         .values()
         .filter(|o| {
-            o.zone == Zone::Battlefield && continuous::printed_abilities(defs, &s.state, o.id)
+            o.zone == Zone::Battlefield
+                && defs[&o.card]
+                    .static_abilities()
+                    .is_some_and(|rules| !rules.is_empty())
+                && continuous::printed_abilities(defs, &s.state, o.id)
         })
         .flat_map(move |o| {
             defs[&o.card]
@@ -368,7 +380,14 @@ pub(super) fn move_batch(
     ids: &[ObjectId],
     destination: Zone,
 ) -> Result<Vec<ObjectId>, Error> {
-    plan_and_move(defs, s, ids, destination, &BTreeSet::new(), false)
+    plan_and_move(
+        defs,
+        s,
+        ids,
+        destination,
+        &BTreeSet::new(),
+        MovePurpose::Normal,
+    )
 }
 
 pub(super) fn move_to_graveyard(
@@ -377,7 +396,14 @@ pub(super) fn move_to_graveyard(
     ids: &[ObjectId],
     regenerable: &BTreeSet<ObjectId>,
 ) -> Result<Vec<ObjectId>, Error> {
-    plan_and_move(defs, s, ids, Zone::Graveyard, regenerable, false)
+    plan_and_move(
+        defs,
+        s,
+        ids,
+        Zone::Graveyard,
+        regenerable,
+        MovePurpose::Normal,
+    )
 }
 
 pub(super) fn move_drawn_card(
@@ -385,8 +411,40 @@ pub(super) fn move_drawn_card(
     s: &mut Snapshot,
     id: ObjectId,
 ) -> Result<(), Error> {
-    plan_and_move(defs, s, &[id], Zone::Hand, &BTreeSet::new(), true)?;
+    plan_and_move(
+        defs,
+        s,
+        &[id],
+        Zone::Hand,
+        &BTreeSet::new(),
+        MovePurpose::Draw,
+    )?;
     Ok(())
+}
+
+/// Commit a planned entry or its exile diversion. The full batch observes one
+/// battlefield refresh before entry triggers are collected.
+pub(super) fn move_entry(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    id: ObjectId,
+    destination: Zone,
+) -> Result<ObjectId, Error> {
+    Ok(plan_and_move(
+        defs,
+        s,
+        &[id],
+        destination,
+        &BTreeSet::new(),
+        MovePurpose::Entry,
+    )?[0])
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum MovePurpose {
+    Normal,
+    Draw,
+    Entry,
 }
 
 fn plan_and_move(
@@ -395,7 +453,7 @@ fn plan_and_move(
     ids: &[ObjectId],
     destination: Zone,
     regenerable: &BTreeSet<ObjectId>,
-    drawing: bool,
+    purpose: MovePurpose,
 ) -> Result<Vec<ObjectId>, Error> {
     let mut seen = BTreeSet::new();
     for id in ids {
@@ -403,7 +461,7 @@ fn plan_and_move(
             return Err(Error::Choice);
         }
         let object = s.state.objects.get(id).ok_or(Error::Object)?;
-        if object.zone == destination
+        if (object.zone == destination && destination != Zone::Exile)
             || (object.token && object.zone != Zone::Battlefield)
             || (object.spell_copy && object.zone != Zone::Stack)
         {
@@ -435,11 +493,11 @@ fn plan_and_move(
             };
             let effects = match destination {
                 Zone::Graveyard => graveyard_options(defs, s, object),
-                Zone::Hand if !drawing && matches!(object.zone, Zone::Battlefield | Zone::Library) =>
+                Zone::Hand if purpose != MovePurpose::Draw =>
                     static_replacements(defs, s)
                         .filter(|(source, _, rule)| matches!(rule,
                             StaticAbility::ExileInsteadOfPuttingInHand { from, player }
-                            if from.matches(object.zone)
+                            if from.zone() == object.zone
                                 && (*player == ReplacementPlayer::Any || object.owner != source.controller)))
                         .map(|(source, id, _)| option(id, &source.card, "Exile instead of moving to hand"))
                         .collect(),
@@ -517,9 +575,10 @@ fn plan_and_move(
         s.deathtouch_damage.remove(id);
         moved.push(fresh);
     }
-    if moved
-        .iter()
-        .all(|id| s.state.objects[id].zone != Zone::Battlefield)
+    if purpose != MovePurpose::Entry
+        && moved
+            .iter()
+            .all(|id| s.state.objects[id].zone != Zone::Battlefield)
     {
         continuous::refresh(defs, s)?;
     }
@@ -534,12 +593,11 @@ fn graveyard_options(
     object: &crate::Object,
 ) -> Vec<ReplacementOption> {
     let mut effects = vec![];
-    for source in s
-        .state
-        .objects
-        .values()
-        .filter(|o| o.zone == Zone::Battlefield)
-    {
+    for source in s.state.objects.values().filter(|o| {
+        o.zone == Zone::Battlefield
+            && !defs.graveyard_replacements(&o.card).is_empty()
+            && continuous::printed_abilities(defs, &s.state, o.id)
+    }) {
         for (ability, rule) in defs.graveyard_replacements(&source.card).iter().enumerate() {
             if object.spell_copy || (!rule.include_tokens && object.token) {
                 continue;

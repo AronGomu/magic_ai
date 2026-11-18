@@ -712,19 +712,14 @@ pub(super) fn draw_cards(
     count: usize,
 ) -> Result<(), Error> {
     for _ in 0..count {
-        if draws::replace(defs, s, actor)? {
+        let Some(drawer) = draws::route(defs, s, actor)? else {
             continue;
-        }
-        if let Some(id) = s.turn.as_mut().ok_or(Error::Timing)?.libraries[actor.index()].pop_front()
-        {
-            let o = s.state.objects.get(&id).ok_or(Error::Object)?;
-            if o.owner != actor || o.zone != Zone::Library {
-                return Err(Error::IllegalObject);
-            }
+        };
+        if let Some(id) = draws::pop_library_top(s, drawer)? {
             zones::move_drawn_card(defs, s, id)?;
-            draws::card_drawn(defs, s, actor)?;
+            draws::card_drawn(defs, s, drawer)?;
         } else {
-            s.failed_draw[actor.index()] = true;
+            s.failed_draw[drawer.index()] = true;
         }
     }
     Ok(())
@@ -899,15 +894,17 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 token,
             }) => {
                 let armies = amass::prepare(defs, s, actor, &subtype, &token)?;
-                if armies.len() == 1 {
-                    amass::apply(defs, s, actor, armies[0], &subtype, amount)?;
-                    None
-                } else {
-                    Some(Pending::Amass {
+                match armies.as_slice() {
+                    [] => None,
+                    [army] => {
+                        amass::apply(defs, s, actor, *army, &subtype, amount)?;
+                        None
+                    }
+                    _ => Some(Pending::Amass {
                         subtype,
                         amount,
                         armies,
-                    })
+                    }),
                 }
             }
             Some(Instruction::SearchNameAndExile { player, name }) => {
