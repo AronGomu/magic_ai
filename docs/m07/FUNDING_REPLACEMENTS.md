@@ -48,7 +48,7 @@ and the final payment check. Publishing that pause for unrestricted funding
 could expose partial effects and leave a valid reply unable to complete the
 submitted action. A payment followed by further resolution instructions needs a boundary that
 keeps hidden information and randomness out of branch validation. That case
-and interactive damage replacements fail before a funding prompt opens. A resolution payment that offers
+fails before a funding prompt opens. A resolution payment that offers
 a standalone mana activation can still use that action and then pay from the
 pool.
 
@@ -92,3 +92,20 @@ one payment replay test, nine card-copy tests, formatting and strict all-target
 Clippy for core and runner passed. The initial test build failed on an incorrect
 accessor name. The initial log and passing reruns are preserved in
 `artifacts/m07-funding-tree-1uxlMf/`.
+
+
+## Damage from a staged mana ability
+
+Competing mandatory prevention and redirection for a single damage packet
+now use the same funding journal as sacrifice. The prompt identifies the
+public mana source and the current affected player. It has no zone-cost
+marker. The proof walks the complete offered choice tree before publishing a
+prompt. The staged payment still uses the validated mana allocation in every
+branch.
+
+The core regression exercises prevention and redirection to the opposing
+player. It verifies the unchanged board views before submission, wrong-seat
+rejection, and the resulting tapped source, damage, spent mana and spell on
+the stack. Logs are in `artifacts/m07-damage-funding-otQm6B/test.log`.
+Session and replay still need this exact damage sequence. The resolution
+suffix boundary remains open.

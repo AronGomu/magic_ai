@@ -642,3 +642,93 @@ fn pitch_on_opposing_turn_and_divided_damage_keep_their_normal_cost_paths() {
         }
     }
 }
+
+#[test]
+fn staged_mana_damage_can_be_prevented_or_redirected_before_payment_commits() {
+    use prevention::{DamageReplacement, DamageReplacementKind};
+
+    let defs = Definitions::from([
+        (
+            "Ember Generator".into(),
+            artifact(
+                Some(ManaAbility {
+                    choices: vec![Mana::Red],
+                    amount: 1,
+                    cost: ManaActivationCost::Tap,
+                    damage_controller: 1,
+                }),
+                Default::default(),
+            ),
+        ),
+        (
+            "Ember Test Spell".into(),
+            Definition::Instant {
+                cost: exact(RED),
+                effect: Effect::Damage { amount: 1 },
+            },
+        ),
+    ]);
+    for (choice, expected_life) in [(0, [20, 20]), (1, [20, 19])] {
+        let mut game = game(
+            &defs,
+            &[
+                ("Ember Generator", A, Zone::Battlefield),
+                ("Ember Test Spell", A, Zone::Hand),
+            ],
+        );
+        game.snapshot.damage_replacements = [
+            DamageReplacementKind::Shield {
+                remaining: 1,
+                from_colors: None,
+            },
+            DamageReplacementKind::Redirect {
+                to: Target::Player(B),
+            },
+        ]
+        .into_iter()
+        .map(|kind| DamageReplacement {
+            target: Target::Player(A),
+            source: ObjectId(1),
+            source_card: "Ember Generator".into(),
+            kind,
+        })
+        .collect();
+        let cast = Action::Cast {
+            spell: ObjectId(2),
+            target: Target::Player(B),
+            payment: RED,
+        };
+        let abilities = [tap(1, Mana::Red)];
+        let before = game.snapshot.clone();
+        let views = [game.observe(A), game.observe(B)];
+        assert_eq!(
+            game.mana_payment_prompt(A, &cast, &abilities)
+                .unwrap()
+                .available,
+            RED
+        );
+        assert_eq!(game.snapshot, before);
+        game.act(A, &funded(cast, &abilities)).unwrap();
+        let prompt = game.replacement_prompt(A).unwrap().unwrap();
+        assert!(matches!(
+            prompt.event,
+            ReplacementEvent::Damage { damage } if damage.source == ObjectId(1)
+        ));
+        assert_eq!(prompt.cost, None);
+        assert_eq!(game.replacement_prompt(B), Err(Error::Priority));
+        assert_eq!([game.observe(A), game.observe(B)], views);
+        let answer = Action::ChooseReplacement {
+            effect: prompt.effects[choice].id,
+        };
+        let waiting = game.snapshot.clone();
+        assert_eq!(game.act(B, &answer), Err(Error::Priority));
+        assert_eq!(game.snapshot, waiting);
+        game.act(A, &answer).unwrap();
+        let view = game.observe(A);
+        assert_eq!(view.state.life, expected_life);
+        assert_eq!(view.mana[0], [0; 6]);
+        assert_eq!(view.stack.len(), 1);
+        assert!(game.snapshot.state.objects[&ObjectId(1)].tapped);
+        assert!(game.replacement_prompt(A).unwrap().is_none());
+    }
+}

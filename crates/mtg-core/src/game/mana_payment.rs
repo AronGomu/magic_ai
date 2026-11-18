@@ -297,11 +297,15 @@ pub(super) fn prepare<T>(
             match mana::activate(defs, s, actor, ability.source, ability.mana) {
                 Err(Error::ReplacementRequired(prompt))
                     if funding.allow_replacement
-                        && prompt.actor == actor
-                        && prompt.cost == Some(ZoneCost::Sacrifice)
-                        && matches!(prompt.event, ReplacementEvent::Zone {
+                        && !prompt.confirm
+                        && (matches!(prompt.event, ReplacementEvent::Zone {
                             object, from: Zone::Battlefield, destination: Zone::Graveyard,
                         } if object == ability.source)
+                            && prompt.actor == actor
+                            && prompt.cost == Some(ZoneCost::Sacrifice)
+                            || matches!(prompt.event, ReplacementEvent::Damage { damage }
+                                if damage.source == ability.source)
+                                && prompt.cost.is_none())
                         && prompt.effects.len() <= MAX_REPLACEMENT_OPTIONS =>
                 {
                     return Err(Error::FundingReplacementRequired(prompt));
