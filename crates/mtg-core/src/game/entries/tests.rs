@@ -848,3 +848,136 @@ fn creation_count_overflow_is_rejected_before_entry() {
     );
     assert_eq!(g.snapshot, before);
 }
+
+#[test]
+fn simultaneously_entering_artifact_suppresses_both_seats_even_if_the_next_sba_removes_it() {
+    let artifact = |static_abilities| Definition::Artifact {
+        cost: ManaCost::default(),
+        mana_ability: None,
+        enter_triggers: vec![],
+        static_abilities,
+        ability: None,
+    };
+    let mut defs = Definitions::from([
+        (
+            "silencer".into(),
+            artifact([StaticAbility::SuppressCreatureEntryTriggers].into()),
+        ),
+        ("inert".into(), artifact(Default::default())),
+        (
+            "entrant".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost::default(),
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                keywords: Default::default(),
+                abilities: CreatureAbilities {
+                    enter_triggers: vec![EntryTrigger::Instructions(vec![Instruction::GainLife {
+                        amount: 2,
+                    }])],
+                    ..Default::default()
+                },
+            },
+        ),
+        (
+            "observer".into(),
+            Definition::Enchantment {
+                cost: ManaCost::default(),
+                enter_triggers: vec![],
+                cast_triggers: vec![],
+                static_abilities: Default::default(),
+            },
+        ),
+        ("land".into(), Definition::BasicLand { mana: Mana::Green }),
+    ]);
+    defs.set_battlefield_watchers(
+        "observer",
+        BattlefieldWatchers {
+            entry: vec![
+                EntryWatcher {
+                    types: [CardType::Creature].into(),
+                    controller: EntryController::Any,
+                    another: true,
+                    ability: EntryTrigger::Instructions(vec![Instruction::GainLife { amount: 3 }]),
+                },
+                EntryWatcher {
+                    types: [CardType::Land].into(),
+                    controller: EntryController::Any,
+                    another: true,
+                    ability: EntryTrigger::Instructions(vec![Instruction::GainLife { amount: 4 }]),
+                },
+            ],
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    // Animate the artifact as a 0/0. The batch is detected before the ensuing
+    // SBA removes it, so its suppression should never be applied retroactively.
+    defs.set_continuous_effects(
+        "observer",
+        vec![continuous::StaticEffect {
+            selection: continuous::Selection::Matching {
+                zone: Zone::Battlefield,
+                card_type: Some(CardType::Artifact),
+                color: None,
+                controller: None,
+            },
+            changes: vec![
+                layers::Change::Types {
+                    add: [CardType::Creature].into(),
+                    remove: Default::default(),
+                },
+                layers::Change::BaseStats(0, 0),
+            ],
+        }],
+    )
+    .unwrap();
+    for (artifact, expected) in [("inert", vec![2, 2, 3, 3, 3, 4]), ("silencer", vec![4])] {
+        for order in [[1, 2, 3, 4], [4, 3, 2, 1]] {
+            let mut g = game(
+                &defs,
+                &[
+                    (artifact, B, Zone::Hand),
+                    ("entrant", A, Zone::Hand),
+                    ("entrant", B, Zone::Hand),
+                    ("land", A, Zone::Hand),
+                    ("observer", A, Zone::Battlefield),
+                ],
+            );
+            let moved = enter_batch(&defs, &mut g.snapshot, &order.map(ObjectId)).unwrap();
+            let artifact_id = moved[order.iter().position(|id| *id == 1).unwrap()];
+            assert_eq!(
+                g.snapshot.state.objects[&artifact_id].zone,
+                Zone::Battlefield
+            );
+            let waiting = g.snapshot.waiting_triggers.clone();
+            let mut amounts: Vec<_> = waiting
+                .iter()
+                .map(|trigger| {
+                    let SpellKind::TriggeredAbility { instructions, .. } = &trigger.kind else {
+                        panic!("unexpected trigger");
+                    };
+                    let [Instruction::GainLife { amount }] = instructions.as_slice() else {
+                        panic!("unexpected instructions");
+                    };
+                    *amount
+                })
+                .collect();
+            amounts.sort_unstable();
+            assert_eq!(amounts, expected);
+            state_based_actions(&defs, &mut g.snapshot).unwrap();
+            assert!(!g.snapshot.state.objects.contains_key(&artifact_id));
+            assert!(
+                g.snapshot
+                    .state
+                    .objects
+                    .values()
+                    .any(|o| o.card == artifact && o.zone == Zone::Graveyard)
+            );
+            assert_eq!(g.snapshot.waiting_triggers, waiting);
+        }
+    }
+}
