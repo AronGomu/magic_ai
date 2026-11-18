@@ -49,8 +49,9 @@ could expose partial effects and leave a valid reply unable to complete the
 submitted action. Direct requested mana payments validate each branch through the allocation
 check. Projections stop there, before subsequent instructions can read hidden
 cards or consume randomness. The ordinary resolver runs those instructions
-after the last valid funding choice. Offered Siege and card-copy casts retain
-their existing terminal-choice restriction. A resolution payment that offers
+after the last valid funding choice. Paid Siege offers and card-copy casts
+use the same boundary after the engine validates and places the offered cast,
+before it advances the outer resolver. A resolution payment that offers
 a standalone mana activation can still use that action and then pay from the
 pool.
 
@@ -127,3 +128,14 @@ ordinary rules replays. The existing terminal-payment Session fixtures still
 pass. The focused test and strict Clippy logs are in
 `artifacts/m07-resolution-suffix-e07Z1e/retry.log`. The initial compile log
 retains the fixture's invalid attempt to clone the game.
+
+
+## Offered cast followed by a draw
+
+The card-copy regression covers both a terminal offer and a copy followed by
+a private draw. Both keep the board unchanged while awaiting the sacrifice
+choice, preserve the copied spell's targets and payment, and verify the
+resulting replay. The outer spell's later graveyard replacement remains an
+independent effect prompt. The funded Siege and direct payment regressions
+exercise the other entry points. Headless test and Clippy logs are in
+`artifacts/m07-offered-cast-suffix-HusOys/`.

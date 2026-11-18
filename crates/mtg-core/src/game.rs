@@ -577,6 +577,8 @@ pub struct Snapshot {
     zone_decisions: std::collections::VecDeque<zones::Decision>,
     #[serde(skip)]
     mana_payment: Option<mana_payment::Funding>,
+    #[serde(skip)]
+    resolution_funding_probe: bool,
     state: State,
     active: Player,
     mana: [[u16; 6]; 2],
@@ -1011,6 +1013,7 @@ impl<'a> Game<'a> {
                 replacement: None,
                 zone_decisions: Default::default(),
                 mana_payment: None,
+                resolution_funding_probe: false,
                 state,
                 active: setup.active,
                 mana: [[0; 6]; 2],

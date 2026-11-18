@@ -499,10 +499,6 @@ pub(super) struct Resolution {
     pending: Option<Pending>,
 }
 impl Resolution {
-    pub(super) fn is_final_choice(&self) -> bool {
-        self.instructions.is_empty()
-    }
-
     pub(super) fn actor(&self) -> Player {
         match &self.pending {
             Some(Pending::DiscardHand { player, .. }) => *player,
@@ -1737,6 +1733,9 @@ pub(super) fn choose(
         }
         _ => return Err(Error::Choice),
     }
+    if s.resolution_funding_probe {
+        return Err(Error::FundingPaymentValidated);
+    }
     s.resolving.as_mut().unwrap().pending = None;
     advance(defs, s)
 }
@@ -2041,6 +2040,9 @@ pub(super) fn choose_siege(
         siege::cast(defs, s, actor, card, &back_face, payment)?;
     } else if *payment != [0; 6] {
         return Err(Error::Payment);
+    }
+    if s.resolution_funding_probe {
+        return Err(Error::FundingPaymentValidated);
     }
     s.resolving.as_mut().unwrap().pending = None;
     advance(defs, s)

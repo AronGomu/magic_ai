@@ -466,8 +466,7 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
     );
     let result = match result {
         Err(Error::FundingReplacementRequired(prompt)) => {
-            // Prove that each branch can complete payment. After a terminal
-            // resolution payment the spell can have its own effect event.
+            // Prove every funding branch before asking for a journal choice.
             mana_payment::funding_outcomes(&prompt, &decisions, |path| {
                 let (branch, trial) = stage_action(
                     game.definitions,
@@ -482,13 +481,6 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
                 }
                 match trial {
                     Err(Error::FundingPaymentValidated) => Ok(()),
-                    Err(Error::ReplacementRequired(effect))
-                        if before.resolving.is_some()
-                            && branch.snapshot.resolving.is_none()
-                            && effect.cost.is_none() =>
-                    {
-                        Ok(())
-                    }
                     Err(Error::ReplacementRequired(_) | Error::DevourRequired(_)) => {
                         Err(mana_payment::unsupported_replacement())
                     }

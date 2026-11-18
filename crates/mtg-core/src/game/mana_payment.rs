@@ -83,37 +83,6 @@ impl Action {
 pub(super) struct Funding {
     abilities: Vec<ManaUse>,
     preview: bool,
-    allow_replacement: bool,
-    stop_after_validation: bool,
-}
-
-impl Funding {
-    fn new(
-        s: &Snapshot,
-        action: &Action,
-        abilities: &[ManaUse],
-        preview: bool,
-        probe: bool,
-    ) -> Self {
-        // A direct resolution payment can prove its allocation without
-        // running the remaining spell instructions on hypothetical branches.
-        let can_stop_at_payment = matches!(
-            action,
-            Action::Resolve {
-                choice: ResolutionChoice::PayMana { payment: Some(_) }
-            }
-        );
-        Self {
-            abilities: abilities.to_vec(),
-            preview,
-            stop_after_validation: probe && can_stop_at_payment,
-            allow_replacement: can_stop_at_payment
-                || !matches!(action, Action::Resolve { .. } | Action::ResolveSiege { .. })
-                || s.resolving
-                    .as_ref()
-                    .is_some_and(resolution::Resolution::is_final_choice),
-        }
-    }
 }
 
 const MAX_REPLACEMENT_OPTIONS: usize = 8;
@@ -216,8 +185,10 @@ impl Game<'_> {
                 definitions: self.definitions,
                 snapshot: self.snapshot.clone(),
             };
-            draft.snapshot.mana_payment =
-                Some(Funding::new(&self.snapshot, action, abilities, true, false));
+            draft.snapshot.mana_payment = Some(Funding {
+                abilities: abilities.to_vec(),
+                preview: true,
+            });
             draft
                 .snapshot
                 .zone_decisions
@@ -262,18 +233,20 @@ pub(super) fn commit(
     probe: bool,
 ) -> Result<(), Error> {
     check_window(game, actor, action)?;
-    game.snapshot.mana_payment = Some(Funding::new(
-        &game.snapshot,
-        action,
-        abilities,
-        false,
-        probe,
-    ));
-    game.apply(actor, action).map_err(funding_error)?;
-    if game.snapshot.mana_payment.is_some() {
+    game.snapshot.mana_payment = Some(Funding {
+        abilities: abilities.to_vec(),
+        preview: false,
+    });
+    // Prove the resolution choice before the outer resolver advances.
+    game.snapshot.resolution_funding_probe =
+        probe && matches!(action, Action::Resolve { .. } | Action::ResolveSiege { .. });
+    let result = game.apply(actor, action).map_err(funding_error);
+    if matches!(result, Ok(()) | Err(Error::FundingPaymentValidated))
+        && game.snapshot.mana_payment.is_some()
+    {
         return Err(Error::Choice);
     }
-    Ok(())
+    result
 }
 
 fn funding_error(error: Error) -> Error {
@@ -307,18 +280,15 @@ pub(super) fn prepare<T>(
     check_nonmana: impl FnOnce(&Snapshot) -> Result<T, Error>,
 ) -> Result<T, Error> {
     let mut preview = false;
-    let mut stop_after_validation = false;
     if let Some(funding) = s.mana_payment.take() {
         preview = funding.preview;
-        stop_after_validation = funding.stop_after_validation;
         if cost.is_zero() {
             return Err(Error::Payment);
         }
         for ability in funding.abilities {
             match mana::activate(defs, s, actor, ability.source, ability.mana) {
                 Err(Error::ReplacementRequired(prompt))
-                    if funding.allow_replacement
-                        && !prompt.confirm
+                    if !prompt.confirm
                         && (matches!(prompt.event, ReplacementEvent::Zone {
                             object, from: Zone::Battlefield, destination: Zone::Graveyard,
                         } if object == ability.source)
@@ -350,9 +320,6 @@ pub(super) fn prepare<T>(
             available: s.mana[actor.index()],
             mana_sources: sources(defs, s, actor),
         })));
-    }
-    if stop_after_validation {
-        return Err(Error::FundingPaymentValidated);
     }
     Ok(nonmana)
 }

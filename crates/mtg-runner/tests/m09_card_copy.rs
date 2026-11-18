@@ -1051,8 +1051,30 @@ fn targeted_copy_can_pay_an_alternative_cost_and_ward_uses_its_stack_identity() 
 
 #[test]
 fn paid_card_copy_cast_can_fund_through_a_sacrifice_replacement() {
+    for with_draw in [false, true] {
+        card_copy_funding_branch(with_draw);
+    }
+}
+
+fn card_copy_funding_branch(with_draw: bool) {
+    let producer = if with_draw {
+        Definition::Spell {
+            timing: SpellTiming::Instant,
+            cost: ManaCost::default(),
+            instructions: vec![
+                Instruction::CopyCardAndMayCast {
+                    target: Id(2),
+                    zone: CardCopyZone::Graveyard,
+                    without_mana_cost: false,
+                },
+                Instruction::Draw { count: 1 },
+            ],
+        }
+    } else {
+        producer(CardCopyZone::Graveyard, false)
+    };
     let mut defs = Definitions::from([
-        (PRODUCER.into(), producer(CardCopyZone::Graveyard, false)),
+        (PRODUCER.into(), producer),
         (
             MODAL.into(),
             modal(
@@ -1084,17 +1106,26 @@ fn paid_card_copy_cast_can_fund_through_a_sacrifice_replacement() {
         }],
     )
     .unwrap();
-    let mut script = Script::new(
-        &defs,
-        &[
-            (PRODUCER, A, Zone::Hand),
-            (MODAL, B, Zone::Graveyard),
-            (LAND, A, Zone::Battlefield),
-            (LAND, B, Zone::Battlefield),
-            (LAND, B, Zone::Battlefield),
-        ],
-    );
-    script.apply(targeted(Id(1), Target::Object(Id(2))));
+    let mut objects = vec![
+        (PRODUCER, A, Zone::Hand),
+        (MODAL, B, Zone::Graveyard),
+        (LAND, A, Zone::Battlefield),
+        (LAND, B, Zone::Battlefield),
+        (LAND, B, Zone::Battlefield),
+    ];
+    if with_draw {
+        objects.push((MODAL, A, Zone::Library));
+    }
+    let mut script = Script::new(&defs, &objects);
+    let cast_producer = if with_draw {
+        Action::CastSpell {
+            spell: Id(1),
+            payment: [0; 6],
+        }
+    } else {
+        targeted(Id(1), Target::Object(Id(2)))
+    };
+    script.apply(cast_producer);
     script.passes();
     let copy = offer(&script.game, A).copy;
     let announcement = choose(Some(Action::CastMode {
@@ -1116,10 +1147,12 @@ fn paid_card_copy_cast_can_fund_through_a_sacrifice_replacement() {
             .required,
         BLUE
     );
+    let before = [script.game.observe(A), script.game.observe(B)];
     script.apply(Action::PayWithManaAbilities {
         action: Box::new(announcement),
         abilities,
     });
+    assert_eq!([script.game.observe(A), script.game.observe(B)], before);
     let sacrifice = script.game.replacement_prompt(A).unwrap().unwrap();
     assert_eq!(sacrifice.cost, Some(ZoneCost::Sacrifice));
     script.apply(Action::ChooseReplacement {
@@ -1130,7 +1163,15 @@ fn paid_card_copy_cast_can_fund_through_a_sacrifice_replacement() {
     script.apply(Action::ChooseReplacement {
         effect: effect.effects[0].id,
     });
-    assert_eq!(script.game.observe(A).mana[0], BLUE);
+    let view = script.game.observe(A);
+    assert_eq!(view.mana[0], BLUE);
+    assert_eq!(view.state.own_hand.len(), usize::from(with_draw));
+    assert!(script.game.observe(B).state.own_hand.is_empty());
     script.passes();
-    script.record("resolution-funding-copy-sacrifice", &defs, [20, 17]);
+    let name = if with_draw {
+        "resolution-funding-copy-sacrifice-then-draw"
+    } else {
+        "resolution-funding-copy-sacrifice"
+    };
+    script.record(name, &defs, [20, 17]);
 }
