@@ -4,7 +4,23 @@
 
 Run real scoped decks through legal opening-to-game-end play with verified replay and no unqualified interaction hidden by the development policy.
 
-Execution lane: Integration. Status: proposed; implementation and qualification must be checked against the active checkpoint.
+Execution lane: Integration. Status: readiness inventory complete at local main
+`117453bc520f854ce7974ea9e36e08dcde43fb84`. M3 acceptance remains pending.
+
+## Readiness update
+
+The [Q02 readiness report](../../docs/coverage/Q02.md) traces all 32 registered
+CARD tickets to the pinned Q01/C03 inputs, current runtime, M03–M09 receipts
+and production admission gates. It records bounded mechanic and development
+match passes, card-specific gaps, and four independent card work groups.
+
+Join the assigned Island and Mountain evidence, complete the remaining CARD
+and applicable mechanic/native checks, then publish a catalog backed by the
+reviewed 32-card evidence. Use both exact 60+15 pools for production admission,
+seat-paired complete matches and replay, legal sideboard branches, and
+worker/resume parity. Exercise the inspector, rejected/stale decisions and
+both permitted views on the same qualified contract. Preserve the historical
+receipts and record the M3 decision after independent review.
 
 ## Acceptance criteria
 
