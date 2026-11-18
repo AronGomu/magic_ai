@@ -1,0 +1,1080 @@
+{
+  "ticket": "M07",
+  "scope": "Fixed generic spell cost increases and reductions from battlefield sources",
+  "base_commit": "30d09329ebc432d1015b52f749248aac88d6f757",
+  "tested_source": {
+    "commit": "d1b2660727c7c930519a94b22d3241ef98ed8b1e",
+    "crates_tree": "19f0704d90b602ba403dfa7fa60cdc056bf6528e",
+    "fixtures_tree": "b1d7c26010c9bc62a0a8537f13ce3c06dd8eb191",
+    "cost_modifier_source_sha256": "d3e5aabcd7a2c0d8d7ba671484c3a984ddbcaf00eea5bd4b25cc5d59fbb8bad2",
+    "engine_source_hash": "65bd51b84db837edeeb0df3a759b3f4bfb0c6815ec3b42ac30cb61e789d7ff7f"
+  },
+  "pinned_inputs": {
+    "Cargo.lock": {
+      "sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+      "bytes": 103768
+    },
+    "data/rules/MagicCompRules-20261106.txt": {
+      "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+      "bytes": 985613,
+      "url": "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt"
+    },
+    "data/rules/manifest.json": {
+      "sha256": "f907d25820332fe9911c996d09959096bdcb28911d97206d89ace2cc6e241add",
+      "bytes": 185
+    },
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": {
+      "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "bytes": 25488485,
+      "url": "https://data.scryfall.io/oracle-cards/oracle-cards-20261114220204.jsonl.gz"
+    },
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz.manifest.json": {
+      "sha256": "7b48e41dd27c77ccf75cb496b1f287e5a333098ee3fe850cafd7db4790066960",
+      "bytes": 411
+    },
+    "data/oracle/bulk-index.json": {
+      "sha256": "c98325f16bd335e88dcb75b61981b10956de53b235b2799b47bb6605830e4a10",
+      "bytes": 3472
+    }
+  },
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/m07-cost-modifiers-X1l5ro",
+  "toolchain": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ],
+    "target_dir": "/home/aron/Projects/Magic_AI/target"
+  },
+  "isolation": {
+    "execution": "Headless Rust tests, CLI and worker subprocess IPC. GUI targets compiled for Clippy.",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XDG_RUNTIME_DIR"
+    ],
+    "desktop_workspace_or_input": "None"
+  },
+  "serial_build": {
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "held_probe": {
+      "command": [
+        "bash",
+        "-c",
+        "flock -n \"$1\" true; result=$?; printf \"parallel lock acquisition exit=%s\\n\" \"$result\"; test \"$result\" -eq 1",
+        "_",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/lock-held.log",
+        "sha256": "7814e012343c15af959d43f17757377c157b6bdeaaae3ec30db25eaabff0bf99",
+        "bytes": 251
+      }
+    },
+    "release_probe": {
+      "command": [
+        "flock",
+        "-n",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "true"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "release.log",
+        "sha256": "a7782af72b2420b57b56105134542321398d208e0831dedf1d3e90c5d3e5a0fb",
+        "bytes": 82
+      }
+    }
+  },
+  "checks": {
+    "archive": {
+      "command": [
+        "python",
+        "/home/aron/Projects/Magic_AI/artifacts/m07-cost-modifiers-X1l5ro/final/../archive.py"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/archive.log",
+        "sha256": "db1d201424a895d47a26ca431c130319eaf7ce4d531c4f67a31e2b3e6578cd40",
+        "bytes": 100
+      }
+    },
+    "cards": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-cards",
+        "--test",
+        "replicate",
+        "--test",
+        "divided",
+        "--test",
+        "modals",
+        "--test",
+        "daze",
+        "--test",
+        "force_of_will",
+        "--test",
+        "force_of_negation",
+        "--test",
+        "trigger_payment"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/cards.log",
+        "sha256": "2b010e72c5e14cd50e132b5b7bd42ed53912b870a715a581570fd3c7f8a38c62",
+        "bytes": 5475
+      },
+      "passed": 45,
+      "failed": 0,
+      "ignored": 0
+    },
+    "clippy": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui-tests",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/clippy.log",
+        "sha256": "25b1a647a6fe6481e63c22b84c04d877677d81222db3d250fe4a046b54401c61",
+        "bytes": 866
+      }
+    },
+    "current-match": {
+      "command": [
+        "/home/aron/Projects/Magic_AI/target/debug/mtg-runner",
+        "controlled-match",
+        "fixtures/matches/forest-creatures.json",
+        "/home/aron/Projects/Magic_AI/artifacts/m07-cost-modifiers-X1l5ro/final/match-witness.json"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/current-match.log",
+        "sha256": "703e0c45da3e716c5c0f9d12272a6b1837d6fdaecd47975c000ae2c2da180910",
+        "bytes": 306
+      }
+    },
+    "engine": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-core",
+        "-p",
+        "mtg-policy"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/engine.log",
+        "sha256": "2fcb9880814352912278f4c4c590e37eac48a5afe2e0d2c8f07f6a6449460004",
+        "bytes": 34102
+      },
+      "passed": 330,
+      "failed": 0,
+      "ignored": 0
+    },
+    "fmt-source": {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/fmt-source.log",
+        "sha256": "d91a33f0b4342f8570bf43215f5bc631154c5ebc9b6b5533e9ff1d74ed3d23c9",
+        "bytes": 24
+      }
+    },
+    "fmt": {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/fmt.log",
+        "sha256": "27e87d3ccfa863c856a29c6dce88206bd7b434db9501842f3431a6ce03b718ee",
+        "bytes": 32
+      }
+    },
+    "host": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "m07_session",
+        "--test",
+        "m07_workflows",
+        "--test",
+        "flute",
+        "--test",
+        "mana",
+        "--test",
+        "replicate",
+        "--test",
+        "divided"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/host.log",
+        "sha256": "2bbfe1c9bd8f3ec1955a09e574fbfaa59cdfbbadc7d9a358bab959a9d9618cc2",
+        "bytes": 3705
+      },
+      "passed": 26,
+      "failed": 0,
+      "ignored": 0
+    },
+    "isolation": {
+      "command": [
+        "bash",
+        "-c",
+        "for var in DISPLAY WAYLAND_DISPLAY WAYLAND_SOCKET XDG_RUNTIME_DIR; do if [[ -v \"$var\" ]]; then printf \"%s is set\\n\" \"$var\"; exit 1; fi; printf \"%s unset\\n\" \"$var\"; done"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/isolation.log",
+        "sha256": "dd4979110a212a2d57e94269ad19c575d452809d93927ff06538eb683a4a5a5f",
+        "bytes": 315
+      }
+    },
+    "lock-held": {
+      "command": [
+        "bash",
+        "-c",
+        "flock -n \"$1\" true; result=$?; printf \"parallel lock acquisition exit=%s\\n\" \"$result\"; test \"$result\" -eq 1",
+        "_",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/lock-held.log",
+        "sha256": "7814e012343c15af959d43f17757377c157b6bdeaaae3ec30db25eaabff0bf99",
+        "bytes": 251
+      }
+    },
+    "match-identity": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "matches",
+        "replay_rejects_tampered_seed_actions_order_results_and_limits",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/match-identity.log",
+        "sha256": "e341029591818bcf5b23e9bd3700c0997cbb13547d2bf9bcc970ff902a215e6c",
+        "bytes": 618
+      },
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    "replay": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-replay",
+        "--test",
+        "m07_cost_modifiers",
+        "--test",
+        "m07_payment",
+        "--test",
+        "m04_attachments"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/replay.log",
+        "sha256": "52f43edcff36b08fd464ee7a1f800070b9cac66bfdf25497f7b1324b704adfe5",
+        "bytes": 1478
+      },
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0
+    },
+    "stale-match": {
+      "command": [
+        "/home/aron/Projects/Magic_AI/target/debug/mtg-runner",
+        "match-verify",
+        "/home/aron/Projects/Magic_AI/artifacts/m07-funding-identity-uvK4px/baseline.json"
+      ],
+      "exit": 1,
+      "log": {
+        "path": "final/stale-match.log",
+        "sha256": "d2a0bd530a8f71f5bcd7ea19b3c6b4cc9b4dfebb04985e9d3998e749ac5f2fec",
+        "bytes": 184
+      }
+    },
+    "verify-current-match": {
+      "command": [
+        "/home/aron/Projects/Magic_AI/target/debug/mtg-runner",
+        "match-verify",
+        "/home/aron/Projects/Magic_AI/artifacts/m07-cost-modifiers-X1l5ro/final/match-witness.json"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/verify-current-match.log",
+        "sha256": "0c07fdb568e49b8ced7f2ed52b1eaf69401e6b5193f75435bb6c963b1f1ebec6",
+        "bytes": 186
+      }
+    },
+    "worker-build": {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-desktop",
+        "--bin",
+        "mtg-desktop-worker"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/worker-build.log",
+        "sha256": "f237824ce237fd07d1626172b4f850125fe6a88cb34ef873e140db5c19cf9a96",
+        "bytes": 267
+      }
+    },
+    "worker-version": {
+      "command": [
+        "/home/aron/Projects/Magic_AI/target/debug/mtg-desktop-worker",
+        "--version"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/worker-version.log",
+        "sha256": "4bb819fecd4d8022ffc1e21d4e8a2a818e13b2f9b6c454944aad00443abfcb37",
+        "bytes": 182
+      }
+    },
+    "worker": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-desktop",
+        "--lib",
+        "worker_process::tests::stale_generation_and_closed_ipc_cannot_leave_a_running_child",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/worker.log",
+        "sha256": "166ed0a145f9a7e3ad4bff990a9f9482de4eaf4a9749b9c73fe8d0bd8eb42634",
+        "bytes": 548
+      },
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "identity": {
+    "verified_match": {
+      "path": "final/match-witness.json",
+      "sha256": "c24ba3be4f16b813c180a98cd1995087a79ffcb251e82330cfcc37b4dbb0669d",
+      "bytes": 41037749
+    },
+    "match_source_hash": "cf4453c5675380bfcac30eeaa5bdae5d12dbe857eb335f80917fdb4971cefb16",
+    "desktop_worker_protocol": "f43b3e60eeadf2811a73a4711086e85250d0657c3eab50e174ffccc6f53a30ae",
+    "prior_match": {
+      "path": "/home/aron/Projects/Magic_AI/artifacts/m07-funding-identity-uvK4px/baseline.json",
+      "sha256": "afaa9365f5ba24ff9b3c86494862194658421ceb31990df7e6d162ed1feaaa81",
+      "engine_source_hash": "abe3314332db668beadc43d7353632dc0acaa29e167805d740cc5d2b58eb951d",
+      "match_source_hash": "1a848183c5b3d8d620d6aa429dda4ae56a2c8325c78fd091b7bd80d65ba9b051",
+      "desktop_worker_protocol": "101cb83fd40b3130e9560f420f4d107f3d2af4d382b3246149142ce461ed9234",
+      "rejection": "incompatible match recording"
+    }
+  },
+  "recordings": {
+    "alternative_and_name_tax_lock_before_sacrificing_the_discount_source": {
+      "path": "final/alternative_and_name_tax_lock_before_sacrificing_the_discount_source.json",
+      "sha256": "e972821c88bc180152e3984ee8e76dd1919e44d8a21d5084823d1d67582a5c54",
+      "bytes": 73872,
+      "content_hash": "f7d49f07c938cc9f30944eb511a0f7319c6cca6d67b5850b3a85a5553a18c30a",
+      "schema": 53,
+      "decisions": 5
+    },
+    "replicate_applies_the_reduction_to_the_announcement_once": {
+      "path": "final/replicate_applies_the_reduction_to_the_announcement_once.json",
+      "sha256": "d4551e0501e2a96b0ce914d3d8442d140489101154cf6514890fbea56d463b23",
+      "bytes": 32837,
+      "content_hash": "54ecb607a3087c385749e4a364f5b8d3abb995a047342a7c2e3d3cc1fc7ece4c",
+      "schema": 53,
+      "decisions": 1
+    },
+    "resolution-first-then-second": {
+      "path": "final/resolution-first-then-second.json",
+      "sha256": "a5752559903b74c5d1fc0e1791c162b9a471e8e1422dc2d2e1e58b93662e97c2",
+      "bytes": 103325,
+      "content_hash": "2c315612902699864380e5298fa50612e71509bea944db2dcb9d371813e732c8",
+      "schema": 53,
+      "decisions": 8
+    },
+    "resolution-second-then-first": {
+      "path": "final/resolution-second-then-first.json",
+      "sha256": "945392f10357be12c2efc3b128e61d1c53c1f7be100f3bfbda299ddc8e8e5202",
+      "bytes": 103325,
+      "content_hash": "2c315612902699864380e5298fa50612e71509bea944db2dcb9d371813e732c8",
+      "schema": 53,
+      "decisions": 8
+    },
+    "original-bot-payment-1": {
+      "path": "final/workflows/original-bot-payment-1.json",
+      "sha256": "41c1bc9f3ba6405e7ec769e1583c18be33c7b6c96437250972575b8e7dda63a0",
+      "bytes": 27735,
+      "content_hash": "1c7779c407f2562bc3f1be00682a4c73f9086c844fbb4101fd94151ae7de5ce5",
+      "schema": 53,
+      "decisions": 6
+    },
+    "original-bot-payment-2": {
+      "path": "final/workflows/original-bot-payment-2.json",
+      "sha256": "ba192488b3c92e690774bb12d153b9fe720bac6dfd1f835224a991215956e28a",
+      "bytes": 32816,
+      "content_hash": "1c7779c407f2562bc3f1be00682a4c73f9086c844fbb4101fd94151ae7de5ce5",
+      "schema": 53,
+      "decisions": 6
+    }
+  },
+  "fixture_definitions": [
+    {
+      "path": "final/alternative_and_name_tax_lock_before_sacrificing_the_discount_source-definitions.json",
+      "sha256": "d1970660ab9164993fbb13deede9fba892fc866aeffbde27d399375a7b4b8438",
+      "bytes": 2635
+    },
+    {
+      "path": "final/replay-definitions.json",
+      "sha256": "87fbd47066c8396863e428201acb3222db5da1a5a92a0e629304c64686c584e8",
+      "bytes": 820
+    },
+    {
+      "path": "final/replicate_applies_the_reduction_to_the_announcement_once-definitions.json",
+      "sha256": "d2605b707bfda5b7c8e42f25306f6a7e26aa9811c876a6e3f2af57dc54a977a8",
+      "bytes": 1668
+    },
+    {
+      "path": "final/workflows/original-bot-payment-definitions.json",
+      "sha256": "1c7779c407f2562bc3f1be00682a4c73f9086c844fbb4101fd94151ae7de5ce5",
+      "bytes": 307
+    }
+  ],
+  "archived_binary_manifest": {
+    "path": "final/binaries.json",
+    "sha256": "61694ec15ea9cb0c0bb5ad14e7ea987d2b5b0ee1978a273d1f6e7de4dafee4b6",
+    "bytes": 4261
+  },
+  "preliminary_attempts": {
+    "notes": [
+      "The initial Session seeds did not reach the modifier within the fixture window. Seed 7 provides a qualifying opening.",
+      "The initial engine test invocation found existing unit call sites using the old replicate prompt signature. Updated those test callers and reran.",
+      "The preliminary broad host suite, including the seeded Siege case, passed before the final alternative-allocation bridge. The final host suite validates the committed source."
+    ],
+    "logs": {
+      "cards": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "mtg-cards",
+          "--test",
+          "replicate",
+          "--test",
+          "divided",
+          "--test",
+          "modals",
+          "--test",
+          "daze",
+          "--test",
+          "force_of_will",
+          "--test",
+          "force_of_negation",
+          "--test",
+          "trigger_payment"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "cards.log",
+          "sha256": "ee82f5b8dd3e42b1853c65b876e65463e139907b85e887699508706593938a9c",
+          "bytes": 5475
+        },
+        "passed": 45,
+        "failed": 0,
+        "ignored": 0
+      },
+      "cargo-version": {
+        "command": [
+          "cargo",
+          "-V"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "cargo-version.log",
+          "sha256": "1fca8de837ba9cb03a2f4e8d221ebf6e528b6e52802b6f13f432a7dc932d1e39",
+          "bytes": 82
+        }
+      },
+      "clippy": {
+        "command": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--workspace",
+          "--all-targets",
+          "--features",
+          "mtg-desktop/gui-tests",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "clippy.log",
+          "sha256": "dd0cc7d3900d0343cc54268f23aec22dd796ef53e208248f759071e660d5d060",
+          "bytes": 866
+        }
+      },
+      "core-modifier-probe": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "mtg-core",
+          "cost_modifier_tracks_current_control_and_printed_abilities"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "core-modifier-probe.log",
+          "sha256": "ee3cbd396700d4858b3dd0b2ae23b8fd29020340995f5422817f449e4575c322",
+          "bytes": 1043
+        },
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0
+      },
+      "engine-attempt-1": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "mtg-core",
+          "-p",
+          "mtg-policy"
+        ],
+        "exit": 101,
+        "log": {
+          "path": "engine-attempt-1.log",
+          "sha256": "fcc0df966e53635c543eb1eee3dbd6ae2cdde9694880d07b1856d26c19f6fdd5",
+          "bytes": 3654
+        }
+      },
+      "engine": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "mtg-core",
+          "-p",
+          "mtg-policy"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "engine.log",
+          "sha256": "691bc2cdfa9cd8cba617be24a71c79439cb37ba54ed36bc82e49583a81ee973c",
+          "bytes": 33992
+        },
+        "passed": 330,
+        "failed": 0,
+        "ignored": 0
+      },
+      "fmt-diagnosis": {
+        "command": [
+          "cargo",
+          "fmt",
+          "--all"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "fmt-diagnosis.log",
+          "sha256": "d91a33f0b4342f8570bf43215f5bc631154c5ebc9b6b5533e9ff1d74ed3d23c9",
+          "bytes": 24
+        }
+      },
+      "fmt-final-source": {
+        "command": [
+          "cargo",
+          "fmt",
+          "--all"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "fmt-final-source.log",
+          "sha256": "d91a33f0b4342f8570bf43215f5bc631154c5ebc9b6b5533e9ff1d74ed3d23c9",
+          "bytes": 24
+        }
+      },
+      "fmt-initial": {
+        "command": [
+          "cargo",
+          "fmt",
+          "--all"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "fmt-initial.log",
+          "sha256": "d91a33f0b4342f8570bf43215f5bc631154c5ebc9b6b5533e9ff1d74ed3d23c9",
+          "bytes": 24
+        }
+      },
+      "fmt-pass": {
+        "command": [
+          "cargo",
+          "fmt",
+          "--all"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "fmt-pass.log",
+          "sha256": "d91a33f0b4342f8570bf43215f5bc631154c5ebc9b6b5533e9ff1d74ed3d23c9",
+          "bytes": 24
+        }
+      },
+      "fmt-session": {
+        "command": [
+          "cargo",
+          "fmt",
+          "--all"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "fmt-session.log",
+          "sha256": "d91a33f0b4342f8570bf43215f5bc631154c5ebc9b6b5533e9ff1d74ed3d23c9",
+          "bytes": 24
+        }
+      },
+      "fmt-source": {
+        "command": [
+          "cargo",
+          "fmt",
+          "--all"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "fmt-source.log",
+          "sha256": "d91a33f0b4342f8570bf43215f5bc631154c5ebc9b6b5533e9ff1d74ed3d23c9",
+          "bytes": 24
+        }
+      },
+      "fmt": {
+        "command": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--check"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "fmt.log",
+          "sha256": "27e87d3ccfa863c856a29c6dce88206bd7b434db9501842f3431a6ce03b718ee",
+          "bytes": 32
+        }
+      },
+      "host": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "mtg-runner",
+          "--test",
+          "m07_session",
+          "--test",
+          "m07_workflows",
+          "--test",
+          "matches",
+          "--test",
+          "flute",
+          "--test",
+          "mana",
+          "--test",
+          "replicate",
+          "--test",
+          "divided",
+          "--test",
+          "m03b_session"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "host.log",
+          "sha256": "1626fc46a60c069036adb19fe8bea1f3dff1a6b7ae90edcc368fcb622a34a9ee",
+          "bytes": 5029
+        },
+        "passed": 35,
+        "failed": 0,
+        "ignored": 0
+      },
+      "inputs": {
+        "command": [
+          "sha256sum",
+          "Cargo.lock",
+          "data/rules/MagicCompRules-20261106.txt",
+          "data/rules/manifest.json",
+          "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+          "data/oracle/oracle-cards-20261114220204.jsonl.gz.manifest.json",
+          "data/oracle/bulk-index.json"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "inputs.log",
+          "sha256": "3d3e1265d42443320e908ee8cd4d0abfd0792d56ca52ae7ba4b1338cdeeddf0a",
+          "bytes": 844
+        }
+      },
+      "replay-attempt-1": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "mtg-replay",
+          "--test",
+          "m07_cost_modifiers"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "replay-attempt-1.log",
+          "sha256": "5e73251e1efd9266c695dc7fdd1279596b668fe7c9709eafdc12146e692d8ed4",
+          "bytes": 877
+        },
+        "passed": 2,
+        "failed": 0,
+        "ignored": 0
+      },
+      "replay": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "mtg-replay",
+          "--test",
+          "m07_cost_modifiers",
+          "--test",
+          "m07_payment",
+          "--test",
+          "m04_attachments"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "replay.log",
+          "sha256": "4c26c3c94730853177ee97aca971442d2e232cf23575041bd88822930b3bff00",
+          "bytes": 1478
+        },
+        "passed": 6,
+        "failed": 0,
+        "ignored": 0
+      },
+      "session-attempt-1": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "mtg-runner",
+          "--test",
+          "m07_session"
+        ],
+        "exit": 101,
+        "log": {
+          "path": "session-attempt-1.log",
+          "sha256": "f085ccdddf95be727449c7f3c7d5d5046575a5963ff51c089575433a561311cd",
+          "bytes": 1280
+        },
+        "passed": 1,
+        "failed": 1,
+        "ignored": 0
+      },
+      "session-attempt-2": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "mtg-runner",
+          "--test",
+          "m07_session"
+        ],
+        "exit": 101,
+        "log": {
+          "path": "session-attempt-2.log",
+          "sha256": "8d4dfad1f34cb327b5e053c824f97ae99604034c8576cb43a111306c9ebd2f9b",
+          "bytes": 1616
+        },
+        "passed": 1,
+        "failed": 1,
+        "ignored": 0
+      },
+      "session-attempt-3": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "mtg-runner",
+          "--test",
+          "m07_session"
+        ],
+        "exit": 101,
+        "log": {
+          "path": "session-attempt-3.log",
+          "sha256": "a620a467871ddc70eb4f707b413b5641ad1736aa1aefb80f7622327a49e49c35",
+          "bytes": 1616
+        },
+        "passed": 1,
+        "failed": 1,
+        "ignored": 0
+      },
+      "session-diagnosis": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "mtg-runner",
+          "--test",
+          "m07_session",
+          "modified_cast_query",
+          "--",
+          "--nocapture"
+        ],
+        "exit": 101,
+        "log": {
+          "path": "session-diagnosis.log",
+          "sha256": "28cda14d69583a29b931648806cd1029125777140773d3896602e2c0654dec67",
+          "bytes": 1875
+        },
+        "passed": 0,
+        "failed": 1,
+        "ignored": 0
+      },
+      "session-seed-2": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "mtg-runner",
+          "--test",
+          "m07_session",
+          "modified_cast_query",
+          "--",
+          "--nocapture"
+        ],
+        "exit": 101,
+        "log": {
+          "path": "session-seed-2.log",
+          "sha256": "2ce91f7c116242a24ea591d9c726c923b8ec6162c1ffae507199377033771a8d",
+          "bytes": 1421
+        },
+        "passed": 0,
+        "failed": 1,
+        "ignored": 0
+      },
+      "session-seed-7": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "mtg-runner",
+          "--test",
+          "m07_session"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "session-seed-7.log",
+          "sha256": "890b4ff8c485dd28c85d94747355cc7e5e67cc957a7bb345b8d4cb0fc16bc47a",
+          "bytes": 643
+        },
+        "passed": 2,
+        "failed": 0,
+        "ignored": 0
+      },
+      "session-seed-selection": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "mtg-runner",
+          "--test",
+          "m07_session",
+          "modified_cast_query",
+          "--",
+          "--nocapture"
+        ],
+        "exit": 101,
+        "log": {
+          "path": "session-seed-selection.log",
+          "sha256": "fdd9d809a74fd9e3e9e9b47f6717e328c90a8e55ee4a2ade33f1cf771495a72d",
+          "bytes": 1690
+        },
+        "passed": 0,
+        "failed": 1,
+        "ignored": 0
+      },
+      "toolchain": {
+        "command": [
+          "rustc",
+          "-Vv"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "toolchain.log",
+          "sha256": "91706b58bfe9348e65051305306561f6f370eefbf995e7f4175f8c4487d165ea",
+          "bytes": 243
+        }
+      },
+      "worker": {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "mtg-desktop",
+          "--lib",
+          "worker_process::tests::stale_generation_and_closed_ipc_cannot_leave_a_running_child",
+          "--",
+          "--exact"
+        ],
+        "exit": 0,
+        "log": {
+          "path": "worker.log",
+          "sha256": "c38e059b4bb3675d95e697a7e51201ddf03be88851ad96fee3ea0122940369a0",
+          "bytes": 1228
+        },
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "recordings": [
+      {
+        "path": "alternative_and_name_tax_lock_before_sacrificing_the_discount_source-definitions.json",
+        "sha256": "d1970660ab9164993fbb13deede9fba892fc866aeffbde27d399375a7b4b8438",
+        "bytes": 2635
+      },
+      {
+        "path": "alternative_and_name_tax_lock_before_sacrificing_the_discount_source.json",
+        "sha256": "941aad6c5e2389fbdadc81365784538a049b26757c2e1bc43c3b176d3909c3ec",
+        "bytes": 73872
+      },
+      {
+        "path": "attempt-1/alternative_and_name_tax_lock_before_sacrificing_the_discount_source-definitions.json",
+        "sha256": "d1970660ab9164993fbb13deede9fba892fc866aeffbde27d399375a7b4b8438",
+        "bytes": 2635
+      },
+      {
+        "path": "attempt-1/alternative_and_name_tax_lock_before_sacrificing_the_discount_source.json",
+        "sha256": "111248d1dbc25f75897a8d83f4588b15fd199ecb937db1581c472c4ff4219864",
+        "bytes": 73872
+      },
+      {
+        "path": "attempt-1/replicate_applies_the_reduction_to_the_announcement_once-definitions.json",
+        "sha256": "d2605b707bfda5b7c8e42f25306f6a7e26aa9811c876a6e3f2af57dc54a977a8",
+        "bytes": 1668
+      },
+      {
+        "path": "attempt-1/replicate_applies_the_reduction_to_the_announcement_once.json",
+        "sha256": "7968c9c6d7de06904241ba81f301d1fc3d9518aedad238ae7b8515ff5a59471f",
+        "bytes": 32837
+      },
+      {
+        "path": "replay-definitions.json",
+        "sha256": "87fbd47066c8396863e428201acb3222db5da1a5a92a0e629304c64686c584e8",
+        "bytes": 820
+      },
+      {
+        "path": "replicate_applies_the_reduction_to_the_announcement_once-definitions.json",
+        "sha256": "d2605b707bfda5b7c8e42f25306f6a7e26aa9811c876a6e3f2af57dc54a977a8",
+        "bytes": 1668
+      },
+      {
+        "path": "replicate_applies_the_reduction_to_the_announcement_once.json",
+        "sha256": "15f34d59f54f784902c8dc867ea29ed3800768ca7b6647d21949abff08ad852a",
+        "bytes": 32837
+      },
+      {
+        "path": "resolution-first-then-second.json",
+        "sha256": "0a54754b1e0b0e1c174e4bc8c07dfcc326866c3ed18bac7da87c1ec3f179e6fd",
+        "bytes": 103325
+      },
+      {
+        "path": "resolution-second-then-first.json",
+        "sha256": "30fc67568af6eee44ee2ae52abb0e8ae6cf7ce1b18c3f025d803f5b4938f6b2c",
+        "bytes": 103325
+      }
+    ]
+  },
+  "qualification": "M07 and affected whole-card qualification remain open."
+}

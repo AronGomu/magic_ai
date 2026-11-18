@@ -39,7 +39,7 @@ real-card regression subjects. New fixtures use project-original definitions.
 
 | Announcement | Desktop | Generalist bot |
 | --- | --- | --- |
-| Creature and untargeted casts | Choose the card before funding from the hand or a supported exile permission. The query locks the applicable mana cost, including a supported name tax. | Uses its normal cast preferences and tries staged funding when a candidate needs more mana and the pooled choice would be to pass or float mana. |
+| Creature and untargeted casts | Choose the card before funding from the hand or a supported exile permission. The query locks the applicable mana cost. | Uses its normal cast preferences and tries staged funding when a candidate needs more mana and the pooled choice would be to pass or float mana. |
 | Equip, Fortify, Class and mana-plus-sacrifice | Choose the ability and any target or sacrifice before funding. | Reuses its ordinary target and sacrifice preferences. A rejected plan can be followed by a different candidate. |
 | Counter-unless-pay, ward and a taxed momentary Siege cast | Choose to pay, stage mana and confirm. Returning to actions drops the draft and leaves the ordinary decline choice available. | Pays directly from an adequate pool or tries a whole staged payment. Declines when the bounded search finds no plan. |
 
@@ -65,10 +65,9 @@ remains available at priority, including to fund the existing workflows.
 
 ## Open branches
 
-- General cost increases and reductions beyond the existing name-based tax,
-  alternative, free-cast, replicate and symbol-allocation models. General
-  reductions, variable costs, other additional-cost families and distinct
-  pre-funding hybrid announcements remain open.
+- [Fixed generic spell modifiers](GENERIC_COST_MODIFIERS.md) now compose with
+  name taxes, alternatives, free casts and replicate. That continuation lists
+  the remaining modifier and additional-cost families.
 - Funding mana abilities that require interactive replacement choices during
   the activation fail closed. Deterministic replacements are supported.
   Choices on subsequent cost movements use the existing replacement flow.
