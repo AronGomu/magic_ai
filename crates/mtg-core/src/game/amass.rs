@@ -32,7 +32,8 @@ pub(super) fn prepare(
                 "amass requires its 0/0 black subtype Army token definition".into(),
             ));
         }
-        choices = entries::create_tokens(defs, s, actor, token.into(), 1)?;
+        entries::create_tokens(defs, s, actor, token.into(), 1)?;
+        choices = armies(defs, s, actor);
     }
     Ok(choices)
 }

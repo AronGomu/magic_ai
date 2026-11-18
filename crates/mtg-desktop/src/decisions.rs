@@ -856,6 +856,9 @@ impl Form {
                     ReplacementEvent::Draw { .. } => {
                         ui.label("You would draw a card");
                     }
+                    ReplacementEvent::TokenEntry { token_entry, .. } => {
+                        ui.label(format!("{token_entry} entering the battlefield"));
+                    }
                     ReplacementEvent::Destroy { destroy } => {
                         let name = names
                             .get(destroy)

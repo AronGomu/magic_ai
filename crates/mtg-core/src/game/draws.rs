@@ -23,35 +23,91 @@ impl DrawPlayer {
 pub enum DrawReplacement {
     Skip,
     Mill { count: u16 },
+    DrawForController { except_first_in_own_draw_step: bool },
+    ExileTop,
 }
 
-/// Apply a draw replacement before inspecting the library, including when empty.
-pub(super) fn replace(defs: &Definitions, s: &mut Snapshot, player: Player) -> Result<bool, Error> {
-    let mut replacements = BTreeMap::new();
-    let mut options = vec![];
-    for (source, id, rule) in zones::static_replacements(defs, s) {
-        if let StaticAbility::ReplaceDraw {
-            player: filter,
-            replacement,
-        } = rule
-            && filter.matches(player, source.controller)
-        {
+/// Route one draw before inspecting any library, including when it is empty.
+/// Changing the drawer keeps the event's applied effects (CR 614.5).
+pub(super) fn route(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    mut player: Player,
+) -> Result<Option<Player>, Error> {
+    let mut applied = BTreeSet::new();
+    loop {
+        let first_in_own_draw_step = player == s.active
+            && s.turn.as_ref().is_some_and(|turn| {
+                turn.step == Step::Draw && turn.draws_this_draw_step[player.index()] == 0
+            });
+        let mut replacements = BTreeMap::new();
+        let mut options = vec![];
+        for (source, id, rule) in zones::static_replacements(defs, s) {
+            let StaticAbility::ReplaceDraw {
+                player: filter,
+                replacement,
+            } = rule
+            else {
+                continue;
+            };
+            if applied.contains(&id) || !filter.matches(player, source.controller) {
+                continue;
+            }
             let description = match replacement {
                 DrawReplacement::Skip => "Skip the draw".into(),
                 DrawReplacement::Mill { count } => format!("Mill {count} instead of drawing"),
+                DrawReplacement::ExileTop => "Exile the top card instead of drawing".into(),
+                DrawReplacement::DrawForController {
+                    except_first_in_own_draw_step,
+                } => {
+                    if player == source.controller
+                        || (except_first_in_own_draw_step && first_in_own_draw_step)
+                    {
+                        continue;
+                    }
+                    format!("{:?} draws instead", source.controller)
+                }
             };
             options.push(zones::option(id, &source.card, description));
-            replacements.insert(id, replacement);
+            replacements.insert(id, (replacement, source.controller));
+        }
+        let Some(chosen) =
+            zones::choose(s, player, ReplacementEvent::Draw { draw: player }, options)?
+        else {
+            return Ok(Some(player));
+        };
+        let (replacement, controller) = replacements[&chosen];
+        match replacement {
+            DrawReplacement::Skip => return Ok(None),
+            DrawReplacement::Mill { count } => {
+                mills::mill(defs, s, player, usize::from(count))?;
+                return Ok(None);
+            }
+            DrawReplacement::ExileTop => {
+                if let Some(id) = pop_library_top(s, player)? {
+                    zones::move_object(defs, s, id, Zone::Exile)?;
+                }
+                return Ok(None);
+            }
+            DrawReplacement::DrawForController { .. } => {
+                applied.insert(chosen);
+                player = controller;
+            }
         }
     }
-    let Some(chosen) = zones::choose(s, player, ReplacementEvent::Draw { draw: player }, options)?
-    else {
-        return Ok(false);
-    };
-    if let DrawReplacement::Mill { count } = replacements[&chosen] {
-        mills::mill(defs, s, player, usize::from(count))?;
+}
+
+pub(super) fn pop_library_top(s: &mut Snapshot, player: Player) -> Result<Option<ObjectId>, Error> {
+    let library = &mut s.turn.as_mut().ok_or(Error::Timing)?.libraries[player.index()];
+    let id = library.front().copied();
+    if let Some(id) = id {
+        let object = s.state.objects.get(&id).ok_or(Error::Object)?;
+        if object.owner != player || object.zone != Zone::Library {
+            return Err(Error::IllegalObject);
+        }
+        library.pop_front();
     }
-    Ok(true)
+    Ok(id)
 }
 
 /// One ability per successful card drawn. Optional triggers and intervening-if

@@ -1,15 +1,26 @@
 //! Entry events observe the battlefield after every newcomer exists. Detection
 //! only queues abilities; ordering, SBAs and resolution remain in their modules.
 use super::*;
+mod replacements;
 
 #[cfg(test)]
 mod tests;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum EntryController {
     Any,
     You,
     Opponent,
+}
+
+impl EntryController {
+    pub(super) fn matches(self, entrant: Player, source: Player) -> bool {
+        match self {
+            Self::Any => true,
+            Self::You => entrant == source,
+            Self::Opponent => entrant != source,
+        }
+    }
 }
 
 /// One trigger for each matching entering permanent. Empty types match any
@@ -53,54 +64,29 @@ fn enter_batch_with_names(
     ids: &[ObjectId],
     names: &BTreeMap<ObjectId, String>,
 ) -> Result<Vec<ObjectId>, Error> {
+    let mut seen = BTreeSet::new();
+    let mut entries = Vec::with_capacity(ids.len());
     for id in ids {
+        if !seen.insert(*id) {
+            return Err(Error::Choice);
+        }
         let object = s.state.objects.get(id).ok_or(Error::Object)?;
+        if object.zone == Zone::Battlefield || object.token || object.spell_copy {
+            return Err(Error::IllegalObject);
+        }
         if defs[&object.card].chooses_card_name()
             && !names.get(id).is_some_and(|n| defs.can_name_card(n))
         {
             return Err(Error::Choice);
         }
+        entries.push(replacements::Entry::new(
+            Some(*id),
+            object.card.clone(),
+            object.owner,
+            object.controller,
+        ));
     }
-    let mut order = ids.to_vec();
-    order.sort_by_key(|id| s.state.objects[id].controller != s.active);
-    let mut counters = BTreeMap::new();
-    let mut sacrifices = vec![];
-    for id in order {
-        let o = &s.state.objects[&id];
-        let (card, actor) = (o.card.clone(), o.controller);
-        counters.insert(
-            id,
-            devour::prepare(defs, s, Some(id), &card, actor, &mut sacrifices)?,
-        );
-    }
-    zones::move_batch(defs, s, &sacrifices, Zone::Graveyard)?;
-    let mut entered = Vec::with_capacity(ids.len());
-    for id in ids {
-        let count = counters[id];
-        let chosen_name = names.get(id).cloned();
-        let controller = s.state.objects[id].controller;
-        let id = zones::move_object(defs, s, *id, Zone::Battlefield)?;
-        let object = s.state.objects.get_mut(&id).unwrap();
-        object.chosen_name = chosen_name;
-        object.controller = controller;
-        if defs[&object.card]
-            .card_types()
-            .contains(&CardType::Creature)
-        {
-            s.tap_unready.insert(id);
-        }
-        if let Definition::TriggeredLand { enters_tapped, .. } = &defs[&object.card] {
-            object.tapped = *enters_tapped;
-        }
-        s.state
-            .add_permanent_counters(id, crate::CounterKind::PlusOnePlusOne, count)
-            .map_err(|_| Error::Capacity)?;
-        damageable::initialize(defs, &mut s.state, id)?;
-        siege::initialize_protector(defs, s, id);
-        entered.push(id);
-    }
-    detect_batch(defs, s, &entered)?;
-    Ok(entered)
+    commit_entries(defs, s, entries, names)
 }
 
 pub(super) fn create_tokens(
@@ -113,34 +99,76 @@ pub(super) fn create_tokens(
     if !matches!(defs.get(&card), Some(Definition::TokenCreature { .. })) {
         return Err(Error::Unsupported(card));
     }
-    let mut counters = Vec::with_capacity(usize::from(count));
-    let mut sacrifices = vec![];
-    for _ in 0..count {
-        counters.push(devour::prepare(
-            defs,
-            s,
-            None,
-            &card,
-            controller,
-            &mut sacrifices,
-        )?);
+    let entries = (0..count)
+        .map(|_| replacements::Entry::new(None, card.clone(), controller, controller))
+        .collect();
+    commit_entries(defs, s, entries, &BTreeMap::new())
+}
+
+fn commit_entries(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    mut entries: Vec<replacements::Entry>,
+    names: &BTreeMap<ObjectId, String>,
+) -> Result<Vec<ObjectId>, Error> {
+    let sacrifices = replacements::plan(defs, s, &mut entries)?;
+    if entries.iter().any(|entry| {
+        !entry.exiled
+            && entry.source.is_some_and(|id| {
+                names.contains_key(&id) && s.state.objects[&id].controller != entry.controller
+            })
+    }) {
+        return Err(Error::Unsupported(
+            "entry control change with a name choice".into(),
+        ));
     }
+    let new_ids = entries
+        .len()
+        .checked_add(sacrifices.len())
+        .ok_or(Error::Capacity)?;
+    s.state
+        .next_id
+        .checked_add(u64::try_from(new_ids).map_err(|_| Error::Capacity)?)
+        .ok_or(Error::Capacity)?;
     zones::move_batch(defs, s, &sacrifices, Zone::Graveyard)?;
-    let mut entered = Vec::with_capacity(usize::from(count));
-    for counter_count in counters {
-        let id = s
-            .state
-            .insert(card.clone(), controller, Zone::Battlefield)
-            .map_err(|_| Error::Capacity)?;
-        s.state.objects.get_mut(&id).unwrap().token = true;
+    let mut moved = Vec::with_capacity(entries.len());
+    let mut entered = Vec::with_capacity(entries.len());
+    for entry in entries {
+        let chosen_name = entry.source.and_then(|id| names.get(&id)).cloned();
+        if let Some(source) = entry.source
+            && entry.exiled
+        {
+            moved.push(zones::move_entry(defs, s, source, Zone::Exile)?);
+            continue;
+        }
+        let id = match entry.source {
+            Some(source) => zones::move_entry(defs, s, source, Zone::Battlefield)?,
+            None => s
+                .state
+                .insert(entry.card, entry.owner, Zone::Battlefield)
+                .map_err(|_| Error::Capacity)?,
+        };
+        let object = s.state.objects.get_mut(&id).unwrap();
+        object.token = entry.source.is_none();
+        object.chosen_name = chosen_name;
+        object.controller = entry.controller;
+        object.tapped = entry.tapped;
+        if defs[&object.card]
+            .card_types()
+            .contains(&CardType::Creature)
+        {
+            s.tap_unready.insert(id);
+        }
         s.state
-            .add_permanent_counters(id, crate::CounterKind::PlusOnePlusOne, counter_count)
+            .add_permanent_counters(id, crate::CounterKind::PlusOnePlusOne, entry.counters)
             .map_err(|_| Error::Capacity)?;
-        s.tap_unready.insert(id);
+        damageable::initialize(defs, &mut s.state, id)?;
+        siege::initialize_protector(defs, s, id);
+        moved.push(id);
         entered.push(id);
     }
     detect_batch(defs, s, &entered)?;
-    Ok(entered)
+    Ok(moved)
 }
 
 #[cfg(test)]
@@ -161,21 +189,11 @@ fn suppressed(defs: &Definitions, s: &Snapshot, types: &BTreeSet<CardType>) -> b
             return false;
         };
         abilities.iter().any(|ability| match ability {
-            StaticAbility::DamageCantBePrevented
-            | StaticAbility::PreventDamageFromColor(_)
-            | StaticAbility::PreventDamageToThis { .. }
-            | StaticAbility::DoubleDamage
-            | StaticAbility::ReplaceDraw { .. }
-            | StaticAbility::ExileInsteadOfPuttingInHand { .. }
-            | StaticAbility::Devour { .. }
-            | StaticAbility::Flash
-            | StaticAbility::CantBlock
-            | StaticAbility::NamedCardRules { .. }
-            | StaticAbility::PlayersCantGainLife => false,
             StaticAbility::SuppressCreatureEntryTriggers => types.contains(&CardType::Creature),
             StaticAbility::SuppressArtifactAndCreatureEntryTriggers => {
                 types.contains(&CardType::Creature) || types.contains(&CardType::Artifact)
             }
+            _ => false,
         })
     })
 }
@@ -222,11 +240,9 @@ fn detect_batch(defs: &Definitions, s: &mut Snapshot, entered: &[ObjectId]) -> R
             for watcher in watchers {
                 if (watcher.another && source.id == *id)
                     || (!watcher.types.is_empty() && watcher.types.is_disjoint(&types))
-                    || !match watcher.controller {
-                        EntryController::Any => true,
-                        EntryController::You => object.controller == source.controller,
-                        EntryController::Opponent => object.controller != source.controller,
-                    }
+                    || !watcher
+                        .controller
+                        .matches(object.controller, source.controller)
                 {
                     continue;
                 }

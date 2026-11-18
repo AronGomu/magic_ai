@@ -455,3 +455,51 @@ fn targeted_bounce_draw_also_emits_a_draw_event() {
     target_and_resolve(&mut game, A, B);
     assert_eq!(game.observe(A).state.life, [20, 19]);
 }
+
+#[test]
+fn redirect_exempts_only_the_first_own_draw_step_draw_and_is_once_per_event() {
+    let mut defs = definitions();
+    let thief = Definition::Enchantment {
+        cost: ManaCost::default(),
+        static_abilities: [StaticAbility::ReplaceDraw {
+            player: DrawPlayer::Opponent,
+            replacement: DrawReplacement::DrawForController {
+                except_first_in_own_draw_step: true,
+            },
+        }]
+        .into(),
+        enter_triggers: vec![],
+        cast_triggers: vec![],
+    };
+    defs.insert("thief".into(), thief);
+    for reciprocal in [false, true] {
+        let mut setup = setup(Zone::Battlefield, "draw", 3);
+        setup.objects.extend([
+            object("thief", A, Zone::Battlefield),
+            object("card", A, Zone::Library),
+        ]);
+        if reciprocal {
+            setup.objects.push(object("thief", B, Zone::Battlefield));
+        }
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        game.snapshot.turn.as_mut().unwrap().step = Step::Draw;
+        let before = game.observe(B).state.hand_sizes;
+        resolution::draw_cards(&defs, &mut game.snapshot, B, 2).unwrap();
+        let view = game.observe(B);
+        assert_eq!(
+            view.state.hand_sizes,
+            [
+                before[0] + usize::from(!reciprocal),
+                before[1] + 1 + usize::from(reciprocal)
+            ]
+        );
+        assert_eq!(
+            view.turn.unwrap().draws_this_draw_step,
+            [u32::from(!reciprocal), 1 + u32::from(reciprocal)]
+        );
+        assert_eq!(
+            game.snapshot.waiting_triggers.len(),
+            usize::from(reciprocal)
+        );
+    }
+}

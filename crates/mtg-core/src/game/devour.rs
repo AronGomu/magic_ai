@@ -39,65 +39,51 @@ pub(super) fn validate(prompt: &DevourPrompt, creatures: &[ObjectId]) -> Result<
     Ok(())
 }
 
-pub(super) fn prepare(
+pub(super) fn candidates(
     defs: &Definitions,
-    s: &mut Snapshot,
-    source: Option<ObjectId>,
-    card: &str,
+    s: &Snapshot,
     actor: Player,
+    sacrifices: &[ObjectId],
+) -> Vec<ObjectId> {
+    s.state
+        .objects
+        .values()
+        .filter(|o| {
+            o.controller == actor
+                && o.zone == Zone::Battlefield
+                && !sacrifices.contains(&o.id)
+                && creature_stats(defs, &s.state, o.id).is_some()
+        })
+        .map(|o| o.id)
+        .collect()
+}
+
+pub(super) fn choose(
+    s: &mut Snapshot,
+    prompt: DevourPrompt,
     sacrifices: &mut Vec<ObjectId>,
 ) -> Result<u16, Error> {
-    let mut counters = 0u16;
-    for ability in defs[card].static_abilities().into_iter().flatten() {
-        let StaticAbility::Devour { multiplier } = ability else {
-            continue;
-        };
-        let candidates: Vec<_> = s
-            .state
-            .objects
-            .values()
-            .filter(|o| {
-                o.controller == actor
-                    && o.zone == Zone::Battlefield
-                    && !sacrifices.contains(&o.id)
-                    && creature_stats(defs, &s.state, o.id).is_some()
-            })
-            .map(|o| o.id)
-            .collect();
-        if candidates.is_empty() {
-            continue;
-        }
-        let prompt = DevourPrompt {
-            actor,
-            source,
-            card: card.into(),
-            multiplier: *multiplier,
-            candidates,
-        };
-        let Some(decision) = s.zone_decisions.pop_front() else {
-            return Err(Error::DevourRequired(Box::new(prompt)));
-        };
-        let zones::Decision::Devour {
-            prompt: previous,
-            creatures,
-        } = decision
-        else {
-            return Err(Error::Choice);
-        };
-        if previous != prompt {
-            return Err(Error::Choice);
-        }
-        validate(&prompt, &creatures)?;
-        let added = u16::try_from(creatures.len())
-            .map_err(|_| Error::Capacity)?
-            .checked_mul(*multiplier)
-            .ok_or(Error::Capacity)?;
-        counters = counters.checked_add(added).ok_or(Error::Capacity)?;
-        // Reserve these creatures across all incoming objects and abilities.
-        // The caller commits the combined simultaneous sacrifice only after
-        // every entry choice has been made (CR 614.12b).
-        sacrifices.extend(creatures);
+    let Some(decision) = s.zone_decisions.pop_front() else {
+        return Err(Error::DevourRequired(Box::new(prompt)));
+    };
+    let zones::Decision::Devour {
+        prompt: previous,
+        creatures,
+    } = decision
+    else {
+        return Err(Error::Choice);
+    };
+    if previous != prompt {
+        return Err(Error::Choice);
     }
+    validate(&prompt, &creatures)?;
+    let counters = u16::try_from(creatures.len())
+        .map_err(|_| Error::Capacity)?
+        .checked_mul(prompt.multiplier)
+        .ok_or(Error::Capacity)?;
+    // Reserve these creatures across all incoming objects and abilities.
+    // The caller commits the combined sacrifice after all entry choices.
+    sacrifices.extend(creatures);
     Ok(counters)
 }
 

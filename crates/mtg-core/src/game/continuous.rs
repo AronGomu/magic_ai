@@ -612,6 +612,36 @@ pub(super) fn current(defs: &Definitions, state: &State, id: ObjectId) -> Option
         .expect("validated persisted continuous effects")
         .remove(&id)
 }
+
+/// Evaluate only one newcomer in the pre-event battlefield. A fresh identity
+/// discards effects on the object in its previous zone.
+pub(super) fn entering(
+    defs: &Definitions,
+    s: &Snapshot,
+    source: Option<ObjectId>,
+    card: &str,
+    owner: Player,
+    controller: Player,
+) -> Result<(BTreeSet<CardType>, bool), Error> {
+    if !active(defs, &s.state) {
+        return Ok((defs[card].card_types(), true));
+    }
+    let mut projected = s.clone();
+    let id = match source {
+        Some(source) => projected.state.move_object(source, Zone::Battlefield),
+        None => projected
+            .state
+            .insert(card.into(), owner, Zone::Battlefield),
+    }
+    .map_err(|_| Error::Capacity)?;
+    let object = projected.state.objects.get_mut(&id).unwrap();
+    object.controller = controller;
+    object.token = source.is_none();
+    refresh(defs, &mut projected)?;
+    let value = evaluate_state(defs, &projected.state)?.remove(&id).unwrap();
+    Ok((value.types, value.abilities.contains("printed")))
+}
+
 pub(super) fn printed_abilities(defs: &Definitions, state: &State, id: ObjectId) -> bool {
     current(defs, state, id).is_none_or(|v| v.abilities.contains("printed"))
 }

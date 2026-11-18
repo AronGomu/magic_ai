@@ -198,7 +198,7 @@ pub enum StaticAbility {
         player: DrawPlayer,
         replacement: DrawReplacement,
     },
-    /// Match the permanent's owner for the player filter.
+    /// Match the moving object's owner for the player filter.
     ExileInsteadOfPuttingInHand {
         from: HandMoveOrigin,
         player: ReplacementPlayer,
@@ -216,6 +216,13 @@ pub enum StaticAbility {
     },
     SuppressCreatureEntryTriggers,
     SuppressArtifactAndCreatureEntryTriggers,
+    /// Matching creatures enter under this source's control.
+    ControlOpponentCreatureEntry,
+    PermanentsEnterTapped {
+        card_type: Option<CardType>,
+        controller: EntryController,
+    },
+    ExileUncastCreatureEntry,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum EntryTrigger {

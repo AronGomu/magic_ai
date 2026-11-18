@@ -372,10 +372,19 @@ fn multiple_devour_abilities_cannot_reuse_a_sacrifice_and_overflow_is_atomic() {
         ],
     );
     resolve_creature(&mut g);
-    assert_eq!(prompt(&g, A).multiplier, 1);
+    let replacement = g.replacement_prompt(A).unwrap().unwrap();
+    assert_eq!(replacement.effects.len(), 2);
+    g.act(
+        A,
+        &Action::ChooseReplacement {
+            effect: replacement.effects[1].id,
+        },
+    )
+    .unwrap();
+    assert_eq!(prompt(&g, A).multiplier, 2);
     choose(&mut g, &[2]);
     let p = prompt(&g, A);
-    assert_eq!(p.multiplier, 2);
+    assert_eq!(p.multiplier, 1);
     assert_eq!(p.candidates, vec![ObjectId(3)]);
     choose(&mut g, &[3]);
     assert_eq!(

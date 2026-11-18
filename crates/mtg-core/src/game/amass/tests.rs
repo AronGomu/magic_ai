@@ -366,3 +366,23 @@ fn illegal_damage_target_fizzles_the_following_amass_instruction() {
     assert!(game.observe(A).creatures.is_empty());
     assert!(game.resolution_prompt(A).unwrap().is_none());
 }
+
+#[test]
+fn amass_finishes_if_the_created_army_enters_under_the_opponents_control() {
+    let mut defs = definitions();
+    defs.insert(
+        "Taker".into(),
+        Definition::Enchantment {
+            cost: ManaCost::default(),
+            static_abilities: [StaticAbility::ControlOpponentCreatureEntry].into(),
+            cast_triggers: vec![],
+            enter_triggers: vec![],
+        },
+    );
+    let mut game = Game::with_turns(&defs, &setup("amass", &[("Taker", B)])).unwrap();
+    cast(&mut game);
+    let view = game.observe(A);
+    assert!(view.state.public_objects.iter().all(|o| !o.token));
+    assert!(game.resolution_prompt(A).unwrap().is_none());
+    assert_eq!(view.stack.len(), 0);
+}

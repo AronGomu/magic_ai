@@ -218,3 +218,125 @@ fn life_gain_overflow_rejects_the_whole_resolving_action() {
     assert_eq!(g.act(B, &Action::Pass), Err(Error::Capacity));
     assert_eq!(g.snapshot, before);
 }
+
+#[test]
+fn entry_exile_can_preempt_devour_and_reexiles_a_fresh_identity() {
+    let mut devourer = watcher(Default::default(), EntryController::Any, false);
+    let Definition::Creature { abilities, .. } = &mut devourer else {
+        unreachable!()
+    };
+    abilities
+        .static_abilities
+        .insert(StaticAbility::Devour { multiplier: 1 });
+    let blocker = Definition::Enchantment {
+        cost: ManaCost::default(),
+        static_abilities: [StaticAbility::ExileUncastCreatureEntry].into(),
+        enter_triggers: vec![],
+        cast_triggers: vec![],
+    };
+    let defs = Definitions::from([("entrant".into(), devourer), ("blocker".into(), blocker)]);
+    for devour_first in [false, true] {
+        let mut g = game(
+            &defs,
+            &[
+                ("blocker", B, Zone::Battlefield),
+                ("entrant", A, Zone::Exile),
+                ("entrant", A, Zone::Battlefield),
+            ],
+        );
+        let before = g.snapshot.clone();
+        let Err(Error::ReplacementRequired(prompt)) =
+            enter_battlefield(&defs, &mut g.snapshot, ObjectId(2))
+        else {
+            panic!("expected entry replacement");
+        };
+        assert_eq!(g.snapshot, before);
+        assert_eq!(prompt.actor, A);
+        assert_eq!(prompt.effects.len(), 2);
+        let effect = prompt.effects[usize::from(devour_first)].id;
+        g.snapshot
+            .zone_decisions
+            .push_back(zones::Decision::Replacement {
+                prompt: *prompt,
+                effect,
+            });
+        if devour_first {
+            g.snapshot
+                .zone_decisions
+                .push_back(zones::Decision::Devour {
+                    prompt: DevourPrompt {
+                        actor: A,
+                        source: Some(ObjectId(2)),
+                        card: "entrant".into(),
+                        multiplier: 1,
+                        candidates: vec![ObjectId(3)],
+                    },
+                    creatures: vec![ObjectId(3)],
+                });
+        }
+        let fresh = enter_battlefield(&defs, &mut g.snapshot, ObjectId(2)).unwrap();
+        assert_ne!(fresh, ObjectId(2));
+        assert_eq!(g.snapshot.state.objects[&fresh].zone, Zone::Exile);
+        assert!(!g.snapshot.state.objects.contains_key(&ObjectId(2)));
+        assert_eq!(
+            g.snapshot.state.objects.contains_key(&ObjectId(3)),
+            !devour_first
+        );
+        assert!(g.snapshot.waiting_triggers.is_empty());
+    }
+}
+
+#[test]
+fn entry_uses_prospective_land_abilities_and_ignores_simultaneous_new_sources() {
+    use continuous::{Selection, StaticEffect};
+    use layers::Change;
+    let land = Definition::TriggeredLand {
+        types: [BasicLandType::Island].into(),
+        enters_tapped: true,
+        enter_triggers: vec![],
+    };
+    let terrain = Definition::Enchantment {
+        cost: ManaCost::default(),
+        static_abilities: [StaticAbility::PermanentsEnterTapped {
+            card_type: Some(CardType::Land),
+            controller: EntryController::Any,
+        }]
+        .into(),
+        enter_triggers: vec![],
+        cast_triggers: vec![],
+    };
+    let mut defs = Definitions::from([
+        ("land".into(), land),
+        ("terrain".into(), terrain),
+        (
+            "blanket".into(),
+            Definition::BasicLand { mana: Mana::Green },
+        ),
+    ]);
+    defs.set_continuous_effects(
+        "blanket",
+        vec![StaticEffect {
+            selection: Selection::Matching {
+                zone: Zone::Battlefield,
+                card_type: Some(CardType::Land),
+                color: None,
+                controller: Some(A),
+            },
+            changes: vec![Change::RemoveAbilities],
+        }],
+    )
+    .unwrap();
+    let mut g = game(
+        &defs,
+        &[
+            ("blanket", B, Zone::Battlefield),
+            ("land", A, Zone::Hand),
+            ("terrain", B, Zone::Hand),
+            ("land", A, Zone::Hand),
+        ],
+    );
+    let newcomers = enter_batch(&defs, &mut g.snapshot, &[ObjectId(2), ObjectId(3)]).unwrap();
+    assert!(!g.snapshot.state.objects[&newcomers[0]].tapped);
+    let later = enter_battlefield(&defs, &mut g.snapshot, ObjectId(4)).unwrap();
+    assert!(g.snapshot.state.objects[&later].tapped);
+}
