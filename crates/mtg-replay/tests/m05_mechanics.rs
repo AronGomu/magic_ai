@@ -1,5 +1,5 @@
 use Player::{One as A, Two as B};
-use mtg_core::{ObjectId, Player, Zone, game::*};
+use mtg_core::{CounterKind, ObjectId, Player, PlayerCounterKind, Zone, game::*};
 use mtg_replay::rules::{self, Case, Decision, Flow, Recording, Source};
 
 fn object(card: &str, owner: Player, zone: Zone) -> SetupObject {
@@ -92,6 +92,17 @@ impl<'a> Scenario<'a> {
         self.resolve();
     }
 
+    fn cast_instructions(&mut self, id: u64) {
+        self.act(
+            self.setup.active,
+            Action::CastSpell {
+                spell: ObjectId(id),
+                payment: [0; 6],
+            },
+        );
+        self.resolve();
+    }
+
     fn prompt(&self, actor: Player) -> ReplacementPrompt {
         assert_eq!(self.game.decision_actor(), Some(actor));
         assert_eq!(
@@ -160,21 +171,28 @@ impl<'a> Scenario<'a> {
         let bytes = serde_json::to_vec(&recording).unwrap();
         let decoded: Recording = serde_json::from_slice(&bytes).unwrap();
         rules::verify(&decoded, self.defs).unwrap();
-        let mut old = decoded.clone();
-        old.schema = 44;
-        assert!(
-            rules::verify(&old, self.defs)
-                .unwrap_err()
-                .contains("schema")
-        );
+        for schema in [44, 45] {
+            let mut old = decoded.clone();
+            old.schema = schema;
+            assert!(
+                rules::verify(&old, self.defs)
+                    .unwrap_err()
+                    .contains("schema")
+            );
+        }
         let mut tampered = decoded.clone();
-        let prompt = tampered
+        if let Some(prompt) = tampered
             .checkpoints
             .iter_mut()
             .find_map(|cp| cp.replacement_prompt.as_mut())
-            .unwrap();
-        prompt.effects.reverse();
-        assert!(rules::verify(&tampered, self.defs).is_err());
+        {
+            if let ReplacementEvent::DamageShield { damage_shield } = &mut prompt.event {
+                damage_shield.packets[0].amount += 1;
+            } else {
+                prompt.effects.reverse();
+            }
+            assert!(rules::verify(&tampered, self.defs).is_err());
+        }
         if let Some(directory) = std::env::var_os("MAGIC_M05_MECHANICS_OUTPUT") {
             let directory = std::path::PathBuf::from(directory);
             std::fs::create_dir_all(&directory).unwrap();
@@ -573,4 +591,503 @@ fn library_put_and_bounce_route_as_zone_moves() {
             .any(|o| o.card == "Boulder" && o.zone == Zone::Exile && o.id != ObjectId(3))
     );
     s.verify("put-bounce-and-draw", Progress::Active);
+}
+
+fn shield(target: Target, remaining: u32) -> Instruction {
+    Instruction::ReplaceDamageUntilEndOfTurn {
+        target,
+        kind: DamageReplacementKind::Shield {
+            remaining,
+            from_colors: None,
+        },
+    }
+}
+
+fn redirect(target: Target, to: Target) -> Instruction {
+    Instruction::ReplaceDamageUntilEndOfTurn {
+        target,
+        kind: DamageReplacementKind::Redirect { to },
+    }
+}
+
+#[test]
+fn combat_shield_allocates_across_sources_before_redirecting_actual_damage() {
+    let mut radiant = creature(CreatureAbilities::default());
+    let Definition::Creature { keywords, .. } = &mut radiant else {
+        unreachable!()
+    };
+    keywords.insert(Keyword::Lifelink);
+    let mut defs = Definitions::from([
+        ("Radiant Scout".into(), radiant),
+        ("Ink Scout".into(), creature(CreatureAbilities::default())),
+        (
+            "Echo Array".into(),
+            enchantment([StaticAbility::DoubleDamage]),
+        ),
+        (
+            "Mirror Ward".into(),
+            spell(vec![
+                shield(Target::Player(B), 2),
+                redirect(Target::Player(B), Target::Player(A)),
+            ]),
+        ),
+    ]);
+    defs.set_combat_damage_player_abilities(
+        "Ink Scout",
+        vec![CombatDamagePlayerAbility::AddCounters {
+            kind: PlayerCounterKind::Rad,
+            amount: CombatDamageAmount::Dealt,
+        }],
+    )
+    .unwrap();
+    let mut s = Scenario::new(
+        &defs,
+        A,
+        vec![
+            object("Radiant Scout", A, Zone::Battlefield),
+            object("Ink Scout", A, Zone::Battlefield),
+            object("Echo Array", A, Zone::Battlefield),
+            object("Mirror Ward", A, Zone::Hand),
+        ],
+    );
+    s.cast_instructions(4);
+    let player = Target::Player(B);
+    s.resolve(); // Beginning of combat
+    s.resolve(); // Declare attackers
+    s.act(
+        A,
+        Action::DeclareAttacks {
+            attacks: [1, 2]
+                .map(|id| Attack {
+                    attacker: ObjectId(id),
+                    destination: player,
+                })
+                .to_vec(),
+        },
+    );
+    s.resolve();
+    s.act(B, Action::DeclareBlockers { blocks: vec![] });
+    s.resolve();
+    s.act(
+        A,
+        Action::AssignCombatDamage {
+            assignments: [1, 2]
+                .map(|id| DamageAssignment {
+                    source: ObjectId(id),
+                    damage: vec![DamagePortion {
+                        recipient: player,
+                        amount: 2,
+                    }],
+                })
+                .to_vec(),
+        },
+    );
+    s.act(
+        B,
+        Action::AssignCombatDamage {
+            assignments: vec![],
+        },
+    );
+
+    let prompt = s.prompt(B);
+    assert!(matches!(prompt.event, ReplacementEvent::DamageBatch { .. }));
+    let double_ink = prompt
+        .effects
+        .iter()
+        .find(|option| {
+            option.source_card == "Echo Array"
+                && option
+                    .damage
+                    .is_some_and(|damage| damage.source == ObjectId(2))
+        })
+        .unwrap();
+    s.choose(&prompt, double_ink.id);
+
+    let prompt = s.prompt(B);
+    let ward = prompt
+        .effects
+        .iter()
+        .find(|option| option.damage.is_none())
+        .unwrap();
+    assert_eq!(ward.source_card, "Mirror Ward");
+    s.choose(&prompt, ward.id);
+
+    let prompt = s.prompt(B);
+    assert_eq!(
+        prompt.event,
+        ReplacementEvent::DamageShield {
+            damage_shield: DamageShieldAllocation {
+                amount: 2,
+                packets: [(1, 2), (2, 4)]
+                    .map(|(source, amount)| DamageEvent {
+                        source: ObjectId(source),
+                        target: player,
+                        amount,
+                    })
+                    .to_vec(),
+            },
+        }
+    );
+    let before = s.game.snapshot().clone();
+    let split = Action::AllocateDamageShield {
+        amounts: vec![1, 1],
+    };
+    assert_eq!(s.game.act(A, &split), Err(Error::Priority));
+    assert_eq!(
+        s.game.act(
+            B,
+            &Action::ChooseReplacement {
+                effect: prompt.effects[0].id
+            }
+        ),
+        Err(Error::Choice)
+    );
+    for amounts in [
+        vec![2],
+        vec![3, 0],
+        vec![2, 1],
+        vec![1, 0],
+        vec![0, u32::MAX],
+    ] {
+        assert_eq!(
+            s.game.act(B, &Action::AllocateDamageShield { amounts }),
+            Err(Error::Choice)
+        );
+    }
+    assert_eq!(s.game.snapshot(), &before);
+    for viewer in [A, B] {
+        let view = s.game.observe(viewer);
+        assert_eq!(view.state.life, [20; 2]);
+        assert_eq!(view.damage_replacements.len(), 2);
+    }
+    s.act(B, split);
+
+    let prompt = s.prompt(B);
+    assert_eq!(
+        prompt.event,
+        ReplacementEvent::Damage {
+            damage: DamageEvent {
+                source: ObjectId(1),
+                target: player,
+                amount: 1,
+            }
+        }
+    );
+    assert_eq!(s.game.observe(B).state.life, [20; 2]);
+    assert_eq!(s.game.observe(B).damage_replacements.len(), 2);
+    let mirror = prompt
+        .effects
+        .iter()
+        .find(|option| option.source_card == "Mirror Ward")
+        .unwrap();
+    s.choose(&prompt, mirror.id);
+    assert_eq!(s.game.observe(B).state.life, [17, 20]);
+    s.resolve(); // Ink Scout applies the actual combat damage as counters.
+    for viewer in [A, B] {
+        let view = s.game.observe(viewer);
+        assert_eq!(
+            view.state.player_counters[A.index()][&PlayerCounterKind::Rad],
+            3
+        );
+        assert!(view.state.player_counters[B.index()].is_empty());
+        assert_eq!(view.damage_replacements.len(), 1);
+    }
+    let mut record = s.verify("combat-shield-allocation", Progress::Active);
+    let prompt = record
+        .checkpoints
+        .iter_mut()
+        .filter_map(|cp| cp.replacement_prompt.as_mut())
+        .find(|p| matches!(p.event, ReplacementEvent::DamageShield { .. }))
+        .unwrap();
+    let ReplacementEvent::DamageShield { damage_shield } = &mut prompt.event else {
+        unreachable!()
+    };
+    damage_shield.packets.swap(0, 1);
+    assert!(rules::verify(&record, &defs).is_err());
+}
+
+#[test]
+fn redirected_damage_uses_the_new_controller_and_preserves_indestructibility() {
+    let sentinel = Target::Object(ObjectId(1));
+    let mut defender = creature(CreatureAbilities::default());
+    let Definition::Creature {
+        keywords, stats, ..
+    } = &mut defender
+    else {
+        unreachable!()
+    };
+    keywords.insert(Keyword::Indestructible);
+    *stats = Stats::Fixed {
+        power: 2,
+        toughness: 2,
+    };
+    let mut defs = Definitions::from([
+        ("Unyielding Sentinel".into(), defender),
+        (
+            "Echo Array".into(),
+            enchantment([StaticAbility::DoubleDamage]),
+        ),
+        (
+            "Routing Ward".into(),
+            spell(vec![
+                redirect(Target::Player(B), sentinel),
+                Instruction::ReplaceDamageUntilEndOfTurn {
+                    target: sentinel,
+                    kind: DamageReplacementKind::Shield {
+                        remaining: 2,
+                        from_colors: Some([Color::Red].into()),
+                    },
+                },
+            ]),
+        ),
+        ("Red Flare".into(), instant(Effect::Damage { amount: 3 })),
+        ("Silver Flare".into(), instant(Effect::Damage { amount: 1 })),
+        ("Mending Ward".into(), instant(Effect::RegeneratePermanent)),
+    ]);
+    defs.set_color_indicator("Red Flare", [Color::Red].into())
+        .unwrap();
+    let mut s = Scenario::new(
+        &defs,
+        A,
+        vec![
+            object("Unyielding Sentinel", A, Zone::Battlefield),
+            object("Echo Array", B, Zone::Battlefield),
+            object("Routing Ward", A, Zone::Hand),
+            object("Red Flare", A, Zone::Hand),
+            object("Silver Flare", A, Zone::Hand),
+            object("Mending Ward", A, Zone::Hand),
+        ],
+    );
+    s.cast(6, 1);
+    s.cast_instructions(3);
+    for (id, amount) in [(5, 1), (4, 3)] {
+        s.act(
+            A,
+            Action::Cast {
+                spell: ObjectId(id),
+                target: Target::Player(B),
+                payment: [0; 6],
+            },
+        );
+        let object = s.game.observe(A).stack[0].object;
+        s.resolve();
+        let prompt = s.prompt(B);
+        assert_eq!(
+            prompt.event,
+            ReplacementEvent::Damage {
+                damage: DamageEvent {
+                    source: object,
+                    target: Target::Player(B),
+                    amount,
+                }
+            }
+        );
+        let routing = prompt
+            .effects
+            .iter()
+            .find(|option| option.source_card == "Routing Ward")
+            .unwrap();
+        s.choose(&prompt, routing.id);
+        if id == 4 {
+            let prompt = s.prompt(A);
+            assert_eq!(
+                prompt.event,
+                ReplacementEvent::Damage {
+                    damage: DamageEvent {
+                        source: object,
+                        target: sentinel,
+                        amount,
+                    }
+                }
+            );
+            let shield = prompt
+                .effects
+                .iter()
+                .find(|option| option.source_card == "Routing Ward")
+                .unwrap();
+            s.choose(&prompt, shield.id);
+        } else {
+            assert!(s.game.replacement_prompt(A).unwrap().is_none());
+            assert_eq!(s.game.observe(A).damage_replacements.len(), 2);
+        }
+    }
+    let view = s.game.observe(A);
+    assert_eq!(view.state.life, [20; 2]);
+    assert_eq!(view.creatures[0].damage, 4);
+    assert_eq!(view.regeneration_shields.len(), 1);
+    assert!(
+        !view
+            .state
+            .public_objects
+            .iter()
+            .find(|o| o.id == ObjectId(1))
+            .unwrap()
+            .tapped
+    );
+    s.verify("redirected-indestructible-damage", Progress::Active);
+}
+
+#[test]
+fn finite_shields_and_redirection_track_counters_bypass_and_departure() {
+    let player = Target::Player(B);
+    let walker = Target::Object(ObjectId(1));
+    let battle = Target::Object(ObjectId(2));
+    let defs = Definitions::from([
+        (
+            "Kite Pilot".into(),
+            Definition::Planeswalker {
+                cost: ManaCost::default(),
+                loyalty: 7,
+            },
+        ),
+        (
+            "Training Rampart".into(),
+            Definition::NonSiegeBattle {
+                cost: ManaCost::default(),
+                defense: 5,
+            },
+        ),
+        (
+            "Turning Ward".into(),
+            spell(vec![redirect(player, walker), shield(walker, 3)]),
+        ),
+        (
+            "Relay Ward".into(),
+            spell(vec![redirect(walker, battle), shield(battle, 2)]),
+        ),
+        ("Small Flare".into(), instant(Effect::Damage { amount: 2 })),
+        ("Large Flare".into(), instant(Effect::Damage { amount: 3 })),
+        (
+            "Lift Away".into(),
+            instant(Effect::ReturnNonlandPermanentAndDrawIfControlled),
+        ),
+        (
+            "Unyielding Flame".into(),
+            enchantment([StaticAbility::DamageCantBePrevented]),
+        ),
+    ]);
+    for bypass in [false, true] {
+        let mut objects = vec![
+            object("Kite Pilot", B, Zone::Battlefield),
+            object("Training Rampart", A, Zone::Battlefield),
+            object("Turning Ward", A, Zone::Hand),
+            object("Relay Ward", A, Zone::Hand),
+            object("Small Flare", A, Zone::Hand),
+            object("Large Flare", A, Zone::Hand),
+            object("Lift Away", A, Zone::Hand),
+            object("Small Flare", A, Zone::Hand),
+            object("Small Flare", B, Zone::Library),
+        ];
+        if bypass {
+            objects.push(object("Unyielding Flame", A, Zone::Battlefield));
+        }
+        let mut s = Scenario::new(&defs, A, objects);
+        s.cast_instructions(3);
+        s.act(
+            A,
+            Action::Cast {
+                spell: ObjectId(5),
+                target: player,
+                payment: [0; 6],
+            },
+        );
+        s.resolve();
+        let view = s.game.observe(A);
+        let pilot = view
+            .state
+            .public_objects
+            .iter()
+            .find(|o| o.id == ObjectId(1))
+            .unwrap();
+        assert_eq!(
+            pilot.counters[&CounterKind::Loyalty],
+            if bypass { 5 } else { 7 }
+        );
+        assert_eq!(
+            view.damage_replacements[1].kind,
+            DamageReplacementKind::Shield {
+                remaining: if bypass { 3 } else { 1 },
+                from_colors: None,
+            }
+        );
+
+        s.cast_instructions(4);
+        s.act(
+            A,
+            Action::Cast {
+                spell: ObjectId(6),
+                target: player,
+                payment: [0; 6],
+            },
+        );
+        s.resolve();
+        if !bypass {
+            let prompt = s.prompt(B);
+            assert!(matches!(prompt.event, ReplacementEvent::Damage {
+                damage: DamageEvent { target, amount: 3, .. },
+            } if target == walker));
+            let relay = prompt
+                .effects
+                .iter()
+                .find(|o| o.source_card == "Relay Ward")
+                .unwrap();
+            s.choose(&prompt, relay.id);
+        }
+        let view = s.game.observe(B);
+        let rampart = view
+            .state
+            .public_objects
+            .iter()
+            .find(|o| o.id == ObjectId(2))
+            .unwrap();
+        assert_eq!(
+            rampart.counters[&CounterKind::Defense],
+            if bypass { 2 } else { 4 }
+        );
+        assert_eq!(view.state.life, [20; 2]);
+
+        s.cast(7, 1);
+        assert!(s.game.observe(A).damage_replacements.iter().all(|effect| {
+            effect.target == battle && matches!(effect.kind, DamageReplacementKind::Shield { .. })
+        }));
+        s.act(
+            A,
+            Action::Cast {
+                spell: ObjectId(8),
+                target: player,
+                payment: [0; 6],
+            },
+        );
+        s.resolve();
+        assert_eq!(s.game.observe(A).state.life, [20, 18]);
+
+        // Reaching the following upkeep clears the unused bypassed shield.
+        for _ in 0..30 {
+            if s.game.observe(A).turn.unwrap().number == 2 {
+                break;
+            }
+            let actor = s.game.decision_actor().unwrap();
+            let action = match s.game.turn_prompt(actor).unwrap() {
+                Some(TurnPrompt::Attackers(_)) => Action::DeclareAttacks { attacks: vec![] },
+                Some(TurnPrompt::Blockers(_)) => Action::DeclareBlockers { blocks: vec![] },
+                Some(TurnPrompt::CombatDamage(_)) => Action::AssignCombatDamage {
+                    assignments: vec![],
+                },
+                Some(prompt) => panic!("unexpected {prompt:?}"),
+                None => Action::Pass,
+            };
+            s.act(actor, action);
+        }
+        let view = s.game.observe(B);
+        assert_eq!(view.turn.unwrap().number, 2);
+        assert!(view.damage_replacements.is_empty());
+        s.verify(
+            if bypass {
+                "redirected-counters-bypass"
+            } else {
+                "redirected-counters"
+            },
+            Progress::Active,
+        );
+    }
 }

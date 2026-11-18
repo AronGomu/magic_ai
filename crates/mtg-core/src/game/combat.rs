@@ -546,29 +546,25 @@ pub(super) fn assign_damage(
             })
         })
         .collect();
-    let amounts = prevention::plan(defs, s, &events)?;
-    let mut amounts = amounts.as_slice();
-    for assignment in assignments {
-        let owner = s.state.objects[&assignment.source].controller;
-        let lifelink = has_keyword(defs, &s.state, assignment.source, Keyword::Lifelink);
-        let deathtouch = has_keyword(defs, &s.state, assignment.source, Keyword::Deathtouch);
-        let (dealt_amounts, rest) = amounts.split_at(assignment.damage.len());
-        amounts = rest;
-        for (part, &dealt) in assignment.damage.into_iter().zip(dealt_amounts) {
-            if dealt > 0 {
-                apply_damage(defs, s, part.recipient, dealt)?;
-                if let Target::Object(id) = part.recipient
-                    && deathtouch
-                {
-                    s.deathtouch_damage.insert(id);
-                }
-                if lifelink {
-                    life::gain(defs, s, owner, dealt)?;
-                }
-                if let Target::Player(player) = part.recipient {
-                    combat_triggers::detect(defs, s, assignment.source, player, dealt)?;
-                }
-            }
+    for result in prevention::plan(defs, s, &events)? {
+        if result.amount == 0 {
+            continue;
+        }
+        let controller = s.state.objects[&result.source].controller;
+        let lifelink = has_keyword(defs, &s.state, result.source, Keyword::Lifelink);
+        let deathtouch = has_keyword(defs, &s.state, result.source, Keyword::Deathtouch);
+        apply_damage(defs, s, result.target, result.amount)?;
+        if let Target::Object(id) = result.target
+            && deathtouch
+            && creature_stats(defs, &s.state, id).is_some()
+        {
+            s.deathtouch_damage.insert(id);
+        }
+        if lifelink {
+            life::gain(defs, s, controller, result.amount)?;
+        }
+        if let Target::Player(player) = result.target {
+            combat_triggers::detect(defs, s, result.source, player, result.amount)?;
         }
     }
     s.turn.as_mut().unwrap().pending = None;

@@ -392,3 +392,41 @@ fn regeneration_removes_first_strike_blocker_from_combat_and_preserves_blocked_s
     begin_damage(&defs, &mut g.snapshot, false);
     assert!(damage_prompt(&defs, &g.snapshot, B).sources.is_empty());
 }
+
+#[test]
+fn redirected_deathtouch_checks_the_destination_for_indestructible() {
+    for indestructible in [false, true] {
+        let mut defs = defs();
+        defs.insert("fang".into(), creature(1, &[Keyword::Deathtouch]));
+        if indestructible {
+            defs.insert("bear".into(), creature(2, &[Keyword::Indestructible]));
+        }
+        let mut g = game(&defs, "fang");
+        let player = Target::Player(B);
+        let creature = ObjectId(5);
+        g.snapshot.damage_replacements.push(DamageReplacement {
+            target: player,
+            source: ObjectId(5),
+            source_card: "bear".into(),
+            kind: DamageReplacementKind::Redirect {
+                to: Target::Object(creature),
+            },
+        });
+        attack(&mut g, player);
+        declare_blockers(&defs, &mut g.snapshot, &[]).unwrap();
+        begin_damage(&defs, &mut g.snapshot, false);
+        for (actor, assignments) in [(A, vec![portion(1, player, 1)]), (B, vec![])] {
+            g.act(actor, &Action::AssignCombatDamage { assignments })
+                .unwrap();
+        }
+        assert_eq!(g.snapshot.state.life, [20; 2]);
+        assert_eq!(
+            g.snapshot.damage.get(&creature).copied(),
+            indestructible.then_some(1)
+        );
+        assert_eq!(
+            g.snapshot.state.objects.contains_key(&creature),
+            indestructible
+        );
+    }
+}

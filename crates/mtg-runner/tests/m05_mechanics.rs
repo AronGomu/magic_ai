@@ -118,3 +118,112 @@ fn host_resumes_a_sacrifice_cost_then_damage_and_checks_loss_once() {
         assert_eq!(lands[0].zone, Zone::Exile);
     }
 }
+
+#[test]
+fn generalist_submits_shared_finite_shield_allocation() {
+    let defs = Definitions::from([
+        (
+            "Training Scout".into(),
+            Definition::Creature {
+                cost: ManaCost::default(),
+                additional_types: Default::default(),
+                stats: Stats::Fixed {
+                    power: 2,
+                    toughness: 2,
+                },
+                keywords: Default::default(),
+                abilities: Default::default(),
+            },
+        ),
+        (
+            "Canvas Ward".into(),
+            Definition::Instant {
+                cost: ManaCost::default(),
+                effect: Effect::ReplaceDamageUntilEndOfTurn {
+                    kind: DamageReplacementKind::Shield {
+                        remaining: 3,
+                        from_colors: None,
+                    },
+                },
+            },
+        ),
+    ]);
+    let setup = Setup {
+        active: A,
+        life: [20, 20],
+        objects: [
+            ("Training Scout", Zone::Battlefield),
+            ("Training Scout", Zone::Battlefield),
+            ("Canvas Ward", Zone::Hand),
+        ]
+        .map(|(name, zone)| SetupObject {
+            card: name.into(),
+            owner: A,
+            zone,
+        })
+        .to_vec(),
+    };
+    let mut game = Game::with_turns(&defs, &setup).unwrap();
+    game.act(
+        A,
+        &Action::Cast {
+            spell: ObjectId(3),
+            target: Target::Player(B),
+            payment: [0; 6],
+        },
+    )
+    .unwrap();
+    let mut policy = GeneralistPolicy::new(&defs);
+    let mut budget = WorkBudget { remaining: 10_000 };
+    // Explicitly pass each priority window and attack with both Scouts.
+    for _ in 0..20 {
+        if game.replacement_prompt(B).unwrap().is_some() {
+            break;
+        }
+        let actor = game.decision_actor().unwrap();
+        let recipient = Target::Player(B);
+        let action = match game.turn_prompt(actor).unwrap() {
+            Some(TurnPrompt::Attackers(_)) => Action::DeclareAttacks {
+                attacks: [1, 2]
+                    .map(|id| Attack {
+                        attacker: ObjectId(id),
+                        destination: recipient,
+                    })
+                    .to_vec(),
+            },
+            Some(TurnPrompt::Blockers(_)) => Action::DeclareBlockers { blocks: vec![] },
+            Some(TurnPrompt::CombatDamage(prompt)) => Action::AssignCombatDamage {
+                assignments: prompt
+                    .sources
+                    .iter()
+                    .map(|source| DamageAssignment {
+                        source: source.source,
+                        damage: vec![DamagePortion {
+                            recipient,
+                            amount: source.power,
+                        }],
+                    })
+                    .collect(),
+            },
+            other => {
+                assert!(other.is_none());
+                Action::Pass
+            }
+        };
+        game.act(actor, &action).unwrap();
+    }
+    assert!(matches!(
+        game.replacement_prompt(B).unwrap().unwrap().event,
+        ReplacementEvent::DamageShield { .. }
+    ));
+    let choice = mtg_runner::policy_step(&mut game, &mut policy, &mut budget).unwrap();
+    assert_eq!(choice.actor, B);
+    assert_eq!(
+        choice.action,
+        Action::AllocateDamageShield {
+            amounts: vec![2, 1]
+        }
+    );
+    assert_eq!(game.observe(B).state.life, [20, 19]);
+    assert!(game.observe(A).damage_replacements.is_empty());
+}
