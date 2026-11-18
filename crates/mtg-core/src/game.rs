@@ -67,11 +67,13 @@ pub use devour::DevourPrompt;
 pub use mills::{MillAbility, MillPlayer, MillSourceZone, MillWatcher};
 mod entries;
 pub use draws::{DrawPlayer, DrawReplacement, DrawWatcher};
+mod attachments;
 mod equipment;
+pub use attachments::Enchant;
 pub use casting::{AlternativeCost, AlternativePayment, AlternativePrompt, CastPayment, Color};
 pub use classes::{ClassLevel, ClassLevelPrompt};
 pub use entries::{EntryController, EntryWatcher};
-pub use equipment::EquipPrompt;
+pub use equipment::{EquipPrompt, FortifyPrompt};
 mod lands;
 pub use lands::{ActivationPrompt, BasicLandType, LandActivationCost};
 mod opening;
@@ -173,6 +175,8 @@ pub enum Effect {
     ReturnGraveyardSpell,
     ReturnLegendaryCreature,
     Equip,
+    Fortify,
+    Enchant,
     Damage {
         amount: u16,
     },
@@ -295,6 +299,15 @@ pub enum Definition {
         cost: ManaCost,
         enter_triggers: Vec<TriggeredAbility>,
         levels: Vec<ClassLevel>,
+    },
+    /// A targeted enchantment spell that enters attached to a permanent.
+    Aura {
+        cost: ManaCost,
+        enchant: Enchant,
+    },
+    Fortification {
+        cost: ManaCost,
+        fortify_cost: ManaCost,
     },
     Equipment {
         cost: ManaCost,
@@ -667,6 +680,11 @@ pub enum Action {
         target: ObjectId,
         payment: [u16; 6],
     },
+    Fortify {
+        source: ObjectId,
+        target: ObjectId,
+        payment: [u16; 6],
+    },
     ActivateArtifact {
         source: ObjectId,
         target: Player,
@@ -752,6 +770,8 @@ pub struct PriorityPrompt {
     pub sacrifice_ability_sources: Vec<ObjectId>,
     pub class_sources: Vec<ObjectId>,
     pub equip_sources: Vec<ObjectId>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub fortify_sources: Vec<ObjectId>,
     pub artifact_ability_sources: Vec<ObjectId>,
     pub actor: Player,
     pub mana_sources: Vec<ObjectId>,
@@ -862,6 +882,13 @@ impl<'a> Game<'a> {
                     "initial stack objects require spell context".into(),
                 ));
             }
+            if entry.zone == Zone::Battlefield
+                && matches!(definitions[&entry.card], Definition::Aura { .. })
+            {
+                return Err(Error::Unsupported(
+                    "initial Auras require an attachment; cast the Aura in the scenario".into(),
+                ));
+            }
             if entry.zone == Zone::Battlefield && definitions[&entry.card].chooses_card_name() {
                 return Err(Error::Unsupported("initial named permanents require an entry choice; cast the card in the scenario".into()));
             }
@@ -876,6 +903,7 @@ impl<'a> Game<'a> {
                         | Definition::Enchantment { .. }
                         | Definition::Class { .. }
                         | Definition::Equipment { .. }
+                        | Definition::Fortification { .. }
                         | Definition::Artifact { .. }
                         | Definition::ManaLand { .. }
                         | Definition::TypedLand { .. }
@@ -1038,6 +1066,7 @@ impl<'a> Game<'a> {
             sacrifice_ability_sources: vec![],
             class_sources: vec![],
             equip_sources: vec![],
+            fortify_sources: vec![],
             artifact_ability_sources: vec![],
             actor,
             mana_sources: vec![],
@@ -1065,6 +1094,15 @@ impl<'a> Game<'a> {
             }
             if matches!(
                 self.definitions[&object.card],
+                Definition::Fortification { .. }
+            ) && self
+                .fortify_prompt(actor, *id)
+                .is_ok_and(|p| !p.targets.is_empty())
+            {
+                prompt.fortify_sources.push(*id);
+            }
+            if matches!(
+                self.definitions[&object.card],
                 Definition::Artifact { .. }
                     | Definition::Planeswalker { .. }
                     | Definition::NonSiegeBattle { .. }
@@ -1072,6 +1110,7 @@ impl<'a> Game<'a> {
                     | Definition::Enchantment { .. }
                     | Definition::Class { .. }
                     | Definition::Equipment { .. }
+                    | Definition::Fortification { .. }
             ) {
                 if self.artifact_activation_prompt(actor, *id).is_ok() {
                     prompt.artifact_ability_sources.push(*id);
@@ -1127,6 +1166,7 @@ impl<'a> Game<'a> {
                 | Definition::Instant { .. }
                 | Definition::AlternativeInstant { .. }
                 | Definition::TargetedSpell { .. }
+                | Definition::Aura { .. }
                     if permissions::require_origin(&self.snapshot, actor, *id).is_ok()
                         && self
                             .cast_prompt(actor, *id)
@@ -1269,7 +1309,28 @@ impl<'a> Game<'a> {
                 source,
                 target,
                 payment,
-            } => equipment::activate(self.definitions, s, actor, *source, *target, payment)?,
+            } => equipment::activate(
+                self.definitions,
+                s,
+                actor,
+                *source,
+                *target,
+                payment,
+                attachments::Kind::Equipment,
+            )?,
+            Action::Fortify {
+                source,
+                target,
+                payment,
+            } => equipment::activate(
+                self.definitions,
+                s,
+                actor,
+                *source,
+                *target,
+                payment,
+                attachments::Kind::Fortification,
+            )?,
             Action::ActivateArtifact { source, target } => {
                 artifacts::activate(self.definitions, s, actor, *source, *target)?
             }
@@ -1596,13 +1657,41 @@ impl<'a> Game<'a> {
                                             )?;
                                         }
                                     }
-                                    Effect::Equip => {
+                                    Effect::Enchant => {
+                                        let Target::Object(target) = target else {
+                                            unreachable!()
+                                        };
+                                        if is_ability {
+                                            return Err(Error::IllegalObject);
+                                        }
+                                        entries::enter_attached(
+                                            self.definitions,
+                                            s,
+                                            spell.object,
+                                            target,
+                                        )?;
+                                        state_based_actions(self.definitions, s)?;
+                                        s.state.priority = s.active;
+                                        return Ok(());
+                                    }
+                                    Effect::Equip | Effect::Fortify => {
                                         if let (Some(source), Target::Object(target)) =
                                             (ability_source, target)
                                             && s.state.objects[&target].controller
                                                 == spell.controller
                                         {
-                                            equipment::attach(self.definitions, s, source, target);
+                                            let kind = if effect == Effect::Equip {
+                                                attachments::Kind::Equipment
+                                            } else {
+                                                attachments::Kind::Fortification
+                                            };
+                                            attachments::attach(
+                                                self.definitions,
+                                                s,
+                                                source,
+                                                target,
+                                                kind,
+                                            );
                                         }
                                     }
                                     Effect::CounterUnlessPay { .. } => {
@@ -1898,10 +1987,18 @@ fn spell_target(
     target: Target,
 ) -> bool {
     targeting::permits(definitions, s, source, target)
-        && effect_target(definitions, s, effect, target)
+        && match (effect, target) {
+            (Effect::Enchant, Target::Object(target)) => source.object.is_some_and(|id| {
+                attachments::spell_recipient(definitions, s, id, source.controller, target)
+            }),
+            _ => effect_target(definitions, s, effect, target),
+        }
 }
 fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, target: Target) -> bool {
     match effect {
+        Effect::Enchant => false, // The recipient restriction belongs to the Aura.
+        Effect::Fortify => matches!(target, Target::Object(id)
+            if attachments::Kind::Fortification.recipient(definitions, s, id)),
         Effect::ChangeCharacteristics { target_type, .. } => {
             matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield && target_type.is_none_or(|t|continuous::types(definitions,&s.state,id).contains(&t))))
         }

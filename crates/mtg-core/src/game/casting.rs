@@ -70,6 +70,12 @@ fn definition<'a>(
             }
             Ok((cost, effect, None))
         }
+        Definition::Aura { cost, .. } => {
+            if !turns::sorcery_timing(s, actor) {
+                return Err(Error::Timing);
+            }
+            Ok((cost, &Effect::Enchant, None))
+        }
         Definition::Instant { cost, effect } => Ok((cost, effect, None)),
         Definition::AlternativeInstant {
             cost,

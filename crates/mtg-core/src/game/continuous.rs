@@ -84,7 +84,7 @@ impl Runtime {
         Ok(self.next_id)
     }
 }
-fn active(defs: &Definitions, state: &State) -> bool {
+pub(super) fn active(defs: &Definitions, state: &State) -> bool {
     !state.layers.effects.is_empty() || defs.has_continuous_effects()
 }
 fn affected(selection: &Selection, source: ObjectId) -> Affected {
@@ -306,8 +306,8 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
                 abilities.extend(keywords.iter().map(|k| format!("{k:?}")));
             }
             let mut subtypes = defs.creature_subtypes(faces.effective);
-            if matches!(def, Definition::Equipment { .. }) {
-                subtypes.insert("Equipment".into());
+            if let Some(kind) = attachments::Kind::printed(def) {
+                subtypes.insert(kind.subtype().into());
             }
             if matches!(def, Definition::Class { .. }) {
                 subtypes.insert("Class".into());
@@ -408,7 +408,7 @@ fn add(
     }
     Ok(())
 }
-fn evaluate_state(
+pub(super) fn evaluate_state(
     defs: &Definitions,
     state: &State,
 ) -> Result<BTreeMap<ObjectId, Characteristics>, Error> {

@@ -540,6 +540,7 @@ impl Form {
                         Query::ArtifactActivation,
                     ),
                     ("Equip", &p.equip_sources, Query::Equip),
+                    ("Fortify", &p.fortify_sources, Query::Fortify),
                     ("Level up", &p.class_sources, Query::ClassLevel),
                     (
                         "Activate",
@@ -742,8 +743,13 @@ impl Form {
                     }),
                 )
             }
-            Prompt::Equip(p) => {
-                ui.heading("Equip a creature");
+            Prompt::Equip(p) | Prompt::Fortify(p) => {
+                let fortify = matches!(prompt, Prompt::Fortify(_));
+                ui.heading(if fortify {
+                    "Fortify a land"
+                } else {
+                    "Equip a creature"
+                });
                 target(
                     ui,
                     &mut self.target,
@@ -756,17 +762,28 @@ impl Form {
                 let payment = self.mana(ui, &p.cost, p.available);
                 submit(
                     ui,
-                    "Pay and equip",
+                    if fortify {
+                        "Pay and fortify"
+                    } else {
+                        "Pay and equip"
+                    },
                     self.target.zip(payment).and_then(|(target, payment)| {
-                        if let Target::Object(target) = target {
-                            Some(Action::Equip {
+                        let Target::Object(target) = target else {
+                            return None;
+                        };
+                        Some(if fortify {
+                            Action::Fortify {
                                 source: p.source,
                                 target,
                                 payment,
-                            })
+                            }
                         } else {
-                            None
-                        }
+                            Action::Equip {
+                                source: p.source,
+                                target,
+                                payment,
+                            }
+                        })
                     }),
                 )
             }

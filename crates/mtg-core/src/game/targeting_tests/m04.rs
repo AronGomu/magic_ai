@@ -152,7 +152,13 @@ fn protection_detaches_equipment(protection: TargetingRestriction) {
     state_based_actions(&d, &mut g.snapshot).unwrap();
     assert_eq!(g.snapshot.state.objects[&source].attached_to, None);
     assert_eq!(g.snapshot.state.objects[&source].zone, Zone::Battlefield);
-    assert!(!equipment::attach(&d, &mut g.snapshot, source, creature));
+    assert!(!attachments::attach(
+        &d,
+        &mut g.snapshot,
+        source,
+        creature,
+        attachments::Kind::Equipment
+    ));
 }
 
 #[test]

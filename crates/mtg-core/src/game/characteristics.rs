@@ -109,6 +109,8 @@ impl Definition {
             | Self::Enchantment { cost, .. }
             | Self::Class { cost, .. }
             | Self::Equipment { cost, .. }
+            | Self::Aura { cost, .. }
+            | Self::Fortification { cost, .. }
             | Self::Artifact { cost, .. }
             | Self::Instant { cost, .. }
             | Self::AlternativeInstant { cost, .. }
@@ -255,8 +257,12 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
     match def {
         Definition::Planeswalker { .. } => [CardType::Planeswalker].into(),
         Definition::NonSiegeBattle { .. } | Definition::Siege { .. } => [CardType::Battle].into(),
-        Definition::Class { .. } | Definition::Enchantment { .. } => [CardType::Enchantment].into(),
-        Definition::Equipment { .. } | Definition::Artifact { .. } => [CardType::Artifact].into(),
+        Definition::Class { .. } | Definition::Aura { .. } | Definition::Enchantment { .. } => {
+            [CardType::Enchantment].into()
+        }
+        Definition::Equipment { .. }
+        | Definition::Fortification { .. }
+        | Definition::Artifact { .. } => [CardType::Artifact].into(),
         Definition::BasicLand { .. }
         | Definition::ManaLand { .. }
         | Definition::TypedLand { .. }

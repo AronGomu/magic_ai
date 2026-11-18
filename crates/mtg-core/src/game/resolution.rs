@@ -713,6 +713,7 @@ fn spell_definition<'a>(
         | Definition::Enchantment { cost, .. }
         | Definition::Class { cost, .. }
         | Definition::Equipment { cost, .. }
+        | Definition::Fortification { cost, .. }
         | Definition::Artifact { cost, .. } => {
             if !turns::sorcery_timing(s, actor) && !defs[&o.card].has_flash() {
                 return Err(Error::Timing);
@@ -743,6 +744,7 @@ pub(super) fn cast(
                 | Definition::Enchantment { .. }
                 | Definition::Class { .. }
                 | Definition::Equipment { .. }
+                | Definition::Fortification { .. }
                 | Definition::Artifact { .. }
         ) {
             SpellKind::Permanent
@@ -1049,7 +1051,14 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     .kind
                     .source()
                     .filter(|source| {
-                        may_attach_source && equipment::can_attach(defs, s, *source, creature)
+                        may_attach_source
+                            && attachments::can_attach(
+                                defs,
+                                s,
+                                *source,
+                                creature,
+                                attachments::Kind::Equipment,
+                            )
                     })
                     .map(|equipment| Pending::Attach {
                         equipment,
@@ -1293,7 +1302,15 @@ pub(super) fn choose(
             },
             ResolutionChoice::Attach { attach },
         ) => {
-            if *attach && !equipment::attach(defs, s, *equipment, *creature) {
+            if *attach
+                && !attachments::attach(
+                    defs,
+                    s,
+                    *equipment,
+                    *creature,
+                    attachments::Kind::Equipment,
+                )
+            {
                 return Err(Error::Target);
             }
         }

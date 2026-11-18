@@ -6,7 +6,7 @@ Partial primitive: `game.rs::effect_target_legal` has effect-specific structural
 
 Status: proposed; missing or partial reusable behavior, not a claim that every branch is absent. Q01 is an audit, not a new runtime failure reproduction. Whole-card acceptance retains these gaps even where the featured mirror has no producer. No card catalogue or decision-contract ownership transfers here.
 
-The [M04 report](../../docs/m04/REPORT.md) records the color and card-type protection batches, generic and fixed ward payments, headless validation and remaining qualification work.
+The [M04 report](../../docs/m04/REPORT.md) records the color and card-type protection batches, generic and fixed ward payments, the bounded Aura and Fortification attachment slice, headless validation and remaining qualification work.
 
 ## Acceptance criteria
 

@@ -71,13 +71,15 @@ impl SourceQualities {
 }
 
 pub(super) struct Source {
-    controller: Player,
+    pub(super) controller: Player,
+    pub(super) object: Option<ObjectId>,
     qualities: SourceQualities,
 }
 impl Source {
     pub(super) fn card(defs: &Definitions, controller: Player, card: &str) -> Self {
         Self {
             controller,
+            object: None,
             qualities: SourceQualities::card(defs, card),
         }
     }
@@ -89,6 +91,7 @@ impl Source {
     ) -> Self {
         Self {
             controller,
+            object: Some(id),
             qualities: SourceQualities::object(defs, &s.state, id),
         }
     }
@@ -124,6 +127,7 @@ impl Source {
                 } else if let Some(last_known) = s.departed_damage_sources.get(source) {
                     Self {
                         controller: spell.controller,
+                        object: None,
                         qualities: last_known.qualities.clone(),
                     }
                 } else {
@@ -132,6 +136,7 @@ impl Source {
             }
             SpellKind::PlayerTrigger { .. } => Self {
                 controller: spell.controller,
+                object: None,
                 qualities: SourceQualities::default(),
             },
             _ => Self::object(defs, s, spell.controller, spell.object),

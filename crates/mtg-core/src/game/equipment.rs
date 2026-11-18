@@ -1,64 +1,26 @@
-//! Equipment attachments and sorcery-speed equip abilities.
-use super::*;
+//! Sorcery-speed equip and fortify abilities.
+use super::{attachments::Kind, *};
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct EquipPrompt {
+pub struct AttachmentPrompt {
     pub actor: Player,
     pub source: ObjectId,
     pub cost: ManaCost,
     pub available: [u16; 6],
     pub targets: Vec<ObjectId>,
 }
-pub(super) fn can_attach(
-    defs: &Definitions,
-    s: &Snapshot,
-    source: ObjectId,
-    target: ObjectId,
-) -> bool {
-    let state = &s.state;
-    source != target
-        && state.objects.get(&source).is_some_and(|o| {
-            o.zone == Zone::Battlefield
-                && continuous::current(defs, state, source)
-                    .map(|v| {
-                        v.types.contains(&CardType::Artifact)
-                            && !v.types.contains(&CardType::Creature)
-                            && v.subtypes.contains("Equipment")
-                    })
-                    .unwrap_or_else(|| matches!(defs[&o.card], Definition::Equipment { .. }))
-        })
-        && creature_stats(defs, state, target).is_some()
-        && targeting::protections(
-            defs,
-            s,
-            Target::Object(target),
-            &targeting::SourceQualities::object(defs, state, source),
-        )
-        .next()
-        .is_none()
-}
-pub(super) fn attach(
-    defs: &Definitions,
-    s: &mut Snapshot,
-    source: ObjectId,
-    target: ObjectId,
-) -> bool {
-    if !can_attach(defs, s, source, target) {
-        return false;
-    }
-    continuous::attachment_timestamp(s, source);
-    s.state.objects.get_mut(&source).unwrap().attached_to = Some(target);
-    true
-}
+pub type EquipPrompt = AttachmentPrompt;
+pub type FortifyPrompt = AttachmentPrompt;
 
-fn equip_target(
+fn activation_target(
     defs: &Definitions,
     s: &Snapshot,
     actor: Player,
     source: ObjectId,
     target: ObjectId,
+    kind: Kind,
 ) -> bool {
-    can_attach(defs, s, source, target)
+    attachments::can_attach(defs, s, source, target, kind)
         && s.state.objects[&target].controller == actor
         && targeting::permits(
             defs,
@@ -67,31 +29,29 @@ fn equip_target(
             Target::Object(target),
         )
 }
-pub(super) fn prune(defs: &Definitions, s: &mut Snapshot) -> bool {
-    let invalid: Vec<_> = s
-        .state
-        .objects
-        .values()
-        .filter_map(|o| {
-            o.attached_to
-                .filter(|target| !can_attach(defs, s, o.id, *target))
-                .map(|_| o.id)
-        })
-        .collect();
-    for id in &invalid {
-        s.state.objects.get_mut(id).unwrap().attached_to = None;
-    }
-    !invalid.is_empty()
-}
+
 impl Game<'_> {
     pub fn equip_prompt(&self, actor: Player, source: ObjectId) -> Result<EquipPrompt, Error> {
+        self.attachment_prompt(actor, source, Kind::Equipment)
+    }
+
+    pub fn fortify_prompt(&self, actor: Player, source: ObjectId) -> Result<FortifyPrompt, Error> {
+        self.attachment_prompt(actor, source, Kind::Fortification)
+    }
+
+    fn attachment_prompt(
+        &self,
+        actor: Player,
+        source: ObjectId,
+        kind: Kind,
+    ) -> Result<EquipPrompt, Error> {
         self.require_priority(actor)?;
-        let cost = equip_cost(self.definitions, &self.snapshot, actor, source)?;
+        let cost = activation_cost(self.definitions, &self.snapshot, actor, source, kind)?;
         let available = self.snapshot.mana[actor.index()];
         if !can_pay(cost, &available) {
             return Err(Error::Payment);
         }
-        Ok(EquipPrompt {
+        Ok(AttachmentPrompt {
             actor,
             source,
             cost: cost.clone(),
@@ -103,17 +63,25 @@ impl Game<'_> {
                 .keys()
                 .copied()
                 .filter(|target| {
-                    equip_target(self.definitions, &self.snapshot, actor, source, *target)
+                    activation_target(
+                        self.definitions,
+                        &self.snapshot,
+                        actor,
+                        source,
+                        *target,
+                        kind,
+                    )
                 })
                 .collect(),
         })
     }
 }
-fn equip_cost<'a>(
+fn activation_cost<'a>(
     defs: &'a Definitions,
     s: &Snapshot,
     actor: Player,
     source: ObjectId,
+    kind: Kind,
 ) -> Result<&'a ManaCost, Error> {
     if !turns::sorcery_timing(s, actor) {
         return Err(Error::Timing);
@@ -122,13 +90,13 @@ fn equip_cost<'a>(
     if object.zone != Zone::Battlefield || object.controller != actor {
         return Err(Error::IllegalObject);
     }
-    match &defs[&object.card] {
-        Definition::Equipment { equip_cost, .. } => {
-            named::require_nonmana_activation(defs, s, source)?;
-            Ok(equip_cost)
-        }
-        _ => Err(Error::IllegalObject),
-    }
+    let cost = match (kind, &defs[&object.card]) {
+        (Kind::Equipment, Definition::Equipment { equip_cost, .. }) => equip_cost,
+        (Kind::Fortification, Definition::Fortification { fortify_cost, .. }) => fortify_cost,
+        _ => return Err(Error::IllegalObject),
+    };
+    named::require_nonmana_activation(defs, s, source)?;
+    Ok(cost)
 }
 pub(super) fn activate(
     defs: &Definitions,
@@ -137,9 +105,10 @@ pub(super) fn activate(
     source: ObjectId,
     target: ObjectId,
     payment: &[u16; 6],
+    kind: Kind,
 ) -> Result<(), Error> {
-    let cost = equip_cost(defs, s, actor, source)?;
-    if !equip_target(defs, s, actor, source, target) {
+    let cost = activation_cost(defs, s, actor, source, kind)?;
+    if !activation_target(defs, s, actor, source, target, kind) {
         return Err(Error::Target);
     }
     validate_payment(cost, payment, &s.mana[actor.index()])?;
@@ -155,7 +124,11 @@ pub(super) fn activate(
             source,
             source_card: s.state.objects[&source].card.clone(),
             target: Target::Object(target),
-            effect: Effect::Equip,
+            effect: match kind {
+                Kind::Equipment => Effect::Equip,
+                Kind::Fortification => Effect::Fortify,
+                Kind::Aura => unreachable!("Aura has no attachment activation"),
+            },
         },
     });
     s.passes = 0;

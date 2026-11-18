@@ -42,6 +42,27 @@ pub(super) fn enter_battlefield(
     Ok(enter_batch(defs, s, &[id])?[0])
 }
 
+pub(super) fn enter_attached(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    id: ObjectId,
+    target: ObjectId,
+) -> Result<(), Error> {
+    let object = &s.state.objects[&id];
+    if object.zone != Zone::Stack || object.spell_copy {
+        return Err(Error::IllegalObject);
+    }
+    let mut entry = Entry::new(
+        Some(id),
+        object.card.clone(),
+        object.owner,
+        object.controller,
+    );
+    entry.attached_to = Some(target);
+    commit_entries(defs, s, vec![entry], &BTreeMap::new())?;
+    Ok(())
+}
+
 pub(super) fn enter_batch(
     defs: &Definitions,
     s: &mut Snapshot,
@@ -74,6 +95,11 @@ fn enter_batch_with_names(
         let object = s.state.objects.get(id).ok_or(Error::Object)?;
         if object.zone == Zone::Battlefield || object.token || object.spell_copy {
             return Err(Error::IllegalObject);
+        }
+        if matches!(defs[&object.card], Definition::Aura { .. }) {
+            return Err(Error::Unsupported(
+                "Aura entry without a spell target".into(),
+            ));
         }
         if defs[&object.card].chooses_card_name()
             && !names.get(id).is_some_and(|n| defs.can_name_card(n))
@@ -113,6 +139,20 @@ fn commit_entries(
     names: &BTreeMap<ObjectId, String>,
 ) -> Result<Vec<ObjectId>, Error> {
     let sacrifices = replacements::plan(defs, s, &mut entries)?;
+    if entries.iter().any(|entry| {
+        !entry.exiled
+            && entry.attached_to.is_some()
+            && entry.source.is_some_and(|id| {
+                let source = &s.state.objects[&id];
+                source.controller != entry.controller
+                    || entry.is_copy()
+                    || source.card != entry.face
+            })
+    }) {
+        return Err(Error::Unsupported(
+            "Aura entry with a control, copy or face change".into(),
+        ));
+    }
     if entries.iter().any(|entry| {
         !entry.exiled
             && entry.source.is_some_and(|id| {
