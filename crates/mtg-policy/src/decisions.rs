@@ -250,11 +250,16 @@ impl TurnPolicy {
                 ..
             } => {
                 budget.spend(6)?;
-                if available.iter().map(|v| u32::from(*v)).sum::<u32>() >= u32::from(cost.generic) {
+                if cost.mana_payment(*available).is_some() {
                     ResolutionChoice::PayMana {
                         payment: Some(crate::rules::payment(cost, *available, budget)?),
                     }
-                } else if let Some(source) = {
+                } else if let Some((source, mana)) = {
+                    let missing_required = cost
+                        .required
+                        .iter()
+                        .zip(available)
+                        .any(|(required, pool)| required > pool);
                     budget.spend(mana_sources.len() as u64)?;
                     mana_sources
                         .iter()
@@ -263,7 +268,14 @@ impl TurnPolicy {
                                 || view.state.life[view.state.actor.index()]
                                     > i32::from(source.damage_controller)
                         })
-                        .min_by_key(|source| {
+                        .filter_map(|source| {
+                            let mana = source.choices.iter().copied().find(|mana| {
+                                !missing_required
+                                    || available[mana.index()] < cost.required[mana.index()]
+                            })?;
+                            Some((source, mana))
+                        })
+                        .min_by_key(|(source, _)| {
                             (
                                 source.cost == mtg_core::game::ManaActivationCost::TapSacrifice,
                                 source.damage_controller,
@@ -273,10 +285,20 @@ impl TurnPolicy {
                     budget.spend(1)?;
                     ResolutionChoice::TapMana {
                         source: source.source,
-                        mana: *source.choices.first().ok_or("empty mana prompt")?,
+                        mana,
                     }
                 } else {
                     ResolutionChoice::PayMana { payment: None }
+                }
+            }
+            ResolutionPrompt::PayLife {
+                amount, can_pay, ..
+            } => {
+                budget.spend(1)?;
+                ResolutionChoice::PayLife {
+                    pay: *can_pay
+                        && (*amount == 0
+                            || view.state.life[view.state.actor.index()] > i32::from(*amount)),
                 }
             }
             ResolutionPrompt::Surveil { cards, .. } => {

@@ -1334,6 +1334,27 @@ impl Form {
                     }),
                 );
             }
+            ResolutionPrompt::PayLife {
+                amount, can_pay, ..
+            } => {
+                ui.heading("Pay to prevent the counter");
+                if let Some(intent) = submit(
+                    ui,
+                    &format!("Pay {amount} life"),
+                    can_pay.then_some(Action::Resolve {
+                        choice: ResolutionChoice::PayLife { pay: true },
+                    }),
+                ) {
+                    return Some(intent);
+                }
+                return submit(
+                    ui,
+                    "Decline payment",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::PayLife { pay: false },
+                    }),
+                );
+            }
             ResolutionPrompt::DiscardHand { cards, count, .. } => {
                 ui.heading(format!("Discard {count} card(s)"));
                 let ids: Vec<_> = cards.iter().map(|o| o.id).collect();
