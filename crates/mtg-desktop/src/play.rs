@@ -180,7 +180,9 @@ impl PlayApp {
                     "Private inspection enabled — opponent information is visible",
                 );
             }
-            if let Some(error) = &self.error {
+            if self.update.state != State::Finished
+                && let Some(error) = &self.error
+            {
                 ui.colored_label(Color32::LIGHT_RED, error);
             }
         });
@@ -261,6 +263,9 @@ impl PlayApp {
                     .clicked()
                 {
                     self.send(Command::Save(self.output.clone().into()));
+                }
+                if let Some(error) = &self.error {
+                    ui.colored_label(Color32::LIGHT_RED, error);
                 }
                 if let Some(path) = self.update.saved.clone() {
                     ui.label(format!("Saved {}", path.display()));

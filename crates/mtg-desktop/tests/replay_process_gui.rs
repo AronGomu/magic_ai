@@ -52,10 +52,15 @@ fn cancel_replay_load_then_open_verified_replay_without_restart() {
         mtg_replay::rules::execute(&case, &mtg_cards::turn_scenario_definitions()).unwrap();
     let input = dir.join("verified.json");
     std::fs::write(&input, serde_json::to_vec(&recording).unwrap()).unwrap();
-    h.state_mut().open_path(
-        input.to_string_lossy().into_owned(),
-        &egui::Context::default(),
-    );
+    h.get_by_label("Recording").click();
+    h.run();
+    h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::A);
+    h.get_by_label("Recording")
+        .type_text(input.to_str().unwrap());
+    h.run();
+    h.key_press(egui::Key::Enter);
+    h.run_steps(2);
+    assert!(h.state().is_loading() || h.state().replay().is_some());
     let deadline = Instant::now() + Duration::from_secs(10);
     while h.state().is_loading() {
         assert!(Instant::now() < deadline, "fresh replay did not recover");

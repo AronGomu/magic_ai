@@ -235,12 +235,50 @@ fn native_controls_drive_a_complete_development_match_and_export_a_verified_repl
     capture(&mut h, "finished");
     let path = std::env::temp_dir().join(format!("magic-ui-match-{}.json", std::process::id()));
     assert!(!path.exists());
+    let occupied = path.with_extension("occupied.json");
+    std::fs::write(&occupied, b"existing recording").unwrap();
+    let entry = h.get_by_label("Recording filename");
+    let entry_rect = entry.rect();
+    entry.click();
+    h.run_steps(2);
+    h.get_by_label("Recording filename")
+        .type_text(occupied.to_str().unwrap());
+    h.run_steps(2);
+    click(&mut h, "Save verified replay");
+    let deadline = Instant::now() + Duration::from_secs(40);
+    while h.state().is_busy() {
+        assert!(Instant::now() < deadline, "overwrite rejection timed out");
+        h.run_steps(2);
+        thread::sleep(Duration::from_millis(2));
+    }
+    assert!(
+        h.state()
+            .update()
+            .error
+            .as_deref()
+            .is_some_and(|error| error.contains("File exists"))
+    );
+    assert_eq!(std::fs::read(&occupied).unwrap(), b"existing recording");
+    assert_eq!(h.get_by_label("Recording filename").rect(), entry_rect);
+    std::fs::remove_file(occupied).unwrap();
     h.get_by_label("Recording filename").click();
+    h.run_steps(2);
+    h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::A);
     h.get_by_label("Recording filename")
         .type_text(path.to_str().unwrap());
     h.run_steps(2);
+    assert_eq!(
+        h.get_by_label("Recording filename").value().as_deref(),
+        path.to_str()
+    );
     click(&mut h, "Save verified replay");
-    wait(&mut h);
+    let deadline = Instant::now() + Duration::from_secs(40);
+    while h.state().is_busy() {
+        assert!(Instant::now() < deadline, "export retry timed out");
+        h.run_steps(2);
+        thread::sleep(Duration::from_millis(2));
+    }
+    assert!(h.state().update().error.is_none());
     assert_eq!(h.state().update().saved.as_deref(), Some(path.as_path()));
     let record: matches::MatchRecording =
         serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();

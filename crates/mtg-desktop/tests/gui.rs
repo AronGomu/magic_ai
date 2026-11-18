@@ -153,6 +153,15 @@ fn controls_step_replay_and_inspector_does_not_leak_into_the_player_view() {
     h.get_by_label("Next").click();
     h.run();
     assert_eq!(h.state().replay().unwrap().cursor(), 1);
+    h.get_by_label("Next").focus();
+    h.run();
+    h.key_press(egui::Key::Space);
+    h.run();
+    assert_eq!(h.state().replay().unwrap().cursor(), 2);
+    assert!(h.query_by_label("Pause").is_none());
+    h.get_by_label("Previous").click();
+    h.run();
+    assert_eq!(h.state().replay().unwrap().cursor(), 1);
     h.key_press(egui::Key::ArrowRight);
     h.run();
     assert_eq!(h.state().replay().unwrap().cursor(), 2);

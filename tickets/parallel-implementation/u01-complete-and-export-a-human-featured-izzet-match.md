@@ -4,7 +4,7 @@
 
 Let a human import/select the featured deck, complete a match against the same bot and open its verified visual replay.
 
-Execution lane: Desktop. Status: proposed; implementation and qualification must be checked against the active checkpoint.
+Execution lane: Desktop. The [development validation receipt](../../docs/u01/VALIDATION.md) records isolated installed-client play, export, replay, and keyboard checks from main `ba5d49a4`. Qualified featured and manual acceptance remain pending.
 
 ## Acceptance criteria
 

@@ -98,8 +98,8 @@ fn overlapping_replacements_require_a_choice_and_submit_the_selected_source() {
                     .accesskit_node()
                     .is_disabled()
             );
-            click(h, Role::RadioButton, "Rest in Peace (#1)");
-            click(h, Role::RadioButton, "Rest in Peace (#2)");
+            click(h, Role::RadioButton, "Rest in Peace (#1): Exile instead");
+            click(h, Role::RadioButton, "Rest in Peace (#2): Exile instead");
             click(h, Role::Button, "Apply replacement");
         },
     );
