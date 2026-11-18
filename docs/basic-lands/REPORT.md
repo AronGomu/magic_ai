@@ -58,7 +58,10 @@ output directory and `forge xmage`. Run the
 `basic_land_special_action_and_immediate_mana_match_native_boundaries` Rust
 test under the common BUILD lock, with `MAGIC_BASIC_LAND_ARTIFACTS` set to
 a fresh directory. Compare each Rust JSON output with both native outputs
-of the same name. The fresh comparison covers ordinary land play and
-immediate mana. Paired native step-end pool expiry, the exact staged
-payment and basic-fetch decisions, live client evidence and production
-qualification remain open.
+of the same name. The follow-up compares the transition from the first
+main phase to beginning of combat. Both pinned engines and Rust show an
+empty mana pool at the new step for both lands. Rust also verifies that
+the first pass alone leaves the mana available. Forge advances through
+its phase handler without handing out priority, so the comparison covers
+the step boundary. Exact staged payment and basic-fetch decisions, live
+client evidence and production qualification remain open.

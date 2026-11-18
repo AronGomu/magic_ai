@@ -54,8 +54,15 @@ public class MagicAiBasicLandPlayTest extends AITest {
         assertTrue(land.isTapped());
         assertTrue(game.getStack().isEmpty());
 
+        boolean tappedAfterMana = land.isTapped();
+        int manaStackSize = game.getStack().size();
+        assertTrue(game.getPhaseHandler().devAdvanceToPhase(PhaseType.COMBAT_BEGIN, null));
+        assertEquals(game.getPhaseHandler().getPhase(), PhaseType.COMBAT_BEGIN);
+        boolean poolEmpty = actor.getManaPool().isEmpty();
+        assertTrue(poolEmpty);
+
         var projection = new Object[] {opponentRejected, secondRejected, untappedAfterPlay,
-                land.isTapped(), game.getStack().size(), colors.size()};
+                tappedAfterMana, manaStackSize, colors.size(), poolEmpty};
         Files.writeString(Path.of(System.getProperty("magicai.output"), name + ".json"),
                 new Gson().toJson(projection));
     }

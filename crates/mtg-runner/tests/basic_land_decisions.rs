@@ -293,17 +293,26 @@ fn basic_land_special_action_and_immediate_mana_match_native_boundaries() {
             let view = game.observe(actor);
             assert_eq!(view.mana[actor.index()], payment(mana));
             assert_eq!(game.decision_actor(), Some(actor));
+            let tapped_after_mana = object(&view, source).tapped;
+            let mana_stack_size = view.stack.len();
+            let colored_mana = view.mana[actor.index()][mana.index()];
+            game.act(actor, &Action::Pass).unwrap();
+            assert_eq!(game.observe(opponent).mana[actor.index()], payment(mana));
+            game.act(opponent, &Action::Pass).unwrap();
+            let combat = game.observe(actor);
+            assert_eq!(combat.turn.unwrap().step, Step::BeginningCombat);
             let projection = serde_json::json!([
                 true,
                 true,
                 untapped,
-                object(&view, source).tapped,
-                view.stack.len(),
-                view.mana[actor.index()][mana.index()]
+                tapped_after_mana,
+                mana_stack_size,
+                colored_mana,
+                combat.mana == [[0; 6]; 2]
             ]);
             assert_eq!(
                 projection,
-                serde_json::json!([true, true, true, true, 0, 1])
+                serde_json::json!([true, true, true, true, 0, 1, true])
             );
             if let Some(prior) = &first_projection {
                 assert_eq!(&projection, prior);

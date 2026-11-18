@@ -31,7 +31,7 @@ public class MagicAiBasicLandPlayTest extends CardTestPlayerBase {
         PhaseStep main = PhaseStep.PRECOMBAT_MAIN;
         addCard(Zone.HAND, playerA, name, 2);
         addCard(Zone.HAND, playerB, name);
-        boolean[] checks = new boolean[4];
+        boolean[] checks = new boolean[5];
         int[] counts = new int[2];
 
         playLand(1, main, playerA, name);
@@ -64,13 +64,18 @@ public class MagicAiBasicLandPlayTest extends CardTestPlayerBase {
             assertEquals(0, counts[0]);
             assertEquals(1, counts[1]);
         });
+        runCode("pool at beginning of combat", 1, PhaseStep.BEGIN_COMBAT, playerA, (info, player, game) -> {
+            checks[4] = player.getManaPool().isEmpty();
+            assertTrue(checks[4]);
+        });
         setStrictChooseMode(true);
-        setStopAt(1, PhaseStep.BEGIN_COMBAT);
+        setStopAt(1, PhaseStep.POSTCOMBAT_MAIN);
         execute();
 
         Object[] projection = new Object[] {checks[0], checks[1], checks[2], checks[3],
-                counts[0], counts[1]};
+                counts[0], counts[1], checks[4]};
         assertTrue(checks[3]);
+        assertTrue(checks[4]);
         Files.write(Paths.get(System.getProperty("magicai.output"), name + ".json"),
                 new Gson().toJson(projection).getBytes(StandardCharsets.UTF_8));
     }

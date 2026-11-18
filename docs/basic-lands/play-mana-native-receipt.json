@@ -31,5 +31,36 @@
     "native/forge/Mountain.json": "cc354066bbd6159e3ff486579548208fb7dadcf1174537dd50b5d53bc6bbc982",
     "xmage-retry/xmage/Mountain.json": "cc354066bbd6159e3ff486579548208fb7dadcf1174537dd50b5d53bc6bbc982"
   },
-  "whole_card_qualification": false
+  "whole_card_qualification": false,
+  "step_end_followup": {
+    "source_base": "c4a12911bff77c23941465733c955dc8caa14227",
+    "artifact_root": "artifacts/basic-land-expiry-TbT2qR",
+    "projection_fields": [
+      "opponent_turn_play_rejected",
+      "second_play_rejected",
+      "untapped_after_play",
+      "tapped_after_mana",
+      "stack_size_after_mana",
+      "expected_colored_mana",
+      "mana_pool_empty_at_beginning_of_combat"
+    ],
+    "artifact_sha256": {
+      "rust.log": "5a518ffa0de026bdd56ad70081071d4726a0828773835f3e112f4a566df8c5e5",
+      "native/build-lock.log": "6c5ea9b711a17799efd1a81c7f9ff7c56fbc6f0726f0720fbd2cd1d782c49199",
+      "native/forge.xml": "97763f2d59bd8a72e97e6a77d239d15344c7cac30349b8a41d6dc9695709e36f",
+      "native/forge.log": "7aed52b021a3cbeecad0159032d6c727e9a6e5d7d40371bdc40024ba0996cc86",
+      "native/forge.revision": "ed7ed56ecb0f1eb58338de7066fbc09f9c5e69398fedae3f8a569b41cfdb3586",
+      "native/forge-inputs.sha256": "1e00ce675d21ecebe93701f2d282680df2b63297d017af2a4176711fab1fbe21",
+      "native/xmage.xml": "293b0f64d2dcf4f7bd272a24d6b688621cb7b4dc9fcb2d5b9a590af28ee8e34a",
+      "native/xmage.log": "d18b7797ebdad8e34035618479cdcb0e24faebc03965ab72512d2d475bc5e342",
+      "native/xmage.revision": "ee91268f9199bf59c5d2ed9a267e63cd13d6c2327def4132e4d985d50a9b6628",
+      "native/xmage-inputs.sha256": "90e0ba4b863db91261d857a8543cc3a499d90a8c2c0f17ecb5b3f4b1dbeff1c5",
+      "rust/Island.json": "6dca3f72624e339fceb92d479fdc4e99921d1cb536a1f2ba439e93b4b61b321b",
+      "native/forge/Island.json": "6dca3f72624e339fceb92d479fdc4e99921d1cb536a1f2ba439e93b4b61b321b",
+      "native/xmage/Island.json": "6dca3f72624e339fceb92d479fdc4e99921d1cb536a1f2ba439e93b4b61b321b",
+      "rust/Mountain.json": "6dca3f72624e339fceb92d479fdc4e99921d1cb536a1f2ba439e93b4b61b321b",
+      "native/forge/Mountain.json": "6dca3f72624e339fceb92d479fdc4e99921d1cb536a1f2ba439e93b4b61b321b",
+      "native/xmage/Mountain.json": "6dca3f72624e339fceb92d479fdc4e99921d1cb536a1f2ba439e93b4b61b321b"
+    }
+  }
 }
