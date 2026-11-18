@@ -22,6 +22,13 @@ bounded creation replacements through the shared journal, before simultaneous
 entry and its trigger detection. Broader creation replacements and multiplicity
 for other event families remain open.
 
+The [turn scheduling slice](../../docs/m08/TURN_SCHEDULE.md) continues from
+`35fd4014`. It covers bounded extra and skipped turns and upkeeps, including
+when delayed next-turn upkeep triggers fire and their APNAP ordering.
+Project-original actions and replay cover both seats. Advanced scheduling,
+native checkpoints, desktop acceptance, and whole-card qualification remain
+open.
+
 ## Acceptance criteria
 
 - [ ] Preserve APNAP and controller ordering across Channeler/prowess/flurry/Class triggers, and independent targeted/optional trigger identities Consign can counter.
