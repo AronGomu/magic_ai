@@ -187,24 +187,25 @@ pub(super) fn resolve(
 ) -> Result<(), Error> {
     // Resolve only against still-legal original identities. No redistribution.
     // The caller performs SBAs after all assignments and spell cleanup, not between targets.
-    for assignment in assignments {
-        if spell_target(
-            defs,
-            s,
-            source,
-            &Effect::DamageCreature {
-                amount: assignment.amount,
-            },
-            Target::Object(assignment.target),
-        ) {
-            deal_damage(
+    let events: Vec<_> = assignments
+        .iter()
+        .filter(|assignment| {
+            spell_target(
                 defs,
                 s,
-                damage_source,
+                source,
+                &Effect::DamageCreature {
+                    amount: assignment.amount,
+                },
                 Target::Object(assignment.target),
-                u32::from(assignment.amount),
-            )?;
-        }
-    }
+            )
+        })
+        .map(|assignment| prevention::Damage {
+            source: damage_source,
+            target: Target::Object(assignment.target),
+            amount: u32::from(assignment.amount),
+        })
+        .collect();
+    deal_damage_batch(defs, s, &events)?;
     Ok(())
 }

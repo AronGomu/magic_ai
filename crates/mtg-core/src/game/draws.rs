@@ -2,15 +2,60 @@
 //! abilities wait for the ordinary post-resolution SBA and APNAP sequence.
 use super::*;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum DrawPlayer {
     Any,
     You,
     Opponent,
 }
 
-/// One ability per successful card drawn. This does not implement draw
-/// replacements, optional triggers or intervening-if conditions.
+impl DrawPlayer {
+    fn matches(self, player: Player, controller: Player) -> bool {
+        match self {
+            Self::Any => true,
+            Self::You => player == controller,
+            Self::Opponent => player != controller,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub enum DrawReplacement {
+    Skip,
+    Mill { count: u16 },
+}
+
+/// Apply a draw replacement before inspecting the library, including when empty.
+pub(super) fn replace(defs: &Definitions, s: &mut Snapshot, player: Player) -> Result<bool, Error> {
+    let mut replacements = BTreeMap::new();
+    let mut options = vec![];
+    for (source, id, rule) in zones::static_replacements(defs, s) {
+        if let StaticAbility::ReplaceDraw {
+            player: filter,
+            replacement,
+        } = rule
+            && filter.matches(player, source.controller)
+        {
+            let description = match replacement {
+                DrawReplacement::Skip => "Skip the draw".into(),
+                DrawReplacement::Mill { count } => format!("Mill {count} instead of drawing"),
+            };
+            options.push(zones::option(id, &source.card, description));
+            replacements.insert(id, replacement);
+        }
+    }
+    let Some(chosen) = zones::choose(s, player, ReplacementEvent::Draw { draw: player }, options)?
+    else {
+        return Ok(false);
+    };
+    if let DrawReplacement::Mill { count } = replacements[&chosen] {
+        mills::mill(defs, s, player, usize::from(count))?;
+    }
+    Ok(true)
+}
+
+/// One ability per successful card drawn. Optional triggers and intervening-if
+/// conditions are outside this watcher.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DrawWatcher {
     pub player: DrawPlayer,
@@ -41,12 +86,8 @@ pub(super) fn card_drawn(
             _ => continue,
         };
         for watcher in watchers {
-            let matches_player = match watcher.player {
-                DrawPlayer::Any => true,
-                DrawPlayer::You => player == source.controller,
-                DrawPlayer::Opponent => player != source.controller,
-            };
-            if matches_player && !(watcher.except_first_in_own_draw_step && first_in_own_draw_step)
+            if watcher.player.matches(player, source.controller)
+                && !(watcher.except_first_in_own_draw_step && first_in_own_draw_step)
             {
                 detected.push((
                     source.id,

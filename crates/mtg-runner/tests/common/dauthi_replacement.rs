@@ -39,7 +39,9 @@ pub fn cases(defs: &Definitions) -> Vec<Case> {
         s.pass();
         s.pass();
         let prompt = s.game.replacement_prompt(B).unwrap().unwrap();
-        assert_eq!(prompt.object, ObjectId(3));
+        assert!(
+            matches!(prompt.event, mtg_core::game::ReplacementEvent::Zone { object, .. } if object == ObjectId(3))
+        );
         assert_eq!(prompt.actor, B);
         assert_eq!(prompt.effects.len(), 2);
         let wanted = if choose_dauthi {

@@ -119,6 +119,21 @@ pub(super) fn remove_destination(s: &mut Snapshot, id: ObjectId) {
         }
     }
 }
+pub(super) fn remove_creature(s: &mut Snapshot, id: ObjectId) {
+    if let Some(turn) = s.turn.as_mut() {
+        let combat = &mut turn.combat;
+        combat.attackers.remove(&id);
+        combat.blockers.remove(&id);
+        combat.first_strikers.remove(&id);
+        for attack in combat.attackers.values_mut() {
+            // The attack remains blocked if its last blocker is removed.
+            attack.blockers.remove(&id);
+        }
+        for attackers in combat.blockers.values_mut() {
+            attackers.remove(&id);
+        }
+    }
+}
 pub(super) fn is_attacked(s: &Snapshot, id: ObjectId) -> bool {
     s.turn.as_ref().is_some_and(|turn| {
         turn.combat
@@ -516,14 +531,32 @@ pub(super) fn assign_damage(
     let assignments = std::mem::take(&mut s.turn.as_mut().unwrap().combat.pending_damage);
     // All sources and keywords are read before SBAs: creatures that die to this
     // damage still deal their assigned damage and still cause lifelink life gain.
+    let sources: Vec<_> = assignments
+        .iter()
+        .map(|assignment| prevention::Source::object(defs, s, assignment.source))
+        .collect();
+    let events: Vec<_> = assignments
+        .iter()
+        .zip(&sources)
+        .flat_map(|(assignment, source)| {
+            assignment.damage.iter().map(|part| prevention::Damage {
+                source,
+                target: part.recipient,
+                amount: part.amount,
+            })
+        })
+        .collect();
+    let amounts = prevention::plan(defs, s, &events)?;
+    let mut amounts = amounts.as_slice();
     for assignment in assignments {
         let owner = s.state.objects[&assignment.source].controller;
         let lifelink = has_keyword(defs, &s.state, assignment.source, Keyword::Lifelink);
         let deathtouch = has_keyword(defs, &s.state, assignment.source, Keyword::Deathtouch);
-        let source = prevention::Source::object(defs, s, assignment.source);
-        for part in assignment.damage {
-            let dealt = deal_damage(defs, s, &source, part.recipient, part.amount)?;
+        let (dealt_amounts, rest) = amounts.split_at(assignment.damage.len());
+        amounts = rest;
+        for (part, &dealt) in assignment.damage.into_iter().zip(dealt_amounts) {
             if dealt > 0 {
+                apply_damage(defs, s, part.recipient, dealt)?;
                 if let Target::Object(id) = part.recipient
                     && deathtouch
                 {

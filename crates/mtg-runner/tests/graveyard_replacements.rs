@@ -358,7 +358,9 @@ fn replacement_during_a_mana_cost_is_recorded_private_and_resumes_exactly_once()
     let mut game = Game::with_turns(&defs, &setup).unwrap();
     game.act(A, &tap).unwrap();
     let prompt = game.replacement_prompt(A).unwrap().unwrap();
-    assert_eq!(prompt.object, ObjectId(3));
+    assert!(
+        matches!(prompt.event, mtg_core::game::ReplacementEvent::Zone { object, .. } if object == ObjectId(3))
+    );
     assert_eq!(prompt.effects.len(), 2);
     assert_eq!(game.observe(A).mana, [[0; 6]; 2]);
     assert!(
@@ -478,8 +480,16 @@ fn discarded_card_owner_chooses_then_resolution_resumes_for_the_spell_controller
     )
     .unwrap();
     let prompt = game.replacement_prompt(B).unwrap().unwrap();
-    assert_eq!(prompt.object, ObjectId(5));
-    assert_eq!(prompt.from, Zone::Hand);
+    assert!(
+        matches!(prompt.event, mtg_core::game::ReplacementEvent::Zone { object, .. } if object == ObjectId(5))
+    );
+    assert!(matches!(
+        prompt.event,
+        mtg_core::game::ReplacementEvent::Zone {
+            from: Zone::Hand,
+            ..
+        }
+    ));
     assert_eq!(game.decision_actor(), Some(B));
     assert_eq!(game.observe(A).state.life, [20; 2]);
     assert!(game.resolution_prompt(A).unwrap().is_none());
@@ -493,7 +503,13 @@ fn discarded_card_owner_chooses_then_resolution_resumes_for_the_spell_controller
     // Thoughtseize's life loss happens once, before its separate zone event.
     assert_eq!(game.observe(A).state.life, [18, 20]);
     let prompt = game.replacement_prompt(A).unwrap().unwrap();
-    assert_eq!(prompt.from, Zone::Stack);
+    assert!(matches!(
+        prompt.event,
+        mtg_core::game::ReplacementEvent::Zone {
+            from: Zone::Stack,
+            ..
+        }
+    ));
     game.act(
         A,
         &Action::ChooseReplacement {

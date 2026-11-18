@@ -798,18 +798,52 @@ impl Form {
             }
             Prompt::Replacement(p) => {
                 ui.heading("Choose a replacement effect");
-                ui.label(format!(
-                    "Exile {} instead of putting it into the graveyard.",
-                    names
-                        .get(&p.object)
-                        .map(String::as_str)
-                        .unwrap_or("the card")
-                ));
+                match p.event {
+                    ReplacementEvent::Zone {
+                        object,
+                        destination,
+                        ..
+                    } => {
+                        let name = names.get(&object).map(String::as_str).unwrap_or("the card");
+                        ui.label(format!("Moving {name} to {destination:?}"));
+                    }
+                    ReplacementEvent::Damage { damage } => {
+                        let recipient = match damage.target {
+                            Target::Player(player) => format!("Player {player:?}"),
+                            Target::Object(id) => names
+                                .get(&id)
+                                .cloned()
+                                .unwrap_or_else(|| format!("#{}", id.0)),
+                        };
+                        let source = names
+                            .get(&damage.source)
+                            .cloned()
+                            .unwrap_or_else(|| format!("#{}", damage.source.0));
+                        ui.label(format!(
+                            "{source} would deal {} damage to {recipient}",
+                            damage.amount
+                        ));
+                    }
+                    ReplacementEvent::Draw { .. } => {
+                        ui.label("You would draw a card");
+                    }
+                    ReplacementEvent::Destroy { destroy } => {
+                        let name = names
+                            .get(&destroy)
+                            .map(String::as_str)
+                            .unwrap_or("the permanent");
+                        ui.label(format!("{name} would be destroyed"));
+                    }
+                }
                 for effect in &p.effects {
+                    let description = effect.description.as_deref().unwrap_or("Exile instead");
                     ui.radio_value(
                         &mut self.replacement,
                         Some(effect.id),
-                        format!("{} (#{})", effect.source_card, effect.id.source.0),
+                        format!(
+                            "{} (#{}): {description}",
+                            effect.source_card, effect.id.source.0
+                        ),
                     );
                 }
                 submit(

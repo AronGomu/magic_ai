@@ -3,7 +3,8 @@
 mod amass;
 mod zones;
 pub use zones::{
-    GraveyardReplacement, ReplacementId, ReplacementOption, ReplacementPlayer, ReplacementPrompt,
+    DamageEvent, GraveyardReplacement, HandMoveOrigin, ReplacementEvent, ReplacementId,
+    ReplacementOption, ReplacementPlayer, ReplacementPrompt,
 };
 mod artifacts;
 pub use artifacts::{ArtifactAbility, ArtifactActivationPrompt};
@@ -22,6 +23,7 @@ pub use targeting::{TargetingGrant, TargetingRestriction};
 mod definitions;
 mod destruction;
 mod prevention;
+pub use destruction::RegenerationShield;
 pub use prevention::DamagePrevention;
 mod life;
 mod permissions;
@@ -62,7 +64,7 @@ pub use deaths::{DeathSubject, DeathWatcher};
 pub use devour::DevourPrompt;
 pub use mills::{MillAbility, MillPlayer, MillSourceZone, MillWatcher};
 mod entries;
-pub use draws::{DrawPlayer, DrawWatcher};
+pub use draws::{DrawPlayer, DrawReplacement, DrawWatcher};
 mod equipment;
 pub use casting::{AlternativeCost, AlternativePayment, AlternativePrompt, CastPayment, Color};
 pub use classes::{ClassLevel, ClassLevelPrompt};
@@ -190,6 +192,10 @@ pub enum Effect {
     CounterAbility,
     CounterTriggeredOrColorless,
     DestroyNonbasicLand,
+    DestroyPermanent {
+        can_regenerate: bool,
+    },
+    RegeneratePermanent,
     ExileCreatureAndGainLife,
     ReturnNonlandPermanentAndDrawIfControlled,
     CounterUnlessPay {
@@ -487,6 +493,8 @@ pub enum Progress {
 pub struct Snapshot {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     damage_prevention: Vec<DamagePrevention>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    regeneration_shields: Vec<RegenerationShield>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     loyalty_used: BTreeSet<ObjectId>,
     /// Public cast-time colors per caster; independent of later object identity/control.
@@ -534,6 +542,8 @@ pub struct Snapshot {
 pub struct View {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub damage_prevention: Vec<DamagePrevention>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub regeneration_shields: Vec<RegenerationShield>,
     /// Current characteristics visible to this viewer, never opponent hidden zones.
     #[serde(default)]
     pub characteristics: BTreeMap<ObjectId, layers::Characteristics>,
@@ -879,6 +889,7 @@ impl<'a> Game<'a> {
             definitions,
             snapshot: Snapshot {
                 damage_prevention: vec![],
+                regeneration_shields: vec![],
                 loyalty_used: BTreeSet::new(),
                 battle_protectors: BTreeMap::new(),
                 transformed_fronts: BTreeMap::new(),
@@ -919,6 +930,7 @@ impl<'a> Game<'a> {
     pub fn observe(&self, actor: Player) -> View {
         View {
             damage_prevention: self.snapshot.damage_prevention.clone(),
+            regeneration_shields: self.snapshot.regeneration_shields.clone(),
             characteristics: continuous::visible(self.definitions, &self.snapshot.state, actor),
             loyalty_used: self.snapshot.loyalty_used.clone(),
             battles: siege::visible(self.definitions, &self.snapshot),
@@ -1661,6 +1673,23 @@ impl<'a> Game<'a> {
                                             power.max(0) as u32,
                                         )?;
                                     }
+                                    Effect::DestroyPermanent { can_regenerate } => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        destruction::destroy_with_regeneration(
+                                            self.definitions,
+                                            s,
+                                            &[id],
+                                            can_regenerate,
+                                        )?;
+                                    }
+                                    Effect::RegeneratePermanent => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        destruction::shield(s, &resolving_spell, id);
+                                    }
                                     Effect::DestroyNonbasicLand => {
                                         let Target::Object(id) = target else {
                                             unreachable!()
@@ -1852,6 +1881,8 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::ReturnNonlandPermanentAndDrawIfControlled => matches!(target,Target::Object(id)
             if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield
                 && !continuous::types(definitions,&s.state,o.id).contains(&CardType::Land))),
+        Effect::DestroyPermanent { .. } | Effect::RegeneratePermanent => matches!(target,
+            Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Battlefield)),
         Effect::DestroyNonbasicLand => matches!(target, Target::Object(id)
             if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Battlefield
                 && continuous::nonbasic(definitions,&s.state,o.id))),
@@ -1888,9 +1919,37 @@ fn deal_damage(
     target: Target,
     amount: u32,
 ) -> Result<u32, Error> {
-    if amount == 0 || prevention::prevents(defs, s, source, target) {
-        return Ok(0);
+    Ok(deal_damage_batch(
+        defs,
+        s,
+        &[prevention::Damage {
+            source,
+            target,
+            amount,
+        }],
+    )?[0])
+}
+
+fn deal_damage_batch(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    events: &[prevention::Damage<'_>],
+) -> Result<Vec<u32>, Error> {
+    let amounts = prevention::plan(defs, s, events)?;
+    for (event, &amount) in events.iter().zip(&amounts) {
+        if amount > 0 {
+            apply_damage(defs, s, event.target, amount)?;
+        }
     }
+    Ok(amounts)
+}
+
+fn apply_damage(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    target: Target,
+    amount: u32,
+) -> Result<(), Error> {
     match target {
         Target::Player(player) => {
             s.state.life[player.index()] =
@@ -1923,7 +1982,7 @@ fn deal_damage(
             }
         }
     }
-    Ok(amount)
+    Ok(())
 }
 fn validate_payment(
     cost: &ManaCost,

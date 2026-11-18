@@ -27,7 +27,13 @@ impl Script<'_> {
             assert_eq!(prompt.effects.len(), 2);
             assert_eq!(
                 actor,
-                if prompt.from == Zone::Battlefield {
+                if matches!(
+                    prompt.event,
+                    mtg_core::game::ReplacementEvent::Zone {
+                        from: Zone::Battlefield,
+                        ..
+                    }
+                ) {
                     A
                 } else {
                     B

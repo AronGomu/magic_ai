@@ -309,7 +309,13 @@ fn replacement_journal_resumes_without_duplicate_sacrifices_or_triggers() {
     for i in 0..2 {
         assert!(g.resolution_prompt(A).unwrap().is_none());
         let p = g.replacement_prompt(A).unwrap().unwrap();
-        assert_eq!(p.from, Zone::Battlefield);
+        assert!(matches!(
+            p.event,
+            ReplacementEvent::Zone {
+                from: Zone::Battlefield,
+                ..
+            }
+        ));
         assert_eq!(g.snapshot.state.life, [20; 2]);
         assert!(g.snapshot.waiting_triggers.is_empty());
         assert!(

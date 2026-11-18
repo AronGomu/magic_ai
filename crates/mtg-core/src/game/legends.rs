@@ -137,33 +137,32 @@ pub(super) fn state_based_actions(
             changed = true;
         }
         changed |= equipment::prune(defs, s);
-        dying.extend(s.state.objects.keys().copied().filter(|id| {
-            creature_stats(defs, &s.state, *id).is_some_and(|(_, toughness)| {
-                toughness <= 0
-                    || (!combat::has_keyword(defs, &s.state, *id, Keyword::Indestructible)
-                        && ((s.damage.get(id).copied().unwrap_or(0) > 0
-                            && s.damage.get(id).copied().unwrap_or(0) >= toughness as u32)
-                            || s.deathtouch_damage.contains(id)))
-            })
-        }));
-        dying.extend(
-            s.state
-                .objects
-                .keys()
-                .copied()
-                .filter(|id| damageable::zero_counter_sba(defs, s, *id)),
-        );
+        let mut lethal = BTreeSet::new();
+        for id in s.state.objects.keys().copied() {
+            if damageable::zero_counter_sba(defs, s, id) {
+                dying.insert(id);
+            }
+            if let Some((_, toughness)) = creature_stats(defs, &s.state, id) {
+                if toughness <= 0 {
+                    dying.insert(id);
+                } else if !combat::has_keyword(defs, &s.state, id, Keyword::Indestructible)
+                    && (s.damage.get(&id).copied().unwrap_or(0) >= toughness as u32
+                        || s.deathtouch_damage.contains(&id))
+                {
+                    lethal.insert(id);
+                }
+            }
+        }
+        // An independent move (zero toughness, zero counters or legend rule)
+        // still happens even when that permanent also has lethal damage.
+        lethal.retain(|id| !dying.contains(id));
+        dying.extend(&lethal);
         if dying.is_empty() {
             break;
         }
-        // The legend rule is neither destruction nor sacrifice; indestructible
-        // does not protect these permanents. Zone changes use each object's owner.
         let dying: Vec<_> = dying.into_iter().collect();
-        zones::move_batch(defs, s, &dying, Zone::Graveyard)?;
-        for id in dying {
-            s.damage.remove(&id);
-            changed = true;
-        }
+        zones::move_to_graveyard(defs, s, &dying, &lethal)?;
+        changed = true;
     }
     s.deathtouch_damage.clear();
     combat::prune(defs, s);

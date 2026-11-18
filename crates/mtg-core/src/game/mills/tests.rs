@@ -282,14 +282,12 @@ fn competing_replacements_commit_mill_events_exactly_once() {
     for index in 0..3 {
         let prompt = g.replacement_prompt(A).unwrap().unwrap();
         // The first two choices belong to the mill batch; the third is the spell's own move.
-        assert_eq!(
-            prompt.from,
-            if index < 2 {
-                Zone::Library
-            } else {
-                Zone::Stack
-            }
-        );
+        let expected = if index < 2 {
+            Zone::Library
+        } else {
+            Zone::Stack
+        };
+        assert!(matches!(prompt.event, ReplacementEvent::Zone { from, .. } if from == expected));
         assert_eq!(
             g.snapshot.waiting_triggers.len(),
             if index < 2 { 0 } else { 2 }

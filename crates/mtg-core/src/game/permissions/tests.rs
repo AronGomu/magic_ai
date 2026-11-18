@@ -660,13 +660,14 @@ fn chosen_replacement_alone_determines_void_counter() {
         pass(&mut g);
         pass(&mut g);
         let p = g.replacement_prompt(B).unwrap().unwrap();
-        assert_eq!(p.object, ObjectId(3));
+        assert!(matches!(p.event, ReplacementEvent::Zone { object, .. } if object == ObjectId(3)));
         g.act(
             B,
             &Action::ChooseReplacement {
                 effect: ReplacementId {
                     source: ObjectId(chosen),
                     ability: 0,
+                    temporary: false,
                 },
             },
         )

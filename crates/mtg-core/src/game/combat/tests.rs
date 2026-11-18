@@ -318,3 +318,77 @@ fn double_strike_stops_hitting_a_defeated_destination() {
     assert!(damage_prompt(&defs, &g.snapshot, A).sources.is_empty());
     assert_eq!(g.snapshot.state.life, [20, 20]);
 }
+
+#[test]
+fn regeneration_removes_first_strike_blocker_from_combat_and_preserves_blocked_status() {
+    let mut defs = defs();
+    defs.insert(
+        "fang".into(),
+        creature(1, &[Keyword::FirstStrike, Keyword::Deathtouch]),
+    );
+    defs.insert(
+        "ward".into(),
+        Definition::Instant {
+            cost: ManaCost::default(),
+            effect: Effect::RegeneratePermanent,
+        },
+    );
+    let mut g = game(&defs, "fang");
+    let ward = g
+        .snapshot
+        .state
+        .insert("ward".into(), A, Zone::Hand)
+        .unwrap();
+    // Install the shield before combat, through the same cast and priority path.
+    g.snapshot.turn.as_mut().unwrap().pending = None;
+    g.act(
+        A,
+        &Action::Cast {
+            spell: ward,
+            target: Target::Object(ObjectId(5)),
+            payment: [0; 6],
+        },
+    )
+    .unwrap();
+    for actor in [A, B] {
+        g.act(actor, &Action::Pass).unwrap();
+    }
+    g.snapshot.turn.as_mut().unwrap().pending = Some(Pending::Attackers);
+    attack(&mut g, Target::Player(B));
+    declare_blockers(
+        &defs,
+        &mut g.snapshot,
+        &[Block {
+            blocker: ObjectId(5),
+            attacker: ObjectId(1),
+        }],
+    )
+    .unwrap();
+    begin_damage(&defs, &mut g.snapshot, true);
+    g.act(
+        A,
+        &Action::AssignCombatDamage {
+            assignments: vec![portion(1, Target::Object(ObjectId(5)), 1)],
+        },
+    )
+    .unwrap();
+    g.act(
+        B,
+        &Action::AssignCombatDamage {
+            assignments: vec![],
+        },
+    )
+    .unwrap();
+
+    let blocker = &g.snapshot.state.objects[&ObjectId(5)];
+    assert!(blocker.tapped);
+    assert_eq!(blocker.zone, Zone::Battlefield);
+    assert!(g.snapshot.damage.is_empty());
+    assert!(g.snapshot.deathtouch_damage.is_empty());
+    assert!(g.snapshot.regeneration_shields.is_empty());
+    let attack = &g.snapshot.turn.as_ref().unwrap().combat.attackers[&ObjectId(1)];
+    assert!(attack.blocked);
+    assert!(attack.blockers.is_empty());
+    begin_damage(&defs, &mut g.snapshot, false);
+    assert!(damage_prompt(&defs, &g.snapshot, B).sources.is_empty());
+}

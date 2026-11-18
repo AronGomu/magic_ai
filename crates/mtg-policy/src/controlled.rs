@@ -1073,8 +1073,8 @@ impl ControlledPolicy {
                 if p.actor != view.state.actor || p.effects.len() < 2 {
                     return Err("replacement prompt does not match actor observation".into());
                 }
-                // All currently supported choices exile the object. Keep this
-                // deterministic without inspecting a hidden card's face.
+                // Deterministic development policy. It does not infer the
+                // identity of a card moving from a hidden zone.
                 Action::ChooseReplacement {
                     effect: p.effects[0].id,
                 }
