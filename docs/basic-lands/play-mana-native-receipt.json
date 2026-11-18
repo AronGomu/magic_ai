@@ -1,0 +1,35 @@
+{
+  "source_base": "2b0627524d8f906f8f7a74cb8fb20ca04551c87e",
+  "scope": "Island and Mountain land-play and immediate mana decisions",
+  "artifact_root": "artifacts/basic-land-native-4UiWLE",
+  "projection_fields": [
+    "opponent_turn_play_rejected",
+    "second_play_rejected",
+    "untapped_after_play",
+    "tapped_after_mana",
+    "stack_size_after_mana",
+    "expected_colored_mana"
+  ],
+  "first_xmage_attempt": "Compilation failed because the adapter used Java APIs newer than the pinned test module supports.",
+  "artifact_sha256": {
+    "rust.log": "3a3969ba1224157c6d70d598b16ffd7abbe6664f1032c35df9f5ca43c1567172",
+    "native/forge.xml": "9a9128085336d9b1fe28aa73226491e4ad49d03efbbf769bf824109f90ab47d7",
+    "native/forge.log": "bc6aad361f61d1da5d8e622bfae996fdc3dd8ae9e1036d509e624f94d59dbf37",
+    "native/forge.revision": "ed7ed56ecb0f1eb58338de7066fbc09f9c5e69398fedae3f8a569b41cfdb3586",
+    "native/forge-source.sha256": "d83c79aaaa641ef274820269ed065f654a2925fe0dac9bca5a4766e03fcd97f2",
+    "native/forge-inputs.sha256": "06cee629d4580b3f9952355ef7e6cca1eed422f844519724d2119aa0bf04b294",
+    "native/xmage.log": "bf081748084a5fc0aeaceb216e96c1dabf35b774501e77aa8cfd14ffd2f9b593",
+    "xmage-retry/xmage.xml": "4a2d45663c9fa75e48b1cc0cc766b226ba63f873a88bbc2d18d834beb8f70274",
+    "xmage-retry/xmage.log": "4a4cf6933d9a19d40fba6d7466bcd6256ce3872246c7436b42c9a722b4b71b64",
+    "xmage-retry/xmage.revision": "ee91268f9199bf59c5d2ed9a267e63cd13d6c2327def4132e4d985d50a9b6628",
+    "xmage-retry/xmage-source.sha256": "522d24685a12390ea33ddf103676d9388189b546df2b8c0ed9c9dc75fd1906df",
+    "xmage-retry/xmage-inputs.sha256": "8d5a5a190a02a7ac22795acebdce9bd92caabc31778efb5c6251f411b1994a51",
+    "rust/Island.json": "cc354066bbd6159e3ff486579548208fb7dadcf1174537dd50b5d53bc6bbc982",
+    "native/forge/Island.json": "cc354066bbd6159e3ff486579548208fb7dadcf1174537dd50b5d53bc6bbc982",
+    "xmage-retry/xmage/Island.json": "cc354066bbd6159e3ff486579548208fb7dadcf1174537dd50b5d53bc6bbc982",
+    "rust/Mountain.json": "cc354066bbd6159e3ff486579548208fb7dadcf1174537dd50b5d53bc6bbc982",
+    "native/forge/Mountain.json": "cc354066bbd6159e3ff486579548208fb7dadcf1174537dd50b5d53bc6bbc982",
+    "xmage-retry/xmage/Mountain.json": "cc354066bbd6159e3ff486579548208fb7dadcf1174537dd50b5d53bc6bbc982"
+  },
+  "whole_card_qualification": false
+}

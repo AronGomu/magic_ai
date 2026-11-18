@@ -264,6 +264,58 @@ fn land_play_mana_expiry_and_staged_cast_preserve_priority_and_identity() {
 }
 
 #[test]
+fn basic_land_special_action_and_immediate_mana_match_native_boundaries() {
+    for (land, mana) in BASICS {
+        let defs = definitions(mana);
+        let mut first_projection = None;
+        for actor in [A, B] {
+            let opponent = actor.opponent();
+            let mut input = setup(&[
+                (land, actor, Zone::Hand),
+                (land, actor, Zone::Hand),
+                (land, opponent, Zone::Hand),
+            ]);
+            input.active = actor;
+            let mut game = Game::with_turns(&defs, &input).unwrap();
+            let play = |land| Action::PlayLand { land };
+            reject(&mut game, opponent, play(Id(3)));
+            game.act(actor, &play(Id(1))).unwrap();
+            reject(&mut game, actor, play(Id(2)));
+            let view = game.observe(actor);
+            let entered = &view.state.public_objects[0];
+            assert!(view.stack.is_empty());
+            assert_ne!(entered.id, Id(1));
+            assert_eq!(game.decision_actor(), Some(actor));
+            let untapped = !entered.tapped;
+            let source = entered.id;
+
+            game.act(actor, &Action::TapLand { source, mana }).unwrap();
+            let view = game.observe(actor);
+            assert_eq!(view.mana[actor.index()], payment(mana));
+            assert_eq!(game.decision_actor(), Some(actor));
+            let projection = serde_json::json!([
+                true,
+                true,
+                untapped,
+                object(&view, source).tapped,
+                view.stack.len(),
+                view.mana[actor.index()][mana.index()]
+            ]);
+            assert_eq!(
+                projection,
+                serde_json::json!([true, true, true, true, 0, 1])
+            );
+            if let Some(prior) = &first_projection {
+                assert_eq!(&projection, prior);
+            } else {
+                first_projection = Some(projection);
+            }
+        }
+        record(land, &first_projection.unwrap());
+    }
+}
+
+#[test]
 fn daze_returns_an_island_and_both_basics_can_fund_resolution() {
     for (land, mana) in BASICS {
         let defs = definitions(mana);

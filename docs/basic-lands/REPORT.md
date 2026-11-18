@@ -41,3 +41,24 @@ The same criteria apply to both tickets. Tests are in [basic_land_decisions.rs](
 [P01 inventory](../../tickets/parallel-implementation/p01-reconcile-card-implementation-and-qualification-coverage.md),
 [P02A registration](../../tickets/parallel-implementation/p02a-expand-deterministic-family-registration-alongside-current-registration.md),
 bounded P03/R02 integration and frozen C03 definition review are evidence inputs. The commit contains the new regression suite and ticket-local evidence. Existing shared assets, catalogue entries, pinned comparisons and historical receipts were preserved.
+
+## Immediate mana and land-play comparison
+
+Fresh pinned XMage and Forge runs matched Rust on Island and Mountain.
+For each card, the acting player played the land untapped and could tap it
+immediately for its printed color without putting an item on the stack.
+An opposing land play during that turn and the acting player's second
+land play were both rejected. Rust verified both seat orientations. Native
+adapters executed the first seat. The [receipt](play-mana-native-receipt.json)
+binds the projections, successful logs, native revisions, and the first
+XMage build failure against the Java 8 test target.
+
+Use [the native runner](../../tools/basic-lands-native/run.sh) with a fresh
+output directory and `forge xmage`. Run the
+`basic_land_special_action_and_immediate_mana_match_native_boundaries` Rust
+test under the common BUILD lock, with `MAGIC_BASIC_LAND_ARTIFACTS` set to
+a fresh directory. Compare each Rust JSON output with both native outputs
+of the same name. The fresh comparison covers ordinary land play and
+immediate mana. Paired native step-end pool expiry, the exact staged
+payment and basic-fetch decisions, live client evidence and production
+qualification remain open.
