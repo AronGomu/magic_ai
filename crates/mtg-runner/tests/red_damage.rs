@@ -649,40 +649,160 @@ fn ordinary_bot_funds_a_legal_red_damage_announcement_without_hidden_inputs() {
             }
         }
     }
+}
 
-    // The ordinary cast menu can target a walker. The existing Generalist
-    // reserves creature removal when the only opposing target is a walker.
+#[test]
+fn generalist_stages_heat_against_a_planeswalker_and_replays_for_both_seats() {
     let defs = definitions("none");
-    let setup = Setup {
-        active: Player::One,
-        life: [20; 2],
-        objects: [
-            ("Mountain", Player::One, Zone::Battlefield),
-            (HEAT, Player::One, Zone::Hand),
-            ("Jace Beleren", Player::Two, Zone::Battlefield),
-        ]
-        .into_iter()
-        .map(|(card, owner, zone)| SetupObject {
-            card: card.into(),
-            owner,
-            zone,
-        })
-        .collect(),
-    };
-    let game = Game::with_turns(&defs, &setup).unwrap();
-    assert_eq!(
-        game.cast_prompt_for_payment(Player::One, Id(2), true)
-            .unwrap()
-            .targets,
-        [Target::Object(Id(3))]
-    );
-    let choice = mtg_runner::choose_decision(
-        &game,
-        &mut GeneralistPolicy::new(&defs),
-        &mut WorkBudget { remaining: 10000 },
-    )
-    .unwrap();
-    assert_eq!(choice.action, Action::Pass);
+    for caster in [Player::One, Player::Two] {
+        for enemy_walker in [false, true] {
+            let defender = caster.opponent();
+            let setup = Setup {
+                active: defender,
+                life: [20; 2],
+                objects: [
+                    ("Mountain", caster, Zone::Battlefield),
+                    (HEAT, caster, Zone::Hand),
+                    ("Jace Beleren", caster, Zone::Battlefield),
+                    (
+                        if enemy_walker {
+                            "Jace Beleren"
+                        } else {
+                            "Invasion of Belenon"
+                        },
+                        defender,
+                        Zone::Battlefield,
+                    ),
+                ]
+                .into_iter()
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .collect(),
+            };
+            let observations =
+                |game: &Game<'_>| [Player::One, Player::Two].map(|seat| game.observe(seat));
+            let mut game = Game::with_turns(&defs, &setup).unwrap();
+            let mut policy = GeneralistPolicy::new(&defs);
+            let initial = observations(&game);
+            let mut decisions = vec![];
+            let mut checkpoints = vec![initial];
+            let mut submit = |game: &mut Game<'_>, decision: Decision| {
+                game.act(decision.actor, &decision.action).unwrap();
+                decisions.push(decision);
+                checkpoints.push(observations(game));
+            };
+            let pass = |actor| Decision {
+                actor,
+                action: Action::Pass,
+            };
+            submit(&mut game, pass(defender));
+            let target = Target::Object(Id(4));
+            let prompt = game.cast_prompt_for_payment(caster, Id(2), true).unwrap();
+            assert!(!prompt.mana_payable);
+            let mut expected = vec![Target::Object(Id(3))];
+            if enemy_walker {
+                expected.push(target);
+            }
+            assert_eq!(prompt.targets, expected);
+
+            let before = game.snapshot().clone();
+            let error =
+                mtg_runner::policy_step(&mut game, &mut policy, &mut WorkBudget { remaining: 1 })
+                    .unwrap_err();
+            assert_eq!(error, WorkBudget::EXHAUSTED);
+            assert_eq!(game.snapshot(), &before);
+            let choice = mtg_runner::choose_decision(
+                &game,
+                &mut policy,
+                &mut WorkBudget { remaining: 10000 },
+            )
+            .unwrap();
+            assert_eq!(game.snapshot(), &before);
+            assert_eq!(choice.actor, caster);
+            let expected = if enemy_walker {
+                Action::PayWithManaAbilities {
+                    action: Box::new(Action::Cast {
+                        spell: Id(2),
+                        target,
+                        payment: RED,
+                    }),
+                    abilities: vec![ManaUse {
+                        source: Id(1),
+                        mana: Mana::Red,
+                    }],
+                }
+            } else {
+                Action::Pass
+            };
+            assert_eq!(choice.action, expected);
+            submit(&mut game, choice);
+            if enemy_walker {
+                submit(&mut game, pass(caster));
+                submit(&mut game, pass(defender));
+            }
+            for view in observations(&game) {
+                assert!(view.stack.is_empty());
+                assert_eq!(view.state.life, [20; 2]);
+                let counters = |id| {
+                    view.state
+                        .public_objects
+                        .iter()
+                        .find(|object| object.id == Id(id))
+                        .unwrap()
+                };
+                assert_eq!(counters(3).counters[&CounterKind::Loyalty], 3);
+                if enemy_walker {
+                    assert_eq!(counters(4).counters[&CounterKind::Loyalty], 1);
+                }
+            }
+
+            let case = Case {
+                schema: 5,
+                flow: Flow::Turns,
+                name: format!("CARD30 planeswalker policy {caster:?} enemy={enemy_walker}"),
+                source: Source {
+                    engine: "project".into(),
+                    revision: "CARD30/B01".into(),
+                    file: "crates/mtg-runner/tests/red_damage.rs".into(),
+                    method: "GeneralistPolicy staged choice and ordinary resolution".into(),
+                    license: "project".into(),
+                },
+                setup: Some(setup),
+                opening: None,
+                random_outcomes: vec![],
+                assertions: vec![Expected {
+                    checkpoint: decisions.len(),
+                    life: [20; 2],
+                    stack_size: 0,
+                    progress: Progress::Active,
+                    step: None,
+                    creatures: Some(vec![]),
+                    hand_sizes: Some(if enemy_walker {
+                        [0; 2]
+                    } else {
+                        let mut sizes = [0; 2];
+                        sizes[caster.index()] = 1;
+                        sizes
+                    }),
+                    library_sizes: Some([0; 2]),
+                }],
+                decisions,
+            };
+            let recording = rules::execute(&case, &defs).unwrap();
+            assert!(
+                recording
+                    .checkpoints
+                    .iter()
+                    .map(|point| &point.observations)
+                    .eq(&checkpoints)
+            );
+            let bytes = serde_json::to_vec(&recording).unwrap();
+            rules::verify(&serde_json::from_slice(&bytes).unwrap(), &defs).unwrap();
+        }
+    }
 }
 
 #[test]

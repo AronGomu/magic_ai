@@ -185,6 +185,7 @@ pub struct ControlledPolicy {
     auras: std::collections::BTreeSet<String>,
     friendly_bounce: std::collections::BTreeSet<String>,
     creature_removal: std::collections::BTreeSet<String>,
+    creature_or_planeswalker_removal: std::collections::BTreeSet<String>,
 }
 #[derive(Clone, Copy)]
 enum CounterKind {
@@ -212,6 +213,43 @@ impl CounterKind {
     }
 }
 impl ControlledPolicy {
+    fn opposing_damageable_permanent(
+        actor: mtg_core::Player,
+        object: &layers::Characteristics,
+    ) -> bool {
+        object.zone == mtg_core::Zone::Battlefield
+            && object.controller == actor.opponent()
+            && (object.types.contains(&CardType::Creature)
+                || object.types.contains(&CardType::Planeswalker))
+    }
+
+    fn useful_removal(
+        &self,
+        view: &View,
+        name: &str,
+        budget: &mut WorkBudget,
+    ) -> Result<bool, String> {
+        if self.creature_or_planeswalker_removal.contains(name) {
+            // Priority and mana prompts precede the source-specific target prompt.
+            budget.spend(view.characteristics.len() as u64)?;
+            return Ok(view
+                .characteristics
+                .values()
+                .any(|object| Self::opposing_damageable_permanent(view.state.actor, object)));
+        }
+        if self.creature_removal.contains(name) {
+            budget.spend(view.creatures.len() as u64 * view.state.public_objects.len() as u64)?;
+            return Ok(view.creatures.iter().any(|creature| {
+                view.state.public_objects.iter().any(|object| {
+                    object.id == creature.object
+                        && object.controller != view.state.actor
+                        && self.removal_can_affect(view, name, object)
+                })
+            }));
+        }
+        Ok(true)
+    }
+
     fn removal_can_affect(
         &self,
         view: &View,
@@ -390,18 +428,8 @@ impl ControlledPolicy {
                     continue;
                 }
             }
-            if self.creature_removal.contains(&card.card) {
-                budget
-                    .spend(view.creatures.len() as u64 * view.state.public_objects.len() as u64)?;
-                if !view.creatures.iter().any(|c| {
-                    view.state.public_objects.iter().any(|o| {
-                        o.id == c.object
-                            && o.controller != actor
-                            && self.removal_can_affect(view, &card.card, o)
-                    })
-                }) {
-                    continue;
-                }
+            if !self.useful_removal(view, &card.card, budget)? {
+                continue;
             }
             if let Some(cost) = self.costs.get(&card.card) {
                 budget.spend(view.named_card_restrictions.len() as u64)?;
@@ -762,12 +790,25 @@ impl ControlledPolicy {
                                 ..
                             }
                             | Definition::Instant {
-                                effect: Effect::ExileCreatureAndGainLife
-                                    | Effect::DamageToCreatureOrPlaneswalker { .. },
+                                effect: Effect::ExileCreatureAndGainLife,
                                 ..
                             }
                     )
                     .then_some(name.clone())
+                })
+                .collect(),
+            creature_or_planeswalker_removal: definitions
+                .iter()
+                .filter_map(|(name, definition)| {
+                    let effect = match definition {
+                        Definition::Instant { effect, .. }
+                        | Definition::AlternativeInstant { effect, .. }
+                        | Definition::TargetedSpell { effect, .. }
+                        | Definition::ReplicateSpell { effect, .. } => effect,
+                        _ => return None,
+                    };
+                    matches!(effect, Effect::DamageToCreatureOrPlaneswalker { .. })
+                        .then_some(name.clone())
                 })
                 .collect(),
             nonbasic_lands: definitions
@@ -1106,6 +1147,8 @@ impl ControlledPolicy {
                 }
                 let allow_friendly =
                     spell_name.is_some_and(|name| self.friendly_bounce.contains(name));
+                let creature_or_planeswalker = spell_name
+                    .is_some_and(|name| self.creature_or_planeswalker_removal.contains(name));
                 let enemy_target = p.targets.iter().any(|target| {
                     view.state.public_objects.iter().any(|o| {
                         o.zone == mtg_core::Zone::Battlefield
@@ -1115,6 +1158,11 @@ impl ControlledPolicy {
                 });
                 let mut filtered = p.clone();
                 filtered.targets.retain(|target| {
+                    if creature_or_planeswalker {
+                        return matches!(target, Target::Object(id)
+                            if view.characteristics.get(id).is_some_and(|object|
+                                Self::opposing_damageable_permanent(view.state.actor, object)));
+                    }
                     if spell_name.is_some_and(|name| self.graveyard_exile.contains(name))
                         && !view.state.public_objects.iter().any(|o| {
                             *target == Target::Object(o.id)
@@ -1463,26 +1511,10 @@ impl ControlledPolicy {
                     budget.spend(1)?;
                     budget.spend(playable_lookup_work(view))?;
                     if let Some(card) = playable_cards(view).find(|o| o.id == *spell)
-                        && !self.useful_graveyard_exile(view, &card.card, budget)?
+                        && (!self.useful_graveyard_exile(view, &card.card, budget)?
+                            || !self.useful_removal(view, &card.card, budget)?)
                     {
                         continue;
-                    }
-                    if let Some(card) = playable_cards(view)
-                        .find(|o| o.id == *spell && self.creature_removal.contains(&o.card))
-                    {
-                        budget.spend(
-                            view.creatures.len() as u64 * view.state.public_objects.len() as u64,
-                        )?;
-                        let enemy_creature = view.creatures.iter().any(|c| {
-                            view.state.public_objects.iter().any(|o| {
-                                o.id == c.object
-                                    && o.controller != p.actor
-                                    && self.removal_can_affect(view, &card.card, o)
-                            })
-                        });
-                        if !enemy_creature {
-                            continue;
-                        }
                     }
                     // Exact targets are still supplied by the engine's next prompt.
                     if !view.stack.last().is_some_and(|s| s.controller == p.actor) {
