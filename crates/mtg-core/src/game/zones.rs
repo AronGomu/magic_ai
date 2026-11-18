@@ -126,6 +126,7 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
     staged.snapshot.zone_decisions = VecDeque::from(decisions.clone());
     let result = staged
         .apply(original_actor, original_action)
+        .and_then(|()| continuous::refresh(staged.definitions, &mut staged.snapshot))
         .and_then(|()| triggers::prepare(staged.definitions, &mut staged.snapshot));
     match result {
         Ok(()) => {
@@ -296,6 +297,12 @@ pub(super) fn move_batch(
         s.exile_play_permissions.retain(|p| p.card != *id);
         s.tap_unready.remove(id);
         moved.push(fresh);
+    }
+    if moved
+        .iter()
+        .all(|id| s.state.objects[id].zone != Zone::Battlefield)
+    {
+        continuous::refresh(defs, s)?;
     }
     for trigger in death_triggers {
         trigger.queue(s)?;

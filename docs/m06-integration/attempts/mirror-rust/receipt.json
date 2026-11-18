@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python",
+    "tools/m06_mirrors.py",
+    "rust"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794947744.038351,
+  "source_manifest_sha256": "81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "binaries": {}
+}

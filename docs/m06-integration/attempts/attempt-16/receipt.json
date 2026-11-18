@@ -1,0 +1,19 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "mtg-core",
+    "--lib",
+    "continuous",
+    "--",
+    "--nocapture"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794941142.7865746,
+  "source_manifest_sha256": "5050177550d4b1deea497efab6efb781cf49007d9b15bf79e95b5444ca38bc35",
+  "log_sha256": "f8136698968d5e8e648a25487c30d0ba10c891df398e29f5f4753989d894cc7f",
+  "binaries": {
+    "artifacts/m06-integration/attempt-16/binaries/debug/deps/mtg_core-321a3ca29abd93b9": "0f765f709c31506db440b908f24aeb2bb1300558ebea2b26657e92b4c0d21cd8"
+  }
+}

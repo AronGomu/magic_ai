@@ -1,0 +1,8 @@
+{
+  "command": [
+    "python",
+    "tools/test_m06_runtime_evidence.py"
+  ],
+  "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6",
+  "started_at": 1794948096.8929224
+}

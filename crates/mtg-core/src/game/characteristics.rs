@@ -1,5 +1,5 @@
-//! Printed types and supported self-modifiers, evaluated from current state.
-//! This is not a general continuous-effect layer/dependency system.
+//! Printed bases and supported live characteristic queries. Runtime effects are
+//! evaluated by `continuous`; the bounded legacy path remains the fast fallback.
 use super::*;
 
 impl Definition {
@@ -47,7 +47,7 @@ impl Definition {
                 .static_abilities()
                 .is_some_and(|a| a.contains(&StaticAbility::Flash))
     }
-    /// Supported static colors. Continuous color changes are not represented yet.
+    /// Printed colors. Live consumers query `continuous` for current colors.
     pub fn colors(&self) -> BTreeSet<Color> {
         if let Self::TokenCreature { colors, .. } = self {
             return colors.clone();
@@ -77,7 +77,7 @@ impl Definition {
     }
     /// Printed nonbasic-land status for the supported definition model.
     /// Basic land subtypes do not grant the Basic supertype (CR 205.4c).
-    /// Continuous type/supertype changes are not represented yet.
+    /// Live consumers query `continuous` for current type/supertype status.
     pub fn is_nonbasic_land(&self) -> bool {
         matches!(
             self,
@@ -213,7 +213,7 @@ pub(super) fn graveyard_types(
                 && o.zone == Zone::Graveyard
                 && owner.is_none_or(|p| p == o.owner)
         })
-        .flat_map(|o| card_types(&defs[&o.card]))
+        .flat_map(|o| continuous::types(defs, state, o.id))
         .collect()
 }
 fn modifier<'a>(
@@ -243,6 +243,12 @@ pub(super) fn creature_stats(
     if object.zone != Zone::Battlefield {
         return None;
     }
+    if let Some(value) = continuous::current(defs, state, id) {
+        return (value.zone == Zone::Battlefield && value.types.contains(&CardType::Creature))
+            .then_some(value.stats)
+            .flatten();
+    }
+
     let stats = match &defs[&object.card] {
         Definition::TokenCreature { stats, .. }
         | Definition::CreatureFixture { stats }
@@ -292,6 +298,16 @@ pub(super) fn creature_stats(
             toughness += i32::from(t);
         }
     }
+    if defs.has_controller_anthems() {
+        for source in state.objects.values().filter(|source| {
+            source.zone == Zone::Battlefield && source.controller == object.controller
+        }) {
+            if let Some([p, t]) = defs.controller_anthem(&source.card) {
+                power += i32::from(p);
+                toughness += i32::from(t);
+            }
+        }
+    }
     Some((power, toughness))
 }
 pub(super) fn creature_subtypes(
@@ -301,6 +317,9 @@ pub(super) fn creature_subtypes(
 ) -> Option<BTreeSet<String>> {
     creature_stats(defs, state, id)?;
     let object = &state.objects[&id];
+    if let Some(value) = continuous::current(defs, state, id) {
+        return Some(value.subtypes);
+    }
     let mut types = defs.creature_subtypes(&object.card);
     types.extend(object.added_subtypes.iter().cloned());
     Some(types)
@@ -311,6 +330,11 @@ pub(super) fn has_keyword(
     id: ObjectId,
     keyword: Keyword,
 ) -> bool {
+    if let Some(value) = continuous::current(defs, state, id) {
+        return value.zone == Zone::Battlefield
+            && value.types.contains(&CardType::Creature)
+            && value.abilities.contains(&format!("{keyword:?}"));
+    }
     state.objects.get(&id).is_some_and(|o| {
         o.zone == Zone::Battlefield
             && match &defs[&o.card] {
@@ -326,7 +350,8 @@ pub(super) fn has_keyword(
     })
 }
 pub(super) fn must_attack(defs: &Definitions, state: &State, id: ObjectId) -> bool {
-    modifier(defs, state, id).is_some_and(|effect| effect.attacks_if_able)
+    continuous::printed_abilities(defs, state, id)
+        && modifier(defs, state, id).is_some_and(|effect| effect.attacks_if_able)
 }
 
 #[cfg(test)]
@@ -656,5 +681,69 @@ mod tests {
                 );
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod m06_tests {
+    use super::*;
+    #[test]
+    fn m06_belenon_companion_and_metadata_roundtrip() {
+        let mut defs = Definitions::from([
+            (
+                "Belenon War Anthem".into(),
+                Definition::Enchantment {
+                    static_abilities: Default::default(),
+                    cost: Default::default(),
+                    enter_triggers: vec![],
+                    cast_triggers: vec![],
+                },
+            ),
+            (
+                "Knight Token".into(),
+                Definition::TokenCreature {
+                    additional_types: Default::default(),
+                    stats: Stats::Fixed {
+                        power: 2,
+                        toughness: 2,
+                    },
+                    colors: [Color::White, Color::Blue].into(),
+                    subtypes: ["Knight".into()].into(),
+                    keywords: [Keyword::Vigilance].into(),
+                    abilities: Default::default(),
+                },
+            ),
+        ]);
+        defs.set_color_indicator("Belenon War Anthem", [Color::White].into())
+            .unwrap();
+        defs.set_controller_anthem("Belenon War Anthem", [1, 1])
+            .unwrap();
+        let mut merged = Definitions::default();
+        merged.extend_disjoint(&defs).unwrap();
+        let defs: Definitions =
+            serde_json::from_str(&serde_json::to_string(&merged).unwrap()).unwrap();
+        let mut state = State::default();
+        let anthem = state
+            .insert("Belenon War Anthem".into(), Player::One, Zone::Battlefield)
+            .unwrap();
+        let knight = state
+            .insert("Knight Token".into(), Player::One, Zone::Battlefield)
+            .unwrap();
+        state.objects.get_mut(&knight).unwrap().token = true;
+        let (power, toughness) = creature_stats(&defs, &state, knight).unwrap();
+        let result = serde_json::json!({"anthem_white":defs.colors("Belenon War Anthem").contains(&Color::White),"anthem_enchantment":defs["Belenon War Anthem"].card_types().contains(&CardType::Enchantment),"power":power,"toughness":toughness});
+        assert_eq!(
+            result,
+            serde_json::json!({"anthem_white":true,"anthem_enchantment":true,"power":3,"toughness":3})
+        );
+        if let Some(out) = std::env::var_os("MAGIC_M06_OUTPUT") {
+            std::fs::write(out, serde_json::to_vec_pretty(&result).unwrap()).unwrap();
+        }
+        state.objects.get_mut(&anthem).unwrap().controller = Player::Two;
+        assert_eq!(creature_stats(&defs, &state, knight), Some((2, 2)));
+        state.objects.get_mut(&knight).unwrap().controller = Player::Two;
+        assert_eq!(creature_stats(&defs, &state, knight), Some((3, 3)));
+        state.move_object(anthem, Zone::Hand).unwrap();
+        assert_eq!(creature_stats(&defs, &state, knight), Some((2, 2)));
     }
 }

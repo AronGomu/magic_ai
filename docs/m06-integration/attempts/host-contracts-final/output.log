@@ -1,0 +1,169 @@
+   Compiling mtg-desktop v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-desktop)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.01s
+     Running tests/b01_live.rs (target/debug/deps/b01_live-ae87d8de9f5a34bd)
+
+running 1 test
+test featured_both_human_seats_share_headless_policy_and_inspection_invariant_exports has been running for over 60 seconds
+test featured_both_human_seats_share_headless_policy_and_inspection_invariant_exports ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 316.80s
+
+     Running tests/live.rs (target/debug/deps/live-0ccffe5f7de0fd1c)
+
+running 4 tests
+test human_choice_cancellation_clears_input_and_new_session_uses_its_own_revision ... ok
+test waits_do_not_republish_and_invalid_commands_and_cancellation_never_save_a_match ... ok
+test complete_worker_matches_preserve_bot_choices_and_export_without_overwriting has been running for over 60 seconds
+test rejected_live_inputs_and_inspection_preserve_the_complete_verified_recording has been running for over 60 seconds
+test complete_worker_matches_preserve_bot_choices_and_export_without_overwriting ... ok
+test rejected_live_inputs_and_inspection_preserve_the_complete_verified_recording ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 113.67s
+
+     Running tests/m01_live.rs (target/debug/deps/m01_live-5c75f41f639407c9)
+
+running 16 tests
+test worker_process::tests::blocked_replay_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::cpu_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::disconnected_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::human_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::mismatched_build_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::partial_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::published_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::stale_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::export_reservation_never_removes_preexisting_or_replaced_paths ... ok
+test worker_process::tests::killed_export_cleans_owned_partial_output_preserves_unrelated_files_and_can_retry ... ok
+test worker_process::tests::cancel_and_drop_kill_without_a_returning_thread_or_stale_snapshot ... ok
+test worker_process::tests::stale_generation_and_closed_ipc_cannot_leave_a_running_child ... ok
+test worker_process::tests::kill_after_publication_retains_complete_verified_recording ... ok
+test worker_process::tests::blocked_fifo_replay_is_killed_and_reaped_without_waiting_for_writer ... ok
+test worker_process::tests::watchdog_kills_reaps_nonreturning_cpu_and_allows_fresh_human_session ... ok
+test m01_live_restricted_queries_rejections_and_inspection_preserve_verified_export has been running for over 60 seconds
+test m01_live_restricted_queries_rejections_and_inspection_preserve_verified_export ... ok
+
+test result: ok. 8 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 65.40s
+
+     Running tests/m02_live.rs (target/debug/deps/m02_live-f7eb22400e80a417)
+
+running 16 tests
+test worker_process::tests::blocked_replay_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::cpu_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::disconnected_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::human_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::mismatched_build_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::partial_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::published_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::stale_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::export_reservation_never_removes_preexisting_or_replaced_paths ... ok
+test worker_process::tests::killed_export_cleans_owned_partial_output_preserves_unrelated_files_and_can_retry ... ok
+test worker_process::tests::cancel_and_drop_kill_without_a_returning_thread_or_stale_snapshot ... ok
+test worker_process::tests::stale_generation_and_closed_ipc_cannot_leave_a_running_child ... ok
+test worker_process::tests::kill_after_publication_retains_complete_verified_recording ... ok
+test worker_process::tests::blocked_fifo_replay_is_killed_and_reaped_without_waiting_for_writer ... ok
+test worker_process::tests::watchdog_kills_reaps_nonreturning_cpu_and_allows_fresh_human_session ... ok
+test m02_live_legal_counter_queries_rejections_and_inspection_preserve_verified_export has been running for over 60 seconds
+test m02_live_legal_counter_queries_rejections_and_inspection_preserve_verified_export ... ok
+
+test result: ok. 8 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 289.37s
+
+     Running tests/m03b_live.rs (target/debug/deps/m03b_live-9a3208d0293ff9d2)
+
+running 16 tests
+test worker_process::tests::blocked_replay_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::cpu_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::disconnected_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::human_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::mismatched_build_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::partial_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::published_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::stale_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::export_reservation_never_removes_preexisting_or_replaced_paths ... ok
+test worker_process::tests::killed_export_cleans_owned_partial_output_preserves_unrelated_files_and_can_retry ... ok
+test worker_process::tests::cancel_and_drop_kill_without_a_returning_thread_or_stale_snapshot ... ok
+test worker_process::tests::stale_generation_and_closed_ipc_cannot_leave_a_running_child ... ok
+test worker_process::tests::kill_after_publication_retains_complete_verified_recording ... ok
+test worker_process::tests::blocked_fifo_replay_is_killed_and_reaped_without_waiting_for_writer ... ok
+test worker_process::tests::watchdog_kills_reaps_nonreturning_cpu_and_allows_fresh_human_session ... ok
+test seeded_siege_both_seats_actual_worker_export_rejection_inspection_cancel_and_fresh_recovery has been running for over 60 seconds
+test seeded_siege_both_seats_actual_worker_export_rejection_inspection_cancel_and_fresh_recovery ... ok
+
+test result: ok. 8 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 153.70s
+
+     Running tests/process_shutdown.rs (target/debug/deps/process_shutdown-2439c3175e592b63)
+
+running 1 test
+test closing_application_reaps_live_child_after_view_drop ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests/replay.rs (target/debug/deps/replay-65770f56f79420da)
+
+running 9 tests
+test hidden_resolution_choices_require_the_actor_or_explicit_inspection ... ok
+test navigation_preserves_opening_history_and_distinguishes_end_from_game_result ... ok
+test inspector_and_perspective_never_change_policy_inputs_or_decisions ... ok
+test diagnostic_binary_verifies_before_output_and_requires_explicit_inspection ... ok
+test replacement_and_opening_choices_are_visible_only_to_their_actor ... ok
+test loading_rejects_incompatible_corrupt_truncated_and_forged_evidence ... ok
+test every_shared_scenario_navigates_with_exact_actor_views_and_prompts ... ok
+test full_match_navigation_retains_scores_private_proposals_and_all_game_checkpoints ... ok
+test featured_registered_seventy_five_match_replays_through_the_presentation_interface ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 52.26s
+
+     Running tests/selection.rs (target/debug/deps/selection-6c2a286bfe824bf5)
+
+running 4 tests
+test loader_rejects_raw_metadata_bad_files_and_inapplicable_sideboard_plans ... ok
+test imports_reject_syntax_illegal_unsupported_unknown_and_missing_runtime_cards ... ok
+test development_is_explicit_and_rejects_invalid_fixtures_before_start ... ok
+test validated_inputs_are_frozen_and_human_seat_and_bot_plan_are_preserved ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests/veil_live.rs (target/debug/deps/veil_live-4a15d98f8050a4df)
+
+running 16 tests
+test worker_process::tests::blocked_replay_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::cpu_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::disconnected_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::human_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::mismatched_build_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::partial_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::published_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::stale_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::export_reservation_never_removes_preexisting_or_replaced_paths ... ok
+test worker_process::tests::killed_export_cleans_owned_partial_output_preserves_unrelated_files_and_can_retry ... ok
+test worker_process::tests::cancel_and_drop_kill_without_a_returning_thread_or_stale_snapshot ... ok
+test worker_process::tests::stale_generation_and_closed_ipc_cannot_leave_a_running_child ... ok
+test worker_process::tests::kill_after_publication_retains_complete_verified_recording ... ok
+test worker_process::tests::blocked_fifo_replay_is_killed_and_reaped_without_waiting_for_writer ... ok
+test worker_process::tests::watchdog_kills_reaps_nonreturning_cpu_and_allows_fresh_human_session ... ok
+test veil_live_legal_counter_queries_rejections_and_inspection_preserve_verified_export has been running for over 60 seconds
+test veil_live_legal_counter_queries_rejections_and_inspection_preserve_verified_export ... ok
+
+test result: ok. 8 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 866.27s
+
+     Running tests/veil_loyalty_live.rs (target/debug/deps/veil_loyalty_live-1b25d31944b2dbe1)
+
+running 16 tests
+test worker_process::tests::blocked_replay_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::cpu_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::disconnected_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::human_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::mismatched_build_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::partial_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::published_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::stale_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::export_reservation_never_removes_preexisting_or_replaced_paths ... ok
+test worker_process::tests::killed_export_cleans_owned_partial_output_preserves_unrelated_files_and_can_retry ... ok
+test worker_process::tests::cancel_and_drop_kill_without_a_returning_thread_or_stale_snapshot ... ok
+test worker_process::tests::stale_generation_and_closed_ipc_cannot_leave_a_running_child ... ok
+test worker_process::tests::kill_after_publication_retains_complete_verified_recording ... ok
+test worker_process::tests::blocked_fifo_replay_is_killed_and_reaped_without_waiting_for_writer ... ok
+test worker_process::tests::watchdog_kills_reaps_nonreturning_cpu_and_allows_fresh_human_session ... ok
+test veil_loyalty_private_choices_and_rejections_preserve_verified_export has been running for over 60 seconds
+test veil_loyalty_private_choices_and_rejections_preserve_verified_export ... ok
+
+test result: ok. 8 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 380.43s
+

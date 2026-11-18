@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python",
+    "tools/run_m06_runtime_native.py",
+    "artifacts/m06-integration/native"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794942692.371108,
+  "source_manifest_sha256": "2376d96f6d9b06a27148eafef19bbcdfdeaa5a37e2d1f8bbdc1feb4065ec2aae",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "binaries": {}
+}

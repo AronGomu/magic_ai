@@ -1,0 +1,71 @@
+   Compiling mtg-desktop v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-desktop)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.29s
+     Running tests/m01_live.rs (target/debug/deps/m01_live-5c75f41f639407c9)
+
+running 16 tests
+test worker_process::tests::blocked_replay_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::cpu_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::disconnected_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::human_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::mismatched_build_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::partial_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::published_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::stale_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::export_reservation_never_removes_preexisting_or_replaced_paths ... ok
+test worker_process::tests::killed_export_cleans_owned_partial_output_preserves_unrelated_files_and_can_retry ... ok
+test worker_process::tests::cancel_and_drop_kill_without_a_returning_thread_or_stale_snapshot ... ok
+test worker_process::tests::stale_generation_and_closed_ipc_cannot_leave_a_running_child ... ok
+test worker_process::tests::kill_after_publication_retains_complete_verified_recording ... ok
+test worker_process::tests::blocked_fifo_replay_is_killed_and_reaped_without_waiting_for_writer ... ok
+test worker_process::tests::watchdog_kills_reaps_nonreturning_cpu_and_allows_fresh_human_session ... ok
+test m01_live_restricted_queries_rejections_and_inspection_preserve_verified_export has been running for over 60 seconds
+test m01_live_restricted_queries_rejections_and_inspection_preserve_verified_export ... ok
+
+test result: ok. 8 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 66.73s
+
+     Running tests/m02_live.rs (target/debug/deps/m02_live-f7eb22400e80a417)
+
+running 16 tests
+test worker_process::tests::blocked_replay_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::cpu_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::disconnected_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::human_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::mismatched_build_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::partial_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::published_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::stale_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::export_reservation_never_removes_preexisting_or_replaced_paths ... ok
+test worker_process::tests::cancel_and_drop_kill_without_a_returning_thread_or_stale_snapshot ... ok
+test worker_process::tests::killed_export_cleans_owned_partial_output_preserves_unrelated_files_and_can_retry ... ok
+test worker_process::tests::stale_generation_and_closed_ipc_cannot_leave_a_running_child ... ok
+test worker_process::tests::kill_after_publication_retains_complete_verified_recording ... ok
+test worker_process::tests::blocked_fifo_replay_is_killed_and_reaped_without_waiting_for_writer ... ok
+test worker_process::tests::watchdog_kills_reaps_nonreturning_cpu_and_allows_fresh_human_session ... ok
+test m02_live_legal_counter_queries_rejections_and_inspection_preserve_verified_export has been running for over 60 seconds
+test m02_live_legal_counter_queries_rejections_and_inspection_preserve_verified_export ... ok
+
+test result: ok. 8 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 288.17s
+
+     Running tests/m03b_live.rs (target/debug/deps/m03b_live-9a3208d0293ff9d2)
+
+running 16 tests
+test worker_process::tests::blocked_replay_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::cpu_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::disconnected_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::human_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::mismatched_build_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::partial_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::published_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::stale_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::export_reservation_never_removes_preexisting_or_replaced_paths ... ok
+test worker_process::tests::killed_export_cleans_owned_partial_output_preserves_unrelated_files_and_can_retry ... ok
+test worker_process::tests::cancel_and_drop_kill_without_a_returning_thread_or_stale_snapshot ... ok
+test worker_process::tests::stale_generation_and_closed_ipc_cannot_leave_a_running_child ... ok
+test worker_process::tests::kill_after_publication_retains_complete_verified_recording ... ok
+test worker_process::tests::blocked_fifo_replay_is_killed_and_reaped_without_waiting_for_writer ... ok
+test worker_process::tests::watchdog_kills_reaps_nonreturning_cpu_and_allows_fresh_human_session ... ok
+test seeded_siege_both_seats_actual_worker_export_rejection_inspection_cancel_and_fresh_recovery has been running for over 60 seconds
+test seeded_siege_both_seats_actual_worker_export_rejection_inspection_cancel_and_fresh_recovery ... ok
+
+test result: ok. 8 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 159.67s
+

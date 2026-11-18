@@ -1,0 +1,71 @@
+{
+  "players": [
+    {
+      "life": 20,
+      "hand": [],
+      "graveyard": [],
+      "battlefield": [
+        "Island|true",
+        "Otter Token|false",
+        "Stormchaser\u0027s Talent|false"
+      ],
+      "creatures": [
+        "Otter Token|1|1|0"
+      ],
+      "tokens": [
+        "Otter Token"
+      ],
+      "levels": [
+        "Stormchaser\u0027s Talent|1"
+      ]
+    },
+    {
+      "life": 20,
+      "hand": [],
+      "graveyard": [],
+      "battlefield": [],
+      "creatures": [],
+      "tokens": [],
+      "levels": []
+    }
+  ],
+  "library_sizes": [
+    0,
+    0
+  ],
+  "stack_size": 0,
+  "scenario": "talentEntry",
+  "after_entry": {
+    "players": [
+      {
+        "life": 20,
+        "hand": [],
+        "graveyard": [],
+        "battlefield": [
+          "Island|true",
+          "Stormchaser\u0027s Talent|false"
+        ],
+        "creatures": [],
+        "tokens": [],
+        "levels": [
+          "Stormchaser\u0027s Talent|1"
+        ]
+      },
+      {
+        "life": 20,
+        "hand": [],
+        "graveyard": [],
+        "battlefield": [],
+        "creatures": [],
+        "tokens": [],
+        "levels": []
+      }
+    ],
+    "library_sizes": [
+      0,
+      0
+    ],
+    "stack_size": 1
+  },
+  "target_request": null
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "tools/m06_mirrors.py",
+    "native",
+    "--family",
+    "control"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794947850.499375,
+  "source_manifest_sha256": "81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68",
+  "log_sha256": "f232b13ab09aebb69fcc7b571496735d92e59134e555e37b64673861c0aa14a8",
+  "binaries": {}
+}

@@ -23,7 +23,7 @@ impl Source {
     pub(super) fn card(defs: &Definitions, controller: Player, card: &str) -> Self {
         Self {
             controller,
-            colors: defs[card].colors(),
+            colors: defs.colors(card),
         }
     }
     pub(super) fn object(
@@ -32,7 +32,10 @@ impl Source {
         controller: Player,
         id: ObjectId,
     ) -> Self {
-        Self::card(defs, controller, &s.state.objects[&id].card)
+        Self {
+            controller,
+            colors: continuous::colors(defs, &s.state, id),
+        }
     }
     pub(super) fn stack(defs: &Definitions, s: &Snapshot, spell: &Spell) -> Self {
         match &spell.kind {
@@ -67,7 +70,10 @@ pub(super) fn permits(defs: &Definitions, s: &Snapshot, source: &Source, target:
         return true;
     };
     let printed = match target {
-        Target::Object(id) => defs.targeting_restrictions(&s.state.objects[&id].card),
+        Target::Object(id) if continuous::printed_abilities(defs, &s.state, id) => {
+            defs.targeting_restrictions(&s.state.objects[&id].card)
+        }
+        Target::Object(_) => &[],
         Target::Player(_) => &[],
     };
     printed
@@ -121,12 +127,9 @@ pub(super) fn visible(defs: &Definitions, s: &Snapshot) -> Vec<TargetingGrant> {
         .filter(|g| controller(s, g.target).is_some())
         .cloned()
         .collect();
-    for o in s
-        .state
-        .objects
-        .values()
-        .filter(|o| o.zone == Zone::Battlefield)
-    {
+    for o in s.state.objects.values().filter(|o| {
+        o.zone == Zone::Battlefield && continuous::printed_abilities(defs, &s.state, o.id)
+    }) {
         result.extend(
             defs.targeting_restrictions(&o.card)
                 .iter()

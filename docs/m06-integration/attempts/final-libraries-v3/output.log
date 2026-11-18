@@ -1,0 +1,360 @@
+   Compiling mtg-core v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-core)
+   Compiling mtg-cards v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-cards)
+   Compiling mtg-policy v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-policy)
+   Compiling mtg-replay v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-replay)
+   Compiling mtg-runner v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-runner)
+   Compiling mtg-desktop v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-desktop)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.78s
+     Running unittests src/lib.rs (target/debug/deps/mtg_cards-043afa8c11c6cec9)
+
+running 5 tests
+test tests::aliases_share_copy_limit ... ok
+test tests::formats_and_duplicates ... ok
+test tests::unknown_is_not_supported ... ok
+test tests::count_overflow_and_zero_rejected ... ok
+test tests::all_archived_featured_lists_parse ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/mtg_core-321a3ca29abd93b9)
+
+running 256 tests
+test game::characteristics::tests::counters_modify_derived_stats_in_addition_to_temporary_bonuses ... ok
+test game::characteristics::tests::counters_affect_lethal_damage_checks_and_do_not_grant_stats_to_lands ... ok
+test game::artifacts::tests::failed_upkeep_trigger_allocation_restores_turn_and_delayed_effect ... ok
+test game::amass::tests::illegal_damage_target_fizzles_the_following_amass_instruction ... ok
+test game::artifacts::tests::sacrifice_and_ability_allocation_rollback_together_and_tapped_sources_fail ... ok
+test game::casting::compound_cost_tests::identity_failure_after_exile_rolls_back_life_card_and_stack ... ok
+test game::characteristics::tests::conditions_follow_controller_and_revert_before_sbas_when_graveyard_changes ... ok
+test game::characteristics::m06_tests::m06_belenon_companion_and_metadata_roundtrip ... ok
+test game::casting::tests::alternative_return_uses_controller_for_payment_and_owner_for_destination ... ok
+test game::amass::tests::token_or_counter_capacity_failure_rolls_back_damage_and_resolution ... ok
+test game::classes::tests::class_abilities_cannot_activate_at_instant_speed_or_out_of_turn ... ok
+test game::classes::tests::level_trigger_allocation_failure_rolls_back_level_and_resolution ... ok
+test game::amass::tests::no_army_creates_zero_zero_then_grows_it_before_state_actions ... ok
+test game::amass::tests::damaged_existing_army_grows_before_lethal_damage_is_checked ... ok
+test game::amass::tests::additions_survive_control_changes_but_do_not_follow_new_zone_identities ... ok
+test game::amass::tests::zero_amass_still_adds_subtype_and_new_zero_token_enters_before_it_dies ... ok
+test game::amass::tests::multiple_armies_require_a_non_target_choice_without_intermediate_sbas ... ok
+test game::continuous::tests::invalid_keyword_is_an_atomic_resolution_failure ... ok
+test game::combat::tests::protector_repair_waits_until_no_longer_attacked ... ok
+test game::continuous::tests::runtime_clock_exhaustion_rolls_back_resolution ... ok
+test game::combat::tests::double_strike_stops_hitting_a_defeated_destination ... ok
+test game::classes::tests::source_zone_change_prevents_level_change_but_control_change_uses_new_trigger_controller ... ok
+test game::classes::tests::targeted_trigger_group_preserves_order_then_apnap_without_priority_between_targets ... ok
+test game::characteristics::tests::resolving_damage_rechecks_current_graveyard_and_stack_controller ... ok
+test game::combat::tests::destinations_protector_identity_and_atomic_invalid_choices ... ok
+test game::classes::tests::graveyard_target_and_original_identity_are_revalidated_after_selection ... ok
+test game::control::tests::exchange_preserves_identity_and_marks_but_removes_readiness_and_combat ... ok
+test game::control::tests::exchange_is_all_or_nothing_and_cannot_sacrifice_another_players_permanent ... ok
+test game::control::tests::returning_source_is_a_new_object_and_is_not_exchanged_or_sacrificed ... ok
+test game::countering::tests::abilities_are_not_spells_even_for_protected_controller ... ok
+test game::countering::tests::current_stack_controller_not_owner_or_underlying_card_controller ... ok
+test game::countering::tests::future_copy_uses_its_own_controller_and_can_still_resolve ... ok
+test game::countering::tests::grant_is_not_effective_before_resolution_and_invalid_target_preserves_it ... ok
+test game::countering::tests::future_spells_duplicate_grants_and_cleanup ... ok
+test game::damageable::tests::entry_reinitializes_counters_and_signed_cost_is_atomic_and_defers_sba ... ok
+test game::countering::tests::grant_resolves_after_counter_cast_and_protects_existing_spell ... ok
+test game::countering::tests::matching_color_counter_respects_prohibition ... ok
+test game::combat::tests::loyalty_defense_simultaneous_damage_trample_and_trigger_lifetime ... ok
+test game::damageable::tests::heat_damages_walker_and_player_bolt_still_loses_life ... ok
+test game::damageable::tests::m01_shroud_applies_to_new_types_at_cast_and_resolution ... ok
+test game::countering::tests::snapshot_and_view_round_trip_with_and_without_prohibition ... ok
+test game::damageable::tests::real_permanent_cast_path_uses_sorcery_timing_and_intrinsic_counters ... ok
+test game::damageable::tests::loyalty_and_defense_damage_have_public_counters_and_lethal_sbas ... ok
+test game::damageable::tests::zero_counter_sbas_are_simultaneous_and_excess_damage_cannot_underflow ... ok
+test game::damageable::tests::target_sets_and_illegal_choices_are_atomic ... ok
+test game::deaths::tests::replacements_precede_death_detection_and_token_cleanup_follows_it ... ok
+test game::damageable::tests::stale_zone_identity_fizzles_without_harming_returned_walker ... ok
+test game::deaths::tests::death_metadata_round_trips_and_does_not_survive_card_replacement ... ok
+test game::definitions::m06_metadata_tests::indicators_and_anthems_clear_on_replacement_remove_and_retain ... ok
+test game::deaths::tests::death_trigger_targets_are_chosen_after_sbas_and_allocation_failure_rolls_back ... ok
+test game::definitions::tests::metadata_serializes_and_replacement_removal_clear_legendary_status ... ok
+test game::deaths::tests::subtype_filters_use_pre_event_additions_and_do_not_constrain_separate_self_trigger ... ok
+test game::countering::tests::conditional_payment_rejection_is_atomic_decline_cannot_counter_and_extra_effect_runs ... ok
+test game::definitions::tests::printed_subtypes_round_trip_and_do_not_survive_definition_replacement ... ok
+test game::deaths::tests::simultaneous_deaths_see_departing_sources_and_stack_in_apnap_order ... ok
+test game::destruction::tests::capacity_failure_rolls_back_destruction_life_and_pending_triggers ... ok
+test game::destruction::tests::life_prohibition_applies_to_both_players_only_while_source_is_on_battlefield ... ok
+test game::destruction::tests::combat_lifelink_uses_the_same_prohibition_as_spells_and_triggers ... ok
+test game::destruction::tests::departing_rip_replaces_itself_and_every_other_destruction_but_not_spell_cleanup ... ok
+test game::destruction::tests::surviving_indestructible_prohibition_blocks_gust_and_the_later_death_trigger ... ok
+test game::destruction::tests::destruction_counts_each_success_once_and_life_gain_precedes_death_triggers ... ok
+test game::destruction::tests::overlapping_departing_replacements_keep_the_whole_batch_uncommitted_until_choices_finish ... ok
+test game::devour::tests::counters_precede_sbas_and_indestructible_does_not_prevent_sacrifice ... ok
+test game::destruction::tests::swords_uses_the_shared_life_rule_after_exiling_its_target ... ok
+test game::countering::tests::ordinary_counter_and_exile_regression_and_prohibited_outcomes ... ok
+test game::devour::tests::choice_precedes_entry_and_invalid_actions_are_atomic ... ok
+test game::devour::tests::death_drain_uses_event_controller_and_life_gain_prohibition ... ok
+test game::devour::tests::entry_trigger_suppression_does_not_suppress_devour_or_death_triggers ... ok
+test game::devour::tests::no_available_creatures_skips_choice_and_declining_zero_toughness_still_dies ... ok
+test game::devour::tests::returned_creature_has_a_fresh_devour_choice_and_no_old_counters ... ok
+test game::devour::tests::multiple_devour_abilities_cannot_reuse_a_sacrifice_and_overflow_is_atomic ... ok
+test game::draws::tests::count_or_trigger_identity_overflow_rolls_back_the_complete_resolution ... ok
+test game::devour::tests::simultaneous_sacrifices_include_watcher_self_death_and_resolve_after_entry ... ok
+test game::draws::tests::draw_during_another_players_draw_step_has_no_first_draw_exemption ... ok
+test game::devour::tests::token_batch_choices_precede_all_creation_and_cannot_devour_each_other ... ok
+test game::draws::tests::failed_draw_does_not_emit_an_event_and_loss_precedes_waiting_triggers ... ok
+test game::draws::tests::each_draw_waits_through_private_resolution_before_ordering_and_targeting ... ok
+test game::control::tests::gaining_control_back_does_not_restore_summoning_readiness ... ok
+test game::draws::tests::draw_step_history_precedes_watcher_entry_and_resets_at_step_end ... ok
+test game::deaths::tests::death_filters_use_last_controller_and_only_battlefield_creatures ... ok
+test game::devour::tests::replacement_journal_resumes_without_duplicate_sacrifices_or_triggers ... ok
+test game::damageable::shared_native_tests::m03_authored_native_target_and_damage_traces ... ok
+test game::entries::tests::life_gain_overflow_rejects_the_whole_resolving_action ... ok
+test game::draws::tests::putting_library_cards_in_hand_is_not_drawing ... ok
+test game::equipment::tests::cleanup_expires_boost_and_removes_damage_simultaneously ... ok
+test game::entries::tests::simultaneous_newcomers_see_one_another_and_a_new_suppressor_sees_the_whole_batch ... ok
+test game::equipment::tests::counters_survive_cleanup_while_temporary_stats_and_damage_expire ... ok
+test game::equipment::tests::count_and_prowess_overflow_are_atomic ... ok
+test game::draws::tests::targeted_bounce_draw_also_emits_a_draw_event ... ok
+test game::layers::tests::cycle_waits_for_external_prerequisites_of_every_member ... ok
+test game::equipment::tests::token_in_graveyard_is_not_a_card_and_cannot_change_zones_again ... ok
+test game::layers::tests::dependencies_override_timestamps_and_cycles_do_not_release_dependents ... ok
+test game::draws::tests::token_draw_watchers_use_apnap_order_and_instruction_effects ... ok
+test game::draws::tests::upkeep_draw_triggers_without_consuming_the_draw_step_exemption ... ok
+test game::layers::tests::rejects_ambiguous_components_and_overflow ... ok
+test game::layers::tests::order_animation_and_ability_removal_reapplication ... ok
+test game::layers::tests::type_layer_selects_before_later_color_and_control_selects_anthem ... ok
+test game::legends::tests::legend_token_ceases_after_graveyard_move_and_not_during_choice ... ok
+test game::legends::tests::legend_choices_precede_waiting_entry_triggers ... ok
+test game::legends::tests::controller_groups_and_owner_graveyards_are_separate ... ok
+test game::legends::tests::selected_survivor_can_die_in_same_round_and_other_legend_also_dies ... ok
+test game::equipment::tests::equip_revalidates_controller_and_original_source_identity ... ok
+test game::legends::tests::legend_rule_does_not_interrupt_a_resolving_instruction_sequence ... ok
+test game::equipment::tests::removed_equipment_still_creates_token_but_cannot_attach_and_allocation_failure_rolls_back ... ok
+test game::loyalty::tests::metadata_orphans_collisions_removal_and_retention_preserve_contract ... ok
+test game::legends::tests::simultaneous_groups_are_apnap_public_and_committed_together ... ok
+test game::loyalty::tests::last_loyalty_source_dies_after_ability_stacks_and_ability_resolves ... ok
+test game::mana::tests::mana_and_damage_follow_current_controller_but_sacrifice_returns_to_owner ... ok
+test game::loyalty::tests::insufficient_overflow_wrong_target_and_wrong_controller_are_atomic ... ok
+test game::mana::tests::tomb_like_damage_causes_loss_at_the_next_priority_boundary ... ok
+test game::loyalty::tests::zero_cost_consumes_use_and_true_turn_boundary_resets_it ... ok
+test game::mills::tests::empty_short_and_zero_mills_do_not_draw_or_invent_events ... ok
+test game::mana::tests::mana_activation_rolls_back_every_cost_on_capacity_and_choice_failures ... ok
+test game::mills::tests::definition_metadata_is_removed_with_replaced_removed_or_retained_cards ... ok
+test game::mills::tests::graveyard_owner_and_battlefield_controller_determine_opponents ... ok
+test game::mills::tests::non_mill_library_moves_do_not_trigger ... ok
+test game::draws::tests::matching_uses_current_controller_and_sources_are_captured_at_the_draw_event ... ok
+test game::mills::tests::source_milled_in_batch_is_visible_to_committed_events ... ok
+test game::combat::tests::defending_permanent_control_change_or_reentry_never_redirects ... ok
+test game::named::tests::entry_choice_failure_rolls_back_identity_and_resolution ... ok
+test game::named::tests::overflowing_total_cost_fails_before_any_payment_or_zone_change ... ok
+test game::mills::tests::each_nonland_mill_queues_after_batch_and_preserves_apnap ... ok
+test game::named_search::tests::exiled_library_cards_leave_the_queue_and_all_exiles_receive_fresh_identities ... ok
+test game::mills::tests::competing_replacements_commit_mill_events_exactly_once ... ok
+test game::mills::tests::source_departure_and_return_as_new_identity_do_not_reenable_old_trigger ... ok
+test game::payments::tests::all_hybrid_splits_generic_colors_and_exact_payment_are_validated ... ok
+test game::named_search::tests::partial_capacity_failure_rolls_back_the_entire_selection_and_private_prompt ... ok
+test game::payments::tests::hybrid_characteristics_and_legacy_serialization_remain_distinct ... ok
+test game::named_search::tests::zero_selection_still_shuffles_only_the_owner_and_consumes_the_tape ... ok
+test game::mills::tests::optional_return_accept_decline_and_duplicate_trigger_identity ... ok
+test game::entries::tests::suppression_uses_event_type_and_watchers_filter_current_controller ... ok
+test game::opening::tests::bottom_order_is_preserved_and_hand_identities_are_invalidated ... ok
+test game::mills::tests::filters_source_zone_player_and_land_using_event_time_state ... ok
+test game::payments::tests::matching_reroutes_earlier_hybrid_choices_and_reserves_required_mana ... ok
+test game::payments::tests::large_counts_and_replicate_use_checked_aggregated_capacities ... ok
+test game::permissions::tests::alternative_and_phyrexian_life_costs_cannot_replace_the_free_cast ... ok
+test game::permissions::tests::choice_requires_opponent_owned_noncopy_card_with_void_counter ... ok
+test game::permissions::tests::countering_the_activation_grants_no_permission_and_refunds_no_cost ... ok
+test game::permissions::tests::free_cast_does_not_waive_replicate_cost ... ok
+test game::permissions::tests::free_cast_does_not_waive_timing_or_land_restrictions ... ok
+test game::permissions::tests::departing_source_applies_to_the_entire_simultaneous_death_batch ... ok
+test game::permissions::tests::haste_bypasses_readiness_but_not_tap_cost_or_identity_overflow ... ok
+test game::permissions::tests::permission_cannot_survive_a_zone_change_or_attach_to_a_new_exile_identity ... ok
+test game::permissions::tests::playing_opponents_land_keeps_owner_changes_controller_and_consumes_permission ... ok
+test game::permissions::tests::opponent_replacement_can_exile_the_sacrificed_source_and_ability_still_resolves ... ok
+test game::permissions::tests::permission_expires_at_cleanup_even_when_cleanup_repeats ... ok
+test game::permissions::tests::free_cast_still_pays_named_tax_and_named_ability_lock_does_not_stop_replacement ... ok
+test game::permissions::tests::chosen_replacement_alone_determines_void_counter ... ok
+test game::phase_triggers::tests::phase_metadata_round_trips_and_is_cleared_by_replacing_or_removing_source ... ok
+test game::phyrexian::tests::alternative_cost_replaces_printed_phyrexian_cost_without_changing_characteristics ... ok
+test game::phyrexian::tests::black_mana_and_two_life_are_independent_casting_choices ... ok
+test game::phyrexian::tests::insufficient_life_and_invalid_symbol_or_mana_choices_are_atomic ... ok
+test game::phyrexian::tests::maximum_symbol_counts_do_not_overflow_or_enumerate_combinations ... ok
+test game::permissions::tests::ready_source_can_activate_off_turn_but_new_and_control_changed_sources_cannot ... ok
+test game::phyrexian::tests::life_payment_preserves_additional_spell_tax ... ok
+test game::payments::tests::hybrid_casts_reject_wrong_color_and_overpayment_without_state_changes ... ok
+test game::phyrexian::tests::printed_symbol_has_color_and_mana_value_but_is_distinct_from_black ... ok
+test game::permissions::tests::shadow_only_blocks_shadow_and_other_evasion_still_applies ... ok
+test game::phyrexian::tests::ordinary_cost_serialization_is_unchanged_and_phyrexian_choice_roundtrips ... ok
+test game::phyrexian::tests::paying_last_two_life_loses_after_cast_and_capacity_failure_rolls_back ... ok
+test game::permissions::tests::all_casting_shapes_share_free_cost_and_owner_controller_semantics ... ok
+test game::phase_triggers::tests::source_departure_does_not_cancel_upkeep_damage_to_captured_controller ... ok
+test game::radiation::tests::combat_metadata_is_validated_and_removed_when_definition_changes ... ok
+test game::radiation::tests::counters_are_public_normalized_and_overflow_is_atomic ... ok
+test game::radiation::tests::combat_trigger_captures_amount_player_and_controller_before_source_leaves ... ok
+test game::radiation::tests::lethal_radiation_precedes_life_gain_triggers ... ok
+test game::radiation::tests::noncombat_damage_never_queues_combat_rad_abilities ... ok
+test game::radiation::tests::precombat_trigger_is_sourceless_and_only_for_active_player ... ok
+test game::phase_triggers::tests::stifling_end_step_keeps_control_and_source_departure_does_not_return_it ... ok
+test game::replicate::tests::copy_identity_exhaustion_rolls_back_the_pending_resolution ... ok
+test game::radiation::tests::competing_mill_replacements_do_not_repeat_loss_or_counter_removal ... ok
+test game::replicate::tests::additional_costs_preserve_required_colors_and_reject_overflow ... ok
+test game::radiation::tests::resolution_rechecks_current_count_and_only_nonlands_remove_counters ... ok
+test game::resolution::revealed_discard_tests::shared_discard_effect_preserves_ability_source_and_never_moves_it_to_graveyard ... ok
+test game::removal_tests::exile_uses_previous_controller_and_life_overflow_rolls_back_resolution ... ok
+test game::resolution::nonbasic_damage_tests::counts_current_controller_and_rolls_back_a_damage_overflow ... ok
+test game::sacrifice::tests::metadata_round_trips_and_cleans_up_with_definitions ... ok
+test game::sacrifice::tests::payment_and_allocation_failures_rollback_the_entire_activation ... ok
+test game::resolution::revealed_discard_tests::discard_then_life_loss_is_atomic_for_either_controller ... ok
+test game::removal_tests::bounce_checks_current_controller_returns_to_owner_and_rolls_back_failed_draw_allocation ... ok
+test game::sacrifice::tests::sacrifice_is_a_controlled_permanent_cost_not_a_target_or_tap_cost ... ok
+test game::siege::tests::protector_repairs_after_control_change_and_reentry_resets ... ok
+test game::siege::tests::unknown_or_spell_back_faces_fail_closed_before_play ... ok
+test game::siege::tests::removing_zero_again_does_not_trigger_and_zone_change_is_not_removal ... ok
+test game::siege::tests::zero_defense_without_a_removal_trigger_goes_directly_to_graveyard ... ok
+test game::targeting::tests::ability_uses_source_colors_and_ability_controller_even_when_source_is_gone ... ok
+test game::siege::tests::stifle_removes_defeat_trigger_then_fallback_sba_uses_owner_graveyard ... ok
+test game::siege::tests::transformed_permission_retains_additional_tax_and_failed_choice_is_atomic ... ok
+test game::targeting::tests::all_divided_targets_illegal_leaves_every_assignment_unchanged ... ok
+test game::continuous::tests::source_lifetime_control_reverts_and_never_restores_readiness ... ok
+test game::targeting::tests::bauble_invalid_target_prevents_look_and_delayed_draw ... ok
+test game::targeting::tests::color_overlap_controller_and_shroud_matrix ... ok
+test game::targeting::tests::divided_prompt_and_illegal_assignment_reject_before_payment ... ok
+test game::targeting::tests::cleanup_expires_grants_and_observations_are_public ... ok
+test game::targeting::tests::divided_damage_rechecks_individually_without_redistribution ... ok
+test game::targeting::tests::fixed_grants_survive_control_change_but_not_new_objects ... ok
+test game::targeting::tests::permanent_hexproof_does_not_protect_its_stack_ability_or_turn_it_into_a_spell ... ok
+test game::siege::tests::zero_defense_siege_survives_trigger_then_optional_cast_is_momentary ... ok
+test game::targeting::tests::pending_trigger_and_modal_prompts_share_restrictions_and_reject_atomically ... ok
+test game::targeting::tests::printed_metadata_merges_serializes_and_clears_on_replacement ... ok
+test game::targeting::tests::prompt_filters_and_rejected_cast_are_atomic_for_both_observers ... ok
+test game::targeting::tests::activated_land_prompt_and_submission_enforce_current_target_controller ... ok
+test game::targeting::tests::shroud_blocks_targeted_equip_but_does_not_remove_existing_attachments ... ok
+test game::targeting::tests::replicate_keeps_old_illegal_target_but_rejects_illegal_new_target_atomically ... ok
+test game::targeting::tests::targeted_trigger_resolution_rechecks_hexproof_using_source_colors ... ok
+test game::tests::explicit_generic_payment_cannot_overpay ... ok
+test game::tests::damage_can_target_self ... ok
+test game::targeting::tests::zone_changed_target_is_not_replaced_by_a_returned_fresh_identity ... ok
+test game::tests::incremental_prompts_follow_priority_payment_and_object_identity ... ok
+test game::tests::lethal_damage_finishes_after_resolution ... ok
+test game::tests::phase_boundary_is_not_a_draw ... ok
+test game::tests::prompts_and_observations_do_not_depend_on_hidden_card_names ... ok
+test game::targeting::tests::resolution_rechecks_player_and_permanent_targets ... ok
+test game::tests::spell_waits_for_both_passes_and_changes_identity ... ok
+test game::tests::unpaid_cast_and_out_of_priority_actions_are_atomic ... ok
+test game::radiation::tests::combat_damage_steps_trample_and_dying_sources_preserve_rad_triggers ... ok
+test game::tests::responding_spell_resolves_first_and_active_player_regains_priority ... ok
+test game::triggers::cast_tests::cast_costs_and_spell_entry_roll_back_when_trigger_identity_is_exhausted ... ok
+test game::triggers::cast_tests::last_life_cast_detects_trigger_before_sbas_but_game_ends_before_stacking_it ... ok
+test game::triggers::suppression_tests::entering_suppressor_applies_to_its_own_trigger_including_tokens ... ok
+test game::triggers::tests::entry_and_waiting_abilities_roll_back_if_identity_allocation_fails ... ok
+test game::turns::flash_timing_tests::departure_history_expires_only_when_the_next_turn_begins ... ok
+test game::triggers::tests::simultaneous_controller_groups_stack_in_apnap_order ... ok
+test game::turns::flash_timing_tests::flash_cannot_interrupt_a_turn_based_choice_or_skip_summoning_sickness ... ok
+test game::turns::flash_timing_tests::veil_cast_history_survives_repeat_cleanup_but_grants_expire ... ok
+test game::veil_tests::veil_history_own_cast_does_not_satisfy_opponent_condition ... ok
+test game::triggers::tests::triggers_wait_through_resolution_and_cannot_prevent_sba_loss ... ok
+test game::zones::tests::invalid_batch_and_capacity_failure_do_not_commit_partial_moves ... ok
+test game::veil_tests::veil_history_retains_cast_caster_and_colors_after_control_and_counter_zone_changes ... ok
+test game::zones::tests::replacement_metadata_is_content_and_is_cleared_when_definitions_are_removed ... ok
+test tests::counters_accumulate_and_failed_or_zero_additions_are_atomic ... ok
+test tests::counters_clear_only_on_successful_zone_changes_and_lki_keeps_the_old_value ... ok
+test game::turns::flash_timing_tests::flash_and_normal_casts_agree_between_prompts_and_actions_at_priority_steps ... ok
+test tests::departure_history_uses_last_controller_and_only_successful_battlefield_moves ... ok
+test tests::illegal_transition_is_atomic ... ok
+test tests::inspector_does_not_change_policy_observation ... ok
+test tests::seeded_game_random_has_portable_vectors_and_exports_exact_bounded_tape ... ok
+test tests::seeded_random_errors_leave_counter_and_tape_unchanged ... ok
+test tests::counters_survive_serialization_and_are_visible_to_both_players ... ok
+test tests::tape_failure_does_not_consume_randomness ... ok
+test tests::token_departure_counts_before_the_token_ceases_to_exist ... ok
+test tests::zone_change_invalidates_old_identity ... ok
+test game::zones::tests::simultaneous_dying_sources_choose_apnap_and_remain_applicable_until_commit ... ok
+test game::zones::tests::applicability_uses_source_zone_controller_and_destination_owner_not_token_controller ... ok
+test game::continuous::tests::graveyard_type_layers_feed_delirium_and_flow_state_conditions ... ok
+test game::triggers::suppression_tests::entry_suppression_depends_on_entering_type_and_live_battlefield_source ... ok
+test game::targeting::tests::live_ability_source_control_change_does_not_change_ability_controller ... ok
+test game::phyrexian::tests::mixed_symbols_reserve_ordinary_mana_and_can_free_mana_for_generic_costs ... ok
+test game::continuous::tests::runtime_removes_static_ability_then_reapplies_resolving_grant ... ok
+test game::continuous::tests::runtime_discovers_type_dependency_in_both_timestamp_orders ... ok
+test game::phase_triggers::tests::end_step_targets_the_only_opponent_then_new_controller_gets_upkeep_damage ... ok
+test game::payments::tests::hybrid_phyrexian_minimum_life_matches_exhaustive_announcements ... ok
+test game::payments::tests::all_ten_pair_combinations_match_independent_exhaustive_choices ... ok
+test game::targeting::tests::shared_native::m01_shared_native_mechanic_traces ... ok
+test game::countering::shared_native_tests::m02_shared_native_mechanic_traces ... ok
+test game::tests::affordable_prompt_matches_exhaustive_small_pool_payments ... ok
+
+test result: ok. 256 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running unittests src/lib.rs (target/debug/deps/mtg_desktop-94b832197f9f6e15)
+
+running 15 tests
+test worker_process::tests::blocked_replay_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::cpu_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::disconnected_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::human_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::mismatched_build_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::partial_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::published_export_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::stale_child ... ignored, child-only fixture; reexecuted by supervisor tests
+test worker_process::tests::export_reservation_never_removes_preexisting_or_replaced_paths ... ok
+test worker_process::tests::killed_export_cleans_owned_partial_output_preserves_unrelated_files_and_can_retry ... ok
+test worker_process::tests::cancel_and_drop_kill_without_a_returning_thread_or_stale_snapshot ... ok
+test worker_process::tests::stale_generation_and_closed_ipc_cannot_leave_a_running_child ... ok
+test worker_process::tests::kill_after_publication_retains_complete_verified_recording ... ok
+test worker_process::tests::blocked_fifo_replay_is_killed_and_reaped_without_waiting_for_writer ... ok
+test worker_process::tests::watchdog_kills_reaps_nonreturning_cpu_and_allows_fresh_human_session ... ok
+
+test result: ok. 7 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 2.15s
+
+     Running unittests src/lib.rs (target/debug/deps/mtg_policy-e056aa43087cb9fc)
+
+running 10 tests
+test tests::budget_is_work_not_time ... ok
+test rules::tests::generic_payment_reserves_required_colors_and_uses_exact_cost ... ok
+test rules::tests::exhausted_work_budget_returns_no_action_and_cannot_mutate_game ... ok
+test generalist::search_tests::fetch_adds_missing_color_and_never_invents_a_candidate ... ok
+test rules::tests::phyrexian_policy_uses_public_life_and_returns_an_engine_legal_payment ... ok
+test generalist::tests::cantrip_choices_use_land_need_and_partition_only_prompt_cards ... ok
+test rules::tests::hidden_hand_and_privileged_inspection_do_not_change_policy_choices ... ok
+test rules::tests::policy_finishes_controlled_lethal_scenario_with_repeatable_legal_choices ... ok
+test opening::tests::hidden_metadata_random_tape_and_inspection_do_not_change_choice ... ok
+test opening::tests::policy_mulligans_to_four_legally_with_repeatable_private_observations ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/debug/deps/mtg_replay-cf6c7222658c18c5)
+
+running 26 tests
+test rules::tests::old_recording_schema_is_explicitly_incompatible ... ok
+test rules::tests::content_changes_invalidate_recording ... ok
+test rules::tests::replay_checks_priority_prompt_and_boundary_has_no_prompt ... ok
+test rules::tests::shared_fixture_reexecutes_and_rejects_evidence_tampering ... ok
+test rules::tests::wrong_expected_rules_result_fails ... ok
+test rules::fetch_tests::fetch_ability_private_search_and_shuffle_verify_on_replay ... ok
+test tests::incorrect_assertion_fails_before_recording ... ok
+test tests::rejects_zone_recordings_from_before_departure_history ... ok
+test tests::replay_reexecutes ... ok
+test tests::tampering_and_truncation_rejected ... ok
+test tests::unreachable_assertion_rejected ... ok
+test rules::tests::resolution_prompts_and_shuffle_outcomes_are_bound_to_replay ... ok
+test rules::fetch_tests::fetch_failure_and_stifle_shared_inputs_verify ... ok
+test rules::tests::combat_records_decision_actors_damage_steps_and_rejects_tampering ... ok
+test rules::tests::opening_replays_shuffles_mulligans_bottom_choices_and_first_turn ... ok
+test rules::daze_tests::payment_actor_and_in_resolution_mana_are_bound_to_replay ... ok
+test rules::heat_tests::conditional_damage_and_cast_trigger_scenarios_verify_and_detect_tampering ... ok
+test rules::channeler_tests::cast_surveil_delirium_and_required_attack_are_recorded_and_verified ... ok
+test rules::removal_tests::targeted_exile_life_gain_and_illegal_target_reexecute ... ok
+test rules::force_tests::alternative_life_and_exile_costs_are_recorded_even_if_force_is_countered_or_caster_loses ... ok
+test rules::bauble_tests::private_look_delayed_trigger_and_counter_scenarios_replay ... ok
+test rules::wasteland_tests::targeted_land_ability_and_responses_replay_with_exact_public_zones ... ok
+test rules::surveil_tests::surveil_choices_and_trigger_order_are_bound_to_replay ... ok
+test rules::talent_tests::class_levels_and_target_selection_are_bound_to_replay ... ok
+test rules::lesson_tests::bounce_and_flow_state_replay_and_bind_private_selection ... ok
+test rules::cutter_tests::flurry_prowess_attachment_and_token_lifecycle_replay ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.33s
+
+     Running unittests src/lib.rs (target/debug/deps/mtg_runner-9decd69242f15dfc)
+
+running 5 tests
+test matches::tests::sideboard_submissions_are_private_and_invalid_actions_are_atomic ... ok
+test matches::tests::draws_keep_the_chooser_and_do_not_limit_matches_to_three_games ... ok
+test session::siege_tests::siege_bot_declines_unfundable_tax_and_budget_failure_does_not_apply ... ok
+test session::siege_tests::siege_bot_advance_matches_engine_selection_at_each_mana_boundary ... ok
+test session::siege_tests::siege_root_query_submit_bot_and_replay_share_the_atomic_boundary ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s
+

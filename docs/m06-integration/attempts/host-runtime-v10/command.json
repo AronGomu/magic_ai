@@ -1,0 +1,16 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "mtg-desktop",
+    "--test",
+    "m01_live",
+    "--test",
+    "m02_live",
+    "--test",
+    "m03b_live"
+  ],
+  "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6",
+  "started_at": 1794948170.5585155
+}

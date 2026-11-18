@@ -4,6 +4,12 @@ use super::*;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub struct Definitions {
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    continuous_effects: BTreeMap<String, Vec<continuous::StaticEffect>>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    color_indicators: BTreeMap<String, BTreeSet<Color>>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    controller_anthems: BTreeMap<String, [i16; 2]>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     loyalty_abilities: BTreeMap<String, Vec<LoyaltyAbility>>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     targeting_restrictions: BTreeMap<String, Vec<TargetingRestriction>>,
@@ -35,6 +41,60 @@ impl std::ops::Deref for Definitions {
     }
 }
 impl Definitions {
+    pub fn set_continuous_effects(
+        &mut self,
+        name: &str,
+        effects: Vec<continuous::StaticEffect>,
+    ) -> Result<(), Error> {
+        self.cards.get(name).ok_or(Error::Object)?;
+        for effect in &effects {
+            continuous::validate(&effect.changes)?;
+        }
+        self.continuous_effects.insert(name.into(), effects);
+        Ok(())
+    }
+    pub(super) fn continuous_effects(&self, name: &str) -> &[continuous::StaticEffect] {
+        self.continuous_effects
+            .get(name)
+            .map(Vec::as_slice)
+            .unwrap_or_default()
+    }
+    pub(super) fn has_continuous_effects(&self) -> bool {
+        self.continuous_effects
+            .values()
+            .any(|effects| !effects.is_empty())
+    }
+
+    /// Printed color indicator, including an explicitly colorless indicator.
+    pub fn set_color_indicator(
+        &mut self,
+        name: &str,
+        colors: BTreeSet<Color>,
+    ) -> Result<(), Error> {
+        self.cards.get(name).ok_or(Error::Object)?;
+        self.color_indicators.insert(name.into(), colors);
+        Ok(())
+    }
+    pub fn colors(&self, name: &str) -> BTreeSet<Color> {
+        self.color_indicators
+            .get(name)
+            .cloned()
+            .unwrap_or_else(|| self[name].colors())
+    }
+    /// Bounded static ability: creatures you control get the given P/T bonus.
+    /// The current controller, not owner, determines the affected set.
+    pub(super) fn has_controller_anthems(&self) -> bool {
+        !self.controller_anthems.is_empty()
+    }
+    pub(super) fn controller_anthem(&self, name: &str) -> Option<[i16; 2]> {
+        self.controller_anthems.get(name).copied()
+    }
+    pub fn set_controller_anthem(&mut self, name: &str, bonus: [i16; 2]) -> Result<(), Error> {
+        self.cards.get(name).ok_or(Error::Object)?;
+        self.controller_anthems.insert(name.into(), bonus);
+        Ok(())
+    }
+
     pub fn set_loyalty_abilities(
         &mut self,
         name: &str,
@@ -110,6 +170,9 @@ impl Definitions {
         // Exhaustive destructuring deliberately makes new metadata a compile-time
         // obligation here rather than silently dropping it during registration.
         let Self {
+            continuous_effects,
+            color_indicators,
+            controller_anthems,
             loyalty_abilities,
             targeting_restrictions,
             combat_damage_player_abilities,
@@ -124,6 +187,15 @@ impl Definitions {
             legendary,
             nameable_cards,
         } = source;
+        for name in continuous_effects
+            .keys()
+            .chain(color_indicators.keys())
+            .chain(controller_anthems.keys())
+        {
+            if !cards.contains_key(name) {
+                return Err(name.clone());
+            }
+        }
         for name in loyalty_abilities.keys() {
             if !cards.contains_key(name) {
                 return Err(name.clone());
@@ -179,6 +251,9 @@ impl Definitions {
                 return Err(name.clone());
             }
         }
+        self.continuous_effects.extend(continuous_effects.clone());
+        self.color_indicators.extend(color_indicators.clone());
+        self.controller_anthems.extend(controller_anthems.clone());
         self.loyalty_abilities.extend(loyalty_abilities.clone());
         self.targeting_restrictions
             .extend(targeting_restrictions.clone());
@@ -454,6 +529,9 @@ impl Definitions {
         self.nameable_cards.iter().map(String::as_str)
     }
     pub fn insert(&mut self, name: String, definition: Definition) -> Option<Definition> {
+        self.continuous_effects.remove(&name);
+        self.color_indicators.remove(&name);
+        self.controller_anthems.remove(&name);
         self.loyalty_abilities.remove(&name);
         self.targeting_restrictions.remove(&name);
         self.combat_damage_player_abilities.remove(&name);
@@ -468,6 +546,9 @@ impl Definitions {
         self.cards.insert(name, definition)
     }
     pub fn remove(&mut self, name: &str) -> Option<Definition> {
+        self.continuous_effects.remove(name);
+        self.color_indicators.remove(name);
+        self.controller_anthems.remove(name);
         self.loyalty_abilities.remove(name);
         self.targeting_restrictions.remove(name);
         self.combat_damage_player_abilities.remove(name);
@@ -486,6 +567,12 @@ impl Definitions {
     }
     pub fn retain(&mut self, mut keep: impl FnMut(&String, &mut Definition) -> bool) {
         self.cards.retain(|name, definition| keep(name, definition));
+        self.continuous_effects
+            .retain(|name, _| self.cards.contains_key(name));
+        self.color_indicators
+            .retain(|name, _| self.cards.contains_key(name));
+        self.controller_anthems
+            .retain(|name, _| self.cards.contains_key(name));
         self.loyalty_abilities
             .retain(|name, _| self.cards.contains_key(name));
         self.combat_damage_player_abilities
@@ -540,6 +627,9 @@ impl<const N: usize> From<[(String, Definition); N]> for Definitions {
 impl FromIterator<(String, Definition)> for Definitions {
     fn from_iter<T: IntoIterator<Item = (String, Definition)>>(cards: T) -> Self {
         Self {
+            continuous_effects: Default::default(),
+            color_indicators: Default::default(),
+            controller_anthems: Default::default(),
             loyalty_abilities: BTreeMap::new(),
             targeting_restrictions: BTreeMap::new(),
             combat_damage_player_abilities: BTreeMap::new(),
@@ -615,5 +705,32 @@ mod tests {
             },
         );
         assert!(d.mark_legendary("spell").is_err());
+    }
+}
+
+#[cfg(test)]
+mod m06_metadata_tests {
+    use super::*;
+    #[test]
+    fn indicators_and_anthems_clear_on_replacement_remove_and_retain() {
+        let mut defs =
+            Definitions::from([("face".into(), Definition::BasicLand { mana: Mana::Blue })]);
+        defs.set_color_indicator("face", [Color::White].into())
+            .unwrap();
+        defs.set_controller_anthem("face", [1, 1]).unwrap();
+        let saved = defs.clone();
+        defs.insert("face".into(), Definition::BasicLand { mana: Mana::Red });
+        assert!(defs.colors("face").is_empty());
+        assert_eq!(defs.controller_anthem("face"), None);
+        let mut removed = saved.clone();
+        removed.remove("face");
+        let mut retained = saved;
+        retained.retain(|_, _| false);
+        assert_eq!(removed, Definitions::default());
+        assert_eq!(retained, Definitions::default());
+        assert_eq!(
+            defs.set_color_indicator("missing", Default::default()),
+            Err(Error::Object)
+        );
     }
 }

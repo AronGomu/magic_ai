@@ -1,0 +1,74 @@
+{
+  "players": [
+    {
+      "life": 20,
+      "hand": [],
+      "graveyard": [],
+      "battlefield": [
+        "Island|true",
+        "Stormchaser\u0027s Talent|false"
+      ],
+      "creatures": [],
+      "tokens": [],
+      "levels": [
+        "Stormchaser\u0027s Talent|1"
+      ]
+    },
+    {
+      "life": 20,
+      "hand": [],
+      "graveyard": [
+        "Stifle"
+      ],
+      "battlefield": [
+        "Island|true"
+      ],
+      "creatures": [],
+      "tokens": [],
+      "levels": []
+    }
+  ],
+  "library_sizes": [
+    0,
+    0
+  ],
+  "stack_size": 0,
+  "scenario": "talentEntryStifled",
+  "after_entry": {
+    "players": [
+      {
+        "life": 20,
+        "hand": [],
+        "graveyard": [],
+        "battlefield": [
+          "Island|true",
+          "Stormchaser\u0027s Talent|false"
+        ],
+        "creatures": [],
+        "tokens": [],
+        "levels": [
+          "Stormchaser\u0027s Talent|1"
+        ]
+      },
+      {
+        "life": 20,
+        "hand": [
+          "Stifle"
+        ],
+        "graveyard": [],
+        "battlefield": [
+          "Island|false"
+        ],
+        "creatures": [],
+        "tokens": [],
+        "levels": []
+      }
+    ],
+    "library_sizes": [
+      0,
+      0
+    ],
+    "stack_size": 1
+  },
+  "target_request": null
+}

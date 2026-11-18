@@ -59,7 +59,7 @@ fn mire_falls_real_choices_reject_illegal_inputs_atomically_and_replay_both_bran
             }
         }
         let recording = rules::execute(&case, &defs).unwrap();
-        assert_eq!(recording.schema, 42);
+        assert_eq!(recording.schema, mtg_replay::rules::SCHEMA_VERSION);
         rules::verify(&recording, &defs).unwrap();
         let mut old = recording.clone();
         old.schema = 41;

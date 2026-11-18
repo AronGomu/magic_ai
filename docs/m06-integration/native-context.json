@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn",
+    "-B",
+    "-ntp",
+    "-o",
+    "-Dmaven.repo.local=/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration/native/m2",
+    "-pl",
+    "Mage.Tests",
+    "-am",
+    "-Dtest=MagicAiM06RuntimeTest#paidEffectsAcrossCleanup",
+    "-Dsurefire.failIfNoSpecifiedTests=false",
+    "-Djava.awt.headless=true",
+    "-Dmagicai.output=/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration/native/runs/xmage/m06-runtime-01/results",
+    "test"
+  ],
+  "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration/native/xmage",
+  "adapter_sha256": "4bc5d9ffc9cb6e0762648e8e576e209c6f44e76fbe32d0d60cb880515b27969a",
+  "source_manifest_sha256": "2e7109b10972f1534ea10175997f3b5523c1a85116e02d8edbbe5818ae558dba",
+  "dependency_manifest_sha256": "521ad542d5ad3f55a543dac6576516dd67f679b5aebf7e429dcdecfd15aee92f",
+  "toolchain_manifest_sha256": "fac71c5a707376ca57c34cb3e692fae1a3196dbced51a7d58c7fb3233b5a9398",
+  "pin": {
+    "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d"
+  },
+  "started_at": 1794942602.2121663
+}

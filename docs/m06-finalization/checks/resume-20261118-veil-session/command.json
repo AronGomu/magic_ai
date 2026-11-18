@@ -1,0 +1,18 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "-j",
+    "1",
+    "-p",
+    "mtg-runner",
+    "--test",
+    "veil_session",
+    "--",
+    "--test-threads=1"
+  ],
+  "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6",
+  "started_at": 1794973824.8263288
+}

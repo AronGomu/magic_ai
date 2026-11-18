@@ -1,0 +1,10 @@
+test_failed_native_receipt_rejected (test_m06_native.Gates.test_failed_native_receipt_rejected) ... ok
+test_live_companion (test_m06_native.Gates.test_live_companion) ... ok
+test_missing_receipt_rejected (test_m06_native.Gates.test_missing_receipt_rejected) ... ok
+test_modified_native_junit_rejected (test_m06_native.Gates.test_modified_native_junit_rejected) ... ok
+test_modified_rust_checkpoint_rejected (test_m06_native.Gates.test_modified_rust_checkpoint_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 12.545s
+
+OK

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "mtg-core",
+    "--lib",
+    "runtime_reconsiders_dependencies_after_each_effect_in_a_loop"
+  ],
+  "exit_code": 101,
+  "finished_at": 1794947973.8114972,
+  "source_manifest_sha256": "4919215e72322acd4e5902a12eab9b4701940a51a3c45c45f96e4074ba7347b5",
+  "log_sha256": "34f62d1910a8a13a5c83e74de788df32c983692443291ff00c124585431e948c",
+  "binaries": {
+    "artifacts/m06-integration/cycle-before-actual/binaries/debug/deps/mtg_core-321a3ca29abd93b9": "fd6fdb74d10f8f6a0b82fada2c72962f493ddc753b78d3df951bf8c185462b57"
+  }
+}

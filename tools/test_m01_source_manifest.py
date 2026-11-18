@@ -34,8 +34,11 @@ class SourceManifestTests(unittest.TestCase):
                 mutated = text.replace(f'include_str!("{relative}"),', '')
                 self.assertIn(source, missing_sources(mutated))
 
-    def test_recording_schema_is_explicitly_42_and_case_input_stays_5(self):
+    def test_recording_schema_has_advanced_past_historical_42_and_case_input_stays_5(self):
         import json
-        self.assertIn('pub const SCHEMA_VERSION: u32 = 42;', REPLAY.read_text())
+        version = re.search(r'pub const SCHEMA_VERSION: u32 = (\d+);', REPLAY.read_text())
+        self.assertIsNotNone(version)
+        # 42 is the retained historical boundary, not a current-record label.
+        self.assertGreater(int(version.group(1)), 42)
         case = json.loads((ROOT / 'fixtures/m01/hexproofResponse.json').read_text())
         self.assertEqual(case['schema'], 5)

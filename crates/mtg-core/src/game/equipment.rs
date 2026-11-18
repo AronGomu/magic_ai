@@ -17,12 +17,20 @@ pub(super) fn can_attach(
 ) -> bool {
     source != target
         && state.objects.get(&source).is_some_and(|o| {
-            o.zone == Zone::Battlefield && matches!(defs[&o.card], Definition::Equipment { .. })
+            o.zone == Zone::Battlefield
+                && continuous::current(defs, state, source)
+                    .map(|v| {
+                        v.types.contains(&CardType::Artifact)
+                            && !v.types.contains(&CardType::Creature)
+                            && v.subtypes.contains("Equipment")
+                    })
+                    .unwrap_or_else(|| matches!(defs[&o.card], Definition::Equipment { .. }))
         })
         && creature_stats(defs, state, target).is_some()
 }
 pub(super) fn attach(defs: &Definitions, s: &mut Snapshot, source: ObjectId, target: ObjectId) {
     if can_attach(defs, &s.state, source, target) {
+        continuous::attachment_timestamp(s, source);
         s.state.objects.get_mut(&source).unwrap().attached_to = Some(target);
     }
 }

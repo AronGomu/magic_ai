@@ -1,0 +1,10 @@
+{
+  "forge": {
+    "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78"
+  },
+  "xmage": {
+    "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d"
+  }
+}

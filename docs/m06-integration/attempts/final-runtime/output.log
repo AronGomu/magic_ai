@@ -1,0 +1,16 @@
+   Compiling mtg-replay v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-replay)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.49s
+     Running tests/m06_consumers.rs (target/debug/deps/m06_consumers-adcc559e89f19c3b)
+
+running 1 test
+test actual_casts_change_daze_pitch_mana_fetch_price_wasteland_and_blast_consumers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.27s
+
+     Running tests/m06_runtime.rs (target/debug/deps/m06_runtime-c5d0f41a747de178)
+
+running 1 test
+test paid_runtime_layers_both_observations_and_ordinary_replay ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.37s
+

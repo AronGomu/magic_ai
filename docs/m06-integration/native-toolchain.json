@@ -1,0 +1,5 @@
+{
+  "/usr/lib/jvm/java-27-openjdk/bin/java": "8f9be20e940d4e4fec9497a9179b80bbf3e7f1704df7ea77500b0968c024eaca",
+  "/usr/lib/jvm/java-27-openjdk/bin/javac": "f07b2b3074934540fccbf1a8b906fd6f5a6c15f1b20027e918ff5ef62441f66b",
+  "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn": "f9381d0cb98abaaf9592dae421eddc497e84ed9bfb723b84c111d1350863c3a2"
+}

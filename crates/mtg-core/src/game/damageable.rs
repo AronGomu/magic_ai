@@ -3,10 +3,9 @@ use super::*;
 use crate::CounterKind;
 
 pub(super) fn is_type(defs: &Definitions, state: &State, id: ObjectId, kind: CardType) -> bool {
-    state
-        .objects
-        .get(&id)
-        .is_some_and(|o| o.zone == Zone::Battlefield && defs[&o.card].card_types().contains(&kind))
+    state.objects.get(&id).is_some_and(|o| {
+        o.zone == Zone::Battlefield && continuous::types(defs, state, id).contains(&kind)
+    })
 }
 
 /// Initialize intrinsic entry counters before entry observers see the object.

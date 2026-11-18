@@ -62,12 +62,9 @@ pub(super) fn collect(
     if dying.is_empty() {
         return result;
     }
-    for source in s
-        .state
-        .objects
-        .values()
-        .filter(|o| o.zone == Zone::Battlefield)
-    {
+    for source in s.state.objects.values().filter(|o| {
+        o.zone == Zone::Battlefield && continuous::printed_abilities(defs, &s.state, o.id)
+    }) {
         for watcher in defs.death_watchers(&source.card) {
             for object in &dying {
                 let matches_subject = match watcher.subject {

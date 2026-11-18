@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06/rust/core-tests",
+    "game::characteristics::m06_tests::m06_belenon_companion_and_metadata_roundtrip",
+    "--exact"
+  ],
+  "exit_code": 0,
+  "binary_sha256": "558ea616d045d92ca48affe05c378ab3cb0429cdcadbaf686a8de0bb4e056236",
+  "source_manifest_sha256": "4267d677028b9ce2f0837d28c4458cba394b2cb5aa1e6b09a221f81f4f966172",
+  "log_sha256": "9971a2c31204a4dce573b6dbd6685d0f3ad8835c40084578b7d830988251fa36",
+  "result_sha256": "3542c2593a51f9654583643e96a160cea854f9a9aad5a8f9d6148186b8b0d7cf"
+}

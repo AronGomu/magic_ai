@@ -46,7 +46,7 @@ pub struct ManaPrompt {
     pub damage_controller: u16,
 }
 impl Definition {
-    /// Printed supported mana ability; continuous ability changes are not modeled.
+    /// Printed supported mana ability; live queries use `current_ability` below.
     pub fn mana_ability(&self) -> Option<ManaAbility> {
         let choices = match self {
             Self::ManaLand { ability } => return Some(ability.clone()),
@@ -65,6 +65,57 @@ impl Definition {
         })
     }
 }
+fn current_ability(defs: &Definitions, s: &Snapshot, source: ObjectId) -> Option<ManaAbility> {
+    let object = &s.state.objects[&source];
+    let printed = defs[&object.card].mana_ability();
+    let Some(value) = continuous::current(defs, &s.state, source) else {
+        return printed;
+    };
+    if !value.abilities.contains("printed") {
+        return None;
+    }
+    let intrinsic = matches!(
+        defs[&object.card],
+        Definition::BasicLand { .. }
+            | Definition::TypedLand { .. }
+            | Definition::TriggeredLand { .. }
+    );
+    let mut choices: Vec<_> = if value.types.contains(&CardType::Land) {
+        [
+            BasicLandType::Plains,
+            BasicLandType::Island,
+            BasicLandType::Swamp,
+            BasicLandType::Mountain,
+            BasicLandType::Forest,
+        ]
+        .into_iter()
+        .filter(|t| value.subtypes.contains(&format!("{t:?}")))
+        .map(BasicLandType::mana)
+        .collect()
+    } else {
+        vec![]
+    };
+    if !intrinsic && let Some(ability) = printed {
+        if choices.is_empty() {
+            return Some(ability);
+        }
+        if ability.amount != 1
+            || ability.cost != ManaActivationCost::Tap
+            || ability.damage_controller != 0
+        {
+            return Some(ability);
+        }
+        choices.extend(ability.choices);
+    }
+    choices.sort();
+    choices.dedup();
+    (!choices.is_empty()).then_some(ManaAbility {
+        choices,
+        amount: 1,
+        cost: ManaActivationCost::Tap,
+        damage_controller: 0,
+    })
+}
 impl Game<'_> {
     pub fn mana_prompt(&self, actor: Player, source: ObjectId) -> Result<ManaPrompt, Error> {
         self.require_priority(actor)?;
@@ -78,12 +129,14 @@ pub(super) fn prompt(
     source: ObjectId,
 ) -> Result<ManaPrompt, Error> {
     let object = s.state.objects.get(&source).ok_or(Error::Object)?;
-    if object.zone != Zone::Battlefield || object.controller != actor || object.tapped {
+    if object.zone != Zone::Battlefield
+        || object.controller != actor
+        || object.tapped
+        || !continuous::tap_ready(defs, s, source)
+    {
         return Err(Error::IllegalObject);
     }
-    let ability = defs[&object.card]
-        .mana_ability()
-        .ok_or(Error::IllegalObject)?;
+    let ability = current_ability(defs, s, source).ok_or(Error::IllegalObject)?;
     if ability.amount == 0 {
         return Err(Error::IllegalObject);
     }

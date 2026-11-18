@@ -11,6 +11,11 @@ pub enum SpellTiming {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Instruction {
+    ContinuousEffect {
+        selection: continuous::Selection,
+        changes: Vec<layers::Change>,
+        duration: continuous::Duration,
+    },
     DiscardHand {
         player: Player,
         count: usize,
@@ -569,10 +574,7 @@ impl<'a> Game<'a> {
                 cards: self.snapshot.turn.as_ref().unwrap().libraries[actor.index()]
                     .iter()
                     .filter(|id| {
-                        lands::matches_types(
-                            &self.definitions[&self.snapshot.state.objects[id].card],
-                            types,
-                        )
+                        lands::matches_current(self.definitions, &self.snapshot.state, **id, types)
                     })
                     .map(public)
                     .collect(),
@@ -751,15 +753,25 @@ pub(super) fn revealed_hand(s: &Snapshot) -> Vec<PublicObject> {
 fn discard_candidates(defs: &Definitions, s: &Snapshot, player: Player) -> Vec<ObjectId> {
     hand(s, player)
         .into_iter()
-        .filter(|id| {
-            !characteristics::card_types(&defs[&s.state.objects[id].card]).contains(&CardType::Land)
-        })
+        .filter(|id| !continuous::types(defs, &s.state, *id).contains(&CardType::Land))
         .collect()
 }
 fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     loop {
+        continuous::refresh(defs, s)?;
         let actor = s.resolving.as_ref().unwrap().spell.controller;
         let pending = match s.resolving.as_mut().unwrap().instructions.pop_front() {
+            Some(Instruction::ContinuousEffect {
+                selection,
+                changes,
+                duration,
+            }) => {
+                let spell = &s.resolving.as_ref().unwrap().spell;
+                let source = spell.kind.source().unwrap_or(spell.object);
+                continuous::install(defs, s, source, actor, selection, changes, duration)?;
+                None
+            }
+
             Some(Instruction::DrawIfOpponentCastColorsThisTurn { colors, count }) => {
                 if !s.cast_colors_this_turn[actor.opponent().index()].is_disjoint(&colors) {
                     draw_cards(defs, s, actor, count)?;
@@ -1007,7 +1019,9 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             Some(Instruction::DamageEachPlayerForNonbasicLands { amount_per_land }) => {
                 let mut amounts = [0u32; 2];
                 for object in s.state.objects.values() {
-                    if object.zone == Zone::Battlefield && defs[&object.card].is_nonbasic_land() {
+                    if object.zone == Zone::Battlefield
+                        && continuous::nonbasic(defs, &s.state, object.id)
+                    {
                         let amount = &mut amounts[object.controller.index()];
                         *amount = amount
                             .checked_add(u32::from(amount_per_land))
@@ -1226,7 +1240,7 @@ pub(super) fn choose(
                 let object = s.state.objects.get(id).ok_or(Error::Object)?;
                 if object.zone != Zone::Library
                     || object.owner != actor
-                    || !lands::matches_types(&defs[&object.card], types)
+                    || !lands::matches_current(defs, &s.state, object.id, types)
                 {
                     return Err(Error::Choice);
                 }

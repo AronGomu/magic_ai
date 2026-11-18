@@ -1,0 +1,22 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "mtg-replay",
+    "--test",
+    "m06_runtime",
+    "--test",
+    "m06_consumers",
+    "--",
+    "--nocapture"
+  ],
+  "exit_code": 101,
+  "finished_at": 1794941418.6465,
+  "source_manifest_sha256": "a48da08d21c1d2eff67e255f8671561d7c1b7ba9b235ab680620b5422199516c",
+  "log_sha256": "f0ea744ce2d64462ff93242b3e2cc2ef3b68fc884149bcd2598bdf0aa168d3cd",
+  "binaries": {
+    "artifacts/m06-integration/attempt-21/binaries/debug/deps/m06_runtime-c5d0f41a747de178": "cc57bc662f28ba5471535df5be26e4b443a1b39c8ec1b39713efe38c17aaaac8",
+    "artifacts/m06-integration/attempt-21/binaries/debug/deps/m06_consumers-adcc559e89f19c3b": "834ed306df39cd1d18b67a85f29556ce083ba4c228cc8e9c7c359343860d15de"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python",
+    "tools/verify_m06_runtime.py",
+    "seal"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794947281.573036,
+  "source_manifest_sha256": "d02bf090772f1c3fa9711b681cac0bf4d8926910d507ef2c011f23749cc08bbe",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "binaries": {}
+}

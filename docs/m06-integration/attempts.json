@@ -1,0 +1,779 @@
+[
+  {
+    "attempt": "attempt-01",
+    "source_manifest_sha256": "77ce33948a85ab2f5b36e53e8639af12613d9bbfa3dfa96f244a91f1f5fb18c3",
+    "source_manifest": "manifests/77ce33948a85ab2f5b36e53e8639af12613d9bbfa3dfa96f244a91f1f5fb18c3.json.gz",
+    "machine_exit_code": null,
+    "command_and_exit_receipt": null
+  },
+  {
+    "attempt": "attempt-02",
+    "source_manifest_sha256": "a07b0ca11b99281897d80eb21feb6d7343d9642aa79c3425572d5948981348f0",
+    "source_manifest": "manifests/a07b0ca11b99281897d80eb21feb6d7343d9642aa79c3425572d5948981348f0.json.gz",
+    "machine_exit_code": null,
+    "command_and_exit_receipt": null
+  },
+  {
+    "attempt": "attempt-03",
+    "source_manifest_sha256": "24bbfa8886f5c398c54d18e39c18694680eea57655d5fdb76a062966c021876f",
+    "source_manifest": "manifests/24bbfa8886f5c398c54d18e39c18694680eea57655d5fdb76a062966c021876f.json.gz",
+    "machine_exit_code": null,
+    "command_and_exit_receipt": null
+  },
+  {
+    "attempt": "attempt-04",
+    "source_manifest_sha256": "431435e145ea7cc35d380ca881f42c58eb7ae38c74e99675ed803d24e1bd654e",
+    "source_manifest": "manifests/431435e145ea7cc35d380ca881f42c58eb7ae38c74e99675ed803d24e1bd654e.json.gz",
+    "machine_exit_code": null,
+    "command_and_exit_receipt": null
+  },
+  {
+    "attempt": "attempt-05",
+    "source_manifest_sha256": "42248897eb6da67f2e230b4da88581118b342fd8cbbf4fd14a8a5356f1a697d8",
+    "source_manifest": "manifests/42248897eb6da67f2e230b4da88581118b342fd8cbbf4fd14a8a5356f1a697d8.json.gz",
+    "machine_exit_code": null,
+    "command_and_exit_receipt": null
+  },
+  {
+    "attempt": "attempt-06",
+    "source_manifest_sha256": "fb19c6c54083c5a811bff5284e0fca071e2f036ca784f567a57e239cd8c1ce86",
+    "source_manifest": "manifests/fb19c6c54083c5a811bff5284e0fca071e2f036ca784f567a57e239cd8c1ce86.json.gz",
+    "machine_exit_code": null,
+    "command_and_exit_receipt": null
+  },
+  {
+    "attempt": "attempt-07",
+    "source_manifest_sha256": "a3668c6bca9b93959fbc74eb54ecfd2fe71c5d7b19d4b34767f1ee1097f1cec6",
+    "source_manifest": "manifests/a3668c6bca9b93959fbc74eb54ecfd2fe71c5d7b19d4b34767f1ee1097f1cec6.json.gz",
+    "machine_exit_code": null,
+    "command_and_exit_receipt": null
+  },
+  {
+    "attempt": "attempt-08",
+    "source_manifest_sha256": "bd49f863a305e6fd5c22dce31970fcac8c5889c6d17bfca13773d204ead87a55",
+    "source_manifest": "manifests/bd49f863a305e6fd5c22dce31970fcac8c5889c6d17bfca13773d204ead87a55.json.gz",
+    "machine_exit_code": null,
+    "command_and_exit_receipt": null
+  },
+  {
+    "attempt": "attempt-09",
+    "source_manifest_sha256": "ce99389fc42f7e0299088657de6d39cfb048ebd101f91cfcef4a453428cde536",
+    "source_manifest": "manifests/ce99389fc42f7e0299088657de6d39cfb048ebd101f91cfcef4a453428cde536.json.gz",
+    "machine_exit_code": null,
+    "command_and_exit_receipt": null
+  },
+  {
+    "attempt": "attempt-10",
+    "source_manifest_sha256": "a3cdd6029c0486e75402a2919472689bc7c620010f978791b1ccb1d12df5b216",
+    "source_manifest": "manifests/a3cdd6029c0486e75402a2919472689bc7c620010f978791b1ccb1d12df5b216.json.gz",
+    "machine_exit_code": null,
+    "command_and_exit_receipt": null
+  },
+  {
+    "attempt": "attempt-11",
+    "source_manifest_sha256": "b8bdb10665051ccdc5e72f66bf2177113164fb592ed2de8c1da9b4d2e1179261",
+    "source_manifest": "manifests/b8bdb10665051ccdc5e72f66bf2177113164fb592ed2de8c1da9b4d2e1179261.json.gz",
+    "machine_exit_code": null,
+    "command_and_exit_receipt": null
+  },
+  {
+    "attempt": "attempt-12",
+    "source_manifest_sha256": "33a8831f63457b25683dd26b0248e15749ca4953ab94d0a6cac7c472ce409f48",
+    "source_manifest": "manifests/33a8831f63457b25683dd26b0248e15749ca4953ab94d0a6cac7c472ce409f48.json.gz",
+    "machine_exit_code": null,
+    "command_and_exit_receipt": null
+  },
+  {
+    "attempt": "attempt-13",
+    "source_manifest_sha256": "33a8831f63457b25683dd26b0248e15749ca4953ab94d0a6cac7c472ce409f48",
+    "source_manifest": "manifests/33a8831f63457b25683dd26b0248e15749ca4953ab94d0a6cac7c472ce409f48.json.gz",
+    "machine_exit_code": null,
+    "command_and_exit_receipt": null
+  },
+  {
+    "attempt": "attempt-14",
+    "source_manifest_sha256": "b25a2f20529a71a2cfa189bfaa1236cd0dd4b2d623d62a81e3b1e7f9a348c472",
+    "source_manifest": "manifests/b25a2f20529a71a2cfa189bfaa1236cd0dd4b2d623d62a81e3b1e7f9a348c472.json.gz",
+    "machine_exit_code": null,
+    "command_and_exit_receipt": null
+  },
+  {
+    "attempt": "attempt-15",
+    "source_manifest_sha256": "b25a2f20529a71a2cfa189bfaa1236cd0dd4b2d623d62a81e3b1e7f9a348c472",
+    "source_manifest": "manifests/b25a2f20529a71a2cfa189bfaa1236cd0dd4b2d623d62a81e3b1e7f9a348c472.json.gz",
+    "machine_exit_code": null,
+    "command_and_exit_receipt": null
+  },
+  {
+    "attempt": "attempt-16",
+    "source_manifest_sha256": "5050177550d4b1deea497efab6efb781cf49007d9b15bf79e95b5444ca38bc35",
+    "source_manifest": "manifests/5050177550d4b1deea497efab6efb781cf49007d9b15bf79e95b5444ca38bc35.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/attempt-16/receipt.json"
+  },
+  {
+    "attempt": "attempt-17",
+    "source_manifest_sha256": "5050177550d4b1deea497efab6efb781cf49007d9b15bf79e95b5444ca38bc35",
+    "source_manifest": "manifests/5050177550d4b1deea497efab6efb781cf49007d9b15bf79e95b5444ca38bc35.json.gz",
+    "machine_exit_code": 101,
+    "command_and_exit_receipt": "attempts/attempt-17/receipt.json"
+  },
+  {
+    "attempt": "attempt-18",
+    "source_manifest_sha256": "64f4644c3b8e3e98522aa6b3918c03733f6cb5e9d6f096a8a13a7ff81662a609",
+    "source_manifest": "manifests/64f4644c3b8e3e98522aa6b3918c03733f6cb5e9d6f096a8a13a7ff81662a609.json.gz",
+    "machine_exit_code": 101,
+    "command_and_exit_receipt": "attempts/attempt-18/receipt.json"
+  },
+  {
+    "attempt": "attempt-19",
+    "source_manifest_sha256": "a575577583a16b9a01be2ac46f9dc7c338c00caf2867f9d6e57ae39ea0fdf794",
+    "source_manifest": "manifests/a575577583a16b9a01be2ac46f9dc7c338c00caf2867f9d6e57ae39ea0fdf794.json.gz",
+    "machine_exit_code": 101,
+    "command_and_exit_receipt": "attempts/attempt-19/receipt.json"
+  },
+  {
+    "attempt": "attempt-20",
+    "source_manifest_sha256": "31a518063f9ff75e2ef1024ae81b3c17d06d9a1b6fdd17d616b8e685b3f6100b",
+    "source_manifest": "manifests/31a518063f9ff75e2ef1024ae81b3c17d06d9a1b6fdd17d616b8e685b3f6100b.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/attempt-20/receipt.json"
+  },
+  {
+    "attempt": "attempt-21",
+    "source_manifest_sha256": "a48da08d21c1d2eff67e255f8671561d7c1b7ba9b235ab680620b5422199516c",
+    "source_manifest": "manifests/a48da08d21c1d2eff67e255f8671561d7c1b7ba9b235ab680620b5422199516c.json.gz",
+    "machine_exit_code": 101,
+    "command_and_exit_receipt": "attempts/attempt-21/receipt.json"
+  },
+  {
+    "attempt": "attempt-22",
+    "source_manifest_sha256": "35de4a1be94befa6e853f16d793f51c2edffd46e7e8aa75020c3ac7480c36053",
+    "source_manifest": "manifests/35de4a1be94befa6e853f16d793f51c2edffd46e7e8aa75020c3ac7480c36053.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/attempt-22/receipt.json"
+  },
+  {
+    "attempt": "attempt-23",
+    "source_manifest_sha256": "2f13c7f0373d155c4ed1266c2a09bd5f0b7aca7960bcdce3644e0f2cefd81e9d",
+    "source_manifest": "manifests/2f13c7f0373d155c4ed1266c2a09bd5f0b7aca7960bcdce3644e0f2cefd81e9d.json.gz",
+    "machine_exit_code": 101,
+    "command_and_exit_receipt": "attempts/attempt-23/receipt.json"
+  },
+  {
+    "attempt": "attempt-24",
+    "source_manifest_sha256": "a5fce2e368254b341ff23135b43a5c96fd7d80231800adc754fc1c3e3a60e846",
+    "source_manifest": "manifests/a5fce2e368254b341ff23135b43a5c96fd7d80231800adc754fc1c3e3a60e846.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/attempt-24/receipt.json"
+  },
+  {
+    "attempt": "attempt-25",
+    "source_manifest_sha256": "aa506c59815845ba0da0eb5ccce74d0e20ed4f737e18dff70274690430c32722",
+    "source_manifest": "manifests/aa506c59815845ba0da0eb5ccce74d0e20ed4f737e18dff70274690430c32722.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/attempt-25/receipt.json"
+  },
+  {
+    "attempt": "attempt-26",
+    "source_manifest_sha256": "4e48a2da1c19defa2be2fcd5dae300e1e128c9fc8a4d0142ca0b01025dcfe216",
+    "source_manifest": "manifests/4e48a2da1c19defa2be2fcd5dae300e1e128c9fc8a4d0142ca0b01025dcfe216.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/attempt-26/receipt.json"
+  },
+  {
+    "attempt": "attempt-27",
+    "source_manifest_sha256": "074a91f5e6e78008280541c69009df81f9d2a0faa329ca01dbbe5a04854851a2",
+    "source_manifest": "manifests/074a91f5e6e78008280541c69009df81f9d2a0faa329ca01dbbe5a04854851a2.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/attempt-27/receipt.json"
+  },
+  {
+    "attempt": "attempt-28",
+    "source_manifest_sha256": "3fcd59983db118d502a7f9f1ecdea5fadd484685b9c9949e300e186ff7b5ca7f",
+    "source_manifest": "manifests/3fcd59983db118d502a7f9f1ecdea5fadd484685b9c9949e300e186ff7b5ca7f.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/attempt-28/receipt.json"
+  },
+  {
+    "attempt": "attempt-29",
+    "source_manifest_sha256": "c8f1095ce974304d28cbe24b049ecdb329a216bc6b611f5a45e139ad13e8ba2d",
+    "source_manifest": "manifests/c8f1095ce974304d28cbe24b049ecdb329a216bc6b611f5a45e139ad13e8ba2d.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/attempt-29/receipt.json"
+  },
+  {
+    "attempt": "attempt-30",
+    "source_manifest_sha256": "973a9542982414cecbe189b38077e74f848f60aee024c4864cfc523db8faf104",
+    "source_manifest": "manifests/973a9542982414cecbe189b38077e74f848f60aee024c4864cfc523db8faf104.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/attempt-30/receipt.json"
+  },
+  {
+    "attempt": "attempt-31",
+    "source_manifest_sha256": "ba566ee4d06f0daec52699dd2078063e2e8e68af442d1f32aafebb8d18025444",
+    "source_manifest": "manifests/ba566ee4d06f0daec52699dd2078063e2e8e68af442d1f32aafebb8d18025444.json.gz",
+    "machine_exit_code": 101,
+    "command_and_exit_receipt": "attempts/attempt-31/receipt.json"
+  },
+  {
+    "attempt": "attempt-32",
+    "source_manifest_sha256": "1a03de8764ea055d68ab2180c3576947c36d8dfc95f019b80ad901fc444b27f0",
+    "source_manifest": "manifests/1a03de8764ea055d68ab2180c3576947c36d8dfc95f019b80ad901fc444b27f0.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/attempt-32/receipt.json"
+  },
+  {
+    "attempt": "attempt-33",
+    "source_manifest_sha256": "22e1269c5c49dac3c18d46de5b4d7d51864a687e69340244ce879eeaedccdb8c",
+    "source_manifest": "manifests/22e1269c5c49dac3c18d46de5b4d7d51864a687e69340244ce879eeaedccdb8c.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/attempt-33/receipt.json"
+  },
+  {
+    "attempt": "attempt-34",
+    "source_manifest_sha256": "3e5b5f500b20108a676dc1366a8cb318cde5c2cab1e9b4967fda93e8403c06ca",
+    "source_manifest": "manifests/3e5b5f500b20108a676dc1366a8cb318cde5c2cab1e9b4967fda93e8403c06ca.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/attempt-34/receipt.json"
+  },
+  {
+    "attempt": "attempt-35",
+    "source_manifest_sha256": "2376d96f6d9b06a27148eafef19bbcdfdeaa5a37e2d1f8bbdc1feb4065ec2aae",
+    "source_manifest": "manifests/2376d96f6d9b06a27148eafef19bbcdfdeaa5a37e2d1f8bbdc1feb4065ec2aae.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/attempt-35/receipt.json"
+  },
+  {
+    "attempt": "cycle-after",
+    "source_manifest_sha256": "563f011f93896ca1d3344d0820c0deef1daf9f30f64844cb8d6888b455265658",
+    "source_manifest": "manifests/563f011f93896ca1d3344d0820c0deef1daf9f30f64844cb8d6888b455265658.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/cycle-after/receipt.json"
+  },
+  {
+    "attempt": "cycle-before",
+    "source_manifest_sha256": "4919215e72322acd4e5902a12eab9b4701940a51a3c45c45f96e4074ba7347b5",
+    "source_manifest": "manifests/4919215e72322acd4e5902a12eab9b4701940a51a3c45c45f96e4074ba7347b5.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/cycle-before/receipt.json"
+  },
+  {
+    "attempt": "cycle-before-actual",
+    "source_manifest_sha256": "4919215e72322acd4e5902a12eab9b4701940a51a3c45c45f96e4074ba7347b5",
+    "source_manifest": "manifests/4919215e72322acd4e5902a12eab9b4701940a51a3c45c45f96e4074ba7347b5.json.gz",
+    "machine_exit_code": 101,
+    "command_and_exit_receipt": "attempts/cycle-before-actual/receipt.json"
+  },
+  {
+    "attempt": "cycle-fmt",
+    "source_manifest_sha256": "6e6a423160a51f6864ddbd64e207f686b3f79bd1e0d046506542379b2e631cb9",
+    "source_manifest": "manifests/6e6a423160a51f6864ddbd64e207f686b3f79bd1e0d046506542379b2e631cb9.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/cycle-fmt/receipt.json"
+  },
+  {
+    "attempt": "final-clippy",
+    "source_manifest_sha256": "f0c8f2b1b281a7d8ea67ee3237e78d183936d3fd0d1bc37768a7271d0d4feb6b",
+    "source_manifest": "manifests/f0c8f2b1b281a7d8ea67ee3237e78d183936d3fd0d1bc37768a7271d0d4feb6b.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-clippy/receipt.json"
+  },
+  {
+    "attempt": "final-clippy-v10",
+    "source_manifest_sha256": "f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8",
+    "source_manifest": "manifests/f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-clippy-v10/receipt.json"
+  },
+  {
+    "attempt": "final-clippy-v11",
+    "source_manifest_sha256": "fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55",
+    "source_manifest": "manifests/fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-clippy-v11/receipt.json"
+  },
+  {
+    "attempt": "final-clippy-v3",
+    "source_manifest_sha256": "67c6c152d76bd24ce184c1c59647c9316edb864a490eefcce811e8f377b8b255",
+    "source_manifest": "manifests/67c6c152d76bd24ce184c1c59647c9316edb864a490eefcce811e8f377b8b255.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-clippy-v3/receipt.json"
+  },
+  {
+    "attempt": "final-clippy-v4",
+    "source_manifest_sha256": "2aa4dde2aff6e3396042c4df8ba651b2d7ea3de27fc235f6b87cd3217222f79b",
+    "source_manifest": "manifests/2aa4dde2aff6e3396042c4df8ba651b2d7ea3de27fc235f6b87cd3217222f79b.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-clippy-v4/receipt.json"
+  },
+  {
+    "attempt": "final-clippy-v5",
+    "source_manifest_sha256": "9c30c449071ced48e6827a65e628f7fff1b2565f38cb0b9c252b575d32a39efe",
+    "source_manifest": "manifests/9c30c449071ced48e6827a65e628f7fff1b2565f38cb0b9c252b575d32a39efe.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-clippy-v5/receipt.json"
+  },
+  {
+    "attempt": "final-clippy-v6",
+    "source_manifest_sha256": "c7c1bafff0819e6f0d50456914a996396b866a2a032643c79368e2a9e1f28af4",
+    "source_manifest": "manifests/c7c1bafff0819e6f0d50456914a996396b866a2a032643c79368e2a9e1f28af4.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-clippy-v6/receipt.json"
+  },
+  {
+    "attempt": "final-clippy-v7",
+    "source_manifest_sha256": "10b98774435179414f4471eb76c505d98ec514cba8e905a136f491b4f349dd79",
+    "source_manifest": "manifests/10b98774435179414f4471eb76c505d98ec514cba8e905a136f491b4f349dd79.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-clippy-v7/receipt.json"
+  },
+  {
+    "attempt": "final-clippy-v8",
+    "source_manifest_sha256": "7e11a255267db6726f28d7f06fe689da8de5b668f0474ca476cb2c63a2285b3a",
+    "source_manifest": "manifests/7e11a255267db6726f28d7f06fe689da8de5b668f0474ca476cb2c63a2285b3a.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-clippy-v8/receipt.json"
+  },
+  {
+    "attempt": "final-fmt-v10",
+    "source_manifest_sha256": "f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8",
+    "source_manifest": "manifests/f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-fmt-v10/receipt.json"
+  },
+  {
+    "attempt": "final-fmt-v11",
+    "source_manifest_sha256": "f2fa426e8425b7e0bb4c9a9f252775eb78b38c3349a21a88e730babfae9ecb14",
+    "source_manifest": "manifests/f2fa426e8425b7e0bb4c9a9f252775eb78b38c3349a21a88e730babfae9ecb14.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-fmt-v11/receipt.json"
+  },
+  {
+    "attempt": "final-fmt-v3",
+    "source_manifest_sha256": "5dd94054e0caeaf6726d26b013f28dbd72470c2cc86017146f086f717f45849f",
+    "source_manifest": "manifests/5dd94054e0caeaf6726d26b013f28dbd72470c2cc86017146f086f717f45849f.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-fmt-v3/receipt.json"
+  },
+  {
+    "attempt": "final-fmt-v4",
+    "source_manifest_sha256": "4ac674340a36568aa396aaa7b06201dba7e24a9b704f79a15d6723d8c268919b",
+    "source_manifest": "manifests/4ac674340a36568aa396aaa7b06201dba7e24a9b704f79a15d6723d8c268919b.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-fmt-v4/receipt.json"
+  },
+  {
+    "attempt": "final-fmt-v5",
+    "source_manifest_sha256": "faec3865b554f5a03fbd8d318b4c2a0e591b121e57a4de3d7907a3cddbaec97d",
+    "source_manifest": "manifests/faec3865b554f5a03fbd8d318b4c2a0e591b121e57a4de3d7907a3cddbaec97d.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-fmt-v5/receipt.json"
+  },
+  {
+    "attempt": "final-fmt-v6",
+    "source_manifest_sha256": "17dea573cc27d1e21456d61cefb23e06b28302860277a923d79504dbf270a4af",
+    "source_manifest": "manifests/17dea573cc27d1e21456d61cefb23e06b28302860277a923d79504dbf270a4af.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-fmt-v6/receipt.json"
+  },
+  {
+    "attempt": "final-fmt-v7",
+    "source_manifest_sha256": "ea810668c222e62cd9a20f6e54ffbe663e1bbfb407f1f4479ed47d134e976c5c",
+    "source_manifest": "manifests/ea810668c222e62cd9a20f6e54ffbe663e1bbfb407f1f4479ed47d134e976c5c.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-fmt-v7/receipt.json"
+  },
+  {
+    "attempt": "final-fmt-v8",
+    "source_manifest_sha256": "ce66f837a3fc5d463e0302d5c13275700627737518e37f40eadb60302872ceb3",
+    "source_manifest": "manifests/ce66f837a3fc5d463e0302d5c13275700627737518e37f40eadb60302872ceb3.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-fmt-v8/receipt.json"
+  },
+  {
+    "attempt": "final-fmt-v9",
+    "source_manifest_sha256": "563f011f93896ca1d3344d0820c0deef1daf9f30f64844cb8d6888b455265658",
+    "source_manifest": "manifests/563f011f93896ca1d3344d0820c0deef1daf9f30f64844cb8d6888b455265658.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-fmt-v9/receipt.json"
+  },
+  {
+    "attempt": "final-format-check",
+    "source_manifest_sha256": "81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68",
+    "source_manifest": "manifests/81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-format-check/receipt.json"
+  },
+  {
+    "attempt": "final-format-check-v10",
+    "source_manifest_sha256": "f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8",
+    "source_manifest": "manifests/f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-format-check-v10/receipt.json"
+  },
+  {
+    "attempt": "final-format-check-v11",
+    "source_manifest_sha256": "fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55",
+    "source_manifest": "manifests/fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-format-check-v11/receipt.json"
+  },
+  {
+    "attempt": "final-libraries",
+    "source_manifest_sha256": "22e1269c5c49dac3c18d46de5b4d7d51864a687e69340244ce879eeaedccdb8c",
+    "source_manifest": "manifests/22e1269c5c49dac3c18d46de5b4d7d51864a687e69340244ce879eeaedccdb8c.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-libraries/receipt.json"
+  },
+  {
+    "attempt": "final-libraries-v10",
+    "source_manifest_sha256": "f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8",
+    "source_manifest": "manifests/f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-libraries-v10/receipt.json"
+  },
+  {
+    "attempt": "final-libraries-v11",
+    "source_manifest_sha256": "fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55",
+    "source_manifest": "manifests/fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-libraries-v11/receipt.json"
+  },
+  {
+    "attempt": "final-libraries-v3",
+    "source_manifest_sha256": "67c6c152d76bd24ce184c1c59647c9316edb864a490eefcce811e8f377b8b255",
+    "source_manifest": "manifests/67c6c152d76bd24ce184c1c59647c9316edb864a490eefcce811e8f377b8b255.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-libraries-v3/receipt.json"
+  },
+  {
+    "attempt": "final-libraries-v4",
+    "source_manifest_sha256": "2aa4dde2aff6e3396042c4df8ba651b2d7ea3de27fc235f6b87cd3217222f79b",
+    "source_manifest": "manifests/2aa4dde2aff6e3396042c4df8ba651b2d7ea3de27fc235f6b87cd3217222f79b.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-libraries-v4/receipt.json"
+  },
+  {
+    "attempt": "final-libraries-v5",
+    "source_manifest_sha256": "9c30c449071ced48e6827a65e628f7fff1b2565f38cb0b9c252b575d32a39efe",
+    "source_manifest": "manifests/9c30c449071ced48e6827a65e628f7fff1b2565f38cb0b9c252b575d32a39efe.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-libraries-v5/receipt.json"
+  },
+  {
+    "attempt": "final-libraries-v6",
+    "source_manifest_sha256": "c7c1bafff0819e6f0d50456914a996396b866a2a032643c79368e2a9e1f28af4",
+    "source_manifest": "manifests/c7c1bafff0819e6f0d50456914a996396b866a2a032643c79368e2a9e1f28af4.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-libraries-v6/receipt.json"
+  },
+  {
+    "attempt": "final-libraries-v7",
+    "source_manifest_sha256": "10b98774435179414f4471eb76c505d98ec514cba8e905a136f491b4f349dd79",
+    "source_manifest": "manifests/10b98774435179414f4471eb76c505d98ec514cba8e905a136f491b4f349dd79.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-libraries-v7/receipt.json"
+  },
+  {
+    "attempt": "final-libraries-v8",
+    "source_manifest_sha256": "7e11a255267db6726f28d7f06fe689da8de5b668f0474ca476cb2c63a2285b3a",
+    "source_manifest": "manifests/7e11a255267db6726f28d7f06fe689da8de5b668f0474ca476cb2c63a2285b3a.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-libraries-v8/receipt.json"
+  },
+  {
+    "attempt": "final-libraries-v9",
+    "source_manifest_sha256": "563f011f93896ca1d3344d0820c0deef1daf9f30f64844cb8d6888b455265658",
+    "source_manifest": "manifests/563f011f93896ca1d3344d0820c0deef1daf9f30f64844cb8d6888b455265658.json.gz",
+    "machine_exit_code": 101,
+    "command_and_exit_receipt": "attempts/final-libraries-v9/receipt.json"
+  },
+  {
+    "attempt": "final-runtime",
+    "source_manifest_sha256": "22e1269c5c49dac3c18d46de5b4d7d51864a687e69340244ce879eeaedccdb8c",
+    "source_manifest": "manifests/22e1269c5c49dac3c18d46de5b4d7d51864a687e69340244ce879eeaedccdb8c.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-runtime/receipt.json"
+  },
+  {
+    "attempt": "final-runtime-v10",
+    "source_manifest_sha256": "f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8",
+    "source_manifest": "manifests/f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-runtime-v10/receipt.json"
+  },
+  {
+    "attempt": "final-runtime-v11",
+    "source_manifest_sha256": "fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55",
+    "source_manifest": "manifests/fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-runtime-v11/receipt.json"
+  },
+  {
+    "attempt": "final-runtime-v2",
+    "source_manifest_sha256": "2376d96f6d9b06a27148eafef19bbcdfdeaa5a37e2d1f8bbdc1feb4065ec2aae",
+    "source_manifest": "manifests/2376d96f6d9b06a27148eafef19bbcdfdeaa5a37e2d1f8bbdc1feb4065ec2aae.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-runtime-v2/receipt.json"
+  },
+  {
+    "attempt": "final-runtime-v3",
+    "source_manifest_sha256": "67c6c152d76bd24ce184c1c59647c9316edb864a490eefcce811e8f377b8b255",
+    "source_manifest": "manifests/67c6c152d76bd24ce184c1c59647c9316edb864a490eefcce811e8f377b8b255.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-runtime-v3/receipt.json"
+  },
+  {
+    "attempt": "final-runtime-v4",
+    "source_manifest_sha256": "2aa4dde2aff6e3396042c4df8ba651b2d7ea3de27fc235f6b87cd3217222f79b",
+    "source_manifest": "manifests/2aa4dde2aff6e3396042c4df8ba651b2d7ea3de27fc235f6b87cd3217222f79b.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-runtime-v4/receipt.json"
+  },
+  {
+    "attempt": "final-runtime-v5",
+    "source_manifest_sha256": "9c30c449071ced48e6827a65e628f7fff1b2565f38cb0b9c252b575d32a39efe",
+    "source_manifest": "manifests/9c30c449071ced48e6827a65e628f7fff1b2565f38cb0b9c252b575d32a39efe.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-runtime-v5/receipt.json"
+  },
+  {
+    "attempt": "final-runtime-v6",
+    "source_manifest_sha256": "c7c1bafff0819e6f0d50456914a996396b866a2a032643c79368e2a9e1f28af4",
+    "source_manifest": "manifests/c7c1bafff0819e6f0d50456914a996396b866a2a032643c79368e2a9e1f28af4.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-runtime-v6/receipt.json"
+  },
+  {
+    "attempt": "final-runtime-v7",
+    "source_manifest_sha256": "10b98774435179414f4471eb76c505d98ec514cba8e905a136f491b4f349dd79",
+    "source_manifest": "manifests/10b98774435179414f4471eb76c505d98ec514cba8e905a136f491b4f349dd79.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-runtime-v7/receipt.json"
+  },
+  {
+    "attempt": "final-runtime-v8",
+    "source_manifest_sha256": "7e11a255267db6726f28d7f06fe689da8de5b668f0474ca476cb2c63a2285b3a",
+    "source_manifest": "manifests/7e11a255267db6726f28d7f06fe689da8de5b668f0474ca476cb2c63a2285b3a.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/final-runtime-v8/receipt.json"
+  },
+  {
+    "attempt": "host-contracts",
+    "source_manifest_sha256": "f0c8f2b1b281a7d8ea67ee3237e78d183936d3fd0d1bc37768a7271d0d4feb6b",
+    "source_manifest": "manifests/f0c8f2b1b281a7d8ea67ee3237e78d183936d3fd0d1bc37768a7271d0d4feb6b.json.gz",
+    "machine_exit_code": -15,
+    "command_and_exit_receipt": "attempts/host-contracts/receipt.json"
+  },
+  {
+    "attempt": "host-contracts-final",
+    "source_manifest_sha256": "678d324c4eba88087420bac5937786c142e82bb272568dc73d81a1ea084c4331",
+    "source_manifest": "manifests/678d324c4eba88087420bac5937786c142e82bb272568dc73d81a1ea084c4331.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/host-contracts-final/receipt.json"
+  },
+  {
+    "attempt": "host-runtime-v10",
+    "source_manifest_sha256": "2fc72e2c46ffb4515e43a18d48d9ee78c9c5209f9efbeae2e542fc71d1bc152e",
+    "source_manifest": "manifests/2fc72e2c46ffb4515e43a18d48d9ee78c9c5209f9efbeae2e542fc71d1bc152e.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/host-runtime-v10/receipt.json"
+  },
+  {
+    "attempt": "host-runtime-v8",
+    "source_manifest_sha256": "7e11a255267db6726f28d7f06fe689da8de5b668f0474ca476cb2c63a2285b3a",
+    "source_manifest": "manifests/7e11a255267db6726f28d7f06fe689da8de5b668f0474ca476cb2c63a2285b3a.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/host-runtime-v8/receipt.json"
+  },
+  {
+    "attempt": "host-stability-v11",
+    "source_manifest_sha256": "fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55",
+    "source_manifest": "manifests/fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/host-stability-v11/receipt.json"
+  },
+  {
+    "attempt": "mirror-comparison",
+    "source_manifest_sha256": "81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68",
+    "source_manifest": "manifests/81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/mirror-comparison/receipt.json"
+  },
+  {
+    "attempt": "mirror-comparison-v10",
+    "source_manifest_sha256": "f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8",
+    "source_manifest": "manifests/f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/mirror-comparison-v10/receipt.json"
+  },
+  {
+    "attempt": "mirror-comparison-v11",
+    "source_manifest_sha256": "fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55",
+    "source_manifest": "manifests/fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/mirror-comparison-v11/receipt.json"
+  },
+  {
+    "attempt": "mirror-control",
+    "source_manifest_sha256": "81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68",
+    "source_manifest": "manifests/81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/mirror-control/receipt.json"
+  },
+  {
+    "attempt": "mirror-cutter",
+    "source_manifest_sha256": "81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68",
+    "source_manifest": "manifests/81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/mirror-cutter/receipt.json"
+  },
+  {
+    "attempt": "mirror-negative",
+    "source_manifest_sha256": "81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68",
+    "source_manifest": "manifests/81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/mirror-negative/receipt.json"
+  },
+  {
+    "attempt": "mirror-negative-v10",
+    "source_manifest_sha256": "f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8",
+    "source_manifest": "manifests/f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/mirror-negative-v10/receipt.json"
+  },
+  {
+    "attempt": "mirror-negative-v11",
+    "source_manifest_sha256": "fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55",
+    "source_manifest": "manifests/fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/mirror-negative-v11/receipt.json"
+  },
+  {
+    "attempt": "mirror-preparation",
+    "source_manifest_sha256": "d02bf090772f1c3fa9711b681cac0bf4d8926910d507ef2c011f23749cc08bbe",
+    "source_manifest": "manifests/d02bf090772f1c3fa9711b681cac0bf4d8926910d507ef2c011f23749cc08bbe.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/mirror-preparation/receipt.json"
+  },
+  {
+    "attempt": "mirror-rust",
+    "source_manifest_sha256": "81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68",
+    "source_manifest": "manifests/81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/mirror-rust/receipt.json"
+  },
+  {
+    "attempt": "mirror-rust-v10",
+    "source_manifest_sha256": "f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8",
+    "source_manifest": "manifests/f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/mirror-rust-v10/receipt.json"
+  },
+  {
+    "attempt": "mirror-rust-v11",
+    "source_manifest_sha256": "fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55",
+    "source_manifest": "manifests/fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/mirror-rust-v11/receipt.json"
+  },
+  {
+    "attempt": "mirror-talent",
+    "source_manifest_sha256": "81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68",
+    "source_manifest": "manifests/81cfda64cd22874c8588c2f25a1790b0caa0fbb2afa7ae01f1b003b1bad11c68.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/mirror-talent/receipt.json"
+  },
+  {
+    "attempt": "native-01",
+    "source_manifest_sha256": "2376d96f6d9b06a27148eafef19bbcdfdeaa5a37e2d1f8bbdc1feb4065ec2aae",
+    "source_manifest": "manifests/2376d96f6d9b06a27148eafef19bbcdfdeaa5a37e2d1f8bbdc1feb4065ec2aae.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/native-01/receipt.json"
+  },
+  {
+    "attempt": "runner-v10",
+    "source_manifest_sha256": "f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8",
+    "source_manifest": "manifests/f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/runner-v10/receipt.json"
+  },
+  {
+    "attempt": "runner-v11",
+    "source_manifest_sha256": "fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55",
+    "source_manifest": "manifests/fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/runner-v11/receipt.json"
+  },
+  {
+    "attempt": "runner-v8",
+    "source_manifest_sha256": "7e11a255267db6726f28d7f06fe689da8de5b668f0474ca476cb2c63a2285b3a",
+    "source_manifest": "manifests/7e11a255267db6726f28d7f06fe689da8de5b668f0474ca476cb2c63a2285b3a.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/runner-v8/receipt.json"
+  },
+  {
+    "attempt": "runtime-compare-v10",
+    "source_manifest_sha256": "f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8",
+    "source_manifest": "manifests/f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/runtime-compare-v10/receipt.json"
+  },
+  {
+    "attempt": "runtime-compare-v11",
+    "source_manifest_sha256": "fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55",
+    "source_manifest": "manifests/fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/runtime-compare-v11/receipt.json"
+  },
+  {
+    "attempt": "runtime-compare-v8",
+    "source_manifest_sha256": "d02bf090772f1c3fa9711b681cac0bf4d8926910d507ef2c011f23749cc08bbe",
+    "source_manifest": "manifests/d02bf090772f1c3fa9711b681cac0bf4d8926910d507ef2c011f23749cc08bbe.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/runtime-compare-v8/receipt.json"
+  },
+  {
+    "attempt": "runtime-evidence-v10",
+    "source_manifest_sha256": "f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8",
+    "source_manifest": "manifests/f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/runtime-evidence-v10/receipt.json"
+  },
+  {
+    "attempt": "runtime-evidence-v11",
+    "source_manifest_sha256": "fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55",
+    "source_manifest": "manifests/fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/runtime-evidence-v11/receipt.json"
+  },
+  {
+    "attempt": "runtime-evidence-v8",
+    "source_manifest_sha256": "d02bf090772f1c3fa9711b681cac0bf4d8926910d507ef2c011f23749cc08bbe",
+    "source_manifest": "manifests/d02bf090772f1c3fa9711b681cac0bf4d8926910d507ef2c011f23749cc08bbe.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/runtime-evidence-v8/receipt.json"
+  },
+  {
+    "attempt": "runtime-negative-v10",
+    "source_manifest_sha256": "f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8",
+    "source_manifest": "manifests/f5eb9237d02fb9fdd183afd2ec1e450aaaf786d6690302f077a120d9130ea4f8.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/runtime-negative-v10/receipt.json"
+  },
+  {
+    "attempt": "runtime-negative-v11",
+    "source_manifest_sha256": "fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55",
+    "source_manifest": "manifests/fa61550b88997e1ede769318c3844b8b8f8d685a1f04b6f8e14a48287b5cda55.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/runtime-negative-v11/receipt.json"
+  },
+  {
+    "attempt": "runtime-negative-v8",
+    "source_manifest_sha256": "d02bf090772f1c3fa9711b681cac0bf4d8926910d507ef2c011f23749cc08bbe",
+    "source_manifest": "manifests/d02bf090772f1c3fa9711b681cac0bf4d8926910d507ef2c011f23749cc08bbe.json.gz",
+    "machine_exit_code": 0,
+    "command_and_exit_receipt": "attempts/runtime-negative-v8/receipt.json"
+  }
+]

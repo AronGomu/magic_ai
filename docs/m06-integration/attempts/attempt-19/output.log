@@ -1,0 +1,21 @@
+   Compiling mtg-core v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-core)
+   Compiling mtg-replay v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-replay)
+   Compiling mtg-cards v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-cards)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.46s
+     Running tests/m06_runtime.rs (target/debug/deps/m06_runtime-c5d0f41a747de178)
+
+running 1 test
+
+thread 'paid_runtime_layers_both_observations_and_ordinary_replay' (1052012) panicked at crates/mtg-replay/tests/m06_runtime.rs:12:51:
+called `Result::unwrap()` on an `Err` value: "rules scenario must assert a result"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test paid_runtime_layers_both_observations_and_ordinary_replay ... FAILED
+
+failures:
+
+failures:
+    paid_runtime_layers_both_observations_and_ordinary_replay
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+error: test failed, to rerun pass `-p mtg-replay --test m06_runtime`

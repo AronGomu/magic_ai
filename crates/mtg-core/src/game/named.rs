@@ -37,7 +37,9 @@ pub(super) fn restrictions(defs: &Definitions, s: &Snapshot) -> Vec<NamedCardRes
     s.state
         .objects
         .values()
-        .filter(|o| o.zone == Zone::Battlefield)
+        .filter(|o| {
+            o.zone == Zone::Battlefield && continuous::printed_abilities(defs, &s.state, o.id)
+        })
         .flat_map(|o| {
             defs[&o.card]
                 .static_abilities()
@@ -85,7 +87,13 @@ pub(super) fn spell_cost(
     base: &ManaCost,
 ) -> Result<ManaCost, Error> {
     let object = s.state.objects.get(&spell).ok_or(Error::Object)?;
-    spell_cost_with_restrictions(&object.card, base, &restrictions(defs, s))
+    spell_cost_with_restrictions(
+        &continuous::current(defs, &s.state, spell)
+            .map(|v| v.name)
+            .unwrap_or_else(|| object.card.clone()),
+        base,
+        &restrictions(defs, s),
+    )
 }
 
 pub fn nonmana_activation_restricted(name: &str, rules: &[NamedCardRestriction]) -> bool {
@@ -98,7 +106,9 @@ pub(super) fn require_nonmana_activation(
     source: ObjectId,
 ) -> Result<(), Error> {
     let object = s.state.objects.get(&source).ok_or(Error::Object)?;
-    if nonmana_activation_restricted(&object.card, &restrictions(defs, s)) {
+    if !continuous::printed_abilities(defs, &s.state, source)
+        || nonmana_activation_restricted(&object.card, &restrictions(defs, s))
+    {
         return Err(Error::IllegalObject);
     }
     Ok(())

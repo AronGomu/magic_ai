@@ -90,10 +90,13 @@ fn complete(human: Player, perturb: bool) -> (Vec<u8>, usize) {
         .unwrap();
     game.schema = 41;
     let error = matches::verify(&legacy, &defs).unwrap_err();
-    assert!(error.contains("schema 41") && error.contains("expected 42"));
+    assert!(
+        error.contains("schema 41")
+            && error.contains(&format!("expected {}", mtg_replay::rules::SCHEMA_VERSION))
+    );
     for event in &recording.events {
         if let matches::Event::Game(game) = event {
-            assert_eq!(game.schema, 42);
+            assert_eq!(game.schema, mtg_replay::rules::SCHEMA_VERSION);
         }
     }
     (serde_json::to_vec(recording).unwrap(), restricted)

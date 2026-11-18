@@ -41,10 +41,18 @@ fn groups(defs: &Definitions, s: &Snapshot) -> Vec<LegendPrompt> {
     for actor in [s.active, s.active.opponent()] {
         let mut names: BTreeMap<String, Vec<ObjectId>> = BTreeMap::new();
         for object in s.state.objects.values().filter(|o| {
-            o.zone == Zone::Battlefield && o.controller == actor && defs.is_legendary(&o.card)
+            o.zone == Zone::Battlefield
+                && o.controller == actor
+                && continuous::current(defs, &s.state, o.id)
+                    .map(|v| v.supertypes.contains("Legendary"))
+                    .unwrap_or_else(|| defs.is_legendary(&o.card))
         }) {
             names
-                .entry(object.card.clone())
+                .entry(
+                    continuous::current(defs, &s.state, object.id)
+                        .map(|v| v.name)
+                        .unwrap_or_else(|| object.card.clone()),
+                )
                 .or_default()
                 .push(object.id);
         }
@@ -96,6 +104,7 @@ pub(super) fn state_based_actions(
     }
     let mut changed = siege::repair_protectors(defs, s);
     loop {
+        continuous::refresh(defs, s)?;
         let groups = groups(defs, s);
         if !groups.is_empty() && kept.is_none() {
             s.legends = Some(Pending {

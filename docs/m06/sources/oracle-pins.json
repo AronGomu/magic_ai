@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Invasion of Belenon",
+    "url": "https://api.scryfall.com/cards/named?exact=Invasion+of+Belenon",
+    "error": "HTTP Error 400: Bad Request"
+  },
+  {
+    "name": "Gideon Jura",
+    "url": "https://api.scryfall.com/cards/named?exact=Gideon+Jura",
+    "error": "HTTP Error 400: Bad Request"
+  }
+]

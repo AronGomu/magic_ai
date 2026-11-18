@@ -33,7 +33,7 @@ fn m02_replays_grant_counter_failure_and_ordinary_damage_and_rejects_tampering()
         serde_json::from_str(include_str!("../../../fixtures/m02/grantAboveCounter.json")).unwrap();
     let defs = definitions();
     let recording = rules::execute(&case, &defs).unwrap();
-    assert_eq!(recording.schema, 42);
+    assert_eq!(recording.schema, mtg_replay::rules::SCHEMA_VERSION);
     assert_eq!(rules::execute(&case, &defs).unwrap(), recording);
     rules::verify(&recording, &defs).unwrap();
     let checkpoint = &recording.checkpoints[7];
@@ -57,7 +57,7 @@ fn m02_replays_grant_counter_failure_and_ordinary_damage_and_rejects_tampering()
     let legacy: serde_json::Value =
         serde_json::from_str(include_str!("../../../fixtures/m02/priorM01Identity.json")).unwrap();
     changed.engine_source_hash = legacy["engine_source_hash"].as_str().unwrap().into();
-    assert_eq!(changed.schema, 42);
+    assert_eq!(changed.schema, mtg_replay::rules::SCHEMA_VERSION);
     assert_eq!(changed.content_hash, recording.content_hash);
     assert_ne!(changed.engine_source_hash, recording.engine_source_hash);
     assert_eq!(
@@ -96,9 +96,9 @@ fn m02_rejects_actual_prior_schema42_recording_when_supplied() {
                     identity["engine_source_hash"].as_str().unwrap()
                 );
                 let error = rules::verify(&recording, &definitions()).unwrap_err();
-                assert_eq!(
-                    error,
-                    "incompatible rules recording version, engine source, or content"
+                assert!(
+                    error.contains("schema 42")
+                        && error.contains(&format!("expected {}", rules::SCHEMA_VERSION))
                 );
                 count += 1;
             }

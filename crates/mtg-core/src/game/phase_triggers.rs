@@ -29,7 +29,11 @@ pub(super) fn detect(defs: &Definitions, s: &mut Snapshot, event: PhaseEvent) ->
         .state
         .objects
         .values()
-        .filter(|o| o.zone == Zone::Battlefield && o.controller == s.active)
+        .filter(|o| {
+            o.zone == Zone::Battlefield
+                && o.controller == s.active
+                && continuous::printed_abilities(defs, &s.state, o.id)
+        })
         .flat_map(|o| {
             defs.phase_watchers(&o.card)
                 .iter()

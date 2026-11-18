@@ -1,0 +1,142 @@
+{
+  "players": [
+    {
+      "life": 20,
+      "hand": [],
+      "graveyard": [
+        "Lightning Bolt"
+      ],
+      "battlefield": [
+        "Island|true",
+        "Island|true",
+        "Island|true",
+        "Island|true",
+        "Island|true",
+        "Island|true",
+        "Island|true",
+        "Island|true",
+        "Island|true",
+        "Island|true",
+        "Mishra\u0027s Bauble|false",
+        "Mountain|true",
+        "Otter Token|false",
+        "Stormchaser\u0027s Talent|false"
+      ],
+      "creatures": [
+        "Otter Token|2|2|0"
+      ],
+      "tokens": [
+        "Otter Token"
+      ],
+      "levels": [
+        "Stormchaser\u0027s Talent|3"
+      ]
+    },
+    {
+      "life": 17,
+      "hand": [],
+      "graveyard": [],
+      "battlefield": [],
+      "creatures": [],
+      "tokens": [],
+      "levels": []
+    }
+  ],
+  "library_sizes": [
+    0,
+    0
+  ],
+  "stack_size": 0,
+  "scenario": "talentLevelThree",
+  "after_activation": {
+    "players": [
+      {
+        "life": 20,
+        "hand": [
+          "Lightning Bolt",
+          "Mishra\u0027s Bauble"
+        ],
+        "graveyard": [],
+        "battlefield": [
+          "Island|false",
+          "Island|false",
+          "Island|false",
+          "Island|false",
+          "Island|false",
+          "Island|false",
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Mountain|false",
+          "Stormchaser\u0027s Talent|false"
+        ],
+        "creatures": [],
+        "tokens": [],
+        "levels": [
+          "Stormchaser\u0027s Talent|1"
+        ]
+      },
+      {
+        "life": 20,
+        "hand": [],
+        "graveyard": [],
+        "battlefield": [],
+        "creatures": [],
+        "tokens": [],
+        "levels": []
+      }
+    ],
+    "library_sizes": [
+      0,
+      0
+    ],
+    "stack_size": 1
+  },
+  "after_level_two": {
+    "players": [
+      {
+        "life": 20,
+        "hand": [
+          "Lightning Bolt",
+          "Mishra\u0027s Bauble"
+        ],
+        "graveyard": [],
+        "battlefield": [
+          "Island|false",
+          "Island|false",
+          "Island|false",
+          "Island|false",
+          "Island|false",
+          "Island|false",
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Island|true",
+          "Mountain|false",
+          "Stormchaser\u0027s Talent|false"
+        ],
+        "creatures": [],
+        "tokens": [],
+        "levels": [
+          "Stormchaser\u0027s Talent|2"
+        ]
+      },
+      {
+        "life": 20,
+        "hand": [],
+        "graveyard": [],
+        "battlefield": [],
+        "creatures": [],
+        "tokens": [],
+        "levels": []
+      }
+    ],
+    "library_sizes": [
+      0,
+      0
+    ],
+    "stack_size": 0
+  },
+  "target_request": null
+}

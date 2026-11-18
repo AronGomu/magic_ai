@@ -1,0 +1,9 @@
+   Compiling mtg-core v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-core)
+error[E0425]: cannot find value `spell` in this scope
+   --> crates/mtg-core/src/game/turns.rs:538:60
+    |
+538 |                     && continuous::current(defs, &s.state, spell)
+    |                                                            ^^^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `mtg-core` (lib test) due to 1 previous error

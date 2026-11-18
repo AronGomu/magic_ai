@@ -1,0 +1,35 @@
+{
+  "command": [
+    "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn",
+    "-B",
+    "-ntp",
+    "-o",
+    "-Dmaven.repo.local=/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration/mirrors/m2",
+    "-pl",
+    "Mage.Tests",
+    "-am",
+    "-Dtest=MagicAiCutterAdapterTest",
+    "-Dsurefire.failIfNoSpecifiedTests=false",
+    "-Djava.awt.headless=true",
+    "-Dmagicai.scenarios=/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration/mirrors/runs/cutter/inputs",
+    "-Dmagicai.output=/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration/mirrors/runs/cutter/results",
+    "test"
+  ],
+  "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/artifacts/m06-integration/mirrors/xmage",
+  "started_at": 1794947874.2621434,
+  "inputs": {
+    "cutterAttach.json": "6ea55aa662eb368a4df228ffb2bb192f464b207b8321a22c2181d04bf74ea12a",
+    "cutterBounceToken.json": "00a6bc0e1e2b35d63f020d569d9cb14064232c78c1245e684454dc9cc54983f7",
+    "cutterDecline.json": "67fe1d026652e74c8f0f9a2768acc3eff9c3cad082970dd8fff5df1596c00590",
+    "cutterEquip.json": "9be6c99c57e574877a071eb859b27be40c424cab5f4901dc4f27add8e862aa26",
+    "cutterProwess.json": "e1cb86ed53dda2bb975733a83670f64eccff84d2183c664230b4600f8cae1a8f",
+    "cutterStifled.json": "1d9417f5823c2cab7b582b0636a23173a59d71e1eb62160ae3716ce8e472c316"
+  },
+  "pin": {
+    "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d"
+  },
+  "source_manifest_sha256": "de702130e3d6d3ad8f5e782d63094f36eff3fa678066d8f9d467e0b9372c314a",
+  "dependency_manifest_sha256": "521ad542d5ad3f55a543dac6576516dd67f679b5aebf7e429dcdecfd15aee92f",
+  "toolchain_manifest_sha256": "fac71c5a707376ca57c34cb3e692fae1a3196dbced51a7d58c7fb3233b5a9398"
+}

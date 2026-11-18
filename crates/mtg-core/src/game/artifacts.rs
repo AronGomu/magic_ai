@@ -20,7 +20,11 @@ fn ability<'a>(
         return Err(Error::Timing);
     }
     let object = s.state.objects.get(&source).ok_or(Error::Object)?;
-    if object.zone != Zone::Battlefield || object.controller != actor || object.tapped {
+    if object.zone != Zone::Battlefield
+        || object.controller != actor
+        || object.tapped
+        || !continuous::tap_ready(defs, s, source)
+    {
         return Err(Error::IllegalObject);
     }
     let Definition::Artifact {

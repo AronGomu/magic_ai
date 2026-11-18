@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools",
+    "-p",
+    "test_m01_source_manifest.py"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794973833.807077,
+  "source_manifest_sha256": "fb971273c622c5de051e80f9fe7c4fb2961b3f57ea3b07e0bdbcf83229c4fc9f",
+  "log_sha256": "64c0d05846a892805230c3c008d74072cc915ae42176d6cb416f1a2e82ed2e76",
+  "binaries": {}
+}

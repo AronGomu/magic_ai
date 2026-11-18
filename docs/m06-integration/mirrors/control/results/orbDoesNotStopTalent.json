@@ -1,0 +1,77 @@
+{
+  "players": [
+    {
+      "life": 20,
+      "exile": [],
+      "hand": [],
+      "graveyard": [],
+      "battlefield": [
+        "Island|true",
+        "Otter Token|false",
+        "Stormchaser\u0027s Talent|false"
+      ],
+      "creatures": [
+        "Otter Token|1|1|0"
+      ]
+    },
+    {
+      "life": 20,
+      "exile": [],
+      "hand": [],
+      "graveyard": [],
+      "battlefield": [
+        "Torpor Orb|false"
+      ],
+      "creatures": []
+    }
+  ],
+  "library_sizes": [
+    0,
+    0
+  ],
+  "stack_size": 0,
+  "permanent_owners": [
+    "Island|One|One",
+    "Otter Token|One|One",
+    "Stormchaser\u0027s Talent|One|One",
+    "Torpor Orb|Two|Two"
+  ],
+  "scenario": "orbDoesNotStopTalent",
+  "after_entry": {
+    "players": [
+      {
+        "life": 20,
+        "exile": [],
+        "hand": [],
+        "graveyard": [],
+        "battlefield": [
+          "Island|true",
+          "Stormchaser\u0027s Talent|false"
+        ],
+        "creatures": []
+      },
+      {
+        "life": 20,
+        "exile": [],
+        "hand": [],
+        "graveyard": [],
+        "battlefield": [
+          "Torpor Orb|false"
+        ],
+        "creatures": []
+      }
+    ],
+    "library_sizes": [
+      0,
+      0
+    ],
+    "stack_size": 1,
+    "permanent_owners": [
+      "Island|One|One",
+      "Stormchaser\u0027s Talent|One|One",
+      "Torpor Orb|Two|Two"
+    ]
+  },
+  "nonempty_target_request": null,
+  "outcome": "Active"
+}

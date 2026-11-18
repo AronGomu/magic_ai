@@ -43,8 +43,7 @@ pub(super) fn artifacts_and_enchantments(
         .values()
         .filter(|o| {
             o.zone == Zone::Battlefield
-                && defs[&o.card]
-                    .card_types()
+                && continuous::types(defs, &s.state, o.id)
                     .iter()
                     .any(|t| matches!(t, CardType::Artifact | CardType::Enchantment))
         })

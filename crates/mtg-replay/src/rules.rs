@@ -10,7 +10,7 @@ use mtg_core::{
 };
 use serde::{Deserialize, Serialize};
 
-pub const SCHEMA_VERSION: u32 = 42;
+pub const SCHEMA_VERSION: u32 = 43;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Decision {
@@ -106,6 +106,8 @@ pub fn engine_source_hash() -> String {
         &[
             include_str!("../../mtg-core/src/lib.rs"),
             include_str!("../../mtg-core/src/game.rs"),
+            include_str!("../../mtg-core/src/game/layers.rs"),
+            include_str!("../../mtg-core/src/game/continuous.rs"),
             include_str!("../../mtg-core/src/game/zones.rs"),
             include_str!("../../mtg-core/src/game/definitions.rs"),
             include_str!("../../mtg-core/src/game/destruction.rs"),
@@ -355,7 +357,7 @@ fn check(case: &Case, index: usize, game: &Game<'_>) -> Result<(), String> {
 pub fn verify(recording: &Recording, definitions: &Definitions) -> Result<(), String> {
     if recording.schema != SCHEMA_VERSION {
         return Err(format!(
-            "incompatible rules recording schema {}; expected {} (schema-41 evidence requires its frozen verifier)",
+            "incompatible rules recording schema {}; expected {} (schema-42 and earlier evidence requires its frozen verifier)",
             recording.schema, SCHEMA_VERSION
         ));
     }

@@ -32,12 +32,9 @@ pub(super) fn card_drawn(
         false
     };
     let mut detected = vec![];
-    for source in s
-        .state
-        .objects
-        .values()
-        .filter(|o| o.zone == Zone::Battlefield)
-    {
+    for source in s.state.objects.values().filter(|o| {
+        o.zone == Zone::Battlefield && continuous::printed_abilities(defs, &s.state, o.id)
+    }) {
         let watchers = match &defs[&source.card] {
             Definition::Creature { abilities, .. }
             | Definition::TokenCreature { abilities, .. } => &abilities.draw_watchers,

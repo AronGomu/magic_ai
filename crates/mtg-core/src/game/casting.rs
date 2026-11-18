@@ -124,7 +124,7 @@ pub(super) fn alternative_prompt(
                     o.id != spell
                         && o.zone == Zone::Hand
                         && o.owner == actor
-                        && defs[&o.card].colors().contains(color)
+                        && continuous::colors(defs, &s.state, o.id).contains(color)
                 })
                 .map(|o| o.id)
                 .collect();
@@ -142,7 +142,7 @@ pub(super) fn alternative_prompt(
                 .filter(|o| {
                     o.zone == Zone::Battlefield
                         && o.controller == actor
-                        && lands::matches_types(&defs[&o.card], &types)
+                        && lands::matches_current(defs, &s.state, o.id, &types)
                 })
                 .map(|o| o.id)
                 .collect();

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Gilded Drake",
+    "url": "https://api.scryfall.com/cards/named?exact=Gilded%20Drake",
+    "file": "Gilded-Drake.json",
+    "oracle_id": "7f06c098-6482-4bf3-a9a1-110d6d5b5703",
+    "sha256": "0c84c984277c250f3690ea751f0bf5b66d6d1742dfd925ed741b7fb30121c9cd",
+    "retrieved_at": "2026-11-17T20:33:34.539456+00:00"
+  },
+  {
+    "name": "Torpor Orb",
+    "url": "https://api.scryfall.com/cards/named?exact=Torpor%20Orb",
+    "file": "Torpor-Orb.json",
+    "oracle_id": "97326cad-b13c-4e52-82ce-850a39e5ff08",
+    "sha256": "9b00659c88c04c513410d1a3a1e205d336ee84b6394a825164d7001d7168d5ba",
+    "retrieved_at": "2026-11-17T20:33:34.972533+00:00"
+  },
+  {
+    "name": "Stormchaser's Talent",
+    "url": "https://api.scryfall.com/cards/named?exact=Stormchaser%27s%20Talent",
+    "file": "Stormchasers-Talent.json",
+    "oracle_id": "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+    "sha256": "be927a75c860e21525fd480c73dbd06807b462ba2a63c6e0f5340ff49175fd51",
+    "retrieved_at": "2026-11-17T20:33:35.415806+00:00"
+  },
+  {
+    "name": "Cori-Steel Cutter",
+    "url": "https://api.scryfall.com/cards/named?exact=Cori-Steel%20Cutter",
+    "file": "Cori-Steel-Cutter.json",
+    "oracle_id": "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+    "sha256": "cbdb0677545697f40cf6a968c149cea8add9eae7accefd035625f595141be1bd",
+    "retrieved_at": "2026-11-17T20:33:36.093215+00:00"
+  }
+]

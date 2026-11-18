@@ -1,0 +1,46 @@
+   Compiling mtg-desktop v0.1.0 (/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6/crates/mtg-desktop)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.72s
+     Running tests/live.rs (target/debug/deps/live-0ccffe5f7de0fd1c)
+
+running 4 tests
+test human_choice_cancellation_clears_input_and_new_session_uses_its_own_revision ... ok
+test waits_do_not_republish_and_invalid_commands_and_cancellation_never_save_a_match ... ok
+test complete_worker_matches_preserve_bot_choices_and_export_without_overwriting has been running for over 60 seconds
+test rejected_live_inputs_and_inspection_preserve_the_complete_verified_recording has been running for over 60 seconds
+test complete_worker_matches_preserve_bot_choices_and_export_without_overwriting ... ok
+test rejected_live_inputs_and_inspection_preserve_the_complete_verified_recording ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 113.48s
+
+     Running tests/process_shutdown.rs (target/debug/deps/process_shutdown-2439c3175e592b63)
+
+running 1 test
+test closing_application_reaps_live_child_after_view_drop ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+     Running tests/replay.rs (target/debug/deps/replay-65770f56f79420da)
+
+running 9 tests
+test inspector_and_perspective_never_change_policy_inputs_or_decisions ... ok
+test navigation_preserves_opening_history_and_distinguishes_end_from_game_result ... ok
+test hidden_resolution_choices_require_the_actor_or_explicit_inspection ... ok
+test diagnostic_binary_verifies_before_output_and_requires_explicit_inspection ... ok
+test replacement_and_opening_choices_are_visible_only_to_their_actor ... ok
+test loading_rejects_incompatible_corrupt_truncated_and_forged_evidence ... ok
+test every_shared_scenario_navigates_with_exact_actor_views_and_prompts ... ok
+test full_match_navigation_retains_scores_private_proposals_and_all_game_checkpoints ... ok
+test featured_registered_seventy_five_match_replays_through_the_presentation_interface ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 51.98s
+
+     Running tests/selection.rs (target/debug/deps/selection-6c2a286bfe824bf5)
+
+running 4 tests
+test loader_rejects_raw_metadata_bad_files_and_inapplicable_sideboard_plans ... ok
+test imports_reject_syntax_illegal_unsupported_unknown_and_missing_runtime_cards ... ok
+test development_is_explicit_and_rejects_invalid_fixtures_before_start ... ok
+test validated_inputs_are_frozen_and_human_seat_and_bot_plan_are_preserved ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+

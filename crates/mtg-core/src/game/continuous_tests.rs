@@ -1,0 +1,723 @@
+use super::*;
+use Player::{One as A, Two as B};
+fn creature() -> Definition {
+    Definition::Creature {
+        cost: Default::default(),
+        additional_types: Default::default(),
+        keywords: Default::default(),
+        abilities: Default::default(),
+        stats: Stats::Fixed {
+            power: 2,
+            toughness: 2,
+        },
+    }
+}
+fn enchant() -> Definition {
+    Definition::Enchantment {
+        static_abilities: Default::default(),
+        cost: Default::default(),
+        enter_triggers: vec![],
+        cast_triggers: vec![],
+    }
+}
+fn targeted(changes: Vec<Change>, duration: Duration) -> Definition {
+    Definition::TargetedSpell {
+        cost: Default::default(),
+        timing: SpellTiming::Instant,
+        effect: Effect::ChangeCharacteristics {
+            target_type: None,
+            changes,
+            duration,
+        },
+    }
+}
+fn setup(objects: Vec<(&str, Player, Zone)>) -> Setup {
+    Setup {
+        active: A,
+        life: [20; 2],
+        objects: objects
+            .into_iter()
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .chain([A, B].into_iter().map(|owner| SetupObject {
+                card: "Island".into(),
+                owner,
+                zone: Zone::Library,
+            }))
+            .collect(),
+    }
+}
+fn pair(g: &mut Game<'_>) {
+    for _ in 0..2 {
+        g.act(g.decision_actor().unwrap(), &Action::Pass).unwrap();
+    }
+}
+fn cast(g: &mut Game<'_>, id: u64, target: Option<u64>) {
+    let actor = g.decision_actor().unwrap();
+    let action = match target {
+        Some(id2) => Action::Cast {
+            spell: ObjectId(id),
+            target: Target::Object(ObjectId(id2)),
+            payment: [0; 6],
+        },
+        None => Action::CastSpell {
+            spell: ObjectId(id),
+            payment: [0; 6],
+        },
+    };
+    g.act(actor, &action).unwrap();
+    pair(g);
+}
+fn defs() -> Definitions {
+    Definitions::from([
+        ("Island".into(), Definition::BasicLand { mana: Mana::Blue }),
+        ("body".into(), creature()),
+        ("first".into(), enchant()),
+        ("second".into(), enchant()),
+        (
+            "erase".into(),
+            targeted(vec![Change::RemoveAbilities], Duration::UntilCleanup),
+        ),
+        (
+            "flight".into(),
+            targeted(
+                vec![Change::Ability("Flying".into())],
+                Duration::UntilCleanup,
+            ),
+        ),
+        (
+            "bounce".into(),
+            Definition::TargetedSpell {
+                cost: Default::default(),
+                timing: SpellTiming::Instant,
+                effect: Effect::ReturnNonlandPermanentAndDrawIfControlled,
+            },
+        ),
+    ])
+}
+#[test]
+fn runtime_discovers_type_dependency_in_both_timestamp_orders() {
+    for reverse in [false, true] {
+        let mut defs = defs();
+        defs.set_continuous_effects(
+            "first",
+            vec![StaticEffect {
+                selection: Selection::Matching {
+                    zone: Zone::Battlefield,
+                    card_type: Some(CardType::Artifact),
+                    color: None,
+                    controller: None,
+                },
+                changes: vec![
+                    Change::AddTypesAndSubtypes {
+                        types: [CardType::Creature].into(),
+                        subtypes: Default::default(),
+                    },
+                    Change::BaseStats(3, 3),
+                ],
+            }],
+        )
+        .unwrap();
+        defs.set_continuous_effects(
+            "second",
+            vec![StaticEffect {
+                selection: Selection::Matching {
+                    zone: Zone::Battlefield,
+                    card_type: Some(CardType::Land),
+                    color: None,
+                    controller: None,
+                },
+                changes: vec![Change::Types {
+                    add: [CardType::Artifact].into(),
+                    remove: Default::default(),
+                }],
+            }],
+        )
+        .unwrap();
+        let mut g = Game::with_turns(
+            &defs,
+            &setup(vec![
+                ("Island", A, Zone::Battlefield),
+                ("first", A, Zone::Hand),
+                ("second", A, Zone::Hand),
+            ]),
+        )
+        .unwrap();
+        for id in if reverse { [3, 2] } else { [2, 3] } {
+            cast(&mut g, id, None);
+        }
+        for actor in [A, B] {
+            let v = g.observe(actor);
+            let land = &v.characteristics[&ObjectId(1)];
+            assert!(land.types.contains(&CardType::Artifact));
+            assert!(land.types.contains(&CardType::Creature));
+            assert_eq!(land.stats, Some((3, 3)));
+        }
+        // No semantic dependency or timestamp was supplied by the test/caller.
+        let restored: Snapshot =
+            serde_json::from_slice(&serde_json::to_vec(g.snapshot()).unwrap()).unwrap();
+        let mut restored = Game {
+            definitions: &defs,
+            snapshot: restored,
+        };
+        assert_eq!(restored.observe(A), g.observe(A));
+        restored.act(A, &Action::Pass).unwrap();
+        g.act(A, &Action::Pass).unwrap();
+        assert_eq!(restored.snapshot(), g.snapshot());
+    }
+}
+#[test]
+fn runtime_removes_static_ability_then_reapplies_resolving_grant() {
+    let mut defs = defs();
+    defs.set_continuous_effects(
+        "first",
+        vec![StaticEffect {
+            selection: Selection::CreaturesYouControl,
+            changes: vec![Change::Ability("Flying".into())],
+        }],
+    )
+    .unwrap();
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(vec![
+            ("body", A, Zone::Battlefield),
+            ("first", A, Zone::Battlefield),
+            ("erase", A, Zone::Hand),
+            ("flight", A, Zone::Hand),
+        ]),
+    )
+    .unwrap();
+    assert!(characteristics::has_keyword(
+        &defs,
+        &g.snapshot.state,
+        ObjectId(1),
+        Keyword::Flying
+    ));
+    cast(&mut g, 3, Some(2));
+    assert!(!characteristics::has_keyword(
+        &defs,
+        &g.snapshot.state,
+        ObjectId(1),
+        Keyword::Flying
+    ));
+    cast(&mut g, 4, Some(1));
+    assert!(
+        g.observe(A).characteristics[&ObjectId(1)]
+            .abilities
+            .contains("Flying")
+    );
+}
+#[test]
+fn source_lifetime_control_reverts_and_never_restores_readiness() {
+    let mut defs = defs();
+    defs.set_continuous_effects(
+        "first",
+        vec![StaticEffect {
+            selection: Selection::Matching {
+                zone: Zone::Battlefield,
+                card_type: Some(CardType::Creature),
+                color: None,
+                controller: None,
+            },
+            changes: vec![Change::Control(B)],
+        }],
+    )
+    .unwrap();
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(vec![
+            ("body", A, Zone::Battlefield),
+            ("first", A, Zone::Hand),
+            ("bounce", A, Zone::Hand),
+        ]),
+    )
+    .unwrap();
+    assert!(
+        g.snapshot
+            .turn
+            .as_ref()
+            .unwrap()
+            .ready
+            .contains(&ObjectId(1))
+    );
+    cast(&mut g, 2, None);
+    let source = g
+        .snapshot
+        .state
+        .objects
+        .values()
+        .find(|o| o.card == "first")
+        .unwrap()
+        .id;
+    assert_eq!(g.snapshot.state.objects[&ObjectId(1)].controller, B);
+    assert!(g.snapshot.tap_unready.contains(&ObjectId(1)));
+    cast(&mut g, 3, Some(source.0));
+    assert_eq!(g.snapshot.state.objects[&ObjectId(1)].controller, A);
+    assert!(
+        !g.snapshot
+            .turn
+            .as_ref()
+            .unwrap()
+            .ready
+            .contains(&ObjectId(1))
+    );
+    assert!(g.snapshot.tap_unready.contains(&ObjectId(1)));
+    assert!(!g.snapshot.state.objects.contains_key(&source));
+    // Returning the source is a fresh identity and receives fresh static timestamps.
+    let returned = g
+        .snapshot
+        .state
+        .objects
+        .values()
+        .find(|o| o.card == "first")
+        .unwrap()
+        .id;
+    cast(&mut g, returned.0, None);
+    assert_eq!(g.snapshot.state.objects[&ObjectId(1)].controller, B);
+}
+#[test]
+fn invalid_keyword_is_an_atomic_resolution_failure() {
+    let mut defs = defs();
+    defs.insert(
+        "bad".into(),
+        targeted(
+            vec![Change::Ability("invented ability".into())],
+            Duration::UntilCleanup,
+        ),
+    );
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(vec![("body", A, Zone::Battlefield), ("bad", A, Zone::Hand)]),
+    )
+    .unwrap();
+    g.act(
+        A,
+        &Action::Cast {
+            spell: ObjectId(2),
+            target: Target::Object(ObjectId(1)),
+            payment: [0; 6],
+        },
+    )
+    .unwrap();
+    g.act(g.decision_actor().unwrap(), &Action::Pass).unwrap();
+    let before = g.snapshot().clone();
+    assert!(g.act(g.decision_actor().unwrap(), &Action::Pass).is_err());
+    assert_eq!(g.snapshot(), &before);
+}
+
+#[test]
+fn runtime_clock_exhaustion_rolls_back_resolution() {
+    let defs = defs();
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(vec![
+            ("body", A, Zone::Battlefield),
+            ("flight", A, Zone::Hand),
+        ]),
+    )
+    .unwrap();
+    g.act(
+        A,
+        &Action::Cast {
+            spell: ObjectId(2),
+            target: Target::Object(ObjectId(1)),
+            payment: [0; 6],
+        },
+    )
+    .unwrap();
+    g.act(g.decision_actor().unwrap(), &Action::Pass).unwrap();
+    g.snapshot.state.layers.clock = u64::MAX;
+    let before = g.snapshot().clone();
+    assert_eq!(
+        g.act(g.decision_actor().unwrap(), &Action::Pass),
+        Err(Error::Capacity)
+    );
+    assert_eq!(g.snapshot(), &before);
+}
+
+#[test]
+fn graveyard_type_layers_feed_delirium_and_flow_state_conditions() {
+    let mut defs = defs();
+    defs.insert(
+        "delirious".into(),
+        Definition::Creature {
+            cost: Default::default(),
+            additional_types: Default::default(),
+            stats: Stats::Fixed {
+                power: 1,
+                toughness: 1,
+            },
+            keywords: Default::default(),
+            abilities: CreatureAbilities {
+                conditional: Some(ConditionalCreatureEffect {
+                    condition: Condition::ControllerGraveyardCardTypes { minimum: 4 },
+                    power: 2,
+                    toughness: 2,
+                    keywords: [Keyword::Flying].into(),
+                    attacks_if_able: true,
+                }),
+                ..Default::default()
+            },
+        },
+    );
+    defs.set_continuous_effects(
+        "first",
+        vec![StaticEffect {
+            selection: Selection::Matching {
+                zone: Zone::Graveyard,
+                card_type: Some(CardType::Land),
+                color: None,
+                controller: None,
+            },
+            changes: vec![Change::Types {
+                add: [CardType::Instant, CardType::Sorcery, CardType::Artifact].into(),
+                remove: Default::default(),
+            }],
+        }],
+    )
+    .unwrap();
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(vec![
+            ("delirious", A, Zone::Battlefield),
+            ("Island", A, Zone::Graveyard),
+            ("first", A, Zone::Hand),
+            ("erase", A, Zone::Hand),
+        ]),
+    )
+    .unwrap();
+    let flow = Condition::ControllerGraveyardContains {
+        types: [CardType::Instant, CardType::Sorcery].into(),
+    };
+    assert!(!flow.evaluate(&defs, &g.snapshot.state, A));
+    assert_eq!(
+        characteristics::creature_stats(&defs, &g.snapshot.state, ObjectId(1)),
+        Some((1, 1))
+    );
+    cast(&mut g, 3, None);
+    assert!(flow.evaluate(&defs, &g.snapshot.state, A));
+    for actor in [A, B] {
+        assert_eq!(
+            g.observe(actor).characteristics[&ObjectId(1)].stats,
+            Some((3, 3))
+        );
+    }
+    assert!(characteristics::must_attack(
+        &defs,
+        &g.snapshot.state,
+        ObjectId(1)
+    ));
+    cast(&mut g, 4, Some(1));
+    assert_eq!(
+        characteristics::creature_stats(&defs, &g.snapshot.state, ObjectId(1)),
+        Some((1, 1))
+    );
+    assert!(!characteristics::must_attack(
+        &defs,
+        &g.snapshot.state,
+        ObjectId(1)
+    ));
+}
+
+#[test]
+fn removing_supported_graveyard_cda_uses_zero_for_star() {
+    let mut defs = defs();
+    defs.insert(
+        "star".into(),
+        Definition::Creature {
+            cost: Default::default(),
+            additional_types: Default::default(),
+            stats: Stats::GraveyardCardTypes {
+                power_offset: 0,
+                toughness_offset: 1,
+            },
+            keywords: Default::default(),
+            abilities: Default::default(),
+        },
+    );
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(vec![
+            ("star", A, Zone::Battlefield),
+            ("Island", A, Zone::Graveyard),
+            ("erase", A, Zone::Hand),
+        ]),
+    )
+    .unwrap();
+    assert_eq!(
+        g.observe(A).characteristics[&ObjectId(1)].stats,
+        Some((1, 2))
+    );
+    cast(&mut g, 3, Some(1));
+    for actor in [A, B] {
+        assert_eq!(
+            g.observe(actor).characteristics[&ObjectId(1)].stats,
+            Some((0, 1))
+        );
+    }
+}
+
+#[test]
+fn dependency_probes_do_not_apply_a_hypothetical_overflowing_stat_order() {
+    let mut defs = defs();
+    for (name, changes) in [
+        ("set", vec![Change::BaseStats(i32::MAX, i32::MAX)]),
+        ("down", vec![Change::ModifyStats(-1, -1)]),
+        ("up", vec![Change::ModifyStats(1, 1)]),
+    ] {
+        defs.insert(name.into(), targeted(changes, Duration::Indefinite));
+    }
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(vec![
+            ("body", A, Zone::Battlefield),
+            ("set", A, Zone::Hand),
+            ("down", A, Zone::Hand),
+            ("up", A, Zone::Hand),
+        ]),
+    )
+    .unwrap();
+    for id in [2, 3, 4] {
+        cast(&mut g, id, Some(1));
+    }
+    assert_eq!(
+        g.observe(A).characteristics[&ObjectId(1)].stats,
+        Some((i32::MAX, i32::MAX))
+    );
+}
+
+#[test]
+fn non_battlefield_control_is_rejected_without_a_partial_projection() {
+    let mut defs = defs();
+    defs.insert(
+        "bad control".into(),
+        Definition::Spell {
+            cost: Default::default(),
+            timing: SpellTiming::Instant,
+            instructions: vec![Instruction::ContinuousEffect {
+                selection: Selection::Matching {
+                    zone: Zone::Hand,
+                    card_type: None,
+                    color: None,
+                    controller: None,
+                },
+                changes: vec![Change::Control(B)],
+                duration: Duration::Indefinite,
+            }],
+        },
+    );
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(vec![
+            ("body", A, Zone::Hand),
+            ("bad control", A, Zone::Hand),
+        ]),
+    )
+    .unwrap();
+    g.act(
+        A,
+        &Action::CastSpell {
+            spell: ObjectId(2),
+            payment: [0; 6],
+        },
+    )
+    .unwrap();
+    g.act(g.decision_actor().unwrap(), &Action::Pass).unwrap();
+    let before = g.snapshot().clone();
+    assert!(
+        matches!(g.act(g.decision_actor().unwrap(),&Action::Pass),Err(Error::Unsupported(message)) if message.contains("non-battlefield control"))
+    );
+    assert_eq!(g.snapshot(), &before);
+}
+
+#[test]
+fn legacy_mana_action_uses_current_abilities_and_animation_readiness() {
+    let mut defs = defs();
+    defs.insert(
+        "animate".into(),
+        targeted(
+            vec![
+                Change::AddTypesAndSubtypes {
+                    types: [CardType::Creature].into(),
+                    subtypes: Default::default(),
+                },
+                Change::BaseStats(2, 2),
+            ],
+            Duration::UntilCleanup,
+        ),
+    );
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(vec![
+            ("Island", A, Zone::Hand),
+            ("animate", A, Zone::Hand),
+            ("flight", A, Zone::Hand),
+            ("erase", A, Zone::Hand),
+        ]),
+    )
+    .unwrap();
+    g.act(A, &Action::PlayLand { land: ObjectId(1) }).unwrap();
+    let land = g
+        .observe(A)
+        .state
+        .public_objects
+        .iter()
+        .find(|o| o.card == "Island" && o.zone == Zone::Battlefield)
+        .unwrap()
+        .id;
+    cast(&mut g, 2, Some(land.0));
+    let before = g.snapshot().clone();
+    assert_eq!(
+        g.act(A, &Action::TapForMana { source: land }),
+        Err(Error::IllegalObject)
+    );
+    assert_eq!(g.snapshot(), &before);
+    drop(g);
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(vec![
+            ("Island", A, Zone::Battlefield),
+            ("erase", A, Zone::Hand),
+        ]),
+    )
+    .unwrap();
+    cast(&mut g, 2, Some(1));
+    let before = g.snapshot().clone();
+    assert_eq!(
+        g.act(
+            A,
+            &Action::TapForMana {
+                source: ObjectId(1)
+            }
+        ),
+        Err(Error::IllegalObject)
+    );
+    assert_eq!(g.snapshot(), &before);
+}
+
+#[test]
+fn source_lifetime_already_ended_before_resolution_is_a_noop() {
+    let mut defs = defs();
+    defs.insert(
+        "lifetime source".into(),
+        Definition::Enchantment {
+            cost: Default::default(),
+            static_abilities: Default::default(),
+            cast_triggers: vec![],
+            enter_triggers: vec![TriggeredAbility {
+                instructions: vec![Instruction::ContinuousEffect {
+                    selection: Selection::Matching {
+                        zone: Zone::Battlefield,
+                        card_type: Some(CardType::Creature),
+                        color: None,
+                        controller: None,
+                    },
+                    changes: vec![Change::Control(B)],
+                    duration: Duration::UntilSourceLeaves,
+                }],
+            }],
+        },
+    );
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(vec![
+            ("body", A, Zone::Battlefield),
+            ("lifetime source", A, Zone::Hand),
+            ("bounce", A, Zone::Hand),
+        ]),
+    )
+    .unwrap();
+    cast(&mut g, 2, None);
+    let source = g
+        .observe(A)
+        .state
+        .public_objects
+        .iter()
+        .find(|o| o.card == "lifetime source" && o.zone == Zone::Battlefield)
+        .unwrap()
+        .id;
+    assert_eq!(g.snapshot.stack.len(), 1);
+    cast(&mut g, 3, Some(source.0));
+    assert!(!g.snapshot.state.objects.contains_key(&source));
+    pair(&mut g);
+    assert!(g.snapshot.stack.is_empty());
+    for actor in [A, B] {
+        assert_eq!(g.observe(actor).characteristics[&ObjectId(1)].controller, A);
+    }
+}
+#[test]
+fn runtime_reconsiders_dependencies_after_each_effect_in_a_loop() {
+    let mut defs = defs();
+    defs.insert(
+        "artifact".into(),
+        Definition::Artifact {
+            cost: Default::default(),
+            mana_ability: None,
+            enter_triggers: vec![],
+            static_abilities: Default::default(),
+            ability: None,
+        },
+    );
+    let mut body = creature();
+    if let Definition::Creature {
+        additional_types, ..
+    } = &mut body
+    {
+        *additional_types = [CardType::Artifact, CardType::Land].into();
+    }
+    defs.insert("mixed".into(), body);
+    let effects = [
+        (CardType::Creature, CardType::Land, Some(CardType::Creature)),
+        (CardType::Land, CardType::Artifact, None),
+        (
+            CardType::Artifact,
+            CardType::Creature,
+            Some(CardType::Artifact),
+        ),
+        (CardType::Artifact, CardType::Land, Some(CardType::Artifact)),
+    ]
+    .into_iter()
+    .map(|(selector, add, remove)| {
+        let mut changes = vec![Change::Types {
+            add: [add].into(),
+            remove: remove.into_iter().collect(),
+        }];
+        if add == CardType::Creature {
+            changes.push(Change::BaseStats(3, 3));
+        }
+        StaticEffect {
+            selection: Selection::Matching {
+                zone: Zone::Battlefield,
+                card_type: Some(selector),
+                color: None,
+                controller: None,
+            },
+            changes,
+        }
+    })
+    .collect();
+    defs.set_continuous_effects("first", effects).unwrap();
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(vec![
+            ("artifact", A, Zone::Battlefield),
+            ("mixed", A, Zone::Battlefield),
+            ("first", A, Zone::Hand),
+        ]),
+    )
+    .unwrap();
+    cast(&mut g, 3, None);
+    // Initially effects 2/3 form a loop. Applying 2 changes dependencies:
+    // the correct remaining order is 0,1,3, not the rest of the old cycle.
+    for actor in [A, B] {
+        for id in [ObjectId(1), ObjectId(2)] {
+            assert_eq!(
+                g.observe(actor).characteristics[&id].types,
+                [CardType::Land].into()
+            );
+        }
+    }
+}

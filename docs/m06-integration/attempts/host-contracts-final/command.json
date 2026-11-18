@@ -1,0 +1,30 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "mtg-desktop",
+    "--test",
+    "b01_live",
+    "--test",
+    "m01_live",
+    "--test",
+    "m02_live",
+    "--test",
+    "m03b_live",
+    "--test",
+    "veil_live",
+    "--test",
+    "veil_loyalty_live",
+    "--test",
+    "process_shutdown",
+    "--test",
+    "live",
+    "--test",
+    "replay",
+    "--test",
+    "selection"
+  ],
+  "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-bd3d1a7e-d595b7a8c1c5dfa6",
+  "started_at": 1794944466.6216578
+}

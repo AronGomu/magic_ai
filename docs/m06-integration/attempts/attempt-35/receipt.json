@@ -1,0 +1,20 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--workspace",
+    "--lib"
+  ],
+  "exit_code": 0,
+  "finished_at": 1794942494.732462,
+  "source_manifest_sha256": "2376d96f6d9b06a27148eafef19bbcdfdeaa5a37e2d1f8bbdc1feb4065ec2aae",
+  "log_sha256": "b2353aa26308fe685680d1fb1d4b8cac482cfae254b87c536751ac7b219b1560",
+  "binaries": {
+    "artifacts/m06-integration/attempt-35/binaries/debug/deps/mtg_cards-043afa8c11c6cec9": "9e834961bcea30a518d5940cba904189522a09fdf6ce4a8ff3a204cd4ac0bddd",
+    "artifacts/m06-integration/attempt-35/binaries/debug/deps/mtg_replay-cf6c7222658c18c5": "5efa67758793eec5f5a1353931e53ab36adad5f3ee904db471e5e8bc297a79ba",
+    "artifacts/m06-integration/attempt-35/binaries/debug/deps/mtg_policy-e056aa43087cb9fc": "e6b51758a7837f10a9115b4278b3049482fb26b5bf298ea1b4a56d074bb3537a",
+    "artifacts/m06-integration/attempt-35/binaries/debug/deps/mtg_runner-9decd69242f15dfc": "31a1f8a7f74d256ae05fc3dbba17dedf5146f4954a3154cf454e994ee43e9320",
+    "artifacts/m06-integration/attempt-35/binaries/debug/deps/mtg_desktop-94b832197f9f6e15": "cd2a322ac8b1aa725b4b9daa1568fe628e1c768f2663956f1599feb23fbd1834",
+    "artifacts/m06-integration/attempt-35/binaries/debug/deps/mtg_core-321a3ca29abd93b9": "3b4f6581e136450c94ed40a19d74d925f35d349cfd8d0812d7bf8d799a5c68e8"
+  }
+}
