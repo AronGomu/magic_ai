@@ -172,3 +172,6 @@ untargeted. Only Equip targets, with sorcery timing and the printed payment.
 Flurry's optional attachment is untargeted and unpaid. Equipment bonuses have
 no fixed turn duration. Each separate prowess ability's boost lasts until
 cleanup. The generated Monk has no cast cost or deck-entry eligibility.
+
+These token findings also apply to the [Monk object gate](../../tickets/parallel-implementation/selected/object-bfa57f61-3811-43da-b73e-90e3e5b0b2c2.md).
+The generated object ticket remains reproducible from its frozen inputs.
