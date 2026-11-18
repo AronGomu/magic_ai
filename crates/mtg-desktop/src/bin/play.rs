@@ -1,4 +1,8 @@
 fn main() -> eframe::Result {
+    if mtg_desktop::version_requested() {
+        mtg_desktop::print_version();
+        return Ok(());
+    }
     let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let args: Vec<_> = std::env::args().skip(1).collect();
     let initial = if args.is_empty() {
@@ -19,7 +23,7 @@ fn main() -> eframe::Result {
             .map_err(|e| e.to_string())
             .and_then(|s| serde_json::from_str(&s).map_err(|e| e.to_string()))
             .unwrap_or_else(|e| {
-                eprintln!("Cannot load development match: {e}");
+                eprintln!("Cannot load development match {path}: {e}");
                 std::process::exit(1)
             });
         Some((config, human))

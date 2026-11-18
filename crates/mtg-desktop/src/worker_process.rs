@@ -25,7 +25,12 @@ use std::{
     time::{Duration, Instant},
 };
 
-fn protocol_identity() -> &'static str {
+pub(crate) const PACKAGE_SOURCE: &str = match option_env!("MAGIC_DESKTOP_PACKAGE_SOURCE") {
+    Some(source) => source,
+    None => "local",
+};
+
+pub(crate) fn protocol_identity() -> &'static str {
     use sha2::{Digest, Sha256};
     static ID: std::sync::OnceLock<String> = std::sync::OnceLock::new();
     ID.get_or_init(|| {
@@ -52,6 +57,7 @@ fn protocol_identity() -> &'static str {
             hash.update(source.as_bytes());
         }
         hash.update(mtg_replay::rules::engine_source_hash().as_bytes());
+        hash.update(PACKAGE_SOURCE.as_bytes());
         format!("{:x}", hash.finalize())
     })
 }
@@ -605,7 +611,13 @@ fn supervise(
     if shared.stop.load(Ordering::Acquire) {
         return Ok(());
     }
-    let mut cmd = Exec::new(executable);
+    let mut cmd = Exec::new(&executable);
+    let reinstall = || {
+        format!(
+            "Desktop worker {}: reinstall the matching Linux package or check MAGIC_DESKTOP_WORKER",
+            executable.display()
+        )
+    };
     cmd.args(arguments);
     // This executable has no GUI entry point or access to host display/input.
     for key in [
@@ -647,11 +659,7 @@ fn supervise(
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .spawn()
-            .map_err(|e| {
-                format!(
-                    "Cannot start desktop worker (install mtg-desktop-worker beside client): {e}"
-                )
-            })?,
+            .map_err(|e| format!("Cannot start worker ({e}). {}", reinstall()))?,
         shared,
     };
     {
@@ -668,7 +676,10 @@ fn supervise(
             return Err("Desktop worker startup timed out".into());
         }
         if let Some(status) = child.child.try_wait().map_err(|e| e.to_string())? {
-            return Err(format!("Desktop worker exited before connecting: {status}"));
+            return Err(format!(
+                "Desktop worker exited before connecting ({status}). {}",
+                reinstall()
+            ));
         }
         match listener.accept() {
             Ok((socket, _)) => break socket,
@@ -790,7 +801,10 @@ fn supervise(
                 // EOF alone is not process exit. Keep the watchdog active rather
                 // than waiting on a child that closed IPC and then got stuck.
             } else {
-                return Err("Desktop worker disconnected unexpectedly".into());
+                return Err(format!(
+                    "Desktop worker disconnected unexpectedly. {}",
+                    reinstall()
+                ));
             }
         }
         thread::sleep(Duration::from_millis(5));

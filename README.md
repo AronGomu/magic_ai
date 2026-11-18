@@ -11,6 +11,8 @@ screen. Release catalog qualification and full client acceptance remain unfinish
 
 ## Run
 
+For the packaged x86-64 development client, see [Linux installation](docs/INSTALL_LINUX.md).
+
 ```sh
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
