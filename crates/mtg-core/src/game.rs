@@ -160,6 +160,11 @@ pub enum Effect {
         count: u16,
         may_choose_new_targets: bool,
     },
+    /// Put copies of a supported activated or triggered ability onto the stack.
+    CopyAbility {
+        count: u16,
+        may_choose_new_targets: bool,
+    },
     /// Copy a supported instant or sorcery card and offer to cast it during resolution.
     CopyCardAndMayCast {
         zone: CardCopyZone,
@@ -1543,19 +1548,33 @@ impl<'a> Game<'a> {
                                     Effect::CopyInstantOrSorcery {
                                         count,
                                         may_choose_new_targets,
+                                    }
+                                    | Effect::CopyAbility {
+                                        count,
+                                        may_choose_new_targets,
                                     } => {
                                         let Target::Object(target) = target else {
                                             unreachable!()
                                         };
+                                        let instruction =
+                                            if matches!(effect, Effect::CopyAbility { .. }) {
+                                                Instruction::CopyAbility {
+                                                    target,
+                                                    count,
+                                                    may_choose_new_targets,
+                                                }
+                                            } else {
+                                                Instruction::CopyInstantOrSorcery {
+                                                    target,
+                                                    count,
+                                                    may_choose_new_targets,
+                                                }
+                                            };
                                         return resolution::begin(
                                             self.definitions,
                                             s,
                                             resolving_spell,
-                                            vec![Instruction::CopyInstantOrSorcery {
-                                                target,
-                                                count,
-                                                may_choose_new_targets,
-                                            }],
+                                            vec![instruction],
                                         );
                                     }
                                     Effect::CopyCardAndMayCast {
@@ -2082,6 +2101,9 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
     match effect {
         Effect::CopyInstantOrSorcery { .. } => {
             matches!(target, Target::Object(id) if stack_copy::instant_or_sorcery(definitions, s, id).is_some())
+        }
+        Effect::CopyAbility { .. } => {
+            matches!(target, Target::Object(id) if stack_copy::ability(s, id).is_some())
         }
         Effect::CopyCardAndMayCast { zone, .. } => {
             matches!(target, Target::Object(id) if card_copy::template(definitions, s, id, *zone).is_some())

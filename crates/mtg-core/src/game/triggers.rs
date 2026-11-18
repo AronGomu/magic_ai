@@ -641,25 +641,26 @@ fn minimum(trigger: &Spell) -> usize {
         }
     ))
 }
+pub(super) fn permits_target(s: &Snapshot, actor: Player, effect: &Effect, target: Target) -> bool {
+    match (effect, target) {
+        (Effect::ReturnGraveyardSpell, Target::Object(id)) => {
+            s.state.objects.get(&id).is_some_and(|o| o.owner == actor)
+        }
+        (Effect::ExchangeControlOrSacrificeSource, Target::Object(id)) => s
+            .state
+            .objects
+            .get(&id)
+            .is_some_and(|o| o.controller != actor),
+        _ => true,
+    }
+}
 fn targets(defs: &Definitions, s: &Snapshot, trigger: &Spell) -> Vec<Target> {
     let SpellKind::PendingTargetedTrigger { effect, .. } = &trigger.kind else {
         return vec![];
     };
     casting::legal_targets(defs, s, &targeting::Source::stack(defs, s, trigger), effect)
         .into_iter()
-        .filter(|target| match (effect, target) {
-            (Effect::ReturnGraveyardSpell, Target::Object(id)) => s
-                .state
-                .objects
-                .get(id)
-                .is_some_and(|o| o.owner == trigger.controller),
-            (Effect::ExchangeControlOrSacrificeSource, Target::Object(id)) => s
-                .state
-                .objects
-                .get(id)
-                .is_some_and(|o| o.controller != trigger.controller),
-            _ => true,
-        })
+        .filter(|target| permits_target(s, trigger.controller, effect, *target))
         .collect()
 }
 fn drain_ordered(defs: &Definitions, s: &mut Snapshot) -> bool {

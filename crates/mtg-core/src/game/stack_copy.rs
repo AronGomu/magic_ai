@@ -1,4 +1,4 @@
-//! Copies placed on the stack by effects, including replicate (CR 707.10).
+//! Copies placed directly on the stack, including replicate (CR 707.10).
 use super::*;
 
 pub(super) fn instant_or_sorcery<'a>(
@@ -15,12 +15,70 @@ pub(super) fn instant_or_sorcery<'a>(
     .then_some((spell, &object.card))
 }
 
+pub(super) fn ability(s: &Snapshot, id: ObjectId) -> Option<(&Spell, &str)> {
+    let item = s.stack.iter().find(|item| item.object == id)?;
+    let card = match &item.kind {
+        SpellKind::Ability { source_card, .. }
+        | SpellKind::TargetedAbility { source_card, .. }
+        | SpellKind::TriggeredAbility { source_card, .. }
+        | SpellKind::TargetedTrigger { source_card, .. } => source_card,
+        _ => return None,
+    };
+    Some((item, card))
+}
+
 pub(super) fn single_target(kind: &SpellKind) -> Option<(&Effect, Target)> {
     match kind {
         SpellKind::Targeted { effect, target }
         | SpellKind::Modal { effect, target, .. }
-        | SpellKind::ReplicatedTargeted { effect, target, .. } => Some((effect, *target)),
+        | SpellKind::ReplicatedTargeted { effect, target, .. }
+        | SpellKind::TargetedAbility { effect, target, .. }
+        | SpellKind::TargetedTrigger {
+            effect,
+            target: Some(target),
+            ..
+        } => Some((effect, *target)),
         _ => None,
+    }
+}
+
+pub(super) fn source(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    original: &Spell,
+    card: &str,
+) -> targeting::Source {
+    if original.kind.is_ability() {
+        let mut source = targeting::Source::stack(defs, s, original);
+        source.controller = actor;
+        source
+    } else {
+        // Fixed effects on the original spell's identity do not apply to its copy.
+        targeting::Source::card(defs, actor, card)
+    }
+}
+
+pub(super) fn permits_retarget(
+    s: &Snapshot,
+    original: &Spell,
+    actor: Player,
+    effect: &Effect,
+    target: Target,
+) -> bool {
+    if !original.kind.is_ability() {
+        return true;
+    }
+    match (effect, target) {
+        (Effect::Equip | Effect::Fortify, Target::Object(id)) => s
+            .state
+            .objects
+            .get(&id)
+            .is_some_and(|o| o.controller == actor),
+        _ => {
+            !original.kind.is_triggered_ability()
+                || triggers::permits_target(s, actor, effect, target)
+        }
     }
 }
 
@@ -90,19 +148,25 @@ pub(super) fn place(
     card: &str,
     new_targets: NewTargets<'_>,
 ) -> Result<(), Error> {
-    // The copy uses the printed qualities of the captured spell and its new
-    // controller. Fixed effects on the original identity do not apply to it.
-    let source = targeting::Source::card(defs, actor, card);
+    let source = source(defs, s, actor, original, card);
     let mut kind = original.kind.clone();
     match (&mut kind, new_targets) {
         (_, NewTargets::Keep) => {}
         (
             SpellKind::Targeted { effect, target }
             | SpellKind::Modal { effect, target, .. }
-            | SpellKind::ReplicatedTargeted { effect, target, .. },
+            | SpellKind::ReplicatedTargeted { effect, target, .. }
+            | SpellKind::TargetedAbility { effect, target, .. }
+            | SpellKind::TargetedTrigger {
+                effect,
+                target: Some(target),
+                ..
+            },
             NewTargets::Single(new),
         ) => {
-            if !spell_target(defs, s, &source, effect, new) {
+            if !spell_target(defs, s, &source, effect, new)
+                || !permits_retarget(s, original, actor, effect, new)
+            {
                 return Err(Error::Target);
             }
             *target = new;
@@ -132,16 +196,27 @@ pub(super) fn place(
             .iter()
             .map(|assignment| Target::Object(assignment.target))
             .collect(),
-        SpellKind::Instructions { .. } => vec![],
+        SpellKind::Instructions { .. }
+        | SpellKind::Ability { .. }
+        | SpellKind::TriggeredAbility { .. }
+        | SpellKind::TargetedTrigger { target: None, .. } => vec![],
         _ => vec![single_target(&kind).ok_or(Error::IllegalObject)?.1],
     };
     let wards = targeting::wards(defs, s, actor, targets);
-    // An independent spell, with no physical card and no cast event.
-    let object = s
-        .state
-        .insert(card.into(), actor, Zone::Stack)
-        .map_err(|_| Error::Capacity)?;
-    s.state.objects.get_mut(&object).unwrap().spell_copy = true;
+    let object = if kind.is_ability() {
+        // Like an ordinary ability, the copy exists only as a stack entry.
+        // The cloned kind keeps the original source identity and announcement.
+        let id = ObjectId(s.state.next_id);
+        s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
+        id
+    } else {
+        let id = s
+            .state
+            .insert(card.into(), actor, Zone::Stack)
+            .map_err(|_| Error::Capacity)?;
+        s.state.objects.get_mut(&id).unwrap().spell_copy = true;
+        id
+    };
     targeting::stack(
         s,
         Spell {

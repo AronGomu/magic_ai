@@ -290,9 +290,9 @@ pub(super) fn stack(s: &mut Snapshot, spell: Spell, wards: Vec<Ward>) -> Result<
             ward.controller,
             vec![instruction],
         )?;
-        // Ward caused by choosing a trigger's targets goes on the stack
-        // after all triggers in the current APNAP batch (CR 603.3b).
-        if is_trigger {
+        // Choosing a waiting trigger's targets starts a later APNAP batch.
+        // A copy placed during resolution creates a regular waiting trigger.
+        if is_trigger && s.resolving.is_none() {
             s.next_trigger_batch.push(trigger);
         } else {
             s.waiting_triggers.push(trigger);
