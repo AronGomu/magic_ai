@@ -22,6 +22,11 @@ worker/resume parity. Exercise the inspector, rejected/stale decisions and
 both permitted views on the same qualified contract. Preserve the historical
 receipts and record the M3 decision after independent review.
 
+The [CARD28 follow-up](../../docs/coverage/q02/CARD28.md) adds a both-seat
+Session/replay slice for ordinary Thundering Falls play and the independently
+queued surveil. Its receipt records the reference comparison and outstanding
+CARD28 and shared production gates.
+
 ## Acceptance criteria
 
 - [ ] All featured registered main/sideboard card tickets and their discovered mechanic dependencies pass.

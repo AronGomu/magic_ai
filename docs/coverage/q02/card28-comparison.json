@@ -1,0 +1,151 @@
+{
+  "keep": {
+    "entry": {
+      "falls": "tapped",
+      "orb": true,
+      "stack": 1,
+      "library": 2,
+      "power": 1,
+      "drake_grave": false,
+      "consign_grave": false,
+      "wasteland_grave": false
+    },
+    "surveil": {
+      "cards": [
+        "Gilded Drake"
+      ],
+      "graveyard": [],
+      "top": [
+        "Gilded Drake"
+      ]
+    },
+    "resolved": {
+      "falls": "tapped",
+      "orb": true,
+      "stack": 0,
+      "library": 2,
+      "power": 1,
+      "drake_grave": false,
+      "consign_grave": false,
+      "wasteland_grave": false
+    },
+    "mana": "Blue"
+  },
+  "mill": {
+    "entry": {
+      "falls": "tapped",
+      "orb": true,
+      "stack": 1,
+      "library": 2,
+      "power": 1,
+      "drake_grave": false,
+      "consign_grave": false,
+      "wasteland_grave": false
+    },
+    "surveil": {
+      "cards": [
+        "Gilded Drake"
+      ],
+      "graveyard": [
+        "Gilded Drake"
+      ],
+      "top": []
+    },
+    "resolved": {
+      "falls": "tapped",
+      "orb": true,
+      "stack": 0,
+      "library": 1,
+      "power": 3,
+      "drake_grave": true,
+      "consign_grave": false,
+      "wasteland_grave": false
+    },
+    "mana": "Red"
+  },
+  "source-loss": {
+    "entry": {
+      "falls": "tapped",
+      "orb": true,
+      "stack": 1,
+      "library": 2,
+      "power": 1,
+      "drake_grave": false,
+      "consign_grave": false,
+      "wasteland_grave": false
+    },
+    "response": {
+      "falls": "tapped",
+      "orb": true,
+      "stack": 2,
+      "library": 2,
+      "power": 1,
+      "drake_grave": false,
+      "consign_grave": false,
+      "wasteland_grave": true
+    },
+    "source_gone": {
+      "falls": "graveyard",
+      "orb": true,
+      "stack": 1,
+      "library": 2,
+      "power": 1,
+      "drake_grave": false,
+      "consign_grave": false,
+      "wasteland_grave": true
+    },
+    "surveil": {
+      "cards": [
+        "Gilded Drake"
+      ],
+      "graveyard": [
+        "Gilded Drake"
+      ],
+      "top": []
+    },
+    "resolved": {
+      "falls": "graveyard",
+      "orb": true,
+      "stack": 0,
+      "library": 1,
+      "power": 3,
+      "drake_grave": true,
+      "consign_grave": false,
+      "wasteland_grave": true
+    }
+  },
+  "consign": {
+    "entry": {
+      "falls": "tapped",
+      "orb": true,
+      "stack": 1,
+      "library": 2,
+      "power": 1,
+      "drake_grave": false,
+      "consign_grave": false,
+      "wasteland_grave": false
+    },
+    "response": {
+      "falls": "tapped",
+      "orb": true,
+      "stack": 2,
+      "library": 2,
+      "power": 1,
+      "drake_grave": false,
+      "consign_grave": false,
+      "wasteland_grave": false
+    },
+    "consign_target": "Thundering Falls",
+    "resolved": {
+      "falls": "tapped",
+      "orb": true,
+      "stack": 0,
+      "library": 2,
+      "power": 1,
+      "drake_grave": false,
+      "consign_grave": true,
+      "wasteland_grave": false
+    },
+    "mana": "Blue"
+  }
+}
