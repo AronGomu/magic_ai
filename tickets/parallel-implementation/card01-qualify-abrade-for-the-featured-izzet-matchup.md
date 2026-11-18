@@ -45,6 +45,8 @@ Required cross-card checks: Both modes and illegal mode/target atomicity; Abrade
 
 Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
 
+[Q02 modal validation and remaining gates](../../docs/featured-modals/VALIDATION.md).
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

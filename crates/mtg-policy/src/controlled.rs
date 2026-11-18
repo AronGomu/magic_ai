@@ -264,10 +264,10 @@ impl ControlledPolicy {
                 }
                 Effect::DestroyArtifact => {
                     object.zone == mtg_core::Zone::Battlefield
-                        && self
-                            .types
-                            .get(&object.card)
-                            .is_some_and(|t| t.contains(&CardType::Artifact))
+                        && view
+                            .characteristics
+                            .get(&object.id)
+                            .is_some_and(|c| c.types.contains(&CardType::Artifact))
                 }
                 Effect::DamageCreature { .. } => {
                     budget.spend(view.creatures.len() as u64)?;
