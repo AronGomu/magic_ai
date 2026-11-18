@@ -1,12 +1,12 @@
 #![cfg(feature = "gui-tests")]
 use eframe::egui::accesskit::Role;
 use egui_kittest::{Harness, kittest::Queryable};
-use mtg_core::{Player, game::*};
+use mtg_core::{ObjectId, Player, Zone, game::*};
 use mtg_desktop::{
     decisions::{Form, Intent},
     ui::configure,
 };
-use mtg_replay::rules::{Case, Flow};
+use mtg_replay::rules::{Case, Decision, Flow, Source};
 use mtg_runner::session::{Control, Frame, Prompt, Response, Session, Status};
 
 struct FormState {
@@ -36,11 +36,23 @@ fn exercise_form(
         .join(file);
     let case: Case = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
     let defs = mtg_cards::turn_scenario_definitions();
+    exercise_case(file, &case, &defs, index, choose, interact, announce);
+}
+
+fn exercise_case(
+    label: &str,
+    case: &Case,
+    defs: &Definitions,
+    index: usize,
+    choose: impl Fn(&Game<'_>, Player) -> Prompt,
+    interact: impl Fn(&mut Harness<'_, FormState>),
+    announce: bool,
+) {
     let mut game = match case.flow {
         Flow::Turns => {
-            Game::with_turns_and_random(&defs, case.setup.as_ref().unwrap(), &case.random_outcomes)
+            Game::with_turns_and_random(defs, case.setup.as_ref().unwrap(), &case.random_outcomes)
         }
-        Flow::Opening => Game::start(&defs, case.opening.as_ref().unwrap()),
+        Flow::Opening => Game::start(defs, case.opening.as_ref().unwrap()),
         _ => unreachable!(),
     }
     .unwrap();
@@ -54,7 +66,7 @@ fn exercise_form(
         "../../../fixtures/matches/forest-creatures.json"
     ))
     .unwrap();
-    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    let session = Session::development(config, defs, [Control::Human; 2]).unwrap();
     let frame = Frame {
         revision: 0,
         status: Status::Decision {
@@ -104,7 +116,7 @@ fn exercise_form(
             assert_eq!(action, &expected.action);
             game.act(actor, action).unwrap();
         }
-        _ => panic!("form did not submit a game action: {file} at {index}"),
+        _ => panic!("form did not submit a game action: {label} at {index}"),
     }
 }
 fn click(h: &mut Harness<'_, FormState>, role: Role, label: &str) {
@@ -466,4 +478,106 @@ fn q02_counter_forms_submit_registered_costs_and_daze_decline() {
             click(h, Role::Button, "Cast spell");
         },
     );
+}
+
+#[test]
+fn limited_fetch_form_exposes_only_the_engine_search_window() {
+    let mut defs = mtg_cards::turn_scenario_definitions();
+    defs.insert(
+        "Archive Seal".into(),
+        Definition::Enchantment {
+            cost: ManaCost::default(),
+            static_abilities: [StaticAbility::LimitLibrarySearch {
+                player: SearchPlayer::Opponent,
+                cards: 1,
+            }]
+            .into(),
+            enter_triggers: vec![],
+            cast_triggers: vec![],
+        },
+    );
+    let actor = Player::One;
+    let opponent = actor.opponent();
+    for selection in [Some(ObjectId(3)), None] {
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: "limited fetch form".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "finite search window form".into(),
+                file: file!().into(),
+                method: "limited_fetch_form_exposes_only_the_engine_search_window".into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: [
+                    ("Flooded Strand", actor, Zone::Battlefield),
+                    ("Archive Seal", opponent, Zone::Battlefield),
+                    ("Island", actor, Zone::Library),
+                    ("Volcanic Island", actor, Zone::Library),
+                    ("Ponder", actor, Zone::Library),
+                ]
+                .into_iter()
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .collect(),
+            }),
+            opening: None,
+            random_outcomes: vec![0; if selection.is_some() { 1 } else { 2 }],
+            decisions: [
+                (
+                    actor,
+                    Action::ActivateFetch {
+                        source: ObjectId(1),
+                    },
+                ),
+                (actor, Action::Pass),
+                (opponent, Action::Pass),
+                (
+                    actor,
+                    Action::Resolve {
+                        choice: ResolutionChoice::SearchLand { card: selection },
+                    },
+                ),
+            ]
+            .into_iter()
+            .map(|(actor, action)| Decision { actor, action })
+            .collect(),
+            assertions: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            3,
+            |g, p| {
+                assert_eq!(g.resolution_prompt(p.opponent()), Err(Error::Priority));
+                Prompt::Resolution(g.resolution_prompt(p).unwrap().unwrap())
+            },
+            |h| {
+                assert!(
+                    h.query_by_role_and_label(Role::RadioButton, "Volcanic Island")
+                        .is_none()
+                );
+                assert!(
+                    h.query_by_role_and_label(Role::RadioButton, "Ponder")
+                        .is_none()
+                );
+                let label = if selection.is_some() {
+                    "Island"
+                } else {
+                    "Find no card"
+                };
+                click(h, Role::RadioButton, label);
+                click(h, Role::Button, "Confirm choice");
+            },
+            false,
+        );
+    }
 }

@@ -194,3 +194,11 @@ the library owner’s remaining cards. Both cases verify serialized replay
 from either caster seat. Fourteen headless tests and strict Clippy passed.
 The [run log](../../artifacts/m05-search-window-continuations-347fSN/test.log)
 retains the results.
+
+The desktop regression passes the actual restricted Strand prompt to the
+offscreen form. It verifies that Island and decline are usable, that
+Volcanic Island and Ponder from below the window are absent, and that the
+engine accepts both submitted branches. All 12 form tests and strict Clippy
+passed. The [run log](../../artifacts/m05-search-window-forms-PuaEII/test.log)
+records execution with host display and session environment removed and
+application-local AccessKit input.
