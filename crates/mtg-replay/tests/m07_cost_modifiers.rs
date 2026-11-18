@@ -115,7 +115,7 @@ fn replay(
 
 #[test]
 fn alternative_and_name_tax_lock_before_sacrificing_the_discount_source() {
-    use GenericCostChange::{Increase, Reduce};
+    use GenericCostChange::{Increase, IncreaseRequired, Reduce};
     use SpellCostPlayer::{Any, Controller, Opponent};
 
     let mut defs = Definitions::from([
@@ -135,7 +135,26 @@ fn alternative_and_name_tax_lock_before_sacrificing_the_discount_source() {
         ),
         (
             "Slipstream Dial".into(),
-            artifact([modifier(Controller, Reduce(2))], true),
+            artifact(
+                [
+                    modifier(Controller, Reduce(2)),
+                    modifier(
+                        Controller,
+                        IncreaseRequired {
+                            mana: Mana::Blue,
+                            amount: 1,
+                        },
+                    ),
+                    modifier(
+                        Controller,
+                        IncreaseRequired {
+                            mana: Mana::Colorless,
+                            amount: 1,
+                        },
+                    ),
+                ],
+                true,
+            ),
         ),
         (
             "Derelict Gauge".into(),
@@ -144,6 +163,23 @@ fn alternative_and_name_tax_lock_before_sacrificing_the_discount_source() {
         (
             "Silt Terrace".into(),
             Definition::BasicLand { mana: Mana::Blue },
+        ),
+        (
+            "Copper Seam".into(),
+            Definition::ManaLand {
+                ability: ManaAbility {
+                    choices: vec![Mana::Red],
+                    amount: 4,
+                    cost: ManaActivationCost::Tap,
+                    damage_controller: 0,
+                },
+            },
+        ),
+        (
+            "Anchor Well".into(),
+            Definition::BasicLand {
+                mana: Mana::Colorless,
+            },
         ),
         (
             "Surge Vent".into(),
@@ -163,14 +199,20 @@ fn alternative_and_name_tax_lock_before_sacrificing_the_discount_source() {
         ("Silt Terrace", Zone::Battlefield),
         ("Surge Vent", Zone::Hand),
         ("Derelict Gauge", Zone::Graveyard),
+        ("Copper Seam", Zone::Battlefield),
+        ("Silt Terrace", Zone::Battlefield),
+        ("Anchor Well", Zone::Battlefield),
     ]);
     let mut decisions = vec![
         Decision {
             actor: A,
-            action: Action::CastSpell {
-                spell: Id(1),
-                payment: NONE,
-            },
+            action: staged(
+                Action::CastSpell {
+                    spell: Id(1),
+                    payment: [0, 1, 0, 0, 0, 1],
+                },
+                &[use_mana(7, Mana::Blue), use_mana(8, Mana::Colorless)],
+            ),
         },
         Decision {
             actor: A,
@@ -193,7 +235,12 @@ fn alternative_and_name_tax_lock_before_sacrificing_the_discount_source() {
     for decision in &decisions {
         game.act(decision.actor, &decision.action).unwrap();
     }
-    for (viewer, expected) in [(A, 3), (B, 6)] {
+    let taxed = |generic, base_blue: u16| {
+        let mut cost = mana(generic, base_blue + 1);
+        cost.required[Mana::Colorless.index()] = 1;
+        cost
+    };
+    for (viewer, expected) in [(A, taxed(3, 3)), (B, mana(6, 3))] {
         let view = game.observe(viewer);
         assert_eq!(
             view.spell_cost_modifiers.spell_cost(
@@ -201,7 +248,7 @@ fn alternative_and_name_tax_lock_before_sacrificing_the_discount_source() {
                 &mana(1, 3),
                 &view.named_card_restrictions,
             ),
-            Ok(mana(expected, 3)),
+            Ok(expected),
         );
     }
     let alternate = Action::CastAlternative {
@@ -211,10 +258,14 @@ fn alternative_and_name_tax_lock_before_sacrificing_the_discount_source() {
     };
     let cast = |payment| alternate.clone().with_mana_allocation(payment).unwrap();
     let before = game.snapshot().clone();
-    let abilities = [use_mana(2, Mana::Colorless), use_mana(3, Mana::Blue)];
+    let abilities = [
+        use_mana(2, Mana::Colorless),
+        use_mana(3, Mana::Blue),
+        use_mana(6, Mana::Red),
+    ];
     let draft = game.mana_payment_prompt(A, &alternate, &abilities).unwrap();
-    assert_eq!(draft.cost, mana(2, 0));
-    assert_eq!(draft.available, [0, 1, 0, 0, 0, 1]);
+    assert_eq!(draft.cost, taxed(2, 0));
+    assert_eq!(draft.available, [0, 1, 0, 4, 0, 1]);
     assert_eq!(
         game.mana_payment_prompt(A, &cast(BLUE), &abilities),
         Ok(draft.clone())
@@ -222,7 +273,7 @@ fn alternative_and_name_tax_lock_before_sacrificing_the_discount_source() {
     assert_eq!(game.snapshot(), &before);
 
     assert_eq!(
-        game.act(A, &staged(cast(BLUE), &abilities)),
+        game.act(A, &staged(cast([0, 0, 0, 4, 0, 0]), &abilities)),
         Err(Error::Payment)
     );
     assert_eq!(game.snapshot(), &before);
@@ -237,10 +288,10 @@ fn alternative_and_name_tax_lock_before_sacrificing_the_discount_source() {
     );
     assert_eq!(game.snapshot(), &before);
 
-    let action = staged(cast(draft.available), &abilities);
+    let action = staged(cast([0, 1, 0, 2, 0, 1]), &abilities);
     game.act(A, &action).unwrap();
     let view = game.observe(A);
-    assert_eq!(view.mana[A.index()], NONE);
+    assert_eq!(view.mana[A.index()], [0, 0, 0, 2, 0, 0]);
     assert_eq!(view.state.own_hand[0].card, "Silt Terrace");
     assert!(
         view.state

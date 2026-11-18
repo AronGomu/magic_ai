@@ -60,3 +60,11 @@ that a two-repetition cast produces the same committed state and replay.
 The headless validation log is in `artifacts/m07-required-cost-lcwwxu/test.log`.
 Colored and colorless reductions, variable and spell-quality modifiers, and
 minimum-cost effects remain open.
+
+The alternative-cost regression confirms that returning a land still requires
+the fixed colored and colorless increases when the source of both increases
+is sacrificed during funding. It rejects an equal-size red-only allocation,
+preserves the returned land's owner and the unspent pool, and verifies the
+recorded funding sequence. Both complete replay files and their definitions
+reproduced byte for byte. The logs, including the initial fixture failures,
+are in `artifacts/m07-alternative-required-A5nhXE/`.
