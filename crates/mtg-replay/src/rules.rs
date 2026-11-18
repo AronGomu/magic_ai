@@ -358,7 +358,7 @@ fn check(case: &Case, index: usize, game: &Game<'_>) -> Result<(), String> {
 pub fn verify(recording: &Recording, definitions: &Definitions) -> Result<(), String> {
     if recording.schema != SCHEMA_VERSION {
         return Err(format!(
-            "incompatible rules recording schema {}; expected {} (historical evidence requires its frozen verifier)",
+            "incompatible rules recording schema {}; expected {} (schema-42 and earlier evidence requires its frozen verifier)",
             recording.schema, SCHEMA_VERSION
         ));
     }
