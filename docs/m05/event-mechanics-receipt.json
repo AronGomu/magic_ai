@@ -1,0 +1,259 @@
+{
+  "base": "94402ba7e4b53cd26b9e040431bbb211fff28a6c",
+  "tested_commit": "74c7d25a9465a06075a7e02d538d1421fb574f65",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+  "recording_schema": 45,
+  "cargo_lock_sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+  "evidence_root": "/home/aron/.t3/worktrees/Magic_AI/t3-18afc34a-6f51be39c7702948/artifacts/m05",
+  "environment": {
+    "CARGO_BUILD_JOBS": "1",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET"
+    ],
+    "QT_QPA_PLATFORM": "offscreen",
+    "runtime_gui_features": false,
+    "graphical_input": false
+  },
+  "rules": {
+    "filename": "data/rules/MagicCompRules-20261106.txt",
+    "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+  },
+  "accepted_oracle_pins_sha256": "d782d004f859a708ca0f1691628382d22d3c7ff8b87f42a2191a6e6d4e9c3b20",
+  "attempts": {
+    "mechanics-compile": {
+      "scope": "diagnostic error: misplaced field in a converted test literal",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "mtg-core",
+        "--lib",
+        "--no-run"
+      ],
+      "exit_code": 101,
+      "tests_passed": 0,
+      "tests_ignored": 0,
+      "receipt_sha256": "2ff1e9e6cbb06d71086961fbc0ae6af69cb2743267626c00b99a1905cb6f17bf",
+      "sources_sha256": "77775c77ac5e7f553cf02dd27b782b603e7677029586e72bd01eeb3e3fbcd9b7",
+      "output_sha256": "83829af8a050292793ef5bb697d7c06add79452b178ddbb9622c8f0905773f9f",
+      "retained_binaries": 18
+    },
+    "mechanics-compile-02": {
+      "scope": "diagnostic error: missing ordering derive for replacement player filter",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "mtg-core",
+        "--lib",
+        "--no-run"
+      ],
+      "exit_code": 101,
+      "tests_passed": 0,
+      "tests_ignored": 0,
+      "receipt_sha256": "73f40f86c9e46277ecc115c5c7239d75e849e18a800184a4d10702aa3e0f939d",
+      "sources_sha256": "6a4e69837f81481acc1812df5da2dbc69e4aa5d43c037d1ab5b678563d103c7a",
+      "output_sha256": "f222922f5200607a035903084c55d329fcda188b55bddfb6b0e923358666111f",
+      "retained_binaries": 0
+    },
+    "mechanics-compile-03": {
+      "scope": "diagnostic core test binary compilation",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "mtg-core",
+        "--lib",
+        "--no-run"
+      ],
+      "exit_code": 0,
+      "tests_passed": 0,
+      "tests_ignored": 0,
+      "receipt_sha256": "705064ea9bc3f5087d2cd8d2ed327d9653918c7a9bafcbcef2b31c95f8d2d765",
+      "sources_sha256": "e64b4db2a45f52427cf27805816584f825a4e24785bc0895afd91a0e265d03e0",
+      "output_sha256": "c30baf505b2a8c3fb2c912267478f602b30a813eb134427c55235a4c264f72e7",
+      "retained_binaries": 1
+    },
+    "mechanics-smoke": {
+      "scope": "diagnostic error: private mana index in runner fixture",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "mtg-replay",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "m05_mechanics"
+      ],
+      "exit_code": 101,
+      "tests_passed": 0,
+      "tests_ignored": 0,
+      "receipt_sha256": "8ef6155b47d52875f081be5ccf933e3df870703c13d037ac1789d9a34134da6f",
+      "sources_sha256": "8441ff18e56f86b0b0996b7dbff5361efaed46dcb7e083db641e5e8a4d15fcb3",
+      "output_sha256": "3c7312285eca1f9212b7dd6baa44dfc97dcaef3e95d1acd3a27907efc15bc05d",
+      "retained_binaries": 2
+    },
+    "mechanics-smoke-02": {
+      "scope": "synthetic replay and runner smoke",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "mtg-replay",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "m05_mechanics"
+      ],
+      "exit_code": 0,
+      "tests_passed": 5,
+      "tests_ignored": 0,
+      "receipt_sha256": "8681d415db9b3d4a7128395ae08050144241788250639974655462a9927897e5",
+      "sources_sha256": "682bc4fe51ec543a7f68ca3de17b4c90651e669a0e17e82b1e2fd5ab97bec560",
+      "output_sha256": "f3f2f48ba094b859948fae444bd0a83241d0591a6fc32fe10b6ea8869e196187",
+      "retained_binaries": 2
+    },
+    "mechanics-regression": {
+      "scope": "final core, registered-card and replay regression",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "mtg-core",
+        "-p",
+        "mtg-cards",
+        "-p",
+        "mtg-replay"
+      ],
+      "exit_code": 0,
+      "tests_passed": 515,
+      "tests_ignored": 0,
+      "receipt_sha256": "db52fe228b958f3180e37b3e842bcf2fad9016a4a99b87e08681945a88c77dcb",
+      "sources_sha256": "b3bb0d83cc62dbf26864d6e9a9fff9d69cf30a7ab7cc5a983476a17058639813",
+      "output_sha256": "88f33c7803f1439eac374ececfa59ffa62b2660d9073f90f2005eb2635553bc9",
+      "retained_binaries": 45
+    },
+    "mechanics-runner": {
+      "scope": "final scoped shared runner and policy contracts",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "mtg-runner",
+        "--lib",
+        "--test",
+        "m05_mechanics",
+        "--test",
+        "decision_contract",
+        "--test",
+        "graveyard_replacements",
+        "--test",
+        "devour",
+        "--test",
+        "draws",
+        "--test",
+        "price",
+        "--test",
+        "cantrips",
+        "--test",
+        "mana",
+        "--test",
+        "supplier",
+        "--test",
+        "supplier_control_overlap"
+      ],
+      "exit_code": 0,
+      "tests_passed": 36,
+      "tests_ignored": 0,
+      "receipt_sha256": "b065c795ed5b9d293436417ba2520e69e85c71d787913b84f23ce83d55a5fd3a",
+      "sources_sha256": "b3bb0d83cc62dbf26864d6e9a9fff9d69cf30a7ab7cc5a983476a17058639813",
+      "output_sha256": "627f302dbd0753053c8032c7bad47587b7e97e540fdf86e4cc2702c682a80732",
+      "retained_binaries": 11
+    },
+    "mechanics-desktop": {
+      "scope": "final desktop library, IPC shutdown and replay",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "mtg-desktop",
+        "--lib",
+        "--test",
+        "replay",
+        "--test",
+        "process_shutdown"
+      ],
+      "exit_code": 0,
+      "tests_passed": 17,
+      "tests_ignored": 8,
+      "receipt_sha256": "75eac937d6dee218c63d57c97a00f71582aeb7ca5245075c58a54a840efd9700",
+      "sources_sha256": "6aa355af168ba8ab4ecc386be002276d3018c9b5e6673591ce888326ab9d8f7b",
+      "output_sha256": "af764530c902738253ea6727e2591ea40b6d4e36418037d2d5ee2e9826d207ac",
+      "retained_binaries": 9
+    },
+    "mechanics-clippy": {
+      "scope": "final workspace all-target lint with desktop GUI compilation",
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "tests_passed": 0,
+      "tests_ignored": 0,
+      "receipt_sha256": "b6ca343965af05dc65e86de85f0dd336e9728a87e492d88d99bded75f94a0f1e",
+      "sources_sha256": "0c52c78d7c8f257054607e658a46d73e8a1ccc8c2c2cc979030193373aacef17",
+      "output_sha256": "1055141854a8f33e5e6219a9a6ec9bc553d987bf52507ce888544009d52d9930",
+      "retained_binaries": 67
+    },
+    "mechanics-fmt": {
+      "scope": "final workspace format check",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "exit_code": 0,
+      "tests_passed": 0,
+      "tests_ignored": 0,
+      "receipt_sha256": "c43c12478e71beb5b8965e8418c9dce88b5e3934b3ea7eec62c54a369a178da4",
+      "sources_sha256": "0c52c78d7c8f257054607e658a46d73e8a1ccc8c2c2cc979030193373aacef17",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_binaries": 0
+    }
+  },
+  "current_recordings_sha256": {
+    "mechanics-regression-recordings/draw-replacement-nested-and-empty.json": "7fd27a4a084248086a50680b86b612007d85936470f2df11a1b9343a25a14ffb",
+    "mechanics-regression-recordings/put-bounce-and-draw.json": "49a9a5caebced23eb9af0013927ff3fb5af306abf02a810978920b02f4245129",
+    "mechanics-regression-recordings/regeneration-choice-and-prohibition.json": "a0c737fb0f4cb5f35bcc6e64d0e7aa2dc49c9af52eef8b647e60db0b25538b3f",
+    "mechanics-regression-recordings/simultaneous-damage-apnap.json": "f44354fcaba5c07c78108cacf2f07ccd32c25b82c40b8eec3c1af027c90a6ab7",
+    "mechanics-regression-prevention/One-false-points.json": "24a219c56852a779fd25ba2a259755ed0dfff2adbea15916dd1a857d158d2c60",
+    "mechanics-regression-prevention/One-false.json": "b453bcfc365ecb069b6aaa9b3568b130386ed573adebb0ed3d96d213ec4a4386",
+    "mechanics-regression-prevention/One-true-points.json": "24a219c56852a779fd25ba2a259755ed0dfff2adbea15916dd1a857d158d2c60",
+    "mechanics-regression-prevention/One-true.json": "e2cff7a0a5d5133327852a07e125175bd71c9b60ebe405fc7cd441edbc769d5c",
+    "mechanics-regression-prevention/Two-false-points.json": "24a219c56852a779fd25ba2a259755ed0dfff2adbea15916dd1a857d158d2c60",
+    "mechanics-regression-prevention/Two-false.json": "99a712dbccb09567a0095399b5fd23fb244005bd858dce20c40d7d537f0c5fc1",
+    "mechanics-regression-prevention/Two-true-points.json": "24a219c56852a779fd25ba2a259755ed0dfff2adbea15916dd1a857d158d2c60",
+    "mechanics-regression-prevention/Two-true.json": "7578cdefb51ef15cf769f17d7b4286495e49c5c0776634f9d38503d27a78247c"
+  },
+  "build_released": true,
+  "build_release_check": [
+    "flock",
+    "-n",
+    "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "true"
+  ],
+  "card_qualification_credit": 0,
+  "deck_qualification_credit": 0,
+  "original_translation_credit": 0
+}

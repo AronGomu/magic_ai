@@ -31,3 +31,11 @@ combat damage-result routing and schema-44 replay integration. General replaceme
 ordering, draw/zone replacements and regeneration remain open. No acceptance box,
 whole-card/deck qualification, historical seal or original translation credit is
 promoted by this bounded batch. Parent review remains required.
+
+## Event mechanics continuation
+
+The [continuation report](../../docs/m05/EVENT_MECHANICS.md) records the shared
+affected-player journal, regeneration, draw replacement and additional zone
+routing from accepted main `94402ba7`. Its synthetic fixtures and current-source
+host checks give scoped engine evidence. The full acceptance boxes and dependent
+qualification gates remain open.
