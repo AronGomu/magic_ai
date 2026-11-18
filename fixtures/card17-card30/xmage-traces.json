@@ -1,0 +1,184 @@
+{
+  "bolt-player": {
+    "candidates": ["Ambush Viper", "Invasion of Belenon", "Jace Beleren", "Player:One", "Player:Two"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [[], []]},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [[], []]},
+      {"life": [20, 17], "stack_size": 0, "red_paid": true, "graveyards": [["Lightning Bolt"], []]}
+    ]
+  },
+  "bolt-creature": {
+    "candidates": ["Ambush Viper", "Invasion of Belenon", "Jace Beleren", "Player:One", "Player:Two"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Lightning Bolt"], ["Ambush Viper"]], "target_zone": "graveyard"}
+    ]
+  },
+  "bolt-loyalty": {
+    "candidates": ["Ambush Viper", "Invasion of Belenon", "Jace Beleren", "Player:One", "Player:Two"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 3, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 3, "defense": 0},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Lightning Bolt"], ["Jace Beleren"]], "target_zone": "graveyard"}
+    ]
+  },
+  "bolt-defense": {
+    "candidates": ["Ambush Viper", "Invasion of Belenon", "Jace Beleren", "Player:One", "Player:Two"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 0, "defense": 5},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 0, "defense": 5},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Lightning Bolt"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 0, "defense": 2}
+    ]
+  },
+  "heat-three-types": {
+    "candidates": ["Ambush Viper", "Jace Beleren"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [["Grizzly Bears", "Island", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 3, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 3, "defense": 0},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Ponder", "Ponder", "Unholy Heat"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 1, "defense": 0}
+    ]
+  },
+  "heat-four-types": {
+    "candidates": ["Ambush Viper", "Jace Beleren"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 3, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 3, "defense": 0},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder", "Unholy Heat"], ["Jace Beleren"]], "target_zone": "graveyard"}
+    ]
+  },
+  "bolt-bounce": {
+    "candidates": ["Ambush Viper", "Invasion of Belenon", "Jace Beleren", "Player:One", "Player:Two"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 2, "red_paid": true, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Unsummon"], []], "target_zone": "hand"},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Lightning Bolt", "Unsummon"], []], "target_zone": "hand"}
+    ]
+  },
+  "bolt-reenter": {
+    "candidates": ["Ambush Viper", "Invasion of Belenon", "Jace Beleren", "Player:One", "Player:Two"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 2, "red_paid": true, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Unsummon"], []], "target_zone": "hand"},
+      {"life": [20, 20], "stack_size": 2, "red_paid": true, "graveyards": [["Unsummon"], []], "target_zone": "stack"},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Unsummon"], []], "target_zone": "battlefield", "original_object": false, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Lightning Bolt", "Unsummon"], []], "target_zone": "battlefield", "original_object": false, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0}
+    ]
+  },
+  "bolt-protection-red": {
+    "candidates": ["Elite Vanguard", "Invasion of Belenon", "Jace Beleren", "Player:One", "Player:Two"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 2, "red_paid": true, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [[], ["Brave the Elements"]], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Lightning Bolt"], ["Brave the Elements"]], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0}
+    ]
+  },
+  "bolt-protection-blue": {
+    "candidates": ["Elite Vanguard", "Invasion of Belenon", "Jace Beleren", "Player:One", "Player:Two"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 2, "red_paid": true, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [[], ["Brave the Elements"]], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Lightning Bolt"], ["Brave the Elements", "Elite Vanguard"]], "target_zone": "graveyard"}
+    ]
+  },
+  "bolt-shield": {
+    "candidates": ["Craw Wurm", "Invasion of Belenon", "Jace Beleren", "Player:One", "Player:Two"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 4, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 4, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 2, "red_paid": true, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 4, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [[], ["Mending Hands"]], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 4, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Lightning Bolt"], ["Mending Hands"]], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 4, "loyalty": 0, "defense": 0}
+    ]
+  },
+  "heat-bounce": {
+    "candidates": ["Ambush Viper", "Jace Beleren"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 2, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder", "Unsummon"], []], "target_zone": "hand"},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder", "Unholy Heat", "Unsummon"], []], "target_zone": "hand"}
+    ]
+  },
+  "heat-reenter": {
+    "candidates": ["Ambush Viper", "Jace Beleren"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 2, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder", "Unsummon"], []], "target_zone": "hand"},
+      {"life": [20, 20], "stack_size": 2, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder", "Unsummon"], []], "target_zone": "stack"},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder", "Unsummon"], []], "target_zone": "battlefield", "original_object": false, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder", "Unholy Heat", "Unsummon"], []], "target_zone": "battlefield", "original_object": false, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0}
+    ]
+  },
+  "heat-protection-red": {
+    "candidates": ["Elite Vanguard", "Jace Beleren"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 2, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], ["Brave the Elements"]], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder", "Unholy Heat"], ["Brave the Elements"]], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0}
+    ]
+  },
+  "heat-protection-blue": {
+    "candidates": ["Elite Vanguard", "Jace Beleren"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 2, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], ["Brave the Elements"]], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder", "Unholy Heat"], ["Brave the Elements", "Elite Vanguard"]], "target_zone": "graveyard"}
+    ]
+  },
+  "heat-shield": {
+    "candidates": ["Craw Wurm", "Jace Beleren"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 4, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 4, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 2, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 4, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], ["Mending Hands"]], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 4, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder", "Unholy Heat"], ["Mending Hands"]], "target_zone": "battlefield", "original_object": true, "damage": 2, "toughness": 4, "loyalty": 0, "defense": 0}
+    ]
+  },
+  "bolt-current-toughness": {
+    "candidates": ["Ambush Viper", "Invasion of Belenon", "Jace Beleren", "Player:One", "Player:Two"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 2, "red_paid": true, "graveyards": [[], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 1, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [[], ["Giant Growth"]], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 4, "loyalty": 0, "defense": 0},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Lightning Bolt"], ["Giant Growth"]], "target_zone": "battlefield", "original_object": true, "damage": 3, "toughness": 4, "loyalty": 0, "defense": 0}
+    ]
+  },
+  "heat-bauble-fourth-type": {
+    "candidates": ["Ambush Viper", "Jace Beleren"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [["Grizzly Bears", "Island", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 3, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 3, "defense": 0},
+      {"life": [20, 20], "stack_size": 2, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 3, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 3, "defense": 0},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder", "Unholy Heat"], ["Jace Beleren"]], "target_zone": "graveyard"}
+    ]
+  },
+  "heat-below-threshold-at-resolution": {
+    "candidates": ["Ambush Viper", "Jace Beleren"],
+    "checkpoints": [
+      {"life": [20, 20], "stack_size": 0, "red_paid": false, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 3, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 3, "defense": 0},
+      {"life": [20, 20], "stack_size": 2, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Mishra's Bauble", "Ponder", "Ponder"], []], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 3, "defense": 0},
+      {"life": [20, 20], "stack_size": 1, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Ponder", "Ponder"], ["Surgical Extraction"]], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 3, "defense": 0},
+      {"life": [20, 20], "stack_size": 0, "red_paid": true, "graveyards": [["Grizzly Bears", "Island", "Ponder", "Ponder", "Unholy Heat"], ["Surgical Extraction"]], "target_zone": "battlefield", "original_object": true, "damage": 0, "toughness": 0, "loyalty": 1, "defense": 0}
+    ]
+  }
+}
