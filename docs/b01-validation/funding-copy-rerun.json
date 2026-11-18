@@ -1,0 +1,364 @@
+{
+  "scope": "Current-source continuation of the interrupted B01 checks in the M07 targeted bot funding and M09 card-copy receipts.",
+  "tested_source": {
+    "commit": "a1cb3551d53fb841a59b67d15a6955497a144947",
+    "tree": "40f37a54ddb7d7b709dd80e685d78975ff89edf5",
+    "crates_tree": "e09c72b5f34b56ad67b31b934fe3b4918bc38e65"
+  },
+  "pinned_inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00"
+  },
+  "artifacts": "/home/aron/Projects/Magic_AI/artifacts/b01-current-xPEeE5",
+  "manifest": {
+    "path": "SHA256SUMS",
+    "sha256": "2c3b0fcdcceeaa3547dd63d85394636702f4900dd758594973b037b478661cd2"
+  },
+  "build": {
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "target_dir": "/home/aron/Projects/Magic_AI/target",
+    "cargo_jobs": 1,
+    "test_threads": 1,
+    "released": true
+  },
+  "isolation": {
+    "policy": "docs/TEST_FOCUS_POLICY.md",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XDG_RUNTIME_DIR"
+    ],
+    "execution": "Headless Rust tests, process pipes and synthetic API submissions.",
+    "display_workspace": null,
+    "desktop_input": null,
+    "host_focus_changes": 0,
+    "workspace_switches": 0
+  },
+  "checks": {
+    "held": {
+      "started_utc": "2026-11-18T13:57:23Z",
+      "finished_utc": "2026-11-18T13:57:23Z",
+      "exit": 1,
+      "log": {
+        "path": "held.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": "flock -n /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock true"
+    },
+    "source": {
+      "started_utc": "2026-11-18T13:57:23Z",
+      "finished_utc": "2026-11-18T13:57:23Z",
+      "exit": 0,
+      "log": {
+        "path": "source.log",
+        "sha256": "a7ac62da5d00ed8a48836375498db417f7751b0bf6da38953283d316cc37bfdf"
+      },
+      "command": "git rev-parse HEAD 'HEAD^{tree}' HEAD:crates"
+    },
+    "pins": {
+      "started_utc": "2026-11-18T13:57:23Z",
+      "finished_utc": "2026-11-18T13:57:23Z",
+      "exit": 0,
+      "log": {
+        "path": "pins.log",
+        "sha256": "9b772ecdea63bc068a5b7c1d8bfa657eb84a18f32fe1da54b4407ee8e4b83498"
+      },
+      "command": "sha256sum Cargo.lock data/rules/MagicCompRules-20261106.txt data/oracle/oracle-cards-20261114220204.jsonl.gz"
+    },
+    "toolchain": {
+      "started_utc": "2026-11-18T13:57:23Z",
+      "finished_utc": "2026-11-18T13:57:23Z",
+      "exit": 0,
+      "log": {
+        "path": "toolchain.log",
+        "sha256": "5ceb9590041aa7c7fac067f941fef4ba7b210666dd5d363a2fa298b490f3cd5e"
+      },
+      "command": "rustc -Vv"
+    },
+    "mechanics": {
+      "started_utc": "2026-11-18T13:57:23Z",
+      "finished_utc": "2026-11-18T13:59:00Z",
+      "exit": 101,
+      "log": {
+        "path": "mechanics.log",
+        "sha256": "b7f5e6112ad8da2ba87312aa91d019ead0f892b4c959926acac7e408ec974c09"
+      },
+      "test_results": {
+        "unittests src/lib.rs": "FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.29s",
+        "tests/m07_cost_modifiers.rs": "ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s",
+        "tests/m07_payment.rs": "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s",
+        "tests/decision_contract.rs": "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s",
+        "tests/divided.rs": "ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.84s",
+        "tests/m07_session.rs": "ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s",
+        "tests/m07_workflows.rs": "ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s",
+        "tests/m09_ability_copy.rs": "ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s",
+        "tests/m09_card_copy.rs": "FAILED. 0 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.01s",
+        "tests/m09_permanent_copy.rs": "ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.67s",
+        "tests/m09_stack_copy.rs": "ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.89s"
+      },
+      "command": "cargo test --locked --offline -j 1 --no-fail-fast -p mtg-runner -p mtg-replay --lib --test divided --test m09_card_copy --test m09_stack_copy --test m09_ability_copy --test m09_permanent_copy --test m07_payment --test m07_cost_modifiers --test m07_session --test m07_workflows --test decision_contract -- --test-threads=1"
+    },
+    "replay": {
+      "started_utc": "2026-11-18T13:59:00Z",
+      "finished_utc": "2026-11-18T14:02:45Z",
+      "exit": 0,
+      "log": {
+        "path": "replay.log",
+        "sha256": "7bd4e13728995b36841725f6d90b1f8fd4201d41bf14f4fd66672c79cd4122e2"
+      },
+      "test_results": {
+        "tests/replay.rs": "ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 93.66s",
+        "tests/matches.rs": "ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 123.90s"
+      },
+      "command": "cargo test --locked --offline -j 1 --no-fail-fast -p mtg-desktop --test replay -p mtg-runner --test matches -- --test-threads=1"
+    },
+    "b02": {
+      "started_utc": "2026-11-18T14:02:45Z",
+      "finished_utc": "2026-11-18T14:14:32Z",
+      "exit": 0,
+      "log": {
+        "path": "b02.log",
+        "sha256": "2a11b24a9ca12766bdb269bce7ad0e1acf284d494b0f3ab296844bf18f5923e1"
+      },
+      "test_results": {
+        "tests/gauntlet.rs": "ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 166.01s",
+        "tests/match_gauntlet.rs": "ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 539.62s"
+      },
+      "command": "cargo test --locked --offline -j 1 --no-fail-fast -p mtg-runner -p mtg-cards --test gauntlet --test match_gauntlet -- --test-threads=1"
+    },
+    "b01_seed_7_one": {
+      "started_utc": "2026-11-18T14:14:32Z",
+      "finished_utc": "2026-11-18T14:18:23Z",
+      "exit": 0,
+      "log": {
+        "path": "b01_seed_7_one.log",
+        "sha256": "04516e2127d3b64f4a603fbb0c14328402eb46f209354cc1b1d41d7c3520311d"
+      },
+      "test_results": {
+        "tests/session.rs": "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 229.98s"
+      },
+      "command": "cargo test --locked --offline -j 1 -p mtg-runner --test session b01_seed_7_one -- --exact --test-threads=1"
+    },
+    "b01_seed_7_two": {
+      "started_utc": "2026-11-18T14:18:23Z",
+      "finished_utc": "2026-11-18T14:22:13Z",
+      "exit": 0,
+      "log": {
+        "path": "b01_seed_7_two.log",
+        "sha256": "f350852de3bdd5b31660c03b9179c4323357cd007b0b35e5f023be3aebe6c7ed"
+      },
+      "test_results": {
+        "tests/session.rs": "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 229.58s"
+      },
+      "command": "cargo test --locked --offline -j 1 -p mtg-runner --test session b01_seed_7_two -- --exact --test-threads=1"
+    },
+    "b01_seed_17_one": {
+      "started_utc": "2026-11-18T14:22:13Z",
+      "finished_utc": "2026-11-18T14:26:22Z",
+      "exit": 0,
+      "log": {
+        "path": "b01_seed_17_one.log",
+        "sha256": "d1219037a9f9362fe0196fcce1cb9fb6c77570b7fa82c4413bbebdfd65c0a390"
+      },
+      "test_results": {
+        "tests/session.rs": "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 248.65s"
+      },
+      "command": "cargo test --locked --offline -j 1 -p mtg-runner --test session b01_seed_17_one -- --exact --test-threads=1"
+    },
+    "b01_seed_17_two": {
+      "started_utc": "2026-11-18T14:26:22Z",
+      "finished_utc": "2026-11-18T14:30:29Z",
+      "exit": 0,
+      "log": {
+        "path": "b01_seed_17_two.log",
+        "sha256": "fff4680e1481d87eef24a8fdaea36a8608b970f7bb6b925b1f647ebf1d5bb24a"
+      },
+      "test_results": {
+        "tests/session.rs": "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 246.88s"
+      },
+      "command": "cargo test --locked --offline -j 1 -p mtg-runner --test session b01_seed_17_two -- --exact --test-threads=1"
+    },
+    "session": {
+      "started_utc": "2026-11-18T14:30:29Z",
+      "finished_utc": "2026-11-18T14:32:56Z",
+      "exit": 0,
+      "log": {
+        "path": "session.log",
+        "sha256": "22c3c4bdf8f03cd77daff2d68fae77d08ed48150258f144f62ac29854d8d463b"
+      },
+      "test_results": {
+        "tests/session.rs": "ok. 5 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 147.08s"
+      },
+      "command": "cargo test --locked --offline -j 1 -p mtg-runner --test session -- --skip b01_seed_ --test-threads=1"
+    },
+    "b01_live": {
+      "started_utc": "2026-11-18T14:32:56Z",
+      "finished_utc": "2026-11-18T14:37:40Z",
+      "exit": 0,
+      "log": {
+        "path": "b01_live.log",
+        "sha256": "0571e52f2d86d416dc17b77515977a1aab9747c5d866ed3e2f661c41f2c03973"
+      },
+      "test_results": {
+        "tests/b01_live.rs": "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 282.27s"
+      },
+      "command": "cargo test --locked --offline -j 1 -p mtg-desktop --test b01_live -- --test-threads=1"
+    },
+    "fmt": {
+      "started_utc": "2026-11-18T14:37:40Z",
+      "finished_utc": "2026-11-18T14:37:41Z",
+      "exit": 0,
+      "log": {
+        "path": "fmt.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": "cargo fmt --all --check"
+    },
+    "whitespace": {
+      "started_utc": "2026-11-18T14:37:41Z",
+      "finished_utc": "2026-11-18T14:37:41Z",
+      "exit": 0,
+      "log": {
+        "path": "whitespace.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": "git diff --check"
+    },
+    "released": {
+      "started_utc": "2026-11-18T14:37:41Z",
+      "finished_utc": "2026-11-18T14:37:41Z",
+      "exit": 0,
+      "log": {
+        "path": "released.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": "flock -n /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock true"
+    },
+    "retry-held": {
+      "started_utc": "2026-11-18T14:37:44Z",
+      "finished_utc": "2026-11-18T14:37:44Z",
+      "exit": 1,
+      "log": {
+        "path": "retry-held.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": "flock -n /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock true"
+    },
+    "retry-source": {
+      "started_utc": "2026-11-18T14:37:44Z",
+      "finished_utc": "2026-11-18T14:37:44Z",
+      "exit": 0,
+      "log": {
+        "path": "retry-source.log",
+        "sha256": "a7ac62da5d00ed8a48836375498db417f7751b0bf6da38953283d316cc37bfdf"
+      },
+      "command": "git rev-parse HEAD 'HEAD^{tree}' HEAD:crates"
+    },
+    "mechanics-retry": {
+      "started_utc": "2026-11-18T14:37:44Z",
+      "finished_utc": "2026-11-18T14:37:50Z",
+      "exit": 0,
+      "log": {
+        "path": "mechanics-retry.log",
+        "sha256": "7ed1b3c337a8a225d87308f9b9f359bf7d8a14371c01a81d9509848c71350bfa"
+      },
+      "test_results": {
+        "unittests src/lib.rs": "ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.74s",
+        "tests/m09_card_copy.rs": "ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s"
+      },
+      "command": "cargo test --locked --offline -j 1 --no-fail-fast -p mtg-runner --lib --test m09_card_copy -- --test-threads=1"
+    },
+    "retry-released": {
+      "started_utc": "2026-11-18T14:37:50Z",
+      "finished_utc": "2026-11-18T14:37:50Z",
+      "exit": 0,
+      "log": {
+        "path": "retry-released.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "command": "flock -n /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock true"
+    }
+  },
+  "b01_headless_results": {
+    "b01-seed-17-chooser-One-headless.json": {
+      "seed": 17,
+      "chooser": "One",
+      "wins": [
+        2,
+        1
+      ],
+      "draws": 0,
+      "games": 3,
+      "winner": "One",
+      "decisions": 1631,
+      "staged_payments": 70,
+      "match_source_hash": "de2f9e1a7eb151b0cc7060924dee394a422f8bba2f21895c10b46e1e0121aef0",
+      "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9"
+    },
+    "b01-seed-17-chooser-Two-headless.json": {
+      "seed": 17,
+      "chooser": "Two",
+      "wins": [
+        1,
+        2
+      ],
+      "draws": 0,
+      "games": 3,
+      "winner": "Two",
+      "decisions": 1631,
+      "staged_payments": 70,
+      "match_source_hash": "de2f9e1a7eb151b0cc7060924dee394a422f8bba2f21895c10b46e1e0121aef0",
+      "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9"
+    },
+    "b01-seed-7-chooser-One-headless.json": {
+      "seed": 7,
+      "chooser": "One",
+      "wins": [
+        1,
+        2
+      ],
+      "draws": 0,
+      "games": 3,
+      "winner": "Two",
+      "decisions": 1523,
+      "staged_payments": 50,
+      "match_source_hash": "de2f9e1a7eb151b0cc7060924dee394a422f8bba2f21895c10b46e1e0121aef0",
+      "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9"
+    },
+    "b01-seed-7-chooser-Two-headless.json": {
+      "seed": 7,
+      "chooser": "Two",
+      "wins": [
+        2,
+        1
+      ],
+      "draws": 0,
+      "games": 3,
+      "winner": "One",
+      "decisions": 1523,
+      "staged_payments": 50,
+      "match_source_hash": "de2f9e1a7eb151b0cc7060924dee394a422f8bba2f21895c10b46e1e0121aef0",
+      "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9"
+    }
+  },
+  "retry_reason": "The initial mechanics command exited 101 with nine evidence-write ENOENT failures. The launcher configured two fresh output paths without creating their directories. Created both directories and reran the two affected targets; the initial logs are preserved.",
+  "scope_limits": {
+    "qualified_cards_added": 0,
+    "qualified_decks_added": 0,
+    "b02_fixture": "Forest-creature development fixture with test-only admission data. The run retains logs; the B02 tests managed their own temporary campaign artifacts.",
+    "manual_or_native_window_acceptance": "Not run",
+    "historical_evidence": "Existing receipts, recordings and qualification were preserved."
+  },
+  "preserved_attempts": [
+    {
+      "receipt": "docs/m07/targeted-bot-receipt.json",
+      "stage": "additional_check.expanded_run"
+    },
+    {
+      "receipt": "docs/m09/card-copy-receipt.json",
+      "stage": "runs.runner-regression"
+    }
+  ]
+}
