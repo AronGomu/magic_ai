@@ -202,6 +202,35 @@ fn private_surveil_and_ordered_library_choices_submit_the_selected_cards() {
         },
     );
 }
+
+#[test]
+fn private_cantrip_forms_submit_top_first_order_and_explicit_shuffle_choice() {
+    use egui_kittest::kittest::NodeT;
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
+    let resolution = |g: &Game<'_>, p| Prompt::Resolution(g.resolution_prompt(p).unwrap().unwrap());
+    exercise("cantrips/brainstormReturn.json", 4, resolution, |h| {
+        click(h, Role::CheckBox, "Mountain");
+        assert!(
+            h.get_by_role_and_label(Role::Button, "Confirm choice")
+                .accesskit_node()
+                .is_disabled()
+        );
+        click(h, Role::CheckBox, "Craw Wurm");
+        h.query_all_by_role_and_label(Role::Button, "Up")
+            .nth(1)
+            .unwrap()
+            .click_accesskit();
+        h.run();
+        click(h, Role::Button, "Confirm choice");
+    });
+    for (file, label) in [
+        ("cantrips/ponderReorder.json", "Keep library order"),
+        ("cantrips/ponderExplicitShuffle.json", "Shuffle"),
+    ] {
+        exercise(file, 5, resolution, |h| click(h, Role::Button, label));
+    }
+}
+
 #[test]
 fn replicate_count_updates_the_payment_before_committing_a_cast() {
     let _shutdown = mtg_desktop::worker_process::ShutdownGuard;

@@ -1,5 +1,8 @@
 use mtg_cards::{Catalog, turn_scenario_definitions};
-use mtg_core::{ObjectId, Player, game::Action};
+use mtg_core::{
+    ObjectId, Player,
+    game::{Action, ResolutionChoice, ResolutionPrompt},
+};
 use mtg_runner::{
     matches::{self, Config, Event, MatchRecording},
     session::{Control, Prompt, Query, Response, Session, Status},
@@ -55,6 +58,59 @@ fn query_for(action: &Action) -> Option<Query> {
     }
 }
 
+fn reject_private_library_choices(session: &mut Session<'_>, actor: Player, prompt: &Prompt) {
+    let malformed = match prompt {
+        Prompt::Resolution(ResolutionPrompt::HandToTop {
+            candidates, count, ..
+        }) => {
+            assert!(*count > 0);
+            vec![
+                ResolutionChoice::Order { cards: vec![] },
+                ResolutionChoice::Order {
+                    cards: vec![ObjectId(u64::MAX); *count],
+                },
+                ResolutionChoice::Order {
+                    cards: vec![candidates[0]; count + 1],
+                },
+            ]
+        }
+        Prompt::Resolution(ResolutionPrompt::OrderTop { cards, .. }) => {
+            let mut foreign: Vec<_> = cards.iter().map(|card| card.id).collect();
+            foreign[0] = ObjectId(u64::MAX);
+            vec![
+                ResolutionChoice::Order { cards: vec![] },
+                ResolutionChoice::Order {
+                    cards: vec![cards[0].id; cards.len() + 1],
+                },
+                ResolutionChoice::Order { cards: foreign },
+                ResolutionChoice::Shuffle { shuffle: true },
+            ]
+        }
+        Prompt::Resolution(ResolutionPrompt::Shuffle { .. }) => {
+            vec![ResolutionChoice::Order { cards: vec![] }]
+        }
+        Prompt::Resolution(ResolutionPrompt::LookAtLibrary { .. }) => {
+            vec![ResolutionChoice::Shuffle { shuffle: true }]
+        }
+        _ => return,
+    };
+    let before = session.inspect().unwrap();
+    let revision = before[actor.index()].revision;
+    for action in std::iter::once(Action::Pass).chain(
+        malformed
+            .into_iter()
+            .map(|choice| Action::Resolve { choice }),
+    ) {
+        assert!(
+            session
+                .submit(revision, actor, Response::Game(action))
+                .is_err()
+        );
+        assert_eq!(session.inspect().unwrap(), before);
+        assert!(session.recording().is_none());
+    }
+}
+
 fn drive(
     reference: &MatchRecording,
     human: Player,
@@ -86,22 +142,35 @@ fn drive(
                 s.advance().unwrap();
                 for (index, decision) in game.case.decisions.iter().enumerate() {
                     let frame = s.observe(decision.actor).unwrap();
+                    let spectator = s.observe(decision.actor.opponent()).unwrap();
                     assert_eq!(
                         frame.game.as_ref(),
                         Some(&game.checkpoints[index].observations[decision.actor.index()])
                     );
                     assert!(frame.prompt.is_some());
-                    assert!(
-                        s.observe(decision.actor.opponent())
-                            .unwrap()
-                            .prompt
-                            .is_none()
+                    assert!(spectator.prompt.is_none());
+                    assert_eq!(
+                        spectator.game.as_ref(),
+                        Some(
+                            &game.checkpoints[index].observations
+                                [decision.actor.opponent().index()]
+                        )
                     );
+                    if let Some(p) = &game.checkpoints[index].resolution_prompt {
+                        assert_eq!(frame.prompt.as_ref(), Some(&Prompt::Resolution(p.clone())));
+                    }
                     if inspect {
                         s.inspect().unwrap();
                         assert_eq!(s.observe(decision.actor).unwrap(), frame);
                     }
                     if decision.actor == human {
+                        if inspect {
+                            reject_private_library_choices(
+                                &mut s,
+                                human,
+                                frame.prompt.as_ref().unwrap(),
+                            );
+                        }
                         if matches!(decision.action, Action::Mulligan { take: true }) {
                             mulligans += 1;
                         }
@@ -220,6 +289,67 @@ fn drive(
             .unwrap();
     }
     (recording, choices, mulligans, queries)
+}
+
+#[test]
+fn featured_private_library_choices_round_trip_for_each_human_seat() {
+    let defs = turn_scenario_definitions();
+    let mut config: Config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/featured-izzet-mirror.json"
+    ))
+    .unwrap();
+    config.setup.seed = 7;
+    let reference = matches::play_development(config, &defs).unwrap();
+    for human in [Player::One, Player::Two] {
+        let (ordinary, _, _, _) = drive(&reference, human, false);
+        let (probed, _, _, _) = drive(&reference, human, true);
+        let bytes = serde_json::to_vec(&probed).unwrap();
+        assert_eq!(bytes, serde_json::to_vec(&ordinary).unwrap());
+        let decoded = serde_json::from_slice(&bytes).unwrap();
+        matches::verify(&decoded, &defs).unwrap();
+
+        let mut counts = [0; 4];
+        for event in &probed.events {
+            if let Event::Game(game) = event {
+                for (checkpoint, decision) in game.checkpoints.iter().zip(&game.case.decisions) {
+                    if decision.actor != human {
+                        continue;
+                    }
+                    match (&checkpoint.resolution_prompt, &decision.action) {
+                        (
+                            Some(ResolutionPrompt::HandToTop { .. }),
+                            Action::Resolve {
+                                choice: ResolutionChoice::Order { .. },
+                            },
+                        ) => counts[0] += 1,
+                        (
+                            Some(ResolutionPrompt::OrderTop { .. }),
+                            Action::Resolve {
+                                choice: ResolutionChoice::Order { .. },
+                            },
+                        ) => counts[1] += 1,
+                        (
+                            Some(ResolutionPrompt::Shuffle { .. }),
+                            Action::Resolve {
+                                choice: ResolutionChoice::Shuffle { shuffle: false },
+                            },
+                        ) => counts[2] += 1,
+                        (
+                            Some(ResolutionPrompt::LookAtLibrary { .. }),
+                            Action::Resolve {
+                                choice: ResolutionChoice::AcknowledgeLook,
+                            },
+                        ) => counts[3] += 1,
+                        _ => {}
+                    }
+                }
+            }
+        }
+        eprintln!(
+            "{human:?} private library witnesses (hand to top, order top, decline shuffle, look): {counts:?}"
+        );
+        assert!(counts.into_iter().all(|count| count > 0));
+    }
 }
 
 #[test]

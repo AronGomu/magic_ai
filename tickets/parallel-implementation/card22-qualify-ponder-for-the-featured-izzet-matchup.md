@@ -40,6 +40,13 @@ Required cross-card checks: Sorcery timing; order up to three then optionally sh
 
 Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
 
+## Current qualification evidence
+
+The [CARD04/CARD22 validation receipt](../../docs/card04-card22/VALIDATION.md)
+records both-seat featured development Session and replay, headless form
+coverage, and two fresh pinned XMage branches. Whole-card qualification
+remains pending on the gates listed in the receipt.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

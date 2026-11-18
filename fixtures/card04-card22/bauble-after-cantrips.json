@@ -1,0 +1,24 @@
+{
+  "setup": {
+    "active": "One",
+    "life": [20, 20],
+    "objects": [
+      {"card": "Island", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Battlefield"},
+      {"card": "Mishra's Bauble", "owner": "One", "zone": "Battlefield"},
+      {"card": "Brainstorm", "owner": "One", "zone": "Hand"},
+      {"card": "Ponder", "owner": "One", "zone": "Hand"},
+      {"card": "Daze", "owner": "One", "zone": "Hand"},
+      {"card": "Lightning Bolt", "owner": "One", "zone": "Library"},
+      {"card": "Unholy Heat", "owner": "One", "zone": "Library"},
+      {"card": "Force of Will", "owner": "One", "zone": "Library"},
+      {"card": "Volcanic Island", "owner": "One", "zone": "Library"},
+      {"card": "Wasteland", "owner": "One", "zone": "Library"},
+      {"card": "Craw Wurm", "owner": "Two", "zone": "Hand"},
+      {"card": "Forest", "owner": "Two", "zone": "Library"}
+    ]
+  },
+  "return_top_first": ["Daze", "Unholy Heat"],
+  "order_top_first": ["Volcanic Island", "Daze", "Unholy Heat"],
+  "shuffle_tape": [0, 0, 0]
+}
