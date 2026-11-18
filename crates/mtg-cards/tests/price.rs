@@ -212,6 +212,49 @@ fn wasteland_can_sacrifice_itself_to_reduce_price_before_it_resolves() {
     assert_eq!(g.observe(A).state.life, [20, 20]);
 }
 #[test]
+fn fetching_a_basic_or_a_dual_changes_the_price_damage_after_announcement() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let mut input = setup();
+    input.objects.extend([
+        object("Scalding Tarn", B, Zone::Battlefield),
+        object("Mountain", B, Zone::Library),
+        object("Volcanic Island", B, Zone::Library),
+    ]);
+
+    for (choice, damage) in [(None, 0), (Some(Id(5)), 0), (Some(Id(6)), 2)] {
+        let tape: &[u64] = if choice.is_none() { &[0] } else { &[] };
+        let mut g = Game::with_turns_and_random(&defs, &input, tape).unwrap();
+        cast(&mut g);
+        let price = g.observe(A).stack[0].object;
+        g.act(A, &Action::Pass).unwrap();
+        g.act(B, &Action::ActivateFetch { source: Id(4) }).unwrap();
+        assert_eq!(g.observe(A).state.life, [20, 19]);
+        pair(&mut g);
+        let Some(ResolutionPrompt::SearchLand { cards, .. }) = g.resolution_prompt(B).unwrap()
+        else {
+            panic!("fetch should resolve before Price of Progress");
+        };
+        assert_eq!(
+            cards.iter().map(|card| card.id).collect::<Vec<_>>(),
+            [Id(5), Id(6)]
+        );
+        assert!(g.resolution_prompt(A).is_err());
+        g.act(
+            B,
+            &Action::Resolve {
+                choice: ResolutionChoice::SearchLand { card: choice },
+            },
+        )
+        .unwrap();
+        let view = g.observe(A);
+        assert_eq!(view.stack.len(), 1);
+        assert_eq!(view.stack[0].object, price);
+        assert_eq!(view.state.life, [20, 19]);
+        pair(&mut g);
+        assert_eq!(g.observe(A).state.life, [20, 19 - damage]);
+    }
+}
+#[test]
 fn countering_price_prevents_all_its_damage() {
     let defs = mtg_cards::turn_scenario_definitions();
     let mut input = setup();

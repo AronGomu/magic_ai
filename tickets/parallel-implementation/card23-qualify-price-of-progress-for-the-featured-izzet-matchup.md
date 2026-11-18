@@ -40,6 +40,15 @@ Required cross-card checks: Untargeted each-player damage uses resolution-time n
 
 Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
 
+## Fetch response evidence
+
+The [headless Price regression](../../crates/mtg-cards/tests/price.rs) casts
+Price before Tarn is sacrificed. Search, including the option to decline,
+is private to the fetch controller. Declining or finding a basic leaves
+only the one-life fetch cost. Finding Volcanic Island adds two damage when
+Price resolves. All seven Price card tests passed. Native comparison and
+whole-card qualification remain open.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 
