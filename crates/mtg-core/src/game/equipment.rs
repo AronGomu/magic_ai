@@ -111,10 +111,8 @@ pub(super) fn activate(
     if !activation_target(defs, s, actor, source, target, kind) {
         return Err(Error::Target);
     }
-    validate_payment(cost, payment, &s.mana[actor.index()])?;
-    for (pool, spent) in s.mana[actor.index()].iter_mut().zip(payment) {
-        *pool -= spent;
-    }
+    let source_card = s.state.objects[&source].card.clone();
+    mana_payment::spend(defs, s, actor, cost, payment)?;
     let identity = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
     s.stack.push(Spell {
@@ -122,7 +120,7 @@ pub(super) fn activate(
         controller: actor,
         kind: SpellKind::TargetedAbility {
             source,
-            source_card: s.state.objects[&source].card.clone(),
+            source_card,
             target: Target::Object(target),
             effect: match kind {
                 Kind::Equipment => Effect::Equip,

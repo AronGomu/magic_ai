@@ -179,7 +179,7 @@ pub(super) fn activate(
     let damage_source =
         (p.damage_controller > 0).then(|| prevention::Source::object(defs, s, source));
     if p.cost == ManaActivationCost::TapSacrifice {
-        zones::move_object(defs, s, source, Zone::Graveyard)?;
+        zones::move_cost(defs, s, source, ZoneCost::Sacrifice)?;
     }
     s.mana[actor.index()][mana.index()] += p.amount;
     if let Some(damage_source) = damage_source {

@@ -13,6 +13,13 @@ Status: proposed; missing or partial reusable behavior, not a claim that every b
 - [ ] Exercise normal and alternate Force/Daze/Pyrokinesis, replicate repetitions, equip/Class costs and intrinsic land colors; compare private funding choices/replay, not just final mana totals.
 - [ ] Publish fresh ticket-local source/build/rules/Oracle-pinned evidence; preserve failed attempts, historical seals and all prior discrepancies. Do not promote cards from primitive tests alone.
 
+## Staged payment implementation
+
+The [M07 report](../../docs/m07/STAGED_MANA_PAYMENT.md) records the supported
+casting, activation and resolution windows and the remaining branches. The
+[validation receipt](../../docs/m07/receipt.json) binds the project-original
+tests and focused regressions to the tested source and pinned inputs.
+
 ## Blocked by
 
 - [Q01 — qualification audit](q01-audit-qualification-gaps-in-the-featured-izzet-matchup.md)

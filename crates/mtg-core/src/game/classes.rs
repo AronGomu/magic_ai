@@ -67,10 +67,8 @@ pub(super) fn activate(
     payment: &[u16; 6],
 ) -> Result<(), Error> {
     let (level, cost) = next_level(defs, s, actor, source)?;
-    validate_payment(cost, payment, &s.mana[actor.index()])?;
-    for (pool, spent) in s.mana[actor.index()].iter_mut().zip(payment) {
-        *pool -= spent;
-    }
+    let source_card = s.state.objects[&source].card.clone();
+    mana_payment::spend(defs, s, actor, cost, payment)?;
     let object = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
     s.stack.push(Spell {
@@ -78,7 +76,7 @@ pub(super) fn activate(
         controller: actor,
         kind: SpellKind::Ability {
             source,
-            source_card: s.state.objects[&source].card.clone(),
+            source_card,
             instructions: vec![Instruction::SetClassLevel { level }],
         },
     });

@@ -4,7 +4,7 @@ mod amass;
 mod zones;
 pub use zones::{
     DamageEvent, DamageShieldAllocation, GraveyardReplacement, HandMoveOrigin, ReplacementEvent,
-    ReplacementId, ReplacementOption, ReplacementPlayer, ReplacementPrompt,
+    ReplacementId, ReplacementOption, ReplacementPlayer, ReplacementPrompt, ZoneCost,
 };
 mod artifacts;
 pub use artifacts::{ArtifactAbility, ArtifactActivationPrompt};
@@ -34,6 +34,7 @@ pub use phase_triggers::{PhaseAbility, PhaseEvent, PhaseWatcher};
 mod legends;
 pub use legends::LegendPrompt;
 mod mana;
+mod mana_payment;
 mod named;
 mod named_search;
 pub use mana::{ManaAbility, ManaActivationCost, ManaPrompt};
@@ -74,6 +75,7 @@ pub use casting::{AlternativeCost, AlternativePayment, AlternativePrompt, CastPa
 pub use classes::{ClassLevel, ClassLevelPrompt};
 pub use entries::{EntryController, EntryWatcher};
 pub use equipment::{EquipPrompt, FortifyPrompt};
+pub use mana_payment::{ManaPaymentPrompt, ManaUse};
 mod lands;
 pub use lands::{ActivationPrompt, BasicLandType, LandActivationCost};
 mod opening;
@@ -540,6 +542,8 @@ pub struct Snapshot {
     replacement: Option<zones::Pending>,
     #[serde(skip)]
     zone_decisions: std::collections::VecDeque<zones::Decision>,
+    #[serde(skip)]
+    mana_payment: Option<mana_payment::Funding>,
     state: State,
     active: Player,
     mana: [[u16; 6]; 2],
@@ -614,6 +618,11 @@ pub struct View {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Action {
+    /// Announce the enclosed action, lock its mana cost, then fund and pay it.
+    PayWithManaAbilities {
+        action: Box<Action>,
+        abilities: Vec<ManaUse>,
+    },
     ActivateLoyalty {
         source: ObjectId,
         ability: usize,
@@ -826,6 +835,9 @@ pub struct CostPrompt {
 pub type CreatureCastPrompt = CostPrompt;
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
 pub enum Error {
+    #[doc(hidden)]
+    #[error("mana payment preview")]
+    ManaPaymentPreview(Box<ManaPaymentPrompt>),
     #[error("devour entry choice required")]
     DevourRequired(Box<DevourPrompt>),
     #[error("replacement effect choice required")]
@@ -956,6 +968,7 @@ impl<'a> Game<'a> {
                 tap_unready: BTreeSet::new(),
                 replacement: None,
                 zone_decisions: Default::default(),
+                mana_payment: None,
                 state,
                 active: setup.active,
                 mana: [[0; 6]; 2],
@@ -1134,7 +1147,7 @@ impl<'a> Game<'a> {
                         && object.controller == actor
                         && !object.tapped
                         && self.snapshot.turn.is_some()
-                        && self.snapshot.state.life[actor.index()] >= 1
+                        && life::can_pay(self.definitions, &self.snapshot, actor, 1)
                         && named::require_nonmana_activation(
                             self.definitions,
                             &self.snapshot,
@@ -1241,6 +1254,9 @@ impl<'a> Game<'a> {
         zones::act(self, actor, action)
     }
     fn apply(&mut self, actor: Player, action: &Action) -> Result<(), Error> {
+        if let Action::PayWithManaAbilities { action, abilities } = action {
+            return mana_payment::commit(self, actor, action, abilities);
+        }
         if let Action::ResolveSiege { cast, payment } = action {
             return resolution::choose_siege(
                 self.definitions,
@@ -1918,7 +1934,8 @@ impl<'a> Game<'a> {
             | Action::Discard { .. }
             | Action::Mulligan { .. }
             | Action::Bottom { .. } => unreachable!("handled before priority"),
-            Action::KeepLegend { .. }
+            Action::PayWithManaAbilities { .. }
+            | Action::KeepLegend { .. }
             | Action::ChooseTriggerTarget { .. }
             | Action::OrderTriggers { .. }
             | Action::Resolve { .. }

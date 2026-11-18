@@ -57,6 +57,9 @@ pub struct ReplacementPrompt {
     #[serde(flatten)]
     pub event: ReplacementEvent,
     pub effects: Vec<ReplacementOption>,
+    /// The proposed move is a cost, even if a replacement changes its destination.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cost: Option<ZoneCost>,
     /// The selected optional effect is awaiting consent from this actor.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub confirm: bool,
@@ -67,6 +70,13 @@ impl ReplacementPrompt {
         self.confirm && matches!(self.effects.as_slice(), [option] if option.id == effect)
     }
 }
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ZoneCost {
+    Sacrifice,
+    Exile,
+    ReturnToHand,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ReplacementEvent {
@@ -137,6 +147,7 @@ pub(super) fn allocate_damage_shield(
         actor,
         event: ReplacementEvent::DamageShield { damage_shield },
         effects: vec![option],
+        cost: None,
         confirm: false,
     };
     match s.zone_decisions.pop_front() {
@@ -160,6 +171,16 @@ pub(super) fn choose(
     event: ReplacementEvent,
     effects: Vec<ReplacementOption>,
 ) -> Result<Option<ReplacementId>, Error> {
+    choose_with_cost(s, actor, event, effects, None)
+}
+
+fn choose_with_cost(
+    s: &mut Snapshot,
+    actor: Player,
+    event: ReplacementEvent,
+    effects: Vec<ReplacementOption>,
+    cost: Option<ZoneCost>,
+) -> Result<Option<ReplacementId>, Error> {
     match effects.as_slice() {
         [] => return Ok(None),
         [effect] => return Ok(Some(effect.id)),
@@ -169,6 +190,7 @@ pub(super) fn choose(
         actor,
         event,
         effects,
+        cost,
         confirm: false,
     };
     match s.zone_decisions.pop_front() {
@@ -193,6 +215,7 @@ pub(super) fn confirm(
         actor,
         event,
         effects: vec![option],
+        cost: None,
         confirm: true,
     };
     match s.zone_decisions.pop_front() {
@@ -216,6 +239,7 @@ pub(super) fn choose_entry_copy(
         actor,
         event,
         effects: vec![option],
+        cost: None,
         confirm: false,
     };
     match s.zone_decisions.pop_front() {
@@ -483,6 +507,27 @@ pub(super) fn move_object(
     Ok(move_batch(defs, s, &[id], destination)?[0])
 }
 
+pub(super) fn move_cost(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    id: ObjectId,
+    cost: ZoneCost,
+) -> Result<ObjectId, Error> {
+    let destination = match cost {
+        ZoneCost::Sacrifice => Zone::Graveyard,
+        ZoneCost::Exile => Zone::Exile,
+        ZoneCost::ReturnToHand => Zone::Hand,
+    };
+    Ok(plan_and_move(
+        defs,
+        s,
+        &[id],
+        destination,
+        &BTreeSet::new(),
+        MovePurpose::Cost(cost),
+    )?[0])
+}
+
 /// All affected objects see the same pre-event battlefield. Decisions are APNAP;
 /// identity allocation retains input order so unrelated old trajectories stay exact.
 pub(super) fn move_batch(
@@ -554,6 +599,7 @@ pub(super) fn move_entry(
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum MovePurpose {
     Normal,
+    Cost(ZoneCost),
     Draw,
     Entry,
 }
@@ -614,7 +660,11 @@ fn plan_and_move(
                         .collect(),
                 _ => continue,
             };
-            let Some(chosen) = choose(s, actor, event, effects)? else {
+            let cost = match purpose {
+                MovePurpose::Cost(cost) => Some(cost),
+                _ => None,
+            };
+            let Some(chosen) = choose_with_cost(s, actor, event, effects, cost)? else {
                 continue;
             };
             if destination == Zone::Graveyard {

@@ -611,21 +611,13 @@ impl<'a> Game<'a> {
                 target: *target,
                 cost: cost.clone(),
                 available: self.snapshot.mana[actor.index()],
-                mana_sources: self
-                    .snapshot
-                    .state
-                    .objects
-                    .keys()
-                    .filter_map(|id| {
-                        mana::prompt(self.definitions, &self.snapshot, actor, *id).ok()
-                    })
-                    .collect(),
+                mana_sources: mana_payment::sources(self.definitions, &self.snapshot, actor),
             },
             Pending::PayLife { target, amount, .. } => ResolutionPrompt::PayLife {
                 actor,
                 target: *target,
                 amount: *amount,
-                can_pay: life::can_pay(&self.snapshot, actor, *amount),
+                can_pay: life::can_pay(self.definitions, &self.snapshot, actor, u32::from(*amount)),
             },
             Pending::SearchLand { types } => ResolutionPrompt::SearchLand {
                 actor,
@@ -1345,17 +1337,15 @@ pub(super) fn choose(
         }
         (Pending::PayMana { target, cost, .. }, ResolutionChoice::PayMana { payment }) => {
             if let Some(payment) = payment {
-                validate_payment(cost, payment, &s.mana[actor.index()])?;
-                for (pool, spent) in s.mana[actor.index()].iter_mut().zip(payment) {
-                    *pool -= spent;
-                }
+                let cost = cost.clone();
+                mana_payment::spend(defs, s, actor, &cost, payment)?;
             } else {
                 counter_target(defs, s, Target::Object(*target), &Effect::Counter)?;
             }
         }
         (Pending::PayLife { target, amount, .. }, ResolutionChoice::PayLife { pay }) => {
             if *pay {
-                life::pay(s, actor, *amount)?;
+                life::pay(defs, s, actor, u32::from(*amount))?;
             } else {
                 counter_target(defs, s, Target::Object(*target), &Effect::Counter)?;
             }
@@ -1737,12 +1727,7 @@ pub(super) fn siege_prompt(defs: &Definitions, s: &Snapshot) -> Option<SiegeCast
         &named::restrictions(defs, s),
     )
     .ok()?;
-    let mana_sources = s
-        .state
-        .objects
-        .keys()
-        .filter_map(|id| mana::prompt(defs, s, actor, *id).ok())
-        .collect();
+    let mana_sources = mana_payment::sources(defs, s, actor);
     Some(SiegeCastPrompt {
         actor,
         card: *card,

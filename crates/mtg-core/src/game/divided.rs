@@ -77,7 +77,8 @@ impl Game<'_> {
             ManaCost::default()
         };
         let mana_payable = can_pay(&cost, &available);
-        let phyrexian = phyrexian::prompt(&cost, available, s.state.life[actor.index()]);
+        let phyrexian =
+            phyrexian::prompt(&cost, available, life::payable(self.definitions, s, actor));
         let alternative = alternative
             .as_ref()
             .and_then(|c| casting::alternative_prompt(self.definitions, s, actor, spell, c))

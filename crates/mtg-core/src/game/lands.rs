@@ -117,7 +117,7 @@ pub(super) fn activate(
     };
     s.state.objects.get_mut(&source).unwrap().tapped = true;
     if cost == LandActivationCost::TapSacrifice {
-        zones::move_object(defs, s, source, Zone::Graveyard)?;
+        zones::move_cost(defs, s, source, ZoneCost::Sacrifice)?;
     }
     targeting::stack(
         s,
@@ -165,7 +165,7 @@ pub(super) fn fetch(
         return Err(Error::IllegalObject);
     }
     named::require_nonmana_activation(defs, s, source)?;
-    if s.state.life[actor.index()] < 1 {
+    if !life::can_pay(defs, s, actor, 1) {
         return Err(Error::Payment);
     }
     let instructions = vec![
@@ -177,8 +177,8 @@ pub(super) fn fetch(
     let source_card = object.card.clone();
     let ability_id = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
-    s.state.life[actor.index()] -= 1;
-    zones::move_object(defs, s, source, Zone::Graveyard)?;
+    life::pay(defs, s, actor, 1)?;
+    zones::move_cost(defs, s, source, ZoneCost::Sacrifice)?;
     s.stack.push(Spell {
         object: ability_id,
         controller: actor,

@@ -81,7 +81,7 @@ pub(super) fn activate(
     let source_card = s.state.objects[&source].card.clone();
     // A noncreature artifact may pay a tap cost on the turn it enters.
     s.state.objects.get_mut(&source).unwrap().tapped = true;
-    zones::move_object(defs, s, source, Zone::Graveyard)?;
+    zones::move_cost(defs, s, source, ZoneCost::Sacrifice)?;
     let object = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
     s.stack.push(Spell {

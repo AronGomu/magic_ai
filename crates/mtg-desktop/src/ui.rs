@@ -962,6 +962,7 @@ fn prompt_label(prompt: Option<GamePrompt<'_>>, actor: Option<Player>) -> String
 }
 fn action_label(action: &Action) -> &'static str {
     match action {
+        Action::PayWithManaAbilities { action, .. } => action_label(action),
         Action::BeginOnBattlefield { .. } => "chose opening-hand permanents",
         Action::Pass => "passed priority",
         Action::Mulligan { take: true } => "took a mulligan",

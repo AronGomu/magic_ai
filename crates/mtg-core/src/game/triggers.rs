@@ -215,6 +215,7 @@ pub enum StaticAbility {
     },
     CantBlock,
     PlayersCantGainLife,
+    PlayersCantPayLife,
     Flash,
     /// Choose a name as this permanent enters; restrictions apply while present.
     NamedCardRules {

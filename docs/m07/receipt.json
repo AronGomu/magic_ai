@@ -1,0 +1,330 @@
+{
+  "ticket": "M07",
+  "base_commit": "5fd3c95ccf52deff07cf3b3fecb0fe3ca0ab9151",
+  "tested_source": {
+    "worktree": "/home/aron/.t3/worktrees/Magic_AI/t3-32561fc6-5744592b90c6b74f",
+    "crates_tree": "198f5fcf8c7d32f99c31c03d7cc70b2d72d77c29",
+    "fixtures_tree": "b1d7c26010c9bc62a0a8537f13ce3c06dd8eb191",
+    "engine_source_hash": "cdb57aedee9dc3e149485591999934b62d6c22269f96f006db0e8e064b898cc3"
+  },
+  "local_evidence_root": "/home/aron/Projects/Magic_AI/artifacts/m07-payment-l7npBf",
+  "pinned_inputs": {
+    "data/rules/MagicCompRules-20261106.txt": {
+      "url": "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt",
+      "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+      "bytes": 985613,
+      "manifest": "data/rules/manifest.json",
+      "manifest_sha256": "f907d25820332fe9911c996d09959096bdcb28911d97206d89ace2cc6e241add"
+    },
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": {
+      "url": "https://data.scryfall.io/oracle-cards/oracle-cards-20261114220204.jsonl.gz",
+      "source_updated_at": "2026-11-14T22:02:04.457+00:00",
+      "captured_at": "2026-11-15T06:25:52.008584+00:00",
+      "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "bytes": 25488485,
+      "card_records": 39295,
+      "index_sha256": "c98325f16bd335e88dcb75b61981b10956de53b235b2799b47bb6605830e4a10",
+      "manifest": "data/oracle/oracle-cards-20261114220204.jsonl.gz.manifest.json",
+      "manifest_sha256": "7b48e41dd27c77ccf75cb496b1f287e5a333098ee3fe850cafd7db4790066960"
+    },
+    "Cargo.lock": {
+      "sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f"
+    }
+  },
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/aron/Projects/Magic_AI/target",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ],
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XDG_RUNTIME_DIR"
+    ],
+    "test_surface": "Headless Rust, replay, Session and subprocess IPC",
+    "rendering_or_input": "None. GUI code was compiled for strict Clippy."
+  },
+  "serial_build": {
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "wrapper": [
+      "flock",
+      "-n",
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock"
+    ],
+    "release_probe": {
+      "command": [
+        "flock",
+        "-n",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "true"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "release.log",
+        "sha256": "4d35aeca1a4ae3544d1d2a9f26d0350a7bac488692aac06f318a243c9724671f"
+      }
+    }
+  },
+  "checks": {
+    "fmt": {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/fmt.log",
+        "sha256": "5bd2c4787084677798c6fd838467a305f2dfa8bae7469f20aeed41fb6c07e93b"
+      }
+    },
+    "core": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-core"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/core.log",
+        "sha256": "d7b028edb92b3c69721fd919ac4298185a7fa2df80a28d006ff5555faffb56f2"
+      },
+      "tests": {
+        "passed": 316,
+        "failed": 0,
+        "ignored": 0
+      },
+      "executables_sha256": {
+        "debug/deps/mtg_core-321a3ca29abd93b9": "5d6ecb5c356ec44687b88b59fe7177085e579c7903b31e6632ebcf65bf399806",
+        "debug/deps/opening-18a4182cd895cdf7": "bdc51b9a37a30c929466518440788773567ce70434c17b88ed7fd49535ecc559",
+        "debug/deps/turns-2a9228a7d9b05c3f": "0136081d6b70d5b97b16ac3400d12898873667226dee014fb7d8bcf318d7ffa5"
+      }
+    },
+    "cards": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-cards",
+        "--test",
+        "daze",
+        "--test",
+        "force_of_will",
+        "--test",
+        "force_of_negation",
+        "--test",
+        "divided",
+        "--test",
+        "replicate",
+        "--test",
+        "cutter",
+        "--test",
+        "talent",
+        "--test",
+        "fetchlands",
+        "--test",
+        "trigger_payment"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/cards.log",
+        "sha256": "1baf1d4158cc39ad69ee841284965eb21c8a875cf74ac3217bf3ed4542c0d95a"
+      },
+      "tests": {
+        "passed": 59,
+        "failed": 0,
+        "ignored": 0
+      },
+      "executables_sha256": {
+        "debug/deps/cutter-a96e961faa6b1801": "d15d2a4f62a774efc6717ff88d411f98d6c1a44065038ffbe5144acd3aacfa2c",
+        "debug/deps/daze-2908454f0287a36a": "32e2b9d6c3104b51e1663f873f1a5bba1b72e62db79fcc96a4df7b367a73e643",
+        "debug/deps/divided-186ca3eb335e67dc": "22b275ee6ddb895e2e23a2a5d20030f927e21e1bc621c78367808d76abc149a4",
+        "debug/deps/fetchlands-a3d378fec33fcadf": "1343b1b170240b7989c75475f8929d0e5cd9cd1e7d002a4c95077a1cbaa5cba1",
+        "debug/deps/force_of_negation-547b3c53b0751643": "8f92e401cd14c3a4947608e0f12c632c964894b7b508929c32e6d6addf4d1a24",
+        "debug/deps/force_of_will-3c2a5e7d68288a04": "bdc7292bfdb87f65b551f7caa41fb2433d64dc1e2da321d27fc6e61d0c01bd1e",
+        "debug/deps/replicate-708f36c11bd987b6": "3ee8bc23564213fdcccd614f6dd3a29ba1ecae5cb3423f85fb2522c595a015ac",
+        "debug/deps/talent-adaa67680f792a43": "559cc39d8fa90a3c37d8242a5f6a748fc7134c6ca3d7ac4e2cecb83af4cf6fa3",
+        "debug/deps/trigger_payment-8c3cb70f7af704ef": "1fbef6461708c427c95b99a6310c48f5f4cefa1d5585755ef66a144be57462f3"
+      }
+    },
+    "replay": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-replay",
+        "--test",
+        "m07_payment",
+        "--test",
+        "m04_targeting",
+        "--test",
+        "m04_attachments",
+        "--test",
+        "m05_mechanics",
+        "--test",
+        "m05_prevention"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/replay.log",
+        "sha256": "56e76f4d6d652007f4fba805480c57a31bdd7d89e10bacbbb3c9464a30f05510"
+      },
+      "tests": {
+        "passed": 25,
+        "failed": 0,
+        "ignored": 0
+      },
+      "executables_sha256": {
+        "debug/deps/m04_attachments-37b152b3fba87421": "bfda457e7151369cae37fc7428f3eb52df786a58f68694ae2b064ddfa62400d3",
+        "debug/deps/m04_targeting-ac5b99099280eecc": "1f20c1dc0bf30f8a1cf70a53350dc92e4b3cc4f3b4ff30bff2aceb6508834b88",
+        "debug/deps/m05_mechanics-32ffe28b826e6b45": "4a87da71c68c8ddc6f615e3424e4b9752e9249d9701131552153b5c5e3099b13",
+        "debug/deps/m05_prevention-d9b991f68b6a4556": "ad3c8912c4831ee86782a602f2bdaf6c1b5d9d1f310f05a642943d175c97a691",
+        "debug/deps/m07_payment-10702b653fbb5d9a": "327040c09d161bc3c3ff638b6f0a3c329045b801cab52cf65270cb74ab1f244b"
+      }
+    },
+    "host": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "m07_session",
+        "--test",
+        "m04_session",
+        "--test",
+        "mana",
+        "--test",
+        "m05_mechanics",
+        "--test",
+        "flute"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/host.log",
+        "sha256": "4b9b83d994517fb04a9ca519671a913b9addb8ef6ed9b90ef3d5ae21cec9473f"
+      },
+      "tests": {
+        "passed": 23,
+        "failed": 0,
+        "ignored": 0
+      },
+      "executables_sha256": {
+        "debug/deps/flute-a2e8743f3a1a440a": "dca7f90f35108f0bfd2df1dc581858a35e8f46105841745cdde2b40de5b84108",
+        "debug/deps/m04_session-e8ee0b377baad3ed": "6ebb9da25c5b923a3df65e2aa3359ca58b2f60998d16dfa70e4699b66670b84c",
+        "debug/deps/m05_mechanics-ad6d146a447dcdda": "41b388ff67eb69c0d440c415879d9fc7c731fb445aefd7db34d3ba61331dd41a",
+        "debug/deps/m07_session-9b0cdd2085d20d2b": "0f3ddb6e1bd55f5b7b5450aab40e06fa7c5895f38713e80e1ea6a741d45cd3c3",
+        "debug/deps/mana-38cea8e606b9bc45": "8463fc4571d6c845fa3bf128a51b2f555827046548d7ac1315ecc86e6a93c25a"
+      }
+    },
+    "desktop-ipc": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-desktop",
+        "--test",
+        "m05_live",
+        "--test",
+        "process_shutdown"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/desktop-ipc.log",
+        "sha256": "9cb2ac2d0bb7945b8896e9a75fd8f97a8bcf51a02590935b304a6e10580583eb"
+      },
+      "tests": {
+        "passed": 10,
+        "failed": 0,
+        "ignored": 8
+      },
+      "executables_sha256": {
+        "debug/deps/m05_live-20649a184188069d": "4696ecd75a5fcc1e5c40de95333fa67f1f1c9de34d708402be61ed7fa744f580",
+        "debug/deps/process_shutdown-2439c3175e592b63": "0d09c594733f5b6cd53768c3e48bbd731fbe9c3fc186bcd7a1f647829930edcb"
+      }
+    },
+    "clippy": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "log": {
+        "path": "final/clippy.log",
+        "sha256": "6f610aa7da8f90ba4048e6d78eb22c8db14bf3df17d5cc1a0b9ca3ab861e73cf"
+      }
+    }
+  },
+  "new_replay": {
+    "schema": 53,
+    "scope": "Project-original resolution payment",
+    "definitions": {
+      "path": "final/replay-definitions.json",
+      "sha256": "87fbd47066c8396863e428201acb3222db5da1a5a92a0e629304c64686c584e8"
+    },
+    "definitions_content_hash": "2c315612902699864380e5298fa50612e71509bea944db2dcb9d371813e732c8",
+    "recordings": [
+      {
+        "path": "final/resolution-first-then-second.json",
+        "sha256": "ea767f5b0fd25572b4c1e03cb823dfda894f6c524da736666209fbb778c60881"
+      },
+      {
+        "path": "final/resolution-second-then-first.json",
+        "sha256": "7636f1df083bff3d96e157a6ea03b965f4bd49b0f980ff2d5e639bdabc0b5395"
+      }
+    ],
+    "comparison": "The ordered funding choices differ. All checkpoints coincide for both observers."
+  },
+  "prior_attempts": [
+    {
+      "path": "core-draft.log",
+      "sha256": "22076de8d08ce3ffa00d8210ae029315f199cca5009c5fe221cc9a57a95e6608",
+      "disposition": "Named fixture required an entry choice. A suspended compound cost exposed earlier paid costs under the existing replacement workflow."
+    },
+    {
+      "path": "host-draft.log",
+      "sha256": "f6d161fe463e20433e70b12bb465f167d147abee9958e02d586872d03a36114a",
+      "disposition": "Test used the wrong opening-prompt variant."
+    },
+    {
+      "path": "host-draft-2.log",
+      "sha256": "3f7b04ca96eee835d3ffb47bf7fc2693b52e34ee6da4b6755bccb5d4ea1bf39d",
+      "disposition": "The sparse synthetic deck did not reach a payable cast within the fixture bound."
+    },
+    {
+      "path": "status.txt",
+      "sha256": "124de798bb04b618b276d202301e05efbd5a65d224041c783fc42214bc5add6e",
+      "disposition": "Passing run before restoring legacy spend ordering. Superseded by final checks."
+    }
+  ],
+  "qualification": "Partial generic M07. Whole-card, deck and graphical qualification remain open. Historical seals retain their original source bindings and dispositions."
+}
