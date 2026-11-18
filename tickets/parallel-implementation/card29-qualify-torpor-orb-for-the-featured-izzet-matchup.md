@@ -45,6 +45,9 @@ The [shared CARD27/CARD29 receipt](../../docs/coverage/q02/CARD27-CARD29.md)
 records the complete alternate-registration Session and project-authored
 rules regressions. See its outstanding gates for production qualification.
 
+The [registered Drake and Orb evidence](../../docs/coverage/q02/CARD13-CARD29.md)
+records the post-board suppression, exchange and target-recheck branches.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

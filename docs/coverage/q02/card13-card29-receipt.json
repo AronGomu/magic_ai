@@ -1,0 +1,412 @@
+{
+  "scope": "CARD13 ordinary registered exchange and target recheck; CARD29 registered suppression",
+  "status": "bounded development evidence; whole-card and catalog qualification pending",
+  "integration_base": "0f631e3e811adaf5e4352f9e858d2ce85c1a1999",
+  "base_crates_tree": "6edf4b568a6cb11cc45bbe738021e47372cf4daa",
+  "source_files_sha256": {
+    "crates/mtg-runner/examples/q02_torpor_orb.rs": "b5528ae1e5f37c5e16834733ee4c485ce1fa00d60490c373bcef1e9ed187999d",
+    "crates/mtg-runner/examples/q02_torpor_orb/drake.rs": "d9fed6dd4653fdff563e088a305bf5957004d27aa5bd9751f47676a3686d66db",
+    "fixtures/matches/featured-izzet-alternate-sideboard.json": "43dbc50b86306c92688bd3b7adf864d5181707e54a4b65b5ad199644309ad018"
+  },
+  "oracle": {
+    "snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "CARD13": {
+      "oracle_id": "7f06c098-6482-4bf3-a9a1-110d6d5b5703",
+      "c03_definition_hash": "db87242e65ea6028fceb1f5f8c74fa66c88482b763fb22b6a554330467b727ad"
+    },
+    "CARD29": {
+      "oracle_id": "97326cad-b13c-4e52-82ce-850a39e5ff08",
+      "c03_definition_hash": "9a206b58676d052bc0f45d784dd29485b5609acddd1b5e4ea133bf7009f9f636"
+    }
+  },
+  "artifacts_root_relative_to_primary_checkout": "artifacts/q02-drake-final-jFnVvM",
+  "executables_sha256": {
+    "q02_torpor_orb": "306a22a348450757685a454d8091ab673f9b9a82ddf6b61fae68be36e63dfbfb",
+    "mtg-runner": "b2e6d2f787286d95e55b2770c0bb1b674bb02856ccdacb196e51e45659f908e4"
+  },
+  "build_and_replay_commands": [
+    "cargo build --locked --offline -j 2 -p mtg-runner --example q02_torpor_orb --bin mtg-runner",
+    "q02_torpor_orb RECORDING BRANCH SEED",
+    "mtg-runner match-verify RECORDING",
+    "mtg-runner rules-scenario CONTROL_FIXTURE OUTPUT",
+    "mtg-runner rules-verify OUTPUT",
+    "cargo test --locked --offline -j 2 -p mtg-runner --test control --test q02_orb_talent --test m09_permanent_copy"
+  ],
+  "build_environment": "Isolated Cargo target; CARGO_PROFILE_DEV_OPT_LEVEL=1 CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_OPT_LEVEL=1 CARGO_PROFILE_TEST_DEBUG=0",
+  "build_log_sha256": "d69422205c3e86cf5301b44a6ef22a55dd2669353878e62e7a7786339f05e9d7",
+  "build_lock": {
+    "path_relative_to_git_common_dir": "magic-ai-serial-build.lock",
+    "log_sha256": "f4ddc3f70f480c2f7f5b13e93d50ee2ca0d2b59e73459cf4565410727d6b5b88",
+    "log": [
+      "BUILD lock acquired 2026-11-18T18:01:20Z",
+      "BUILD lock released 2026-11-18T18:02:31Z",
+      "Post-run lock probe found a peer lock holder. This worktree\u2019s holder and waiter exited."
+    ]
+  },
+  "focus": "Headless Session API and CLI with display, Wayland, Xauthority, runtime and session-bus variables unset; no desktop workspace or input.",
+  "attempts": {
+    "initial_compile_error_sha256": "9dfa24f4a61a8de116dc8fa26a193960e0488fb0624b701abd8dfdad4a5e2e24",
+    "shared_target_attempt": "Stopped after detecting a stale executable; no recording accepted. Retried with an isolated Cargo target.",
+    "first_isolated_runs": "artifacts/q02-drake-session-5xYGdW",
+    "seed_search": "Selected the suppression and exchange seeds by bounded trials. Recheck candidates were ranked from unmodified opening draws, then replayed with the scripted seat retaining its final Bolt and reserving red mana. The Session and match verifier always used the normal seeded shuffle.",
+    "recheck_seed_search_script_sha256": "be145c827eff1ed76d0bd2f9d9fcb2157d89e6307841c39226d2752079c9c2f7",
+    "unsuccessful_seeds": {}
+  },
+  "matches": {
+    "exchange": {
+      "seed": 13,
+      "recording": "exchange-13.match.json",
+      "recording_sha256": "5ed85120abcfdbacaab34920cc8fa3c33f1f759fae384106080daca7fdedb721",
+      "driver_log_sha256": "ba8ce8deab3520e495f80ecc35c1a5445c401ee807015e2fb8b0a0257f1a5c5b",
+      "independent_verifier_log_sha256": "3fd38e662f1bc009474acb829c44df982319d8813772ee67f31fdf78025154d4",
+      "configuration_sha256_canonical_json": "1de0c07eaaee25674e4c1e704845e0389504fb02108dac7f9f43cbce91205640",
+      "result": {
+        "wins": [
+          2,
+          0
+        ],
+        "draws": 0,
+        "games": 2,
+        "winner": "One"
+      },
+      "match_schema": 1,
+      "rules_recording_schema": 59,
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "match_source_hash": "a01b19d39113d3366be5c72124464d32b918cb263102cf590e8d27ac77e52b11",
+      "definition_content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+      "games": [
+        {
+          "number": 1,
+          "starter": "Two",
+          "decisions": 605,
+          "outcome": {
+            "Winner": "One"
+          }
+        },
+        {
+          "number": 2,
+          "starter": "One",
+          "decisions": 508,
+          "outcome": {
+            "Winner": "One"
+          }
+        }
+      ],
+      "witness": {
+        "game": 2,
+        "actor": "Two",
+        "cast_decision": 438,
+        "cast_turn": {
+          "number": 16,
+          "active": "Two",
+          "step": "PrecombatMain"
+        },
+        "cast_action": {
+          "PayWithManaAbilities": {
+            "action": {
+              "CastCreature": {
+                "spell": 219,
+                "payment": [
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "abilities": [
+              {
+                "source": 220,
+                "mana": "Blue"
+              },
+              {
+                "source": 287,
+                "mana": "Blue"
+              }
+            ]
+          }
+        },
+        "entry_checkpoint": 441,
+        "identities": {
+          "hand": 219,
+          "stack": 288,
+          "battlefield": 289
+        },
+        "target": {
+          "id": 242,
+          "card": "Monk Token",
+          "owner": "One",
+          "controller": "One",
+          "token": true
+        },
+        "trigger": 290,
+        "target_decision": 441,
+        "resolution_checkpoint": 444
+      }
+    },
+    "recheck": {
+      "seed": 248,
+      "recording": "recheck-248.match.json",
+      "recording_sha256": "b842de1dd4cd730992f6f5272a1085ea7b7131d89354a2f0068d52238397f722",
+      "driver_log_sha256": "81b8020d8ee56720227c81d3fee8c3d2c65b5ae47ba3eee3ac62fcab2d62463a",
+      "independent_verifier_log_sha256": "3fd38e662f1bc009474acb829c44df982319d8813772ee67f31fdf78025154d4",
+      "configuration_sha256_canonical_json": "075c48838742302b82832d9a65d1812a033412049e6e6bb36e93a7d0111fbe9a",
+      "result": {
+        "wins": [
+          2,
+          0
+        ],
+        "draws": 0,
+        "games": 2,
+        "winner": "One"
+      },
+      "match_schema": 1,
+      "rules_recording_schema": 59,
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "match_source_hash": "a01b19d39113d3366be5c72124464d32b918cb263102cf590e8d27ac77e52b11",
+      "definition_content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+      "games": [
+        {
+          "number": 1,
+          "starter": "Two",
+          "decisions": 510,
+          "outcome": {
+            "Winner": "One"
+          }
+        },
+        {
+          "number": 2,
+          "starter": "One",
+          "decisions": 476,
+          "outcome": {
+            "Winner": "One"
+          }
+        }
+      ],
+      "witness": {
+        "game": 2,
+        "actor": "Two",
+        "cast_decision": 138,
+        "cast_turn": {
+          "number": 6,
+          "active": "Two",
+          "step": "PrecombatMain"
+        },
+        "cast_action": {
+          "PayWithManaAbilities": {
+            "action": {
+              "CastCreature": {
+                "spell": 133,
+                "payment": [
+                  0,
+                  1,
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              }
+            },
+            "abilities": [
+              {
+                "source": 150,
+                "mana": "Blue"
+              },
+              {
+                "source": 172,
+                "mana": "Red"
+              }
+            ]
+          }
+        },
+        "entry_checkpoint": 142,
+        "identities": {
+          "hand": 133,
+          "stack": 186,
+          "battlefield": 187
+        },
+        "target": {
+          "id": 178,
+          "card": "Dragon's Rage Channeler",
+          "owner": "One",
+          "controller": "One",
+          "token": false
+        },
+        "trigger": 188,
+        "target_decision": 142,
+        "resolution_checkpoint": 148,
+        "bolt_decision": 143,
+        "target_loss_checkpoint": 146,
+        "drake_graveyard_id": 192
+      }
+    },
+    "suppress": {
+      "seed": 21,
+      "recording": "suppress-21.match.json",
+      "recording_sha256": "ad7bad689d954301e2ef12c63b177c64af6f645d8a47e35b496edfb8864affd6",
+      "driver_log_sha256": "d87c43b4fb96d7a9b954d63698053473fb9497d37028f9b3e1d2df4408a72064",
+      "independent_verifier_log_sha256": "3fd38e662f1bc009474acb829c44df982319d8813772ee67f31fdf78025154d4",
+      "configuration_sha256_canonical_json": "92c48a4996784d54b2f4ed71bcfa0e14086df9bf5667355e9a57cdafe2210acd",
+      "result": {
+        "wins": [
+          0,
+          2
+        ],
+        "draws": 0,
+        "games": 2,
+        "winner": "Two"
+      },
+      "match_schema": 1,
+      "rules_recording_schema": 59,
+      "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+      "match_source_hash": "a01b19d39113d3366be5c72124464d32b918cb263102cf590e8d27ac77e52b11",
+      "definition_content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+      "games": [
+        {
+          "number": 1,
+          "starter": "Two",
+          "decisions": 559,
+          "outcome": {
+            "Winner": "Two"
+          }
+        },
+        {
+          "number": 2,
+          "starter": "Two",
+          "decisions": 383,
+          "outcome": {
+            "Winner": "Two"
+          }
+        }
+      ],
+      "witness": {
+        "game": 2,
+        "actor": "Two",
+        "cast_decision": 174,
+        "cast_turn": {
+          "number": 7,
+          "active": "Two",
+          "step": "PrecombatMain"
+        },
+        "cast_action": {
+          "PayWithManaAbilities": {
+            "action": {
+              "CastCreature": {
+                "spell": 164,
+                "payment": [
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "abilities": [
+              {
+                "source": 138,
+                "mana": "Blue"
+              },
+              {
+                "source": 155,
+                "mana": "Blue"
+              }
+            ]
+          }
+        },
+        "entry_checkpoint": 177,
+        "identities": {
+          "hand": 164,
+          "stack": 194,
+          "battlefield": 195
+        },
+        "orb": {
+          "class_level": 1,
+          "token": false,
+          "attached_to": null,
+          "id": 174,
+          "card": "Torpor Orb",
+          "owner": "Two",
+          "controller": "Two",
+          "zone": "Battlefield",
+          "tapped": false
+        },
+        "opposing_creatures": [
+          {
+            "id": 192,
+            "card": "Dragon's Rage Channeler",
+            "controller": "One"
+          }
+        ],
+        "orb_script_log": "Torpor Orb: game 2, seat Two, cast decision 119, battlefield checkpoint (122, ObjectId(174))"
+      }
+    }
+  },
+  "orb_only_driver_repeat": {
+    "recording_sha256": "a5a784c9ac7a739abf1bcadb82859a5bf6448baa14f34e86ffd40f6eabdd0938",
+    "previous_recording_sha256": "a5a784c9ac7a739abf1bcadb82859a5bf6448baa14f34e86ffd40f6eabdd0938",
+    "verifier_log_sha256": "3fd38e662f1bc009474acb829c44df982319d8813772ee67f31fdf78025154d4"
+  },
+  "native_control": {
+    "method": "Fresh Rust rules-scenario and rules-verify; receipt-validated pinned authored XMage/Forge outputs compared via tools/compare_damage_scenarios.py",
+    "comparison_sha256": "9885c70eba3dcc0cb904e1beebed03ae9828cf132878c44ab90528486e26f3cf",
+    "comparison_script_sha256": "de7edee21712270e5c65bd32ac13a3a302a77bade409727639e22b1ab543d6ea",
+    "native_reference_receipts": {
+      "xmage": "f6629066b1744c1a6cf04cf2a4377a8ffb7d086e53088a4bea434472794c8519",
+      "forge": "30d768f3661d1b515d81973594eaa7850e073a04ede07e557be70c9ec3345f36"
+    },
+    "results": {
+      "drakeExchange": {
+        "xmage": true,
+        "forge": true
+      },
+      "drakeNoCandidates": {
+        "xmage": true,
+        "forge": true
+      },
+      "drakeNoTarget": {
+        "xmage": true,
+        "forge": true
+      },
+      "drakeSourceDies": {
+        "xmage": true,
+        "forge": true
+      },
+      "drakeStifled": {
+        "xmage": true,
+        "forge": true
+      },
+      "drakeTargetDies": {
+        "xmage": true,
+        "forge": true
+      },
+      "orbDoesNotStopTalent": {
+        "xmage": true,
+        "forge": true
+      },
+      "orbRemovedAfterEntry": {
+        "xmage": true,
+        "forge": true
+      },
+      "orbRemovedBeforeEntry": {
+        "xmage": true,
+        "forge": true
+      },
+      "orbSuppressesOpponent": {
+        "xmage": true,
+        "forge": true
+      },
+      "orbSuppressesOwn": {
+        "xmage": true,
+        "forge": true
+      }
+    }
+  },
+  "regressions": {
+    "log_sha256": "4275ec1644dc04743048b640169850d72d2777acbf1e0cd4d2876ef1e02bf98b",
+    "passed": 10
+  }
+}
