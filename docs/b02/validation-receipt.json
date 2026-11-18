@@ -1,0 +1,365 @@
+{
+  "base": "e0e8ca82e5e3c86145a258cbbbbd35e0889b8d15",
+  "implementation": "50b4964914939317fa5712676bbd043881ce9cef",
+  "implementation_tree": "fcd386de4ab9ad66fb408781eb18545a04ee6afb",
+  "worktree": "/home/aron/.t3/worktrees/Magic_AI/t3-d2bdaf47-11cb838ccf6bb340",
+  "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/b02-qxaqBR",
+  "environment": {
+    "runtime": "Headless Rust calls and child-process stdin/stdout, no GUI or injected input",
+    "display_or_test_workspace": null,
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY"
+    ],
+    "CARGO_TARGET_DIR": "/home/aron/Projects/Magic_AI/target",
+    "CARGO_BUILD_JOBS": "1",
+    "MAGIC_B02_ARTIFACTS": "/home/aron/Projects/Magic_AI/artifacts/b02-qxaqBR/parity",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ]
+  },
+  "checks": {
+    "fmt": {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "started_utc": "2026-11-18T06:34:04Z",
+      "finished_utc": "2026-11-18T06:34:04Z",
+      "exit": 0,
+      "log": "fmt.log"
+    },
+    "targeted": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-runner",
+        "-p",
+        "mtg-cards",
+        "--lib",
+        "--test",
+        "gauntlet",
+        "--test",
+        "match_gauntlet",
+        "--",
+        "--test-threads=1"
+      ],
+      "started_utc": "2026-11-18T06:34:04Z",
+      "finished_utc": "2026-11-18T06:46:35Z",
+      "exit": 0,
+      "log": "targeted.log",
+      "tests": {
+        "mtg-cards lib": {
+          "passed": 5,
+          "failed": 0,
+          "ignored": 0
+        },
+        "mtg-runner lib": {
+          "passed": 6,
+          "failed": 0,
+          "ignored": 0
+        },
+        "gauntlet": {
+          "passed": 5,
+          "failed": 0,
+          "ignored": 0
+        },
+        "match_gauntlet": {
+          "passed": 8,
+          "failed": 0,
+          "ignored": 0
+        }
+      }
+    },
+    "clippy": {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "started_utc": "2026-11-18T06:46:35Z",
+      "finished_utc": "2026-11-18T06:47:01Z",
+      "exit": 0,
+      "log": "clippy.log"
+    },
+    "release": {
+      "argv": [
+        "flock",
+        "-n",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "true"
+      ],
+      "started_utc": "2026-11-18T06:47:11Z",
+      "finished_utc": "2026-11-18T06:47:11Z",
+      "exit": 0,
+      "log": "release.log"
+    }
+  },
+  "fixture": {
+    "source": "fixtures/gauntlet/forest-creature-matches.json",
+    "source_sha256": "dca9d12b6813c403d4af50481e4f74304cf6e8011a6d32f1e9dc477ff2b2318d",
+    "scope": "Project-authored development fixture, seed 2 and both initial choosers. Test-only catalog metadata."
+  },
+  "jobs": {
+    "2-One.json": {
+      "recording_sha256": "ece6a54ac96758c6a931414431984fe4f39334ac9c70dc83abab7c285cf1a4a5",
+      "receipt_sha256": "fe9edcafb72751fc698c03caa3351402d27730449e04c112fe70f61840205794",
+      "match_schema": 1,
+      "rules_schemas": [
+        50
+      ],
+      "match_result": {
+        "wins": [
+          2,
+          0
+        ],
+        "draws": 0,
+        "games": 2,
+        "winner": "One"
+      },
+      "decisions": 830
+    },
+    "2-Two.json": {
+      "recording_sha256": "dbccdf544cdb7c8fd5e4b6c9667d50338df1993ef982d29c04308bc749ac19ff",
+      "receipt_sha256": "016ee5b7cd3fce27d2f95b7279d3d4b97cc06d430096ab546528e35661ff989b",
+      "match_schema": 1,
+      "rules_schemas": [
+        50
+      ],
+      "match_result": {
+        "wins": [
+          2,
+          0
+        ],
+        "draws": 0,
+        "games": 2,
+        "winner": "One"
+      },
+      "decisions": 830
+    }
+  },
+  "summaries": {
+    "interrupted-3-summary": {
+      "cancelled": false,
+      "cancelled_jobs": 0,
+      "completed": 2,
+      "outcomes": {
+        "game_draws": 0,
+        "game_wins": [
+          4,
+          0
+        ],
+        "match_wins": [
+          2,
+          0
+        ]
+      },
+      "remaining": 0,
+      "requested": 2,
+      "resumed": 1,
+      "technical_failures": 0,
+      "unstarted": 0
+    },
+    "one-1-summary": {
+      "cancelled": false,
+      "cancelled_jobs": 0,
+      "completed": 2,
+      "outcomes": {
+        "game_draws": 0,
+        "game_wins": [
+          4,
+          0
+        ],
+        "match_wins": [
+          2,
+          0
+        ]
+      },
+      "remaining": 0,
+      "requested": 2,
+      "resumed": 0,
+      "technical_failures": 0,
+      "unstarted": 0
+    },
+    "one-3-summary": {
+      "cancelled": false,
+      "cancelled_jobs": 0,
+      "completed": 2,
+      "outcomes": {
+        "game_draws": 0,
+        "game_wins": [
+          4,
+          0
+        ],
+        "match_wins": [
+          2,
+          0
+        ]
+      },
+      "remaining": 0,
+      "requested": 2,
+      "resumed": 2,
+      "technical_failures": 0,
+      "unstarted": 0
+    },
+    "repeat-1-summary": {
+      "cancelled": false,
+      "cancelled_jobs": 0,
+      "completed": 2,
+      "outcomes": {
+        "game_draws": 0,
+        "game_wins": [
+          4,
+          0
+        ],
+        "match_wins": [
+          2,
+          0
+        ]
+      },
+      "remaining": 0,
+      "requested": 2,
+      "resumed": 0,
+      "technical_failures": 0,
+      "unstarted": 0
+    },
+    "two-2-summary": {
+      "cancelled": false,
+      "cancelled_jobs": 0,
+      "completed": 2,
+      "outcomes": {
+        "game_draws": 0,
+        "game_wins": [
+          4,
+          0
+        ],
+        "match_wins": [
+          2,
+          0
+        ]
+      },
+      "remaining": 0,
+      "requested": 2,
+      "resumed": 0,
+      "technical_failures": 0,
+      "unstarted": 0
+    },
+    "cancelled": {
+      "requested": 2,
+      "completed": 1,
+      "resumed": 0,
+      "remaining": 1,
+      "technical_failures": 0,
+      "cancelled": true,
+      "cancelled_jobs": 1,
+      "unstarted": 0,
+      "outcomes": {
+        "match_wins": [
+          1,
+          0
+        ],
+        "game_wins": [
+          2,
+          0
+        ],
+        "game_draws": 0
+      }
+    }
+  },
+  "preserved_receipt_sha256": "fe9edcafb72751fc698c03caa3351402d27730449e04c112fe70f61840205794",
+  "artifacts_sha256": {
+    "audit.py": "e986747bb7af52b06cba5d10e4f937ccadd0a505639d7d7db371a482c67e3c08",
+    "cargo": "592b8e1f7f709dcd433e4e4f6241fbbf25ff44631594700524c6fa0654ad3119",
+    "clippy.argv": "7f479c3cd3481b8065356402dae847df0b6d4ba4271d4044396f0a2b2479d2eb",
+    "clippy.end": "24704157727db0ea4155437e7fe20626a5e0999d15955f4f8c39d66ad5c5e071",
+    "clippy.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "clippy.log": "11b09b39610363cabf4dd2cdcdd3ae951b373a07631e6bf3228a92d81f63952e",
+    "clippy.start": "13788be0c664bbb68d209f8bc3c1c48056f763f78b0db632a14d6dd6a9d08aa9",
+    "fmt.argv": "8e0af9339a6ac9581772530214219826478b8171f0d7c69765107b5ef4e883be",
+    "fmt.end": "807b2e2c6f8abe88380db86a57e1dede2eaab95f2c9cbfe61f4bd30d57bc75c2",
+    "fmt.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fmt.start": "807b2e2c6f8abe88380db86a57e1dede2eaab95f2c9cbfe61f4bd30d57bc75c2",
+    "implementation": "edc8554978b53e337f897500ce7769d7016b21502c93b05399ea079ac493de0e",
+    "mtg-runner": "d1e8f75419d6b1da5c5ac0cda45135235bbd8def42dbea5da062fcacecc30df2",
+    "parity/cancelled.json": "bd1542c70382398b5fde4c8725ca3bcce76b2455d1da7bfe194405873f982c48",
+    "parity/cancelled.stderr": "6f05f4606f6bde72f4407e4802ea5653fb3c0d87a841534b68be27577b130364",
+    "parity/config.json": "c98a28a868e5e26f96b7ee958c7e06eee7311188e8f3a8ae78889734b122d668",
+    "parity/interrupted/LOCK": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parity/interrupted/attempts/2-One-0.json": "dde407bacc552e3c03e4a10cd170b3b3443289b8176b1ce82438022edb0b4aea",
+    "parity/interrupted/attempts/2-Two-0.json": "8a4ffb2170dc72c0bfa0104cf4bcf6c2f3dbed8458a6b7cb0cdcc1809463b22d",
+    "parity/interrupted/attempts/2-Two-1.json": "da3927b2831b78ca60b2df3a2e3da0ea5a0b76f140c5ae8603774d385339df0d",
+    "parity/interrupted/campaign.json": "36f0b0182a4bc453bd7be4fb03338190e23684a276f3d6bb8e03d6dc7aa4d32b",
+    "parity/interrupted/receipts/2-One.json": "fe9edcafb72751fc698c03caa3351402d27730449e04c112fe70f61840205794",
+    "parity/interrupted/receipts/2-Two.json": "016ee5b7cd3fce27d2f95b7279d3d4b97cc06d430096ab546528e35661ff989b",
+    "parity/interrupted/recordings/2-One.json": "ece6a54ac96758c6a931414431984fe4f39334ac9c70dc83abab7c285cf1a4a5",
+    "parity/interrupted/recordings/2-Two.json": "dbccdf544cdb7c8fd5e4b6c9667d50338df1993ef982d29c04308bc749ac19ff",
+    "parity/interrupted-3-summary.json": "55ce5d3c79d7a5af0caabd11e65639f526aac77e5b24cced35911772a5e98955",
+    "parity/one/LOCK": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parity/one/attempts/2-One-0.json": "65938b3ca8a4ec7ab7b621308ca300c92ebc4fdaa7d202e02ff18de24b3ea753",
+    "parity/one/attempts/2-Two-0.json": "bed8f8fd207dbbab5c71e6170d53b2cdd1a5a26dc4591313781b35f1e2d79a73",
+    "parity/one/campaign.json": "36f0b0182a4bc453bd7be4fb03338190e23684a276f3d6bb8e03d6dc7aa4d32b",
+    "parity/one/receipts/2-One.json": "fe9edcafb72751fc698c03caa3351402d27730449e04c112fe70f61840205794",
+    "parity/one/receipts/2-Two.json": "016ee5b7cd3fce27d2f95b7279d3d4b97cc06d430096ab546528e35661ff989b",
+    "parity/one/recordings/2-One.json": "ece6a54ac96758c6a931414431984fe4f39334ac9c70dc83abab7c285cf1a4a5",
+    "parity/one/recordings/2-Two.json": "dbccdf544cdb7c8fd5e4b6c9667d50338df1993ef982d29c04308bc749ac19ff",
+    "parity/one-1-summary.json": "92eaae6c6bf22639e1de1468910abb30db5f434c506b44d990730c35140e77c8",
+    "parity/one-3-summary.json": "be6dfbddd8873d8b1fea05f53602be6fefd7b59fb3b56cf55b68494708755384",
+    "parity/preserved-receipt.json": "fe9edcafb72751fc698c03caa3351402d27730449e04c112fe70f61840205794",
+    "parity/repeat/LOCK": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parity/repeat/attempts/2-One-0.json": "28542c45997ba50b7f11d4e3548fc03bdef8bfaa70afb2ce29684a1631a6763a",
+    "parity/repeat/attempts/2-Two-0.json": "400c1708dc665bb99b58d7b02dd6abdc006ae42f25de4ff7a101bab2479276b2",
+    "parity/repeat/campaign.json": "36f0b0182a4bc453bd7be4fb03338190e23684a276f3d6bb8e03d6dc7aa4d32b",
+    "parity/repeat/receipts/2-One.json": "fe9edcafb72751fc698c03caa3351402d27730449e04c112fe70f61840205794",
+    "parity/repeat/receipts/2-Two.json": "016ee5b7cd3fce27d2f95b7279d3d4b97cc06d430096ab546528e35661ff989b",
+    "parity/repeat/recordings/2-One.json": "ece6a54ac96758c6a931414431984fe4f39334ac9c70dc83abab7c285cf1a4a5",
+    "parity/repeat/recordings/2-Two.json": "dbccdf544cdb7c8fd5e4b6c9667d50338df1993ef982d29c04308bc749ac19ff",
+    "parity/repeat-1-summary.json": "92eaae6c6bf22639e1de1468910abb30db5f434c506b44d990730c35140e77c8",
+    "parity/standalone-2-One.json": "ece6a54ac96758c6a931414431984fe4f39334ac9c70dc83abab7c285cf1a4a5",
+    "parity/standalone-2-Two.json": "dbccdf544cdb7c8fd5e4b6c9667d50338df1993ef982d29c04308bc749ac19ff",
+    "parity/test-catalog.json": "0ed68a672b1e09285bed281ba5f4a903ea97204a637e937626e6a7a1dc4db4e0",
+    "parity/two/LOCK": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parity/two/attempts/2-One-0.json": "eacc2c10ebc90e465347c99256ddaaf73f93847fb2234df9e8d0af234c4cc8f6",
+    "parity/two/attempts/2-Two-0.json": "0c7431279109c64db44e331e377e51c2ba46b44a28b6eae3c173364549451f7b",
+    "parity/two/campaign.json": "36f0b0182a4bc453bd7be4fb03338190e23684a276f3d6bb8e03d6dc7aa4d32b",
+    "parity/two/receipts/2-One.json": "fe9edcafb72751fc698c03caa3351402d27730449e04c112fe70f61840205794",
+    "parity/two/receipts/2-Two.json": "016ee5b7cd3fce27d2f95b7279d3d4b97cc06d430096ab546528e35661ff989b",
+    "parity/two/recordings/2-One.json": "ece6a54ac96758c6a931414431984fe4f39334ac9c70dc83abab7c285cf1a4a5",
+    "parity/two/recordings/2-Two.json": "dbccdf544cdb7c8fd5e4b6c9667d50338df1993ef982d29c04308bc749ac19ff",
+    "parity/two-2-summary.json": "92eaae6c6bf22639e1de1468910abb30db5f434c506b44d990730c35140e77c8",
+    "release.argv": "39fd015b0383d03772e6908db3498bcc992eac7efa0eaa7718e5b3d43a16f52b",
+    "release.end": "0cf70d5a733a6164e3e518ac8680946a72055742d6d235ddae57ac379b02c9cb",
+    "release.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "release.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release.start": "0cf70d5a733a6164e3e518ac8680946a72055742d6d235ddae57ac379b02c9cb",
+    "runner.sha256": "0223be99b1ae5f01e40eeda15d98b5b19977e4202542c1249c9e89339832db8d",
+    "rustc": "5ceb9590041aa7c7fac067f941fef4ba7b210666dd5d363a2fa298b490f3cd5e",
+    "targeted.argv": "71fed6da134d466ef756fce8f073b3f27cf9b5c8b1f1d08eb73d52f655419913",
+    "targeted.end": "13788be0c664bbb68d209f8bc3c1c48056f763f78b0db632a14d6dd6a9d08aa9",
+    "targeted.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "targeted.log": "0aaa598d701c91c9c7380dbcebf0d3ee9cc8156786498b012cff4c32b5dd0925",
+    "targeted.start": "807b2e2c6f8abe88380db86a57e1dede2eaab95f2c9cbfe61f4bd30d57bc75c2"
+  }
+}

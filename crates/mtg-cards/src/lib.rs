@@ -211,7 +211,7 @@ pub enum Implementation {
     Implemented,
     Validated,
 }
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Card {
     pub oracle_id: Option<String>,
@@ -220,7 +220,7 @@ pub struct Card {
     pub copy_limit: Option<u32>,
     pub implementation: Implementation,
 }
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Catalog {
     pub cards: BTreeMap<String, Card>,

@@ -1,4 +1,9 @@
-use mtg_runner::gauntlet::{self, MatchConfig};
+use mtg_cards::{Card, Catalog, Implementation};
+use mtg_core::Player;
+use mtg_runner::{
+    gauntlet::{self, MatchConfig},
+    matches,
+};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{
@@ -45,6 +50,39 @@ fn config() -> MatchConfig {
     .unwrap();
     c.seeds = vec![2];
     c
+}
+// Test assertions about the admission path, not real card qualifications.
+fn test_catalog(c: &MatchConfig) -> Catalog {
+    Catalog {
+        cards: c
+            .decks
+            .iter()
+            .flat_map(|deck| deck.main.keys().chain(deck.sideboard.keys()))
+            .map(|name| {
+                (
+                    name.clone(),
+                    Card {
+                        oracle_id: Some(format!("test:{name}")),
+                        legacy_legal: Some(true),
+                        copy_limit: (name != "Forest").then_some(4),
+                        implementation: Implementation::Validated,
+                    },
+                )
+            })
+            .collect(),
+    }
+}
+
+fn assert_accounted(report: &gauntlet::Report) {
+    assert_eq!(report.requested, report.completed + report.remaining);
+    assert_eq!(
+        report.remaining,
+        report.technical_failures + report.cancelled_jobs + report.unstarted
+    );
+    assert_eq!(
+        report.completed,
+        report.outcomes.match_wins.iter().sum::<usize>()
+    );
 }
 fn files(dir: &Path) -> Vec<PathBuf> {
     let mut files: Vec<_> = fs::read_dir(dir)
@@ -127,11 +165,255 @@ fn match_workers_reuse_processes_and_resume_without_duplicate_completion() {
     value["status"] = "running".into();
     write(&attempt, &value);
     let recovered = gauntlet::run_matches(config(), &a, executable(), 2, WATCHDOG).unwrap();
+    assert_accounted(&recovered);
     assert_eq!((recovered.completed, recovered.resumed), (2, 1));
     assert_eq!(read(&attempt)["status"], "interrupted");
     assert_eq!(
         fs::read(a.join("recordings/2-Two.json")).unwrap(),
         fs::read(b.join("recordings/2-Two.json")).unwrap()
+    );
+}
+
+#[test]
+fn qualified_campaign_rejects_every_invalid_registered_pool_before_starting() {
+    let tmp = Temp::new();
+    let dir = tmp.0.join("rejected");
+    let mut c = config();
+    // A card on the second player's sideboard only, with no plan to bring it in.
+    c.plans.iter_mut().for_each(|plan| plan.rules.clear());
+    c.decks[1].sideboard.insert("Island".into(), 1);
+    for (label, change) in [
+        (
+            "Legacy legality",
+            Card {
+                legacy_legal: Some(false),
+                ..test_catalog(&c).cards["Island"].clone()
+            },
+        ),
+        (
+            "implementation is not validated",
+            Card {
+                implementation: Implementation::Implemented,
+                ..test_catalog(&c).cards["Island"].clone()
+            },
+        ),
+        (
+            "Oracle identity missing",
+            Card {
+                oracle_id: None,
+                ..test_catalog(&c).cards["Island"].clone()
+            },
+        ),
+    ] {
+        let mut catalog = test_catalog(&c);
+        catalog.cards.insert("Island".into(), change);
+        let error =
+            gauntlet::run_qualified_matches(c.clone(), catalog, &dir, executable(), 1, WATCHDOG)
+                .unwrap_err();
+        assert!(error.contains("Island") && error.contains(label), "{error}");
+    }
+    let mut unknown = test_catalog(&c);
+    unknown.cards.remove("Island");
+    assert!(
+        gauntlet::run_qualified_matches(c.clone(), unknown, &dir, executable(), 1, WATCHDOG)
+            .unwrap_err()
+            .contains("Island: unknown card")
+    );
+    let catalog = test_catalog(&c);
+    let mut duplicate = c.clone();
+    duplicate.seeds.push(duplicate.seeds[0]);
+    assert!(
+        gauntlet::run_qualified_matches(
+            duplicate,
+            catalog.clone(),
+            &dir,
+            executable(),
+            1,
+            WATCHDOG
+        )
+        .unwrap_err()
+        .contains("unique seeds")
+    );
+    c.decks[1].sideboard.insert("Grizzly Bears".into(), 3);
+    assert!(
+        gauntlet::run_qualified_matches(
+            c.clone(),
+            catalog.clone(),
+            &dir,
+            executable(),
+            1,
+            WATCHDOG
+        )
+        .unwrap_err()
+        .contains("across main and sideboard")
+    );
+    c.decks[1].sideboard.insert("Grizzly Bears".into(), 2);
+    c.decks[1].sideboard.insert("Island".into(), 16);
+    assert!(
+        gauntlet::run_qualified_matches(c.clone(), catalog, &dir, executable(), 1, WATCHDOG)
+            .unwrap_err()
+            .contains("sideboard exceeds 15")
+    );
+    c.decks[1].sideboard.remove("Island");
+    c.decks[1]
+        .sideboard
+        .insert("B02 Unsupported Fixture".into(), 1);
+    assert!(
+        gauntlet::run_qualified_matches(
+            c.clone(),
+            test_catalog(&c),
+            &dir,
+            executable(),
+            1,
+            WATCHDOG
+        )
+        .unwrap_err()
+        .contains("B02 Unsupported Fixture: no supported game definition")
+    );
+    assert!(!dir.exists());
+}
+
+#[test]
+fn qualified_campaign_matches_standalone_repeats_workers_and_partial_cancellation() {
+    let tmp = Temp::new();
+    let evidence = std::env::var_os("MAGIC_B02_ARTIFACTS")
+        .map_or_else(|| tmp.0.join("evidence"), PathBuf::from);
+    fs::create_dir(&evidence).unwrap();
+    let c = config();
+    let catalog = test_catalog(&c);
+    let input_path = evidence.join("config.json");
+    let catalog_path = evidence.join("test-catalog.json");
+    write(&input_path, &json!(c));
+    write(&catalog_path, &json!(catalog));
+    let interrupted = evidence.join("interrupted");
+    let mut process = Running(
+        Command::new(executable())
+            .arg("qualified-match-gauntlet")
+            .args([&input_path, &catalog_path, &interrupted])
+            .args(["1", "60000"])
+            .stdout(fs::File::create(evidence.join("cancelled.json")).unwrap())
+            .stderr(fs::File::create(evidence.join("cancelled.stderr")).unwrap())
+            .spawn()
+            .unwrap(),
+    );
+    let committed = interrupted.join("receipts/2-One.json");
+    wait_for(|| committed.exists() && interrupted.join("attempts/2-Two-0.json").exists());
+    gauntlet::cancel(&interrupted).unwrap();
+    assert_eq!(process.0.wait().unwrap().code(), Some(1));
+    let cancelled = read(&evidence.join("cancelled.json"));
+    assert_eq!(cancelled["requested"], 2);
+    assert_eq!(cancelled["completed"], 1);
+    assert_eq!(cancelled["remaining"], 1);
+    assert_eq!(cancelled["cancelled_jobs"], 1);
+    assert_eq!(cancelled["unstarted"], 0);
+    assert_eq!(cancelled["technical_failures"], 0);
+    let preserved = fs::read(&committed).unwrap();
+
+    // A crash before the initial manifest rename leaves no issued campaign.
+    fs::create_dir(evidence.join("one")).unwrap();
+    fs::write(evidence.join("one/campaign.pending"), b"incomplete").unwrap();
+    for (name, workers, hits) in [
+        ("one", 1, 0),
+        ("two", 2, 0),
+        ("repeat", 1, 0),
+        ("interrupted", 3, 1),
+        ("one", 3, 2),
+    ] {
+        let dir = evidence.join(name);
+        let report = gauntlet::run_qualified_matches(
+            c.clone(),
+            catalog.clone(),
+            &dir,
+            executable(),
+            workers,
+            WATCHDOG,
+        )
+        .unwrap();
+        assert_accounted(&report);
+        assert_eq!(
+            (report.completed, report.resumed, report.remaining),
+            (2, hits, 0)
+        );
+        assert!(!report.cancelled);
+        write(
+            &evidence.join(format!("{name}-{workers}-summary.json")),
+            &json!(report),
+        );
+        if hits == 0 {
+            let pids: std::collections::BTreeSet<_> = files(&dir.join("attempts"))
+                .iter()
+                .map(|p| read(p)["worker_pid"].as_u64().unwrap())
+                .collect();
+            assert_eq!(pids.len(), workers);
+        }
+    }
+    assert_eq!(fs::read(&committed).unwrap(), preserved);
+    assert_eq!(
+        read(&interrupted.join("attempts/2-Two-0.json"))["status"],
+        "cancelled"
+    );
+    assert_eq!(files(&interrupted.join("receipts")).len(), 2);
+    fs::write(evidence.join("preserved-receipt.json"), &preserved).unwrap();
+    let mut expected = gauntlet::Outcomes::default();
+    for chooser in [Player::One, Player::Two] {
+        let issued = matches::Config {
+            setup: matches::Setup {
+                decks: c.decks.clone(),
+                first_chooser: chooser,
+                seed: 2,
+            },
+            plans: c.plans.clone(),
+            max_games: c.max_games,
+            max_decisions: c.max_decisions,
+            work_per_decision: c.work_per_decision,
+        };
+        let definitions = mtg_cards::turn_scenario_definitions();
+        let record = matches::play_development(issued, &definitions).unwrap();
+        matches::verify(&record, &definitions).unwrap();
+        expected.match_wins[record.result.winner.unwrap().index()] += 1;
+        for (total, count) in expected.game_wins.iter_mut().zip(record.result.wins) {
+            *total += usize::from(count);
+        }
+        expected.game_draws += record.result.draws as usize;
+        let canonical = serde_json::to_vec_pretty(&record).unwrap();
+        let name = format!("2-{chooser:?}.json");
+        fs::write(evidence.join(format!("standalone-{name}")), &canonical).unwrap();
+        assert!(
+            Command::new(executable())
+                .arg("match-verify")
+                .arg(evidence.join("one/recordings").join(&name))
+                .arg(&catalog_path)
+                .stdout(Stdio::null())
+                .status()
+                .unwrap()
+                .success()
+        );
+        for path in ["one", "two", "repeat", "interrupted"] {
+            assert_eq!(
+                fs::read(evidence.join(path).join("recordings").join(&name)).unwrap(),
+                canonical
+            );
+        }
+    }
+    for path in ["one-1", "two-2", "repeat-1", "interrupted-3", "one-3"] {
+        assert_eq!(
+            read(&evidence.join(format!("{path}-summary.json")))["outcomes"],
+            json!(expected)
+        );
+    }
+
+    let dir = evidence.join("one");
+    let mut changed = catalog.clone();
+    changed.cards.get_mut("Forest").unwrap().oracle_id = Some("changed but admissible".into());
+    assert!(
+        gauntlet::run_qualified_matches(c.clone(), changed, &dir, executable(), 1, WATCHDOG)
+            .unwrap_err()
+            .contains("inputs or executable changed")
+    );
+    assert!(
+        gauntlet::run_matches(c, &dir, executable(), 1, WATCHDOG)
+            .unwrap_err()
+            .contains("inputs or executable changed")
     );
 }
 
@@ -149,6 +431,21 @@ fn resume_binds_the_whole_match_config_and_verifies_the_game_history() {
     );
     let path = dir.join("receipts/2-One.json");
     let original = fs::read(&path).unwrap();
+    let duplicate = dir.join("receipts/duplicate.json");
+    fs::copy(&path, &duplicate).unwrap();
+    assert!(
+        gauntlet::run_matches(config(), &dir, executable(), 1, WATCHDOG)
+            .unwrap_err()
+            .contains("unexpected completion receipt")
+    );
+    fs::remove_file(duplicate).unwrap();
+    fs::copy(dir.join("receipts/2-Two.json"), &path).unwrap();
+    assert!(
+        gauntlet::run_matches(config(), &dir, executable(), 1, WATCHDOG)
+            .unwrap_err()
+            .contains("stale or corrupt receipt")
+    );
+    fs::write(&path, &original).unwrap();
     let mut receipt = read(&path);
     receipt["result"] = json!({"kind":"Game","outcome":{"Winner":"One"}});
     write(&path, &receipt);
@@ -207,6 +504,8 @@ fn match_limits_and_watchdogs_never_publish_match_or_game_outcomes() {
     c.max_games = 1;
     let dir = tmp.0.join("limit");
     let r = gauntlet::run_matches(c, &dir, executable(), 2, WATCHDOG).unwrap();
+    assert_accounted(&r);
+    assert_eq!(r.outcomes, gauntlet::Outcomes::default());
     assert_eq!((r.completed, r.technical_failures, r.remaining), (0, 2, 2));
     assert!(files(&dir.join("receipts")).is_empty());
     for p in files(&dir.join("attempts")) {
