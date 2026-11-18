@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "base_revision": "7a44d9d53658a15c6f956db844227354cd00cd92",
+  "candidate_revision": "d44911d72670c9d8a83f7a75790f29311962a3b7",
+  "funding_routing_change": "cbfbf801637643afc8c80b470477215e1103c917",
+  "comparison_eligible": false,
+  "new_timing_samples": 0,
+  "environment": {
+    "headless": true,
+    "display_or_test_workspace": null,
+    "global_input": false,
+    "runtime": [
+      "env",
+      "-i",
+      "LC_ALL=C",
+      "TZ=UTC"
+    ],
+    "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "build_lock_release_probe_exit": 0
+  },
+  "diagnosis": {
+    "artifacts": "artifacts/f01-seat-two-untimed",
+    "sweep_summary_sha256": "64dc1af5ed7014ada34e9f0b6298cab6b9f56b70c44078cf50c8cda2fcf88449",
+    "retained_sample_sha256": "cde7bbf75cb57f9222fb83bf1b48c2a1051f0ded3d41455a3084011ad8ebf872",
+    "seed_2_controls": [
+      {
+        "current": {
+          "action": "Pass",
+          "actor": "One"
+        },
+        "index": 5,
+        "legacy_control": {
+          "action": {
+            "TapLand": {
+              "mana": "Red",
+              "source": 135
+            }
+          },
+          "actor": "One"
+        }
+      },
+      {
+        "current": {
+          "action": {
+            "TapLand": {
+              "mana": "Red",
+              "source": 137
+            }
+          },
+          "actor": "Two"
+        },
+        "index": 23,
+        "legacy_control": {
+          "action": {
+            "TapLand": {
+              "mana": "Green",
+              "source": 137
+            }
+          },
+          "actor": "Two"
+        }
+      },
+      {
+        "current": {
+          "action": "Pass",
+          "actor": "Two"
+        },
+        "index": 171,
+        "legacy_control": {
+          "action": {
+            "TapLand": {
+              "mana": "Green",
+              "source": 137
+            }
+          },
+          "actor": "Two"
+        }
+      },
+      {
+        "index": 171,
+        "legal_alternative": {
+          "PayWithManaAbilities": {
+            "abilities": [
+              {
+                "mana": "Green",
+                "source": 137
+              },
+              {
+                "mana": "Red",
+                "source": 143
+              }
+            ],
+            "action": {
+              "CastCreature": {
+                "payment": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0
+                ],
+                "spell": 128
+              }
+            }
+          }
+        },
+        "life_after": [
+          11,
+          7
+        ],
+        "life_before": [
+          11,
+          9
+        ],
+        "projection": {
+          "actor": "Two",
+          "available": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": {
+            "generic": 1,
+            "required": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          "mana_sources": [
+            {
+              "actor": "Two",
+              "choices": [
+                "Red",
+                "Green"
+              ],
+              "damage_controller": 1,
+              "source": 152
+            },
+            {
+              "actor": "Two",
+              "choices": [
+                "Red",
+                "Green"
+              ],
+              "damage_controller": 1,
+              "source": 158
+            }
+          ]
+        },
+        "stack": [
+          {
+            "controller": "Two",
+            "kind": "Creature",
+            "object": 159
+          }
+        ]
+      }
+    ],
+    "original_sweep": {
+      "seeds": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "creature_casts_by_seat": [
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "targeted_casts_by_seat": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "seat_two_standalone_red_taps": [
+        5,
+        5,
+        8,
+        7,
+        19,
+        19,
+        19,
+        5,
+        5
+      ],
+      "seat_two_standalone_green_taps_total": 0,
+      "nonempty_blocks_total": 0,
+      "staged_payments_total": 0
+    }
+  },
+  "preflight": {
+    "build_argv": [
+      "cargo",
+      "build",
+      "--locked",
+      "--offline",
+      "--release",
+      "--target-dir",
+      "/home/aron/Projects/Magic_AI/target",
+      "-p",
+      "mtg-runner",
+      "--example",
+      "f01_preflight"
+    ],
+    "build_exit": 0,
+    "binary_sha256": "4724be04c572dca6229ea716478604b6453bc9a9e1d01fccd711821aae0f39e1",
+    "release_clippy_deny_warnings_exit": 0,
+    "rustfmt_check_exit": 0,
+    "output_sha256": "aac73bdbae60cef5c4275c448bdf7c78b4c976c6e2cd58e234bc7a1ecc500c53",
+    "identical_fresh_processes": 2,
+    "identity": {
+      "checkpoints": 460,
+      "creature_casts_by_seat": [
+        8,
+        7
+      ],
+      "creature_targeted_casts_by_seat": [
+        2,
+        1
+      ],
+      "decisions": 459,
+      "engine_source_hash": "1dd2ca7fecd8a3da3b2c2aece072512659f1c5f87a7b792852e8f15e0b9d92b9",
+      "final_life": [
+        -2,
+        2
+      ],
+      "final_turn": 18,
+      "input_sha256": {
+        "budget.json": "574c730c27a17a23a81f9b2dcf197f78565c922bf31935b16401d26612eb28dd",
+        "definitions.json": "63c79ed2d9747b5ed90b30449326d89699c024a86023b5ab54887b7b368e8b81",
+        "game.json": "9e49c809fc3a74551d4c67844457235239163832966b1711b72c86d1acaf244c"
+      },
+      "nonempty_block_declarations_by_seat": [
+        5,
+        3
+      ],
+      "policy_work_sha256": "168fcc000ec054a473b311b8231e356c8e95f25290cd47018d8fe8cb78de747c",
+      "policy_work_units": 29287,
+      "random_outcomes": 118,
+      "recording_sha256": "15fb6a2d87e13ce4b9cde919716e0128a74b654c00e3c5c7432c1dc946178bc0",
+      "replay_verified": true,
+      "result": {
+        "Winner": "Two"
+      },
+      "schema": 1,
+      "seed": 2,
+      "staged_payments_by_seat": [
+        10,
+        8
+      ],
+      "trace_sha256": "e27a0d8bb1350043fc7bf4a0030d06ba93a9bd606c4726928ee6f97d09c68869",
+      "workload": "f01-quietglass-candidate-v1"
+    },
+    "original_seed_2_exit": 1,
+    "original_seed_2_stderr": "interaction gate failed: Winner(One), creature casts [4, 0], creature-targeted casts [0, 1], nonempty blocks [0, 0]"
+  },
+  "preservation": {
+    "tracked_original_inputs_and_receipts_diff_exit": 0,
+    "archived_rust_receipt_sha256": "62755158f237f996b828ff0d8cdada7251da98aa0af6f385375b6182007b9a0a",
+    "archived_rust_offline_audit": "Verified 3 warm processes and 15 durable recordings",
+    "historical_pilots": {
+      "warm-initial": {
+        "files": 62,
+        "inventory_sha256": "4a561a3e242d82d8a15de606b5fb66e1d4f60e613177046d74dc36155efb1482"
+      },
+      "warm-all": {
+        "files": 317,
+        "inventory_sha256": "8e7f55725517c14e0db33fe50f463a9686a9ff2e79b461210dd457c825f43e73"
+      }
+    }
+  }
+}
