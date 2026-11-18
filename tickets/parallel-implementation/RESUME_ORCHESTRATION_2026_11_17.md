@@ -1,3 +1,5 @@
+> Historical stop checkpoint. The user resumed on 2026-11-18; bounded M06 integration has since merged. See the M06 ticket and finalization report for current status.
+
 # Implementation orchestration restart — stopped 2026-11-17
 
 The user explicitly requested: “stop current task and keep them ready to be restarted”. All task work is stopped. Start no worker/build/test until the user resumes. No active task test/build process remains; BUILD is free. Keep all existing worktrees, ignored artifacts, native archives/caches and frozen binaries.
