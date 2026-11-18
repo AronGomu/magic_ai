@@ -1,0 +1,201 @@
+{
+  "scope": "CARD27/CARD29 bounded development evidence",
+  "status": "passed scoped evidence; card qualification pending",
+  "runtime_checkout_base": "9f69f53f7989d8e2e2e6e43e0cc598ecc41834f8",
+  "base_crates_tree": "954f20969ca823032070510ab227a15d0428311c",
+  "changed_runtime_files": [],
+  "match_schema": 1,
+  "rules_recording_schema": 59,
+  "engine_source_hash": "637087b7bfdada85e3d862f268a968e3aa00856cd3e65c4faab8d377249a0c6b",
+  "match_source_hash": "a01b19d39113d3366be5c72124464d32b918cb263102cf590e8d27ac77e52b11",
+  "match_definition_content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+  "source_files_sha256": {
+    "crates/mtg-core/src/game/entries/tests.rs": "a6a4feed78653ec86d64df99e0cbf6171038d95542607a0c2550274c870c8714",
+    "crates/mtg-runner/examples/q02_torpor_orb.rs": "3a9e4b6dd8f9daa5f57ded3332e0580f216a796ea72f51942d049610acc3254e",
+    "crates/mtg-runner/tests/q02_orb_talent.rs": "3bdcc8d176b4a225cdbb2e35071ae148994304933995029ae7c0eb62dbdd233c"
+  },
+  "oracle": {
+    "snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "CARD27": {
+      "oracle_id": "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+      "c03_definition_hash": "37282644311eee8e79b256a761820aa414847f4d76e2c25adc3cc9b427b5b283"
+    },
+    "CARD29": {
+      "oracle_id": "97326cad-b13c-4e52-82ce-850a39e5ff08",
+      "c03_definition_hash": "9a206b58676d052bc0f45d784dd29485b5609acddd1b5e4ea133bf7009f9f636"
+    }
+  },
+  "artifacts_root_relative_to_primary_checkout": "artifacts/q02-orb-session-0QvVhj",
+  "prior_artifacts_pinned_sha256": {
+    "artifacts/q02-merged-modal-sideboard-WXPgDl/config.json": "43dbc50b86306c92688bd3b7adf864d5181707e54a4b65b5ad199644309ad018",
+    "artifacts/q02-merged-modal-sideboard-WXPgDl/recording.json": "02f13f42bd5bb757262fb9a791c09be4c3a0ec963366d098a64a9cd4ffcc9725",
+    "artifacts/reference-tests/TEST-org.mage.test.cards.replacement.TorporOrbTest.xml": "7b01543970d1a7e13f12634e880fbc15de187369afd4f782b21d666ed3f5e402",
+    "artifacts/differential/talent-comparison.json": "ba2936f1c8e400831e8a7f976a5d912b72c1de657775aa425bf82dd7a7d80d0e"
+  },
+  "match": {
+    "config": "fixtures/matches/featured-izzet-alternate-sideboard.json",
+    "config_sha256": "43dbc50b86306c92688bd3b7adf864d5181707e54a4b65b5ad199644309ad018",
+    "recording_sha256": "a5a784c9ac7a739abf1bcadb82859a5bf6448baa14f34e86ffd40f6eabdd0938",
+    "result": {
+      "wins": [
+        2,
+        1
+      ],
+      "draws": 0,
+      "games": 3,
+      "winner": "One"
+    },
+    "games": [
+      {
+        "number": 1,
+        "starter": "Two",
+        "decisions": 416,
+        "outcome": {
+          "Winner": "One"
+        }
+      },
+      {
+        "number": 2,
+        "starter": "One",
+        "decisions": 621,
+        "outcome": {
+          "Winner": "Two"
+        }
+      },
+      {
+        "number": 3,
+        "starter": "Two",
+        "decisions": 524,
+        "outcome": {
+          "Winner": "One"
+        }
+      }
+    ],
+    "orb_witness": {
+      "game": 3,
+      "actor": "Two",
+      "turn": 13,
+      "step": "PrecombatMain",
+      "brainstorm_decision": 287,
+      "cast_decision": 371,
+      "cast_action": {
+        "PayWithManaAbilities": {
+          "action": {
+            "CastSpell": {
+              "spell": 272,
+              "payment": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          "abilities": [
+            {
+              "source": 189,
+              "mana": "Blue"
+            },
+            {
+              "source": 206,
+              "mana": "Red"
+            }
+          ]
+        }
+      },
+      "hand": 272,
+      "stack": 302,
+      "battlefield": 303,
+      "battlefield_checkpoint": 374
+    },
+    "talent_witness": {
+      "game": 3,
+      "orb_present": 303,
+      "talent_entry_checkpoint": 388,
+      "otter_entry_checkpoint": 390,
+      "otter_cessation_checkpoint": 438,
+      "graveyard_choice_decision": 423,
+      "return_checkpoint": 426,
+      "level_two_activation_decision": 420
+    },
+    "independent_match_verify_log_sha256": "7fec4be668543d9c55bbf8b654949699d4a192c6f1ac5ef56d13cf32d3366d19"
+  },
+  "authored_rules_replay_cases": [
+    {
+      "case": "control-copied-drake",
+      "decisions": 11,
+      "rules_recording_sha256": "c1c050a973e5e6902a79b0488df5027d7181a027db79f6ea6d6e642f63af137b",
+      "definition_content_hash": "124a174f538cd83294c6a4dc67c290ce3adafa42b0c1dd49dc6359e2699fbe5d",
+      "definitions_sha256": "124a174f538cd83294c6a4dc67c290ce3adafa42b0c1dd49dc6359e2699fbe5d"
+    },
+    {
+      "case": "orb-after-drake",
+      "decisions": 17,
+      "rules_recording_sha256": "c23f4736c9613ac9cae005cda456ba7b9ca2a0f1f71f675123f99e27e9e5fa4e",
+      "definition_content_hash": "bc373859f317e98c18d81fd84df2ce57c66c2a25b10bc720d24cf9fc86f5531d",
+      "definitions_sha256": "bc373859f317e98c18d81fd84df2ce57c66c2a25b10bc720d24cf9fc86f5531d"
+    },
+    {
+      "case": "orb-before-drake",
+      "decisions": 12,
+      "rules_recording_sha256": "1bab9c95933be5d899550b431853085e150acd5c7d79cd5f1a406a054eb4c557",
+      "definition_content_hash": "bc373859f317e98c18d81fd84df2ce57c66c2a25b10bc720d24cf9fc86f5531d",
+      "definitions_sha256": "bc373859f317e98c18d81fd84df2ce57c66c2a25b10bc720d24cf9fc86f5531d"
+    },
+    {
+      "case": "orb-copied-drake",
+      "decisions": 8,
+      "rules_recording_sha256": "d2078bf2100416668460c74bfecb18159a3e82931789478374c04a07e65ad0a5",
+      "definition_content_hash": "124a174f538cd83294c6a4dc67c290ce3adafa42b0c1dd49dc6359e2699fbe5d",
+      "definitions_sha256": "124a174f538cd83294c6a4dc67c290ce3adafa42b0c1dd49dc6359e2699fbe5d"
+    },
+    {
+      "case": "talent-consign-copy-reset",
+      "decisions": 72,
+      "rules_recording_sha256": "e9bb911d444c4c3869cd8d6d94520d89cf3b6c4fdb4076d04f877f1c6efc80f9",
+      "definition_content_hash": "704864f89363eccf5a830c7f3f0ba30cc117beca25eda7f946c27cfcd584852a",
+      "definitions_sha256": "704864f89363eccf5a830c7f3f0ba30cc117beca25eda7f946c27cfcd584852a"
+    },
+    {
+      "case": "talent-target-loss-copy-reset",
+      "decisions": 74,
+      "rules_recording_sha256": "100d6fceb23aa192946037a6a2288dcfd158c3a85a5e1e47f34babf906ede49c",
+      "definition_content_hash": "704864f89363eccf5a830c7f3f0ba30cc117beca25eda7f946c27cfcd584852a",
+      "definitions_sha256": "704864f89363eccf5a830c7f3f0ba30cc117beca25eda7f946c27cfcd584852a"
+    }
+  ],
+  "test_runs": {
+    "core-entries.log": {
+      "passed": 12,
+      "sha256": "f1c866674fcff8b766bc50df8624d7dfd960842efd15d26ca1c5e4771c0acfa7"
+    },
+    "runner-regressions.log": {
+      "passed": 14,
+      "sha256": "a06f481209809bab8dd8728a355ab332955a00742037c494cac84298ac444dac"
+    },
+    "card-regressions.log": {
+      "passed": 14,
+      "sha256": "e3483222a9cb21306c3e2e9a64f9ae65351d1dd373da02f3a91b35b537ed26ce"
+    }
+  },
+  "commands_under_serial_build_lock": [
+    "cargo test --locked --offline -j 2 -p mtg-core --lib game::entries::tests::",
+    "cargo test --locked --offline -j 2 -p mtg-runner --test q02_orb_talent --test control --test m09_permanent_copy --test m08_watchers",
+    "cargo test --locked --offline -j 2 -p mtg-cards --test talent --test control",
+    "cargo run --locked --offline -j 2 -p mtg-runner --example q02_torpor_orb -- RECORDING",
+    "cargo run --locked --offline -j 2 -p mtg-runner --bin mtg-runner -- match-verify RECORDING"
+  ],
+  "focus": "Headless runner and test processes with display, Wayland, Xauthority, runtime and session-bus environment removed. Session API decisions only.",
+  "integration_base": "a459c76a64aaea3c1e1fdd8950dce65c9a5a4061",
+  "executables_sha256": {
+    "q02_torpor_orb": "561d12ece1a20aeb971292e0f42bcb1709ef9fd95cf24509a65c3165c61e3a5c",
+    "mtg-runner": "9c47717b2dc045680b82fefd2c3615f205f27bd5ce061994ec7c884ed6a45ff9"
+  },
+  "build_lock": {
+    "git_common_dir_entry": "magic-ai-serial-build.lock",
+    "post_run_probe": "The Q02 build lock owners exited. The shared lock had a different owner on the post-run probe.",
+    "log_sha256": "801adb8212332f509ead3162149cda14850fcf07f4e0a34a0f85521d68fd80ce"
+  }
+}

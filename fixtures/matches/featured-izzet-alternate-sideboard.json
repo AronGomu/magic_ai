@@ -1,0 +1,129 @@
+{
+  "setup": {
+    "decks": [
+      {
+        "main": {
+          "Bloodstained Mire": 1,
+          "Boomerang Basics": 3,
+          "Brainstorm": 4,
+          "Cori-Steel Cutter": 3,
+          "Daze": 3,
+          "Dragon's Rage Channeler": 4,
+          "Flooded Strand": 1,
+          "Flow State": 3,
+          "Force of Will": 4,
+          "Island": 1,
+          "Lightning Bolt": 4,
+          "Mishra's Bauble": 4,
+          "Misty Rainforest": 1,
+          "Mountain": 1,
+          "Polluted Delta": 1,
+          "Ponder": 4,
+          "Scalding Tarn": 4,
+          "Stormchaser's Talent": 4,
+          "Thundering Falls": 1,
+          "Unholy Heat": 1,
+          "Volcanic Island": 4,
+          "Wasteland": 4
+        },
+        "sideboard": {
+          "Abrade": 1,
+          "Consign to Memory": 2,
+          "Force of Negation": 1,
+          "Gilded Drake": 1,
+          "Hydroblast": 1,
+          "Karakas": 1,
+          "Price of Progress": 2,
+          "Pyroblast": 2,
+          "Pyrokinesis": 1,
+          "Torpor Orb": 1,
+          "Unholy Heat": 2
+        }
+      },
+      {
+        "main": {
+          "Bloodstained Mire": 1,
+          "Boomerang Basics": 3,
+          "Brainstorm": 4,
+          "Cori-Steel Cutter": 3,
+          "Daze": 3,
+          "Dragon's Rage Channeler": 4,
+          "Flooded Strand": 1,
+          "Flow State": 3,
+          "Force of Will": 4,
+          "Island": 1,
+          "Lightning Bolt": 4,
+          "Mishra's Bauble": 4,
+          "Misty Rainforest": 1,
+          "Mountain": 1,
+          "Polluted Delta": 1,
+          "Ponder": 4,
+          "Scalding Tarn": 4,
+          "Stormchaser's Talent": 4,
+          "Thundering Falls": 1,
+          "Unholy Heat": 1,
+          "Volcanic Island": 4,
+          "Wasteland": 4
+        },
+        "sideboard": {
+          "Abrade": 1,
+          "Consign to Memory": 2,
+          "Force of Negation": 1,
+          "Gilded Drake": 1,
+          "Hydroblast": 1,
+          "Karakas": 1,
+          "Price of Progress": 2,
+          "Pyroblast": 2,
+          "Pyrokinesis": 1,
+          "Torpor Orb": 1,
+          "Unholy Heat": 2
+        }
+      }
+    ],
+    "first_chooser": "One",
+    "seed": 7
+  },
+  "plans": [
+    {
+      "play_first": false,
+      "rules": [
+        {
+          "when_seen_any": [],
+          "bring_in": {
+            "Force of Negation": 1,
+            "Karakas": 1,
+            "Price of Progress": 2,
+            "Pyrokinesis": 1,
+            "Torpor Orb": 1
+          },
+          "take_out": {
+            "Force of Will": 4,
+            "Daze": 2
+          }
+        }
+      ]
+    },
+    {
+      "play_first": false,
+      "rules": [
+        {
+          "when_seen_any": [],
+          "bring_in": {
+            "Force of Negation": 1,
+            "Karakas": 1,
+            "Price of Progress": 2,
+            "Pyrokinesis": 1,
+            "Torpor Orb": 1
+          },
+          "take_out": {
+            "Force of Will": 4,
+            "Daze": 2
+          }
+        }
+      ]
+    }
+  ],
+  "max_games": 10,
+  "max_decisions": 10000,
+  "work_per_decision": 10000
+}

@@ -52,6 +52,12 @@ Required cross-card checks: Entry creates blue/red Otter prowess; sorcery-speed 
 
 Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
 
+## Q02 development evidence
+
+The [shared CARD27/CARD29 receipt](../../docs/coverage/q02/CARD27-CARD29.md)
+records the complete alternate-registration Session and project-authored
+rules regressions. See its outstanding gates for production qualification.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 
