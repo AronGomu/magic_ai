@@ -620,7 +620,7 @@ fn heat_policy_casts_against_opposing_creatures_and_keeps_it_with_only_friendly_
                         spell: mtg_core::ObjectId(3),
                         target,
                         ..
-                    } => Some(target.clone()),
+                    } => Some(*target),
                     _ => None,
                 }
             })

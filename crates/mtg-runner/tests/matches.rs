@@ -2,10 +2,13 @@ use mtg_cards::turn_scenario_definitions;
 use mtg_core::{Player, game::Progress};
 use mtg_policy::{
     WorkBudget,
-    match_play::{Action, Prompt},
+    match_play::{Action, Prompt, Rule},
 };
 use mtg_runner::matches::{self, Config, Event, Match, MatchRecording, Phase};
-use std::{collections::BTreeSet, sync::OnceLock};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    sync::OnceLock,
+};
 
 fn config() -> Config {
     serde_json::from_str(include_str!(
@@ -354,6 +357,72 @@ fn featured_match_sideboards_privately_from_public_evidence_and_preserves_the_po
     assert_eq!(exchanges, 2 * (games - 1));
     assert!(games >= 2);
     assert_eq!(m.summary(), record.result);
+}
+
+#[test]
+fn featured_alternate_sideboard_replays_every_card_omitted_by_the_stock_plan() {
+    let defs = turn_scenario_definitions();
+    let mut config: Config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/featured-izzet-mirror.json"
+    ))
+    .unwrap();
+    config.setup.seed = 7;
+    config.setup.first_chooser = Player::One;
+
+    let bring_in = BTreeMap::from([
+        ("Force of Negation".into(), 1),
+        ("Karakas".into(), 1),
+        ("Price of Progress".into(), 2),
+        ("Pyrokinesis".into(), 1),
+        ("Torpor Orb".into(), 1),
+    ]);
+    for (plan, deck) in config.plans.iter_mut().zip(&config.setup.decks) {
+        let omitted: BTreeMap<_, _> = deck
+            .sideboard
+            .iter()
+            .filter(|(name, _)| {
+                !plan
+                    .rules
+                    .iter()
+                    .any(|rule| rule.bring_in.contains_key(*name))
+            })
+            .map(|(name, copies)| (name.clone(), *copies))
+            .collect();
+        assert_eq!(omitted, bring_in);
+        plan.play_first = false;
+        plan.rules = vec![Rule {
+            when_seen_any: BTreeSet::new(),
+            bring_in: bring_in.clone(),
+            take_out: BTreeMap::from([("Force of Will".into(), 4), ("Daze".into(), 2)]),
+        }];
+    }
+
+    let record = matches::play_development(config, &defs).unwrap();
+    matches::verify(&record, &defs).unwrap();
+    assert!(record.result.winner.is_some());
+    let mut games = 0;
+    for event in &record.events {
+        if let Event::Game(game) = event {
+            let opening = game.case.opening.as_ref().unwrap();
+            if games == 0 {
+                assert_eq!(opening.starting_player, Player::Two);
+            }
+            for (seat, deck) in opening.decks.iter().enumerate() {
+                assert_eq!(deck.len(), 60);
+                for (name, copies) in &bring_in {
+                    let registered = &record.config.setup.decks[seat].main;
+                    let expected = registered.get(name).copied().unwrap_or(0)
+                        + if games == 0 { 0 } else { *copies };
+                    assert_eq!(
+                        deck.iter().filter(|card| *card == name).count(),
+                        expected as usize
+                    );
+                }
+            }
+            games += 1;
+        }
+    }
+    assert!(games >= 2);
 }
 
 #[test]
