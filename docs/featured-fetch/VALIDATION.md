@@ -160,3 +160,9 @@ env -u DISPLAY -u WAYLAND_DISPLAY -u WAYLAND_SOCKET -u XAUTHORITY \
 python3 tools/featured-fetch/compare.py "$out/rust" "$out/native-xmage" "$out/native-forge"
 flock -n "$lock" true
 ```
+
+The [main integration receipt](search-prohibition-integration.json) records
+31 passing focused tests across the featured fetch, runner and replay targets.
+Formatting and strict Cutter test Clippy passed after removing an unnecessary
+clone in that test fixture. The original delegated logs and integration logs
+are retained together.

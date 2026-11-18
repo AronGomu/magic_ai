@@ -1,0 +1,30 @@
+{
+  "source_revision": "42aec6779595df23e8e8b1c3d58dfbcafa8bcac6",
+  "delegate_commit": "80b14a8be1aae123288ede2304d5b6849aa954df",
+  "shared_build_lock": true,
+  "isolation": "Headless with host display, authentication and session bus environment removed.",
+  "commands": [
+    "cargo fmt --all -- --check",
+    "cargo test --locked --offline -p mtg-runner --test featured_fetch -p mtg-replay --test m05_mechanics",
+    "cargo clippy --locked --offline -p mtg-runner --test q02_cutter -- -D warnings"
+  ],
+  "passed_by_suite": {
+    "featured_fetch": 10,
+    "mtg-replay/m05_mechanics": 16,
+    "mtg-runner/m05_mechanics": 5
+  },
+  "exit_status": 0,
+  "artifact_root": "artifacts/library-search-integration-MCpBrt",
+  "artifact_sha256": {
+    "scoped-clippy.log": "9cc4d1fdaeaf6939fb75acb3d5b3a893d8c75e9810f198200f3c624445822871",
+    "source.revision": "04d98d4b1d094e4f57f2276b21e270306b49a0dc68655e4a9e84885c3318d087",
+    "test.log": "6c1106f0be7d5fff70b109ceb410d19ab033aa525206db5cc536de3da266e0f4",
+    "validated.log": "c2a32223899057ddb944a341f6af8c06a51f14c3b1db52ab51dc28d35724c1f4",
+    "validation.log": "478ff36a09fb0d370c3bafc5022e026f75d09e5dce99ee159337ff3c86e3cdda"
+  },
+  "pending": [
+    "Native search-prohibition comparison",
+    "Search replacements and changes of search controller",
+    "Whole-card qualification"
+  ]
+}
