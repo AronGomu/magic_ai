@@ -1,10 +1,12 @@
 //! Drive the alternate featured match through a development Session. The
-//! scripted seat prioritizes Orb using only its typed announcements and views.
+//! scripted seat uses only its typed announcements and views.
+#[path = "q02_torpor_orb/drake.rs"]
+mod drake;
 use mtg_cards::turn_scenario_definitions;
 use mtg_core::{
     Player::{self, One, Two},
     Zone,
-    game::{Action, Game, ManaCost, ManaUse, ResolutionChoice, ResolutionPrompt},
+    game::{Action, Game, Mana, ManaCost, ManaUse, ResolutionChoice, ResolutionPrompt},
 };
 use mtg_policy::{WorkBudget, generalist::GeneralistPolicy};
 use mtg_replay::rules::{self, Case, Expected, Flow, Source};
@@ -46,12 +48,23 @@ fn orb_cast(session: &mut Session<'_>, actor: Player) -> Option<Action> {
         spell,
         payment: [0; 6],
     };
+    staged_cast(session, actor, frame.revision, announcement, None, None)
+}
+
+fn staged_cast(
+    session: &mut Session<'_>,
+    actor: Player,
+    revision: u64,
+    announcement: Action,
+    preferred: Option<Mana>,
+    reserve: Option<Mana>,
+) -> Option<Action> {
     let mut abilities = vec![];
     let before = session.inspect().unwrap();
     loop {
         let Prompt::ManaPayment(preview) = session
             .query(
-                frame.revision,
+                revision,
                 actor,
                 Query::ManaPayment {
                     action: Box::new(announcement.clone()),
@@ -63,15 +76,25 @@ fn orb_cast(session: &mut Session<'_>, actor: Player) -> Option<Action> {
             unreachable!();
         };
         if let Some(payment) = preview.cost.mana_payment(preview.available) {
+            if let Some(mana) = reserve
+                && preview.available[mana.index()] == payment[mana.index()]
+                && !preview
+                    .mana_sources
+                    .iter()
+                    .any(|source| source.choices.contains(&mana))
+            {
+                assert_eq!(session.inspect().unwrap(), before);
+                return None;
+            }
             let staged = |action| Action::PayWithManaAbilities {
                 action: Box::new(action),
                 abilities: abilities.clone(),
             };
             let legal = staged(announcement.clone().with_mana_allocation(payment).unwrap());
             for (revision, player, action) in [
-                (frame.revision, actor, staged(announcement)),
-                (frame.revision - 1, actor, legal.clone()),
-                (frame.revision, actor.opponent(), legal.clone()),
+                (revision, actor, staged(announcement)),
+                (revision - 1, actor, legal.clone()),
+                (revision, actor.opponent(), legal.clone()),
             ] {
                 assert!(
                     session
@@ -88,47 +111,57 @@ fn orb_cast(session: &mut Session<'_>, actor: Player) -> Option<Action> {
         };
         abilities.push(ManaUse {
             source: source.source,
-            mana: source.choices[0],
+            mana: preferred
+                .filter(|m| source.choices.contains(m))
+                .unwrap_or(source.choices[0]),
         });
     }
 }
 
-// At the ordinary Brainstorm prompt, retain Orb instead of putting it back.
-fn keep_orb(frame: &mtg_runner::session::Frame, fallback: &mut Action) {
+// At an ordinary Brainstorm prompt, keep the designated script pieces in hand.
+fn keep_cards(frame: &mtg_runner::session::Frame, fallback: &mut Action, keep: &[&str]) {
     let Some(Prompt::Resolution(ResolutionPrompt::HandToTop { candidates, .. })) = &frame.prompt
     else {
         return;
     };
-    let Some(orb) = frame
-        .game
-        .as_ref()
-        .unwrap()
-        .state
-        .own_hand
-        .iter()
-        .find(|o| o.card == ORB)
-    else {
-        return;
-    };
+    let hand = &frame.game.as_ref().unwrap().state.own_hand;
     let Action::Resolve {
         choice: ResolutionChoice::Order { cards },
     } = fallback
     else {
         panic!("expected an ordered Brainstorm choice");
     };
-    if let Some(index) = cards.iter().position(|&id| id == orb.id)
-        && let Some(replacement) = candidates.iter().find(|id| !cards.contains(id))
-    {
-        cards[index] = *replacement;
+    for piece in hand.iter().filter(|o| keep.contains(&o.card.as_str())) {
+        if let Some(index) = cards.iter().position(|&id| id == piece.id)
+            && let Some(replacement) = candidates.iter().find(|id| {
+                !cards.contains(id)
+                    && !hand
+                        .iter()
+                        .any(|o| o.id == **id && keep.contains(&o.card.as_str()))
+            })
+        {
+            cards[index] = *replacement;
+        }
     }
 }
 
 fn main() {
-    let output = std::env::args_os().nth(1).expect("recording output path");
-    let config: Config = serde_json::from_str(include_str!(
+    let mut args = std::env::args_os().skip(1);
+    let output = args.next().expect("recording output path");
+    let mut drake = args
+        .next()
+        .map(|mode| drake::Script::new(mode.to_str().unwrap()));
+    let mut config: Config = serde_json::from_str(include_str!(
         "../../../fixtures/matches/featured-izzet-alternate-sideboard.json"
     ))
     .unwrap();
+    if let Some(drake) = &drake {
+        drake.configure(&mut config);
+    }
+    if let Some(seed) = args.next() {
+        config.setup.seed = seed.to_str().unwrap().parse().unwrap();
+    }
+    assert!(args.next().is_none());
     let defs = turn_scenario_definitions();
     let budget = || WorkBudget {
         remaining: config.work_per_decision,
@@ -172,9 +205,21 @@ fn main() {
             assert_eq!(other.game, Some(game.observe(actor.opponent())));
             assert!(frame.prompt.is_some() && other.prompt.is_none());
             let mut decision = choose_decision(&game, &mut policy, &mut budget()).unwrap();
-            if request.number > 1 && actor == Two && witness.is_none() {
-                keep_orb(&frame, &mut decision.action);
-                if let Some(action) = orb_cast(&mut session, actor) {
+            if request.number > 1 && actor == Two {
+                if let Some(drake) = &mut drake {
+                    drake.retain(&frame, &mut decision.action);
+                    if let Some(action) =
+                        drake.action(&mut session, &frame, request.number, decisions.len())
+                    {
+                        decision.action = action;
+                    }
+                } else if witness.is_none() {
+                    keep_cards(&frame, &mut decision.action, &[ORB]);
+                }
+                if witness.is_none()
+                    && drake.as_ref().is_none_or(drake::Script::uses_orb)
+                    && let Some(action) = orb_cast(&mut session, actor)
+                {
                     assert_eq!(frame.match_view.registered_main.get(ORB), None);
                     assert_eq!(frame.match_view.registered_sideboard.get(ORB), Some(&1));
                     assert_eq!(frame.match_view.own_main.get(ORB), Some(&1));
@@ -241,8 +286,24 @@ fn main() {
     assert!(matches!(session.advance().unwrap(), Status::Finished(_)));
     let recording = session.into_recording().unwrap();
     assert_eq!(recording.result, model.summary());
+    if let Some(drake) = &drake {
+        drake.verify(&recording);
+    }
+    if drake.as_ref().is_none_or(drake::Script::uses_orb) {
+        verify_orb(&recording, witness.expect("no post-board Torpor Orb cast"));
+    }
     matches::verify(&recording, &defs).unwrap();
-    let (number, index) = witness.expect("no post-board Torpor Orb cast");
+    println!("Finished: {:?}", recording.result);
+    OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(output)
+        .unwrap()
+        .write_all(&serde_json::to_vec(&recording).unwrap())
+        .unwrap();
+}
+
+fn verify_orb(recording: &matches::MatchRecording, (number, index): (u32, usize)) {
     let game = recording
         .events
         .iter()
@@ -276,12 +337,4 @@ fn main() {
     println!(
         "Torpor Orb: game {number}, seat Two, cast decision {index}, battlefield checkpoint {entered:?}"
     );
-    println!("Finished: {:?}", recording.result);
-    OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .open(output)
-        .unwrap()
-        .write_all(&serde_json::to_vec(&recording).unwrap())
-        .unwrap();
 }

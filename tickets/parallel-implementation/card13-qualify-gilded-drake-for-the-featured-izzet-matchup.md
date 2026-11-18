@@ -42,6 +42,11 @@ Required cross-card checks: Flying combat; entry optional zero-or-one opponent c
 
 Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
 
+## Q02 development evidence
+
+The [registered Drake and Orb evidence](../../docs/coverage/q02/CARD13-CARD29.md)
+records the post-board suppression, exchange and target-recheck branches.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 
