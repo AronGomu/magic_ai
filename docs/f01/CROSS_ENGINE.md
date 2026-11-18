@@ -62,8 +62,8 @@ bash tools/f01-probes/run.sh
 
 Pass the path to the retained Rust measurement directory as the first argument
 if it was moved. The runner takes the shared serial BUILD lock, compiles and
-runs both tests headlessly, and removes the temporary test sources from the
-native checkouts. The tests use only the project-authored Ridgeglass Runner
+runs both tests headlessly in disposable checkouts with a private Maven cache.
+The receipt identifies the earlier runner used for the retained execution. The tests use only the project-authored Ridgeglass Runner
 characteristics relevant to the damage step. They construct a minimal combat
 state and exercise the native damage path. The same command verifies the
 archived Rust sample integrity and checks both observations around decisions
@@ -78,3 +78,12 @@ requirement. The game ended with a winner, with creature casts `[4, 0]`, one
 targeted cast and zero nonempty blocks. The retained baseline had creature
 casts `[5, 2]`, two targeted casts and three nonempty blocks. The preflight
 rejected the current game before it could establish a trace identity.
+
+An exploratory seed sweep used the same release binary and copied fixture
+inputs with only the seed changed. Seeds 2 through 10 all failed the untimed
+preflight. Seat Two cast no creatures and no game registered a nonempty
+block. The original workload plan and timing receipt were left intact.
+A second exploratory variant gave seat Two a green-only land while keeping the
+same mana amount and life cost. Seeds 2 through 5 still produced zero creature
+casts for seat Two and zero nonempty blocks. These untimed runs establish no
+replacement baseline.

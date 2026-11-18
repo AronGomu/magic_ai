@@ -14,6 +14,9 @@ exec 9>>"$shared/magic-ai-serial-build.lock"
 flock -x 9
 unset DISPLAY WAYLAND_DISPLAY WAYLAND_SOCKET XAUTHORITY DBUS_SESSION_BUS_ADDRESS XDG_RUNTIME_DIR
 export MAVEN_OPTS="-Xmx4g -Djava.awt.headless=true"
+scratch=$(mktemp -d "$out/build-XXXXXX")
+trap 'rm -rf -- "$scratch"' EXIT
+cp -a --reflink=auto "$deps/m2" "$scratch/m2"
 for engine in forge xmage; do
     if [[ "$engine" == forge ]]; then
         module=forge-gui-desktop
@@ -25,24 +28,22 @@ for engine in forge xmage; do
     ref="$deps/references/$engine"
     pin=$(python3 -c 'import json,sys; print(json.load(open("data/reference-engines.json"))[sys.argv[1]]["revision"])' "$engine")
     test "$(git -C "$ref" rev-parse HEAD)" = "$pin"
-    git -C "$ref" diff --quiet HEAD --
+    source_tree="$scratch/$engine"
+    mkdir "$source_tree"
+    git clone --quiet --local --no-checkout "$ref" "$source_tree"
+    git -C "$source_tree" checkout --quiet --detach "$pin"
     name=MagicAiF01CombatBoundaryTest
-    target="$ref/$module/src/test/java/${package//./\/}/$name.java"
-    report="$ref/$module/target/surefire-reports/TEST-$package.$name.xml"
+    target="$source_tree/$module/src/test/java/${package//./\/}/$name.java"
+    report="$source_tree/$module/target/surefire-reports/TEST-$package.$name.xml"
     test ! -e "$target"
-    if [[ -f "$report" ]]; then
-        mv "$report" "$out/$engine.previous.xml"
-    fi
     mkdir -p "$(dirname "$target")"
+    cp "$root/tools/f01-probes/$engine/$name.java" "$target"
     (
-        trap 'rm -f -- "$target"' EXIT
-        cp "$root/tools/f01-probes/$engine/$name.java" "$target"
-        cd "$ref"
-        "$deps/toolchains/apache-maven-3.9.11/bin/mvn" -B -ntp -o -Dmaven.repo.local="$deps/m2" \
+        cd "$source_tree"
+        "$deps/toolchains/apache-maven-3.9.11/bin/mvn" -B -ntp -o -Dmaven.repo.local="$scratch/m2" \
             -pl "$module" -am -Dtest="$package.$name" -Dsurefire.failIfNoSpecifiedTests=false \
             -Djava.awt.headless=true -Duser.home="$out/$engine-home" test >"$out/$engine.log" 2>&1
     )
-    git -C "$ref" diff --quiet HEAD --
     cp "$report" "$out/$engine.xml"
 done
 cmp "$baseline/receipt.json" docs/f01/measurement-receipt.json
