@@ -41,6 +41,7 @@ pub(crate) fn protocol_identity() -> &'static str {
             include_str!("replay.rs"),
             include_str!("../../mtg-runner/src/session.rs"),
             include_str!("../../mtg-runner/src/lib.rs"),
+            include_str!("../../mtg-runner/src/funding.rs"),
             include_str!("../../mtg-runner/src/matches.rs"),
             include_str!("../../mtg-runner/src/seeded.rs"),
             include_str!("../../mtg-runner/src/recording.rs"),

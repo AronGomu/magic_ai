@@ -1073,6 +1073,15 @@ impl<'a> Game<'a> {
     /// Prompts reveal only the priority player's hand and public objects.
     /// A stale prompt is never authorization: `act` revalidates the entire action.
     pub fn priority_prompt(&self, actor: Player) -> Result<PriorityPrompt, Error> {
+        self.priority_prompt_for_payment(actor, false)
+    }
+
+    /// Include supported announcements that still need funding.
+    pub fn priority_prompt_for_payment(
+        &self,
+        actor: Player,
+        staged: bool,
+    ) -> Result<PriorityPrompt, Error> {
         self.require_priority(actor)?;
         let mut prompt = PriorityPrompt {
             loyalty_actions: loyalty::actions(self.definitions, &self.snapshot, actor),
@@ -1093,14 +1102,20 @@ impl<'a> Game<'a> {
             lands: vec![],
         };
         for (id, object) in &self.snapshot.state.objects {
-            if self.sacrifice_activation_prompt(actor, *id).is_ok() {
+            if self
+                .sacrifice_activation_prompt_for_payment(actor, *id, staged)
+                .is_ok()
+            {
                 prompt.sacrifice_ability_sources.push(*id);
             }
-            if self.class_level_prompt(actor, *id).is_ok() {
+            if self
+                .class_level_prompt_for_payment(actor, *id, staged)
+                .is_ok()
+            {
                 prompt.class_sources.push(*id);
             }
             if self
-                .equip_prompt(actor, *id)
+                .equip_prompt_for_payment(actor, *id, staged)
                 .is_ok_and(|p| !p.targets.is_empty())
             {
                 prompt.equip_sources.push(*id);
@@ -1109,7 +1124,7 @@ impl<'a> Game<'a> {
                 self.definitions[&object.card],
                 Definition::Fortification { .. }
             ) && self
-                .fortify_prompt(actor, *id)
+                .fortify_prompt_for_payment(actor, *id, staged)
                 .is_ok_and(|p| !p.targets.is_empty())
             {
                 prompt.fortify_sources.push(*id);
@@ -1128,7 +1143,10 @@ impl<'a> Game<'a> {
                 if self.artifact_activation_prompt(actor, *id).is_ok() {
                     prompt.artifact_ability_sources.push(*id);
                 }
-                if self.spell_cast_prompt(actor, *id).is_ok() {
+                if self
+                    .spell_cast_prompt_for_payment(actor, *id, staged)
+                    .is_ok()
+                {
                     prompt.untargeted_spells.push(*id);
                 }
             }
@@ -1199,10 +1217,18 @@ impl<'a> Game<'a> {
                 {
                     prompt.modal_spells.push(*id);
                 }
-                Definition::Creature { .. } if self.creature_cast_prompt(actor, *id).is_ok() => {
+                Definition::Creature { .. }
+                    if self
+                        .creature_cast_prompt_for_payment(actor, *id, staged)
+                        .is_ok() =>
+                {
                     prompt.creature_spells.push(*id);
                 }
-                Definition::Spell { .. } if self.spell_cast_prompt(actor, *id).is_ok() => {
+                Definition::Spell { .. }
+                    if self
+                        .spell_cast_prompt_for_payment(actor, *id, staged)
+                        .is_ok() =>
+                {
                     prompt.untargeted_spells.push(*id);
                 }
                 Definition::BasicLand { .. }

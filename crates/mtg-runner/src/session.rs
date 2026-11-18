@@ -176,10 +176,16 @@ impl<'a> Session<'a> {
         })
     }
     pub fn observe(&self, actor: Player) -> Result<Frame, String> {
+        self.observe_for_payment(actor, false)
+    }
+
+    /// A live client can include announcements that still need funding.
+    /// Both projections keep decision prompts private to their actor.
+    pub fn observe_for_payment(&self, actor: Player, staged: bool) -> Result<Frame, String> {
         let status = self.status();
         let prompt = if matches!(status, Status::Decision { actor: p, .. } if p == actor) {
             match &self.game {
-                Some(game) => Some(root_prompt(&game.game, actor)?),
+                Some(game) => Some(root_prompt(&game.game, actor, staged)?),
                 None => self.game_match.prompt(actor).map(Prompt::Match),
             }
         } else {
@@ -243,17 +249,19 @@ impl<'a> Session<'a> {
                     .map_err(|e| e.to_string())?,
             ),
             Query::ClassLevel(id) => Prompt::ClassLevel(
-                game.class_level_prompt(actor, id)
+                game.class_level_prompt_for_payment(actor, id, true)
                     .map_err(|e| e.to_string())?,
             ),
-            Query::Equip(id) => {
-                Prompt::Equip(game.equip_prompt(actor, id).map_err(|e| e.to_string())?)
-            }
-            Query::Fortify(id) => {
-                Prompt::Fortify(game.fortify_prompt(actor, id).map_err(|e| e.to_string())?)
-            }
+            Query::Equip(id) => Prompt::Equip(
+                game.equip_prompt_for_payment(actor, id, true)
+                    .map_err(|e| e.to_string())?,
+            ),
+            Query::Fortify(id) => Prompt::Fortify(
+                game.fortify_prompt_for_payment(actor, id, true)
+                    .map_err(|e| e.to_string())?,
+            ),
             Query::SacrificeActivation(id) => Prompt::SacrificeActivation(
-                game.sacrifice_activation_prompt(actor, id)
+                game.sacrifice_activation_prompt_for_payment(actor, id, true)
                     .map_err(|e| e.to_string())?,
             ),
             Query::ArtifactActivation(id) => Prompt::ArtifactActivation(
@@ -275,11 +283,11 @@ impl<'a> Session<'a> {
                 Prompt::TargetedCast(game.cast_prompt(actor, id).map_err(|e| e.to_string())?)
             }
             Query::CreatureCast(id) => Prompt::CreatureCast(
-                game.creature_cast_prompt(actor, id)
+                game.creature_cast_prompt_for_payment(actor, id, true)
                     .map_err(|e| e.to_string())?,
             ),
             Query::SpellCast(id) => Prompt::SpellCast(
-                game.spell_cast_prompt(actor, id)
+                game.spell_cast_prompt_for_payment(actor, id, true)
                     .map_err(|e| e.to_string())?,
             ),
         })
@@ -421,7 +429,7 @@ impl<'a> Session<'a> {
     }
 }
 
-fn root_prompt(game: &Game<'_>, actor: Player) -> Result<Prompt, String> {
+fn root_prompt(game: &Game<'_>, actor: Player, staged: bool) -> Result<Prompt, String> {
     if let Some(p) = game.replacement_prompt(actor).map_err(|e| e.to_string())? {
         return Ok(Prompt::Replacement(p));
     }
@@ -450,7 +458,8 @@ fn root_prompt(game: &Game<'_>, actor: Player) -> Result<Prompt, String> {
         return Ok(Prompt::Turn(p));
     }
     Ok(Prompt::Priority(
-        game.priority_prompt(actor).map_err(|e| e.to_string())?,
+        game.priority_prompt_for_payment(actor, staged)
+            .map_err(|e| e.to_string())?,
     ))
 }
 

@@ -20,7 +20,7 @@ use live::{Command, State, Update, Worker};
 use mtg_core::{ObjectId, Player, Zone, game::*};
 use mtg_runner::{
     matches,
-    session::{Control, Frame, Prompt, Response, Status},
+    session::{Control, Frame, Prompt, Query, Response, Status},
 };
 use std::{
     thread,
@@ -32,6 +32,22 @@ pub fn turn_scenario_definitions() -> Definitions {
         // The included worker supervisor checks also replay an Island-only game.
         ("Island".into(), Definition::BasicLand { mana: Mana::Blue }),
         ("Meadow".into(), Definition::BasicLand { mana: Mana::Green }),
+        (
+            "Survey Sprout".into(),
+            Definition::Creature {
+                cost: ManaCost {
+                    required: [0, 0, 0, 0, 1, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 20,
+                    toughness: 20,
+                },
+                additional_types: Default::default(),
+                abilities: Default::default(),
+                keywords: [Keyword::Trample].into(),
+            },
+        ),
         (
             "Chart Lens".into(),
             Definition::Enchantment {
@@ -311,6 +327,129 @@ fn desktop_worker_accepts_a_public_entry_copy_template() {
             && o.zone == Zone::Battlefield
             && o.owner == human
     }));
+    worker.cancel();
+    worker.join().unwrap();
+}
+
+#[test]
+fn staged_cast_commands_keep_drafts_private_and_commit_once() {
+    let human = Player::One;
+    let deck = serde_json::json!({"main": {"Meadow": 56, "Survey Sprout": 4}, "sideboard": {}});
+    let config = serde_json::from_value(serde_json::json!({
+        "setup": {"decks": [deck, deck], "first_chooser": human, "seed": 1},
+        "plans": [{"play_first": true, "rules": []}, {"play_first": true, "rules": []}],
+        "max_games": 4, "max_decisions": 2000, "work_per_decision": 10000
+    }))
+    .unwrap();
+    let reference = matches::play_development(config, &turn_scenario_definitions()).unwrap();
+    let (worker, before) = play_to(
+        &reference,
+        human,
+        |action| matches!(action, Action::PayWithManaAbilities { action, .. } if matches!(**action, Action::CastCreature { .. })),
+    );
+    let Some(Prompt::Priority(priority)) = &before.prompt else {
+        panic!("priority")
+    };
+    let spell = priority.creature_spells[0];
+    let announce = Action::CastCreature {
+        spell,
+        payment: [0; 6],
+    };
+    let revision = before.revision;
+    let opponent = command(&worker, Command::Inspect(true)).inspection.unwrap();
+    assert!(opponent.prompt.is_none());
+    assert!(
+        !opponent
+            .game
+            .as_ref()
+            .unwrap()
+            .state
+            .own_hand
+            .iter()
+            .any(|o| o.id == spell)
+    );
+    let typed = command(
+        &worker,
+        Command::Query {
+            revision,
+            query: Query::CreatureCast(spell),
+        },
+    );
+    let Some(Prompt::CreatureCast(typed)) = typed.query else {
+        panic!("cast announcement")
+    };
+    assert_eq!(typed.available, [0; 6]);
+
+    let query = |revision, abilities| Command::Query {
+        revision,
+        query: Query::ManaPayment {
+            action: Box::new(announce.clone()),
+            abilities,
+        },
+    };
+    let empty = command(&worker, query(revision, vec![]));
+    let Some(Prompt::ManaPayment(prompt)) = empty.query else {
+        panic!("payment projection")
+    };
+    let source = prompt.mana_sources[0].source;
+    let ability = ManaUse {
+        source,
+        mana: Mana::Green,
+    };
+    let drafted = command(&worker, query(revision, vec![ability]));
+    let Some(Prompt::ManaPayment(prompt)) = &drafted.query else {
+        panic!("funded projection")
+    };
+    assert_eq!(prompt.available, [0, 0, 0, 0, 1, 0]);
+    assert_eq!(drafted.payment_draft.as_ref().unwrap().abilities, [ability]);
+    for rejected in [
+        command(&worker, query(revision - 1, vec![])),
+        command(&worker, query(revision, vec![ability, ability])),
+    ] {
+        assert!(rejected.error.is_some());
+        assert_eq!(rejected.frame.as_ref(), Some(&before));
+        assert_eq!(rejected.query, drafted.query);
+        assert_eq!(rejected.payment_draft, drafted.payment_draft);
+        assert_eq!(rejected.inspection.as_ref(), Some(&opponent));
+    }
+    let abandoned = command(&worker, Command::Back);
+    assert_eq!(abandoned.frame.as_ref(), Some(&before));
+    assert_eq!(abandoned.inspection.as_ref(), Some(&opponent));
+    assert!(abandoned.query.is_none() && abandoned.payment_draft.is_none());
+
+    let submit = |revision, payment| Command::Submit {
+        revision,
+        response: Response::Game(Action::PayWithManaAbilities {
+            action: Box::new(announce.clone().with_mana_allocation(payment).unwrap()),
+            abilities: vec![ability],
+        }),
+    };
+    let redraft = command(&worker, query(revision, vec![ability]));
+    assert_eq!(redraft.query, drafted.query);
+    for bad in [
+        submit(revision - 1, prompt.available),
+        submit(revision, [0, 1, 0, 0, 0, 0]),
+    ] {
+        let rejected = command(&worker, bad);
+        assert!(rejected.error.is_some());
+        assert_eq!(rejected.frame.as_ref(), Some(&before));
+        assert_eq!(rejected.payment_draft, drafted.payment_draft);
+        assert_eq!(rejected.inspection.as_ref(), Some(&opponent));
+    }
+    let accepted = command(&worker, submit(revision, prompt.available));
+    assert!(accepted.error.is_none(), "{accepted:?}");
+    assert!(accepted.query.is_none() && accepted.payment_draft.is_none());
+    let after = accepted.frame.unwrap();
+    assert_eq!(after.revision, revision + 1);
+    let view = after.game.unwrap();
+    assert_eq!(view.mana[human.index()], [0; 6]);
+    assert_eq!(view.stack.len(), 1);
+    assert!(
+        view.state
+            .public_objects
+            .iter()
+            .any(|o| o.id == source && o.tapped)
+    );
     worker.cancel();
     worker.join().unwrap();
 }

@@ -73,7 +73,7 @@ fn player(p: Player) -> &'static str {
         "Player 2"
     }
 }
-fn names(frame: &Frame, prompt: &Prompt) -> BTreeMap<ObjectId, String> {
+fn public_and_hand_names(frame: &Frame) -> BTreeMap<ObjectId, String> {
     let mut result = BTreeMap::new();
     if let Some(game) = &frame.game {
         for o in game.state.public_objects.iter().chain(&game.state.own_hand) {
@@ -83,6 +83,11 @@ fn names(frame: &Frame, prompt: &Prompt) -> BTreeMap<ObjectId, String> {
             result.entry(s.object).or_insert_with(|| spell_name(s));
         }
     }
+    result
+}
+
+fn names(frame: &Frame, prompt: &Prompt) -> BTreeMap<ObjectId, String> {
+    let mut result = public_and_hand_names(frame);
     if let Prompt::Resolution(
         ResolutionPrompt::DiscardHand { cards, .. }
         | ResolutionPrompt::SearchLibrary { cards, .. }
@@ -222,6 +227,27 @@ fn submit(ui: &mut Ui, label: &str, action: Option<Action>) -> Option<Intent> {
         None
     }
 }
+fn announce_payment(
+    ui: &mut Ui,
+    label: &str,
+    cost: &ManaCost,
+    action: Option<Action>,
+) -> Option<Intent> {
+    if cost.is_zero() {
+        return submit(ui, label, action);
+    }
+    if ui
+        .add_enabled(action.is_some(), egui::Button::new(label))
+        .clicked()
+    {
+        return Some(Intent::Query(Query::ManaPayment {
+            action: Box::new(action?),
+            abilities: vec![],
+        }));
+    }
+    None
+}
+
 impl Form {
     fn mana(&mut self, ui: &mut Ui, cost: &ManaCost, available: [u16; 6]) -> Option<[u16; 6]> {
         let cost = cost.mana_payment_cost([0; 5]).ok()?;
@@ -365,6 +391,84 @@ impl Form {
                 .map(CastPayment::Mana)
         }
     }
+    pub fn show_payment(
+        &mut self,
+        ui: &mut Ui,
+        frame: &Frame,
+        prompt: &ManaPaymentPrompt,
+        announcement: &Action,
+        staged: &[ManaUse],
+    ) -> Option<Intent> {
+        let names = public_and_hand_names(frame);
+        let heading = match announcement {
+            Action::CastCreature { spell, .. } | Action::CastSpell { spell, .. } => {
+                format!("Fund the cast of {}", name(&names, *spell))
+            }
+            Action::Equip { target, .. } => {
+                format!("Fund Equip targeting {}", name(&names, *target))
+            }
+            Action::Fortify { target, .. } => {
+                format!("Fund Fortify targeting {}", name(&names, *target))
+            }
+            Action::GainClassLevel { source, .. } => {
+                format!("Fund the next level of {}", name(&names, *source))
+            }
+            Action::ActivateSacrifice { sacrifice, .. } => {
+                format!("Fund the ability sacrificing {}", name(&names, *sacrifice))
+            }
+            Action::ResolveSiege { .. } => "Fund the transformed cast".into(),
+            _ => "Fund payment".into(),
+        };
+        ui.heading(heading);
+        let query = |abilities| {
+            Intent::Query(Query::ManaPayment {
+                action: Box::new(announcement.clone()),
+                abilities,
+            })
+        };
+        for choice in staged {
+            ui.label(format!(
+                "{} (#{}): {:?} staged",
+                name(&names, choice.source),
+                choice.source.0,
+                choice.mana
+            ));
+        }
+        if !staged.is_empty() && ui.button("Undo last mana ability").clicked() {
+            let mut abilities = staged.to_vec();
+            abilities.pop();
+            return Some(query(abilities));
+        }
+        for source in &prompt.mana_sources {
+            for &mana in &source.choices {
+                if ui
+                    .button(format!(
+                        "{} (#{}): {}",
+                        name(&names, source.source),
+                        source.source.0,
+                        mana_label(source, mana),
+                    ))
+                    .clicked()
+                {
+                    let mut abilities = staged.to_vec();
+                    abilities.push(ManaUse {
+                        source: source.source,
+                        mana,
+                    });
+                    return Some(query(abilities));
+                }
+            }
+        }
+        let action = self
+            .mana(ui, &prompt.cost, prompt.available)
+            .and_then(|allocation| announcement.clone().with_mana_allocation(allocation))
+            .map(|action| Action::PayWithManaAbilities {
+                action: Box::new(action),
+                abilities: staged.to_vec(),
+            });
+        submit(ui, "Confirm payment", action)
+    }
+
     pub fn show(&mut self, ui: &mut Ui, frame: &Frame, prompt: &Prompt) -> Option<Intent> {
         let names = names(frame, prompt);
         match prompt {
@@ -662,24 +766,18 @@ impl Form {
             }
             Prompt::CreatureCast(p) | Prompt::SpellCast(p) => {
                 ui.heading(format!("Cast {}", name(&names, p.spell)));
-                let payment = self.mana(ui, &p.cost, p.available);
-                submit(
-                    ui,
-                    "Cast spell",
-                    payment.map(|payment| {
-                        if matches!(prompt, Prompt::CreatureCast(_)) {
-                            Action::CastCreature {
-                                spell: p.spell,
-                                payment,
-                            }
-                        } else {
-                            Action::CastSpell {
-                                spell: p.spell,
-                                payment,
-                            }
-                        }
-                    }),
-                )
+                let action = if matches!(prompt, Prompt::CreatureCast(_)) {
+                    Action::CastCreature {
+                        spell: p.spell,
+                        payment: [0; 6],
+                    }
+                } else {
+                    Action::CastSpell {
+                        spell: p.spell,
+                        payment: [0; 6],
+                    }
+                };
+                announce_payment(ui, "Cast spell", &p.cost, Some(action))
             }
             Prompt::Activation(p) => {
                 ui.heading("Choose ability target");
@@ -704,20 +802,17 @@ impl Form {
                         .collect::<Vec<_>>(),
                     &names,
                 );
-                let payment = self.mana(ui, &p.cost, p.available);
-                let action = match (self.target, payment) {
-                    (Some(Target::Object(sacrifice)), Some(payment))
-                        if p.candidates.contains(&sacrifice) =>
-                    {
+                let action = match self.target {
+                    Some(Target::Object(sacrifice)) if p.candidates.contains(&sacrifice) => {
                         Some(Action::ActivateSacrifice {
                             source: p.source,
                             sacrifice,
-                            payment,
+                            payment: [0; 6],
                         })
                     }
                     _ => None,
                 };
-                submit(ui, "Pay and sacrifice", action)
+                announce_payment(ui, "Pay and sacrifice", &p.cost, action)
             }
             Prompt::ArtifactActivation(p) => {
                 ui.heading("Choose player to look at");
@@ -761,15 +856,15 @@ impl Form {
                         .collect::<Vec<_>>(),
                     &names,
                 );
-                let payment = self.mana(ui, &p.cost, p.available);
-                submit(
+                announce_payment(
                     ui,
                     if fortify {
                         "Pay and fortify"
                     } else {
                         "Pay and equip"
                     },
-                    self.target.zip(payment).and_then(|(target, payment)| {
+                    &p.cost,
+                    self.target.and_then(|target| {
                         let Target::Object(target) = target else {
                             return None;
                         };
@@ -777,13 +872,13 @@ impl Form {
                             Action::Fortify {
                                 source: p.source,
                                 target,
-                                payment,
+                                payment: [0; 6],
                             }
                         } else {
                             Action::Equip {
                                 source: p.source,
                                 target,
-                                payment,
+                                payment: [0; 6],
                             }
                         })
                     }),
@@ -791,13 +886,13 @@ impl Form {
             }
             Prompt::ClassLevel(p) => {
                 ui.heading(format!("Gain level {}", p.level));
-                let payment = self.mana(ui, &p.cost, p.available);
-                submit(
+                announce_payment(
                     ui,
                     "Pay for level",
-                    payment.map(|payment| Action::GainClassLevel {
+                    &p.cost,
+                    Some(Action::GainClassLevel {
                         source: p.source,
-                        payment,
+                        payment: [0; 6],
                     }),
                 )
             }
@@ -1040,33 +1135,13 @@ impl Form {
                 ui.heading(format!("Cast {} transformed?", p.front_face));
                 ui.label(format!("Back face: {}", p.back_face));
                 ui.label("Declining leaves the front face in exile. This permission ends with this choice.");
-                for source in &p.mana_sources {
-                    for mana in &source.choices {
-                        if let Some(intent) = submit(
-                            ui,
-                            &format!(
-                                "{}: {}",
-                                mana_label(source, *mana),
-                                name(&names, source.source)
-                            ),
-                            Some(Action::Resolve {
-                                choice: ResolutionChoice::TapMana {
-                                    source: source.source,
-                                    mana: *mana,
-                                },
-                            }),
-                        ) {
-                            return Some(intent);
-                        }
-                    }
-                }
-                let payment = self.mana(ui, &p.cost, p.available);
-                if let Some(intent) = submit(
+                if let Some(intent) = announce_payment(
                     ui,
                     "Cast transformed",
-                    payment.map(|payment| Action::ResolveSiege {
+                    &p.cost,
+                    Some(Action::ResolveSiege {
                         cast: true,
-                        payment,
+                        payment: [0; 6],
                     }),
                 ) {
                     return Some(intent);
@@ -1306,40 +1381,15 @@ impl Form {
                     top: order.clone(),
                 })
             }
-            ResolutionPrompt::PayMana {
-                cost,
-                available,
-                mana_sources,
-                ..
-            } => {
+            ResolutionPrompt::PayMana { cost, .. } => {
                 ui.heading("Pay to prevent the counter");
-                for source in mana_sources {
-                    for mana in &source.choices {
-                        if let Some(intent) = submit(
-                            ui,
-                            &format!(
-                                "{}: {}",
-                                mana_label(source, *mana),
-                                name(names, source.source)
-                            ),
-                            Some(Action::Resolve {
-                                choice: ResolutionChoice::TapMana {
-                                    source: source.source,
-                                    mana: *mana,
-                                },
-                            }),
-                        ) {
-                            return Some(intent);
-                        }
-                    }
-                }
-                let payment = self.mana(ui, cost, *available);
-                if let Some(intent) = submit(
+                if let Some(intent) = announce_payment(
                     ui,
                     "Pay mana",
-                    payment.map(|payment| Action::Resolve {
+                    cost,
+                    Some(Action::Resolve {
                         choice: ResolutionChoice::PayMana {
-                            payment: Some(payment),
+                            payment: Some([0; 6]),
                         },
                     }),
                 ) {

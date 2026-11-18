@@ -29,6 +29,10 @@ fn reference(featured: bool) -> &'static MatchRecording {
 }
 fn query_for(action: &Action) -> Option<Query> {
     match action {
+        Action::PayWithManaAbilities { action, abilities } => Some(Query::ManaPayment {
+            action: action.clone(),
+            abilities: abilities.clone(),
+        }),
         Action::TapLand { source, .. } | Action::TapForMana { source } => {
             Some(Query::Mana(*source))
         }
@@ -350,7 +354,16 @@ fn b01_seeded_case(seed: u64, first_chooser: Player) {
     for event in &reference.events {
         if let Event::Game(game) = event {
             for decision in &game.case.decisions {
-                if let Action::Resolve { choice } = &decision.action {
+                let action = match &decision.action {
+                    Action::PayWithManaAbilities { action, abilities } => {
+                        if !abilities.is_empty() {
+                            covered.insert("mana");
+                        }
+                        action
+                    }
+                    action => action,
+                };
+                if let Action::Resolve { choice } = action {
                     use mtg_core::game::ResolutionChoice;
                     let detail = match choice {
                         ResolutionChoice::SearchLand { .. } => Some("search resolution"),
@@ -363,7 +376,7 @@ fn b01_seeded_case(seed: u64, first_chooser: Player) {
                         covered.insert(detail);
                     }
                 }
-                let category = match &decision.action {
+                let category = match action {
                     Action::Mulligan { .. } | Action::Bottom { .. } => "opening",
                     Action::TapLand { .. } | Action::TapForMana { .. } => "mana",
                     Action::Cast { .. }

@@ -104,6 +104,7 @@ fn cpu_child() {
                 state: crate::live::State::Running,
                 frame: Some(session.observe(human).unwrap()),
                 query: None,
+                payment_draft: None,
                 inspection: None,
                 error: None,
                 saved: None,

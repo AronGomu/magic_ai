@@ -79,7 +79,7 @@ fn complete(human: Player, perturb: bool, output: &Path) -> Vec<u8> {
         let frame = update.frame.unwrap();
         assert_eq!(
             frame,
-            session.observe(human).unwrap(),
+            session.observe_for_payment(human, true).unwrap(),
             "Worker differs from authoritative Session"
         );
         let rev = frame.revision;
@@ -155,7 +155,10 @@ fn complete(human: Player, perturb: bool, output: &Path) -> Vec<u8> {
     advance_local(&mut session, human);
     assert!(matches!(session.status(), Status::Finished(_)));
     let finished = wait(&worker, |u| u.state == State::Finished);
-    assert_eq!(finished.frame, Some(session.observe(human).unwrap()));
+    assert_eq!(
+        finished.frame,
+        Some(session.observe_for_payment(human, true).unwrap())
+    );
     assert!(seen > 0);
     let saved = command(&worker, Command::Save(output.into()));
     assert!(saved.error.is_none(), "{saved:?}");
@@ -291,7 +294,7 @@ mod ui;
 
 #[cfg(feature = "gui-tests")]
 #[test]
-fn seeded_paid_siege_play_form_refreshes_mana_and_submits_exact_cast() {
+fn seeded_paid_siege_play_form_stages_undoes_and_commits_exact_cast() {
     use eframe::egui::accesskit::Role;
     use egui_kittest::{Harness, kittest::NodeT, kittest::Queryable};
     use mtg_core::game::{Action, ResolutionChoice};
@@ -328,7 +331,7 @@ fn seeded_paid_siege_play_form_refreshes_mana_and_submits_exact_cast() {
                 );
                 assert!(mana_prompt.choices.contains(mana));
                 assert!(p.cost.mana_payment(p.available).is_none());
-                at = Some((i, frame.revision, *mana));
+                at = Some((i, frame.clone(), *source, *mana));
                 break;
             }
             worker
@@ -338,67 +341,69 @@ fn seeded_paid_siege_play_form_refreshes_mana_and_submits_exact_cast() {
                 })
                 .unwrap();
         }
-        let (i, revision, mana) = at.expect("taxed real Siege mana choice");
+        let (i, before, source, mana) = at.expect("taxed real Siege mana choice");
+        let Some(Prompt::SiegeCast(siege)) = &before.prompt else {
+            unreachable!()
+        };
+        let revision = before.revision;
         let app = play::PlayApp::siege_test_worker(worker, human);
         let mut h = Harness::builder()
             .with_size([1500.0, 1600.0])
             .with_context_setup(ui::configure)
             .build_ui_state(|ui, app: &mut play::PlayApp| app.show(ui), app);
         h.run();
-        assert!(
-            h.get_by_role_and_label(Role::Button, "Cast transformed")
-                .accesskit_node()
-                .is_disabled()
-        );
-        // Actual play choices route this local AccessKit click through U02.
-        h.get_all_by_role_and_label(Role::Button, &format!("Add {mana:?}: Mountain"))
-            .next()
-            .unwrap()
-            .click_accesskit();
-        let deadline = Instant::now() + Duration::from_secs(60);
-        loop {
-            h.run_steps(2);
-            let u = h.state().update();
-            assert_ne!(u.state, State::Failed, "{u:?}");
-            assert!(u.error.is_none(), "{u:?}");
-            if !h.state().is_busy() && u.frame.as_ref().is_some_and(|f| f.revision == revision + 1)
-            {
-                break;
+        let click = |h: &mut Harness<'_, play::PlayApp>, label: &str| {
+            h.get_by_role_and_label(Role::Button, label)
+                .click_accesskit();
+            let deadline = Instant::now() + Duration::from_secs(60);
+            loop {
+                h.run_steps(2);
+                let u = h.state().update();
+                assert_ne!(u.state, State::Failed, "{u:?}");
+                assert!(u.error.is_none(), "{u:?}");
+                if !h.state().is_busy() {
+                    break;
+                }
+                assert!(Instant::now() < deadline, "worker response timeout");
+                thread::sleep(Duration::from_millis(1));
             }
-            assert!(Instant::now() < deadline, "mana refresh timeout");
-            thread::sleep(Duration::from_millis(1));
-        }
-        let frame = h.state().update().frame.clone().unwrap();
-        let Some(Prompt::SiegeCast(p)) = frame.prompt else {
-            panic!("priority leaked inside cast choice")
         };
+        click(&mut h, "Cast transformed");
         assert!(
-            p.cost.mana_payment(p.available).is_some(),
-            "fixture must fund cast with one actual tap"
-        );
-        assert!(
-            !h.get_by_role_and_label(Role::Button, "Cast transformed")
+            h.get_by_role_and_label(Role::Button, "Confirm payment")
                 .accesskit_node()
                 .is_disabled()
         );
+        let label = format!("Mountain (#{}): Add {mana:?}", source.0);
+        click(&mut h, &label);
+        assert_eq!(h.state().update().frame.as_ref(), Some(&before));
+        let Some(Prompt::ManaPayment(funded)) = h.state().update().query.clone() else {
+            panic!("missing projected mana")
+        };
+        assert!(funded.cost.mana_payment(funded.available).is_some());
+        assert!(
+            !h.get_by_role_and_label(Role::Button, "Confirm payment")
+                .accesskit_node()
+                .is_disabled()
+        );
+        click(&mut h, "Undo last mana ability");
+        assert!(
+            h.get_by_role_and_label(Role::Button, "Confirm payment")
+                .accesskit_node()
+                .is_disabled()
+        );
+        click(&mut h, &label);
+        click(&mut h, "Back to actions");
+        assert_eq!(h.state().update().frame.as_ref(), Some(&before));
+        assert!(h.state().update().query.is_none() && h.state().update().payment_draft.is_none());
+        click(&mut h, "Cast transformed");
+        click(&mut h, &label);
         assert!(matches!(
             responses.get(i + 1),
             Some(Response::Game(Action::ResolveSiege { cast: true, .. }))
         ));
-        h.get_by_role_and_label(Role::Button, "Cast transformed")
-            .click_accesskit();
-        let deadline = Instant::now() + Duration::from_secs(60);
-        loop {
-            h.run_steps(2);
-            let u = h.state().update();
-            assert_ne!(u.state, State::Failed, "{u:?}");
-            assert!(u.error.is_none(), "{u:?}");
-            if !h.state().is_busy() && u.frame.as_ref().is_some_and(|f| f.revision > revision + 1) {
-                break;
-            }
-            assert!(Instant::now() < deadline, "paid cast timeout");
-            thread::sleep(Duration::from_millis(1));
-        }
+        click(&mut h, "Confirm payment");
+        assert!(h.state().update().frame.as_ref().unwrap().revision > revision);
         let expected = record
             .events
             .iter()
@@ -412,9 +417,9 @@ fn seeded_paid_siege_play_form_refreshes_mana_and_submits_exact_cast() {
                         .siege_cast_prompt
                         .as_ref()
                         .is_some_and(|prior| {
-                            prior.card == p.card
-                                && prior.available == p.available
-                                && prior.cost == p.cost
+                            prior.card == siege.card
+                                && prior.available == funded.available
+                                && prior.cost == funded.cost
                         })
                         && d.actor == human
                         && matches!(d.action, Action::ResolveSiege { cast: true, .. }))

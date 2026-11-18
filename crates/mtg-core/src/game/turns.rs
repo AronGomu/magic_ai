@@ -463,11 +463,21 @@ impl Game<'_> {
         actor: Player,
         spell: ObjectId,
     ) -> Result<CreatureCastPrompt, Error> {
+        self.creature_cast_prompt_for_payment(actor, spell, false)
+    }
+
+    /// Describe the announcement before funding, even if the current pool is short.
+    pub fn creature_cast_prompt_for_payment(
+        &self,
+        actor: Player,
+        spell: ObjectId,
+        staged: bool,
+    ) -> Result<CreatureCastPrompt, Error> {
         self.require_priority(actor)?;
         let cost = creature_cost(self.definitions, &self.snapshot, actor, spell)?;
         let available = self.snapshot.mana[actor.index()];
         let cost = permissions::spell_cost(self.definitions, &self.snapshot, actor, spell, cost)?;
-        if !can_pay(&cost, &available) {
+        if !staged && !can_pay(&cost, &available) {
             return Err(Error::Payment);
         }
         Ok(CreatureCastPrompt {

@@ -137,38 +137,48 @@ fn siege_root_query_submit_bot_and_replay_share_the_atomic_boundary() {
             )
             .unwrap();
             assert_eq!(active.game.snapshot(), &snapshot);
-            assert!(matches!(selected.action, Action::ResolveSiege { cast: true, .. }) != tax);
-            if tax && cast {
-                let tap = selected.action;
-                assert!(matches!(
-                    tap,
-                    Action::Resolve {
-                        choice: ResolutionChoice::TapMana { .. }
+            let payment = Action::ResolveSiege {
+                cast: true,
+                payment: [0; 6],
+            };
+            if tax {
+                let Action::PayWithManaAbilities { action, abilities } = &selected.action else {
+                    panic!("expected the bot to stage Siege funding");
+                };
+                let query = Query::ManaPayment {
+                    action: Box::new(payment),
+                    abilities: abilities.clone(),
+                };
+                assert!(session.query(6, A, query.clone()).is_err());
+                assert!(session.query(7, B, query.clone()).is_err());
+                let Prompt::ManaPayment(projected) = session.query(7, A, query).unwrap() else {
+                    panic!("expected Siege payment projection");
+                };
+                assert_eq!(
+                    **action,
+                    Action::ResolveSiege {
+                        cast: true,
+                        payment: projected.available
                     }
-                ));
-                session.submit(7, A, Response::Game(tap.clone())).unwrap();
-                case.decisions.push(Decision {
-                    actor: A,
-                    action: tap,
-                });
-                assert!(matches!(
-                    session.observe(A).unwrap().prompt,
-                    Some(Prompt::SiegeCast(_))
-                ));
+                );
+                assert_eq!(session.inspect().unwrap(), before);
+            } else {
+                assert_eq!(selected.action, payment);
             }
-            let action = Action::ResolveSiege {
-                cast,
-                payment: if tax && cast {
-                    [0, 0, 0, 1, 0, 0]
-                } else {
-                    [0; 6]
-                },
+            let action = if cast {
+                selected.action
+            } else {
+                Action::ResolveSiege {
+                    cast: false,
+                    payment: [0; 6],
+                }
             };
             let revision = session.revision;
             session
                 .submit(revision, A, Response::Game(action.clone()))
                 .unwrap();
             case.decisions.push(Decision { actor: A, action });
+            assert_eq!(session.revision, revision + 1);
             let record = rules::execute(&case, &all_defs).unwrap();
             rules::verify(&record, &all_defs).unwrap();
             assert_eq!(

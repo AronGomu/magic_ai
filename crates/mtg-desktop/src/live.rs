@@ -1,7 +1,10 @@
 //! Live Session runs only in a killable headless child. UI handles own snapshots;
 //! transport generations never replace canonical Session revisions.
 use crate::worker_process::{Endpoint, Event, Process, Request, SessionStart, Task};
-use mtg_core::{Player, game::Definitions};
+use mtg_core::{
+    Player,
+    game::{Action, Definitions, ManaUse},
+};
 use mtg_runner::{
     matches::{self, Config},
     session::{Control, Frame, Prompt, Query, Response, Session, Status},
@@ -24,6 +27,14 @@ pub enum State {
     Cancelled,
     Failed,
 }
+/// Echo only an accepted funding query, so an invalid edit leaves the
+/// previous draft and its matching projection available to the form.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PaymentDraft {
+    pub action: Box<Action>,
+    pub abilities: Vec<ManaUse>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Update {
     /// Transport sequence, separate from the canonical session revision.
@@ -33,6 +44,7 @@ pub struct Update {
     pub frame: Option<Frame>,
     pub inspection: Option<Frame>,
     pub query: Option<Prompt>,
+    pub payment_draft: Option<PaymentDraft>,
     pub error: Option<String>,
     pub saved: Option<PathBuf>,
 }
@@ -95,6 +107,7 @@ impl Worker {
             frame: None,
             inspection: None,
             query: None,
+            payment_draft: None,
             error: None,
             saved: None,
         });
@@ -108,6 +121,7 @@ impl Worker {
             update.frame = None;
             update.inspection = None;
             update.query = None;
+            update.payment_draft = None;
             update.error = snapshot.failure;
         }
         update
@@ -162,6 +176,7 @@ pub(crate) fn child_session(
         None => Session::development(config, &definitions, controls)?,
     };
     let (mut inspect, mut query, mut error, mut saved) = (false, None, None, None);
+    let mut payment_draft = None;
     let (mut acknowledged, mut sequence) = (0, 0);
     loop {
         let status = session.status();
@@ -186,13 +201,14 @@ pub(crate) fn child_session(
                 sequence,
                 acknowledged,
                 state,
-                frame: Some(session.observe(human)?),
+                frame: Some(session.observe_for_payment(human, true)?),
                 inspection: if inspect {
                     Some(session.observe(human.opponent())?)
                 } else {
                     None
                 },
                 query: query.clone(),
+                payment_draft: payment_draft.clone(),
                 error: error.clone(),
                 saved: saved.clone(),
             }),
@@ -205,19 +221,31 @@ pub(crate) fn child_session(
                     match command {
                         Command::Back => {
                             query = None;
+                            payment_draft = None;
                             Ok(())
                         }
                         Command::Submit { revision, response } => {
                             session.submit(revision, human, response).map(|()| {
                                 query = None;
+                                payment_draft = None;
                             })
                         }
                         Command::Query {
                             revision,
                             query: request,
-                        } => session.query(revision, human, request).map(|prompt| {
-                            query = Some(prompt);
-                        }),
+                        } => {
+                            let draft = match &request {
+                                Query::ManaPayment { action, abilities } => Some(PaymentDraft {
+                                    action: action.clone(),
+                                    abilities: abilities.clone(),
+                                }),
+                                _ => None,
+                            };
+                            session.query(revision, human, request).map(|prompt| {
+                                query = Some(prompt);
+                                payment_draft = draft;
+                            })
+                        }
                         Command::Inspect(enabled) => {
                             inspect = enabled;
                             Ok(())
@@ -254,6 +282,7 @@ pub(crate) fn child_session(
             }
         } else {
             query = None;
+            payment_draft = None;
             if let Err(reason) = session.advance() {
                 error = Some(reason);
             }

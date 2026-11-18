@@ -65,7 +65,7 @@ fn siege_replay_exposes_typed_actor_prompt_and_preserves_export() {
 
 #[cfg(feature = "gui-tests")]
 #[test]
-fn siege_human_form_submits_cast_decline_and_resolution_mana() {
+fn siege_human_form_submits_free_cast_and_decline_or_announces_paid_cast() {
     use eframe::egui::accesskit::Role;
     use egui_kittest::{Harness, kittest::Queryable};
     use mtg_desktop::decisions::{Form, Intent};
@@ -77,7 +77,7 @@ fn siege_human_form_submits_cast_decline_and_resolution_mana() {
     defs.extend_disjoint(&authored).unwrap();
     for (tax, label, expected_cast) in [
         (false, "Cast transformed", Some(true)),
-        (true, "Add Red: Mountain", None),
+        (true, "Cast transformed", None),
         (false, "Decline transformed cast", Some(false)),
         (true, "Decline transformed cast", Some(false)),
     ] {
@@ -114,23 +114,33 @@ fn siege_human_form_submits_cast_decline_and_resolution_mana() {
         h.get_by_role_and_label(Role::Button, label)
             .click_accesskit();
         h.run();
-        let Some(Intent::Submit(Response::Game(action))) = h.state() else {
-            panic!("missing Siege response")
-        };
-        let expected = match expected_cast {
-            Some(cast) => Action::ResolveSiege {
-                cast,
-                payment: [0; 6],
-            },
-            None => Action::Resolve {
-                choice: ResolutionChoice::TapMana {
-                    source: mtg_core::ObjectId(3),
-                    mana: Mana::Red,
-                },
-            },
-        };
-        assert_eq!(action, &expected);
-        game.act(A, action).unwrap();
+        match (expected_cast, h.state()) {
+            (Some(cast), Some(Intent::Submit(Response::Game(action)))) => {
+                assert_eq!(
+                    *action,
+                    Action::ResolveSiege {
+                        cast,
+                        payment: [0; 6]
+                    }
+                );
+                game.act(A, action).unwrap();
+            }
+            (None, Some(Intent::Query(Query::ManaPayment { action, abilities }))) => {
+                assert_eq!(
+                    **action,
+                    Action::ResolveSiege {
+                        cast: true,
+                        payment: [0; 6]
+                    }
+                );
+                assert!(abilities.is_empty());
+                let before = game.snapshot().clone();
+                let draft = game.mana_payment_prompt(A, action, abilities).unwrap();
+                assert!(!draft.cost.is_zero());
+                assert_eq!(game.snapshot(), &before);
+            }
+            _ => panic!("unexpected Siege form response"),
+        }
     }
 }
 

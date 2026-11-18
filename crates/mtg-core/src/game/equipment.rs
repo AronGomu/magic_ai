@@ -32,11 +32,29 @@ fn activation_target(
 
 impl Game<'_> {
     pub fn equip_prompt(&self, actor: Player, source: ObjectId) -> Result<EquipPrompt, Error> {
-        self.attachment_prompt(actor, source, Kind::Equipment)
+        self.equip_prompt_for_payment(actor, source, false)
     }
 
     pub fn fortify_prompt(&self, actor: Player, source: ObjectId) -> Result<FortifyPrompt, Error> {
-        self.attachment_prompt(actor, source, Kind::Fortification)
+        self.fortify_prompt_for_payment(actor, source, false)
+    }
+
+    pub fn equip_prompt_for_payment(
+        &self,
+        actor: Player,
+        source: ObjectId,
+        staged: bool,
+    ) -> Result<AttachmentPrompt, Error> {
+        self.attachment_prompt(actor, source, Kind::Equipment, staged)
+    }
+
+    pub fn fortify_prompt_for_payment(
+        &self,
+        actor: Player,
+        source: ObjectId,
+        staged: bool,
+    ) -> Result<AttachmentPrompt, Error> {
+        self.attachment_prompt(actor, source, Kind::Fortification, staged)
     }
 
     fn attachment_prompt(
@@ -44,11 +62,12 @@ impl Game<'_> {
         actor: Player,
         source: ObjectId,
         kind: Kind,
+        staged: bool,
     ) -> Result<EquipPrompt, Error> {
         self.require_priority(actor)?;
         let cost = activation_cost(self.definitions, &self.snapshot, actor, source, kind)?;
         let available = self.snapshot.mana[actor.index()];
-        if !can_pay(cost, &available) {
+        if !staged && !can_pay(cost, &available) {
             return Err(Error::Payment);
         }
         Ok(AttachmentPrompt {

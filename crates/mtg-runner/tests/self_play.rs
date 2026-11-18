@@ -100,7 +100,7 @@ fn cantrips_cast_and_resolve_under_policy_control() {
                 .case
                 .decisions
                 .iter()
-                .any(|d| matches!(d.action, Action::CastSpell { .. }))
+                .any(|d| matches!(&d.action, Action::PayWithManaAbilities { action, .. } if matches!(**action, Action::CastSpell { .. })))
         );
         assert!(
             recording
@@ -187,19 +187,11 @@ fn autonomous_dual_mana_choice_pays_blue_cost_and_replays() {
         let recording = self_play(input.clone(), &defs, 500, 1000).unwrap();
         assert_eq!(recording, self_play(input, &defs, 500, 1000).unwrap());
         assert!(recording.case.decisions.iter().any(|d| matches!(
-            d.action,
-            Action::TapLand {
-                mana: Mana::Blue,
-                ..
-            }
+            &d.action,
+            Action::PayWithManaAbilities { action, abilities }
+                if matches!(**action, Action::CastSpell { .. })
+                    && matches!(abilities.as_slice(), [ManaUse { mana: Mana::Blue, .. }])
         )));
-        assert!(
-            recording
-                .case
-                .decisions
-                .iter()
-                .any(|d| matches!(d.action, Action::CastSpell { .. }))
-        );
         assert!(
             recording
                 .case
@@ -255,7 +247,7 @@ fn fetch_policy_finishes_with_reproducible_search_and_shuffle() {
             .case
             .decisions
             .iter()
-            .any(|d| matches!(d.action, Action::CastSpell { .. }))
+            .any(|d| matches!(&d.action, Action::PayWithManaAbilities { action, .. } if matches!(**action, Action::CastSpell { .. })))
     );
 }
 
@@ -427,16 +419,27 @@ fn policy_uses_daze_alternative_and_pays_tax_through_resolution_mana_prompt() {
                 .iter()
                 .any(|d| matches!(d.action, Action::CastAlternative { .. }))
         );
-        assert!(record.case.decisions.iter().any(|d|matches!(&d.action,Action::Resolve {choice:ResolutionChoice::PayMana {payment}} if payment.is_some()==spare_land)));
-        assert_eq!(
-            record.case.decisions.iter().any(|d| matches!(
-                d.action,
-                Action::Resolve {
-                    choice: ResolutionChoice::TapMana { .. }
-                }
-            )),
-            spare_land
-        );
+        assert!(record.case.decisions.iter().any(|d| match &d.action {
+            Action::Resolve {
+                choice: ResolutionChoice::PayMana { payment: None },
+            } => !spare_land,
+            Action::PayWithManaAbilities { action, abilities } =>
+                spare_land
+                    && matches!(
+                        **action,
+                        Action::Resolve {
+                            choice: ResolutionChoice::PayMana { payment: Some(_) }
+                        }
+                    )
+                    && abilities.len() == 1,
+            _ => false,
+        }));
+        assert!(!record.case.decisions.iter().any(|d| matches!(
+            d.action,
+            Action::Resolve {
+                choice: ResolutionChoice::TapMana { .. }
+            }
+        )));
     }
 }
 
@@ -779,12 +782,13 @@ fn equipment_policy_can_pay_equip_cost_with_empty_hand_and_finish_game() {
         Progress::Winner(Player::One)
     );
     assert!(record.case.decisions.iter().any(|d| matches!(
-        d.action,
-        Action::Equip {
-            source: mtg_core::ObjectId(1),
-            target: mtg_core::ObjectId(2),
-            ..
-        }
+        &d.action,
+        Action::PayWithManaAbilities { action, abilities } if !abilities.is_empty()
+            && matches!(**action, Action::Equip {
+                source: mtg_core::ObjectId(1),
+                target: mtg_core::ObjectId(2),
+                ..
+            })
     )));
 }
 

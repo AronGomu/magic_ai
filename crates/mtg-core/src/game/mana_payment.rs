@@ -15,6 +15,44 @@ pub struct ManaPaymentPrompt {
     pub mana_sources: Vec<ManaPrompt>,
 }
 
+impl Action {
+    /// Fill the allocation without changing any announcement choices.
+    pub fn with_mana_allocation(mut self, allocation: [u16; 6]) -> Option<Self> {
+        let payment = match &mut self {
+            Self::Cast { payment, .. }
+            | Self::CastCreature { payment, .. }
+            | Self::CastSpell { payment, .. }
+            | Self::CastMode { payment, .. }
+            | Self::CastReplicate { payment, .. }
+            | Self::Equip { payment, .. }
+            | Self::Fortify { payment, .. }
+            | Self::GainClassLevel { payment, .. }
+            | Self::ActivateSacrifice { payment, .. }
+            | Self::ResolveSiege {
+                cast: true,
+                payment,
+            }
+            | Self::Resolve {
+                choice:
+                    ResolutionChoice::PayMana {
+                        payment: Some(payment),
+                    },
+            } => payment,
+            Self::CastPaid { payment, .. } | Self::CastDividedDamage { payment, .. } => {
+                match payment {
+                    CastPayment::Mana(payment)
+                    | CastPayment::AlternativeAndMana { payment, .. }
+                    | CastPayment::Phyrexian { payment, .. } => payment,
+                    CastPayment::Alternative(_) => return None,
+                }
+            }
+            _ => return None,
+        };
+        *payment = allocation;
+        Some(self)
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Funding {
     abilities: Vec<ManaUse>,
@@ -74,7 +112,7 @@ impl Game<'_> {
         });
         match draft.apply(actor, action) {
             Err(Error::ManaPaymentPreview(prompt)) => Ok(*prompt),
-            Err(error) => Err(error),
+            Err(error) => Err(funding_error(error)),
             Ok(()) => Err(Error::Choice),
         }
     }
@@ -91,11 +129,20 @@ pub(super) fn commit(
         abilities: abilities.to_vec(),
         preview: false,
     });
-    game.apply(actor, action)?;
+    game.apply(actor, action).map_err(funding_error)?;
     if game.snapshot.mana_payment.is_some() {
         return Err(Error::Choice);
     }
     Ok(())
+}
+
+fn funding_error(error: Error) -> Error {
+    // A guessed hidden identity and an absent identity are equally unusable.
+    if error == Error::Object {
+        Error::IllegalObject
+    } else {
+        error
+    }
 }
 
 pub(super) fn spend(

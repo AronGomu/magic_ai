@@ -80,10 +80,20 @@ impl Game<'_> {
         actor: Player,
         source: ObjectId,
     ) -> Result<SacrificeActivationPrompt, Error> {
+        self.sacrifice_activation_prompt_for_payment(actor, source, false)
+    }
+
+    /// Describe the announcement before funding, even if the current pool is short.
+    pub fn sacrifice_activation_prompt_for_payment(
+        &self,
+        actor: Player,
+        source: ObjectId,
+        staged: bool,
+    ) -> Result<SacrificeActivationPrompt, Error> {
         self.require_priority(actor)?;
         let a = ability(self.definitions, &self.snapshot, actor, source)?;
         let available = self.snapshot.mana[actor.index()];
-        if !can_pay(&a.cost, &available) {
+        if !staged && !can_pay(&a.cost, &available) {
             return Err(Error::Payment);
         }
         let candidates = candidates(self.definitions, &self.snapshot, actor, source, a);

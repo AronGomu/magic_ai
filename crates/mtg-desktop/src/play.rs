@@ -310,7 +310,13 @@ impl PlayApp {
             if self.update.query.is_some() {
                 back = ui.button("Back to actions").clicked();
             }
-            intent = self.form.show(ui, frame, &prompt);
+            intent = match (&prompt, &self.update.payment_draft) {
+                (Prompt::ManaPayment(payment), Some(draft)) => {
+                    self.form
+                        .show_payment(ui, frame, payment, &draft.action, &draft.abilities)
+                }
+                _ => self.form.show(ui, frame, &prompt),
+            };
         });
         if back {
             self.send(Command::Back);

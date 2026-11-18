@@ -2,7 +2,7 @@
 //! prompts enter selection. Engine application, not this policy, proves legality.
 use crate::{
     WorkBudget,
-    controlled::{Choice, ControlledPolicy, Prompt},
+    controlled::{Choice, ControlledPolicy, FundingMode, Prompt},
 };
 use mtg_core::{ObjectId, PublicObject, Zone, game::*};
 use std::collections::BTreeSet;
@@ -15,6 +15,19 @@ pub trait DecisionPolicy {
         prompt: Prompt<'_>,
         budget: &mut WorkBudget,
     ) -> Result<Choice, String>;
+
+    fn stages_mana(&self) -> bool {
+        false
+    }
+
+    fn announce_payment(
+        &mut self,
+        _view: &View,
+        _prompt: Prompt<'_>,
+        _budget: &mut WorkBudget,
+    ) -> Result<Choice, String> {
+        Err("policy does not announce staged payments".into())
+    }
 }
 impl DecisionPolicy for ControlledPolicy {
     fn choose(
@@ -89,6 +102,20 @@ impl GeneralistPolicy {
     }
 }
 impl DecisionPolicy for GeneralistPolicy {
+    fn stages_mana(&self) -> bool {
+        true
+    }
+
+    fn announce_payment(
+        &mut self,
+        view: &View,
+        prompt: Prompt<'_>,
+        budget: &mut WorkBudget,
+    ) -> Result<Choice, String> {
+        self.staged
+            .choose_with_funding(view, prompt, FundingMode::Announce, budget)
+    }
+
     fn choose(
         &mut self,
         view: &View,
@@ -96,7 +123,9 @@ impl DecisionPolicy for GeneralistPolicy {
         budget: &mut WorkBudget,
     ) -> Result<Choice, String> {
         let Prompt::Resolution(p) = prompt else {
-            return self.staged.choose(view, prompt, budget);
+            return self
+                .staged
+                .choose_with_funding(view, prompt, FundingMode::Staged, budget);
         };
         // Validate actor and resolving context through the shared implementation
         // before replacing a heuristic. All other resolution choices are reused.
