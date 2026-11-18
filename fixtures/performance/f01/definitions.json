@@ -1,0 +1,132 @@
+{
+  "cards": {
+    "Sundial Terrace": {
+      "ManaLand": {
+        "ability": {
+          "cost": "Tap",
+          "choices": [
+            "Red",
+            "Green"
+          ],
+          "amount": 1,
+          "damage_controller": 1
+        }
+      }
+    },
+    "Ridgeglass Runner": {
+      "Creature": {
+        "cost": {
+          "required": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "generic": 0
+        },
+        "stats": {
+          "Fixed": {
+            "power": 3,
+            "toughness": 1
+          }
+        },
+        "keywords": []
+      }
+    },
+    "Ember Weirkeeper": {
+      "Creature": {
+        "cost": {
+          "required": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "generic": 2
+        },
+        "stats": {
+          "Fixed": {
+            "power": 2,
+            "toughness": 4
+          }
+        },
+        "keywords": [
+          "Vigilance"
+        ]
+      }
+    },
+    "Spindle Kite": {
+      "Creature": {
+        "cost": {
+          "required": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "generic": 1
+        },
+        "stats": {
+          "Fixed": {
+            "power": 2,
+            "toughness": 1
+          }
+        },
+        "keywords": [
+          "Flying"
+        ]
+      }
+    },
+    "Tallroot Surveyor": {
+      "Creature": {
+        "cost": {
+          "required": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "generic": 1
+        },
+        "stats": {
+          "Fixed": {
+            "power": 1,
+            "toughness": 4
+          }
+        },
+        "keywords": [
+          "Reach"
+        ]
+      }
+    },
+    "Kiln Draft": {
+      "Instant": {
+        "cost": {
+          "required": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "generic": 1
+        },
+        "effect": {
+          "DamageCreature": {
+            "amount": 3
+          }
+        }
+      }
+    }
+  },
+  "legendary": []
+}

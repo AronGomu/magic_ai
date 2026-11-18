@@ -112,3 +112,63 @@ combo games/matches across the release roster, comparable reference timing
 boundaries, repeated process runs, decision latency distributions under those
 workloads, resident/peak memory, durable recording I/O and full-gauntlet wall time.
 The numerical acceptance gate remains unset until that evidence exists.
+
+## F01 complete-game benchmark
+
+F01 exercises a project-authored opening game with asymmetric decks, its own
+definitions and a seeded shuffle. Both players cast creatures, combat includes
+blocks, and a spell targets a creature. The workload ends with a rules winner.
+This is a development fixture with custom deck composition. F02 owns release
+deck qualification and numerical performance gates.
+
+The [workload plan](../fixtures/performance/f01/plan.json) pins the ordered decks,
+definitions, seed, initial seat and budgets by SHA-256. It also pins the semantic
+trace and per-decision policy work. The trace binds the schema, content,
+decisions, random tape and every replay checkpoint, including both observations,
+prompts and state hashes. It omits the engine-source field so a new source build
+can pass the same work gate. Complete recording bytes still bind the engine
+fingerprint and must match within each invocation.
+
+Use a Linux checkout with a cached locked Cargo dependency set, an available
+logical CPU and a new output directory. Use the recorded CPU and filesystem for
+repeat measurements on the same host. The driver holds the repository's serial
+BUILD lock and measures one process at a time with one pinned logical CPU.
+Display and input services are absent from the profiler environment. The driver
+records the source tree, compiler, binary, host, CPU affinity, governor, SMT
+siblings, filesystem and per-process load averages. Affinity does not reserve
+the CPU or its SMT sibling, and caches are left warm.
+
+```sh
+python3 tools/run_complete_profile.py --output artifacts/performance/f01-run --cpu 4
+python3 tools/run_complete_profile.py --verify --output artifacts/performance/f01-run
+```
+
+The driver first validates an untimed preflight against the plan. Each of three
+fresh processes repeats the preflight, runs three discarded warmups and then
+measures five games by default. All iterations use the same policy budget and
+required recording. Each measured file is reread, hash-checked and replayed
+before its sample is accepted. The offline audit checks the archived binary,
+inputs, reports, logs, all measured recording bytes and the compact receipt.
+Keep the entire output directory for that audit.
+
+| Boundary | Work included |
+| --- | --- |
+| Production wall | Seeded self-play with normal observation journaling, replay build and replay verification, followed by canonical JSON encoding and durable output |
+| Production sub-stages | Self-play with required replay work, encoding, and the file create/write plus file and directory sync |
+| Diagnostic selection | The actor's observation, engine prompts and bounded policy selection |
+| Diagnostic action | The validated engine action and state transition |
+| Diagnostic recording | Both actor observations and hash, replay build and replay verification, reported separately |
+| Decision latency | Paired selection and action timers summed per decision, with median, nearest-rank p95, p99 and max. Observation journaling and audit comparisons are outside this latency |
+| Process memory | Linux `VmRSS` and `VmHWM` in KiB after warmup, immediately after each timed durable write, and after the final sample's audit. The high-water mark includes the process's preflight, warmup and diagnostic work |
+| Durable volume | Exact uncompressed bytes in each canonical recording and total retained measured recording bytes. Warmup files, logs and reports are excluded |
+
+The diagnostic pass checks every selected action, the policy work vector, both
+observations at each checkpoint, the random tape and exact replay. It runs
+separately from the production timer. Process wall includes startup and audit
+work. Compare production wall directly across equivalent runs.
+
+Forge and XMage have no F01 adapter for the authored definitions, seeded game,
+bounded policy and complete verified durable recording. The driver records an
+unavailable verdict for each pinned reference revision and emits no cross-engine
+ratio. The historical `warm-initial` and `warm-all` evidence above retains its
+original sources, workloads and measurement boundaries.

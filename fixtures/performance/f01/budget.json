@@ -1,0 +1,5 @@
+{
+  "seed": 2,
+  "max_decisions": 10000,
+  "work_per_decision": 10000
+}
