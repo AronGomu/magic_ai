@@ -563,6 +563,8 @@ impl Form {
                 }
                 None
             }
+            // Staged plans are currently submitted through the session API.
+            Prompt::ManaPayment(_) => None,
             Prompt::Mana(p) => {
                 ui.heading(format!("Mana from {}", name(&names, p.source)));
                 for mana in &p.choices {

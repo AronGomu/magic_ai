@@ -90,10 +90,7 @@ pub(super) fn cast(
     let base = permissions::mana_cost(s, actor, id, cost);
     let cost = total_cost(&base, replicate, times)?;
     let total = named::spell_cost(defs, s, id, &cost)?;
-    validate_payment(&total, payment, &s.mana[actor.index()])?;
-    for (pool, spent) in s.mana[actor.index()].iter_mut().zip(payment) {
-        *pool -= spent;
-    }
+    mana_payment::spend(defs, s, actor, &total, payment)?;
     let object = casting::move_to_stack(defs, s, actor, id)?;
     let spell = Spell {
         object,

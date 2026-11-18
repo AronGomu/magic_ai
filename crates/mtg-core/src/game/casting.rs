@@ -117,7 +117,7 @@ pub(super) fn alternative_prompt(
             }
         }
         AlternativeCost::PayLifeAndExile { life, color } => {
-            if s.state.life[actor.index()] < i32::from(*life) {
+            if !life::can_pay(defs, s, actor, u32::from(*life)) {
                 return None;
             }
             // The casting spell is already on its way to the stack and cannot
@@ -254,7 +254,7 @@ impl Game<'_> {
             self.definitions[&s.state.objects[&spell].card],
             Definition::ReplicateSpell { .. }
         ))
-        .then(|| phyrexian::prompt(&cost, available, s.state.life[actor.index()]))
+        .then(|| phyrexian::prompt(&cost, available, life::payable(self.definitions, s, actor)))
         .flatten();
         let alternative = alternative
             .and_then(|c| alternative_prompt(self.definitions, s, actor, spell, c))
@@ -455,38 +455,54 @@ pub(super) fn pay_cost(
     } else {
         cost.mana_payment_cost(life_symbols)?
     };
-    let life_paid = life_symbols.into_iter().map(i32::from).sum::<i32>() * 2;
-    if life_paid > 0 && life_paid > s.state.life[actor.index()] {
-        return Err(Error::Payment);
-    }
+    let life_paid = life_symbols.into_iter().map(u32::from).sum::<u32>() * 2;
     let total = named::spell_cost(defs, s, spell, &base)?;
-    validate_payment(&total, mana, &s.mana[actor.index()])?;
-    s.state.life[actor.index()] -= life_paid;
-    if let Some(alternative) = alternative {
-        let cost = alternative_cost.ok_or(Error::Payment)?;
-        let prompt = alternative_prompt(defs, s, actor, spell, cost).ok_or(Error::Payment)?;
-        match (alternative, prompt) {
-            (
-                AlternativePayment::ExileCard { card },
-                AlternativePrompt::ExileCard { life, candidates },
-            ) if candidates.contains(card) => {
-                s.state.life[actor.index()] -= i32::from(life);
-                zones::move_object(defs, s, *card, Zone::Exile)?;
-            }
-            (
-                AlternativePayment::ReturnLand { land },
-                AlternativePrompt::ReturnLand { candidates },
-            ) if candidates.contains(land) => {
-                zones::move_object(defs, s, *land, Zone::Hand)?;
-            }
-            _ => return Err(Error::Payment),
+    let check = |s: &Snapshot| {
+        if !life::can_pay(defs, s, actor, life_paid) {
+            return Err(Error::Payment);
         }
+        match alternative {
+            Some(payment) => {
+                alternative_move(defs, s, actor, spell, alternative_cost, payment).map(Some)
+            }
+            None => Ok(None),
+        }
+    };
+    if let Some((object, purpose, life)) =
+        mana_payment::prepare(defs, s, actor, &total, mana, check)?
+    {
+        life::pay(defs, s, actor, life)?;
+        zones::move_cost(defs, s, object, purpose)?;
+    } else {
+        life::pay(defs, s, actor, life_paid)?;
     }
-    for (pool, spent) in s.mana[actor.index()].iter_mut().zip(mana) {
-        *pool -= spent;
-    }
+    mana_payment::deduct(s, actor, mana);
 
     Ok(())
+}
+
+fn alternative_move(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    spell: ObjectId,
+    cost: Option<&AlternativeCost>,
+    payment: &AlternativePayment,
+) -> Result<(ObjectId, ZoneCost, u32), Error> {
+    let cost = cost.ok_or(Error::Payment)?;
+    let prompt = alternative_prompt(defs, s, actor, spell, cost).ok_or(Error::Payment)?;
+    match (payment, prompt) {
+        (
+            AlternativePayment::ExileCard { card },
+            AlternativePrompt::ExileCard { life, candidates },
+        ) if candidates.contains(card) => Ok((*card, ZoneCost::Exile, u32::from(life))),
+        (AlternativePayment::ReturnLand { land }, AlternativePrompt::ReturnLand { candidates })
+            if candidates.contains(land) =>
+        {
+            Ok((*land, ZoneCost::ReturnToHand, 0))
+        }
+        _ => Err(Error::Payment),
+    }
 }
 
 pub(super) fn move_to_stack(

@@ -109,16 +109,27 @@ pub(super) fn activate(
     payment: &[u16; 6],
 ) -> Result<(), Error> {
     let a = ability(defs, s, actor, source)?.clone();
-    validate_payment(&a.cost, payment, &s.mana[actor.index()])?;
-    if !candidates(defs, s, actor, source, &a).contains(&sacrifice) {
-        return Err(Error::IllegalObject);
-    }
     let source_card = s.state.objects[&source].card.clone();
+    mana_payment::prepare(defs, s, actor, &a.cost, payment, |s| {
+        if !candidates(defs, s, actor, source, &a).contains(&sacrifice)
+            || !s.state.objects.get(&sacrifice).is_some_and(|object| {
+                object.zone == Zone::Battlefield && object.controller == actor
+            })
+            || (a.tap
+                && !s.state.objects.get(&source).is_some_and(|object| {
+                    object.zone == Zone::Battlefield
+                        && object.controller == actor
+                        && !object.tapped
+                        && continuous::tap_ready(defs, s, source)
+                }))
+        {
+            return Err(Error::IllegalObject);
+        }
+        Ok(())
+    })?;
     let object = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
-    for (pool, paid) in s.mana[actor.index()].iter_mut().zip(payment) {
-        *pool -= paid;
-    }
+    mana_payment::deduct(s, actor, payment);
     if a.tap {
         s.state.objects.get_mut(&source).unwrap().tapped = true;
     }
@@ -133,7 +144,7 @@ pub(super) fn activate(
     });
     // Sacrifice is paid even when a replacement exiles the permanent. The
     // independent ability already exists; death triggers are stacked above it.
-    zones::move_object(defs, s, sacrifice, Zone::Graveyard)?;
+    zones::move_cost(defs, s, sacrifice, ZoneCost::Sacrifice)?;
     s.passes = 0;
     state_based_actions(defs, s)?;
     Ok(())

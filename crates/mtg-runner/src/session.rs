@@ -50,6 +50,7 @@ pub enum Prompt {
     SacrificeActivation(SacrificeActivationPrompt),
     Activation(ActivationPrompt),
     Mana(ManaPrompt),
+    ManaPayment(ManaPaymentPrompt),
     TargetedCast(CastPrompt),
     CreatureCast(CostPrompt),
     SpellCast(CostPrompt),
@@ -59,7 +60,10 @@ pub enum Prompt {
 pub enum Query {
     SiegeCast,
     Modal(ObjectId),
-    ModeCast { spell: ObjectId, mode: usize },
+    ModeCast {
+        spell: ObjectId,
+        mode: usize,
+    },
     DividedDamage(ObjectId),
     ClassLevel(ObjectId),
     Equip(ObjectId),
@@ -68,6 +72,12 @@ pub enum Query {
     SacrificeActivation(ObjectId),
     Activation(ObjectId),
     Mana(ObjectId),
+    /// Preview a proposed action with an ordered list of staged mana activations.
+    /// Submit the exact allocation through Action::PayWithManaAbilities.
+    ManaPayment {
+        action: Box<Action>,
+        abilities: Vec<ManaUse>,
+    },
     TargetedCast(ObjectId),
     CreatureCast(ObjectId),
     SpellCast(ObjectId),
@@ -252,6 +262,10 @@ impl<'a> Session<'a> {
             ),
             Query::Activation(id) => Prompt::Activation(
                 game.activation_prompt(actor, id)
+                    .map_err(|e| e.to_string())?,
+            ),
+            Query::ManaPayment { action, abilities } => Prompt::ManaPayment(
+                game.mana_payment_prompt(actor, &action, &abilities)
                     .map_err(|e| e.to_string())?,
             ),
             Query::Mana(id) => {
