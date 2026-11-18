@@ -39,3 +39,9 @@ affected-player journal, regeneration, draw replacement and additional zone
 routing from accepted main `94402ba7`. Its synthetic fixtures and current-source
 host checks give scoped engine evidence. The full acceptance boxes and dependent
 qualification gates remain open.
+
+## Finite damage shields and redirection continuation
+
+The [finite-damage report](../../docs/m05/FINITE_DAMAGE.md) records finite shields,
+allocation across simultaneous damage, redirection, and final damage results. It
+includes the headless validation and remaining engine and qualification gaps.
