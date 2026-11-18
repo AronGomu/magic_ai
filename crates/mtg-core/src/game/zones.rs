@@ -44,6 +44,8 @@ pub struct ReplacementOption {
     pub source_card: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub damage: Option<DamageEvent>,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ReplacementPrompt {
@@ -52,7 +54,7 @@ pub struct ReplacementPrompt {
     pub event: ReplacementEvent,
     pub effects: Vec<ReplacementOption>,
 }
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ReplacementEvent {
     // Preserve the existing zone prompt wire shape. Never include a hidden card face.
@@ -63,6 +65,12 @@ pub enum ReplacementEvent {
     },
     Damage {
         damage: DamageEvent,
+    },
+    DamageBatch {
+        damage_batch: Vec<DamageEvent>,
+    },
+    DamageShield {
+        damage_shield: DamageShieldAllocation,
     },
     Draw {
         draw: Player,
@@ -76,6 +84,51 @@ pub struct DamageEvent {
     pub source: ObjectId,
     pub target: Target,
     pub amount: u32,
+}
+
+/// Allocate exactly `amount` points across the listed simultaneous packets.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DamageShieldAllocation {
+    pub amount: u32,
+    pub packets: Vec<DamageEvent>,
+}
+
+impl DamageShieldAllocation {
+    pub fn accepts(&self, amounts: &[u32]) -> bool {
+        amounts.len() == self.packets.len()
+            && amounts
+                .iter()
+                .zip(&self.packets)
+                .all(|(&amount, packet)| amount <= packet.amount)
+            && amounts.iter().map(|&amount| u64::from(amount)).sum::<u64>()
+                == u64::from(self.amount)
+    }
+}
+
+pub(super) fn allocate_damage_shield(
+    s: &mut Snapshot,
+    actor: Player,
+    damage_shield: DamageShieldAllocation,
+    option: ReplacementOption,
+) -> Result<Vec<u32>, Error> {
+    let prompt = ReplacementPrompt {
+        actor,
+        event: ReplacementEvent::DamageShield { damage_shield },
+        effects: vec![option],
+    };
+    match s.zone_decisions.pop_front() {
+        Some(Decision::DamageShield {
+            prompt: previous,
+            amounts,
+        }) if previous == prompt && accepts_allocation(&prompt, &amounts) => Ok(amounts),
+        Some(_) => Err(Error::Choice),
+        None => Err(Error::ReplacementRequired(Box::new(prompt))),
+    }
+}
+
+fn accepts_allocation(prompt: &ReplacementPrompt, amounts: &[u32]) -> bool {
+    matches!(&prompt.event, ReplacementEvent::DamageShield { damage_shield }
+        if damage_shield.accepts(amounts))
 }
 
 pub(super) fn choose(
@@ -146,6 +199,7 @@ pub(super) fn option(
         id,
         source_card: source_card.into(),
         description: Some(description.into()),
+        damage: None,
     }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -155,6 +209,10 @@ pub(super) enum Decision {
     Replacement {
         prompt: ReplacementPrompt,
         effect: ReplacementId,
+    },
+    DamageShield {
+        prompt: ReplacementPrompt,
+        amounts: Vec<u32>,
     },
     Devour {
         prompt: DevourPrompt,
@@ -192,13 +250,29 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
                 if actor != p.prompt.actor {
                     return Err(Error::Priority);
                 }
-                if !p.prompt.effects.iter().any(|e| e.id == *effect) {
+                if matches!(p.prompt.event, ReplacementEvent::DamageShield { .. })
+                    || !p.prompt.effects.iter().any(|e| e.id == *effect)
+                {
                     return Err(Error::Choice);
                 }
                 let mut decisions = p.decisions.clone();
                 decisions.push(Decision::Replacement {
                     prompt: p.prompt.clone(),
                     effect: *effect,
+                });
+                (&*p.before, p.actor, &*p.action, decisions)
+            }
+            (Some(p), None, Action::AllocateDamageShield { amounts }) => {
+                if actor != p.prompt.actor {
+                    return Err(Error::Priority);
+                }
+                if !accepts_allocation(&p.prompt, amounts) {
+                    return Err(Error::Choice);
+                }
+                let mut decisions = p.decisions.clone();
+                decisions.push(Decision::DamageShield {
+                    prompt: p.prompt.clone(),
+                    amounts: amounts.clone(),
                 });
                 (&*p.before, p.actor, &*p.action, decisions)
             }
@@ -225,6 +299,7 @@ pub(super) fn act(game: &mut Game<'_>, actor: Player, action: &Action) -> Result
                 None,
                 None,
                 Action::ChooseReplacement { .. }
+                | Action::AllocateDamageShield { .. }
                 | Action::Resolve {
                     choice: ResolutionChoice::Devour { .. },
                 },
@@ -408,6 +483,11 @@ fn plan_and_move(
         index += 1;
         keep
     });
+    s.damage_replacements.retain(|effect| {
+        !mover_ids
+            .iter()
+            .any(|&id| effect.references(Target::Object(id)))
+    });
     for ((id, destination), counter) in &movers {
         let destination = *destination;
         let front = s.transformed_fronts.get(id).cloned();
@@ -475,6 +555,7 @@ fn graveyard_options(
                 },
                 source_card: source.card.clone(),
                 description: None,
+                damage: None,
             });
         }
     }

@@ -392,3 +392,111 @@ fn regeneration_removes_first_strike_blocker_from_combat_and_preserves_blocked_s
     begin_damage(&defs, &mut g.snapshot, false);
     assert!(damage_prompt(&defs, &g.snapshot, B).sources.is_empty());
 }
+
+#[test]
+fn redirected_deathtouch_checks_the_destination_for_indestructible() {
+    for indestructible in [false, true] {
+        let mut defs = defs();
+        defs.insert("fang".into(), creature(1, &[Keyword::Deathtouch]));
+        if indestructible {
+            defs.insert("bear".into(), creature(2, &[Keyword::Indestructible]));
+        }
+        let mut g = game(&defs, "fang");
+        let player = Target::Player(B);
+        let creature = ObjectId(5);
+        g.snapshot.damage_replacements.push(DamageReplacement {
+            target: player,
+            source: ObjectId(5),
+            source_card: "bear".into(),
+            kind: DamageReplacementKind::Redirect {
+                to: Target::Object(creature),
+            },
+        });
+        attack(&mut g, player);
+        declare_blockers(&defs, &mut g.snapshot, &[]).unwrap();
+        begin_damage(&defs, &mut g.snapshot, false);
+        for (actor, assignments) in [(A, vec![portion(1, player, 1)]), (B, vec![])] {
+            g.act(actor, &Action::AssignCombatDamage { assignments })
+                .unwrap();
+        }
+        assert_eq!(g.snapshot.state.life, [20; 2]);
+        assert_eq!(
+            g.snapshot.damage.get(&creature).copied(),
+            indestructible.then_some(1)
+        );
+        assert_eq!(
+            g.snapshot.state.objects.contains_key(&creature),
+            indestructible
+        );
+    }
+}
+
+#[test]
+fn converging_combat_portions_trigger_once_with_total_damage() {
+    let mut defs = defs();
+    defs.set_combat_damage_player_abilities(
+        "trample",
+        vec![CombatDamagePlayerAbility::AddCounters {
+            kind: crate::PlayerCounterKind::Rad,
+            amount: CombatDamageAmount::Dealt,
+        }],
+    )
+    .unwrap();
+    let mut g = game(&defs, "trample");
+    let player = Target::Player(B);
+    let blocker = Target::Object(ObjectId(5));
+    g.snapshot.damage_replacements.push(DamageReplacement {
+        target: blocker,
+        source: ObjectId(5),
+        source_card: "bear".into(),
+        kind: DamageReplacementKind::Redirect { to: player },
+    });
+    attack(&mut g, player);
+    declare_blockers(
+        &defs,
+        &mut g.snapshot,
+        &[Block {
+            blocker: ObjectId(5),
+            attacker: ObjectId(1),
+        }],
+    )
+    .unwrap();
+    begin_damage(&defs, &mut g.snapshot, false);
+    g.act(
+        A,
+        &Action::AssignCombatDamage {
+            assignments: vec![DamageAssignment {
+                source: ObjectId(1),
+                damage: vec![
+                    DamagePortion {
+                        recipient: blocker,
+                        amount: 2,
+                    },
+                    DamagePortion {
+                        recipient: player,
+                        amount: 3,
+                    },
+                ],
+            }],
+        },
+    )
+    .unwrap();
+    g.act(
+        B,
+        &Action::AssignCombatDamage {
+            assignments: vec![portion(5, Target::Object(ObjectId(1)), 2)],
+        },
+    )
+    .unwrap();
+    assert_eq!(g.snapshot.state.life, [25, 15]);
+    assert_eq!(g.snapshot.stack.len(), 1);
+    for actor in [A, B] {
+        g.act(actor, &Action::Pass).unwrap();
+    }
+    assert_eq!(
+        g.snapshot
+            .state
+            .player_counter(B, crate::PlayerCounterKind::Rad),
+        5
+    );
+}

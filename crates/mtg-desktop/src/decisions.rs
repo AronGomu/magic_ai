@@ -28,6 +28,7 @@ pub enum Intent {
 #[derive(Default)]
 pub struct Form {
     replacement: Option<ReplacementId>,
+    shield_amounts: Vec<u32>,
     card_name: String,
     selected: Vec<ObjectId>,
     order: Option<Vec<ObjectId>>,
@@ -124,6 +125,15 @@ fn target_name(names: &BTreeMap<ObjectId, String>, target: Target) -> String {
         Target::Player(p) => player(p).into(),
         Target::Object(id) => name(names, id),
     }
+}
+fn damage_label(names: &BTreeMap<ObjectId, String>, damage: &DamageEvent) -> String {
+    format!(
+        "{} (#{}): {} damage to {}",
+        name(names, damage.source),
+        damage.source.0,
+        damage.amount,
+        target_name(names, damage.target),
+    )
 }
 fn target(
     ui: &mut Ui,
@@ -797,39 +807,58 @@ impl Form {
                 )
             }
             Prompt::Replacement(p) => {
+                if let ReplacementEvent::DamageShield { damage_shield } = &p.event {
+                    ui.heading("Allocate damage prevention");
+                    if let [shield] = p.effects.as_slice() {
+                        ui.label(format!(
+                            "{} can prevent {} damage",
+                            shield.source_card, damage_shield.amount
+                        ));
+                    }
+                    self.shield_amounts.resize(damage_shield.packets.len(), 0);
+                    for (packet, amount) in
+                        damage_shield.packets.iter().zip(&mut self.shield_amounts)
+                    {
+                        ui.horizontal(|ui| {
+                            ui.label(damage_label(&names, packet));
+                            ui.add(egui::DragValue::new(amount).range(0..=packet.amount));
+                        });
+                    }
+                    return submit(
+                        ui,
+                        "Prevent damage",
+                        damage_shield.accepts(&self.shield_amounts).then(|| {
+                            Action::AllocateDamageShield {
+                                amounts: self.shield_amounts.clone(),
+                            }
+                        }),
+                    );
+                }
                 ui.heading("Choose a replacement effect");
-                match p.event {
+                match &p.event {
                     ReplacementEvent::Zone {
                         object,
                         destination,
                         ..
                     } => {
-                        let name = names.get(&object).map(String::as_str).unwrap_or("the card");
+                        let name = names.get(object).map(String::as_str).unwrap_or("the card");
                         ui.label(format!("Moving {name} to {destination:?}"));
                     }
                     ReplacementEvent::Damage { damage } => {
-                        let recipient = match damage.target {
-                            Target::Player(player) => format!("Player {player:?}"),
-                            Target::Object(id) => names
-                                .get(&id)
-                                .cloned()
-                                .unwrap_or_else(|| format!("#{}", id.0)),
-                        };
-                        let source = names
-                            .get(&damage.source)
-                            .cloned()
-                            .unwrap_or_else(|| format!("#{}", damage.source.0));
-                        ui.label(format!(
-                            "{source} would deal {} damage to {recipient}",
-                            damage.amount
-                        ));
+                        ui.label(damage_label(&names, damage));
                     }
+                    ReplacementEvent::DamageBatch { damage_batch } => {
+                        for damage in damage_batch {
+                            ui.label(damage_label(&names, damage));
+                        }
+                    }
+                    ReplacementEvent::DamageShield { .. } => unreachable!(),
                     ReplacementEvent::Draw { .. } => {
                         ui.label("You would draw a card");
                     }
                     ReplacementEvent::Destroy { destroy } => {
                         let name = names
-                            .get(&destroy)
+                            .get(destroy)
                             .map(String::as_str)
                             .unwrap_or("the permanent");
                         ui.label(format!("{name} would be destroyed"));
@@ -837,13 +866,14 @@ impl Form {
                 }
                 for effect in &p.effects {
                     let description = effect.description.as_deref().unwrap_or("Exile instead");
+                    let label = match &effect.damage {
+                        Some(damage) => format!("{description} — {}", damage_label(&names, damage)),
+                        None => description.into(),
+                    };
                     ui.radio_value(
                         &mut self.replacement,
                         Some(effect.id),
-                        format!(
-                            "{} (#{}): {description}",
-                            effect.source_card, effect.id.source.0
-                        ),
+                        format!("{} (#{}): {label}", effect.source_card, effect.id.source.0),
                     );
                 }
                 submit(

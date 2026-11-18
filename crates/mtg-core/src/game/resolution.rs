@@ -14,6 +14,10 @@ pub enum Instruction {
     /// Fixed source identity; prevention lasts through this turn's cleanup.
     PreventDamageToSourceUntilEndOfTurn,
     RegenerateSource,
+    ReplaceDamageUntilEndOfTurn {
+        target: Target,
+        kind: DamageReplacementKind,
+    },
     ContinuousEffect {
         selection: continuous::Selection,
         changes: Vec<layers::Change>,
@@ -774,6 +778,13 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     target: Target::Object(source),
                     from_colors: None,
                 });
+                None
+            }
+            Some(Instruction::ReplaceDamageUntilEndOfTurn { target, kind }) => {
+                let spell = &s.resolving.as_ref().unwrap().spell;
+                if let Some(effect) = prevention::prepare(defs, s, spell, target, kind) {
+                    s.damage_replacements.push(effect);
+                }
                 None
             }
             Some(Instruction::RegenerateSource) => {

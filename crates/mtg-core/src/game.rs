@@ -3,8 +3,8 @@
 mod amass;
 mod zones;
 pub use zones::{
-    DamageEvent, GraveyardReplacement, HandMoveOrigin, ReplacementEvent, ReplacementId,
-    ReplacementOption, ReplacementPlayer, ReplacementPrompt,
+    DamageEvent, DamageShieldAllocation, GraveyardReplacement, HandMoveOrigin, ReplacementEvent,
+    ReplacementId, ReplacementOption, ReplacementPlayer, ReplacementPrompt,
 };
 mod artifacts;
 pub use artifacts::{ArtifactAbility, ArtifactActivationPrompt};
@@ -24,7 +24,7 @@ mod definitions;
 mod destruction;
 mod prevention;
 pub use destruction::RegenerationShield;
-pub use prevention::DamagePrevention;
+pub use prevention::{DamagePrevention, DamageReplacement, DamageReplacementKind};
 mod life;
 mod permissions;
 mod phase_triggers;
@@ -196,6 +196,9 @@ pub enum Effect {
         can_regenerate: bool,
     },
     RegeneratePermanent,
+    ReplaceDamageUntilEndOfTurn {
+        kind: DamageReplacementKind,
+    },
     ExileCreatureAndGainLife,
     ReturnNonlandPermanentAndDrawIfControlled,
     CounterUnlessPay {
@@ -494,6 +497,8 @@ pub struct Snapshot {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     damage_prevention: Vec<DamagePrevention>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    damage_replacements: Vec<DamageReplacement>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     regeneration_shields: Vec<RegenerationShield>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     loyalty_used: BTreeSet<ObjectId>,
@@ -542,6 +547,8 @@ pub struct Snapshot {
 pub struct View {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub damage_prevention: Vec<DamagePrevention>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub damage_replacements: Vec<DamageReplacement>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub regeneration_shields: Vec<RegenerationShield>,
     /// Current characteristics visible to this viewer, never opponent hidden zones.
@@ -601,6 +608,9 @@ pub enum Action {
     },
     ChooseReplacement {
         effect: ReplacementId,
+    },
+    AllocateDamageShield {
+        amounts: Vec<u32>,
     },
     /// Explicit alternative plus additional mana, through the shared casting path.
     CastPaid {
@@ -889,6 +899,7 @@ impl<'a> Game<'a> {
             definitions,
             snapshot: Snapshot {
                 damage_prevention: vec![],
+                damage_replacements: vec![],
                 regeneration_shields: vec![],
                 loyalty_used: BTreeSet::new(),
                 battle_protectors: BTreeMap::new(),
@@ -930,6 +941,7 @@ impl<'a> Game<'a> {
     pub fn observe(&self, actor: Player) -> View {
         View {
             damage_prevention: self.snapshot.damage_prevention.clone(),
+            damage_replacements: self.snapshot.damage_replacements.clone(),
             regeneration_shields: self.snapshot.regeneration_shields.clone(),
             characteristics: continuous::visible(self.definitions, &self.snapshot.state, actor),
             loyalty_used: self.snapshot.loyalty_used.clone(),
@@ -1209,7 +1221,9 @@ impl<'a> Game<'a> {
                 ability,
                 target,
             } => loyalty::activate(self.definitions, s, actor, *source, *ability, *target)?,
-            Action::ChooseReplacement { .. } | Action::BeginOnBattlefield { .. } => {
+            Action::ChooseReplacement { .. }
+            | Action::AllocateDamageShield { .. }
+            | Action::BeginOnBattlefield { .. } => {
                 return Err(Error::Choice);
             }
             Action::GainClassLevel { source, payment } => {
@@ -1422,6 +1436,17 @@ impl<'a> Game<'a> {
                                         )?;
                                     }
 
+                                    Effect::ReplaceDamageUntilEndOfTurn { kind } => {
+                                        if let Some(effect) = prevention::prepare(
+                                            self.definitions,
+                                            s,
+                                            &resolving_spell,
+                                            target,
+                                            kind,
+                                        ) {
+                                            s.damage_replacements.push(effect);
+                                        }
+                                    }
                                     Effect::DamageThen {
                                         amount,
                                         mut instructions,
@@ -1864,9 +1889,9 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::ReturnGraveyardSpell => {
             matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && !o.token && !o.spell_copy && continuous::types(definitions,&s.state,o.id).iter().any(|t| matches!(t, CardType::Instant | CardType::Sorcery))))
         }
-        Effect::Damage { .. } | Effect::DamageThen { .. } => {
-            legal_target(definitions, &s.state, target)
-        }
+        Effect::Damage { .. }
+        | Effect::DamageThen { .. }
+        | Effect::ReplaceDamageUntilEndOfTurn { .. } => legal_target(definitions, &s.state, target),
         Effect::DamageToCreatureOrPlaneswalker { .. } => matches!(target, Target::Object(id)
             if creature_stats(definitions, &s.state, id).is_some()
                 || damageable::is_type(definitions, &s.state, id, CardType::Planeswalker)),
@@ -1927,21 +1952,22 @@ fn deal_damage(
             target,
             amount,
         }],
-    )?[0])
+    )?[0]
+        .amount)
 }
 
 fn deal_damage_batch(
     defs: &Definitions,
     s: &mut Snapshot,
     events: &[prevention::Damage<'_>],
-) -> Result<Vec<u32>, Error> {
-    let amounts = prevention::plan(defs, s, events)?;
-    for (event, &amount) in events.iter().zip(&amounts) {
-        if amount > 0 {
-            apply_damage(defs, s, event.target, amount)?;
+) -> Result<Vec<DamageEvent>, Error> {
+    let results = prevention::plan(defs, s, events)?;
+    for result in &results {
+        if result.amount > 0 {
+            apply_damage(defs, s, result.target, result.amount)?;
         }
     }
-    Ok(amounts)
+    Ok(results)
 }
 
 fn apply_damage(

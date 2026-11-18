@@ -1070,13 +1070,33 @@ impl ControlledPolicy {
             }
             Prompt::Replacement(p) => {
                 budget.spend(1 + p.effects.len() as u64)?;
-                if p.actor != view.state.actor || p.effects.len() < 2 {
+                if p.actor != view.state.actor {
                     return Err("replacement prompt does not match actor observation".into());
                 }
-                // Deterministic development policy. It does not infer the
-                // identity of a card moving from a hidden zone.
-                Action::ChooseReplacement {
-                    effect: p.effects[0].id,
+                if let ReplacementEvent::DamageShield { damage_shield } = &p.event {
+                    budget.spend(damage_shield.packets.len() as u64)?;
+                    let mut remaining = damage_shield.amount;
+                    let amounts = damage_shield
+                        .packets
+                        .iter()
+                        .map(|packet| {
+                            let amount = remaining.min(packet.amount);
+                            remaining -= amount;
+                            amount
+                        })
+                        .collect::<Vec<_>>();
+                    if !damage_shield.accepts(&amounts) {
+                        return Err("invalid shield allocation prompt".into());
+                    }
+                    Action::AllocateDamageShield { amounts }
+                } else {
+                    // Deterministic development policy using public information.
+                    if p.effects.len() < 2 {
+                        return Err("invalid replacement prompt".into());
+                    }
+                    Action::ChooseReplacement {
+                        effect: p.effects[0].id,
+                    }
                 }
             }
             Prompt::Legend(p) => {

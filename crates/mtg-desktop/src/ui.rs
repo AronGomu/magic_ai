@@ -954,6 +954,7 @@ fn action_label(action: &Action) -> &'static str {
         Action::Bottom { .. } => "put cards on the bottom",
         Action::Resolve { .. } => "made a resolution choice",
         Action::ChooseReplacement { .. } => "chose a replacement effect",
+        Action::AllocateDamageShield { .. } => "allocated damage prevention",
         Action::KeepLegend { .. } => "kept a legendary permanent",
         Action::OrderTriggers { .. } => "ordered triggers",
         Action::ChooseTriggerTarget { .. } => "chose a trigger target",
