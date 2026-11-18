@@ -6,7 +6,10 @@ use crate::{
     ui::{self, Detail, ReplayApp},
 };
 use eframe::egui::{self, Color32, Ui};
-use mtg_core::{ObjectId, Player, game::Definitions};
+use mtg_core::{
+    ObjectId, Player,
+    game::{Definitions, ManaPaymentPrompt},
+};
 use mtg_runner::{
     matches::Config,
     session::{Control, Frame, Prompt, Status},
@@ -23,6 +26,7 @@ pub struct PlayApp {
     cancelling: bool,
     form: Form,
     form_key: Option<(u64, Prompt)>,
+    payment_form: Option<(ManaPaymentPrompt, Form)>,
     selected: Option<ObjectId>,
     detail: Detail,
     error: Option<String>,
@@ -55,6 +59,7 @@ impl PlayApp {
             cancelling: false,
             form: Form::default(),
             form_key: None,
+            payment_form: None,
             selected: None,
             detail: Detail::Stack,
             error: None,
@@ -79,6 +84,7 @@ impl PlayApp {
         self.pending = None;
         self.form = Form::default();
         self.form_key = None;
+        self.payment_form = None;
         self.replay = None;
         self.worker.cancel();
         self.receive();
@@ -112,6 +118,9 @@ impl PlayApp {
                 != self.update.frame.as_ref().map(|f| f.revision)
             {
                 self.selected = None;
+                self.form = Form::default();
+                self.form_key = None;
+                self.payment_form = None;
             }
             self.error = update.error.clone();
             self.update = update;
@@ -299,27 +308,51 @@ impl PlayApp {
             ui.label("Waiting for a decision…");
             return;
         };
-        let key = (frame.revision, prompt.clone());
-        if self.form_key.as_ref() != Some(&key) {
-            self.form = Form::default();
-            self.form_key = Some(key);
-        }
         let mut intent = None;
-        let mut back = false;
+        let mut navigation = None;
         ui.add_enabled_ui(self.pending.is_none(), |ui| {
-            if self.update.query.is_some() {
-                back = ui.button("Back to actions").clicked();
+            if self.update.query.is_some() && ui.button("Back to actions").clicked() {
+                navigation = Some(Command::Back);
             }
             intent = match (&prompt, &self.update.payment_draft) {
                 (Prompt::ManaPayment(payment), Some(draft)) => {
-                    self.form
-                        .show_payment(ui, frame, payment, &draft.action, &draft.abilities)
+                    if matches!(
+                        self.form_key.as_ref(),
+                        Some((
+                            _,
+                            Prompt::TargetedCast(_)
+                                | Prompt::ModeCast { .. }
+                                | Prompt::DividedDamage(_)
+                        ))
+                    ) && ui.button("Edit announcement").clicked()
+                    {
+                        navigation = Some(Command::EditPayment {
+                            revision: frame.revision,
+                        });
+                    }
+                    if self
+                        .payment_form
+                        .as_ref()
+                        .is_none_or(|(prior, _)| prior != payment)
+                    {
+                        self.payment_form = Some((payment.clone(), Form::default()));
+                    }
+                    let (_, form) = self.payment_form.as_mut().unwrap();
+                    form.show_payment(ui, frame, payment, &draft.action, &draft.abilities)
                 }
-                _ => self.form.show(ui, frame, &prompt),
+                _ => {
+                    self.payment_form = None;
+                    let key = (frame.revision, prompt.clone());
+                    if self.form_key.as_ref() != Some(&key) {
+                        self.form = Form::default();
+                        self.form_key = Some(key);
+                    }
+                    self.form.show_staged(ui, frame, &prompt)
+                }
             };
         });
-        if back {
-            self.send(Command::Back);
+        if let Some(command) = navigation {
+            self.send(command);
         } else if let Some(intent) = intent {
             self.send(match intent {
                 Intent::Query(query) => Command::Query {

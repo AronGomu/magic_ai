@@ -1238,19 +1238,21 @@ impl<'a> Game<'a> {
                 | Definition::Aura { .. }
                     if permissions::require_origin(&self.snapshot, actor, *id).is_ok()
                         && self
-                            .cast_prompt(actor, *id)
+                            .cast_prompt_in_window(actor, *id, staged)
                             .is_ok_and(|p| !p.targets.is_empty()) =>
                 {
                     prompt.spells.push(*id);
                 }
                 Definition::DividedCreatureDamage { .. }
-                    if self.divided_damage_prompt(actor, *id).is_ok() =>
+                    if self
+                        .divided_damage_prompt_in_window(actor, *id, staged)
+                        .is_ok() =>
                 {
                     prompt.divided_damage_spells.push(*id);
                 }
                 Definition::ModalSpell { .. }
                     if self
-                        .modal_prompt(actor, *id)
+                        .modal_prompt_in_window(actor, *id, staged)
                         .is_ok_and(|p| !p.modes.is_empty()) =>
                 {
                     prompt.modal_spells.push(*id);

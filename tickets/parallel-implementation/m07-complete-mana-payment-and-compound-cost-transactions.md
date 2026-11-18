@@ -28,6 +28,11 @@ uses the shared journal for one verified sacrifice replacement during staged
 priority funding. It records the ordering constraints and links the headless
 action, Session and replay evidence.
 
+The [targeted desktop continuation](../../docs/m07/TARGETED_DESKTOP_FUNDING.md)
+uses the shared payment flow from ordinary targeted, modal, divided-damage
+and replicate spell forms. It links the revision and actor checks and
+app-local evidence for preserving each announcement through funding.
+
 ## Blocked by
 
 - [Q01 — qualification audit](q01-audit-qualification-gaps-in-the-featured-izzet-matchup.md)

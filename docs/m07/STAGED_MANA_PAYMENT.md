@@ -58,11 +58,12 @@ projections and eight activations per announcement. Projections and allocation
 consume an allotment of the decision's remaining work budget. Desktop users
 can choose additional engine-supported colors, damaging sources, and tap-and-sacrifice sources.
 The [funding replacement continuation](FUNDING_REPLACEMENTS.md) supports one
-bounded sacrifice choice during priority funding. Current targeted, modal,
-divided-damage, replicate, alternative and Phyrexian desktop
-and bot forms use their existing workflows. The underlying transaction supports
-their staged announcements where documented above. Standalone mana activation
-remains available at priority, including to fund the existing workflows.
+bounded sacrifice choice during priority funding. The
+[targeted desktop continuation](TARGETED_DESKTOP_FUNDING.md) adds ordinary
+targeted, modal, divided-damage and replicate announcements to live staged
+funding, including the supported alternative and Phyrexian choices. The bot
+still uses its existing workflows for these forms. Standalone mana activation
+remains available at priority.
 
 ## Open branches
 

@@ -1,0 +1,327 @@
+{
+  "ticket": "M07",
+  "base_commit": "2fe12a7025fd58dd79a1f76771bc4585f6a2c758",
+  "tested_source": {
+    "commit": "a6241ec9aeaaddcd1916bf9ded54179a4be129c3",
+    "crates_tree": "465e78112f0a2249f7df9a34bbd232d706933f12",
+    "engine_source_hash": "a953bf73f14ebe69d994e0acc922936237fdb7689718fcba22eaacd1795e924d",
+    "replay_schema": 59
+  },
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/m07-targeted-22sOMZ",
+  "pinned_inputs": [
+    {
+      "path": "Cargo.lock",
+      "sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f"
+    },
+    {
+      "path": "data/rules/MagicCompRules-20261106.txt",
+      "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+    },
+    {
+      "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+      "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00"
+    }
+  ],
+  "build": {
+    "target_dir": "/home/aron/Projects/Magic_AI/target",
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "lock_command": "exec 9<>\"$M07_LOCK\"; flock -n 9",
+    "concurrent_probe": "flock -n \"$M07_LOCK\" true",
+    "concurrent_probe_exit": 1,
+    "concurrent_log": {
+      "path": "lock-held.log",
+      "sha256": "875d0b0780cf6eacc7a9036e31b9edeb3f35ea4d208bf97aad394a1398b4ddee",
+      "bytes": 30
+    },
+    "release": "flock -u 9; exec 9>&-",
+    "release_probe": "flock -n \"$M07_LOCK\" true",
+    "release_probe_exit": 0,
+    "release_log": {
+      "path": "release.log",
+      "sha256": "5471429860049f8125994157803cadb58108b6c64b172c9bcb4de6dc25483d78",
+      "bytes": 21
+    },
+    "toolchain": {
+      "path": "final/toolchain.log",
+      "sha256": "e021a94a6897755b2b8a51f500d4f6ef8c0307aa238f2ec3a17c3f538ca1be99",
+      "bytes": 556
+    }
+  },
+  "isolation": {
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XDG_RUNTIME_DIR"
+    ],
+    "test_workspace": "Each app-local harness has a fresh egui context. WGPU uses Vulkan and an offscreen texture without a display surface.",
+    "input": "AccessKit events delivered to the harness context, and headless worker IPC. Host workspace and focus were left untouched."
+  },
+  "checks": {
+    "fmt": {
+      "command": "cargo fmt --all --check",
+      "exit": 0,
+      "log": {
+        "path": "final/fmt.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "clippy": {
+      "command": "cargo clippy --locked --offline -j 1 --workspace --all-targets --features mtg-desktop/gui-tests -- -D warnings",
+      "exit": 0,
+      "log": {
+        "path": "final/clippy.log",
+        "sha256": "541c19c34afc2b5871feabcad1987e1ec7308d1abecb63a9b8c68dbbc1458d2d",
+        "bytes": 753
+      }
+    },
+    "headless": {
+      "command": "M07_WORKFLOW_EVIDENCE_DIR=<artifact root>/final cargo test --locked --offline -j 1 --no-fail-fast -p mtg-core -p mtg-policy -p mtg-runner -p mtg-replay --lib --test mana --test m07_payment --test m07_cost_modifiers --test m07_session --test m07_workflows --test m04_attachment_session --test m09_card_copy -- --test-threads=1",
+      "exit": 0,
+      "passed": 363,
+      "failed": 0,
+      "ignored": 0,
+      "log": {
+        "path": "final/headless.log",
+        "sha256": "8ef3932c3eca4d89a343f0ac571584a67711733c68758f7464b74d44298faa91",
+        "bytes": 38062
+      }
+    },
+    "offscreen_targeted": {
+      "command": "WGPU_BACKEND=vulkan M07_TARGETED_ARTIFACTS=<directory> cargo test --locked --offline -j 1 -p mtg-desktop --features gui-tests --test m07_targeted -- --test-threads=1",
+      "exit": 0,
+      "passed": 9,
+      "failed": 0,
+      "ignored": 8,
+      "artifact_directory": "final",
+      "log": {
+        "path": "final/targeted.log",
+        "sha256": "26152b0232272f48d78acccd3e55213403e2163759220262d8ab8803a9cd5e45",
+        "bytes": 2169
+      }
+    },
+    "desktop_regressions": {
+      "command": "WGPU_BACKEND=vulkan MAGIC_LIVE_GUI_ARTIFACTS=<artifact root>/final/play-gui cargo test --locked --offline -j 1 --no-fail-fast -p mtg-desktop --features gui-tests --test decision_forms --test m03b_live --test m05_live --test play_gui --test process_shutdown -- --test-threads=1",
+      "exit": 0,
+      "passed": 31,
+      "failed": 0,
+      "ignored": 16,
+      "log": {
+        "path": "final/desktop-regressions.log",
+        "sha256": "7f644f891b21c156258c8d6b86cb06fd5131d6a05fd47999a2dbfad02c87990b",
+        "bytes": 5849
+      }
+    }
+  },
+  "targeted_fixtures": [
+    {
+      "card": "Chromatic Gauge",
+      "before_revision": 514,
+      "after_revision": 515,
+      "announcement": "CastPaid",
+      "mana_abilities": 1,
+      "trace": {
+        "path": "final/Chromatic Gauge.json",
+        "sha256": "012ba0f07f761bfff64f41798f2f1c22ead322aaa2ec20d0669020dc258b88ce",
+        "bytes": 211436
+      },
+      "offscreen_capture": {
+        "path": "final/Chromatic Gauge.png",
+        "sha256": "60392421fa482dd9736b14ba9b81d9121d6187e4a32751d4e53b6d45347be2c8",
+        "bytes": 323382
+      }
+    },
+    {
+      "card": "Beacon Relay",
+      "before_revision": 516,
+      "after_revision": 517,
+      "announcement": "CastMode",
+      "mana_abilities": 1,
+      "trace": {
+        "path": "final/Beacon Relay.json",
+        "sha256": "04297549da5b0d34be243defcd8d0c37c03d7f6d458ac25a52da7f9386bea91d",
+        "bytes": 210023
+      },
+      "offscreen_capture": {
+        "path": "final/Beacon Relay.png",
+        "sha256": "8467fc967f8c1c4ab83a6ff5b13f11107777117c6cfac98e6b51eae552884127",
+        "bytes": 319479
+      }
+    },
+    {
+      "card": "Forking Flare",
+      "before_revision": 274,
+      "after_revision": 275,
+      "announcement": "CastDividedDamage",
+      "mana_abilities": 1,
+      "trace": {
+        "path": "final/Forking Flare.json",
+        "sha256": "0c952dbb4fb56761b3ce158bc82d183ca153b911fe996ff9f9763c594b376c9b",
+        "bytes": 144668
+      },
+      "offscreen_capture": {
+        "path": "final/Forking Flare.png",
+        "sha256": "ee6c8c864a652bc7a84bf179b8f8f302ff336e2f9224b8e8a8cc5c6fb31f1d5f",
+        "bytes": 273209
+      }
+    },
+    {
+      "card": "Pulse Array",
+      "before_revision": 264,
+      "after_revision": 265,
+      "announcement": "CastReplicate",
+      "mana_abilities": 3,
+      "trace": {
+        "path": "final/Pulse Array.json",
+        "sha256": "e64ef9da4333a4d4eb5521e038bf491d257183a87f9112c580f87d6a6fa48376",
+        "bytes": 133947
+      },
+      "offscreen_capture": {
+        "path": "final/Pulse Array.png",
+        "sha256": "b4d9044bb29b068a194c8d26a80c529aa8df45354fe020d8eec939e405aba4ea",
+        "bytes": 259728
+      }
+    }
+  ],
+  "definitions": {
+    "path": "final/definitions.json",
+    "sha256": "4a4cfc60b09c2236ce1e4abcf3a29afbe71d76bbb439d45df42d05d207c86c58",
+    "bytes": 3663
+  },
+  "regression_artifacts": [
+    {
+      "path": "final/original-bot-payment-1.json",
+      "sha256": "40ee5b623435a50f7a50895a7ba1c39ecd46801f19b4fcd0033d897f2cbac09e",
+      "bytes": 27735
+    },
+    {
+      "path": "final/original-bot-payment-2.json",
+      "sha256": "c8e0275330a936a0123661192ec3dd696b17f317461aecb9f61935e69e1a9aec",
+      "bytes": 32816
+    },
+    {
+      "path": "final/original-bot-payment-definitions.json",
+      "sha256": "1c7779c407f2562bc3f1be00682a4c73f9086c844fbb4101fd94151ae7de5ce5",
+      "bytes": 307
+    },
+    {
+      "path": "final/play-gui/board.png",
+      "sha256": "23ccfe281344c012826e84880998df4eb7468e30f4849442f3939c24ad4fb9a3",
+      "bytes": 122686
+    },
+    {
+      "path": "final/play-gui/completed-match.json",
+      "sha256": "97032c8775b25dee70177c0eae391815ab7b39f129f5f5c9537f75f1f3d30851",
+      "bytes": 10269392
+    },
+    {
+      "path": "final/play-gui/finished.png",
+      "sha256": "6778fd0bb86fcedfc9285d351b9c9a1a84ccd2b7f858bd4d5b82ac7c82af94dd",
+      "bytes": 70511
+    },
+    {
+      "path": "final/play-gui/match-inputs.json",
+      "sha256": "5fc3d6c919724f0f8d17d5cadd6f68d58f9826af7a873db0747388f17582efa2",
+      "bytes": 201
+    },
+    {
+      "path": "final/play-gui/narrow-inspection.png",
+      "sha256": "935ebb72842eb59f98db991810566d3fd01c57ffdf52dfd574196339cd03aade",
+      "bytes": 98548
+    },
+    {
+      "path": "final/play-gui/opening.png",
+      "sha256": "8730cf20ca6fff0e6430c9c5535b5d86496fc0c7ef2360678685cff959a9a32e",
+      "bytes": 120087
+    },
+    {
+      "path": "final/play-gui/payment.png",
+      "sha256": "36558a6da5f88bfd274c4a086c31a3f63432475e7a2a6ab11cfe171b1108cfa6",
+      "bytes": 177271
+    },
+    {
+      "path": "final/play-gui/sideboarding.png",
+      "sha256": "4ac3292c508a3773105e2205f3e9f1c2b6b33dabef0f5e547ed603c45d177a2e",
+      "bytes": 78896
+    },
+    {
+      "path": "final/play-gui/u02-cancelled-choice.png",
+      "sha256": "4486896e7ef3a975d4901dd848a0b6b6d9de00e9d23d1bc62f7ec1cd681dff25",
+      "bytes": 57565
+    },
+    {
+      "path": "final/play-gui/u02-exported-replay.png",
+      "sha256": "7bb105877c6a36f9fbc6f85e624d10481de5561afaeb14240054fda88246403c",
+      "bytes": 109962
+    },
+    {
+      "path": "final/siege-regression/One-coverage.json",
+      "sha256": "9d6de93301229206b5e9f281845967c3d1a1faf185415d6232a4b7b9c770b661",
+      "bytes": 64
+    },
+    {
+      "path": "final/siege-regression/One-ordinary.json",
+      "sha256": "92e93ada6845e578156ba6207918722683bf140bb15c1bab5dd2918edf0b53ab",
+      "bytes": 4017552
+    },
+    {
+      "path": "final/siege-regression/One-perturbed.json",
+      "sha256": "92e93ada6845e578156ba6207918722683bf140bb15c1bab5dd2918edf0b53ab",
+      "bytes": 4017552
+    },
+    {
+      "path": "final/siege-regression/One-recovered.json",
+      "sha256": "92e93ada6845e578156ba6207918722683bf140bb15c1bab5dd2918edf0b53ab",
+      "bytes": 4017552
+    },
+    {
+      "path": "final/siege-regression/Two-coverage.json",
+      "sha256": "d8ff43c8619a371d4231215f1db65bd1f0228ff05269a1328e45b9b81a889c83",
+      "bytes": 64
+    },
+    {
+      "path": "final/siege-regression/Two-ordinary.json",
+      "sha256": "dca9b55047131dbb91923b7f07db9b8abaa29112b564eecd987186d5336b606b",
+      "bytes": 4522455
+    },
+    {
+      "path": "final/siege-regression/Two-perturbed.json",
+      "sha256": "dca9b55047131dbb91923b7f07db9b8abaa29112b564eecd987186d5336b606b",
+      "bytes": 4522455
+    },
+    {
+      "path": "final/siege-regression/Two-recovered.json",
+      "sha256": "dca9b55047131dbb91923b7f07db9b8abaa29112b564eecd987186d5336b606b",
+      "bytes": 4522455
+    }
+  ],
+  "superseded_attempts": [
+    {
+      "command": "WGPU_BACKEND=vulkan M07_TARGETED_ARTIFACTS=<directory> cargo test --locked --offline -j 1 -p mtg-desktop --features gui-tests --test m07_targeted -- --test-threads=1",
+      "artifact_directory": "attempt-1",
+      "exit": 101,
+      "finding": "The exact-source test shell imported the library UI, which uses a separate replay type and private helpers. The shell now compiles the same UI source locally.",
+      "log": {
+        "path": "attempt-1/test.log",
+        "sha256": "600925e043dbe576135b8242c3c52b87f6ecf68007f790e65ad61829eda2894b",
+        "bytes": 6175
+      }
+    },
+    {
+      "command": "WGPU_BACKEND=vulkan M07_TARGETED_ARTIFACTS=<directory> cargo test --locked --offline -j 1 -p mtg-desktop --features gui-tests --test m07_targeted -- --test-threads=1",
+      "artifact_directory": "attempt-2",
+      "exit": 101,
+      "finding": "All four new app-local scenarios passed. An inherited FIFO regression needed the original Island replay definition in the test catalogue. The final run includes it.",
+      "log": {
+        "path": "attempt-2/test.log",
+        "sha256": "abed692b9d2e985741ae6c7b86ca8dcfe58b299ae89deca9566edc98688da414",
+        "bytes": 2876
+      }
+    }
+  ],
+  "open_scope": [
+    "The new traces compare the app-local worker with Session before and after payment. The focused headless and existing desktop checks cover replay. The four new app-local cases stop after their funded cast.",
+    "Targeted bot funding, remaining M07 cost and funding branches, host-window acceptance, and whole-card and deck qualification remain open."
+  ]
+}

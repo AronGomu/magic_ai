@@ -188,8 +188,17 @@ pub(super) fn legal_targets(
 }
 impl Game<'_> {
     pub fn modal_prompt(&self, actor: Player, spell: ObjectId) -> Result<ModalPrompt, Error> {
+        self.modal_prompt_for_payment(actor, spell, false)
+    }
+
+    pub fn modal_prompt_for_payment(
+        &self,
+        actor: Player,
+        spell: ObjectId,
+        staged: bool,
+    ) -> Result<ModalPrompt, Error> {
         self.require_priority(actor)?;
-        self.modal_prompt_in_window(actor, spell, false)
+        self.modal_prompt_in_window(actor, spell, staged)
     }
 
     pub(super) fn modal_prompt_in_window(
@@ -232,8 +241,18 @@ impl Game<'_> {
         spell: ObjectId,
         mode: usize,
     ) -> Result<CastPrompt, Error> {
+        self.mode_cast_prompt_for_payment(actor, spell, mode, false)
+    }
+
+    pub fn mode_cast_prompt_for_payment(
+        &self,
+        actor: Player,
+        spell: ObjectId,
+        mode: usize,
+        staged: bool,
+    ) -> Result<CastPrompt, Error> {
         self.require_priority(actor)?;
-        self.mode_cast_prompt_in_window(actor, spell, mode, false)
+        self.mode_cast_prompt_in_window(actor, spell, mode, staged)
     }
 
     pub(super) fn mode_cast_prompt_in_window(
@@ -270,8 +289,17 @@ impl Game<'_> {
         })
     }
     pub fn cast_prompt(&self, actor: Player, spell: ObjectId) -> Result<CastPrompt, Error> {
+        self.cast_prompt_for_payment(actor, spell, false)
+    }
+
+    pub fn cast_prompt_for_payment(
+        &self,
+        actor: Player,
+        spell: ObjectId,
+        staged: bool,
+    ) -> Result<CastPrompt, Error> {
         self.require_priority(actor)?;
-        self.cast_prompt_in_window(actor, spell, false)
+        self.cast_prompt_in_window(actor, spell, staged)
     }
 
     pub(super) fn cast_prompt_in_window(
