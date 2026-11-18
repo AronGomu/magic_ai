@@ -1,0 +1,864 @@
+{
+  "schema": 1,
+  "source": {
+    "revision": "b98308c5c04d7b209bed61ec9c15aff2dae2fe54",
+    "tree": "2569bb23fa3f27d631c377fed31a8e15f54cf932",
+    "cargo_lock_sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f"
+  },
+  "build": {
+    "argv": [
+      "cargo",
+      "build",
+      "--locked",
+      "--offline",
+      "--release",
+      "--target-dir",
+      "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/target",
+      "-p",
+      "mtg-runner",
+      "--example",
+      "profile_complete"
+    ],
+    "wall_ns": 125524618508,
+    "log_sha256": "dc407ea7247684ac5d7b8abf4d96589a594abd24c7b484d55517aac1b3d3368c",
+    "executable_sha256": "625b0ed009a739775065726945f0a71677552d47890c9b69a0653a8592c7fb4c",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ]
+  },
+  "system": {
+    "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "logical_cpus": 16,
+    "cpu_model": "AMD Ryzen 7 7700 8-Core Processor",
+    "memory_total": "MemTotal:       31901856 kB",
+    "cpu_governors": [
+      "performance"
+    ],
+    "cpu": 4,
+    "parent_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "smt_siblings": "4,12",
+    "selected_governor": "performance",
+    "libc": [
+      "glibc",
+      "2.44"
+    ],
+    "output_filesystem": "btrfs"
+  },
+  "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+  "runtime_environment": {
+    "LC_ALL": "C",
+    "TZ": "UTC"
+  },
+  "build_jobs": 1,
+  "configuration": {
+    "processes": 3,
+    "warmup_per_process": 3,
+    "samples_per_process": 5
+  },
+  "plan": {
+    "schema": 1,
+    "input_sha256": {
+      "game.json": "0e1c278038a9b33f3c653de39488abdfd252ac900d6a7fcd536211e547c08ce7",
+      "definitions.json": "92a4cb4ca4ed3f549c46d3e057b15439163e6514a617458c98bda12d8a3b1616",
+      "budget.json": "574c730c27a17a23a81f9b2dcf197f78565c922bf31935b16401d26612eb28dd"
+    },
+    "expected": {
+      "trace_sha256": "d1e584898a948b03bb09d6c1ae42f1595f1899bac67186902e2a6f7e1c55f497",
+      "policy_work_sha256": "9a6b62ae0fdbe61334687ed7894df534c547c59ade655884e1e36615f3adde18",
+      "result": {
+        "Winner": "One"
+      },
+      "final_life": [
+        1,
+        -1
+      ],
+      "final_turn": 13,
+      "decisions": 329,
+      "random_outcomes": 118,
+      "creature_casts": [
+        5,
+        2
+      ],
+      "targeted_creature_casts": 2,
+      "nonempty_blocks": 3
+    }
+  },
+  "plan_sha256": "7af06b5ae8ee1d5f5030211cd2ef098d4b69218242ab44ef9e2b26f8e21d3406",
+  "reference_pins_sha256": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+  "preflight": {
+    "argv": [
+      "/usr/bin/taskset",
+      "-c",
+      "4",
+      "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/target/release/examples/profile_complete",
+      "preflight",
+      "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/inputs"
+    ],
+    "wall_ns": 443109596,
+    "log_sha256": "d8ef36cb77d7c8be476410e7f1bf819a7d20f3f82a70b4848a8c84a78953a0bb",
+    "identity": {
+      "checkpoints": 330,
+      "content_hash": "b4f69fc1896c37726bfe1a12eee64274fbcaa3084600c7611d1226b290a74d4c",
+      "creature_casts": [
+        5,
+        2
+      ],
+      "decisions": 329,
+      "engine_source_hash": "b623e67c90e412c40abc0c1059ce9cb24086e65fe0a2ab13d037c7b0f0d9fee1",
+      "final_life": [
+        1,
+        -1
+      ],
+      "final_turn": 13,
+      "nonempty_blocks": 3,
+      "policy_work_sha256": "9a6b62ae0fdbe61334687ed7894df534c547c59ade655884e1e36615f3adde18",
+      "policy_work_units": 6335,
+      "random_outcomes": 118,
+      "recording_bytes": 9983119,
+      "recording_sha256": "cde7bbf75cb57f9222fb83bf1b48c2a1051f0ded3d41455a3084011ad8ebf872",
+      "result": {
+        "Winner": "One"
+      },
+      "schema": 50,
+      "targeted_creature_casts": 2,
+      "trace_sha256": "d1e584898a948b03bb09d6c1ae42f1595f1899bac67186902e2a6f7e1c55f497"
+    }
+  },
+  "equivalence": {
+    "required_work": {
+      "input": "Original asymmetric decks and definitions, exact seed, initial seat and ordered decks",
+      "policy": "GeneralistPolicy with the pinned decision cap and equal work budget per decision for both seats",
+      "trace": "Opening through a rules winner, with exact decisions, observations, state hashes and consumed random tape",
+      "recording": "Complete rules recording with verified replay, canonical pretty JSON, file and directory fsync",
+      "timing": "Equal warmup and sample counts, same CPU and diagnostic/production boundaries"
+    },
+    "rust_repeats": "Passed pinned preflight, exact recording and per-decision work checks",
+    "comparison_eligible": false,
+    "references": {
+      "forge": {
+        "source_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+        "status": "unavailable",
+        "input": "No F01 original-definition adapter",
+        "policy": "Scripted scenario adapters have no equivalent bounded policy or actor prompts",
+        "trace": "Scenario projections lack complete seeded opening-to-result checkpoint traces",
+        "recording": "Projection output lacks the required full verified recording and durable write",
+        "timing": "Warm adapter batch boundaries differ from complete-game boundaries"
+      },
+      "xmage": {
+        "source_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+        "status": "unavailable",
+        "input": "No F01 original-definition adapter",
+        "policy": "Scripted scenario adapters have no equivalent bounded policy or actor prompts",
+        "trace": "Scenario projections lack complete seeded opening-to-result checkpoint traces",
+        "recording": "Projection output lacks the required full verified recording and durable write",
+        "timing": "Warm adapter batch boundaries differ from complete-game boundaries"
+      }
+    }
+  },
+  "runs": [
+    {
+      "process": 0,
+      "started_utc": "2026-11-18T07:00:03+00:00",
+      "finished_utc": "2026-11-18T07:00:07+00:00",
+      "load_before": [
+        1.919921875,
+        2.3525390625,
+        2.4306640625
+      ],
+      "load_after": [
+        1.919921875,
+        2.3525390625,
+        2.4306640625
+      ],
+      "argv": [
+        "/usr/bin/taskset",
+        "-c",
+        "4",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/target/release/examples/profile_complete",
+        "measure",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/inputs",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/preflight.json",
+        "3",
+        "5",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/process-0"
+      ],
+      "wall_ns": 4050490481,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "measurements_sha256": "43decb48c6788e70cbd05da76ee633259f63bb34f55c7a9916ebe032687ff361",
+      "warmed_memory": {
+        "peak_resident_kib": 62172,
+        "resident_kib": 62172
+      },
+      "final_memory": {
+        "peak_resident_kib": 62176,
+        "resident_kib": 62176
+      },
+      "samples": [
+        {
+          "production_game_and_replay_ns": 165596405,
+          "encode_ns": 11098894,
+          "durable_write_ns": 8454277,
+          "production_wall_ns": 185150127,
+          "setup_ns": 75153,
+          "observation_ns": 26589769,
+          "replay_build_ns": 53612009,
+          "replay_verify_ns": 57135456,
+          "selection_total_ns": 15111498,
+          "action_total_ns": 5741984,
+          "decision_latency": {
+            "count": 329,
+            "median_ns": 63070,
+            "p95_ns": 77197,
+            "p99_ns": 86755,
+            "max_ns": 96542
+          },
+          "selection_latency": {
+            "count": 329,
+            "median_ns": 46038,
+            "p95_ns": 52961,
+            "p99_ns": 55305,
+            "max_ns": 60224
+          },
+          "action_latency": {
+            "count": 329,
+            "median_ns": 16141,
+            "p95_ns": 29496,
+            "p99_ns": 38022,
+            "max_ns": 57779
+          },
+          "production_memory": {
+            "peak_resident_kib": 62176,
+            "resident_kib": 62176
+          }
+        },
+        {
+          "production_game_and_replay_ns": 166909289,
+          "encode_ns": 10229701,
+          "durable_write_ns": 8150750,
+          "production_wall_ns": 185289871,
+          "setup_ns": 95692,
+          "observation_ns": 34731098,
+          "replay_build_ns": 69901740,
+          "replay_verify_ns": 75377235,
+          "selection_total_ns": 20070182,
+          "action_total_ns": 7885523,
+          "decision_latency": {
+            "count": 329,
+            "median_ns": 85161,
+            "p95_ns": 102094,
+            "p99_ns": 116010,
+            "max_ns": 126430
+          },
+          "selection_latency": {
+            "count": 329,
+            "median_ns": 61407,
+            "p95_ns": 70704,
+            "p99_ns": 73550,
+            "max_ns": 77548
+          },
+          "action_latency": {
+            "count": 329,
+            "median_ns": 22613,
+            "p95_ns": 39184,
+            "p99_ns": 50436,
+            "max_ns": 75724
+          },
+          "production_memory": {
+            "peak_resident_kib": 62176,
+            "resident_kib": 62176
+          }
+        },
+        {
+          "production_game_and_replay_ns": 217942904,
+          "encode_ns": 12575380,
+          "durable_write_ns": 8803912,
+          "production_wall_ns": 239322486,
+          "setup_ns": 78058,
+          "observation_ns": 26543811,
+          "replay_build_ns": 53513183,
+          "replay_verify_ns": 57503457,
+          "selection_total_ns": 15132959,
+          "action_total_ns": 5752012,
+          "decision_latency": {
+            "count": 329,
+            "median_ns": 63290,
+            "p95_ns": 77057,
+            "p99_ns": 86124,
+            "max_ns": 98788
+          },
+          "selection_latency": {
+            "count": 329,
+            "median_ns": 46097,
+            "p95_ns": 53932,
+            "p99_ns": 55656,
+            "max_ns": 62468
+          },
+          "action_latency": {
+            "count": 329,
+            "median_ns": 16131,
+            "p95_ns": 29586,
+            "p99_ns": 36921,
+            "max_ns": 57259
+          },
+          "production_memory": {
+            "peak_resident_kib": 62176,
+            "resident_kib": 62176
+          }
+        },
+        {
+          "production_game_and_replay_ns": 165973515,
+          "encode_ns": 10941044,
+          "durable_write_ns": 8300786,
+          "production_wall_ns": 185215505,
+          "setup_ns": 78699,
+          "observation_ns": 26586078,
+          "replay_build_ns": 53800909,
+          "replay_verify_ns": 57542001,
+          "selection_total_ns": 15126369,
+          "action_total_ns": 5758820,
+          "decision_latency": {
+            "count": 329,
+            "median_ns": 63210,
+            "p95_ns": 76245,
+            "p99_ns": 86435,
+            "max_ns": 94280
+          },
+          "selection_latency": {
+            "count": 329,
+            "median_ns": 46288,
+            "p95_ns": 53491,
+            "p99_ns": 55716,
+            "max_ns": 60906
+          },
+          "action_latency": {
+            "count": 329,
+            "median_ns": 16231,
+            "p95_ns": 28293,
+            "p99_ns": 37001,
+            "max_ns": 57249
+          },
+          "production_memory": {
+            "peak_resident_kib": 62176,
+            "resident_kib": 62176
+          }
+        },
+        {
+          "production_game_and_replay_ns": 165856226,
+          "encode_ns": 10415275,
+          "durable_write_ns": 8113871,
+          "production_wall_ns": 184385542,
+          "setup_ns": 76866,
+          "observation_ns": 26546777,
+          "replay_build_ns": 53639243,
+          "replay_verify_ns": 57381516,
+          "selection_total_ns": 15146047,
+          "action_total_ns": 5730365,
+          "decision_latency": {
+            "count": 329,
+            "median_ns": 63130,
+            "p95_ns": 76395,
+            "p99_ns": 87235,
+            "max_ns": 96835
+          },
+          "selection_latency": {
+            "count": 329,
+            "median_ns": 46138,
+            "p95_ns": 53462,
+            "p99_ns": 55917,
+            "max_ns": 69622
+          },
+          "action_latency": {
+            "count": 329,
+            "median_ns": 16241,
+            "p95_ns": 27943,
+            "p99_ns": 37882,
+            "max_ns": 57971
+          },
+          "production_memory": {
+            "peak_resident_kib": 62176,
+            "resident_kib": 62176
+          }
+        }
+      ],
+      "durable_recording_bytes": 49915595
+    },
+    {
+      "process": 1,
+      "started_utc": "2026-11-18T07:00:07+00:00",
+      "finished_utc": "2026-11-18T07:00:11+00:00",
+      "load_before": [
+        1.919921875,
+        2.3525390625,
+        2.4306640625
+      ],
+      "load_after": [
+        1.9267578125,
+        2.3466796875,
+        2.42822265625
+      ],
+      "argv": [
+        "/usr/bin/taskset",
+        "-c",
+        "4",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/target/release/examples/profile_complete",
+        "measure",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/inputs",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/preflight.json",
+        "3",
+        "5",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/process-1"
+      ],
+      "wall_ns": 3931728361,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "measurements_sha256": "5bb7bf42af747f7933fd04de041594c3eb68727111b3a7c51b0bd369ae54f87d",
+      "warmed_memory": {
+        "peak_resident_kib": 63060,
+        "resident_kib": 63060
+      },
+      "final_memory": {
+        "peak_resident_kib": 63064,
+        "resident_kib": 63064
+      },
+      "samples": [
+        {
+          "production_game_and_replay_ns": 167151415,
+          "encode_ns": 11388247,
+          "durable_write_ns": 6685689,
+          "production_wall_ns": 185225732,
+          "setup_ns": 79324,
+          "observation_ns": 26474012,
+          "replay_build_ns": 54189561,
+          "replay_verify_ns": 57428187,
+          "selection_total_ns": 15309420,
+          "action_total_ns": 5718692,
+          "decision_latency": {
+            "count": 329,
+            "median_ns": 63604,
+            "p95_ns": 77710,
+            "p99_ns": 85254,
+            "max_ns": 95342
+          },
+          "selection_latency": {
+            "count": 329,
+            "median_ns": 46634,
+            "p95_ns": 54388,
+            "p99_ns": 58276,
+            "max_ns": 59868
+          },
+          "action_latency": {
+            "count": 329,
+            "median_ns": 16139,
+            "p95_ns": 28481,
+            "p99_ns": 37598,
+            "max_ns": 56532
+          },
+          "production_memory": {
+            "peak_resident_kib": 63064,
+            "resident_kib": 63064
+          }
+        },
+        {
+          "production_game_and_replay_ns": 167616274,
+          "encode_ns": 10699143,
+          "durable_write_ns": 8116442,
+          "production_wall_ns": 186431989,
+          "setup_ns": 77079,
+          "observation_ns": 26383208,
+          "replay_build_ns": 54205529,
+          "replay_verify_ns": 57407098,
+          "selection_total_ns": 15231880,
+          "action_total_ns": 5699614,
+          "decision_latency": {
+            "count": 329,
+            "median_ns": 63484,
+            "p95_ns": 77631,
+            "p99_ns": 84993,
+            "max_ns": 118875
+          },
+          "selection_latency": {
+            "count": 329,
+            "median_ns": 46484,
+            "p95_ns": 53917,
+            "p99_ns": 59247,
+            "max_ns": 77490
+          },
+          "action_latency": {
+            "count": 329,
+            "median_ns": 16099,
+            "p95_ns": 29503,
+            "p99_ns": 38659,
+            "max_ns": 56943
+          },
+          "production_memory": {
+            "peak_resident_kib": 63064,
+            "resident_kib": 63064
+          }
+        },
+        {
+          "production_game_and_replay_ns": 166755479,
+          "encode_ns": 10748434,
+          "durable_write_ns": 8076651,
+          "production_wall_ns": 185580936,
+          "setup_ns": 78982,
+          "observation_ns": 26522763,
+          "replay_build_ns": 54187877,
+          "replay_verify_ns": 57228436,
+          "selection_total_ns": 15207784,
+          "action_total_ns": 5741219,
+          "decision_latency": {
+            "count": 329,
+            "median_ns": 63424,
+            "p95_ns": 76478,
+            "p99_ns": 87557,
+            "max_ns": 99419
+          },
+          "selection_latency": {
+            "count": 329,
+            "median_ns": 46264,
+            "p95_ns": 53847,
+            "p99_ns": 56442,
+            "max_ns": 59938
+          },
+          "action_latency": {
+            "count": 329,
+            "median_ns": 16129,
+            "p95_ns": 28451,
+            "p99_ns": 38349,
+            "max_ns": 56602
+          },
+          "production_memory": {
+            "peak_resident_kib": 63064,
+            "resident_kib": 63064
+          }
+        },
+        {
+          "production_game_and_replay_ns": 166155005,
+          "encode_ns": 10757621,
+          "durable_write_ns": 8229407,
+          "production_wall_ns": 185142253,
+          "setup_ns": 85684,
+          "observation_ns": 26568053,
+          "replay_build_ns": 54357584,
+          "replay_verify_ns": 57610518,
+          "selection_total_ns": 15223470,
+          "action_total_ns": 5747646,
+          "decision_latency": {
+            "count": 329,
+            "median_ns": 63716,
+            "p95_ns": 77369,
+            "p99_ns": 85693,
+            "max_ns": 93819
+          },
+          "selection_latency": {
+            "count": 329,
+            "median_ns": 46404,
+            "p95_ns": 54007,
+            "p99_ns": 56102,
+            "max_ns": 60890
+          },
+          "action_latency": {
+            "count": 329,
+            "median_ns": 16089,
+            "p95_ns": 29844,
+            "p99_ns": 37016,
+            "max_ns": 55941
+          },
+          "production_memory": {
+            "peak_resident_kib": 63064,
+            "resident_kib": 63064
+          }
+        },
+        {
+          "production_game_and_replay_ns": 167030475,
+          "encode_ns": 10887868,
+          "durable_write_ns": 7634684,
+          "production_wall_ns": 185553428,
+          "setup_ns": 77270,
+          "observation_ns": 26305117,
+          "replay_build_ns": 54054746,
+          "replay_verify_ns": 57380570,
+          "selection_total_ns": 15099351,
+          "action_total_ns": 5677429,
+          "decision_latency": {
+            "count": 329,
+            "median_ns": 62673,
+            "p95_ns": 77290,
+            "p99_ns": 83020,
+            "max_ns": 94691
+          },
+          "selection_latency": {
+            "count": 329,
+            "median_ns": 46073,
+            "p95_ns": 53607,
+            "p99_ns": 55601,
+            "max_ns": 59167
+          },
+          "action_latency": {
+            "count": 329,
+            "median_ns": 16019,
+            "p95_ns": 29293,
+            "p99_ns": 36035,
+            "max_ns": 57093
+          },
+          "production_memory": {
+            "peak_resident_kib": 63064,
+            "resident_kib": 63064
+          }
+        }
+      ],
+      "durable_recording_bytes": 49915595
+    },
+    {
+      "process": 2,
+      "started_utc": "2026-11-18T07:00:11+00:00",
+      "finished_utc": "2026-11-18T07:00:15+00:00",
+      "load_before": [
+        1.9267578125,
+        2.3466796875,
+        2.42822265625
+      ],
+      "load_after": [
+        1.93310546875,
+        2.3408203125,
+        2.42578125
+      ],
+      "argv": [
+        "/usr/bin/taskset",
+        "-c",
+        "4",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/target/release/examples/profile_complete",
+        "measure",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/inputs",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/preflight.json",
+        "3",
+        "5",
+        "/home/aron/Projects/Magic_AI/artifacts/f01-ea233dec/measurement/process-2"
+      ],
+      "wall_ns": 3925918285,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "measurements_sha256": "38c78c781f70a9eb91de8ee606c2ce47774c8742156a9459dd42e23945a8438c",
+      "warmed_memory": {
+        "peak_resident_kib": 62440,
+        "resident_kib": 62440
+      },
+      "final_memory": {
+        "peak_resident_kib": 62444,
+        "resident_kib": 62444
+      },
+      "samples": [
+        {
+          "production_game_and_replay_ns": 166091077,
+          "encode_ns": 10943181,
+          "durable_write_ns": 7984229,
+          "production_wall_ns": 185018677,
+          "setup_ns": 77459,
+          "observation_ns": 26439491,
+          "replay_build_ns": 53914853,
+          "replay_verify_ns": 58087137,
+          "selection_total_ns": 15179185,
+          "action_total_ns": 5692174,
+          "decision_latency": {
+            "count": 329,
+            "median_ns": 63345,
+            "p95_ns": 76208,
+            "p99_ns": 84261,
+            "max_ns": 95913
+          },
+          "selection_latency": {
+            "count": 329,
+            "median_ns": 46253,
+            "p95_ns": 53416,
+            "p99_ns": 57083,
+            "max_ns": 59267
+          },
+          "action_latency": {
+            "count": 329,
+            "median_ns": 16079,
+            "p95_ns": 29564,
+            "p99_ns": 38439,
+            "max_ns": 56672
+          },
+          "production_memory": {
+            "peak_resident_kib": 62444,
+            "resident_kib": 62444
+          }
+        },
+        {
+          "production_game_and_replay_ns": 166684478,
+          "encode_ns": 10604841,
+          "durable_write_ns": 7958262,
+          "production_wall_ns": 185247691,
+          "setup_ns": 79383,
+          "observation_ns": 26538863,
+          "replay_build_ns": 53818394,
+          "replay_verify_ns": 57989501,
+          "selection_total_ns": 15184722,
+          "action_total_ns": 5731531,
+          "decision_latency": {
+            "count": 329,
+            "median_ns": 63214,
+            "p95_ns": 75707,
+            "p99_ns": 84643,
+            "max_ns": 97085
+          },
+          "selection_latency": {
+            "count": 329,
+            "median_ns": 46253,
+            "p95_ns": 53046,
+            "p99_ns": 56001,
+            "max_ns": 59387
+          },
+          "action_latency": {
+            "count": 329,
+            "median_ns": 16079,
+            "p95_ns": 28532,
+            "p99_ns": 37087,
+            "max_ns": 59056
+          },
+          "production_memory": {
+            "peak_resident_kib": 62444,
+            "resident_kib": 62444
+          }
+        },
+        {
+          "production_game_and_replay_ns": 166787233,
+          "encode_ns": 10506576,
+          "durable_write_ns": 7416464,
+          "production_wall_ns": 184710383,
+          "setup_ns": 80686,
+          "observation_ns": 26333502,
+          "replay_build_ns": 53740056,
+          "replay_verify_ns": 57979012,
+          "selection_total_ns": 15113147,
+          "action_total_ns": 5753255,
+          "decision_latency": {
+            "count": 329,
+            "median_ns": 62984,
+            "p95_ns": 77981,
+            "p99_ns": 85495,
+            "max_ns": 99771
+          },
+          "selection_latency": {
+            "count": 329,
+            "median_ns": 46073,
+            "p95_ns": 52876,
+            "p99_ns": 55790,
+            "max_ns": 58486
+          },
+          "action_latency": {
+            "count": 329,
+            "median_ns": 16119,
+            "p95_ns": 30705,
+            "p99_ns": 39922,
+            "max_ns": 56883
+          },
+          "production_memory": {
+            "peak_resident_kib": 62444,
+            "resident_kib": 62444
+          }
+        },
+        {
+          "production_game_and_replay_ns": 166890079,
+          "encode_ns": 10628826,
+          "durable_write_ns": 7804365,
+          "production_wall_ns": 185323380,
+          "setup_ns": 80145,
+          "observation_ns": 26418467,
+          "replay_build_ns": 53874660,
+          "replay_verify_ns": 57946343,
+          "selection_total_ns": 15119189,
+          "action_total_ns": 5772496,
+          "decision_latency": {
+            "count": 329,
+            "median_ns": 63134,
+            "p95_ns": 76678,
+            "p99_ns": 86326,
+            "max_ns": 98537
+          },
+          "selection_latency": {
+            "count": 329,
+            "median_ns": 46134,
+            "p95_ns": 53517,
+            "p99_ns": 55460,
+            "max_ns": 64256
+          },
+          "action_latency": {
+            "count": 329,
+            "median_ns": 16279,
+            "p95_ns": 28982,
+            "p99_ns": 38280,
+            "max_ns": 56092
+          },
+          "production_memory": {
+            "peak_resident_kib": 62444,
+            "resident_kib": 62444
+          }
+        },
+        {
+          "production_game_and_replay_ns": 167049589,
+          "encode_ns": 10707169,
+          "durable_write_ns": 7655187,
+          "production_wall_ns": 185412065,
+          "setup_ns": 78552,
+          "observation_ns": 26369401,
+          "replay_build_ns": 53774689,
+          "replay_verify_ns": 58206503,
+          "selection_total_ns": 15076322,
+          "action_total_ns": 5708070,
+          "decision_latency": {
+            "count": 329,
+            "median_ns": 62904,
+            "p95_ns": 76327,
+            "p99_ns": 87057,
+            "max_ns": 98657
+          },
+          "selection_latency": {
+            "count": 329,
+            "median_ns": 45843,
+            "p95_ns": 52755,
+            "p99_ns": 55781,
+            "max_ns": 58575
+          },
+          "action_latency": {
+            "count": 329,
+            "median_ns": 16119,
+            "p95_ns": 29844,
+            "p99_ns": 36376,
+            "max_ns": 56912
+          },
+          "production_memory": {
+            "peak_resident_kib": 62444,
+            "resident_kib": 62444
+          }
+        }
+      ],
+      "durable_recording_bytes": 49915595
+    }
+  ],
+  "total_durable_recording_bytes": 149746785
+}

@@ -9,10 +9,21 @@ Execution lane: Performance. Status: proposed; implementation and qualification 
 ## Acceptance criteria
 
 - [ ] Use equivalent policy budgets and required recording; distinguish engine, policy and recording costs.
-- [ ] Capture repeated warm process runs, decision latency, resident/peak memory and durable output volume.
-- [ ] Pin hardware, source/build/input identities and controlled conditions; verify workload correctness before counting timings.
-- [ ] Preserve current pilot baselines without relabelling them as measurements of new builds.
+- [x] Capture repeated warm process runs, decision latency, resident/peak memory and durable output volume.
+- [x] Pin hardware, source/build/input identities and controlled conditions; verify workload correctness before counting timings.
+- [x] Preserve current pilot baselines without relabelling them as measurements of new builds.
 
 ## Blocked by
 
 - [P00 — Establish a reproducible baseline for isolated agent work](p00-establish-a-reproducible-baseline-for-isolated-agent-work.md)
+
+## Implementation result
+
+The [F01 harness](../../docs/PERFORMANCE.md#f01-complete-game-benchmark) measures
+a pinned, complete interactive Rust game in repeated warm processes. It gates
+the trace, per-decision work and durable verified recording before accepting
+samples. The historical Java and Rust pilots retain their original scope.
+Forge and XMage lack adapters that meet the F01 workload contract, so equivalent
+cross-engine measurements remain unavailable. See the
+[measurement receipt](../../docs/f01/measurement-receipt.json) and
+[validation receipt](../../docs/f01/validation-receipt.json).

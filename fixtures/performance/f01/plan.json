@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "input_sha256": {
+    "game.json": "0e1c278038a9b33f3c653de39488abdfd252ac900d6a7fcd536211e547c08ce7",
+    "definitions.json": "92a4cb4ca4ed3f549c46d3e057b15439163e6514a617458c98bda12d8a3b1616",
+    "budget.json": "574c730c27a17a23a81f9b2dcf197f78565c922bf31935b16401d26612eb28dd"
+  },
+  "expected": {
+    "trace_sha256": "d1e584898a948b03bb09d6c1ae42f1595f1899bac67186902e2a6f7e1c55f497",
+    "policy_work_sha256": "9a6b62ae0fdbe61334687ed7894df534c547c59ade655884e1e36615f3adde18",
+    "result": {
+      "Winner": "One"
+    },
+    "final_life": [
+      1,
+      -1
+    ],
+    "final_turn": 13,
+    "decisions": 329,
+    "random_outcomes": 118,
+    "creature_casts": [
+      5,
+      2
+    ],
+    "targeted_creature_casts": 2,
+    "nonempty_blocks": 3
+  }
+}
