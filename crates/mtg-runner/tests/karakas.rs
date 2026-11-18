@@ -1,13 +1,14 @@
 use mtg_core::{
     ObjectId as Id,
     Player::{One as A, Two as B},
+    Zone,
     game::*,
 };
 use mtg_policy::{
     WorkBudget,
     controlled::{Choice, ControlledPolicy, Prompt},
 };
-use mtg_replay::rules::{self, Case};
+use mtg_replay::rules::{self, Case, Decision, Expected, Flow, Source};
 fn cases() -> Vec<Case> {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/karakas");
     let mut paths: Vec<_> = std::fs::read_dir(root)
@@ -132,4 +133,141 @@ fn printed_legendary_metadata_is_part_of_definition_fingerprint() {
             .unwrap_err()
             .contains("incompatible")
     );
+}
+
+#[test]
+fn staged_white_mana_and_bounce_compete_for_the_same_karakas_tap() {
+    let mut defs = mtg_cards::turn_scenario_definitions();
+    let spell = "Harbor Lantern";
+    let mut payment = [0; 6];
+    payment[Mana::White.index()] = 1;
+    defs.insert(
+        spell.into(),
+        Definition::Instant {
+            cost: ManaCost {
+                required: payment,
+                ..Default::default()
+            },
+            effect: Effect::Damage { amount: 1 },
+        },
+    );
+
+    for actor in [A, B] {
+        let opponent = actor.opponent();
+        let setup = Setup {
+            active: actor,
+            life: [20, 20],
+            objects: [
+                ("Karakas", actor, Zone::Battlefield),
+                ("Isamaru, Hound of Konda", opponent, Zone::Battlefield),
+                (spell, actor, Zone::Hand),
+            ]
+            .into_iter()
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .collect(),
+        };
+        let cast = Action::PayWithManaAbilities {
+            abilities: vec![ManaUse {
+                source: Id(1),
+                mana: Mana::White,
+            }],
+            action: Box::new(Action::Cast {
+                spell: Id(3),
+                target: Target::Player(opponent),
+                payment,
+            }),
+        };
+        let bounce = Action::ActivateLand {
+            source: Id(1),
+            target: Target::Object(Id(2)),
+        };
+
+        for mana_first in [true, false] {
+            let mut game = Game::with_turns(&defs, &setup).unwrap();
+            assert_eq!(
+                game.mana_prompt(actor, Id(1)).unwrap().choices,
+                vec![Mana::White]
+            );
+            assert_eq!(
+                game.activation_prompt(actor, Id(1)).unwrap().targets,
+                vec![Target::Object(Id(2))]
+            );
+            let (first, second) = if mana_first {
+                (&cast, &bounce)
+            } else {
+                (&bounce, &cast)
+            };
+            game.act(actor, first).unwrap();
+            let before = game.snapshot().clone();
+            let views = [game.observe(A), game.observe(B)];
+            assert_eq!(views[actor.index()].stack.len(), 1);
+            assert!(game.mana_prompt(actor, Id(1)).is_err());
+            assert!(game.activation_prompt(actor, Id(1)).is_err());
+            assert!(game.act(actor, second).is_err());
+            assert_eq!(game.snapshot(), &before);
+            assert_eq!([game.observe(A), game.observe(B)], views);
+
+            let decisions = vec![
+                Decision {
+                    actor,
+                    action: first.clone(),
+                },
+                Decision {
+                    actor,
+                    action: Action::Pass,
+                },
+                Decision {
+                    actor: opponent,
+                    action: Action::Pass,
+                },
+            ];
+            for decision in &decisions[1..] {
+                game.act(decision.actor, &decision.action).unwrap();
+            }
+            let mut life = [20, 20];
+            let mut hand_sizes = [0, 0];
+            if mana_first {
+                life[opponent.index()] = 19;
+            } else {
+                hand_sizes = [1, 1];
+            }
+            let case = Case {
+                schema: 5,
+                flow: Flow::Turns,
+                name: format!("karakas-competing-tap-{actor:?}-{mana_first}"),
+                source: Source {
+                    engine: "project".into(),
+                    revision: "card16".into(),
+                    file: file!().into(),
+                    method: "staged_white_mana_and_bounce_compete_for_the_same_karakas_tap".into(),
+                    license: "project-owned fixture".into(),
+                },
+                setup: Some(setup.clone()),
+                opening: None,
+                random_outcomes: vec![],
+                assertions: vec![Expected {
+                    checkpoint: decisions.len(),
+                    life,
+                    stack_size: 0,
+                    progress: Progress::Active,
+                    step: None,
+                    creatures: None,
+                    hand_sizes: Some(hand_sizes),
+                    library_sizes: None,
+                }],
+                decisions,
+            };
+            let recording = rules::execute(&case, &defs).unwrap();
+            rules::verify(&recording, &defs).unwrap();
+            assert_eq!(recording, rules::execute(&case, &defs).unwrap());
+            assert_eq!(
+                recording.checkpoints.last().unwrap().observations,
+                [game.observe(A), game.observe(B)]
+            );
+        }
+    }
 }

@@ -42,6 +42,16 @@ Required cross-card checks: White mana without stack OR tap bounce legendary CRE
 
 Readiness remains blocked on the explicit mechanic prerequisites below and P03; P02A still owns registration. Existing passing scenarios do not close these obligations.
 
+## Staged mana and bounce evidence
+
+The [both-seat runner regression](../../crates/mtg-runner/tests/karakas.rs)
+uses ordinary replay to verify that staged white mana and the printed bounce
+ability consume the same tap. After either action, both prompts close and a
+second submission preserves the snapshot and both views. Both independent
+branches resolve and replay deterministically. Twelve headless Karakas tests
+passed. The local receipt is `artifacts/karakas-tap-PwKxts/test.log`.
+Native comparison and whole-card qualification remain open.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 
