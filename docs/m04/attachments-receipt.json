@@ -1,0 +1,180 @@
+{
+  "base": "55a920d3c3ba07869d02cffeab37115b44418bdf",
+  "evidence_root": "/home/aron/Projects/Magic_AI/artifacts/m04-attachments.5mCeP4",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+  "cargo_lock_sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+  "environment": {
+    "unset_display_variables": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET"
+    ],
+    "runtime": "Headless Rust, rules replay, match Session, and desktop worker IPC",
+    "graphical_surface": null,
+    "desktop_input": null,
+    "gui_feature": "Clippy compile only",
+    "target_dir": "/home/aron/Projects/Magic_AI/target"
+  },
+  "rules": {
+    "path": "data/rules/MagicCompRules-20261106.txt",
+    "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "references": [
+      "301.5",
+      "301.6",
+      "303.4a–j",
+      "601.2c",
+      "608.3b–c",
+      "613.7e",
+      "701.3",
+      "702.5",
+      "702.6",
+      "702.16c–d",
+      "702.21",
+      "702.67",
+      "704.5m–p"
+    ]
+  },
+  "oracle": {
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "reference_oracle_ids": {
+      "Curiosity": "223fa044-d387-4884-bf4e-75f1b61c6a46",
+      "Cartouche of Solidarity": "b9176173-c4a1-45ae-8f34-bd6b31c141fe",
+      "Darksteel Garrison": "48bf020e-45b9-4c27-82e0-80d942656a67"
+    },
+    "fixture_provenance": "Project-original definitions. Oracle rows pin rule examples."
+  },
+  "source_manifest": {
+    "path": "final/source-sha256.txt",
+    "sha256": "e2a6b31ee2382430d9ffa5d0fbca4dbca3644b6c9ae6a3cbe947eea0e7409479",
+    "verification_exit": 0,
+    "verification": {
+      "log": "final/source-verify.log",
+      "sha256": "4dc409b9da243a1886a94d4a32f0dec9116fe413968c9e199f680fdc4db549dd"
+    }
+  },
+  "recording_schema": 53,
+  "scenario_schema": 5,
+  "engine_source_hash": "df07cf0630e2fb626c9f604c2cc111a6b0e2100de8a446cead03fa78adf43e5b",
+  "m04_replay": {
+    "directory": "final/recordings",
+    "generator_env": "MAGIC_M04_ATTACHMENT_RECORDINGS",
+    "recordings": {
+      "m04-attachment-One-response-false.json": {
+        "sha256": "b13b647e86b73cc9d6d40d0695dd3f5177f7a6c2b9e9d03c0e098205059a61cc",
+        "content_hash": "a4c1828e9d141c78ca08fb25f2936898c08c7f497fec9b9d0781a3b03840337b",
+        "checkpoints": 15
+      },
+      "m04-attachment-One-response-true.json": {
+        "sha256": "65d10837ecf2068695156fba3a7e311590b44b240d1d1d5680609fbeafab959d",
+        "content_hash": "0cb6dbd9bb2ca2ebd156d3e77dd430177fac5e92857a7e1e58dd10ae3739e023",
+        "checkpoints": 19
+      },
+      "m04-attachment-Two-response-false.json": {
+        "sha256": "20001619baa313ce3be0b36da22a7150b04c842457c77a0adfcef45d5f68a5c7",
+        "content_hash": "a4c1828e9d141c78ca08fb25f2936898c08c7f497fec9b9d0781a3b03840337b",
+        "checkpoints": 15
+      },
+      "m04-attachment-Two-response-true.json": {
+        "sha256": "ec132f6c394c1cd43db0c7bef84af134de219169ed2eef3f6b2ea0eeedb99551",
+        "content_hash": "0cb6dbd9bb2ca2ebd156d3e77dd430177fac5e92857a7e1e58dd10ae3739e023",
+        "checkpoints": 19
+      }
+    }
+  },
+  "validation": {
+    "rust_replay": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-core -p mtg-cards -p mtg-policy -p mtg-replay -- --test-threads=1",
+      "exit": 0,
+      "log": "final/rust-replay.log",
+      "sha256": "6c714be38e695e5348fc8cf53a6c8184b836f4ced87ed0d671c88ad570327d5a",
+      "passed": 568,
+      "failed": 0,
+      "ignored": 0
+    },
+    "session": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-runner --test m04_attachment_session --test m04_session --test m01_session --test decision_contract -- --test-threads=1",
+      "exit": 0,
+      "log": "final/session.log",
+      "sha256": "6840b0d090ea700b41ebf694787b74595a91afffc9551b754977bec845bf4aad",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0
+    },
+    "desktop": {
+      "command": "cargo test --locked --offline -j 1 -p mtg-desktop --no-default-features --lib --test m01_live --test live -- --test-threads=1",
+      "exit": 0,
+      "log": "final/desktop.log",
+      "sha256": "918556f6b9e51ed798eed8d8e4e61975a7c59034caf27f327a986cc2c9f1a354",
+      "passed": 19,
+      "failed": 0,
+      "ignored": 16
+    },
+    "fmt": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log": "final/fmt.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clippy": {
+      "command": "cargo clippy --locked --offline -j 1 --workspace --all-targets --features mtg-desktop/gui -- -D warnings",
+      "exit": 0,
+      "log": "final/clippy.log",
+      "sha256": "2b4334b62c371e6927346fcbc756ad6684a4112bbc704e444f517d1ff75dc8d1"
+    }
+  },
+  "test_binaries": {
+    "m04_attachments": {
+      "path": "/home/aron/Projects/Magic_AI/target/debug/deps/m04_attachments-37b152b3fba87421",
+      "sha256": "0fe162d667525bd5e2ea86b03351e5d72ba5e4cf186fdd9b67d444efb769fb4f"
+    },
+    "m04_attachment_session": {
+      "path": "/home/aron/Projects/Magic_AI/target/debug/deps/m04_attachment_session-823d59451e6f6886",
+      "sha256": "5a63c526491a2eb3a4002bf7bd51b7b2fc83ecbdb0e0d0f011519ce9073569d8"
+    },
+    "m01_live": {
+      "path": "/home/aron/Projects/Magic_AI/target/debug/deps/m01_live-5c75f41f639407c9",
+      "sha256": "bc5db65c042b1ab1493a57536486537291c8db2e73a4ef316f8e9a30163af388"
+    }
+  },
+  "preserved_earlier_attempts": [
+    {
+      "command": "cargo check --locked --offline -j 1 --workspace --all-targets --features mtg-desktop/gui",
+      "exit": 101,
+      "log": "check-01.log",
+      "sha256": "923d1c3c1f627f7a99043be83594c423379973b583ce32e0d608a7933b78a572",
+      "disposition": "Added the new optional source identity to the two existing test literals."
+    },
+    {
+      "command": "cargo test --locked --offline -j 1 -p mtg-replay --test m04_attachments -- --test-threads=1",
+      "exit": 0,
+      "log": "replay-01.log",
+      "sha256": "e28ae7dd9a556d5a34ac7854dc45e67e5f98edb906ed4d342b292927c597cc85",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "command": "cargo test --locked --offline -j 1 -p mtg-runner --test m04_attachment_session --test m04_session --test m01_session --test decision_contract -- --test-threads=1",
+      "exit": 0,
+      "log": "session-01.log",
+      "sha256": "2eabc5c3fd995d0f7935fa9f05aededb8759d6e58b6f0186384ae60bbb7e7a02",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0
+    }
+  ],
+  "qualification": {
+    "fresh_native_comparisons": "pending",
+    "whole_card_and_deck": "pending",
+    "graphical_and_manual_acceptance": "pending"
+  },
+  "build": {
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "concurrent_probe_exit": 1,
+    "release_probe_exit": 0,
+    "log": "final/build-release.log",
+    "sha256": "de7f65f718daa64445265a391b0c1e81f339ee7db6681f59e278943fa643adf9"
+  }
+}

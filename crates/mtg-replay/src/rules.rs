@@ -10,7 +10,7 @@ use mtg_core::{
 };
 use serde::{Deserialize, Serialize};
 
-pub const SCHEMA_VERSION: u32 = 52;
+pub const SCHEMA_VERSION: u32 = 53;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Decision {
@@ -79,6 +79,8 @@ pub struct Checkpoint {
     pub priority_prompt: Option<PriorityPrompt>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub cast_prompts: Vec<CastPrompt>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub fortify_prompts: Vec<mtg_core::game::FortifyPrompt>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub legend_prompt: Option<LegendPrompt>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -133,6 +135,7 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-core/src/game/sacrifice.rs"),
             include_str!("../../mtg-core/src/game/amass.rs"),
             include_str!("../../mtg-core/src/game/equipment.rs"),
+            include_str!("../../mtg-core/src/game/attachments.rs"),
             include_str!("../../mtg-core/src/game/entries.rs"),
             include_str!("../../mtg-core/src/game/entries/replacements.rs"),
             include_str!("../../mtg-core/src/game/draws.rs"),
@@ -288,6 +291,19 @@ fn checkpoint(game: &Game<'_>) -> Result<Checkpoint, String> {
         })
         .transpose()?
         .unwrap_or_default();
+    let fortify_prompts = priority_prompt
+        .as_ref()
+        .map(|p| {
+            p.fortify_sources
+                .iter()
+                .map(|source| {
+                    game.fortify_prompt(p.actor, *source)
+                        .map_err(|e| e.to_string())
+                })
+                .collect::<Result<Vec<_>, _>>()
+        })
+        .transpose()?
+        .unwrap_or_default();
     let activation_prompts = priority_prompt
         .as_ref()
         .map(|p| {
@@ -322,6 +338,7 @@ fn checkpoint(game: &Game<'_>) -> Result<Checkpoint, String> {
         observations: [game.observe(Player::One), game.observe(Player::Two)],
         priority_prompt,
         cast_prompts,
+        fortify_prompts,
         legend_prompt,
         activation_prompts,
         turn_prompt,

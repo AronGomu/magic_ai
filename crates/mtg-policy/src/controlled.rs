@@ -18,6 +18,7 @@ pub enum Prompt<'a> {
     ClassLevel(&'a ClassLevelPrompt),
     TriggerTarget(&'a TriggerTargetPrompt),
     Equip(&'a EquipPrompt),
+    Fortify(&'a FortifyPrompt),
     ArtifactActivation(&'a ArtifactActivationPrompt),
     SacrificeActivation(&'a SacrificeActivationPrompt),
     Triggers(&'a TriggerPrompt),
@@ -39,6 +40,7 @@ pub enum Choice {
     ModeCast { spell: ObjectId, mode: usize },
     ClassSource(ObjectId),
     EquipSource(ObjectId),
+    FortifySource(ObjectId),
     ArtifactSource(ObjectId),
     SacrificeSource(ObjectId),
     Action(Action),
@@ -83,9 +85,10 @@ pub struct ControlledPolicy {
     costs: std::collections::BTreeMap<String, ManaCost>,
     sorceries: std::collections::BTreeSet<String>,
     counters: std::collections::BTreeMap<String, CounterKind>,
-    equip_costs: std::collections::BTreeMap<String, ManaCost>,
+    attachment_costs: std::collections::BTreeMap<String, (CardType, ManaCost)>,
     class_costs: std::collections::BTreeMap<String, Vec<ManaCost>>,
     nonbasic_lands: std::collections::BTreeSet<String>,
+    auras: std::collections::BTreeSet<String>,
     friendly_bounce: std::collections::BTreeSet<String>,
     creature_removal: std::collections::BTreeSet<String>,
 }
@@ -313,7 +316,7 @@ impl ControlledPolicy {
                 );
             }
         }
-        if let Some(cost) = self.pending_equip_cost(view, budget)? {
+        if let Some(cost) = self.pending_attachment_cost(view, budget)? {
             costs.push(cost.clone());
         }
         if let Some(cost) = self.pending_class_cost(view, budget)? {
@@ -383,7 +386,7 @@ impl ControlledPolicy {
             }))
     }
 
-    fn pending_equip_cost<'a>(
+    fn pending_attachment_cost<'a>(
         &'a self,
         view: &View,
         budget: &mut WorkBudget,
@@ -400,14 +403,17 @@ impl ControlledPolicy {
             view.state.public_objects.len() as u64
                 * (view.creatures.len() as u64 + view.named_card_restrictions.len() as u64 + 1),
         )?;
-        if !view.creatures.iter().any(|c| {
+        let has_creature = view.creatures.iter().any(|c| {
             view.state
                 .public_objects
                 .iter()
                 .any(|o| o.id == c.object && o.controller == actor)
-        }) {
-            return Ok(None);
-        }
+        });
+        let has_land = view.characteristics.values().any(|v| {
+            v.zone == mtg_core::Zone::Battlefield
+                && v.controller == actor
+                && v.types.contains(&CardType::Land)
+        });
         Ok(view
             .state
             .public_objects
@@ -423,7 +429,12 @@ impl ControlledPolicy {
                     &view.named_card_restrictions,
                 )
             })
-            .find_map(|o| self.equip_costs.get(&o.card)))
+            .filter_map(|o| self.attachment_costs.get(&o.card))
+            .find_map(|(recipient, cost)| match recipient {
+                CardType::Land if has_land => Some(cost),
+                CardType::Creature if has_creature => Some(cost),
+                _ => None,
+            }))
     }
     pub fn new(definitions: &Definitions) -> Self {
         Self {
@@ -542,6 +553,8 @@ impl ControlledPolicy {
                             | Definition::Class { .. }
                             | Definition::Artifact { .. }
                             | Definition::Equipment { .. }
+                            | Definition::Fortification { .. }
+                            | Definition::Aura { .. }
                             | Definition::Spell {
                                 timing: SpellTiming::Sorcery,
                                 ..
@@ -601,14 +614,22 @@ impl ControlledPolicy {
                     _ => None,
                 })
                 .collect(),
-            equip_costs: definitions
+            attachment_costs: definitions
                 .iter()
                 .filter_map(|(name, d)| match d {
                     Definition::Equipment { equip_cost, .. } => {
-                        Some((name.clone(), equip_cost.clone()))
+                        Some((name.clone(), (CardType::Creature, equip_cost.clone())))
+                    }
+                    Definition::Fortification { fortify_cost, .. } => {
+                        Some((name.clone(), (CardType::Land, fortify_cost.clone())))
                     }
                     _ => None,
                 })
+                .collect(),
+            auras: definitions
+                .iter()
+                .filter(|(_, definition)| matches!(definition, Definition::Aura { .. }))
+                .map(|(name, _)| name.clone())
                 .collect(),
             friendly_bounce: definitions
                 .iter()
@@ -903,16 +924,25 @@ impl ControlledPolicy {
                 }
             }
             Prompt::Resolution(p) => TurnPolicy.resolution(view, p, budget)?,
-            Prompt::Equip(p) => {
+            Prompt::Equip(p) | Prompt::Fortify(p) => {
                 budget.spend(1)?;
                 if p.actor != view.state.actor || p.actor != view.state.priority {
-                    return Err("equip prompt does not match actor observation".into());
+                    return Err("attachment prompt does not match actor observation".into());
                 }
-                let target = *p.targets.first().ok_or("no equip target")?;
-                Action::Equip {
-                    source: p.source,
-                    target,
-                    payment: payment(&p.cost, p.available, budget)?,
+                let target = *p.targets.first().ok_or("no attachment target")?;
+                let payment = payment(&p.cost, p.available, budget)?;
+                if matches!(prompt, Prompt::Fortify(_)) {
+                    Action::Fortify {
+                        source: p.source,
+                        target,
+                        payment,
+                    }
+                } else {
+                    Action::Equip {
+                        source: p.source,
+                        target,
+                        payment,
+                    }
                 }
             }
             Prompt::TargetedCast(p) => {
@@ -924,8 +954,14 @@ impl ControlledPolicy {
                     playable_lookup_work(view)
                         + p.targets.len() as u64 * view.state.public_objects.len() as u64,
                 )?;
-                let allow_friendly = playable_cards(view)
-                    .any(|o| o.id == p.spell && self.friendly_bounce.contains(&o.card));
+                let spell_name = playable_cards(view)
+                    .find(|o| o.id == p.spell)
+                    .map(|o| o.card.as_str());
+                if spell_name.is_some_and(|name| self.auras.contains(name)) {
+                    return Ok(Choice::Action(DamagePolicy.cast(view, p, budget)?));
+                }
+                let allow_friendly =
+                    spell_name.is_some_and(|name| self.friendly_bounce.contains(name));
                 let enemy_target = p.targets.iter().any(|target| {
                     view.state.public_objects.iter().any(|o| {
                         o.zone == mtg_core::Zone::Battlefield
@@ -934,9 +970,6 @@ impl ControlledPolicy {
                     })
                 });
                 let mut filtered = p.clone();
-                let spell_name = playable_cards(view)
-                    .find(|o| o.id == p.spell)
-                    .map(|o| o.card.as_str());
                 filtered.targets.retain(|target| {
                     if spell_name.is_some_and(|name| self.graveyard_exile.contains(name))
                         && !view.state.public_objects.iter().any(|o| {
@@ -1375,6 +1408,17 @@ impl ControlledPolicy {
                         .any(|o| o.id == *source && o.attached_to.is_none())
                     {
                         return Ok(Choice::EquipSource(*source));
+                    }
+                }
+                for source in &p.fortify_sources {
+                    budget.spend(view.state.public_objects.len() as u64)?;
+                    if view
+                        .state
+                        .public_objects
+                        .iter()
+                        .any(|o| o.id == *source && o.attached_to.is_none())
+                    {
+                        return Ok(Choice::FortifySource(*source));
                     }
                 }
                 if !self.pending_costs(view, budget)?.is_empty() {

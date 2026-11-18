@@ -132,6 +132,8 @@ impl<'a> Game<'a> {
                         | Definition::Enchantment { .. }
                         | Definition::Class { .. }
                         | Definition::Equipment { .. }
+                        | Definition::Fortification { .. }
+                        | Definition::Aura { .. }
                         | Definition::Artifact { .. }
                         | Definition::BasicLand { .. }
                         | Definition::ManaLand { .. }

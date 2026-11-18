@@ -45,6 +45,7 @@ pub enum Prompt {
     DividedDamage(DividedDamagePrompt),
     ClassLevel(ClassLevelPrompt),
     Equip(EquipPrompt),
+    Fortify(FortifyPrompt),
     ArtifactActivation(ArtifactActivationPrompt),
     SacrificeActivation(SacrificeActivationPrompt),
     Activation(ActivationPrompt),
@@ -62,6 +63,7 @@ pub enum Query {
     DividedDamage(ObjectId),
     ClassLevel(ObjectId),
     Equip(ObjectId),
+    Fortify(ObjectId),
     ArtifactActivation(ObjectId),
     SacrificeActivation(ObjectId),
     Activation(ObjectId),
@@ -236,6 +238,9 @@ impl<'a> Session<'a> {
             ),
             Query::Equip(id) => {
                 Prompt::Equip(game.equip_prompt(actor, id).map_err(|e| e.to_string())?)
+            }
+            Query::Fortify(id) => {
+                Prompt::Fortify(game.fortify_prompt(actor, id).map_err(|e| e.to_string())?)
             }
             Query::SacrificeActivation(id) => Prompt::SacrificeActivation(
                 game.sacrifice_activation_prompt(actor, id)

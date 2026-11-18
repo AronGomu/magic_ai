@@ -136,7 +136,7 @@ pub(super) fn state_based_actions(
             s.state.objects.remove(&id);
             changed = true;
         }
-        changed |= equipment::prune(defs, s);
+        let detach = attachments::state_based_changes(defs, s, &mut dying);
         let mut lethal = BTreeSet::new();
         for id in s.state.objects.keys().copied() {
             if damageable::zero_counter_sba(defs, s, id) {
@@ -157,11 +157,19 @@ pub(super) fn state_based_actions(
         // still happens even when that permanent also has lethal damage.
         lethal.retain(|id| !dying.contains(id));
         dying.extend(&lethal);
-        if dying.is_empty() {
+        if dying.is_empty() && detach.is_empty() {
             break;
         }
+        // Sample lethal damage and attachment legality on the same battlefield.
         let dying: Vec<_> = dying.into_iter().collect();
-        zones::move_to_graveyard(defs, s, &dying, &lethal)?;
+        if !dying.is_empty() {
+            zones::move_to_graveyard(defs, s, &dying, &lethal)?;
+        }
+        for id in detach {
+            if let Some(object) = s.state.objects.get_mut(&id) {
+                object.attached_to = None;
+            }
+        }
         changed = true;
     }
     s.deathtouch_damage.clear();

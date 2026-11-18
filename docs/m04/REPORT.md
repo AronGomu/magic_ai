@@ -1,5 +1,54 @@
 # M04 source-aware targeting and Equipment
 
+## Aura and Fortification attachment validation
+
+Continuation from `55a920d3`. Aura definitions specify one permanent card type,
+with an optional “you control” requirement. They use the ordinary targeted
+cast, payment and ward paths. The engine checks enchant legality during
+announcement and again on resolution. A legal Aura enters attached under
+the spell controller, with a fresh battlefield identity and its attachment
+in place before entry observers run. An illegal target sends the spell to its
+owner's graveyard through the existing zone-move path.
+
+Fortifications are artifact permanents. Fortify uses the same sorcery-speed
+activation lifecycle as Equip, with land targets the activating player
+controls. Losing that control before resolution prevents attachment. Losing
+it after attachment is legal. The Aura's own “you control” condition continues
+to apply after entry. The protocol exposes Fortify through the normal
+priority prompt, staged query and action. The controlled policy and desktop
+form use the same prompt.
+
+The attachment validator uses current source and recipient characteristics.
+Color and card-type protection apply both when attaching and during
+state-based actions. Shroud, hexproof and ward apply to targeting. During
+the shared state-based loop, an illegal or unattached Aura moves to its owner's
+graveyard. An illegal Equipment or Fortification detaches on the battlefield.
+The existing optional Equipment attachment still uses the untargeted path.
+
+Project-original fixtures cover both seats, exact Aura and Fortify targets,
+protection before Aura resolution, land type loss before Fortify resolution,
+protection gained after both attachments, ward, shroud gained after attachment,
+and recipient control changes. Session exercises both seats through a seeded
+match, compares both views with the direct engine, and checks stale, wrong-seat
+and illegal submissions. Rules recordings use schema 53 and bind Fortify
+prompts, Aura and Fortification definitions, and public attachment state.
+Schema 52 evidence remains pinned to its historical engine. Scenario input
+stays at schema 5.
+
+This slice covers ordinary Aura spells targeting permanents. Aura entry
+outside spell resolution, copying or transforming into an Aura on entry,
+Aura entry replacements that change controller, copy or face, player
+attachments, multiple enchant restrictions, moving or exchanging Auras,
+bestow, Roles, attachment exceptions to protection, reconfigure, and
+ability variants such as multiple Fortify costs remain open. Fortification
+copy templates and Siege back faces remain outside the tested entry slice. Equipment's
+prior activation boundary and the prior targeting, ward and layer-6 gaps
+remain open. Additional Aura and Fortification card abilities and catalogue
+registration are separate work. Native XMage/Forge target comparisons,
+original card translations, whole-card and deck qualification, and graphical
+and manual acceptance remain pending. See the [attachment receipt](attachments-receipt.json)
+for the serial headless evidence and rule and Oracle pins.
+
 ## Card-type protection and fixed ward payments
 
 Continuation from `32095e6f`. Protection can match any supported card type.

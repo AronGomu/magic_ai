@@ -100,6 +100,11 @@ pub fn choose_decision(
             Prompt::Equip(&game.equip_prompt(actor, id).map_err(|e| e.to_string())?),
             budget,
         )?,
+        Choice::FortifySource(id) => policy.choose(
+            &view,
+            Prompt::Fortify(&game.fortify_prompt(actor, id).map_err(|e| e.to_string())?),
+            budget,
+        )?,
         Choice::SacrificeSource(id) => policy.choose(
             &view,
             Prompt::SacrificeActivation(

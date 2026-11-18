@@ -149,6 +149,7 @@ fn color_overlap_controller_and_shroud_matrix() {
                     &d,
                     &g.snapshot,
                     &Source {
+                        object: None,
                         controller: A,
                         qualities: SourceQualities {
                             colors: colors.clone(),
@@ -163,6 +164,7 @@ fn color_overlap_controller_and_shroud_matrix() {
                 &d,
                 &g.snapshot,
                 &Source {
+                    object: None,
                     controller: B,
                     qualities: SourceQualities {
                         colors,
@@ -689,7 +691,13 @@ fn shroud_blocks_targeted_equip_but_does_not_remove_existing_attachments() {
         .state
         .insert("equipment".into(), A, Zone::Battlefield)
         .unwrap();
-    equipment::attach(&d, &mut g.snapshot, equipment, ObjectId(4));
+    attachments::attach(
+        &d,
+        &mut g.snapshot,
+        equipment,
+        ObjectId(4),
+        attachments::Kind::Equipment,
+    );
     grant(
         &mut g.snapshot,
         A,

@@ -8,6 +8,7 @@ pub(in crate::game) struct Entry {
     copy: Option<CopiedFace>,
     pub owner: Player,
     pub controller: Player,
+    pub attached_to: Option<ObjectId>,
     pub tapped: bool,
     pub exiled: bool,
     pub counters: u16,
@@ -28,6 +29,7 @@ impl Entry {
             copy: None,
             owner,
             controller,
+            attached_to: None,
             tapped: false,
             exiled: false,
             counters: 0,
@@ -57,6 +59,7 @@ impl Entry {
         }
         object.controller = self.controller;
         object.token = self.source.is_none();
+        object.attached_to = self.attached_to;
     }
 
     fn effect_key(&self, id: ReplacementId) -> (ReplacementId, Option<String>) {
