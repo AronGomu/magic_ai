@@ -339,3 +339,104 @@ fn host_resumes_a_fetch_entry_before_mandatory_shuffle_without_repaying() {
             .any(|o| o.card == "Islet" && o.tapped && o.zone == Zone::Battlefield)
     );
 }
+
+#[test]
+fn policy_host_orders_then_declines_an_optional_draw_before_mandatory_redirection() {
+    let defs = Definitions::from([
+        (
+            "Archive Gate".into(),
+            Definition::Enchantment {
+                cost: ManaCost::default(),
+                static_abilities: [StaticAbility::MayReplaceDraw {
+                    player: DrawPlayer::Any,
+                    replacement: DrawReplacement::Skip,
+                }]
+                .into(),
+                enter_triggers: vec![],
+                cast_triggers: vec![],
+            },
+        ),
+        (
+            "Archive Rival".into(),
+            Definition::Enchantment {
+                cost: ManaCost::default(),
+                static_abilities: [StaticAbility::ReplaceDraw {
+                    player: DrawPlayer::Opponent,
+                    replacement: DrawReplacement::DrawForController {
+                        except_first_in_own_draw_step: false,
+                    },
+                }]
+                .into(),
+                enter_triggers: vec![],
+                cast_triggers: vec![],
+            },
+        ),
+        (
+            "Request".into(),
+            Definition::Spell {
+                timing: SpellTiming::Instant,
+                cost: ManaCost::default(),
+                instructions: vec![Instruction::Draw { count: 1 }],
+            },
+        ),
+        (
+            "Filed Note".into(),
+            Definition::BasicLand { mana: Mana::Blue },
+        ),
+    ]);
+    let mut game = Game::with_turns(
+        &defs,
+        &Setup {
+            active: A,
+            life: [20; 2],
+            objects: [
+                ("Archive Gate", A, Zone::Battlefield),
+                ("Archive Rival", B, Zone::Battlefield),
+                ("Request", A, Zone::Hand),
+                ("Filed Note", B, Zone::Library),
+            ]
+            .into_iter()
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .collect(),
+        },
+    )
+    .unwrap();
+    game.act(
+        A,
+        &Action::CastSpell {
+            spell: ObjectId(3),
+            payment: [0; 6],
+        },
+    )
+    .unwrap();
+    for _ in 0..2 {
+        game.act(game.decision_actor().unwrap(), &Action::Pass)
+            .unwrap();
+    }
+    let prompt = game.replacement_prompt(A).unwrap().unwrap();
+    let effect = prompt.effects[0].id;
+    let mut bot = GeneralistPolicy::new(&defs);
+    let mut budget = WorkBudget { remaining: 100 };
+    let order = mtg_runner::policy_step(&mut game, &mut bot, &mut budget).unwrap();
+    assert_eq!(order.action, Action::ChooseReplacement { effect });
+    let decline = mtg_runner::policy_step(&mut game, &mut bot, &mut budget).unwrap();
+    assert_eq!(decline.actor, A);
+    assert_eq!(
+        decline.action,
+        Action::ConfirmReplacement {
+            effect,
+            accept: false
+        }
+    );
+    assert!(game.replacement_prompt(B).unwrap().is_none());
+    assert_eq!(game.observe(B).state.own_hand[0].card, "Filed Note");
+    assert!(
+        !serde_json::to_string(&game.observe(A))
+            .unwrap()
+            .contains("Filed Note")
+    );
+}

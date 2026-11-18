@@ -172,16 +172,17 @@ pub(super) fn activate(
     mana: Mana,
 ) -> Result<(), Error> {
     let p = prompt(defs, s, actor, source)?;
-    let damage_source = prevention::Source::object(defs, s, source);
     if !p.choices.contains(&mana) {
         return Err(Error::Choice);
     }
     s.state.objects.get_mut(&source).unwrap().tapped = true;
+    let damage_source =
+        (p.damage_controller > 0).then(|| prevention::Source::object(defs, s, source));
     if p.cost == ManaActivationCost::TapSacrifice {
         zones::move_object(defs, s, source, Zone::Graveyard)?;
     }
     s.mana[actor.index()][mana.index()] += p.amount;
-    if p.damage_controller > 0 {
+    if let Some(damage_source) = damage_source {
         deal_damage(
             defs,
             s,

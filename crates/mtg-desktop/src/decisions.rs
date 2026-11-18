@@ -834,7 +834,11 @@ impl Form {
                         }),
                     );
                 }
-                ui.heading("Choose a replacement effect");
+                ui.heading(if p.confirm {
+                    "Apply the optional replacement?"
+                } else {
+                    "Choose a replacement effect"
+                });
                 match &p.event {
                     ReplacementEvent::Zone {
                         object,
@@ -866,6 +870,31 @@ impl Form {
                             .unwrap_or("the permanent");
                         ui.label(format!("{name} would be destroyed"));
                     }
+                }
+                if p.confirm {
+                    let [effect] = p.effects.as_slice() else {
+                        return None;
+                    };
+                    let description = effect.description.as_deref().unwrap_or("Exile instead");
+                    ui.label(format!("{}: {description}", effect.source_card));
+                    if let Some(intent) = submit(
+                        ui,
+                        "Accept replacement",
+                        Some(Action::ConfirmReplacement {
+                            effect: effect.id,
+                            accept: true,
+                        }),
+                    ) {
+                        return Some(intent);
+                    }
+                    return submit(
+                        ui,
+                        "Decline replacement",
+                        Some(Action::ConfirmReplacement {
+                            effect: effect.id,
+                            accept: false,
+                        }),
+                    );
                 }
                 for effect in &p.effects {
                     let description = effect.description.as_deref().unwrap_or("Exile instead");

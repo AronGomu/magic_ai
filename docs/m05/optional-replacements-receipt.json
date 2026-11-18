@@ -1,0 +1,278 @@
+{
+  "base": "8fcb1e09188d9f9ace70724d341c5f963c22d2bc",
+  "tested_commit": "786b5655788d1d78b9c51410c9f8ba1807968a09",
+  "git_tree": "7ce4729e8850521a80b5888a2e557598ae39a019",
+  "cwd": "/home/aron/.t3/worktrees/Magic_AI/t3-08774459-450a3544600ef202",
+  "local_evidence_root": "/home/aron/Projects/Magic_AI/artifacts/m05/optional-validation-1y8BuX",
+  "recording_schema": 48,
+  "engine_source_hash": "98846c27a54abb01d4a887d195069c9767f030805099c91bde130cd54c338132",
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/aron/Projects/Magic_AI/target",
+    "CARGO_BUILD_JOBS": "1",
+    "QT_QPA_PLATFORM": "offscreen",
+    "MAGIC_M05_MECHANICS_OUTPUT": "/home/aron/Projects/Magic_AI/artifacts/m05/optional-validation-1y8BuX/recordings",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET"
+    ],
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ],
+    "runtime_gui_features": false,
+    "graphical_input": false
+  },
+  "pinned_inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "docs/m05/pins.json": "d782d004f859a708ca0f1691628382d22d3c7ff8b87f42a2191a6e6d4e9c3b20",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+  },
+  "execution_manifest": {
+    "path": "results.json",
+    "sha256": "39ade2c6fafb4c882b2caaf01234ea93bfec4504bfbfeb0df13e0bfe7893c274",
+    "contains": "Exact changed source and per-test executable SHA-256 inventory, environment, commands and results"
+  },
+  "serial_build": {
+    "command": [
+      "flock",
+      "-n",
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "env",
+      "-u",
+      "DISPLAY",
+      "-u",
+      "WAYLAND_DISPLAY",
+      "-u",
+      "WAYLAND_SOCKET",
+      "CARGO_TARGET_DIR=/home/aron/Projects/Magic_AI/target",
+      "CARGO_BUILD_JOBS=1",
+      "QT_QPA_PLATFORM=offscreen",
+      "python",
+      "/home/aron/Projects/Magic_AI/artifacts/m05/optional-validation-1y8BuX/validate.py"
+    ],
+    "validation_script_sha256": "142496ee2459b4ad0907368b069c3b09108e2f82608a9d4f7d1a6c60e42fb2f8",
+    "release_check": {
+      "command": [
+        "flock",
+        "-n",
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "true"
+      ],
+      "exit": 0,
+      "checked_at": "2026-11-18T05:51:51.631195+00:00"
+    }
+  },
+  "checks": {
+    "fmt": {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.64,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "rust-replay": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-core",
+        "-p",
+        "mtg-cards",
+        "-p",
+        "mtg-replay",
+        "-p",
+        "mtg-policy",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "seconds": 117.8,
+      "log_sha256": "9c5b757bec7e60f7ed7295c0fabd92f852fb8e6ddeff52a2c34488e7e72431a7",
+      "passed": 547,
+      "failed": 0,
+      "ignored": 0
+    },
+    "runner": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-runner",
+        "--lib",
+        "--test",
+        "m05_mechanics",
+        "--test",
+        "decision_contract",
+        "--test",
+        "graveyard_replacements",
+        "--test",
+        "draws",
+        "--test",
+        "devour",
+        "--test",
+        "divided",
+        "--test",
+        "mana",
+        "--test",
+        "cantrips",
+        "--test",
+        "price",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "seconds": 43.44,
+      "log_sha256": "5b49ea50c807a652ca092baf622c87dfa6df33433ef78dd9a3d9273857bf10be",
+      "passed": 34,
+      "failed": 0,
+      "ignored": 0
+    },
+    "desktop": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-desktop",
+        "--lib",
+        "--test",
+        "m05_live",
+        "--test",
+        "replay",
+        "--test",
+        "process_shutdown",
+        "--",
+        "--test-threads=1",
+        "--skip",
+        "featured_registered_seventy_five_match_replays_through_the_presentation_interface"
+      ],
+      "exit": 0,
+      "seconds": 85.54,
+      "log_sha256": "4f075bf7a4cdf04f269d3ce8de0cc9e86a30610e22cf2daf29ebdb7e04abfb98",
+      "passed": 24,
+      "failed": 0,
+      "ignored": 16
+    },
+    "clippy": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "seconds": 24.14,
+      "log_sha256": "807b7496cc44302d55d1c0f3b4286a0b16e5bb0247bb08884bdd70bb07d02e80",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "diagnostics": {
+    "preflight": {
+      "command": [
+        "cargo",
+        "check",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--features",
+        "mtg-desktop/gui"
+      ],
+      "exit": 0,
+      "log_sha256": "7080cd70f4af3ad7c3f1a232ac79a83e05bc092c89c22b41c8481707bcdbaa51"
+    },
+    "focused-first": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-replay",
+        "-p",
+        "mtg-runner",
+        "--test",
+        "m05_mechanics",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "log_sha256": "b6e89bd61f2369156b3dbb90e81b129afd28d01cc13bc0a6677704208449a443"
+    },
+    "desktop-first": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "mtg-desktop",
+        "--test",
+        "m05_live",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit": 101,
+      "log_sha256": "5934ef107d0e71a18940b3dc370aa99982b94bb22db4b1fbf80b4849a6d8a459",
+      "failure": "Inherited supervisor replay used Island, absent from the synthetic catalogue. The optional-draw IPC test passed."
+    },
+    "fixture_scope": "Pre-commit worktree checks. Final evidence binds the tested commit."
+  },
+  "recordings_sha256": {
+    "combat-shield-allocation.json": "8b7a249618f301bd7101941df1b5156a9c02082ac514c676cb31b046b6b95fe2",
+    "departed-damage-source-redirect.json": "70233e46604f6342507d1a6052b5bd9e017cfe9dfdddeec333f0727e3bb0b245",
+    "draw-replacement-nested-and-empty.json": "9bbbadd4d781175f7ed64a22ab3da453f3007a93eecf3c6c94a80ead3d61210f",
+    "entry-control-priority-and-devour.json": "bded5216e3be4931c48f7c8e5d9cae4673fd8fc6b337f11c36fd0a7198d712db",
+    "graveyard-return-to-exile.json": "15fc67b5d3258c2d8d10b0ca0cf04e2870cef8304e32f90ace0c34b52a32dc8b",
+    "optional-draw-accept-empty.json": "7f9307585e3d98e3699cce4d0e3456d8d05e32efe37db3ebab9e3db9549da716",
+    "optional-draw-accept-over-redirect.json": "003ee584ecc3aeb93380c5d8c8ad33eea86eb70497e9928d4488bfd7f0a2b82f",
+    "optional-draw-decline-empty-loss.json": "7ba8fb0f7e44dd1bf749d96b41c523b2a72b15a2010e807128dd0f4478cd9ad9",
+    "optional-draw-decline-then-accept.json": "6b5527b3186c18fac9300159aa80b658b1c69ad7fc8b7ef23394bf2e64360f16",
+    "optional-draw-decline-then-redirect.json": "cd94a5604a85e75635824d35c6559005bdfe0f1395023ccb1f1a4012923cc1f1",
+    "put-bounce-and-draw.json": "9b8566a059afac2a841653317cfd3a7aa3a7d810be4fe2647ccb5911b7625a1a",
+    "redirected-counters-bypass.json": "3c8de6427862bcdd4561443d5b8eeee1bf43ebe2a91bf862242a8e2e954861d0",
+    "redirected-counters.json": "b8a39fe9126325a957e820af9f05a8b975e49021bcceac6a85c604b74b2a243b",
+    "redirected-draw-empty-exile.json": "33a266ab154968bb15234118f53e83dbd956cc3d617f126ffa2e8ad20fc87e2d",
+    "redirected-draw-empty-loss.json": "a25ba3cb3218b93e2eb5550591060b20775277a4b14c08b30f8b1e0fe0520390",
+    "redirected-draw-exile-top.json": "4ed0dfd1bc7db8816ee3d5764c30bd4c3b3334ff655f354d9952a0500e2f7bf4",
+    "redirected-indestructible-damage.json": "14369221a3f113dd13a6a8255aa553912fcf2a88e4c4976822cf8ef463442308",
+    "regeneration-choice-and-prohibition.json": "6aca4c9db6e09050f030b22825aeb6e1ddf727acc8201303aa0ba1146b179a7f",
+    "simultaneous-damage-apnap.json": "632d5969264166bc4144437a1b25c293f55121265012531a281d5ad8cb172e50",
+    "simultaneous-token-entry.json": "5b7f2c1d4de7c7c957dab60da2572f29c62fa8a109017978543460536296825d"
+  },
+  "qualification_credit": {
+    "native_comparison": 0,
+    "original_translation": 0,
+    "card": 0,
+    "deck": 0
+  }
+}

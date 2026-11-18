@@ -531,14 +531,19 @@ pub(super) fn assign_damage(
     let assignments = std::mem::take(&mut s.turn.as_mut().unwrap().combat.pending_damage);
     // All sources and keywords are read before SBAs: creatures that die to this
     // damage still deal their assigned damage and still cause lifelink life gain.
-    let sources: Vec<_> = assignments
+    let sources: BTreeMap<_, _> = assignments
         .iter()
-        .map(|assignment| prevention::Source::object(defs, s, assignment.source))
+        .map(|assignment| {
+            (
+                assignment.source,
+                prevention::Source::object(defs, s, assignment.source),
+            )
+        })
         .collect();
     let events: Vec<_> = assignments
         .iter()
-        .zip(&sources)
-        .flat_map(|(assignment, source)| {
+        .flat_map(|assignment| {
+            let source = &sources[&assignment.source];
             assignment.damage.iter().map(|part| prevention::Damage {
                 source,
                 target: part.recipient,
@@ -562,20 +567,8 @@ pub(super) fn assign_damage(
             }
         }
         let source = packets[0].source;
-        let controller = s.state.objects[&source].controller;
-        let lifelink = has_keyword(defs, &s.state, source, Keyword::Lifelink);
-        let deathtouch = has_keyword(defs, &s.state, source, Keyword::Deathtouch);
         for damage in dealt {
-            apply_damage(defs, s, damage.target, damage.amount)?;
-            if let Target::Object(id) = damage.target
-                && deathtouch
-                && creature_stats(defs, &s.state, id).is_some()
-            {
-                s.deathtouch_damage.insert(id);
-            }
-            if lifelink {
-                life::gain(defs, s, controller, damage.amount)?;
-            }
+            prevention::apply_result(defs, s, &sources[&source], damage)?;
             if let Target::Player(player) = damage.target {
                 combat_triggers::detect(defs, s, source, player, damage.amount)?;
             }

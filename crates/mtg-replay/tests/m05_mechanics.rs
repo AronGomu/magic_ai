@@ -171,7 +171,7 @@ impl<'a> Scenario<'a> {
         let bytes = serde_json::to_vec(&recording).unwrap();
         let decoded: Recording = serde_json::from_slice(&bytes).unwrap();
         rules::verify(&decoded, self.defs).unwrap();
-        for schema in [44, 45, 46] {
+        for schema in [44, 45, 46, 47] {
             let mut old = decoded.clone();
             old.schema = schema;
             assert!(
@@ -188,6 +188,8 @@ impl<'a> Scenario<'a> {
         {
             if let ReplacementEvent::DamageShield { damage_shield } = &mut prompt.event {
                 damage_shield.packets[0].amount += 1;
+            } else if prompt.confirm {
+                prompt.confirm = false;
             } else {
                 prompt.effects.reverse();
             }
@@ -1391,4 +1393,288 @@ fn simultaneous_token_entry_choices_use_the_new_controller_and_keep_token_owner(
             .all(|o| o.owner == A && o.controller == B && o.tapped)
     );
     case.verify("simultaneous-token-entry", Progress::Active);
+}
+
+#[test]
+fn optional_draw_consent_is_per_draw_and_keeps_the_top_card_private_until_commit() {
+    let defs = Definitions::from([
+        (
+            "Ledger Prism".into(),
+            enchantment([StaticAbility::MayReplaceDraw {
+                player: DrawPlayer::You,
+                replacement: DrawReplacement::ExileTop,
+            }]),
+        ),
+        (
+            "Review Notes".into(),
+            spell(vec![Instruction::Draw { count: 2 }]),
+        ),
+        (
+            "Sealed Leaf".into(),
+            Definition::BasicLand { mana: Mana::Green },
+        ),
+        (
+            "Sealed Reed".into(),
+            Definition::BasicLand { mana: Mana::Blue },
+        ),
+    ]);
+
+    let mut case = Scenario::new(
+        &defs,
+        A,
+        vec![
+            object("Ledger Prism", A, Zone::Battlefield),
+            object("Review Notes", A, Zone::Hand),
+            object("Sealed Leaf", A, Zone::Library),
+            object("Sealed Reed", A, Zone::Library),
+        ],
+    );
+    case.cast_instructions(2);
+    let prompt = case.prompt(A);
+    assert!(prompt.confirm);
+    assert_eq!(prompt.event, ReplacementEvent::Draw { draw: A });
+    let effect = prompt.effects[0].id;
+    let accept = Action::ConfirmReplacement {
+        effect,
+        accept: true,
+    };
+    let decline = Action::ConfirmReplacement {
+        effect,
+        accept: false,
+    };
+    let before = case.game.snapshot().clone();
+    assert_eq!(case.game.act(B, &decline), Err(Error::Priority));
+    assert_eq!(
+        case.game.act(A, &Action::ChooseReplacement { effect }),
+        Err(Error::Choice)
+    );
+    assert_eq!(
+        case.game.act(
+            A,
+            &Action::ConfirmReplacement {
+                effect: ReplacementId {
+                    ability: 99,
+                    ..effect
+                },
+                accept: true,
+            }
+        ),
+        Err(Error::Choice)
+    );
+    assert_eq!(case.game.snapshot(), &before);
+    for viewer in [A, B] {
+        let serialized = serde_json::to_string(&(case.game.observe(viewer), &prompt)).unwrap();
+        assert!(!serialized.contains("Sealed"));
+    }
+
+    case.act(A, decline);
+    assert_eq!(case.prompt(A), prompt);
+    case.act(A, accept);
+
+    let own = case.game.observe(A);
+    assert_eq!(own.state.own_hand[0].card, "Sealed Leaf");
+    let other = case.game.observe(B);
+    assert_eq!(other.state.hand_sizes, [1, 0]);
+    assert!(
+        other
+            .state
+            .public_objects
+            .iter()
+            .any(|o| o.card == "Sealed Reed" && o.zone == Zone::Exile)
+    );
+    assert!(
+        !serde_json::to_string(&other)
+            .unwrap()
+            .contains("Sealed Leaf")
+    );
+
+    let recording = case.verify("optional-draw-decline-then-accept", Progress::Active);
+    let mut tampered = recording.clone();
+    let response = tampered
+        .case
+        .decisions
+        .iter_mut()
+        .find_map(|d| match &mut d.action {
+            Action::ConfirmReplacement { accept, .. } => Some(accept),
+            _ => None,
+        })
+        .unwrap();
+    *response = true;
+    assert!(rules::verify(&tampered, &defs).is_err());
+}
+
+#[test]
+fn declining_optional_draw_leaves_competing_replacement_and_empty_draw_uses_sba() {
+    let defs = Definitions::from([
+        (
+            "Quiet Lens".into(),
+            enchantment([StaticAbility::MayReplaceDraw {
+                player: DrawPlayer::Any,
+                replacement: DrawReplacement::Skip,
+            }]),
+        ),
+        (
+            "Reroute Lens".into(),
+            enchantment([StaticAbility::ReplaceDraw {
+                player: DrawPlayer::Opponent,
+                replacement: DrawReplacement::DrawForController {
+                    except_first_in_own_draw_step: false,
+                },
+            }]),
+        ),
+        (
+            "Two Tasks".into(),
+            spell(vec![
+                Instruction::Draw { count: 1 },
+                Instruction::GainLife { amount: 2 },
+            ]),
+        ),
+        ("Reserve".into(), Definition::BasicLand { mana: Mana::Red }),
+    ]);
+    for (competing, accept, name, progress) in [
+        (
+            true,
+            false,
+            "optional-draw-decline-then-redirect",
+            Progress::Active,
+        ),
+        (
+            true,
+            true,
+            "optional-draw-accept-over-redirect",
+            Progress::Active,
+        ),
+        (
+            false,
+            false,
+            "optional-draw-decline-empty-loss",
+            Progress::Winner(B),
+        ),
+        (false, true, "optional-draw-accept-empty", Progress::Active),
+    ] {
+        let mut objects = vec![
+            object("Quiet Lens", A, Zone::Battlefield),
+            object("Two Tasks", A, Zone::Hand),
+            object("Reserve", B, Zone::Library),
+        ];
+        if competing {
+            objects.push(object("Reroute Lens", B, Zone::Battlefield));
+        }
+        let mut case = Scenario::new(&defs, A, objects);
+        case.cast_instructions(2);
+        let prompt = case.prompt(A);
+        let effect = prompt.effects[0].id;
+        let action = Action::ConfirmReplacement { effect, accept };
+        if competing {
+            assert_eq!(prompt.effects.len(), 2);
+            assert!(!prompt.confirm);
+            assert_eq!(case.game.act(A, &action), Err(Error::Choice));
+            case.choose(&prompt, effect);
+        }
+        assert!(case.prompt(A).confirm);
+        assert_eq!(case.game.observe(A).progress, Progress::Active);
+        case.act(A, action);
+        let view = case.game.observe(B);
+        assert_eq!(view.state.life, [22, 20]);
+        assert_eq!(
+            view.state.hand_sizes,
+            [0, usize::from(competing && !accept)]
+        );
+        case.verify(name, progress);
+    }
+}
+
+#[test]
+fn departed_ability_source_keeps_controller_and_damage_traits_through_redirection() {
+    let victim = Target::Object(ObjectId(2));
+    let mut source = creature(CreatureAbilities {
+        static_abilities: [StaticAbility::ThisDamageCantBePrevented].into(),
+        ..Default::default()
+    });
+    let Definition::Creature { keywords, .. } = &mut source else {
+        unreachable!()
+    };
+    keywords.insert(Keyword::Deathtouch);
+    let sigil = Definition::Equipment {
+        cost: ManaCost::default(),
+        equip_cost: ManaCost::default(),
+        power: 0,
+        toughness: 0,
+        keywords: [Keyword::Lifelink].into(),
+        cast_triggers: vec![],
+    };
+    let mut defs = Definitions::from([
+        ("Briar Relay".into(), source),
+        (
+            "Granite Screen".into(),
+            creature(CreatureAbilities {
+                static_abilities: [StaticAbility::PreventDamageToThis { amount: 4 }].into(),
+                ..Default::default()
+            }),
+        ),
+        (
+            "Prism Ward".into(),
+            spell(vec![redirect(Target::Player(B), victim), shield(victim, 3)]),
+        ),
+        ("Feed Sigil".into(), sigil),
+    ]);
+    defs.set_sacrifice_ability(
+        "Briar Relay",
+        SacrificeAbility {
+            tap: false,
+            sacrifice_source: true,
+            cost: ManaCost::default(),
+            subtype: String::new(),
+            instructions: vec![Instruction::Damage {
+                target: Target::Player(B),
+                amount: 1,
+            }],
+        },
+    )
+    .unwrap();
+    let mut case = Scenario::new(
+        &defs,
+        A,
+        vec![
+            object("Briar Relay", A, Zone::Battlefield),
+            object("Granite Screen", B, Zone::Battlefield),
+            object("Prism Ward", A, Zone::Hand),
+            object("Feed Sigil", A, Zone::Battlefield),
+        ],
+    );
+    case.cast_instructions(3);
+    case.act(
+        A,
+        Action::Equip {
+            source: ObjectId(4),
+            target: ObjectId(1),
+            payment: [0; 6],
+        },
+    );
+    case.resolve();
+    case.act(
+        A,
+        Action::ActivateSacrifice {
+            source: ObjectId(1),
+            sacrifice: ObjectId(1),
+            payment: [0; 6],
+        },
+    );
+    let view = case.game.observe(A);
+    assert!(
+        view.state
+            .public_objects
+            .iter()
+            .any(|o| o.card == "Briar Relay" && o.zone == Zone::Graveyard)
+    );
+    case.resolve();
+    let view = case.game.observe(A);
+    assert_eq!(view.state.life, [21, 20]);
+    assert!(
+        view.state
+            .public_objects
+            .iter()
+            .any(|o| o.card == "Granite Screen" && o.zone == Zone::Graveyard)
+    );
+    case.verify("departed-damage-source-redirect", Progress::Active);
 }

@@ -498,6 +498,8 @@ pub struct Snapshot {
     damage_prevention: Vec<DamagePrevention>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     damage_replacements: Vec<DamageReplacement>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    departed_damage_sources: BTreeMap<ObjectId, prevention::Source>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     regeneration_shields: Vec<RegenerationShield>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
@@ -608,6 +610,10 @@ pub enum Action {
     },
     ChooseReplacement {
         effect: ReplacementId,
+    },
+    ConfirmReplacement {
+        effect: ReplacementId,
+        accept: bool,
     },
     AllocateDamageShield {
         amounts: Vec<u32>,
@@ -900,6 +906,7 @@ impl<'a> Game<'a> {
             snapshot: Snapshot {
                 damage_prevention: vec![],
                 damage_replacements: vec![],
+                departed_damage_sources: BTreeMap::new(),
                 regeneration_shields: vec![],
                 loyalty_used: BTreeSet::new(),
                 battle_protectors: BTreeMap::new(),
@@ -1222,6 +1229,7 @@ impl<'a> Game<'a> {
                 target,
             } => loyalty::activate(self.definitions, s, actor, *source, *ability, *target)?,
             Action::ChooseReplacement { .. }
+            | Action::ConfirmReplacement { .. }
             | Action::AllocateDamageShield { .. }
             | Action::BeginOnBattlefield { .. } => {
                 return Err(Error::Choice);
@@ -1962,10 +1970,8 @@ fn deal_damage_batch(
     events: &[prevention::Damage<'_>],
 ) -> Result<Vec<DamageEvent>, Error> {
     let results = prevention::plan(defs, s, events)?;
-    for result in &results {
-        if result.amount > 0 {
-            apply_damage(defs, s, result.target, result.amount)?;
-        }
+    for (result, event) in results.iter().zip(events) {
+        prevention::apply_result(defs, s, event.source, *result)?;
     }
     Ok(results)
 }

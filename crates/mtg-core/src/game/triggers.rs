@@ -187,6 +187,8 @@ mod suppression_tests {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum StaticAbility {
     DamageCantBePrevented,
+    /// Damage dealt by this permanent can't be prevented.
+    ThisDamageCantBePrevented,
     /// Prevent damage to this permanent from sources of the specified colors.
     PreventDamageFromColor(Color),
     /// Prevent this much of each damage event dealt to this permanent.
@@ -195,6 +197,11 @@ pub enum StaticAbility {
     },
     DoubleDamage,
     ReplaceDraw {
+        player: DrawPlayer,
+        replacement: DrawReplacement,
+    },
+    /// The player who would draw may apply this replacement.
+    MayReplaceDraw {
         player: DrawPlayer,
         replacement: DrawReplacement,
     },

@@ -404,7 +404,7 @@ enum Pending {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub(super) struct Resolution {
-    spell: Spell,
+    pub(super) spell: Spell,
     instructions: VecDeque<Instruction>,
     pending: Option<Pending>,
 }

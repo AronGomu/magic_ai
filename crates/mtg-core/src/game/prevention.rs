@@ -69,15 +69,31 @@ pub(super) fn prepare(
     })
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub(super) struct Source {
     object: ObjectId,
     colors: BTreeSet<Color>,
+    controller: Player,
+    lifelink: bool,
+    deathtouch: bool,
+    unpreventable: bool,
 }
 impl Source {
     pub(super) fn object(defs: &Definitions, s: &Snapshot, id: ObjectId) -> Self {
+        let object = &s.state.objects[&id];
         Self {
             object: id,
             colors: continuous::colors(defs, &s.state, id),
+            controller: object.controller,
+            lifelink: combat::has_keyword(defs, &s.state, id, Keyword::Lifelink),
+            deathtouch: combat::has_keyword(defs, &s.state, id, Keyword::Deathtouch),
+            unpreventable: object.zone == Zone::Battlefield
+                && continuous::printed_abilities(defs, &s.state, id)
+                && defs[&object.card]
+                    .static_abilities()
+                    .is_some_and(|abilities| {
+                        abilities.contains(&StaticAbility::ThisDamageCantBePrevented)
+                    }),
         }
     }
     pub(super) fn spell(defs: &Definitions, s: &Snapshot, spell: &Spell) -> Self {
@@ -85,26 +101,66 @@ impl Source {
         if s.state.objects.contains_key(&id) {
             return Self::object(defs, s, id);
         }
-        // Printed fallback for departed ability sources. Full LKI continuous
-        // colors are deliberately not claimed by this bounded implementation.
+        if let Some(source) = s.departed_damage_sources.get(&id) {
+            return source.clone();
+        }
+        // Printed color fallback for sources outside the battlefield LKI path.
         let card = match &spell.kind {
             SpellKind::Ability { source_card, .. }
             | SpellKind::TargetedAbility { source_card, .. }
             | SpellKind::TriggeredAbility { source_card, .. }
             | SpellKind::TargetedTrigger { source_card, .. }
-            | SpellKind::PendingTargetedTrigger { source_card, .. } => source_card,
-            _ => {
-                return Self {
-                    object: id,
-                    colors: BTreeSet::new(),
-                };
-            }
+            | SpellKind::PendingTargetedTrigger { source_card, .. } => Some(source_card),
+            _ => None,
         };
         Self {
             object: id,
-            colors: defs.colors(card),
+            colors: card.map_or_else(BTreeSet::new, |card| defs.colors(card)),
+            controller: spell.controller,
+            lifelink: false,
+            deathtouch: false,
+            unpreventable: false,
         }
     }
+}
+
+pub(super) fn retain_departed_sources(s: &mut Snapshot) {
+    if s.departed_damage_sources.is_empty() {
+        return;
+    }
+    let referenced: BTreeSet<_> = s
+        .stack
+        .iter()
+        .chain(&s.waiting_triggers)
+        .chain(&s.ordered_triggers)
+        .chain(s.resolving.iter().map(|r| &r.spell))
+        .filter_map(|spell| spell.kind.source())
+        .chain(s.delayed_triggers.iter().map(|trigger| trigger.source))
+        .collect();
+    s.departed_damage_sources
+        .retain(|id, _| referenced.contains(id));
+}
+
+pub(super) fn apply_result(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    source: &Source,
+    damage: DamageEvent,
+) -> Result<(), Error> {
+    if damage.amount == 0 {
+        return Ok(());
+    }
+    apply_damage(defs, s, damage.target, damage.amount)?;
+    if source.deathtouch
+        && let Target::Object(id) = damage.target
+        && creature_stats(defs, &s.state, id).is_some()
+    {
+        s.deathtouch_damage.insert(id);
+    }
+    if source.lifelink {
+        life::gain(defs, s, source.controller, damage.amount)?;
+    }
+    Ok(())
 }
 pub(super) struct Damage<'a> {
     pub source: &'a Source,
@@ -130,6 +186,7 @@ struct Packet<'a> {
     source: &'a Source,
     damage: DamageEvent,
     used: BTreeSet<ReplacementId>,
+    unpreventable: bool,
 }
 
 impl Packet<'_> {
@@ -145,7 +202,6 @@ impl Packet<'_> {
         defs: &Definitions,
         s: &Snapshot,
         temporary: &[DamageReplacement],
-        bypass: bool,
     ) -> Vec<Candidate> {
         let mut candidates = Vec::new();
         let mut add = |id, card: &str, description, adjustment| {
@@ -162,7 +218,7 @@ impl Packet<'_> {
                     add(id, &object.card, "Double damage".into(), Adjustment::Double);
                 }
                 StaticAbility::PreventDamageFromColor(color)
-                    if !bypass
+                    if !self.unpreventable
                         && self.damage.target == Target::Object(object.id)
                         && self.source.colors.contains(&color) =>
                 {
@@ -174,7 +230,9 @@ impl Packet<'_> {
                     );
                 }
                 StaticAbility::PreventDamageToThis { amount }
-                    if !bypass && amount > 0 && self.damage.target == Target::Object(object.id) =>
+                    if !self.unpreventable
+                        && amount > 0
+                        && self.damage.target == Target::Object(object.id) =>
                 {
                     add(
                         id,
@@ -186,7 +244,9 @@ impl Packet<'_> {
                 _ => {}
             }
         }
-        if !bypass && let Target::Object(target) = self.damage.target {
+        if !self.unpreventable
+            && let Target::Object(target) = self.damage.target
+        {
             for (ability, effect) in s.damage_prevention.iter().enumerate() {
                 if effect.target == self.damage.target && self.matches(&effect.from_colors) {
                     add(
@@ -210,7 +270,7 @@ impl Packet<'_> {
                 DamageReplacementKind::Shield {
                     remaining,
                     from_colors,
-                } if !bypass && *remaining > 0 && self.matches(from_colors) => (
+                } if !self.unpreventable && *remaining > 0 && self.matches(from_colors) => (
                     format!("Prevent up to {remaining} damage"),
                     Adjustment::Shield(index),
                 ),
@@ -253,6 +313,8 @@ pub(super) fn plan(
     s: &mut Snapshot,
     events: &[Damage<'_>],
 ) -> Result<Vec<DamageEvent>, Error> {
+    let bypass = zones::static_replacements(defs, s)
+        .any(|(_, _, rule)| rule == StaticAbility::DamageCantBePrevented);
     let mut packets = Vec::with_capacity(events.len());
     for event in events {
         if event.amount > 0 && !legal_target(defs, &s.state, event.target) {
@@ -266,15 +328,14 @@ pub(super) fn plan(
                 amount: event.amount,
             },
             used: BTreeSet::new(),
+            unpreventable: bypass || event.source.unpreventable,
         });
     }
 
-    let bypass = zones::static_replacements(defs, s)
-        .any(|(_, _, rule)| rule == StaticAbility::DamageCantBePrevented);
     // Spending is staged with the packets. A suspended plan publishes no damage
     // and spends no shield, and the journal replays the whole plan on resume.
     let mut temporary = s.damage_replacements.clone();
-    while let Some((actor, choices)) = next_choices(defs, s, &packets, &temporary, bypass) {
+    while let Some((actor, choices)) = next_choices(defs, s, &packets, &temporary) {
         let (index, chosen) = choose(s, actor, &packets, choices)?;
         let id = chosen.option.id;
         if let Adjustment::Shield(shield) = chosen.adjustment {
@@ -315,7 +376,6 @@ fn next_choices(
     s: &Snapshot,
     packets: &[Packet<'_>],
     temporary: &[DamageReplacement],
-    bypass: bool,
 ) -> Option<(Player, Vec<(usize, Candidate)>)> {
     for actor in [s.active, s.active.opponent()] {
         let choices = packets
@@ -323,7 +383,7 @@ fn next_choices(
             .enumerate()
             .filter(|(_, packet)| packet.damage.amount > 0 && packet.actor(s) == actor)
             .filter_map(|(index, packet)| {
-                let candidates = packet.candidates(defs, s, temporary, bypass);
+                let candidates = packet.candidates(defs, s, temporary);
                 (!candidates.is_empty()).then_some((index, candidates))
             });
         let mut choices = choices;
@@ -334,14 +394,12 @@ fn next_choices(
         // competes with other effects, the actor can order those effects on
         // any of their packets before applying the shield.
         let mut groups = vec![first];
-        if !bypass
-            && temporary.iter().any(|effect| {
-                matches!(
-                    effect.kind,
-                    DamageReplacementKind::Shield { remaining: 1.., .. }
-                )
-            })
-        {
+        if temporary.iter().any(|effect| {
+            matches!(
+                effect.kind,
+                DamageReplacementKind::Shield { remaining: 1.., .. }
+            )
+        }) {
             groups.extend(choices);
             if !groups.iter().any(|(_, candidates)| {
                 candidates
@@ -435,6 +493,7 @@ fn spend_shield(
         .iter_mut()
         .filter(|packet| {
             packet.damage.amount > 0
+                && !packet.unpreventable
                 && packet.damage.target == shield.target
                 && !packet.used.contains(&option.id)
                 && packet.matches(from_colors)
@@ -474,6 +533,77 @@ fn spend_shield(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn finite_shield_covers_only_preventable_packets_in_a_simultaneous_batch() {
+        let defs =
+            Definitions::from([("signal".into(), Definition::BasicLand { mana: Mana::Red })]);
+        let actor = Player::One;
+        let mut game = Game::with_turns(
+            &defs,
+            &Setup {
+                active: actor,
+                life: [20; 2],
+                objects: (0..3)
+                    .map(|_| SetupObject {
+                        card: "signal".into(),
+                        owner: actor,
+                        zone: Zone::Battlefield,
+                    })
+                    .collect(),
+            },
+        )
+        .unwrap();
+        let target = Target::Player(actor);
+        let mut sources = [1, 2, 3].map(|id| Source::object(&defs, &game.snapshot, ObjectId(id)));
+        sources[0].unpreventable = true;
+        let events = sources.each_ref().map(|source| Damage {
+            source,
+            target,
+            amount: 2,
+        });
+        game.snapshot.damage_replacements.push(DamageReplacement {
+            target,
+            source: ObjectId(1),
+            source_card: "signal".into(),
+            kind: DamageReplacementKind::Shield {
+                remaining: 3,
+                from_colors: None,
+            },
+        });
+        let Err(Error::ReplacementRequired(prompt)) = plan(&defs, &mut game.snapshot, &events)
+        else {
+            panic!("the shield must ask how to split among the two preventable packets");
+        };
+        let ReplacementEvent::DamageShield { damage_shield } = &prompt.event else {
+            panic!("expected a shield allocation");
+        };
+        assert_eq!(damage_shield.amount, 3);
+        assert_eq!(
+            damage_shield
+                .packets
+                .iter()
+                .map(|packet| packet.source)
+                .collect::<Vec<_>>(),
+            [ObjectId(2), ObjectId(3)]
+        );
+        game.snapshot
+            .zone_decisions
+            .push_back(zones::Decision::DamageShield {
+                prompt: *prompt,
+                amounts: vec![2, 1],
+            });
+        let results = deal_damage_batch(&defs, &mut game.snapshot, &events).unwrap();
+        assert_eq!(
+            results
+                .into_iter()
+                .map(|result| result.amount)
+                .collect::<Vec<_>>(),
+            [2, 0, 1]
+        );
+        assert!(game.snapshot.damage_replacements.is_empty());
+        assert_eq!(game.snapshot.state.life, [17, 20]);
+    }
 
     #[test]
     fn a_redirection_cycle_applies_each_effect_only_once() {
