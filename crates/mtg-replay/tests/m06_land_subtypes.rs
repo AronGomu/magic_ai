@@ -655,3 +655,6 @@ fn type_dependencies_include_new_lands_and_disable_a_land_static_ability_before_
     );
     s.replay(&defs, "land-type-dependency-and-restoration", [20, 20]);
 }
+
+#[path = "common/m06_land_native.rs"]
+mod native;

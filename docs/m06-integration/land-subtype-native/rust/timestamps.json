@@ -1,0 +1,67 @@
+{
+  "daze_after_targeted": [
+    "Island",
+    "Wasteland"
+  ],
+  "daze_during_global": [
+    "Island"
+  ],
+  "daze_restored": [
+    "Island",
+    "Volcanic Island"
+  ],
+  "initial": [
+    "-|C|destroy",
+    "Island,Mountain|RU|-",
+    "Island|U|basic",
+    "Mountain|R|basic"
+  ],
+  "later_add": [
+    "Forest,Island,Mountain,Plains,Swamp|BGRUW|-",
+    "Forest,Island,Mountain,Plains,Swamp|BGRUW|-",
+    "Forest,Island,Mountain,Plains,Swamp|BGRUW|basic",
+    "Forest,Island,Mountain,Plains,Swamp|BGRUW|basic"
+  ],
+  "later_global": [
+    "Mountain|R|-",
+    "Mountain|R|-",
+    "Island|U|basic",
+    "Mountain|R|basic"
+  ],
+  "later_targeted": [
+    "Island|U|-",
+    "Mountain|R|-",
+    "Island|U|basic",
+    "Mountain|R|basic"
+  ],
+  "multi_set": [
+    "Forest,Mountain,Plains|GRW|-",
+    "Island,Mountain|RU|-",
+    "Island|U|basic",
+    "Mountain|R|basic"
+  ],
+  "restored": [
+    "-|C|destroy",
+    "Island,Mountain|RU|-",
+    "Island|U|basic",
+    "Mountain|R|basic"
+  ],
+  "without_add": [
+    "Island|U|-",
+    "Mountain|R|-",
+    "Island|U|basic",
+    "Mountain|R|basic"
+  ],
+  "without_global": [
+    "Forest,Mountain,Plains|GRW|-",
+    "Island,Mountain|RU|-",
+    "Island|U|basic",
+    "Mountain|R|basic"
+  ],
+  "without_targeted": [
+    "Mountain|R|-",
+    "Mountain|R|-",
+    "Island|U|basic",
+    "Mountain|R|basic"
+  ]
+}

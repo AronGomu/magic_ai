@@ -1,0 +1,61 @@
+{
+  "checkpoints": {
+    "rust": {
+      "matched": 25,
+      "discrepancies": 0
+    },
+    "xmage": {
+      "matched": 24,
+      "discrepancies": 1
+    },
+    "forge": {
+      "matched": 23,
+      "discrepancies": 2
+    }
+  },
+  "differences": [
+    {
+      "engine": "xmage",
+      "case": "consumers",
+      "checkpoint": "entry",
+      "expected": [
+        false,
+        false
+      ],
+      "observed": [
+        true,
+        false
+      ]
+    },
+    {
+      "engine": "forge",
+      "case": "dependency",
+      "checkpoint": "new_land_in_set",
+      "expected": [
+        "Mountain|R|-",
+        "Island|U|basic",
+        "Mountain|R|-"
+      ],
+      "observed": [
+        "Mountain|R|-",
+        "Island|U|basic",
+        "Forest|G|-"
+      ]
+    },
+    {
+      "engine": "forge",
+      "case": "dependency",
+      "checkpoint": "restored",
+      "expected": [
+        "Swamp|B|-",
+        "Island,Swamp|BU|basic",
+        "Forest,Swamp|BG|-"
+      ],
+      "observed": [
+        "Swamp|B|-",
+        "Island,Swamp|BU|basic",
+        "Forest|G|-"
+      ]
+    }
+  ]
+}

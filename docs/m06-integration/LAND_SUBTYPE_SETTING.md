@@ -51,3 +51,7 @@ All build and test commands for this worktree exited before the final ownership 
 - An independent native comparison still needs matching subtype-setting scripts and pinned XMage/Forge runs for overwrite/addition, dependency and timestamp order, ability restoration, and fetch-entry replacement. The retained Blood Moon methods in the basic lands report are companion evidence.
 - The new subtype-setting scenarios are exercised through ordinary `Game` and rules replay, including the public priority, target, mana and resolution query routes used by Session. A subtype-setting development Session match and its live form round trips remain unmeasured. The existing basic-land Session evidence covers the unchanged shared API.
 - Wider M06 work retains the [remaining matrix](REPORT.md#remaining-matrix--not-full-closure), including simultaneous timestamp choice/APNAP, general layer 1/7a and text effects, broader predicates/dependencies and mixed lifecycle cases, arbitrary granted or prohibited abilities, and a prompt contract for simultaneous distinct nonstandard mana abilities. Production Oracle registration and whole-card, deck and release qualification remain separate gates. Historical fixtures, catalogue rows and receipts are preserved.
+
+## Pinned comparison follow-up
+
+See [the native subtype-setting validation](LAND_SUBTYPE_NATIVE.md) for the comparison and the current disposition of the native gate above.

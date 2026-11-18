@@ -1,0 +1,45 @@
+{
+  "fetch_paid": [
+    19,
+    1
+  ],
+  "during_global": [
+    "Mountain|R|-",
+    "Mountain|R|-",
+    "Mountain|R|-"
+  ],
+  "search_candidates": [
+    "Island",
+    "Mountain",
+    "Thundering Falls",
+    "Volcanic Island"
+  ],
+  "shuffle_calls": [
+    1
+  ],
+  "entry": [
+    true,
+    false
+  ],
+  "price_life": [
+    11,
+    18
+  ],
+  "restored": [
+    "-|C|destroy",
+    "-|none|fetch",
+    "Island,Mountain|RU|-",
+    "Island,Mountain|RU|-"
+  ],
+  "wasteland_targets": [
+    "Scalding Tarn",
+    "Thundering Falls",
+    "Volcanic Island",
+    "Volcanic Island",
+    "Wasteland"
+  ],
+  "resolved": [
+    true,
+    true
+  ]
+}
