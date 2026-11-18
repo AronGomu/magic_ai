@@ -5,7 +5,7 @@ use super::*;
 pub(in crate::game) struct Entry {
     pub source: Option<ObjectId>,
     pub face: String,
-    copy: Option<CopiedFace>,
+    copy: Option<permanent_copy::CopiedPermanent>,
     pub owner: Player,
     pub controller: Player,
     pub attached_to: Option<ObjectId>,
@@ -14,11 +14,6 @@ pub(in crate::game) struct Entry {
     pub counters: u16,
     done: bool,
     applied: BTreeSet<(ReplacementId, Option<String>)>,
-}
-
-struct CopiedFace {
-    name: String,
-    back: bool,
 }
 
 impl Entry {
@@ -53,9 +48,7 @@ impl Entry {
         }
         let object = state.objects.get_mut(&id).unwrap();
         if let Some(copy) = &self.copy {
-            object.uncopied_face = Some(self.face.clone());
-            object.card.clone_from(&copy.name);
-            object.copies_back_face = copy.back;
+            copy.apply(object);
         }
         object.controller = self.controller;
         object.token = self.source.is_none();
@@ -170,11 +163,11 @@ pub(super) fn plan(
                 if let Some(template) =
                     zones::choose_entry_copy(s, entry.controller, event, option)?
                 {
-                    let faces = s.state.object_faces(template).unwrap();
-                    entry.copy = Some(CopiedFace {
-                        name: faces.effective.into(),
-                        back: faces.effective_back_face(),
-                    });
+                    entry.copy = Some(permanent_copy::CopiedPermanent::capture(
+                        &s.state,
+                        template,
+                        PermanentCopyEffect::Entry(chosen),
+                    ));
                 }
             }
             Change::BackFace(face) => entry.face = face,
@@ -196,20 +189,7 @@ fn copy_templates(defs: &Definitions, s: &Snapshot, template_type: CardType) -> 
     s.state
         .objects
         .values()
-        .filter(|o| {
-            o.zone == Zone::Battlefield
-                && matches!(
-                    s.state.faces(o).definition(defs),
-                    Definition::Creature { .. }
-                        | Definition::CreatureFixture { .. }
-                        | Definition::TokenCreature { .. }
-                        | Definition::Artifact { .. }
-                        | Definition::Enchantment { .. }
-                        | Definition::Equipment { .. }
-                )
-                && !s.state.faces(o).definition(defs).chooses_card_name()
-                && continuous::types(defs, &s.state, o.id).contains(&template_type)
-        })
+        .filter(|o| permanent_copy::template(defs, s, o.id, Some(template_type)))
         .map(|o| o.id)
         .collect()
 }
@@ -422,9 +402,23 @@ mod tests {
                 Player::One,
                 Player::Two,
             );
-            entry.copy = template.map(|(name, back)| CopiedFace {
-                name: name.into(),
-                back,
+            entry.copy = template.map(|(name, back)| {
+                let original = if back { "Highwater Lock" } else { name };
+                let template = state
+                    .insert(original.into(), Player::One, Zone::Battlefield)
+                    .unwrap();
+                if back {
+                    state.set_back_face(template, name);
+                }
+                permanent_copy::CopiedPermanent::capture(
+                    &state,
+                    template,
+                    PermanentCopyEffect::Entry(ReplacementId {
+                        source: id,
+                        ability: 0,
+                        temporary: false,
+                    }),
+                )
             });
             entry.apply(&mut state, id);
             let faces = state.object_faces(id).unwrap();

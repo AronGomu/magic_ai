@@ -620,6 +620,7 @@ impl<'a> Game<'a> {
                 id: *id,
                 uncopied_face: o.uncopied_face.clone(),
                 copies_back_face: o.copies_back_face,
+                permanent_copy: o.permanent_copy,
                 card: o.card.clone(),
                 owner: o.owner,
                 controller: o.controller,
