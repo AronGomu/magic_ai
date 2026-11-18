@@ -98,6 +98,7 @@ pub(super) fn activate(
 ) -> Result<(), Error> {
     let a = validate(defs, s, actor, source, index, target)?.clone();
     let source_card = s.state.objects[&source].card.clone();
+    let wards = targeting::wards(defs, s, actor, target);
     pay_loyalty_cost(defs, &mut s.state, source, a.delta)?;
     let object = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
@@ -115,11 +116,15 @@ pub(super) fn activate(
         },
     };
     s.loyalty_used.insert(source);
-    s.stack.push(Spell {
-        object,
-        controller: actor,
-        kind,
-    });
+    targeting::stack(
+        s,
+        Spell {
+            object,
+            controller: actor,
+            kind,
+        },
+        wards,
+    )?;
     s.passes = 0;
     state_based_actions(defs, s)?;
     Ok(())

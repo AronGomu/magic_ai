@@ -13,8 +13,7 @@ pub enum PhaseAbility {
     DamageController {
         amount: u16,
     },
-    /// Targets the sole opponent in the supported two-player game. Player
-    /// hexproof/protection and multiplayer target sets are not modeled.
+    /// Targets the sole opponent in the supported two-player game.
     RandomOpponentGainsControl,
 }
 

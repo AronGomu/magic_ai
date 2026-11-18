@@ -288,6 +288,17 @@ pub(super) fn block_prompt(defs: &Definitions, s: &Snapshot) -> BlockPrompt {
             {
                 continue;
             }
+            if targeting::protections(
+                defs,
+                s,
+                Target::Object(*attacker),
+                &continuous::colors(defs, &s.state, blocker.id),
+            )
+            .next()
+            .is_some()
+            {
+                continue;
+            }
             if continuous::printed_abilities(defs, &s.state, blocker.id)
                 && defs[&blocker.card]
                     .static_abilities()

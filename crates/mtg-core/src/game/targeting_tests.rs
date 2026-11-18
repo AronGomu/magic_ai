@@ -872,3 +872,6 @@ fn permanent_hexproof_does_not_protect_its_stack_ability_or_turn_it_into_a_spell
 
 #[path = "targeting_shared_native_tests.rs"]
 mod shared_native;
+
+#[path = "targeting_tests/m04.rs"]
+mod m04;

@@ -123,7 +123,7 @@ impl Definitions {
             .unwrap_or_default()
     }
 
-    /// Printed hexproof/shroud of a permanent, not a continuous aura to future objects.
+    /// Printed targeting abilities of a permanent, not a continuous aura to future objects.
     pub fn set_targeting_restrictions(
         &mut self,
         name: &str,

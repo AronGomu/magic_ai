@@ -85,6 +85,7 @@ pub(super) fn cast(
     ) {
         return Err(Error::Target);
     }
+    let wards = targeting::wards(defs, s, actor, [target]);
     let card = object.card.clone();
     let base = permissions::mana_cost(s, actor, id, cost);
     let cost = total_cost(&base, replicate, times)?;
@@ -103,7 +104,7 @@ pub(super) fn cast(
             replicate_count: times,
         },
     };
-    s.stack.push(spell.clone());
+    targeting::stack(s, spell.clone(), wards)?;
     triggers::spell_cast(defs, s, actor, object)?;
     if times > 0 {
         triggers::queue(
@@ -140,7 +141,7 @@ pub(super) fn copy(
     card: &str,
     new_target: Option<Target>,
 ) -> Result<(), Error> {
-    let (effect, _) = target(original)?;
+    let (effect, old_target) = target(original)?;
     if let Some(target) = new_target
         && !spell_target(
             defs,
@@ -152,6 +153,7 @@ pub(super) fn copy(
     {
         return Err(Error::Target);
     }
+    let wards = targeting::wards(defs, s, actor, [new_target.unwrap_or(old_target)]);
     let mut kind = original.kind.clone();
     if let (SpellKind::ReplicatedTargeted { target, .. }, Some(new)) = (&mut kind, new_target) {
         *target = new;
@@ -163,12 +165,15 @@ pub(super) fn copy(
         .insert(card.into(), actor, Zone::Stack)
         .map_err(|_| Error::Capacity)?;
     s.state.objects.get_mut(&object).unwrap().spell_copy = true;
-    s.stack.push(Spell {
-        object,
-        controller: actor,
-        kind,
-    });
-    Ok(())
+    targeting::stack(
+        s,
+        Spell {
+            object,
+            controller: actor,
+            kind,
+        },
+        wards,
+    )
 }
 
 #[cfg(test)]

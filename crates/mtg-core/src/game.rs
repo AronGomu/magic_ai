@@ -532,6 +532,8 @@ pub struct Snapshot {
     stack: Vec<Spell>,
     waiting_triggers: Vec<Spell>,
     ordered_triggers: std::collections::VecDeque<Spell>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    next_trigger_batch: Vec<Spell>,
     delayed_triggers: Vec<DelayedTrigger>,
     passes: u8,
     damage: BTreeMap<ObjectId, u32>,
@@ -931,6 +933,7 @@ impl<'a> Game<'a> {
                 stack: vec![],
                 waiting_triggers: vec![],
                 ordered_triggers: Default::default(),
+                next_trigger_batch: vec![],
                 delayed_triggers: vec![],
                 passes: 0,
                 damage: BTreeMap::new(),

@@ -108,6 +108,7 @@ pub(super) fn activate(
     ) {
         return Err(Error::Target);
     }
+    let wards = targeting::wards(defs, s, actor, [target]);
     let source_card = s.state.objects[&source].card.clone();
     let ability_id = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
@@ -118,16 +119,20 @@ pub(super) fn activate(
     if cost == LandActivationCost::TapSacrifice {
         zones::move_object(defs, s, source, Zone::Graveyard)?;
     }
-    s.stack.push(Spell {
-        object: ability_id,
-        controller: actor,
-        kind: SpellKind::TargetedAbility {
-            source,
-            source_card,
-            target,
-            effect,
+    targeting::stack(
+        s,
+        Spell {
+            object: ability_id,
+            controller: actor,
+            kind: SpellKind::TargetedAbility {
+                source,
+                source_card,
+                target,
+                effect,
+            },
         },
-    });
+        wards,
+    )?;
     s.passes = 0;
     state_based_actions(defs, s)?;
     Ok(())
