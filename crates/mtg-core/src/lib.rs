@@ -65,6 +65,9 @@ pub struct Object {
     pub token: bool,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub spell_copy: bool,
+    /// A temporary card created by a copy effect, including after it is cast.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub card_copy: bool,
     pub attached_to: Option<ObjectId>,
     pub temporary_stats: [i16; 2],
     pub id: ObjectId,
@@ -93,6 +96,8 @@ pub struct PublicObject {
     pub token: bool,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub spell_copy: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub card_copy: bool,
     pub attached_to: Option<ObjectId>,
     pub id: ObjectId,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -223,6 +228,7 @@ impl State {
                 class_level: 1,
                 token: false,
                 spell_copy: false,
+                card_copy: false,
                 attached_to: None,
                 temporary_stats: [0; 2],
                 id,
@@ -246,7 +252,9 @@ impl State {
         if object.zone == zone && zone != Zone::Exile {
             return Err(RuleError::SameZone);
         }
-        if object.spell_copy && object.zone != Zone::Stack {
+        if (object.spell_copy && object.zone != Zone::Stack)
+            || (object.card_copy && object.zone != Zone::Stack && zone != Zone::Stack)
+        {
             return Err(RuleError::CopyCannotMove);
         }
         if object.token && object.zone != Zone::Battlefield {
@@ -340,6 +348,7 @@ impl State {
                 class_level: object.class_level,
                 token: object.token,
                 spell_copy: object.spell_copy,
+                card_copy: object.card_copy,
                 attached_to: object.attached_to,
                 id: object.id,
                 uncopied_face: object.uncopied_face.clone(),

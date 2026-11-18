@@ -83,8 +83,14 @@ impl ManaCost {
     }
 }
 
-pub(super) fn prompt(cost: &ManaCost, available: [u16; 6], life: i32) -> Option<PhyrexianPrompt> {
-    if !cost.has_phyrexian() || cost.minimum_life_payment(available, life).is_none() {
+pub(super) fn prompt(
+    cost: &ManaCost,
+    available: Option<[u16; 6]>,
+    life: i32,
+) -> Option<PhyrexianPrompt> {
+    if !cost.has_phyrexian()
+        || available.is_some_and(|pool| cost.minimum_life_payment(pool, life).is_none())
+    {
         return None;
     }
     Some(PhyrexianPrompt {

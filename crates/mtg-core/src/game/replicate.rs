@@ -5,7 +5,8 @@ use super::*;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ReplicatePrompt {
     pub cost: ManaCost,
-    /// Affordable repetitions using the current pool, within the u16 cost model.
+    /// The limit within the u16 cost model, further bounded by the pool for
+    /// casts that do not use staged funding.
     pub maximum: u16,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     adjustment: Option<GenericAdjustment>,
@@ -75,13 +76,13 @@ pub(super) fn prompt(
     base: &ManaCost,
     cost: &ManaCost,
     modifiers: SpellCostModifiers,
-    available: &[u16; 6],
+    available: Option<&[u16; 6]>,
 ) -> ReplicatePrompt {
     let (mut low, mut high) = (0u32, u32::from(u16::MAX));
     while low < high {
         let mid = low + (high - low).div_ceil(2);
         if adjusted_cost(base, base.generic, cost, mid as u16, modifiers)
-            .is_ok_and(|total| can_pay(&total, available))
+            .is_ok_and(|total| available.is_none_or(|pool| can_pay(&total, pool)))
         {
             low = mid;
         } else {
@@ -118,7 +119,7 @@ pub(super) fn cast(
     else {
         return Err(Error::IllegalObject);
     };
-    if *timing == SpellTiming::Sorcery && !turns::sorcery_timing(s, actor) {
+    if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, id) {
         return Err(Error::Timing);
     }
     if !spell_target(
@@ -163,9 +164,7 @@ pub(super) fn cast(
             }],
         )?;
     }
-    s.passes = 0;
-    state_based_actions(defs, s)?;
-    Ok(())
+    casting::finish_cast(defs, s)
 }
 
 #[cfg(test)]
@@ -196,11 +195,11 @@ mod tests {
         );
         let no_modifiers = SpellCostModifiers::default();
         assert_eq!(
-            prompt(&base, &extra, no_modifiers, &[0, 3, 0, 5, 0, 0]).maximum,
+            prompt(&base, &extra, no_modifiers, Some(&[0, 3, 0, 5, 0, 0])).maximum,
             2
         );
         assert_eq!(
-            prompt(&base, &extra, no_modifiers, &[0, 2, 0, 9, 0, 0]).maximum,
+            prompt(&base, &extra, no_modifiers, Some(&[0, 2, 0, 9, 0, 0])).maximum,
             1
         );
         assert_eq!(total_cost(&base, &extra, u16::MAX), Err(Error::Capacity));
@@ -209,7 +208,7 @@ mod tests {
                 &ManaCost::default(),
                 &ManaCost::default(),
                 no_modifiers,
-                &[0; 6]
+                Some(&[0; 6])
             )
             .maximum,
             u16::MAX

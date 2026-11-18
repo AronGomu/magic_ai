@@ -62,6 +62,7 @@ pub struct Form {
     payment: [u16; 6],
     payment_for: Option<ManaCost>,
     repetitions: u16,
+    copy_mode: Option<usize>,
     amounts: BTreeMap<(ObjectId, usize), u32>,
     blocks: BTreeMap<ObjectId, Option<ObjectId>>,
     attack_destinations: BTreeMap<ObjectId, Target>,
@@ -308,7 +309,7 @@ impl Form {
         ui: &mut Ui,
         cost: &ManaCost,
         available: [u16; 6],
-        mana_payable: bool,
+        mana_payable: Option<bool>,
         alternative_and_mana: (
             Option<&AlternativePrompt>,
             &ManaCost,
@@ -316,6 +317,14 @@ impl Form {
         ),
         names: &BTreeMap<ObjectId, String>,
     ) -> Option<CastPayment> {
+        // Without a pool constraint this form collects an announcement for staged funding.
+        let announce = mana_payable.is_none();
+        let mana_payable = mana_payable.unwrap_or(true);
+        let mana = |form: &mut Self, ui: &mut Ui, cost: &ManaCost| {
+            announce
+                .then_some([0; 6])
+                .or_else(|| form.mana(ui, cost, available))
+        };
         let (alternative, additional, phyrexian) = alternative_and_mana;
         if !mana_payable && phyrexian.is_none() && alternative.is_some() {
             self.use_alternative = true;
@@ -348,18 +357,22 @@ impl Form {
                 Some(CastPayment::Alternative(alternative))
             } else {
                 ui.label("Additional mana required");
-                self.mana(ui, additional, available).map(|payment| {
-                    CastPayment::AlternativeAndMana {
-                        alternative,
-                        payment,
-                    }
+                mana(self, ui, additional).map(|payment| CastPayment::AlternativeAndMana {
+                    alternative,
+                    payment,
                 })
             }
         } else if let Some(phyrexian) = phyrexian {
             if self.life_for.as_ref() != Some(cost) {
-                self.life_symbols = cost
-                    .minimum_life_payment(available, (phyrexian.maximum_life_symbols * 2) as i32)?
-                    .life_symbols;
+                self.life_symbols = if announce {
+                    [0; 5]
+                } else {
+                    cost.minimum_life_payment(
+                        available,
+                        (phyrexian.maximum_life_symbols * 2) as i32,
+                    )?
+                    .life_symbols
+                };
                 self.life_for = Some(cost.clone());
             }
             ui.label("Phyrexian symbols: choose which to pay with two life each");
@@ -381,13 +394,13 @@ impl Form {
             let count: u32 = self.life_symbols.into_iter().map(u32::from).sum();
             ui.label(format!("Pay {} life", count * 2));
             let adjusted = cost.mana_payment_cost(self.life_symbols).ok()?;
-            let mana = self.mana(ui, &adjusted, available)?;
+            let mana = mana(self, ui, &adjusted)?;
             (count <= phyrexian.maximum_life_symbols).then_some(CastPayment::Phyrexian {
                 life_symbols: self.life_symbols,
                 payment: mana,
             })
         } else {
-            self.mana(ui, cost, available)
+            mana(self, ui, cost)
                 .filter(|_| mana_payable)
                 .map(CastPayment::Mana)
         }
@@ -418,6 +431,9 @@ impl Form {
                 format!("Fund the ability sacrificing {}", name(&names, *sacrifice))
             }
             Action::ResolveSiege { .. } => "Fund the transformed cast".into(),
+            Action::Resolve {
+                choice: ResolutionChoice::CastCardCopy { .. },
+            } => "Fund the card copy cast".into(),
             _ => "Fund payment".into(),
         };
         ui.heading(heading);
@@ -471,6 +487,16 @@ impl Form {
     }
 
     pub fn show(&mut self, ui: &mut Ui, frame: &Frame, prompt: &Prompt) -> Option<Intent> {
+        self.show_with_cast_funding(ui, frame, prompt, false)
+    }
+
+    fn show_with_cast_funding(
+        &mut self,
+        ui: &mut Ui,
+        frame: &Frame,
+        prompt: &Prompt,
+        fund_copy: bool,
+    ) -> Option<Intent> {
         let names = names(frame, prompt);
         match prompt {
             Prompt::Match(match_play::Prompt::ChooseStarter { .. }) => {
@@ -716,7 +742,7 @@ impl Form {
                     ui,
                     &cost,
                     p.available,
-                    p.mana_payable,
+                    (!fund_copy).then_some(p.mana_payable),
                     (
                         p.alternative.as_ref(),
                         &p.alternative_mana,
@@ -724,6 +750,7 @@ impl Form {
                     ),
                     &names,
                 );
+                let cost = cast_payment_cost(&cost, &p.alternative_mana, payment.as_ref());
                 let action = self
                     .target
                     .zip(payment)
@@ -747,7 +774,7 @@ impl Form {
                                     target,
                                     payment,
                                 }
-                            } else if self.repetitions > 0 {
+                            } else if p.replicate.is_some() && self.repetitions > 0 {
                                 Action::CastReplicate {
                                     spell: p.spell,
                                     target,
@@ -763,7 +790,11 @@ impl Form {
                             }
                         }
                     });
-                submit(ui, "Cast spell", action)
+                if fund_copy {
+                    announce_payment(ui, "Cast copy", &cost?, action)
+                } else {
+                    submit(ui, "Cast spell", action)
+                }
             }
             Prompt::CreatureCast(p) | Prompt::SpellCast(p) => {
                 ui.heading(format!("Cast {}", name(&names, p.spell)));
@@ -920,7 +951,7 @@ impl Form {
                     ui,
                     &p.cost,
                     p.available,
-                    p.mana_payable,
+                    (!fund_copy).then_some(p.mana_payable),
                     (
                         p.alternative.as_ref(),
                         &p.alternative_mana,
@@ -928,17 +959,19 @@ impl Form {
                     ),
                     &names,
                 );
-                submit(
-                    ui,
-                    "Cast divided damage",
-                    payment
-                        .filter(|_| valid)
-                        .map(|payment| Action::CastDividedDamage {
-                            spell: p.spell,
-                            assignments,
-                            payment,
-                        }),
-                )
+                let cost = cast_payment_cost(&p.cost, &p.alternative_mana, payment.as_ref());
+                let action = payment
+                    .filter(|_| valid)
+                    .map(|payment| Action::CastDividedDamage {
+                        spell: p.spell,
+                        assignments,
+                        payment,
+                    });
+                if fund_copy {
+                    announce_payment(ui, "Cast copy", &cost?, action)
+                } else {
+                    submit(ui, "Cast divided damage", action)
+                }
             }
             Prompt::Replacement(p) => {
                 if let ReplacementEvent::EntryCopy {
@@ -1162,8 +1195,27 @@ impl Form {
                     }),
                 )
             }
+            Prompt::Resolution(ResolutionPrompt::CastCardCopy(p)) => {
+                self.card_copy(ui, frame, p, &names)
+            }
             Prompt::Resolution(p) => self.resolution(ui, p, &names),
             Prompt::Turn(p) => self.turn(ui, p, &names),
+        }
+    }
+}
+
+fn cast_payment_cost(
+    printed: &ManaCost,
+    alternative: &ManaCost,
+    payment: Option<&CastPayment>,
+) -> Option<ManaCost> {
+    match payment? {
+        CastPayment::Mana(_) => Some(printed.clone()),
+        CastPayment::Alternative(_) | CastPayment::AlternativeAndMana { .. } => {
+            Some(alternative.clone())
+        }
+        CastPayment::Phyrexian { life_symbols, .. } => {
+            printed.mana_payment_cost(*life_symbols).ok()
         }
     }
 }
@@ -1179,6 +1231,64 @@ fn effect_name(effect: &Effect) -> String {
 }
 
 impl Form {
+    fn card_copy(
+        &mut self,
+        ui: &mut Ui,
+        frame: &Frame,
+        p: &CardCopyCastPrompt,
+        names: &BTreeMap<ObjectId, String>,
+    ) -> Option<Intent> {
+        ui.heading(format!("Cast a copy of {}?", name(names, p.original)));
+        let resolve = |cast| Action::Resolve {
+            choice: ResolutionChoice::CastCardCopy { cast },
+        };
+        if let Some(intent) = submit(ui, "Decline cast", Some(resolve(None))) {
+            return Some(intent);
+        }
+        let prompt = match p.options.as_ref()? {
+            CardCopyOptions::Targeted(cast) => Prompt::TargetedCast(cast.clone()),
+            CardCopyOptions::DividedDamage(cast) => Prompt::DividedDamage(cast.clone()),
+            CardCopyOptions::Modal(modes) => {
+                for (mode, _) in modes {
+                    ui.radio_value(
+                        &mut self.copy_mode,
+                        Some(mode.index),
+                        effect_name(&mode.effect),
+                    );
+                }
+                let mode = self.copy_mode?;
+                let (_, cast) = modes.iter().find(|(option, _)| option.index == mode)?;
+                Prompt::ModeCast {
+                    mode,
+                    cast: cast.clone(),
+                }
+            }
+            CardCopyOptions::Untargeted(cast) => {
+                return announce_payment(
+                    ui,
+                    "Cast copy",
+                    &cast.cost,
+                    Some(resolve(Some(Box::new(Action::CastSpell {
+                        spell: p.copy,
+                        payment: [0; 6],
+                    })))),
+                );
+            }
+        };
+        match self.show_with_cast_funding(ui, frame, &prompt, true) {
+            Some(Intent::Submit(Response::Game(action))) => Some(Intent::Submit(Response::Game(
+                resolve(Some(Box::new(action))),
+            ))),
+            Some(Intent::Query(Query::ManaPayment { action, abilities })) => {
+                Some(Intent::Query(Query::ManaPayment {
+                    action: Box::new(resolve(Some(action))),
+                    abilities,
+                }))
+            }
+            _ => None,
+        }
+    }
+
     fn resolution(
         &mut self,
         ui: &mut Ui,
@@ -1186,6 +1296,7 @@ impl Form {
         names: &BTreeMap<ObjectId, String>,
     ) -> Option<Intent> {
         let action = match p {
+            ResolutionPrompt::CastCardCopy(_) => unreachable!("rendered by the cast form"),
             ResolutionPrompt::Devour(p) => {
                 ui.heading(format!("Devour — {}", p.card));
                 ui.label(format!("Sacrifice any number of your creatures. This permanent enters with {} +1/+1 counters for each creature sacrificed. Leave the selection empty to decline.", p.multiplier));
@@ -2138,7 +2249,7 @@ mod tests {
                         ui,
                         &cost,
                         prompt.available,
-                        true,
+                        Some(true),
                         (None, &ManaCost::default(), prompt.phyrexian.as_ref()),
                         &BTreeMap::new(),
                     );
@@ -2165,7 +2276,7 @@ mod tests {
                         ui,
                         &cost,
                         prompt.available,
-                        true,
+                        Some(true),
                         (
                             None,
                             &ManaCost::default(),

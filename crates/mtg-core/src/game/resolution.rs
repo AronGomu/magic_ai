@@ -99,6 +99,11 @@ pub enum Instruction {
         card: String,
         count: u16,
     },
+    CopyCardAndMayCast {
+        target: ObjectId,
+        zone: CardCopyZone,
+        without_mana_cost: bool,
+    },
     CopyInstantOrSorcery {
         target: ObjectId,
         count: u16,
@@ -212,6 +217,10 @@ pub enum ResolutionChoice {
     Discard {
         card: Option<ObjectId>,
     },
+    /// An ordinary spell announcement for the offered copy, or decline.
+    CastCardCopy {
+        cast: Option<Box<Action>>,
+    },
     /// None retains the original target even if it is no longer legal.
     CopyTarget {
         target: Option<Target>,
@@ -308,6 +317,7 @@ pub enum ResolutionPrompt {
         remaining: u16,
         targets: Vec<Target>,
     },
+    CastCardCopy(Box<CardCopyCastPrompt>),
     CopyDividedTargets {
         actor: Player,
         original: Box<Spell>,
@@ -373,6 +383,7 @@ impl ResolutionPrompt {
         match self {
             Self::DiscardHand { actor, .. } | Self::SearchLibrary { actor, .. } => *actor,
             Self::Devour(prompt) => prompt.actor,
+            Self::CastCardCopy(prompt) => prompt.actor,
             Self::ReturnSourceToHand { actor, .. } => *actor,
             Self::ExilePlayPermission { actor, .. } => *actor,
             Self::Amass { actor, .. } | Self::SearchNameAndExile { actor, .. } => *actor,
@@ -431,6 +442,11 @@ enum Pending {
     },
     RevealHandDiscardNonland {
         player: Player,
+    },
+    CastCardCopy {
+        original: ObjectId,
+        copy: ObjectId,
+        without_mana_cost: bool,
     },
     CopyTarget {
         original: Box<Spell>,
@@ -494,6 +510,18 @@ impl Resolution {
     }
 }
 
+pub(super) fn copy_cast_permission(s: &Snapshot, actor: Player, copy: ObjectId) -> Option<bool> {
+    let r = s.resolving.as_ref()?;
+    match r.pending.as_ref()? {
+        Pending::CastCardCopy {
+            copy: offered,
+            without_mana_cost,
+            ..
+        } if r.actor() == actor && *offered == copy => Some(*without_mana_cost),
+        _ => None,
+    }
+}
+
 fn ward_payment(s: &Snapshot, target: ObjectId, actor: Player, cost: WardCost) -> Option<Pending> {
     s.stack
         .iter()
@@ -537,6 +565,15 @@ impl<'a> Game<'a> {
         staged: bool,
     ) -> Result<CostPrompt, Error> {
         self.require_priority(actor)?;
+        self.spell_cast_prompt_for_payment_in_window(actor, spell, staged)
+    }
+
+    pub(super) fn spell_cast_prompt_for_payment_in_window(
+        &self,
+        actor: Player,
+        spell: ObjectId,
+        staged: bool,
+    ) -> Result<CostPrompt, Error> {
         let (cost, _) = spell_definition(self.definitions, &self.snapshot, actor, spell)?;
         let available = self.snapshot.mana[actor.index()];
         let cost = permissions::spell_cost(self.definitions, &self.snapshot, actor, spell, cost)?;
@@ -578,6 +615,7 @@ impl<'a> Game<'a> {
                 class_level: o.class_level,
                 token: o.token,
                 spell_copy: o.spell_copy,
+                card_copy: o.card_copy,
                 attached_to: o.attached_to,
                 id: *id,
                 uncopied_face: o.uncopied_face.clone(),
@@ -591,6 +629,17 @@ impl<'a> Game<'a> {
         };
         Ok(Some(match r.pending.as_ref().ok_or(Error::Choice)? {
             Pending::SiegeCast { .. } => return Ok(None),
+            Pending::CastCardCopy {
+                original,
+                copy,
+                without_mana_cost,
+            } => ResolutionPrompt::CastCardCopy(Box::new(card_copy::prompt(
+                self,
+                actor,
+                *original,
+                *copy,
+                *without_mana_cost,
+            ))),
             Pending::ReturnSourceToHand { source } => ResolutionPrompt::ReturnSourceToHand {
                 actor,
                 source: *source,
@@ -773,7 +822,7 @@ fn spell_definition<'a>(
             timing,
             instructions,
         } => {
-            if *timing == SpellTiming::Sorcery && !turns::sorcery_timing(s, actor) {
+            if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, id) {
                 return Err(Error::Timing);
             }
             Ok((cost, instructions))
@@ -1000,7 +1049,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     .state
                     .objects
                     .values()
-                    .filter(|o| o.zone == Zone::Graveyard)
+                    .filter(|o| o.zone == Zone::Graveyard && !o.card_copy)
                     .map(|o| o.id)
                     .collect();
                 zones::move_batch(defs, s, &ids, Zone::Exile)?;
@@ -1091,6 +1140,17 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                         remaining: count,
                     })
                 }
+            }
+            Some(Instruction::CopyCardAndMayCast {
+                target,
+                zone,
+                without_mana_cost,
+            }) => {
+                card_copy::create(defs, s, actor, target, zone)?.map(|copy| Pending::CastCardCopy {
+                    original: target,
+                    copy,
+                    without_mana_cost,
+                })
             }
             Some(Instruction::CopyInstantOrSorcery {
                 target,
@@ -1503,6 +1563,11 @@ pub(super) fn choose(
                     remaining: remaining - 1,
                 });
                 return Ok(());
+            }
+        }
+        (Pending::CastCardCopy { copy, .. }, ResolutionChoice::CastCardCopy { cast }) => {
+            if let Some(cast) = cast {
+                card_copy::cast(defs, s, actor, *copy, cast)?;
             }
         }
         (Pending::LookAtLibrary { .. }, ResolutionChoice::AcknowledgeLook) => {}

@@ -625,6 +625,7 @@ fn plan_and_move(
         if (object.zone == destination && destination != Zone::Exile)
             || (object.token && object.zone != Zone::Battlefield)
             || (object.spell_copy && object.zone != Zone::Stack)
+            || (object.card_copy && object.zone != Zone::Stack && destination != Zone::Stack)
         {
             return Err(Error::IllegalObject);
         }
@@ -761,7 +762,7 @@ fn graveyard_options(
             && continuous::printed_abilities(defs, &s.state, o.id)
     }) {
         for (ability, rule) in defs.graveyard_replacements(&source.card).iter().enumerate() {
-            if object.spell_copy || (!rule.include_tokens && object.token) {
+            if object.spell_copy || object.card_copy || (!rule.include_tokens && object.token) {
                 continue;
             }
             if rule.player == ReplacementPlayer::Opponent && object.owner == source.controller {

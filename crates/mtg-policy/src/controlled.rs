@@ -250,6 +250,7 @@ impl ControlledPolicy {
                 && o.owner != view.state.actor
                 && !o.token
                 && !o.spell_copy
+                && !o.card_copy
                 && (!self
                     .types
                     .get(&o.card)

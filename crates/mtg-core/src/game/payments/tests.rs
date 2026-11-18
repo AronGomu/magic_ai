@@ -168,7 +168,7 @@ fn large_counts_and_replicate_use_checked_aggregated_capacities() {
             &small,
             &small,
             SpellCostModifiers::default(),
-            &[2, 0, 0, 0, 3, 0],
+            Some(&[2, 0, 0, 0, 3, 0]),
         )
         .maximum,
         4

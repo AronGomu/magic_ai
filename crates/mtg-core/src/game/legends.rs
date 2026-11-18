@@ -128,7 +128,11 @@ pub(super) fn state_based_actions(
             .objects
             .values()
             .filter(|o| {
-                (o.token && o.zone != Zone::Battlefield) || (o.spell_copy && o.zone != Zone::Stack)
+                (o.token && o.zone != Zone::Battlefield)
+                    || (o.spell_copy && o.zone != Zone::Stack)
+                    || (o.card_copy
+                        && !matches!(o.zone, Zone::Stack | Zone::Battlefield)
+                        && s.resolving.is_none())
             })
             .map(|o| o.id)
             .collect();

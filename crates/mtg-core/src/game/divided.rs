@@ -46,7 +46,7 @@ fn definition<'a>(
             "invalid divided damage definition".into(),
         ));
     }
-    if *timing == SpellTiming::Sorcery && !turns::sorcery_timing(s, actor) {
+    if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, spell) {
         return Err(Error::Timing);
     }
     Ok(definition)
@@ -58,6 +58,15 @@ impl Game<'_> {
         spell: ObjectId,
     ) -> Result<DividedDamagePrompt, Error> {
         self.require_priority(actor)?;
+        self.divided_damage_prompt_in_window(actor, spell, false)
+    }
+
+    pub(super) fn divided_damage_prompt_in_window(
+        &self,
+        actor: Player,
+        spell: ObjectId,
+        staged: bool,
+    ) -> Result<DividedDamagePrompt, Error> {
         let s = &self.snapshot;
         let Definition::DividedCreatureDamage {
             cost,
@@ -78,13 +87,16 @@ impl Game<'_> {
             ManaCost::default()
         };
         let mana_payable = can_pay(&cost, &available);
-        let phyrexian =
-            phyrexian::prompt(&cost, available, life::payable(self.definitions, s, actor));
+        let phyrexian = phyrexian::prompt(
+            &cost,
+            (!staged).then_some(available),
+            life::payable(self.definitions, s, actor),
+        );
         let alternative = alternative
             .as_ref()
             .and_then(|c| casting::alternative_prompt(self.definitions, s, actor, spell, c))
-            .filter(|_| can_pay(&alternative_mana, &available));
-        if !mana_payable && alternative.is_none() && phyrexian.is_none() {
+            .filter(|_| staged || can_pay(&alternative_mana, &available));
+        if !staged && !mana_payable && alternative.is_none() && phyrexian.is_none() {
             return Err(Error::Payment);
         }
         let candidates: Vec<_> = s
@@ -188,9 +200,7 @@ pub(super) fn cast(
         wards,
     )?;
     triggers::spell_cast(defs, s, actor, object)?;
-    s.passes = 0;
-    state_based_actions(defs, s)?;
-    Ok(())
+    casting::finish_cast(defs, s)
 }
 pub(super) fn resolve(
     defs: &Definitions,

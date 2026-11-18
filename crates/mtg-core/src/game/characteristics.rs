@@ -307,6 +307,7 @@ pub(super) fn graveyard_types(
         .filter(|o| {
             !o.token
                 && !o.spell_copy
+                && !o.card_copy
                 && o.zone == Zone::Graveyard
                 && owner.is_none_or(|p| p == o.owner)
         })

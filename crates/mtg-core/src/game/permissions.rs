@@ -9,7 +9,14 @@ pub struct ExilePlayPermission {
     pub turn: u32,
 }
 
+pub(super) fn sorcery_timing(s: &Snapshot, actor: Player, card: ObjectId) -> bool {
+    resolution::copy_cast_permission(s, actor, card).is_some() || turns::sorcery_timing(s, actor)
+}
+
 pub(super) fn free(s: &Snapshot, actor: Player, card: ObjectId) -> bool {
+    if let Some(without_mana_cost) = resolution::copy_cast_permission(s, actor, card) {
+        return without_mana_cost;
+    }
     s.state
         .objects
         .get(&card)
@@ -23,6 +30,11 @@ pub(super) fn free(s: &Snapshot, actor: Player, card: ObjectId) -> bool {
 
 pub(super) fn require_origin(s: &Snapshot, actor: Player, card: ObjectId) -> Result<(), Error> {
     let object = s.state.objects.get(&card).ok_or(Error::Object)?;
+    if object.card_copy {
+        return resolution::copy_cast_permission(s, actor, card)
+            .map(|_| ())
+            .ok_or(Error::IllegalObject);
+    }
     if (object.zone == Zone::Hand && object.owner == actor) || free(s, actor, card) {
         Ok(())
     } else {
@@ -66,6 +78,7 @@ pub(super) fn candidates(
                 && o.owner != actor
                 && !o.token
                 && !o.spell_copy
+                && !o.card_copy
                 && o.counters.get(&counter).copied().unwrap_or(0) > 0
         })
         .map(|o| o.id)

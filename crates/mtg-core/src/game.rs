@@ -87,6 +87,8 @@ mod payments;
 pub use payments::HYBRID_COLORS;
 mod phyrexian;
 pub use phyrexian::{PhyrexianPayment, PhyrexianPrompt};
+mod card_copy;
+pub use card_copy::{CardCopyCastPrompt, CardCopyOptions, CardCopyZone};
 mod replicate;
 mod resolution;
 mod stack_copy;
@@ -155,6 +157,11 @@ pub enum Effect {
     CopyInstantOrSorcery {
         count: u16,
         may_choose_new_targets: bool,
+    },
+    /// Copy a supported instant or sorcery card and offer to cast it during resolution.
+    CopyCardAndMayCast {
+        zone: CardCopyZone,
+        without_mana_cost: bool,
     },
     ChangeCharacteristics {
         target_type: Option<CardType>,
@@ -1418,64 +1425,16 @@ impl<'a> Game<'a> {
                 mana::activate(self.definitions, s, actor, *source, prompt.choices[0])?;
                 s.passes = 0;
             }
-            Action::CastPaid {
-                spell,
-                target,
-                payment,
-            } => casting::cast_paid(self.definitions, s, actor, *spell, *target, payment)?,
-            Action::Cast {
-                spell,
-                target,
-                payment,
-            } => casting::cast(
-                self.definitions,
-                s,
-                actor,
-                *spell,
-                *target,
-                Some(payment),
-                None,
-            )?,
-            Action::CastReplicate {
-                spell,
-                target,
-                times,
-                payment,
-            } => {
-                replicate::cast(self.definitions, s, actor, *spell, *target, *times, payment)?;
-            }
-            Action::CastDividedDamage {
-                spell,
-                assignments,
-                payment,
-            } => {
-                divided::cast(self.definitions, s, actor, *spell, assignments, payment)?;
-            }
-            Action::CastMode {
-                spell,
-                mode,
-                target,
-                payment,
-            } => casting::cast_mode(self.definitions, s, actor, *spell, *mode, *target, payment)?,
-            Action::CastAlternative {
-                spell,
-                target,
-                alternative,
-            } => casting::cast(
-                self.definitions,
-                s,
-                actor,
-                *spell,
-                *target,
-                None,
-                Some(alternative),
-            )?,
+            Action::CastPaid { .. }
+            | Action::Cast { .. }
+            | Action::CastReplicate { .. }
+            | Action::CastDividedDamage { .. }
+            | Action::CastMode { .. }
+            | Action::CastAlternative { .. }
+            | Action::CastSpell { .. } => casting::announce(self.definitions, s, actor, action)?,
             Action::PlayLand { land } => turns::play_land(self.definitions, s, actor, *land)?,
             Action::CastCreature { spell, payment } => {
                 turns::cast_creature(self.definitions, s, actor, *spell, payment)?
-            }
-            Action::CastSpell { spell, payment } => {
-                resolution::cast(self.definitions, s, actor, *spell, payment)?
             }
             Action::Pass => {
                 s.passes += 1;
@@ -1590,6 +1549,24 @@ impl<'a> Game<'a> {
                                                 target,
                                                 count,
                                                 may_choose_new_targets,
+                                            }],
+                                        );
+                                    }
+                                    Effect::CopyCardAndMayCast {
+                                        zone,
+                                        without_mana_cost,
+                                    } => {
+                                        let Target::Object(target) = target else {
+                                            unreachable!()
+                                        };
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![Instruction::CopyCardAndMayCast {
+                                                target,
+                                                zone,
+                                                without_mana_cost,
                                             }],
                                         );
                                     }
@@ -2077,6 +2054,9 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::CopyInstantOrSorcery { .. } => {
             matches!(target, Target::Object(id) if stack_copy::instant_or_sorcery(definitions, s, id).is_some())
         }
+        Effect::CopyCardAndMayCast { zone, .. } => {
+            matches!(target, Target::Object(id) if card_copy::template(definitions, s, id, *zone).is_some())
+        }
         Effect::Enchant => false, // The recipient restriction belongs to the Aura.
         Effect::Fortify => matches!(target, Target::Object(id)
             if attachments::Kind::Fortification.recipient(definitions, s, id)),
@@ -2094,7 +2074,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             if creature_stats(definitions, &s.state, id).is_some()
             && s.state.objects.get(&id).is_some_and(|o| continuous::current(definitions,&s.state,id).map(|v|v.supertypes.contains("Legendary")).unwrap_or_else(||definitions.is_legendary(&o.card)))),
         Effect::ReturnGraveyardSpell => {
-            matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && !o.token && !o.spell_copy && continuous::types(definitions,&s.state,o.id).iter().any(|t| matches!(t, CardType::Instant | CardType::Sorcery))))
+            matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && !o.token && !o.spell_copy && !o.card_copy && continuous::types(definitions,&s.state,o.id).iter().any(|t| matches!(t, CardType::Instant | CardType::Sorcery))))
         }
         Effect::Damage { .. }
         | Effect::DamageThen { .. }

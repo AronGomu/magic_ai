@@ -19,6 +19,12 @@ impl Action {
     /// Fill the allocation without changing any announcement choices.
     pub fn with_mana_allocation(mut self, allocation: [u16; 6]) -> Option<Self> {
         let payment = match &mut self {
+            Self::Resolve {
+                choice: ResolutionChoice::CastCardCopy { cast: Some(cast) },
+            } => {
+                **cast = cast.as_ref().clone().with_mana_allocation(allocation)?;
+                return Some(self);
+            }
             Self::CastAlternative {
                 spell,
                 target,
@@ -94,7 +100,9 @@ fn check_window(game: &Game<'_>, actor: Player, action: &Action) -> Result<(), E
         | Action::GainClassLevel { .. }
         | Action::ActivateSacrifice { .. } => game.require_priority(actor),
         Action::Resolve {
-            choice: ResolutionChoice::PayMana { payment: Some(_) },
+            choice:
+                ResolutionChoice::PayMana { payment: Some(_) }
+                | ResolutionChoice::CastCardCopy { cast: Some(_) },
         }
         | Action::ResolveSiege { cast: true, .. } => {
             if game.snapshot.progress != Progress::Active {

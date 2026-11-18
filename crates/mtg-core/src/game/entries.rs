@@ -57,7 +57,7 @@ pub(super) fn enter_attached(
     target: ObjectId,
 ) -> Result<(), Error> {
     let object = &s.state.objects[&id];
-    if object.zone != Zone::Stack || object.spell_copy {
+    if object.zone != Zone::Stack || object.spell_copy || object.card_copy {
         return Err(Error::IllegalObject);
     }
     let mut entry = Entry::new(
@@ -101,7 +101,8 @@ fn enter_batch_with_names(
             return Err(Error::Choice);
         }
         let object = s.state.objects.get(id).ok_or(Error::Object)?;
-        if object.zone == Zone::Battlefield || object.token || object.spell_copy {
+        if object.zone == Zone::Battlefield || object.token || object.spell_copy || object.card_copy
+        {
             return Err(Error::IllegalObject);
         }
         if matches!(defs[&object.card], Definition::Aura { .. }) {
