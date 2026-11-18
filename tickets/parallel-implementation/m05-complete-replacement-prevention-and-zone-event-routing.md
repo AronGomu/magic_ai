@@ -45,3 +45,11 @@ qualification gates remain open.
 The [finite-damage report](../../docs/m05/FINITE_DAMAGE.md) records finite shields,
 allocation across simultaneous damage, redirection, and final damage results. It
 includes the headless validation and remaining engine and qualification gaps.
+
+## Battlefield entry and draw routing continuation
+
+The [entry and zone report](../../docs/m05/ENTRY_ZONE.md) records control-first
+entry replacement ordering, pre-entry tapped and devour handling, additional
+zone interception, and chained draw routing. The shared journal covers
+synthetic entry, fetch, and draw decisions. Full acceptance and qualification
+remain open.
