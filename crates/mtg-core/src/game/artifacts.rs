@@ -3,6 +3,16 @@ use super::*;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ArtifactAbility {
     LookAndDelayedDraw { look: usize, draw: usize },
+    ExileTargetGraveyard,
+}
+
+impl ArtifactAbility {
+    fn effect(&self) -> Effect {
+        match *self {
+            Self::LookAndDelayedDraw { look, draw } => Effect::LookAndDelayedDraw { look, draw },
+            Self::ExileTargetGraveyard => Effect::ExileTargetGraveyard,
+        }
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ArtifactActivationPrompt {
@@ -44,17 +54,20 @@ impl Game<'_> {
         source: ObjectId,
     ) -> Result<ArtifactActivationPrompt, Error> {
         self.require_priority(actor)?;
-        ability(self.definitions, &self.snapshot, actor, source)?;
+        let effect = ability(self.definitions, &self.snapshot, actor, source)?.effect();
+        let targeting_source =
+            targeting::Source::object(self.definitions, &self.snapshot, actor, source);
         Ok(ArtifactActivationPrompt {
             actor,
             source,
             targets: [Player::One, Player::Two]
                 .into_iter()
                 .filter(|p| {
-                    targeting::permits(
+                    spell_target(
                         self.definitions,
                         &self.snapshot,
-                        &targeting::Source::object(self.definitions, &self.snapshot, actor, source),
+                        &targeting_source,
+                        &effect,
                         Target::Player(*p),
                     )
                 })
@@ -69,11 +82,12 @@ pub(super) fn activate(
     source: ObjectId,
     target: Player,
 ) -> Result<(), Error> {
-    let ArtifactAbility::LookAndDelayedDraw { look, draw } = *ability(defs, s, actor, source)?;
-    if !targeting::permits(
+    let effect = ability(defs, s, actor, source)?.effect();
+    if !spell_target(
         defs,
         s,
         &targeting::Source::object(defs, s, actor, source),
+        &effect,
         Target::Player(target),
     ) {
         return Err(Error::Target);
@@ -92,7 +106,7 @@ pub(super) fn activate(
             source,
             source_card,
             target: Target::Player(target),
-            effect: Effect::LookAndDelayedDraw { look, draw },
+            effect,
         },
     });
     s.passes = 0;
@@ -102,7 +116,7 @@ pub(super) fn activate(
 #[cfg(test)]
 mod tests {
     use super::*;
-    fn defs() -> Definitions {
+    fn defs(ability: ArtifactAbility) -> Definitions {
         Definitions::from([(
             "bauble".into(),
             Definition::Artifact {
@@ -110,7 +124,7 @@ mod tests {
                 enter_triggers: vec![],
                 static_abilities: Default::default(),
                 cost: ManaCost::default(),
-                ability: Some(ArtifactAbility::LookAndDelayedDraw { look: 1, draw: 1 }),
+                ability: Some(ability),
             },
         )])
     }
@@ -127,7 +141,7 @@ mod tests {
     }
     #[test]
     fn sacrifice_and_ability_allocation_rollback_together_and_tapped_sources_fail() {
-        let defs = defs();
+        let defs = defs(ArtifactAbility::ExileTargetGraveyard);
         let mut g = Game::with_turns(&defs, &setup()).unwrap();
         let action = Action::ActivateArtifact {
             source: ObjectId(1),
@@ -157,7 +171,7 @@ mod tests {
     }
     #[test]
     fn failed_upkeep_trigger_allocation_restores_turn_and_delayed_effect() {
-        let defs = defs();
+        let defs = defs(ArtifactAbility::LookAndDelayedDraw { look: 1, draw: 1 });
         let mut g = Game::with_turns(&defs, &setup()).unwrap();
         g.act(
             Player::One,
@@ -177,5 +191,42 @@ mod tests {
         let before = g.snapshot().clone();
         assert_eq!(g.act(Player::Two, &Action::Pass), Err(Error::Capacity));
         assert_eq!(g.snapshot(), &before);
+    }
+
+    #[test]
+    fn no_legal_player_omits_the_source_and_rejects_activation_atomically() {
+        let defs = defs(ArtifactAbility::ExileTargetGraveyard);
+        let mut g = Game::with_turns(&defs, &setup()).unwrap();
+        for player in [Player::One, Player::Two] {
+            targeting::grant(
+                &mut g.snapshot,
+                player,
+                TargetingRestriction::Shroud,
+                true,
+                false,
+            );
+        }
+        let actor = Player::One;
+        let source = ObjectId(1);
+        assert!(
+            g.priority_prompt(actor)
+                .unwrap()
+                .artifact_ability_sources
+                .is_empty()
+        );
+        assert!(
+            g.artifact_activation_prompt(actor, source)
+                .unwrap()
+                .targets
+                .is_empty()
+        );
+        let before = g.snapshot().clone();
+        for target in [Player::One, Player::Two] {
+            assert_eq!(
+                g.act(actor, &Action::ActivateArtifact { source, target }),
+                Err(Error::Target)
+            );
+            assert_eq!(g.snapshot(), &before);
+        }
     }
 }

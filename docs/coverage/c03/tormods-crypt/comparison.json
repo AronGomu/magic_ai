@@ -1,0 +1,293 @@
+{
+  "empty": {
+    "checkpoint": {
+      "activation": {
+        "exile": [
+          [],
+          []
+        ],
+        "graveyards": [
+          [
+            "Ponder",
+            "Tormod's Crypt"
+          ],
+          []
+        ],
+        "mana_paid": 0,
+        "source_zone": "Graveyard",
+        "target": "Opponent"
+      },
+      "final": {
+        "exile": [
+          [],
+          []
+        ],
+        "graveyards": [
+          [
+            "Ponder",
+            "Tormod's Crypt"
+          ],
+          []
+        ]
+      },
+      "legal_targets": [
+        "Activator",
+        "Opponent"
+      ]
+    },
+    "native": {
+      "forge-One": "match",
+      "forge-Two": "match",
+      "xmage-One": "match",
+      "xmage-Two": "match"
+    }
+  },
+  "hexproof-before": {
+    "checkpoint": {
+      "activation": {
+        "exile": [
+          [],
+          []
+        ],
+        "graveyards": [
+          [
+            "Ponder",
+            "Tormod's Crypt"
+          ],
+          [
+            "Brainstorm",
+            "Lazotep Plating",
+            "Lightning Bolt"
+          ]
+        ],
+        "mana_paid": 0,
+        "source_zone": "Graveyard",
+        "target": "Activator"
+      },
+      "final": {
+        "exile": [
+          [
+            "Ponder",
+            "Tormod's Crypt"
+          ],
+          []
+        ],
+        "graveyards": [
+          [],
+          [
+            "Brainstorm",
+            "Lazotep Plating",
+            "Lightning Bolt"
+          ]
+        ]
+      },
+      "legal_targets": [
+        "Activator"
+      ]
+    },
+    "native": {
+      "forge-One": "match",
+      "forge-Two": "match",
+      "xmage-One": "match",
+      "xmage-Two": "match"
+    }
+  },
+  "hexproof-response": {
+    "checkpoint": {
+      "activation": {
+        "exile": [
+          [],
+          []
+        ],
+        "graveyards": [
+          [
+            "Ponder",
+            "Tormod's Crypt"
+          ],
+          [
+            "Brainstorm",
+            "Lightning Bolt"
+          ]
+        ],
+        "mana_paid": 0,
+        "source_zone": "Graveyard",
+        "target": "Opponent"
+      },
+      "final": {
+        "exile": [
+          [],
+          []
+        ],
+        "graveyards": [
+          [
+            "Ponder",
+            "Tormod's Crypt"
+          ],
+          [
+            "Brainstorm",
+            "Lazotep Plating",
+            "Lightning Bolt"
+          ]
+        ]
+      },
+      "legal_targets": [
+        "Activator",
+        "Opponent"
+      ]
+    },
+    "native": {
+      "forge-One": "match",
+      "forge-Two": "match",
+      "xmage-One": "match",
+      "xmage-Two": "match"
+    }
+  },
+  "opponent": {
+    "checkpoint": {
+      "activation": {
+        "exile": [
+          [],
+          []
+        ],
+        "graveyards": [
+          [
+            "Ponder",
+            "Tormod's Crypt"
+          ],
+          [
+            "Brainstorm",
+            "Lightning Bolt"
+          ]
+        ],
+        "mana_paid": 0,
+        "source_zone": "Graveyard",
+        "target": "Opponent"
+      },
+      "final": {
+        "exile": [
+          [],
+          [
+            "Brainstorm",
+            "Lightning Bolt"
+          ]
+        ],
+        "graveyards": [
+          [
+            "Ponder",
+            "Tormod's Crypt"
+          ],
+          []
+        ]
+      },
+      "legal_targets": [
+        "Activator",
+        "Opponent"
+      ]
+    },
+    "native": {
+      "forge-One": "match",
+      "forge-Two": "match",
+      "xmage-One": "match",
+      "xmage-Two": "match"
+    }
+  },
+  "sacrifice-replaced": {
+    "checkpoint": {
+      "activation": {
+        "exile": [
+          [
+            "Tormod's Crypt"
+          ],
+          []
+        ],
+        "graveyards": [
+          [
+            "Ponder"
+          ],
+          [
+            "Brainstorm",
+            "Lightning Bolt"
+          ]
+        ],
+        "mana_paid": 0,
+        "source_zone": "Exile",
+        "target": "Activator"
+      },
+      "final": {
+        "exile": [
+          [
+            "Ponder",
+            "Tormod's Crypt"
+          ],
+          []
+        ],
+        "graveyards": [
+          [],
+          [
+            "Brainstorm",
+            "Lightning Bolt"
+          ]
+        ]
+      },
+      "legal_targets": [
+        "Activator",
+        "Opponent"
+      ]
+    },
+    "native": {
+      "forge-One": "match",
+      "forge-Two": "match",
+      "xmage-One": "match",
+      "xmage-Two": "match"
+    }
+  },
+  "self": {
+    "checkpoint": {
+      "activation": {
+        "exile": [
+          [],
+          []
+        ],
+        "graveyards": [
+          [
+            "Ponder",
+            "Tormod's Crypt"
+          ],
+          [
+            "Brainstorm",
+            "Lightning Bolt"
+          ]
+        ],
+        "mana_paid": 0,
+        "source_zone": "Graveyard",
+        "target": "Activator"
+      },
+      "final": {
+        "exile": [
+          [
+            "Ponder",
+            "Tormod's Crypt"
+          ],
+          []
+        ],
+        "graveyards": [
+          [],
+          [
+            "Brainstorm",
+            "Lightning Bolt"
+          ]
+        ]
+      },
+      "legal_targets": [
+        "Activator",
+        "Opponent"
+      ]
+    },
+    "native": {
+      "forge-One": "match",
+      "forge-Two": "match",
+      "xmage-One": "match",
+      "xmage-Two": "match"
+    }
+  }
+}

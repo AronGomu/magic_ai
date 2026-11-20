@@ -24,6 +24,8 @@ mod negation_pitch_color;
 mod negation_windows;
 #[path = "q02_replicate_divided_tests.rs"]
 mod replicate_divided;
+#[path = "tormods_crypt_tests.rs"]
+mod tormods_crypt;
 
 const DAZE: &str = "Daze";
 const NEGATION: &str = "Force of Negation";

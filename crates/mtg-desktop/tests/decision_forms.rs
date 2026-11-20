@@ -488,6 +488,67 @@ fn limited_fetch_form_exposes_only_the_engine_search_window() {
 }
 
 #[test]
+fn artifact_form_submits_a_player_target_for_tormods_crypt() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let source = ObjectId(1);
+    for actor in [Player::One, Player::Two] {
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: "Tormod's Crypt activation form".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "Tormod's Crypt form v1".into(),
+                file: file!().into(),
+                method: "artifact_form_submits_a_player_target_for_tormods_crypt".into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: vec![SetupObject {
+                    card: "Tormod's Crypt".into(),
+                    owner: actor,
+                    zone: Zone::Battlefield,
+                }],
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![Decision {
+                actor,
+                action: Action::ActivateArtifact {
+                    source,
+                    target: actor.opponent(),
+                },
+            }],
+            assertions: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            0,
+            |game, actor| {
+                Prompt::ArtifactActivation(game.artifact_activation_prompt(actor, source).unwrap())
+            },
+            |h| {
+                h.get_by_label("Choose target player");
+                h.get_by_role_and_label(Role::RadioButton, "Player 1");
+                h.get_by_role_and_label(Role::RadioButton, "Player 2");
+                let opponent = if actor == Player::One {
+                    "Player 2"
+                } else {
+                    "Player 1"
+                };
+                click(h, Role::RadioButton, opponent);
+                click(h, Role::Button, "Activate ability");
+            },
+            true,
+        );
+    }
+}
+
+#[test]
 fn channel_forms_announce_payment_and_keep_search_opt_in_separate() {
     use Player::{One as A, Two as B};
     use Zone::{Battlefield, Hand, Library};

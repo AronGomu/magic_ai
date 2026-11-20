@@ -602,6 +602,22 @@ pub(super) fn move_batch(
     )
 }
 
+pub(super) fn exile_graveyard_cards(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    owner: Option<Player>,
+) -> Result<(), Error> {
+    let ids: Vec<_> = s
+        .state
+        .objects
+        .values()
+        .filter(|o| o.zone == Zone::Graveyard && !o.card_copy && owner.is_none_or(|p| p == o.owner))
+        .map(|o| o.id)
+        .collect();
+    move_batch(defs, s, &ids, Zone::Exile)?;
+    Ok(())
+}
+
 pub(super) fn move_to_graveyard(
     defs: &Definitions,
     s: &mut Snapshot,

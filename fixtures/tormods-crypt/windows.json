@@ -1,0 +1,12 @@
+{
+  "activator_graveyard": ["Ponder"],
+  "opponent_graveyard": ["Brainstorm", "Lightning Bolt"],
+  "windows": [
+    {"name": "opponent", "target": "Opponent"},
+    {"name": "self", "target": "Activator"},
+    {"name": "empty", "target": "Opponent", "empty_opponent": true},
+    {"name": "hexproof-before", "target": "Activator", "plating": "Before"},
+    {"name": "hexproof-response", "target": "Opponent", "plating": "Response"},
+    {"name": "sacrifice-replaced", "target": "Activator", "leyline": true}
+  ]
+}
