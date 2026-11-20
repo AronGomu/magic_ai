@@ -497,13 +497,15 @@ pub(super) struct Resolution {
     pub(super) spell: Spell,
     instructions: VecDeque<Instruction>,
     pending: Option<Pending>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    search_chooser: Option<Player>,
 }
 impl Resolution {
     pub(super) fn actor(&self) -> Player {
         match &self.pending {
             Some(Pending::DiscardHand { player, .. }) => *player,
             Some(Pending::PayMana { actor, .. } | Pending::PayLife { actor, .. }) => *actor,
-            _ => self.spell.controller,
+            _ => self.search_chooser.unwrap_or(self.spell.controller),
         }
     }
     pub fn view(&self) -> ResolutionView {
@@ -689,15 +691,16 @@ impl<'a> Game<'a> {
             },
             Pending::SearchLibrary => ResolutionPrompt::SearchLibrary {
                 actor,
-                cards: self.snapshot.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()]
-                    .iter()
-                    .take(library_search::limit(
-                        self.definitions,
-                        &self.snapshot,
-                        actor,
-                    ))
-                    .map(public)
-                    .collect(),
+                cards: self.snapshot.turn.as_ref().ok_or(Error::Timing)?.libraries
+                    [r.spell.controller.index()]
+                .iter()
+                .take(library_search::limit(
+                    self.definitions,
+                    &self.snapshot,
+                    r.spell.controller,
+                ))
+                .map(public)
+                .collect(),
             },
             Pending::RevealHandDiscardNonland { player } => {
                 ResolutionPrompt::RevealHandDiscardNonland {
@@ -743,12 +746,12 @@ impl<'a> Game<'a> {
             },
             Pending::SearchLand { types } => ResolutionPrompt::SearchLand {
                 actor,
-                cards: self.snapshot.turn.as_ref().unwrap().libraries[actor.index()]
+                cards: self.snapshot.turn.as_ref().unwrap().libraries[r.spell.controller.index()]
                     .iter()
                     .take(library_search::limit(
                         self.definitions,
                         &self.snapshot,
-                        actor,
+                        r.spell.controller,
                     ))
                     .filter(|id| {
                         lands::matches_current(self.definitions, &self.snapshot.state, **id, types)
@@ -942,6 +945,7 @@ pub(super) fn begin(
         spell,
         instructions: instructions.into(),
         pending: None,
+        search_chooser: None,
     });
     advance(defs, s)
 }
@@ -969,6 +973,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     loop {
         continuous::refresh(defs, s)?;
         let actor = s.resolving.as_ref().unwrap().spell.controller;
+        s.resolving.as_mut().unwrap().search_chooser = None;
         let pending = match s.resolving.as_mut().unwrap().instructions.pop_front() {
             Some(Instruction::PreventDamageToSourceUntilEndOfTurn) => {
                 let spell = &s.resolving.as_ref().unwrap().spell;
@@ -1023,6 +1028,8 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     shuffle_library(s, actor)?;
                     None
                 } else {
+                    s.resolving.as_mut().unwrap().search_chooser =
+                        library_search::chooser(defs, s, actor);
                     Some(Pending::SearchLibrary)
                 }
             }
@@ -1416,8 +1423,15 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     .collect();
                 (!cards.is_empty()).then_some(Pending::Look { cards, choice })
             }
-            Some(Instruction::SearchLand { types }) => (library_search::limit(defs, s, actor) != 0)
-                .then_some(Pending::SearchLand { types }),
+            Some(Instruction::SearchLand { types }) => {
+                if library_search::limit(defs, s, actor) == 0 {
+                    None
+                } else {
+                    s.resolving.as_mut().unwrap().search_chooser =
+                        library_search::chooser(defs, s, actor);
+                    Some(Pending::SearchLand { types })
+                }
+            }
             Some(Instruction::Shuffle) => {
                 shuffle_library(s, actor)?;
                 None
@@ -1470,8 +1484,9 @@ pub(super) fn choose(
             zones::move_batch(defs, s, cards, Zone::Graveyard)?;
         }
         (Pending::SearchLibrary, ResolutionChoice::SearchLibrary { card }) => {
-            let limit = library_search::limit(defs, s, actor);
-            let library = &mut s.turn.as_mut().ok_or(Error::Timing)?.libraries[actor.index()];
+            let searcher = r.spell.controller;
+            let limit = library_search::limit(defs, s, searcher);
+            let library = &mut s.turn.as_mut().ok_or(Error::Timing)?.libraries[searcher.index()];
             let id = card.ok_or(Error::Choice)?;
             let position = library
                 .iter()
@@ -1479,8 +1494,8 @@ pub(super) fn choose(
                 .position(|v| *v == id)
                 .ok_or(Error::Choice)?;
             library.remove(position);
-            shuffle_library(s, actor)?;
-            s.turn.as_mut().unwrap().libraries[actor.index()].push_front(id);
+            shuffle_library(s, searcher)?;
+            s.turn.as_mut().unwrap().libraries[searcher.index()].push_front(id);
         }
         (
             Pending::ReturnSourceToHand { source },
@@ -1647,8 +1662,10 @@ pub(super) fn choose(
         }
         (Pending::SearchLand { types }, ResolutionChoice::SearchLand { card }) => {
             if let Some(id) = card {
-                let limit = library_search::limit(defs, s, actor);
-                let library = &mut s.turn.as_mut().ok_or(Error::Timing)?.libraries[actor.index()];
+                let searcher = r.spell.controller;
+                let limit = library_search::limit(defs, s, searcher);
+                let library =
+                    &mut s.turn.as_mut().ok_or(Error::Timing)?.libraries[searcher.index()];
                 let position = library
                     .iter()
                     .take(limit)

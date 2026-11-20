@@ -203,3 +203,12 @@ engine accepts both submitted branches. All 12 form tests and strict Clippy
 passed. The [run log](../../artifacts/m05-search-window-forms-PuaEII/test.log)
 records execution with host display and session environment removed and
 application-local AccessKit input.
+
+## Transferred search decisions
+
+The engine can route a fetch or search-then-top decision to the opponent
+while preserving the original player's search limit, library, shuffle and
+destination. Headless fixtures verify both seats, reject submissions by the
+original player and picks outside the permitted window, and replay the
+accepted decisions. Mixed-zone search control and native comparison of the
+transferred decision remain open.

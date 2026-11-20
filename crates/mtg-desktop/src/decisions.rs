@@ -1747,7 +1747,7 @@ impl Form {
                 })
             }
             ResolutionPrompt::SearchLand { cards, .. } => {
-                ui.heading("Search your library");
+                ui.heading("Search library");
                 ui.radio_value(&mut self.target, None, "Find no card");
                 let targets: Vec<_> = cards.iter().map(|c| Target::Object(c.id)).collect();
                 target(ui, &mut self.target, &targets, names);

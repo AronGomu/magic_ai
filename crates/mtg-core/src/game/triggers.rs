@@ -221,6 +221,7 @@ pub enum StaticAbility {
         player: SearchPlayer,
         cards: u16,
     },
+    ChooseOpponentLibrarySearch,
     Flash,
     /// Choose a name as this permanent enters; restrictions apply while present.
     NamedCardRules {

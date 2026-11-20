@@ -277,15 +277,21 @@ fn search_then_top_preserves_the_shuffle_and_requires_a_card_when_permitted() {
             cards: 2,
         },
     );
+    archive_rule(
+        &mut defs,
+        "Archive Keeper",
+        StaticAbility::ChooseOpponentLibrarySearch,
+    );
     for actor in SEATS {
-        for (gate, gate_controller, window) in [
-            (GATE, actor, 0),
-            ("Archive Seal", actor, 2),
-            (GATE, actor.opponent(), 4),
+        for (gate, gate_controller, window, transferred) in [
+            (GATE, actor, 0, false),
+            ("Archive Seal", actor, 2, false),
+            ("Archive Seal", actor, 2, true),
+            (GATE, actor.opponent(), 4, false),
         ] {
             let blocked = window == 0;
             let mut case = fixture(
-                format!("index a note window={window}"),
+                format!("index a note window={window} transferred={transferred}"),
                 actor,
                 vec![
                     object("Index a Note", actor, Zone::Hand),
@@ -294,6 +300,11 @@ fn search_then_top_preserves_the_shuffle_and_requires_a_card_when_permitted() {
                     object("Plains", actor, Zone::Library),
                     object("Swamp", actor, Zone::Library),
                     object(gate, gate_controller, Zone::Battlefield),
+                    object(
+                        "Archive Keeper",
+                        if transferred { actor.opponent() } else { actor },
+                        Zone::Battlefield,
+                    ),
                 ],
                 if blocked { vec![1, 0, 1] } else { vec![1, 0] },
             );
@@ -315,14 +326,16 @@ fn search_then_top_preserves_the_shuffle_and_requires_a_card_when_permitted() {
                 rejected(&mut game, actor, &choose(Some(Id(3))));
                 assert_eq!(library(&game, actor), [Id(4), Id(5), Id(2), Id(3)]);
             } else {
-                assert!(matches!(game.resolution_prompt(actor).unwrap(),
+                let chooser = if transferred { actor.opponent() } else { actor };
+                assert!(matches!(game.resolution_prompt(chooser).unwrap(),
                     Some(ResolutionPrompt::SearchLibrary { cards, .. }) if cards.iter().map(|card| card.id).eq((2..2 + window as u64).map(Id))));
-                rejected(&mut game, actor, &choose(None));
+                rejected(&mut game, chooser, &choose(None));
                 if window == 2 {
-                    rejected(&mut game, actor, &choose(Some(Id(4))));
+                    rejected(&mut game, chooser, &choose(Some(Id(4))));
                 }
-                rejected(&mut game, actor.opponent(), &choose(Some(Id(3))));
+                rejected(&mut game, chooser.opponent(), &choose(Some(Id(3))));
                 act(&mut game, &mut case, choose(Some(Id(3))));
+                assert!(library(&game, actor.opponent()).is_empty());
                 assert_eq!(library(&game, actor), [Id(3), Id(5), Id(2), Id(4)]);
             }
             assert_eq!(game.recorded_random_outcomes(), case.random_outcomes);
@@ -730,5 +743,70 @@ fn limited_featured_search_reveals_only_the_top_window_and_shuffles_the_rest() {
             assert_eq!(game.recorded_random_outcomes(), case.random_outcomes);
             verify_serialized(&game, &case, &defs);
         }
+    }
+}
+
+#[test]
+fn transferred_fetch_choice_preserves_original_library_and_window() {
+    let mut defs = mtg_cards::turn_scenario_definitions();
+    archive_rule(
+        &mut defs,
+        "Archive Keeper",
+        StaticAbility::ChooseOpponentLibrarySearch,
+    );
+    archive_rule(
+        &mut defs,
+        "Archive Seal",
+        StaticAbility::LimitLibrarySearch {
+            player: SearchPlayer::Opponent,
+            cards: 1,
+        },
+    );
+    for searcher in SEATS {
+        let chooser = searcher.opponent();
+        let mut case = fixture(
+            format!("transferred fetch {searcher:?}"),
+            searcher,
+            vec![
+                object("Flooded Strand", searcher, Zone::Battlefield),
+                object("Archive Keeper", chooser, Zone::Battlefield),
+                object("Archive Seal", chooser, Zone::Battlefield),
+                object("Island", searcher, Zone::Library),
+                object("Volcanic Island", searcher, Zone::Library),
+                object("Ponder", searcher, Zone::Library),
+                object("Island", chooser, Zone::Library),
+            ],
+            vec![0],
+        );
+        let mut game = start(&defs, &case);
+        act(
+            &mut game,
+            &mut case,
+            Action::ActivateFetch { source: Id(1) },
+        );
+        passes(&mut game, &mut case);
+        assert_eq!(game.decision_actor(), Some(chooser));
+        assert_eq!(game.resolution_prompt(searcher), Err(Error::Priority));
+        assert!(matches!(
+            game.resolution_prompt(chooser).unwrap(),
+            Some(ResolutionPrompt::SearchLand { actor, cards })
+                if actor == chooser && cards.iter().map(|card| card.id).eq([Id(4)])
+        ));
+        rejected(&mut game, searcher, &resolve(Some(Id(4))));
+        rejected(&mut game, chooser, &resolve(Some(Id(5))));
+        rejected(&mut game, chooser, &resolve(Some(Id(7))));
+        act(&mut game, &mut case, resolve(Some(Id(4))));
+        assert_eq!(library(&game, searcher), [Id(6), Id(5)]);
+        assert_eq!(library(&game, chooser), [Id(7)]);
+        assert!(
+            game.observe(searcher)
+                .state
+                .public_objects
+                .iter()
+                .any(|card| card.card == "Island"
+                    && card.zone == Zone::Battlefield
+                    && card.controller == searcher)
+        );
+        verify_serialized(&game, &case, &defs);
     }
 }

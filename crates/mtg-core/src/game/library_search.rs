@@ -48,3 +48,25 @@ pub(super) fn limit(defs: &Definitions, s: &Snapshot, actor: Player) -> usize {
         .min()
         .unwrap_or(usize::MAX)
 }
+
+/// Transfer the private library decision while preserving the searching
+/// player's restrictions and the library affected by the resolving effect.
+pub(super) fn chooser(defs: &Definitions, s: &Snapshot, searcher: Player) -> Option<Player> {
+    let opponent = searcher.opponent();
+    s.state
+        .objects
+        .values()
+        .any(|source| {
+            source.zone == Zone::Battlefield
+                && source.controller == opponent
+                && s.state
+                    .faces(source)
+                    .definition(defs)
+                    .static_abilities()
+                    .is_some_and(|abilities| {
+                        abilities.contains(&StaticAbility::ChooseOpponentLibrarySearch)
+                    })
+                && continuous::printed_abilities(defs, &s.state, source.id)
+        })
+        .then_some(opponent)
+}
