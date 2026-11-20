@@ -75,10 +75,20 @@ Display and Wayland sockets, X authority, the host runtime directory and the
 session bus are unset. Java runs in headless mode. The tests open no workspace
 and send no desktop input. [Test focus policy](../../TEST_FOCUS_POLICY.md).
 
+## Consign target restriction
+
+A headless Session replay in each seat puts Torpor Orb on the stack, then
+casts Daze targeting Orb by returning Volcanic Island. Consign's cast prompt
+offers Orb and excludes the blue Daze. A staged submission targeting Daze
+is rejected atomically. Consign legally counters Orb, and Daze resolves
+without a tax prompt. The returned land remains in its owner's hand.
+Both recordings passed standalone `rules-verify` and are retained with the
+focused test log in `artifacts/q02-daze-consign-SNNkAN/`.
+
 ## Remaining CARD07 evidence
 
-The staged printed {1}{U} comparison and the Consign color restriction are
-still open. The land cases begin with the dual under its owner's control.
+Native comparisons for the staged printed {1}{U} cost and the Consign
+color restriction remain open. The land cases begin with the dual under its owner's control.
 Controller/owner divergence, return and mana triggers and replacement
 continuations still need their own decisions and comparisons. The applicable
 Forge lethal-burn strategy original, the opening-hand candidates and the

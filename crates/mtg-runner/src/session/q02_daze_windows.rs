@@ -257,3 +257,69 @@ fn resolve_tax(g: &mut Fixture<'_>, payer: Player, target: Id, pay: bool) {
     assert_eq!(source.tapped, pay);
     assert_eq!(after.mana[payer.index()], [0; 6]);
 }
+
+#[test]
+fn consign_can_target_the_colorless_spell_but_not_daze() {
+    const ORB: &str = "Torpor Orb";
+    const CONSIGN: &str = "Consign to Memory";
+    let defs = mtg_cards::turn_scenario_definitions();
+    for payer in [Player::One, Player::Two] {
+        let caster = payer.opponent();
+        let mut g = Fixture::new(
+            &defs,
+            &format!("card07-consign-color-{payer:?}"),
+            payer,
+            [20; 2],
+            vec![
+                object(ORB, payer, Hand),
+                object("Island", payer, Battlefield),
+                object(DAZE, caster, Hand),
+                object("Volcanic Island", caster, Battlefield),
+                object(CONSIGN, payer, Hand),
+                object("Island", payer, Battlefield),
+                object("Island", payer, Battlefield),
+            ],
+        );
+        g.act(staged(
+            Action::CastSpell {
+                spell: Id(1),
+                payment: DOUBLE_BLUE,
+            },
+            vec![use_mana(2, Mana::Blue), use_mana(6, Mana::Blue)],
+        ));
+        let orb = g.top(payer);
+        g.pass();
+        g.act(alternative(
+            DAZE_ID,
+            orb,
+            AlternativePayment::ReturnLand {
+                land: Id(RETURN_LAND),
+            },
+        ));
+        let daze = g.top(caster);
+        g.pass();
+
+        assert_eq!(g.query_cast(payer, Id(5)).targets, [Target::Object(orb)]);
+        let consign = |target| {
+            staged(
+                cast(5, Target::Object(target), BLUE),
+                vec![use_mana(7, Mana::Blue)],
+            )
+        };
+        g.reject(payer, g.0.revision, consign(daze));
+        g.act(consign(orb));
+        g.pair();
+        assert_eq!(g.view(payer).stack.len(), 1);
+        assert_eq!(g.top(caster), daze);
+        g.pair();
+
+        let view = g.view(payer);
+        assert!(view.stack.is_empty());
+        assert!(view.resolving.is_none());
+        for card in [ORB, DAZE, CONSIGN] {
+            assert_eq!(public(&view, card, Graveyard), 1);
+        }
+        assert_eq!(g.view(caster).state.own_hand[0].card, "Volcanic Island");
+        g.replay_to("CARD07_CONSIGN_EVIDENCE_DIR");
+    }
+}
