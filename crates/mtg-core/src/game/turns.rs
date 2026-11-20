@@ -267,6 +267,14 @@ pub struct TurnView {
     pub combat: Combat,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum TurnEffect {
+    /// Insert a turn immediately after the current turn (CR 500.7).
+    Extra,
+    /// Skip the player's next regular or extra turn (CR 614.10).
+    SkipNext,
+}
+
 /// Public turn and upkeep changes that have yet to be used.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct TurnSchedule {
@@ -299,6 +307,22 @@ impl TurnSchedule {
         }
         regular
     }
+}
+
+pub(super) fn schedule_turn(
+    s: &mut Snapshot,
+    player: Player,
+    effect: TurnEffect,
+) -> Result<(), Error> {
+    let schedule = &mut s.turn.as_mut().ok_or(Error::Timing)?.schedule;
+    match effect {
+        TurnEffect::Extra => schedule.extra_turns.push(player),
+        TurnEffect::SkipNext => {
+            let count = &mut schedule.skip_turns[player.index()];
+            *count = count.checked_add(1).ok_or(Error::Capacity)?;
+        }
+    }
+    Ok(())
 }
 
 fn consume_skip(count: &mut u16) -> bool {

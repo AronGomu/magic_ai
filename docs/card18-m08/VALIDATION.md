@@ -2,7 +2,8 @@
 
 The pristine runs below are the baseline for the [repo-local native
 corrections and regression results](CORRECTIONS.md) and the [printed Eon Hub
-comparison in Rust](EON_HUB.md).
+comparison in Rust](EON_HUB.md). The [registered Time Walk and Meditate
+comparison](TURN_SPELLS.md) exercises the printed turn spells in both Rust seats.
 
 The [four setups](../../fixtures/card18-m08/setup.json) start with the actual
 Mishra's Bauble on the battlefield and an ordered library in each seat. The

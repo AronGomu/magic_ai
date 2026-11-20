@@ -149,6 +149,10 @@ pub enum Instruction {
     SkipNextTurn {
         player: Player,
     },
+    /// Change the turns of the resolving spell or ability's controller.
+    ScheduleControllerTurn {
+        effect: TurnEffect,
+    },
     SkipNextUpkeep {
         player: Player,
     },
@@ -1327,14 +1331,15 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 None
             }
             Some(Instruction::ExtraTurn { player }) => {
-                let turn = s.turn.as_mut().ok_or(Error::Timing)?;
-                turn.schedule.extra_turns.push(player);
+                turns::schedule_turn(s, player, TurnEffect::Extra)?;
                 None
             }
             Some(Instruction::SkipNextTurn { player }) => {
-                let count =
-                    &mut s.turn.as_mut().ok_or(Error::Timing)?.schedule.skip_turns[player.index()];
-                *count = count.checked_add(1).ok_or(Error::Capacity)?;
+                turns::schedule_turn(s, player, TurnEffect::SkipNext)?;
+                None
+            }
+            Some(Instruction::ScheduleControllerTurn { effect }) => {
+                turns::schedule_turn(s, actor, effect)?;
                 None
             }
             Some(Instruction::SkipNextUpkeep { player }) => {

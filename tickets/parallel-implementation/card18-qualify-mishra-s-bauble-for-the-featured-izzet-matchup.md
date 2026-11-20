@@ -49,6 +49,10 @@ records the printed Bauble across extra and skipped turns and upkeeps.
 The report retains the early XMage trigger with Paradox Haze, the missing
 Forge trigger with Eon Hub, and the Rust upkeep fixture limits.
 
+[Registered Time Walk and Meditate](../../docs/card18-m08/TURN_SPELLS.md)
+matches the retained native turn checkpoints in both Rust seats and verifies
+recordings of the ordinary casts.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

@@ -12,6 +12,8 @@ const SKIPPED_UPKEEP: &str = "skipped-upkeep";
 const EON_HUB: &str = "eon-hub";
 const EXTRA_TURN: &str = "extra-turn";
 const SKIPPED_TURN: &str = "skipped-turn";
+const TIME_WALK: &str = "Time Walk";
+const MEDITATE: &str = "Meditate";
 const BORROWED_MORNING: &str = "Borrowed Morning";
 const MISSED_MORNING: &str = "Missed Morning";
 
@@ -23,15 +25,16 @@ struct Fixture {
 
 fn scenario(fixture: &Fixture, branch: &str, caster: Player) -> (Definitions, Setup, Flow) {
     let mut defs = mtg_cards::turn_scenario_definitions();
-    if branch == EON_HUB {
-        return (
-            defs,
-            fixture.setup(fixture.cases[SKIPPED_UPKEEP].clone(), caster),
-            Flow::BeginningTurns,
-        );
+    let case = if branch == EON_HUB {
+        SKIPPED_UPKEEP
+    } else {
+        branch
+    };
+    let mut extras = fixture.cases[case].clone();
+    if matches!(branch, EON_HUB | EXTRA_TURN | SKIPPED_TURN) {
+        return (defs, fixture.setup(extras, caster), Flow::BeginningTurns);
     }
     let other = caster.opponent();
-    let mut extras = fixture.cases[branch].clone();
     let (name, timing, cost, instructions, flow) = match branch {
         EXTRA_UPKEEP => {
             // Rust has the instruction, but no enchanted-player first-upkeep watcher.
@@ -61,23 +64,6 @@ fn scenario(fixture: &Fixture, branch: &str, caster: Player) -> (Definitions, Se
                 Flow::Turns,
             )
         }
-        EXTRA_TURN => (
-            "Time Walk",
-            SpellTiming::Sorcery,
-            blue_cost(1),
-            vec![Instruction::ExtraTurn { player: caster }],
-            Flow::BeginningTurns,
-        ),
-        SKIPPED_TURN => (
-            "Meditate",
-            SpellTiming::Instant,
-            blue_cost(2),
-            vec![
-                Instruction::Draw { count: 4 },
-                Instruction::SkipNextTurn { player: other },
-            ],
-            Flow::BeginningTurns,
-        ),
         _ => unreachable!(),
     };
     assert!(defs.get(name).is_none(), "{name} already registered");
@@ -93,6 +79,10 @@ fn scenario(fixture: &Fixture, branch: &str, caster: Player) -> (Definitions, Se
 }
 
 impl Fixture {
+    fn load() -> Self {
+        serde_json::from_str(include_str!("../../../fixtures/card18-m08/setup.json")).unwrap()
+    }
+
     fn setup(&self, extras: Vec<SetupObject>, caster: Player) -> Setup {
         let mut objects: Vec<_> = self.common.iter().cloned().chain(extras).collect();
         if caster == Player::Two {
@@ -106,15 +96,6 @@ impl Fixture {
             objects,
         }
     }
-}
-
-fn blue_cost(generic: u16) -> ManaCost {
-    let mut cost = ManaCost {
-        generic,
-        ..Default::default()
-    };
-    cost.required[Mana::Blue.index()] = 1;
-    cost
 }
 
 fn role(player: Player, caster: Player) -> Player {
@@ -132,7 +113,17 @@ struct Script<'a> {
     live_views: Vec<[View; 2]>,
 }
 
-impl Script<'_> {
+impl<'a> Script<'a> {
+    fn new(caster: Player, game: Game<'a>) -> Self {
+        let live_views = vec![[Player::One, Player::Two].map(|seat| game.observe(seat))];
+        Self {
+            caster,
+            game,
+            decisions: vec![],
+            live_views,
+        }
+    }
+
     fn views(&self) -> [View; 2] {
         [Player::One, Player::Two].map(|seat| self.game.observe(seat))
     }
@@ -156,20 +147,24 @@ impl Script<'_> {
         assert_eq!(self.game.decision_actor(), Some(actor));
     }
 
-    fn cast(&mut self, actor: Player, name: &str, blue: u16) {
-        self.give_priority_to(actor);
-        let view = self.game.observe(actor);
-        let spell = view
+    fn hand_card(&self, actor: Player, name: &str) -> ObjectId {
+        self.game
+            .observe(actor)
             .state
             .own_hand
             .iter()
             .find(|o| o.card == name)
             .unwrap()
-            .id;
-        let lands =
-            view.state.public_objects.iter().filter(|o| {
-                o.zone == Zone::Battlefield && o.controller == actor && o.card == "Island"
-            });
+            .id
+    }
+
+    fn announce(&mut self, actor: Player, name: &str, blue: u16) {
+        self.give_priority_to(actor);
+        let spell = self.hand_card(actor, name);
+        let view = self.game.observe(actor);
+        let lands = view.state.public_objects.iter().filter(|o| {
+            o.zone == Zone::Battlefield && o.controller == actor && o.card == "Island" && !o.tapped
+        });
         for land in lands.take(usize::from(blue)) {
             self.act(Action::TapLand {
                 source: land.id,
@@ -179,6 +174,10 @@ impl Script<'_> {
         let mut payment = [0; 6];
         payment[Mana::Blue.index()] = blue;
         self.act(Action::CastSpell { spell, payment });
+    }
+
+    fn cast(&mut self, actor: Player, name: &str, blue: u16) {
+        self.announce(actor, name, blue);
         self.pair();
     }
 
@@ -389,16 +388,19 @@ impl Script<'_> {
     fn verify(self, defs: &Definitions, setup: Setup, flow: Flow, branch: &str, trace: &Value) {
         let name = format!("{branch}-{:?}", self.caster);
         let final_view = &self.live_views.last().unwrap()[0];
-        let (revision, method) = if branch == EON_HUB {
-            (
+        let (revision, method) = match branch {
+            EON_HUB => (
                 "card18-m08-eon-hub-v1",
                 "authored public actions using the registered Eon Hub, Disenchant and Bauble definitions",
-            )
-        } else {
-            (
+            ),
+            EXTRA_TURN | SKIPPED_TURN => (
+                "card18-m08-printed-turn-spells-v1",
+                "authored public actions using the registered Time Walk, Meditate and Bauble definitions",
+            ),
+            _ => (
                 "card18-m08-bauble-schedule-v1",
                 "authored public actions using the registered Bauble definition",
-            )
+            ),
         };
         let case = Case {
             schema: 5,
@@ -467,7 +469,218 @@ impl Script<'_> {
 
 #[test]
 fn printed_bauble_through_turn_schedule_in_both_seats() {
-    run_schedule(&[EXTRA_UPKEEP, SKIPPED_UPKEEP, EXTRA_TURN, SKIPPED_TURN]);
+    run_schedule(&[EXTRA_UPKEEP, SKIPPED_UPKEEP]);
+}
+
+#[test]
+fn registered_turn_spells_through_bauble_in_both_seats() {
+    run_schedule(&[EXTRA_TURN, SKIPPED_TURN]);
+}
+
+#[test]
+fn meditate_processes_each_draw_before_scheduling_the_skip() {
+    let mut defs = mtg_cards::turn_scenario_definitions();
+    let archive = "Blind Archive";
+    let watcher = "Orcish Bowmasters";
+    assert!(
+        defs.insert(
+            archive.into(),
+            Definition::Enchantment {
+                cost: ManaCost::default(),
+                static_abilities: [StaticAbility::MayReplaceDraw {
+                    player: DrawPlayer::You,
+                    replacement: DrawReplacement::ExileTop,
+                }]
+                .into(),
+                enter_triggers: vec![],
+                cast_triggers: vec![],
+            },
+        )
+        .is_none()
+    );
+    let fixture = Fixture::load();
+    let mut extras = fixture.cases[SKIPPED_TURN].clone();
+    extras.extend([
+        SetupObject {
+            card: archive.into(),
+            owner: Player::Two,
+            zone: Zone::Battlefield,
+        },
+        SetupObject {
+            card: watcher.into(),
+            owner: Player::One,
+            zone: Zone::Battlefield,
+        },
+    ]);
+    for active in [Player::One, Player::Two] {
+        let caster = active.opponent();
+        let setup = fixture.setup(extras.clone(), active);
+        for replacements in [[false; 4], [true, false, true, false], [true; 4]] {
+            let game = Game::with_turns_and_random(&defs, &setup, &[]).unwrap();
+            let mut script = Script::new(active, game);
+            script.finish_main_to_end();
+            script.announce(caster, MEDITATE, 3);
+            script.pair();
+
+            let mut drawn = vec![];
+            let mut exiled = vec![];
+            for (index, (card, replace)) in ["Forest", "Mountain", "Plains", "Swamp"]
+                .into_iter()
+                .zip(replacements)
+                .enumerate()
+            {
+                let prompt = script.game.replacement_prompt(caster).unwrap().unwrap();
+                assert_eq!(prompt.actor, caster);
+                assert_eq!(prompt.event, ReplacementEvent::Draw { draw: caster });
+                let [effect] = prompt.effects.as_slice() else {
+                    panic!("expected one optional replacement");
+                };
+                assert_eq!(effect.source_card, archive);
+                assert!(prompt.confirm);
+                assert_eq!(script.game.replacement_prompt(active), Err(Error::Priority));
+                assert_eq!(
+                    script.game.priority_prompt(caster),
+                    Err(Error::PendingDecision)
+                );
+                assert_eq!(script.game.trigger_prompt(active).unwrap(), None);
+
+                let view = script.game.observe(caster);
+                assert_eq!(view.turn.unwrap().schedule, TurnSchedule::default());
+                assert_eq!(view.state.library_sizes[caster.index()], 8 - index);
+                assert_eq!(view.state.own_hand.len(), drawn.len());
+                assert!(matches!(view.stack.as_slice(), [spell] if spell.controller == caster));
+                script.act(Action::ConfirmReplacement {
+                    effect: effect.id,
+                    accept: replace,
+                });
+                if replace {
+                    exiled.push(card);
+                } else {
+                    drawn.push(card);
+                }
+            }
+
+            let mut skip_turns = [0; 2];
+            skip_turns[caster.index()] = 1;
+            let turn = script.turn();
+            assert_eq!(
+                (turn.number, turn.active, turn.step),
+                (1, active, Step::End)
+            );
+            assert_eq!(turn.schedule.skip_turns, skip_turns);
+            let point = script.point(0);
+            assert_eq!(point["players"][1]["hand"], json!(drawn));
+            assert_eq!(point["players"][1]["graveyard"], json!([MEDITATE]));
+            assert_eq!(
+                point["players"][1]["library"],
+                json!(["Forest", "Island", "Plains", "Swamp"])
+            );
+            let view = script.game.observe(caster);
+            let actual_exiled: Vec<_> = view
+                .state
+                .public_objects
+                .iter()
+                .filter(|o| o.zone == Zone::Exile && o.owner == caster)
+                .map(|o| o.card.as_str())
+                .collect();
+            assert_eq!(actual_exiled, exiled);
+
+            let triggers = script.game.trigger_prompt(active).unwrap();
+            if drawn.is_empty() {
+                assert!(triggers.is_none());
+            } else {
+                let triggers = triggers.unwrap();
+                assert_eq!(triggers.abilities.len(), drawn.len());
+                assert!(triggers.abilities.iter().all(|ability| {
+                    ability.controller == active
+                        && matches!(&ability.kind, SpellKind::PendingTargetedTrigger {
+                            source_card, ..
+                        } if source_card == watcher)
+                }));
+            }
+        }
+    }
+}
+
+#[test]
+fn time_walk_copy_schedules_for_its_controller_and_meditate_skips_the_newest_turn() {
+    let mut defs = mtg_cards::turn_scenario_definitions();
+    let copier = "Copy the Spell";
+    assert!(
+        defs.insert(
+            copier.into(),
+            Definition::Instant {
+                cost: ManaCost::default(),
+                effect: Effect::CopyInstantOrSorcery {
+                    count: 1,
+                    may_choose_new_targets: false,
+                },
+            },
+        )
+        .is_none()
+    );
+    let fixture = Fixture::load();
+    let mut extras = fixture.cases[EXTRA_TURN].clone();
+    extras.extend([
+        SetupObject {
+            card: copier.into(),
+            owner: Player::Two,
+            zone: Zone::Hand,
+        },
+        SetupObject {
+            card: MEDITATE.into(),
+            owner: Player::One,
+            zone: Zone::Hand,
+        },
+    ]);
+    extras.extend((0..3).map(|_| SetupObject {
+        card: "Island".into(),
+        owner: Player::One,
+        zone: Zone::Battlefield,
+    }));
+    for active in [Player::One, Player::Two] {
+        let other = active.opponent();
+        let setup = fixture.setup(extras.clone(), active);
+        let game = Game::with_beginning_turns(&defs, &setup, &[]).unwrap();
+        let mut script = Script::new(active, game);
+        script.pair();
+        script.announce(active, TIME_WALK, 2);
+        let walk = script.game.observe(active).stack[0].object;
+        script.give_priority_to(other);
+        script.act(Action::Cast {
+            spell: script.hand_card(other, copier),
+            target: Target::Object(walk),
+            payment: [0; 6],
+        });
+        script.pair();
+        script.pair();
+        assert_eq!(script.turn().schedule.extra_turns, [other]);
+        script.pair();
+        assert_eq!(script.turn().schedule.extra_turns, [other, active]);
+        script.cast(active, MEDITATE, 3);
+        assert_eq!(script.turn().schedule.skip_turns[active.index()], 1);
+        script.finish_main_to_end();
+        script.pair();
+
+        let turn = script.turn();
+        assert_eq!(
+            (turn.number, turn.active, turn.step),
+            (2, other, Step::Upkeep)
+        );
+        assert_eq!(turn.schedule.next_regular_turn, Some(other));
+        assert!(turn.schedule.extra_turns.is_empty());
+        assert_eq!(turn.schedule.skip_turns, [0; 2]);
+        script.pair();
+        script.pair();
+        script.finish_main_to_end();
+        script.pair();
+        let turn = script.turn();
+        assert_eq!(
+            (turn.number, turn.active, turn.step),
+            (3, other, Step::Upkeep)
+        );
+        assert_eq!(turn.schedule, TurnSchedule::default());
+    }
 }
 
 #[test]
@@ -504,12 +717,7 @@ fn registered_eon_hub_casts_for_five_mana() {
         &[],
     )
     .unwrap();
-    let mut script = Script {
-        caster,
-        game,
-        decisions: vec![],
-        live_views: vec![],
-    };
+    let mut script = Script::new(caster, game);
     assert_eq!(script.turn().step, Step::Upkeep);
     script.pair();
     assert_eq!(script.turn().step, Step::PrecombatMain);
@@ -532,8 +740,7 @@ fn registered_eon_hub_casts_for_five_mana() {
 }
 
 fn run_schedule(branches: &[&str]) {
-    let fixture: Fixture =
-        serde_json::from_str(include_str!("../../../fixtures/card18-m08/setup.json")).unwrap();
+    let fixture = Fixture::load();
     for &branch in branches {
         for caster in [Player::One, Player::Two] {
             let other = caster.opponent();
@@ -544,14 +751,18 @@ fn run_schedule(branches: &[&str]) {
                 _ => unreachable!(),
             }
             .unwrap();
-            let mut script = Script {
-                caster,
-                game,
-                decisions: vec![],
-                live_views: vec![],
-            };
-            script.live_views.push(script.views());
+            let mut script = Script::new(caster, game);
             let mut trace = json!({"points": {}});
+            if branch == EXTRA_TURN {
+                let walk = script.hand_card(caster, TIME_WALK);
+                assert_eq!(script.turn().step, Step::Upkeep);
+                assert_eq!(
+                    script
+                        .game
+                        .spell_cast_prompt_for_payment(caster, walk, true),
+                    Err(Error::Timing)
+                );
+            }
             let fire_turn = if matches!(branch, EXTRA_UPKEEP | SKIPPED_UPKEEP | EON_HUB) {
                 3
             } else {
@@ -622,7 +833,9 @@ fn run_schedule(branches: &[&str]) {
                     }
                     match branch {
                         EXTRA_TURN => {
-                            script.cast(caster, "Time Walk", 2);
+                            script.announce(caster, TIME_WALK, 2);
+                            assert_eq!(script.turn().schedule, TurnSchedule::default());
+                            script.pair();
                             assert_eq!(script.turn().schedule.extra_turns, [caster]);
                         }
                         SKIPPED_UPKEEP => {
@@ -642,8 +855,12 @@ fn run_schedule(branches: &[&str]) {
                 }
                 script.finish_main_to_end();
                 if branch == SKIPPED_TURN && number == 1 {
-                    script.cast(other, "Meditate", 3);
-                    assert_eq!(script.turn().schedule.skip_turns[other.index()], 1);
+                    script.announce(other, MEDITATE, 3);
+                    assert_eq!(script.turn().schedule, TurnSchedule::default());
+                    script.pair();
+                    let mut skip_turns = [0; 2];
+                    skip_turns[other.index()] = 1;
+                    assert_eq!(script.turn().schedule.skip_turns, skip_turns);
                 }
                 trace["points"][format!("{prefix}end")] = script.point(upkeep);
                 script.pair();

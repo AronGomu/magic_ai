@@ -1,0 +1,184 @@
+{
+  "extra-turn": {
+    "comparisons": {
+      "forge vs rust-One": {
+        "differences": {},
+        "fields": "all common fields",
+        "through_turn": 4
+      },
+      "forge vs rust-Two": {
+        "differences": {},
+        "fields": "all common fields",
+        "through_turn": 4
+      },
+      "forge vs xmage": {
+        "differences": {},
+        "fields": "all common fields",
+        "through_turn": 4
+      },
+      "xmage vs rust-One": {
+        "differences": {},
+        "fields": "all common fields",
+        "through_turn": 4
+      },
+      "xmage vs rust-Two": {
+        "differences": {},
+        "fields": "all common fields",
+        "through_turn": 4
+      }
+    },
+    "observed": {
+      "forge": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_1_begin",
+        "final_caster_hand": [
+          "Forest",
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "rust-One": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_1_begin",
+        "final_caster_hand": [
+          "Forest",
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "rust-Two": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_1_begin",
+        "final_caster_hand": [
+          "Forest",
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "xmage": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_1_begin",
+        "final_caster_hand": [
+          "Forest",
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "skipped-turn": {
+    "comparisons": {
+      "forge vs rust-One": {
+        "differences": {},
+        "fields": "all common fields",
+        "through_turn": 4
+      },
+      "forge vs rust-Two": {
+        "differences": {},
+        "fields": "all common fields",
+        "through_turn": 4
+      },
+      "forge vs xmage": {
+        "differences": {},
+        "fields": "all common fields",
+        "through_turn": 4
+      },
+      "xmage vs rust-One": {
+        "differences": {},
+        "fields": "all common fields",
+        "through_turn": 4
+      },
+      "xmage vs rust-Two": {
+        "differences": {},
+        "fields": "all common fields",
+        "through_turn": 4
+      }
+    },
+    "observed": {
+      "forge": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_1_begin",
+        "final_caster_hand": [
+          "Forest",
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "rust-One": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_1_begin",
+        "final_caster_hand": [
+          "Forest",
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "rust-Two": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_1_begin",
+        "final_caster_hand": [
+          "Forest",
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "xmage": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_1_begin",
+        "final_caster_hand": [
+          "Forest",
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  }
+}

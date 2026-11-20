@@ -1,0 +1,228 @@
+{
+  "scope": "Registered Time Walk and Meditate in the Mishra's Bauble turn scheduling setups",
+  "baseline_commit": "3357d1195e36beee665638d09cd35d37009ba7c3",
+  "qualification_promoted": false,
+  "oracle_card_ids": {
+    "Meditate": "f79f84c9-2023-4348-863b-a3b4bc382904",
+    "Mishra's Bauble": "63afc3d1-7653-476e-838f-fc18d4a62a21",
+    "Time Walk": "d0209d3f-3f7e-4fd5-bce5-10bce6f29c86"
+  },
+  "rules": [
+    "121.2",
+    "121.6b",
+    "500.7",
+    "608.2c",
+    "614.10",
+    "614.10a"
+  ],
+  "isolation": {
+    "build_lock": "Git common directory / magic-ai-serial-build.lock",
+    "post_release_acquisition_exit": 0,
+    "targets": "Separate worktree-local Cargo targets for base and branch",
+    "desktop_environment_unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "test_workspace": "Headless process with no desktop workspace or display",
+    "input": "Scripted in-process game actions. No host keyboard, pointer, workspace or focus interaction."
+  },
+  "toolchains": {
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "python": "Python 3.14.8"
+  },
+  "source_sha256": {
+    "crates/mtg-cards/src/interaction_family.rs": "30f662ee667a8e81f82092e81d1d6368fd10e5c66444645b39780d7dbd2f16c8",
+    "crates/mtg-cards/tests/family_registration.rs": "2a10e6f48a7b1cfc77a6172bb082dab3743e9e078e47505f5d92b789a84ee81e",
+    "crates/mtg-core/src/game.rs": "973e7dcf5be7952d7fffa257e373066e54fa3a1123cea903cbe1256be933a0e4",
+    "crates/mtg-core/src/game/draws.rs": "fad9390fb4bd3ffe475c3001d8d001914496bc80fe09cfbc160ec36023570f2c",
+    "crates/mtg-core/src/game/resolution.rs": "34524975a5e59f1da16a275c4c3b0c10bae668fd9a741eca5672839af8753df8",
+    "crates/mtg-core/src/game/turns.rs": "b8f02578b044df5f380307df57785f459aad7563426328c20fe42a4bfbc45f05",
+    "crates/mtg-replay/src/rules.rs": "944fa49813ee7beb5a0976e56debbd048c6100f315ef588dd6d4f369bbc5b7ed",
+    "crates/mtg-runner/tests/bauble_schedule.rs": "9d719df5976141897ba586fdf86d9d9d18e4b90868d02379dcce17286e12c5f9",
+    "tools/card18-m08/compare.py": "c5c4d27eb74c72a58028d7ff513b11e764d63abd7173cde3b0c8b888f8b45a8f"
+  },
+  "input_sha256": {
+    "AGENTS.md": "4ede388d7f9e4f1454fbfdd351ecb94495abdf971eb2eb890db5e18f9f09244e",
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "docs/TEST_FOCUS_POLICY.md": "6cf3d0780991f04245a79d79ffa92f09088e029f62f7121d95fa2ada1cd68d15",
+    "docs/card04-card22/bauble-upkeep-receipt.json": "5871bba01d869bb2ddf93dc388c737b1b7e474266edd94cd5867b00a806c0622",
+    "docs/card18-m08/receipt.json": "2d473652af857f01470f54c1b3100c6cbca5f032de91dfe7ddefd9d1908d57b5",
+    "docs/card18-m08/corrected-receipt.json": "94bc28ab0d77b1dafbd9bc65b7f539b1460088b207cd3a5efb428786c4f422df",
+    "docs/card18-m08/eon-hub-receipt.json": "ece2481e2f5a402fe287f924b72fd368c84288ef2579e82ccf6bd4a2f078541d",
+    "fixtures/card18-m08/setup.json": "762ed58c9f87058ab763a4d809599902a715050a62cb130d8a63bc5c2c53ecbb"
+  },
+  "native": {
+    "method": "Compare retained pinned and corrected traces with verified receipt hashes",
+    "engines": {
+      "forge": {
+        "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+        "traces": {
+          "extra-turn": {
+            "pinned_path": "docs/card18-m08/raw/forge/extra-turn.json.gz",
+            "pinned_sha256": "c852d100b5458c7b9e58b21658f21dece15defcf0402ba9b31438adb8df1bb76",
+            "corrected_path": "docs/card18-m08/corrected-raw/forge/extra-turn.json.gz",
+            "corrected_sha256": "c4855b3a1a3872fa42e96ebdb92a594706f85edc5f7175ed7703f15f108da19d",
+            "uncompressed_sha256": "59320b459ef5cd52d1b5f09dd55525aba1a5b4828ac32aed66c0c1d85c7567b2"
+          },
+          "skipped-turn": {
+            "pinned_path": "docs/card18-m08/raw/forge/skipped-turn.json.gz",
+            "pinned_sha256": "d923e01821e523829ce58fead40cc22ef83c89805900ddb0b0cd117934ec06b5",
+            "corrected_path": "docs/card18-m08/corrected-raw/forge/skipped-turn.json.gz",
+            "corrected_sha256": "c6b1bb18e4a549a34fa1e48665113460d76dffa9ec9be9e080604d1ccbcdc4eb",
+            "uncompressed_sha256": "d5115e83ae4d10f4c5008a070e5ec03b17e59465dc11b0fd33ac07fc0f67b635"
+          }
+        }
+      },
+      "xmage": {
+        "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+        "traces": {
+          "extra-turn": {
+            "pinned_path": "docs/card18-m08/raw/xmage/extra-turn.json.gz",
+            "pinned_sha256": "bc9cc8eb8585c25d419449caf3312584a8bcffd627b1c556d6606816abbaf834",
+            "corrected_path": "docs/card18-m08/corrected-raw/xmage/extra-turn.json.gz",
+            "corrected_sha256": "3f17a78861af5b1bbb743bf456693bfcae93e4cfceee0b731e0818ed338fcc41",
+            "uncompressed_sha256": "355b5e6a7dee25d53c261ea65d446b50d5c7213886f417c4a6a0fdeaba7239dd"
+          },
+          "skipped-turn": {
+            "pinned_path": "docs/card18-m08/raw/xmage/skipped-turn.json.gz",
+            "pinned_sha256": "7112ebe0f781d9363e6bcd82373ee7942d0d69a9966e81cd7e80ce9ea250bcf2",
+            "corrected_path": "docs/card18-m08/corrected-raw/xmage/skipped-turn.json.gz",
+            "corrected_sha256": "5fec6946ad4f6514715c097b7e536b379a530fc8d3f1abce034fbe0813d967d6",
+            "uncompressed_sha256": "8891eb6d3e12c72deb797e5975cba1da2f93f2e18b60c1ba0eff6b8813a4a76f"
+          }
+        }
+      }
+    }
+  },
+  "comparison": {
+    "path": "fixtures/card18-m08/printed-turns-comparison.json",
+    "sha256": "6f220a4c20af692b5426eaecf8034ce64db4448ad8197f656f791801e5e28a15",
+    "checkpoints_per_case_and_seat": 20,
+    "common_field_differences": 0,
+    "pinned_and_corrected_results_byte_equal": true,
+    "negative_checks": [
+      "wrong Meditate draw",
+      "wrong tapped state in the extra-turn upkeep"
+    ],
+    "negative_log_sha256": "44722e0a4c179d1cd849649d2c36ec71862d1f7abf1e33035f0897bcaea1ec9c"
+  },
+  "rust": {
+    "passed_tests": {
+      "mtg-core --lib": 307,
+      "mtg-cards/bauble": 9,
+      "mtg-cards/family_registration": 8,
+      "mtg-replay/m05_mechanics": 16,
+      "mtg-runner/bauble_schedule": 6,
+      "mtg-runner/channeler_bauble": 1,
+      "mtg-runner/m05_mechanics": 5,
+      "mtg-runner/m08_turn_schedule": 2,
+      "mtg-runner/m09_stack_copy": 5,
+      "mtg-runner/private_library": 3
+    },
+    "clippy": "cargo clippy --locked --offline -j 1 --workspace --all-targets -- -D warnings",
+    "formatting": "rustfmt check on changed Rust files",
+    "strict_cli_verified": 4,
+    "altered_pending_draw_turn_rejected_in_both_seats": true,
+    "repeated_trace_recording_and_definition_exports_byte_equal": true,
+    "recording_schema": 59,
+    "engine_source_hash": "aa67474003e928f8caa9e3d54e3d2bd88b080dbb3631675651d1b8f96d243a59",
+    "definition_content_hash": "150e9b5a237045f26da09342f5cbae18c85fa5fadad0b78de37fe17c71efbbf8",
+    "definition_export_sha256": "8ac043982b202de9d77145edec88ad69fe3ae08cd85a19364e87a0b5fa26f485",
+    "recordings": {
+      "extra-turn-One": {
+        "physical_bauble_controller": "One",
+        "physical_spell_controller": "One",
+        "recording": "docs/card18-m08/printed-turns-raw/rust/extra-turn-One.replay.json.gz",
+        "recording_sha256": "5bc7ec9c654769f31c0e37b14ebe18a1adef43a86c763b9fb6b2bf2419cf2653",
+        "retained_projection": "docs/card18-m08/raw/rust/extra-turn-One.json.gz",
+        "trace_sha256": "076596ee933b8b37cd38a737a26a441aab7d67afb620ddf96290daafd2d8af44",
+        "decisions": 64,
+        "replay_checkpoints": 65
+      },
+      "extra-turn-Two": {
+        "physical_bauble_controller": "Two",
+        "physical_spell_controller": "Two",
+        "recording": "docs/card18-m08/printed-turns-raw/rust/extra-turn-Two.replay.json.gz",
+        "recording_sha256": "907548520c3e0374ff2f1246aa5a7710e23747fef7e7ab101d51989ca99e61df",
+        "retained_projection": "docs/card18-m08/raw/rust/extra-turn-Two.json.gz",
+        "trace_sha256": "076596ee933b8b37cd38a737a26a441aab7d67afb620ddf96290daafd2d8af44",
+        "decisions": 64,
+        "replay_checkpoints": 65
+      },
+      "skipped-turn-One": {
+        "physical_bauble_controller": "One",
+        "physical_spell_controller": "Two",
+        "recording": "docs/card18-m08/printed-turns-raw/rust/skipped-turn-One.replay.json.gz",
+        "recording_sha256": "c2d4a9e5e9590d0ba2b2a0e521cb0194900775446bc94bf5668cc12044fd62b3",
+        "retained_projection": "docs/card18-m08/raw/rust/skipped-turn-One.json.gz",
+        "trace_sha256": "e2885c72a183e29f325a99139b9e7581e3aa1da49a30165e49e79e44459d3679",
+        "decisions": 66,
+        "replay_checkpoints": 67
+      },
+      "skipped-turn-Two": {
+        "physical_bauble_controller": "Two",
+        "physical_spell_controller": "One",
+        "recording": "docs/card18-m08/printed-turns-raw/rust/skipped-turn-Two.replay.json.gz",
+        "recording_sha256": "427f49588fc4573df2ea92ff2618380e48ae7c02116d557103c8695d6d25e536",
+        "retained_projection": "docs/card18-m08/raw/rust/skipped-turn-Two.json.gz",
+        "trace_sha256": "e2885c72a183e29f325a99139b9e7581e3aa1da49a30165e49e79e44459d3679",
+        "decisions": 66,
+        "replay_checkpoints": 67
+      }
+    },
+    "validation_log_sha256": {
+      "core.log": "338592f88ee6558af593f89023fb0dfd90928741e687a7ef6a8a0b19341a50b5",
+      "focused-final.log": "c342d780e710fbf973c9842adcff10d5809c446a13fd5844f88747bed8dfedc0",
+      "clippy.log": "ee080e347f58b291b3b37af6ef9e60db498d742c4c9c232a0274875b32ce4ce6",
+      "rules-verify.log": "75a54ef9a919adc12d0bcbecdcaeff82d49ab605e7774adf205936e92eaa744e"
+    },
+    "baseline_registration_checks": {
+      "failed_attempts": {
+        "first_focused_run": {
+          "path": "docs/card18-m08/printed-turns-raw/attempts/focused.log.gz",
+          "sha256": "18f86f4ad6adfcf07cf44c98a94d73d78837a84927f08cb63e101ff3a9dc008b"
+        },
+        "unchanged_eon_hub_base": {
+          "path": "docs/card18-m08/printed-turns-raw/attempts/baseline-family-registration.log.gz",
+          "sha256": "e08b8eee3d5230ebe21e1ac4fdb942d3145881ee754f32149fa8207180b8a1e0"
+        }
+      },
+      "observed_base_card_count": 107,
+      "expected_historical_card_count": 105,
+      "checked_current_card_count": 109,
+      "cause": "The catalogue tests still expected 105 cards and excluded only Veil of Summer from the P02B projection.",
+      "resolution": "Check the current count and project the accepted P02B serialization without later registrations. The historical hashes still match."
+    }
+  },
+  "historical_preservation": {
+    "retained_pinned_raw_files_verified": 31,
+    "retained_corrected_native_traces_verified": 8,
+    "retained_corrected_native_reports_verified": 6,
+    "retained_eon_hub_raw_files_verified": 4,
+    "comparison_sha256": {
+      "fixtures/card18-m08/comparison.json": "50921c49f1067d4620c24aed910749281470d7902e358f90abfb689fad087823",
+      "fixtures/card18-m08/corrected-comparison.json": "30d0b70be6476de1a43910d89486479c569cf3807cc0cb0d0da6e96bc9093c90",
+      "fixtures/card18-m08/eon-hub-comparison.json": "9732aa4b27290df9b3ea9175537d1499d9a6063511b388a5378d37783be4e71c"
+    },
+    "regenerated_rust_scheduling_projections_byte_equal": 10,
+    "regenerated_rust_scheduling_decisions_equal": 10,
+    "regenerated_upkeep_only_replay_bodies_equal": 6,
+    "regenerated_joined_cantrip_projections_byte_equal": 4
+  },
+  "retained_raw_sha256": {
+    "printed-turns-raw/attempts/baseline-family-registration.log.gz": "e08b8eee3d5230ebe21e1ac4fdb942d3145881ee754f32149fa8207180b8a1e0",
+    "printed-turns-raw/attempts/focused.log.gz": "18f86f4ad6adfcf07cf44c98a94d73d78837a84927f08cb63e101ff3a9dc008b",
+    "printed-turns-raw/rust/extra-turn-One.replay.json.gz": "919fd3b6884a239cf8aed65f05a4083b9cb364ada0dcb41369741c8ae962c499",
+    "printed-turns-raw/rust/extra-turn-Two.replay.json.gz": "b6076ba27a2e5d52c80afb23573ed2bc9ae817346dc0c6786e154ddd8937378d",
+    "printed-turns-raw/rust/skipped-turn-One.replay.json.gz": "64386b652d7b31ecad5875d538ff495b577fcb9addb4ca8495ee337c6fdf5f0a",
+    "printed-turns-raw/rust/skipped-turn-Two.replay.json.gz": "8257e1012ba8dacedc71a94841d1ab1a0652c4e4c2807ab5b4e3eb318297ebd3"
+  }
+}
