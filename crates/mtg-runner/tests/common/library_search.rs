@@ -285,6 +285,7 @@ fn search_then_top_preserves_the_shuffle_and_requires_a_card_when_permitted() {
     for actor in SEATS {
         for (gate, gate_controller, window, transferred) in [
             (GATE, actor, 0, false),
+            (GATE, actor, 0, true),
             ("Archive Seal", actor, 2, false),
             ("Archive Seal", actor, 2, true),
             (GATE, actor.opponent(), 4, false),

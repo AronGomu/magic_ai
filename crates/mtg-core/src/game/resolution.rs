@@ -505,7 +505,12 @@ impl Resolution {
         match &self.pending {
             Some(Pending::DiscardHand { player, .. }) => *player,
             Some(Pending::PayMana { actor, .. } | Pending::PayLife { actor, .. }) => *actor,
-            _ => self.search_chooser.unwrap_or(self.spell.controller),
+            Some(
+                Pending::SearchLibrary
+                | Pending::SearchLand { .. }
+                | Pending::SearchNameAndExile { .. },
+            ) => self.search_chooser.unwrap_or(self.spell.controller),
+            _ => self.spell.controller,
         }
     }
     pub fn view(&self) -> ResolutionView {
