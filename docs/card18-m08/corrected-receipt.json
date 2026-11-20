@@ -1,0 +1,305 @@
+{
+  "scope": "R01/CARD18/M08 Mishra's Bauble corrections on ticket-local native archives",
+  "baseline_commit": "b4725fed46fac4f8a45f06ef1cc52899aa4e0352",
+  "local_artifact_directory": "artifacts/card18-m08-corrections-kkZGr1",
+  "qualification_promoted": false,
+  "validation_surface": {
+    "java": "openjdk version \"27\" 2026-09-15",
+    "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "build_lock": "Git common directory / magic-ai-serial-build.lock",
+    "concurrent_acquisition_exit": {
+      "pinned": 1,
+      "corrected-final": 1
+    },
+    "native_builds": "Offline Maven cache copies and separate Java user homes",
+    "desktop": "Display/session sockets unset, AWT headless, no desktop workspace or host input"
+  },
+  "input_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "docs/card18-m08/receipt.json": "2d473652af857f01470f54c1b3100c6cbca5f032de91dfe7ddefd9d1908d57b5",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "fixtures/card18-m08/setup.json": "762ed58c9f87058ab763a4d809599902a715050a62cb130d8a63bc5c2c53ecbb",
+    "fixtures/card18-m08/comparison.json": "50921c49f1067d4620c24aed910749281470d7902e358f90abfb689fad087823",
+    "fixtures/card04-card22/bauble-after-cantrips.json": "c2b291e12b31f2b691f4764b7c9604ced2d70e16d05e344aca6a1aa1bb7edcc5",
+    "fixtures/card04-card22/bauble-upkeep.json": "9a036b1a10f0ad4522f17c5eb25012d2771666b9b15081a68d47894505be4d93",
+    "fixtures/card04-card22/xmage/keep.json": "737c226cbe401c7b28515eedf370b722253c026ed3a76608c03321bf9b2df6c8",
+    "fixtures/card04-card22/xmage/shuffle.json": "1046948e6181c148096253e714108cbd4c8df0bbc9657e20c8e6d85cb80a61dd",
+    "tools/card18-m08/run-native.sh": "75018a766204579538cd66f07af90ce8e6c7b109237323cfbb451c7313c27c08",
+    "tools/card18-m08/compare.py": "90d7676cc87f92a5b46bd1e224bd070d63efb9b9fd5d33757b4bb15c8887e1c4",
+    "tools/card04-card22/compare-bauble-upkeep.py": "5adb38355a8fb3b04386f54b9e7a4e2cae965056b25428091169b027af4d7622",
+    "fixtures/bauble/baubleEmptyTarget.json": "23e18c0480600babfc886f9237c663c87d5f2a2de9ecd98abab0d25eb48b92f3",
+    "fixtures/bauble/baubleLookOpponent.json": "ee35287cd9732bef85b5607b0639c5e1a1cecf11f13a8d5dc0a737e62a7875de",
+    "fixtures/bauble/baubleStifleActivation.json": "08a179656d7e0c45e96fcc9b73656c0cf96f6d3d0cfe8369984c5d16a00d81d5",
+    "fixtures/bauble/baubleStifleDelayed.json": "8e4eac67aeea0f2484665ebef0e414568a1825b5eae1a11422904ba6eddbd3bf"
+  },
+  "pinned_reproduction": {
+    "comparison_sha256": "50921c49f1067d4620c24aed910749281470d7902e358f90abfb689fad087823",
+    "retained_raw_files_hash_verified": 31,
+    "native_trace_bytes_match_seals": 8
+  },
+  "native": {
+    "forge": {
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "archived_regular_files_verified": 59604,
+      "patch": "tools/card18-m08/forge/next-turn-upkeep.patch",
+      "patch_sha256": "01049880fa20032456f4fec5da30f05f9e094cffd08f6e17df33a72304764cf1",
+      "sole_archived_source_change": {
+        "path": "forge-gui/res/cardsfolder/m/mishras_bauble.txt",
+        "pinned_sha256": "302cf6599fe9998c4561f52b8211c3189dd8fe1dac8b3c294b93341399f23baf",
+        "corrected_sha256": "2de8a783d4dccd74daa949a85ad52a51e9596249b86414d2fa8084c834e59eb8"
+      },
+      "adapter_sha256": {
+        "tools/card18-m08/forge/MagicAiBaubleScheduleTest.java": "006b43e7e117261009aa43ab682fe616f53c5b77de51a170b3f5648edbd2693c",
+        "tools/card04-card22/forge/MagicAiPrivateLibraryTest.java": "1021b45651c1b60a792a9cdcedaea247aa57733e89f7a6d6060d8aa022683cdf",
+        "tools/adapters/forge/MagicAiBaubleAdapterTest.java": "7b36864c57a7482d041422f7b02f0c7c5cf0894076d74e7fad31bb19b384fdbe"
+      },
+      "maven_log_sha256": "8e1fc939abc49b392b8ecfbac6f50e8c08199cf507cfe29b56b38cb763b375ee",
+      "suites": {
+        "scheduling": {
+          "junit": "corrected-raw/forge/scheduling.junit.xml.gz",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "retained_sha256": "4165eb341beedf863423061cbd4584adc4fed59ed7b81d2d1c2a5861fab96f12"
+        },
+        "ordinary": {
+          "junit": "corrected-raw/forge/ordinary.junit.xml.gz",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "retained_sha256": "5ad0a54e5da7f75832aac74ba23e77f2533a7511c6fc4e671026e6fad7483736"
+        },
+        "direct": {
+          "junit": "corrected-raw/forge/direct.junit.xml.gz",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "retained_sha256": "a21e8ac9aae835cc022d43f37f1a97d1a1d4d96788f226b7503e0f32a3fbaa66"
+        }
+      },
+      "scheduling_traces": {
+        "extra-upkeep": {
+          "pinned_sha256": "566c4299aaf4e86d80b87dc7e6c55cd24c77cde96d3ad848b4b705ddeae43da6",
+          "corrected_sha256": "566c4299aaf4e86d80b87dc7e6c55cd24c77cde96d3ad848b4b705ddeae43da6",
+          "retained_sha256": "37184b5b93fab93a6019bb3041387f644223537174f871e077c94cc33e473eca",
+          "bytes_match_pinned": true
+        },
+        "skipped-upkeep": {
+          "pinned_sha256": "a935ab3807cfed9565e78f263ce4e59adc0b7fef426fdef7b8eaa88151039f77",
+          "corrected_sha256": "c1f5aa772b916813aabd6c7ffe9ef6a0f0dfcac83cd1b408a6137dc86596f2fa",
+          "retained_sha256": "d8e48efca3cb85991e7b4037793cb3f340bdebd5ec5b942aa275e8e0e8275a39",
+          "bytes_match_pinned": false
+        },
+        "extra-turn": {
+          "pinned_sha256": "59320b459ef5cd52d1b5f09dd55525aba1a5b4828ac32aed66c0c1d85c7567b2",
+          "corrected_sha256": "59320b459ef5cd52d1b5f09dd55525aba1a5b4828ac32aed66c0c1d85c7567b2",
+          "retained_sha256": "c4855b3a1a3872fa42e96ebdb92a594706f85edc5f7175ed7703f15f108da19d",
+          "bytes_match_pinned": true
+        },
+        "skipped-turn": {
+          "pinned_sha256": "d5115e83ae4d10f4c5008a070e5ec03b17e59465dc11b0fd33ac07fc0f67b635",
+          "corrected_sha256": "d5115e83ae4d10f4c5008a070e5ec03b17e59465dc11b0fd33ac07fc0f67b635",
+          "retained_sha256": "c6b1bb18e4a549a34fa1e48665113460d76dffa9ec9be9e080604d1ccbcdc4eb",
+          "bytes_match_pinned": true
+        }
+      },
+      "ordinary_trace_sha256": {
+        "keep": "93e38afebfe84aa32a5a7eac9a8d48e5eb66f4cd77376b9b471cb93a2c6af82e",
+        "shuffle": "1bca923e31dbf5e5fc7843830604e4dde5370c54199eb33ce9940542bcc545db"
+      },
+      "direct_regressions": {
+        "pinned_reference_directory": "artifacts/differential/bauble/forge",
+        "traces": {
+          "baubleEmptyTarget.json": {
+            "pinned_sha256": "6818dbc7e61059951dafe3f2c3d68c25a8e7420ba6eb61c407ddbee9dfa1a933",
+            "corrected_sha256": "6818dbc7e61059951dafe3f2c3d68c25a8e7420ba6eb61c407ddbee9dfa1a933",
+            "exact_json_equal": true
+          },
+          "baubleLookOpponent.json": {
+            "pinned_sha256": "e5a8152cf146de2ca252f9617cea6f2d53c9819f966e474351f1d49dbc1e761f",
+            "corrected_sha256": "e5a8152cf146de2ca252f9617cea6f2d53c9819f966e474351f1d49dbc1e761f",
+            "exact_json_equal": true
+          },
+          "baubleStifleActivation.json": {
+            "pinned_sha256": "56196345409fe961df1fe7d1e2641ce93cb292bd5956a5c2d3e0d4d03b62575a",
+            "corrected_sha256": "56196345409fe961df1fe7d1e2641ce93cb292bd5956a5c2d3e0d4d03b62575a",
+            "exact_json_equal": true
+          },
+          "baubleStifleDelayed.json": {
+            "pinned_sha256": "321e75d53dc7dce4c672469e100e19180fe5be853d2307f57153ce48af79f021",
+            "corrected_sha256": "321e75d53dc7dce4c672469e100e19180fe5be853d2307f57153ce48af79f021",
+            "exact_json_equal": true
+          }
+        }
+      }
+    },
+    "xmage": {
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "archived_regular_files_verified": 42479,
+      "patch": "tools/card18-m08/xmage/next-turn-upkeep.patch",
+      "patch_sha256": "5086acb114bd2bde24b5753bc8e8ca27e5430b24de876876776072f676a01442",
+      "sole_archived_source_change": {
+        "path": "Mage.Sets/src/mage/cards/m/MishrasBauble.java",
+        "pinned_sha256": "0161a6c97313cb1f3ec9b4b28a9449e31a5aeb1dec8aaf8b04baf76298e1a182",
+        "corrected_sha256": "9e0400d334528a2613c927fcb5a6a80de0cb0b295c5f2e249165bba5ebdf0eb4"
+      },
+      "adapter_sha256": {
+        "tools/card18-m08/xmage/MagicAiBaubleScheduleTest.java": "6f43547b79cb1f914ea1e3159f96cd5202bf316e96544ea4a6504647f823e385",
+        "tools/card04-card22/MagicAiPrivateLibraryTest.java": "b854d24555e7a75420c906fe7ae9af674ee1abd08e1d2c66464a4f8079217737",
+        "tools/adapters/xmage/MagicAiBaubleAdapterTest.java": "97338c6136bf06a03b896a486070dfd675e72e51e242ff6d680d47832a50d2f8"
+      },
+      "maven_log_sha256": "e30051a85d9d5f547ca62b635d6de751e3fb85ef624a93d219a740b243fc1b57",
+      "suites": {
+        "scheduling": {
+          "junit": "corrected-raw/xmage/scheduling.junit.xml.gz",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "retained_sha256": "716539ca17f3a40abc6268188e320c76181513799e8e8d33f29d850e9dfc05ef"
+        },
+        "ordinary": {
+          "junit": "corrected-raw/xmage/ordinary.junit.xml.gz",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "retained_sha256": "ef11c9a378a950a3612f1fca51945f2c6d090207a24a46e5e12cba08be322390"
+        },
+        "direct": {
+          "junit": "corrected-raw/xmage/direct.junit.xml.gz",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "retained_sha256": "6df5457302e825e0c8e6ae638c6449256de99eff2d3897734e44c7a9293f742d"
+        }
+      },
+      "scheduling_traces": {
+        "extra-upkeep": {
+          "pinned_sha256": "3be4beda55533d2c0300a30d97bc3b5b66b145e290bddf5a85a133bef098968f",
+          "corrected_sha256": "57df4313bec31eae1d25fbe24161ee3e4037f1e51ce043769277de602712a775",
+          "retained_sha256": "c058c88321a64f453a74c611c9ea5ddb0d3e756c8fc232ae2d708d5b5c6ab95f",
+          "bytes_match_pinned": false
+        },
+        "skipped-upkeep": {
+          "pinned_sha256": "ea2b182e2b4f19100926363e650bd048f0a12d83c0906d347083ef73bb8089b3",
+          "corrected_sha256": "ea2b182e2b4f19100926363e650bd048f0a12d83c0906d347083ef73bb8089b3",
+          "retained_sha256": "3d1d4a0f12cf962e7a38ff62ef8889b1821afb48e95132ca604514fbd14d2bda",
+          "bytes_match_pinned": true
+        },
+        "extra-turn": {
+          "pinned_sha256": "355b5e6a7dee25d53c261ea65d446b50d5c7213886f417c4a6a0fdeaba7239dd",
+          "corrected_sha256": "355b5e6a7dee25d53c261ea65d446b50d5c7213886f417c4a6a0fdeaba7239dd",
+          "retained_sha256": "3f17a78861af5b1bbb743bf456693bfcae93e4cfceee0b731e0818ed338fcc41",
+          "bytes_match_pinned": true
+        },
+        "skipped-turn": {
+          "pinned_sha256": "8891eb6d3e12c72deb797e5975cba1da2f93f2e18b60c1ba0eff6b8813a4a76f",
+          "corrected_sha256": "8891eb6d3e12c72deb797e5975cba1da2f93f2e18b60c1ba0eff6b8813a4a76f",
+          "retained_sha256": "5fec6946ad4f6514715c097b7e536b379a530fc8d3f1abce034fbe0813d967d6",
+          "bytes_match_pinned": true
+        }
+      },
+      "ordinary_trace_sha256": {
+        "keep": "49f7f6163f1c784e6673a6e4d2628195363ba56acc242592df894250194d1054",
+        "shuffle": "7dbdea2613ac2d7f045ade2283dd050d31514ecc7343e7f60cfc89932b125f93"
+      },
+      "direct_regressions": {
+        "pinned_reference_directory": "artifacts/differential/bauble/xmage",
+        "traces": {
+          "baubleEmptyTarget.json": {
+            "pinned_sha256": "6818dbc7e61059951dafe3f2c3d68c25a8e7420ba6eb61c407ddbee9dfa1a933",
+            "corrected_sha256": "6818dbc7e61059951dafe3f2c3d68c25a8e7420ba6eb61c407ddbee9dfa1a933",
+            "exact_json_equal": true
+          },
+          "baubleLookOpponent.json": {
+            "pinned_sha256": "e5a8152cf146de2ca252f9617cea6f2d53c9819f966e474351f1d49dbc1e761f",
+            "corrected_sha256": "e5a8152cf146de2ca252f9617cea6f2d53c9819f966e474351f1d49dbc1e761f",
+            "exact_json_equal": true
+          },
+          "baubleStifleActivation.json": {
+            "pinned_sha256": "56196345409fe961df1fe7d1e2641ce93cb292bd5956a5c2d3e0d4d03b62575a",
+            "corrected_sha256": "56196345409fe961df1fe7d1e2641ce93cb292bd5956a5c2d3e0d4d03b62575a",
+            "exact_json_equal": true
+          },
+          "baubleStifleDelayed.json": {
+            "pinned_sha256": "321e75d53dc7dce4c672469e100e19180fe5be853d2307f57153ce48af79f021",
+            "corrected_sha256": "321e75d53dc7dce4c672469e100e19180fe5be853d2307f57153ce48af79f021",
+            "exact_json_equal": true
+          }
+        }
+      }
+    }
+  },
+  "corrected_comparison": {
+    "sha256": "30d0b70be6476de1a43910d89486479c569cf3807cc0cb0d0da6e96bc9093c90",
+    "all_common_checkpoints_equal": true,
+    "one_engine_reverted_negative_checks": {
+      "forge": {
+        "exit": 1,
+        "diagnostic": "skipped-upkeep: forge: missing untargeted Bauble draw at turn_3_upkeep_1",
+        "log_sha256": "287a78e1e538b975799604be1d0e59b0b22d993b5782b0cd9260fec9aeb6a2ec"
+      },
+      "xmage": {
+        "exit": 1,
+        "diagnostic": "extra-upkeep: xmage: unexpected upkeep stack at turn_2_upkeep_2",
+        "log_sha256": "e6aa9eaa61f53ac7f15471ab3feb3c8d4b43fe66d41d9068b1e1fa132f6d0228"
+      }
+    }
+  },
+  "rust": {
+    "passed_tests": {
+      "mtg-cards/bauble": 9,
+      "bauble_schedule": 1,
+      "m08_turn_schedule": 2,
+      "private_library": 3,
+      "channeler_bauble": 1
+    },
+    "log_sha256": "5ff7816b67e8606f250c4c28ff5151727c8881bdebbaac59784d42cad4a3f554",
+    "scheduling_recordings_verified_both_views": 8,
+    "scheduling_trace_recording_and_definitions_bytes_match_seals": true,
+    "ordinary_trace_and_recording_bytes_match_seals": 4
+  },
+  "joined_keep_shuffle_comparison": {
+    "keep": {
+      "equal": {
+        "expected-vs-forge": true,
+        "forge-vs-xmage": true,
+        "xmage-vs-rust-One": true,
+        "xmage-vs-rust-Two": true
+      },
+      "historical": 6,
+      "upkeep": 5
+    },
+    "shuffle": {
+      "equal": {
+        "expected-vs-forge": true,
+        "forge-vs-xmage": true,
+        "xmage-vs-rust-One": true,
+        "xmage-vs-rust-Two": true
+      },
+      "historical": 7,
+      "upkeep": 5
+    }
+  },
+  "failed_harness_attempts": [
+    {
+      "artifact_directory": "corrected/forge",
+      "runner_exit": 1,
+      "maven_exit": 0,
+      "surefire_total_tests": 10,
+      "maven_log_sha256": "567ee760168b297365603d65bc1a0065305800cadb38a7614c6e3f775c0ffefd",
+      "cause": "TestNG per-class XML reports were under junitreports. The runner exited while collecting reports."
+    }
+  ]
+}

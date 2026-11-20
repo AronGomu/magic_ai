@@ -1,0 +1,7 @@
+--- a/forge-gui/res/cardsfolder/m/mishras_bauble.txt
++++ b/forge-gui/res/cardsfolder/m/mishras_bauble.txt
+@@ -4,3 +4,3 @@
+ A:AB$ PeekAndReveal | Cost$ T Sac<1/CARDNAME> | ValidTgts$ Player | NoReveal$ True | SubAbility$ DelTrigSlowtrip | SpellDescription$ Look at the top card of target player's library.
+-SVar:DelTrigSlowtrip:DB$ DelayedTrigger | NextTurn$ True | Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | Execute$ DrawSlowtrip | StackDescription$ SpellDescription | SpellDescription$ Draw a card at the beginning of the next turn's upkeep.
++SVar:DelTrigSlowtrip:DB$ DelayedTrigger | UpcomingTurn$ True | Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | Execute$ DrawSlowtrip | StackDescription$ SpellDescription | SpellDescription$ Draw a card at the beginning of the next turn's upkeep.
+ SVar:DrawSlowtrip:DB$ Draw | Defined$ You

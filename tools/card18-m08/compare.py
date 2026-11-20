@@ -41,7 +41,7 @@ def assert_draw(before, after, seat):
         check(new["hand"] == sorted(old["hand"] + old["library"][:drawn]), "wrong card drawn")
 
 
-def validate(case, engine, trace):
+def validate(case, engine, trace, *, corrected=False):
     points = trace["points"]
     activation, resolved = (points[key] for key in ("activation", "look_resolved"))
     for point in (activation, resolved):
@@ -64,11 +64,15 @@ def validate(case, engine, trace):
     }[case]
     actives = ["One", "Two", "One", "Two"] if case.endswith("upkeep") else ["One", "One", "Two", "One"]
     fire = {
-        "extra-upkeep": "turn_2_upkeep_2_begin" if engine == "xmage" else "turn_3_upkeep_1_begin",
-        "skipped-upkeep": None if engine == "forge" else "turn_3_upkeep_1_begin",
+        "extra-upkeep": "turn_3_upkeep_1_begin",
+        "skipped-upkeep": "turn_3_upkeep_1_begin",
         "extra-turn": "turn_2_upkeep_1_begin",
         "skipped-turn": "turn_2_upkeep_1_begin",
     }[case]
+    if not corrected and (case, engine) == ("extra-upkeep", "xmage"):
+        fire = "turn_2_upkeep_2_begin"
+    if not corrected and (case, engine) == ("skipped-upkeep", "forge"):
+        fire = None
     expected_keys = {"activation", "look_resolved"}
     for turn, (count, active) in enumerate(zip(upkeeps, actives, strict=True), 1):
         prefix = f"turn_{turn}_"
@@ -166,7 +170,7 @@ def differences(left, right, path=""):
     return {path: {"left": left, "right": right}}
 
 
-def compare(forge, xmage, rust):
+def compare(forge, xmage, rust, *, corrected=False):
     report = {}
     for case in BRANCHES:
         try:
@@ -177,9 +181,12 @@ def compare(forge, xmage, rust):
                 "rust-Two": load(rust, case + "-Two"),
             }
             check(traces["rust-One"] == traces["rust-Two"], "Rust seat role projections differ")
-            observed = {
-                engine: validate(case, engine.split("-")[0], trace) for engine, trace in traces.items()
-            }
+            observed = {}
+            for engine, trace in traces.items():
+                try:
+                    observed[engine] = validate(case, engine.split("-")[0], trace, corrected=corrected)
+                except (KeyError, ValueError) as error:
+                    raise ValueError(f"{engine}: {error}") from error
             pairs = {}
             for a, b in (("forge", "xmage"), ("forge", "rust-One"), ("xmage", "rust-One")):
                 timing_only = b.startswith("rust") and case.endswith("upkeep")
@@ -187,7 +194,7 @@ def compare(forge, xmage, rust):
                 options = dict(include_pending=a != "forge", timing_only=timing_only, through_turn=through)
                 left, right = (projection(traces[k], **options) for k in (a, b))
                 diff = differences(left, right)
-                if case.endswith("turn") or (case == "extra-upkeep" and a == "forge" and timing_only):
+                if corrected or case.endswith("turn") or (case == "extra-upkeep" and a == "forge" and timing_only):
                     check(not diff, f"{a} and {b} diverged: {diff}")
                 pairs[f"{a} vs {b}"] = {
                     "fields": "timing, Bauble stack and libraries" if timing_only else "all common fields",
@@ -207,8 +214,9 @@ def main():
     parser.add_argument("rust", type=Path, help="Rust trace directory")
     parser.add_argument("output", type=Path)
     parser.add_argument("--expected", type=Path, help="verify the exact retained report")
+    parser.add_argument("--corrected", action="store_true", help="require agreement at all common checkpoints")
     args = parser.parse_args()
-    report = compare(args.forge, args.xmage, args.rust)
+    report = compare(args.forge, args.xmage, args.rust, corrected=args.corrected)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     if args.expected:
         check(report == json.loads(args.expected.read_text()), f"comparison changed: {args.output}")
