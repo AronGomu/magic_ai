@@ -53,6 +53,10 @@ Forge trigger with Eon Hub, and the Rust upkeep fixture limits.
 matches the retained native turn checkpoints in both Rust seats and verifies
 recordings of the ordinary casts.
 
+[Terminal draw-loss evidence](../../docs/card18-m08/TERMINAL_DRAW_LOSS.md)
+verifies both-seat replays and fresh pinned Forge and XMage comparisons for
+the two-trigger upkeep. It retains XMage’s exact post-loss zone cleanup.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 
