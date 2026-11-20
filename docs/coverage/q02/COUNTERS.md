@@ -86,6 +86,13 @@ against a Lightning Bolt already protected by Veil of Summer. The Rust
 Session verifies both seat orders. The pinned XMage and Forge projections
 agree with Rust on the choices, committed payments and resolution checkpoints.
 
+The [CARD11 stack targeting and resolution packet](CARD11_STACK_GATES.md)
+compares replicate copy cessation, Drake and Bauble ability exclusions, and
+a genuine live stack type change in both pinned engines and both Rust seat
+orders. It retains Forge's host-card timestamp difference and the native
+land-tap differences with the raw identities and standalone Rust replay
+receipt.
+
 The historical ordinary seed-17 match lives under
 `artifacts/q02-alternate-seat-two-UfKVb9`. Its recording SHA-256 is
 `97b25c5e4be854178ab6b4be9531f651dd41d0271a90f68825aef5e43bfa98fe`.
@@ -152,11 +159,11 @@ For the development match, run
   of the opening-hand candidate originals. Verify controller/owner
   divergence, relevant return or mana triggers and replacement
   continuations through ordinary decisions.
-- **CARD11.** Native comparisons still need the live stack-type change,
-  excluded targets and copy cessation. Close the applicable Mistrise Village
-  original and the other original-case dispositions. Compare remaining
-  registered Cutter/Talent target branches and relevant pitch-color, cost
-  and exile replacement/trigger continuations.
+- **CARD11.** Close the applicable Mistrise Village original and the other
+  original-case dispositions. Compare remaining registered Cutter/Talent
+  target branches and relevant pitch-color, cost and exile replacement/trigger
+  continuations. Review the retained native identity and resource differences
+  from the stack targeting packet.
 - **CARD12.** Native current-source comparisons still need staged
   {3}{U}{U}, rejected blue-pitch or life payment, protected and
   copied/colorless spell targets, and relevant replacement/trigger

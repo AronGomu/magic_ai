@@ -1,0 +1,281 @@
+{
+  "scope": "CARD11 spell-copy cessation, excluded targets and live stack type revalidation",
+  "checkout_commit_at_execution": "d517ca837db93db3dcdb0690ccf30a07e3808786",
+  "sources_sha256": {
+    "fixtures/card11/negation-gates.json": "26faa4fb537781767f75d080a7ca1f6e86941ff8f16802cb87808dd8dfe462cf",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "tools/card11-gates/compare.py": "25887a747313f62114235791f33c54aa36e1c30ac931bfb26d9cfecc1dad526d",
+    "tools/card11-gates/forge/MagicAiNegationGatesTest.java": "88cbe6b52fe1a5f1470f28ee84248039a78a7db7b6b0ae37ae5a40d7c4073077",
+    "tools/card11-gates/run.sh": "4fb583b7851c4b5b512a7a768e4063d1cbecbe46e96fba1faac3cea504814259",
+    "tools/card11-gates/xmage/MagicAiNegationGatesTest.java": "70b85976404fffdd16b4c35538cb63cf987fe0704b134e6f2f77e9538d70b02c",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "90f842769914898cde99f60688b3354483ca08fbd01a058b94d40815ea0d7908",
+    "crates/mtg-runner/src/session/q02_negation_gates.rs": "1a5e0f26aa0635e3e932087b48e4911a74e7a745ff32a5c0e9d39916273d5f71",
+    "crates/mtg-runner/tests/support/card11_stack_lens.rs": "68f2cccf9d7286e9a0d5ec2b2ed48c91117996c87da9f772fd0c552794106423",
+    "crates/mtg-runner/examples/verify_card11_live_type.rs": "9df809c00ccc877e9f42695510beed5375681880059a5a24f6db797214c31246"
+  },
+  "oracle_id": "ac2173f9-f223-440a-9231-fd98762bdc6f",
+  "oracle_snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+  "rules_snapshot_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "isolation": "Git-common exclusive serial build lock, offline build trees and headless in-process choices",
+  "runs": {
+    "rust": {
+      "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/q02-card11-stack-gates-3BEPAN/rust-final",
+      "lock": [
+        "Acquired:2026-11-20T13:05:27Z",
+        "Released:2026-11-20T13:06:20Z"
+      ],
+      "files_sha256": {
+        "build-lock.log": "5c3337b53b5489fa1c3c4e3f7f5fcc46d127e07f4a7b456b7c04db6dc6b71b64",
+        "build.log": "e5f2a51e76957f78e43f90063495e53d50181623bfbf9bd2b232ad934c3d9b37",
+        "card-tests.log": "860937aa2a91b4f64ab658c88f934ebd6cb0cd80e50ed6c66752f36d880efc6b",
+        "cargo.version": "592b8e1f7f709dcd433e4e4f6241fbbf25ff44631594700524c6fa0654ad3119",
+        "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "input.json": "26faa4fb537781767f75d080a7ca1f6e86941ff8f16802cb87808dd8dfe462cf",
+        "project.revision": "58bf8fc5f2714fde4a51609f325a9a5ccb75843200ca82b0edf8a55fd272e9d9",
+        "recordings/card11-copy-cessation-One-human-play.json": "ce4285f733566c17812e409c996fbaa3870ca08c5f9ff02920031a215f190443",
+        "recordings/card11-copy-cessation-Two-human-play.json": "f01450ada986e30ad6ba757f13da63cdaae74433da4d28cb16ebfe70890840f0",
+        "recordings/card11-excluded-targets-One-human-play.json": "c4567f61af77e1c2985d6ecf82f275d93e75ce936160a0cfd66fd14168b983e9",
+        "recordings/card11-excluded-targets-Two-human-play.json": "991ad45d3ae515064ea28e7226e08d8015152a3acb2ce0f9c15152183cc01dfa",
+        "recordings/card11-live-stack-type-One-human-play.json": "2654052dee91515e7ca066c3a3bcce839e7c0b9b919d18647c79b2a391ec7eae",
+        "recordings/card11-live-stack-type-Two-human-play.json": "11fc97c4a0fca74baa99b75f8d2a0e823be268fdb9c2fc33511361a007550161",
+        "replay-tests.log": "a80f1b502e12642a0da4e0434120aac0a603de1463407da1bd212cfa73fde670",
+        "runner-tests.log": "75ff2526513aa4b8c4b2e0895dd80af4cde24945852b22cb7b15781fe6e8e2b7",
+        "rustc.version": "5ceb9590041aa7c7fac067f941fef4ba7b210666dd5d363a2fa298b490f3cd5e",
+        "sources.sha256": "90923aa917fb8aad3070b88b9f3fe816aa1d73d5c84b0a0aa1424db9eb40f2aa",
+        "steps/card11-copy-cessation-One.json": "fee04e3cf5705687bf68cec3eb5c5411f30ae8f272c3df2cd5faa6cf030752f3",
+        "steps/card11-copy-cessation-Two.json": "18be9218636b911fdd7a3d1462bb0a3d3212e8a2ce891af503d950649bd00838",
+        "steps/card11-excluded-targets-One.json": "283f6cad30debb1551fd6d2182f528ff7f8e4d3c82af671c8b5aa28a7a7d9b43",
+        "steps/card11-excluded-targets-Two.json": "da7a8982b1641463e0d71846d9cba2056684ed134bc69652591c4c17aadc536d",
+        "steps/card11-live-stack-type-One.json": "35c8aeb40744c3e472f1eb765c3ba148f1ff10fcd4a4c7b6608a76b6cf8ebd0d",
+        "steps/card11-live-stack-type-Two.json": "9bf730598f31221e30b6aa3a98b489067f30c44f8d782dd98d9457edae18bc89",
+        "verifiers.sha256": "5e10950d61d23e368287fb168c90f05f26c69e2a304651f235a7168d2929465b",
+        "verify.log": "46f11c61a57e794ee65a82654d35fa85dcc86ab6f1f30142cee4f2b969c90692"
+      },
+      "rustc": [
+        "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+        "binary: rustc",
+        "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+        "commit-date: 2026-10-13",
+        "host: x86_64-unknown-linux-gnu",
+        "release: 1.99.1",
+        "LLVM version: 23.1.3"
+      ],
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+      "verifiers_sha256": [
+        "0e46f6a0ed5a7e4386fcf32464a3a3590671f39e8f84df657efa39a890d5370c  mtg-runner",
+        "4e32a312b56bf5b7fb89a6dd406ebdbfda985b8185e44ad793a71ec5ba03eadf  examples/verify_card11_live_type"
+      ],
+      "tests_passed": {
+        "card-tests.log": 16,
+        "replay-tests.log": 3,
+        "runner-tests.log": 45
+      },
+      "recordings": {
+        "card11-copy-cessation-One-human-play.json": {
+          "negation_seat": "Two",
+          "schema": 59,
+          "engine_source_hash": "f75871826f6d36f4c3de6883c7519ff6081f1a12d4d8338221719ea7bb8f4c9b",
+          "content_hash": "a2a44334321267c4f64edd1f3df5ea0c9c2047b6bd0f512e5c1fa97cadd932a0",
+          "checkpoints": 37,
+          "compared_steps": {
+            "after_cast": 8,
+            "after_negation": 10,
+            "after_original": 12,
+            "after_stack": 14,
+            "before_cast": 7,
+            "initial": 0
+          }
+        },
+        "card11-copy-cessation-Two-human-play.json": {
+          "negation_seat": "One",
+          "schema": 59,
+          "engine_source_hash": "f75871826f6d36f4c3de6883c7519ff6081f1a12d4d8338221719ea7bb8f4c9b",
+          "content_hash": "a2a44334321267c4f64edd1f3df5ea0c9c2047b6bd0f512e5c1fa97cadd932a0",
+          "checkpoints": 37,
+          "compared_steps": {
+            "after_cast": 8,
+            "after_negation": 10,
+            "after_original": 12,
+            "after_stack": 14,
+            "before_cast": 7,
+            "initial": 0
+          }
+        },
+        "card11-excluded-targets-One-human-play.json": {
+          "negation_seat": "Two",
+          "schema": 59,
+          "engine_source_hash": "f75871826f6d36f4c3de6883c7519ff6081f1a12d4d8338221719ea7bb8f4c9b",
+          "content_hash": "a2a44334321267c4f64edd1f3df5ea0c9c2047b6bd0f512e5c1fa97cadd932a0",
+          "checkpoints": 30,
+          "compared_steps": {
+            "after_cast": 5,
+            "after_negation": 7,
+            "before_cast": 4,
+            "initial": 0
+          }
+        },
+        "card11-excluded-targets-Two-human-play.json": {
+          "negation_seat": "One",
+          "schema": 59,
+          "engine_source_hash": "f75871826f6d36f4c3de6883c7519ff6081f1a12d4d8338221719ea7bb8f4c9b",
+          "content_hash": "a2a44334321267c4f64edd1f3df5ea0c9c2047b6bd0f512e5c1fa97cadd932a0",
+          "checkpoints": 30,
+          "compared_steps": {
+            "after_cast": 5,
+            "after_negation": 7,
+            "before_cast": 4,
+            "initial": 0
+          }
+        },
+        "card11-live-stack-type-One-human-play.json": {
+          "negation_seat": "Two",
+          "schema": 59,
+          "engine_source_hash": "f75871826f6d36f4c3de6883c7519ff6081f1a12d4d8338221719ea7bb8f4c9b",
+          "content_hash": "f69f0ee330ffa416fa5d2434cc31600314d317ab4901c4829fb1124319dc89c4",
+          "checkpoints": 30,
+          "compared_steps": {
+            "after_cast": 3,
+            "after_negation": 9,
+            "after_reply": 5,
+            "after_type_change": 7,
+            "before_cast": 2,
+            "initial": 0
+          }
+        },
+        "card11-live-stack-type-Two-human-play.json": {
+          "negation_seat": "One",
+          "schema": 59,
+          "engine_source_hash": "f75871826f6d36f4c3de6883c7519ff6081f1a12d4d8338221719ea7bb8f4c9b",
+          "content_hash": "f69f0ee330ffa416fa5d2434cc31600314d317ab4901c4829fb1124319dc89c4",
+          "checkpoints": 30,
+          "compared_steps": {
+            "after_cast": 3,
+            "after_negation": 9,
+            "after_reply": 5,
+            "after_type_change": 7,
+            "before_cast": 2,
+            "initial": 0
+          }
+        }
+      }
+    },
+    "xmage": {
+      "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/q02-card11-stack-gates-3BEPAN/xmage-verified",
+      "lock": [
+        "Acquired:2026-11-20T13:12:06Z",
+        "Released:2026-11-20T13:13:37Z"
+      ],
+      "files_sha256": {
+        "adapter.sha256": "6dce6e4a12bb4a8b0c59cc1b46133f84000f57fb5587e249be45cf640ab88fa8",
+        "archive.sha256": "f704b4ad86838dc274c0e2eea2496e6b9d190158fe17408412481f94df0d9425",
+        "build-lock.log": "9ce834619af866475f4c933fbf409fd805865b12877e3b9567322e43ea55a2d5",
+        "card-sources-check.log": "79aa03d40e37e56a15a15fc97dabd40b31a6a8ea93215bc9c429f204cd2fe18d",
+        "card-sources.sha256": "efe0cf4eea5ae92c797a9754565159d13c16bef2d2804412d69075f3715ba3d4",
+        "classes.sha256": "2668c292a9c3924f8adf1e3f24c0ff3130c61e6ee2d1757cdb5c3bb87bcd5f3f",
+        "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "input.json": "26faa4fb537781767f75d080a7ca1f6e86941ff8f16802cb87808dd8dfe462cf",
+        "java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+        "junit.xml": "0464c32c08d9dc8a9b628cd0c5d5b2fe736738c5ed25b2cdb4e382ff99eadeb2",
+        "maven.log": "abd848d2ec46247b6b0600a5ed59376c4b7dfe9758eefb4ad1bebf66911fc0a4",
+        "maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+        "project.revision": "58bf8fc5f2714fde4a51609f325a9a5ccb75843200ca82b0edf8a55fd272e9d9",
+        "projection/copy-cessation.json": "811b5a7407b37ee8af7adf3faa3eea0d84848d036c746bd3fc99749ece07b895",
+        "projection/excluded-targets.json": "c0823389240cf9174013d39841a74d35bf76f17730e006667b8a9b34fa0261c5",
+        "projection/live-stack-type.json": "2b8ef84ffb560f47956ea1c86f6c6c1693a571ca5799ccb67ebe94f11d421309",
+        "revision": "ee91268f9199bf59c5d2ed9a267e63cd13d6c2327def4132e4d985d50a9b6628"
+      },
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "card_sources_sha256": [
+        "ee323202e44137232d65eb7b8b741582719ce67d5a6c86ff60441b8e0c0fa82e  Mage.Sets/src/mage/cards/f/ForceOfNegation.java",
+        "b122ca96bc1b36e16b73a438cefd8af275db38532d9a1efa3d80a5740183a878  Mage.Sets/src/mage/cards/a/Abrade.java",
+        "876d63e3cc5268f8cc8aebc4409d59adfbea80232151d154cf98d69490dce445  Mage.Sets/src/mage/cards/c/ConsignToMemory.java",
+        "f999d2e3d8f90a503c9a53587100e599f85332c2d33a9669a67b19d1e695760e  Mage.Sets/src/mage/cards/d/DragonsRageChanneler.java",
+        "02ed01b0440097cc7b0527603e1b9f8ce89b5ca9ceea4232ac39e15a4f8e2431  Mage.Sets/src/mage/cards/g/GildedDrake.java",
+        "4677c3fc3595041447746d3e2eb6a189f85c7f8e07cca53cda4c61e2b01f7519  Mage.Sets/src/mage/cards/h/Hydroblast.java",
+        "95c838633c635c52a4f2ff67e68f77e8866f0ea6ae987463d85ab81dc5e9b05a  Mage.Sets/src/mage/cards/l/LightningBolt.java",
+        "0161a6c97313cb1f3ec9b4b28a9449e31a5aeb1dec8aaf8b04baf76298e1a182  Mage.Sets/src/mage/cards/m/MishrasBauble.java",
+        "7682f3ec6801cbff3e40da9d234a2ddb06897ac512e17ddb7ace9ff9089ca6bb  Mage.Sets/src/mage/cards/p/Ponder.java"
+      ],
+      "adapter_classes_sha256": [
+        "9079797ddf9fe9cc6a8a30c036a6d1dbe7f83bf1a564bf79d62889440eddcafe  ./MagicAiNegationGatesTest$1.class",
+        "b01b1bf9370601e43f6ad891ae1db6108eae021067018989e13e3fda07978615  ./MagicAiNegationGatesTest$LensEffect.class",
+        "9504b69df0e519a479435ecc89dbc91c172c95f3e4d3cde5137ac2dfcdaf4d26  ./MagicAiNegationGatesTest$Scripted.class",
+        "d25c76e65071fd75a961112d7da4abc2e1628844ee04512ce60e2c6914011984  ./MagicAiNegationGatesTest.class"
+      ],
+      "junit": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "forge": {
+      "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/q02-card11-stack-gates-3BEPAN/forge-retry",
+      "lock": [
+        "Acquired:2026-11-20T13:06:20Z",
+        "Released:2026-11-20T13:06:56Z"
+      ],
+      "files_sha256": {
+        "adapter.sha256": "269eaed84e8797f0292f1ebda2a6fbe4e57fa9b77563b27ea00894d313fab118",
+        "archive.sha256": "fe41b75670e7ecda33106983ebf78259757ec5cfeae075b723d7a3c1aa6830da",
+        "build-lock.log": "43f12723d3c99b4ad6f6aa2d192f820c823f7637205fc2254124ed6e18dd3c4e",
+        "card-sources-check.log": "1c6abde8fd90407dfefd62fc772ac288fee602778407249ea05abe5f7be0bad5",
+        "card-sources.sha256": "4a4c24589acb65c4bd8b6a3b4dd9b63f31eb693f6fc68142f824285e52a6f747",
+        "classes.sha256": "d0620d3ad37bbe746a6b2b7e28ddeec8e706cb0791a761d032c1cc37ece0d1ee",
+        "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "input.json": "26faa4fb537781767f75d080a7ca1f6e86941ff8f16802cb87808dd8dfe462cf",
+        "java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+        "junit.xml": "be5c6780774b81095cdde502213ef4b9ecf070654b93514437067d68051e9e39",
+        "maven.log": "c3e87cbe947baf30da1df5f71a7722b679522ace11f4833253acb697a96119f7",
+        "maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+        "project.revision": "58bf8fc5f2714fde4a51609f325a9a5ccb75843200ca82b0edf8a55fd272e9d9",
+        "projection/copy-cessation.json": "9c62cedb786050920ba397f24c44b1bbbe53a7439852bf284409089e40386b84",
+        "projection/excluded-targets.json": "366a996b98f178926e0286e8ba16437f31058233878a27196552911963707c00",
+        "projection/live-stack-type.json": "c6f9b2c1ce337b7266b7ccc31e4b36297bd9fd6a1885f51d29181090c24b7718",
+        "revision": "ed7ed56ecb0f1eb58338de7066fbc09f9c5e69398fedae3f8a569b41cfdb3586"
+      },
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "card_sources_sha256": [
+        "3192c07dec13fa5105b53a8d7ac367fe3970455f18b0ec981f78b5734b075b2c  forge-gui/res/cardsfolder/f/force_of_negation.txt",
+        "32f5de563702438651e5b7472b27cc7a19ac5c2dfb9a62aeb3d5f8cd02856d5e  forge-gui/res/cardsfolder/a/abrade.txt",
+        "bbeaa1aea9a5797657114bcdb51606f2dd08e8e621ad302be07cd7c8a62cd63d  forge-gui/res/cardsfolder/c/consign_to_memory.txt",
+        "000039755c6f0af197fd5b0c82581cbcffd4a3dfd2b9dcba0dfb0b9138a24e70  forge-gui/res/cardsfolder/d/dragons_rage_channeler.txt",
+        "6584c880c1d20cf8ac7f44d3b8b8711cc5626909738f2de43fb079480e48f8eb  forge-gui/res/cardsfolder/g/gilded_drake.txt",
+        "484ef87315027825f5feb42cdc6b70205e97efe5b7003036fdaf3b92e593af5e  forge-gui/res/cardsfolder/h/hydroblast.txt",
+        "330ba48b8090d1b2312f9404d71612cd3bbf49b960974b99ebf5c0804bb4711e  forge-gui/res/cardsfolder/l/lightning_bolt.txt",
+        "302cf6599fe9998c4561f52b8211c3189dd8fe1dac8b3c294b93341399f23baf  forge-gui/res/cardsfolder/m/mishras_bauble.txt",
+        "c601c10f40ccfbb4a0f2dcd797a0a9f50c1288ce12eed5372ac9fcbc9e6f7410  forge-gui/res/cardsfolder/p/ponder.txt"
+      ],
+      "adapter_classes_sha256": [
+        "bf244694a8baa2fcfb195635e87ba1e66d03ca9e19e271093a509cbb7c9f7773  ./MagicAiNegationGatesTest$Run$1.class",
+        "2148a2f432ddd33f54bc7ceac1396eba5717bcf3357f7bfb3f4020f4231e998c  ./MagicAiNegationGatesTest$Run$2.class",
+        "ec040a946111a2794b28f91d32b5d943f3e38ecef647e6b13ab1ee18d62733fd  ./MagicAiNegationGatesTest$Run.class",
+        "0019b3aa12dd200007415e7d387e077feb5bd861eccf7d7146dd9bd051916751  ./MagicAiNegationGatesTest.class"
+      ],
+      "junit": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "comparison_sha256": "b189dc497be449e363a0e6440ab588aed7908ed1d4250fdfeb187cf821d3f33f",
+  "raw_sha256": "0e458746438febc632447f4b8639c63b3898063b5e0fafbd6782c556d9044e63"
+}

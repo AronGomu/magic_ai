@@ -52,6 +52,10 @@ The [CARD11 opponent-turn payment evidence](../../docs/coverage/q02/CARD11.md)
 covers paying the printed cost with a legal pitch card available and pitching
 against a Bolt protected by Veil of Summer.
 
+The [CARD11 stack targeting and resolution evidence](../../docs/coverage/q02/CARD11_STACK_GATES.md)
+records the Consign copy cessation, excluded spell and ability targets, live
+Drake type revalidation, and retained native differences.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 
