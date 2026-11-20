@@ -1,0 +1,509 @@
+{
+  "c03_generator": {
+    "tests_passed": 13,
+    "verified": true
+  },
+  "comparison_sha256": "1536c38a91c794d28bab06dc2de6e7fe53ab62a972c1954ac5b8198cd6f6830b",
+  "isolation": "Headless Session and AWT. egui_kittest in-memory synthetic AccessKit events. No display or desktop input. Git-common serial BUILD lock.",
+  "oracle_clause": {
+    "ability_kind": "activated_or_loyalty",
+    "exception_review": null,
+    "face": 0,
+    "oracle_text": "{T}, Sacrifice this artifact: Exile target player's graveyard.",
+    "paragraph_id": "da32ac04813af9704e3e9da800b80b44bbf42ad5bd9b6ea3457678d13a216b4e",
+    "quoted_nested_effects": [],
+    "review_status": "reviewed_inventory_not_qualification",
+    "reviewed_families": [
+      "definitions-and-characteristics",
+      "triggers-activation-and-linkage",
+      "zones-library-and-decisions"
+    ]
+  },
+  "oracle_definition": {
+    "cmc": 0.0,
+    "color_identity": [],
+    "colors": [],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{0}",
+    "name": "Tormod's Crypt",
+    "oracle_text": "{T}, Sacrifice this artifact: Exile target player's graveyard.",
+    "type_line": "Artifact"
+  },
+  "oracle_id": "1573f7f9-672c-421a-b1ac-3d0d8aea59ca",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "b7b7f937af3f099029716d524b5185ff3808b61b20e11a0b222aabedd3076730",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/752bf493-5839-47e8-95f2-6d8201907428"
+  },
+  "qualification_granted": false,
+  "raw_archive_sha256": "f79ccc5144b427f76120c2e58fbe88d1a73a956d78a6ce4f665478253ac18f48",
+  "references": {
+    "forge": {
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "card": "c3aace5bb9f743e347e79c557d947cf13c56bcdf72fe63420f6eef714d5542c0  forge-gui/res/cardsfolder/t/tormods_crypt.txt",
+      "card_verified_after_tests": "forge-gui/res/cardsfolder/t/tormods_crypt.txt: OK",
+      "compiled_test_classes": [
+        "99ac924da6f08a4f61ae2e362744369d06d4cee0f825b7e0ab0d919bd48f7a5d  ./MagicAiTormodsCryptTest$TapTrace.class",
+        "9a38364ff43810ec481292c5a2db92c8b9cfe67839a814f2d743be3ccb9193ac  ./MagicAiTormodsCryptTest.class"
+      ],
+      "inputs": [
+        "ed3a84626546324dfeb95e461e00335ff798fbbc8c037f7458b3f8b67af95382  tools/tormods-crypt/run-native.sh",
+        "805951c9addbb9653875a4ccf991def9df6c1cca85dcb01541e1838f434d6812  tools/tormods-crypt/forge/MagicAiTormodsCryptTest.java"
+      ],
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "lock": [
+        "Acquired:2026-11-20T20:30:30Z",
+        "Released:2026-11-20T20:31:08Z"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+        "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+        "Default locale: en, platform encoding: UTF-8"
+      ],
+      "originals": {},
+      "project_source_revision": "6c13bd41bed602de41285311a92364e3dc09bf86",
+      "reference_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 12
+      }
+    },
+    "xmage": {
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "card": "670b7edd334a74d23067afc46909222db4ed2c3b53c6ffffc5e80de94de53eaf  Mage.Sets/src/mage/cards/t/TormodsCrypt.java",
+      "card_verified_after_tests": "Mage.Sets/src/mage/cards/t/TormodsCrypt.java: OK",
+      "compiled_test_classes": [
+        "b0012b0caa1be14816c78ece3cf2dd98ad56c6c351ed33a50c52ee63ff616c37  ./MagicAiTormodsCryptTest$Observer.class",
+        "b603c425c7ffdf26e50b524bf6761afcf5b4682af602a0a11e190b79997b4775  ./MagicAiTormodsCryptTest$TapTrace.class",
+        "4c96881dac8837302a54cfd6cdcf6987bf2268f70918ccc8fb7e9967cbcaded5  ./MagicAiTormodsCryptTest.class"
+      ],
+      "inputs": [
+        "ed3a84626546324dfeb95e461e00335ff798fbbc8c037f7458b3f8b67af95382  tools/tormods-crypt/run-native.sh",
+        "6a66a6a4c3adc595ead153f440468bc754177cd18984c73cb86d9dc8a1a2dafa  tools/tormods-crypt/xmage/MagicAiTormodsCryptTest.java"
+      ],
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "lock": [
+        "Acquired:2026-11-20T20:34:56Z",
+        "Released:2026-11-20T20:36:46Z"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+        "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+        "Default locale: en, platform encoding: UTF-8"
+      ],
+      "originals": {
+        "org.mage.test.cards.single.lci.DireBlunderbussTest": {
+          "errors": 0,
+          "failures": 0,
+          "sha256": "3a9c2f57914281d06534fc4e3b664bf392c3833a433f16b10b5bbfd2a0d450b2",
+          "skipped": 0,
+          "source": "Mage.Tests/src/test/java/org/mage/test/cards/single/lci/DireBlunderbussTest.java",
+          "tests": 1
+        },
+        "org.mage.test.cards.single.mir.GrinningTotemTest": {
+          "errors": 0,
+          "failures": 0,
+          "sha256": "f2695fe7843fe2e951ec4e8ec0a376f724e970fc070c006d88bd91b623e88a3c",
+          "skipped": 0,
+          "source": "Mage.Tests/src/test/java/org/mage/test/cards/single/mir/GrinningTotemTest.java",
+          "tests": 2
+        },
+        "org.mage.test.cards.single.spm.ArachnePsionicWeaverTest": {
+          "errors": 0,
+          "failures": 0,
+          "sha256": "032541740a3e1ccab004d49eebdcbaefa2b9aba31496d4858b8d81316e180e6e",
+          "skipped": 0,
+          "source": "Mage.Tests/src/test/java/org/mage/test/cards/single/spm/ArachnePsionicWeaverTest.java",
+          "tests": 1
+        },
+        "org.mage.test.cards.single.spm.LadyOctopusInspiredInventorTest": {
+          "errors": 0,
+          "failures": 0,
+          "sha256": "6f32f70640c5ce575ff5358af8f235cef892eff9fd4f3f00bc331fcd537e7f2f",
+          "skipped": 0,
+          "source": "Mage.Tests/src/test/java/org/mage/test/cards/single/spm/LadyOctopusInspiredInventorTest.java",
+          "tests": 2
+        },
+        "org.mage.test.cards.single.spm.RhinosRampageTest": {
+          "errors": 0,
+          "failures": 0,
+          "sha256": "6cd69b38627f7276aa5ee15423d1e337f1a26fd6b65d61b7166a6545b441bec9",
+          "skipped": 0,
+          "source": "Mage.Tests/src/test/java/org/mage/test/cards/single/spm/RhinosRampageTest.java",
+          "tests": 2
+        },
+        "org.mage.test.cards.single.tle.FangRokusCompanionTest": {
+          "errors": 0,
+          "failures": 0,
+          "sha256": "0015fc8b093374df35976e70b9efaa46486bb4232f94e8eb19d15dba4d97efca",
+          "skipped": 0,
+          "source": "Mage.Tests/src/test/java/org/mage/test/cards/single/tle/FangRokusCompanionTest.java",
+          "tests": 2
+        }
+      },
+      "project_source_revision": "adac6fe8dec654d12dead7a5d287898000d80896",
+      "reference_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 12
+      }
+    }
+  },
+  "remaining": [
+    "Exact Rust translation and trace comparison of the native Grinning Totem and Fang cases requires the companion definitions and effects.",
+    "Live worker-to-desktop play for both seats remains with P03 and the card owner.",
+    "The card owner needs independent integration review and coverage for broader supported interactions.",
+    "The A01 and deck owners still need qualification, deck admission and campaign equivalence."
+  ],
+  "rules": {
+    "bytes": 985613,
+    "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "url": "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt"
+  },
+  "rust": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "commands": {
+      "cards": {
+        "command": "cargo test --locked --offline -j 2 -p mtg-cards --test family_registration --test bauble",
+        "exit": 0,
+        "lock": [
+          "Acquired:2026-11-20T20:32:49Z",
+          "Released:2026-11-20T20:32:56Z"
+        ],
+        "suites": [
+          {
+            "failed": 0,
+            "filtered_out": 0,
+            "ignored": 0,
+            "measured": 0,
+            "passed": 9
+          },
+          {
+            "failed": 0,
+            "filtered_out": 0,
+            "ignored": 0,
+            "measured": 0,
+            "passed": 8
+          }
+        ],
+        "test_binaries_sha256": {
+          "bauble-789b87657227754d": "084d3a498a1dc51a6792b831c305c7d4631093192df70406251f1b8bb97d624f",
+          "family_registration-918976633cda945f": "ab1699f8d06d2120e5910a677d4305cf55135107643268bc5f51c3a451499210"
+        }
+      },
+      "clippy": {
+        "command": "cargo clippy --locked --offline -j 2 -p mtg-core -p mtg-cards -p mtg-runner -p mtg-desktop --features mtg-desktop/gui-tests --lib -- -D warnings",
+        "exit": 0,
+        "lock": [
+          "Acquired:2026-11-20T20:36:46Z",
+          "Released:2026-11-20T20:37:22Z"
+        ],
+        "suites": [],
+        "test_binaries_sha256": {}
+      },
+      "core": {
+        "command": "cargo test --locked --offline -j 2 -p mtg-core --lib",
+        "exit": 0,
+        "lock": [
+          "Acquired:2026-11-20T20:31:08Z",
+          "Released:2026-11-20T20:31:19Z"
+        ],
+        "suites": [
+          {
+            "failed": 0,
+            "filtered_out": 0,
+            "ignored": 0,
+            "measured": 0,
+            "passed": 314
+          }
+        ],
+        "test_binaries_sha256": {
+          "mtg_core-b775c07fa3f8c8c8": "d2bb77f2fd16e6ad6393e920dcd69a2bf47ac330e69b98245827440c4166f354"
+        }
+      },
+      "fmt": {
+        "command": "cargo fmt --all --check",
+        "exit": 0
+      },
+      "integrations": {
+        "command": "cargo test --locked --offline -j 2 -p mtg-runner --test bauble_schedule --test bauble_target_control --test graveyard_replacements --test m09_ability_copy --test decision_contract --test policy_routing",
+        "exit": 0,
+        "lock": [
+          "Acquired:2026-11-20T20:33:08Z",
+          "Released:2026-11-20T20:33:24Z"
+        ],
+        "suites": [
+          {
+            "failed": 0,
+            "filtered_out": 0,
+            "ignored": 0,
+            "measured": 0,
+            "passed": 6
+          },
+          {
+            "failed": 0,
+            "filtered_out": 0,
+            "ignored": 0,
+            "measured": 0,
+            "passed": 1
+          },
+          {
+            "failed": 0,
+            "filtered_out": 0,
+            "ignored": 0,
+            "measured": 0,
+            "passed": 1
+          },
+          {
+            "failed": 0,
+            "filtered_out": 0,
+            "ignored": 0,
+            "measured": 0,
+            "passed": 8
+          },
+          {
+            "failed": 0,
+            "filtered_out": 0,
+            "ignored": 0,
+            "measured": 0,
+            "passed": 4
+          },
+          {
+            "failed": 0,
+            "filtered_out": 0,
+            "ignored": 0,
+            "measured": 0,
+            "passed": 1
+          }
+        ],
+        "test_binaries_sha256": {
+          "bauble_schedule-5fa20c0887f28342": "9fbdba53c9afaee2fe2f10ca9b5f79cb926b399bc9b112aa7be4c42857506f0a",
+          "bauble_target_control-80ac97e341a7f375": "48bc5241c723c775a2a2320bdbcef0d06ce0fb4d06051ed52b711cfdda88a010",
+          "decision_contract-6b97033eaa825ebf": "c803b24b33f82d641534019e355b52f22f62d648973fa556538e8b2110151a70",
+          "graveyard_replacements-08b888c0a45c23f9": "0f11b17a1f1d137f56c0a1219f15a37653f72170698605a3c280d944884102fb",
+          "m09_ability_copy-b659e18768341e7d": "e9360b66c60fd752d7e323a089546b133226ea8a66783153799a9c31346a3b55",
+          "policy_routing-84f89b0b539f19b8": "34f116133bda6541106db61f56622602428b130ca8e37ca6a08924805ca07127"
+        }
+      },
+      "offscreen": {
+        "command": "cargo test --locked --offline -j 2 -p mtg-desktop --features gui-tests --test decision_forms",
+        "exit": 0,
+        "lock": [
+          "Acquired:2026-11-20T20:33:37Z",
+          "Released:2026-11-20T20:34:56Z"
+        ],
+        "suites": [
+          {
+            "failed": 0,
+            "filtered_out": 0,
+            "ignored": 0,
+            "measured": 0,
+            "passed": 14
+          }
+        ],
+        "test_binaries_sha256": {
+          "decision_forms-a60f36741fada69d": "eb0144b8988af0d5be17338bfc6ba00c2d28e2a64aaf857ca6f6b0a1b0138f0a"
+        }
+      },
+      "replay": {
+        "command": "cargo test --locked --offline -j 2 -p mtg-replay --lib",
+        "exit": 0,
+        "lock": [
+          "Acquired:2026-11-20T20:33:24Z",
+          "Released:2026-11-20T20:33:37Z"
+        ],
+        "suites": [
+          {
+            "failed": 0,
+            "filtered_out": 0,
+            "ignored": 0,
+            "measured": 0,
+            "passed": 26
+          }
+        ],
+        "test_binaries_sha256": {
+          "mtg_replay-5dfec62e367b3d60": "da87515443da22b0a529c85abb5aa90fc908eba632043ec4d9c500e1439c0ee2"
+        }
+      },
+      "runner": {
+        "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib tormods_crypt",
+        "exit": 0,
+        "lock": [
+          "Acquired:2026-11-20T20:32:56Z",
+          "Released:2026-11-20T20:33:08Z"
+        ],
+        "suites": [
+          {
+            "failed": 0,
+            "filtered_out": 47,
+            "ignored": 0,
+            "measured": 0,
+            "passed": 2
+          }
+        ],
+        "test_binaries_sha256": {
+          "mtg_runner-f73a2baf3c5a23d7": "7c518f730b329ec400ab8c8ae22eee0dbf43ee8663c6ad0362fa3cbb1046ef4f"
+        }
+      }
+    },
+    "compiler": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ],
+    "recordings": {
+      "empty-One.json": {
+        "checkpoints": 7,
+        "content_hash": "94735108ce28a3885e1d28adac0319cac87bbae828559ef90f05fa9b2fe5c0bd",
+        "engine_source_hash": "0a40c3ad65a798523269bd6abb9f5802858fc042a547a4646c49419704740e89",
+        "sha256": "396ef0c2d786954bc754d28780c2b12c0a1a3b7a8e138f1f7785c2b634272ead",
+        "target_schema": 60
+      },
+      "empty-Two.json": {
+        "checkpoints": 7,
+        "content_hash": "94735108ce28a3885e1d28adac0319cac87bbae828559ef90f05fa9b2fe5c0bd",
+        "engine_source_hash": "0a40c3ad65a798523269bd6abb9f5802858fc042a547a4646c49419704740e89",
+        "sha256": "3c5db6f3c1d6fd949c101ba8bbdc5c5a51ea3fa3e8d8a6d15891acbe29dd9e2b",
+        "target_schema": 60
+      },
+      "hexproof-before-One.json": {
+        "checkpoints": 13,
+        "content_hash": "94735108ce28a3885e1d28adac0319cac87bbae828559ef90f05fa9b2fe5c0bd",
+        "engine_source_hash": "0a40c3ad65a798523269bd6abb9f5802858fc042a547a4646c49419704740e89",
+        "sha256": "6ffef2d2690db1faa555b596e4cc4f02e9c8910cf603800dcb07236bef8870af",
+        "target_schema": 60
+      },
+      "hexproof-before-Two.json": {
+        "checkpoints": 13,
+        "content_hash": "94735108ce28a3885e1d28adac0319cac87bbae828559ef90f05fa9b2fe5c0bd",
+        "engine_source_hash": "0a40c3ad65a798523269bd6abb9f5802858fc042a547a4646c49419704740e89",
+        "sha256": "80dc25cc5c90427dd92b2404dc0de72a71d8b991718d518a593022935e783420",
+        "target_schema": 60
+      },
+      "hexproof-response-One.json": {
+        "checkpoints": 13,
+        "content_hash": "94735108ce28a3885e1d28adac0319cac87bbae828559ef90f05fa9b2fe5c0bd",
+        "engine_source_hash": "0a40c3ad65a798523269bd6abb9f5802858fc042a547a4646c49419704740e89",
+        "sha256": "03518b6a2cf1c95a370f3935f0196ab36ea001a0d552fc7e639deedbc7140e2e",
+        "target_schema": 60
+      },
+      "hexproof-response-Two.json": {
+        "checkpoints": 13,
+        "content_hash": "94735108ce28a3885e1d28adac0319cac87bbae828559ef90f05fa9b2fe5c0bd",
+        "engine_source_hash": "0a40c3ad65a798523269bd6abb9f5802858fc042a547a4646c49419704740e89",
+        "sha256": "99ca3300990530b848bfe69df5802dfbcef3496ddc790e2909364dbb35fbd6e7",
+        "target_schema": 60
+      },
+      "late-arrival-One.json": {
+        "checkpoints": 10,
+        "content_hash": "94735108ce28a3885e1d28adac0319cac87bbae828559ef90f05fa9b2fe5c0bd",
+        "engine_source_hash": "0a40c3ad65a798523269bd6abb9f5802858fc042a547a4646c49419704740e89",
+        "sha256": "f0c394b8d0e1a760afbe8dd2f14e185e897e16e6bb45e4428299f017cfc55f79",
+        "target_schema": 60
+      },
+      "late-arrival-Two.json": {
+        "checkpoints": 10,
+        "content_hash": "94735108ce28a3885e1d28adac0319cac87bbae828559ef90f05fa9b2fe5c0bd",
+        "engine_source_hash": "0a40c3ad65a798523269bd6abb9f5802858fc042a547a4646c49419704740e89",
+        "sha256": "7df610e2038aa718f59b537ccec29e602e28b049009440846d837967a3702847",
+        "target_schema": 60
+      },
+      "opponent-One.json": {
+        "checkpoints": 7,
+        "content_hash": "94735108ce28a3885e1d28adac0319cac87bbae828559ef90f05fa9b2fe5c0bd",
+        "engine_source_hash": "0a40c3ad65a798523269bd6abb9f5802858fc042a547a4646c49419704740e89",
+        "sha256": "00f95fc58d25b23341303d8a8987fd8f3953d5c130178d52d0a4a779c7bd0341",
+        "target_schema": 60
+      },
+      "opponent-Two.json": {
+        "checkpoints": 7,
+        "content_hash": "94735108ce28a3885e1d28adac0319cac87bbae828559ef90f05fa9b2fe5c0bd",
+        "engine_source_hash": "0a40c3ad65a798523269bd6abb9f5802858fc042a547a4646c49419704740e89",
+        "sha256": "a44bc6fb0ed0d322c342fa8d9bf4577f7c9f286670e2df56669a72efdf157984",
+        "target_schema": 60
+      },
+      "sacrifice-replaced-One.json": {
+        "checkpoints": 7,
+        "content_hash": "94735108ce28a3885e1d28adac0319cac87bbae828559ef90f05fa9b2fe5c0bd",
+        "engine_source_hash": "0a40c3ad65a798523269bd6abb9f5802858fc042a547a4646c49419704740e89",
+        "sha256": "c9cf79d54f3a28c22922d1cbc136b64ce0a396b2227af7b7fcfbb0ab6332c88d",
+        "target_schema": 60
+      },
+      "sacrifice-replaced-Two.json": {
+        "checkpoints": 7,
+        "content_hash": "94735108ce28a3885e1d28adac0319cac87bbae828559ef90f05fa9b2fe5c0bd",
+        "engine_source_hash": "0a40c3ad65a798523269bd6abb9f5802858fc042a547a4646c49419704740e89",
+        "sha256": "6e299a20523df9d9da295256b74bb3ebdfb0f1a6c16f811383a5228504266ccb",
+        "target_schema": 60
+      },
+      "self-One.json": {
+        "checkpoints": 7,
+        "content_hash": "94735108ce28a3885e1d28adac0319cac87bbae828559ef90f05fa9b2fe5c0bd",
+        "engine_source_hash": "0a40c3ad65a798523269bd6abb9f5802858fc042a547a4646c49419704740e89",
+        "sha256": "2d95f3a123e593cb5d965d63b1557e7e2d96d1cb89018e7807faf0084fe92906",
+        "target_schema": 60
+      },
+      "self-Two.json": {
+        "checkpoints": 7,
+        "content_hash": "94735108ce28a3885e1d28adac0319cac87bbae828559ef90f05fa9b2fe5c0bd",
+        "engine_source_hash": "0a40c3ad65a798523269bd6abb9f5802858fc042a547a4646c49419704740e89",
+        "sha256": "ef9c5dd6439fec1fdb70973a736ad46d0e96b758dce11c7e2ab92b400ebe982e",
+        "target_schema": 60
+      },
+      "stifle-One.json": {
+        "checkpoints": 8,
+        "content_hash": "94735108ce28a3885e1d28adac0319cac87bbae828559ef90f05fa9b2fe5c0bd",
+        "engine_source_hash": "0a40c3ad65a798523269bd6abb9f5802858fc042a547a4646c49419704740e89",
+        "sha256": "e141e04b2d4e5ad8cbc0f4b519a2d22ad6aaca111cbdd9e00d64486e8c489b3f",
+        "target_schema": 60
+      },
+      "stifle-Two.json": {
+        "checkpoints": 8,
+        "content_hash": "94735108ce28a3885e1d28adac0319cac87bbae828559ef90f05fa9b2fe5c0bd",
+        "engine_source_hash": "0a40c3ad65a798523269bd6abb9f5802858fc042a547a4646c49419704740e89",
+        "sha256": "2282b3673b745458f3f136bfc10ebec2d21226cd255b0312bb7814d9de2d649e",
+        "target_schema": 60
+      }
+    }
+  },
+  "schema": 1,
+  "source": {
+    "a01_generated_block_sha256": "22beb68a51a914e08ba6c6fb0e631ceedeae76e97c81cb6d8d48f791639a8988",
+    "base": "27ebbd14a387c018742b2defb9cec3de2d0197f1",
+    "pinned_files": {
+      "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+      "artifacts/a01-registry-gap-0vPRbn/gaps.json": "4845845bec9a74eeeaf5d5e2490a62081a020642cd39eea6290901aa981afe4c",
+      "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+      "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+      "docs/TEST_FOCUS_POLICY.md": "6cf3d0780991f04245a79d79ffa92f09088e029f62f7121d95fa2ada1cd68d15",
+      "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+      "fixtures/tormods-crypt/windows.json": "9dd7c9694f3be01442f9fe95c522f18fe43e600d5df8ac67656345dbed1ddae5",
+      "tickets/parallel-implementation/selected/card-1573f7f9-672c-421a-b1ac-3d0d8aea59ca.md": "e8a6f501f1ad5cbeb64ffe934d5319b966027934c5926b8ab3e07a8989a2626d",
+      "tools/tormods-crypt/compare.py": "2408a58cbf95399c7a59480e710477dd7b00df573ef01f83a44aee9a25b55e25",
+      "tools/tormods-crypt/run-native.sh": "ed3a84626546324dfeb95e461e00335ff798fbbc8c037f7458b3f8b67af95382"
+    },
+    "rust_tested_revision": "6c13bd41bed602de41285311a92364e3dc09bf86",
+    "rust_tested_tree": "138b2b08685d850f8f764fd73f5ee202f440a627"
+  }
+}

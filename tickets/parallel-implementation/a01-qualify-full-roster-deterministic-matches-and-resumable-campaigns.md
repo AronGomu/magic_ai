@@ -43,6 +43,10 @@ retains the source revision and missing identities.
 The Boseiju implementation has its own evidence and outstanding gates.
 [Boseiju validation receipt](../../docs/coverage/c03/boseiju/REPORT.md)
 
+The controlled registry includes Tormod's Crypt with both-seat Session replay
+and pinned Forge and XMage comparisons. Whole-card and campaign gates remain
+open. [Tormod's Crypt validation receipt](../../docs/coverage/c03/tormods-crypt/REPORT.md)
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 
