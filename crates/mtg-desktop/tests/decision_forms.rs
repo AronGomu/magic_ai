@@ -482,22 +482,33 @@ fn q02_counter_forms_submit_registered_costs_and_daze_decline() {
 
 #[test]
 fn limited_fetch_form_exposes_only_the_engine_search_window() {
+    for transferred in [false, true] {
+        exercise_limited_fetch_form(transferred);
+    }
+}
+
+fn exercise_limited_fetch_form(transferred: bool) {
     let mut defs = mtg_cards::turn_scenario_definitions();
+    let mut static_abilities =
+        std::collections::BTreeSet::from([StaticAbility::LimitLibrarySearch {
+            player: SearchPlayer::Opponent,
+            cards: 1,
+        }]);
+    if transferred {
+        static_abilities.insert(StaticAbility::ChooseOpponentLibrarySearch);
+    }
     defs.insert(
         "Archive Seal".into(),
         Definition::Enchantment {
             cost: ManaCost::default(),
-            static_abilities: [StaticAbility::LimitLibrarySearch {
-                player: SearchPlayer::Opponent,
-                cards: 1,
-            }]
-            .into(),
+            static_abilities,
             enter_triggers: vec![],
             cast_triggers: vec![],
         },
     );
     let actor = Player::One;
     let opponent = actor.opponent();
+    let chooser = if transferred { opponent } else { actor };
     for selection in [Some(ObjectId(3)), None] {
         let case = Case {
             schema: 5,
@@ -540,7 +551,7 @@ fn limited_fetch_form_exposes_only_the_engine_search_window() {
                 (actor, Action::Pass),
                 (opponent, Action::Pass),
                 (
-                    actor,
+                    chooser,
                     Action::Resolve {
                         choice: ResolutionChoice::SearchLand { card: selection },
                     },

@@ -214,3 +214,10 @@ accepted decisions. Named exile also transfers its combined choice when
 the library search is allowed. If the library search is prohibited, the
 original caster still chooses from the hand and graveyard. Both-seat
 replay checks cover these branches. Native comparison remains open.
+
+The offscreen form also accepts the transferred prompt and submits either
+the visible Island or decline as the designated chooser. The host display and
+session bus were disconnected. The [joined log](../../artifacts/m05-joined-search-LLrbpD/test.log)
+records 17 runner tests, 12 form tests and workspace Clippy. The
+[follow-up log](../../artifacts/m05-joined-search-LLrbpD/transferred-form.log)
+records the expanded form test and scoped strict Clippy.
