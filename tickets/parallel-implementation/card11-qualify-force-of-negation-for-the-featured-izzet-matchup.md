@@ -66,6 +66,10 @@ The [printed cost and exile evidence](../../docs/coverage/q02/card11-cost-exile/
 covers the Thalia pitch tax, Stonebinder's Familiar triggers, and the routing
 contrast between Force and Counterspell with Dauthi and Rest in Peace.
 
+The [pitch-color evidence](../../docs/coverage/q02/card11-pitch-color/REPORT.md)
+covers color indicators, devoid and Painter's Servant in the caster's hand,
+including payment rejection after the continuous color effect ends.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

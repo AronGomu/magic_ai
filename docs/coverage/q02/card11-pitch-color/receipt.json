@@ -1,0 +1,172 @@
+{
+  "source_commit": "635e0be5aef19fb1fb87ce45d241cd11c8ca8248",
+  "oracle_identities": {
+    "Ponder": "02090581-61aa-4348-ad57-451be8ee91c2",
+    "Lightning Bolt": "4457ed35-7c10-48c8-9776-456485fdf070",
+    "Ancestral Vision": "9728dec9-d482-4c7a-8cdc-44d010dc878d",
+    "Mountain": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+    "Disenchant": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+    "Force of Negation": "ac2173f9-f223-440a-9231-fd98762bdc6f",
+    "Unholy Heat": "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+    "Island": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+    "Painter's Servant": "baf93873-35e6-4bf2-bdcc-78a5206422fb",
+    "Plains": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+    "Mist Intruder": "e4e9b48b-92f9-46ac-b55a-573bc328b11a"
+  },
+  "sources_sha256": {
+    "fixtures/card11-pitch-color/windows.json": "2a8e31cd2cd3156d94605aeff118f245181adb4600d523b43ee792ea3981ef9a",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-cards/src/negation_companions.rs": "ac5d9edf5e6099d50590345f66ae9ed1b3a6fe782c0396318f98fd31b21e6f9c",
+    "crates/mtg-runner/src/session/q02_negation_pitch_color.rs": "41acb5048362cf2449eb4b5f94a5271ba0bd7bf61280be39cf2b37a0e5748399",
+    "crates/mtg-runner/examples/verify_card11_pitch_color.rs": "bd416f35fb7c2200329cdb1a72b27ba24be42bf5c6e0ade6a74bcca26dba58a6",
+    "tools/card11-pitch-color/compare.py": "09d503e161cbab6d758516d26e1871c3c13c955b4acebed0cac2a60f916f32c5",
+    "tools/card11-pitch-color/forge/MagicAiNegationPitchColorTest.java": "d86a5ce526777e41aed323b64670250ebff9f13367ce0ca9e32993c1d49c993b",
+    "tools/card11-pitch-color/run.sh": "f6a8618235b85174a549fc72289be574cf911c0b20c9ebbb3a3f4c77e62f6768",
+    "tools/card11-pitch-color/xmage/MagicAiNegationPitchColorTest.java": "7fe8870b2684aa6bfc1e33e9574166a7b54da95a56650c1600d10c790cd7d747"
+  },
+  "runs": {
+    "rust": {
+      "build_lock": [
+        "Acquired:2026-11-20T18:01:21Z",
+        "Released:2026-11-20T18:07:45Z"
+      ],
+      "exit": 0,
+      "schema": 59,
+      "rules_engine_fingerprint": "5c05b6ed7ad33378c13da9e427e301aea5cd524a948c745cfb3f70df99942aef",
+      "definitions_hash": "48ba4d0f2ad1eb3a7c15914e635efebde6e9efe75e77ac6762582d0340bdd01a",
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.3\n",
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)\n",
+      "verifier_sha256": "6048ffa88e4f6de6b3d6174eb2b87c13ade65a41cbbc506f8ef51bdf10217c94",
+      "recordings": {
+        "devoid-One-human-play.json": "d42c428e9f87225d6b4b07117bf8bbcce4314d3267bbeb9937e15762e1901270",
+        "devoid-Two-human-play.json": "d716eaa7a715173f1c5a715fac849ef5c32c886666bc8ed62ad6cff71e664e93",
+        "indicator-One-human-play.json": "a57213e9d5824a82222e8e414fa7b325ac13c59c99ddc0676d0a0e712520cd40",
+        "indicator-Two-human-play.json": "ccd35fa2f7ce23f574e021d34f7b014ee057f8f2d466ff0287b9ba5a4048195b",
+        "painter-departure-One-human-play.json": "4c2e5df1dae47a793f6d83f1b471c36ab2379f55e18fa78dd728163d30de106a",
+        "painter-departure-Two-human-play.json": "99b7bc6f65caae6324c805776449f122cec20359fb0890ac3360b18242c9f604",
+        "painter-devoid-One-human-play.json": "b870e4339a291f98a312a1f2d7f0dd5fdf5376dca8982aac1af07fe4bcdc3059",
+        "painter-devoid-Two-human-play.json": "ea5b89cff03c0b56c8e88710c029b7bc5865353dcd7707f1547371e44c3e751c",
+        "painter-red-One-human-play.json": "85d1cee9bca74a39cb041b07c01ba94a0b61379b2d90e52198abeebe7c921a5c",
+        "painter-red-Two-human-play.json": "aaa79af06699de36ac0177f0be7b94aa80090d1bd0815378e1ba56f1967c9a3c"
+      },
+      "steps": {
+        "devoid-One.json": "30809bbac72c7fcc640f5d598800932aa436bb923978ca3faec524d278815988",
+        "devoid-Two.json": "aa356dd9dc65759aef9d442b91197975dd3c1cd4d14139f5640b2790d4f79ff1",
+        "indicator-One.json": "2610dce759b3383dc89ec39855275d0b8aa8cacc3bb6e2463b7f3c7937c735da",
+        "indicator-Two.json": "19f10bc4802a4b48c52f7d459505e7c82a9ea44c13c06ce064ce0832b1af95f1",
+        "painter-departure-One.json": "a48b121c637155c1425fda1bfb30afb96e7bc1994b889476f611a5fa64459bb8",
+        "painter-departure-Two.json": "790eb7a898a27eab3ef86682d05620887d069721bce6df33ce80ec9b7ab198c3",
+        "painter-devoid-One.json": "8cf2bd203c07513b12de8048a883c5ba7bdca98fae2ec52d3466e93e5555307b",
+        "painter-devoid-Two.json": "4250600e0f2be368d78c1979c2897585430f9fd8b27cf6f131b22fec30483da4",
+        "painter-red-One.json": "8cf2bd203c07513b12de8048a883c5ba7bdca98fae2ec52d3466e93e5555307b",
+        "painter-red-Two.json": "4250600e0f2be368d78c1979c2897585430f9fd8b27cf6f131b22fec30483da4"
+      },
+      "test_counts": {
+        "card-tests": 20,
+        "core-tests": 311,
+        "replay-tests": 9,
+        "runner-tests": 54
+      }
+    },
+    "forge": {
+      "build_lock": [
+        "Acquired:2026-11-20T18:00:42Z",
+        "Released:2026-11-20T18:01:21Z"
+      ],
+      "exit": 0,
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "java": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment (build 27)\nOpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)\n",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nMaven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11\nJava version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\"\n",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "card_sources": [
+        "25e57ec75b1244728d936e5b46f63045d4acdd5e1e9f570cdb0b106cdf1e008f  forge-gui/res/cardsfolder/a/ancestral_vision.txt",
+        "a46f71802d9836b440229cb6d9eb3c9897ba058cd22e364d81bf9bb20dc0d209  forge-gui/res/cardsfolder/d/disenchant.txt",
+        "3192c07dec13fa5105b53a8d7ac367fe3970455f18b0ec981f78b5734b075b2c  forge-gui/res/cardsfolder/f/force_of_negation.txt",
+        "330ba48b8090d1b2312f9404d71612cd3bbf49b960974b99ebf5c0804bb4711e  forge-gui/res/cardsfolder/l/lightning_bolt.txt",
+        "cad659c3638874a5fdb255018cdd63d936152dcfa85ecbc6db6154c651042949  forge-gui/res/cardsfolder/m/mist_intruder.txt",
+        "11b2d43aeba3109de2ac873372c2a0085368a2445187262a9da7925a29b6d1c1  forge-gui/res/cardsfolder/p/painters_servant.txt",
+        "c601c10f40ccfbb4a0f2dcd797a0a9f50c1288ce12eed5372ac9fcbc9e6f7410  forge-gui/res/cardsfolder/p/ponder.txt",
+        "ad72e0a755e62c196d009d6b38deae3433f30211f8c7ae071e7262d7a967bc2c  forge-gui/res/cardsfolder/u/unholy_heat.txt"
+      ],
+      "compiled_adapter": [
+        "b8f2a2d3e51fda9d052cfcce10666a07bfe7271369f8d943c8becff458205dad  ./MagicAiNegationPitchColorTest$Window$1.class",
+        "71fedd427694ca200e42b5468dadbf589324287567ec839078d045787a916d3d  ./MagicAiNegationPitchColorTest$Window.class",
+        "96b0f39b30817fc978f54b0323fba7e5ed5a947c2db3c05f5084890dcf22ebfa  ./MagicAiNegationPitchColorTest.class"
+      ],
+      "projections": {
+        "devoid.json": "84e086ad96cd68e809c7a8cd0d78c7117eb514fd3878d422214185a5c022c0b7",
+        "indicator.json": "e060cf0a4c445afb9ebd94eebb02793b33b009e54f8d16c959947b30fbd4fe9a",
+        "painter-departure.json": "551908eb39339618bcec3e630e2a0778d49600d4704d0113be965055a64d5c31",
+        "painter-devoid.json": "9459df128725ab45250ccb8e0252bdec2742fca7d43ab53165c84d016a6f02b7",
+        "painter-red.json": "92ed4673d85364b85ccac4a181ec63f58e00d04e235f5b165a37e4979eda5e7e"
+      },
+      "junit_sha256": "64ab90dc9878c0eaf5d8db6aa8fa12e84ac4e79d7a86153ad462289ab9d42898",
+      "maven_log_sha256": "6ce89a0bf2410138dd940a7fda0a0123a833ce320e9d35be7769a0ae9ebf377d"
+    },
+    "xmage": {
+      "build_lock": [
+        "Acquired:2026-11-20T17:58:59Z",
+        "Released:2026-11-20T18:00:42Z"
+      ],
+      "exit": 0,
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "java": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment (build 27)\nOpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)\n",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nMaven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11\nJava version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\"\n",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "card_sources": [
+        "b486242544d4a44cc19c9246607e0eb9046286fe5c5292bc2f02db36b765da63  Mage.Sets/src/mage/cards/a/AncestralVision.java",
+        "e362c9373fc1c7f097e974b4e5c61011f73af35ff4d10f1c365423fcc08c235f  Mage.Sets/src/mage/cards/d/Disenchant.java",
+        "ee323202e44137232d65eb7b8b741582719ce67d5a6c86ff60441b8e0c0fa82e  Mage.Sets/src/mage/cards/f/ForceOfNegation.java",
+        "95c838633c635c52a4f2ff67e68f77e8866f0ea6ae987463d85ab81dc5e9b05a  Mage.Sets/src/mage/cards/l/LightningBolt.java",
+        "5f830cc43df9117de18dc7185f854f558f71aaaf5bcc5195299199c3390291ea  Mage.Sets/src/mage/cards/m/MistIntruder.java",
+        "cf344dca324b35db506e8e84920796832b7ea7d5ead0ae5b6be7f1aa2720d5a1  Mage.Sets/src/mage/cards/p/PaintersServant.java",
+        "7682f3ec6801cbff3e40da9d234a2ddb06897ac512e17ddb7ace9ff9089ca6bb  Mage.Sets/src/mage/cards/p/Ponder.java",
+        "e0a700d8d5bc8373cd2732ac5bda5bde4d900ddc5b56e2fc544339360092fae1  Mage.Sets/src/mage/cards/u/UnholyHeat.java"
+      ],
+      "compiled_adapter": [
+        "04222acab7a83b38e277b0f55aac742f08932bbf51157c337bceb4fd254acc13  ./MagicAiNegationPitchColorTest$Scripted.class",
+        "a7af4dbc5c45d6d235862e69e31de8cd178c07e50e0e2dc9ffeb4f51a7d02bf9  ./MagicAiNegationPitchColorTest.class"
+      ],
+      "projections": {
+        "devoid.json": "837445f43c2d4bc88dd8cc2a6ea58eac434b47043d79862ce0d25f41181cd111",
+        "indicator.json": "4cc2f843261969b7aa999572327aba47ff0c8aafff0e800c2c3c3c7e87ba565f",
+        "painter-departure.json": "bdeb91b81ba0a04b248c4ccda5364f44ce8f14be9b5fade4246bd782799af1a2",
+        "painter-devoid.json": "337f14fdaa4d5163a4c15df5c8f21b09b4646acef2a8d32b5dc992fdb716add8",
+        "painter-red.json": "241628a4bb56ec2d6756af186841d8068a7602d452933b0eb637756db3d471a2"
+      },
+      "junit_sha256": "f39091c52d983afe172cbd9d5614d8a7ef04ab79282d7aa938680f2a5a27f0ac",
+      "maven_log_sha256": "3a70a12ecd2f066ad703cb78eecc300676979866495d55fc23205036dbc33442",
+      "original": {
+        "counts": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit_sha256": "d765020ea768e2f8a937329cf9e073689149ce8a28854266fde9ab4390c32a83",
+        "maven_log_sha256": "532c78eff77e5ade540b02ee8f69e64a4fc77d4c828b69fb93c7688e15648c14",
+        "source": "c2e6fa104cbda6615de41b96c7c874b12654cf468b9e2b34cdded3189449ba70  Mage.Tests/src/test/java/org/mage/test/cards/continuous/PaintersServantTest.java"
+      }
+    }
+  },
+  "isolation": "Git-common BUILD lock, headless offline trees with desktop sockets unset, in-process choices.",
+  "evidence_sha256": {
+    "comparison.json": "ee1414a5375ccc37ed24a973ca97885a79bdce9b9a20df805ee73c8385bffdc1",
+    "raw.json.gz": "7f182f26480cb2cca9b7f3a539daf29b0ae9e8992ffa42524360560d30fd870f"
+  }
+}

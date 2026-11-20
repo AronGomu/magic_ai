@@ -1,0 +1,4503 @@
+{
+  "indicator": {
+    "shared_projection": {
+      "points": {
+        "setup": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Ancestral Vision",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Red"
+              ]
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": []
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "before-answer": {
+          "stack": [
+            {
+              "card": "Lightning Bolt",
+              "zone": "Stack",
+              "owner": "active",
+              "colors": [
+                "Red"
+              ],
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Ancestral Vision",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": []
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "after-answer": {
+          "stack": [
+            {
+              "card": "Lightning Bolt",
+              "zone": "Stack",
+              "owner": "active",
+              "colors": [
+                "Red"
+              ],
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Stack",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "targets": [
+                {
+                  "stack": "active/Lightning Bolt"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Ancestral Vision",
+              "zone": "Exile",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": []
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "final": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Ancestral Vision",
+              "zone": "Exile",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Exile",
+              "owner": "active",
+              "colors": [
+                "Red"
+              ]
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": []
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "probes": {
+        "before-answer": {
+          "targets": [
+            "active/Lightning Bolt"
+          ],
+          "candidates": [
+            "caster/Ancestral Vision"
+          ],
+          "pitch_payable": true,
+          "printed_total": "{1}{U}{U}",
+          "defined_pitch_total": "{0}"
+        }
+      },
+      "payments": {
+        "answer": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pitch_card": "caster/Ancestral Vision"
+        },
+        "bolt": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "zone_transfers": {
+      "forge": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "2@2",
+          "after": "2@2",
+          "changed": false,
+          "physical_id": 2,
+          "stack_id": 1
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": "2@2",
+          "after": "2@11",
+          "changed": true,
+          "physical_id": 2,
+          "stack_id": 1
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "4@4",
+          "after": "4@4",
+          "changed": false,
+          "physical_id": 4,
+          "stack_id": 2
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": "4@4",
+          "after": "4@12",
+          "changed": true,
+          "physical_id": 4,
+          "stack_id": 2
+        },
+        "Ancestral Vision Hand to Exile": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Exile",
+          "before": "5@5",
+          "after": "5@10",
+          "changed": true,
+          "physical_id": 5
+        }
+      },
+      "xmage": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "ef97ce33-35b9-4dec-8203-386966f60892@1",
+          "after": "ef97ce33-35b9-4dec-8203-386966f60892@2",
+          "changed": true,
+          "physical_id": "ef97ce33-35b9-4dec-8203-386966f60892",
+          "stack_id": "afb99225-cd20-4d2d-a36f-ec538f7c6f80"
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": "ef97ce33-35b9-4dec-8203-386966f60892@2",
+          "after": "ef97ce33-35b9-4dec-8203-386966f60892@3",
+          "changed": true,
+          "physical_id": "ef97ce33-35b9-4dec-8203-386966f60892",
+          "stack_id": "afb99225-cd20-4d2d-a36f-ec538f7c6f80"
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "2b12428f-6801-4d9c-b9b6-356ff59412b8@1",
+          "after": "2b12428f-6801-4d9c-b9b6-356ff59412b8@2",
+          "changed": true,
+          "physical_id": "2b12428f-6801-4d9c-b9b6-356ff59412b8",
+          "stack_id": "505ccee4-bef9-44c9-8c4d-10ad78936a34"
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": "2b12428f-6801-4d9c-b9b6-356ff59412b8@2",
+          "after": "2b12428f-6801-4d9c-b9b6-356ff59412b8@3",
+          "changed": true,
+          "physical_id": "2b12428f-6801-4d9c-b9b6-356ff59412b8",
+          "stack_id": "505ccee4-bef9-44c9-8c4d-10ad78936a34"
+        },
+        "Ancestral Vision Hand to Exile": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Exile",
+          "before": "fb621305-af10-405a-bf35-f68c408e6434@1",
+          "after": "fb621305-af10-405a-bf35-f68c408e6434@2",
+          "changed": true,
+          "physical_id": "fb621305-af10-405a-bf35-f68c408e6434"
+        }
+      },
+      "rust-One": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 2,
+          "after": 10,
+          "changed": true,
+          "stack_id": 10
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": 10,
+          "after": 13,
+          "changed": true,
+          "stack_id": 10
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 4,
+          "after": 12,
+          "changed": true,
+          "stack_id": 12
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": 12,
+          "after": 14,
+          "changed": true,
+          "stack_id": 12
+        },
+        "Ancestral Vision Hand to Exile": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Exile",
+          "before": 5,
+          "after": 11,
+          "changed": true
+        }
+      },
+      "rust-Two": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 2,
+          "after": 10,
+          "changed": true,
+          "stack_id": 10
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": 10,
+          "after": 13,
+          "changed": true,
+          "stack_id": 10
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 4,
+          "after": 12,
+          "changed": true,
+          "stack_id": 12
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": 12,
+          "after": 14,
+          "changed": true,
+          "stack_id": 12
+        },
+        "Ancestral Vision Hand to Exile": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Exile",
+          "before": 5,
+          "after": 11,
+          "changed": true
+        }
+      }
+    },
+    "differences": {}
+  },
+  "devoid": {
+    "shared_projection": {
+      "points": {
+        "setup": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Red"
+              ]
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": []
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "before-answer": {
+          "stack": [
+            {
+              "card": "Lightning Bolt",
+              "zone": "Stack",
+              "owner": "active",
+              "colors": [
+                "Red"
+              ],
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": []
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "after-answer": {
+          "stack": [
+            {
+              "card": "Lightning Bolt",
+              "zone": "Stack",
+              "owner": "active",
+              "colors": [
+                "Red"
+              ],
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Stack",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "targets": [
+                {
+                  "stack": "active/Lightning Bolt"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": []
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "final": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Exile",
+              "owner": "active",
+              "colors": [
+                "Red"
+              ]
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": []
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "probes": {
+        "before-answer": {
+          "targets": [
+            "active/Lightning Bolt"
+          ],
+          "candidates": [],
+          "pitch_payable": false,
+          "printed_total": "{1}{U}{U}",
+          "defined_pitch_total": "{0}"
+        }
+      },
+      "payments": {
+        "answer": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "bolt": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "zone_transfers": {
+      "forge": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "2@2",
+          "after": "2@2",
+          "changed": false,
+          "physical_id": 2,
+          "stack_id": 3
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": "2@2",
+          "after": "2@11",
+          "changed": true,
+          "physical_id": 2,
+          "stack_id": 3
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "4@4",
+          "after": "4@4",
+          "changed": false,
+          "physical_id": 4,
+          "stack_id": 4
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": "4@4",
+          "after": "4@12",
+          "changed": true,
+          "physical_id": 4,
+          "stack_id": 4
+        }
+      },
+      "xmage": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "cf423d9a-de0d-4e99-ae2b-477b9e2e0736@1",
+          "after": "cf423d9a-de0d-4e99-ae2b-477b9e2e0736@2",
+          "changed": true,
+          "physical_id": "cf423d9a-de0d-4e99-ae2b-477b9e2e0736",
+          "stack_id": "ac813629-2039-4116-8dd4-134e6a3df256"
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": "cf423d9a-de0d-4e99-ae2b-477b9e2e0736@2",
+          "after": "cf423d9a-de0d-4e99-ae2b-477b9e2e0736@3",
+          "changed": true,
+          "physical_id": "cf423d9a-de0d-4e99-ae2b-477b9e2e0736",
+          "stack_id": "ac813629-2039-4116-8dd4-134e6a3df256"
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "91aed531-322c-4732-96e9-7136adfe66a8@1",
+          "after": "91aed531-322c-4732-96e9-7136adfe66a8@2",
+          "changed": true,
+          "physical_id": "91aed531-322c-4732-96e9-7136adfe66a8",
+          "stack_id": "32fbc88d-1050-4ced-bec5-ac13f8227cfe"
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": "91aed531-322c-4732-96e9-7136adfe66a8@2",
+          "after": "91aed531-322c-4732-96e9-7136adfe66a8@3",
+          "changed": true,
+          "physical_id": "91aed531-322c-4732-96e9-7136adfe66a8",
+          "stack_id": "32fbc88d-1050-4ced-bec5-ac13f8227cfe"
+        }
+      },
+      "rust-One": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 2,
+          "after": 11,
+          "changed": true,
+          "stack_id": 11
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": 11,
+          "after": 13,
+          "changed": true,
+          "stack_id": 11
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 4,
+          "after": 12,
+          "changed": true,
+          "stack_id": 12
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": 12,
+          "after": 14,
+          "changed": true,
+          "stack_id": 12
+        }
+      },
+      "rust-Two": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 2,
+          "after": 11,
+          "changed": true,
+          "stack_id": 11
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": 11,
+          "after": 13,
+          "changed": true,
+          "stack_id": 11
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 4,
+          "after": 12,
+          "changed": true,
+          "stack_id": 12
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": 12,
+          "after": 14,
+          "changed": true,
+          "stack_id": 12
+        }
+      }
+    },
+    "differences": {}
+  },
+  "painter-red": {
+    "shared_projection": {
+      "points": {
+        "setup": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Red"
+              ]
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": []
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "painter-resolved": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue",
+                "Red"
+              ]
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue",
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "before-answer": {
+          "stack": [
+            {
+              "card": "Lightning Bolt",
+              "zone": "Stack",
+              "owner": "active",
+              "colors": [
+                "Blue",
+                "Red"
+              ],
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue",
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "after-answer": {
+          "stack": [
+            {
+              "card": "Lightning Bolt",
+              "zone": "Stack",
+              "owner": "active",
+              "colors": [
+                "Blue",
+                "Red"
+              ],
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Stack",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "targets": [
+                {
+                  "stack": "active/Lightning Bolt"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Exile",
+              "owner": "caster",
+              "colors": [
+                "Blue",
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "final": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Exile",
+              "owner": "active",
+              "colors": [
+                "Blue",
+                "Red"
+              ]
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Exile",
+              "owner": "caster",
+              "colors": [
+                "Blue",
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "probes": {
+        "before-answer": {
+          "targets": [
+            "active/Lightning Bolt"
+          ],
+          "candidates": [
+            "caster/Unholy Heat"
+          ],
+          "pitch_payable": true,
+          "printed_total": "{1}{U}{U}",
+          "defined_pitch_total": "{0}"
+        }
+      },
+      "payments": {
+        "answer": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pitch_card": "caster/Unholy Heat"
+        },
+        "bolt": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "painter": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "zone_transfers": {
+      "forge": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "5@5",
+          "after": "5@5",
+          "changed": false,
+          "physical_id": 5,
+          "stack_id": 6
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": "5@5",
+          "after": "5@14",
+          "changed": true,
+          "physical_id": 5,
+          "stack_id": 6
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "7@7",
+          "after": "7@7",
+          "changed": false,
+          "physical_id": 7,
+          "stack_id": 7
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": "7@7",
+          "after": "7@15",
+          "changed": true,
+          "physical_id": 7,
+          "stack_id": 7
+        },
+        "Unholy Heat Hand to Exile": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Exile",
+          "before": "8@8",
+          "after": "8@13",
+          "changed": true,
+          "physical_id": 8
+        },
+        "Painter's Servant Hand to Battlefield": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Battlefield",
+          "before": "4@4",
+          "after": "4@12",
+          "changed": true,
+          "physical_id": 4
+        }
+      },
+      "xmage": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "403f40ef-2e58-4e27-b3a7-69e5c19cebb7@1",
+          "after": "403f40ef-2e58-4e27-b3a7-69e5c19cebb7@2",
+          "changed": true,
+          "physical_id": "403f40ef-2e58-4e27-b3a7-69e5c19cebb7",
+          "stack_id": "db9893f8-0203-4de3-a2fe-df5a160b1957"
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": "403f40ef-2e58-4e27-b3a7-69e5c19cebb7@2",
+          "after": "403f40ef-2e58-4e27-b3a7-69e5c19cebb7@3",
+          "changed": true,
+          "physical_id": "403f40ef-2e58-4e27-b3a7-69e5c19cebb7",
+          "stack_id": "db9893f8-0203-4de3-a2fe-df5a160b1957"
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "a44e4d97-b771-44e1-8ce2-119512fafd50@1",
+          "after": "a44e4d97-b771-44e1-8ce2-119512fafd50@2",
+          "changed": true,
+          "physical_id": "a44e4d97-b771-44e1-8ce2-119512fafd50",
+          "stack_id": "d7d6c408-4310-4cb7-9ac7-ebd8dd5178de"
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": "a44e4d97-b771-44e1-8ce2-119512fafd50@2",
+          "after": "a44e4d97-b771-44e1-8ce2-119512fafd50@3",
+          "changed": true,
+          "physical_id": "a44e4d97-b771-44e1-8ce2-119512fafd50",
+          "stack_id": "d7d6c408-4310-4cb7-9ac7-ebd8dd5178de"
+        },
+        "Unholy Heat Hand to Exile": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Exile",
+          "before": "c12a8939-eed0-4c1d-a607-9703ec7b5f40@1",
+          "after": "c12a8939-eed0-4c1d-a607-9703ec7b5f40@2",
+          "changed": true,
+          "physical_id": "c12a8939-eed0-4c1d-a607-9703ec7b5f40"
+        },
+        "Painter's Servant Hand to Battlefield": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Battlefield",
+          "before": "3e70689c-5c74-4085-9ed3-bdf56743dd26@1",
+          "after": "3e70689c-5c74-4085-9ed3-bdf56743dd26@3",
+          "changed": true,
+          "physical_id": "3e70689c-5c74-4085-9ed3-bdf56743dd26"
+        }
+      },
+      "rust-One": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 5,
+          "after": 13,
+          "changed": true,
+          "stack_id": 13
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": 13,
+          "after": 16,
+          "changed": true,
+          "stack_id": 13
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 7,
+          "after": 15,
+          "changed": true,
+          "stack_id": 15
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": 15,
+          "after": 17,
+          "changed": true,
+          "stack_id": 15
+        },
+        "Unholy Heat Hand to Exile": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Exile",
+          "before": 8,
+          "after": 14,
+          "changed": true
+        },
+        "Painter's Servant Hand to Battlefield": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Battlefield",
+          "before": 4,
+          "after": 12,
+          "changed": true
+        }
+      },
+      "rust-Two": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 5,
+          "after": 13,
+          "changed": true,
+          "stack_id": 13
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": 13,
+          "after": 16,
+          "changed": true,
+          "stack_id": 13
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 7,
+          "after": 15,
+          "changed": true,
+          "stack_id": 15
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": 15,
+          "after": 17,
+          "changed": true,
+          "stack_id": 15
+        },
+        "Unholy Heat Hand to Exile": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Exile",
+          "before": 8,
+          "after": 14,
+          "changed": true
+        },
+        "Painter's Servant Hand to Battlefield": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Battlefield",
+          "before": 4,
+          "after": 12,
+          "changed": true
+        }
+      }
+    },
+    "differences": {}
+  },
+  "painter-devoid": {
+    "shared_projection": {
+      "points": {
+        "setup": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Red"
+              ]
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": []
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": []
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "painter-resolved": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue",
+                "Red"
+              ]
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "before-answer": {
+          "stack": [
+            {
+              "card": "Lightning Bolt",
+              "zone": "Stack",
+              "owner": "active",
+              "colors": [
+                "Blue",
+                "Red"
+              ],
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "after-answer": {
+          "stack": [
+            {
+              "card": "Lightning Bolt",
+              "zone": "Stack",
+              "owner": "active",
+              "colors": [
+                "Blue",
+                "Red"
+              ],
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Stack",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "targets": [
+                {
+                  "stack": "active/Lightning Bolt"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Exile",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "final": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Exile",
+              "owner": "active",
+              "colors": [
+                "Blue",
+                "Red"
+              ]
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Exile",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "probes": {
+        "before-answer": {
+          "targets": [
+            "active/Lightning Bolt"
+          ],
+          "candidates": [
+            "caster/Mist Intruder"
+          ],
+          "pitch_payable": true,
+          "printed_total": "{1}{U}{U}",
+          "defined_pitch_total": "{0}"
+        }
+      },
+      "payments": {
+        "answer": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pitch_card": "caster/Mist Intruder"
+        },
+        "bolt": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "painter": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "zone_transfers": {
+      "forge": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "5@5",
+          "after": "5@5",
+          "changed": false,
+          "physical_id": 5,
+          "stack_id": 9
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": "5@5",
+          "after": "5@14",
+          "changed": true,
+          "physical_id": 5,
+          "stack_id": 9
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "7@7",
+          "after": "7@7",
+          "changed": false,
+          "physical_id": 7,
+          "stack_id": 10
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": "7@7",
+          "after": "7@15",
+          "changed": true,
+          "physical_id": 7,
+          "stack_id": 10
+        },
+        "Mist Intruder Hand to Exile": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Exile",
+          "before": "8@8",
+          "after": "8@13",
+          "changed": true,
+          "physical_id": 8
+        },
+        "Painter's Servant Hand to Battlefield": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Battlefield",
+          "before": "4@4",
+          "after": "4@12",
+          "changed": true,
+          "physical_id": 4
+        }
+      },
+      "xmage": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "c5ec1088-af3e-49b6-8728-c6b6a23a1a08@1",
+          "after": "c5ec1088-af3e-49b6-8728-c6b6a23a1a08@2",
+          "changed": true,
+          "physical_id": "c5ec1088-af3e-49b6-8728-c6b6a23a1a08",
+          "stack_id": "780fc78c-2183-44c6-b862-398a9e2eb2b2"
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": "c5ec1088-af3e-49b6-8728-c6b6a23a1a08@2",
+          "after": "c5ec1088-af3e-49b6-8728-c6b6a23a1a08@3",
+          "changed": true,
+          "physical_id": "c5ec1088-af3e-49b6-8728-c6b6a23a1a08",
+          "stack_id": "780fc78c-2183-44c6-b862-398a9e2eb2b2"
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "e046f7c5-4faf-4ecd-b402-46d3ff2264fd@1",
+          "after": "e046f7c5-4faf-4ecd-b402-46d3ff2264fd@2",
+          "changed": true,
+          "physical_id": "e046f7c5-4faf-4ecd-b402-46d3ff2264fd",
+          "stack_id": "1c50e003-a9d9-4799-a6c3-9c5bbd2f1c50"
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": "e046f7c5-4faf-4ecd-b402-46d3ff2264fd@2",
+          "after": "e046f7c5-4faf-4ecd-b402-46d3ff2264fd@3",
+          "changed": true,
+          "physical_id": "e046f7c5-4faf-4ecd-b402-46d3ff2264fd",
+          "stack_id": "1c50e003-a9d9-4799-a6c3-9c5bbd2f1c50"
+        },
+        "Mist Intruder Hand to Exile": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Exile",
+          "before": "8ec410da-18ca-4d92-99eb-ee3b78c0ee6d@1",
+          "after": "8ec410da-18ca-4d92-99eb-ee3b78c0ee6d@2",
+          "changed": true,
+          "physical_id": "8ec410da-18ca-4d92-99eb-ee3b78c0ee6d"
+        },
+        "Painter's Servant Hand to Battlefield": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Battlefield",
+          "before": "af9a8ca4-10ae-4afd-bd38-40b4b42905b4@1",
+          "after": "af9a8ca4-10ae-4afd-bd38-40b4b42905b4@3",
+          "changed": true,
+          "physical_id": "af9a8ca4-10ae-4afd-bd38-40b4b42905b4"
+        }
+      },
+      "rust-One": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 5,
+          "after": 13,
+          "changed": true,
+          "stack_id": 13
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": 13,
+          "after": 16,
+          "changed": true,
+          "stack_id": 13
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 7,
+          "after": 15,
+          "changed": true,
+          "stack_id": 15
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": 15,
+          "after": 17,
+          "changed": true,
+          "stack_id": 15
+        },
+        "Mist Intruder Hand to Exile": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Exile",
+          "before": 8,
+          "after": 14,
+          "changed": true
+        },
+        "Painter's Servant Hand to Battlefield": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Battlefield",
+          "before": 4,
+          "after": 12,
+          "changed": true
+        }
+      },
+      "rust-Two": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 5,
+          "after": 13,
+          "changed": true,
+          "stack_id": 13
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": 13,
+          "after": 16,
+          "changed": true,
+          "stack_id": 13
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 7,
+          "after": 15,
+          "changed": true,
+          "stack_id": 15
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": 15,
+          "after": 17,
+          "changed": true,
+          "stack_id": 15
+        },
+        "Mist Intruder Hand to Exile": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Exile",
+          "before": 8,
+          "after": 14,
+          "changed": true
+        },
+        "Painter's Servant Hand to Battlefield": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Battlefield",
+          "before": 4,
+          "after": 12,
+          "changed": true
+        }
+      }
+    },
+    "differences": {}
+  },
+  "painter-departure": {
+    "shared_projection": {
+      "points": {
+        "setup": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Disenchant",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "White"
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Red"
+              ]
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": []
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": []
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "painter-resolved": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Disenchant",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue",
+                "White"
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue",
+                "Red"
+              ]
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue",
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "removal-on-stack": {
+          "stack": [
+            {
+              "card": "Disenchant",
+              "zone": "Stack",
+              "owner": "active",
+              "colors": [
+                "Blue",
+                "White"
+              ],
+              "controller": "active",
+              "targets": [
+                {
+                  "object": "active/Painter's Servant"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue",
+                "Red"
+              ]
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue",
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "painter-left": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Disenchant",
+              "zone": "Graveyard",
+              "owner": "active",
+              "colors": [
+                "White"
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Red"
+              ]
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": []
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Graveyard",
+              "owner": "active",
+              "colors": []
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "before-answer": {
+          "stack": [
+            {
+              "card": "Lightning Bolt",
+              "zone": "Stack",
+              "owner": "active",
+              "colors": [
+                "Red"
+              ],
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Disenchant",
+              "zone": "Graveyard",
+              "owner": "active",
+              "colors": [
+                "White"
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": []
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Graveyard",
+              "owner": "active",
+              "colors": []
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "after-answer": {
+          "stack": [
+            {
+              "card": "Lightning Bolt",
+              "zone": "Stack",
+              "owner": "active",
+              "colors": [
+                "Red"
+              ],
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Stack",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ],
+              "controller": "caster",
+              "targets": [
+                {
+                  "stack": "active/Lightning Bolt"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Disenchant",
+              "zone": "Graveyard",
+              "owner": "active",
+              "colors": [
+                "White"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": []
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Graveyard",
+              "owner": "active",
+              "colors": []
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "final": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Disenchant",
+              "zone": "Graveyard",
+              "owner": "active",
+              "colors": [
+                "White"
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "colors": [],
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Exile",
+              "owner": "active",
+              "colors": [
+                "Red"
+              ]
+            },
+            {
+              "card": "Mist Intruder",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": []
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Painter's Servant",
+              "zone": "Graveyard",
+              "owner": "active",
+              "colors": []
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "colors": [],
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "active",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Ponder",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "colors": [
+                "Blue"
+              ]
+            },
+            {
+              "card": "Unholy Heat",
+              "zone": "Hand",
+              "owner": "caster",
+              "colors": [
+                "Red"
+              ]
+            }
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "probes": {
+        "removal-on-stack": {
+          "targets": [
+            "active/Disenchant"
+          ],
+          "candidates": [
+            "caster/Mist Intruder",
+            "caster/Unholy Heat"
+          ],
+          "pitch_payable": true,
+          "printed_total": "{1}{U}{U}",
+          "defined_pitch_total": "{0}"
+        },
+        "before-answer": {
+          "targets": [
+            "active/Lightning Bolt"
+          ],
+          "candidates": [],
+          "pitch_payable": false,
+          "printed_total": "{1}{U}{U}",
+          "defined_pitch_total": "{0}"
+        }
+      },
+      "payments": {
+        "answer": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "bolt": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "painter": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ]
+        },
+        "removal": {
+          "life_paid": 0,
+          "mana_spent": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "zone_transfers": {
+      "forge": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "8@8",
+          "after": "8@8",
+          "changed": false,
+          "physical_id": 8,
+          "stack_id": 13
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": "8@8",
+          "after": "8@21",
+          "changed": true,
+          "physical_id": 8,
+          "stack_id": 13
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "10@10",
+          "after": "10@10",
+          "changed": false,
+          "physical_id": 10,
+          "stack_id": 14
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": "10@10",
+          "after": "10@22",
+          "changed": true,
+          "physical_id": 10,
+          "stack_id": 14
+        },
+        "Painter's Servant Hand to Battlefield": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Battlefield",
+          "before": "6@6",
+          "after": "6@18",
+          "changed": true,
+          "physical_id": 6
+        },
+        "Painter's Servant Battlefield to Graveyard": {
+          "owner": "active",
+          "origin": "Battlefield",
+          "destination": "Graveyard",
+          "before": "6@18",
+          "after": "6@19",
+          "changed": true,
+          "physical_id": 6
+        }
+      },
+      "xmage": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "f70860ed-7521-4a62-82d7-3a77336c39fe@1",
+          "after": "f70860ed-7521-4a62-82d7-3a77336c39fe@2",
+          "changed": true,
+          "physical_id": "f70860ed-7521-4a62-82d7-3a77336c39fe",
+          "stack_id": "8c7488d2-ef13-4d1e-ae8f-7e3d9c2173ff"
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": "f70860ed-7521-4a62-82d7-3a77336c39fe@2",
+          "after": "f70860ed-7521-4a62-82d7-3a77336c39fe@3",
+          "changed": true,
+          "physical_id": "f70860ed-7521-4a62-82d7-3a77336c39fe",
+          "stack_id": "8c7488d2-ef13-4d1e-ae8f-7e3d9c2173ff"
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": "09313886-dcbf-4f3c-97a8-c567ad87bd11@1",
+          "after": "09313886-dcbf-4f3c-97a8-c567ad87bd11@2",
+          "changed": true,
+          "physical_id": "09313886-dcbf-4f3c-97a8-c567ad87bd11",
+          "stack_id": "a9ca8740-1cfe-4051-8510-5dd5e807abf2"
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": "09313886-dcbf-4f3c-97a8-c567ad87bd11@2",
+          "after": "09313886-dcbf-4f3c-97a8-c567ad87bd11@3",
+          "changed": true,
+          "physical_id": "09313886-dcbf-4f3c-97a8-c567ad87bd11",
+          "stack_id": "a9ca8740-1cfe-4051-8510-5dd5e807abf2"
+        },
+        "Painter's Servant Hand to Battlefield": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Battlefield",
+          "before": "f28e0ec1-0791-4c1e-ac13-484d1987da42@1",
+          "after": "f28e0ec1-0791-4c1e-ac13-484d1987da42@3",
+          "changed": true,
+          "physical_id": "f28e0ec1-0791-4c1e-ac13-484d1987da42"
+        },
+        "Painter's Servant Battlefield to Graveyard": {
+          "owner": "active",
+          "origin": "Battlefield",
+          "destination": "Graveyard",
+          "before": "f28e0ec1-0791-4c1e-ac13-484d1987da42@3",
+          "after": "f28e0ec1-0791-4c1e-ac13-484d1987da42@4",
+          "changed": true,
+          "physical_id": "f28e0ec1-0791-4c1e-ac13-484d1987da42"
+        }
+      },
+      "rust-One": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 8,
+          "after": 22,
+          "changed": true,
+          "stack_id": 22
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": 22,
+          "after": 24,
+          "changed": true,
+          "stack_id": 22
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 10,
+          "after": 23,
+          "changed": true,
+          "stack_id": 23
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": 23,
+          "after": 25,
+          "changed": true,
+          "stack_id": 23
+        },
+        "Painter's Servant Hand to Battlefield": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Battlefield",
+          "before": 6,
+          "after": 18,
+          "changed": true
+        },
+        "Painter's Servant Battlefield to Graveyard": {
+          "owner": "active",
+          "origin": "Battlefield",
+          "destination": "Graveyard",
+          "before": 18,
+          "after": 20,
+          "changed": true
+        }
+      },
+      "rust-Two": {
+        "Lightning Bolt Hand to Stack": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 8,
+          "after": 22,
+          "changed": true,
+          "stack_id": 22
+        },
+        "Lightning Bolt Stack to Exile": {
+          "owner": "active",
+          "origin": "Stack",
+          "destination": "Exile",
+          "before": 22,
+          "after": 24,
+          "changed": true,
+          "stack_id": 22
+        },
+        "Force of Negation Hand to Stack": {
+          "owner": "caster",
+          "origin": "Hand",
+          "destination": "Stack",
+          "before": 10,
+          "after": 23,
+          "changed": true,
+          "stack_id": 23
+        },
+        "Force of Negation Stack to Graveyard": {
+          "owner": "caster",
+          "origin": "Stack",
+          "destination": "Graveyard",
+          "before": 23,
+          "after": 25,
+          "changed": true,
+          "stack_id": 23
+        },
+        "Painter's Servant Hand to Battlefield": {
+          "owner": "active",
+          "origin": "Hand",
+          "destination": "Battlefield",
+          "before": 6,
+          "after": 18,
+          "changed": true
+        },
+        "Painter's Servant Battlefield to Graveyard": {
+          "owner": "active",
+          "origin": "Battlefield",
+          "destination": "Graveyard",
+          "before": 18,
+          "after": 20,
+          "changed": true
+        }
+      }
+    },
+    "differences": {}
+  }
+}

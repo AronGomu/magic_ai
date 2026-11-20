@@ -112,6 +112,11 @@ Dauthi's redirection of a spell countered by Counterspell. It also separates
 Rest in Peace's redirection of the resolving Force from Force's own exile of
 its target.
 
+The [CARD11 pitch-color packet](card11-pitch-color/REPORT.md) checks Ancestral
+Vision's color indicator, Mist Intruder's devoid and Painter's Servant adding
+blue to cards in hand. The Disenchant window checks that the same candidates
+lose eligibility once Painter leaves.
+
 The historical ordinary seed-17 match lives under
 `artifacts/q02-alternate-seat-two-UfKVb9`. Its recording SHA-256 is
 `97b25c5e4be854178ab6b4be9531f651dd41d0271a90f68825aef5e43bfa98fe`.
@@ -178,10 +183,10 @@ For the development match, run
   of the opening-hand candidate originals. Verify controller/owner
   divergence, relevant return or mana triggers and replacement
   continuations through ordinary decisions.
-- **CARD11.** The [Cutter and Talent comparison](card11-abilities/REPORT.md)
-  covers the printed spells and excludes their Equip, Class level and
-  triggered abilities. The [printed cost and exile packet](card11-cost-exile/REPORT.md#remaining-card11-checks)
-  lists the remaining pitch-color, cost, and counter-event interactions.
+- **CARD11.** Effect-specific costs and counter-event interactions remain
+  open. The [pitch-color packet](card11-pitch-color/REPORT.md#remaining-checks)
+  records the scope of the color evidence and the open gates inherited from
+  the printed cost and exile packet.
   Review the retained native identity and resource differences from the stack
   targeting packet. Broader decision parity and production qualification are
   pending.
