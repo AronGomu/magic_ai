@@ -14,9 +14,11 @@ CARD tickets to the pinned Q01/C03 inputs, current runtime, M03–M09 receipts
 and production admission gates. It records bounded mechanic and development
 match passes, card-specific gaps, and four independent card work groups.
 
-Join the assigned Island and Mountain evidence, complete the remaining CARD
-and applicable mechanic/native checks, then publish a catalog backed by the
-reviewed 32-card evidence. Use both exact 60+15 pools for production admission,
+The Island and Mountain evidence is linked in the readiness report. All 32
+CARD tickets have their inventory item checked and four acceptance items
+open. The frozen Izzet row resolves 32 identities across 60 main and 15
+sideboard cards and still rejects production play. Complete the applicable
+CARD and mechanic checks and independent reviews before catalog publication. Use both exact 60+15 pools for production admission,
 seat-paired complete matches and replay, legal sideboard branches, and
 worker/resume parity. Exercise the inspector, rejected/stale decisions and
 both permitted views on the same qualified contract. Preserve the historical
