@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 115)
+        self.assertEqual(report['counts']['turn_definitions'], 116)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '42ba0a9c74fed8d34658fc7552f218d6c24cd119a926826802c95784634f5c29')
+                         'd0599e99970da61a90555eed7bc1a09f2da69d984f6b9d5f0c128d52597c9291')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family'):
             self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
