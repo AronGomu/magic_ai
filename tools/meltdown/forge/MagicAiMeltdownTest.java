@@ -110,8 +110,14 @@ public class MagicAiMeltdownTest extends AITest {
         }
         if (flag(window, "servo_exhibition")) {
             var exhibition = addCardToZone(SERVO, a, ZoneType.Hand);
-            addCards("Plains", 2, a);
+            var plains = addCards("Plains", 2, a);
             settle(game);
+            game.getPhaseHandler().setPriority(a);
+            for (var land : plains) {
+                var mana = land.getManaAbilities().getFirst();
+                mana.setActivatingPlayer(a);
+                assertTrue(ComputerUtil.playNoStack(a, mana, game, false));
+            }
             cast(game, a, exhibition, playing -> {});
             resolve(game);
             assertEquals(a.getCardsIn(ZoneType.Battlefield).stream().filter(Card::isToken).count(), 2L);

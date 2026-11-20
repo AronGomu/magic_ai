@@ -180,6 +180,8 @@ public class MagicAiMeltdownTest extends CardTestPlayerBase {
         if (flag("servo_exhibition")) {
             addCard(Zone.HAND, a, SERVO);
             addCard(Zone.BATTLEFIELD, a, "Plains", 2);
+            activateManaAbility(1, MAIN, a, "{T}: Add {W}", 2);
+            checkManaPool("Servo Exhibition funding", 1, MAIN, a, "W", 2);
             castSpell(1, MAIN, a, SERVO);
             waitStackResolved(1, MAIN, a);
         }
