@@ -475,3 +475,43 @@ fn cli_verifies_success_and_does_not_publish_a_technical_failure() {
     assert!(!failed.status.success());
     assert!(!failed_output.exists());
 }
+
+#[test]
+fn qualified_replay_rechecks_unused_sideboard_card() {
+    use mtg_cards::{Card, Catalog, Implementation};
+
+    let mut config = config();
+    config.setup.decks[1].sideboard.insert("Island".into(), 1);
+    let catalog = Catalog {
+        cards: config
+            .setup
+            .decks
+            .iter()
+            .flat_map(|deck| deck.main.keys().chain(deck.sideboard.keys()))
+            .map(|name| {
+                (
+                    name.clone(),
+                    Card {
+                        oracle_id: Some(format!("test:{name}")),
+                        legacy_legal: Some(true),
+                        copy_limit: (!matches!(name.as_str(), "Forest" | "Island")).then_some(4),
+                        implementation: Implementation::Validated,
+                    },
+                )
+            })
+            .collect(),
+    };
+
+    let definitions = turn_scenario_definitions();
+    let record = matches::play_development(config, &definitions).unwrap();
+    matches::verify_qualified(&record, &definitions, &catalog).unwrap();
+
+    let mut unqualified = catalog;
+    unqualified.cards.get_mut("Island").unwrap().implementation = Implementation::Implemented;
+    let error = matches::verify_qualified(&record, &definitions, &unqualified).unwrap_err();
+    assert!(
+        error.contains("Island: implementation is not validated"),
+        "{error}"
+    );
+    matches::verify(&record, &definitions).unwrap();
+}
