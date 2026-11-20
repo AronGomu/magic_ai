@@ -8,6 +8,8 @@ mod daze_windows;
 mod falls;
 #[path = "q02_mistrise_originals.rs"]
 mod mistrise_originals;
+#[path = "q02_negation_abilities.rs"]
+mod negation_abilities;
 #[path = "q02_negation_gates.rs"]
 mod negation_gates;
 #[path = "q02_negation_windows.rs"]
@@ -78,6 +80,10 @@ impl<'a> Fixture<'a> {
             "../../../../fixtures/matches/forest-creatures.json"
         ))
         .unwrap();
+        Self::from_case_with_config(defs, case, config)
+    }
+
+    fn from_case_with_config(defs: &'a Definitions, case: rules::Case, config: Config) -> Self {
         let mut session = Session::development(config, defs, [Control::Human; 2]).unwrap();
         let game =
             Game::with_turns_and_random(defs, case.setup.as_ref().unwrap(), &case.random_outcomes)
