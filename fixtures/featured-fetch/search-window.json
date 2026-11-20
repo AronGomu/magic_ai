@@ -1,0 +1,22 @@
+{
+  "limiter": "Archive Aperture",
+  "window": 4,
+  "opponent_library": ["Volcanic Island", "Ponder"],
+  "cases": [
+    {
+      "branch": "choose",
+      "library": ["Lightning Bolt", "Ponder", "Brainstorm", "Volcanic Island", "Thundering Falls", "Island", "Mountain"],
+      "choose": "Volcanic Island"
+    },
+    {
+      "branch": "decline",
+      "library": ["Lightning Bolt", "Ponder", "Brainstorm", "Volcanic Island", "Thundering Falls", "Island", "Mountain"],
+      "choose": null
+    },
+    {
+      "branch": "deep-only",
+      "library": ["Lightning Bolt", "Ponder", "Brainstorm", "Daze", "Volcanic Island", "Thundering Falls", "Island", "Mountain"],
+      "choose": null
+    }
+  ]
+}

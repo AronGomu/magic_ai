@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 test_class=MagicAiFeaturedFetchTest
-if [[ ${1:-} == --prohibition ]]; then
-    test_class=MagicAiForbiddenFetchTest
-    shift
-fi
+case "${1:-}" in
+    --prohibition) test_class=MagicAiForbiddenFetchTest; shift ;;
+    --window) test_class=MagicAiSearchWindowTest; shift ;;
+esac
 if (( $# < 2 )); then
-    printf 'Usage: %s [--prohibition] FRESH_OUTPUT xmage|forge [xmage|forge]\n' "$0" >&2
+    printf 'Usage: %s [--prohibition|--window] FRESH_OUTPUT xmage|forge [xmage|forge]\n' "$0" >&2
     exit 2
 fi
 cd "$(git rev-parse --show-toplevel)"
@@ -28,6 +28,10 @@ if [[ "$test_class" == MagicAiForbiddenFetchTest ]]; then
     cp fixtures/featured-fetch/prohibition.json "$out/prohibition.json"
     extra_fixture=(-Dmagicai.prohibition="$out/prohibition.json")
     sha256sum "$out/prohibition.json" >"$out/prohibition.sha256"
+elif [[ "$test_class" == MagicAiSearchWindowTest ]]; then
+    cp fixtures/featured-fetch/search-window.json "$out/search-window.json"
+    extra_fixture=(-Dmagicai.window="$out/search-window.json")
+    sha256sum "$out/search-window.json" >"$out/search-window.sha256"
 fi
 for engine in "${@:2}"; do
     case "$engine" in

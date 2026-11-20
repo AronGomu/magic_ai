@@ -183,8 +183,9 @@ eligible land below the window, and exercises selection and decline in both
 seats. It verifies the paid cost, the complete post-search shuffle, actor-only
 prompts and serialized replay. The [headless test log](../../artifacts/m05-search-window-8a3a9M/test.log)
 covers this fixture and the existing forbidden-search and Surgical
-regressions. Fresh native comparison for the finite window and effects that
-change who searches remain open.
+regressions. The [pinned finite-window comparison](search-window-native/REPORT.md)
+covers selection, decline and deep-only eligibility for all five fetches.
+Native comparisons for effects that change who searches remain open.
 
 The search-then-top regression also checks a two-card window, mandatory
 selection and a whole-library shuffle before the selected card goes on top.
