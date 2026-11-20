@@ -1,0 +1,551 @@
+{
+  "scope": "CARD04 and CARD22 original-case applicability, pinned native execution and bounded Rust policy ports",
+  "qualification_promoted": false,
+  "exact_rust_originals_credited": 0,
+  "baseline_commit": "f8adf1e13f9651edc04838b2d58ca8edd7b69e84",
+  "baseline_crates_tree": "06b6ea8e71e6e63057f66331bb8b84f0cb814435",
+  "artifact_root": "/home/aron/.t3/worktrees/Magic_AI/t3-f4c81b89-00b90c4d306723b7/artifacts/card04-card22-originals-XL0BIt",
+  "inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/references/xmage/test-inventory.json": "870a48f5395de8dd9ae286cd9df92d8f5974f6d32b7f1bf33f54cf83c8e51b59",
+    "data/references/forge/test-inventory.json": "ad1b500529a3ca30943275dbec79546e5999c19a5b204bc32cb11aa201e6dbb9",
+    "tools/card04-card22/run-originals.sh": "aaf7d341199dcc5cef4e309de598cbe43cb845e2174369fc1de58816db1cd05f",
+    "crates/mtg-runner/tests/cantrip_original_policy.rs": "80ea0e6b19c9f2f3b11e54bbf876db88f371897399568c217e337d1524831806"
+  },
+  "q01": {
+    "accepted_audit": "/home/aron/Projects/Magic_AI/artifacts/q01-audit/accepted/audit.json",
+    "accepted_audit_sha256": "5339c1a299d30962dba96215c1c314bef493e06f3c3aea6e786aec1dcc6922b8",
+    "candidate_rows_by_ticket": {
+      "CARD04": 15,
+      "CARD22": 5
+    },
+    "distinct_files": 17,
+    "ignore_or_disabled_markers": [],
+    "candidates": [
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/MiracleTest.java",
+        "sha256": "f2b696deccb7c280a16baacb80a41782ad7672b4b235d7e847c0c0411ad04b52",
+        "engine": "xmage",
+        "literal_methods_by_ticket": {
+          "CARD04": [
+            "testMiracleWillWorkFromHand"
+          ]
+        },
+        "reviewed_role": "applicable-rules-blocked-miracle"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/single/ltr/GlamdringTest.java",
+        "sha256": "ca878f57ac1a01c44273f219ff6321685138045e539d9d2ee6308c535af22e6d",
+        "engine": "xmage",
+        "literal_methods_by_ticket": {
+          "CARD04": [
+            "enoughCardsInGraveyardToCastInGarruksWake"
+          ]
+        },
+        "reviewed_role": "companion-rules-uses-instant-type"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/single/m3c/BarrowgoyfTest.java",
+        "sha256": "b9e94ccc1976cc20d22d5ed28170f84ec3a5ea4aa6a1e29c83a41317251e33dc",
+        "engine": "xmage",
+        "literal_methods_by_ticket": {
+          "CARD04": [
+            "test_Simple_CantReturn"
+          ]
+        },
+        "reviewed_role": "companion-rules-mills-instant"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/triggers/RadCounterTriggerTest.java",
+        "sha256": "ba464d5f11b3160d8538caf286378e05533837c778a13c80f2257a3a5ec163e3",
+        "engine": "xmage",
+        "literal_methods_by_ticket": {
+          "CARD04": [
+            "test_Fallout_3_Multiple_Turns"
+          ]
+        },
+        "reviewed_role": "companion-rules-mills-nonland"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/decks/importer/DecDeckImportTest.java",
+        "sha256": "9a56baa2c4b1b24d5b1202924238c57851062292290689ffe7a9671aa1eae625",
+        "engine": "xmage",
+        "literal_methods_by_ticket": {
+          "CARD04": [
+            "testImport"
+          ]
+        },
+        "reviewed_role": "deck-import-name-and-count"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/AiReportScenarioTest.java",
+        "sha256": "12bc8d6d738cc2e34684944f53ff8a350124f3c97556e41fcfa02c8a7752f266",
+        "engine": "forge",
+        "literal_methods_by_ticket": {
+          "CARD04": []
+        },
+        "reviewed_role": "companion-policy-uses-opposing-stack-object"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloComboTest.java",
+        "sha256": "9a286d23d81634af0e2c935caaf61b6e1638ffe768d65929d83649cb586a4b3b",
+        "engine": "forge",
+        "literal_methods_by_ticket": {
+          "CARD04": [
+            "cheatingSpellPutsTheWinCardIntoPlayNotALand",
+            "comboPiecesAreNotRemovedFromTheDeckWhenFlatMcIsOn",
+            "cantripsAreToldApartFromLootingAndOtherSpells",
+            "aWorkingOmniscienceWithAWinCardInHandIsAConfidentWin"
+          ],
+          "CARD22": [
+            "cheatingSpellPutsTheWinCardIntoPlayNotALand",
+            "comboPiecesAreNotRemovedFromTheDeckWhenFlatMcIsOn",
+            "cantripsAreToldApartFromLootingAndOtherSpells",
+            "aWorkingOmniscienceWithAWinCardInHandIsAConfidentWin"
+          ]
+        },
+        "reviewed_role": "cantrip-classification-and-incidental-deck-context"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloDiscardTargetTest.java",
+        "sha256": "f9d0d9748e9f2a8e063a762f4c8b7ab0817ac3dd0c0d92c95cdabd374b32fb0f",
+        "engine": "forge",
+        "literal_methods_by_ticket": {
+          "CARD04": [
+            "mindTwistDoesNotTargetItselfForRandomDiscard",
+            "selectiveDiscardCanStillTargetItselfForReanimatorFuel"
+          ]
+        },
+        "reviewed_role": "companion-policy-hand-context"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloGraveyardLandsTest.java",
+        "sha256": "7e6fd664bb4d3561317e6c5fc17d88b88646aa154dda9de733d80e95e432a09f",
+        "engine": "forge",
+        "literal_methods_by_ticket": {
+          "CARD04": [
+            "aDredgeOneLanderWithACastableLootingIsKeptButNotWithoutOne"
+          ],
+          "CARD22": [
+            "aDredgeOneLanderWithACastableLootingIsKeptButNotWithoutOne"
+          ]
+        },
+        "reviewed_role": "lexical-helper-match"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloNamedDiscardTest.java",
+        "sha256": "e1af11d19214b1c39255bf0a27b6eaaffb68cea7ec01231d1f9ba8f8b4e3e477",
+        "engine": "forge",
+        "literal_methods_by_ticket": {
+          "CARD04": [
+            "aCardWithDiscardMeIsNamedAgainstItself",
+            "anOrdinaryHandIsNotThrownAwayByItself",
+            "withNothingSeenTheMostCommonNonlandCardOfTheirDeckIsNamed",
+            "anEmptyOrSingleCardHandIsNotWorthIt",
+            "theHeuristicsNowApproveCabalTherapyAgainstAHandOfSeveralCards"
+          ]
+        },
+        "reviewed_role": "companion-policy-hand-and-library-context"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloStifleTest.java",
+        "sha256": "81b671c707d1fb3a3bc04a6acdda9dfd2a1089304484d6faf730158f06d16c59",
+        "engine": "forge",
+        "literal_methods_by_ticket": {
+          "CARD04": [
+            "aDreadnoughtWithAConsignAndTwoLandsIsAHandWorthKeeping",
+            "aDreadnoughtWithAStifleAndTwoLandsIsAHandWorthKeeping"
+          ],
+          "CARD22": [
+            "aDreadnoughtWithAConsignAndTwoLandsIsAHandWorthKeeping",
+            "aDreadnoughtWithAStifleAndTwoLandsIsAHandWorthKeeping"
+          ]
+        },
+        "reviewed_role": "companion-policy-opening-hand-context"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloStrategyTest.java",
+        "sha256": "44a241982f775584689a923c6d2c15dc9049babb3bedaa2afbdbbc01d4310df2",
+        "engine": "forge",
+        "literal_methods_by_ticket": {
+          "CARD04": [
+            "drawSpellIsPreferredOverPassingWithManaToSpare",
+            "drawsIntoTheCounterspellInResponseToAThreat",
+            "forceOfWillStopsLethalBurnForItsAlternativeCost",
+            "keepsForceOfWillAndTheCardAgainstHarmlessBurn",
+            "forceOfWillCountersABigSpellWithoutMana",
+            "paysManaForForceOfWillWhenItHasTheMana"
+          ]
+        },
+        "reviewed_role": "two-brainstorm-next-play-assertions-and-four-counterspell-contexts"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloVintageDoomsdayTest.java",
+        "sha256": "6d20b36ecbc063ca701e45492ae91b4c849af3d2dadcbe3c8d260488b1b17aca",
+        "engine": "forge",
+        "literal_methods_by_ticket": {
+          "CARD04": [
+            "thePileIsTheCardsThatDrawTheMost"
+          ]
+        },
+        "reviewed_role": "companion-policy-pile-option"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/FlatMonteCarloEnhancementTest.java",
+        "sha256": "99475be489a905fce270cae1d791072f9289c06c6f608427ae40ef027d24b9f5",
+        "engine": "forge",
+        "literal_methods_by_ticket": {
+          "CARD04": [
+            "testHoldKindIsDecidedByWhatTheCardDoesNotByItsName"
+          ]
+        },
+        "reviewed_role": "brainstorm-hold-kind-classification"
+      },
+      {
+        "path": "forge-gui-desktop/src/test/java/forge/deck/DeckManaBaseTest.java",
+        "sha256": "beff4b30d7cec76ec459fe0e4be7fa7c6f4b379819c590ef78ef2e8acb97a549",
+        "engine": "forge",
+        "literal_methods_by_ticket": {
+          "CARD04": [
+            "aManaCreatureThatCanBeCastMakesItsColourAvailable",
+            "colourlessCostsNeedColourlessLands"
+          ]
+        },
+        "reviewed_role": "deck-analysis-blue-baseline"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/GiftTest.java",
+        "sha256": "8d223ebb0695fba665798bdafeb9a44db4bde179ada8f2f1ef1019f7cc9df234",
+        "engine": "xmage",
+        "literal_methods_by_ticket": {
+          "CARD22": [
+            "testLongRiversPull"
+          ]
+        },
+        "reviewed_role": "applicable-rules-blocked-gift"
+      },
+      {
+        "path": "Mage.Tests/src/test/java/org/mage/test/cards/single/lcc/EyeOfOjerTaqTest.java",
+        "sha256": "8fd43291730eb872d9fdfc83447bd076b6fed7ddd9ee241d182d25390cd7b2f4",
+        "engine": "xmage",
+        "literal_methods_by_ticket": {
+          "CARD22": []
+        },
+        "reviewed_role": "applicable-cast-availability-blocked-craft"
+      }
+    ]
+  },
+  "isolation": {
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "concurrent_probe_exit": 1,
+    "post_batch_probe_exit": 0,
+    "unset_environment": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "java_awt_headless_confirmed_in_reports": true,
+    "desktop_focus_workspace_or_input_used": false
+  },
+  "native": {
+    "xmage": {
+      "repository": "https://github.com/magefree/mage",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "license_file": "LICENSE.txt",
+      "license_sha256": "bf696b246e52a279557d991916f7288c3dd296b9998f593c9d133c6906554ba3",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "archive_integrity": {
+        "files": 42479,
+        "changed": []
+      },
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11",
+      "maven_exit": 0,
+      "command": "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn -B -ntp -o -Dmaven.repo.local=/home/aron/.t3/worktrees/Magic_AI/t3-f4c81b89-00b90c4d306723b7/artifacts/card04-card22-originals-XL0BIt/xmage/m2 -pl Mage.Tests -am -Dtest=MiracleTest#testMiracleWillWorkFromHand\\,GiftTest#testLongRiversPull\\,EyeOfOjerTaqTest#testEyeOfOjerTaq -Dsurefire.failIfNoSpecifiedTests=false -Djava.awt.headless=true -Duser.home=/home/aron/.t3/worktrees/Magic_AI/t3-f4c81b89-00b90c4d306723b7/artifacts/card04-card22-originals-XL0BIt/xmage/java-home test",
+      "maven_log_sha256": "34c8f73f13542674bb0fb166195aa7ab7d1217edf83b7b9a440af5d9e0df4307",
+      "build_lock": [
+        "Acquired /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock at 2026-11-20T09:27:13Z",
+        "Concurrent acquisition exit 1",
+        "Released at 2026-11-20T09:28:38Z"
+      ],
+      "supporting_sources_sha256": {
+        "Mage.Tests/src/test/java/org/mage/test/player/TestPlayer.java": "c3a208cac908b46ca4f6c1206a7823cb8715a545e94598a170d3127ea2071572",
+        "Mage.Tests/src/test/java/org/mage/test/serverside/base/impl/CardTestPlayerAPIImpl.java": "bcc897723ef1b48c40837cebbc0be1a4e63c6b5e4eb6c7a57c2d259d93e54cd1",
+        "Mage.Tests/src/test/data/importer/testdeck.dec": "228191a9028abe4bcec064815be658f01c0050ca1a24d9007af9f4c916b8e163",
+        "Mage.Sets/src/mage/cards/b/Brainstorm.java": "71f2f0b8a48fa27aa3c9eb745c2ac34fae6c286c09ec10f580ed02468efdc00c",
+        "Mage.Sets/src/mage/cards/e/EyeOfOjerTaq.java": "6f0e3a2086eee64bb05047c8d6a9c16429c5b101599dd939d6824b86b0c92d1b",
+        "Mage.Sets/src/mage/cards/l/LongRiversPull.java": "cbfd35a3716eb4b54fd69ac95a0c52ff83c7868e21afebc582e2c41d316fcda3",
+        "Mage.Sets/src/mage/cards/p/Ponder.java": "7682f3ec6801cbff3e40da9d234a2ddb06897ac512e17ddb7ace9ff9089ca6bb",
+        "Mage.Sets/src/mage/cards/t/ThunderousWrath.java": "97e0325cfa00f3ef913c83c11dae034d09a0cd0fa169ae60d9a50f4aacc041c7",
+        "Mage/src/main/java/mage/abilities/keyword/CraftAbility.java": "8650dde354818a23cb0a7be2a79f5f5f70c21d6c7de60f449e83860afb8c0754",
+        "Mage/src/main/java/mage/abilities/keyword/GiftAbility.java": "e69d165dd5fb0042cc0bb1c8d360a2529688d68726c886ef7ddf9ebc4a5dfbe4",
+        "Mage/src/main/java/mage/abilities/keyword/MiracleAbility.java": "fc35a0a23cdd53a9a26275f0fd036f72ec001649977d73954f8c7852405c8cf2",
+        "Mage/src/main/java/mage/constants/GiftType.java": "0d0f7dc6e0fa94f5f11eef293d59604bc558bc6dff9de5bde8eda8d51ddde004",
+        "Mage/src/main/java/mage/game/GameImpl.java": "7aba04ead0ef0af12e4ffd15faec649d5c3c114a0e5e64f840f5b0c8a1989e0e",
+        "Mage/src/main/java/mage/target/targetadjustment/ConditionalTargetAdjuster.java": "b8f9e6bcef1b7d3cce20a792fd36ed8d9f0f24bb438810ae94ca62f47c75e56e",
+        "Mage/src/main/java/mage/watchers/common/MiracleWatcher.java": "b94736d45b55eed6715a251fb050f0f0152634d9575a8a85761a4d61b14ae881"
+      },
+      "originals": [
+        {
+          "class": "org.mage.test.cards.abilities.keywords.GiftTest",
+          "method": "testLongRiversPull",
+          "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/GiftTest.java",
+          "source_lines": [
+            225,
+            244
+          ],
+          "source_range_sha256": "61e50f0a097d44db2746b926aeb72a89feb405ecfb1b4a6503ce8cad502af677",
+          "result": "passed",
+          "retained_report": "xmage-gift.xml.gz",
+          "rust_disposition": "blocked-gift"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.MiracleTest",
+          "method": "testMiracleWillWorkFromHand",
+          "path": "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/MiracleTest.java",
+          "source_lines": [
+            63,
+            89
+          ],
+          "source_range_sha256": "5fd5e394175ed6ae11ebd2845d7141411847f547721744a6cf5d76b759ce3667",
+          "result": "passed",
+          "retained_report": "xmage-miracle.xml.gz",
+          "rust_disposition": "blocked-miracle"
+        },
+        {
+          "class": "org.mage.test.cards.single.lcc.EyeOfOjerTaqTest",
+          "method": "testEyeOfOjerTaq",
+          "path": "Mage.Tests/src/test/java/org/mage/test/cards/single/lcc/EyeOfOjerTaqTest.java",
+          "source_lines": [
+            54,
+            85
+          ],
+          "source_range_sha256": "1c08ffd0459f8631da98175aba0d65d8ddd97c3eb31ffae30d06f14c7d0a8bdc",
+          "result": "passed",
+          "retained_report": "xmage-eye-of-ojer-taq.xml.gz",
+          "rust_disposition": "blocked-craft"
+        }
+      ]
+    },
+    "forge": {
+      "repository": "https://github.com/Card-Forge/forge",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "license_file": "LICENSE",
+      "license_sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "archive_integrity": {
+        "files": 59604,
+        "changed": []
+      },
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11",
+      "maven_exit": 0,
+      "command": "/home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11/bin/mvn -B -ntp -o -Dmaven.repo.local=/home/aron/.t3/worktrees/Magic_AI/t3-f4c81b89-00b90c4d306723b7/artifacts/card04-card22-originals-XL0BIt/forge/m2 -pl forge-gui-desktop -am -Dtest=FlatMonteCarloComboTest#cantripsAreToldApartFromLootingAndOtherSpells\\,FlatMonteCarloStrategyTest#drawSpellIsPreferredOverPassingWithManaToSpare+drawsIntoTheCounterspellInResponseToAThreat\\,FlatMonteCarloEnhancementTest#testHoldKindIsDecidedByWhatTheCardDoesNotByItsName -Dsurefire.failIfNoSpecifiedTests=false -Djava.awt.headless=true -Duser.home=/home/aron/.t3/worktrees/Magic_AI/t3-f4c81b89-00b90c4d306723b7/artifacts/card04-card22-originals-XL0BIt/forge/java-home test",
+      "maven_log_sha256": "6592ce24b4fae5b75a0740410a7339d5b748279590a8c5fd4494cfc10bc41384",
+      "build_lock": [
+        "Acquired /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock at 2026-11-20T09:28:44Z",
+        "Concurrent acquisition exit 1",
+        "Released at 2026-11-20T09:29:17Z"
+      ],
+      "supporting_sources_sha256": {
+        "forge-ai/src/main/java/forge/ai/simulation/ComboGuard.java": "a6a9448a2d5dfa942126d9eb69b01af776311441af5295aa00b9226cdf93f07e",
+        "forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java": "b38c5c6ffbfb41a085d43bc5a2f8a98ff1a434406ca74947ed67cb0c039b6a5c",
+        "forge-game/src/main/java/forge/game/phase/PhaseHandler.java": "c17290fa5e970b07774f2f7d60f09790ee8627190d1df8fa002fac1d90a66e38",
+        "forge-game/src/main/java/forge/game/player/Player.java": "8e19293ce617e0516dd249a818df57afd003aa3f133a00d39ef0dd052630fd77",
+        "forge-game/src/main/java/forge/game/zone/Zone.java": "5f41b1486ba72b2420857b72d1cee7fa265f22a4ee0d09fdcef3a33c9fd24ba3",
+        "forge-gui-desktop/src/test/java/forge/ai/AITest.java": "67ee2e101ad1355e3a8b62aa4af002737f4de7c4afe97945f6ff97c3ee9bfc28",
+        "forge-gui/res/cardsfolder/a/air_elemental.txt": "5aa4c1dc2089c40176208158c7b61a0791c2907c764e828f931058fcff4e4523",
+        "forge-gui/res/cardsfolder/b/brainstorm.txt": "8a50afb3cb15223e9ae0a2bb9e1eabe575e4b04925b252dc2dff18bb7f47499e",
+        "forge-gui/res/cardsfolder/c/counterspell.txt": "893b826ac94d6c73d4dd80c975ff6e2bbb0fd3d9a8f26fe08b050f7999bb2c0c",
+        "forge-gui/res/cardsfolder/p/ponder.txt": "c601c10f40ccfbb4a0f2dcd797a0a9f50c1288ce12eed5372ac9fcbc9e6f7410",
+        "forge-gui/res/cardsfolder/s/serra_angel.txt": "df41fd912f79b58c89b522be7806067e983d76e909379cde017729bfdc078636"
+      },
+      "originals": [
+        {
+          "class": "forge.ai.simulation.FlatMonteCarloEnhancementTest",
+          "method": "testHoldKindIsDecidedByWhatTheCardDoesNotByItsName",
+          "path": "forge-gui-desktop/src/test/java/forge/ai/simulation/FlatMonteCarloEnhancementTest.java",
+          "source_lines": [
+            320,
+            348
+          ],
+          "source_range_sha256": "9e9f586e81db0f66bb2b05a2b2731d5a43ee11ba85c0fff4469dc7b5fef6f21f",
+          "result": "passed",
+          "retained_report": "forge-suite.xml.gz",
+          "rust_disposition": "forge-classifier-only"
+        },
+        {
+          "class": "forge.ai.FlatMonteCarloComboTest",
+          "method": "cantripsAreToldApartFromLootingAndOtherSpells",
+          "path": "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloComboTest.java",
+          "source_lines": [
+            407,
+            417
+          ],
+          "source_range_sha256": "ae47044c8e4becdafa873a1568c4553259a370352ffc0e907e79958b6b2bec06",
+          "result": "passed",
+          "retained_report": "forge-suite.xml.gz",
+          "rust_disposition": "forge-classifier-only"
+        },
+        {
+          "class": "forge.ai.FlatMonteCarloStrategyTest",
+          "method": "drawSpellIsPreferredOverPassingWithManaToSpare",
+          "path": "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloStrategyTest.java",
+          "source_lines": [
+            237,
+            250
+          ],
+          "source_range_sha256": "54dc11db8e708ae5655e2d07b9297888327f2a9a4c4d294afbc4352cce4cb3b4",
+          "result": "passed",
+          "retained_report": "forge-suite.xml.gz",
+          "rust_disposition": "generalist-behavioral-port-passed"
+        },
+        {
+          "class": "forge.ai.FlatMonteCarloStrategyTest",
+          "method": "drawsIntoTheCounterspellInResponseToAThreat",
+          "path": "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloStrategyTest.java",
+          "source_lines": [
+            272,
+            289
+          ],
+          "source_range_sha256": "2bf20c5899d13067c0cc349e94904d7b8ed1cd9c0a42a773cae880d739c0e4ce",
+          "result": "passed",
+          "retained_report": "forge-suite.xml.gz",
+          "rust_disposition": "generalist-behavioral-port-passed"
+        }
+      ]
+    }
+  },
+  "rust": {
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "test_executable_sha256": "664c005ae8bfb2211ec1738c0cabcf7bc649d4a99414e09e1c862b2351fc3ef1",
+    "initial_exit": 101,
+    "initial_failure": "The end-step selection passed but replay rejected using the recording schema as the scenario schema.",
+    "accepted_exit": 0,
+    "accepted_test_count": 7,
+    "build_lock": [
+      "Acquired /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock at 2026-11-20T09:33:33Z",
+      "Concurrent acquisition exit 1",
+      "Released at 2026-11-20T09:33:48Z"
+    ],
+    "behavioral_ports": [
+      {
+        "reference_method": "drawSpellIsPreferredOverPassingWithManaToSpare",
+        "kind": "behavioral port using the Rust Generalist",
+        "selected_spell": "Brainstorm",
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "definition_content_hash": "66a307a529ab41a7fb43c0cb89160af41b20ea1547a9c263cc67995065d1c0c7",
+        "scenario_schema": 5,
+        "recording_schema": 59,
+        "checkpoints": 14,
+        "work_remaining_from_10000": 9832,
+        "decision_capture": "rust-end-step.json.gz",
+        "rules_recording": "rust-end-step.replay.json.gz",
+        "repeat_capture_and_recording_match": true
+      },
+      {
+        "reference_method": "drawsIntoTheCounterspellInResponseToAThreat",
+        "kind": "behavioral port using the Rust Generalist",
+        "selected_spell": "Brainstorm",
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "definition_content_hash": "62105264e97b23f203f1f0453262a5d28d3b7934276265061febab5c456b2e8d",
+        "scenario_schema": 5,
+        "recording_schema": 59,
+        "checkpoints": 4,
+        "work_remaining_from_10000": 9756,
+        "decision_capture": "rust-response.json.gz",
+        "rules_recording": "rust-response.replay.json.gz",
+        "repeat_capture_and_recording_match": true
+      }
+    ]
+  },
+  "retained_raw": {
+    "xmage-gift.xml.gz": {
+      "artifact_path": "xmage/reports/TEST-org.mage.test.cards.abilities.keywords.GiftTest.xml",
+      "sha256": "3776abc9b6cd6d896b5126e14f7d2d19b3b787d30df52b6ffd89d000efb743c5",
+      "gzip_sha256": "cb54e8bb38c62479f937c6905509baabaa16808f69941cb8c85de56ca53c54a0"
+    },
+    "xmage-miracle.xml.gz": {
+      "artifact_path": "xmage/reports/TEST-org.mage.test.cards.abilities.keywords.MiracleTest.xml",
+      "sha256": "158e6ddeae678b46074eedb78c4bafcb76f03d01908d9a044e032d942e2c75c8",
+      "gzip_sha256": "472d446f3cc4875f9a117c6cdfbe920d5115cc7e70cebc223a7bc78680c320c2"
+    },
+    "xmage-eye-of-ojer-taq.xml.gz": {
+      "artifact_path": "xmage/reports/TEST-org.mage.test.cards.single.lcc.EyeOfOjerTaqTest.xml",
+      "sha256": "5b7d40cf647449ce518594911f60034ac1da90ffb9b5d86d92e047a2d8b3225a",
+      "gzip_sha256": "77b383de3a5fa9b9f4dba760f7e47407619a304a0fa84b73fd8acab65bb0d83b"
+    },
+    "forge-suite.xml.gz": {
+      "artifact_path": "forge/reports/TEST-TestSuite.xml",
+      "sha256": "77c4f00b49e19e1b12b73d399203ae6c006c099055b587217c8dc243d79108e0",
+      "gzip_sha256": "51070839a6010c60def45e819395286d036927129a74480ecfad6e0480572c4d"
+    },
+    "xmage-magetest.log.gz": {
+      "artifact_path": "xmage/source/Mage.Tests/magetest.log",
+      "sha256": "993492b059e6ec52b9f57379dbe9d697a7fd842a5049cf98671fdc75faab2707",
+      "gzip_sha256": "9292a2d760b1cae183f5ba437cc11f4123272ef2b34e39918724c640e202a95a"
+    },
+    "rust-initial-cargo.log.gz": {
+      "artifact_path": "rust/cargo.log",
+      "sha256": "eecc20659758a174d108d1e8660e01d1ddba528c415507eeef2a8a74ba4e0ac0",
+      "gzip_sha256": "db74e0bf1736c9b6bda38e75ac3e83fe3dd4a83683bb6b39f4b1b7998dc94f9b"
+    },
+    "rust-initial-end-step.json.gz": {
+      "artifact_path": "rust/drawSpellIsPreferredOverPassingWithManaToSpare.json",
+      "sha256": "1dd7f85aa594e195d9d5adae7e61fa98ae7af9f7b6f0d7912a27508b34a810d2",
+      "gzip_sha256": "bc845cf41cd7f48b7cf5fb0fad9c02e808ee5cda3f935079d1f51c28c2301ee2"
+    },
+    "rust-verified-cargo.log.gz": {
+      "artifact_path": "rust-verified/cargo.log",
+      "sha256": "c7879358be2450cdf7f62e6f0f242d8325e774c1b39948971e05038741fdd2e0",
+      "gzip_sha256": "f439af3a6b63a142d597d4fe02200a5fa818d3ade7caf4f0c3a18b0557a24af4"
+    },
+    "rust-repeat-cargo.log.gz": {
+      "artifact_path": "rust-repeat/cargo.log",
+      "sha256": "842d0a5b4657b562b74a8d06273c139e58d070d92d1c9da6050c8ebf43bf6816",
+      "gzip_sha256": "a1b8640aa904ace64cb6a9d8022208efaf6d14bf7840466c80f5db15ae702f2a"
+    },
+    "rust-end-step.json.gz": {
+      "artifact_path": "rust-verified/drawSpellIsPreferredOverPassingWithManaToSpare.json",
+      "sha256": "1dd7f85aa594e195d9d5adae7e61fa98ae7af9f7b6f0d7912a27508b34a810d2",
+      "gzip_sha256": "bc845cf41cd7f48b7cf5fb0fad9c02e808ee5cda3f935079d1f51c28c2301ee2"
+    },
+    "rust-end-step.replay.json.gz": {
+      "artifact_path": "rust-verified/drawSpellIsPreferredOverPassingWithManaToSpare.replay.json",
+      "sha256": "19efba3344bc9b32d6ce66b45c2ac16decfbdd06d2dc594b38fba7bc26afbe72",
+      "gzip_sha256": "cda880e0420e84485d31aa8da4552f218f3bd3db60439ca651d06737cde24a03"
+    },
+    "rust-response.json.gz": {
+      "artifact_path": "rust-verified/drawsIntoTheCounterspellInResponseToAThreat.json",
+      "sha256": "8be8b716036824366b8d0a8eac7932d9df346f3e15a8223222caa5ba4ed018a4",
+      "gzip_sha256": "ae40f8ea6b6f8c5237eef11b69add38ef11c76ea2d407e5758b4ca420cd99f2f"
+    },
+    "rust-response.replay.json.gz": {
+      "artifact_path": "rust-verified/drawsIntoTheCounterspellInResponseToAThreat.replay.json",
+      "sha256": "86acc151ce3d6b7ea21f0d8657dd17a3cf2d9905393ab942cdad72b78ee4aa02",
+      "gzip_sha256": "fe0d4c26e4b3c01ed214dca5c867fb67a5710770a484b423e01a3d2ae3335ec9"
+    }
+  },
+  "historical_documents_sha256": {
+    "docs/coverage/Q01.md": "4ab52f56a01fdddf0ccb1c9bee646f4229a25c87f0b7e89ab7bfbf40c1c6dcfa",
+    "docs/coverage/q01/CARDS.md": "861fa7e846393f3911e1a37f72cf984bf8296549acd4ccd70d12392d5654947d",
+    "docs/card04-card22/VALIDATION.md": "b3d9a5eed1ca3ffe6378a8970ec163de123a825ceb315bde5d8aca461ab776a0",
+    "docs/card04-card22/CONTINUATIONS.md": "e7f122f1dfc8efaffb32e6bd050803bac196cddc59f4a76677dd5670908d6929",
+    "docs/card04-card22/FETCH_INTERFERENCE.md": "e12132497857cd95f3c2bb876b751d8ea518fcd3c717bcd96e5fa22432f1d0e2",
+    "docs/card04-card22/continuations-receipt.json": "9c3c9c2a5a8cf017637b84406968d2d81b0e9194c03117a64e018bd16f40394d",
+    "docs/card04-card22/fetch-interference-receipt.json": "3012877920932705001d57000c8de297ad5cb8a27d22a352f632eeaf459755f3",
+    "docs/r01/IMPLEMENTATION.md": "8040549d5958b84299a059f7222cfef91f5ee24ca233da344d678d68fea65e21",
+    "docs/r01/REPORT.md": "6a16a580808b0258645c02cfdb4f9daf70fbd01d6c7600f89771f0a35411feda"
+  },
+  "historical_raw_sha256": {
+    "artifacts/differential/cantrips-comparison.json": "707d429252fca6c13a08bac55263d09e5ac9026b1fe749b3770c42c20d451f19",
+    "artifacts/differential/cantrips-terminal-diagnosis.json": "d4b34a9f04cb6a22a7509201b0aba8e1813d8027d4c4b5c8335de055a15877e5"
+  }
+}
