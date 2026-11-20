@@ -73,6 +73,7 @@ impl ReplacementPrompt {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ZoneCost {
     Sacrifice,
+    Discard,
     Exile,
     ReturnToHand,
 }
@@ -569,7 +570,7 @@ pub(super) fn move_cost(
     cost: ZoneCost,
 ) -> Result<ObjectId, Error> {
     let destination = match cost {
-        ZoneCost::Sacrifice => Zone::Graveyard,
+        ZoneCost::Sacrifice | ZoneCost::Discard => Zone::Graveyard,
         ZoneCost::Exile => Zone::Exile,
         ZoneCost::ReturnToHand => Zone::Hand,
     };

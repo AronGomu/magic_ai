@@ -1,0 +1,27 @@
+{
+  "opponent_library": ["Ponder", "Volcanic Island", "Wasteland", "Forest"],
+  "activator_library": ["Mountain", "Lightning Bolt"],
+  "windows": [
+    {
+      "name": "full-cost-find-dual",
+      "target": "Wasteland",
+      "legends": [],
+      "search": true,
+      "find": "Volcanic Island"
+    },
+    {
+      "name": "one-legend-decline",
+      "target": "Torpor Orb",
+      "legends": ["Isamaru, Hound of Konda"],
+      "search": false,
+      "find": null
+    },
+    {
+      "name": "two-legends-find-none",
+      "target": "Leyline of the Void",
+      "legends": ["Isamaru, Hound of Konda", "Pashalik Mons"],
+      "search": true,
+      "find": null
+    }
+  ]
+}

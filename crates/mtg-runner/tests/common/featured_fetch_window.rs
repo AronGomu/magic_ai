@@ -167,6 +167,7 @@ fn run_case(
     let Some(ResolutionPrompt::SearchLand {
         actor: chooser,
         cards,
+        ..
     }) = game.resolution_prompt(expected_chooser).unwrap()
     else {
         panic!("{name} did not offer a finite search");

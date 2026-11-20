@@ -8,6 +8,7 @@ mod scenarios;
 #[test]
 fn supplier_catalogue_delta_preserves_all_prior_definitions() {
     let mut defs = mtg_cards::turn_scenario_definitions();
+    defs.remove("Boseiju, Who Endures").unwrap();
     // Exclude the later Veil registration from this frozen historical projection.
     defs.remove("Veil of Summer").unwrap();
     // Remove the later devour catalogue additions before the historical hash.

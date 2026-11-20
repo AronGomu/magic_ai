@@ -34,6 +34,8 @@ pub struct Definitions {
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     sacrifice_abilities: BTreeMap<String, SacrificeAbility>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    channel_abilities: BTreeMap<String, ChannelAbility>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     death_watchers: BTreeMap<String, Vec<DeathWatcher>>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     opening_battlefield: BTreeSet<String>,
@@ -251,6 +253,7 @@ impl Definitions {
             mill_watchers,
             phase_watchers,
             sacrifice_abilities,
+            channel_abilities,
             death_watchers,
             opening_battlefield,
             graveyard_replacements,
@@ -299,7 +302,7 @@ impl Definitions {
                 return Err(name.clone());
             }
         }
-        for name in sacrifice_abilities.keys() {
+        for name in sacrifice_abilities.keys().chain(channel_abilities.keys()) {
             if !cards.contains_key(name) {
                 return Err(name.clone());
             }
@@ -341,6 +344,7 @@ impl Definitions {
         self.mill_watchers.extend(mill_watchers.clone());
         self.phase_watchers.extend(phase_watchers.clone());
         self.sacrifice_abilities.extend(sacrifice_abilities.clone());
+        self.channel_abilities.extend(channel_abilities.clone());
         self.death_watchers.extend(death_watchers.clone());
         self.opening_battlefield.extend(opening_battlefield.clone());
         self.graveyard_replacements
@@ -439,6 +443,21 @@ impl Definitions {
     }
     pub fn sacrifice_ability(&self, name: &str) -> Option<&SacrificeAbility> {
         self.sacrifice_abilities.get(name)
+    }
+    pub fn set_channel_ability(
+        &mut self,
+        name: &str,
+        ability: ChannelAbility,
+    ) -> Result<(), Error> {
+        self.cards.get(name).ok_or(Error::Object)?;
+        if ability.cost.has_phyrexian() {
+            return Err(Error::Unsupported("Phyrexian Channel cost".into()));
+        }
+        self.channel_abilities.insert(name.into(), ability);
+        Ok(())
+    }
+    pub fn channel_ability(&self, name: &str) -> Option<&ChannelAbility> {
+        self.channel_abilities.get(name)
     }
     /// Battlefield abilities that look back at each creature's actual death.
     pub fn set_phase_watchers(
@@ -679,6 +698,7 @@ impl Definitions {
         self.mill_watchers.remove(&name);
         self.phase_watchers.remove(&name);
         self.sacrifice_abilities.remove(&name);
+        self.channel_abilities.remove(&name);
         self.death_watchers.remove(&name);
         self.opening_battlefield.remove(&name);
         self.graveyard_replacements.remove(&name);
@@ -698,6 +718,7 @@ impl Definitions {
         self.mill_watchers.remove(name);
         self.phase_watchers.remove(name);
         self.sacrifice_abilities.remove(name);
+        self.channel_abilities.remove(name);
         self.death_watchers.remove(name);
         self.opening_battlefield.remove(name);
         self.graveyard_replacements.remove(name);
@@ -732,6 +753,8 @@ impl Definitions {
         self.phase_watchers
             .retain(|name, _| self.cards.contains_key(name));
         self.sacrifice_abilities
+            .retain(|name, _| self.cards.contains_key(name));
+        self.channel_abilities
             .retain(|name, _| self.cards.contains_key(name));
         self.death_watchers
             .retain(|name, _| self.cards.contains_key(name));
@@ -789,6 +812,7 @@ impl FromIterator<(String, Definition)> for Definitions {
             mill_watchers: BTreeMap::new(),
             phase_watchers: BTreeMap::new(),
             sacrifice_abilities: BTreeMap::new(),
+            channel_abilities: BTreeMap::new(),
             death_watchers: BTreeMap::new(),
             opening_battlefield: BTreeSet::new(),
             graveyard_replacements: BTreeMap::new(),

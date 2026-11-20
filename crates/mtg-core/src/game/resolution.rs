@@ -181,6 +181,13 @@ pub enum Instruction {
     SearchLand {
         types: BTreeSet<BasicLandType>,
     },
+    DestroyPermanent {
+        target: ObjectId,
+    },
+    MaySearchLand {
+        player: Player,
+        types: BTreeSet<BasicLandType>,
+    },
     Shuffle,
     Draw {
         count: usize,
@@ -273,6 +280,9 @@ pub enum ResolutionChoice {
     TapMana {
         source: ObjectId,
         mana: Mana,
+    },
+    MaySearchLand {
+        search: bool,
     },
     SearchLand {
         card: Option<ObjectId>,
@@ -379,9 +389,18 @@ pub enum ResolutionPrompt {
         amount: u16,
         can_pay: bool,
     },
+    MaySearchLand {
+        actor: Player,
+    },
     SearchLand {
         actor: Player,
         cards: Vec<PublicObject>,
+        /// Present after accepting an optional search, including a transferred search.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        searcher: Option<Player>,
+        /// The library window seen by the chooser, including noncandidates.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        seen: Vec<PublicObject>,
     },
     HandToTop {
         actor: Player,
@@ -425,6 +444,7 @@ impl ResolutionPrompt {
             | Self::Surveil { actor, .. }
             | Self::PayMana { actor, .. }
             | Self::PayLife { actor, .. }
+            | Self::MaySearchLand { actor }
             | Self::SearchLand { actor, .. }
             | Self::HandToTop { actor, .. }
             | Self::OrderTop { actor, .. }
@@ -504,8 +524,16 @@ enum Pending {
         target: ObjectId,
         amount: u16,
     },
+    MaySearchLand {
+        player: Player,
+        types: BTreeSet<BasicLandType>,
+    },
     SearchLand {
         types: BTreeSet<BasicLandType>,
+        // An explicit searcher also means this search owns its subsequent
+        // shuffle. Older fetch abilities carry a separate Shuffle instruction.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        searcher: Option<Player>,
     },
     HandToTop {
         count: usize,
@@ -529,11 +557,14 @@ impl Resolution {
         match &self.pending {
             Some(Pending::DiscardHand { player, .. }) => *player,
             Some(Pending::PayMana { actor, .. } | Pending::PayLife { actor, .. }) => *actor,
-            Some(
-                Pending::SearchLibrary
-                | Pending::SearchLand { .. }
-                | Pending::SearchNameAndExile { .. },
-            ) => self.search_chooser.unwrap_or(self.spell.controller),
+            Some(Pending::MaySearchLand { player, .. }) => *player,
+            Some(Pending::SearchLand { searcher, .. }) => self
+                .search_chooser
+                .or(*searcher)
+                .unwrap_or(self.spell.controller),
+            Some(Pending::SearchLibrary | Pending::SearchNameAndExile { .. }) => {
+                self.search_chooser.unwrap_or(self.spell.controller)
+            }
             _ => self.spell.controller,
         }
     }
@@ -789,21 +820,39 @@ impl<'a> Game<'a> {
                 amount: *amount,
                 can_pay: life::can_pay(self.definitions, &self.snapshot, actor, u32::from(*amount)),
             },
-            Pending::SearchLand { types } => ResolutionPrompt::SearchLand {
-                actor,
-                cards: self.snapshot.turn.as_ref().unwrap().libraries[r.spell.controller.index()]
-                    .iter()
-                    .take(library_search::limit(
-                        self.definitions,
-                        &self.snapshot,
-                        r.spell.controller,
-                    ))
-                    .filter(|id| {
-                        lands::matches_current(self.definitions, &self.snapshot.state, **id, types)
-                    })
-                    .map(public)
-                    .collect(),
-            },
+            Pending::MaySearchLand { .. } => ResolutionPrompt::MaySearchLand { actor },
+            Pending::SearchLand { types, searcher } => {
+                let player = searcher.unwrap_or(r.spell.controller);
+                let window = self.snapshot.turn.as_ref().ok_or(Error::Timing)?.libraries
+                    [player.index()]
+                .iter()
+                .take(library_search::limit(
+                    self.definitions,
+                    &self.snapshot,
+                    player,
+                ));
+                ResolutionPrompt::SearchLand {
+                    actor,
+                    cards: window
+                        .clone()
+                        .filter(|id| {
+                            lands::matches_current(
+                                self.definitions,
+                                &self.snapshot.state,
+                                **id,
+                                types,
+                            )
+                        })
+                        .map(public)
+                        .collect(),
+                    searcher: *searcher,
+                    seen: if searcher.is_some() {
+                        window.map(public).collect()
+                    } else {
+                        vec![]
+                    },
+                }
+            }
             Pending::HandToTop { count } => ResolutionPrompt::HandToTop {
                 actor,
                 candidates: hand(&self.snapshot, actor),
@@ -1511,8 +1560,19 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 } else {
                     s.resolving.as_mut().unwrap().search_chooser =
                         library_search::chooser(defs, s, actor);
-                    Some(Pending::SearchLand { types })
+                    Some(Pending::SearchLand {
+                        types,
+                        searcher: None,
+                    })
                 }
+            }
+            Some(Instruction::DestroyPermanent { target }) => {
+                destruction::destroy(defs, s, &[target])?;
+                None
+            }
+            Some(Instruction::MaySearchLand { player, types }) => {
+                (library_search::limit(defs, s, player) > 0)
+                    .then_some(Pending::MaySearchLand { player, types })
             }
             Some(Instruction::Shuffle) => {
                 shuffle_library(s, actor)?;
@@ -1767,12 +1827,28 @@ pub(super) fn choose(
                 counter_target(defs, s, Target::Object(*target), &Effect::Counter)?;
             }
         }
-        (Pending::SearchLand { types }, ResolutionChoice::SearchLand { card }) => {
+        (
+            Pending::MaySearchLand { player, types },
+            ResolutionChoice::MaySearchLand { search: true },
+        ) => {
+            let player = *player;
+            let types = types.clone();
+            let chooser = library_search::chooser(defs, s, player);
+            let r = s.resolving.as_mut().unwrap();
+            r.search_chooser = chooser;
+            r.pending = Some(Pending::SearchLand {
+                types,
+                searcher: Some(player),
+            });
+            return Ok(());
+        }
+        (Pending::MaySearchLand { .. }, ResolutionChoice::MaySearchLand { search: false }) => {}
+        (Pending::SearchLand { types, searcher }, ResolutionChoice::SearchLand { card }) => {
+            let searcher = *searcher;
             if let Some(id) = card {
-                let searcher = r.spell.controller;
-                let limit = library_search::limit(defs, s, searcher);
-                let library =
-                    &mut s.turn.as_mut().ok_or(Error::Timing)?.libraries[searcher.index()];
+                let player = searcher.unwrap_or(r.spell.controller);
+                let limit = library_search::limit(defs, s, player);
+                let library = &mut s.turn.as_mut().ok_or(Error::Timing)?.libraries[player.index()];
                 let position = library
                     .iter()
                     .take(limit)
@@ -1783,6 +1859,9 @@ pub(super) fn choose(
                 }
                 library.remove(position);
                 triggers::enter_battlefield(defs, s, *id)?;
+            }
+            if let Some(player) = searcher {
+                shuffle_library(s, player)?;
             }
         }
         (Pending::HandToTop { count }, ResolutionChoice::Order { cards }) => {

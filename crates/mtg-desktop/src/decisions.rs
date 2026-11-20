@@ -484,6 +484,9 @@ impl Form {
             Action::ActivateTapAbility { source, .. } => {
                 format!("Fund the ability of {}", name(&names, *source))
             }
+            Action::ActivateChannel { source, .. } => {
+                format!("Fund Channel for {}", name(&names, *source))
+            }
             Action::ResolveSiege { .. } => "Fund the transformed cast".into(),
             Action::Resolve {
                 choice: ResolutionChoice::CastCardCopy { .. },
@@ -496,7 +499,11 @@ impl Form {
             | Action::CastPaid { target, .. }
             | Action::CastAlternative { target, .. }
             | Action::CastMode { target, .. }
-            | Action::CastReplicate { target, .. } => {
+            | Action::CastReplicate { target, .. }
+            | Action::ActivateChannel {
+                target: Some(target),
+                ..
+            } => {
                 ui.label(format!("Target: {}", target_name(&names, *target)));
             }
             Action::CastDividedDamage { assignments, .. } => {
@@ -779,6 +786,7 @@ impl Form {
                     ),
                     ("Activate", &p.targeted_ability_sources, Query::Activation),
                     ("Activate", &p.tap_ability_sources, Query::TapActivation),
+                    ("Channel", &p.channel_sources, Query::ChannelActivation),
                     (
                         "Activate",
                         &p.artifact_ability_sources,
@@ -949,6 +957,25 @@ impl Form {
                     &p.cost,
                     Some(Action::ActivateTapAbility {
                         source: p.source,
+                        payment: [0; 6],
+                    }),
+                )
+            }
+            Prompt::ChannelActivation(p) => {
+                ui.heading(format!("Channel {}", name(&names, p.source)));
+                let chosen = if let Some(targets) = &p.targets {
+                    target(ui, &mut self.target, targets, &names);
+                    self.target.filter(|t| targets.contains(t)).map(Some)
+                } else {
+                    Some(None)
+                };
+                announce_payment(
+                    ui,
+                    "Activate Channel",
+                    &p.cost,
+                    chosen.map(|target| Action::ActivateChannel {
+                        source: p.source,
+                        target,
                         payment: [0; 6],
                     }),
                 )
@@ -1776,8 +1803,34 @@ impl Form {
                     }
                 })
             }
-            ResolutionPrompt::SearchLand { cards, .. } => {
+            ResolutionPrompt::MaySearchLand { .. } => {
+                ui.heading("Search your library for a land with a basic land type?");
+                if let Some(intent) = submit(
+                    ui,
+                    "Search library",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::MaySearchLand { search: true },
+                    }),
+                ) {
+                    return Some(intent);
+                }
+                return submit(
+                    ui,
+                    "Decline search",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::MaySearchLand { search: false },
+                    }),
+                );
+            }
+            ResolutionPrompt::SearchLand { cards, seen, .. } => {
                 ui.heading("Search library");
+                if !seen.is_empty() {
+                    ui.collapsing("Cards in search window", |ui| {
+                        for card in seen {
+                            ui.label(&card.card);
+                        }
+                    });
+                }
                 ui.radio_value(&mut self.target, None, "Find no card");
                 let targets: Vec<_> = cards.iter().map(|c| Target::Object(c.id)).collect();
                 target(ui, &mut self.target, &targets, names);

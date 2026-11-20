@@ -138,6 +138,7 @@ fn priority_plan(
             Choice::FortifySource(id) => (id, &mut staged.fortify_sources),
             Choice::ClassSource(id) => (id, &mut staged.class_sources),
             Choice::SacrificeSource(id) => (id, &mut staged.sacrifice_ability_sources),
+            Choice::ChannelSource(id) => (id, &mut staged.channel_sources),
             _ => break,
         };
         budget.spend(prompt_work)?;

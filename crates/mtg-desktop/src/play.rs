@@ -476,6 +476,7 @@ fn replay_prompt(p: &Prompt) -> Option<GamePrompt<'_>> {
         Prompt::Turn(p) => GamePrompt::Turn(p),
         Prompt::Priority(p) => GamePrompt::Priority {
             sacrifices: None,
+            channels: None,
             prompt: p,
             casts: &[],
             activations: &[],

@@ -327,10 +327,21 @@ impl TurnPolicy {
                     top: cards.iter().map(|c| c.id).collect(),
                 }
             }
-            ResolutionPrompt::SearchLand { cards, .. } => {
+            ResolutionPrompt::MaySearchLand { actor } => {
+                budget.spend(1)?;
+                ResolutionChoice::MaySearchLand {
+                    search: view.state.library_sizes[actor.index()] > 0,
+                }
+            }
+            ResolutionPrompt::SearchLand {
+                cards, searcher, ..
+            } => {
                 budget.spend(cards.len() as u64)?;
                 ResolutionChoice::SearchLand {
-                    card: cards.first().map(|c| c.id),
+                    card: cards
+                        .first()
+                        .filter(|_| searcher.is_none_or(|p| p == view.state.actor))
+                        .map(|c| c.id),
                 }
             }
             ResolutionPrompt::HandToTop {

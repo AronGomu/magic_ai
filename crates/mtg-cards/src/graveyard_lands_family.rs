@@ -131,6 +131,33 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         );
         defs.mark_legendary("Karakas")
             .expect("Karakas is a permanent");
+        let boseiju = "Boseiju, Who Endures";
+        defs.insert(
+            boseiju.into(),
+            Definition::ManaLand {
+                ability: ManaAbility {
+                    choices: vec![Mana::Green],
+                    amount: 1,
+                    cost: ManaActivationCost::Tap,
+                    damage_controller: 0,
+                },
+            },
+        );
+        defs.mark_legendary(boseiju)
+            .expect("Boseiju is a permanent");
+        defs.set_channel_ability(
+            boseiju,
+            ChannelAbility {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 0, 0, 0, 1, 0],
+                    ..Default::default()
+                },
+                legendary_creature_discount: true,
+                effect: ChannelEffect::Targeted(Effect::DestroyOpponentPermanentThenMaySearchLand),
+            },
+        )
+        .expect("valid Channel ability");
         // Graveyard replacement sources; complete card qualification remains separate.
         for (name, cost, player, include_tokens, enter_triggers) in [
             (

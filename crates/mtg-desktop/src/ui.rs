@@ -1003,6 +1003,7 @@ fn action_label(action: &Action) -> &'static str {
         Action::ChooseTriggerTarget { .. } => "chose a trigger target",
         Action::TapForMana { .. } | Action::TapLand { .. } => "added mana",
         Action::ActivateTapAbility { .. } => "activated an ability",
+        Action::ActivateChannel { .. } => "activated Channel",
         Action::CastPaid { .. }
         | Action::Cast { .. }
         | Action::CastAlternative { .. }

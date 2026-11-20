@@ -1,0 +1,410 @@
+{
+  "comparisons": {
+    "file": "comparison.json",
+    "sha256": "a98f235fa0bfc844a8d8259f8533e54170d3ae414eeeef24f7fe103f9960dc2f"
+  },
+  "definition_sha256": "2b61db48a675b09192aa54cf6856bbc23f3e71b70374552097d915c52c0ceab8",
+  "oracle_id": "bf1341dd-41a3-49f6-87ec-63170dde4324",
+  "qualification_granted": false,
+  "raw_archive": {
+    "entries": {
+      "baseline-catalogue.exit": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+      "baseline-catalogue.log": "11332a0858e0a7eb10d496e0148821809be1b72d3c52fdc6e3dedb797d015df4",
+      "baseline-family.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "baseline-family.log": "0f585b6861433c1800cad36404ba4e57e7e5db651c24307f4af829eb241dd16c",
+      "c03-final-unit.log": "e505eb82fc7824f230ad4f1d7b186d55a8366e9f1bd15825ab05e02ffc5d262a",
+      "c03-initial-dependency.diff": "62c81efe2b7f99eb8ad39ef0863c6712c78284a3456900048891130d54128fce",
+      "c03-verify.log": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367",
+      "check.log": "9bf2f3fcd890dc222b7675d9b501af9c92086e5673cdf2d69e93b01256c77ec1",
+      "clippy-first.exit": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+      "clippy-first.log": "8a217371deaa39ba75fe98a2023a5d2388e9d3f7df9df1bc1600f1c2b7cf191f",
+      "forge-attempt-1/adapter.log": "c6390ae9620ac72b5d299d2211530f53d99da29bdad0c7d3ac91ff9155a301b5",
+      "forge-attempt-1/adapter.xml": "8fb7077a7146ba0cdca8f505b861043f32b2b8f757467886a02dfb082fb1a6c1",
+      "forge-attempt-1/archive.sha256": "25c06766993ad5a11753b05240843c89f0f9869b8bafe4fa7708eaf320f3b67e",
+      "forge-attempt-1/build-lock.log": "810e64e6f1b797805cc0492d81d0379a3300e1ae879dc8aba0849f1ccf1d27b4",
+      "forge-attempt-1/card.sha256": "24844b415504d01939b23b810cac76164beb839978b689a2a085a55cc7ab6c0d",
+      "forge-attempt-1/exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "forge-attempt-1/input.json": "b4d2259021c2644be9cdb8b5eab1b01d0dca5e4102799e950bdc882f83167e3d",
+      "forge-attempt-1/inputs.sha256": "97ecae5af35c9898267bff2a85680c1b61dcb3492cac2058c06523e05a69976c",
+      "forge-attempt-1/java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+      "forge-attempt-1/maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+      "forge-attempt-1/project-source.status": "46d6030a30dc42763aa22078bc2cd12099d01f84e635a249a17a56eb1d823959",
+      "forge-attempt-1/project.revision": "d95a8ed2eb375908e5fae9b1690a458fca6023a53ab6a0378e74f6440de3916f",
+      "forge-attempt-1/revision": "ed7ed56ecb0f1eb58338de7066fbc09f9c5e69398fedae3f8a569b41cfdb3586",
+      "forms-first.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "forms-first.log": "d6216c1f7d641f9f789c88a9796c5be2123c58488a802fb52bbf8afd5f0a99c2",
+      "rust-focus.log": "ae6fd2c2c3c254901150591dc814539ede236bfa4f4d6a09a466ae9c05e8c5af",
+      "sealed-forge/adapter.log": "aabdf127aac3a7da37d158b12a7b54ba02fbf65ba1ec1cfb18387dbb95e51542",
+      "sealed-forge/adapter.xml": "f241889ee6e2b16851b020aed75d41271a302e3cc1f18e423e3da700410b6102",
+      "sealed-forge/archive.sha256": "25c06766993ad5a11753b05240843c89f0f9869b8bafe4fa7708eaf320f3b67e",
+      "sealed-forge/build-lock.log": "6e64aebb85cde102eccf1ad219555c6583770f365cfc72de8780914be13992c6",
+      "sealed-forge/card-check.log": "67264c16b3ff4c6a7f67d900ec8a1e36e8c64c002990f5634b637dbc485803bc",
+      "sealed-forge/card.sha256": "24844b415504d01939b23b810cac76164beb839978b689a2a085a55cc7ab6c0d",
+      "sealed-forge/classes.sha256": "73e0aafbd73bfe12bf5b5549adf90e03393e680bb978dd15cc726dd82d72b6ec",
+      "sealed-forge/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "sealed-forge/input.json": "b4d2259021c2644be9cdb8b5eab1b01d0dca5e4102799e950bdc882f83167e3d",
+      "sealed-forge/inputs.sha256": "33d0b2b3dba33f2d828c128f2b0d820b029280167c23f9001a140ea2dc9d823b",
+      "sealed-forge/java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+      "sealed-forge/maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+      "sealed-forge/original-ai.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "sealed-forge/original-ai.log": "cd4454bb90b353df6192826bd5cd2fd3633f45b657fbf72a91d8656657b03da2",
+      "sealed-forge/original-ai.xml": "fe1791a135f87b9c25b37bbbbe8f7f8b6683e69649ea1db462c70dd4ff1a9bbe",
+      "sealed-forge/original-discovery.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "sealed-forge/original-discovery.log": "316a927f009afd088672230b7c0e33628ba8e288776b9e9d24d22faab06276a6",
+      "sealed-forge/original-discovery.xml": "3c58a3d8dddfb45bb549ee23af016086e7552b87564b3020a0bef263874f8b54",
+      "sealed-forge/project-source.status": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sealed-forge/project.revision": "263568cef409811dcbd5045c48182c0be9704649b6a1d0de4b3ca4f53506a0ba",
+      "sealed-forge/projection/full-cost-find-dual.json": "342c1bfab39a933aa732c5df24e143fa6fa8bedf6cb7fc91224140a5bda0bf4b",
+      "sealed-forge/projection/one-legend-decline.json": "a28e3f721c284cf944023928d6a49c55a13600e37f294d43555a308448bcbdf2",
+      "sealed-forge/projection/two-legends-find-none.json": "730131e663ef3a344d6ba7aa588f78761dc5172e2dc9c1391ad2bb6de2501060",
+      "sealed-forge/revision": "ed7ed56ecb0f1eb58338de7066fbc09f9c5e69398fedae3f8a569b41cfdb3586",
+      "sealed-regressions/build-lock.log": "bc97bca8eeb4c64c189a9a976a214361a50edebd054314ceabbf476542bedaa8",
+      "sealed-regressions/family.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "sealed-regressions/family.log": "8f5359fe62b96a187fa6aeb2df297fdbecb8f725a6643c94245af77589619fe1",
+      "sealed-regressions/project.revision": "263568cef409811dcbd5045c48182c0be9704649b6a1d0de4b3ca4f53506a0ba",
+      "sealed-regressions/runner.exit": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+      "sealed-regressions/runner.log": "5b78fe45855324883838c5eb908d18072266dc94569c8f05730e2e8bd0bda625",
+      "sealed-rust/build-lock.log": "a209a1be47ee2689bb199d12b4bb8e2546fbfa643ebd18792791c565033ea741",
+      "sealed-rust/cargo.version": "592b8e1f7f709dcd433e4e4f6241fbbf25ff44631594700524c6fa0654ad3119",
+      "sealed-rust/clippy.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "sealed-rust/clippy.log": "8a37c05f85ed35ce64798f4589885ecc8b22dd8bd0afc2719dc2cb6a2d26dbc8",
+      "sealed-rust/fmt.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "sealed-rust/fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sealed-rust/focus.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "sealed-rust/focus.log": "63d4703b5ad5d7e2a83f1a0232b0774fbf069a11a46aa366d9ea2742797d6316",
+      "sealed-rust/forms.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "sealed-rust/forms.log": "ddf60d0c3f40c5349e59ebee7e902b4ad074b811da5529aa5cd9a9447f37a4eb",
+      "sealed-rust/project-source.status": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sealed-rust/project.revision": "263568cef409811dcbd5045c48182c0be9704649b6a1d0de4b3ca4f53506a0ba",
+      "sealed-rust/projection/full-cost-find-dual.json": "3705f09d649ef7c1a084a8c306b0d5c1e031dc68bee437c8a92b3f8f20728f98",
+      "sealed-rust/projection/one-legend-decline.json": "4224b3ad8495a70aa3e4b297e16d68ca39ee4bd2d2515e7d121ae8e584963303",
+      "sealed-rust/projection/two-legends-find-none.json": "fa68374557457be8f4e85e80a902888c9eefc6fce57cc457b1db70c53b2cb09c",
+      "sealed-rust/recordings/boseiju-counter-false-One.json": "e59833a273e06baee91a50002bb064df81d483a9ebcc5e190a95e3c4e90fd957",
+      "sealed-rust/recordings/boseiju-counter-false-Two.json": "f4fce4d4bb273205fe6b11e29c539ad821982c266b7496c4eca537588ac3a8cb",
+      "sealed-rust/recordings/boseiju-counter-true-One.json": "a40999c210d651bca6465ab1c5617ac88dacb12af972ee2748223770205dc2bd",
+      "sealed-rust/recordings/boseiju-counter-true-Two.json": "a1260c87d0c2d071413ea5b88919a5f47493e26d10cb88d1f09e21a2ac808dba",
+      "sealed-rust/recordings/boseiju-indestructible-blocked-false-One.json": "a9ee7b1e627082c8c142c0f6c0faf80fa55323a2a7fa1234af7f60f2641e9154",
+      "sealed-rust/recordings/boseiju-indestructible-blocked-false-Two.json": "b0003425f358b06d3694e38acab065c9842aace3d4a66e4ae18c5557754c606f",
+      "sealed-rust/recordings/boseiju-indestructible-blocked-true-One.json": "236ae2475e1f3507624d68be9da09767cf8aa9b9c5be2da099c7c962a0ab648a",
+      "sealed-rust/recordings/boseiju-indestructible-blocked-true-Two.json": "13656d43f0500207ee3b70dc317e5dfcecc952b6f563ebf395f8f72805c614d8",
+      "sealed-rust/recordings/bot-off-turn-boseiju-One.json": "a33c80725279f1a92acb06529f1b5eababbeeb5e38f6ca80badb4f10322cbcbb",
+      "sealed-rust/recordings/bot-off-turn-boseiju-Two.json": "4745ad1dc4aea770d69a8719b57ba8637fd30b8d1b248e2098a428754221b65c",
+      "sealed-rust/recordings/full-cost-find-dual-One.json": "cfd5d3b7dd36b77cb14d9a0bf91d8762339b8ca7340d88eb090b996646eccf14",
+      "sealed-rust/recordings/full-cost-find-dual-Two.json": "f5b77594367fcbba01adb7a5629597c3d695836f1a2d64b209681e334e0d84f2",
+      "sealed-rust/recordings/locked-discount-One.json": "98ac842df8a53b76126646f56797ba1c551d018da08c3ddbedb70930d6a72341",
+      "sealed-rust/recordings/locked-discount-Two.json": "35bf9a9f773d9676e92d7cee3b969d08b7c7a77138270830290e77d67eb5e928",
+      "sealed-rust/recordings/one-legend-decline-One.json": "1174d4f9645ebd0a3aaf0ddbe4fe639a2bac934a759afc4315b657bef6d84ec1",
+      "sealed-rust/recordings/one-legend-decline-Two.json": "28621d65378f940d7cb81d4967c17d89750eec186483ba1e2782906aecbed327",
+      "sealed-rust/recordings/ordinary-boseiju-One.json": "09ebf3b4aec1721c4aadc9b0d1689d7e2c210003772a2b79bc420fde504dc3e2",
+      "sealed-rust/recordings/ordinary-boseiju-Two.json": "0994d472359a2251719e54f7f650ae136d27cbbffa535def89180719e085a6d1",
+      "sealed-rust/recordings/two-legends-find-none-One.json": "6ba2bc2bf660f3a73e90ea5c3cf7332e404035c8f53114352fd617bfd60fd075",
+      "sealed-rust/recordings/two-legends-find-none-Two.json": "777b520c51063957246a4f4b388f07152a4e1b4f7a320d9c8cb9e5bb28e0ff14",
+      "sealed-rust/runner-test-binary.sha256": "f53e614aec81635514939bfa6a230cf2be5d6f6a906c623e0bf6b432b7cde453",
+      "sealed-rust/rustc.version": "5ceb9590041aa7c7fac067f941fef4ba7b210666dd5d363a2fa298b490f3cd5e",
+      "sealed-workspace/build-lock.log": "35c4d9e6226ce3cba4994780f255baa6b2aaaa672cb2026d64e7497547f4e739",
+      "sealed-workspace/disposition": "626816adda88f2d0585a37ec0d563a7347e52a033f23ace991a4a0c31620d038",
+      "sealed-workspace/project.revision": "263568cef409811dcbd5045c48182c0be9704649b6a1d0de4b3ca4f53506a0ba",
+      "sealed-workspace/workspace.log": "e7d8c1831ea85215ccacacac99517c4aaf1fb4f840061e93958e73bf5979e1db",
+      "sealed-xmage/adapter.log": "b5b80105c46d1743659f6107ad1fa2b4ef072fba4465e5c3b9c32366f947cba1",
+      "sealed-xmage/adapter.xml": "d677350c201362a33f964f846bc4b7f044478839f50567f24fbf625f8249dc66",
+      "sealed-xmage/archive.sha256": "868e6880a9fb247ca1cdb54bb920d4c5a96d94f2c238e27c3199a88a6a8503f6",
+      "sealed-xmage/build-lock.log": "88ee998a39fe7d3ebc58936f58d9d41d3437bf6a613c4c85df9c3a39bfa0b45c",
+      "sealed-xmage/card-check.log": "ea893ec482d9856d653896eff5f6e483781b256b0b17620e3c0366d9c855eaa4",
+      "sealed-xmage/card.sha256": "b651291a83b530d9634579fa6f424b0d76d20966f54472a0503ff26a09fc3896",
+      "sealed-xmage/classes.sha256": "f3dea0f29fbbb7ea4311ee5646c8a1675b3b8ecde7efe6054f498b2be882e84e",
+      "sealed-xmage/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "sealed-xmage/input.json": "b4d2259021c2644be9cdb8b5eab1b01d0dca5e4102799e950bdc882f83167e3d",
+      "sealed-xmage/inputs.sha256": "3fd2ff74f09946549177402a903076b548a0187305d6ca0ec4e565684445a6f3",
+      "sealed-xmage/java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+      "sealed-xmage/maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+      "sealed-xmage/project-source.status": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sealed-xmage/project.revision": "263568cef409811dcbd5045c48182c0be9704649b6a1d0de4b3ca4f53506a0ba",
+      "sealed-xmage/projection/full-cost-find-dual.json": "342c1bfab39a933aa732c5df24e143fa6fa8bedf6cb7fc91224140a5bda0bf4b",
+      "sealed-xmage/projection/one-legend-decline.json": "a28e3f721c284cf944023928d6a49c55a13600e37f294d43555a308448bcbdf2",
+      "sealed-xmage/projection/two-legends-find-none.json": "730131e663ef3a344d6ba7aa588f78761dc5172e2dc9c1391ad2bb6de2501060",
+      "sealed-xmage/revision": "ee91268f9199bf59c5d2ed9a267e63cd13d6c2327def4132e4d985d50a9b6628",
+      "workspace-first.disposition": "017f0c60e42df0c99a9a18c7b4d8d99aeef7f23efb92a903c042b91b8c742475",
+      "workspace-first.log": "f5b61a3659c3bff5a607b42229b85ccd9799ba0807794e729382bd985fddd673",
+      "xmage-attempt-1/adapter.log": "65244d04e977a43bcb14251e264e6ec26025dfa9004d05c4a5bcf8fb15219973",
+      "xmage-attempt-1/archive.sha256": "868e6880a9fb247ca1cdb54bb920d4c5a96d94f2c238e27c3199a88a6a8503f6",
+      "xmage-attempt-1/build-lock.log": "3c79b2bc1b90ceb613c31e5802b8f292064736849bad1b0857308515f0998292",
+      "xmage-attempt-1/card.sha256": "b651291a83b530d9634579fa6f424b0d76d20966f54472a0503ff26a09fc3896",
+      "xmage-attempt-1/exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "xmage-attempt-1/input.json": "b4d2259021c2644be9cdb8b5eab1b01d0dca5e4102799e950bdc882f83167e3d",
+      "xmage-attempt-1/inputs.sha256": "fc342310e50df8c652663046e7d902023cf167ad9df679a6db4efc5da5614380",
+      "xmage-attempt-1/java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+      "xmage-attempt-1/maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+      "xmage-attempt-1/project-source.status": "46d6030a30dc42763aa22078bc2cd12099d01f84e635a249a17a56eb1d823959",
+      "xmage-attempt-1/project.revision": "d95a8ed2eb375908e5fae9b1690a458fca6023a53ab6a0378e74f6440de3916f",
+      "xmage-attempt-1/revision": "ee91268f9199bf59c5d2ed9a267e63cd13d6c2327def4132e4d985d50a9b6628"
+    },
+    "file": "raw.tar.gz",
+    "sha256": "a73c7279c56bc78683f787cb7698a7e986438df33a06e72b9d31c636fce2f8fd"
+  },
+  "references": {
+    "forge": {
+      "adapter_exit": 0,
+      "adapter_source_sha256": "a4c956b44d6d8bb88b7ed03d033c4c9e3496e95a4a043a22c4601834624cb6e9",
+      "build_lock": [
+        "Acquired:2026-11-20T19:50:03Z",
+        "Released:2026-11-20T19:51:14Z"
+      ],
+      "compiled_classes": [
+        "9175f2f790419dc3f82fae7e7205968784bf01c692ff43d1522aeca5eb49046b  ./MagicAiBoseijuTest$1.class",
+        "e07e679373b5b85373a09f33841622c5269a57c4936528e94da5dea9389e152d  ./MagicAiBoseijuTest$ShuffleTrace.class",
+        "4aeaa833ab7be6c37ea910265acafaf590eb181c0974a6315cedc6036b02ecd3  ./MagicAiBoseijuTest.class"
+      ],
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "printed_card_source": "b5ae918d758c60d4ea6c8789ce24a0ae32ed7111db3c6bba43fbac5fdf05cf0a  forge-gui/res/cardsfolder/b/boseiju_who_endures.txt",
+      "snapshot_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "source_revision": "75a77f431f84c32dda05c43a44980acbaef872f0"
+    },
+    "xmage": {
+      "adapter_exit": 0,
+      "adapter_source_sha256": "c7154e676e321498d9c19b080b156c97d7a0a0bcdf584a8e3c131347696acf14",
+      "build_lock": [
+        "Acquired:2026-11-20T20:03:30Z",
+        "Released:2026-11-20T20:05:04Z"
+      ],
+      "compiled_classes": [
+        "c05c3841d1b37db9dffb31dd63444fc7484ac25ee9f7d85752d79c878d5b6eb1  ./MagicAiBoseijuTest$TracePlayer.class",
+        "c8daa8a3598cb321762216018128d9e234abdf05a5ffd475885b3f9962b4e10c  ./MagicAiBoseijuTest.class"
+      ],
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "printed_card_source": "fd96e1869c946d60b515633b76499161b9468c79b46f421f46794bc41795b074  Mage.Sets/src/mage/cards/b/BoseijuWhoEndures.java",
+      "snapshot_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "source_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+    }
+  },
+  "rust": {
+    "build_lock": [
+      "Acquired:2026-11-20T19:51:14Z",
+      "Finished:2026-11-20T19:51:58Z"
+    ],
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "clippy_exit": 0,
+    "fmt_exit": 0,
+    "focus_test_binary_sha256": "cde8ff13028161b0d43ef94ed58e747144f5aeff64fa97044a1e90be7c355676",
+    "focus_tests": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 5
+    },
+    "offscreen_forms": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 13
+    },
+    "recordings": {
+      "boseiju-counter-false-One.json": {
+        "checkpoints": 8,
+        "content_hash": "2e164fa8c6bb51e8798d7b69fbc60553d556eb1470b6fddf9fa4d405bdce061b",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "e59833a273e06baee91a50002bb064df81d483a9ebcc5e190a95e3c4e90fd957"
+      },
+      "boseiju-counter-false-Two.json": {
+        "checkpoints": 8,
+        "content_hash": "2e164fa8c6bb51e8798d7b69fbc60553d556eb1470b6fddf9fa4d405bdce061b",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "f4fce4d4bb273205fe6b11e29c539ad821982c266b7496c4eca537588ac3a8cb"
+      },
+      "boseiju-counter-true-One.json": {
+        "checkpoints": 6,
+        "content_hash": "2e164fa8c6bb51e8798d7b69fbc60553d556eb1470b6fddf9fa4d405bdce061b",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "a40999c210d651bca6465ab1c5617ac88dacb12af972ee2748223770205dc2bd"
+      },
+      "boseiju-counter-true-Two.json": {
+        "checkpoints": 6,
+        "content_hash": "2e164fa8c6bb51e8798d7b69fbc60553d556eb1470b6fddf9fa4d405bdce061b",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "a1260c87d0c2d071413ea5b88919a5f47493e26d10cb88d1f09e21a2ac808dba"
+      },
+      "boseiju-indestructible-blocked-false-One.json": {
+        "checkpoints": 6,
+        "content_hash": "b5d16f0b4d46d3a9ac1daf770e9c16f8a7d24017cbeb115c7f187ce3e2e8f597",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "a9ee7b1e627082c8c142c0f6c0faf80fa55323a2a7fa1234af7f60f2641e9154"
+      },
+      "boseiju-indestructible-blocked-false-Two.json": {
+        "checkpoints": 6,
+        "content_hash": "b5d16f0b4d46d3a9ac1daf770e9c16f8a7d24017cbeb115c7f187ce3e2e8f597",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "b0003425f358b06d3694e38acab065c9842aace3d4a66e4ae18c5557754c606f"
+      },
+      "boseiju-indestructible-blocked-true-One.json": {
+        "checkpoints": 4,
+        "content_hash": "97b7120f83ea906983eb6ce522e2269edab73cfb70a664e41bd4c7a57cc8f4d7",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "236ae2475e1f3507624d68be9da09767cf8aa9b9c5be2da099c7c962a0ab648a"
+      },
+      "boseiju-indestructible-blocked-true-Two.json": {
+        "checkpoints": 4,
+        "content_hash": "97b7120f83ea906983eb6ce522e2269edab73cfb70a664e41bd4c7a57cc8f4d7",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "13656d43f0500207ee3b70dc317e5dfcecc952b6f563ebf395f8f72805c614d8"
+      },
+      "bot-off-turn-boseiju-One.json": {
+        "checkpoints": 7,
+        "content_hash": "2e164fa8c6bb51e8798d7b69fbc60553d556eb1470b6fddf9fa4d405bdce061b",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "a33c80725279f1a92acb06529f1b5eababbeeb5e38f6ca80badb4f10322cbcbb"
+      },
+      "bot-off-turn-boseiju-Two.json": {
+        "checkpoints": 7,
+        "content_hash": "2e164fa8c6bb51e8798d7b69fbc60553d556eb1470b6fddf9fa4d405bdce061b",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "4745ad1dc4aea770d69a8719b57ba8637fd30b8d1b248e2098a428754221b65c"
+      },
+      "full-cost-find-dual-One.json": {
+        "checkpoints": 8,
+        "content_hash": "2e164fa8c6bb51e8798d7b69fbc60553d556eb1470b6fddf9fa4d405bdce061b",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "cfd5d3b7dd36b77cb14d9a0bf91d8762339b8ca7340d88eb090b996646eccf14"
+      },
+      "full-cost-find-dual-Two.json": {
+        "checkpoints": 8,
+        "content_hash": "2e164fa8c6bb51e8798d7b69fbc60553d556eb1470b6fddf9fa4d405bdce061b",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "f5b77594367fcbba01adb7a5629597c3d695836f1a2d64b209681e334e0d84f2"
+      },
+      "locked-discount-One.json": {
+        "checkpoints": 5,
+        "content_hash": "b3ad2256d96c6335f904a42ea7df9c8fdb7998b858823972d1c31d2e6eea5ebb",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "98ac842df8a53b76126646f56797ba1c551d018da08c3ddbedb70930d6a72341"
+      },
+      "locked-discount-Two.json": {
+        "checkpoints": 5,
+        "content_hash": "b3ad2256d96c6335f904a42ea7df9c8fdb7998b858823972d1c31d2e6eea5ebb",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "35bf9a9f773d9676e92d7cee3b969d08b7c7a77138270830290e77d67eb5e928"
+      },
+      "one-legend-decline-One.json": {
+        "checkpoints": 6,
+        "content_hash": "2e164fa8c6bb51e8798d7b69fbc60553d556eb1470b6fddf9fa4d405bdce061b",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "1174d4f9645ebd0a3aaf0ddbe4fe639a2bac934a759afc4315b657bef6d84ec1"
+      },
+      "one-legend-decline-Two.json": {
+        "checkpoints": 6,
+        "content_hash": "2e164fa8c6bb51e8798d7b69fbc60553d556eb1470b6fddf9fa4d405bdce061b",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "28621d65378f940d7cb81d4967c17d89750eec186483ba1e2782906aecbed327"
+      },
+      "ordinary-boseiju-One.json": {
+        "checkpoints": 3,
+        "content_hash": "2e164fa8c6bb51e8798d7b69fbc60553d556eb1470b6fddf9fa4d405bdce061b",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "09ebf3b4aec1721c4aadc9b0d1689d7e2c210003772a2b79bc420fde504dc3e2"
+      },
+      "ordinary-boseiju-Two.json": {
+        "checkpoints": 3,
+        "content_hash": "2e164fa8c6bb51e8798d7b69fbc60553d556eb1470b6fddf9fa4d405bdce061b",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "0994d472359a2251719e54f7f650ae136d27cbbffa535def89180719e085a6d1"
+      },
+      "two-legends-find-none-One.json": {
+        "checkpoints": 7,
+        "content_hash": "2e164fa8c6bb51e8798d7b69fbc60553d556eb1470b6fddf9fa4d405bdce061b",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "6ba2bc2bf660f3a73e90ea5c3cf7332e404035c8f53114352fd617bfd60fd075"
+      },
+      "two-legends-find-none-Two.json": {
+        "checkpoints": 7,
+        "content_hash": "2e164fa8c6bb51e8798d7b69fbc60553d556eb1470b6fddf9fa4d405bdce061b",
+        "engine_source_hash": "94b0795d0d6114dfb2bc462f740c94773c839eb95869e9ee3427f7bf88943419",
+        "sha256": "777b520c51063957246a4f4b388f07152a4e1b4f7a320d9c8cb9e5bb28e0ff14"
+      }
+    },
+    "toolchain": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ]
+  },
+  "schema": 1,
+  "source": {
+    "a01_generated_block_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+    "base": "38b9f763338846418355d53dce49bc159e721ff9",
+    "pinned_files": {
+      "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+      "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+      "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+      "fixtures/boseiju/channel.json": "b4d2259021c2644be9cdb8b5eab1b01d0dca5e4102799e950bdc882f83167e3d",
+      "tickets/parallel-implementation/selected/card-bf1341dd-41a3-49f6-87ec-63170dde4324.md": "d65b8b8196b2c2b2673bd815b23a40344d4235ad64181c71ac7128e137c601d4",
+      "tools/boseiju/compare.py": "fba1ea5c549997b89b726258a5829f67316d04792534c65483a4b47747747efe",
+      "tools/boseiju/run-native.sh": "1b04ed3b550ca784f154819d5be8b0e6755b9e6c8ec9b3bd1ed28e474abb7121"
+    },
+    "tested_revision": "b144ce5d3bba8df15cb0108915c5193f16efaead",
+    "tested_tree": "6d9aad294dbbc4bf2051c2d9ebcd8032cacc47c2"
+  },
+  "targeted_regressions": {
+    "build_lock": [
+      "Acquired:2026-11-20T20:05:04Z",
+      "Finished:2026-11-20T20:06:10Z"
+    ],
+    "registration_tests": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 8
+    },
+    "runner_exit": 101,
+    "runner_tests": {
+      "failed": 7,
+      "ignored": 0,
+      "passed": 40
+    },
+    "same_historical_failures_as_base": {
+      "bowmasters_catalogue_delta_is_bounded_to_the_card_and_army_token": {
+        "historical_expected": "7e37a67fa9f412014b8f219b6103923ebd505f432e81f65f99bf298d1bf28101",
+        "observed": "d94d8f01cd54761b7edc66771691abde9e1a7fce738ff6dccaf34f3160d186b9"
+      },
+      "devour_catalogue_delta_preserves_all_previous_definitions": {
+        "historical_expected": "6258df3d7ad4d1fa16ea5b25d6124007d3ceadc0875049a8ce211cd4b7673540",
+        "observed": "5bcb1245077ccfb729cef07045b34d7afb4506b717ba78c535d513fccc3c57e8"
+      },
+      "gust_catalogue_delta_is_five_cards_with_complete_printed_mechanics": {
+        "historical_expected": "8f8ce0331d7da9a8725ce81923ab9edd9d86d308051a21dd776a1a9bd2233a0b",
+        "observed": "5990a7f24f50de6029e24b09227a8df797829d8fe87b30b531febf565fbead1b"
+      },
+      "mill_catalogue_delta_preserves_every_old_definition": {
+        "historical_expected": "1984989b9e8b0104138880e13cda400f13a74b5b10b97e5b6656d2efd6af7000",
+        "observed": "b1f1ea685fd0219a8c527bb887bd83f66cc377789b0c3957b96a3750d22d1828"
+      },
+      "pashalik_catalogue_addition_preserves_prior_content": {
+        "historical_expected": "b55616eff1b618c763af33b8f48131781b0d173971a597dac30652584aa1513f",
+        "observed": "e076d122a47b2da9d8a065c6d9ecc42bff783082a3044603a39838e1dd49104e"
+      },
+      "radiation_metadata_is_the_only_catalogue_delta": {
+        "historical_expected": "317015d0ed33e13a10be1e02529c625b466c78c02cab4f1a6e3b830bbfdc99b8",
+        "observed": "25488be3b56c70fd9534d7a893d914766533a71d55a80f14a2c921a867f16108"
+      },
+      "supplier_catalogue_delta_preserves_all_prior_definitions": {
+        "historical_expected": "3321b4df669b816bec440d25ed1fde0257b8740523ab68cf3545049aba50a214",
+        "observed": "05d364c45342d04c1f3c0629d923a4cc311057fdfebaa0c69b88f391793ce716"
+      }
+    }
+  },
+  "upstream": {
+    "forge_5935": "passed, native approximate-fidelity AI probe",
+    "forge_discovery": "passed",
+    "xmage_original": "no exact-name or class match in the pinned test tree"
+  },
+  "workspace_sweep": {
+    "disposition": "Stopped the optional broad sweep during M01/M02 desktop worker compatibility followups after the short-path worker, B01, live and M01 suites passed. Continued with the native comparison and targeted registry/search/copy regressions.",
+    "exit": 143,
+    "finished_test_groups": {
+      "failed": 0,
+      "ignored": 16,
+      "passed": 544
+    }
+  }
+}

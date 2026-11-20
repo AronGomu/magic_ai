@@ -1,0 +1,32 @@
+{
+  "full-cost-find-dual": {
+    "forge": {
+      "differences": [],
+      "status": "agree"
+    },
+    "xmage": {
+      "differences": [],
+      "status": "agree"
+    }
+  },
+  "one-legend-decline": {
+    "forge": {
+      "differences": [],
+      "status": "agree"
+    },
+    "xmage": {
+      "differences": [],
+      "status": "agree"
+    }
+  },
+  "two-legends-find-none": {
+    "forge": {
+      "differences": [],
+      "status": "agree"
+    },
+    "xmage": {
+      "differences": [],
+      "status": "agree"
+    }
+  }
+}

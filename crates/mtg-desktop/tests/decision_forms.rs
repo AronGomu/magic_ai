@@ -487,6 +487,137 @@ fn limited_fetch_form_exposes_only_the_engine_search_window() {
     }
 }
 
+#[test]
+fn channel_forms_announce_payment_and_keep_search_opt_in_separate() {
+    use Player::{One as A, Two as B};
+    use Zone::{Battlefield, Hand, Library};
+    use egui_kittest::kittest::NodeT;
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let green = [0, 0, 0, 0, 2, 0];
+    let tap = |source| Action::TapLand {
+        source: ObjectId(source),
+        mana: Mana::Green,
+    };
+    let case = Case {
+        schema: 5,
+        flow: Flow::Turns,
+        name: "Boseiju channel form".into(),
+        source: Source {
+            engine: "project-original".into(),
+            revision: "Boseiju staged forms v1".into(),
+            file: file!().into(),
+            method: "channel_forms_announce_payment_and_keep_search_opt_in_separate".into(),
+            license: "project".into(),
+        },
+        setup: Some(Setup {
+            active: A,
+            life: [20; 2],
+            objects: [
+                ("Boseiju, Who Endures", A, Hand),
+                ("Forest", A, Battlefield),
+                ("Forest", A, Battlefield),
+                ("Torpor Orb", B, Battlefield),
+                ("Ponder", B, Library),
+                ("Volcanic Island", B, Library),
+            ]
+            .into_iter()
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .collect(),
+        }),
+        opening: None,
+        random_outcomes: vec![],
+        decisions: [
+            (A, tap(2)),
+            (A, tap(3)),
+            (
+                A,
+                Action::ActivateChannel {
+                    source: ObjectId(1),
+                    target: Some(Target::Object(ObjectId(4))),
+                    payment: green,
+                },
+            ),
+            (A, Action::Pass),
+            (B, Action::Pass),
+            (
+                B,
+                Action::Resolve {
+                    choice: ResolutionChoice::MaySearchLand { search: true },
+                },
+            ),
+            (
+                B,
+                Action::Resolve {
+                    choice: ResolutionChoice::SearchLand {
+                        card: Some(ObjectId(6)),
+                    },
+                },
+            ),
+        ]
+        .into_iter()
+        .map(|(actor, action)| Decision { actor, action })
+        .collect(),
+        assertions: vec![],
+    };
+    exercise_case(
+        &case.name,
+        &case,
+        &defs,
+        2,
+        |g, p| {
+            Prompt::ChannelActivation(g.channel_prompt_for_payment(p, ObjectId(1), true).unwrap())
+        },
+        |h| {
+            assert!(
+                h.get_by_role_and_label(Role::Button, "Activate Channel")
+                    .accesskit_node()
+                    .is_disabled()
+            );
+            click(h, Role::RadioButton, "Torpor Orb");
+            click(h, Role::Button, "Activate Channel");
+        },
+        true,
+    );
+    let search = |g: &Game<'_>, p: Player| {
+        assert_eq!(g.resolution_prompt(p.opponent()), Err(Error::Priority));
+        Prompt::Resolution(g.resolution_prompt(p).unwrap().unwrap())
+    };
+    exercise_case(
+        &case.name,
+        &case,
+        &defs,
+        5,
+        search,
+        |h| {
+            assert!(h.query_by_label("Ponder").is_none());
+            assert!(h.query_by_label("Volcanic Island").is_none());
+            click(h, Role::Button, "Search library");
+        },
+        false,
+    );
+    exercise_case(
+        &case.name,
+        &case,
+        &defs,
+        6,
+        search,
+        |h| {
+            assert!(
+                h.query_by_role_and_label(Role::RadioButton, "Ponder")
+                    .is_none()
+            );
+            click(h, Role::RadioButton, "Volcanic Island");
+            click(h, Role::Button, "Confirm choice");
+        },
+        false,
+    );
+}
+
 fn exercise_limited_fetch_form(transferred: bool) {
     let mut defs = mtg_cards::turn_scenario_definitions();
     let mut static_abilities =
