@@ -1,0 +1,3636 @@
+{
+  "thalia-pitch": {
+    "differences": {},
+    "shared_projection": {
+      "checkpoints": {
+        "setup": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Hand",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Hand",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Thalia, Guardian of Thraben",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                2,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "familiar-resolved": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Hand",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            {
+              "card": "Thalia, Guardian of Thraben",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                2,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "before-answer": {
+          "stack": [
+            {
+              "source": "spell/active/Lightning Bolt",
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            {
+              "card": "Thalia, Guardian of Thraben",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                2,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "after-answer": {
+          "stack": [
+            {
+              "source": "spell/active/Lightning Bolt",
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            },
+            {
+              "source": "spell/caster/Force of Negation",
+              "controller": "caster",
+              "targets": [
+                {
+                  "stack": "spell/active/Lightning Bolt"
+                }
+              ]
+            },
+            {
+              "source": "triggered/active/Stonebinder's Familiar",
+              "controller": "active",
+              "targets": []
+            }
+          ],
+          "zones": [
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Exile",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            {
+              "card": "Thalia, Guardian of Thraben",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                2,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "after-pitch-trigger": {
+          "stack": [
+            {
+              "source": "spell/active/Lightning Bolt",
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            },
+            {
+              "source": "spell/caster/Force of Negation",
+              "controller": "caster",
+              "targets": [
+                {
+                  "stack": "spell/active/Lightning Bolt"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Exile",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 1,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                2,
+                2
+              ]
+            },
+            {
+              "card": "Thalia, Guardian of Thraben",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                2,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "after-counter": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Exile",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Exile",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 1,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                2,
+                2
+              ]
+            },
+            {
+              "card": "Thalia, Guardian of Thraben",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                2,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "final": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Force of Negation",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Exile",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Plains",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Exile",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 1,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                2,
+                2
+              ]
+            },
+            {
+              "card": "Thalia, Guardian of Thraben",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                2,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        }
+      },
+      "probe": {
+        "printed_total": "{2}{U}{U}",
+        "targets": [
+          "spell/active/Lightning Bolt"
+        ],
+        "pitch_total": "{1}",
+        "pitch_candidates": [
+          "caster/Ponder"
+        ]
+      },
+      "payments": {
+        "answer": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pitch_card": "caster/Ponder"
+        },
+        "bolt": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ]
+        },
+        "familiar": {
+          "life_paid": 0,
+          "mana_spent": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "zone_transfers": {
+      "forge": {
+        "Lightning Bolt Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": "4@4",
+          "after_id": "4@4",
+          "owner": "active",
+          "zone_id_changed": false,
+          "physical_id": 4,
+          "stack_id": 2
+        },
+        "Lightning Bolt Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": "4@4",
+          "after_id": "4@13",
+          "owner": "active",
+          "zone_id_changed": true,
+          "physical_id": 4
+        },
+        "Force of Negation Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": "7@7",
+          "after_id": "7@7",
+          "owner": "caster",
+          "zone_id_changed": false,
+          "physical_id": 7,
+          "stack_id": 3
+        },
+        "Force of Negation Stack to Graveyard": {
+          "from": "Stack",
+          "to": "Graveyard",
+          "before_id": "7@7",
+          "after_id": "7@14",
+          "owner": "caster",
+          "zone_id_changed": true,
+          "physical_id": 7
+        },
+        "Stonebinder's Familiar Hand to Battlefield": {
+          "from": "Hand",
+          "to": "Battlefield",
+          "before_id": "2@2",
+          "after_id": "2@11",
+          "owner": "active",
+          "zone_id_changed": true,
+          "physical_id": 2
+        },
+        "Ponder Hand to Exile": {
+          "from": "Hand",
+          "to": "Exile",
+          "before_id": "8@8",
+          "after_id": "8@12",
+          "owner": "caster",
+          "zone_id_changed": true,
+          "physical_id": 8
+        }
+      },
+      "xmage": {
+        "Lightning Bolt Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": "4059577a-0fd7-4bc3-957f-00599bef386e@1",
+          "after_id": "4059577a-0fd7-4bc3-957f-00599bef386e@2",
+          "owner": "active",
+          "zone_id_changed": true,
+          "physical_id": "4059577a-0fd7-4bc3-957f-00599bef386e",
+          "stack_id": "78422619-ba66-4508-9bbb-93991faeebf7"
+        },
+        "Lightning Bolt Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": "4059577a-0fd7-4bc3-957f-00599bef386e@2",
+          "after_id": "4059577a-0fd7-4bc3-957f-00599bef386e@3",
+          "owner": "active",
+          "zone_id_changed": true,
+          "physical_id": "4059577a-0fd7-4bc3-957f-00599bef386e"
+        },
+        "Force of Negation Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": "c4203a47-1bc2-4e1a-9946-54ef3dfbb595@1",
+          "after_id": "c4203a47-1bc2-4e1a-9946-54ef3dfbb595@2",
+          "owner": "caster",
+          "zone_id_changed": true,
+          "physical_id": "c4203a47-1bc2-4e1a-9946-54ef3dfbb595",
+          "stack_id": "150a585b-3172-4dd3-9ad6-08cbdc02e390"
+        },
+        "Force of Negation Stack to Graveyard": {
+          "from": "Stack",
+          "to": "Graveyard",
+          "before_id": "c4203a47-1bc2-4e1a-9946-54ef3dfbb595@2",
+          "after_id": "c4203a47-1bc2-4e1a-9946-54ef3dfbb595@3",
+          "owner": "caster",
+          "zone_id_changed": true,
+          "physical_id": "c4203a47-1bc2-4e1a-9946-54ef3dfbb595"
+        },
+        "Stonebinder's Familiar Hand to Battlefield": {
+          "from": "Hand",
+          "to": "Battlefield",
+          "before_id": "2e2b392a-c314-4db9-b9a9-ec0cf1ec5f54@1",
+          "after_id": "2e2b392a-c314-4db9-b9a9-ec0cf1ec5f54@3",
+          "owner": "active",
+          "zone_id_changed": true,
+          "physical_id": "2e2b392a-c314-4db9-b9a9-ec0cf1ec5f54"
+        },
+        "Ponder Hand to Exile": {
+          "from": "Hand",
+          "to": "Exile",
+          "before_id": "91c0db53-e8bf-4951-bcec-32ea301381c2@1",
+          "after_id": "91c0db53-e8bf-4951-bcec-32ea301381c2@2",
+          "owner": "caster",
+          "zone_id_changed": true,
+          "physical_id": "91c0db53-e8bf-4951-bcec-32ea301381c2"
+        }
+      },
+      "rust-One": {
+        "Lightning Bolt Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": 4,
+          "after_id": 13,
+          "owner": "active",
+          "zone_id_changed": true,
+          "stack_id": 13
+        },
+        "Lightning Bolt Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": 13,
+          "after_id": 17,
+          "owner": "active",
+          "zone_id_changed": true
+        },
+        "Force of Negation Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": 7,
+          "after_id": 16,
+          "owner": "caster",
+          "zone_id_changed": true,
+          "stack_id": 16
+        },
+        "Force of Negation Stack to Graveyard": {
+          "from": "Stack",
+          "to": "Graveyard",
+          "before_id": 16,
+          "after_id": 18,
+          "owner": "caster",
+          "zone_id_changed": true
+        },
+        "Stonebinder's Familiar Hand to Battlefield": {
+          "from": "Hand",
+          "to": "Battlefield",
+          "before_id": 2,
+          "after_id": 12,
+          "owner": "active",
+          "zone_id_changed": true
+        },
+        "Ponder Hand to Exile": {
+          "from": "Hand",
+          "to": "Exile",
+          "before_id": 8,
+          "after_id": 14,
+          "owner": "caster",
+          "zone_id_changed": true
+        }
+      },
+      "rust-Two": {
+        "Lightning Bolt Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": 4,
+          "after_id": 13,
+          "owner": "active",
+          "zone_id_changed": true,
+          "stack_id": 13
+        },
+        "Lightning Bolt Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": 13,
+          "after_id": 17,
+          "owner": "active",
+          "zone_id_changed": true
+        },
+        "Force of Negation Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": 7,
+          "after_id": 16,
+          "owner": "caster",
+          "zone_id_changed": true,
+          "stack_id": 16
+        },
+        "Force of Negation Stack to Graveyard": {
+          "from": "Stack",
+          "to": "Graveyard",
+          "before_id": 16,
+          "after_id": 18,
+          "owner": "caster",
+          "zone_id_changed": true
+        },
+        "Stonebinder's Familiar Hand to Battlefield": {
+          "from": "Hand",
+          "to": "Battlefield",
+          "before_id": 2,
+          "after_id": 12,
+          "owner": "active",
+          "zone_id_changed": true
+        },
+        "Ponder Hand to Exile": {
+          "from": "Hand",
+          "to": "Exile",
+          "before_id": 8,
+          "after_id": 14,
+          "owner": "caster",
+          "zone_id_changed": true
+        }
+      }
+    },
+    "locked_answer_mana": "{1}",
+    "rust_void_choice": {
+      "One": null,
+      "Two": null
+    }
+  },
+  "force-direct": {
+    "differences": {},
+    "shared_projection": {
+      "checkpoints": {
+        "setup": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Dauthi Voidwalker",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                3,
+                2
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Hand",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "before-answer": {
+          "stack": [
+            {
+              "source": "spell/active/Lightning Bolt",
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Dauthi Voidwalker",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                3,
+                2
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "after-answer": {
+          "stack": [
+            {
+              "source": "spell/active/Lightning Bolt",
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            },
+            {
+              "source": "spell/caster/Force of Negation",
+              "controller": "caster",
+              "targets": [
+                {
+                  "stack": "spell/active/Lightning Bolt"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Dauthi Voidwalker",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                3,
+                2
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "after-counter": {
+          "stack": [
+            {
+              "source": "triggered/active/Stonebinder's Familiar",
+              "controller": "active",
+              "targets": []
+            }
+          ],
+          "zones": [
+            {
+              "card": "Dauthi Voidwalker",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                3,
+                2
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Exile",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "final": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Dauthi Voidwalker",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                3,
+                2
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Exile",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 1,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                2,
+                2
+              ]
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        }
+      },
+      "probe": {
+        "printed_total": "{1}{U}{U}",
+        "targets": [
+          "spell/active/Lightning Bolt"
+        ],
+        "pitch_total": "{0}",
+        "pitch_candidates": [
+          "caster/Ponder"
+        ]
+      },
+      "payments": {
+        "answer": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "bolt": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "zone_transfers": {
+      "forge": {
+        "Lightning Bolt Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": "4@4",
+          "after_id": "4@4",
+          "owner": "active",
+          "zone_id_changed": false,
+          "physical_id": 4,
+          "stack_id": 5
+        },
+        "Lightning Bolt Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": "4@4",
+          "after_id": "4@11",
+          "owner": "active",
+          "zone_id_changed": true,
+          "physical_id": 4
+        },
+        "Force of Negation Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": "6@6",
+          "after_id": "6@6",
+          "owner": "caster",
+          "zone_id_changed": false,
+          "physical_id": 6,
+          "stack_id": 6
+        },
+        "Force of Negation Stack to Graveyard": {
+          "from": "Stack",
+          "to": "Graveyard",
+          "before_id": "6@6",
+          "after_id": "6@12",
+          "owner": "caster",
+          "zone_id_changed": true,
+          "physical_id": 6
+        }
+      },
+      "xmage": {
+        "Lightning Bolt Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": "734a45c1-5f9a-4c99-885b-9ba5fd6ad91b@1",
+          "after_id": "734a45c1-5f9a-4c99-885b-9ba5fd6ad91b@2",
+          "owner": "active",
+          "zone_id_changed": true,
+          "physical_id": "734a45c1-5f9a-4c99-885b-9ba5fd6ad91b",
+          "stack_id": "22292f4d-4285-4eba-b566-0a314f9992f9"
+        },
+        "Lightning Bolt Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": "734a45c1-5f9a-4c99-885b-9ba5fd6ad91b@2",
+          "after_id": "734a45c1-5f9a-4c99-885b-9ba5fd6ad91b@3",
+          "owner": "active",
+          "zone_id_changed": true,
+          "physical_id": "734a45c1-5f9a-4c99-885b-9ba5fd6ad91b"
+        },
+        "Force of Negation Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": "7566dda0-09d5-4add-aa9b-eff60ee44a56@1",
+          "after_id": "7566dda0-09d5-4add-aa9b-eff60ee44a56@2",
+          "owner": "caster",
+          "zone_id_changed": true,
+          "physical_id": "7566dda0-09d5-4add-aa9b-eff60ee44a56",
+          "stack_id": "d68d5948-fde5-4549-9901-fc9e0a625328"
+        },
+        "Force of Negation Stack to Graveyard": {
+          "from": "Stack",
+          "to": "Graveyard",
+          "before_id": "7566dda0-09d5-4add-aa9b-eff60ee44a56@2",
+          "after_id": "7566dda0-09d5-4add-aa9b-eff60ee44a56@3",
+          "owner": "caster",
+          "zone_id_changed": true,
+          "physical_id": "7566dda0-09d5-4add-aa9b-eff60ee44a56"
+        }
+      },
+      "rust-One": {
+        "Lightning Bolt Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": 4,
+          "after_id": 11,
+          "owner": "active",
+          "zone_id_changed": true,
+          "stack_id": 11
+        },
+        "Lightning Bolt Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": 11,
+          "after_id": 13,
+          "owner": "active",
+          "zone_id_changed": true
+        },
+        "Force of Negation Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": 6,
+          "after_id": 12,
+          "owner": "caster",
+          "zone_id_changed": true,
+          "stack_id": 12
+        },
+        "Force of Negation Stack to Graveyard": {
+          "from": "Stack",
+          "to": "Graveyard",
+          "before_id": 12,
+          "after_id": 15,
+          "owner": "caster",
+          "zone_id_changed": true
+        }
+      },
+      "rust-Two": {
+        "Lightning Bolt Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": 4,
+          "after_id": 11,
+          "owner": "active",
+          "zone_id_changed": true,
+          "stack_id": 11
+        },
+        "Lightning Bolt Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": 11,
+          "after_id": 13,
+          "owner": "active",
+          "zone_id_changed": true
+        },
+        "Force of Negation Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": 6,
+          "after_id": 12,
+          "owner": "caster",
+          "zone_id_changed": true,
+          "stack_id": 12
+        },
+        "Force of Negation Stack to Graveyard": {
+          "from": "Stack",
+          "to": "Graveyard",
+          "before_id": 12,
+          "after_id": 15,
+          "owner": "caster",
+          "zone_id_changed": true
+        }
+      }
+    },
+    "locked_answer_mana": "{1}{U}{U}",
+    "rust_void_choice": {
+      "One": null,
+      "Two": null
+    }
+  },
+  "ordinary-replacement": {
+    "differences": {},
+    "shared_projection": {
+      "checkpoints": {
+        "setup": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Counterspell",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Dauthi Voidwalker",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                3,
+                2
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Hand",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "before-answer": {
+          "stack": [
+            {
+              "source": "spell/active/Lightning Bolt",
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Counterspell",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Dauthi Voidwalker",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                3,
+                2
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "after-answer": {
+          "stack": [
+            {
+              "source": "spell/active/Lightning Bolt",
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            },
+            {
+              "source": "spell/caster/Counterspell",
+              "controller": "caster",
+              "targets": [
+                {
+                  "stack": "spell/active/Lightning Bolt"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Dauthi Voidwalker",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                3,
+                2
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "after-counter": {
+          "stack": [
+            {
+              "source": "triggered/active/Stonebinder's Familiar",
+              "controller": "active",
+              "targets": []
+            }
+          ],
+          "zones": [
+            {
+              "card": "Counterspell",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Dauthi Voidwalker",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                3,
+                2
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Exile",
+              "owner": "active",
+              "void": 1,
+              "plus_one": 0
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "final": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Counterspell",
+              "zone": "Graveyard",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Dauthi Voidwalker",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                3,
+                2
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Exile",
+              "owner": "active",
+              "void": 1,
+              "plus_one": 0
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 1,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                2,
+                2
+              ]
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        }
+      },
+      "probe": {
+        "printed_total": "{U}{U}",
+        "targets": [
+          "spell/active/Lightning Bolt"
+        ]
+      },
+      "payments": {
+        "answer": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "bolt": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "zone_transfers": {
+      "forge": {
+        "Lightning Bolt Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": "4@4",
+          "after_id": "4@4",
+          "owner": "active",
+          "zone_id_changed": false,
+          "physical_id": 4,
+          "stack_id": 8
+        },
+        "Lightning Bolt Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": "4@4",
+          "after_id": "4@10",
+          "owner": "active",
+          "zone_id_changed": true,
+          "physical_id": 4
+        },
+        "Counterspell Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": "6@6",
+          "after_id": "6@6",
+          "owner": "caster",
+          "zone_id_changed": false,
+          "physical_id": 6,
+          "stack_id": 9
+        },
+        "Counterspell Stack to Graveyard": {
+          "from": "Stack",
+          "to": "Graveyard",
+          "before_id": "6@6",
+          "after_id": "6@11",
+          "owner": "caster",
+          "zone_id_changed": true,
+          "physical_id": 6
+        }
+      },
+      "xmage": {
+        "Lightning Bolt Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": "cd688d88-cbc1-4cc1-a14e-c1a454f3a6d4@1",
+          "after_id": "cd688d88-cbc1-4cc1-a14e-c1a454f3a6d4@2",
+          "owner": "active",
+          "zone_id_changed": true,
+          "physical_id": "cd688d88-cbc1-4cc1-a14e-c1a454f3a6d4",
+          "stack_id": "62d022a9-78d9-4788-a1c3-c5ff5086ae5b"
+        },
+        "Lightning Bolt Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": "cd688d88-cbc1-4cc1-a14e-c1a454f3a6d4@2",
+          "after_id": "cd688d88-cbc1-4cc1-a14e-c1a454f3a6d4@3",
+          "owner": "active",
+          "zone_id_changed": true,
+          "physical_id": "cd688d88-cbc1-4cc1-a14e-c1a454f3a6d4"
+        },
+        "Counterspell Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": "1026f846-abe6-4cb6-b699-3680b0205ff1@1",
+          "after_id": "1026f846-abe6-4cb6-b699-3680b0205ff1@2",
+          "owner": "caster",
+          "zone_id_changed": true,
+          "physical_id": "1026f846-abe6-4cb6-b699-3680b0205ff1",
+          "stack_id": "15b405ce-89e8-45d3-aad1-79cd09657470"
+        },
+        "Counterspell Stack to Graveyard": {
+          "from": "Stack",
+          "to": "Graveyard",
+          "before_id": "1026f846-abe6-4cb6-b699-3680b0205ff1@2",
+          "after_id": "1026f846-abe6-4cb6-b699-3680b0205ff1@3",
+          "owner": "caster",
+          "zone_id_changed": true,
+          "physical_id": "1026f846-abe6-4cb6-b699-3680b0205ff1"
+        }
+      },
+      "rust-One": {
+        "Lightning Bolt Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": 4,
+          "after_id": 10,
+          "owner": "active",
+          "zone_id_changed": true,
+          "stack_id": 10
+        },
+        "Lightning Bolt Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": 10,
+          "after_id": 12,
+          "owner": "active",
+          "zone_id_changed": true
+        },
+        "Counterspell Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": 6,
+          "after_id": 11,
+          "owner": "caster",
+          "zone_id_changed": true,
+          "stack_id": 11
+        },
+        "Counterspell Stack to Graveyard": {
+          "from": "Stack",
+          "to": "Graveyard",
+          "before_id": 11,
+          "after_id": 14,
+          "owner": "caster",
+          "zone_id_changed": true
+        }
+      },
+      "rust-Two": {
+        "Lightning Bolt Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": 4,
+          "after_id": 10,
+          "owner": "active",
+          "zone_id_changed": true,
+          "stack_id": 10
+        },
+        "Lightning Bolt Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": 10,
+          "after_id": 12,
+          "owner": "active",
+          "zone_id_changed": true
+        },
+        "Counterspell Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": 6,
+          "after_id": 11,
+          "owner": "caster",
+          "zone_id_changed": true,
+          "stack_id": 11
+        },
+        "Counterspell Stack to Graveyard": {
+          "from": "Stack",
+          "to": "Graveyard",
+          "before_id": 11,
+          "after_id": 14,
+          "owner": "caster",
+          "zone_id_changed": true
+        }
+      }
+    },
+    "locked_answer_mana": "{U}{U}",
+    "rust_void_choice": {
+      "One": {
+        "ExilePlayPermission": {
+          "actor": "Two",
+          "cards": [
+            {
+              "counters": {
+                "Void": 1
+              },
+              "class_level": 1,
+              "token": false,
+              "attached_to": null,
+              "id": 12,
+              "card": "Lightning Bolt",
+              "owner": "One",
+              "controller": "One",
+              "zone": "Exile",
+              "tapped": false
+            }
+          ]
+        }
+      },
+      "Two": {
+        "ExilePlayPermission": {
+          "actor": "One",
+          "cards": [
+            {
+              "counters": {
+                "Void": 1
+              },
+              "class_level": 1,
+              "token": false,
+              "attached_to": null,
+              "id": 12,
+              "card": "Lightning Bolt",
+              "owner": "Two",
+              "controller": "Two",
+              "zone": "Exile",
+              "tapped": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "force-overlap": {
+    "differences": {},
+    "shared_projection": {
+      "checkpoints": {
+        "setup": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Dauthi Voidwalker",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                3,
+                2
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Hand",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Rest in Peace",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "before-answer": {
+          "stack": [
+            {
+              "source": "spell/active/Lightning Bolt",
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Dauthi Voidwalker",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                3,
+                2
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Rest in Peace",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "after-answer": {
+          "stack": [
+            {
+              "source": "spell/active/Lightning Bolt",
+              "controller": "active",
+              "targets": [
+                {
+                  "player": "caster"
+                }
+              ]
+            },
+            {
+              "source": "spell/caster/Force of Negation",
+              "controller": "caster",
+              "targets": [
+                {
+                  "stack": "spell/active/Lightning Bolt"
+                }
+              ]
+            }
+          ],
+          "zones": [
+            {
+              "card": "Dauthi Voidwalker",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                3,
+                2
+              ]
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Rest in Peace",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "after-counter": {
+          "stack": [
+            {
+              "source": "triggered/active/Stonebinder's Familiar",
+              "controller": "active",
+              "targets": []
+            }
+          ],
+          "zones": [
+            {
+              "card": "Dauthi Voidwalker",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                3,
+                2
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Exile",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Exile",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Rest in Peace",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        },
+        "final": {
+          "stack": [],
+          "zones": [
+            {
+              "card": "Dauthi Voidwalker",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                3,
+                2
+              ]
+            },
+            {
+              "card": "Force of Negation",
+              "zone": "Exile",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": true
+            },
+            {
+              "card": "Lightning Bolt",
+              "zone": "Exile",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Mountain",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "active",
+              "tapped": true
+            },
+            {
+              "card": "Ponder",
+              "zone": "Hand",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0
+            },
+            {
+              "card": "Rest in Peace",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "active",
+              "void": 0,
+              "plus_one": 1,
+              "controller": "active",
+              "tapped": false,
+              "stats": [
+                2,
+                2
+              ]
+            },
+            {
+              "card": "Stonebinder's Familiar",
+              "zone": "Battlefield",
+              "owner": "caster",
+              "void": 0,
+              "plus_one": 0,
+              "controller": "caster",
+              "tapped": false,
+              "stats": [
+                1,
+                1
+              ]
+            }
+          ],
+          "mana": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ]
+        }
+      },
+      "probe": {
+        "printed_total": "{1}{U}{U}",
+        "targets": [
+          "spell/active/Lightning Bolt"
+        ],
+        "pitch_total": "{0}",
+        "pitch_candidates": [
+          "caster/Ponder"
+        ]
+      },
+      "payments": {
+        "answer": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "bolt": {
+          "life_paid": 0,
+          "mana_spent": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "zone_transfers": {
+      "forge": {
+        "Lightning Bolt Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": "5@5",
+          "after_id": "5@5",
+          "owner": "active",
+          "zone_id_changed": false,
+          "physical_id": 5,
+          "stack_id": 11
+        },
+        "Lightning Bolt Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": "5@5",
+          "after_id": "5@12",
+          "owner": "active",
+          "zone_id_changed": true,
+          "physical_id": 5
+        },
+        "Force of Negation Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": "7@7",
+          "after_id": "7@7",
+          "owner": "caster",
+          "zone_id_changed": false,
+          "physical_id": 7,
+          "stack_id": 12
+        },
+        "Force of Negation Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": "7@7",
+          "after_id": "7@13",
+          "owner": "caster",
+          "zone_id_changed": true,
+          "physical_id": 7
+        }
+      },
+      "xmage": {
+        "Lightning Bolt Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": "d33fe9a6-94a9-4fd1-aadf-b27f7ab33933@1",
+          "after_id": "d33fe9a6-94a9-4fd1-aadf-b27f7ab33933@2",
+          "owner": "active",
+          "zone_id_changed": true,
+          "physical_id": "d33fe9a6-94a9-4fd1-aadf-b27f7ab33933",
+          "stack_id": "26dbb995-251f-41d2-97dd-26fd73dc2238"
+        },
+        "Lightning Bolt Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": "d33fe9a6-94a9-4fd1-aadf-b27f7ab33933@2",
+          "after_id": "d33fe9a6-94a9-4fd1-aadf-b27f7ab33933@3",
+          "owner": "active",
+          "zone_id_changed": true,
+          "physical_id": "d33fe9a6-94a9-4fd1-aadf-b27f7ab33933"
+        },
+        "Force of Negation Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": "f7c03b4e-d497-4cea-8c3e-928649156a25@1",
+          "after_id": "f7c03b4e-d497-4cea-8c3e-928649156a25@2",
+          "owner": "caster",
+          "zone_id_changed": true,
+          "physical_id": "f7c03b4e-d497-4cea-8c3e-928649156a25",
+          "stack_id": "e77f6cfb-df1f-460e-ab2a-931413838386"
+        },
+        "Force of Negation Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": "f7c03b4e-d497-4cea-8c3e-928649156a25@2",
+          "after_id": "f7c03b4e-d497-4cea-8c3e-928649156a25@3",
+          "owner": "caster",
+          "zone_id_changed": true,
+          "physical_id": "f7c03b4e-d497-4cea-8c3e-928649156a25"
+        }
+      },
+      "rust-One": {
+        "Lightning Bolt Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": 5,
+          "after_id": 12,
+          "owner": "active",
+          "zone_id_changed": true,
+          "stack_id": 12
+        },
+        "Lightning Bolt Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": 12,
+          "after_id": 14,
+          "owner": "active",
+          "zone_id_changed": true
+        },
+        "Force of Negation Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": 7,
+          "after_id": 13,
+          "owner": "caster",
+          "zone_id_changed": true,
+          "stack_id": 13
+        },
+        "Force of Negation Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": 13,
+          "after_id": 16,
+          "owner": "caster",
+          "zone_id_changed": true
+        }
+      },
+      "rust-Two": {
+        "Lightning Bolt Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": 5,
+          "after_id": 12,
+          "owner": "active",
+          "zone_id_changed": true,
+          "stack_id": 12
+        },
+        "Lightning Bolt Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": 12,
+          "after_id": 14,
+          "owner": "active",
+          "zone_id_changed": true
+        },
+        "Force of Negation Hand to Stack": {
+          "from": "Hand",
+          "to": "Stack",
+          "before_id": 7,
+          "after_id": 13,
+          "owner": "caster",
+          "zone_id_changed": true,
+          "stack_id": 13
+        },
+        "Force of Negation Stack to Exile": {
+          "from": "Stack",
+          "to": "Exile",
+          "before_id": 13,
+          "after_id": 16,
+          "owner": "caster",
+          "zone_id_changed": true
+        }
+      }
+    },
+    "locked_answer_mana": "{1}{U}{U}",
+    "rust_void_choice": {
+      "One": null,
+      "Two": null
+    }
+  }
+}

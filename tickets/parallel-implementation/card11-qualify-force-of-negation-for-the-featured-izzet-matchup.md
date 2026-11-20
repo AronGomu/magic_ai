@@ -60,6 +60,12 @@ The [CARD11 Mistrise Village original evidence](../../docs/coverage/q02/CARD11_M
 records five unchanged XMage passes and replays the original assertions through
 Rust Session decisions in both seat orders.
 
+The [Cutter and Talent evidence](../../docs/coverage/q02/card11-abilities/REPORT.md)
+covers the registered spell targets and the excluded triggered and activated abilities.
+The [printed cost and exile evidence](../../docs/coverage/q02/card11-cost-exile/REPORT.md)
+covers the Thalia pitch tax, Stonebinder's Familiar triggers, and the routing
+contrast between Force and Counterspell with Dauthi and Rest in Peace.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

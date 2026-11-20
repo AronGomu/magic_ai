@@ -1,0 +1,70 @@
+[
+  {
+    "name": "thalia-pitch",
+    "answer": "Force of Negation",
+    "pitch": true,
+    "objects": [
+      ["Thalia, Guardian of Thraben", "active", "Battlefield"],
+      ["Stonebinder's Familiar", "active", "Hand"],
+      ["Plains", "active", "Battlefield"],
+      ["Lightning Bolt", "active", "Hand"],
+      ["Mountain", "active", "Battlefield"],
+      ["Mountain", "active", "Battlefield"],
+      ["Force of Negation", "caster", "Hand"],
+      ["Ponder", "caster", "Hand"],
+      ["Mountain", "caster", "Hand"],
+      ["Island", "caster", "Battlefield"]
+    ]
+  },
+  {
+    "name": "force-direct",
+    "answer": "Force of Negation",
+    "pitch": false,
+    "objects": [
+      ["Stonebinder's Familiar", "active", "Battlefield"],
+      ["Stonebinder's Familiar", "caster", "Battlefield"],
+      ["Dauthi Voidwalker", "caster", "Battlefield"],
+      ["Lightning Bolt", "active", "Hand"],
+      ["Mountain", "active", "Battlefield"],
+      ["Force of Negation", "caster", "Hand"],
+      ["Ponder", "caster", "Hand"],
+      ["Island", "caster", "Battlefield"],
+      ["Island", "caster", "Battlefield"],
+      ["Island", "caster", "Battlefield"]
+    ]
+  },
+  {
+    "name": "ordinary-replacement",
+    "answer": "Counterspell",
+    "pitch": false,
+    "objects": [
+      ["Stonebinder's Familiar", "active", "Battlefield"],
+      ["Stonebinder's Familiar", "caster", "Battlefield"],
+      ["Dauthi Voidwalker", "caster", "Battlefield"],
+      ["Lightning Bolt", "active", "Hand"],
+      ["Mountain", "active", "Battlefield"],
+      ["Counterspell", "caster", "Hand"],
+      ["Ponder", "caster", "Hand"],
+      ["Island", "caster", "Battlefield"],
+      ["Island", "caster", "Battlefield"]
+    ]
+  },
+  {
+    "name": "force-overlap",
+    "answer": "Force of Negation",
+    "pitch": false,
+    "objects": [
+      ["Stonebinder's Familiar", "active", "Battlefield"],
+      ["Stonebinder's Familiar", "caster", "Battlefield"],
+      ["Dauthi Voidwalker", "caster", "Battlefield"],
+      ["Rest in Peace", "caster", "Battlefield"],
+      ["Lightning Bolt", "active", "Hand"],
+      ["Mountain", "active", "Battlefield"],
+      ["Force of Negation", "caster", "Hand"],
+      ["Ponder", "caster", "Hand"],
+      ["Island", "caster", "Battlefield"],
+      ["Island", "caster", "Battlefield"],
+      ["Island", "caster", "Battlefield"]
+    ]
+  }
+]

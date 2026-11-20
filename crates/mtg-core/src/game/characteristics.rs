@@ -254,6 +254,9 @@ pub struct CreatureAbilities {
     pub enter_triggers: Vec<EntryTrigger>,
     pub cast_triggers: Vec<CastTrigger>,
     pub conditional: Option<ConditionalCreatureEffect>,
+    /// Triggers the first time one or more cards move to exile on your turn.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub your_turn_exile_trigger: Option<TriggeredAbility>,
 }
 
 pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
@@ -576,6 +579,7 @@ mod tests {
                     keywords: BTreeSet::new(),
                     abilities: CreatureAbilities {
                         draw_watchers: vec![],
+                        your_turn_exile_trigger: None,
                         entry_watchers: vec![],
                         static_abilities: Default::default(),
                         enter_triggers: vec![],

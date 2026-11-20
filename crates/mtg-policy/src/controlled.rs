@@ -441,6 +441,11 @@ impl ControlledPolicy {
                 budget.spend(view.named_card_restrictions.len() as u64)?;
                 costs.push(
                     view.spell_cost_modifiers
+                        .for_spell_type(
+                            view.characteristics
+                                .get(&card.id)
+                                .is_some_and(|current| current.types.contains(&CardType::Creature)),
+                        )
                         .spell_cost(
                             &card.card,
                             &if card.zone == mtg_core::Zone::Exile {

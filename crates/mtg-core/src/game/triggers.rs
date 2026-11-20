@@ -274,6 +274,7 @@ pub enum StaticAbility {
         player: DrawPlayer,
         max: u16,
     },
+    IncreaseNoncreatureSpellCost(u16),
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum EntryTrigger {
@@ -463,6 +464,36 @@ pub(super) fn queue(
 ) -> Result<(), Error> {
     let trigger = new_trigger(s, source, source_card, controller, instructions)?;
     s.waiting_triggers.push(trigger);
+    Ok(())
+}
+
+/// Once each turn, a post-event battlefield ability can watch a batch that
+/// moved at least one actual card to exile, after any replacements applied.
+pub(super) fn card_exiled(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
+    let detected = s
+        .state
+        .objects
+        .values()
+        .filter(|source| {
+            source.zone == Zone::Battlefield
+                && source.controller == s.active
+                && !s.exile_triggers_used.contains(&source.id)
+        })
+        .filter_map(|source| {
+            let (Definition::Creature { abilities, .. }
+            | Definition::TokenCreature { abilities, .. }) = s.state.faces(source).definition(defs)
+            else {
+                return None;
+            };
+            let ability = abilities.your_turn_exile_trigger.as_ref()?;
+            continuous::printed_abilities(defs, &s.state, source.id)
+                .then(|| (source.id, source.card.clone(), ability.instructions.clone()))
+        })
+        .collect::<Vec<_>>();
+    for (source, name, instructions) in detected {
+        queue(s, source, name, s.active, instructions)?;
+        s.exile_triggers_used.insert(source);
+    }
     Ok(())
 }
 
@@ -972,6 +1003,7 @@ mod cast_tests {
             keywords: BTreeSet::new(),
             abilities: CreatureAbilities {
                 draw_watchers: vec![],
+                your_turn_exile_trigger: None,
                 entry_watchers: vec![],
                 static_abilities: Default::default(),
                 enter_triggers: vec![],

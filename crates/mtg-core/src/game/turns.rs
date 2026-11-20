@@ -849,6 +849,7 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
         return Ok(());
     }
     s.loyalty_used.clear();
+    s.exile_triggers_used.clear();
     s.cast_colors_this_turn = Default::default();
     let turn = s.turn.as_mut().unwrap();
     s.active = turn.schedule.next_player(s.active);
