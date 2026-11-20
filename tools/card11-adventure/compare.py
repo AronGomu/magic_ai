@@ -33,6 +33,10 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def recorded_sha(path):
+    return path.read_text().split()[0]
+
+
 def rust_point(record, index, active_index):
     checkpoint = record["checkpoints"][index]
     active, responder = (checkpoint["observations"][i] for i in (active_index, 1 - active_index))
@@ -195,16 +199,17 @@ def main():
     for engine, path in runs.items():
         assert load(path / "input.json") == spec
         assert (path / "exit").read_text().strip() == "0"
-        assert not (path / "project.status").read_text()
+        if (path / "project.status").read_text():
+            assert not (path / "project-source.status").read_text()
         revisions.add((path / "project.revision").read_text().strip())
         files = {str(file.relative_to(path)): sha(file) for file in sorted(path.rglob("*")) if file.is_file()}
         entry = {"files_sha256": files, "lock": (path / "build-lock.log").read_text().splitlines()}
         if engine != "rust":
             entry["revision"] = (path / "revision").read_text().strip()
             assert entry["revision"] == pins[engine]["revision"]
-            entry["archive_sha256"] = (path / "archive.sha256").read_text().strip()
+            entry["archive_sha256"] = recorded_sha(path / "archive.sha256")
             entry["card_sources"] = (path / "card-sources.sha256").read_text().splitlines()
-            entry["adapter_sha256"] = (path / "adapter.sha256").read_text().strip()
+            entry["adapter_sha256"] = recorded_sha(path / "adapter.sha256")
             assert entry["adapter_sha256"] == sha(Path(__file__).parent / engine / "MagicAiNegationAdventureTest.java")
             entry["junit"] = junit(path / "junit.xml")
             assert entry["junit"]["tests"] == len(spec["windows"])
@@ -215,7 +220,7 @@ def main():
     receipt["project_revision"] = only(revisions)
     rust = runs["rust"]
     verify_log = (rust / "verify.log").read_text()
-    receipt["rust_verifier_sha256"] = (rust / "verifier.sha256").read_text().strip()
+    receipt["rust_verifier_sha256"] = recorded_sha(rust / "verifier.sha256")
 
     raw = {}
     windows = {}

@@ -70,6 +70,10 @@ The [pitch-color evidence](../../docs/coverage/q02/card11-pitch-color/REPORT.md)
 covers color indicators, devoid and Painter's Servant in the caster's hand,
 including payment rejection after the continuous color effect ends.
 
+The [Adventure evidence](../../docs/coverage/q02/card11-adventure/REPORT.md)
+covers the paid Foulmire Knight cast after Profane Insight resolves and the
+absence of that permission when Force counters the same printed Adventure.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

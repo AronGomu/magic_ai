@@ -72,3 +72,12 @@ faces, including transformed casts, copies and off-zone resets. This increments
 the generic face acceptance within the supported model. The original companion
 comparisons, qualification and unsupported face branches retain their prior
 dispositions.
+
+## Adventure casting handoff
+
+The [printed Adventure comparison](../../docs/coverage/q02/card11-adventure/REPORT.md)
+exercises alternative spell characteristics on the stack and restores the
+normal card on departure. It uses the same cost projection as the supported
+Siege transformed cast and grants exile permission through Adventure
+resolution. The Belenon and Gideon originals and unsupported double-faced
+card branches remain open.

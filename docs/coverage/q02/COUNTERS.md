@@ -117,6 +117,10 @@ Vision's color indicator, Mist Intruder's devoid and Painter's Servant adding
 blue to cards in hand. The Disenchant window checks that the same candidates
 lose eligibility once Painter leaves.
 
+The [CARD11 Adventure packet](card11-adventure/REPORT.md) compares the
+permission to cast Foulmire Knight after Profane Insight resolves with its
+unavailability after Force counters and exiles the Adventure.
+
 The historical ordinary seed-17 match lives under
 `artifacts/q02-alternate-seat-two-UfKVb9`. Its recording SHA-256 is
 `97b25c5e4be854178ab6b4be9531f651dd41d0271a90f68825aef5e43bfa98fe`.
@@ -186,7 +190,8 @@ For the development match, run
 - **CARD11.** Effect-specific costs and counter-event interactions remain
   open. The [pitch-color packet](card11-pitch-color/REPORT.md#remaining-checks)
   records the scope of the color evidence and the open gates inherited from
-  the printed cost and exile packet.
+  the printed cost and exile packet. The [Adventure comparison](card11-adventure/REPORT.md)
+  covers the printed resolution permission. Flashback and commander routing remain open.
   Review the retained native identity and resource differences from the stack
   targeting packet. Broader decision parity and production qualification are
   pending.

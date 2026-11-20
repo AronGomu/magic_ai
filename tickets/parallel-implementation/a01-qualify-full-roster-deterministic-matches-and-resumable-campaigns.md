@@ -21,6 +21,10 @@ Execution lane: Integration. Status: proposed; implementation and qualification 
 - [R02 — Verify controlled choices and intermediate states for a complete Izzet interaction](r02-verify-controlled-choices-and-intermediate-states-for-a-complete-izzet-interaction.md)
 - [B02 — Recover featured-match campaigns with qualified deck admission](b02-recover-featured-match-campaigns-with-qualified-deck-admission.md)
 
+The [CARD11 Adventure comparison](../../docs/coverage/q02/card11-adventure/REPORT.md)
+adds evidence for one upstream interaction in both Session seat orders.
+Roster and campaign acceptance remain open.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 

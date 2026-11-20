@@ -54,6 +54,46 @@ qualification remain open. Earlier evidence packets retain their original
 source and verifier fingerprints. [Counterspell ledger](../COUNTERS.md)
 · [Face identity receipt](../../../m03d/FACE_IDENTITY.md)
 
+## Validation
+
+Both Rust seat orders and pinned Forge and XMage agree at ten shared
+checkpoints on the two casting branches, including characteristics,
+Force's target checks, available exile casts, mana paid, hand and library
+sizes, life, and zone destinations. The native adapters use the first
+seat as the Adventure caster. Forge gives the spell a stack instance
+while retaining its card timestamp on entry to the stack. XMage uses
+separate IDs for the Adventure component and the stack spell. The raw
+packet keeps the native IDs and both Rust observations.
+
+The four schema-60 Rust recordings end in a game outcome and cover 98
+checkpoints, including the funded Adventure announcement. The raw decision
+traces keep 22 rejected actions alongside the accepted records. A fresh
+build reproduced all four recordings byte for byte. The scoped Rust
+suites pass 666 tests, including the completed M02 full-match replay.
+The standalone verifier reexecutes all four recordings. Formatting and
+workspace Clippy pass with warnings denied, including the desktop UI build.
+[Session cases](../../../../crates/mtg-runner/src/session/q02_negation_adventure.rs)
+
+Five unchanged XMage `AdventureCardsTest` originals pass. They check
+normal casting after resolution, the prohibition on recasting the
+Adventure through that permission, countering with Counterspell, copy
+cessation, and permission for the caster of an opponent-owned card.
+The Foulmire Knight and Force windows are project-authored comparisons.
+
+The frozen Dauthi catalogue fingerprint assertion fails on baseline
+`c85608c2` and implementation `6960121b`. Both runs report the observed
+hash `d8909d43bda3cef938121afa932b1dad396e239fc9ccf42990d2b98fd71834ff`
+against the expected
+`64a1bcf902fea448cbbd01b5f33acbcd4b3912d3fe07a6376eead432c6387c36`.
+The receipt run skips this assertion and runs the other Dauthi tests.
+[Baseline log](../../../../artifacts/q02-card11-adventure/baseline-dauthi-fingerprint/test.log)
+· [Implementation log](../../../../artifacts/q02-card11-adventure/sealed/rust/runner-tests.log)
+
+The receipt binds the inputs, build logs, recorded engine revisions and
+source hashes. The uncompressed run outputs are under
+`artifacts/q02-card11-adventure/sealed`. [Comparison](comparison.json)
+· [Raw packet](raw.json.gz) · [Validation receipt](receipt.json)
+
 ## Reproduction
 
 ```sh
@@ -65,7 +105,10 @@ python3 tools/card11-adventure/compare.py "$out/rust" "$out/forge" "$out/xmage" 
 ```
 
 The runners hold the exclusive Git-common `magic-ai-serial-build.lock` and
-use isolated offline trees. They unset desktop display and session sockets.
+use isolated offline trees. `CARD11_ADVENTURE_REFERENCE_DEPS` can point to
+the directory containing the pinned reference clones, Maven cache and
+toolchain. The default is `.tmp` in the primary checkout.
+The runners unset desktop display and session sockets.
 Java uses headless AWT and in-process decisions. Desktop UI compilation is
 headless. Validation uses no graphical workspace, host input or focus change.
 [Test focus policy](../../../TEST_FOCUS_POLICY.md)
