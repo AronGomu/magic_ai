@@ -363,11 +363,23 @@ fn named_search_excludes_only_the_library_and_checks_the_searchers_permission() 
             cards: 2,
         },
     );
+    archive_rule(
+        &mut defs,
+        "Archive Keeper",
+        StaticAbility::ChooseOpponentLibrarySearch,
+    );
     for actor in SEATS {
-        for (restriction, limited) in [(GATE, false), ("Archive Seal", true)] {
+        for (restriction, limited, transfer) in [
+            (GATE, false, true),
+            ("Archive Seal", true, false),
+            ("Archive Seal", true, true),
+        ] {
             let owner = actor.opponent();
+            let chooser = if limited && transfer { owner } else { actor };
             let mut case = fixture(
-                format!("collect duplicates from permitted zones limited={limited}"),
+                format!(
+                    "collect duplicates from permitted zones limited={limited} transfer={transfer}"
+                ),
                 actor,
                 vec![
                     object("Collect Duplicates", actor, Zone::Hand),
@@ -378,6 +390,11 @@ fn named_search_excludes_only_the_library_and_checks_the_searchers_permission() 
                     object("Mountain", owner, Zone::Library),
                     object("Island", actor, Zone::Library),
                     object("Collect Duplicates", owner, Zone::Library),
+                    object(
+                        "Archive Keeper",
+                        if transfer { owner } else { actor },
+                        Zone::Battlefield,
+                    ),
                 ],
                 vec![0; if limited { 1 } else { 2 }],
             );
@@ -397,7 +414,7 @@ fn named_search_excludes_only_the_library_and_checks_the_searchers_permission() 
                 cards,
                 candidates,
                 ..
-            }) = game.resolution_prompt(actor).unwrap()
+            }) = game.resolution_prompt(chooser).unwrap()
             else {
                 panic!("hand and graveyard should still be searchable");
             };
@@ -417,18 +434,22 @@ fn named_search_excludes_only_the_library_and_checks_the_searchers_permission() 
                 cards.iter().map(|c| c.id).collect::<Vec<_>>(),
                 expected_cards
             );
-            assert_eq!(game.resolution_prompt(owner), Err(Error::Priority));
+            assert_eq!(
+                game.resolution_prompt(chooser.opponent()),
+                Err(Error::Priority)
+            );
             let choose = |cards| Action::Resolve {
                 choice: ResolutionChoice::ExileNamed { cards },
             };
-            rejected(&mut game, owner, &choose(vec![Id(3)]));
-            rejected(&mut game, actor, &choose(vec![Id(4), Id(8)]));
+            rejected(&mut game, chooser.opponent(), &choose(vec![Id(3)]));
+            rejected(&mut game, chooser, &choose(vec![Id(4), Id(8)]));
             let (selection, shuffled) = if limited {
                 (vec![Id(4), Id(5)], vec![Id(8), Id(6)])
             } else {
-                rejected(&mut game, actor, &choose(vec![Id(4), Id(5)]));
+                rejected(&mut game, chooser, &choose(vec![Id(4), Id(5)]));
                 (vec![Id(4)], vec![Id(6), Id(8), Id(5)])
             };
+            assert_eq!(game.decision_actor(), Some(chooser));
             act(&mut game, &mut case, choose(selection));
             assert_eq!(library(&game, owner), shuffled);
             assert_eq!(library(&game, actor), [Id(7)]);

@@ -210,5 +210,7 @@ The engine can route a fetch or search-then-top decision to the opponent
 while preserving the original player's search limit, library, shuffle and
 destination. Headless fixtures verify both seats, reject submissions by the
 original player and picks outside the permitted window, and replay the
-accepted decisions. Mixed-zone search control and native comparison of the
-transferred decision remain open.
+accepted decisions. Named exile also transfers its combined choice when
+the library search is allowed. If the library search is prohibited, the
+original caster still chooses from the hand and graveyard. Both-seat
+replay checks cover these branches. Native comparison remains open.

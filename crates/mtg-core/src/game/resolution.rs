@@ -670,7 +670,8 @@ impl<'a> Game<'a> {
                 armies: armies.clone(),
             },
             Pending::SearchNameAndExile { player, name } => {
-                let limit = library_search::limit(self.definitions, &self.snapshot, actor);
+                let limit =
+                    library_search::limit(self.definitions, &self.snapshot, r.spell.controller);
                 let cards = named_search::cards(&self.snapshot, *player, limit);
                 ResolutionPrompt::SearchNameAndExile {
                     actor,
@@ -1122,6 +1123,10 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::SearchNameAndExile { player, name }) => {
                 s.turn.as_ref().ok_or(Error::Timing)?;
+                if library_search::limit(defs, s, actor) != 0 {
+                    s.resolving.as_mut().unwrap().search_chooser =
+                        library_search::chooser(defs, s, actor);
+                }
                 Some(Pending::SearchNameAndExile { player, name })
             }
             Some(Instruction::EnterPermanent) => {
@@ -1535,7 +1540,7 @@ pub(super) fn choose(
         }
         (Pending::SearchNameAndExile { player, name }, ResolutionChoice::ExileNamed { cards }) => {
             let (player, name) = (*player, name.clone());
-            let limit = library_search::limit(defs, s, actor);
+            let limit = library_search::limit(defs, s, r.spell.controller);
             named_search::choose(defs, s, player, &name, cards, limit)?;
         }
         (Pending::NameCard { source }, ResolutionChoice::NameCard { name }) => {
