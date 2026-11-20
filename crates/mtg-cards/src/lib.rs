@@ -178,7 +178,10 @@ impl Deck {
                     if card.implementation != Implementation::Validated {
                         errors.push(format!("{name}: implementation is not validated"));
                     }
-                    if let Some(id) = &card.oracle_id {
+                    if let Some(id) = card.oracle_id.as_deref()
+                        && !id.is_empty()
+                        && id.trim() == id
+                    {
                         let entry = identities.entry(id).or_insert((0, card));
                         if entry.1.copy_limit != card.copy_limit {
                             errors.push(format!(
@@ -187,7 +190,7 @@ impl Deck {
                         }
                         entry.0 += u64::from(*count);
                     } else {
-                        errors.push(format!("{name}: Oracle identity missing"));
+                        errors.push(format!("{name}: Oracle identity missing or malformed"));
                     }
                 }
             }
@@ -298,6 +301,29 @@ mod tests {
         let d = Deck::parse("60 Mountain").unwrap();
         assert!(d.validate_for_play(&Catalog::default()).is_err());
     }
+    #[test]
+    fn blank_or_padded_catalog_identity_cannot_admit_a_deck() {
+        let deck = Deck::parse("60 Mountain").unwrap();
+        for id in ["", " ", " mountain", "mountain "] {
+            let catalog = Catalog {
+                cards: BTreeMap::from([(
+                    "Mountain".into(),
+                    Card {
+                        oracle_id: Some(id.into()),
+                        legacy_legal: Some(true),
+                        copy_limit: None,
+                        implementation: Implementation::Validated,
+                    },
+                )]),
+            };
+            let error = deck.validate_for_play(&catalog).unwrap_err().to_string();
+            assert!(
+                error.contains("Oracle identity missing or malformed"),
+                "{error}"
+            );
+        }
+    }
+
     #[test]
     fn aliases_share_copy_limit() {
         let card = Card {
