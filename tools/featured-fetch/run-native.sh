@@ -4,9 +4,10 @@ test_class=MagicAiFeaturedFetchTest
 case "${1:-}" in
     --prohibition) test_class=MagicAiForbiddenFetchTest; shift ;;
     --window) test_class=MagicAiSearchWindowTest; shift ;;
+    --transfer) test_class=MagicAiSearchTransferTest; shift ;;
 esac
 if (( $# < 2 )); then
-    printf 'Usage: %s [--prohibition|--window] FRESH_OUTPUT xmage|forge [xmage|forge]\n' "$0" >&2
+    printf 'Usage: %s [--prohibition|--window|--transfer] FRESH_OUTPUT xmage|forge [xmage|forge]\n' "$0" >&2
     exit 2
 fi
 cd "$(git rev-parse --show-toplevel)"
@@ -28,10 +29,15 @@ if [[ "$test_class" == MagicAiForbiddenFetchTest ]]; then
     cp fixtures/featured-fetch/prohibition.json "$out/prohibition.json"
     extra_fixture=(-Dmagicai.prohibition="$out/prohibition.json")
     sha256sum "$out/prohibition.json" >"$out/prohibition.sha256"
-elif [[ "$test_class" == MagicAiSearchWindowTest ]]; then
+elif [[ "$test_class" == MagicAiSearchWindowTest || "$test_class" == MagicAiSearchTransferTest ]]; then
     cp fixtures/featured-fetch/search-window.json "$out/search-window.json"
     extra_fixture=(-Dmagicai.window="$out/search-window.json")
     sha256sum "$out/search-window.json" >"$out/search-window.sha256"
+fi
+if [[ "$test_class" == MagicAiSearchTransferTest ]]; then
+    cp fixtures/featured-fetch/search-transfer.json "$out/search-transfer.json"
+    extra_fixture+=("-Dmagicai.transfer=$out/search-transfer.json")
+    sha256sum "$out/search-transfer.json" >"$out/search-transfer.sha256"
 fi
 for engine in "${@:2}"; do
     case "$engine" in

@@ -1,0 +1,149 @@
+{
+  "scope": "Project-authored transferred search choice with a top-four window and the ordinary five featured fetch abilities",
+  "base": "a44d9b5f0021b5e9ec4b94c7d2cf8f11a817ec03",
+  "artifact_root": "/home/aron/Projects/Magic_AI/artifacts/q02-fetch-transfer-XWemkX",
+  "source_inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "fixtures/featured-fetch/search.json": "d8803b3a36444165bd44ec90ce4c9ed41a4d58a2ff3609efeec2dfe90c6e18e6",
+    "fixtures/featured-fetch/search-window.json": "29276d62b36f3083067b47dd0ec45dc61f8c8b97878d1e5c27305cf198ad7d25",
+    "fixtures/featured-fetch/search-transfer.json": "0255238f2622ad2efde072223be3b1824d48c1a64b8b5c24100562f1741188e7",
+    "crates/mtg-runner/tests/featured_fetch.rs": "d9690b63b6951704b95c74c9631f1fdfc2bd8151f2a26b6aad67034ac0573005",
+    "crates/mtg-runner/tests/common/featured_fetch_window.rs": "9010a05b3e254229fb936f5c2fe0fde8a6b42d5133f6921a6a7cf6a3f962f95f",
+    "tools/featured-fetch/run-native.sh": "9e424c579105d99c70e0cf7287b98cf647ae4556973e9b6e006a49ec1d0ecfa6",
+    "tools/featured-fetch/compare.py": "64f0d654fec34cf7c734c9f82445ba4a3f6716710892b25d01cf0148b8e65795",
+    "tools/featured-fetch/compare-transfer.py": "fc57fcfa651c74baa814dccb4e4ee3bab85e2c64a74f2fd57da75b23b865d861",
+    "tools/featured-fetch/xmage/MagicAiSearchTransferTest.java": "834e72f80b63d0c509b44f6455bcc66e060e4224995884ad23b1cf0baaa8642f",
+    "tools/featured-fetch/forge/MagicAiSearchTransferTest.java": "5ff22cdc5e78a68a3ccdda261499fb4a2bbae4fab945ebc74e3425d76eb99c8c"
+  },
+  "historical_receipts_sha256": {
+    "docs/featured-fetch/receipt.json": "418d4337d2d17a126dbb5057cf42fb02e8c50bd05f11a261f71bd153341551fa",
+    "docs/featured-fetch/search-prohibition-native/receipt.json": "7b3d03fc244895f7b625aecd019cfeb117a07ebe62042f7bc471c005efd7983a",
+    "docs/featured-fetch/search-window-native/receipt.json": "3c9198fdee415a765838d4641f91e4ab2155821b2fb3b6f2d536b3bc0ceb964e"
+  },
+  "artifact_manifest": {
+    "path": "artifacts.sha256",
+    "files": 176,
+    "sha256": "fb66e062baa48859e06c86771ab1fbdba0f5074d9b918692cd8f9e6bbbb9f75e"
+  },
+  "isolation": {
+    "lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "lock_reacquisition_exit": 0,
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "native": "Fresh Git archives, private offline Maven caches and JVM homes, java.awt.headless=true",
+    "rust": "Private copied Cargo registry and target, offline locked build",
+    "desktop_display_workspace_or_input_used": false
+  },
+  "toolchains": {
+    "java": "openjdk version \"27\" 2026-09-15",
+    "maven": "3.9.11",
+    "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "native": {
+    "xmage": {
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "initial_attempt": {
+        "directory": "xmage",
+        "maven_exit": 1,
+        "disposition": "Adapter used Java local-variable type inference under release 8."
+      },
+      "final_attempt": {
+        "directory": "xmage-java8",
+        "maven_exit": 0,
+        "suite": {
+          "tests": 15,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "forge": {
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "initial_attempt": {
+        "directory": "forge",
+        "maven_exit": 1,
+        "disposition": "Adapter used List.getFirst under release 17."
+      },
+      "final_attempt": {
+        "directory": "forge-java17",
+        "maven_exit": 0,
+        "suite": {
+          "tests": 15,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      }
+    }
+  },
+  "rust": {
+    "tests": {
+      "featured_fetch": 15,
+      "m05_mechanics": 5
+    },
+    "test_exit": 0,
+    "transfer_recordings_verified": 30,
+    "searcher_seats": [
+      "One",
+      "Two"
+    ],
+    "clippy_exit": 0
+  },
+  "comparison": {
+    "artifact": "comparison.json",
+    "sha256": "6dd90f05bf4fd36ba3a87c681aee8e6473292bdb895e34225558383e86d38f23",
+    "exit": 0,
+    "cases": {
+      "CARD02-choose": {},
+      "CARD02-decline": {},
+      "CARD02-deep-only": {},
+      "CARD09-choose": {},
+      "CARD09-decline": {},
+      "CARD09-deep-only": {},
+      "CARD19-choose": {},
+      "CARD19-decline": {},
+      "CARD19-deep-only": {},
+      "CARD21-choose": {},
+      "CARD21-decline": {},
+      "CARD21-deep-only": {},
+      "CARD26-choose": {},
+      "CARD26-decline": {},
+      "CARD26-deep-only": {}
+    },
+    "native_searcher_seat": "One",
+    "retained_callback_differences": {
+      "xmage": "Searcher orders the search-event replacements. Opponent confirms the transfer before receiving the card payload.",
+      "forge": "Opponent controller receives the card payload with the searcher as the in-game decider. Only decline with eligible cards requests cancellation confirmation.",
+      "rust": "Typed prompt offers only candidates to the opponent. The engine accepts the explicit decline in one action."
+    },
+    "mutation_check": {
+      "case": "CARD09-decline",
+      "engine": "forge",
+      "mutations": [
+        "wrong chooser",
+        "deep card in reveal",
+        "reversed final library"
+      ],
+      "exit": 1,
+      "artifact": "negative-comparison.json"
+    },
+    "historical_comparisons_reverified": [
+      "unrestricted",
+      "prohibited",
+      "finite window"
+    ]
+  },
+  "format_shell_syntax_and_diff_checks_passed": true,
+  "full_ticket_closed": false,
+  "card_or_matchup_qualification_credit": 0,
+  "upstream_original_execution_or_translation_credit": 0
+}
