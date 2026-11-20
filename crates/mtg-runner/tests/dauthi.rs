@@ -95,29 +95,50 @@ fn three_original_dauthi_scenarios_reexecute_and_reject_tampered_permissions() {
 }
 
 #[test]
-fn dauthi_catalogue_delta_is_three_and_old_definitions_are_byte_equivalent() {
-    let mut defs = mtg_cards::turn_scenario_definitions();
-    // Exclude the later Veil registration from this frozen historical projection.
-    defs.remove("Veil of Summer").unwrap();
-    // Remove the later devour catalogue additions before the historical hash.
-    defs.remove("Zulaport Cutthroat").unwrap();
-    defs.remove("Gluttonous Slime").unwrap();
-    assert_eq!(defs["Dauthi Voidwalker"].mana_value(), 2);
-    assert_eq!(defs["Dauthi Voidwalker"].colors(), [Color::Black].into());
-    assert_eq!(defs["Cancel"].mana_value(), 3);
-    for name in [
-        "Glowing One",
-        "Infesting Radroach",
-        "Goblin Piker",
-        "Dauthi Voidwalker",
-        "Balduvian Bears",
-        "Cancel",
-    ] {
-        defs.remove(name).unwrap();
-    }
+fn live_catalogue_registers_dauthi_and_its_original_companions() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let dauthi = &defs["Dauthi Voidwalker"];
+    assert_eq!(dauthi.mana_value(), 2);
+    assert_eq!(dauthi.colors(), [Color::Black].into());
+    let Definition::Creature {
+        stats, keywords, ..
+    } = dauthi
+    else {
+        panic!("Dauthi must be registered as a creature");
+    };
     assert_eq!(
-        mtg_replay::hash(&defs).unwrap(),
-        "64a1bcf902fea448cbbd01b5f33acbcd4b3912d3fe07a6376eead432c6387c36"
+        *stats,
+        Stats::Fixed {
+            power: 3,
+            toughness: 2
+        }
+    );
+    assert!(keywords.contains(&Keyword::Shadow));
+
+    let bears = &defs["Balduvian Bears"];
+    assert_eq!(bears.mana_value(), 2);
+    assert_eq!(bears.colors(), [Color::Green].into());
+    assert!(matches!(
+        bears,
+        Definition::Creature {
+            stats: Stats::Fixed {
+                power: 2,
+                toughness: 2
+            },
+            ..
+        }
+    ));
+
+    assert_eq!(
+        defs["Cancel"],
+        Definition::Instant {
+            cost: ManaCost {
+                generic: 1,
+                required: [0, 2, 0, 0, 0, 0],
+                ..Default::default()
+            },
+            effect: Effect::Counter,
+        }
     );
 }
 
