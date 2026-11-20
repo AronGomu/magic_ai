@@ -25,6 +25,19 @@ The [CARD11 Adventure comparison](../../docs/coverage/q02/card11-adventure/REPOR
 adds evidence for one upstream interaction in both Session seat orders.
 Roster and campaign acceptance remain open.
 
+## Registry coverage checkpoint
+
+A source audit at `c85608c2` found definitions for 75 of the 745 frozen
+playable identities. Six of 1,595 variants had all of their main-deck and
+sideboard identities present. Nine variants were missing one identity.
+Tormod's Crypt, Grafdigger's Cage and Meltdown each account for two of those
+nine. Urza's Bauble, Fire Magic and Snow-Covered Mountain account for one each.
+
+The audit matches Oracle IDs against the source registry and measures
+definition presence. Production admission and replay qualification require
+the acceptance criteria above. The [per-variant gap audit](../../artifacts/a01-registry-gap-0vPRbn/gaps.json)
+retains the source revision and missing identities.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 
