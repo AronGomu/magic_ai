@@ -1,0 +1,310 @@
+{
+  "scope": "CARD18/M08 authored comparison of printed Mishra's Bauble across extra and skipped turns and upkeeps",
+  "baseline_commit": "1e648db26834e069c04c219f19af1ebc427df62a",
+  "baseline_crates_tree": "7e3a2fc6616a8183ace6953ae5e1753aa793b724",
+  "source_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-runner/tests/bauble_schedule.rs": "66a15ce4e3b9407c6b1bd9b3753da310f5b2606690ad2178ba116dddadaf48d2",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "fixtures/card18-m08/setup.json": "762ed58c9f87058ab763a4d809599902a715050a62cb130d8a63bc5c2c53ecbb",
+    "fixtures/card18-m08/comparison.json": "50921c49f1067d4620c24aed910749281470d7902e358f90abfb689fad087823",
+    "tools/card18-m08/compare.py": "1caa544686ce9943260cf44a03f3930ee349fbe9717e498e4dcdcc4e81861ac7",
+    "tools/card18-m08/run-native.sh": "e0257babc6ca457fa874e954ad1ff3e10bce087300a61fb8a3227e778865b08a",
+    "tools/card18-m08/forge/MagicAiBaubleScheduleTest.java": "006b43e7e117261009aa43ab682fe616f53c5b77de51a170b3f5648edbd2693c",
+    "tools/card18-m08/xmage/MagicAiBaubleScheduleTest.java": "6f43547b79cb1f914ea1e3159f96cd5202bf316e96544ea4a6504647f823e385"
+  },
+  "oracle_card_ids": {
+    "Disenchant": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+    "Eon Hub": "84342991-b925-4064-a88f-b6d60fd931e7",
+    "Meditate": "f79f84c9-2023-4348-863b-a3b4bc382904",
+    "Mishra's Bauble": "63afc3d1-7653-476e-838f-fc18d4a62a21",
+    "Paradox Haze": "daff0e7b-08f2-435f-97b9-9b000e94ffa8",
+    "Time Walk": "d0209d3f-3f7e-4fd5-bce5-10bce6f29c86"
+  },
+  "rules": [
+    "500.7",
+    "500.9",
+    "500.11",
+    "503.1",
+    "503.1a",
+    "603.7a",
+    "603.7b",
+    "603.7e",
+    "614.10",
+    "614.10a"
+  ],
+  "toolchains": {
+    "java": "openjdk version \"27\" 2026-09-15",
+    "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "isolation": {
+    "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "concurrent_acquisition_exit": 1,
+    "post_release_acquisition_exit": 0,
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "native": "Fresh archived pins, AWT headless, per-run JVM homes and offline Maven cache copies",
+    "rust": "Offline locked Cargo, isolated target and one build job",
+    "host_focus_workspace_or_input_used": false
+  },
+  "native_artifact_directory": "/home/aron/.t3/worktrees/Magic_AI/t3-b69ddb57-5d8ce26a638ba50e/artifacts/card18-m08-native-verified",
+  "native": {
+    "forge": {
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "archived_regular_files_verified": 59604,
+      "archived_content_changes": [],
+      "card_and_timing_source_sha256": {
+        "forge-gui/res/cardsfolder/m/mishras_bauble.txt": "302cf6599fe9998c4561f52b8211c3189dd8fe1dac8b3c294b93341399f23baf",
+        "forge-gui/res/cardsfolder/p/paradox_haze.txt": "1ba864b8d75710470dea855f3570c306653ed57cbab4aea1fdd7f21b25519dad",
+        "forge-gui/res/cardsfolder/e/eon_hub.txt": "232e86cdfd0ffb7777aac80139a07745601904c12699e916494bf5611f91ead8",
+        "forge-gui/res/cardsfolder/d/disenchant.txt": "a46f71802d9836b440229cb6d9eb3c9897ba058cd22e364d81bf9bb20dc0d209",
+        "forge-gui/res/cardsfolder/t/time_walk.txt": "78827f18faf31db47c8de6e95b47556b9d0cb31033a608db004351037ecc7560",
+        "forge-gui/res/cardsfolder/m/meditate.txt": "0f35818f6bd7b7bd8ae028a340d80cbcaa2e28cb733f94a57c64b4ba96348321",
+        "forge-game/src/main/java/forge/game/ability/effects/DelayedTriggerEffect.java": "5b5c554cb6022ca15ba8f13ac8b5b04da5bb42e36940979580e170c0008723ba",
+        "forge-game/src/main/java/forge/game/phase/PhaseHandler.java": "c17290fa5e970b07774f2f7d60f09790ee8627190d1df8fa002fac1d90a66e38",
+        "forge-game/src/main/java/forge/game/trigger/TriggerHandler.java": "62356b3f287486473941695c27840e826ad7e5235fdab1ea3bd67e5d66ade154"
+      },
+      "adapter_class_sha256": "7393887c68e175661336f26bf3936c5acc977a92874fc74fbc672c9a4737fc0c",
+      "junit": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_xml_sha256": "d6617551c53df851e2ef64b4d2971af34c6562d95fd518c154933e185a7b7562",
+      "maven_log_sha256": "1a9fc4733080d675c8d1237f4bf5bf97dcc1273d5df5de907aecfe5dc0148ccd",
+      "trace_sha256": {
+        "extra-upkeep": "566c4299aaf4e86d80b87dc7e6c55cd24c77cde96d3ad848b4b705ddeae43da6",
+        "skipped-upkeep": "a935ab3807cfed9565e78f263ce4e59adc0b7fef426fdef7b8eaa88151039f77",
+        "extra-turn": "59320b459ef5cd52d1b5f09dd55525aba1a5b4828ac32aed66c0c1d85c7567b2",
+        "skipped-turn": "d5115e83ae4d10f4c5008a070e5ec03b17e59465dc11b0fd33ac07fc0f67b635"
+      },
+      "repeat_trace_bytes_equal": true
+    },
+    "xmage": {
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "archived_regular_files_verified": 42479,
+      "archived_content_changes": [],
+      "card_and_timing_source_sha256": {
+        "Mage.Sets/src/mage/cards/m/MishrasBauble.java": "0161a6c97313cb1f3ec9b4b28a9449e31a5aeb1dec8aaf8b04baf76298e1a182",
+        "Mage.Sets/src/mage/cards/p/ParadoxHaze.java": "d150cbcd891e34d2dd734da0dd5f68096048b5155e753fd7c0f2b3d8a2b7e2a4",
+        "Mage.Sets/src/mage/cards/e/EonHub.java": "2786833c6107ea03c010ad2d7d258639cf40bfb7038f177ca7068fd059a2f552",
+        "Mage.Sets/src/mage/cards/d/Disenchant.java": "e362c9373fc1c7f097e974b4e5c61011f73af35ff4d10f1c365423fcc08c235f",
+        "Mage.Sets/src/mage/cards/t/TimeWalk.java": "c21319b548abf374ce1bbd2e682242ea9077b2d25c2171ca411cd3409bdb5cba",
+        "Mage.Sets/src/mage/cards/m/Meditate.java": "1580c8fe4eddcaa6a5538f2e8d006d72694ba7ec8718555a6c871eaafabb3125",
+        "Mage/src/main/java/mage/abilities/common/delayed/AtTheBeginOfNextUpkeepDelayedTriggeredAbility.java": "d30177de7183176e8108b784f1f5f5f3df1fccb04b8c37d6da509688abbad92e"
+      },
+      "adapter_class_sha256": "90e4a205532481d331b423df9d1e774fd5c52d53595e3de0c8e26e64ddb20113",
+      "junit": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_xml_sha256": "6d04c2645ad1b7a7962e490fb3d41d7a74f7ae21cd019e528a44d629de8867ef",
+      "maven_log_sha256": "639b65c266cce0ec49731f5397f322a972e0f9cb2d3f1a4f6e8559877241cf3e",
+      "trace_sha256": {
+        "extra-upkeep": "3be4beda55533d2c0300a30d97bc3b5b66b145e290bddf5a85a133bef098968f",
+        "skipped-upkeep": "ea2b182e2b4f19100926363e650bd048f0a12d83c0906d347083ef73bb8089b3",
+        "extra-turn": "355b5e6a7dee25d53c261ea65d446b50d5c7213886f417c4a6a0fdeaba7239dd",
+        "skipped-turn": "8891eb6d3e12c72deb797e5975cba1da2f93f2e18b60c1ba0eff6b8813a4a76f"
+      },
+      "repeat_trace_bytes_equal": true
+    }
+  },
+  "rust": {
+    "test_binary_sha256": "67af2ce075309126f6872f2aadfec01f552a80286314f546c01569b249ca8e58",
+    "runner_tests_passed": 7,
+    "replays_verified_both_views": 8,
+    "repeat_recordings_definitions_and_traces_byte_equal": true,
+    "m08_repeat_recordings_and_definitions_byte_equal": true,
+    "repeat_artifact_directory": "/home/aron/.t3/worktrees/Magic_AI/t3-b69ddb57-5d8ce26a638ba50e/artifacts/card18-m08-rust/repeat",
+    "recordings": {
+      "extra-upkeep-One": {
+        "physical_caster": "One",
+        "flow": "BeginningTurns",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "definition_content_hash": "ef1451fd43594495c2b0a48df31a29250dc0882b82ffa8dffc732509748e8353",
+        "definition_export_sha256": "8ecc122eed48043e7537338c7195f7c48f1263078f7953dbc87b9cf9052d3617",
+        "recording_sha256": "13226aa6aa6af4bf6d1c06e591e2d2d935f91d95fd26dc752a97b6e9ad3d0e27",
+        "trace_sha256": "0adcb07c3c895868df8b98d499108fb586f786842e95b67601fe47b481e626ea",
+        "checkpoints": 66,
+        "decisions": 65
+      },
+      "extra-upkeep-Two": {
+        "physical_caster": "Two",
+        "flow": "BeginningTurns",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "definition_content_hash": "ef1451fd43594495c2b0a48df31a29250dc0882b82ffa8dffc732509748e8353",
+        "definition_export_sha256": "8ecc122eed48043e7537338c7195f7c48f1263078f7953dbc87b9cf9052d3617",
+        "recording_sha256": "56defede757362d284ac61797f2dfcc378852433845618615d42ac62f2a12048",
+        "trace_sha256": "0adcb07c3c895868df8b98d499108fb586f786842e95b67601fe47b481e626ea",
+        "checkpoints": 66,
+        "decisions": 65
+      },
+      "skipped-upkeep-One": {
+        "physical_caster": "One",
+        "flow": "Turns",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "definition_content_hash": "4147b29bfaf4f72b96d17ae7c51518fceb1d3cb06ee1687816e25fcba8c95d72",
+        "definition_export_sha256": "a2b9c85ffbbdf646e8d58baf16b37c2f9dc719c1157afa30686eaa2d12a3c9fa",
+        "recording_sha256": "d4a932cfb69b94a6705525197ccfd80eec57f0fffbb7e1a12ab882aaa8c22220",
+        "trace_sha256": "52a6a4cba6249813edf9e5289744b358ba1a396c3ca4eb55f456d09f55fea45b",
+        "checkpoints": 59,
+        "decisions": 58
+      },
+      "skipped-upkeep-Two": {
+        "physical_caster": "Two",
+        "flow": "Turns",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "definition_content_hash": "69685e5270e93341b75e3d9812c474c79cb8b1dde75569607fcc3d14a55aeac4",
+        "definition_export_sha256": "114a54a71af187ceee4ed3125367cf5a097e2a90ba12bb6922b2117e7232f3b8",
+        "recording_sha256": "23b65d33b45951bff74240ce8d96c1b17ddd709ea2d732851e4848e8acbd41f2",
+        "trace_sha256": "52a6a4cba6249813edf9e5289744b358ba1a396c3ca4eb55f456d09f55fea45b",
+        "checkpoints": 59,
+        "decisions": 58
+      },
+      "extra-turn-One": {
+        "physical_caster": "One",
+        "flow": "BeginningTurns",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "definition_content_hash": "af7ab95f9af3e327b6fe65ba04788e0883c9baf49aa239646c72955d8af0dd4e",
+        "definition_export_sha256": "59e0088e963c420c2992f9ddb86c6cbab63a1ec87ac12fb8ce19c468bcae9c6e",
+        "recording_sha256": "b093503a504b286a3ea7c8297de6500d3d84dbc3f7f8c491cbe958ab2d9a41b2",
+        "trace_sha256": "076596ee933b8b37cd38a737a26a441aab7d67afb620ddf96290daafd2d8af44",
+        "checkpoints": 65,
+        "decisions": 64
+      },
+      "extra-turn-Two": {
+        "physical_caster": "Two",
+        "flow": "BeginningTurns",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "definition_content_hash": "a4eedd3705c63f24b958a4477565d5ae330e134cb90242b8a9cfe503a3999ebf",
+        "definition_export_sha256": "87376aab809dc7a9c5866a325a009a09aeb6eed6058248807c26044ccca1993b",
+        "recording_sha256": "4d427969bbb8db053aea50ae4fbe09146ff1f6cb56b6238180c4e2e9ae0c57d7",
+        "trace_sha256": "076596ee933b8b37cd38a737a26a441aab7d67afb620ddf96290daafd2d8af44",
+        "checkpoints": 65,
+        "decisions": 64
+      },
+      "skipped-turn-One": {
+        "physical_caster": "One",
+        "flow": "BeginningTurns",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "definition_content_hash": "8b49e0c49b9a1b5cfba6cdcf61a220f9eca899e148bb5c11e6402f99441b7254",
+        "definition_export_sha256": "0c139013c7cc27008c6cfa29c31d6c6c53f98661ddab66c4a21f1b8beb0b04dd",
+        "recording_sha256": "fab62708837344ef6628d895c1d623c8f1c7d4502d0e264e860fd1072b877829",
+        "trace_sha256": "e2885c72a183e29f325a99139b9e7581e3aa1da49a30165e49e79e44459d3679",
+        "checkpoints": 67,
+        "decisions": 66
+      },
+      "skipped-turn-Two": {
+        "physical_caster": "Two",
+        "flow": "BeginningTurns",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "definition_content_hash": "13209c5a7a9f90a60f9b47fe9566bd5e87bf4a470878b9c665cf66b712cb465e",
+        "definition_export_sha256": "70a59e756d3603da9c4162b4282990a47cb8d8f795a99dadd79fa80863f9a8a8",
+        "recording_sha256": "2b0f5241649695c13ae6f75f136a3521402f8bb547be9f19093bce1538b22504",
+        "trace_sha256": "e2885c72a183e29f325a99139b9e7581e3aa1da49a30165e49e79e44459d3679",
+        "checkpoints": 67,
+        "decisions": 66
+      }
+    }
+  },
+  "comparison": {
+    "path": "fixtures/card18-m08/comparison.json",
+    "regenerated_sha256": "50921c49f1067d4620c24aed910749281470d7902e358f90abfb689fad087823",
+    "failed_mutation_log_sha256": "e433ed79c21d3d36d0f591dc42b05cc18fefdbe35ef400b5bd2837e473360215",
+    "failed_mutation": "Injected a Bauble stack entry into Forge turn three after Eon Hub removal. Comparison exited 1.",
+    "retained": {
+      "extra-upkeep": "XMage stacks in turn two's second upkeep. Forge and Rust stack in turn three.",
+      "skipped-upkeep": "Forge never stacks through turn four. XMage and Rust stack in turn three after the skipped turn-two upkeep."
+    },
+    "unsupported_rust": {
+      "extra-upkeep": "Printed Paradox Haze enchanted-player first-upkeep detection and repetition. Test substitutes one bounded ExtraUpkeep cast in turn two.",
+      "skipped-upkeep": "Printed Eon Hub continuous replacement and Disenchant removal. Test substitutes one SkipNextUpkeep scheduling effect on Two.",
+      "scheduling_cards": "Time Walk and Meditate use test-local definitions with the caster seat bound by setup."
+    }
+  },
+  "ordinary_upkeep_preservation": {
+    "unchanged_tracked_sha256": {
+      "crates/mtg-runner/tests/m08_turn_schedule.rs": "885f5077f217a4cc18962821277af13a81011f1138ec9105b7e3bde78f9f13f7",
+      "crates/mtg-runner/tests/private_library.rs": "129c4d203265d4179c78c6559f6c96595084d6eb1b4fc385bd8cb225ffeca1c1",
+      "docs/card04-card22/VALIDATION.md": "5b8853b87dc600160975a22153ee6b8d91b801b2ea39eaaf10bd0febe03dac25",
+      "docs/card04-card22/bauble-upkeep-receipt.json": "5871bba01d869bb2ddf93dc388c737b1b7e474266edd94cd5867b00a806c0622",
+      "fixtures/card04-card22/bauble-after-cantrips.json": "c2b291e12b31f2b691f4764b7c9604ced2d70e16d05e344aca6a1aa1bb7edcc5",
+      "fixtures/card04-card22/bauble-upkeep.json": "9a036b1a10f0ad4522f17c5eb25012d2771666b9b15081a68d47894505be4d93",
+      "tools/card04-card22/compare-bauble-upkeep.py": "5adb38355a8fb3b04386f54b9e7a4e2cae965056b25428091169b027af4d7622"
+    },
+    "fresh_artifact_directory": "/home/aron/.t3/worktrees/Magic_AI/t3-b69ddb57-5d8ce26a638ba50e/artifacts/card18-m08-rust/ordinary-upkeep",
+    "regenerated_sha256_matches_previous_receipt": {
+      "bauble-after-cantrips-keep-One.rules.json": "2e1697ba67b17383028a80a096ec6dd947cab5c5893bb5294f4208cad83fbe85",
+      "bauble-after-cantrips-keep-One.trace.json": "9cf4ae4aa187be93b2a53378bebec8aaecb2be8ef4822b6cde43c30f19e9c091",
+      "bauble-after-cantrips-keep-Two.rules.json": "8f90c47f85e91a3982e8f00b4f49aadb69cac1e0c5ec9d48677acfd3dcaee033",
+      "bauble-after-cantrips-keep-Two.trace.json": "9cf4ae4aa187be93b2a53378bebec8aaecb2be8ef4822b6cde43c30f19e9c091",
+      "bauble-after-cantrips-shuffle-One.rules.json": "8bcff6e26ceb6b393a56bb50081590b1ac308efa4537d3d38cf57bb7473d61c9",
+      "bauble-after-cantrips-shuffle-One.trace.json": "41dfd8c07d389bb98bcd0682208d6427be9cd45f252bf6b105789ea579a8eef3",
+      "bauble-after-cantrips-shuffle-Two.rules.json": "e1794d5b223214811e07c46758eaed115dc2151abbf8d9a2d1092cbeef46353f",
+      "bauble-after-cantrips-shuffle-Two.trace.json": "41dfd8c07d389bb98bcd0682208d6427be9cd45f252bf6b105789ea579a8eef3"
+    }
+  },
+  "failed_harness_attempts": {
+    "raw/attempts/forge-aura-accessor.log.gz": "Corrected adapter to use the pinned Forge player-attachment accessor.",
+    "raw/attempts/xmage-language-level.log.gz": "Changed adapter syntax to Java 8 for the pinned XMage test module.",
+    "raw/attempts/xmage-java8-io.log.gz": "Changed fixture I/O to the Java 8 API.",
+    "raw/attempts/rust-private-prompt.log.gz": "Asserted the engine priority error for the opponent's request."
+  },
+  "qualification_promoted": false,
+  "retained_raw_sha256": {
+    "raw/attempts/forge-aura-accessor.log.gz": "6c7154c812bdfc6db18d41d8f025deee112f76f9c29016dfb0c510db3d70b78d",
+    "raw/attempts/rust-private-prompt.log.gz": "867e90a71024950ec9399eea8c6bd9246e5a811a9598323d213c2dac9d9e1ae3",
+    "raw/attempts/xmage-java8-io.log.gz": "a43f1cc4f4b9f4e4e4f0320a674d63640ef457ca1e7bf50f2a7b6012870216bd",
+    "raw/attempts/xmage-language-level.log.gz": "9f1af1eaac364f015b97a859c681e32cb61e2eb4bbfe69e3ce4724797089a6fe",
+    "raw/forge/extra-turn.json.gz": "c852d100b5458c7b9e58b21658f21dece15defcf0402ba9b31438adb8df1bb76",
+    "raw/forge/extra-upkeep.json.gz": "760b0eaf98e97878184964d4955ce7923242c13eb7cdd8748f09a5103ff1fb54",
+    "raw/forge/junit.xml.gz": "076e1b94964684dd18f4a98e7da71e0ade8af5a2dfbd0482958f40b579c7fd4a",
+    "raw/forge/skipped-turn.json.gz": "d923e01821e523829ce58fead40cc22ef83c89805900ddb0b0cd117934ec06b5",
+    "raw/forge/skipped-upkeep.json.gz": "1a078faea1c69c1219b35b66d37f4a1a10434e94de535f01d3f37ac2756de4be",
+    "raw/rust/extra-turn-One.json.gz": "6dc458a3a8ab8416787da7656c0b136685edd539844b24e6b7fc90bf535b52e2",
+    "raw/rust/extra-turn-One.replay.json.gz": "753978e71caf87f9eaddb3a53133739e9c8a354d2edf075a9df1fed907a67e46",
+    "raw/rust/extra-turn-Two.json.gz": "6dc458a3a8ab8416787da7656c0b136685edd539844b24e6b7fc90bf535b52e2",
+    "raw/rust/extra-turn-Two.replay.json.gz": "812db6e7038890557a1ddcdf43bc80b65745f7c9f86cede7bfe46102482c610d",
+    "raw/rust/extra-upkeep-One.json.gz": "a5110ce6a6ac3b9dece143fdafe0ba52367c0b1f91189f6d107c677ad64cb603",
+    "raw/rust/extra-upkeep-One.replay.json.gz": "1d239a40411c3ab8d59b0225b95773ca5dc22e66c11f1d74b211b60a7d7d2a5f",
+    "raw/rust/extra-upkeep-Two.json.gz": "a5110ce6a6ac3b9dece143fdafe0ba52367c0b1f91189f6d107c677ad64cb603",
+    "raw/rust/extra-upkeep-Two.replay.json.gz": "f6e37d616d325223bc5b7c2c18425e5b0fc12b487724b977c1553bc35d025526",
+    "raw/rust/skipped-turn-One.json.gz": "ae431719027f5e8073b0c4ae892c9ee706f4e0c3c5c59af9cf1a8b234ecfdded",
+    "raw/rust/skipped-turn-One.replay.json.gz": "b0a51fd626d6d8a7b1d40c45b228f1e919e8d51626b801d5541e367977a5c8ee",
+    "raw/rust/skipped-turn-Two.json.gz": "ae431719027f5e8073b0c4ae892c9ee706f4e0c3c5c59af9cf1a8b234ecfdded",
+    "raw/rust/skipped-turn-Two.replay.json.gz": "424083a942612d602e98833caa2600c6771356878045567f097b08305e454472",
+    "raw/rust/skipped-upkeep-One.json.gz": "9a0c9c085a4b9b503a3e2e4cc23347922830da3c58732eeaadad019b717f98c2",
+    "raw/rust/skipped-upkeep-One.replay.json.gz": "24d124d24287bc9f36bc79ed03a751a25bb05aa7b4ec4678196429f15ec20636",
+    "raw/rust/skipped-upkeep-Two.json.gz": "9a0c9c085a4b9b503a3e2e4cc23347922830da3c58732eeaadad019b717f98c2",
+    "raw/rust/skipped-upkeep-Two.replay.json.gz": "47f73c0f1739152fc1fd629bd59ba9ab215f77f463eca0346458a2515156c572",
+    "raw/rust/verified.log.gz": "f59d1af5f1cda14fa622e01cfc029d6985f32c56a406a1d727cacd9851ca5ac0",
+    "raw/xmage/extra-turn.json.gz": "bc9cc8eb8585c25d419449caf3312584a8bcffd627b1c556d6606816abbaf834",
+    "raw/xmage/extra-upkeep.json.gz": "53f58c956df9183594805cb1c2d6e13fe283be7823ecea88a98135084643c6ef",
+    "raw/xmage/junit.xml.gz": "00e227a257e25352f772170dfc63aecc361a995c3a0eece3a001cd7149148a3c",
+    "raw/xmage/skipped-turn.json.gz": "7112ebe0f781d9363e6bcd82373ee7942d0d69a9966e81cd7e80ce9ea250bcf2",
+    "raw/xmage/skipped-upkeep.json.gz": "383d2ef0c08249dc550f75fbcc9bc0d6494087c28fcfa8b44dc213a817f5c34a"
+  }
+}

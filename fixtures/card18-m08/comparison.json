@@ -1,0 +1,862 @@
+{
+  "extra-turn": {
+    "comparisons": {
+      "forge vs rust-One": {
+        "differences": {},
+        "fields": "all common fields",
+        "through_turn": 4
+      },
+      "forge vs xmage": {
+        "differences": {},
+        "fields": "all common fields",
+        "through_turn": 4
+      },
+      "xmage vs rust-One": {
+        "differences": {},
+        "fields": "all common fields",
+        "through_turn": 4
+      }
+    },
+    "observed": {
+      "forge": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_1_begin",
+        "final_caster_hand": [
+          "Forest",
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "rust-One": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_1_begin",
+        "final_caster_hand": [
+          "Forest",
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "rust-Two": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_1_begin",
+        "final_caster_hand": [
+          "Forest",
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "xmage": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_1_begin",
+        "final_caster_hand": [
+          "Forest",
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "extra-upkeep": {
+    "comparisons": {
+      "forge vs rust-One": {
+        "differences": {},
+        "fields": "timing, Bauble stack and libraries",
+        "through_turn": 3
+      },
+      "forge vs xmage": {
+        "differences": {
+          "/points/turn_2_draw/players/One/hand": {
+            "left": [],
+            "right": [
+              "Mountain"
+            ]
+          },
+          "/points/turn_2_draw/players/One/library": {
+            "left": [
+              "Mountain",
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_2_end/players/One/hand": {
+            "left": [],
+            "right": [
+              "Mountain"
+            ]
+          },
+          "/points/turn_2_end/players/One/library": {
+            "left": [
+              "Mountain",
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_2_main/players/One/hand": {
+            "left": [],
+            "right": [
+              "Mountain"
+            ]
+          },
+          "/points/turn_2_main/players/One/library": {
+            "left": [
+              "Mountain",
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_2_upkeep_2_begin/stack": {
+            "left": [],
+            "right": [
+              {
+                "controller": "One",
+                "kind": "draw",
+                "source": "Mishra's Bauble"
+              }
+            ]
+          },
+          "/points/turn_2_upkeep_2_end/players/One/hand": {
+            "left": [],
+            "right": [
+              "Mountain"
+            ]
+          },
+          "/points/turn_2_upkeep_2_end/players/One/library": {
+            "left": [
+              "Mountain",
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_3_upkeep_1_begin/players/One/hand": {
+            "left": [],
+            "right": [
+              "Mountain"
+            ]
+          },
+          "/points/turn_3_upkeep_1_begin/players/One/library": {
+            "left": [
+              "Mountain",
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_3_upkeep_1_begin/stack": {
+            "left": [
+              {
+                "controller": "One",
+                "kind": "draw",
+                "source": "Mishra's Bauble"
+              }
+            ],
+            "right": []
+          }
+        },
+        "fields": "all common fields",
+        "through_turn": 4
+      },
+      "xmage vs rust-One": {
+        "differences": {
+          "/points/turn_2_draw/pending_bauble": {
+            "left": false,
+            "right": true
+          },
+          "/points/turn_2_draw/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Mountain",
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_2_end/pending_bauble": {
+            "left": false,
+            "right": true
+          },
+          "/points/turn_2_end/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Mountain",
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_2_main/pending_bauble": {
+            "left": false,
+            "right": true
+          },
+          "/points/turn_2_main/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Mountain",
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_2_upkeep_2_begin/pending_bauble": {
+            "left": false,
+            "right": true
+          },
+          "/points/turn_2_upkeep_2_begin/stack": {
+            "left": [
+              {
+                "controller": "One",
+                "kind": "draw",
+                "source": "Mishra's Bauble"
+              }
+            ],
+            "right": []
+          },
+          "/points/turn_2_upkeep_2_end/pending_bauble": {
+            "left": false,
+            "right": true
+          },
+          "/points/turn_2_upkeep_2_end/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Mountain",
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_3_upkeep_1_begin/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Mountain",
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_3_upkeep_1_begin/stack": {
+            "left": [],
+            "right": [
+              {
+                "controller": "One",
+                "kind": "draw",
+                "source": "Mishra's Bauble"
+              }
+            ]
+          }
+        },
+        "fields": "timing, Bauble stack and libraries",
+        "through_turn": 3
+      }
+    },
+    "observed": {
+      "forge": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_3_upkeep_1_begin",
+        "final_caster_hand": [
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "rust-One": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_3_upkeep_1_begin",
+        "final_caster_hand": [
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "rust-Two": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_3_upkeep_1_begin",
+        "final_caster_hand": [
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "xmage": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_2_begin",
+        "final_caster_hand": [
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          2,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "skipped-turn": {
+    "comparisons": {
+      "forge vs rust-One": {
+        "differences": {},
+        "fields": "all common fields",
+        "through_turn": 4
+      },
+      "forge vs xmage": {
+        "differences": {},
+        "fields": "all common fields",
+        "through_turn": 4
+      },
+      "xmage vs rust-One": {
+        "differences": {},
+        "fields": "all common fields",
+        "through_turn": 4
+      }
+    },
+    "observed": {
+      "forge": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_1_begin",
+        "final_caster_hand": [
+          "Forest",
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "rust-One": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_1_begin",
+        "final_caster_hand": [
+          "Forest",
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "rust-Two": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_1_begin",
+        "final_caster_hand": [
+          "Forest",
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "xmage": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_2_upkeep_1_begin",
+        "final_caster_hand": [
+          "Forest",
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "skipped-upkeep": {
+    "comparisons": {
+      "forge vs rust-One": {
+        "differences": {
+          "/points/turn_3_draw/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_3_end/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_3_main/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_3_upkeep_1_begin/stack": {
+            "left": [],
+            "right": [
+              {
+                "controller": "One",
+                "kind": "draw",
+                "source": "Mishra's Bauble"
+              }
+            ]
+          },
+          "/points/turn_3_upkeep_1_end/players/One/library": {
+            "left": [
+              "Mountain",
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_4_draw/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_4_main/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_4_upkeep_1_begin/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_4_upkeep_1_end/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          }
+        },
+        "fields": "timing, Bauble stack and libraries",
+        "through_turn": 4
+      },
+      "forge vs xmage": {
+        "differences": {
+          "/points/turn_3_draw/players/One/hand": {
+            "left": [
+              "Mountain"
+            ],
+            "right": [
+              "Island",
+              "Mountain"
+            ]
+          },
+          "/points/turn_3_draw/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_3_end/players/One/hand": {
+            "left": [
+              "Mountain"
+            ],
+            "right": [
+              "Island",
+              "Mountain"
+            ]
+          },
+          "/points/turn_3_end/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_3_main/players/One/hand": {
+            "left": [
+              "Mountain"
+            ],
+            "right": [
+              "Island",
+              "Mountain"
+            ]
+          },
+          "/points/turn_3_main/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_3_upkeep_1_begin/stack": {
+            "left": [],
+            "right": [
+              {
+                "controller": "One",
+                "kind": "draw",
+                "source": "Mishra's Bauble"
+              }
+            ]
+          },
+          "/points/turn_3_upkeep_1_end/players/One/hand": {
+            "left": [],
+            "right": [
+              "Mountain"
+            ]
+          },
+          "/points/turn_3_upkeep_1_end/players/One/library": {
+            "left": [
+              "Mountain",
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_4_draw/players/One/hand": {
+            "left": [
+              "Mountain"
+            ],
+            "right": [
+              "Island",
+              "Mountain"
+            ]
+          },
+          "/points/turn_4_draw/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_4_main/players/One/hand": {
+            "left": [
+              "Mountain"
+            ],
+            "right": [
+              "Island",
+              "Mountain"
+            ]
+          },
+          "/points/turn_4_main/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_4_upkeep_1_begin/players/One/hand": {
+            "left": [
+              "Mountain"
+            ],
+            "right": [
+              "Island",
+              "Mountain"
+            ]
+          },
+          "/points/turn_4_upkeep_1_begin/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          },
+          "/points/turn_4_upkeep_1_end/players/One/hand": {
+            "left": [
+              "Mountain"
+            ],
+            "right": [
+              "Island",
+              "Mountain"
+            ]
+          },
+          "/points/turn_4_upkeep_1_end/players/One/library": {
+            "left": [
+              "Island",
+              "Forest",
+              "Plains",
+              "Swamp"
+            ],
+            "right": [
+              "Forest",
+              "Plains",
+              "Swamp"
+            ]
+          }
+        },
+        "fields": "all common fields",
+        "through_turn": 4
+      },
+      "xmage vs rust-One": {
+        "differences": {},
+        "fields": "timing, Bauble stack and libraries",
+        "through_turn": 4
+      }
+    },
+    "observed": {
+      "forge": {
+        "bauble_card": null,
+        "bauble_trigger": null,
+        "final_caster_hand": [
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "rust-One": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_3_upkeep_1_begin",
+        "final_caster_hand": [
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "rust-Two": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_3_upkeep_1_begin",
+        "final_caster_hand": [
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "xmage": {
+        "bauble_card": "Mountain",
+        "bauble_trigger": "turn_3_upkeep_1_begin",
+        "final_caster_hand": [
+          "Island",
+          "Mountain"
+        ],
+        "upkeeps_by_turn": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    }
+  }
+}
