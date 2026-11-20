@@ -256,6 +256,12 @@ impl TurnPolicy {
                     card: candidates.first().copied(),
                 }
             }
+            ResolutionPrompt::RevealAndKeep { candidates, .. } => {
+                budget.spend(candidates.len() as u64)?;
+                ResolutionChoice::RevealAndKeep {
+                    card: candidates.first().copied(),
+                }
+            }
             ResolutionPrompt::PayMana {
                 cost,
                 available,

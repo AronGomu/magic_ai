@@ -177,6 +177,7 @@ impl Definition {
         matches!(
             self,
             Self::ManaLand { .. }
+                | Self::UtilityLand { .. }
                 | Self::TypedLand { .. }
                 | Self::TriggeredLand { .. }
                 | Self::FetchLand { .. }
@@ -267,6 +268,7 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
         | Definition::Artifact { .. } => [CardType::Artifact].into(),
         Definition::BasicLand { .. }
         | Definition::ManaLand { .. }
+        | Definition::UtilityLand { .. }
         | Definition::TypedLand { .. }
         | Definition::TriggeredLand { .. }
         | Definition::FetchLand { .. }

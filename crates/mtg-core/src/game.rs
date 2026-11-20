@@ -83,7 +83,9 @@ pub use entries::{EntryController, EntryWatcher, TokenCreationReplacement};
 pub use equipment::{EquipPrompt, FortifyPrompt};
 pub use mana_payment::{ManaPaymentPrompt, ManaUse};
 mod lands;
-pub use lands::{ActivationPrompt, BasicLandType, LandActivationCost};
+pub use lands::{
+    ActivationPrompt, BasicLandType, LandActivationCost, TapAbility, TapAbilityPrompt,
+};
 mod opening;
 mod payments;
 pub use payments::HYBRID_COLORS;
@@ -291,6 +293,8 @@ pub enum Definition {
     Planeswalker {
         cost: ManaCost,
         loyalty: u16,
+        #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+        static_abilities: BTreeSet<StaticAbility>,
     },
     /// An untyped battle (not a substitute for a Siege card).
     NonSiegeBattle {
@@ -306,6 +310,13 @@ pub enum Definition {
     },
     ManaLand {
         ability: ManaAbility,
+    },
+    /// A nonbasic land with a printed mana ability and a mana-paid tap ability.
+    UtilityLand {
+        mana: Mana,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        untapped_with: Option<BTreeSet<BasicLandType>>,
+        tap_ability: TapAbility,
     },
     Enchantment {
         #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
@@ -568,6 +579,10 @@ pub struct Snapshot {
     battle_protectors: BTreeMap<ObjectId, Player>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     uncounterable_players: BTreeSet<Player>,
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    next_spell_uncounterable: BTreeSet<Player>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    revealed_cards: Vec<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     targeting_grants: Vec<TargetingGrant>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -634,6 +649,15 @@ pub struct View {
     /// Players whose controlled spells cannot be countered until cleanup.
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     pub uncounterable_players: BTreeSet<Player>,
+    /// Players whose next spell cast this turn cannot be countered.
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub next_spell_uncounterable: BTreeSet<Player>,
+    /// Stack identities protected individually, independent of their controllers.
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub uncounterable_spells: BTreeSet<ObjectId>,
+    /// Card names publicly revealed by the most recent decision.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub revealed_cards: Vec<String>,
     /// Public active targeting restrictions, including printed permanent abilities.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub targeting_restrictions: Vec<TargetingGrant>,
@@ -759,6 +783,10 @@ pub enum Action {
         source: ObjectId,
         target: Target,
     },
+    ActivateTapAbility {
+        source: ObjectId,
+        payment: [u16; 6],
+    },
     ActivateFetch {
         source: ObjectId,
     },
@@ -826,6 +854,8 @@ pub struct PriorityPrompt {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub fortify_sources: Vec<ObjectId>,
     pub artifact_ability_sources: Vec<ObjectId>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tap_ability_sources: Vec<ObjectId>,
     pub actor: Player,
     pub mana_sources: Vec<ObjectId>,
     #[serde(default)]
@@ -968,6 +998,7 @@ impl<'a> Game<'a> {
                         | Definition::Fortification { .. }
                         | Definition::Artifact { .. }
                         | Definition::ManaLand { .. }
+                        | Definition::UtilityLand { .. }
                         | Definition::TypedLand { .. }
                         | Definition::TriggeredLand { .. }
                         | Definition::FetchLand { .. }
@@ -1013,6 +1044,8 @@ impl<'a> Game<'a> {
                 targeting_grants: vec![],
                 cast_colors_this_turn: Default::default(),
                 uncounterable_players: BTreeSet::new(),
+                next_spell_uncounterable: BTreeSet::new(),
+                revealed_cards: vec![],
                 devour: None,
                 exile_play_permissions: vec![],
                 tap_unready: BTreeSet::new(),
@@ -1077,6 +1110,9 @@ impl<'a> Game<'a> {
             targeting_restrictions: targeting::visible(self.definitions, &self.snapshot),
             cast_colors_this_turn: self.snapshot.cast_colors_this_turn.clone(),
             uncounterable_players: self.snapshot.uncounterable_players.clone(),
+            next_spell_uncounterable: self.snapshot.next_spell_uncounterable.clone(),
+            uncounterable_spells: countering::protected_spells(&self.snapshot),
+            revealed_cards: self.snapshot.revealed_cards.clone(),
             exile_play_permissions: self.snapshot.exile_play_permissions.clone(),
             permanent_left_battlefield_this_turn: self
                 .snapshot
@@ -1142,6 +1178,7 @@ impl<'a> Game<'a> {
             equip_sources: vec![],
             fortify_sources: vec![],
             artifact_ability_sources: vec![],
+            tap_ability_sources: vec![],
             actor,
             mana_sources: vec![],
             fetch_sources: vec![],
@@ -1214,6 +1251,15 @@ impl<'a> Game<'a> {
             if self.mana_prompt(actor, *id).is_ok() {
                 prompt.mana_sources.push(*id);
             }
+            if matches!(
+                self.definitions[&object.card],
+                Definition::UtilityLand { .. }
+            ) && self
+                .tap_ability_prompt_for_payment(actor, *id, staged)
+                .is_ok()
+            {
+                prompt.tap_ability_sources.push(*id);
+            }
             match &self.definitions[&object.card] {
                 Definition::FetchLand { .. }
                     if lands::fetch_types(self.definitions, &self.snapshot, actor, *id).is_ok() =>
@@ -1262,6 +1308,7 @@ impl<'a> Game<'a> {
                 }
                 Definition::BasicLand { .. }
                 | Definition::ManaLand { .. }
+                | Definition::UtilityLand { .. }
                 | Definition::TypedLand { .. }
                 | Definition::TriggeredLand { .. }
                 | Definition::FetchLand { .. }
@@ -1412,6 +1459,9 @@ impl<'a> Game<'a> {
             } => sacrifice::activate(self.definitions, s, actor, *source, *sacrifice, payment)?,
             Action::ActivateLand { source, target } => {
                 lands::activate(self.definitions, s, actor, *source, *target)?
+            }
+            Action::ActivateTapAbility { source, payment } => {
+                lands::activate_tap_ability(self.definitions, s, actor, *source, payment)?
             }
             Action::ActivateFetch { source } => lands::fetch(self.definitions, s, actor, *source)?,
             Action::TapLand { source, mana } => {

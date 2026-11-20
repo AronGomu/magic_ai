@@ -39,6 +39,7 @@ pub enum Instruction {
     },
     /// A rules change for the resolving controller, including future spells/copies.
     SpellsCantBeCounteredUntilEndOfTurn,
+    NextSpellCantBeCounteredThisTurn,
     /// Fixed current objects (CR 611.2c); later entrants are not included.
     GrantTargetingRestrictionUntilEndOfTurn {
         restriction: TargetingRestriction,
@@ -192,11 +193,20 @@ pub enum Instruction {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum LookChoice {
     OrderTop,
-    Keep { count: usize },
+    Keep {
+        count: usize,
+    },
+    /// Optionally reveal one qualifying card and bottom the others at random.
+    RevealAndKeepOne {
+        excluded_types: BTreeSet<CardType>,
+    },
     Surveil,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ResolutionChoice {
+    RevealAndKeep {
+        card: Option<ObjectId>,
+    },
     DiscardCards {
         cards: Vec<ObjectId>,
     },
@@ -383,6 +393,11 @@ pub enum ResolutionPrompt {
         cards: Vec<PublicObject>,
         count: usize,
     },
+    RevealAndKeep {
+        actor: Player,
+        cards: Vec<PublicObject>,
+        candidates: Vec<ObjectId>,
+    },
     Shuffle {
         actor: Player,
     },
@@ -410,6 +425,7 @@ impl ResolutionPrompt {
             | Self::HandToTop { actor, .. }
             | Self::OrderTop { actor, .. }
             | Self::Keep { actor, .. }
+            | Self::RevealAndKeep { actor, .. }
             | Self::Shuffle { actor } => *actor,
         }
     }
@@ -791,6 +807,18 @@ impl<'a> Game<'a> {
             },
             Pending::Look {
                 cards,
+                choice: LookChoice::RevealAndKeepOne { excluded_types },
+            } => ResolutionPrompt::RevealAndKeep {
+                actor,
+                cards: cards.iter().map(public).collect(),
+                candidates: cards
+                    .iter()
+                    .copied()
+                    .filter(|id| can_keep(self.definitions, &self.snapshot, *id, excluded_types))
+                    .collect(),
+            },
+            Pending::Look {
+                cards,
                 choice: LookChoice::Surveil,
             } => ResolutionPrompt::Surveil {
                 actor,
@@ -1045,6 +1073,10 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::SpellsCantBeCounteredUntilEndOfTurn) => {
                 countering::grant_until_cleanup(s, actor);
+                None
+            }
+            Some(Instruction::NextSpellCantBeCounteredThisTurn) => {
+                countering::grant_next_spell(s, actor);
                 None
             }
             Some(Instruction::AddPlayerCounters {
@@ -1475,6 +1507,16 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
 fn unique(ids: &[ObjectId]) -> BTreeSet<ObjectId> {
     ids.iter().copied().collect()
 }
+
+fn can_keep(
+    defs: &Definitions,
+    s: &Snapshot,
+    id: ObjectId,
+    excluded_types: &BTreeSet<CardType>,
+) -> bool {
+    continuous::types(defs, &s.state, id).is_disjoint(excluded_types)
+}
+
 pub(super) fn choose(
     defs: &Definitions,
     s: &mut Snapshot,
@@ -1752,6 +1794,30 @@ pub(super) fn choose(
         (
             Pending::Look {
                 cards,
+                choice: LookChoice::RevealAndKeepOne { excluded_types },
+            },
+            ResolutionChoice::RevealAndKeep { card },
+        ) => {
+            if let Some(id) = card
+                && (!cards.contains(id) || !can_keep(defs, s, *id, excluded_types))
+            {
+                return Err(Error::Choice);
+            }
+            let library = &mut s.turn.as_mut().unwrap().libraries[actor.index()];
+            let mut bottom: Vec<_> = library
+                .drain(..cards.len())
+                .filter(|id| Some(*id) != *card)
+                .collect();
+            if let Some(id) = card {
+                s.revealed_cards.push(s.state.objects[id].card.clone());
+                zones::move_object(defs, s, *id, Zone::Hand)?;
+            }
+            shuffle_cards(s.game_random.as_mut(), &mut bottom)?;
+            s.turn.as_mut().unwrap().libraries[actor.index()].extend(bottom);
+        }
+        (
+            Pending::Look {
+                cards,
                 choice: LookChoice::Surveil,
             },
             ResolutionChoice::Surveil { graveyard, top },
@@ -1785,16 +1851,18 @@ pub(super) fn choose(
 
 pub(super) fn shuffle_library(s: &mut Snapshot, actor: Player) -> Result<(), Error> {
     let library = &mut s.turn.as_mut().ok_or(Error::Timing)?.libraries[actor.index()];
-    let library = library.make_contiguous();
-    for i in (1..library.len()).rev() {
-        let random = s
-            .game_random
-            .as_mut()
+    shuffle_cards(s.game_random.as_mut(), library.make_contiguous())
+}
+
+fn shuffle_cards(mut random: Option<&mut RandomTape>, cards: &mut [ObjectId]) -> Result<(), Error> {
+    for i in (1..cards.len()).rev() {
+        let random = random
+            .as_deref_mut()
             .ok_or_else(|| Error::Random("no tape supplied".into()))?;
         let j = random
             .choose((i + 1) as u64)
             .map_err(|e| Error::Random(e.into()))? as usize;
-        library.swap(i, j);
+        cards.swap(i, j);
     }
     Ok(())
 }

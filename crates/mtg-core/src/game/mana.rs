@@ -51,7 +51,9 @@ impl Definition {
         let choices = match self {
             Self::ManaLand { ability } => return Some(ability.clone()),
             Self::Artifact { mana_ability, .. } => return mana_ability.clone(),
-            Self::BasicLand { mana } | Self::ActivatedLand { mana, .. } => vec![*mana],
+            Self::BasicLand { mana }
+            | Self::ActivatedLand { mana, .. }
+            | Self::UtilityLand { mana, .. } => vec![*mana],
             Self::TypedLand { types } | Self::TriggeredLand { types, .. } => {
                 types.iter().map(|t| t.mana()).collect()
             }

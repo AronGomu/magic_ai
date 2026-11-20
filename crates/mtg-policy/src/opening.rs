@@ -25,6 +25,7 @@ impl LandCountPolicy {
                         def,
                         Definition::BasicLand { .. }
                             | Definition::ManaLand { .. }
+                            | Definition::UtilityLand { .. }
                             | Definition::TypedLand { .. }
                             | Definition::TriggeredLand { .. }
                             | Definition::FetchLand { .. }

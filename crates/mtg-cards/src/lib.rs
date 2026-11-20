@@ -4,11 +4,13 @@ mod combat_family;
 mod damage_family;
 mod graveyard_lands_family;
 mod interaction_family;
+mod mistrise_companions;
 pub mod registration;
 mod spells_tokens_family;
 mod veil_companions;
 mod veil_family;
 pub use cantrip_family::cantrip_family;
+pub use mistrise_companions::mistrise_original_definitions;
 pub use veil_companions::veil_original_definitions;
 pub use veil_family::veil_family;
 

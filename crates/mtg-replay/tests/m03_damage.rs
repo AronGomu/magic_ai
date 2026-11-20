@@ -9,6 +9,7 @@ fn m03_replays_public_loyalty_defense_and_rejects_counter_tampering() {
             Definition::Planeswalker {
                 cost: ManaCost::default(),
                 loyalty: 4,
+                static_abilities: Default::default(),
             },
         ),
         (

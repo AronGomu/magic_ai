@@ -1,0 +1,316 @@
+{
+  "scope": "CARD11 Mistrise Village pinned originals and practical Rust Session ports",
+  "checkout_base": "64344fcc9b5487c894d4324f5a580a250bd32904",
+  "force_of_negation_oracle_id": "ac2173f9-f223-440a-9231-fd98762bdc6f",
+  "mistrise_village_oracle_id": "339f5334-b65a-445a-a016-20e997e0b4bb",
+  "oracle_snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+  "rules_snapshot_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "sources_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-cards/src/lib.rs": "dc3b8993481e547227c73dfd6d4c4a924d830e1480dfe3b98c67245e9a2cf1e9",
+    "crates/mtg-cards/src/mistrise_companions.rs": "210f9c5c9401a5e88f24a87bbb5a3cccff947cbccf7ca408b637313ac2c30002",
+    "crates/mtg-cards/src/veil_companions.rs": "3fe989ce0d0b9545b8d7b858707da95e37e77183fa96a439c163541a11efd2ad",
+    "crates/mtg-cards/tests/m03_damage.rs": "7c6c41151f6fe81c6ed863fe2cb9460f661dbe5b9e1b12211fe2ebf2c075e476",
+    "crates/mtg-cards/tests/veil_loyalty.rs": "8c7fbfc92123669ace33020a7e2bc122868d0c17b1f04bacb200f1244ef91a51",
+    "crates/mtg-core/src/game.rs": "07d58291087de3328d59c68ca6528101e2a87106088cee3aa2b4058ba80ec354",
+    "crates/mtg-core/src/game/characteristics.rs": "770b4d01e9b700b4b8745ae54b83717f7cf7de68138e63c03ac5a885d2e5994a",
+    "crates/mtg-core/src/game/combat/tests.rs": "b7bd3d232363ecd19965cf20cda72164be431a99a3300aa5661b02d2f144d374",
+    "crates/mtg-core/src/game/countering.rs": "79aa504b5e8adf7115ab093a5618e0a6f262ff27b2c60779ee9b728bac6ca59e",
+    "crates/mtg-core/src/game/damageable/tests.rs": "3ff49a154375a9a0a11a2cedfc8f0959f82ffd8036292102b79bcc79b2430d68",
+    "crates/mtg-core/src/game/entries/replacements.rs": "aae8a174a6c8b447b4b518687359793039f097832674bb919b8c435bc4895f9f",
+    "crates/mtg-core/src/game/lands.rs": "d5d61f3ca0f5c9efbf3e16ab9e2a1afccef446144029c7e0031f6a313884d36b",
+    "crates/mtg-core/src/game/loyalty.rs": "86c99b93984836e95fe8c6c5bf790295f2dc84d4132338d16193f4dc1a9d79f6",
+    "crates/mtg-core/src/game/mana.rs": "e4c6f67cf1d4586c54c27e394d678d0b0ede297b043e044726625c3656167fa3",
+    "crates/mtg-core/src/game/mana_payment.rs": "8fd4b9d09db33736a0b4e88c5cd56264771a356fd9a94f777375dbadb5993755",
+    "crates/mtg-core/src/game/named.rs": "2ce7e79d85cae910d6ce5dfa69cb9f6585f070c64e342c921f0c586d6b2b0ae1",
+    "crates/mtg-core/src/game/opening.rs": "d15294c5aef6a388b258172345c19dc0a7f10ee75bad09b473acc2df0ea817fe",
+    "crates/mtg-core/src/game/resolution.rs": "05dbdc64611db6b0cedd4136654514aefb4f03b66d502795c70e64fd168a025e",
+    "crates/mtg-core/src/game/triggers.rs": "b62c92c562e7a20690d97ec88990047fef53109679d8df85a921007ba3856b0e",
+    "crates/mtg-core/src/game/turns.rs": "46a2e5293e867507bb255d61e25272ca0ea135b574fa66f72b6ecdacc021d0bd",
+    "crates/mtg-core/src/game/zones.rs": "442861c06c3aed0a35d2ad0ca6c793cfad8be980e36e7474b2151f57916712c8",
+    "crates/mtg-core/src/lib.rs": "7bf66a703d09a2190625b794591d43f240ad7468e46b0304465715c96ab35c66",
+    "crates/mtg-desktop/src/decisions.rs": "3c52d436ff367b177fd43ef7e97c128724a077ab7775e9e1158e59b08676ac2e",
+    "crates/mtg-desktop/src/ui.rs": "d25efcab37a1ba755dbae048bf0d7a6527646052e109866876bd21e071b90c2b",
+    "crates/mtg-policy/src/decisions.rs": "452d6b80ea69371cf2e850095e840890f6467c9c2edcaa98d3777cd21c19d4cd",
+    "crates/mtg-policy/src/opening.rs": "6ba22af3398c07dc8ee1246a98888e999c728be038d27b5bf5982f2d45a1e288",
+    "crates/mtg-policy/tests/removal.rs": "e976487a2a529a34cdb7d276f741093175a7cdf26792c8d02529044f5aad9ecd",
+    "crates/mtg-replay/src/rules.rs": "7e4a3be3f4f636d1e4e9c3069f2db656be815aa50fe3f0fac45937edebc1abd6",
+    "crates/mtg-replay/tests/m03_damage.rs": "1ab975155452b37bfa388e08646298251a874d61a1be77f3b4a4565d802ec1ae",
+    "crates/mtg-replay/tests/m05_mechanics.rs": "3718a6ebb8de42ecb511501d3ec982151970c9fa669b1231b291956f59f360fe",
+    "crates/mtg-replay/tests/m05_prevention.rs": "07a0d078fd7f9bb6e7c7164b6f9da8857c0d2876f0bffc33acec4e8b157a818a",
+    "crates/mtg-runner/examples/verify_card11_mistrise.rs": "6a133b9373d97bd734f347418651acde23e705e0d192b7dadcaa03ef33f662d8",
+    "crates/mtg-runner/src/recording.rs": "696a410ab869385240071a328ebdccaec3f6893be4e4da513651451ef3dc1cdd",
+    "crates/mtg-runner/src/session.rs": "7bfe6808ec1dda2edf9dbc9f43efbe541e89aa84dadb471cbecb452974edb1d7",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "39ca62bf4be1d1fbf6e48597624105d482c63baa5e378aa8c633abfca812a64b",
+    "crates/mtg-runner/src/session/q02_mistrise_originals.rs": "a835ad0eb5473f914a44cd09a6cb403964164f3c3a9be473fcbe161dec125491",
+    "crates/mtg-runner/tests/m09_ability_copy.rs": "dfa34c606b81cbdd4d5ac6425b379eef248b8bea289d4f5daddfffa1b4b718d6",
+    "crates/mtg-runner/tests/support/card11_mistrise.rs": "787967179a70146c0a8be975d5cc93e18710ead81b7dd80c3c14f3b9ac8d0166",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "tools/card11/run-mistrise-original.sh": "b52bea3370636cda8adda73b04926d1460cff1a100a950560d041ca768e3c830",
+    "tools/card11/run-mistrise-rust.sh": "d522190fe22dfd5edf7e05be47f0c9a0b1087872ff67b8d91a39fa9b28d3ef5a"
+  },
+  "isolation": {
+    "lock": "Git-common magic-ai-serial-build.lock",
+    "workspace_display": "headless, no desktop or compositor connection",
+    "unset_environment": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "input": "in-process scripted Session actions, XMage test choices, app-local AccessKit forms"
+  },
+  "preserved_raw_sha256": {
+    "card11-mistrise-raw/rust-recordings.tar.gz": "749631c271ee9c7c01c2e41fe250550e8f8d24b9fe2cca695177384288f5a554",
+    "card11-mistrise-raw/xmage-junit.xml.gz": "0ffcb9ba44f9241b75e1252e7a735d04721a5335bf8113ffae7583d22534936c",
+    "card11-mistrise-raw/xmage-magetest.log.gz": "4206a3197a1b216b131b2115f4886d84beecfc8672b0ee2a1be0b6ab9bdaf664"
+  },
+  "xmage": {
+    "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/q02-card11-mistrise-p4x0Kb/accepted-xmage",
+    "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+    "sources_sha256": {
+      "Mage.Tests/src/test/java/org/mage/test/cards/single/tdm/MistriseVillageTest.java": "909c8bcdad81b76edef20b416e2cb1866f1de89463d84439457a172f0322624c",
+      "Mage.Tests/RB Aggro.dck": "f0c966725bfd3eef32a8707e48becc944c1055e8f2841190e498b413f66cc894",
+      "Mage.Tests/src/test/java/org/mage/test/serverside/base/CardTestPlayerBase.java": "7aa7a03ab7123e53d1662e05c24b0a637a4a3871c96ede79b7749c1c63034d4d",
+      "Mage.Tests/src/test/java/org/mage/test/serverside/base/impl/CardTestPlayerAPIImpl.java": "bcc897723ef1b48c40837cebbc0be1a4e63c6b5e4eb6c7a57c2d259d93e54cd1",
+      "Mage/src/main/java/mage/game/GameImpl.java": "7aba04ead0ef0af12e4ffd15faec649d5c3c114a0e5e64f840f5b0c8a1989e0e",
+      "Mage.Sets/src/mage/cards/m/MistriseVillage.java": "ce78d7e82916fa14ecefb8910d84470c84b50d4b4a73f1beaea712d7e639c04f",
+      "Mage.Sets/src/mage/cards/f/ForceOfNegation.java": "ee323202e44137232d65eb7b8b741582719ce67d5a6c86ff60441b8e0c0fa82e",
+      "Mage.Sets/src/mage/cards/n/NarsetParterOfVeils.java": "6f7ee7883f2fcbc9ae98140bb471f01efcde20f17fecc8c60a8d35701f5754a8",
+      "Mage.Sets/src/mage/cards/a/AetherSpellbomb.java": "9cb765eb8f57a959617e6199cb22fab865ea4fc440c6cfb0044f458b671ed764",
+      "Mage.Sets/src/mage/cards/h/HieroglyphicIllumination.java": "d36a6e7f2271265f50fa4848641168429ccb635be3a612053235988ec811bb70",
+      "Mage.Sets/src/mage/cards/b/BearCub.java": "c6de067254922413dac0752652bb91769e8538b1bf46ef5078e676efba641df4",
+      "Mage.Sets/src/mage/cards/b/BalduvianBears.java": "79c3b13ab933b0a345fd0368d09ff2ebc5da00958b1c5b209f449c9a0122cc82",
+      "Mage.Sets/src/mage/cards/s/StockUp.java": "1baa80d4eb7da2689cd017ee5ef0d2d758c64c42a606a04174acfec99636c965",
+      "Mage.Sets/src/mage/cards/c/Counterspell.java": "05e1253b5a4615526cb35faf5ccb301b64bc277d4b6bccfa6e03cf2875116d99",
+      "LICENSE.txt": "bf696b246e52a279557d991916f7288c3dd296b9998f593c9d133c6906554ba3"
+    },
+    "source_check": "Test source equals the pinned Git blob before and after Maven.",
+    "build_lock": {
+      "acquired_utc": "2026-11-20T13:40:58Z",
+      "released_utc": "2026-11-20T13:42:21Z"
+    },
+    "java": [
+      "openjdk version \"27\" 2026-09-15",
+      "OpenJDK Runtime Environment (build 27)",
+      "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+    ],
+    "maven": [
+      "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+      "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+      "Default locale: en, platform encoding: UTF-8",
+      "OS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\""
+    ],
+    "files_sha256": {
+      "MistriseVillageTest.java": "909c8bcdad81b76edef20b416e2cb1866f1de89463d84439457a172f0322624c",
+      "archive.sha256": "f704b4ad86838dc274c0e2eea2496e6b9d190158fe17408412481f94df0d9425",
+      "build-lock.log": "4f6a0a9264032324f0dfd83c73fbf8c82ab2cf6308c3a92c0cc755a8d4614e12",
+      "command.txt": "6abdff6f0f3144b5281565a0217e629d2e2df2905563133771b05ae068ba362d",
+      "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+      "junit.xml": "0efcc2ef981d9822757776119b36873505d26303fcbcabbd72f5efbeccc642ef",
+      "magetest.log": "753c4b9ac7373e2948528954ff0d68873aabd1c075e6d1cf532216f163b14306",
+      "maven.log": "c2452d2d75bacc15f540ed2eb8d0e133b7e4671c78dcdf0bf70ec236b96e2ab1",
+      "maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+      "results.json": "259ef08e9e754a3c90fe7701c5ba812ac7b9669cc9310f9789339953ae950594",
+      "revision": "ee91268f9199bf59c5d2ed9a267e63cd13d6c2327def4132e4d985d50a9b6628",
+      "source-check.log": "4a0442cc7b74d288217011a0f64e7d14c1ef83edc5e7d14a6bb9e5cfc415cfe3"
+    },
+    "junit": {
+      "testCounter": {
+        "result": "passed",
+        "force_of_negation_exercised": false,
+        "end_step_turn": 1
+      },
+      "testCastCounterAfterCastingSpell": {
+        "result": "passed",
+        "force_of_negation_exercised": true,
+        "end_step_turn": 1
+      },
+      "testMultipleMistrise": {
+        "result": "passed",
+        "force_of_negation_exercised": true,
+        "end_step_turn": 2
+      },
+      "testMultipleMistriseNotConsecutive": {
+        "result": "passed",
+        "force_of_negation_exercised": true,
+        "end_step_turn": 1
+      },
+      "testCastingMultipleSpells": {
+        "result": "passed",
+        "force_of_negation_exercised": true,
+        "end_step_turn": 2
+      }
+    }
+  },
+  "rust": {
+    "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/q02-card11-mistrise-p4x0Kb/accepted-rust",
+    "schema": 59,
+    "engine_source_hash": "994c8e25cbe26e53981f6c94dc2bd261b4ad03231c06da9d6edd5e3d4aa992f1",
+    "definitions_content_hash": "a199a268cf603076f34b0994ba363283609c68cf3384b9503457b46e27aff328",
+    "verifier_sha256": "072ac2c3567b54bda7b32a58c6a3e4bbb022d5545a2fd53e6197d598572506b7",
+    "build_lock": {
+      "acquired_utc": "2026-11-20T13:31:55Z",
+      "released_utc": "2026-11-20T13:40:58Z"
+    },
+    "rustc": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ],
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "files_sha256": {
+      "build-lock.log": "ed0bb1840c1d08101ef57d8a34e58ab6bdafd57e0c1335b6c31a7eb1f61a9eab",
+      "build-verifier.log": "d0f09442ef00780293e34fb49f28ef2af57ff483c0460273e1d77626e3f7e0b3",
+      "card-tests.log": "a50e83abd7ee3ed3930700a2542fd97bb8eb9d96ea619ee407a71616a57d1d86",
+      "cargo.version": "592b8e1f7f709dcd433e4e4f6241fbbf25ff44631594700524c6fa0654ad3119",
+      "check.log": "1562c4c05223bf91400eb800aba7380d3739ea9c84e308245b231021a742c226",
+      "fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "headless-form-tests.log": "6b3c6b2b07edb7c18314e1b60cd8b1561ad564c9a3b471fd54d6c0b5968f06b3",
+      "library-tests.log": "0f15aac3b7a741f66457ae9009c1da966ad707829895bf49fcd680432e5f66cb",
+      "recordings.sha256": "3786d95796d0abe9d7fa719b9a4bdc42110c84194c77e18e9d2a2a9e6c662d89",
+      "replay-tests.log": "5786622c699d9f25034a0433df8fb6672d8b83a5e0c8d4648720216dd4d88c0b",
+      "runner-tests.log": "07d5e1a0f48d0683d41e4a89a39ecc1f6d123f7932b3f9e4395d4b22bf5dadaa",
+      "rustc.version": "5ceb9590041aa7c7fac067f941fef4ba7b210666dd5d363a2fa298b490f3cd5e",
+      "verifier.sha256": "9f4e62219ca2dc9b43812855393550406fd4e050288d311c5e849786a0e79e0d",
+      "verify.log": "d0cc77b12861a2b875be5596e05ec41007838be13d158b9c0f9495e4b112e35d"
+    },
+    "tests": {
+      "library-tests.log": {
+        "passed": 397,
+        "ignored": 8
+      },
+      "card-tests.log": {
+        "passed": 23,
+        "ignored": 0
+      },
+      "runner-tests.log": {
+        "passed": 14,
+        "ignored": 0
+      },
+      "replay-tests.log": {
+        "passed": 9,
+        "ignored": 0
+      },
+      "headless-form-tests.log": {
+        "passed": 12,
+        "ignored": 0
+      }
+    },
+    "recordings": {
+      "testCastCounterAfterCastingSpell-One.json": {
+        "sha256": "09cf74225667c814022f93c5592a697246a46053f00b6475215c07e49e461cf5",
+        "original_method": "testCastCounterAfterCastingSpell",
+        "force_of_negation_exercised": true,
+        "xm_a_seat_in_rust": "One",
+        "end_step_turn": 1,
+        "checkpoints": 30,
+        "standalone_verification": "passed"
+      },
+      "testCastCounterAfterCastingSpell-Two.json": {
+        "sha256": "158cfc18575c17ebf0669b5a12f98450d4cfc7e0ae27635262572eafdf4b7ca8",
+        "original_method": "testCastCounterAfterCastingSpell",
+        "force_of_negation_exercised": true,
+        "xm_a_seat_in_rust": "Two",
+        "end_step_turn": 1,
+        "checkpoints": 30,
+        "standalone_verification": "passed"
+      },
+      "testCastingMultipleSpells-One.json": {
+        "sha256": "d187313b4d8cef56a208dcf1a709aa9e3d853e5aa3f7668a39574ca9b2a061fe",
+        "original_method": "testCastingMultipleSpells",
+        "force_of_negation_exercised": true,
+        "xm_a_seat_in_rust": "One",
+        "end_step_turn": 2,
+        "checkpoints": 47,
+        "standalone_verification": "passed"
+      },
+      "testCastingMultipleSpells-Two.json": {
+        "sha256": "ba579be4693803aa889afa023f0164f042a6666b2edddeea54e8b7c512a0e556",
+        "original_method": "testCastingMultipleSpells",
+        "force_of_negation_exercised": true,
+        "xm_a_seat_in_rust": "Two",
+        "end_step_turn": 2,
+        "checkpoints": 47,
+        "standalone_verification": "passed"
+      },
+      "testCounter-One.json": {
+        "sha256": "a4ff3d9f23d194e136cbbc18820ec641e82f55a9d8bdc5a97b31253014a600c6",
+        "original_method": "testCounter",
+        "force_of_negation_exercised": false,
+        "xm_a_seat_in_rust": "One",
+        "end_step_turn": 1,
+        "checkpoints": 27,
+        "standalone_verification": "passed"
+      },
+      "testCounter-Two.json": {
+        "sha256": "aac9872d294df72d3760b99626d66f1e414a657c8ad58ad35e7575a106607bdf",
+        "original_method": "testCounter",
+        "force_of_negation_exercised": false,
+        "xm_a_seat_in_rust": "Two",
+        "end_step_turn": 1,
+        "checkpoints": 27,
+        "standalone_verification": "passed"
+      },
+      "testMultipleMistrise-One.json": {
+        "sha256": "ca5b412b7658fe0e9803253cbe904a3fad24627366f4b6dcf67e5956f14cead7",
+        "original_method": "testMultipleMistrise",
+        "force_of_negation_exercised": true,
+        "xm_a_seat_in_rust": "One",
+        "end_step_turn": 2,
+        "checkpoints": 51,
+        "standalone_verification": "passed"
+      },
+      "testMultipleMistrise-Two.json": {
+        "sha256": "cafba867e1928e22c4c35fae23158ddee36273811073064d0e09ec1fc50257b0",
+        "original_method": "testMultipleMistrise",
+        "force_of_negation_exercised": true,
+        "xm_a_seat_in_rust": "Two",
+        "end_step_turn": 2,
+        "checkpoints": 51,
+        "standalone_verification": "passed"
+      },
+      "testMultipleMistriseNotConsecutive-One.json": {
+        "sha256": "ffb34e254893a60fdafcaf0e6d09bc9b9386841531947ea64a9afa215f5b300b",
+        "original_method": "testMultipleMistriseNotConsecutive",
+        "force_of_negation_exercised": true,
+        "xm_a_seat_in_rust": "One",
+        "end_step_turn": 1,
+        "checkpoints": 36,
+        "standalone_verification": "passed"
+      },
+      "testMultipleMistriseNotConsecutive-Two.json": {
+        "sha256": "fb9a9cab9b1dd48ee2e0dc8ff84329c6a2e0df95b68ae9f842a7fa692eba6ac0",
+        "original_method": "testMultipleMistriseNotConsecutive",
+        "force_of_negation_exercised": true,
+        "xm_a_seat_in_rust": "Two",
+        "end_step_turn": 1,
+        "checkpoints": 36,
+        "standalone_verification": "passed"
+      }
+    }
+  },
+  "forge_source_review": {
+    "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "file": "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloComboTest.java",
+    "sha256": "9a286d23d81634af0e2c935caaf61b6e1638ffe768d65929d83649cb586a4b3b",
+    "method": "aWorkingOmniscienceWithAWinCardInHandIsAConfidentWin",
+    "disposition": "Q01 literal hit from the separate Living End deck, with no Force of Negation assertion in the Omniscience method"
+  },
+  "limits": [
+    "Prepared first main phase, original automatic payment's individual land taps unavailable",
+    "Narset optional confirmation and card selection represented in a single Rust prompt",
+    "The original shuffle and random bottom order permute indistinguishable Mountains; exact hidden native object order unavailable",
+    "Aether Spellbomb activations, Hieroglyphic Illumination cycling, and Narset planeswalker subtype metadata outside the exercise",
+    "Generalist strategy for the Village activation, qualified manual host play, and whole-card qualification pending"
+  ]
+}

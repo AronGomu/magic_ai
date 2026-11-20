@@ -134,6 +134,7 @@ fn names(frame: &Frame, prompt: &Prompt) -> BTreeMap<ObjectId, String> {
         | ResolutionPrompt::LookAtLibrary { cards, .. }
         | ResolutionPrompt::Surveil { cards, .. }
         | ResolutionPrompt::SearchLand { cards, .. }
+        | ResolutionPrompt::RevealAndKeep { cards, .. }
         | ResolutionPrompt::OrderTop { cards, .. }
         | ResolutionPrompt::Keep { cards, .. },
     ) = prompt
@@ -480,6 +481,9 @@ impl Form {
             Action::ActivateSacrifice { sacrifice, .. } => {
                 format!("Fund the ability sacrificing {}", name(&names, *sacrifice))
             }
+            Action::ActivateTapAbility { source, .. } => {
+                format!("Fund the ability of {}", name(&names, *source))
+            }
             Action::ResolveSiege { .. } => "Fund the transformed cast".into(),
             Action::Resolve {
                 choice: ResolutionChoice::CastCardCopy { .. },
@@ -774,6 +778,7 @@ impl Form {
                         Query::DividedDamage,
                     ),
                     ("Activate", &p.targeted_ability_sources, Query::Activation),
+                    ("Activate", &p.tap_ability_sources, Query::TapActivation),
                     (
                         "Activate",
                         &p.artifact_ability_sources,
@@ -925,6 +930,18 @@ impl Form {
                     self.target.map(|target| Action::ActivateLand {
                         source: p.source,
                         target,
+                    }),
+                )
+            }
+            Prompt::TapActivation(p) => {
+                ui.heading(format!("Activate {}", name(&names, p.source)));
+                announce_payment(
+                    ui,
+                    "Pay and tap",
+                    &p.cost,
+                    Some(Action::ActivateTapAbility {
+                        source: p.source,
+                        payment: [0; 6],
                     }),
                 )
             }
@@ -1803,6 +1820,25 @@ impl Form {
                     hand: self.selected.clone(),
                     bottom: order.clone(),
                 })
+            }
+            ResolutionPrompt::RevealAndKeep {
+                cards, candidates, ..
+            } => {
+                ui.heading("You may reveal one card and put it into your hand");
+                ui.label("Put the other cards on the bottom in random order.");
+                ui.radio_value(&mut self.target, None, "Keep no card");
+                for card in cards {
+                    ui.add_enabled_ui(candidates.contains(&card.id), |ui| {
+                        ui.radio_value(&mut self.target, Some(Target::Object(card.id)), &card.card);
+                    });
+                }
+                match self.target {
+                    None => Some(ResolutionChoice::RevealAndKeep { card: None }),
+                    Some(Target::Object(id)) if candidates.contains(&id) => {
+                        Some(ResolutionChoice::RevealAndKeep { card: Some(id) })
+                    }
+                    _ => None,
+                }
             }
             ResolutionPrompt::Shuffle { .. } => {
                 ui.heading("Shuffle your library?");

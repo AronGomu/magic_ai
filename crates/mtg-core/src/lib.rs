@@ -65,6 +65,9 @@ pub struct Object {
     pub token: bool,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub spell_copy: bool,
+    /// A rule-changing effect on this stack identity, outside its copiable values.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    spell_uncounterable: bool,
     /// A temporary card created by a copy effect, including after it is cast.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub card_copy: bool,
@@ -234,6 +237,7 @@ impl State {
                 class_level: 1,
                 token: false,
                 spell_copy: false,
+                spell_uncounterable: false,
                 card_copy: false,
                 attached_to: None,
                 temporary_stats: [0; 2],
@@ -287,6 +291,7 @@ impl State {
             }
         }
         object.zone = zone;
+        object.spell_uncounterable = false;
         object.tapped = false;
         object.class_level = 1;
         object.attached_to = None;

@@ -10,6 +10,7 @@ fn definitions() -> Definitions {
     let walker = Definition::Planeswalker {
         cost: ManaCost::default(),
         loyalty: 3,
+        static_abilities: Default::default(),
     };
     Definitions::from([
         (

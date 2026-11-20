@@ -11,6 +11,7 @@ pub fn veil_original_definitions() -> Definitions {
                 ..Default::default()
             },
             loyalty: 5,
+            static_abilities: Default::default(),
         },
     );
     d.mark_legendary("Liliana Vess").unwrap();

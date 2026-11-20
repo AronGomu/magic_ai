@@ -93,6 +93,11 @@ orders. It retains Forge's host-card timestamp difference and the native
 land-tap differences with the raw identities and standalone Rust replay
 receipt.
 
+The [CARD11 Mistrise Village originals](CARD11_MISTRISE_ORIGINALS.md) packet
+records five unchanged XMage methods, including four direct Negation cases,
+and the ten verified Rust Session ports. It also records the pinned Forge
+Omniscience candidate's applicability.
+
 The historical ordinary seed-17 match lives under
 `artifacts/q02-alternate-seat-two-UfKVb9`. Its recording SHA-256 is
 `97b25c5e4be854178ab6b4be9531f651dd41d0271a90f68825aef5e43bfa98fe`.
@@ -159,11 +164,11 @@ For the development match, run
   of the opening-hand candidate originals. Verify controller/owner
   divergence, relevant return or mana triggers and replacement
   continuations through ordinary decisions.
-- **CARD11.** Close the applicable Mistrise Village original and the other
-  original-case dispositions. Compare remaining registered Cutter/Talent
-  target branches and relevant pitch-color, cost and exile replacement/trigger
-  continuations. Review the retained native identity and resource differences
-  from the stack targeting packet.
+- **CARD11.** Compare remaining registered Cutter/Talent target branches and
+  relevant pitch-color, cost and exile replacement/trigger continuations.
+  Review the retained native identity and resource differences from the stack
+  targeting packet. Broader decision parity and production qualification are
+  pending.
 - **CARD12.** Native current-source comparisons still need staged
   {3}{U}{U}, rejected blue-pitch or life payment, protected and
   copied/colorless spell targets, and relevant replacement/trigger

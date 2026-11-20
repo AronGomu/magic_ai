@@ -8,6 +8,7 @@ fn defs() -> Definitions {
             Definition::Planeswalker {
                 cost: ManaCost::default(),
                 loyalty: 4,
+                static_abilities: Default::default(),
             },
         ),
         (

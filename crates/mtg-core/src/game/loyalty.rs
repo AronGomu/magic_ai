@@ -141,6 +141,7 @@ mod tests {
             Definition::Planeswalker {
                 cost: ManaCost::default(),
                 loyalty,
+                static_abilities: Default::default(),
             },
         )]);
         d.set_loyalty_abilities(
