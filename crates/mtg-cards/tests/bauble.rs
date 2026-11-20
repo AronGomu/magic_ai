@@ -204,6 +204,49 @@ fn empty_target_library_still_schedules_draw_and_empty_draw_loses_only_at_resolu
     assert_eq!(g.observe(A).progress, Progress::Winner(B));
 }
 #[test]
+fn two_bauble_triggers_resolve_separately_before_empty_draw_loss() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(vec![
+            object(BAUBLE, A, Zone::Battlefield),
+            object(BAUBLE, A, Zone::Battlefield),
+            object("Island", A, Zone::Library),
+        ]),
+    )
+    .unwrap();
+    for source in [Id(1), Id(2)] {
+        activate(&mut g, A, source, B);
+        pair(&mut g);
+    }
+    assert_eq!(g.observe(A).delayed_triggers.len(), 2);
+    next_upkeep(&mut g);
+    let prompt = g.trigger_prompt(A).unwrap().unwrap();
+    assert_eq!(prompt.abilities.len(), 2);
+    g.act(
+        A,
+        &Action::OrderTriggers {
+            abilities: prompt
+                .abilities
+                .iter()
+                .map(|ability| ability.object)
+                .collect(),
+        },
+    )
+    .unwrap();
+    assert_eq!(g.observe(A).stack.len(), 2);
+    pair(&mut g);
+    let after_first = g.observe(A);
+    assert_eq!(after_first.progress, Progress::Active);
+    assert_eq!(after_first.turn.unwrap().step, Step::Upkeep);
+    assert_eq!(after_first.stack.len(), 1);
+    assert_eq!(after_first.state.own_hand[0].card, "Island");
+    assert_eq!(after_first.state.library_sizes[A.index()], 0);
+    pair(&mut g);
+    assert_eq!(g.observe(A).progress, Progress::Winner(B));
+}
+
+#[test]
 fn stifle_can_counter_activation_or_delayed_draw_without_refunding_costs() {
     let defs = mtg_cards::turn_scenario_definitions();
     for delayed in [false, true] {
