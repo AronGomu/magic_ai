@@ -10,6 +10,9 @@ use serde_json::json;
 #[path = "common/library_search.rs"]
 mod library_search;
 
+#[path = "common/featured_fetch_window.rs"]
+mod search_window;
+
 #[derive(Deserialize)]
 struct Input {
     library: Vec<String>,
