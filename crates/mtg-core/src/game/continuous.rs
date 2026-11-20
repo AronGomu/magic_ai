@@ -15,6 +15,8 @@ pub enum Selection {
         color: Option<Color>,
         controller: Option<Player>,
     },
+    /// All tracked cards, spells and permanents, including cards in hidden zones.
+    AllObjects,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Duration {
@@ -92,6 +94,7 @@ pub(super) fn active(defs: &Definitions, state: &State) -> bool {
 }
 fn affected(selection: &Selection, source: ObjectId) -> Affected {
     match selection {
+        Selection::AllObjects => Affected::AllObjects,
         Selection::Object(id) => Affected::Object(*id),
         Selection::Source => Affected::Object(source),
         Selection::CreaturesYouControl => Affected::CreaturesControlledBySource,
@@ -118,6 +121,7 @@ fn selected(
     values
         .iter()
         .filter(|(id, v)| match selection {
+            Selection::AllObjects => true,
             Selection::Object(target) => **id == *target,
             Selection::Source => **id == source,
             Selection::CreaturesYouControl => {
@@ -333,6 +337,9 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
             let faces = state.faces(o);
             let def = faces.definition(defs);
             let mut abilities = BTreeSet::from(["printed".into()]);
+            if defs.has_devoid(faces.effective) {
+                abilities.insert(layers::DEVOID.into());
+            }
             if def.has_flash() {
                 abilities.insert("Flash".into());
             }
@@ -384,7 +391,7 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
                     types: def.card_types(),
                     supertypes,
                     subtypes,
-                    colors: faces.colors(defs),
+                    colors: faces.copiable_colors(defs),
                     abilities,
                     stats: match def {
                         Definition::Creature { stats, .. }
@@ -721,6 +728,7 @@ pub(super) fn visible(
     } else {
         let mut values = base(defs, state);
         for (id, v) in &mut values {
+            v.apply_devoid();
             if state.objects[id].zone == Zone::Battlefield {
                 v.stats = characteristics::creature_stats(defs, state, *id);
             }

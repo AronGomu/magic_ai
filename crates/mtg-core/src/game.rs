@@ -442,6 +442,10 @@ pub enum Definition {
     GraveyardFixture {
         types: Vec<CardType>,
     },
+    /// Characteristics only for a scenario card. It has no cast or play action.
+    CardFixture {
+        types: Vec<CardType>,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

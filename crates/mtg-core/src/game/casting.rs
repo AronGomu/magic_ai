@@ -1,7 +1,6 @@
 //! Targeted spell casting, including timing and nonmana alternative costs.
 use super::*;
-/// Printed colors of the currently supported, ordinary mana-cost definitions.
-/// Color indicators, devoid and continuous color changes need their own model.
+/// The five object colors. Colorless objects have an empty color set.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum Color {
     White,

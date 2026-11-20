@@ -1,0 +1,88 @@
+[
+  {
+    "name": "indicator",
+    "pitch": "Ancestral Vision",
+    "objects": [
+      ["Mountain", "active", "Battlefield"],
+      ["Lightning Bolt", "active", "Hand"],
+      ["Ponder", "active", "Hand"],
+      ["Force of Negation", "caster", "Hand"],
+      ["Ancestral Vision", "caster", "Hand"],
+      ["Mist Intruder", "caster", "Hand"],
+      ["Unholy Heat", "caster", "Hand"],
+      ["Ponder", "caster", "Graveyard"],
+      ["Island", "caster", "Battlefield"]
+    ]
+  },
+  {
+    "name": "devoid",
+    "pitch": null,
+    "objects": [
+      ["Mountain", "active", "Battlefield"],
+      ["Lightning Bolt", "active", "Hand"],
+      ["Ponder", "active", "Hand"],
+      ["Force of Negation", "caster", "Hand"],
+      ["Mist Intruder", "caster", "Hand"],
+      ["Unholy Heat", "caster", "Hand"],
+      ["Ponder", "caster", "Graveyard"],
+      ["Island", "caster", "Battlefield"],
+      ["Island", "caster", "Battlefield"],
+      ["Island", "caster", "Battlefield"]
+    ]
+  },
+  {
+    "name": "painter-red",
+    "pitch": "Unholy Heat",
+    "objects": [
+      ["Mountain", "active", "Battlefield"],
+      ["Mountain", "active", "Battlefield"],
+      ["Mountain", "active", "Battlefield"],
+      ["Painter's Servant", "active", "Hand"],
+      ["Lightning Bolt", "active", "Hand"],
+      ["Ponder", "active", "Hand"],
+      ["Force of Negation", "caster", "Hand"],
+      ["Unholy Heat", "caster", "Hand"],
+      ["Ponder", "caster", "Graveyard"],
+      ["Island", "caster", "Battlefield"]
+    ]
+  },
+  {
+    "name": "painter-devoid",
+    "pitch": "Mist Intruder",
+    "objects": [
+      ["Mountain", "active", "Battlefield"],
+      ["Mountain", "active", "Battlefield"],
+      ["Mountain", "active", "Battlefield"],
+      ["Painter's Servant", "active", "Hand"],
+      ["Lightning Bolt", "active", "Hand"],
+      ["Ponder", "active", "Hand"],
+      ["Force of Negation", "caster", "Hand"],
+      ["Mist Intruder", "caster", "Hand"],
+      ["Ponder", "caster", "Graveyard"],
+      ["Island", "caster", "Battlefield"]
+    ]
+  },
+  {
+    "name": "painter-departure",
+    "pitch": null,
+    "remove_painter": true,
+    "objects": [
+      ["Mountain", "active", "Battlefield"],
+      ["Mountain", "active", "Battlefield"],
+      ["Mountain", "active", "Battlefield"],
+      ["Plains", "active", "Battlefield"],
+      ["Plains", "active", "Battlefield"],
+      ["Painter's Servant", "active", "Hand"],
+      ["Disenchant", "active", "Hand"],
+      ["Lightning Bolt", "active", "Hand"],
+      ["Ponder", "active", "Hand"],
+      ["Force of Negation", "caster", "Hand"],
+      ["Mist Intruder", "caster", "Hand"],
+      ["Unholy Heat", "caster", "Hand"],
+      ["Ponder", "caster", "Graveyard"],
+      ["Island", "caster", "Battlefield"],
+      ["Island", "caster", "Battlefield"],
+      ["Island", "caster", "Battlefield"]
+    ]
+  }
+]
