@@ -24,6 +24,7 @@ struct Branch {
     first_replacement: Option<String>,
     accept_skip_in_upkeep: bool,
     through_turn_three: bool,
+    expect_upkeep_draw_loss: bool,
 }
 
 struct Script<'a> {
@@ -107,8 +108,14 @@ impl Script<'_> {
         let view = self.view(Player::One);
         let turn = self.turn();
         let snapshot = serde_json::to_value(self.game.snapshot()).unwrap();
-        assert_eq!(view.progress, Progress::Active, "{key}");
-        assert_eq!(snapshot["failed_draw"], json!([false, false]));
+        let winner = match (&view.progress, key.as_str()) {
+            (Progress::Winner(winner), "terminal") => Some(*winner),
+            (Progress::Active, name) if name != "terminal" => {
+                assert_eq!(snapshot["failed_draw"], json!([false, false]));
+                None
+            }
+            _ => panic!("unexpected progress at {key}: {:?}", view.progress),
+        };
         let players = SEATS.map(|p| {
             let state = &self.view(p).state;
             let library: Vec<_> = snapshot["turn"]["libraries"][p.index()]
@@ -193,13 +200,16 @@ impl Script<'_> {
                 other => panic!("unexpected stack ability at {key}: {other:?}"),
             })
             .collect();
-        let point = json!({"turn": turn.number, "active": turn.active, "step": turn.step,
+        let mut point = json!({"turn": turn.number, "active": turn.active, "step": turn.step,
             "players": {"One": players[0], "Two": players[1]}, "stack": stack});
+        if let Some(winner) = winner {
+            point["winner"] = json!(winner);
+        }
         self.assertions.push(Expected {
             checkpoint: self.decisions.len(),
             life: view.state.life,
             stack_size: view.stack.len(),
-            progress: Progress::Active,
+            progress: view.progress.clone(),
             step: Some(turn.step),
             creatures: None,
             hand_sizes: Some(view.state.hand_sizes),
@@ -394,7 +404,6 @@ impl Script<'_> {
 
 fn run(defs: &Definitions, mut setup: Setup, case_name: &str, branch: &Branch, caster: Player) {
     let opponent = caster.opponent();
-    let terminal_redirect = case_name == "redirect-empty-destination";
     if branch.empty_activator {
         setup
             .objects
@@ -509,6 +518,7 @@ fn run(defs: &Definitions, mut setup: Setup, case_name: &str, branch: &Branch, c
         script.order_draws(caster);
     }
     script.capture("upkeep_start");
+    let mut diagnostics = json!({});
     for (i, &drawer) in drawers.iter().enumerate() {
         let ordinal = i + 1;
         let pending = drawers.len() - ordinal;
@@ -518,12 +528,28 @@ fn run(defs: &Definitions, mut setup: Setup, case_name: &str, branch: &Branch, c
         script.replacements(branch, 2, Step::Upkeep);
         let drawn = drawer.map(|p| (p, if p == caster { "Island" } else { "Mountain" }));
         script.assert_draw(hands, drawn);
-        if terminal_redirect && ordinal == drawers.len() {
+        if branch.expect_upkeep_draw_loss && ordinal == drawers.len() {
             assert_eq!(script.view(caster).progress, Progress::Winner(caster));
-            assert_eq!(script.turn().step, Step::Upkeep);
+            assert_eq!(
+                (
+                    script.turn().number,
+                    script.turn().active,
+                    script.turn().step
+                ),
+                (2, opponent, Step::Upkeep)
+            );
             assert!(script.view(caster).stack.is_empty());
+            assert!(script.view(caster).delayed_triggers.is_empty());
             assert_eq!(script.game.decision_actor(), None);
             assert_eq!(script.view(caster).state.life, life);
+            let snapshot = serde_json::to_value(script.game.snapshot()).unwrap();
+            assert_eq!(snapshot["failed_draw"], json!(SEATS.map(|p| p == opponent)));
+            diagnostics["loss_draw_flags"] = snapshot["failed_draw"].clone();
+            diagnostics["decision_actor"] = json!(script.game.decision_actor());
+            for seat in SEATS {
+                script.reject(seat, Action::Pass, Error::Finished);
+            }
+            script.capture("terminal");
             break;
         }
         if let Some(drawer) = drawer {
@@ -552,7 +578,7 @@ fn run(defs: &Definitions, mut setup: Setup, case_name: &str, branch: &Branch, c
             script.capture(format!("after_draw_{ordinal}"));
         }
     }
-    if !terminal_redirect {
+    if !branch.expect_upkeep_draw_loss {
         let hands = SEATS.map(|p| script.hand(p));
         script.pass_pair(opponent);
         script.replacements(branch, 2, Step::Draw);
@@ -623,9 +649,10 @@ fn run(defs: &Definitions, mut setup: Setup, case_name: &str, branch: &Branch, c
     }
     if let Some(dir) = std::env::var_os("MTG_BAUBLE_DRAW_ROUTING_EVIDENCE") {
         let dir = PathBuf::from(dir);
+        diagnostics["checkpoint_indices"] = json!(script.indices);
         let trace = json!({"caster": caster, "points": script.points,
             "looks": script.looks, "replacements": script.replacements, "targets": script.targets,
-            "ordering": script.order, "diagnostics": {"checkpoint_indices": script.indices}});
+            "ordering": script.order, "diagnostics": diagnostics});
         fs::write(
             dir.join(format!("{case_name}-{caster:?}.replay.json")),
             bytes,
@@ -660,27 +687,14 @@ fn printed_draw_routing_and_observers_replay_in_both_seats() {
 #[test]
 fn bauble_redirect_to_empty_library_loses_for_the_recipient() {
     let defs = mtg_cards::turn_scenario_definitions();
-    let mut fixture: Fixture = serde_json::from_str(include_str!(
-        "../../../fixtures/card18-m08/draw-routing.json"
+    let fixture: Fixture = serde_json::from_str(include_str!(
+        "../../../fixtures/card18-m08/redirect-empty-destination.json"
     ))
     .unwrap();
-    fixture
-        .setup
-        .objects
-        .retain(|object| object.card != "Brainstorm" || object.zone != Zone::Library);
-    let mut branch = fixture.cases.remove("redirect-empty").unwrap();
-    branch.objects.push(SetupObject {
-        card: BAUBLE.into(),
-        owner: fixture.setup.active,
-        zone: Zone::Battlefield,
-    });
+    let name = "redirect-empty-destination";
+    let branch = &fixture.cases[name];
+    assert!(branch.expect_upkeep_draw_loss);
     for caster in SEATS {
-        run(
-            &defs,
-            fixture.setup.clone(),
-            "redirect-empty-destination",
-            &branch,
-            caster,
-        );
+        run(&defs, fixture.setup.clone(), name, branch, caster);
     }
 }

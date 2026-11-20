@@ -122,6 +122,10 @@ public class MagicAiBaubleDrawRoutingTest extends AITest {
         @Override
         public List<SpellAbility> chooseSpellAbilityToPlay() {
             var phase = game.getPhaseHandler();
+            if (trace.expectUpkeepDrawLoss && phase.getTurn() >= 2) {
+                assertTrue(phase.getTurn() == 2 && phase.is(PhaseType.UPKEEP) && !game.getStack().isEmpty(),
+                        "unexpected priority in the losing upkeep or afterward");
+            }
             if (phase.getTurn() == 1 && phase.is(PhaseType.MAIN1)) {
                 trace.priority(point(), announced);
                 if (actor == caster && game.getStack().isEmpty() && announced < sources.size()) {
@@ -209,6 +213,12 @@ public class MagicAiBaubleDrawRoutingTest extends AITest {
                 forced.addProperty("step", step());
                 forced.addProperty("actor", seat(actor));
                 forced.addProperty("source", names.get(0));
+                if (trace.expectUpkeepDrawLoss) {
+                    assertSame(actor, caster);
+                    assertEquals(names.get(0), THIEF);
+                    assertSame(offered.get(0).getHostCard().getController(), opponent);
+                    forced.addProperty("bauble", source(game.getStack().peekAbility()));
+                }
                 forcedReplacements.add(forced);
                 return offered.get(0);
             }
@@ -255,11 +265,29 @@ public class MagicAiBaubleDrawRoutingTest extends AITest {
         phase.devModeSet(PhaseType.MAIN1, caster);
         for (int i = 0; i < 100 && !game.isGameOver() && !trace.points.has(trace.lastPoint()); i++) {
             phase.mainLoopStep();
+            if (trace.expectUpkeepDrawLoss && trace.points.has("after_observer_1")
+                    && game.getStack().isEmpty() && !game.isGameOver()) {
+                // The next loop step checks state-based actions before offering priority.
+                assertFalse(trace.diagnostics.has("before_loss"));
+                trace.diagnostics.add("before_loss", point());
+            }
+        }
+        assertEquals(game.isGameOver(), trace.expectUpkeepDrawLoss);
+        if (trace.expectUpkeepDrawLoss) {
+            assertTrue(opponent.hasLost());
+            assertTrue(caster.hasWon());
+            JsonObject terminal = point();
+            terminal.addProperty("winner", seat(caster));
+            trace.points.add("terminal", terminal);
+            trace.diagnostics.addProperty("loss_reason", opponent.getOutcome().lossState.name());
+            trace.diagnostics.addProperty("end_reason", game.getOutcome().getWinCondition().name());
+            JsonObject draws = new JsonObject();
+            game.getRegisteredPlayers().forEach(p -> draws.addProperty(seat(p), p.getNumDrawnThisTurn()));
+            trace.diagnostics.add("draws_this_turn", draws);
         }
         trace.diagnostics.addProperty("game_over", game.isGameOver());
         trace.diagnostics.add("forced_replacement_callbacks", forcedReplacements);
         trace.write(seat(caster));
-        assertFalse(game.isGameOver());
         assertTrue(trace.points.has(trace.lastPoint()), trace.points.toString());
     }
 }

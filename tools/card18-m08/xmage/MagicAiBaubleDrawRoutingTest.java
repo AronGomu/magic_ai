@@ -50,6 +50,7 @@ public class MagicAiBaubleDrawRoutingTest extends CardTestPlayerBase {
     private final boolean mirrored;
     private final List<UUID> sources = new ArrayList<>();
     private final JsonObject pending = new JsonObject();
+    private final JsonArray redirectedAttempts = new JsonArray();
     private BaubleDrawRoutingTrace trace;
     private TestPlayer caster;
     private TestPlayer opponent;
@@ -154,6 +155,10 @@ public class MagicAiBaubleDrawRoutingTest extends CardTestPlayerBase {
     private void readPriority(Game game) {
         int turn = game.getTurnNum();
         PhaseStep step = game.getTurnStepType();
+        if (trace.expectUpkeepDrawLoss && turn >= 2) {
+            assertTrue("unexpected priority in the losing upkeep or afterward",
+                    turn == 2 && step == PhaseStep.UPKEEP && !game.getStack().isEmpty());
+        }
         if (turn == 1 && step == PhaseStep.PRECOMBAT_MAIN) {
             if (!trace.points.has("initial")) game.getState().addWatcher(new DrawCapture());
             StackObject top = game.getStack().peek();
@@ -265,6 +270,42 @@ public class MagicAiBaubleDrawRoutingTest extends CardTestPlayerBase {
             }
             return super.chooseUse(outcome, message, ability, game);
         }
+
+        @Override
+        public int drawCards(int count, Ability ability, Game game, GameEvent original) {
+            int drawn = super.drawCards(count, ability, game, original);
+            if (trace.expectUpkeepDrawLoss) {
+                assertEquals(2, game.getTurnNum());
+                assertEquals(PhaseStep.UPKEEP, game.getTurnStepType());
+                assertEquals(opponent.getId(), getId());
+                assertEquals(getId(), ability.getControllerId());
+                assertEquals(THIEF, ability.getSourceObject(game).getName());
+                assertEquals(GameEvent.EventType.DRAW_CARD, original.getType());
+                assertEquals(caster.getId(), original.getPlayerId());
+                int bauble = sources.indexOf(original.getSourceId()) + 1;
+                assertTrue(bauble > 0);
+                JsonObject attempt = new JsonObject();
+                attempt.addProperty("bauble", bauble);
+                attempt.addProperty("recipient", seat(getId()));
+                attempt.addProperty("requested", count);
+                attempt.addProperty("drawn", drawn);
+                attempt.addProperty("empty_draw", getLibrary().isEmptyDraw());
+                redirectedAttempts.add(attempt);
+            }
+            return drawn;
+        }
+
+        @Override
+        public boolean lost(Game game) {
+            if (trace.expectUpkeepDrawLoss) {
+                assertEquals(opponent.getId(), getId());
+                assertTrue(getLibrary().isEmptyDraw());
+                assertFalse(game.getPlayer(caster.getId()).getLibrary().isEmptyDraw());
+                assertFalse(trace.diagnostics.has("before_loss"));
+                trace.diagnostics.add("before_loss", point(game));
+            }
+            return super.lost(game);
+        }
     }
 
     @Override
@@ -308,8 +349,17 @@ public class MagicAiBaubleDrawRoutingTest extends CardTestPlayerBase {
         }
         trace.diagnostics.add("drawn_events", draws);
         trace.diagnostics.addProperty("game_over", currentGame.hasEnded());
+        assertEquals(trace.expectUpkeepDrawLoss, currentGame.hasEnded());
+        if (trace.expectUpkeepDrawLoss) {
+            assertResult(caster, GameResult.WON);
+            assertResult(opponent, GameResult.LOST);
+            JsonObject terminal = point(currentGame);
+            terminal.addProperty("winner", seat(caster.getId()));
+            trace.points.add("terminal", terminal);
+            trace.diagnostics.add("redirected_attempts", redirectedAttempts);
+            trace.diagnostics.addProperty("loser_has_left", currentGame.getPlayer(opponent.getId()).hasLeft());
+        }
         trace.write(seat(caster.getId()));
-        assertFalse(currentGame.hasEnded());
         assertTrue(trace.points.toString(), trace.points.has(trace.lastPoint()));
     }
 }

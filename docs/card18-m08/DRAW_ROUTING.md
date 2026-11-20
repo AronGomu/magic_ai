@@ -92,11 +92,14 @@ comparisons exercise the printed delayed-draw interaction.
 
 ## Remaining branches
 
+The follow-up comparison covers redirecting a second Bauble draw into an
+empty destination and the recipient’s loss in the same upkeep.
+[Redirected draw-loss evidence](REDIRECT_EMPTY_DESTINATION.md).
+
 - Printed cases still to compare include declining the only skip on an empty
-  library, redirecting into an empty destination that loses, and adding,
-  removing or suppressing the companions while a Bauble draw is pending.
-  Rust has separate checks for genuine empty-draw loss and for a limit
-  entering after a draw earlier in the same turn.
+  library and adding, removing or suppressing the companions while a Bauble
+  draw is pending. Rust has a separate check for a limit entering after a
+  draw earlier in the same turn.
 - Observer coverage here is one eligible Bowmasters per successful draw.
   The printed Bauble comparison still needs multiple observers on one
   event, APNAP ordering with other triggers, two successful draws in one

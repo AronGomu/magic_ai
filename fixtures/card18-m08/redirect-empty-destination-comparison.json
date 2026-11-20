@@ -1,0 +1,112 @@
+{
+  "One": {
+    "exact_pre_loss_priority_checkpoints": [
+      "activation_1",
+      "activation_2",
+      "after_draw_1",
+      "after_observer_1",
+      "initial",
+      "look_finished_1",
+      "look_finished_2",
+      "upkeep_start"
+    ],
+    "failed_draw": {
+      "bauble": 1,
+      "recipient": "Two"
+    },
+    "last_successful_draw": {
+      "bauble": 2,
+      "card": "Mountain",
+      "recipient": "Two"
+    },
+    "observer": {
+      "army_counters": [
+        1
+      ],
+      "controller": "One",
+      "damage": 1,
+      "target": "Two"
+    },
+    "terminal": {
+      "active": "Two",
+      "stack": [],
+      "step": "Upkeep",
+      "turn": 2,
+      "winner": "One"
+    },
+    "terminal_differences": {
+      "forge/xmage": {
+        "/points/terminal/players/Two/hand": {
+          "left": [
+            "Mountain"
+          ],
+          "right": []
+        }
+      },
+      "rust/forge": {},
+      "rust/xmage": {
+        "/points/terminal/players/Two/hand": {
+          "left": [
+            "Mountain"
+          ],
+          "right": []
+        }
+      }
+    }
+  },
+  "Two": {
+    "exact_pre_loss_priority_checkpoints": [
+      "activation_1",
+      "activation_2",
+      "after_draw_1",
+      "after_observer_1",
+      "initial",
+      "look_finished_1",
+      "look_finished_2",
+      "upkeep_start"
+    ],
+    "failed_draw": {
+      "bauble": 1,
+      "recipient": "One"
+    },
+    "last_successful_draw": {
+      "bauble": 2,
+      "card": "Mountain",
+      "recipient": "One"
+    },
+    "observer": {
+      "army_counters": [
+        1
+      ],
+      "controller": "Two",
+      "damage": 1,
+      "target": "One"
+    },
+    "terminal": {
+      "active": "One",
+      "stack": [],
+      "step": "Upkeep",
+      "turn": 2,
+      "winner": "Two"
+    },
+    "terminal_differences": {
+      "forge/xmage": {
+        "/points/terminal/players/One/hand": {
+          "left": [
+            "Mountain"
+          ],
+          "right": []
+        }
+      },
+      "rust/forge": {},
+      "rust/xmage": {
+        "/points/terminal/players/One/hand": {
+          "left": [
+            "Mountain"
+          ],
+          "right": []
+        }
+      }
+    }
+  }
+}

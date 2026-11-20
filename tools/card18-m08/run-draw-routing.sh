@@ -5,7 +5,19 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 out=$(realpath -m "${1:?provide a fresh output directory}")
 engine=${2:?provide rust, forge or xmage}
-test "$#" -eq 2
+test "$#" -le 3
+mode=${3:-}
+case "$mode" in
+    '')
+        fixture=fixtures/card18-m08/draw-routing.json
+        rust_test=printed_draw_routing_and_observers_replay_in_both_seats
+        ;;
+    --redirect-empty-destination)
+        fixture=fixtures/card18-m08/redirect-empty-destination.json
+        rust_test=bauble_redirect_to_empty_library_loses_for_the_recipient
+        ;;
+    *) printf 'Unknown scenario option %s\n' "$3" >&2; exit 2 ;;
+esac
 test_class=MagicAiBaubleDrawRoutingTest
 case "$engine" in
     rust) ;;
@@ -17,7 +29,6 @@ esac
 common=$(git rev-parse --path-format=absolute --git-common-dir)
 deps="$(dirname "$common")/.tmp"
 mkdir "$out" "$out/traces"
-fixture=fixtures/card18-m08/draw-routing.json
 cp "$fixture" "$out/input.json"
 git rev-parse HEAD >"$out/project.revision"
 unset DISPLAY WAYLAND_DISPLAY WAYLAND_SOCKET XAUTHORITY DBUS_SESSION_BUS_ADDRESS XDG_RUNTIME_DIR
@@ -37,7 +48,7 @@ if [[ $engine == rust ]]; then
     export CARGO_INCREMENTAL=0 MTG_BAUBLE_DRAW_ROUTING_EVIDENCE="$out/traces"
     rustc --version >"$out/rustc-version.txt"
     cargo --version >"$out/cargo-version.txt"
-    cargo test --locked --offline -j 1 -p mtg-runner --test bauble_draw_routing -- --nocapture \
+    cargo test --locked --offline -j 1 -p mtg-runner --test bauble_draw_routing -- "$rust_test" --exact --nocapture \
         >"$out/replay-tests.log" 2>&1
     cargo build --locked --offline -j 1 -p mtg-runner --bin mtg-runner >"$out/build.log" 2>&1
     runner="$CARGO_TARGET_DIR/debug/mtg-runner"
@@ -73,7 +84,7 @@ install -D -m 644 tools/card18-m08/BaubleDrawRoutingTrace.java "$source/$helper"
 status=0
 tests="$package.$test_class"
 originals=()
-if [[ $engine == xmage ]]; then
+if [[ $engine == xmage && -z $mode ]]; then
     originals=(
         'org.mage.test.cards.replacement.DrawEffectsTest'
         'org.mage.test.cards.watchers.SpiritOfTheLabyrinthTest'
