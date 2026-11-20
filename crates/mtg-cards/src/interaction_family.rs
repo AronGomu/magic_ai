@@ -50,6 +50,21 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Invoke the Winds".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 4, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                effect: Effect::GainControlOfPermanent {
+                    types: [CardType::Artifact, CardType::Creature].into(),
+                    untap: true,
+                },
+            },
+        );
+        defs.insert(
             "Disenchant".into(),
             Definition::Instant {
                 cost: ManaCost {
@@ -239,6 +254,29 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         );
         defs.set_creature_subtypes("Lazotep Reaver", ["Zombie".into(), "Beast".into()])
             .expect("Reaver is a creature");
+        defs.insert(
+            "Lazotep Plating".into(),
+            Definition::Spell {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                instructions: vec![
+                    Instruction::Amass {
+                        subtype: "Zombie".into(),
+                        amount: 1,
+                        token: "Zombie Army Token".into(),
+                    },
+                    Instruction::GrantTargetingRestrictionUntilEndOfTurn {
+                        restriction: TargetingRestriction::Hexproof,
+                        player: true,
+                        permanents: true,
+                    },
+                ],
+            },
+        );
         defs.insert(
             "Zombie Army Token".into(),
             Definition::TokenCreature {

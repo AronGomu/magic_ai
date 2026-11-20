@@ -190,6 +190,11 @@ pub enum Effect {
     },
     /// A targeted source ability; control changes preserve battlefield identity.
     GainControlOfSource,
+    /// Gain control of a battlefield permanent indefinitely. Any listed type qualifies.
+    GainControlOfPermanent {
+        types: BTreeSet<CardType>,
+        untap: bool,
+    },
     DamageThen {
         amount: u16,
         instructions: Vec<Instruction>,
@@ -1724,6 +1729,22 @@ impl<'a> Game<'a> {
                                             return Err(Error::Capacity);
                                         }
                                     }
+                                    Effect::GainControlOfPermanent { untap, .. } => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        if !control::gain_from(
+                                            s,
+                                            id,
+                                            spell.controller,
+                                            ability_source.unwrap_or(spell.object),
+                                        ) {
+                                            return Err(Error::Capacity);
+                                        }
+                                        if untap {
+                                            s.state.objects.get_mut(&id).unwrap().tapped = false;
+                                        }
+                                    }
                                     Effect::ExchangeControlOrSacrificeSource => {
                                         return Err(Error::Unsupported(
                                             "control exchange requires a source trigger".into(),
@@ -2107,6 +2128,11 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             if attachments::Kind::Fortification.recipient(definitions, s, id)),
         Effect::ChangeCharacteristics { target_type, .. } => {
             matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield && target_type.is_none_or(|t|continuous::types(definitions,&s.state,id).contains(&t))))
+        }
+        Effect::GainControlOfPermanent { types, .. } => {
+            matches!(target, Target::Object(id) if s.state.objects.get(&id)
+                .is_some_and(|o| o.zone == Zone::Battlefield)
+                && !types.is_disjoint(&continuous::types(definitions, &s.state, id)))
         }
         Effect::SearchGraveyardCardName => named_search::legal_target(definitions, s, target),
         Effect::TargetPlayerDiscard { .. }

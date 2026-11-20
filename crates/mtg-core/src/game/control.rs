@@ -6,7 +6,12 @@ use super::*;
 pub(super) fn gain(s: &mut Snapshot, id: ObjectId, controller: Player) -> bool {
     gain_from(s, id, controller, id)
 }
-fn gain_from(s: &mut Snapshot, id: ObjectId, controller: Player, source: ObjectId) -> bool {
+pub(super) fn gain_from(
+    s: &mut Snapshot,
+    id: ObjectId,
+    controller: Player,
+    source: ObjectId,
+) -> bool {
     if s.state
         .objects
         .get(&id)
@@ -124,6 +129,53 @@ mod tests {
                 .collect(),
         }
     }
+    #[test]
+    fn targeted_control_preserves_battlefield_identity_and_untaps_if_requested() {
+        let target = ObjectId(2);
+        let spell = ObjectId(4);
+        for untap in [false, true] {
+            let mut defs = defs();
+            defs.insert(
+                "control".into(),
+                Definition::TargetedSpell {
+                    cost: ManaCost::default(),
+                    timing: SpellTiming::Sorcery,
+                    effect: Effect::GainControlOfPermanent {
+                        types: [CardType::Creature].into(),
+                        untap,
+                    },
+                },
+            );
+            let mut setup = setup();
+            setup.objects.push(SetupObject {
+                card: "control".into(),
+                owner: A,
+                zone: Zone::Hand,
+            });
+            let mut game = Game::with_turns(&defs, &setup).unwrap();
+            game.snapshot.state.objects.get_mut(&target).unwrap().tapped = true;
+            game.act(
+                A,
+                &Action::Cast {
+                    spell,
+                    target: Target::Object(target),
+                    payment: [0; 6],
+                },
+            )
+            .unwrap();
+            assert!(game.snapshot.state.objects[&target].tapped);
+            game.act(A, &Action::Pass).unwrap();
+            game.act(B, &Action::Pass).unwrap();
+            let object = &game.snapshot.state.objects[&target];
+            assert_eq!(
+                (object.zone, object.owner, object.controller),
+                (Zone::Battlefield, B, A)
+            );
+            assert_eq!(object.tapped, !untap);
+            assert!(game.snapshot.tap_unready.contains(&target));
+        }
+    }
+
     #[test]
     fn exchange_preserves_identity_and_marks_but_removes_readiness_and_combat() {
         let defs = defs();

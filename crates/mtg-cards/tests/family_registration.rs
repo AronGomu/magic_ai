@@ -156,6 +156,8 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
         "Veil of Summer",
         "Disenchant",
         "Eon Hub",
+        "Invoke the Winds",
+        "Lazotep Plating",
         "Meditate",
         "Time Walk",
     ] {
