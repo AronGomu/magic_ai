@@ -5,6 +5,9 @@ in isolated reference archives. The original comparison, receipt and all 31
 raw artifacts still identify the unpatched runs. Fresh unpatched builds
 reproduced all eight sealed native traces byte-for-byte.
 
+The Rust Eon Hub follow-up uses the corrected native traces for a
+[full skipped-upkeep comparison in both seats](EON_HUB.md).
+
 - **XMage.** Bauble's delayed ability records the turn number when native
   registration calls `init` after the look resolves. It copies that number
   with the ability and accepts `UPKEEP_STEP_PRE` only once a later turn has
@@ -55,12 +58,9 @@ One's next actual upkeep after Two's skipped turn.
   library, Channeler/Bauble, and simultaneous Bauble draw regressions. The
   eight scheduling traces, recordings and serialized definitions and the
   four joined keep/shuffle traces and recordings match their previous hashes.
-- Rust uses Borrowed Morning for the extra-upkeep case and Missed Morning
-  for the skipped-upkeep case. Printed Paradox Haze's Aura attachment and
-  recurring enchanted-player first-upkeep trigger, and printed Eon Hub's
-  continuous skip of both players' upkeeps and removal by Disenchant, remain
-  unsupported as complete Rust interactions. The Rust upkeep comparisons
-  cover timing, Bauble stack entries and ordered libraries, ending at turn
+- The Rust traces for this correction used Borrowed Morning for the
+  extra-upkeep case and Missed Morning for the skipped-upkeep case. They
+  compare timing, Bauble stack entries and ordered libraries, ending at turn
   three for the Paradox Haze stand-in. Time Walk and Meditate use test-local
   definitions bound to the casting seat. CARD18 remains a controlled slice.
 

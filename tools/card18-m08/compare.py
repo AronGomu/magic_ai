@@ -170,15 +170,17 @@ def differences(left, right, path=""):
     return {path: {"left": left, "right": right}}
 
 
-def compare(forge, xmage, rust, *, corrected=False):
+def compare(forge, xmage, rust, *, corrected=False, eon_hub=False):
+    corrected = corrected or eon_hub
     report = {}
-    for case in BRANCHES:
+    for case in ("skipped-upkeep",) if eon_hub else BRANCHES:
         try:
+            rust_case = "eon-hub" if eon_hub else case
             traces = {
                 "forge": load(forge, case),
                 "xmage": load(xmage, case),
-                "rust-One": load(rust, case + "-One"),
-                "rust-Two": load(rust, case + "-Two"),
+                "rust-One": load(rust, rust_case + "-One"),
+                "rust-Two": load(rust, rust_case + "-Two"),
             }
             check(traces["rust-One"] == traces["rust-Two"], "Rust seat role projections differ")
             observed = {}
@@ -188,8 +190,11 @@ def compare(forge, xmage, rust, *, corrected=False):
                 except (KeyError, ValueError) as error:
                     raise ValueError(f"{engine}: {error}") from error
             pairs = {}
-            for a, b in (("forge", "xmage"), ("forge", "rust-One"), ("xmage", "rust-One")):
-                timing_only = b.startswith("rust") and case.endswith("upkeep")
+            engines = [("forge", "xmage"), ("forge", "rust-One"), ("xmage", "rust-One")]
+            if eon_hub:
+                engines.extend((("forge", "rust-Two"), ("xmage", "rust-Two")))
+            for a, b in engines:
+                timing_only = not eon_hub and b.startswith("rust") and case.endswith("upkeep")
                 through = 3 if timing_only and case == "extra-upkeep" else 4
                 options = dict(include_pending=a != "forge", timing_only=timing_only, through_turn=through)
                 left, right = (projection(traces[k], **options) for k in (a, b))
@@ -214,9 +219,11 @@ def main():
     parser.add_argument("rust", type=Path, help="Rust trace directory")
     parser.add_argument("output", type=Path)
     parser.add_argument("--expected", type=Path, help="verify the exact retained report")
-    parser.add_argument("--corrected", action="store_true", help="require agreement at all common checkpoints")
+    variant = parser.add_mutually_exclusive_group()
+    variant.add_argument("--corrected", action="store_true", help="require agreement at all common checkpoints")
+    variant.add_argument("--eon-hub", action="store_true", help="compare printed Rust Eon Hub with the corrected skipped-upkeep traces")
     args = parser.parse_args()
-    report = compare(args.forge, args.xmage, args.rust, corrected=args.corrected)
+    report = compare(args.forge, args.xmage, args.rust, corrected=args.corrected, eon_hub=args.eon_hub)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     if args.expected:
         check(report == json.loads(args.expected.read_text()), f"comparison changed: {args.output}")

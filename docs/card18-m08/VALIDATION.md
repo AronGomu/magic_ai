@@ -1,7 +1,8 @@
 # Mishra's Bauble across extra and skipped turns and upkeeps
 
 The pristine runs below are the baseline for the [repo-local native
-corrections and regression results](CORRECTIONS.md).
+corrections and regression results](CORRECTIONS.md) and the [printed Eon Hub
+comparison in Rust](EON_HUB.md).
 
 The [four setups](../../fixtures/card18-m08/setup.json) start with the actual
 Mishra's Bauble on the battlefield and an ordered library in each seat. The
@@ -63,17 +64,15 @@ harness advances phases directly and supplies controller responses. Its trace
 records actual triggers on the stack and the resulting draws. XMage and Rust
 also expose whether the delayed draw is pending.
 
-Rust uses the registered Bauble and test-local spell definitions. Time Walk
-and Meditate use their printed mana costs and spell timing. The fixture binds
-their player instructions to the scripted caster, and Meditate performs all
-four draws. Borrowed Morning adds one upkeep in Two's current upkeep and
-Missed Morning skips Two's next upkeep. The
-printed enchanted-player first-upkeep trigger and its repetition on turn
-four, and Eon Hub's continuous both-player replacement and removal, remain
-unsupported as Rust card interactions. The extra-upkeep Rust comparison ends
-at turn three. The upkeep comparisons with Rust use timing, Bauble stack
-entries and both ordered libraries. The full native card zones and the
-Rust fixture cards remain visible in the raw traces.
+The original Rust traces use the registered Bauble and test-local spell
+definitions. Time Walk and Meditate use their printed mana costs and spell
+timing. The fixture binds their player instructions to the scripted caster,
+and Meditate performs all four draws. Borrowed Morning adds one upkeep in
+Two's current upkeep, and Missed Morning skips Two's next upkeep. The
+extra-upkeep Rust comparison ends at turn three. The upkeep comparisons
+with Rust use timing, Bauble stack entries and both ordered libraries. The
+full native card zones and the Rust fixture cards are visible in the raw
+traces.
 
 All eight Rust recordings verified from serialized definitions and recording
 bytes. Both permitted views agreed with live play at all checkpoints. The

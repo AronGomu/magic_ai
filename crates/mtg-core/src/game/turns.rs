@@ -2,6 +2,9 @@ use super::*;
 use std::collections::VecDeque;
 
 #[cfg(test)]
+mod upkeep_tests;
+
+#[cfg(test)]
 mod flash_timing_tests {
     use super::*;
     use Player::{One as A, Two as B};
@@ -357,25 +360,6 @@ impl Game<'_> {
     /// entries are top-first. Initial battlefield objects predate this turn.
     /// Use Game::start for opening-hand generation and mulligans.
     pub fn with_turns<'a>(definitions: &'a Definitions, setup: &Setup) -> Result<Game<'a>, Error> {
-        Self::with_turn_start(definitions, setup, false)
-    }
-    /// Explicit first-upkeep initial setup for exact native test translations.
-    /// This is initial construction, never a midgame phase/turn transition.
-    pub fn with_beginning_turns<'a>(
-        definitions: &'a Definitions,
-        setup: &Setup,
-        outcomes: &[u64],
-    ) -> Result<Game<'a>, Error> {
-        let mut game = Self::with_turn_start(definitions, setup, true)?;
-        game.snapshot.game_random = Some(crate::RandomTape::new(outcomes.to_vec()));
-        begin_upkeep(definitions, &mut game.snapshot)?;
-        Ok(game)
-    }
-    fn with_turn_start<'a>(
-        definitions: &'a Definitions,
-        setup: &Setup,
-        beginning: bool,
-    ) -> Result<Game<'a>, Error> {
         for object in &setup.objects {
             if matches!(
                 definitions.get(&object.card),
@@ -408,17 +392,25 @@ impl Game<'_> {
             draws_this_draw_step: [0; 2],
             spells_cast: [0; 2],
             number: 1,
-            step: if beginning {
-                Step::Upkeep
-            } else {
-                Step::PrecombatMain
-            },
+            step: Step::PrecombatMain,
             lands_played: 0,
             ready,
             libraries,
             combat: Combat::default(),
             pending: None,
         });
+        Ok(game)
+    }
+    /// Controlled setup at the beginning of the first turn, before its upkeep.
+    /// This is initial construction, never a midgame phase/turn transition.
+    pub fn with_beginning_turns<'a>(
+        definitions: &'a Definitions,
+        setup: &Setup,
+        outcomes: &[u64],
+    ) -> Result<Game<'a>, Error> {
+        let mut game = Self::with_turns(definitions, setup)?;
+        game.snapshot.game_random = Some(crate::RandomTape::new(outcomes.to_vec()));
+        start_upkeep_or_draw(definitions, &mut game.snapshot)?;
         Ok(game)
     }
     /// Turn-based decisions have their own actor and happen before priority.
@@ -729,16 +721,56 @@ fn begin_upkeep(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     phase_triggers::detect(defs, s, PhaseEvent::Upkeep)
 }
 
-fn next_upkeep_or_draw(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
-    let turn = s.turn.as_mut().unwrap();
-    let skip = &mut turn.schedule.skip_upkeeps[s.active.index()];
-    let skipped = (*skip).min(turn.schedule.extra_upkeeps);
-    *skip -= skipped;
-    turn.schedule.extra_upkeeps -= skipped;
-    if turn.schedule.extra_upkeeps != 0 {
-        turn.schedule.extra_upkeeps -= 1;
-        return begin_upkeep(defs, s);
+pub(super) fn start_upkeep_or_draw(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
+    if skip_upkeep(defs, s)? {
+        next_upkeep_or_draw(defs, s)
+    } else {
+        begin_upkeep(defs, s)
     }
+}
+
+fn skip_upkeep(defs: &Definitions, s: &mut Snapshot) -> Result<bool, Error> {
+    let active = s.active;
+    let count = s.turn.as_ref().unwrap().schedule.skip_upkeeps[active.index()];
+    // All continuous skips have the same result. A one-shot skip differs
+    // because it can be spent, so the active player chooses when both apply.
+    let continuous = zones::static_replacements(defs, s)
+        .find(|(_, _, rule)| *rule == StaticAbility::SkipUpkeeps)
+        .map(|(source, id, _)| (id, source.card.as_str()));
+    if let Some((id, card)) = continuous {
+        if count == 0 {
+            return Ok(true);
+        }
+        let scheduled = ReplacementId {
+            source: ObjectId(0), // The schedule groups equivalent one-shot skips.
+            ability: 0,
+            temporary: true,
+        };
+        let choice = zones::choose(
+            s,
+            active,
+            ReplacementEvent::Upkeep { upkeep: active },
+            vec![
+                zones::option(id, card, "Skip the upkeep"),
+                zones::option(scheduled, "Scheduled effect", "Spend one upkeep skip"),
+            ],
+        )?;
+        if choice != Some(scheduled) {
+            return Ok(true);
+        }
+    }
+    Ok(consume_skip(
+        &mut s.turn.as_mut().unwrap().schedule.skip_upkeeps[active.index()],
+    ))
+}
+
+fn next_upkeep_or_draw(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
+    while consume_skip(&mut s.turn.as_mut().unwrap().schedule.extra_upkeeps) {
+        if !skip_upkeep(defs, s)? {
+            return begin_upkeep(defs, s);
+        }
+    }
+    let turn = s.turn.as_mut().unwrap();
     if turn.number == 1 {
         turn.step = Step::PrecombatMain; // CR 103.8a
         radiation::precombat_main(s)?;
@@ -810,11 +842,7 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
         turn.ready.insert(object.id);
         s.tap_unready.remove(&object.id);
     }
-    if consume_skip(&mut turn.schedule.skip_upkeeps[s.active.index()]) {
-        next_upkeep_or_draw(defs, s)
-    } else {
-        begin_upkeep(defs, s)
-    }
+    start_upkeep_or_draw(defs, s)
 }
 
 fn no_draws(counts: &[u32; 2]) -> bool {

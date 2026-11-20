@@ -113,6 +113,15 @@ pub(super) fn destroy_with_regeneration(
     Ok(zones::move_to_graveyard(defs, s, &destroyed, &regenerable)?.len())
 }
 
+pub(super) fn artifact_or_enchantment(defs: &Definitions, state: &State, id: ObjectId) -> bool {
+    state.objects.get(&id).is_some_and(|o| {
+        o.zone == Zone::Battlefield
+            && continuous::types(defs, state, id)
+                .iter()
+                .any(|t| matches!(t, CardType::Artifact | CardType::Enchantment))
+    })
+}
+
 pub(super) fn artifacts_and_enchantments(
     defs: &Definitions,
     s: &mut Snapshot,
@@ -122,14 +131,9 @@ pub(super) fn artifacts_and_enchantments(
     let ids: Vec<_> = s
         .state
         .objects
-        .values()
-        .filter(|o| {
-            o.zone == Zone::Battlefield
-                && continuous::types(defs, &s.state, o.id)
-                    .iter()
-                    .any(|t| matches!(t, CardType::Artifact | CardType::Enchantment))
-        })
-        .map(|o| o.id)
+        .keys()
+        .copied()
+        .filter(|&id| artifact_or_enchantment(defs, &s.state, id))
         .collect();
     let count = destroy(defs, s, &ids)?;
     let life = u32::try_from(count)

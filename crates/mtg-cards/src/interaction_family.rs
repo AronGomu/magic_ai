@@ -6,6 +6,30 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
     FAMILY.get_or_init(|| {
         let mut defs = Definitions::default();
         defs.insert(
+            "Eon Hub".into(),
+            Definition::Artifact {
+                cost: ManaCost {
+                    generic: 5,
+                    ..Default::default()
+                },
+                mana_ability: None,
+                enter_triggers: vec![],
+                static_abilities: [StaticAbility::SkipUpkeeps].into(),
+                ability: None,
+            },
+        );
+        defs.insert(
+            "Disenchant".into(),
+            Definition::Instant {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [1, 0, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                effect: Effect::DestroyArtifactOrEnchantment,
+            },
+        );
+        defs.insert(
             "Torpor Orb".into(),
             Definition::Artifact {
                 mana_ability: None,

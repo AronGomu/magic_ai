@@ -1,0 +1,161 @@
+{
+  "scope": "Printed Eon Hub, Disenchant and Mishra's Bauble under continuous upkeep suppression in Rust",
+  "baseline_commit": "8fb08cc461ccb0581ed5b6e87927c675b75c1da0",
+  "qualification_promoted": false,
+  "oracle_card_ids": {
+    "Eon Hub": "84342991-b925-4064-a88f-b6d60fd931e7",
+    "Disenchant": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+    "Mishra's Bauble": "63afc3d1-7653-476e-838f-fc18d4a62a21"
+  },
+  "isolation": {
+    "build_lock": "Git common directory / magic-ai-serial-build.lock",
+    "build_target": "Fresh worktree-local Cargo target",
+    "desktop_environment_unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "test_workspace": "Headless process with no desktop workspace or display",
+    "input": "Scripted in-process decisions. No host keyboard, pointer, workspace or focus interaction.",
+    "desktop_gui": "Compile check with the gui feature enabled"
+  },
+  "toolchain": {
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "python": "Python 3.14.8"
+  },
+  "input_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "docs/TEST_FOCUS_POLICY.md": "6cf3d0780991f04245a79d79ffa92f09088e029f62f7121d95fa2ada1cd68d15",
+    "docs/card04-card22/bauble-upkeep-receipt.json": "5871bba01d869bb2ddf93dc388c737b1b7e474266edd94cd5867b00a806c0622",
+    "docs/card18-m08/corrected-receipt.json": "94bc28ab0d77b1dafbd9bc65b7f539b1460088b207cd3a5efb428786c4f422df",
+    "docs/card18-m08/receipt.json": "2d473652af857f01470f54c1b3100c6cbca5f032de91dfe7ddefd9d1908d57b5",
+    "docs/m08/turn-schedule-receipt.json": "aa1baeeece92d0efbbbd1e61968bb7ca088ad139357080e32b722edfa73a9fef",
+    "fixtures/card18-m08/comparison.json": "50921c49f1067d4620c24aed910749281470d7902e358f90abfb689fad087823",
+    "fixtures/card18-m08/corrected-comparison.json": "30d0b70be6476de1a43910d89486479c569cf3807cc0cb0d0da6e96bc9093c90",
+    "fixtures/card18-m08/setup.json": "762ed58c9f87058ab763a4d809599902a715050a62cb130d8a63bc5c2c53ecbb"
+  },
+  "source_sha256": {
+    "crates/mtg-cards/src/interaction_family.rs": "a6bbe224627db84079f296c1a2ed0ce038bba2882cbf7477035eb582b2243a2d",
+    "crates/mtg-core/src/game.rs": "e6420efa96d668e9f1fcd58932f4c480039c8be309ee9343497669945846b27a",
+    "crates/mtg-core/src/game/destruction.rs": "ef9ae6b9daa6468c3be5e2b44f092885a763a623950b7ce2546dfa9a1b5b935f",
+    "crates/mtg-core/src/game/destruction/tests.rs": "71e5b882af5966c330cc629351d99d1e7b2ef8551149a4cddd5e25a1e0a45da1",
+    "crates/mtg-core/src/game/opening.rs": "0ffd7d101df50bb602abcb5cfa10feea6a4c03f1d0434b3022e962755d97bebd",
+    "crates/mtg-core/src/game/triggers.rs": "cb21aad21dc07b97252a96d9219faab2fc23e1a551be61e6bbdce96a9bf68622",
+    "crates/mtg-core/src/game/turns.rs": "c145c669e1512b5f79c2db81f837786586fc4cdf21c5d01be6ff80119624eb05",
+    "crates/mtg-core/src/game/turns/upkeep_tests.rs": "adecb68cbd41a34a84c8cd6f8c7a6cc67f2be87f08c39234bae5279ac98405e2",
+    "crates/mtg-core/src/game/zones.rs": "5929fa7d21c589878b48bd6a121cdf9fb5472afc0b261a8d9e96d9734d398145",
+    "crates/mtg-desktop/src/decisions.rs": "6a2e7daf8836c3923be45270a8db08455db737a0be443210a6d3ecfd7a35d6b1",
+    "crates/mtg-runner/tests/bauble_schedule.rs": "00e11dee6f91b7f1e4761409399f5b24b349419be61b9f5d33d6990ab17b1cde",
+    "tools/card18-m08/compare.py": "011e15e6f8d3e638a49d0c5522e054c1850bb17a6e07c30ce6138c4cb938d0ff"
+  },
+  "native": {
+    "method": "Compare retained corrected traces with hashes from the correction receipt",
+    "engines": {
+      "forge": {
+        "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+        "patch": "tools/card18-m08/forge/next-turn-upkeep.patch",
+        "patch_sha256": "01049880fa20032456f4fec5da30f05f9e094cffd08f6e17df33a72304764cf1",
+        "trace": "docs/card18-m08/corrected-raw/forge/skipped-upkeep.json.gz",
+        "trace_sha256": "c1f5aa772b916813aabd6c7ffe9ef6a0f0dfcac83cd1b408a6137dc86596f2fa",
+        "retained_sha256": "d8e48efca3cb85991e7b4037793cb3f340bdebd5ec5b942aa275e8e0e8275a39"
+      },
+      "xmage": {
+        "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+        "patch": "tools/card18-m08/xmage/next-turn-upkeep.patch",
+        "patch_sha256": "5086acb114bd2bde24b5753bc8e8ca27e5430b24de876876776072f676a01442",
+        "trace": "docs/card18-m08/corrected-raw/xmage/skipped-upkeep.json.gz",
+        "trace_sha256": "ea2b182e2b4f19100926363e650bd048f0a12d83c0906d347083ef73bb8089b3",
+        "retained_sha256": "3d1d4a0f12cf962e7a38ff62ef8889b1821afb48e95132ca604514fbd14d2bda"
+      }
+    }
+  },
+  "rust": {
+    "passed_tests": {
+      "mtg-core": 330,
+      "bauble": 9,
+      "bauble_schedule": 3,
+      "channeler_bauble": 1,
+      "m08_turn_schedule": 2,
+      "private_library": 3
+    },
+    "formatting": "rustfmt check on the changed Rust files",
+    "clippy": "cargo clippy --locked --offline -j 1 -p mtg-runner --test bauble_schedule -- -D warnings",
+    "desktop": "cargo check --locked --offline -j 1 -p mtg-desktop --features gui",
+    "recordings": {
+      "eon-hub-One": {
+        "physical_bauble_controller": "One",
+        "flow": "BeginningTurns",
+        "schema": 59,
+        "engine_source_hash": "25abffcd31d6ee51c8e8a28db85568b1a00941baa37c66934bf31000e4c499b2",
+        "definition_content_hash": "a90d6224f35d1139d3bb78a5db4494304d06e8387ed8e568ae4af4d63a6108a3",
+        "definition_export_sha256": "005894ad34d6c316115456a4438abc5ccf78d0bcb0553abb5d4ce8914eeb9f6d",
+        "trace_sha256": "7fa0d59ed6cef1134784c8c2c71b1db6a4d4df5523d5d0d2eb1387f26aeb4abe",
+        "recording_sha256": "8984197c38025924d4b1da06ec65c6adbda096a202170f9db268ff5ffea8a419",
+        "trace_checkpoints": 16,
+        "replay_checkpoints": 61,
+        "decisions": 60
+      },
+      "eon-hub-Two": {
+        "physical_bauble_controller": "Two",
+        "flow": "BeginningTurns",
+        "schema": 59,
+        "engine_source_hash": "25abffcd31d6ee51c8e8a28db85568b1a00941baa37c66934bf31000e4c499b2",
+        "definition_content_hash": "a90d6224f35d1139d3bb78a5db4494304d06e8387ed8e568ae4af4d63a6108a3",
+        "definition_export_sha256": "005894ad34d6c316115456a4438abc5ccf78d0bcb0553abb5d4ce8914eeb9f6d",
+        "trace_sha256": "7fa0d59ed6cef1134784c8c2c71b1db6a4d4df5523d5d0d2eb1387f26aeb4abe",
+        "recording_sha256": "7f48f023e32d31dba3038653baa3cb86b8b7e3e25be5a3ef9a749e914aff3d66",
+        "trace_checkpoints": 16,
+        "replay_checkpoints": 61,
+        "decisions": 60
+      }
+    },
+    "strict_cli_verified": 2,
+    "repeated_trace_recording_and_definition_exports_byte_equal": true,
+    "altered_pending_draw_turn_rejected_in_both_seats": true,
+    "initial_m08_regression": {
+      "test": "same_turn_extra_upkeep_does_not_satisfy_next_turn_upkeep",
+      "cause": "An extra trigger preparation call auto-stacked the controlled setup's first upkeep trigger before its existing order decision.",
+      "correction": "Route through the upkeep boundary and preserve the controlled setup's trigger ordering.",
+      "initial_log_sha256": "88d37d39fc03e67aa1f989e05fc0dce977714d8f33f4bb8b696fbe2073fe88e7"
+    }
+  },
+  "comparison": {
+    "path": "fixtures/card18-m08/eon-hub-comparison.json",
+    "sha256": "9732aa4b27290df9b3ea9175537d1499d9a6063511b388a5378d37783be4e71c",
+    "native_checkpoints_per_seat_orientation": 16,
+    "different_common_fields": 0,
+    "negative_checks": {
+      "historical_rust_stand_in": {
+        "diagnostic": "forge and rust-One diverged",
+        "log_sha256": "33e97fc04c56c4c12ebc90da0fd27bd97ef2adef2467c3be6e7ba2c575dd0e3a"
+      },
+      "uncorrected_forge": {
+        "diagnostic": "forge: missing untargeted Bauble draw at turn_3_upkeep_1",
+        "log_sha256": "e9cfddad8773198033261fde3ba0306e0bc83507d3bacf3b9c3a0e7673ba8fa5"
+      }
+    }
+  },
+  "historical_preservation": {
+    "retained_pinned_raw_files_verified": 31,
+    "retained_corrected_native_traces_verified": 8,
+    "retained_corrected_native_reports_verified": 6,
+    "pinned_and_corrected_comparisons_reproduced": true,
+    "rust_schedule_projections_match_seals": 8,
+    "rust_schedule_cases_and_replay_checkpoint_bodies_match_seals": 8,
+    "joined_cantrip_traces_match_seals": 4,
+    "m08_definition_exports_match_seals": 4
+  },
+  "retained_raw_sha256": {
+    "eon-hub-raw/rust/eon-hub-One.json.gz": "337f6b8f455b929133c681b10c32c4082542270735ce0c80d983a958d379861a",
+    "eon-hub-raw/rust/eon-hub-One.replay.json.gz": "0510ee8821d747cd6c4ccec506516a3e25a21ac1170c21a96f44d8c31cc53359",
+    "eon-hub-raw/rust/eon-hub-Two.json.gz": "337f6b8f455b929133c681b10c32c4082542270735ce0c80d983a958d379861a",
+    "eon-hub-raw/rust/eon-hub-Two.replay.json.gz": "7e2dc4d0b78953a38a5798a510257d7658b77b64fea3bfc2a51e2feb2bad04f5"
+  }
+}
