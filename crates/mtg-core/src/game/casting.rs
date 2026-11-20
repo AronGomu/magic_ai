@@ -635,7 +635,12 @@ pub(super) fn announce(
             target,
             alternative,
         } => cast(defs, s, actor, *spell, *target, None, Some(alternative)),
-        Action::CastSpell { spell, payment } => resolution::cast(defs, s, actor, *spell, payment),
+        Action::CastSpell { spell, payment } => {
+            resolution::cast(defs, s, actor, *spell, None, payment)
+        }
+        Action::CastSpellWithX { spell, x, payment } => {
+            resolution::cast(defs, s, actor, *spell, Some(*x), payment)
+        }
         _ => Err(Error::Choice),
     }
 }

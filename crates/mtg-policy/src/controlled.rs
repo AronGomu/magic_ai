@@ -187,6 +187,7 @@ pub struct ControlledPolicy {
     land_effects: std::collections::BTreeMap<String, Effect>,
     legendary: std::collections::BTreeSet<String>,
     nonbasic_damage: std::collections::BTreeMap<String, u16>,
+    artifact_sweeps: std::collections::BTreeSet<String>,
     modes: std::collections::BTreeMap<String, Vec<Effect>>,
     types: std::collections::BTreeMap<String, std::collections::BTreeSet<CardType>>,
     opening: LandCountPolicy,
@@ -363,6 +364,9 @@ impl ControlledPolicy {
         name: &str,
         budget: &mut WorkBudget,
     ) -> Result<bool, String> {
+        if self.artifact_sweeps.contains(name) {
+            return Ok(Self::opposing_artifact_threshold(view, budget)?.is_some());
+        }
         let Some(amount_per_land) = self.nonbasic_damage.get(name) else {
             return Ok(true);
         };
@@ -379,6 +383,27 @@ impl ControlledPolicy {
         Ok(damage[actor.opponent().index()] > 0
             && view.state.life[actor.index()] > 0
             && damage[actor.index()] < view.state.life[actor.index()] as u64)
+    }
+
+    fn opposing_artifact_threshold(
+        view: &View,
+        budget: &mut WorkBudget,
+    ) -> Result<Option<u16>, String> {
+        budget.spend(view.state.public_objects.len() as u64)?;
+        Ok(view
+            .state
+            .public_objects
+            .iter()
+            .filter(|o| {
+                o.zone == mtg_core::Zone::Battlefield
+                    && o.controller != view.state.actor
+                    && view.characteristics.get(&o.id).is_some_and(|c| {
+                        c.types.contains(&CardType::Artifact)
+                            && !c.abilities.contains("Indestructible")
+                    })
+            })
+            .filter_map(|o| u16::try_from(*view.mana_values.get(&o.id)?).ok())
+            .min())
     }
     fn useful_graveyard_exile(
         &self,
@@ -683,6 +708,18 @@ impl ControlledPolicy {
                     }
                 })
                 .collect(),
+            artifact_sweeps: definitions
+                .iter()
+                .filter_map(|(name, definition)| match definition {
+                    Definition::VariableSpell { instructions, .. }
+                        if instructions.as_slice()
+                            == [Instruction::DestroyArtifactsWithManaValueAtMostX] =>
+                    {
+                        Some(name.clone())
+                    }
+                    _ => None,
+                })
+                .collect(),
             modes: definitions
                 .iter()
                 .filter_map(|(n, d)| {
@@ -717,6 +754,10 @@ impl ControlledPolicy {
                             | Definition::Fortification { .. }
                             | Definition::Aura { .. }
                             | Definition::Spell {
+                                timing: SpellTiming::Sorcery,
+                                ..
+                            }
+                            | Definition::VariableSpell {
                                 timing: SpellTiming::Sorcery,
                                 ..
                             }
@@ -856,6 +897,7 @@ impl ControlledPolicy {
                             | Definition::Equipment { .. }
                             | Definition::Fortification { .. }
                             | Definition::Spell { .. }
+                            | Definition::VariableSpell { .. }
                     )
                 })
                 .map(|(name, _)| name.clone())
@@ -1255,16 +1297,45 @@ impl ControlledPolicy {
                 if view.state.actor != p.actor || view.state.priority != p.actor {
                     return Err("cast prompt does not match actor observation".into());
                 }
-                let payment = allocate(&p.cost, p.available, budget)?;
-                if matches!(prompt, Prompt::CreatureCast(_)) {
+                if let Some(variable) = p.x {
+                    budget.spend(playable_lookup_work(view))?;
+                    let card = playable_cards(view)
+                        .find(|o| o.id == p.spell)
+                        .ok_or("variable-cost spell absent from actor observation")?;
+                    let x = if self.artifact_sweeps.contains(&card.card) {
+                        let Some(x) = Self::opposing_artifact_threshold(view, budget)?
+                            .filter(|&x| x <= variable.maximum)
+                        else {
+                            return Ok(Choice::Action(Action::Pass));
+                        };
+                        x
+                    } else {
+                        0
+                    };
+                    let cost = variable.total(&p.cost, x).map_err(|e| e.to_string())?;
+                    let payment = if funding == FundingMode::Announce {
+                        [0; 6]
+                    } else {
+                        budget.spend(if cost.has_hybrid() { 1024 } else { 12 })?;
+                        let Some(payment) = cost.mana_payment(p.available) else {
+                            return Ok(Choice::Action(Action::Pass));
+                        };
+                        payment
+                    };
+                    Action::CastSpellWithX {
+                        spell: p.spell,
+                        x,
+                        payment,
+                    }
+                } else if matches!(prompt, Prompt::CreatureCast(_)) {
                     Action::CastCreature {
                         spell: p.spell,
-                        payment,
+                        payment: allocate(&p.cost, p.available, budget)?,
                     }
                 } else {
                     Action::CastSpell {
                         spell: p.spell,
-                        payment,
+                        payment: allocate(&p.cost, p.available, budget)?,
                     }
                 }
             }

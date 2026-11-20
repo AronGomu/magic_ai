@@ -1,0 +1,32 @@
+[
+  {
+    "name": "zero",
+    "x": 0,
+    "mountains": 1,
+    "servo_exhibition": true,
+    "caster_battlefield": ["Mishra's Bauble"],
+    "opponent_battlefield": ["Vault of Whispers", "Ornithopter", "Torpor Orb"]
+  },
+  {
+    "name": "reduced",
+    "x": 3,
+    "mountains": 3,
+    "caster_battlefield": ["Goblin Electromancer", "Tormod's Crypt"],
+    "opponent_battlefield": ["Darksteel Myr", "Basalt Monolith", "Thran Dynamo"]
+  },
+  {
+    "name": "stack-copy",
+    "x": 2,
+    "mountains": 3,
+    "twincast": true,
+    "caster_battlefield": ["Mishra's Bauble"],
+    "opponent_battlefield": ["Torpor Orb", "Thran Dynamo"]
+  },
+  {
+    "name": "simultaneous",
+    "x": 6,
+    "mountains": 7,
+    "caster_battlefield": ["Rest in Peace"],
+    "opponent_battlefield": ["Mycosynth Lattice", "Ornithopter", "Torpor Orb"]
+  }
+]

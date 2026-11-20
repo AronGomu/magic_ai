@@ -800,3 +800,74 @@ fn exercise_limited_fetch_form(transferred: bool) {
         );
     }
 }
+
+#[test]
+fn meltdown_form_announces_x_before_funding_in_both_seats() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let spell = ObjectId(1);
+        let mut objects = vec![SetupObject {
+            card: "Meltdown".into(),
+            owner: actor,
+            zone: Zone::Hand,
+        }];
+        objects.extend((0..3).map(|_| SetupObject {
+            card: "Mountain".into(),
+            owner: actor,
+            zone: Zone::Battlefield,
+        }));
+        let mut decisions = (2..=4)
+            .map(|source| Decision {
+                actor,
+                action: Action::TapLand {
+                    source: ObjectId(source),
+                    mana: Mana::Red,
+                },
+            })
+            .collect::<Vec<_>>();
+        decisions.push(Decision {
+            actor,
+            action: Action::CastSpellWithX {
+                spell,
+                x: 2,
+                payment: [0, 0, 0, 3, 0, 0],
+            },
+        });
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: format!("meltdown-form-{actor:?}"),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "Meltdown form v1".into(),
+                file: file!().into(),
+                method: "meltdown_form_announces_x_before_funding_in_both_seats".into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects,
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions,
+            assertions: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            3,
+            |g, p| Prompt::SpellCast(g.spell_cast_prompt_for_payment(p, spell, true).unwrap()),
+            |h| {
+                h.get_by_role_and_label(Role::SpinButton, "Choose X")
+                    .set_value_accesskit(2.0);
+                h.run();
+                click(h, Role::Button, "Continue to payment");
+            },
+            true,
+        );
+    }
+}

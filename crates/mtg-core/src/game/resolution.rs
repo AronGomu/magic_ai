@@ -62,6 +62,7 @@ pub enum Instruction {
     DestroyArtifactsAndEnchantments {
         life_per_destroyed: u16,
     },
+    DestroyArtifactsWithManaValueAtMostX,
     /// Mill as many as possible; an empty library does not cause a failed draw.
     Mill {
         count: usize,
@@ -646,17 +647,24 @@ impl<'a> Game<'a> {
         let (def, adventure) = spell_definition(defs, s, actor, spell)?;
         let printed = def.mana_cost().expect("castable spell has a cost");
         let available = s.mana[actor.index()];
-        let cost = if let Some(name) = adventure {
-            spell_costs::for_alternate_characteristics(
+        let (cost, x) = if matches!(def, Definition::VariableSpell { .. }) {
+            let (cost, x) = variable_spell_cost(defs, s, actor, spell, printed)?;
+            (cost, Some(x))
+        } else if let Some(name) = adventure {
+            let cost = spell_costs::for_alternate_characteristics(
                 defs,
                 s,
                 actor,
                 spell,
                 spell_costs::AlternateCharacteristics::Adventure(name),
             )?
-            .apply(&permissions::mana_cost(s, actor, spell, printed))?
+            .apply(&permissions::mana_cost(s, actor, spell, printed))?;
+            (cost, None)
         } else {
-            permissions::spell_cost(defs, s, actor, spell, printed)?
+            (
+                permissions::spell_cost(defs, s, actor, spell, printed)?,
+                None,
+            )
         };
         if !staged && !can_pay(&cost, &available) {
             return Err(Error::Payment);
@@ -667,6 +675,7 @@ impl<'a> Game<'a> {
             cost,
             available,
             adventure: adventure.map(str::to_owned),
+            x,
         })
     }
     pub fn resolution_prompt(&self, actor: Player) -> Result<Option<ResolutionPrompt>, Error> {
@@ -952,7 +961,9 @@ fn spell_definition<'a>(
             "library effects require turn flow".into(),
         ));
     }
-    let o = s.state.objects.get(&id).ok_or(Error::Object)?;
+    // An absent identity and an opponent's hidden card cannot be distinguished
+    // by querying or attempting this announcement.
+    let o = s.state.objects.get(&id).ok_or(Error::IllegalObject)?;
     let adventure = defs.adventure(&o.card);
     let definition = if let Some(name) = adventure {
         permissions::require_adventure_origin(s, actor, id)?;
@@ -962,7 +973,7 @@ fn spell_definition<'a>(
         &defs[&o.card]
     };
     match definition {
-        Definition::Spell { timing, .. } => {
+        Definition::Spell { timing, .. } | Definition::VariableSpell { timing, .. } => {
             if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, id) {
                 return Err(Error::Timing);
             }
@@ -984,26 +995,66 @@ fn spell_definition<'a>(
         _ => Err(Error::IllegalObject),
     }
 }
+
+fn variable_spell_cost(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    id: ObjectId,
+    printed: &ManaCost,
+) -> Result<(ManaCost, XCost), Error> {
+    let base = permissions::mana_cost(s, actor, id, printed).mana_payment_cost([0; 5])?;
+    spell_costs::for_spell(defs, s, actor, id)?.variable(&base, permissions::free(s, actor, id))
+}
+
 pub(super) fn cast(
     defs: &Definitions,
     s: &mut Snapshot,
     actor: Player,
     id: ObjectId,
+    x: Option<u16>,
     payment: &[u16; 6],
 ) -> Result<(), Error> {
     let (definition, adventure) = spell_definition(defs, s, actor, id)?;
     let printed = definition.mana_cost().expect("castable spell has a cost");
-    let payment = CastPayment::Mana(*payment);
-    let (object, cost_choice) = if let Some(name) = adventure {
+    if x.is_some() != matches!(definition, Definition::VariableSpell { .. }) {
+        return Err(Error::Choice);
+    }
+    let (object, cost_choice) = if let Some(x) = x {
+        let free = permissions::free(s, actor, id);
+        let (cost, variable) = variable_spell_cost(defs, s, actor, id, printed)?;
+        let total = variable.total(&cost, x)?;
+        mana_payment::spend(defs, s, actor, &total, payment)?;
+        (
+            casting::move_to_stack(defs, s, actor, id)?,
+            free.then_some(CastCostChoice::WithoutManaCost),
+        )
+    } else if let Some(name) = adventure {
         let free = permissions::free(s, actor, id);
         let cost = permissions::mana_cost(s, actor, id, printed);
         // Announce the alternative characteristics before locking the cost.
         let object = casting::move_to_stack(defs, s, actor, id)?;
         s.state.set_adventure_spell(object, name);
-        casting::pay_cost(defs, s, actor, object, &cost, None, &payment)?;
+        casting::pay_cost(
+            defs,
+            s,
+            actor,
+            object,
+            &cost,
+            None,
+            &CastPayment::Mana(*payment),
+        )?;
         (object, free.then_some(CastCostChoice::WithoutManaCost))
     } else {
-        let cost_choice = casting::pay_cost(defs, s, actor, id, printed, None, &payment)?;
+        let cost_choice = casting::pay_cost(
+            defs,
+            s,
+            actor,
+            id,
+            printed,
+            None,
+            &CastPayment::Mana(*payment),
+        )?;
         (casting::move_to_stack(defs, s, actor, id)?, cost_choice)
     };
     s.stack.push(Spell {
@@ -1011,8 +1062,10 @@ pub(super) fn cast(
         object,
         controller: actor,
         kind: match definition {
-            Definition::Spell { instructions, .. } => SpellKind::Instructions {
+            Definition::Spell { instructions, .. }
+            | Definition::VariableSpell { instructions, .. } => SpellKind::Instructions {
                 instructions: instructions.clone(),
+                x,
             },
             _ => SpellKind::Permanent,
         },
@@ -1529,6 +1582,17 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::DestroyArtifactsAndEnchantments { life_per_destroyed }) => {
                 destruction::artifacts_and_enchantments(defs, s, actor, life_per_destroyed)?;
+                None
+            }
+            Some(Instruction::DestroyArtifactsWithManaValueAtMostX) => {
+                let x = s
+                    .resolving
+                    .as_ref()
+                    .unwrap()
+                    .spell
+                    .announced_x()
+                    .ok_or(Error::Choice)?;
+                destruction::artifacts_up_to_mana_value(defs, s, u32::from(x))?;
                 None
             }
             Some(Instruction::Draw { count }) => {

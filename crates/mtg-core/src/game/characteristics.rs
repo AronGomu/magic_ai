@@ -39,6 +39,7 @@ impl ObjectFaces<'_> {
         }
     }
 
+    /// Mana value from the face and its copiable values, before a stack X choice.
     /// CR 202.3b and 712.6. An actual back face borrows the front's value,
     /// while a permanent copying a back face has no mana value contribution.
     pub fn mana_value(self, defs: &Definitions) -> u32 {
@@ -68,6 +69,25 @@ impl ObjectFaces<'_> {
         } else {
             defs.copiable_colors(self.effective)
         }
+    }
+}
+
+impl Snapshot {
+    pub(super) fn mana_value(&self, defs: &Definitions, object: &crate::Object) -> u32 {
+        let base = self.state.faces(object).mana_value(defs);
+        if object.zone != Zone::Stack
+            || !matches!(defs[&object.card], Definition::VariableSpell { .. })
+        {
+            return base;
+        }
+        // CR 202.3e: X contributes only on the stack, including on a spell copy.
+        base + u32::from(
+            self.stack
+                .iter()
+                .find(|spell| spell.object == object.id)
+                .and_then(Spell::announced_x)
+                .unwrap_or(0),
+        )
     }
 }
 
@@ -122,9 +142,8 @@ impl State {
 }
 
 impl Definition {
-    /// Printed mana cost in the supported fixed-symbol model. Alternative and
-    /// additional payments do not change this characteristic (CR 202.3, 118.9c).
-    /// Variable, monocolored/colorless/Phyrexian hybrid and split-card costs are not modeled.
+    /// Fixed printed mana symbols. An announced X belongs to the stack spell.
+    /// Alternative and additional payments do not change the printed cost (CR 202.3, 118.9c).
     pub fn mana_cost(&self) -> Option<&ManaCost> {
         match self {
             Self::Planeswalker { cost, .. }
@@ -143,6 +162,7 @@ impl Definition {
             | Self::Instant { cost, .. }
             | Self::AlternativeInstant { cost, .. }
             | Self::Spell { cost, .. }
+            | Self::VariableSpell { cost, .. }
             | Self::Creature { cost, .. } => Some(cost),
             _ => None,
         }
@@ -309,6 +329,7 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
         Definition::ReplicateSpell { timing, .. }
         | Definition::DividedCreatureDamage { timing, .. }
         | Definition::Spell { timing, .. }
+        | Definition::VariableSpell { timing, .. }
         | Definition::TargetedSpell { timing, .. }
         | Definition::ModalSpell { timing, .. } => [if *timing == SpellTiming::Instant {
             CardType::Instant

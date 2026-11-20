@@ -42,6 +42,7 @@ impl Action {
             Self::Cast { payment, .. }
             | Self::CastCreature { payment, .. }
             | Self::CastSpell { payment, .. }
+            | Self::CastSpellWithX { payment, .. }
             | Self::CastMode { payment, .. }
             | Self::CastReplicate { payment, .. }
             | Self::Equip { payment, .. }
@@ -144,6 +145,7 @@ fn check_window(game: &Game<'_>, actor: Player, action: &Action) -> Result<(), E
         | Action::CastAlternative { .. }
         | Action::CastCreature { .. }
         | Action::CastSpell { .. }
+        | Action::CastSpellWithX { .. }
         | Action::CastMode { .. }
         | Action::CastDividedDamage { .. }
         | Action::CastReplicate { .. }

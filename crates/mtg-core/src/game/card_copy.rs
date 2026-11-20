@@ -52,6 +52,7 @@ pub(super) fn template<'a>(
                     | Definition::ModalSpell { .. }
                     | Definition::DividedCreatureDamage { .. }
                     | Definition::Spell { .. }
+                    | Definition::VariableSpell { .. }
             )
         )
         && !defs
@@ -108,7 +109,7 @@ pub(super) fn prompt(
             .divided_damage_prompt_in_window(actor, copy, true)
             .ok()
             .map(CardCopyOptions::DividedDamage),
-        Definition::Spell { .. } => game
+        Definition::Spell { .. } | Definition::VariableSpell { .. } => game
             .spell_cast_prompt_for_payment_in_window(actor, copy, true)
             .ok()
             .map(CardCopyOptions::Untargeted),
@@ -142,6 +143,7 @@ pub(super) fn cast(
         | Action::CastDividedDamage { spell, .. }
         | Action::CastReplicate { spell, .. }
         | Action::CastSpell { spell, .. }
+        | Action::CastSpellWithX { spell, .. }
             if *spell == copy =>
         {
             casting::announce(defs, s, actor, cast)
