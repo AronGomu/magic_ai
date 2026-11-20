@@ -1,0 +1,170 @@
+{
+  "scope": "CARD11 printed payment on the opponent's turn and pitch against a spell protected by Veil",
+  "checkout_commit_at_execution": "6eb8f855ee8959dc710866b0a60d502032ed81b6",
+  "sources_sha256": {
+    "fixtures/card11/negation-windows.json": "82018f9863c399be3fc58acd90b6be6db3a0e3a9f66ba3f89a4e9340c1246933",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "tools/card11/compare.py": "5fa508b1977e58d0ee04e2abbbf8f3d9197eaae81903488bdc02d1ebd7ec103c",
+    "tools/card11/forge/MagicAiNegationWindowsTest.java": "9c283510426925ca1aaacabda78fc8c36f203860dc77acae7b52038f5f96fde8",
+    "tools/card11/run.sh": "9b4d06674ea20d91a909464a808154304139c4baf299e9c41e6064681a3e4d33",
+    "tools/card11/xmage/MagicAiNegationWindowsTest.java": "eb31c31785630e54d213fc540aa98021483ba53a5a279c6f4016b04e12992762",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "d617ac58d8773ba1df5f2b40725cf46003c7adbd0cd95198a36d7bc423b7e101",
+    "crates/mtg-runner/src/session/q02_negation_windows.rs": "605fe8e1cf52b7a8e32e16c0f773b491cba317fc7b0aaf5145f45e384380ece9"
+  },
+  "oracle_id": "ac2173f9-f223-440a-9231-fd98762bdc6f",
+  "oracle_snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+  "rules_snapshot_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "isolation": "Git-common exclusive serial BUILD lock, isolated offline build trees, headless AWT and no host display or input",
+  "runs": {
+    "rust": {
+      "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/q02-card11-r0S5Zf/rust",
+      "build_lock": [
+        "Acquired:2026-11-20T12:37:43Z",
+        "Released:2026-11-20T12:43:12Z"
+      ],
+      "log_sha256": {
+        "build-lock.log": "00ca69fcc090848d94e6a9227cb2bd559c7da0187486a42729f4f1df64e82d41",
+        "build.log": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c",
+        "card-tests.log": "0abd0165a33b5f27298ca81e42ba5c59017f0026edb1743e77d5aa0f09aa345b",
+        "fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "replay-tests.log": "c00fd53a693e4579cf44001d6207dddc887f0f1f3af7ebd5e208f45c1b05ea15",
+        "runner-tests.log": "a69fb72605cf13094e85ff1aedc52eec91ec8a6aae8acd9756d9e7212801ffe9",
+        "verify.log": "652db1501e2c6b9a2de21d5569ce42a714fb74be2e5937ac77a2b851fbf385a8"
+      },
+      "rustc": [
+        "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+        "binary: rustc",
+        "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+        "commit-date: 2026-10-13",
+        "host: x86_64-unknown-linux-gnu",
+        "release: 1.99.1",
+        "LLVM version: 23.1.3"
+      ],
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+      "runner_sha256": "eec62bc7ac2c6e06a8ade0c089bc4f3006d8dd4a41f57f9169dafb207737465d",
+      "tests_passed": {
+        "runner": 44,
+        "card": 16,
+        "replay": 3
+      },
+      "recordings": {
+        "card11-opponents-turn-mana-One-human-play.json": {
+          "sha256": "18876e659cb2afa899882760da3f1ddc982a5916db264a8045452e9aa20f46a1",
+          "choices_sha256": "fc8e3f005e05c4c4f0ecfe0cdd45b3250d35970eea5c398cb1c6c0cdc8d2d623",
+          "negation_seat": "Two",
+          "schema": 59,
+          "engine_source_hash": "f75871826f6d36f4c3de6883c7519ff6081f1a12d4d8338221719ea7bb8f4c9b",
+          "content_hash": "a2a44334321267c4f64edd1f3df5ea0c9c2047b6bd0f512e5c1fa97cadd932a0",
+          "checkpoints": 21
+        },
+        "card11-opponents-turn-mana-Two-human-play.json": {
+          "sha256": "a8e672c8884d9e67a46ee8b576366f23dee4c3189e1ebf59c80bb7bdc2cf5a34",
+          "choices_sha256": "337a549646ee10fc685b907af1f28cf5afbd276d8ae4bc6131276feb984ce599",
+          "negation_seat": "One",
+          "schema": 59,
+          "engine_source_hash": "f75871826f6d36f4c3de6883c7519ff6081f1a12d4d8338221719ea7bb8f4c9b",
+          "content_hash": "a2a44334321267c4f64edd1f3df5ea0c9c2047b6bd0f512e5c1fa97cadd932a0",
+          "checkpoints": 21
+        },
+        "card11-protected-pitch-One-human-play.json": {
+          "sha256": "2ece8308bf3aaf6b4affcee9b75795a7bcceb8e75cb40cd1ddf5a32b1ea75b27",
+          "choices_sha256": "730358659c100f9ce2ed8afe71f0afd868c7f7e789eec83ea853e197311b5e66",
+          "negation_seat": "Two",
+          "schema": 59,
+          "engine_source_hash": "f75871826f6d36f4c3de6883c7519ff6081f1a12d4d8338221719ea7bb8f4c9b",
+          "content_hash": "a2a44334321267c4f64edd1f3df5ea0c9c2047b6bd0f512e5c1fa97cadd932a0",
+          "checkpoints": 26
+        },
+        "card11-protected-pitch-Two-human-play.json": {
+          "sha256": "01aa8627a37200c64b00b54f477a22f3cec24a410490751ab51100cdb1d07609",
+          "choices_sha256": "3f82c2205781d6bf266503e75cb12200570cc7dd800ea65264607aae67599d31",
+          "negation_seat": "One",
+          "schema": 59,
+          "engine_source_hash": "f75871826f6d36f4c3de6883c7519ff6081f1a12d4d8338221719ea7bb8f4c9b",
+          "content_hash": "a2a44334321267c4f64edd1f3df5ea0c9c2047b6bd0f512e5c1fa97cadd932a0",
+          "checkpoints": 26
+        }
+      }
+    },
+    "xmage": {
+      "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/q02-card11-r0S5Zf/xmage-final",
+      "build_lock": [
+        "Acquired:2026-11-20T12:48:23Z",
+        "Released:2026-11-20T12:49:49Z"
+      ],
+      "log_sha256": {
+        "build-lock.log": "a4b73afbaa5a67ea50fbae93c86336c3f14d2981219d26b24b7384353a08dd0c",
+        "card-sources-check.log": "cd5977193b1615137f59f310dac83229abdb5e8e1a447d01427ae893a0c7be80",
+        "maven.log": "f16ce0a816229c2e09c9b439aed9b2477a9159d254e4c2e2c7bec7a3a6fb4714"
+      },
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "card_sources_sha256": [
+        "ee323202e44137232d65eb7b8b741582719ce67d5a6c86ff60441b8e0c0fa82e  Mage.Sets/src/mage/cards/f/ForceOfNegation.java",
+        "340265c1f583a0ed111e631736c7079795405925c2f5fa4acb65a83307fe2950  Mage.Sets/src/mage/cards/v/VeilOfSummer.java"
+      ],
+      "adapter_classes_sha256": [
+        "54571e567cf4037af9846e3d50a81ff49d43f8af0ff3c0fc17b21bb021c3d28a  ./MagicAiNegationWindowsTest$1.class",
+        "9ba2b6ab2964626ccba2ffc2d480a4472bc5df13b8174a7554b9969234b8a9dd  ./MagicAiNegationWindowsTest$Scripted.class",
+        "11ba6b137d430ef705548310611142bf4084a31912ee09625da115a61b3911a4  ./MagicAiNegationWindowsTest.class"
+      ],
+      "junit": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "e2eb7e85c1899401ce68115170754ab0a1b139dfa896bb469da7ae625b9aa3f2",
+      "projections_sha256": {
+        "opponents-turn-mana": "f0f3e671df94010fd588d9627955bb247ad38cdca998bcc23d0c0285a6f048d8",
+        "protected-pitch": "4f2800c94f2afb5706d7575abe1d095ef5b8d4605268397608d01a10d0bd9766"
+      }
+    },
+    "forge": {
+      "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/q02-card11-r0S5Zf/forge-final",
+      "build_lock": [
+        "Acquired:2026-11-20T12:45:06Z",
+        "Released:2026-11-20T12:45:43Z"
+      ],
+      "log_sha256": {
+        "build-lock.log": "2609d562d0b020fe8042a17f42b10e8ca49a4565f6c5f612b72ceb7917e0b334",
+        "card-sources-check.log": "84bd129d5e54521ac5ee1af4f1869a36e1ce011ff2155b1d49f0f50aaf8e5242",
+        "maven.log": "b07cadd5e85a297cb2bbfc67830ddf65435c6eeb54ba06323e8764726417e6a3"
+      },
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "card_sources_sha256": [
+        "3192c07dec13fa5105b53a8d7ac367fe3970455f18b0ec981f78b5734b075b2c  forge-gui/res/cardsfolder/f/force_of_negation.txt",
+        "dffba2329b5d946625412df1d1fb7648fef1f925ee436d9e4076b5780476034d  forge-gui/res/cardsfolder/v/veil_of_summer.txt"
+      ],
+      "adapter_classes_sha256": [
+        "941d2c7150179f97b8ce49af58df11114fbffd1963183604953675442d6a84e3  ./MagicAiNegationWindowsTest.class"
+      ],
+      "junit": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "7e200c3400c94accb317ba5559f0bd36939429082a4efe64e7cde376ba246b4a",
+      "projections_sha256": {
+        "opponents-turn-mana": "ebfd2d8375d9755d9b068306e982f68723041ac53e9c9d31b2294b63712a2e79",
+        "protected-pitch": "1301446fae342601245185b5b473360798e6200ebf2c246e3c8b29c59fd75724"
+      }
+    }
+  },
+  "comparison_sha256": "934a4f0eabb1c4edab3144a52e1b7154607d2e1b65a0c9cd81bd9fa235ec7e62"
+}
