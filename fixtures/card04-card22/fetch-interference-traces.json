@@ -1,0 +1,444 @@
+{
+  "brainstorm-fetch-in-response": {
+    "scenario": "brainstorm-fetch-in-response",
+    "events": [
+      {
+        "name": "cast",
+        "state": {
+          "life": [20, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Lightning Bolt", "Unholy Heat", "Force of Will", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Flooded Strand|false", "Island|true"],
+          "graveyard": []
+        },
+        "stack": ["Brainstorm"]
+      },
+      {
+        "name": "activation",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Lightning Bolt", "Unholy Heat", "Force of Will", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Island|true"],
+          "graveyard": ["Flooded Strand"]
+        },
+        "stack": ["Brainstorm", "Flooded Strand"]
+      },
+      {
+        "name": "search",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Lightning Bolt", "Unholy Heat", "Force of Will", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Island|true"],
+          "graveyard": ["Flooded Strand"]
+        },
+        "actor": "caster",
+        "cards": ["Thundering Falls", "Volcanic Island"],
+        "selected": "Volcanic Island"
+      },
+      {
+        "name": "fetch_shuffle",
+        "before": ["Lightning Bolt", "Unholy Heat", "Force of Will", "Thundering Falls", "Wasteland"],
+        "after": ["Unholy Heat", "Force of Will", "Thundering Falls", "Wasteland", "Lightning Bolt"],
+        "draws": [0, 0, 0, 0]
+      },
+      {
+        "name": "fetch_done",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Unholy Heat", "Force of Will", "Thundering Falls", "Wasteland", "Lightning Bolt"],
+          "battlefield": ["Island|true", "Volcanic Island|false"],
+          "graveyard": ["Flooded Strand"]
+        },
+        "stack": ["Brainstorm"]
+      },
+      {
+        "name": "put_back",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Daze", "Force of Will", "Thundering Falls", "Unholy Heat"],
+          "library": ["Wasteland", "Lightning Bolt"],
+          "battlefield": ["Island|true", "Volcanic Island|false"],
+          "graveyard": ["Flooded Strand"]
+        },
+        "actor": "caster",
+        "cards": ["Boomerang Basics", "Daze", "Force of Will", "Thundering Falls", "Unholy Heat"]
+      },
+      {
+        "name": "cantrip_done",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Force of Will", "Thundering Falls"],
+          "library": ["Daze", "Unholy Heat", "Wasteland", "Lightning Bolt"],
+          "battlefield": ["Island|true", "Volcanic Island|false"],
+          "graveyard": ["Brainstorm", "Flooded Strand"]
+        },
+        "stack": []
+      }
+    ]
+  },
+  "brainstorm-fetch-after": {
+    "scenario": "brainstorm-fetch-after",
+    "events": [
+      {
+        "name": "cast",
+        "state": {
+          "life": [20, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Lightning Bolt", "Unholy Heat", "Force of Will", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Flooded Strand|false", "Island|true"],
+          "graveyard": []
+        },
+        "stack": ["Brainstorm"]
+      },
+      {
+        "name": "put_back",
+        "state": {
+          "life": [20, 20],
+          "hand": ["Boomerang Basics", "Daze", "Force of Will", "Lightning Bolt", "Unholy Heat"],
+          "library": ["Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Flooded Strand|false", "Island|true"],
+          "graveyard": []
+        },
+        "actor": "caster",
+        "cards": ["Boomerang Basics", "Daze", "Force of Will", "Lightning Bolt", "Unholy Heat"]
+      },
+      {
+        "name": "cantrip_done",
+        "state": {
+          "life": [20, 20],
+          "hand": ["Boomerang Basics", "Force of Will", "Lightning Bolt"],
+          "library": ["Daze", "Unholy Heat", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Flooded Strand|false", "Island|true"],
+          "graveyard": ["Brainstorm"]
+        },
+        "stack": []
+      },
+      {
+        "name": "activation",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Force of Will", "Lightning Bolt"],
+          "library": ["Daze", "Unholy Heat", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Island|true"],
+          "graveyard": ["Brainstorm", "Flooded Strand"]
+        },
+        "stack": ["Flooded Strand"]
+      },
+      {
+        "name": "search",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Force of Will", "Lightning Bolt"],
+          "library": ["Daze", "Unholy Heat", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Island|true"],
+          "graveyard": ["Brainstorm", "Flooded Strand"]
+        },
+        "actor": "caster",
+        "cards": ["Thundering Falls", "Volcanic Island"],
+        "selected": null
+      },
+      {
+        "name": "fetch_shuffle",
+        "before": ["Daze", "Unholy Heat", "Volcanic Island", "Thundering Falls", "Wasteland"],
+        "after": ["Unholy Heat", "Volcanic Island", "Thundering Falls", "Wasteland", "Daze"],
+        "draws": [0, 0, 0, 0]
+      },
+      {
+        "name": "fetch_done",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Force of Will", "Lightning Bolt"],
+          "library": ["Unholy Heat", "Volcanic Island", "Thundering Falls", "Wasteland", "Daze"],
+          "battlefield": ["Island|true"],
+          "graveyard": ["Brainstorm", "Flooded Strand"]
+        },
+        "stack": []
+      }
+    ]
+  },
+  "ponder-fetch-in-response": {
+    "scenario": "ponder-fetch-in-response",
+    "events": [
+      {
+        "name": "cast",
+        "state": {
+          "life": [20, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Lightning Bolt", "Unholy Heat", "Force of Will", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Flooded Strand|false", "Island|true"],
+          "graveyard": []
+        },
+        "stack": ["Ponder"]
+      },
+      {
+        "name": "activation",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Lightning Bolt", "Unholy Heat", "Force of Will", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Island|true"],
+          "graveyard": ["Flooded Strand"]
+        },
+        "stack": ["Ponder", "Flooded Strand"]
+      },
+      {
+        "name": "search",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Lightning Bolt", "Unholy Heat", "Force of Will", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Island|true"],
+          "graveyard": ["Flooded Strand"]
+        },
+        "actor": "caster",
+        "cards": ["Thundering Falls", "Volcanic Island"],
+        "selected": null
+      },
+      {
+        "name": "fetch_shuffle",
+        "before": ["Lightning Bolt", "Unholy Heat", "Force of Will", "Volcanic Island", "Thundering Falls", "Wasteland"],
+        "after": ["Unholy Heat", "Force of Will", "Volcanic Island", "Thundering Falls", "Wasteland", "Lightning Bolt"],
+        "draws": [0, 0, 0, 0, 0]
+      },
+      {
+        "name": "fetch_done",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Unholy Heat", "Force of Will", "Volcanic Island", "Thundering Falls", "Wasteland", "Lightning Bolt"],
+          "battlefield": ["Island|true"],
+          "graveyard": ["Flooded Strand"]
+        },
+        "stack": ["Ponder"]
+      },
+      {
+        "name": "ponder_order",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Unholy Heat", "Force of Will", "Volcanic Island", "Thundering Falls", "Wasteland", "Lightning Bolt"],
+          "battlefield": ["Island|true"],
+          "graveyard": ["Flooded Strand"]
+        },
+        "actor": "caster",
+        "cards": ["Unholy Heat", "Force of Will", "Volcanic Island"]
+      },
+      {
+        "name": "ponder_shuffle_choice",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Volcanic Island", "Unholy Heat", "Force of Will", "Thundering Falls", "Wasteland", "Lightning Bolt"],
+          "battlefield": ["Island|true"],
+          "graveyard": ["Flooded Strand"]
+        },
+        "actor": "caster",
+        "accept": false
+      },
+      {
+        "name": "cantrip_done",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Daze", "Volcanic Island"],
+          "library": ["Unholy Heat", "Force of Will", "Thundering Falls", "Wasteland", "Lightning Bolt"],
+          "battlefield": ["Island|true"],
+          "graveyard": ["Flooded Strand", "Ponder"]
+        },
+        "stack": []
+      }
+    ]
+  },
+  "ponder-keep-then-fetch": {
+    "scenario": "ponder-keep-then-fetch",
+    "events": [
+      {
+        "name": "cast",
+        "state": {
+          "life": [20, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Lightning Bolt", "Unholy Heat", "Force of Will", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Flooded Strand|false", "Island|true"],
+          "graveyard": []
+        },
+        "stack": ["Ponder"]
+      },
+      {
+        "name": "ponder_order",
+        "state": {
+          "life": [20, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Lightning Bolt", "Unholy Heat", "Force of Will", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Flooded Strand|false", "Island|true"],
+          "graveyard": []
+        },
+        "actor": "caster",
+        "cards": ["Lightning Bolt", "Unholy Heat", "Force of Will"]
+      },
+      {
+        "name": "ponder_shuffle_choice",
+        "state": {
+          "life": [20, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Force of Will", "Unholy Heat", "Lightning Bolt", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Flooded Strand|false", "Island|true"],
+          "graveyard": []
+        },
+        "actor": "caster",
+        "accept": false
+      },
+      {
+        "name": "cantrip_done",
+        "state": {
+          "life": [20, 20],
+          "hand": ["Boomerang Basics", "Daze", "Force of Will"],
+          "library": ["Unholy Heat", "Lightning Bolt", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Flooded Strand|false", "Island|true"],
+          "graveyard": ["Ponder"]
+        },
+        "stack": []
+      },
+      {
+        "name": "activation",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Daze", "Force of Will"],
+          "library": ["Unholy Heat", "Lightning Bolt", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Island|true"],
+          "graveyard": ["Flooded Strand", "Ponder"]
+        },
+        "stack": ["Flooded Strand"]
+      },
+      {
+        "name": "search",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Daze", "Force of Will"],
+          "library": ["Unholy Heat", "Lightning Bolt", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Island|true"],
+          "graveyard": ["Flooded Strand", "Ponder"]
+        },
+        "actor": "caster",
+        "cards": ["Thundering Falls", "Volcanic Island"],
+        "selected": null
+      },
+      {
+        "name": "fetch_shuffle",
+        "before": ["Unholy Heat", "Lightning Bolt", "Volcanic Island", "Thundering Falls", "Wasteland"],
+        "after": ["Lightning Bolt", "Volcanic Island", "Thundering Falls", "Wasteland", "Unholy Heat"],
+        "draws": [0, 0, 0, 0]
+      },
+      {
+        "name": "fetch_done",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Daze", "Force of Will"],
+          "library": ["Lightning Bolt", "Volcanic Island", "Thundering Falls", "Wasteland", "Unholy Heat"],
+          "battlefield": ["Island|true"],
+          "graveyard": ["Flooded Strand", "Ponder"]
+        },
+        "stack": []
+      }
+    ]
+  },
+  "ponder-shuffle-then-fetch": {
+    "scenario": "ponder-shuffle-then-fetch",
+    "events": [
+      {
+        "name": "cast",
+        "state": {
+          "life": [20, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Lightning Bolt", "Unholy Heat", "Force of Will", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Flooded Strand|false", "Island|true"],
+          "graveyard": []
+        },
+        "stack": ["Ponder"]
+      },
+      {
+        "name": "ponder_order",
+        "state": {
+          "life": [20, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Lightning Bolt", "Unholy Heat", "Force of Will", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Flooded Strand|false", "Island|true"],
+          "graveyard": []
+        },
+        "actor": "caster",
+        "cards": ["Lightning Bolt", "Unholy Heat", "Force of Will"]
+      },
+      {
+        "name": "ponder_shuffle_choice",
+        "state": {
+          "life": [20, 20],
+          "hand": ["Boomerang Basics", "Daze"],
+          "library": ["Force of Will", "Lightning Bolt", "Unholy Heat", "Volcanic Island", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Flooded Strand|false", "Island|true"],
+          "graveyard": []
+        },
+        "actor": "caster",
+        "accept": true
+      },
+      {
+        "name": "ponder_shuffle",
+        "before": ["Force of Will", "Lightning Bolt", "Unholy Heat", "Volcanic Island", "Thundering Falls", "Wasteland"],
+        "after": ["Unholy Heat", "Volcanic Island", "Thundering Falls", "Wasteland", "Lightning Bolt", "Force of Will"],
+        "draws": [0, 1, 0, 1, 0]
+      },
+      {
+        "name": "cantrip_done",
+        "state": {
+          "life": [20, 20],
+          "hand": ["Boomerang Basics", "Daze", "Unholy Heat"],
+          "library": ["Volcanic Island", "Thundering Falls", "Wasteland", "Lightning Bolt", "Force of Will"],
+          "battlefield": ["Flooded Strand|false", "Island|true"],
+          "graveyard": ["Ponder"]
+        },
+        "stack": []
+      },
+      {
+        "name": "activation",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Daze", "Unholy Heat"],
+          "library": ["Volcanic Island", "Thundering Falls", "Wasteland", "Lightning Bolt", "Force of Will"],
+          "battlefield": ["Island|true"],
+          "graveyard": ["Flooded Strand", "Ponder"]
+        },
+        "stack": ["Flooded Strand"]
+      },
+      {
+        "name": "search",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Daze", "Unholy Heat"],
+          "library": ["Volcanic Island", "Thundering Falls", "Wasteland", "Lightning Bolt", "Force of Will"],
+          "battlefield": ["Island|true"],
+          "graveyard": ["Flooded Strand", "Ponder"]
+        },
+        "actor": "caster",
+        "cards": ["Thundering Falls", "Volcanic Island"],
+        "selected": "Volcanic Island"
+      },
+      {
+        "name": "fetch_shuffle",
+        "before": ["Thundering Falls", "Wasteland", "Lightning Bolt", "Force of Will"],
+        "after": ["Lightning Bolt", "Force of Will", "Thundering Falls", "Wasteland"],
+        "draws": [1, 0, 1]
+      },
+      {
+        "name": "fetch_done",
+        "state": {
+          "life": [19, 20],
+          "hand": ["Boomerang Basics", "Daze", "Unholy Heat"],
+          "library": ["Lightning Bolt", "Force of Will", "Thundering Falls", "Wasteland"],
+          "battlefield": ["Island|true", "Volcanic Island|false"],
+          "graveyard": ["Flooded Strand", "Ponder"]
+        },
+        "stack": []
+      }
+    ]
+  }
+}

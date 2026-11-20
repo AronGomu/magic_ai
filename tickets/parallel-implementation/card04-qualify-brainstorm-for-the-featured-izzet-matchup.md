@@ -51,6 +51,11 @@ through the ordered put-back in fresh pinned Forge and XMage runs. Rust verifies
 the same continuations and replay from both seats. The receipt retains XMage's
 terminal cleanup and the open original-case and featured-interaction gates.
 
+The [Flooded Strand comparison](../../docs/card04-card22/FETCH_INTERFERENCE.md)
+exercises a fetch in response to Brainstorm and after its put-back. Pinned
+XMage and Forge match the Rust checkpoints, with Rust privacy and replay
+verified from both seats.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 
