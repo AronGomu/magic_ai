@@ -5,6 +5,9 @@ use mtg_replay::rules::{self, Case, Decision, Expected, Flow, Source};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
+#[path = "common/cantrip_continuations.rs"]
+mod cantrip_continuations;
+
 #[derive(Deserialize)]
 struct Fixture {
     setup: Setup,

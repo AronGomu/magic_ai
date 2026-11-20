@@ -45,6 +45,12 @@ records both-seat featured development Session and replay, headless form
 coverage, and two fresh pinned XMage branches. Whole-card qualification
 remains pending on the gates listed in the receipt.
 
+The [short-library and replacement follow-up](../../docs/card04-card22/CONTINUATIONS.md)
+compares zero, one and two drawable cards and the mixed replacement sequence
+through the ordered put-back in fresh pinned Forge and XMage runs. Rust verifies
+the same continuations and replay from both seats. The receipt retains XMage's
+terminal cleanup and the open original-case and featured-interaction gates.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

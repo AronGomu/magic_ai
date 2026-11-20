@@ -1,0 +1,89 @@
+{
+  "replacement_source": "Blind Archive",
+  "opponent_hand": "Craw Wurm",
+  "opponent_library": "Forest",
+  "cases": [
+    {
+      "name": "brainstorm-empty",
+      "spell": "Brainstorm",
+      "hand": ["Daze"],
+      "library": [],
+      "put_back": ["Daze"],
+      "finish": {"hand": [], "library": ["Daze"], "exile": [], "loses": true}
+    },
+    {
+      "name": "brainstorm-one",
+      "spell": "Brainstorm",
+      "hand": ["Daze", "Force of Will"],
+      "library": ["Unholy Heat"],
+      "put_back": ["Unholy Heat", "Daze"],
+      "finish": {"hand": ["Force of Will"], "library": ["Unholy Heat", "Daze"], "exile": [], "loses": true}
+    },
+    {
+      "name": "brainstorm-two",
+      "spell": "Brainstorm",
+      "hand": ["Daze", "Force of Will"],
+      "library": ["Lightning Bolt", "Unholy Heat"],
+      "put_back": ["Daze", "Unholy Heat"],
+      "finish": {"hand": ["Force of Will", "Lightning Bolt"], "library": ["Daze", "Unholy Heat"], "exile": [], "loses": true}
+    },
+    {
+      "name": "ponder-empty",
+      "spell": "Ponder",
+      "hand": ["Daze"],
+      "library": [],
+      "order": [],
+      "shuffle": false,
+      "finish": {"hand": ["Daze"], "library": [], "exile": [], "loses": true}
+    },
+    {
+      "name": "ponder-one",
+      "spell": "Ponder",
+      "hand": ["Daze"],
+      "library": ["Lightning Bolt"],
+      "order": ["Lightning Bolt"],
+      "shuffle": false,
+      "finish": {"hand": ["Daze", "Lightning Bolt"], "library": [], "exile": [], "loses": false}
+    },
+    {
+      "name": "ponder-two-shuffle",
+      "spell": "Ponder",
+      "hand": ["Daze"],
+      "library": ["Lightning Bolt", "Unholy Heat"],
+      "order": ["Unholy Heat", "Lightning Bolt"],
+      "shuffle": true,
+      "tape": [0],
+      "finish": {"hand": ["Daze", "Lightning Bolt"], "library": ["Unholy Heat"], "exile": [], "loses": false}
+    },
+    {
+      "name": "brainstorm-mixed-replacements",
+      "spell": "Brainstorm",
+      "hand": ["Daze", "Force of Will"],
+      "library": ["Unholy Heat", "Lightning Bolt"],
+      "replacement_answers": [true, false, true],
+      "put_back": ["Daze", "Lightning Bolt"],
+      "finish": {"hand": ["Force of Will"], "library": ["Daze", "Lightning Bolt"], "exile": ["Unholy Heat"], "loses": false}
+    },
+    {
+      "name": "ponder-shuffle-replacement",
+      "spell": "Ponder",
+      "hand": ["Daze"],
+      "library": ["Lightning Bolt", "Unholy Heat", "Force of Will", "Wasteland"],
+      "order": ["Force of Will", "Unholy Heat", "Lightning Bolt"],
+      "shuffle": true,
+      "tape": [0, 1, 0],
+      "replacement_answers": [true],
+      "finish": {"hand": ["Daze"], "library": ["Wasteland", "Unholy Heat", "Force of Will"], "exile": ["Lightning Bolt"], "loses": false}
+    },
+    {
+      "name": "ponder-empty-shuffle-replacement",
+      "spell": "Ponder",
+      "hand": ["Daze"],
+      "library": [],
+      "order": [],
+      "shuffle": true,
+      "replacement_answers": [true],
+      "finish": {"hand": ["Daze"], "library": [], "exile": [], "loses": false}
+    }
+  ]
+}

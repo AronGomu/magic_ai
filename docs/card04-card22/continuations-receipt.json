@@ -1,0 +1,384 @@
+{
+  "scope": "Project-original CARD04 and CARD22 short libraries and optional draw replacement for Q02",
+  "artifact_root": "/home/aron/.t3/worktrees/Magic_AI/t3-465e6848-ab55f5d464d5f791/artifacts/card04-card22-continuations-90k2t9",
+  "base_main_commit": "9cd4cf3f21324a4788753444aed9d3d106c0d726",
+  "base_crates_tree": "dc85305f5e51e55de7f556c21193e6fe4d4a59e5",
+  "oracle": {
+    "Brainstorm": {
+      "oracle_id": "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+      "frozen_definition_hash": "f6c1260f3186a87407363681e477ce3fe824d5ddd54a933f65df937e93f50fae"
+    },
+    "Ponder": {
+      "oracle_id": "02090581-61aa-4348-ad57-451be8ee91c2",
+      "frozen_definition_hash": "7623c3458fa67ed99d27f3d9d402e96d0bc1b9426bfd1ee5bfa4cab9e6c17d02"
+    }
+  },
+  "toolchains": {
+    "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "java": "openjdk version \"27\" 2026-09-15",
+    "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)"
+  },
+  "source_inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "crates/mtg-runner/tests/private_library.rs": "bbc1ea427e23b96f57ba1c411926e07f7d7055d8502decc1ac00173076c232f6",
+    "crates/mtg-runner/tests/common/cantrip_continuations.rs": "24d9a87b7d166d895e69f84cf0d514f94be4e636019db8dbaded2b281a844cc2",
+    "fixtures/card04-card22/short-and-replaced-draws.json": "48a28acb8cd43e0858550ce390538ea4ff1597932dd95a1a0366ab8d9a896a63",
+    "tools/card04-card22/run-continuations.sh": "b33afa4a7d85a8e2a11c613041358e6c80c250b86eeaf38b3bb61a55587d2113",
+    "tools/card04-card22/shared/CantripFixture.java": "b5551b40ceb53c9d2a786738b59d4c5ec1e0f916fe9e64f9436ff58dd985e9f9",
+    "tools/card04-card22/forge/MagicAiCantripContinuationsTest.java": "504cd22dbb5bc121ff22d1c7901a8b1689b237f3700f32d2617027239cb44929",
+    "tools/card04-card22/xmage/MagicAiCantripContinuationsTest.java": "d48fa40ed14adb20a97cd334de16de1c63f9fcbb8e70d8d28982ea0ab05a28da"
+  },
+  "preserved_historical_sha256": {
+    "docs/card04-card22/VALIDATION.md": "b3d9a5eed1ca3ffe6378a8970ec163de123a825ceb315bde5d8aca461ab776a0",
+    "docs/r01/REPORT.md": "6a16a580808b0258645c02cfdb4f9daf70fbd01d6c7600f89771f0a35411feda",
+    "docs/r01/IMPLEMENTATION.md": "8040549d5958b84299a059f7222cfef91f5ee24ca233da344d678d68fea65e21",
+    "fixtures/card04-card22/bauble-after-cantrips.json": "c2b291e12b31f2b691f4764b7c9604ced2d70e16d05e344aca6a1aa1bb7edcc5",
+    "fixtures/card04-card22/xmage/keep.json": "737c226cbe401c7b28515eedf370b722253c026ed3a76608c03321bf9b2df6c8",
+    "fixtures/card04-card22/xmage/shuffle.json": "1046948e6181c148096253e714108cbd4c8df0bbc9657e20c8e6d85cb80a61dd",
+    "tools/card04-card22/MagicAiPrivateLibraryTest.java": "0b09044d469cbba26072588a1ce0dddfccffe26cf3ef8221608c0757f3a71492",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "/home/aron/Projects/Magic_AI/artifacts/differential/cantrips-comparison.json": "707d429252fca6c13a08bac55263d09e5ac9026b1fe749b3770c42c20d451f19",
+    "/home/aron/Projects/Magic_AI/artifacts/differential/cantrips-terminal-diagnosis.json": "d4b34a9f04cb6a22a7509201b0aba8e1813d8027d4c4b5c8335de055a15877e5"
+  },
+  "headless_isolation": {
+    "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "native_and_rust_concurrent_lock_probe_exit": 1,
+    "native_and_rust_lock_released": true,
+    "display_and_dbus_environment_unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "maven": "Fresh pinned source archives, separate offline Maven caches and JVM homes, java.awt.headless=true",
+    "cargo": "Separate copied registry and target directory, locked and offline",
+    "desktop_focus_or_input_used": false
+  },
+  "native_driver": {
+    "executed_sha256": "dddc8114876113a01d1251f36aee9a6e687bdc3e24f94cd913770a412362b3d7",
+    "committed_change": "Removed unused project assignment after execution",
+    "shellcheck_exit": 0
+  },
+  "native": {
+    "forge": {
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "archived_files_verified": 59604,
+      "changed_archived_files": [],
+      "card_and_cleanup_sources": {
+        "Brainstorm": {
+          "path": "forge-gui/res/cardsfolder/b/brainstorm.txt",
+          "sha256": "8a50afb3cb15223e9ae0a2bb9e1eabe575e4b04925b252dc2dff18bb7f47499e"
+        },
+        "Ponder": {
+          "path": "forge-gui/res/cardsfolder/p/ponder.txt",
+          "sha256": "c601c10f40ccfbb4a0f2dcd797a0a9f50c1288ce12eed5372ac9fcbc9e6f7410"
+        }
+      },
+      "junit": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "maven_log_sha256": "a2ad6cc0c2081df799905237ff3f64a81f437314f8432fa82b6873ef16750b2c",
+      "junit_report_sha256": "1638e1ac5fb02140b12751b037041740b003e0574e38c1bc5c6629fbf6b4c189",
+      "tracked_capture": {
+        "path": "fixtures/card04-card22/native-continuations/forge.json",
+        "sha256": "8296bdfddb57483f4a97cf3911138fac41d1b1363b4c1bef5689a4f3efbc2d5e"
+      },
+      "first_and_final_capture_equal": true
+    },
+    "xmage": {
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "archived_files_verified": 42479,
+      "changed_archived_files": [],
+      "card_and_cleanup_sources": {
+        "Brainstorm": {
+          "path": "Mage.Sets/src/mage/cards/b/Brainstorm.java",
+          "sha256": "71f2f0b8a48fa27aa3c9eb745c2ac34fae6c286c09ec10f580ed02468efdc00c"
+        },
+        "Ponder": {
+          "path": "Mage.Sets/src/mage/cards/p/Ponder.java",
+          "sha256": "7682f3ec6801cbff3e40da9d234a2ddb06897ac512e17ddb7ace9ff9089ca6bb"
+        },
+        "loss_cleanup": {
+          "path": "Mage/src/main/java/mage/players/PlayerImpl.java",
+          "sha256": "b55972f2c7ff3caf033c662c36d1d61b0b4060af94e1c6c80ee6118403628286"
+        }
+      },
+      "junit": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "maven_log_sha256": "1c2ce338bd7212bfd50350ef4eda33245d3d995c028c59592727fa32e47c1eab",
+      "junit_report_sha256": "8fba6556cd1fd533e7fafa14c686219dd577379fe3c3004456c67b41a87ce87e",
+      "tracked_capture": {
+        "path": "fixtures/card04-card22/native-continuations/xmage.json",
+        "sha256": "39836ea1dfd2e3fc07ab76009251a2f0e51d5c0c70220c8695840132bb59b430"
+      },
+      "first_and_final_capture_equal": true
+    }
+  },
+  "rust": {
+    "recording_schema": 59,
+    "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+    "definition_content_hash_including_fixture": "63b702c11b80d3f93a46d879c2bc9cb2100594aaac50c0b7a51cfa444b55caac",
+    "private_library_test_binary_sha256": "ab4ffc4c78da92efa8dc9a1700876afaa40f7c6f239fefdc4a161c1d6310b745",
+    "passed_by_log": {
+      "rust-final.log": 11,
+      "rust-repeat.log": 1,
+      "rust-cards.log": 9,
+      "rust-matches.log": 1
+    },
+    "clippy_exit": 0,
+    "format_exit": 0,
+    "private_prompt_counts_both_seats": {
+      "HandToTop": 8,
+      "Shuffle": 10,
+      "OrderTop": 6,
+      "DrawReplacement": 10
+    },
+    "replays_verified_after_json_round_trip": 18,
+    "repeat_projections_and_replays_byte_equal": true,
+    "replays_sha256": {
+      "brainstorm-empty-One.replay.json": "bd610bdd851f37d405c83a17d408789c39d3828304081ddcce02d0489eba7f4e",
+      "brainstorm-empty-Two.replay.json": "8bf0f7b8f01c002c3055da4ed4569c0ca6769c686d2666fc02bf4211c015555e",
+      "brainstorm-one-One.replay.json": "586dd57317bcd1c050df4aa5684e9c92b78c96bf6cc2618e0bf69f1ad6bc8f97",
+      "brainstorm-one-Two.replay.json": "822c7737786ee392e71fed635527795917b00f426461c2d1c3a6b3003857a5b4",
+      "brainstorm-two-One.replay.json": "0e30d4f57282086e30fd98431bbdacfda0855bf9f8d8da1073404967c20c6bf6",
+      "brainstorm-two-Two.replay.json": "8564605c418c0e472bb300a18eb38bf3aecf5d519b856c1f4102461273ee988b",
+      "ponder-empty-One.replay.json": "e58c6849154c4840f88c4fc64bf2dc910acfd94577726833daf2eeb2cdb26238",
+      "ponder-empty-Two.replay.json": "b22dd572147b8239af657a36e0269cb00ab88baeae24b2884c95fb684e825b0a",
+      "ponder-one-One.replay.json": "bef4beea7615fde100f41b57505032ee4fcbe9e8955e5150d6918df4633b5000",
+      "ponder-one-Two.replay.json": "9b3286d9a7d0d44c6d84303af6af17b87ad45338f991fdb24d8e4baf5f4ab1d6",
+      "ponder-two-shuffle-One.replay.json": "c0a46d9d90fa8eb05bcd7115ca165ca69c8e837a21d722be3973a99a3987d8fa",
+      "ponder-two-shuffle-Two.replay.json": "b1a667ef2b1c4d8a0dda2c95602639629f8fca7c91a0d7eb2b066998976505ee",
+      "brainstorm-mixed-replacements-One.replay.json": "267003871a023d1d75ec2be9e29e04ce82cffeb946db2d2f8e2736a6a06741c8",
+      "brainstorm-mixed-replacements-Two.replay.json": "c6f5d7a10f9ad1a96b58000b16e3f2c43c75692284308a0d1ef5f2c6367a65ff",
+      "ponder-shuffle-replacement-One.replay.json": "a734dc99f89f1e9a5ebfc451eb9815587deda9f8c57594d7b7e482590fca7cf3",
+      "ponder-shuffle-replacement-Two.replay.json": "b15b4612dd63d9c129d554821df23fef6eb0033c98e4192c4ef428b9b5c85729",
+      "ponder-empty-shuffle-replacement-One.replay.json": "00d66ef502e92f5dd4779ee9244ffef124a5ec2e37514225143b63473571e9fd",
+      "ponder-empty-shuffle-replacement-Two.replay.json": "05b178ba8fe1f0aae8e1f1985b7d0d60432474a8d09838c25c34bbfab1bd5252"
+    }
+  },
+  "comparison_cases": {
+    "brainstorm-empty": {
+      "native_outcome": "Winner:Two",
+      "native_callbacks": {
+        "forge": {
+          "brainstorm-select": 2,
+          "brainstorm-order": 1
+        },
+        "xmage": {
+          "brainstorm-select": 1
+        }
+      },
+      "native_terminal_container_changes": {
+        "forge": {},
+        "xmage": {
+          "library": {
+            "prior_to_loss": [
+              "Daze"
+            ],
+            "after_loss": []
+          },
+          "graveyard": {
+            "prior_to_loss": [
+              "Brainstorm"
+            ],
+            "after_loss": []
+          }
+        }
+      },
+      "rust_projection_sha256": "56341f8624e7783cc8139ce61c3a33ac02617c247d4cc77aea730ab940234664"
+    },
+    "brainstorm-one": {
+      "native_outcome": "Winner:Two",
+      "native_callbacks": {
+        "forge": {
+          "brainstorm-select": 2,
+          "brainstorm-order": 1
+        },
+        "xmage": {
+          "brainstorm-select": 2
+        }
+      },
+      "native_terminal_container_changes": {
+        "forge": {},
+        "xmage": {
+          "hand": {
+            "prior_to_loss": [
+              "Force of Will"
+            ],
+            "after_loss": []
+          },
+          "library": {
+            "prior_to_loss": [
+              "Unholy Heat",
+              "Daze"
+            ],
+            "after_loss": []
+          },
+          "graveyard": {
+            "prior_to_loss": [
+              "Brainstorm"
+            ],
+            "after_loss": []
+          }
+        }
+      },
+      "rust_projection_sha256": "ceef3560ea53021df97188a1d48699852dd326bc1feaa8a3313c7c0832a01289"
+    },
+    "brainstorm-two": {
+      "native_outcome": "Winner:Two",
+      "native_callbacks": {
+        "forge": {
+          "brainstorm-select": 2,
+          "brainstorm-order": 1
+        },
+        "xmage": {
+          "brainstorm-select": 2
+        }
+      },
+      "native_terminal_container_changes": {
+        "forge": {},
+        "xmage": {
+          "hand": {
+            "prior_to_loss": [
+              "Force of Will",
+              "Lightning Bolt"
+            ],
+            "after_loss": []
+          },
+          "library": {
+            "prior_to_loss": [
+              "Daze",
+              "Unholy Heat"
+            ],
+            "after_loss": []
+          },
+          "graveyard": {
+            "prior_to_loss": [
+              "Brainstorm"
+            ],
+            "after_loss": []
+          }
+        }
+      },
+      "rust_projection_sha256": "1b90c7c2ba8da5750c251102821b3654d4c8e4a99ee1de883aa41e05316441d9"
+    },
+    "ponder-empty": {
+      "native_outcome": "Winner:Two",
+      "native_callbacks": {
+        "forge": {
+          "ponder-order": 1
+        },
+        "xmage": {
+          "ponder-look": 1
+        }
+      },
+      "native_terminal_container_changes": {
+        "forge": {},
+        "xmage": {
+          "hand": {
+            "prior_to_loss": [
+              "Daze"
+            ],
+            "after_loss": []
+          },
+          "graveyard": {
+            "prior_to_loss": [
+              "Ponder"
+            ],
+            "after_loss": []
+          }
+        }
+      },
+      "rust_projection_sha256": "87f99b3919991c91164586b1eaf00624eb76cd7d17a5a955bb114166c0eae026"
+    },
+    "ponder-one": {
+      "native_outcome": "Active",
+      "native_callbacks": {
+        "forge": {
+          "ponder-order": 1
+        },
+        "xmage": {
+          "ponder-look": 1
+        }
+      },
+      "rust_projection_sha256": "1c02f9b0f35f84c508944c53f1ba5d85fa76e09c59e68b4d5610b2ee58dea6a4"
+    },
+    "ponder-two-shuffle": {
+      "native_outcome": "Active",
+      "native_callbacks": {
+        "forge": {
+          "ponder-order": 1
+        },
+        "xmage": {
+          "ponder-look": 1,
+          "ponder-select": 1
+        }
+      },
+      "rust_projection_sha256": "f574e104f34f769fd617011a954fb5c05ce13ac87056f761a85089b2b64bfaf9"
+    },
+    "brainstorm-mixed-replacements": {
+      "native_outcome": "Active",
+      "native_callbacks": {
+        "forge": {
+          "brainstorm-select": 2,
+          "brainstorm-order": 1
+        },
+        "xmage": {
+          "brainstorm-select": 2
+        }
+      },
+      "rust_projection_sha256": "2387f910e1d6264a7b1e61b9a7c6bd94e0a897fa9f874a28f7b9eb5a08905bbc"
+    },
+    "ponder-shuffle-replacement": {
+      "native_outcome": "Active",
+      "native_callbacks": {
+        "forge": {
+          "ponder-order": 1
+        },
+        "xmage": {
+          "ponder-look": 1,
+          "ponder-select": 2
+        }
+      },
+      "rust_projection_sha256": "c413219d40335c6a3d9ac00833d702f5aa0472d32991f10a2c6aba2bb77244c9"
+    },
+    "ponder-empty-shuffle-replacement": {
+      "native_outcome": "Active",
+      "native_callbacks": {
+        "forge": {
+          "ponder-order": 1
+        },
+        "xmage": {
+          "ponder-look": 1
+        }
+      },
+      "rust_projection_sha256": "f6bbb361b1b548af611ca400854eaeb9d2c99eaadfb1bae0daeb8324cb36d436"
+    }
+  },
+  "q01_c03": {
+    "tests_passed": 19,
+    "generated_files_verified": 846
+  },
+  "artifact_manifest": {
+    "path": "evidence.sha256",
+    "files": 80,
+    "sha256": "ac8278741df3b3117f825ea1555f1565517f5ac47ed6ffc0d6e8b55dd36075dc"
+  },
+  "qualification_promoted": false,
+  "m3_acceptance_pending": true
+}
