@@ -21,11 +21,13 @@ public final class BaubleDrawRoutingTrace {
     public static final String BAUBLE = "Mishra's Bauble";
     public static final String BOWMASTERS = "Orcish Bowmasters";
     public static final String FAMILIAR = "Obstinate Familiar";
+    public static final String THIEF = "Notion Thief";
 
     public final JsonObject setup;
     public final List<JsonObject> objects = new ArrayList<>();
     public final int baubles;
     public final boolean throughTurnThree;
+    public final boolean expectUpkeepDrawLoss;
     public final JsonObject points = new JsonObject();
     public final JsonObject diagnostics = new JsonObject();
     private final String scenario;
@@ -59,6 +61,7 @@ public final class BaubleDrawRoutingTrace {
         }
         baubles = (int) objects.stream().filter(row -> BAUBLE.equals(row.get("card").getAsString())).count();
         throughTurnThree = flag("through_turn_three");
+        expectUpkeepDrawLoss = flag("expect_upkeep_draw_loss");
     }
 
     private boolean flag(String key) {
@@ -101,6 +104,7 @@ public final class BaubleDrawRoutingTrace {
     }
 
     public String lastPoint() {
+        if (expectUpkeepDrawLoss) return "terminal";
         return throughTurnThree ? "next_turn_draw" : "draw_step";
     }
 

@@ -68,6 +68,11 @@ compares printed Obstinate Familiar, Notion Thief, Spirit of the Labyrinth
 and Orcish Bowmasters around Bauble’s delayed draw in both seats. It
 retains strict decisions, native traces and the remaining draw branches.
 
+[Redirected draw-loss evidence](../../docs/card18-m08/REDIRECT_EMPTY_DESTINATION.md)
+matches both-seat native comparisons through the last successful draw and
+Bowmasters trigger. It records the Notion Thief controller’s failed draw
+and loss in the same upkeep and the exact terminal hand difference.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

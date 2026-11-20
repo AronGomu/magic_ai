@@ -1,0 +1,345 @@
+{
+  "artifacts": {
+    "redirect-empty-destination-raw/archived-verification.log.gz": {
+      "decoded_sha256": "f6183589a2137e65baf712c5749f56dcafd61a63639b6d3583032a39371c6829",
+      "sha256": "065480d623be254e4a1f35bed783995608a97fcd3c1efca615526b9877a3f764"
+    },
+    "redirect-empty-destination-raw/clippy.log.gz": {
+      "decoded_sha256": "16f6d1082e3c06ac4fc93cd300a6e1f345017dff486c8e4d2bae980f198c2896",
+      "sha256": "1639fc7a81e72c1ef10336a696a9134e816db1b916ca74321990898b9cd3d7c0"
+    },
+    "redirect-empty-destination-raw/comparison-verification.log.gz": {
+      "decoded_sha256": "5c1af207004c5fe3736b09ae1a914420f6b624aa9e499f07a1614e3d1af8272d",
+      "sha256": "a49ab10ffe03070ffbee388c7d44391ab1d733876716fc1fdf09a232ee182333"
+    },
+    "redirect-empty-destination-raw/forge/adapter-check.log.gz": {
+      "decoded_sha256": "dcd919623f7ad941829569ba8b28041befe2673678b015f6786fd8241a59b9fa",
+      "sha256": "9fa634e9b38f4e7288e8c05de6538a930c034bd213f18cf8d3e1475219051145"
+    },
+    "redirect-empty-destination-raw/forge/build-lock.log.gz": {
+      "decoded_sha256": "5da364d7a230bc81152e3ba39407e5e4503ec0820f3d16a2c3726445fc74b4ed",
+      "sha256": "a34d49bdcc4b2df1d49718bd4883ce0d6371808e390710adcd3446861b43263c"
+    },
+    "redirect-empty-destination-raw/forge/junit.xml.gz": {
+      "decoded_sha256": "87fea9f43a7c1c34200782f50e5fa91b08c5e2984fdfce7c23811a5ca4cedc07",
+      "sha256": "d335b7fe792eb509736a8a1f3c32d77d0d97448ca2ff0b07dc7249774b6fd778"
+    },
+    "redirect-empty-destination-raw/forge/maven.log.gz": {
+      "decoded_sha256": "56c4dbef9a46d87f7bb4043d25e4b7d73bacfff2c4c0b8fe77beaff77007c290",
+      "sha256": "5110af2598d1885012e60a041497b6a3d0411d918fd3b74ea2a9c2151b42ad2e"
+    },
+    "redirect-empty-destination-raw/forge/redirect-empty-destination-One.json.gz": {
+      "decoded_sha256": "84d88af457821dc7fac9b825fd308db40d3ec05292e469b8072f17adacec3bfa",
+      "sha256": "723471b6fcc3545723161f140a6562263d24c3c9a4ce50b5b71962d5c70dd743"
+    },
+    "redirect-empty-destination-raw/forge/redirect-empty-destination-Two.json.gz": {
+      "decoded_sha256": "7067eab132085214ff33e7d42b14b866e36d37c6cf392b08909016ec18f3b140",
+      "sha256": "67214cc61986068b3c1ac6406442689c61c21ba73e790fafe54011f44e12ee79"
+    },
+    "redirect-empty-destination-raw/forge/source-check.json.gz": {
+      "decoded_sha256": "bdf01c70e217ddab214369a1bf790d2a19e57656c497fbc8519e8c78a6e0239d",
+      "sha256": "fbd23e812924514ab98b83e536d83fc05569e84d5b8d1af4039bfc98d1a390a4"
+    },
+    "redirect-empty-destination-raw/historical-run.log.gz": {
+      "decoded_sha256": "60cfe213862876f1d45d6836b144c2e3a256b2f67cf46fd028b6d7d4802c38c1",
+      "sha256": "e4f8608b1ba65600dbced2cdec48f97d8d0109b4fbcd9ffbeeaa59ec4ee1be1d"
+    },
+    "redirect-empty-destination-raw/historical/forge-build-lock.log.gz": {
+      "decoded_sha256": "e49fae1a9b1a35a734b3ae0217f7ec1154594e3ff057cb036e14b278ad12204a",
+      "sha256": "d1e35b998dc954ed22de97ea482d986fd8ceaf76a412e2dd7952c42871f2d99b"
+    },
+    "redirect-empty-destination-raw/historical/rust-build-lock.log.gz": {
+      "decoded_sha256": "d1d7b35655ec7245a0882b732f723e8e29b5c7c26c825d7e18cb41efa84ebfc9",
+      "sha256": "f718ec2aadd59756f255d881e782eabf94bdd533574ec48cf13d0ab3ecaad31e"
+    },
+    "redirect-empty-destination-raw/historical/xmage-build-lock.log.gz": {
+      "decoded_sha256": "7d887121a458385d9196d77ae22da6a5736bb71dd2fb5e4b415a110b8889395d",
+      "sha256": "e94d72d73ae225df43e12b7add31d86b2f72fdc051f03c21342fe08a523afe49"
+    },
+    "redirect-empty-destination-raw/regression-lock.log.gz": {
+      "decoded_sha256": "cc24c4038da6bac5f5d3ce4c4d623aad8a4595ceecea28ae94b29c1384148663",
+      "sha256": "40020fd2a0a4a58d8b2a8dade9455c1252a407f053dfdd7e422eaeeca86516f4"
+    },
+    "redirect-empty-destination-raw/regressions.log.gz": {
+      "decoded_sha256": "ccecd397f25e4538e8d1606cdd20805a557a9663699ccdb4fd549c714f017f78",
+      "sha256": "86cdbb9294939682899c39e38f9609a6e538d803760673dcbdadfa169aaa51d8"
+    },
+    "redirect-empty-destination-raw/retained.log.gz": {
+      "decoded_sha256": "c2a41713ca346246d401226afbee088e53548e26ecd3c69bb622deddf6ea7a5f",
+      "sha256": "1074fa8763ceeeaa3cb5988090a2e12b59aac6516ca77e0f90dd09240ab81acb"
+    },
+    "redirect-empty-destination-raw/rust/build-lock.log.gz": {
+      "decoded_sha256": "b6a7975024e527b4f299f0537be5a272ccf9b9011151b936be620f782a581282",
+      "sha256": "091c2fb47db3fc1d9d224593aa4d75a1cb9533474225e7651ce974c33523d9ef"
+    },
+    "redirect-empty-destination-raw/rust/build.log.gz": {
+      "decoded_sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c",
+      "sha256": "b7e5863fbc52b25a764d916ee2e54a24bd8aa2ad05493465828e5411164f1f2e"
+    },
+    "redirect-empty-destination-raw/rust/redirect-empty-destination-One.json.gz": {
+      "decoded_sha256": "d16596f355ba7e1bfa4cfe202ed41023b360c0b50f577d2e0666abc7a3a84eea",
+      "sha256": "34a55e8d5fd9a9f332021ac82d8e89d474d378283a4d88f8f01b9d4397d2d568"
+    },
+    "redirect-empty-destination-raw/rust/redirect-empty-destination-One.replay.json.gz": {
+      "decoded_sha256": "3d7c9f6c7cec054fd1aa4c2fc975be2d262bf6a840a976a319b2d50b724b2d04",
+      "sha256": "4c1a8001093f7b8ffd325d98320497c094b4f88c73343db34e485eafc00c94b8"
+    },
+    "redirect-empty-destination-raw/rust/redirect-empty-destination-Two.json.gz": {
+      "decoded_sha256": "69a91342715b9be75ce53917c7a0890e56710618e499c8552553020c731188c0",
+      "sha256": "51f5ab78a6f04871bfcc39be06c5461ddc2a8cedbae289d9c6e6d46f9f8b693e"
+    },
+    "redirect-empty-destination-raw/rust/redirect-empty-destination-Two.replay.json.gz": {
+      "decoded_sha256": "74e47d0af7e4209e8238533cbe3c850b90c308cb6a68a25733ada96982b5a130",
+      "sha256": "4b4b38ce02b522d16de3f2b216c6950c099a412a80b288db43eb2a6738310cdc"
+    },
+    "redirect-empty-destination-raw/rust/replay-tests.log.gz": {
+      "decoded_sha256": "47295490c1e2561b05f2150825234bd3babd65f11564c52e232582cc635140e0",
+      "sha256": "e5c89cb82c03f6a3cea8bc04a8a8a2923896187ede09d609d4a477118a50fafa"
+    },
+    "redirect-empty-destination-raw/rust/verify.log.gz": {
+      "decoded_sha256": "7cd13db137387b12468b45088dd1c6766a5fc84d217f44fa6bbb579c0c451563",
+      "sha256": "eca7228700e28454f65bd87bdfc028f1d5faa0a44632cb1f45533463b385ff6b"
+    },
+    "redirect-empty-destination-raw/xmage/adapter-check.log.gz": {
+      "decoded_sha256": "f0b44a1a14521f2c7d41e96cdab18c8e71e2bf382324e0c8b4bbdb56f2569ba1",
+      "sha256": "2e08650b3449b2e48d2b932bce57420bc9483ec09f2da0d67a9dc0cc57e416af"
+    },
+    "redirect-empty-destination-raw/xmage/build-lock.log.gz": {
+      "decoded_sha256": "ff9e808ea42b72f4b2398ffcdbd4fb0868b379e0811f8fd69eb10ae3972dc6f5",
+      "sha256": "93cb559a74cda52d0e6b475292bfe07370b51280634542b7da9996913c9ff859"
+    },
+    "redirect-empty-destination-raw/xmage/junit.xml.gz": {
+      "decoded_sha256": "99f929300bf6ec1cbb06773ce8dfec99af543b7b884d2226d8ba40122f1dea6b",
+      "sha256": "1098820a998015477924b50a50162c4d5bf71cf6d13a7f07a5638747a45aff1e"
+    },
+    "redirect-empty-destination-raw/xmage/maven.log.gz": {
+      "decoded_sha256": "4957c4ce93ba3aaeda083be821eef7ef63bfd18acf6552c455fcb003d466dd2e",
+      "sha256": "09676ed81922583a9048488dfef15217ca0b2b57e9594ccd7f06382d0377bd7e"
+    },
+    "redirect-empty-destination-raw/xmage/redirect-empty-destination-One.json.gz": {
+      "decoded_sha256": "7026d2d50d0e4f8eeb56f3045269ec9b986888e3b2916127831dee8ab3a1bad6",
+      "sha256": "93ed564b4488fbc8f0431c88d0988a1647db62a978259a6c5a95d9068c9ac1f0"
+    },
+    "redirect-empty-destination-raw/xmage/redirect-empty-destination-Two.json.gz": {
+      "decoded_sha256": "82af5e71750ab9285a4a20c36de93c001b977eb64672026f4fa65c475492e7d9",
+      "sha256": "ebcff36257c1d8bd5410bbb882af2a815c5af0b34b63a53573fac6080ce61c09"
+    },
+    "redirect-empty-destination-raw/xmage/source-check.json.gz": {
+      "decoded_sha256": "606dca722f2463481af6b104d9a6848d942bcca5c0dbc14de8b251c5a1c41538",
+      "sha256": "b98874ba57ab8c6f84b6f9ca8b0fa963561fa6862252cef4f266b280f9a1effc"
+    }
+  },
+  "base_commit": "c60796ac487069de9d8a5cca1ecde06d5233042a",
+  "commands": [
+    "tools/card18-m08/run-draw-routing.sh OUTPUT ENGINE --redirect-empty-destination",
+    "python3 tools/card18-m08/compare-redirect-empty-destination.py RUST_TRACES FORGE_TRACES XMAGE_TRACES OUTPUT --expected fixtures/card18-m08/redirect-empty-destination-comparison.json",
+    "tools/card18-m08/run-draw-routing.sh HISTORICAL_OUTPUT ENGINE",
+    "python3 tools/card18-m08/compare-draw-routing.py RUST_TRACES FORGE_TRACES XMAGE_TRACES OUTPUT --expected fixtures/card18-m08/draw-routing-comparison.json",
+    "cargo fmt --all -- --check",
+    "cargo test --locked --offline -j 1 -p mtg-cards --test bauble -p mtg-runner --test bauble_draw_loss --test bauble_schedule --test bauble_target_control --test channeler_bauble --test m05_mechanics --test bowmasters_boundaries",
+    "cargo clippy --locked --offline -j 1 -p mtg-runner --test bauble_draw_routing -- -D warnings",
+    "mtg-runner rules-verify RECORDING"
+  ],
+  "comparison": {
+    "exact_pre_loss_priority_checkpoints": 16,
+    "mutations_rejected": [
+      "wrong failed-draw recipient",
+      "missing exact terminal difference",
+      "extra observer"
+    ],
+    "native_before_loss_points_matched": 2,
+    "orientations": 2,
+    "path": "fixtures/card18-m08/redirect-empty-destination-comparison.json",
+    "sha256": "06ddf3c26fa27dd3a8ab95f52cd3ec5149ddb9bae2dbea4a1ec2487d826108df",
+    "terminal_difference": "Only XMage clears Mountain from the losing recipient's hand after departure"
+  },
+  "headless": {
+    "awt_headless": true,
+    "decision_input": "Game::act and in-process Forge and XMage controller callbacks",
+    "desktop_workspace": null,
+    "display": null,
+    "host_focus_and_global_input_used": false,
+    "serial_build_lock": "magic-ai-serial-build.lock in the Git common directory",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ]
+  },
+  "historical": {
+    "archived_comparison_reports_regenerated_byte_identical": 7,
+    "base_fixture_and_evidence_files_byte_identical": 267,
+    "fresh_draw_routing_comparison_byte_identical": true,
+    "fresh_forge_trace_files_byte_identical": 20,
+    "fresh_rust_trace_and_replay_files_byte_identical": 40,
+    "fresh_xmage_original_tests_passed": 9,
+    "fresh_xmage_trace_files_byte_identical": 10,
+    "fresh_xmage_trace_files_with_only_unordered_target_offer_changes": 10
+  },
+  "inputs": {
+    "crates/mtg-runner/tests/bauble_draw_routing.rs": "9987fb5a847bfa2c1a743963cc75602705a42475253ba44b6b0ed5a0f795cc67",
+    "fixtures/card18-m08/redirect-empty-destination.json": "ef869beeb282a8743246fedab0100ac0c6427baf3c48a6c83a339a5101a731b3",
+    "tools/card18-m08/compare-redirect-empty-destination.py": "6966b6a2e8ee9bd4db1d50120b6106d5936e7664c99ede4671726960a9e9aa10",
+    "tools/card18-m08/run-draw-routing.sh": "2df0b32751d7dac5c3d65ad37c461efc788608b6e55b5da02b2fc55f0d242365"
+  },
+  "native": {
+    "forge": {
+      "adapters": {
+        "tools/card18-m08/BaubleDrawRoutingTrace.java": {
+          "installed_path": "forge-gui-desktop/src/test/java/magicai/BaubleDrawRoutingTrace.java",
+          "sha256": "ebd82a456952acea02064797f28713f33d9371eb990e5f2516b377229b02f795"
+        },
+        "tools/card18-m08/forge/MagicAiBaubleDrawRoutingTest.java": {
+          "installed_path": "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiBaubleDrawRoutingTest.java",
+          "sha256": "a2b4613b27772aeb56367c0f95bf72625e3d77299c94008cd0fbd919261971d4"
+        }
+      },
+      "archive_files_verified": 59604,
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "authored_tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 2
+      },
+      "card_sources": {
+        "forge-gui/res/cardsfolder/m/mishras_bauble.txt": "302cf6599fe9998c4561f52b8211c3189dd8fe1dac8b3c294b93341399f23baf",
+        "forge-gui/res/cardsfolder/n/notion_thief.txt": "80c663b5333d9f50d6541dd21746753642631121f04050f314ab3eaa1688a46b",
+        "forge-gui/res/cardsfolder/o/orcish_bowmasters.txt": "2143b5941c7063d7e34eb433a6cb7df839cf3e50148b586033ec74a134729b36"
+      },
+      "java": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment (build 27)\nOpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "url": "https://github.com/Card-Forge/forge"
+    },
+    "xmage": {
+      "adapters": {
+        "tools/card18-m08/BaubleDrawRoutingTrace.java": {
+          "installed_path": "Mage.Tests/src/test/java/magicai/BaubleDrawRoutingTrace.java",
+          "sha256": "ebd82a456952acea02064797f28713f33d9371eb990e5f2516b377229b02f795"
+        },
+        "tools/card18-m08/xmage/MagicAiBaubleDrawRoutingTest.java": {
+          "installed_path": "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiBaubleDrawRoutingTest.java",
+          "sha256": "a3876c9c063c472a114c9469ed5a51e22fb5c662c1365854a8343fc2f6426d2f"
+        }
+      },
+      "archive_files_verified": 42479,
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "authored_tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 2
+      },
+      "card_sources": {
+        "Mage.Sets/src/mage/cards/m/MishrasBauble.java": "0161a6c97313cb1f3ec9b4b28a9449e31a5aeb1dec8aaf8b04baf76298e1a182",
+        "Mage.Sets/src/mage/cards/n/NotionThief.java": "bcd13c71cd705172f8eafed0a05cb8d76afc048a6a801c121bdb415112b9d175",
+        "Mage.Sets/src/mage/cards/o/OrcishBowmasters.java": "d06197039d4281f714cfc5394cb1a496fe3bc1486ae8445109cb9f273f9d69f4"
+      },
+      "java": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment (build 27)\nOpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "url": "https://github.com/magefree/mage"
+    }
+  },
+  "oracle": {
+    "cards": {
+      "Mishra's Bauble": {
+        "id": "45bbbf9b-8fee-4c32-a513-02dac6ac8a39",
+        "mana_cost": "{0}",
+        "oracle_id": "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "oracle_text": "{T}, Sacrifice this artifact: Look at the top card of target player's library. Draw a card at the beginning of the next turn's upkeep.",
+        "record_sha256": "48242db94c40ee6b9bf6bebebe1a5a2bae81ab4615dbccbd8ec5601969cd8a32",
+        "type_line": "Artifact"
+      },
+      "Notion Thief": {
+        "id": "f675f509-4343-4568-96dd-265626cb6c2b",
+        "mana_cost": "{2}{U}{B}",
+        "oracle_id": "f8dab16e-1d50-443e-9431-8b6f1cf61c9c",
+        "oracle_text": "Flash\nIf an opponent would draw a card except the first one they draw in each of their draw steps, instead that player skips that draw and you draw a card.",
+        "record_sha256": "00a9486f2be6e792e48bdbd2841463d97e978cb0e86581e98fae6be5ce52094f",
+        "type_line": "Creature \u2014 Human Rogue"
+      },
+      "Orcish Bowmasters": {
+        "id": "7c024bae-5631-4e20-ac69-df392ac9e109",
+        "mana_cost": "{1}{B}",
+        "oracle_id": "ea5103f5-27e0-4eb1-902c-7f34652d6bf3",
+        "oracle_text": "Flash\nWhen this creature enters and whenever an opponent draws a card except the first one they draw in each of their draw steps, this creature deals 1 damage to any target. Then amass Orcs 1.",
+        "record_sha256": "c9807ee98c910e4007a5f4c6483250623e91f4008ed1900a6ee883239f2576f6",
+        "type_line": "Creature \u2014 Orc Archer"
+      }
+    },
+    "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "snapshot": "data/oracle/oracle-cards-20261114220204.jsonl.gz"
+  },
+  "qualifications_granted": 0,
+  "rules": {
+    "paragraphs": [
+      "104.1",
+      "104.2a",
+      "121.4",
+      "614.11",
+      "704.3",
+      "704.5b",
+      "800.4a"
+    ],
+    "path": "data/rules/MagicCompRules-20261106.txt",
+    "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+  },
+  "rust": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "fmt_and_clippy_passed": true,
+    "focused_regressions_passed": 24,
+    "recordings": {
+      "One": {
+        "checkpoint_indices": {
+          "activation_1": 1,
+          "activation_2": 5,
+          "after_draw_1": 25,
+          "after_observer_1": 27,
+          "initial": 0,
+          "look_finished_1": 4,
+          "look_finished_2": 8,
+          "private_look_1": 3,
+          "private_look_2": 7,
+          "terminal": 29,
+          "upkeep_start": 22
+        },
+        "checkpoints": 30,
+        "content_hash": "a2a44334321267c4f64edd1f3df5ea0c9c2047b6bd0f512e5c1fa97cadd932a0",
+        "decisions": 29,
+        "engine_source_hash": "f75871826f6d36f4c3de6883c7519ff6081f1a12d4d8338221719ea7bb8f4c9b",
+        "schema": 59,
+        "terminal_state_hash": "b533240c83340e3acdf8cbf2c5641e304a0595850e74da4440aab55a0775162b"
+      },
+      "Two": {
+        "checkpoint_indices": {
+          "activation_1": 1,
+          "activation_2": 5,
+          "after_draw_1": 25,
+          "after_observer_1": 27,
+          "initial": 0,
+          "look_finished_1": 4,
+          "look_finished_2": 8,
+          "private_look_1": 3,
+          "private_look_2": 7,
+          "terminal": 29,
+          "upkeep_start": 22
+        },
+        "checkpoints": 30,
+        "content_hash": "a2a44334321267c4f64edd1f3df5ea0c9c2047b6bd0f512e5c1fa97cadd932a0",
+        "decisions": 29,
+        "engine_source_hash": "f75871826f6d36f4c3de6883c7519ff6081f1a12d4d8338221719ea7bb8f4c9b",
+        "schema": 59,
+        "terminal_state_hash": "1a8739e64a04083aa2dbac254c39605ec405c8a58a5daa140c84db72a73f649e"
+      }
+    },
+    "runner_sha256": "2ba641dd658052f54adfab3ada7cfbc1ea0d448f559bfbe6753eb0cbd8386af7",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "standalone_archived_replays_verified": 2
+  },
+  "scope": "CARD18 redirected upkeep draw loss with printed Mishra's Bauble, Notion Thief and Orcish Bowmasters in both physical seats"
+}

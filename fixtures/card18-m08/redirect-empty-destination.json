@@ -1,0 +1,21 @@
+{
+  "setup": {
+    "active": "One",
+    "life": [20, 20],
+    "objects": [
+      {"card": "Mishra's Bauble", "owner": "One", "zone": "Battlefield"},
+      {"card": "Orcish Bowmasters", "owner": "One", "zone": "Battlefield"},
+      {"card": "Orcish Bowmasters", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Mountain", "owner": "Two", "zone": "Library"}
+    ]
+  },
+  "cases": {
+    "redirect-empty-destination": {
+      "expect_upkeep_draw_loss": true,
+      "objects": [
+        {"card": "Notion Thief", "owner": "Two", "zone": "Battlefield"},
+        {"card": "Mishra's Bauble", "owner": "One", "zone": "Battlefield"}
+      ]
+    }
+  }
+}
