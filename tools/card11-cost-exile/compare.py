@@ -31,6 +31,10 @@ def sha(path):
         return hashlib.file_digest(file, "sha256").hexdigest()
 
 
+def recorded_sha(path):
+    return path.read_text().split()[0]
+
+
 def variant(value):
     return next(iter(value.items())) if isinstance(value, dict) else (value, {})
 
@@ -249,7 +253,7 @@ def read_receipt(runs, specs):
         ROOT / "Cargo.lock", ROOT / "crates/mtg-cards/src/negation_companions.rs",
         ROOT / "crates/mtg-runner/src/session/q02_negation_cost_exile.rs",
         ROOT / "crates/mtg-runner/examples/verify_card11_cost_exile.rs",
-        *sorted(path for path in TOOLS.rglob("*") if path.suffix in (".py", ".sh", ".java")),
+        *sorted(path for path in TOOLS.rglob("*") if path.suffix in (".sh", ".java")),
     ]
     names = {card for spec in specs for card, _, _ in spec["objects"]}
     with gzip.open(ORACLE, "rt") as file:
@@ -259,6 +263,7 @@ def read_receipt(runs, specs):
     receipt = {
         "source_commit": source_commit, "oracle_identities": identities,
         "sources_sha256": {str(path.relative_to(ROOT)): sha(path) for path in sources},
+        "comparator_sha256": sha(Path(__file__)),
         "isolation": "Exclusive Git-common BUILD lock. Headless offline build trees. "
                      "Desktop sockets unset and only in-process decisions.",
         "runs": {},
@@ -287,7 +292,7 @@ def read_receipt(runs, specs):
             reports[engine] = {key: (run / f"{key}.log").read_text() for key in RUST_LOGS}
             row.update(schema=schema, rules_engine_fingerprint=fingerprint, definitions_hash=content,
                        rustc=(run / "rustc.version").read_text(), cargo=(run / "cargo.version").read_text(),
-                       verifier_sha256=(run / "verifier.sha256").read_text().strip(),
+                       verifier_sha256=recorded_sha(run / "verifier.sha256"),
                        recordings={name: sha(run / "recordings" / name) for name in files},
                        steps={name: sha(run / "steps" / name)
                               for name in sorted(path.name for path in (run / "steps").glob("*.json"))},
@@ -300,11 +305,11 @@ def read_receipt(runs, specs):
             counts = {key: int(junit.attrib[key]) for key in ("tests", "failures", "errors", "skipped")}
             assert counts == {"tests": len(specs), "failures": 0, "errors": 0, "skipped": 0}, (engine, counts)
             adapter = TOOLS / engine / "MagicAiNegationCostExileTest.java"
-            assert (run / "adapter.sha256").read_text().strip() == sha(adapter)
+            assert recorded_sha(run / "adapter.sha256") == sha(adapter)
             reports[engine] = dict(junit=report, source_check=(run / "card-sources-check.log").read_text())
             row.update(revision=pins[engine]["revision"], counts=counts,
                        java=(run / "java.version").read_text(), maven=(run / "maven.version").read_text(),
-                       archive_sha256=(run / "archive.sha256").read_text().strip(),
+                       archive_sha256=recorded_sha(run / "archive.sha256"),
                        card_sources=(run / "card-sources.sha256").read_text().splitlines(),
                        compiled_adapter=(run / "classes.sha256").read_text().splitlines(),
                        projections={spec["name"]: sha(run / "projection" / f"{spec['name']}.json")

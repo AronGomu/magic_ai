@@ -108,8 +108,9 @@ survival of the independent cast triggers.
 
 The [CARD11 printed cost and exile packet](card11-cost-exile/REPORT.md) compares
 Thalia's pitch tax and Stonebinder's Familiar with direct Force exile and
-Dauthi's replacement of an ordinary Counterspell. It also separates Rest in
-Peace's redirection of the resolving Force from Force's own exile of its target.
+Dauthi's redirection of a spell countered by Counterspell. It also separates
+Rest in Peace's redirection of the resolving Force from Force's own exile of
+its target.
 
 The historical ordinary seed-17 match lives under
 `artifacts/q02-alternate-seat-two-UfKVb9`. Its recording SHA-256 is

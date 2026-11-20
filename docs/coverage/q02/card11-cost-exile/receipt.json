@@ -1,0 +1,154 @@
+{
+  "source_commit": "82980d6d0b15ebc0cf7e619b301bb69b67b39ad0",
+  "oracle_identities": {
+    "Ponder": "02090581-61aa-4348-ad57-451be8ee91c2",
+    "Rest in Peace": "087f9ad7-e74f-40e2-8102-1ed2925d0418",
+    "Lightning Bolt": "4457ed35-7c10-48c8-9776-456485fdf070",
+    "Stonebinder's Familiar": "87266dec-ac03-4f21-b235-67c14c3024db",
+    "Thalia, Guardian of Thraben": "9b7f1d05-707c-4ed3-9f0e-8ced1232c2ee",
+    "Mountain": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+    "Force of Negation": "ac2173f9-f223-440a-9231-fd98762bdc6f",
+    "Island": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+    "Plains": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+    "Counterspell": "cc187110-1148-4090-bbb8-e205694a39f5",
+    "Dauthi Voidwalker": "f1c2dbe2-fbe0-4058-bdf1-91d1b1832786"
+  },
+  "sources_sha256": {
+    "fixtures/card11-cost-exile/windows.json": "13c892198bb716318b3a0082440a3689ae4fdeb23a52f099204581633ba7397f",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-cards/src/negation_companions.rs": "23e8daf2e3363fe8cd6032ea383a87e66e431a614d7f46ff5fdf3f52cc940550",
+    "crates/mtg-runner/src/session/q02_negation_cost_exile.rs": "fb4082d8a0abdf5e214ae89aa0cdfc2c6c931bab890cafd1148f2d56f46b1ab2",
+    "crates/mtg-runner/examples/verify_card11_cost_exile.rs": "08e4f382e12f5d1b80ac0d8462557c3b3523e16696ad32b5707b9be9261406b2",
+    "tools/card11-cost-exile/forge/MagicAiNegationCostExileTest.java": "3f18efce3dc666bfdf91513336f5eb1cfe6f0fbdfb78b9d55d481f62455e4878",
+    "tools/card11-cost-exile/run.sh": "cd04205aa1b34e26cad7f35c6fd9a1448422c2f7e9ca1b8824a213e611c43369",
+    "tools/card11-cost-exile/xmage/MagicAiNegationCostExileTest.java": "268b0dc7b6cd6f13afcc1e9350bb8861ef5e19ba623735ca9dd306ae818999d5"
+  },
+  "comparator_sha256": "768eb3ba890c487f931e23ce063f6fc55a08c5b60f411a165a81932404d02fd2",
+  "isolation": "Exclusive Git-common BUILD lock. Headless offline build trees. Desktop sockets unset and only in-process decisions.",
+  "runs": {
+    "rust": {
+      "build_lock": [
+        "Acquired:2026-11-20T17:24:34Z",
+        "Released:2026-11-20T17:30:40Z"
+      ],
+      "exit": 0,
+      "schema": 59,
+      "rules_engine_fingerprint": "57daecbccf523ed4591e2a026c378cacc102d8bcab43d30937ce7b938f5e699a",
+      "definitions_hash": "e8d93cd495c57149ac3be092ba12ac85609c68e965c122316b6cf817f8be3f75",
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.3\n",
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)\n",
+      "verifier_sha256": "332669eff6fd29a76ce04b14a726bf6ad742c0634a0a6a9698ad8fdf40c245af",
+      "recordings": {
+        "force-direct-One-human-play.json": "ae29c29f1d1d3538bb8ef780fb37550865b0b1c168027d53395f893353b02b83",
+        "force-direct-Two-human-play.json": "dea9f5ab1577d2a84723e0ea5b5610e699d3c47a606813bcdebf684a5e281363",
+        "force-overlap-One-human-play.json": "d369f483efe2a39e9192bf3c19891da867312ceaf8acd0c66515ad43b776c09a",
+        "force-overlap-Two-human-play.json": "7709611e2faefd9b67e811f2658dfdead66fd144921ed6c4347943afef172bc4",
+        "ordinary-replacement-One-human-play.json": "0c68c1ea2ddf31e3079be1d800d9a2a1ab24c75dbfd7d7f6508c7057673b11b9",
+        "ordinary-replacement-Two-human-play.json": "94bad3d9bc98e7b73d6af05eb14285be958f68668820f816be09b5d49a9f5169",
+        "thalia-pitch-One-human-play.json": "9d97c19685f3415056f506e15b2666f30bd3b404242fd1cd549462a6600df69a",
+        "thalia-pitch-Two-human-play.json": "fb918c8f1901c7d10645f575ca365b61d601c4662b22218362a4f12469bfac5f"
+      },
+      "steps": {
+        "force-direct-One.json": "84c4a860dfedc6307ff2cc8e4bd4d04dac971a3d807bc7dc6f6de367c6865382",
+        "force-direct-Two.json": "8f7284e35a4dc50c87465a0aeaa266d185b319a00a7836e56fbe761cb1b32a0f",
+        "force-overlap-One.json": "9f364dc3696ce59bea47b7b562fe140a4746df516278410e07b2b59d61fe8c09",
+        "force-overlap-Two.json": "e31c661c9430f70e0cb886d3d8b42fa459a919e0a4c7a01dc3965d790581cb80",
+        "ordinary-replacement-One.json": "26407181658136995ea3117cf1865ff697e7af8ab72a13702950a788c87a0690",
+        "ordinary-replacement-Two.json": "12e77da0535eeb5d9055ff3e257c1815730658db54ee038df8efd6fa5e385850",
+        "thalia-pitch-One.json": "f079e28f26a323ca7f5699d5144c268e5a2e24f0e16d9656e448644413b90b0c",
+        "thalia-pitch-Two.json": "e184b98f13232ab50040203f3edaeed003263117738615a3c1bec875b53c0733"
+      },
+      "test_counts": {
+        "card-tests": 16,
+        "core-tests": 309,
+        "replay-tests": 3,
+        "runner-tests": 44
+      }
+    },
+    "forge": {
+      "build_lock": [
+        "Acquired:2026-11-20T17:30:40Z",
+        "Released:2026-11-20T17:31:19Z"
+      ],
+      "exit": 0,
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "java": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment (build 27)\nOpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)\n",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nMaven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11\nJava version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\"\n",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "card_sources": [
+        "893b826ac94d6c73d4dd80c975ff6e2bbb0fd3d9a8f26fe08b050f7999bb2c0c  forge-gui/res/cardsfolder/c/counterspell.txt",
+        "3a279d9b39763b07548769d42b7edc0352a386c95ef06524fc50ad20298043d5  forge-gui/res/cardsfolder/d/dauthi_voidwalker.txt",
+        "3192c07dec13fa5105b53a8d7ac367fe3970455f18b0ec981f78b5734b075b2c  forge-gui/res/cardsfolder/f/force_of_negation.txt",
+        "330ba48b8090d1b2312f9404d71612cd3bbf49b960974b99ebf5c0804bb4711e  forge-gui/res/cardsfolder/l/lightning_bolt.txt",
+        "c601c10f40ccfbb4a0f2dcd797a0a9f50c1288ce12eed5372ac9fcbc9e6f7410  forge-gui/res/cardsfolder/p/ponder.txt",
+        "7b2c4c5c44a4b05eb23751e557c3abdaee0e7af60195d39fd5dd29fdfc06f94b  forge-gui/res/cardsfolder/r/rest_in_peace.txt",
+        "f9d922a8ad5075740a8a37ededdf6246e8b036a5428027a45b0d49fb02f12b01  forge-gui/res/cardsfolder/s/stonebinders_familiar.txt",
+        "ee4f10d2ab4ccbb787e61b99a219768ea4f1e40ac8e35bce7e7bea639ea651d5  forge-gui/res/cardsfolder/t/thalia_guardian_of_thraben.txt"
+      ],
+      "compiled_adapter": [
+        "5976e2a5a1efd46317726ed7476840ab2c1820f0ae584bf075e68fd84baac602  ./MagicAiNegationCostExileTest$Window.class",
+        "dcd5177c436f8b70548749152751cc04ad1a3b1b6c3e1ede8c67b3ee616f1f5a  ./MagicAiNegationCostExileTest.class"
+      ],
+      "projections": {
+        "thalia-pitch": "d4aa3b0dbc74bf4b2612802f26351a45a656e9c0b57354b7580876591e95cb0b",
+        "force-direct": "50aab0875cc956b04ed2e2e6a89ff14e16e02788418429a601f045fb153f0b88",
+        "ordinary-replacement": "be1c13666b6fde10b389bd56f71e3101f87f2bff492e7dc777a26319734df75e",
+        "force-overlap": "40063b6d73a2e54c485804cc925cafd37e6f36d57032e603a53de85eedff7909"
+      },
+      "junit_sha256": "e70ff1421fd338afa52384102b0a66618ef6b1655788e1996e7d2ff1baa3ea16",
+      "maven_log_sha256": "1b34874a83d2daa705a20c2d2b9c749d4125353c321a1a67ea1c3f58ecd5c8b1"
+    },
+    "xmage": {
+      "build_lock": [
+        "Acquired:2026-11-20T17:23:00Z",
+        "Released:2026-11-20T17:24:34Z"
+      ],
+      "exit": 0,
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "java": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment (build 27)\nOpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)\n",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nMaven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11\nJava version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\"\n",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "card_sources": [
+        "05e1253b5a4615526cb35faf5ccb301b64bc277d4b6bccfa6e03cf2875116d99  Mage.Sets/src/mage/cards/c/Counterspell.java",
+        "ca45d16c88d171b70dbd710b75c3abae2d4b9dd79aa282496ae1a8e70557e295  Mage.Sets/src/mage/cards/d/DauthiVoidwalker.java",
+        "ee323202e44137232d65eb7b8b741582719ce67d5a6c86ff60441b8e0c0fa82e  Mage.Sets/src/mage/cards/f/ForceOfNegation.java",
+        "95c838633c635c52a4f2ff67e68f77e8866f0ea6ae987463d85ab81dc5e9b05a  Mage.Sets/src/mage/cards/l/LightningBolt.java",
+        "7682f3ec6801cbff3e40da9d234a2ddb06897ac512e17ddb7ace9ff9089ca6bb  Mage.Sets/src/mage/cards/p/Ponder.java",
+        "e3e2b39764c202de44d2b416249051f41351dc5c341ddce58429779b831b4335  Mage.Sets/src/mage/cards/r/RestInPeace.java",
+        "82d3f3d81f3d3de683742eff81fa0e20be882b04eae2c2d4e3e0c65da51dc908  Mage.Sets/src/mage/cards/s/StonebindersFamiliar.java",
+        "bad2c7e8956f7a1be67b8890b5953b8a87578a27942d0ee7f98ebc5e315cf668  Mage.Sets/src/mage/cards/t/ThaliaGuardianOfThraben.java"
+      ],
+      "compiled_adapter": [
+        "f3d819bb604df0724358dd612c4bd233fe338c7b806dbe501e221ade3862db84  ./MagicAiNegationCostExileTest$Scripted.class",
+        "9933efa583a3727587f61f0654f93b449dc5a491e7987a5bab10355a31fac8e2  ./MagicAiNegationCostExileTest.class"
+      ],
+      "projections": {
+        "thalia-pitch": "09cf84f67de805b380e45848926acf76d4942164b5c744ff78caf1d218719256",
+        "force-direct": "46d848dc3d849116f353892af54859ee74ea348a9be41f23eb7fc2fc45640cd6",
+        "ordinary-replacement": "761c1306009f0a1d2b656d9c11e9c7e9d6a68904a4eca62ffe83bd038d667f60",
+        "force-overlap": "fb9d8bbefe300aa0d340573a952bd4e25623c063642a3082f5136583bf8b58ef"
+      },
+      "junit_sha256": "eb675fe370d6ee3eafdc8bdd0f3e5929a23eed4dc5146a3accf8a5ccd368b1e8",
+      "maven_log_sha256": "e8cb3e8f17f34f131b4bb66f522c063a994bb77d5b9c7e1a3ecea1298420b1fe"
+    }
+  },
+  "evidence_sha256": {
+    "raw.json.gz": "bc9abba062cf2e174818c09609c76bd881e16e63f505f223675699f2821945c2",
+    "comparison.json": "1ef9eaef6dcc40aaa88d0663c960bdb0647ef97db629cad4b833b76ef3e0b996"
+  }
+}
