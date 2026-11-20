@@ -95,8 +95,13 @@ comparisons exercise the printed delayed-draw interaction.
 - Printed cases still to compare include declining the only skip on an empty
   library, redirecting into an empty destination that loses, and adding,
   removing or suppressing the companions while a Bauble draw is pending.
-  Rust has separate checks for genuine empty-draw loss and for a limit
-  entering after a draw earlier in the same turn.
+  Rust verifies both seat orientations when Notion Thief redirects two
+  Bauble draws to the same recipient. The first draws the last card and
+  triggers Bowmasters. The second causes an upkeep loss without another
+  observer trigger. Both recordings pass standalone verification.
+  [Rust regression](../../crates/mtg-runner/tests/bauble_draw_routing.rs#L661).
+  A separate Rust check covers a limit entering after a draw earlier in
+  the same turn.
 - Observer coverage here is one eligible Bowmasters per successful draw.
   The printed Bauble comparison still needs multiple observers on one
   event, APNAP ordering with other triggers, two successful draws in one
