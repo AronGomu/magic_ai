@@ -48,6 +48,7 @@ pub enum Prompt {
     Fortify(FortifyPrompt),
     ArtifactActivation(ArtifactActivationPrompt),
     SacrificeActivation(SacrificeActivationPrompt),
+    ChannelActivation(ChannelActivationPrompt),
     TapActivation(TapAbilityPrompt),
     Activation(ActivationPrompt),
     Mana(ManaPrompt),
@@ -71,6 +72,7 @@ pub enum Query {
     Fortify(ObjectId),
     ArtifactActivation(ObjectId),
     SacrificeActivation(ObjectId),
+    ChannelActivation(ObjectId),
     TapActivation(ObjectId),
     Activation(ObjectId),
     Mana(ObjectId),
@@ -281,6 +283,10 @@ impl<'a> Session<'a> {
             Query::SacrificeActivation(id) => Prompt::SacrificeActivation(
                 game.sacrifice_activation_prompt_for_payment(actor, id, true)
                     .map_err(|e| e.to_string())?,
+            ),
+            Query::ChannelActivation(id) => Prompt::ChannelActivation(
+                game.channel_prompt_for_payment(actor, id, staged)
+                    .map_err(cast_error)?,
             ),
             Query::TapActivation(id) => Prompt::TapActivation(
                 game.tap_ability_prompt_for_payment(actor, id, staged)

@@ -3,9 +3,9 @@ use crate::hash;
 use mtg_core::{
     Player,
     game::{
-        Action, ActivationPrompt, CastPrompt, CostPrompt, CreatureState, Definitions, Game,
-        LegendPrompt, OpeningPrompt, OpeningSetup, PriorityPrompt, Progress, ResolutionPrompt,
-        Setup, Step, TriggerPrompt, TriggerTargetPrompt, TurnPrompt, View,
+        Action, ActivationPrompt, CastPrompt, ChannelActivationPrompt, CostPrompt, CreatureState,
+        Definitions, Game, LegendPrompt, OpeningPrompt, OpeningSetup, PriorityPrompt, Progress,
+        ResolutionPrompt, Setup, Step, TriggerPrompt, TriggerTargetPrompt, TurnPrompt, View,
     },
 };
 use serde::{Deserialize, Serialize};
@@ -89,6 +89,8 @@ pub struct Checkpoint {
     pub activation_prompts: Vec<ActivationPrompt>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub sacrifice_activation_prompts: Vec<mtg_core::game::SacrificeActivationPrompt>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub channel_activation_prompts: Vec<ChannelActivationPrompt>,
     pub turn_prompt: Option<TurnPrompt>,
     pub opening_prompt: Option<OpeningPrompt>,
     pub resolution_prompt: Option<ResolutionPrompt>,
@@ -137,6 +139,7 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-core/src/game/card_copy.rs"),
             include_str!("../../mtg-core/src/game/permanent_copy.rs"),
             include_str!("../../mtg-core/src/game/artifacts.rs"),
+            include_str!("../../mtg-core/src/game/channel.rs"),
             include_str!("../../mtg-core/src/game/sacrifice.rs"),
             include_str!("../../mtg-core/src/game/amass.rs"),
             include_str!("../../mtg-core/src/game/equipment.rs"),
@@ -353,9 +356,23 @@ fn checkpoint(game: &Game<'_>) -> Result<Checkpoint, String> {
         })
         .transpose()?
         .unwrap_or_default();
+    let channel_activation_prompts = priority_prompt
+        .as_ref()
+        .map(|p| {
+            p.channel_sources
+                .iter()
+                .map(|id| {
+                    game.channel_prompt_for_payment(p.actor, *id, false)
+                        .map_err(|e| e.to_string())
+                })
+                .collect::<Result<Vec<_>, _>>()
+        })
+        .transpose()?
+        .unwrap_or_default();
     Ok(Checkpoint {
         siege_cast_prompt,
         sacrifice_activation_prompts,
+        channel_activation_prompts,
         replacement_prompt,
         state_hash: hash(game.snapshot()).map_err(|e| e.to_string())?,
         observations: [game.observe(Player::One), game.observe(Player::Two)],
@@ -614,7 +631,7 @@ mod fetch_tests {
         verify(&recording, &defs).unwrap();
         let check = &recording.checkpoints[3];
         assert!(
-            matches!(&check.resolution_prompt,Some(ResolutionPrompt::SearchLand { actor: Player::One, cards }) if cards.len()==2)
+            matches!(&check.resolution_prompt,Some(ResolutionPrompt::SearchLand { actor: Player::One, cards, .. }) if cards.len()==2)
         );
         assert!(check.priority_prompt.is_none());
         assert!(

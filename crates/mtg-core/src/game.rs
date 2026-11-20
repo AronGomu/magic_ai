@@ -8,6 +8,8 @@ pub use zones::{
 };
 mod artifacts;
 pub use artifacts::{ArtifactAbility, ArtifactActivationPrompt};
+mod channel;
+pub use channel::{ChannelAbility, ChannelActivationPrompt, ChannelEffect};
 mod sacrifice;
 pub use sacrifice::{SacrificeAbility, SacrificeActivationPrompt};
 mod casting;
@@ -233,6 +235,9 @@ pub enum Effect {
     },
     DestroyArtifact,
     DestroyArtifactOrEnchantment,
+    /// Target an opposing artifact, enchantment, or nonbasic land.
+    /// Its controller may search for a land with any basic land type.
+    DestroyOpponentPermanentThenMaySearchLand,
     DamageCreature {
         amount: u16,
     },
@@ -784,6 +789,11 @@ pub enum Action {
         sacrifice: ObjectId,
         payment: [u16; 6],
     },
+    ActivateChannel {
+        source: ObjectId,
+        target: Option<Target>,
+        payment: [u16; 6],
+    },
     OrderTriggers {
         abilities: Vec<ObjectId>,
     },
@@ -863,6 +873,8 @@ pub struct PriorityPrompt {
     pub loyalty_actions: Vec<Action>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub sacrifice_ability_sources: Vec<ObjectId>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub channel_sources: Vec<ObjectId>,
     pub class_sources: Vec<ObjectId>,
     pub equip_sources: Vec<ObjectId>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -1201,6 +1213,7 @@ impl<'a> Game<'a> {
         let mut prompt = PriorityPrompt {
             loyalty_actions: loyalty::actions(self.definitions, &self.snapshot, actor),
             sacrifice_ability_sources: vec![],
+            channel_sources: vec![],
             class_sources: vec![],
             equip_sources: vec![],
             fortify_sources: vec![],
@@ -1219,6 +1232,13 @@ impl<'a> Game<'a> {
             lands: vec![],
         };
         for (id, object) in &self.snapshot.state.objects {
+            if object.zone == Zone::Hand
+                && object.owner == actor
+                && self.definitions.channel_ability(&object.card).is_some()
+                && self.channel_prompt_for_payment(actor, *id, staged).is_ok()
+            {
+                prompt.channel_sources.push(*id);
+            }
             if self
                 .sacrifice_activation_prompt_for_payment(actor, *id, staged)
                 .is_ok()
@@ -1493,6 +1513,11 @@ impl<'a> Game<'a> {
                 sacrifice,
                 payment,
             } => sacrifice::activate(self.definitions, s, actor, *source, *sacrifice, payment)?,
+            Action::ActivateChannel {
+                source,
+                target,
+                payment,
+            } => channel::activate(self.definitions, s, actor, *source, *target, payment)?,
             Action::ActivateLand { source, target } => {
                 lands::activate(self.definitions, s, actor, *source, *target)?
             }
@@ -1915,6 +1940,24 @@ impl<'a> Game<'a> {
                                             u32::from(amount),
                                         )?;
                                     }
+                                    Effect::DestroyOpponentPermanentThenMaySearchLand => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        let player = s.state.objects[&id].controller;
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![
+                                                Instruction::DestroyPermanent { target: id },
+                                                Instruction::MaySearchLand {
+                                                    player,
+                                                    types: BasicLandType::ALL.into(),
+                                                },
+                                            ],
+                                        );
+                                    }
                                     Effect::DestroyArtifact
                                     | Effect::DestroyArtifactOrEnchantment
                                     | Effect::DestroyIfColor { .. }
@@ -2191,6 +2234,14 @@ fn spell_target(
             (Effect::Enchant, Target::Object(target)) => source.object.is_some_and(|id| {
                 attachments::spell_recipient(definitions, s, id, source.controller, target)
             }),
+            (Effect::DestroyOpponentPermanentThenMaySearchLand, Target::Object(id)) => {
+                s.state.objects.get(&id).is_some_and(|o| {
+                    o.zone == Zone::Battlefield
+                        && o.controller != source.controller
+                        && (destruction::artifact_or_enchantment(definitions, &s.state, id)
+                            || continuous::nonbasic(definitions, &s.state, id))
+                })
+            }
             _ => effect_target(definitions, s, effect, target),
         }
 }
@@ -2209,7 +2260,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             matches!(target, Target::Object(id)
                 if permanent_copy::template(definitions, s, id, *template_type))
         }
-        Effect::Enchant => false, // The recipient restriction belongs to the Aura.
+        Effect::Enchant | Effect::DestroyOpponentPermanentThenMaySearchLand => false,
         Effect::Fortify => matches!(target, Target::Object(id)
             if attachments::Kind::Fortification.recipient(definitions, s, id)),
         Effect::ChangeCharacteristics { target_type, .. } => {

@@ -313,7 +313,9 @@ impl DecisionPolicy for GeneralistPolicy {
                     top: keep.iter().map(|o| o.id).collect(),
                 }
             }
-            ResolutionPrompt::SearchLand { cards, .. } => {
+            ResolutionPrompt::SearchLand {
+                cards, searcher, ..
+            } if searcher.is_none_or(|p| p == view.state.actor) => {
                 // Prefer a land adding colors absent from our public sources;
                 // ties prefer no entry trigger (e.g. Falls enters tapped), then ID.
                 budget.spend((view.state.public_objects.len() + cards.len()) as u64)?;
@@ -518,6 +520,8 @@ mod search_tests {
         let mut policy = GeneralistPolicy::new(&defs);
         let prompt = ResolutionPrompt::SearchLand {
             actor: Player::One,
+            searcher: None,
+            seen: vec![],
             cards,
         };
         assert_eq!(
@@ -536,6 +540,8 @@ mod search_tests {
         );
         let empty = ResolutionPrompt::SearchLand {
             actor: Player::One,
+            searcher: None,
+            seen: vec![],
             cards: vec![],
         };
         assert_eq!(

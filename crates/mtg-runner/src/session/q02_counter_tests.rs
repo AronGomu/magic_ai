@@ -2,6 +2,8 @@
 use super::*;
 use mtg_core::{ObjectId as Id, Zone, Zone::*};
 
+#[path = "boseiju_tests.rs"]
+mod boseiju;
 #[path = "q02_daze_windows.rs"]
 mod daze_windows;
 #[path = "q02_falls_tests.rs"]

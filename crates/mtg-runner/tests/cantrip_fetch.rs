@@ -399,6 +399,7 @@ impl<'a> Script<'a> {
         let Some(ResolutionPrompt::SearchLand {
             actor: chooser,
             cards,
+            ..
         }) = self.game.resolution_prompt(actor).unwrap()
         else {
             panic!("fetch must request a search");

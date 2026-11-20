@@ -67,6 +67,8 @@ pub enum GamePrompt<'a> {
         activations: &'a [ActivationPrompt],
         #[serde(skip_serializing_if = "Option::is_none")]
         sacrifices: Option<&'a [SacrificeActivationPrompt]>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        channels: Option<&'a [ChannelActivationPrompt]>,
     },
 }
 impl GamePrompt<'_> {
@@ -512,6 +514,8 @@ fn prompt(c: &Checkpoint) -> Option<GamePrompt<'_>> {
                     activations: &c.activation_prompts,
                     sacrifices: (!c.sacrifice_activation_prompts.is_empty())
                         .then_some(c.sacrifice_activation_prompts.as_slice()),
+                    channels: (!c.channel_activation_prompts.is_empty())
+                        .then_some(c.channel_activation_prompts.as_slice()),
                 })
         })
 }

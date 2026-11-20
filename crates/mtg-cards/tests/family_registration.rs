@@ -153,6 +153,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
     // Compare the historical P02B projection, excluding subsequent registrations.
     let mut turns = mtg_cards::turn_scenario_definitions();
     for card in [
+        "Boseiju, Who Endures",
         "Veil of Summer",
         "Disenchant",
         "Eon Hub",
@@ -187,7 +188,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
 fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
     let turns = mtg_cards::turn_scenario_definitions();
     let damage = mtg_cards::damage_scenario_definitions();
-    assert_eq!(turns.len(), 114);
+    assert_eq!(turns.len(), 115);
     assert!(turns.contains_key("Veil of Summer"));
     assert_eq!(
         turns.nameable_cards().collect::<Vec<_>>(),
@@ -207,6 +208,7 @@ fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
         }
     }
     for card in [
+        "Boseiju, Who Endures",
         "Fracturing Gust",
         "Dauthi Voidwalker",
         "Stitcher's Supplier",

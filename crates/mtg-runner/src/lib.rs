@@ -143,6 +143,14 @@ fn finish_choice(
             ),
             budget,
         )?,
+        Choice::ChannelSource(id) => choose(
+            Prompt::ChannelActivation(
+                &game
+                    .channel_prompt_for_payment(actor, id, announce)
+                    .map_err(|e| e.to_string())?,
+            ),
+            budget,
+        )?,
         Choice::ArtifactSource(id) => choose(
             Prompt::ArtifactActivation(
                 &game

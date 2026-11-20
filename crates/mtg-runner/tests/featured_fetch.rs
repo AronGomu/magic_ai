@@ -156,6 +156,7 @@ fn featured_search_compares_private_choice_and_shuffle_for_every_name_and_seat()
                 let ResolutionPrompt::SearchLand {
                     cards,
                     actor: chooser,
+                    ..
                 } = game.resolution_prompt(actor).unwrap().unwrap()
                 else {
                     panic!("missing search for {scenario}");

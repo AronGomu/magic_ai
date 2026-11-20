@@ -588,7 +588,7 @@ fn forbidden_fetch_native_projection() {
 
             passes(&mut game, &mut case);
             let (mut candidates, selected) = if reopen {
-                let Some(ResolutionPrompt::SearchLand { cards, actor }) =
+                let Some(ResolutionPrompt::SearchLand { cards, actor, .. }) =
                     game.resolution_prompt(a).unwrap()
                 else {
                     panic!("missing reopened decision for {scenario}");
@@ -811,7 +811,7 @@ fn transferred_fetch_choice_preserves_original_library_and_window() {
         assert_eq!(game.resolution_prompt(searcher), Err(Error::Priority));
         assert!(matches!(
             game.resolution_prompt(chooser).unwrap(),
-            Some(ResolutionPrompt::SearchLand { actor, cards })
+            Some(ResolutionPrompt::SearchLand { actor, cards, .. })
                 if actor == chooser && cards.iter().map(|card| card.id).eq([Id(4)])
         ));
         rejected(&mut game, searcher, &resolve(Some(Id(4))));

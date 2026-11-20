@@ -21,6 +21,7 @@ pub enum Prompt<'a> {
     Fortify(&'a FortifyPrompt),
     ArtifactActivation(&'a ArtifactActivationPrompt),
     SacrificeActivation(&'a SacrificeActivationPrompt),
+    ChannelActivation(&'a ChannelActivationPrompt),
     Triggers(&'a TriggerPrompt),
     Opening(&'a OpeningPrompt),
     Turn(&'a TurnPrompt),
@@ -43,6 +44,7 @@ pub enum Choice {
     FortifySource(ObjectId),
     ArtifactSource(ObjectId),
     SacrificeSource(ObjectId),
+    ChannelSource(ObjectId),
     Action(Action),
     TargetedCast(ObjectId),
     CreatureCast(ObjectId),
@@ -1299,6 +1301,20 @@ impl ControlledPolicy {
                     payment: allocate(&p.cost, p.available, budget)?,
                 }
             }
+            Prompt::ChannelActivation(p) => {
+                budget.spend(1)?;
+                if p.actor != view.state.actor || p.actor != view.state.priority {
+                    return Err("Channel prompt does not match actor observation".into());
+                }
+                Action::ActivateChannel {
+                    source: p.source,
+                    target: p
+                        .targets
+                        .as_ref()
+                        .and_then(|targets| targets.first().copied()),
+                    payment: allocate(&p.cost, p.available, budget)?,
+                }
+            }
             Prompt::ArtifactActivation(p) => {
                 budget.spend(1)?;
                 if p.actor != view.state.actor || p.actor != view.state.priority {
@@ -1571,6 +1587,11 @@ impl ControlledPolicy {
                     {
                         return Ok(Choice::SpellCast(*spell));
                     }
+                }
+                if let Some(source) = p.channel_sources.first()
+                    && !view.stack.last().is_some_and(|s| s.controller == p.actor)
+                {
+                    return Ok(Choice::ChannelSource(*source));
                 }
                 for source in &p.sacrifice_ability_sources {
                     let card = view

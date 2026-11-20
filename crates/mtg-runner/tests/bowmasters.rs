@@ -159,6 +159,7 @@ fn bowmasters_policy_targets_opponent_in_both_seats_and_selects_a_legal_army() {
 #[test]
 fn bowmasters_catalogue_delta_is_bounded_to_the_card_and_army_token() {
     let mut defs = mtg_cards::turn_scenario_definitions();
+    defs.remove("Boseiju, Who Endures").unwrap();
     // Veil was registered after this frozen historical catalogue delta.
     defs.remove("Veil of Summer").unwrap();
     // Remove the later devour catalogue additions before the historical hash.

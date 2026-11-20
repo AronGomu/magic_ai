@@ -9,6 +9,7 @@ mod scenarios;
 #[test]
 fn gust_catalogue_delta_is_five_cards_with_complete_printed_mechanics() {
     let mut defs = mtg_cards::turn_scenario_definitions();
+    defs.remove("Boseiju, Who Endures").unwrap();
     // Exclude the later Veil registration from this frozen historical projection.
     defs.remove("Veil of Summer").unwrap();
     // Remove the later devour catalogue additions before the historical hash.

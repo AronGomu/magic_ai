@@ -48,6 +48,7 @@ impl Action {
             | Self::Fortify { payment, .. }
             | Self::GainClassLevel { payment, .. }
             | Self::ActivateSacrifice { payment, .. }
+            | Self::ActivateChannel { payment, .. }
             | Self::ActivateTapAbility { payment, .. }
             | Self::ResolveSiege {
                 cast: true,
@@ -150,6 +151,7 @@ fn check_window(game: &Game<'_>, actor: Player, action: &Action) -> Result<(), E
         | Action::Fortify { .. }
         | Action::GainClassLevel { .. }
         | Action::ActivateSacrifice { .. }
+        | Action::ActivateChannel { .. }
         | Action::ActivateTapAbility { .. } => game.require_priority(actor),
         Action::Resolve {
             choice:
