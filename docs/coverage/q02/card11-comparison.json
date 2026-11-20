@@ -1,0 +1,574 @@
+{
+  "opponents-turn-mana": {
+    "projection": {
+      "before_cast": {
+        "stack": [
+          "Lightning Bolt"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "hand": [
+          [
+            "Brainstorm",
+            "Veil of Summer"
+          ],
+          [
+            "Force of Negation",
+            "Mountain",
+            "Ponder"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "exile": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Forest|false",
+            "Mountain|true"
+          ],
+          [
+            "Island|false",
+            "Island|false",
+            "Mountain|false"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          0
+        ]
+      },
+      "choices": {
+        "printed_cost": "{1}{U}{U}",
+        "modes": [
+          "mana",
+          "pitch"
+        ],
+        "pitch_candidates": [
+          "Ponder"
+        ],
+        "targets": [
+          "Lightning Bolt"
+        ],
+        "protected": false
+      },
+      "payment": {
+        "mode": "mana",
+        "mana_spent": [
+          0,
+          2,
+          0,
+          1,
+          0,
+          0
+        ],
+        "life_paid": 0,
+        "target": "Lightning Bolt",
+        "pitched_card": null
+      },
+      "after_cast": {
+        "stack": [
+          "Lightning Bolt",
+          "Force of Negation"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "hand": [
+          [
+            "Brainstorm",
+            "Veil of Summer"
+          ],
+          [
+            "Mountain",
+            "Ponder"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "exile": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Forest|false",
+            "Mountain|true"
+          ],
+          [
+            "Island|true",
+            "Island|true",
+            "Mountain|true"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          0
+        ]
+      },
+      "after_negation": {
+        "stack": [],
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "hand": [
+          [
+            "Brainstorm",
+            "Veil of Summer"
+          ],
+          [
+            "Mountain",
+            "Ponder"
+          ]
+        ],
+        "graveyard": [
+          [],
+          [
+            "Force of Negation"
+          ]
+        ],
+        "exile": [
+          [
+            "Lightning Bolt"
+          ],
+          []
+        ],
+        "battlefield": [
+          [
+            "Forest|false",
+            "Mountain|true"
+          ],
+          [
+            "Island|true",
+            "Island|true",
+            "Mountain|true"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          0
+        ]
+      },
+      "final": {
+        "stack": [],
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "hand": [
+          [
+            "Brainstorm",
+            "Veil of Summer"
+          ],
+          [
+            "Mountain",
+            "Ponder"
+          ]
+        ],
+        "graveyard": [
+          [],
+          [
+            "Force of Negation"
+          ]
+        ],
+        "exile": [
+          [
+            "Lightning Bolt"
+          ],
+          []
+        ],
+        "battlefield": [
+          [
+            "Forest|false",
+            "Mountain|true"
+          ],
+          [
+            "Island|true",
+            "Island|true",
+            "Mountain|true"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          0
+        ]
+      }
+    },
+    "differences": {
+      "rust-Two": [],
+      "xmage": [],
+      "forge": []
+    }
+  },
+  "protected-pitch": {
+    "projection": {
+      "before_cast": {
+        "stack": [
+          "Lightning Bolt"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "hand": [
+          [
+            "Brainstorm"
+          ],
+          [
+            "Force of Negation",
+            "Mountain",
+            "Ponder"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Veil of Summer"
+          ],
+          []
+        ],
+        "exile": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Forest|true",
+            "Mountain|true"
+          ],
+          [
+            "Island|false",
+            "Island|false",
+            "Mountain|false"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          0
+        ]
+      },
+      "choices": {
+        "printed_cost": "{1}{U}{U}",
+        "modes": [
+          "mana",
+          "pitch"
+        ],
+        "pitch_candidates": [
+          "Ponder"
+        ],
+        "targets": [
+          "Lightning Bolt"
+        ],
+        "protected": true
+      },
+      "payment": {
+        "mode": "pitch",
+        "mana_spent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "life_paid": 0,
+        "target": "Lightning Bolt",
+        "pitched_card": "Ponder"
+      },
+      "after_cast": {
+        "stack": [
+          "Lightning Bolt",
+          "Force of Negation"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "hand": [
+          [
+            "Brainstorm"
+          ],
+          [
+            "Mountain"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Veil of Summer"
+          ],
+          []
+        ],
+        "exile": [
+          [],
+          [
+            "Ponder"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Forest|true",
+            "Mountain|true"
+          ],
+          [
+            "Island|false",
+            "Island|false",
+            "Mountain|false"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          0
+        ]
+      },
+      "after_negation": {
+        "stack": [
+          "Lightning Bolt"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "hand": [
+          [
+            "Brainstorm"
+          ],
+          [
+            "Mountain"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Veil of Summer"
+          ],
+          [
+            "Force of Negation"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Ponder"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Forest|true",
+            "Mountain|true"
+          ],
+          [
+            "Island|false",
+            "Island|false",
+            "Mountain|false"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          0
+        ]
+      },
+      "final": {
+        "stack": [],
+        "life": [
+          20,
+          17
+        ],
+        "mana": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "hand": [
+          [
+            "Brainstorm"
+          ],
+          [
+            "Mountain"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Lightning Bolt",
+            "Veil of Summer"
+          ],
+          [
+            "Force of Negation"
+          ]
+        ],
+        "exile": [
+          [],
+          [
+            "Ponder"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Forest|true",
+            "Mountain|true"
+          ],
+          [
+            "Island|false",
+            "Island|false",
+            "Mountain|false"
+          ]
+        ],
+        "library_sizes": [
+          1,
+          0
+        ]
+      }
+    },
+    "differences": {
+      "rust-Two": [],
+      "xmage": [],
+      "forge": []
+    }
+  }
+}

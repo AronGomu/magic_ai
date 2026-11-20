@@ -48,6 +48,10 @@ Readiness remains blocked on the explicit mechanic prerequisites below and P03; 
 
 The [counterspell decision receipt](../../docs/coverage/q02/COUNTERS.md) records ordinary Session and replay coverage, pinned comparisons and the remaining qualification gates.
 
+The [CARD11 opponent-turn payment evidence](../../docs/coverage/q02/CARD11.md)
+covers paying the printed cost with a legal pitch card available and pitching
+against a Bolt protected by Veil of Summer.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

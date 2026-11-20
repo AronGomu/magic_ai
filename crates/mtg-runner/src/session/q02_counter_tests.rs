@@ -6,6 +6,8 @@ use mtg_core::{ObjectId as Id, Zone, Zone::*};
 mod daze_windows;
 #[path = "q02_falls_tests.rs"]
 mod falls;
+#[path = "q02_negation_windows.rs"]
+mod negation_windows;
 #[path = "q02_replicate_divided_tests.rs"]
 mod replicate_divided;
 

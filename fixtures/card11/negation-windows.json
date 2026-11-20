@@ -1,0 +1,4 @@
+[
+  {"name": "opponents-turn-mana", "payment": "mana", "veil": false},
+  {"name": "protected-pitch", "payment": "pitch", "veil": true}
+]
