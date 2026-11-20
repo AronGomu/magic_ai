@@ -75,17 +75,17 @@ the noncaster's hidden cards also preserves the caster's prompt, Generalist
 choice, and work budget. Altering the saved replacement prompt fails strict
 replay verification. [Rust test](../../crates/mtg-runner/tests/common/cantrip_continuations.rs).
 
-## Gates still open
+## Follow-up evidence and remaining gates
 
-- CARD04 still needs reviewed applicability or translation of the Miracle
-  original and a controlled fetch or Bauble interaction around resolution.
-  CARD22 still needs a reviewed Gift original disposition or
-  translation and fetch interference. Forge parity for the earlier joined Bauble
-  sequence also remains open.
-- Both cards still need review of other applicable originals,
-  production-admitted Session and worker/reopen evidence, human client
-  acceptance under the focus policy, and independent review. CARD04 and
-  CARD22 remain at bounded evidence and Q02 M3 remains pending.
+The [fetch comparison](FETCH_INTERFERENCE.md) covers interference around the
+cantrip resolution windows. The [joined Bauble upkeep comparison](VALIDATION.md#joined-brainstorm-ponder-and-bauble-through-upkeep)
+covers both keep and shuffle through the first next-turn upkeep. The
+[original-case review](ORIGINAL_CASES.md) records the remaining translation
+dependencies and the completed policy assertions.
+
+Both cards still need production-admitted Session and worker/reopen evidence,
+human client acceptance under the focus policy, and independent review.
+CARD04 and CARD22 remain at bounded evidence and Q02 M3 remains pending.
 
 ## Accepted shuffle in a complete seeded Session
 

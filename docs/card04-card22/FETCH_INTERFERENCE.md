@@ -74,17 +74,11 @@ available. Its adapter accepts that confirmation as part of the decline.
 
 ## Remaining gates
 
-- **CARD04** still needs a reviewed translation or applicability disposition
-  for XMage's `MiracleTest#testMiracleWillWorkFromHand` and the other
-  [Q01 originals](../coverage/q01/CARDS.md#card04--brainstorm).
-  Forge parity for the earlier joined
-  Brainstorm–Ponder–Bauble cases remains open. The previous XMage comparison
-  ends at Bauble's look, with its delayed draw firing and timing outside that
-  comparison.
-- **CARD22** still needs a reviewed translation or applicability disposition
-  for XMage's `GiftTest#testLongRiversPull` and the other
-  [Q01 originals](../coverage/q01/CARDS.md#card22--ponder).
-  The joined Bauble comparison gap above applies here too.
+- The [original-case review](ORIGINAL_CASES.md) records the remaining
+  exact-translation dependencies for CARD04 and CARD22.
+- The [joined Bauble upkeep comparison](VALIDATION.md#joined-brainstorm-ponder-and-bauble-through-upkeep) verifies the
+  ordinary delayed draw after both Ponder branches across all three engines.
+
 - **Both** still need production catalog admission for the exact featured
   60+15 pools, qualified seat-paired Session play and replay, worker/resume
   parity, catalog-gated client export and reopen, actual human client
