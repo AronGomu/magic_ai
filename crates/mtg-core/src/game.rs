@@ -192,6 +192,7 @@ pub enum Effect {
         look: usize,
         draw: usize,
     },
+    ExileTargetGraveyard,
     /// A targeted source ability; control changes preserve battlefield identity.
     GainControlOfSource,
     /// Gain control of a battlefield permanent indefinitely. Any listed type qualifies.
@@ -1277,7 +1278,10 @@ impl<'a> Game<'a> {
                     | Definition::Equipment { .. }
                     | Definition::Fortification { .. }
             ) {
-                if self.artifact_activation_prompt(actor, *id).is_ok() {
+                if self
+                    .artifact_activation_prompt(actor, *id)
+                    .is_ok_and(|p| !p.targets.is_empty())
+                {
                     prompt.artifact_ability_sources.push(*id);
                 }
                 if self
@@ -1822,6 +1826,16 @@ impl<'a> Game<'a> {
                                             ],
                                         );
                                     }
+                                    Effect::ExileTargetGraveyard => {
+                                        let Target::Player(player) = target else {
+                                            unreachable!()
+                                        };
+                                        zones::exile_graveyard_cards(
+                                            self.definitions,
+                                            s,
+                                            Some(player),
+                                        )?;
+                                    }
                                     Effect::GainControlOfSource => {
                                         let Target::Player(player) = target else {
                                             unreachable!()
@@ -2274,6 +2288,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::SearchGraveyardCardName => named_search::legal_target(definitions, s, target),
         Effect::TargetPlayerDiscard { .. }
         | Effect::LookAndDelayedDraw { .. }
+        | Effect::ExileTargetGraveyard
         | Effect::RevealHandDiscardNonland { .. }
         | Effect::GainControlOfSource => {
             matches!(target, Target::Player(_))

@@ -1196,14 +1196,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 None
             }
             Some(Instruction::ExileAllGraveyards) => {
-                let ids: Vec<_> = s
-                    .state
-                    .objects
-                    .values()
-                    .filter(|o| o.zone == Zone::Graveyard && !o.card_copy)
-                    .map(|o| o.id)
-                    .collect();
-                zones::move_batch(defs, s, &ids, Zone::Exile)?;
+                zones::exile_graveyard_cards(defs, s, None)?;
                 None
             }
             Some(Instruction::Damage { target, amount }) => {

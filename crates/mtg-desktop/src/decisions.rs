@@ -1004,7 +1004,7 @@ impl Form {
                 announce_payment(ui, "Pay and sacrifice", &p.cost, action)
             }
             Prompt::ArtifactActivation(p) => {
-                ui.heading("Choose player to look at");
+                ui.heading("Choose target player");
                 target(
                     ui,
                     &mut self.target,

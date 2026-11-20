@@ -158,6 +158,16 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         )
         .expect("valid Channel ability");
+        defs.insert(
+            "Tormod's Crypt".into(),
+            Definition::Artifact {
+                mana_ability: None,
+                enter_triggers: vec![],
+                static_abilities: Default::default(),
+                cost: ManaCost::default(),
+                ability: Some(ArtifactAbility::ExileTargetGraveyard),
+            },
+        );
         // Graveyard replacement sources; complete card qualification remains separate.
         for (name, cost, player, include_tokens, enter_triggers) in [
             (
