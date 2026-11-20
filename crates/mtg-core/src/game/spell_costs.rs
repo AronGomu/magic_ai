@@ -45,6 +45,28 @@ pub struct SpellCostModifiers {
     noncreature_increase: u64,
 }
 
+/// The X choices before funding, limited by casting permission and cost capacity.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct XCost {
+    pub maximum: u16,
+    /// Unused generic reductions after applying the fixed cost and increases.
+    discount: u16,
+}
+
+impl XCost {
+    pub fn total(self, at_zero: &ManaCost, x: u16) -> Result<ManaCost, Error> {
+        if x > self.maximum {
+            return Err(Error::Choice);
+        }
+        let mut total = at_zero.clone();
+        total.generic = total
+            .generic
+            .checked_add(x.saturating_sub(self.discount))
+            .ok_or(Error::Capacity)?;
+        Ok(total)
+    }
+}
+
 impl SpellCostModifiers {
     pub(super) fn is_empty(&self) -> bool {
         self.increase == 0
@@ -77,6 +99,25 @@ impl SpellCostModifiers {
         cost.generic = self.generic(u64::from(base.generic))?;
         self.apply_required(&mut cost.required)?;
         Ok(cost)
+    }
+
+    pub(super) fn variable(self, base: &ManaCost, free: bool) -> Result<(ManaCost, XCost), Error> {
+        let cost = self.apply(base)?;
+        if free {
+            // CR 107.3b: an alternative cost that does not include X forces zero.
+            return Ok((
+                cost,
+                XCost {
+                    maximum: 0,
+                    discount: 0,
+                },
+            ));
+        }
+        let before_reductions = self.increase + u64::from(base.generic);
+        let discount =
+            u16::try_from(self.reduce.saturating_sub(before_reductions)).unwrap_or(u16::MAX);
+        let maximum = (u16::MAX - cost.generic).saturating_add(discount);
+        Ok((cost, XCost { maximum, discount }))
     }
 
     fn with_named_tax(mut self, name: &str, restrictions: &[NamedCardRestriction]) -> Self {

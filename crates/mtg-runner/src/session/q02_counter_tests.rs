@@ -8,6 +8,8 @@ mod boseiju;
 mod daze_windows;
 #[path = "q02_falls_tests.rs"]
 mod falls;
+#[path = "meltdown_tests.rs"]
+mod meltdown;
 #[path = "q02_mistrise_originals.rs"]
 mod mistrise_originals;
 #[path = "q02_negation_abilities.rs"]

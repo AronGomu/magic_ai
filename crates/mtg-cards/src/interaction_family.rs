@@ -6,6 +6,17 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
     FAMILY.get_or_init(|| {
         let mut defs = Definitions::default();
         defs.insert(
+            "Meltdown".into(),
+            Definition::VariableSpell {
+                cost: ManaCost {
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                instructions: vec![Instruction::DestroyArtifactsWithManaValueAtMostX],
+            },
+        );
+        defs.insert(
             "Time Walk".into(),
             Definition::Spell {
                 cost: ManaCost {

@@ -144,5 +144,25 @@ pub(super) fn artifacts_and_enchantments(
     life::gain(defs, s, actor, life)
 }
 
+pub(super) fn artifacts_up_to_mana_value(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    maximum: u32,
+) -> Result<(), Error> {
+    let ids: Vec<_> = s
+        .state
+        .objects
+        .values()
+        .filter(|o| {
+            o.zone == Zone::Battlefield
+                && continuous::types(defs, &s.state, o.id).contains(&CardType::Artifact)
+                && s.mana_value(defs, o) <= maximum
+        })
+        .map(|o| o.id)
+        .collect();
+    destroy(defs, s, &ids)?;
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests;

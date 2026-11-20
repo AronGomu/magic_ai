@@ -95,6 +95,7 @@ pub struct Form {
     payment: [u16; 6],
     payment_for: Option<ManaCost>,
     repetitions: u16,
+    x: u16,
     copy_mode: Option<usize>,
     amounts: BTreeMap<(ObjectId, usize), u32>,
     blocks: BTreeMap<ObjectId, Option<ObjectId>>,
@@ -290,6 +291,28 @@ fn announce_payment(
 }
 
 impl Form {
+    fn untargeted_announcement(
+        &mut self,
+        ui: &mut Ui,
+        prompt: &CostPrompt,
+    ) -> Option<(ManaCost, Action)> {
+        let spell = prompt.spell;
+        let payment = [0; 6];
+        let Some(variable) = prompt.x else {
+            return Some((prompt.cost.clone(), Action::CastSpell { spell, payment }));
+        };
+        count_input(ui, "Choose X", &mut self.x, variable.maximum);
+        let total = variable.total(&prompt.cost, self.x).ok()?;
+        Some((
+            total,
+            Action::CastSpellWithX {
+                spell,
+                x: self.x,
+                payment,
+            },
+        ))
+    }
+
     fn mana(&mut self, ui: &mut Ui, cost: &ManaCost, available: [u16; 6]) -> Option<[u16; 6]> {
         let cost = cost.mana_payment_cost([0; 5]).ok()?;
         let cost = &cost;
@@ -461,6 +484,7 @@ impl Form {
         let heading = match announcement {
             Action::CastCreature { spell, .. }
             | Action::CastSpell { spell, .. }
+            | Action::CastSpellWithX { spell, .. }
             | Action::Cast { spell, .. }
             | Action::CastPaid { spell, .. }
             | Action::CastAlternative { spell, .. }
@@ -514,6 +538,9 @@ impl Form {
             _ => {}
         }
         match announcement {
+            Action::CastSpellWithX { x, .. } => {
+                ui.label(format!("X = {x}"));
+            }
             Action::CastMode { mode, .. } => {
                 ui.label(format!("Mode {}", mode + 1));
             }
@@ -921,21 +948,28 @@ impl Form {
                     });
                 cast_form.finish(ui, "Cast spell", cost, action)
             }
-            Prompt::CreatureCast(p) | Prompt::SpellCast(p) => {
+            Prompt::CreatureCast(p) => {
+                ui.heading(format!("Cast {}", name(&names, p.spell)));
+                announce_payment(
+                    ui,
+                    "Cast spell",
+                    &p.cost,
+                    Some(Action::CastCreature {
+                        spell: p.spell,
+                        payment: [0; 6],
+                    }),
+                )
+            }
+            Prompt::SpellCast(p) => {
                 let title = p.adventure.clone().unwrap_or_else(|| name(&names, p.spell));
                 ui.heading(format!("Cast {title}"));
-                let action = if matches!(prompt, Prompt::CreatureCast(_)) {
-                    Action::CastCreature {
-                        spell: p.spell,
-                        payment: [0; 6],
-                    }
+                let (cost, action) = self.untargeted_announcement(ui, p)?;
+                let label = if p.x.is_some() && !cost.is_zero() {
+                    "Continue to payment"
                 } else {
-                    Action::CastSpell {
-                        spell: p.spell,
-                        payment: [0; 6],
-                    }
+                    "Cast spell"
                 };
-                announce_payment(ui, "Cast spell", &p.cost, Some(action))
+                announce_payment(ui, label, &cost, Some(action))
             }
             Prompt::Activation(p) => {
                 ui.heading("Choose ability target");
@@ -1421,14 +1455,12 @@ impl Form {
                 }
             }
             CardCopyOptions::Untargeted(cast) => {
+                let (cost, action) = self.untargeted_announcement(ui, cast)?;
                 return announce_payment(
                     ui,
                     "Cast copy",
-                    &cast.cost,
-                    Some(resolve(Some(Box::new(Action::CastSpell {
-                        spell: p.copy,
-                        payment: [0; 6],
-                    })))),
+                    &cost,
+                    Some(resolve(Some(Box::new(action)))),
                 );
             }
         };

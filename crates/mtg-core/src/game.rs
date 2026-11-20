@@ -46,7 +46,7 @@ pub use mana::{ManaAbility, ManaActivationCost, ManaPrompt};
 pub use named::{
     NamedCardRestriction, nonmana_activation_restricted, spell_cost_with_restrictions,
 };
-pub use spell_costs::{GenericCostChange, SpellCostModifiers, SpellCostPlayer};
+pub use spell_costs::{GenericCostChange, SpellCostModifiers, SpellCostPlayer, XCost};
 mod divided;
 pub use divided::{DamageAllocation, DividedDamagePrompt};
 mod characteristics;
@@ -431,6 +431,12 @@ pub enum Definition {
         timing: SpellTiming,
         instructions: Vec<Instruction>,
     },
+    /// An untargeted spell with one player-chosen {X} in addition to its fixed cost.
+    VariableSpell {
+        cost: ManaCost,
+        timing: SpellTiming,
+        instructions: Vec<Instruction>,
+    },
     CreatureFixture {
         stats: Stats,
     },
@@ -474,6 +480,14 @@ pub struct Spell {
     /// An announced cost choice inherited by copies. Replicate count is in the kind.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cost_choice: Option<CastCostChoice>,
+}
+impl Spell {
+    pub fn announced_x(&self) -> Option<u16> {
+        match self.kind {
+            SpellKind::Instructions { x, .. } => x,
+            _ => None,
+        }
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SpellKind {
@@ -529,6 +543,8 @@ pub enum SpellKind {
     Permanent,
     Instructions {
         instructions: Vec<Instruction>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        x: Option<u16>,
     },
 }
 impl SpellKind {
@@ -824,6 +840,11 @@ pub enum Action {
         spell: ObjectId,
         payment: [u16; 6],
     },
+    CastSpellWithX {
+        spell: ObjectId,
+        x: u16,
+        payment: [u16; 6],
+    },
     Resolve {
         choice: ResolutionChoice,
     },
@@ -937,6 +958,9 @@ pub struct CostPrompt {
     pub available: [u16; 6],
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub adventure: Option<String>,
+    /// If present, choose X before payment. `cost` is the total at X = 0.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub x: Option<XCost>,
 }
 pub type CreatureCastPrompt = CostPrompt;
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
@@ -1129,9 +1153,8 @@ impl<'a> Game<'a> {
             .map(|&id| {
                 (
                     id,
-                    state
-                        .faces(&state.objects[&id])
-                        .mana_value(self.definitions),
+                    self.snapshot
+                        .mana_value(self.definitions, &state.objects[&id]),
                 )
             })
             .collect();
@@ -1359,7 +1382,7 @@ impl<'a> Game<'a> {
                         prompt.adventure_spells.insert(*id, name);
                     }
                 }
-                Definition::Spell { .. }
+                Definition::Spell { .. } | Definition::VariableSpell { .. }
                     if self
                         .spell_cast_prompt_for_payment(actor, *id, staged)
                         .is_ok() =>
@@ -1551,7 +1574,10 @@ impl<'a> Game<'a> {
             | Action::CastDividedDamage { .. }
             | Action::CastMode { .. }
             | Action::CastAlternative { .. }
-            | Action::CastSpell { .. } => casting::announce(self.definitions, s, actor, action)?,
+            | Action::CastSpell { .. }
+            | Action::CastSpellWithX { .. } => {
+                casting::announce(self.definitions, s, actor, action)?
+            }
             Action::PlayLand { land } => turns::play_land(self.definitions, s, actor, *land)?,
             Action::CastCreature { spell, payment } => {
                 turns::cast_creature(self.definitions, s, actor, *spell, payment)?
@@ -2139,7 +2165,9 @@ impl<'a> Game<'a> {
                                 vec![Instruction::EnterPermanent],
                             );
                         }
-                        SpellKind::Instructions { ref instructions }
+                        SpellKind::Instructions {
+                            ref instructions, ..
+                        }
                         | SpellKind::TriggeredAbility {
                             ref instructions, ..
                         }

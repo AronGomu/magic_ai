@@ -854,6 +854,9 @@ pub(crate) fn details(
                             ));
                         } else {
                             ui.label(player(spell.controller));
+                            if let Some(x) = spell.announced_x() {
+                                ui.label(format!("X = {x}"));
+                            }
                             if view.uncounterable_spells.contains(&spell.object)
                                 || view.uncounterable_players.contains(&spell.controller)
                             {
@@ -1009,6 +1012,7 @@ fn action_label(action: &Action) -> &'static str {
         | Action::CastAlternative { .. }
         | Action::CastCreature { .. }
         | Action::CastSpell { .. }
+        | Action::CastSpellWithX { .. }
         | Action::CastMode { .. }
         | Action::CastDividedDamage { .. }
         | Action::CastReplicate { .. } => "cast a spell",
