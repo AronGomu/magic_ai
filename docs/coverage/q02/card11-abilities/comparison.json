@@ -1,0 +1,640 @@
+{
+  "cases": {
+    "cutter-flurry": {
+      "rust_seats_agree": true,
+      "checkpoint_order": [
+        "setup",
+        "cutter-and-flurry",
+        "force-cast",
+        "force-resolved",
+        "flurry-resolved"
+      ],
+      "native": {
+        "forge": {
+          "state_or_decision_differences": [],
+          "zone_identity_differences": {
+            "Force of Negation Hand to Stack": {
+              "native": {
+                "before_id": "6@6",
+                "after_id": "6@6",
+                "zone_id_changed": false,
+                "start": "setup",
+                "end": "force-cast",
+                "physical_id_unchanged": true,
+                "stack_id": "6"
+              },
+              "rust": {
+                "before_id": 6,
+                "after_id": 13,
+                "zone_id_changed": true,
+                "start": "setup",
+                "end": "force-cast",
+                "stack_id": 13
+              }
+            },
+            "Cori-Steel Cutter Hand to Stack": {
+              "native": {
+                "before_id": "3@3",
+                "after_id": "3@3",
+                "zone_id_changed": false,
+                "start": "setup",
+                "end": "cutter-and-flurry",
+                "physical_id_unchanged": true,
+                "stack_id": "2"
+              },
+              "rust": {
+                "before_id": 3,
+                "after_id": 10,
+                "zone_id_changed": true,
+                "start": "setup",
+                "end": "cutter-and-flurry",
+                "stack_id": 10
+              }
+            }
+          },
+          "zone_transfers": {
+            "Force of Negation Hand to Stack": {
+              "before_id": "6@6",
+              "after_id": "6@6",
+              "zone_id_changed": false,
+              "start": "setup",
+              "end": "force-cast",
+              "physical_id_unchanged": true,
+              "stack_id": "6"
+            },
+            "Force of Negation Stack to Graveyard": {
+              "before_id": "6@6",
+              "after_id": "6@11",
+              "zone_id_changed": true,
+              "start": "force-cast",
+              "end": "force-resolved",
+              "physical_id_unchanged": true
+            },
+            "Ponder Hand to Exile": {
+              "before_id": "7@7",
+              "after_id": "7@9",
+              "zone_id_changed": true,
+              "start": "setup",
+              "end": "force-cast",
+              "physical_id_unchanged": true
+            },
+            "Cori-Steel Cutter Hand to Stack": {
+              "before_id": "3@3",
+              "after_id": "3@3",
+              "zone_id_changed": false,
+              "start": "setup",
+              "end": "cutter-and-flurry",
+              "physical_id_unchanged": true,
+              "stack_id": "2"
+            },
+            "Cori-Steel Cutter Stack to Exile": {
+              "before_id": "3@3",
+              "after_id": "3@10",
+              "zone_id_changed": true,
+              "start": "cutter-and-flurry",
+              "end": "force-resolved",
+              "physical_id_unchanged": true
+            }
+          }
+        },
+        "xmage": {
+          "state_or_decision_differences": [
+            {
+              "path": "/force_probes/cutter-and-flurry/pitch_candidates",
+              "actual": [
+                "caster/Hand/Force of Negation#1",
+                "caster/Hand/Ponder#1"
+              ],
+              "expected": [
+                "caster/Hand/Ponder#1"
+              ]
+            }
+          ],
+          "zone_identity_differences": {},
+          "zone_transfers": {
+            "Force of Negation Hand to Stack": {
+              "before_id": "c02f3461-547b-4bb9-9a5d-c8f6767fc55a@1",
+              "after_id": "c02f3461-547b-4bb9-9a5d-c8f6767fc55a@2",
+              "zone_id_changed": true,
+              "start": "setup",
+              "end": "force-cast",
+              "physical_id_unchanged": true,
+              "stack_id": "490599bc-b979-479a-a1fa-b3c2bb355ecd"
+            },
+            "Force of Negation Stack to Graveyard": {
+              "before_id": "c02f3461-547b-4bb9-9a5d-c8f6767fc55a@2",
+              "after_id": "c02f3461-547b-4bb9-9a5d-c8f6767fc55a@3",
+              "zone_id_changed": true,
+              "start": "force-cast",
+              "end": "force-resolved",
+              "physical_id_unchanged": true
+            },
+            "Ponder Hand to Exile": {
+              "before_id": "630102b5-ad16-4c88-a4d6-fcd80c654cdb@1",
+              "after_id": "630102b5-ad16-4c88-a4d6-fcd80c654cdb@2",
+              "zone_id_changed": true,
+              "start": "setup",
+              "end": "force-cast",
+              "physical_id_unchanged": true
+            },
+            "Cori-Steel Cutter Hand to Stack": {
+              "before_id": "3b137905-4d77-415b-a6dc-9a7e02bcc3cd@1",
+              "after_id": "3b137905-4d77-415b-a6dc-9a7e02bcc3cd@2",
+              "zone_id_changed": true,
+              "start": "setup",
+              "end": "cutter-and-flurry",
+              "physical_id_unchanged": true,
+              "stack_id": "3b4bda2f-c334-40b4-86cb-cb12614aa44e"
+            },
+            "Cori-Steel Cutter Stack to Exile": {
+              "before_id": "3b137905-4d77-415b-a6dc-9a7e02bcc3cd@2",
+              "after_id": "3b137905-4d77-415b-a6dc-9a7e02bcc3cd@3",
+              "zone_id_changed": true,
+              "start": "cutter-and-flurry",
+              "end": "force-resolved",
+              "physical_id_unchanged": true
+            }
+          },
+          "pitch_candidates_at_payment": [
+            "caster/Hand/Ponder#1"
+          ]
+        }
+      }
+    },
+    "talent-spell": {
+      "rust_seats_agree": true,
+      "checkpoint_order": [
+        "setup",
+        "talent-spell",
+        "force-cast",
+        "force-resolved"
+      ],
+      "native": {
+        "forge": {
+          "state_or_decision_differences": [],
+          "zone_identity_differences": {
+            "Force of Negation Hand to Stack": {
+              "native": {
+                "before_id": "3@3",
+                "after_id": "3@3",
+                "zone_id_changed": false,
+                "start": "setup",
+                "end": "force-cast",
+                "physical_id_unchanged": true,
+                "stack_id": "8"
+              },
+              "rust": {
+                "before_id": 3,
+                "after_id": 9,
+                "zone_id_changed": true,
+                "start": "setup",
+                "end": "force-cast",
+                "stack_id": 9
+              }
+            },
+            "Stormchaser's Talent Hand to Stack": {
+              "native": {
+                "before_id": "1@1",
+                "after_id": "1@1",
+                "zone_id_changed": false,
+                "start": "setup",
+                "end": "talent-spell",
+                "physical_id_unchanged": true,
+                "stack_id": "7"
+              },
+              "rust": {
+                "before_id": 1,
+                "after_id": 8,
+                "zone_id_changed": true,
+                "start": "setup",
+                "end": "talent-spell",
+                "stack_id": 8
+              }
+            }
+          },
+          "zone_transfers": {
+            "Force of Negation Hand to Stack": {
+              "before_id": "3@3",
+              "after_id": "3@3",
+              "zone_id_changed": false,
+              "start": "setup",
+              "end": "force-cast",
+              "physical_id_unchanged": true,
+              "stack_id": "8"
+            },
+            "Force of Negation Stack to Graveyard": {
+              "before_id": "3@3",
+              "after_id": "3@9",
+              "zone_id_changed": true,
+              "start": "force-cast",
+              "end": "force-resolved",
+              "physical_id_unchanged": true
+            },
+            "Stormchaser's Talent Hand to Stack": {
+              "before_id": "1@1",
+              "after_id": "1@1",
+              "zone_id_changed": false,
+              "start": "setup",
+              "end": "talent-spell",
+              "physical_id_unchanged": true,
+              "stack_id": "7"
+            },
+            "Stormchaser's Talent Stack to Exile": {
+              "before_id": "1@1",
+              "after_id": "1@8",
+              "zone_id_changed": true,
+              "start": "talent-spell",
+              "end": "force-resolved",
+              "physical_id_unchanged": true
+            }
+          }
+        },
+        "xmage": {
+          "state_or_decision_differences": [
+            {
+              "path": "/force_probes/talent-spell/pitch_candidates",
+              "actual": [
+                "caster/Hand/Force of Negation#1",
+                "caster/Hand/Ponder#1"
+              ],
+              "expected": [
+                "caster/Hand/Ponder#1"
+              ]
+            }
+          ],
+          "zone_identity_differences": {},
+          "zone_transfers": {
+            "Force of Negation Hand to Stack": {
+              "before_id": "87384aa3-3137-4d88-ae6f-1a51a959773d@1",
+              "after_id": "87384aa3-3137-4d88-ae6f-1a51a959773d@2",
+              "zone_id_changed": true,
+              "start": "setup",
+              "end": "force-cast",
+              "physical_id_unchanged": true,
+              "stack_id": "201fe231-9aa8-4d99-8c69-46f31e9be659"
+            },
+            "Force of Negation Stack to Graveyard": {
+              "before_id": "87384aa3-3137-4d88-ae6f-1a51a959773d@2",
+              "after_id": "87384aa3-3137-4d88-ae6f-1a51a959773d@3",
+              "zone_id_changed": true,
+              "start": "force-cast",
+              "end": "force-resolved",
+              "physical_id_unchanged": true
+            },
+            "Stormchaser's Talent Hand to Stack": {
+              "before_id": "e943d27e-0559-4653-9c82-95fc48487161@1",
+              "after_id": "e943d27e-0559-4653-9c82-95fc48487161@2",
+              "zone_id_changed": true,
+              "start": "setup",
+              "end": "talent-spell",
+              "physical_id_unchanged": true,
+              "stack_id": "2e99fbe1-7369-4918-a94b-305b839bda20"
+            },
+            "Stormchaser's Talent Stack to Exile": {
+              "before_id": "e943d27e-0559-4653-9c82-95fc48487161@2",
+              "after_id": "e943d27e-0559-4653-9c82-95fc48487161@3",
+              "zone_id_changed": true,
+              "start": "talent-spell",
+              "end": "force-resolved",
+              "physical_id_unchanged": true
+            }
+          },
+          "pitch_candidates_at_payment": [
+            "caster/Hand/Ponder#1"
+          ]
+        }
+      }
+    },
+    "cutter-equip": {
+      "rust_seats_agree": true,
+      "checkpoint_order": [
+        "setup",
+        "equip",
+        "equip-resolved"
+      ],
+      "native": {
+        "forge": {
+          "state_or_decision_differences": [],
+          "zone_identity_differences": {},
+          "zone_transfers": {}
+        },
+        "xmage": {
+          "state_or_decision_differences": [
+            {
+              "path": "/force_probes/equip/pitch_candidates",
+              "actual": [
+                "caster/Hand/Force of Negation#1",
+                "caster/Hand/Ponder#1"
+              ],
+              "expected": [
+                "caster/Hand/Ponder#1"
+              ]
+            }
+          ],
+          "zone_identity_differences": {},
+          "zone_transfers": {}
+        }
+      }
+    },
+    "talent-levels": {
+      "rust_seats_agree": true,
+      "checkpoint_order": [
+        "setup",
+        "talent-spell",
+        "entry-trigger",
+        "entry-resolved",
+        "level-two",
+        "return-trigger",
+        "return-resolved",
+        "level-three",
+        "level-three-resolved",
+        "bolt-cast",
+        "daze-and-triggers",
+        "force-cast",
+        "force-resolved",
+        "cast-trigger-resolved",
+        "prowess-resolved",
+        "bolt-resolved"
+      ],
+      "native": {
+        "forge": {
+          "state_or_decision_differences": [],
+          "zone_identity_differences": {
+            "Force of Negation Hand to Stack": {
+              "native": {
+                "before_id": "6@6",
+                "after_id": "6@6",
+                "zone_id_changed": false,
+                "start": "setup",
+                "end": "force-cast",
+                "physical_id_unchanged": true,
+                "stack_id": "19"
+              },
+              "rust": {
+                "before_id": 6,
+                "after_id": 34,
+                "zone_id_changed": true,
+                "start": "setup",
+                "end": "force-cast",
+                "stack_id": 34
+              }
+            },
+            "Stormchaser's Talent Hand to Stack": {
+              "native": {
+                "before_id": "1@1",
+                "after_id": "1@1",
+                "zone_id_changed": false,
+                "start": "setup",
+                "end": "talent-spell",
+                "physical_id_unchanged": true,
+                "stack_id": "10"
+              },
+              "rust": {
+                "before_id": 1,
+                "after_id": 20,
+                "zone_id_changed": true,
+                "start": "setup",
+                "end": "talent-spell",
+                "stack_id": 20
+              }
+            },
+            "Daze Hand to Stack": {
+              "native": {
+                "before_id": "3@23",
+                "after_id": "3@23",
+                "zone_id_changed": false,
+                "start": "return-resolved",
+                "end": "daze-and-triggers",
+                "physical_id_unchanged": true,
+                "stack_id": "16"
+              },
+              "rust": {
+                "before_id": 26,
+                "after_id": 30,
+                "zone_id_changed": true,
+                "start": "return-resolved",
+                "end": "daze-and-triggers",
+                "stack_id": 30
+              }
+            }
+          },
+          "zone_transfers": {
+            "Force of Negation Hand to Stack": {
+              "before_id": "6@6",
+              "after_id": "6@6",
+              "zone_id_changed": false,
+              "start": "setup",
+              "end": "force-cast",
+              "physical_id_unchanged": true,
+              "stack_id": "19"
+            },
+            "Force of Negation Stack to Graveyard": {
+              "before_id": "6@6",
+              "after_id": "6@27",
+              "zone_id_changed": true,
+              "start": "force-cast",
+              "end": "force-resolved",
+              "physical_id_unchanged": true
+            },
+            "Ponder Hand to Exile": {
+              "before_id": "7@7",
+              "after_id": "7@25",
+              "zone_id_changed": true,
+              "start": "setup",
+              "end": "force-cast",
+              "physical_id_unchanged": true
+            },
+            "Stormchaser's Talent Hand to Stack": {
+              "before_id": "1@1",
+              "after_id": "1@1",
+              "zone_id_changed": false,
+              "start": "setup",
+              "end": "talent-spell",
+              "physical_id_unchanged": true,
+              "stack_id": "10"
+            },
+            "Stormchaser's Talent Stack to Battlefield": {
+              "before_id": "1@1",
+              "after_id": "1@20",
+              "zone_id_changed": true,
+              "start": "talent-spell",
+              "end": "entry-trigger",
+              "physical_id_unchanged": true
+            },
+            "Daze Graveyard to Hand": {
+              "before_id": "3@3",
+              "after_id": "3@23",
+              "zone_id_changed": true,
+              "start": "return-trigger",
+              "end": "return-resolved",
+              "physical_id_unchanged": true
+            },
+            "Daze Hand to Stack": {
+              "before_id": "3@23",
+              "after_id": "3@23",
+              "zone_id_changed": false,
+              "start": "return-resolved",
+              "end": "daze-and-triggers",
+              "physical_id_unchanged": true,
+              "stack_id": "16"
+            },
+            "Daze Stack to Exile": {
+              "before_id": "3@23",
+              "after_id": "3@26",
+              "zone_id_changed": true,
+              "start": "daze-and-triggers",
+              "end": "force-resolved",
+              "physical_id_unchanged": true
+            },
+            "Island Battlefield to Hand": {
+              "before_id": "2@2",
+              "after_id": "2@24",
+              "zone_id_changed": true,
+              "start": "bolt-cast",
+              "end": "daze-and-triggers",
+              "physical_id_unchanged": true
+            }
+          }
+        },
+        "xmage": {
+          "state_or_decision_differences": [
+            {
+              "path": "/force_probes/daze-and-triggers/pitch_candidates",
+              "actual": [
+                "caster/Hand/Force of Negation#1",
+                "caster/Hand/Ponder#1"
+              ],
+              "expected": [
+                "caster/Hand/Ponder#1"
+              ]
+            },
+            {
+              "path": "/force_probes/entry-trigger/pitch_candidates",
+              "actual": [
+                "caster/Hand/Force of Negation#1",
+                "caster/Hand/Ponder#1"
+              ],
+              "expected": [
+                "caster/Hand/Ponder#1"
+              ]
+            },
+            {
+              "path": "/force_probes/level-three/pitch_candidates",
+              "actual": [
+                "caster/Hand/Force of Negation#1",
+                "caster/Hand/Ponder#1"
+              ],
+              "expected": [
+                "caster/Hand/Ponder#1"
+              ]
+            },
+            {
+              "path": "/force_probes/level-two/pitch_candidates",
+              "actual": [
+                "caster/Hand/Force of Negation#1",
+                "caster/Hand/Ponder#1"
+              ],
+              "expected": [
+                "caster/Hand/Ponder#1"
+              ]
+            },
+            {
+              "path": "/force_probes/return-trigger/pitch_candidates",
+              "actual": [
+                "caster/Hand/Force of Negation#1",
+                "caster/Hand/Ponder#1"
+              ],
+              "expected": [
+                "caster/Hand/Ponder#1"
+              ]
+            }
+          ],
+          "zone_identity_differences": {},
+          "zone_transfers": {
+            "Force of Negation Hand to Stack": {
+              "before_id": "c5d41612-7314-42d1-8af5-4d7f7eba8353@1",
+              "after_id": "c5d41612-7314-42d1-8af5-4d7f7eba8353@2",
+              "zone_id_changed": true,
+              "start": "setup",
+              "end": "force-cast",
+              "physical_id_unchanged": true,
+              "stack_id": "a394b592-6ec5-4370-8201-a16cae2a1b49"
+            },
+            "Force of Negation Stack to Graveyard": {
+              "before_id": "c5d41612-7314-42d1-8af5-4d7f7eba8353@2",
+              "after_id": "c5d41612-7314-42d1-8af5-4d7f7eba8353@3",
+              "zone_id_changed": true,
+              "start": "force-cast",
+              "end": "force-resolved",
+              "physical_id_unchanged": true
+            },
+            "Ponder Hand to Exile": {
+              "before_id": "7952e820-a6b8-4478-a53a-720b0d6999e1@1",
+              "after_id": "7952e820-a6b8-4478-a53a-720b0d6999e1@2",
+              "zone_id_changed": true,
+              "start": "setup",
+              "end": "force-cast",
+              "physical_id_unchanged": true
+            },
+            "Stormchaser's Talent Hand to Stack": {
+              "before_id": "7358720f-c98a-4e07-b6d3-385debb8109d@1",
+              "after_id": "7358720f-c98a-4e07-b6d3-385debb8109d@2",
+              "zone_id_changed": true,
+              "start": "setup",
+              "end": "talent-spell",
+              "physical_id_unchanged": true,
+              "stack_id": "0576fc6a-c681-4a3a-941b-3b1be227426c"
+            },
+            "Stormchaser's Talent Stack to Battlefield": {
+              "before_id": "7358720f-c98a-4e07-b6d3-385debb8109d@2",
+              "after_id": "7358720f-c98a-4e07-b6d3-385debb8109d@3",
+              "zone_id_changed": true,
+              "start": "talent-spell",
+              "end": "entry-trigger",
+              "physical_id_unchanged": true
+            },
+            "Daze Graveyard to Hand": {
+              "before_id": "c2861687-755a-49ae-949d-0da51da69bce@1",
+              "after_id": "c2861687-755a-49ae-949d-0da51da69bce@2",
+              "zone_id_changed": true,
+              "start": "return-trigger",
+              "end": "return-resolved",
+              "physical_id_unchanged": true
+            },
+            "Daze Hand to Stack": {
+              "before_id": "c2861687-755a-49ae-949d-0da51da69bce@2",
+              "after_id": "c2861687-755a-49ae-949d-0da51da69bce@3",
+              "zone_id_changed": true,
+              "start": "return-resolved",
+              "end": "daze-and-triggers",
+              "physical_id_unchanged": true,
+              "stack_id": "87309a9f-e755-445a-96ed-48dde35af9b5"
+            },
+            "Daze Stack to Exile": {
+              "before_id": "c2861687-755a-49ae-949d-0da51da69bce@3",
+              "after_id": "c2861687-755a-49ae-949d-0da51da69bce@4",
+              "zone_id_changed": true,
+              "start": "daze-and-triggers",
+              "end": "force-resolved",
+              "physical_id_unchanged": true
+            },
+            "Island Battlefield to Hand": {
+              "before_id": "664af2f6-34d0-4de6-ac1b-845e21aafcc3@1",
+              "after_id": "664af2f6-34d0-4de6-ac1b-845e21aafcc3@2",
+              "zone_id_changed": true,
+              "start": "bolt-cast",
+              "end": "daze-and-triggers",
+              "physical_id_unchanged": true
+            }
+          },
+          "pitch_candidates_at_payment": [
+            "caster/Hand/Ponder#1"
+          ]
+        }
+      }
+    }
+  },
+  "shared_checkpoints": 28,
+  "state_or_decision_mismatches": 8,
+  "native_zone_identity_mismatches": 7
+}

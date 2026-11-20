@@ -1,0 +1,140 @@
+{
+  "base_commit": "e8ac366db19f32831118ab7fe97bfaa218240144",
+  "sources_sha256": {
+    "fixtures/card11-abilities/windows.json": "2755a1969edeff56969bebfd49408fb8d5b057e97786306ca7836e8ab453b33b",
+    "fixtures/matches/featured-izzet-mirror.json": "ebd89fe57b7a2181aa68626935cdaed3545c78928281492382c2c85a86820690",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "c734af877d3cd5c23adc19b0eb2aba4cd966859db3167b804c333e1590fd791b",
+    "tools/compare_damage_scenarios.py": "18883b7f4e750e848318b95d4b9e92ec537d63d3a76cf66a56bcee1a1f9d5af0",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "a07082c3a0d459c2aa49e0197e3ff2befb1f0ff7755243816186a1a344fad8f5",
+    "crates/mtg-runner/src/session/q02_negation_abilities.rs": "d27e6626b551db7cfcf06affe634adc5fbd2f045164273d0262546c35df91086",
+    "tools/card11-abilities/compare.py": "362e1af4a99f00656f2b5f3122ee036ed6a757bdb1452667635a1bda026d4403",
+    "tools/card11-abilities/forge/MagicAiNegationAbilitiesTest.java": "64bc66324b6e1fb991585354f0957799330c66fd54905baef9b37b00c6946049",
+    "tools/card11-abilities/run.sh": "5edee6281e91617404d4eec5635cb4cabf04d0c504377079c2f6cb2947012217",
+    "tools/card11-abilities/xmage/MagicAiNegationAbilitiesTest.java": "4be37c91d864e16da68543fcc8b5a112c14b55cb9d1f17d0def5de97b70e3056"
+  },
+  "oracle_identities": {
+    "Force of Negation": "ac2173f9-f223-440a-9231-fd98762bdc6f",
+    "Cori-Steel Cutter": "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+    "Stormchaser's Talent": "00c1788d-c52f-4839-9cd8-11fb86c418b6"
+  },
+  "runs": {
+    "rust": {
+      "exit": 0,
+      "build_lock": [
+        "Acquired:2026-11-20T14:34:29Z",
+        "Released:2026-11-20T14:35:18Z"
+      ],
+      "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.3",
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+      "runner_sha256": "66002254436cc10a935abfc3cdeaaa12d2800fc355def8c41e2e3a6532d51a35",
+      "rules_schema": 59,
+      "engine_source_hash": "994c8e25cbe26e53981f6c94dc2bd261b4ad03231c06da9d6edd5e3d4aa992f1",
+      "content_hash": "a2a44334321267c4f64edd1f3df5ea0c9c2047b6bd0f512e5c1fa97cadd932a0",
+      "tests_passed": 49,
+      "replay_files": {
+        "cutter-equip-One.json": "f79b3a006cbed3fa514b3180c865b4f52e0ee08de0f1c86e7fd0a98a5a6760e5",
+        "cutter-equip-Two.json": "a9a2d8ca3f6092648dfd84c5695a2a36ce464527100e4b1ab61aec26f5ae66a7",
+        "cutter-flurry-One.json": "da1838295a1f52850c426e5f9cee274bb4b4ec059ed5b73497dda53b2cc58ddf",
+        "cutter-flurry-Two.json": "1459e89a72a1465dfdead2930295024635879dfa172888296dbc5ed8a9130466",
+        "talent-levels-One.json": "346344912fb50c035d4b8173b7d0693f47d32d315d6b0dcd090e3ee458fdf7c2",
+        "talent-levels-Two.json": "d309616eeb0cbd8d1a794278ffbe3a4ce498cc3fa04becfff6a5b45485575aaa",
+        "talent-spell-One.json": "019b94b588dc5ffceb7c6a4ee38c222130aa63d70e3308f40b001171b92a935e",
+        "talent-spell-Two.json": "9b4bf430d0124062059db6a5f0bb24d5366d094169a0f2111e64cdb12640da5c"
+      },
+      "step_files": {
+        "cutter-equip-One.json": "f16d5bf02052b555e64287deebb7fe32b3191fbdf45dfb9513027d9e61860ebb",
+        "cutter-equip-Two.json": "cfe0af16c379a73aad4fc0b433aad9d3a85e0f6bd0bc725c28624616952d208e",
+        "cutter-flurry-One.json": "58a10040393dbf7888bf93d81fe4c8ef721d6a8847c28eefcbe1790c37824aa1",
+        "cutter-flurry-Two.json": "46c545c21a4a6846842c3cc0821d19785bb7aa0da341f4fbd50acc0df64db3ca",
+        "talent-levels-One.json": "87f0dc6b8e26ca74863821d7218f6c6f09e29ac9f0240f9a5f3b6b36c66ecee4",
+        "talent-levels-Two.json": "edac78e68e4be8dc3c0861edeacb521ff2afae3cf2854a8d059726ef747932d3",
+        "talent-spell-One.json": "7e78d4955a0d46e42f4c9b1d85d60010e3732066b7629f08edc2b9b101908551",
+        "talent-spell-Two.json": "ddbc50d7c7744aa40a7276378eeee98a92c206c84c8012352fcb4a4d5dbff3e0"
+      }
+    },
+    "forge": {
+      "exit": 0,
+      "build_lock": [
+        "Acquired:2026-11-20T14:32:32Z",
+        "Released:2026-11-20T14:33:06Z"
+      ],
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "junit": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "287a6b2e4ee34666e689e65eb64d7034c8b6e41fffc6c695b6c54d76e11b3868",
+      "class_hashes": [
+        "f427fbd25966379cee6fe6f4dff37ef5d919f57a5b5d6b09a32fca68c97b6e13  ./MagicAiNegationAbilitiesTest$Run$1.class",
+        "ed06ebae72a64a3c5dea5b8436ab956c6077df5529914280a0b4548de9cede82  ./MagicAiNegationAbilitiesTest$Run.class",
+        "79f1814305d588d0813bef38ca76341fb5c5eb093a428e0343f38219540343f0  ./MagicAiNegationAbilitiesTest.class"
+      ],
+      "native_source_hashes": [
+        "4ab3721c10bfc9fbc44f6d511a45b2011df48247a1c0ffba3d26cb140858cf0f  forge-gui/res/cardsfolder/c/cori_steel_cutter.txt",
+        "a84057878faa6337acc5f3d294f48a88e96cb6af012bfa467c4435e9a6d08a2d  forge-gui/res/cardsfolder/d/daze.txt",
+        "3192c07dec13fa5105b53a8d7ac367fe3970455f18b0ec981f78b5734b075b2c  forge-gui/res/cardsfolder/f/force_of_negation.txt",
+        "6584c880c1d20cf8ac7f44d3b8b8711cc5626909738f2de43fb079480e48f8eb  forge-gui/res/cardsfolder/g/gilded_drake.txt",
+        "330ba48b8090d1b2312f9404d71612cd3bbf49b960974b99ebf5c0804bb4711e  forge-gui/res/cardsfolder/l/lightning_bolt.txt",
+        "302cf6599fe9998c4561f52b8211c3189dd8fe1dac8b3c294b93341399f23baf  forge-gui/res/cardsfolder/m/mishras_bauble.txt",
+        "4cd78fdb017a009283984362b5b30be220c0b9c24da9b55ff0085cfa7ef54003  forge-gui/res/cardsfolder/s/stormchasers_talent.txt"
+      ],
+      "projection_files": {
+        "cutter-equip.json": "2e8e85ec924610aa380bfa7d0f35e64dd8922955cd798f172a10b12c4c090620",
+        "cutter-flurry.json": "20804266da971d139153e4fcd8761af5e3ab3b335731f386a244bde08fbdc016",
+        "talent-levels.json": "2387bbeceb0506853b9e413d1f3eea8c31ef15c990a42816af53b875f43bb009",
+        "talent-spell.json": "f16b7d681aa932450f2dad31de056ca72860a752a91f46386171a6f33ff19473"
+      }
+    },
+    "xmage": {
+      "exit": 0,
+      "build_lock": [
+        "Acquired:2026-11-20T14:33:06Z",
+        "Released:2026-11-20T14:34:29Z"
+      ],
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "junit": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "9b4b82e89e9d7324469e21c037f0d026e2f5057bf102ff11700703c3f3e42d2f",
+      "class_hashes": [
+        "e1364da2a50293e80dc5a9bf34c320742dd4c96a0e5aabb2bfba306521406be3  ./MagicAiNegationAbilitiesTest$Scripted.class",
+        "e9c3d307bf0942c0ac9019fce1a582782a93dafd577bdb414147254d7d7886fb  ./MagicAiNegationAbilitiesTest.class"
+      ],
+      "native_source_hashes": [
+        "b5dfef3b81079fdda2fd97637933aa37713d96224a0aceff8224d9682672fdf1  Mage.Sets/src/mage/cards/c/CoriSteelCutter.java",
+        "1e5192d6045400625f1cf7a6842cc763ffec1f342c6b7c0e2743d5c9320ee389  Mage.Sets/src/mage/cards/d/Daze.java",
+        "ee323202e44137232d65eb7b8b741582719ce67d5a6c86ff60441b8e0c0fa82e  Mage.Sets/src/mage/cards/f/ForceOfNegation.java",
+        "02ed01b0440097cc7b0527603e1b9f8ce89b5ca9ceea4232ac39e15a4f8e2431  Mage.Sets/src/mage/cards/g/GildedDrake.java",
+        "95c838633c635c52a4f2ff67e68f77e8866f0ea6ae987463d85ab81dc5e9b05a  Mage.Sets/src/mage/cards/l/LightningBolt.java",
+        "0161a6c97313cb1f3ec9b4b28a9449e31a5aeb1dec8aaf8b04baf76298e1a182  Mage.Sets/src/mage/cards/m/MishrasBauble.java",
+        "65b693e8aa9f3759b3ea8562a75b3b4154ed3c8e3e4d5600322512dfdfc9f829  Mage.Sets/src/mage/cards/s/StormchasersTalent.java"
+      ],
+      "projection_files": {
+        "cutter-equip.json": "309f6fb56bbf546e994686ed9a209bfe8cd89ba837dccc39407a9a155ef10c41",
+        "cutter-flurry.json": "7acbc273c4fc048d8a1028cb875937f32036589e08a7e85a1cfbf5a6a6f9e20b",
+        "talent-levels.json": "fbb6286a9c6f2a02a528abdd4a91efc0d71db8f9b176f207dcd02f4c5b0350ee",
+        "talent-spell.json": "96fcec3e29e2148bc7d30323764440e79f1356f174a649df5c3deb0acf9e9ba6"
+      }
+    }
+  },
+  "isolation": "Serial offline builds under the common Git lock, headless in-process actions, desktop sockets unset",
+  "evidence_sha256": {
+    "comparison.json": "e1fac4449833fd6e10342e4df094bfd2a507d561eef128e45cd0f371bc2a0b6e",
+    "raw.json.gz": "9eb923901c77f804aeca07332fb7bb64a13ee3a1fbc859000bcbbdf942cbaa42"
+  }
+}

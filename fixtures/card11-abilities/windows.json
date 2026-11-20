@@ -1,0 +1,61 @@
+[
+  {
+    "name": "cutter-flurry",
+    "objects": [
+      ["Cori-Steel Cutter", "active", "Battlefield"],
+      ["Mishra's Bauble", "active", "Hand"],
+      ["Cori-Steel Cutter", "active", "Hand"],
+      ["Island", "active", "Battlefield"],
+      ["Mountain", "active", "Battlefield"],
+      ["Force of Negation", "caster", "Hand"],
+      ["Ponder", "caster", "Hand"]
+    ]
+  },
+  {
+    "name": "talent-spell",
+    "objects": [
+      ["Stormchaser's Talent", "active", "Hand"],
+      ["Island", "active", "Battlefield"],
+      ["Force of Negation", "caster", "Hand"],
+      ["Ponder", "caster", "Hand"],
+      ["Island", "caster", "Battlefield"],
+      ["Volcanic Island", "caster", "Battlefield"],
+      ["Volcanic Island", "caster", "Battlefield"]
+    ]
+  },
+  {
+    "name": "cutter-equip",
+    "objects": [
+      ["Cori-Steel Cutter", "active", "Battlefield"],
+      ["Gilded Drake", "active", "Battlefield"],
+      ["Island", "active", "Battlefield"],
+      ["Mountain", "active", "Battlefield"],
+      ["Force of Negation", "caster", "Hand"],
+      ["Ponder", "caster", "Hand"]
+    ]
+  },
+  {
+    "name": "talent-levels",
+    "objects": [
+      ["Stormchaser's Talent", "active", "Hand"],
+      ["Island", "active", "Battlefield"],
+      ["Daze", "active", "Graveyard"],
+      ["Mishra's Bauble", "active", "Graveyard"],
+      ["Lightning Bolt", "caster", "Graveyard"],
+      ["Force of Negation", "caster", "Hand"],
+      ["Ponder", "caster", "Hand"],
+      ["Volcanic Island", "active", "Battlefield"],
+      ["Mountain", "active", "Battlefield"],
+      ["Wasteland", "active", "Battlefield"],
+      ["Wasteland", "active", "Battlefield"],
+      ["Volcanic Island", "active", "Battlefield"],
+      ["Volcanic Island", "active", "Battlefield"],
+      ["Volcanic Island", "active", "Battlefield"],
+      ["Thundering Falls", "active", "Battlefield"],
+      ["Wasteland", "active", "Battlefield"],
+      ["Wasteland", "active", "Battlefield"],
+      ["Lightning Bolt", "caster", "Hand"],
+      ["Mountain", "caster", "Battlefield"]
+    ]
+  }
+]
