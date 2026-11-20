@@ -1,0 +1,229 @@
+{
+  "scope": "CARD07 authored tapped-dual returns and resolution windows",
+  "base_commit": "33e2460265c5768161e478f138fca55fda2018d7",
+  "base_crates_tree": "6842720b804666d31c284504a7a2b0e63ac57a0a",
+  "sources_sha256": {
+    "fixtures/card07/daze-windows.json": "0cb3f0c0862a12f3ca9dc6abbe78704533ee0fcf384bc0ae9817ad36e5a3711b",
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "27c8cbf31ba803c41d1fc4f6af5ada9ce5220e924f2725ae36ddcbf3ad6d25e6",
+    "crates/mtg-runner/src/session/q02_daze_windows.rs": "99acc2821f1192c6cbaf04181f635d77d63413ae28721f78c037d19d2ea12968",
+    "tools/card07/compare.py": "3716be509fbb1e55790f1fa4f9f34f769243d4150db799e15abd8c5073ac694d",
+    "tools/card07/run-native.sh": "7666834757049534a5dee67eb1ba85065172947e6c66b697dfce50d1a67340e3",
+    "tools/card07/run-rust.sh": "02ef57d916002d3a0c28bdbcbb63ee86c2ae5efe8d275c0b4bae0001cccb97df",
+    "tools/card07/xmage/MagicAiDazeWindowsTest.java": "7480fe27a42e6d5e8e8efe72ad0cf7f674f80715fe8f3c4b8cef51e908f77bc5",
+    "tools/card07/forge/MagicAiDazeWindowsTest.java": "d296d667c1c5989d5c595afd58fdb469ed1949377b6d8acb6d28b20afd615bc3"
+  },
+  "oracle_id": "70486bee-6ee7-41ea-b834-8caf4699302b",
+  "oracle_snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+  "rules_snapshot_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "isolation": "Exclusive Git-common serial BUILD lock. Separate offline Cargo and Maven caches and build trees. Headless AWT with desktop display sockets and input absent.",
+  "rust": {
+    "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/q02-card07-final-VdSTsm/rust",
+    "build_lock": [
+      "Acquired:2026-11-20T08:52:25Z",
+      "Released:2026-11-20T08:53:03Z"
+    ],
+    "rustc": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ],
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "runner_sha256": "dbbccb9dd69cbabda7e36cab7b50ac361cbd4677c2d3c01759cd1c3b9ea043a6",
+    "log_sha256": {
+      "build-lock.log": "4f6dcdfd82fa9da4936f363c3146a9e9bad590f8412a0f296d6c5a7ddd1cb1ea",
+      "build.log": "d0e12516748a1afb48142f462ca18cde504558acf553381d044d6bbfb6d2de14",
+      "countering.log": "557c00f8a827f1807b004471421074f45b691aae7ee3818e5d8819d978212aa6",
+      "daze.log": "d4f61af79ca1a59947463d63ad81c388297dbc8892805fc5639e54ecce2f62a2",
+      "fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "session.log": "06b83b6f79b50b246d68c311c7c1b9d2b6a613975745f22952bab5b56eacb02a",
+      "verify.log": "a121e3a34e1d81a75ec8143bf80a741b92e7a4349f3a00d15e377f74015fb4e0"
+    },
+    "tests_passed": {
+      "session": 26,
+      "daze": 5,
+      "countering": 2
+    },
+    "recordings": {
+      "card07-volcanic-paid-One-human-play.json": {
+        "sha256": "61c93957bbb8ed962aee56a87081b7d4c9a77664cb41a6e8f2258e0f2e6df242",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "decisions": 24,
+        "checkpoints": 25
+      },
+      "card07-volcanic-paid-Two-human-play.json": {
+        "sha256": "4545b3ef0d8edc2d71637d356aed1917393cee004fce67fc842718cd1c348d0a",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "decisions": 24,
+        "checkpoints": 25
+      },
+      "card07-falls-declined-One-human-play.json": {
+        "sha256": "6a2e47225178c90490cd84533a5d2c7db87e3dad1fa2181a77f2d302f6373f04",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "decisions": 22,
+        "checkpoints": 23
+      },
+      "card07-falls-declined-Two-human-play.json": {
+        "sha256": "f00a793f180d5ffeade58e721dcfa7958cc3286d3c1b4f2f8e988560f17f7f18",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "decisions": 22,
+        "checkpoints": 23
+      },
+      "card07-protected-paid-One-human-play.json": {
+        "sha256": "3d3bc8ee9875517814d0b18fe5378b4aa08f49e423c94c21e41105abdf862f9a",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "decisions": 28,
+        "checkpoints": 29
+      },
+      "card07-protected-paid-Two-human-play.json": {
+        "sha256": "0d9fe6a3d9eb2ca280fe71a48a420a3313c12fc6c5fb84983053aa2f93013b5f",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "decisions": 28,
+        "checkpoints": 29
+      },
+      "card07-protected-declined-One-human-play.json": {
+        "sha256": "575c3f29d91724ab11cf79dfe6d93d280382e8925e1ab063f776e1c27ae29ef5",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "decisions": 28,
+        "checkpoints": 29
+      },
+      "card07-protected-declined-Two-human-play.json": {
+        "sha256": "ff55e9f1ccdbc4c615be6772ae28d00861b0b8589c3cc30f867d2ef0d47a67d7",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "decisions": 28,
+        "checkpoints": 29
+      },
+      "card07-lost-target-One-human-play.json": {
+        "sha256": "a7a03869a377f40166895d6096f7c0976f72084c72392c4f7abf943c177d781e",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "decisions": 25,
+        "checkpoints": 26
+      },
+      "card07-lost-target-Two-human-play.json": {
+        "sha256": "39dee66dda51f82d61144d70bfd16886718be35ebfd3f8bc16e875f795090b9a",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "decisions": 25,
+        "checkpoints": 26
+      },
+      "card07-countered-daze-One-human-play.json": {
+        "sha256": "812eb92dcd0ab35efa3606dd4ba5ea11004a09694e7cc59982cf6aa3fda96326",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "decisions": 25,
+        "checkpoints": 26
+      },
+      "card07-countered-daze-Two-human-play.json": {
+        "sha256": "23dd05499ca5fce15a9d0f76eac6968a1c7990af7d6a6a59495f630de7c67a24",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "decisions": 25,
+        "checkpoints": 26
+      }
+    }
+  },
+  "native": {
+    "xmage": {
+      "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/q02-card07-final-VdSTsm/xmage",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "build_lock": [
+        "Acquired:2026-11-20T08:53:03Z",
+        "Released:2026-11-20T08:54:26Z"
+      ],
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)"
+      ],
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "daze_source_sha256": "1e5192d6045400625f1cf7a6842cc763ffec1f342c6b7c0e2743d5c9320ee389",
+      "adapter_classes": [
+        "794093ba0a112201f642e25260238a58a6dc71bee58236f5bd6a64c368dadc05  ./MagicAiDazeWindowsTest$Scripted.class",
+        "25eeffbac400e7e7faec1d1b0f7bc56c08ca1614bc69957163fa3bdcc68d4b2b  ./MagicAiDazeWindowsTest.class"
+      ],
+      "junit": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "9bbb39a0a60ba02c7ec89c9c5bf3b626b4ffb6f61de0a6b680a667310987357c",
+      "log_sha256": "2df6015f87dada7662216430738ba39fbe786e923bac7261ff5518c9f6de835f",
+      "projections_sha256": {
+        "volcanic-paid": "8f82ae2e22873ba04364dd7a350614d8c6d5b510a62ce09cee7c86295b45e660",
+        "falls-declined": "7c18fc05981b11b6eed4b5c695279fadd5b38cdee058a5db68d4373618db3974",
+        "protected-paid": "3ff491316456f052fdadb2fe1ab592ee263d6bb1b1f5c8e6630723415e009278",
+        "protected-declined": "7171f5efb6b399d5285dbdd0e4fbd3418951a2e6454ab41c8acf1323e9b2eb37",
+        "lost-target": "29ba3a8c4a12730c937e19d2d648d87b2f8bc74bdc4ec124a9b2a476132e3e7c",
+        "countered-daze": "1ace40d3c6e28a8913665a6c07b73c5ddd212c15fa0580c3a36ad47da989955f"
+      }
+    },
+    "forge": {
+      "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/q02-card07-final-VdSTsm/forge",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "build_lock": [
+        "Acquired:2026-11-20T08:54:26Z",
+        "Released:2026-11-20T08:55:02Z"
+      ],
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)"
+      ],
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "daze_source_sha256": "a84057878faa6337acc5f3d294f48a88e96cb6af012bfa467c4435e9a6d08a2d",
+      "adapter_classes": [
+        "73f5872fb137676cdf9e61282f785b3262b42468c337cc4dfa1da5993ad9afe2  ./MagicAiDazeWindowsTest$1.class",
+        "96f10edb40aae090d9bf22099f592a4bd819bd9b4aa65812c60a7d982e2837db  ./MagicAiDazeWindowsTest.class"
+      ],
+      "junit": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "a05f2200570f505cb945cf082c5ea005db9b906343cc3e938b6ab464c95ad5fb",
+      "log_sha256": "0c5b2ca451bfea66533e58a179d68b3cbd39fc814089cda7cb03094f36471b41",
+      "projections_sha256": {
+        "volcanic-paid": "abde6185011c449462c249cec55ed218941501d128f925acaa40e99c25266103",
+        "falls-declined": "2b307b218f4f3bd112e36cbd5470fd6079e73356bb4eb538921e0b9a6f8cf71a",
+        "protected-paid": "540a3770daa608883f4305cb1332c303eb4eba75a652734729033a72f06f2539",
+        "protected-declined": "b3d739d56f2ec39629513f8cefc11e31c3cbf9e17ff9b6e0a39f9cf3621be72b",
+        "lost-target": "2dc825f0400c47a01efd8cd9629efd6ef19c19773d1ee324d23ffbc396758669",
+        "countered-daze": "1d7772bd067b476735e4f1334ec7e42d03b7f0ed9d751aa664f7a3490677ff93"
+      }
+    }
+  },
+  "comparison_sha256": "67e78c15d4884e05b74f85035922efa2604d2337c8f9bb6be105a2a56913bd8d"
+}

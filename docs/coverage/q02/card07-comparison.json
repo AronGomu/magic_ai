@@ -1,0 +1,1264 @@
+{
+  "volcanic-paid": {
+    "projection": {
+      "before_cast": {
+        "stack": [
+          "Lightning Bolt"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Daze"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false",
+            "Volcanic Island|true"
+          ]
+        ]
+      },
+      "eligible_return": [
+        "Volcanic Island"
+      ],
+      "new_hand_identity": true,
+      "after_cast": {
+        "stack": [
+          "Lightning Bolt",
+          "Daze"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "tax": {
+        "actor": "payer",
+        "target": "Lightning Bolt",
+        "generic": 1,
+        "protected": false,
+        "paid": true
+      },
+      "after_daze": {
+        "stack": [
+          "Lightning Bolt"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [],
+          [
+            "Daze"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Island|true",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "final": {
+        "stack": [],
+        "life": [
+          20,
+          17
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Lightning Bolt"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Island|true",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      }
+    },
+    "differences": {
+      "rust-Two": [],
+      "xmage": [],
+      "forge": []
+    }
+  },
+  "falls-declined": {
+    "projection": {
+      "before_cast": {
+        "stack": [
+          "Lightning Bolt"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Daze"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false",
+            "Thundering Falls|true"
+          ]
+        ]
+      },
+      "eligible_return": [
+        "Thundering Falls"
+      ],
+      "new_hand_identity": true,
+      "after_cast": {
+        "stack": [
+          "Lightning Bolt",
+          "Daze"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Thundering Falls"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "tax": {
+        "actor": "payer",
+        "target": "Lightning Bolt",
+        "generic": 1,
+        "protected": false,
+        "paid": false
+      },
+      "after_daze": {
+        "stack": [],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Thundering Falls"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Lightning Bolt"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "final": {
+        "stack": [],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Thundering Falls"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Lightning Bolt"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      }
+    },
+    "differences": {
+      "rust-Two": [],
+      "xmage": [],
+      "forge": []
+    }
+  },
+  "protected-paid": {
+    "projection": {
+      "before_cast": {
+        "stack": [
+          "Lightning Bolt"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [
+            "Veil of Summer"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Forest|false",
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false",
+            "Thundering Falls|true"
+          ]
+        ]
+      },
+      "eligible_return": [
+        "Thundering Falls"
+      ],
+      "new_hand_identity": true,
+      "after_cast": {
+        "stack": [
+          "Lightning Bolt",
+          "Daze"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [
+            "Veil of Summer"
+          ],
+          [
+            "Thundering Falls"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Forest|false",
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "response": {
+        "stack": [
+          "Lightning Bolt",
+          "Daze",
+          "Veil of Summer"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Thundering Falls"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Forest|true",
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "after_response": {
+        "stack": [
+          "Lightning Bolt",
+          "Daze"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [
+            "Ponder"
+          ],
+          [
+            "Thundering Falls"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Veil of Summer"
+          ],
+          []
+        ],
+        "battlefield": [
+          [
+            "Forest|true",
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "tax": {
+        "actor": "payer",
+        "target": "Lightning Bolt",
+        "generic": 1,
+        "protected": true,
+        "paid": true
+      },
+      "after_daze": {
+        "stack": [
+          "Lightning Bolt"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [
+            "Ponder"
+          ],
+          [
+            "Thundering Falls"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Veil of Summer"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Forest|true",
+            "Island|true",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "final": {
+        "stack": [],
+        "life": [
+          20,
+          17
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [
+            "Ponder"
+          ],
+          [
+            "Thundering Falls"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Lightning Bolt",
+            "Veil of Summer"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Forest|true",
+            "Island|true",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      }
+    },
+    "differences": {
+      "rust-Two": [],
+      "xmage": [],
+      "forge": []
+    }
+  },
+  "protected-declined": {
+    "projection": {
+      "before_cast": {
+        "stack": [
+          "Lightning Bolt"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [
+            "Veil of Summer"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Forest|false",
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false",
+            "Volcanic Island|true"
+          ]
+        ]
+      },
+      "eligible_return": [
+        "Volcanic Island"
+      ],
+      "new_hand_identity": true,
+      "after_cast": {
+        "stack": [
+          "Lightning Bolt",
+          "Daze"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [
+            "Veil of Summer"
+          ],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Forest|false",
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "response": {
+        "stack": [
+          "Lightning Bolt",
+          "Daze",
+          "Veil of Summer"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Forest|true",
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "after_response": {
+        "stack": [
+          "Lightning Bolt",
+          "Daze"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [
+            "Ponder"
+          ],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Veil of Summer"
+          ],
+          []
+        ],
+        "battlefield": [
+          [
+            "Forest|true",
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "tax": {
+        "actor": "payer",
+        "target": "Lightning Bolt",
+        "generic": 1,
+        "protected": true,
+        "paid": false
+      },
+      "after_daze": {
+        "stack": [
+          "Lightning Bolt"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [
+            "Ponder"
+          ],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Veil of Summer"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Forest|true",
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "final": {
+        "stack": [],
+        "life": [
+          20,
+          17
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [
+            "Ponder"
+          ],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Lightning Bolt",
+            "Veil of Summer"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Forest|true",
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      }
+    },
+    "differences": {
+      "rust-Two": [],
+      "xmage": [],
+      "forge": []
+    }
+  },
+  "lost-target": {
+    "projection": {
+      "before_cast": {
+        "stack": [
+          "Lightning Bolt"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [
+            "Counterspell"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true",
+            "Volcanic Island|false",
+            "Volcanic Island|false"
+          ],
+          [
+            "Mountain|false",
+            "Thundering Falls|true"
+          ]
+        ]
+      },
+      "eligible_return": [
+        "Thundering Falls"
+      ],
+      "new_hand_identity": true,
+      "after_cast": {
+        "stack": [
+          "Lightning Bolt",
+          "Daze"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [
+            "Counterspell"
+          ],
+          [
+            "Thundering Falls"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true",
+            "Volcanic Island|false",
+            "Volcanic Island|false"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "response": {
+        "stack": [
+          "Lightning Bolt",
+          "Daze",
+          "Counterspell"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Thundering Falls"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true",
+            "Volcanic Island|true",
+            "Volcanic Island|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "after_response": {
+        "stack": [
+          "Daze"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Thundering Falls"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Counterspell",
+            "Lightning Bolt"
+          ],
+          []
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true",
+            "Volcanic Island|true",
+            "Volcanic Island|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "after_daze": {
+        "stack": [],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Thundering Falls"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Counterspell",
+            "Lightning Bolt"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true",
+            "Volcanic Island|true",
+            "Volcanic Island|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "final": {
+        "stack": [],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Thundering Falls"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Counterspell",
+            "Lightning Bolt"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true",
+            "Volcanic Island|true",
+            "Volcanic Island|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      }
+    },
+    "differences": {
+      "rust-Two": [],
+      "xmage": [],
+      "forge": []
+    }
+  },
+  "countered-daze": {
+    "projection": {
+      "before_cast": {
+        "stack": [
+          "Lightning Bolt"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [
+            "Counterspell"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true",
+            "Volcanic Island|false",
+            "Volcanic Island|false"
+          ],
+          [
+            "Mountain|false",
+            "Volcanic Island|true"
+          ]
+        ]
+      },
+      "eligible_return": [
+        "Volcanic Island"
+      ],
+      "new_hand_identity": true,
+      "after_cast": {
+        "stack": [
+          "Lightning Bolt",
+          "Daze"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [
+            "Counterspell"
+          ],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true",
+            "Volcanic Island|false",
+            "Volcanic Island|false"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "response": {
+        "stack": [
+          "Lightning Bolt",
+          "Daze",
+          "Counterspell"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true",
+            "Volcanic Island|true",
+            "Volcanic Island|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "after_response": {
+        "stack": [
+          "Lightning Bolt"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Counterspell"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true",
+            "Volcanic Island|true",
+            "Volcanic Island|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "after_daze": {
+        "stack": [
+          "Lightning Bolt"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Counterspell"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true",
+            "Volcanic Island|true",
+            "Volcanic Island|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      },
+      "final": {
+        "stack": [],
+        "life": [
+          20,
+          17
+        ],
+        "blue_mana": [
+          0,
+          1
+        ],
+        "hand": [
+          [],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Counterspell",
+            "Lightning Bolt"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true",
+            "Volcanic Island|true",
+            "Volcanic Island|true"
+          ],
+          [
+            "Mountain|false"
+          ]
+        ]
+      }
+    },
+    "differences": {
+      "rust-Two": [],
+      "xmage": [],
+      "forge": []
+    }
+  }
+}
