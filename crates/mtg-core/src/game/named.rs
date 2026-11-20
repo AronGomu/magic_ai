@@ -18,6 +18,9 @@ impl Definition {
             }
             | Self::Enchantment {
                 static_abilities, ..
+            }
+            | Self::Planeswalker {
+                static_abilities, ..
             } => Some(static_abilities),
             Self::Creature { abilities, .. } | Self::TokenCreature { abilities, .. } => {
                 Some(&abilities.static_abilities)

@@ -6,6 +6,8 @@ use mtg_core::{ObjectId as Id, Zone, Zone::*};
 mod daze_windows;
 #[path = "q02_falls_tests.rs"]
 mod falls;
+#[path = "q02_mistrise_originals.rs"]
+mod mistrise_originals;
 #[path = "q02_negation_gates.rs"]
 mod negation_gates;
 #[path = "q02_negation_windows.rs"]
@@ -53,28 +55,33 @@ impl<'a> Fixture<'a> {
         objects: Vec<SetupObject>,
         source: rules::Source,
     ) -> Self {
-        let config = serde_json::from_str(include_str!(
-            "../../../../fixtures/matches/forest-creatures.json"
-        ))
-        .unwrap();
-        let mut session = Session::development(config, defs, [Control::Human; 2]).unwrap();
-        let setup = Setup {
-            active,
-            life,
-            objects,
-        };
-        let game = Game::with_turns(defs, &setup).unwrap();
         let case = rules::Case {
             schema: 5,
             flow: rules::Flow::Turns,
             name: source.method.clone(),
             source,
-            setup: Some(setup),
+            setup: Some(Setup {
+                active,
+                life,
+                objects,
+            }),
             opening: None,
             random_outcomes: vec![],
             decisions: vec![],
             assertions: vec![],
         };
+        Self::from_case(defs, case)
+    }
+
+    fn from_case(defs: &'a Definitions, case: rules::Case) -> Self {
+        let config = serde_json::from_str(include_str!(
+            "../../../../fixtures/matches/forest-creatures.json"
+        ))
+        .unwrap();
+        let mut session = Session::development(config, defs, [Control::Human; 2]).unwrap();
+        let game =
+            Game::with_turns_and_random(defs, case.setup.as_ref().unwrap(), &case.random_outcomes)
+                .unwrap();
         session.game = Some(ActiveGame {
             log: GameLog::new(case, &game).unwrap(),
             game,

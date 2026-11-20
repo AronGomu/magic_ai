@@ -156,6 +156,7 @@ fn activated_copy_retains_live_or_departed_source_and_uses_its_own_controller() 
             Definition::Planeswalker {
                 cost: ManaCost::default(),
                 loyalty: 3,
+                static_abilities: Default::default(),
             },
         ),
         (

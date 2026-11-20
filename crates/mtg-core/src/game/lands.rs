@@ -79,6 +79,20 @@ pub enum LandActivationCost {
     Tap,
     TapSacrifice,
 }
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TapAbility {
+    pub cost: ManaCost,
+    pub instructions: Vec<Instruction>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TapAbilityPrompt {
+    pub actor: Player,
+    pub source: ObjectId,
+    pub cost: ManaCost,
+    pub available: [u16; 6],
+}
+
 impl Game<'_> {
     pub fn activation_prompt(
         &self,
@@ -109,6 +123,99 @@ impl Game<'_> {
                 .collect(),
         })
     }
+
+    pub fn tap_ability_prompt_for_payment(
+        &self,
+        actor: Player,
+        source: ObjectId,
+        staged: bool,
+    ) -> Result<TapAbilityPrompt, Error> {
+        self.require_priority(actor)?;
+        let ability = tap_ability(self.definitions, &self.snapshot, actor, source)?;
+        let available = self.snapshot.mana[actor.index()];
+        if !staged && !can_pay(&ability.cost, &available) {
+            return Err(Error::Payment);
+        }
+        Ok(TapAbilityPrompt {
+            actor,
+            source,
+            cost: ability.cost.clone(),
+            available,
+        })
+    }
+}
+
+fn tap_source(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    source: ObjectId,
+) -> Result<(), Error> {
+    let object = s.state.objects.get(&source).ok_or(Error::Object)?;
+    if object.zone != Zone::Battlefield
+        || object.controller != actor
+        || object.tapped
+        || !continuous::tap_ready(defs, s, source)
+    {
+        return Err(Error::IllegalObject);
+    }
+    Ok(())
+}
+
+fn tap_ability<'a>(
+    defs: &'a Definitions,
+    s: &Snapshot,
+    actor: Player,
+    source: ObjectId,
+) -> Result<&'a TapAbility, Error> {
+    if s.turn.is_none() {
+        return Err(Error::Timing);
+    }
+    tap_source(defs, s, actor, source)?;
+    let Definition::UtilityLand { tap_ability, .. } = &defs[&s.state.objects[&source].card] else {
+        return Err(Error::IllegalObject);
+    };
+    named::require_nonmana_activation(defs, s, source)?;
+    Ok(tap_ability)
+}
+
+pub(super) fn activate_tap_ability(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    source: ObjectId,
+    payment: &[u16; 6],
+) -> Result<(), Error> {
+    let ability = tap_ability(defs, s, actor, source)?;
+    let source_card = s.state.objects[&source].card.clone();
+    // Funding occurs before the final tap cost. Using the source for mana
+    // would leave it unable to pay that cost.
+    match mana_payment::prepare(defs, s, actor, &ability.cost, payment, |s| {
+        tap_source(defs, s, actor, source)
+    }) {
+        Err(Error::ManaPaymentPreview(mut prompt)) => {
+            prompt.mana_sources.retain(|m| m.source != source);
+            return Err(Error::ManaPaymentPreview(prompt));
+        }
+        result => result?,
+    }
+    let object = ObjectId(s.state.next_id);
+    s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
+    mana_payment::deduct(s, actor, payment);
+    s.state.objects.get_mut(&source).unwrap().tapped = true;
+    s.stack.push(Spell {
+        cost_choice: None,
+        object,
+        controller: actor,
+        kind: SpellKind::Ability {
+            source,
+            source_card,
+            instructions: ability.instructions.clone(),
+        },
+    });
+    s.passes = 0;
+    state_based_actions(defs, s)?;
+    Ok(())
 }
 
 fn activation_effect<'a>(
@@ -120,15 +227,8 @@ fn activation_effect<'a>(
     if s.turn.is_none() {
         return Err(Error::Timing);
     }
-    let object = s.state.objects.get(&source).ok_or(Error::Object)?;
-    if !continuous::printed_abilities(defs, &s.state, source)
-        || object.zone != Zone::Battlefield
-        || object.controller != actor
-        || object.tapped
-        || !continuous::tap_ready(defs, s, source)
-    {
-        return Err(Error::IllegalObject);
-    }
+    tap_source(defs, s, actor, source)?;
+    let object = &s.state.objects[&source];
     let Definition::ActivatedLand { effect, .. } = &defs[&object.card] else {
         return Err(Error::IllegalObject);
     };
@@ -194,15 +294,8 @@ pub(super) fn fetch_types<'a>(
     if s.turn.is_none() {
         return Err(Error::Timing);
     }
-    let object = s.state.objects.get(&source).ok_or(Error::Object)?;
-    if !continuous::printed_abilities(defs, &s.state, source)
-        || object.zone != Zone::Battlefield
-        || object.controller != actor
-        || object.tapped
-        || !continuous::tap_ready(defs, s, source)
-    {
-        return Err(Error::IllegalObject);
-    }
+    tap_source(defs, s, actor, source)?;
+    let object = &s.state.objects[&source];
     let Definition::FetchLand { types } = &defs[&object.card] else {
         return Err(Error::IllegalObject);
     };

@@ -20,6 +20,7 @@ fn bolt_and_heat_use_real_target_types_and_resolution_time_delirium() {
             Definition::Planeswalker {
                 cost: ManaCost::default(),
                 loyalty: 7,
+                static_abilities: Default::default(),
             },
         );
         defs.insert(

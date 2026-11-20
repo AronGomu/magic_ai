@@ -161,6 +161,7 @@ fn opponent_and_restriction_timing_cost_atomicity_and_metadata_lifecycle() {
         Definition::Planeswalker {
             cost: ManaCost::default(),
             loyalty: 5,
+            static_abilities: Default::default(),
         },
     );
     assert!(d.loyalty_abilities("Liliana Vess").is_empty());
@@ -295,6 +296,7 @@ fn unrestricted_multi_discard_is_chosen_by_target_and_empty_hands_finish() {
         Definition::Planeswalker {
             cost: ManaCost::default(),
             loyalty: 5,
+            static_abilities: Default::default(),
         },
     );
     d.set_loyalty_abilities(
@@ -393,6 +395,7 @@ fn loyalty_use_follows_exact_object_across_control_and_resets_on_new_identity() 
         Definition::Planeswalker {
             cost: ManaCost::default(),
             loyalty: 3,
+            static_abilities: Default::default(),
         },
     );
     d.set_loyalty_abilities(

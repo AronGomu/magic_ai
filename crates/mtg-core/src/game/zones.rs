@@ -540,6 +540,7 @@ fn stage_action<'a>(
         snapshot: before.clone(),
     };
     staged.snapshot.zone_decisions = decisions;
+    staged.snapshot.revealed_cards.clear();
     let result = match (probe_funding, action) {
         (true, Action::PayWithManaAbilities { action, abilities }) => {
             mana_payment::commit(&mut staged, actor, action, abilities, true)

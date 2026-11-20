@@ -809,6 +809,9 @@ pub(crate) fn details(
     });
     ui.separator();
     let view = game.observation;
+    if !view.revealed_cards.is_empty() {
+        ui.label(format!("Revealed · {}", view.revealed_cards.join(", ")));
+    }
     match *detail {
         Detail::Stack => {
             ui.heading(format!("Stack · {}", view.stack.len()));
@@ -851,8 +854,16 @@ pub(crate) fn details(
                             ));
                         } else {
                             ui.label(player(spell.controller));
+                            if view.uncounterable_spells.contains(&spell.object)
+                                || view.uncounterable_players.contains(&spell.controller)
+                            {
+                                ui.label("Can't be countered");
+                            }
                         }
                     });
+            }
+            for &actor in &view.next_spell_uncounterable {
+                ui.label(format!("{}'s next spell can't be countered", player(actor)));
             }
             ui.add_space(18.0);
             ui.heading("Decision");
@@ -991,6 +1002,7 @@ fn action_label(action: &Action) -> &'static str {
         Action::OrderTriggers { .. } => "ordered triggers",
         Action::ChooseTriggerTarget { .. } => "chose a trigger target",
         Action::TapForMana { .. } | Action::TapLand { .. } => "added mana",
+        Action::ActivateTapAbility { .. } => "activated an ability",
         Action::CastPaid { .. }
         | Action::Cast { .. }
         | Action::CastAlternative { .. }

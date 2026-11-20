@@ -585,6 +585,7 @@ pub(super) fn play_land(
         defs[&object.card],
         Definition::BasicLand { .. }
             | Definition::ManaLand { .. }
+            | Definition::UtilityLand { .. }
             | Definition::TypedLand { .. }
             | Definition::TriggeredLand { .. }
             | Definition::FetchLand { .. }
@@ -833,6 +834,7 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     s.damage_replacements.clear();
     s.regeneration_shields.clear();
     s.uncounterable_players.clear();
+    s.next_spell_uncounterable.clear();
     for object in s.state.objects.values_mut() {
         object.temporary_stats = [0; 2];
     }

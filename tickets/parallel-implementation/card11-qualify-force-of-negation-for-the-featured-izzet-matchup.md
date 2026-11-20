@@ -56,6 +56,10 @@ The [CARD11 stack targeting and resolution evidence](../../docs/coverage/q02/CAR
 records the Consign copy cessation, excluded spell and ability targets, live
 Drake type revalidation, and retained native differences.
 
+The [CARD11 Mistrise Village original evidence](../../docs/coverage/q02/CARD11_MISTRISE_ORIGINALS.md)
+records five unchanged XMage passes and replays the original assertions through
+Rust Session decisions in both seat orders.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

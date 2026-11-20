@@ -1,7 +1,7 @@
 //! One live-observation/re-execution check for automated and interactive games.
 use mtg_core::{
     Player,
-    game::{Definitions, Game, Progress},
+    game::{Definitions, Game, Progress, View},
 };
 use mtg_replay::rules::{self, Case, Decision, Expected, Recording};
 
@@ -64,6 +64,25 @@ impl GameLog {
         }
         case.source.revision = "development".into();
         case.source.license = "Project-owned scenario".into();
+        self.finish_case(case, view, definitions)
+    }
+
+    /// Seal a prepared original at its scripted stop, including midgame stops.
+    #[cfg(test)]
+    pub(crate) fn finish_prepared(
+        &self,
+        game: &Game<'_>,
+        definitions: &Definitions,
+    ) -> Result<Recording, String> {
+        self.finish_case(self.case.clone(), game.observe(Player::One), definitions)
+    }
+
+    fn finish_case(
+        &self,
+        mut case: Case,
+        view: View,
+        definitions: &Definitions,
+    ) -> Result<Recording, String> {
         case.assertions.push(Expected {
             checkpoint: case.decisions.len(),
             life: view.state.life,

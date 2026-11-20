@@ -137,6 +137,7 @@ impl<'a> Game<'a> {
                         | Definition::Artifact { .. }
                         | Definition::BasicLand { .. }
                         | Definition::ManaLand { .. }
+                        | Definition::UtilityLand { .. }
                         | Definition::TypedLand { .. }
                         | Definition::TriggeredLand { .. }
                         | Definition::FetchLand { .. }

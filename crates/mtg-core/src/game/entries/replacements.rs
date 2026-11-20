@@ -203,13 +203,22 @@ fn options(
 ) -> Result<Vec<(ReplacementOption, Change)>, Error> {
     let card = entry.card();
     let definition = &defs[card];
-    let intrinsically_tapped = matches!(
-        definition,
+    let intrinsically_tapped = match definition {
         Definition::TriggeredLand {
             enters_tapped: true,
             ..
-        }
-    );
+        } => true,
+        Definition::UtilityLand {
+            untapped_with: Some(types),
+            ..
+        } => !s.state.objects.values().any(|object| {
+            object.zone == Zone::Battlefield
+                && object.controller == entry.controller
+                && !sacrifices.contains(&object.id)
+                && lands::matches_current(defs, &s.state, object.id, types)
+        }),
+        _ => false,
+    };
     let intrinsic_abilities = definition.static_abilities().into_iter().flatten();
     if external.is_empty()
         && !intrinsically_tapped

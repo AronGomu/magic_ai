@@ -12,6 +12,7 @@ fn definitions() -> Definitions {
                     ..Default::default()
                 },
                 loyalty: 6,
+                static_abilities: Default::default(),
             },
         ),
         (
