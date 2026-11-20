@@ -13,6 +13,9 @@ PROVISIONAL = 'docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-name
 def registrations(text):
     # Bounded to the pinned registry's literal insertions and name-tuple loops.
     result = set(re.findall(r'defs\.insert\(\s*"([^"]+)"\.into\(\)', text))
+    for match in re.finditer(
+            r'let (\w+) = "([^"]+)";\s*defs\.insert\(\s*\1\.into\(\)', text):
+        result.add(match[2])
     for match in re.finditer(r'for \(name,[^\n]* in \[', text):
         tail = text[match.end():]
         table, body = tail.split('] {', 1)

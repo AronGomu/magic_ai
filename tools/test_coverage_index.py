@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 113)
+        self.assertEqual(report['counts']['turn_definitions'], 115)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         'bae0918326d86581298b2fe719432cd1a26dc2a45b52a8dbbbb2d30349f545d7')
+                         '42ba0a9c74fed8d34658fc7552f218d6c24cd119a926826802c95784634f5c29')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family'):
             self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
@@ -55,13 +55,15 @@ class CoverageIndexTests(unittest.TestCase):
 
     def test_literal_and_loop_definitions_exclude_watcher_only_names(self):
         text = '''defs.insert("One".into(), Definition::Spell {});
+let alias = "Alias";
+defs.insert(alias.into(), Definition::Land {});
 for (name, cost) in [("Two", 1), ("Three", 2)] {
         defs.insert(name.into(), Definition::Spell {});
     }
 for (name, amount) in [("Other", 4)] {
         defs.set_death_watchers(name, amount);
     }'''
-        self.assertEqual(registrations(text), {'One', 'Two', 'Three'})
+        self.assertEqual(registrations(text), {'Alias', 'One', 'Two', 'Three'})
         inline = '\n'.join(['DefinitionFamily::new("selection", [',
                              '("Four", vec![]), ("Five", vec![]),',
                              ']',' .into_iter().map(|(name, instructions)| (name.into(), Definition::Spell { instructions })) )'])
