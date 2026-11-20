@@ -24,9 +24,10 @@ The [fixed generic spell cost continuation](../../docs/m07/GENERIC_COST_MODIFIER
 extends the locked cost calculation and records the remaining modifier scope.
 
 The [funding replacement continuation](../../docs/m07/FUNDING_REPLACEMENTS.md)
-uses the shared journal for one verified sacrifice replacement during staged
-priority funding or a final resolution payment choice. It records the ordering
-constraints and links the headless action, Session and replay evidence.
+uses the shared journal for multiple sacrifice choices and mandatory damage
+replacement during funding. It includes direct resolution payments and paid
+cast offers before further instructions, with headless action, Session and
+replay evidence.
 
 The [targeted desktop continuation](../../docs/m07/TARGETED_DESKTOP_FUNDING.md)
 uses the shared payment flow from ordinary targeted, modal, divided-damage

@@ -57,27 +57,27 @@ break ties. It probes at most four priority announcements, with up to 24
 projections and eight activations per announcement. Projections and allocation
 consume an allotment of the decision's remaining work budget. Desktop users
 can choose additional engine-supported colors, damaging sources, and tap-and-sacrifice sources.
-The [funding replacement continuation](FUNDING_REPLACEMENTS.md) supports one
-bounded sacrifice choice during priority funding and a final resolution
-payment choice. The
-[targeted desktop continuation](TARGETED_DESKTOP_FUNDING.md) adds ordinary
-targeted, modal, divided-damage and replicate announcements to live staged
-funding, including the supported alternative and Phyrexian choices. The bot
-still uses its existing workflows for these forms. Standalone mana activation
+The [funding replacement continuation](FUNDING_REPLACEMENTS.md) covers multiple
+sacrifice choices, mandatory damage prevention and redirection, requested
+payments and paid cast offers followed by further resolution. It verifies each
+funding branch before publishing the private choice. Subsequent instructions
+run after funding commits. The [desktop](TARGETED_DESKTOP_FUNDING.md) and
+[Generalist](TARGETED_BOT_FUNDING.md) continuations support ordinary targeted,
+modal, divided-damage and replicate announcements. Standalone mana activation
 remains available at priority.
 
 ## Open branches
 
-- [Fixed generic spell modifiers](GENERIC_COST_MODIFIERS.md) now compose with
-  name taxes, alternatives, free casts and replicate. That continuation lists
-  the remaining modifier and additional-cost families.
-- Interactive damage replacements, multiple choices within funding, and
-  resolution payments followed by further instructions still need separate
-  funding support. Choices on subsequent cost movements still use the
-  ordinary replacement flow when funding itself needs no choice.
+- [Spell cost modifiers](GENERIC_COST_MODIFIERS.md) compose fixed generic
+  adjustments and required colored or colorless increases with name taxes,
+  alternatives, free casts and replicate. Colored and colorless reductions,
+  variable modifiers, minimum costs and dynamic additional costs remain open.
+- The interactive funding evidence covers mandatory single-packet damage and
+  sacrifice choices within the documented branch limits. Broader event forms
+  and costs with further journal choices still need coverage.
 - Full M07 and affected whole-card qualification require their own evidence.
-  Historical seals and discrepancy dispositions are retained as historical
-  evidence. Current recordings bind the new engine source.
+  Historical seals and discrepancy dispositions are retained. Current
+  recordings bind the new engine source.
 
 ## Validation
 
