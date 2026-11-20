@@ -1,4 +1,4 @@
-# CARD07 Daze return costs and resolution windows
+# CARD07 Daze costs, targets and resolution windows
 
 The [case matrix](../../../fixtures/card07/daze-windows.json) drives six
 project-original cases through the Rust Session and the pinned XMage and Forge
@@ -75,7 +75,7 @@ Display and Wayland sockets, X authority, the host runtime directory and the
 session bus are unset. Java runs in headless mode. The tests open no workspace
 and send no desktop input. [Test focus policy](../../TEST_FOCUS_POLICY.md).
 
-## Consign target restriction
+## Consign and printed-cost comparisons
 
 A headless Session replay in each seat puts Torpor Orb on the stack, then
 casts Daze targeting Orb by returning Volcanic Island. Consign's cast prompt
@@ -85,11 +85,63 @@ without a tax prompt. The returned land remains in its owner's hand.
 Both recordings passed standalone `rules-verify` and are retained with the
 focused test log in `artifacts/q02-daze-consign-SNNkAN/`.
 
+The [gate cases](../../../fixtures/card07/daze-gates.json) rerun this
+sequence in both Rust seats and each pinned engine. XMage records its
+native target chooser's candidates and validator result for Daze. Forge
+enumerates the stack with the same spell validator used by its target
+chooser. The projection captures the stack colors, selected target, stack
+after Consign resolves and absence of a Daze tax window. Consign is cast
+with zero Replicate payments.
+
+The printed-cost case starts with Lightning Bolt on the stack and an
+untapped Island and Mountain controlled by Daze's caster. The ordinary Rust
+Session previews {1}{U} with {U} and {R} available from the proposed
+activations. The preview, unfunded cast and invalid allocation leave both
+Session frames, the revision and full rules snapshot intact. XMage selects
+the normal-cost option and records the locked cost at its mana callback.
+Forge selects the base spell ability and records its cost before the native
+payment. Both native casts start with the lands untapped and use their
+payment engine to activate the lands and spend the mana during casting.
+The after-cast projection and recorded spend show the tapped Island stays
+on the battlefield. The Bolt controller declines {1} with an untapped Island
+available, and Bolt goes to the graveyard without dealing damage.
+
+The [gate comparison](card07-gates-comparison.json) records the checkpoints
+and decision projections for both Rust seat orders, XMage and Forge. Both
+cases agree on all compared rules behavior. The exact difference at
+`/stack_colors/Torpor Orb` is `""` in Rust and XMage and `"C"` in Forge.
+Forge's `ColorSet.C` exposes a colorless marker when iterated. All three
+engines treat Orb as colorless and give Consign the same target list.
+The comparison retains the raw difference and Forge's projection.
+
+The [gate receipt](card07-gates-receipt.json) binds both native runs
+(two tests each), 35 Rust tests and all four standalone-verified Rust
+recordings with the live Session cast and funding prompts. Paired values
+use the order `[initial spell controller, Daze caster]`. The gates compare
+native legal choices and committed casts. The Rust fixture also submits
+rejected actions and checks rollback.
+
+The default suite also reran all six original cases on both pinned engines
+and verified their 12 Rust recordings. Its comparison reproduced the
+original JSON byte for byte. The rerun logs and receipt are in
+`artifacts/q02-card07-gates-n6II2X/regression/`.
+
+The gate suite uses the same display isolation and shared serial build
+lock. Reproduce the two comparisons with fresh output paths.
+
+```sh
+unset DISPLAY WAYLAND_DISPLAY WAYLAND_SOCKET XAUTHORITY DBUS_SESSION_BUS_ADDRESS XDG_RUNTIME_DIR
+out=$(mktemp -d)
+tools/card07/run-rust.sh "$out/rust" gates
+tools/card07/run-native.sh xmage "$out/xmage" gates
+tools/card07/run-native.sh forge "$out/forge" gates
+python3 tools/card07/compare.py --suite gates "$out/rust" "$out/xmage" "$out/forge" "$out/comparison"
+```
+
 ## Remaining CARD07 evidence
 
-Native comparisons for the staged printed {1}{U} cost and the Consign
-color restriction remain open. The land cases begin with the dual under its owner's control.
-Controller/owner divergence, return and mana triggers and replacement
-continuations still need their own decisions and comparisons. The applicable
-Forge lethal-burn strategy original, the opening-hand candidates and the
+The land cases begin with each land under its owner's control. Controller
+and owner divergence, return and mana triggers, replacement continuations
+and broader native legal-choice comparisons still need their own cases.
+The Forge lethal-burn strategy original, opening-hand candidates and
 qualified host evidence remain in the [counterspell ledger](COUNTERS.md).

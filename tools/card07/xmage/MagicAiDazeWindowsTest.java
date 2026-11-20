@@ -6,11 +6,13 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import mage.Mana;
 import mage.abilities.Ability;
 import mage.abilities.SpellAbility;
 import mage.abilities.costs.AlternativeCost;
 import mage.abilities.costs.AlternativeCostSourceAbility;
 import mage.abilities.costs.Cost;
+import mage.abilities.costs.mana.ManaCost;
 import mage.abilities.mana.ActivatedManaAbilityImpl;
 import mage.cards.Card;
 import mage.cards.Cards;
@@ -57,12 +59,16 @@ public class MagicAiDazeWindowsTest extends CardTestPlayerBase {
     private static final String DAZE = "Daze";
     private static final String VEIL = "Veil of Summer";
     private static final String COUNTER = "Counterspell";
+    private static final String CONSIGN = "Consign to Memory";
+    private static final String ORB = "Torpor Orb";
     private static final String BLUE = "{T}: Add {U}";
 
     private final String name;
     private final String dual;
     private final String response;
     private final Boolean pay;
+    private final boolean printed;
+    private final boolean consign;
     private final JsonObject trace = new JsonObject();
     private UUID landId;
     private int landZoneChange;
@@ -74,6 +80,8 @@ public class MagicAiDazeWindowsTest extends CardTestPlayerBase {
         this.dual = spec.get("land").getAsString();
         this.response = spec.get("response").isJsonNull() ? "" : spec.get("response").getAsString();
         this.pay = spec.get("pay").isJsonNull() ? null : spec.get("pay").getAsBoolean();
+        this.printed = name.equals("printed-mana");
+        this.consign = response.equals("consign");
     }
 
     @Parameterized.Parameters(name = "{0}")
@@ -109,10 +117,10 @@ public class MagicAiDazeWindowsTest extends CardTestPlayerBase {
                 preparedMain = true;
             }
             capture(game);
-            if (!trace.has("before_cast") && getId().equals(playerB.getId())
+            if (!consign && !trace.has("before_cast") && getId().equals(playerB.getId())
                     && stack(game).equals(singletonList(BOLT))) {
                 Permanent source = land(game, getId(), dual);
-                tapBlue(source, game);
+                if (!printed) tapBlue(source, game);
                 captureReturnCandidates(game, game.getPlayer(getId()), source);
             }
             if (!fundedResponse && response.startsWith("counter-")
@@ -130,10 +138,36 @@ public class MagicAiDazeWindowsTest extends CardTestPlayerBase {
 
         @Override public boolean chooseUse(Outcome outcome, String message, String second,
                                            String trueText, String falseText, Ability source, Game game) {
+            if (consign && source != null && CONSIGN.equals(game.getObject(source).getName())
+                    && message.startsWith("Pay ") && message.contains("Replicate")) {
+                return false;
+            }
             if (source != null && DAZE.equals(game.getObject(source).getName()) && message.equals("Pay {1}?")) {
+                if (consign) {
+                    trace.addProperty("tax_offered", true);
+                    return false;
+                }
                 return chooseTax(game, source, getId());
             }
             return super.chooseUse(outcome, message, second, trueText, falseText, source, game);
+        }
+
+        @Override public boolean chooseTarget(Outcome outcome, Target target, Ability source, Game game) {
+            if (consign && CONSIGN.equals(game.getObject(source).getName())) {
+                assertEquals(playerA.getId(), getId());
+                trace.add("consign_targets", JSON.toJsonTree(target.possibleTargets(getId(), source, game).stream()
+                        .map(id -> game.getStack().getStackObject(id).getName()).sorted().collect(Collectors.toList())));
+                trace.addProperty("daze_legal", target.canTarget(getId(), stackSpell(game, DAZE).getId(), source, game));
+            }
+            return super.chooseTarget(outcome, target, source, game);
+        }
+
+        @Override public boolean playMana(Ability ability, ManaCost unpaid, String prompt, Game game) {
+            if (printed && !trace.has("locked_cost") && DAZE.equals(game.getObject(ability).getName())) {
+                assertEquals(playerB.getId(), getId());
+                trace.addProperty("locked_cost", unpaid.getText());
+            }
+            return super.playMana(ability, unpaid, prompt, game);
         }
 
         private void tapBlue(Permanent source, Game game) {
@@ -155,10 +189,17 @@ public class MagicAiDazeWindowsTest extends CardTestPlayerBase {
         removeAllCardsFromLibrary(playerA);
         removeAllCardsFromLibrary(playerB);
         skipInitShuffling();
-        addCard(Zone.BATTLEFIELD, playerA, "Mountain");
-        addCard(Zone.BATTLEFIELD, playerA, "Island");
-        addCard(Zone.HAND, playerA, BOLT);
-        addCard(Zone.BATTLEFIELD, playerB, "Mountain");
+        if (consign) {
+            addCard(Zone.BATTLEFIELD, playerA, "Island", 3);
+            addCard(Zone.HAND, playerA, ORB);
+            addCard(Zone.HAND, playerA, CONSIGN);
+            trace.addProperty("tax_offered", false);
+        } else {
+            addCard(Zone.BATTLEFIELD, playerA, "Mountain");
+            addCard(Zone.BATTLEFIELD, playerA, "Island");
+            addCard(Zone.HAND, playerA, BOLT);
+            addCard(Zone.BATTLEFIELD, playerB, "Mountain");
+        }
         addCard(Zone.BATTLEFIELD, playerB, dual);
         addCard(Zone.HAND, playerB, DAZE);
         if (response.equals("veil")) {
@@ -170,11 +211,20 @@ public class MagicAiDazeWindowsTest extends CardTestPlayerBase {
             addCard(Zone.HAND, playerA, COUNTER);
         }
 
-        castSpell(1, MAIN, playerA, BOLT, playerB);
-        castSpell(1, MAIN, playerB, DAZE, BOLT, BOLT);
-        setChoice(playerB, "Cast with alternative cost:");
-        setChoice(playerB, dual);
-        if (response.equals("veil")) {
+        String dazeTarget = consign ? ORB : BOLT;
+        if (consign) castSpell(1, MAIN, playerA, ORB);
+        else castSpell(1, MAIN, playerA, BOLT, playerB);
+        castSpell(1, MAIN, playerB, DAZE, dazeTarget, dazeTarget);
+        if (printed) {
+            setChoice(playerB, "Cast with no alternative cost:");
+        } else {
+            setChoice(playerB, "Cast with alternative cost:");
+            setChoice(playerB, dual);
+        }
+        if (consign) {
+            castSpell(1, MAIN, playerA, CONSIGN, TestPlayer.NO_TARGET, DAZE);
+            addTarget(playerA, ORB);
+        } else if (response.equals("veil")) {
             castSpell(1, MAIN, playerA, VEIL, TestPlayer.NO_TARGET, DAZE);
         } else if (response.startsWith("counter-")) {
             castSpell(1, MAIN, playerA, COUNTER, response.equals("counter-target") ? BOLT : DAZE, DAZE);
@@ -182,16 +232,26 @@ public class MagicAiDazeWindowsTest extends CardTestPlayerBase {
         setStrictChooseMode(true);
         setStopAt(1, PhaseStep.BEGIN_COMBAT);
         execute();
+        assertTrue(trace.has("final"));
+        if (consign) {
+            assertTrue(trace.has("consign_targets"));
+            assertTrue(trace.has("after_consign_cast"));
+        } else {
+            assertWindowCaptured();
+        }
+        Files.write(Paths.get(System.getProperty("magicai.card07.output"), name + ".json"),
+                JSON.toJson(trace).getBytes(StandardCharsets.UTF_8));
+    }
+
+    private void assertWindowCaptured() {
         assertTrue(trace.has("before_cast"));
         assertTrue(trace.has("after_cast"));
         assertEquals(!response.isEmpty(), trace.has("response"));
         assertEquals(!response.isEmpty(), trace.has("after_response"));
         assertEquals(pay != null, trace.has("tax"));
         assertTrue(trace.has("after_daze"));
-        assertTrue(trace.has("final"));
         assertEquals(Boolean.TRUE.equals(pay), land(currentGame, playerA.getId(), "Island").isTapped());
-        Files.write(Paths.get(System.getProperty("magicai.card07.output"), name + ".json"),
-                JSON.toJson(trace).getBytes(StandardCharsets.UTF_8));
+        if (printed) assertTrue(trace.has("locked_cost"));
     }
 
     private boolean chooseTax(Game game, Ability source, UUID actor) {
@@ -222,13 +282,25 @@ public class MagicAiDazeWindowsTest extends CardTestPlayerBase {
         if (game.getTurnNum() != 1 || game.getStep().getType() != MAIN) return;
         List<String> spells = stack(game);
         Player payer = game.getPlayer(playerA.getId()), caster = game.getPlayer(playerB.getId());
+        if (consign) {
+            captureConsign(game, spells);
+            return;
+        }
         if (!trace.has("after_cast") && spells.equals(asList(BOLT, DAZE))) {
-            Card returned = caster.getHand().getCards(game).stream()
-                    .filter(c -> c.getName().equals(dual)).findFirst().orElseThrow(AssertionError::new);
-            assertEquals(caster.getId(), returned.getOwnerId());
-            assertEquals(landId, returned.getId());
-            assertTrue(returned.getZoneChangeCounter(game) > landZoneChange);
-            trace.addProperty("new_hand_identity", true);
+            if (printed) {
+                SpellAbility daze = stackSpell(game, DAZE).getSpellAbility();
+                Mana mana = daze.getManaCostsToPay().getPayment();
+                trace.add("spent", JSON.toJsonTree(new int[]{mana.getWhite(), mana.getBlue(), mana.getBlack(),
+                        mana.getRed(), mana.getGreen(), mana.getColorless()}));
+                trace.addProperty("daze_target", game.getStack().getSpell(daze.getFirstTarget()).getName());
+            } else {
+                Card returned = caster.getHand().getCards(game).stream()
+                        .filter(c -> c.getName().equals(dual)).findFirst().orElseThrow(AssertionError::new);
+                assertEquals(caster.getId(), returned.getOwnerId());
+                assertEquals(landId, returned.getId());
+                assertTrue(returned.getZoneChangeCounter(game) > landZoneChange);
+                trace.addProperty("new_hand_identity", true);
+            }
             trace.add("after_cast", checkpoint(game));
         }
         if (!response.isEmpty() && !trace.has("response")
@@ -251,6 +323,28 @@ public class MagicAiDazeWindowsTest extends CardTestPlayerBase {
         }
         if (!trace.has("final") && trace.has("after_daze") && spells.isEmpty()
                 && names(payer, game, Zone.GRAVEYARD).contains(BOLT)) {
+            trace.add("final", checkpoint(game));
+        }
+    }
+
+    private void captureConsign(Game game, List<String> spells) {
+        if (!trace.has("before_consign") && spells.equals(asList(ORB, DAZE))) {
+            trace.add("before_consign", checkpoint(game));
+            JsonObject colors = new JsonObject();
+            game.getStack().forEach(spell -> colors.addProperty(spell.getName(), spell.getColor(game).toString()));
+            trace.add("stack_colors", colors);
+            UUID target = stackSpell(game, DAZE).getSpellAbility().getFirstTarget();
+            trace.addProperty("daze_target", game.getStack().getSpell(target).getName());
+        }
+        if (!trace.has("after_consign_cast") && spells.equals(asList(ORB, DAZE, CONSIGN))) {
+            UUID target = stackSpell(game, CONSIGN).getSpellAbility().getFirstTarget();
+            trace.addProperty("consign_target", game.getStack().getSpell(target).getName());
+            trace.add("after_consign_cast", checkpoint(game));
+        }
+        if (trace.has("after_consign_cast") && !trace.has("after_consign") && !spells.contains(CONSIGN)) {
+            trace.add("after_consign", checkpoint(game));
+        }
+        if (trace.has("after_consign") && !trace.has("final") && spells.isEmpty()) {
             trace.add("final", checkpoint(game));
         }
     }
@@ -287,6 +381,11 @@ public class MagicAiDazeWindowsTest extends CardTestPlayerBase {
         List<String> result = game.getStack().stream().map(StackObject::getName).collect(Collectors.toList());
         Collections.reverse(result);
         return result;
+    }
+
+    private static Spell stackSpell(Game game, String name) {
+        return game.getStack().stream().filter(s -> s.getName().equals(name)).map(Spell.class::cast)
+                .findFirst().orElseThrow(AssertionError::new);
     }
 
     private JsonObject checkpoint(Game game) {

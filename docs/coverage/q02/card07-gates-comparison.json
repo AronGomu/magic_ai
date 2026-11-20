@@ -1,0 +1,483 @@
+{
+  "consign-color": {
+    "projection": {
+      "before_consign": {
+        "stack": [
+          "Torpor Orb",
+          "Daze"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          0
+        ],
+        "hand": [
+          [
+            "Consign to Memory"
+          ],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Island|true",
+            "Island|true"
+          ],
+          []
+        ]
+      },
+      "stack_colors": {
+        "Torpor Orb": "",
+        "Daze": "U"
+      },
+      "daze_target": "Torpor Orb",
+      "consign_targets": [
+        "Torpor Orb"
+      ],
+      "daze_legal": false,
+      "consign_target": "Torpor Orb",
+      "after_consign_cast": {
+        "stack": [
+          "Torpor Orb",
+          "Daze",
+          "Consign to Memory"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          0
+        ],
+        "hand": [
+          [],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Island|true",
+            "Island|true",
+            "Island|true"
+          ],
+          []
+        ]
+      },
+      "after_consign": {
+        "stack": [
+          "Daze"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          0
+        ],
+        "hand": [
+          [],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Consign to Memory",
+            "Torpor Orb"
+          ],
+          []
+        ],
+        "battlefield": [
+          [
+            "Island|true",
+            "Island|true",
+            "Island|true"
+          ],
+          []
+        ]
+      },
+      "tax_offered": false,
+      "final": {
+        "stack": [],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          0
+        ],
+        "hand": [
+          [],
+          [
+            "Volcanic Island"
+          ]
+        ],
+        "graveyard": [
+          [
+            "Consign to Memory",
+            "Torpor Orb"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Island|true",
+            "Island|true",
+            "Island|true"
+          ],
+          []
+        ]
+      }
+    },
+    "differences": {
+      "rust-Two": [],
+      "xmage": [],
+      "forge": [
+        {
+          "path": "/stack_colors/Torpor Orb",
+          "actual": "",
+          "expected": "C"
+        }
+      ]
+    },
+    "rules_differences": {
+      "rust-Two": [],
+      "xmage": [],
+      "forge": []
+    },
+    "observed": {
+      "forge": {
+        "tax_offered": false,
+        "daze_target": "Torpor Orb",
+        "before_consign": {
+          "stack": [
+            "Torpor Orb",
+            "Daze"
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "blue_mana": [
+            0,
+            0
+          ],
+          "hand": [
+            [
+              "Consign to Memory"
+            ],
+            [
+              "Volcanic Island"
+            ]
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "battlefield": [
+            [
+              "Island|false",
+              "Island|true",
+              "Island|true"
+            ],
+            []
+          ]
+        },
+        "stack_colors": {
+          "Daze": "U",
+          "Torpor Orb": "C"
+        },
+        "consign_targets": [
+          "Torpor Orb"
+        ],
+        "daze_legal": false,
+        "consign_target": "Torpor Orb",
+        "after_consign_cast": {
+          "stack": [
+            "Torpor Orb",
+            "Daze",
+            "Consign to Memory"
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "blue_mana": [
+            0,
+            0
+          ],
+          "hand": [
+            [],
+            [
+              "Volcanic Island"
+            ]
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "battlefield": [
+            [
+              "Island|true",
+              "Island|true",
+              "Island|true"
+            ],
+            []
+          ]
+        },
+        "after_consign": {
+          "stack": [
+            "Daze"
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "blue_mana": [
+            0,
+            0
+          ],
+          "hand": [
+            [],
+            [
+              "Volcanic Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Consign to Memory",
+              "Torpor Orb"
+            ],
+            []
+          ],
+          "battlefield": [
+            [
+              "Island|true",
+              "Island|true",
+              "Island|true"
+            ],
+            []
+          ]
+        },
+        "final": {
+          "stack": [],
+          "life": [
+            20,
+            20
+          ],
+          "blue_mana": [
+            0,
+            0
+          ],
+          "hand": [
+            [],
+            [
+              "Volcanic Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Consign to Memory",
+              "Torpor Orb"
+            ],
+            [
+              "Daze"
+            ]
+          ],
+          "battlefield": [
+            [
+              "Island|true",
+              "Island|true",
+              "Island|true"
+            ],
+            []
+          ]
+        }
+      }
+    }
+  },
+  "printed-mana": {
+    "projection": {
+      "before_cast": {
+        "stack": [
+          "Lightning Bolt"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          0
+        ],
+        "hand": [
+          [],
+          [
+            "Daze"
+          ]
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Island|false",
+            "Mountain|false"
+          ]
+        ]
+      },
+      "eligible_return": [
+        "Island"
+      ],
+      "locked_cost": "{1}{U}",
+      "spent": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "daze_target": "Lightning Bolt",
+      "after_cast": {
+        "stack": [
+          "Lightning Bolt",
+          "Daze"
+        ],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          0
+        ],
+        "hand": [
+          [],
+          []
+        ],
+        "graveyard": [
+          [],
+          []
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Island|true",
+            "Mountain|true"
+          ]
+        ]
+      },
+      "tax": {
+        "actor": "payer",
+        "target": "Lightning Bolt",
+        "generic": 1,
+        "protected": false,
+        "paid": false
+      },
+      "after_daze": {
+        "stack": [],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          0
+        ],
+        "hand": [
+          [],
+          []
+        ],
+        "graveyard": [
+          [
+            "Lightning Bolt"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Island|true",
+            "Mountain|true"
+          ]
+        ]
+      },
+      "final": {
+        "stack": [],
+        "life": [
+          20,
+          20
+        ],
+        "blue_mana": [
+          0,
+          0
+        ],
+        "hand": [
+          [],
+          []
+        ],
+        "graveyard": [
+          [
+            "Lightning Bolt"
+          ],
+          [
+            "Daze"
+          ]
+        ],
+        "battlefield": [
+          [
+            "Island|false",
+            "Mountain|true"
+          ],
+          [
+            "Island|true",
+            "Mountain|true"
+          ]
+        ]
+      }
+    },
+    "differences": {
+      "rust-Two": [],
+      "xmage": [],
+      "forge": []
+    },
+    "rules_differences": {
+      "rust-Two": [],
+      "xmage": [],
+      "forge": []
+    }
+  }
+}

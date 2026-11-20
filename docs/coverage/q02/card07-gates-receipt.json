@@ -1,0 +1,168 @@
+{
+  "scope": "CARD07 Consign spell color restriction and printed Daze payment",
+  "base_commit": "a26d16593669c007eccf48d447c72babd1480741",
+  "base_crates_tree": "a1d4aed0bca4280d4a713cfa6ba24e31d76b5c9b",
+  "sources_sha256": {
+    "fixtures/card07/daze-gates.json": "563a6199b50eb3fe46cded5f13d45c190a1fbd663504ce868de0f8c98ae7f583",
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "27c8cbf31ba803c41d1fc4f6af5ada9ce5220e924f2725ae36ddcbf3ad6d25e6",
+    "crates/mtg-runner/src/session/q02_daze_windows.rs": "52c9037cffdbe9fc4a6febd8b659b0728c419b9767f24a319710bc5c75a79a42",
+    "tools/card07/compare.py": "ab055c2a4907640eef7770d35b4d60b4e76c0b61cfc137847d0775e950762cae",
+    "tools/card07/run-native.sh": "949e32d688b21a39d3c0314fa1d7475822b92334819f10dedff3854958ef7a91",
+    "tools/card07/run-rust.sh": "001c3afbcd842959055923ed41d2430b86a212bcc7c3305d94954730e3cac618",
+    "tools/card07/xmage/MagicAiDazeWindowsTest.java": "7da23ce3952f099f238e98ea3a3f196ac455312c6cde81c416c7462f1989924f",
+    "tools/card07/forge/MagicAiDazeWindowsTest.java": "8c585ef0aa9bee7fff0b02787c07c9d418530f62d7a72c1a4e96b8abaa38bb37"
+  },
+  "oracle_id": "70486bee-6ee7-41ea-b834-8caf4699302b",
+  "oracle_snapshot_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+  "rules_snapshot_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "isolation": "Exclusive Git-common serial BUILD lock. Separate offline Cargo and Maven caches and build trees. Headless AWT with desktop display sockets and input absent.",
+  "rust": {
+    "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/q02-card07-gates-n6II2X/rust",
+    "build_lock": [
+      "Acquired:2026-11-20T09:06:01Z",
+      "Released:2026-11-20T09:06:40Z"
+    ],
+    "rustc": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ],
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "runner_sha256": "9d678fd04a7c154017a7d5135ba59e28f7cfb368f79dacfafb0d05a36ca24435",
+    "log_sha256": {
+      "build-lock.log": "3c7c154e4a8ebc9dbede1a9badd2a569c2edc11d8b2b1f5849ab58b575d5013a",
+      "build.log": "bcef4ea814d3db64b87250c3b75d1f320097fd5576afbe7408d928bc067628cc",
+      "countering.log": "c579d5dcf0ecc727d9fce5f10ee7aff4cd1332c5736c26dfd80a42137ddccd3b",
+      "daze.log": "466b02f0643915fe38866f56527ab214cd78f6d118ea92d720600db308fbf33d",
+      "fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "session.log": "11fe3d5c6d8c980606ce451781f8e3db39b290048a0973b6f40ab16643d1c53c",
+      "verify.log": "0c83b5c59c02af2aaa3d00fb5797b5f7ac028bd1b8b072806f18085dd6c3a3ad"
+    },
+    "tests_passed": {
+      "session": 28,
+      "daze": 5,
+      "countering": 2
+    },
+    "recordings": {
+      "card07-consign-color-One-human-play.json": {
+        "sha256": "e0eca2afe0ce42229bed0f52d15ffc38405289ba01264c124d2b033a6c437ac6",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "decisions": 24,
+        "checkpoints": 25
+      },
+      "card07-consign-color-Two-human-play.json": {
+        "sha256": "ba0fe32d74386efad05a85047dac117b44c431dc5add449629c06b2e1e20c783",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "decisions": 24,
+        "checkpoints": 25
+      },
+      "card07-printed-mana-One-human-play.json": {
+        "sha256": "5b4d4e59124b9f9414018834a83fb628b3b7a587de03c399f909bebe4e5e750e",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "decisions": 21,
+        "checkpoints": 22
+      },
+      "card07-printed-mana-Two-human-play.json": {
+        "sha256": "b178829e1a39675825c545d49a3156fca660b74b6b93a57fbf76cf311ec8a3a9",
+        "schema": 59,
+        "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+        "content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+        "decisions": 21,
+        "checkpoints": 22
+      }
+    },
+    "choices_sha256": {
+      "card07-consign-color-One.json": "74a228adf0bc316628564450b4c2f5c81375d280213a9fbc53db94fbcb428ff7",
+      "card07-consign-color-Two.json": "29a8582f4b049747c3052cea898b874911b640c9f77496318fc4dd8542cced5f",
+      "card07-printed-mana-One.json": "88671496fdd459758a8f3875e862e5d1f85e1de688ddb591441fefac3a5c7808",
+      "card07-printed-mana-Two.json": "5c746b3c065493656dd48ab6f6d0ab114dee4be01537f011b1dfabaeca41b47a"
+    }
+  },
+  "native": {
+    "xmage": {
+      "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/q02-card07-gates-n6II2X/xmage-targets",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "build_lock": [
+        "Acquired:2026-11-20T09:12:52Z",
+        "Released:2026-11-20T09:14:20Z"
+      ],
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)"
+      ],
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "daze_source_sha256": "1e5192d6045400625f1cf7a6842cc763ffec1f342c6b7c0e2743d5c9320ee389",
+      "adapter_classes": [
+        "f3a44237f1f1abbd98e9c67ce96e54e5897b49ec6aa5db869e31a02adc140088  ./MagicAiDazeWindowsTest$Scripted.class",
+        "39e8b3167c46f25cd4da07c861b22f4a004f429f57360b3f41cd03a3f0305429  ./MagicAiDazeWindowsTest.class"
+      ],
+      "junit": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "4ee75b455c8f87a1a646987bc91953bcd6df299f172132abd08834ebd577dc39",
+      "log_sha256": "898d8cf9c5daf3999ea3cec930410b11418079698d11031ca6ff3b5ccdffa8a3",
+      "projections_sha256": {
+        "consign-color": "073cddf054c330c3ea15c30e2892fb15128b4cf37e36453f00d2f478cdd8172c",
+        "printed-mana": "83e60609fcdae738570d26aa0f6f6b8c4f36e6af2c545582907192f155d61c47"
+      },
+      "consign_source_sha256": "876d63e3cc5268f8cc8aebc4409d59adfbea80232151d154cf98d69490dce445",
+      "orb_source_sha256": "a6711b01e959916ec8095b308f1af1476a6f5b4222a2e4d9c8aafc0a0792a36a"
+    },
+    "forge": {
+      "artifact_directory": "/home/aron/Projects/Magic_AI/artifacts/q02-card07-gates-n6II2X/forge-retry",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "build_lock": [
+        "Acquired:2026-11-20T09:12:15Z",
+        "Released:2026-11-20T09:12:52Z"
+      ],
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)"
+      ],
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "daze_source_sha256": "a84057878faa6337acc5f3d294f48a88e96cb6af012bfa467c4435e9a6d08a2d",
+      "adapter_classes": [
+        "c97b863d0320d4f01865775afcbb1938f8b037065949cf61f80633a8637e6b02  ./MagicAiDazeWindowsTest$1.class",
+        "f6a889db52d99e98a11df0fbd7c6bfb1ec84f864c50028a2495d2f84ecd45d00  ./MagicAiDazeWindowsTest$2.class",
+        "49f422455d1e0f78b5a062b10eb822435b5c6fbdf210c30a409d6b7c28d9f8ed  ./MagicAiDazeWindowsTest.class"
+      ],
+      "junit": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "e1cc7b839cead19dd9cb6c34815aa5b198a900a22769bdd9dd448be8650a9c5e",
+      "log_sha256": "e0be1e5016e5487d2cb5613489ad4f25b3024977018ef9f10ffcdccea1d3d8ab",
+      "projections_sha256": {
+        "consign-color": "e9b68b7dbdde617e53bdefdbef23530882a4ffb5acba437f0e24a5e98ee851d5",
+        "printed-mana": "548438010a5d9b6640685d352356480d4ef6c5d35a31c1ff262d34985b7c15b1"
+      },
+      "consign_source_sha256": "bbeaa1aea9a5797657114bcdb51606f2dd08e8e621ad302be07cd7c8a62cd63d",
+      "orb_source_sha256": "644a16e430e06b58d56ad27d2576e9846a26e87854f64b1bff39fe203948faf6"
+    }
+  },
+  "comparison_sha256": "b9cbe2f26241021ff471ab7c0c1f330037d2136a69877d46280e7beb4e90cf53"
+}
