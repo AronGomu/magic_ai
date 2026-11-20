@@ -1,0 +1,56 @@
+{
+  "fetch": "Flooded Strand",
+  "mana_source": "Island",
+  "hand": ["Daze", "Boomerang Basics"],
+  "library": ["Lightning Bolt", "Unholy Heat", "Force of Will", "Volcanic Island", "Thundering Falls", "Wasteland"],
+  "opponent_hand": "Mountain",
+  "opponent_library": "Volcanic Island",
+  "cases": [
+    {
+      "name": "brainstorm-fetch-in-response",
+      "spell": "Brainstorm",
+      "fetch_in_response": true,
+      "select_land": "Volcanic Island",
+      "fetch_tape": [0, 0, 0, 0],
+      "put_back": ["Daze", "Unholy Heat"]
+    },
+    {
+      "name": "brainstorm-fetch-after",
+      "spell": "Brainstorm",
+      "fetch_in_response": false,
+      "select_land": null,
+      "fetch_tape": [0, 0, 0, 0],
+      "put_back": ["Daze", "Unholy Heat"]
+    },
+    {
+      "name": "ponder-fetch-in-response",
+      "spell": "Ponder",
+      "fetch_in_response": true,
+      "select_land": null,
+      "fetch_tape": [0, 0, 0, 0, 0],
+      "order": ["Volcanic Island", "Unholy Heat", "Force of Will"],
+      "ponder_shuffle": false,
+      "ponder_tape": []
+    },
+    {
+      "name": "ponder-keep-then-fetch",
+      "spell": "Ponder",
+      "fetch_in_response": false,
+      "select_land": null,
+      "fetch_tape": [0, 0, 0, 0],
+      "order": ["Force of Will", "Unholy Heat", "Lightning Bolt"],
+      "ponder_shuffle": false,
+      "ponder_tape": []
+    },
+    {
+      "name": "ponder-shuffle-then-fetch",
+      "spell": "Ponder",
+      "fetch_in_response": false,
+      "select_land": "Volcanic Island",
+      "fetch_tape": [1, 0, 1],
+      "order": ["Force of Will", "Lightning Bolt", "Unholy Heat"],
+      "ponder_shuffle": true,
+      "ponder_tape": [0, 1, 0, 1, 0]
+    }
+  ]
+}

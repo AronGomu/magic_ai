@@ -53,6 +53,11 @@ of the mandatory post-shuffle draw in fresh pinned Forge and XMage runs. Rust
 verifies private windows, exact order and replay from both seats. The receipt
 retains XMage's terminal cleanup and the open original-case and Session gates.
 
+The [Flooded Strand comparison](../../docs/card04-card22/FETCH_INTERFERENCE.md)
+exercises a fetch in response to Ponder and after Ponder's keep and shuffle
+branches. Pinned XMage and Forge match the Rust checkpoints, with Rust
+privacy and replay verified from both seats.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

@@ -1,0 +1,230 @@
+{
+  "scope": "Project-authored CARD04 and CARD22 with Flooded Strand before or after cantrip resolution in Q02",
+  "artifact_root": "/home/aron/.t3/worktrees/Magic_AI/t3-e58aae11-8024efbd33b3dd35/artifacts/card04-card22-fetch-ZLwqTc",
+  "baseline_commit": "a26d16593669c007eccf48d447c72babd1480741",
+  "baseline_crates_tree": "a1d4aed0bca4280d4a713cfa6ba24e31d76b5c9b",
+  "source_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-runner/tests/cantrip_fetch.rs": "fbe3015c7196edff9e861a38bb0375da1a161ed6e6d7cd8a8d97bc01a472b778",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "fixtures/card04-card22/fetch-interference-traces.json": "5c676da0a1d0b866111780bd0f1b0e2ab9b1cd2b8a45167cc05ef09eb4255daa",
+    "fixtures/card04-card22/fetch-interference.json": "d6b99170a26afb8d3198f2edb441be71d3e0f45167f180f954e976a0b9df0239",
+    "fixtures/matches/featured-izzet-mirror.json": "ebd89fe57b7a2181aa68626935cdaed3545c78928281492382c2c85a86820690",
+    "tools/card04-card22/forge/MagicAiFetchInterferenceTest.java": "fbd4c3a94c5e374ca6779c9217510afd8f347ff22624d51ec97e63ad272d2164",
+    "tools/card04-card22/run-fetch-interference.sh": "e9358b544f4cf09280132262225e2cf63fa0f032920dbcdc014db3fa1d9f783e",
+    "tools/card04-card22/shared/FetchInterferenceFixture.java": "5b67239667ca728a686a71db462bd9ada6bab5e45c5d7ccf5c3a3d75238fb28b",
+    "tools/card04-card22/xmage/MagicAiFetchInterferenceTest.java": "c417944fc0a0052690cdd651878378b2a73990a20f525e64d574ed98d89e8e9a"
+  },
+  "preserved_evidence_sha256": {
+    "/home/aron/Projects/Magic_AI/artifacts/differential/cantrips-comparison.json": "707d429252fca6c13a08bac55263d09e5ac9026b1fe749b3770c42c20d451f19",
+    "/home/aron/Projects/Magic_AI/artifacts/differential/cantrips-terminal-diagnosis.json": "d4b34a9f04cb6a22a7509201b0aba8e1813d8027d4c4b5c8335de055a15877e5",
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-runner/tests/common/cantrip_continuations.rs": "24d9a87b7d166d895e69f84cf0d514f94be4e636019db8dbaded2b281a844cc2",
+    "crates/mtg-runner/tests/private_library.rs": "bbc1ea427e23b96f57ba1c411926e07f7d7055d8502decc1ac00173076c232f6",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "docs/card04-card22/CONTINUATIONS.md": "e7f122f1dfc8efaffb32e6bd050803bac196cddc59f4a76677dd5670908d6929",
+    "docs/card04-card22/VALIDATION.md": "b3d9a5eed1ca3ffe6378a8970ec163de123a825ceb315bde5d8aca461ab776a0",
+    "docs/card04-card22/continuations-receipt.json": "9c3c9c2a5a8cf017637b84406968d2d81b0e9194c03117a64e018bd16f40394d",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "docs/r01/IMPLEMENTATION.md": "8040549d5958b84299a059f7222cfef91f5ee24ca233da344d678d68fea65e21",
+    "docs/r01/REPORT.md": "6a16a580808b0258645c02cfdb4f9daf70fbd01d6c7600f89771f0a35411feda",
+    "fixtures/card04-card22/bauble-after-cantrips.json": "c2b291e12b31f2b691f4764b7c9604ced2d70e16d05e344aca6a1aa1bb7edcc5",
+    "fixtures/card04-card22/native-continuations/forge.json": "8296bdfddb57483f4a97cf3911138fac41d1b1363b4c1bef5689a4f3efbc2d5e",
+    "fixtures/card04-card22/native-continuations/xmage.json": "39836ea1dfd2e3fc07ab76009251a2f0e51d5c0c70220c8695840132bb59b430",
+    "fixtures/card04-card22/short-and-replaced-draws.json": "48a28acb8cd43e0858550ce390538ea4ff1597932dd95a1a0366ab8d9a896a63",
+    "fixtures/card04-card22/xmage/keep.json": "737c226cbe401c7b28515eedf370b722253c026ed3a76608c03321bf9b2df6c8",
+    "fixtures/card04-card22/xmage/shuffle.json": "1046948e6181c148096253e714108cbd4c8df0bbc9657e20c8e6d85cb80a61dd",
+    "tools/card04-card22/MagicAiPrivateLibraryTest.java": "0b09044d469cbba26072588a1ce0dddfccffe26cf3ef8221608c0757f3a71492",
+    "tools/card04-card22/forge/MagicAiCantripContinuationsTest.java": "504cd22dbb5bc121ff22d1c7901a8b1689b237f3700f32d2617027239cb44929",
+    "tools/card04-card22/run-continuations.sh": "b33afa4a7d85a8e2a11c613041358e6c80c250b86eeaf38b3bb61a55587d2113",
+    "tools/card04-card22/shared/CantripFixture.java": "b5551b40ceb53c9d2a786738b59d4c5ec1e0f916fe9e64f9436ff58dd985e9f9",
+    "tools/card04-card22/xmage/MagicAiCantripContinuationsTest.java": "d48fa40ed14adb20a97cd334de16de1c63f9fcbb8e70d8d28982ea0ab05a28da"
+  },
+  "isolation": {
+    "common_build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "concurrent_acquisition_exit": 1,
+    "display_and_session_environment_unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "native": "Headless JVM, pristine Git archive, private Maven cache and JVM home",
+    "rust": "Offline and locked Cargo with private registry and target",
+    "desktop_focus_or_input_used": false
+  },
+  "toolchains": {
+    "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "java": "openjdk version \"27\" 2026-09-15",
+    "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)"
+  },
+  "native": {
+    "xmage": {
+      "artifact_directory": "xmage-only/xmage",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "archive_integrity": {
+        "files": 42479,
+        "changed": []
+      },
+      "native_source_sha256": {
+        "Mage/src/main/java/mage/abilities/common/FetchLandActivatedAbility.java": "c09b603e7cdcb6763563780247c874e480b14f45515377e689943e1e5123fd4a",
+        "Mage/src/main/java/mage/abilities/effects/common/search/SearchLibraryPutInPlayEffect.java": "0bb9a67ad4f01956cd50eb190b2086d6d070c993cccbecece569b37726129394",
+        "Mage/src/main/java/mage/players/Library.java": "50283fdb3c3c29eb6c8182951e74bdd8a31bcdc887e23028f2e1c1d524052f2c",
+        "Mage.Sets/src/mage/cards/b/Brainstorm.java": "71f2f0b8a48fa27aa3c9eb745c2ac34fae6c286c09ec10f580ed02468efdc00c",
+        "Mage.Sets/src/mage/cards/f/FloodedStrand.java": "43c7e8e23621978279daef2a7d10a6697753a4bd309192baf3a8a652f1c1475e",
+        "Mage.Sets/src/mage/cards/p/Ponder.java": "7682f3ec6801cbff3e40da9d234a2ddb06897ac512e17ddb7ace9ff9089ca6bb"
+      },
+      "junit": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "traces_sha256": {
+        "brainstorm-fetch-after.json": "a15b0a9bb91b1a0656669c9731c04e41c42adc7d6b5c7cc4d2efb303e136e24b",
+        "brainstorm-fetch-in-response.json": "990725fd40aef8a518145a1e365a485eb85991cffc4848f23d917b277bbf5681",
+        "ponder-fetch-in-response.json": "44241f260866038b5d721ee2c13eb5cae361220ba77096f0ad7836a4487e5f5c",
+        "ponder-keep-then-fetch.json": "05f571cdfddca7d1712a65bcdf592492d6613ac787df3f7f7fa0085303b976ae",
+        "ponder-shuffle-then-fetch.json": "d1e59c79c10671a4d5ae522ac8f9c9303bd529ecff67805cf7c1c03617b58911"
+      },
+      "maven_log_sha256": "36264bd0dcd08a2367d6b8514c4690981d0a0d8d0cb559070377b4fabc3e9fc1",
+      "junit_sha256": "40abd70f695bcabeabbcb92a08c2ba4291c7e2fe1ab6e9a1c250ff2fb9a1fa98"
+    },
+    "forge": {
+      "artifact_directory": "forge-final/forge",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "archive_integrity": {
+        "files": 59604,
+        "changed": []
+      },
+      "native_source_sha256": {
+        "forge-core/src/main/java/forge/util/MyRandom.java": "e40eba7b751011553117ff0f3764aaa1925bb7df213f1c90c705ef456c863ceb",
+        "forge-game/src/main/java/forge/game/ability/effects/ChangeZoneEffect.java": "3a4dc685785dce98d040192193ce805ed9b0dcf4be4a15cf6b5102c88a2c2658",
+        "forge-game/src/main/java/forge/game/player/Player.java": "8e19293ce617e0516dd249a818df57afd003aa3f133a00d39ef0dd052630fd77",
+        "forge-gui/res/cardsfolder/b/brainstorm.txt": "8a50afb3cb15223e9ae0a2bb9e1eabe575e4b04925b252dc2dff18bb7f47499e",
+        "forge-gui/res/cardsfolder/f/flooded_strand.txt": "8f7ace5f0eb307d318c8953de57017a1b0dca7b17ced1dc076ff8560282b8d9c",
+        "forge-gui/res/cardsfolder/p/ponder.txt": "c601c10f40ccfbb4a0f2dcd797a0a9f50c1288ce12eed5372ac9fcbc9e6f7410"
+      },
+      "junit": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "traces_sha256": {
+        "brainstorm-fetch-after.json": "a15b0a9bb91b1a0656669c9731c04e41c42adc7d6b5c7cc4d2efb303e136e24b",
+        "brainstorm-fetch-in-response.json": "990725fd40aef8a518145a1e365a485eb85991cffc4848f23d917b277bbf5681",
+        "ponder-fetch-in-response.json": "44241f260866038b5d721ee2c13eb5cae361220ba77096f0ad7836a4487e5f5c",
+        "ponder-keep-then-fetch.json": "05f571cdfddca7d1712a65bcdf592492d6613ac787df3f7f7fa0085303b976ae",
+        "ponder-shuffle-then-fetch.json": "d1e59c79c10671a4d5ae522ac8f9c9303bd529ecff67805cf7c1c03617b58911"
+      },
+      "maven_log_sha256": "189a2b9c4f680dbabda4ae234824a0b1cc592f777083542491c8d4f716593a90",
+      "junit_sha256": "fe1d26e8ed42e27a3e547bd82083596b847d79fc6666f7b29d764df623706964"
+    }
+  },
+  "comparison": {
+    "native_caster": "One",
+    "rust_casters": [
+      "One",
+      "Two"
+    ],
+    "canonical_boundaries_by_case": {
+      "brainstorm-fetch-in-response": 7,
+      "brainstorm-fetch-after": 7,
+      "ponder-fetch-in-response": 8,
+      "ponder-keep-then-fetch": 8,
+      "ponder-shuffle-then-fetch": 9
+    },
+    "canonical_boundaries_per_engine_orientation": 39,
+    "native_and_rust_comparison": "equal"
+  },
+  "rust": {
+    "recording_schema": 59,
+    "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+    "definition_content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+    "test_binary_sha256": "44f2202de8a91954b4e9d72135b3c6d5c7d8439ee3930eec47f75b2726c07ab3",
+    "cli_sha256": "4c6b1d89c0407d9cbe0bba94adf3fc34d2cdc3150a8b4a731916bea40a8ec385",
+    "tests_passed": 21,
+    "private_prompt_counts_both_seats": {
+      "HandToTop": 4,
+      "SearchLand": 10,
+      "OrderTop": 6,
+      "Shuffle": 6
+    },
+    "live_recording_checkpoints": 106,
+    "replays_verified_after_json_round_trip_and_in_cli": 10,
+    "repeat_projections_and_replays_byte_equal": true,
+    "replays": {
+      "brainstorm-fetch-after-One.replay.json": {
+        "sha256": "f8eccaed7019fe9750953d93ec00ea26db6e9a90a1e2119f65223aa8cd89cd38",
+        "checkpoints": 10,
+        "random_outcomes": 4
+      },
+      "brainstorm-fetch-after-Two.replay.json": {
+        "sha256": "0d526ae889973b8760460f5206073da77b640d329737135db9e71ef9d5538b11",
+        "checkpoints": 10,
+        "random_outcomes": 4
+      },
+      "brainstorm-fetch-in-response-One.replay.json": {
+        "sha256": "9c6ab6adb0996a99a1d4d9c9d24fe753c0bcbab8526761e93d1c75c260f8ee90",
+        "checkpoints": 10,
+        "random_outcomes": 4
+      },
+      "brainstorm-fetch-in-response-Two.replay.json": {
+        "sha256": "3bdaf143b1f50592264e396ee52864073d38b104e96ffc165ba2e2981b2cac82",
+        "checkpoints": 10,
+        "random_outcomes": 4
+      },
+      "ponder-fetch-in-response-One.replay.json": {
+        "sha256": "73439a7b20c7154d170f70f60062a665df68c475bb60751610877b3dee561d91",
+        "checkpoints": 11,
+        "random_outcomes": 5
+      },
+      "ponder-fetch-in-response-Two.replay.json": {
+        "sha256": "1aaaacfb8c7369d2bd03a6855f3b6f233fd87ff0dae14aaf934979610dd23fe1",
+        "checkpoints": 11,
+        "random_outcomes": 5
+      },
+      "ponder-keep-then-fetch-One.replay.json": {
+        "sha256": "7d9db23524cba5cfab32e626eb5bc91f251087ffe1a91c00bf80cc71981341f4",
+        "checkpoints": 11,
+        "random_outcomes": 4
+      },
+      "ponder-keep-then-fetch-Two.replay.json": {
+        "sha256": "0d636cf1666598ff9a8659c6f2b55018a2c8dc9f56d7fbfc78b965ecde6447a5",
+        "checkpoints": 11,
+        "random_outcomes": 4
+      },
+      "ponder-shuffle-then-fetch-One.replay.json": {
+        "sha256": "652cc61248cbf52e07bd18ed31339efd54c2813a73214e1f52de7126d2834240",
+        "checkpoints": 11,
+        "random_outcomes": 8
+      },
+      "ponder-shuffle-then-fetch-Two.replay.json": {
+        "sha256": "165884edf9ebe8cd9fc49fad5cb6ed3bbaf1fb79b39b54b44bcc827a1374bcae",
+        "checkpoints": 11,
+        "random_outcomes": 8
+      }
+    }
+  },
+  "q01_c03": {
+    "tests_passed": 19,
+    "generated_files_verified": 846
+  },
+  "artifact_manifest": {
+    "path": "evidence.sha256",
+    "files": 65,
+    "sha256": "fe1441554cc42da6d9de61801b1bdcfc7ec1d7a3af02fc33532a209dc2677a01"
+  },
+  "qualification_promoted": false,
+  "q02_m3_acceptance_pending": true
+}
