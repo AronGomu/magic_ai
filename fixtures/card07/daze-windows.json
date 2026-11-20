@@ -1,0 +1,8 @@
+[
+  {"name": "volcanic-paid", "land": "Volcanic Island", "response": null, "pay": true},
+  {"name": "falls-declined", "land": "Thundering Falls", "response": null, "pay": false},
+  {"name": "protected-paid", "land": "Thundering Falls", "response": "veil", "pay": true},
+  {"name": "protected-declined", "land": "Volcanic Island", "response": "veil", "pay": false},
+  {"name": "lost-target", "land": "Thundering Falls", "response": "counter-target", "pay": null},
+  {"name": "countered-daze", "land": "Volcanic Island", "response": "counter-daze", "pay": null}
+]
