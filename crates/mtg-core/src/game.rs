@@ -225,6 +225,7 @@ pub enum Effect {
         color: Color,
     },
     DestroyArtifact,
+    DestroyArtifactOrEnchantment,
     DamageCreature {
         amount: u16,
     },
@@ -1808,6 +1809,7 @@ impl<'a> Game<'a> {
                                         )?;
                                     }
                                     Effect::DestroyArtifact
+                                    | Effect::DestroyArtifactOrEnchantment
                                     | Effect::DestroyIfColor { .. }
                                     | Effect::DestroyCreatureByManaValue { .. } => {
                                         let Target::Object(id) = target else {
@@ -2144,6 +2146,8 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::DestroyArtifact => {
             matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield && continuous::types(definitions,&s.state,o.id).contains(&CardType::Artifact)))
         }
+        Effect::DestroyArtifactOrEnchantment => matches!(target, Target::Object(id)
+            if destruction::artifact_or_enchantment(definitions, &s.state, id)),
         // Blasts target any permanent; their color condition is checked only on resolution.
         Effect::DestroyIfColor { .. } => {
             matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield))

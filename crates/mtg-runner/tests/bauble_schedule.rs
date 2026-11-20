@@ -1,4 +1,4 @@
-//! Printed Bauble with test-local scheduling definitions and public actions.
+//! Printed Bauble with public actions in native and authored scheduling setups.
 use mtg_core::{ObjectId, Player, Zone, game::*};
 use mtg_replay::rules::{self, Case, Decision, Expected, Flow, Source};
 use serde::Deserialize;
@@ -9,6 +9,7 @@ const BAUBLE: &str = "Mishra's Bauble";
 const SOURCE: ObjectId = ObjectId(1);
 const EXTRA_UPKEEP: &str = "extra-upkeep";
 const SKIPPED_UPKEEP: &str = "skipped-upkeep";
+const EON_HUB: &str = "eon-hub";
 const EXTRA_TURN: &str = "extra-turn";
 const SKIPPED_TURN: &str = "skipped-turn";
 const BORROWED_MORNING: &str = "Borrowed Morning";
@@ -22,6 +23,13 @@ struct Fixture {
 
 fn scenario(fixture: &Fixture, branch: &str, caster: Player) -> (Definitions, Setup, Flow) {
     let mut defs = mtg_cards::turn_scenario_definitions();
+    if branch == EON_HUB {
+        return (
+            defs,
+            fixture.setup(fixture.cases[SKIPPED_UPKEEP].clone(), caster),
+            Flow::BeginningTurns,
+        );
+    }
     let other = caster.opponent();
     let mut extras = fixture.cases[branch].clone();
     let (name, timing, cost, instructions, flow) = match branch {
@@ -39,8 +47,8 @@ fn scenario(fixture: &Fixture, branch: &str, caster: Player) -> (Definitions, Se
             )
         }
         SKIPPED_UPKEEP => {
-            // Native Eon Hub skips even turn one's upkeep in this setup. Start
-            // Rust in that turn's main and explicitly schedule the one future skip.
+            // Retain the historical one-shot Rust comparison separately from
+            // the printed Eon Hub scenario.
             assert_eq!(extras[0].card, "Eon Hub");
             assert_eq!(extras.remove(1).card, "Disenchant");
             extras[0].card = MISSED_MORNING.into();
@@ -81,21 +89,23 @@ fn scenario(fixture: &Fixture, branch: &str, caster: Player) -> (Definitions, Se
             instructions,
         },
     );
-    let mut objects: Vec<_> = fixture.common.iter().cloned().chain(extras).collect();
-    if caster == Player::Two {
-        for item in &mut objects {
-            item.owner = item.owner.opponent();
+    (defs, fixture.setup(extras, caster), flow)
+}
+
+impl Fixture {
+    fn setup(&self, extras: Vec<SetupObject>, caster: Player) -> Setup {
+        let mut objects: Vec<_> = self.common.iter().cloned().chain(extras).collect();
+        if caster == Player::Two {
+            for item in &mut objects {
+                item.owner = item.owner.opponent();
+            }
         }
-    }
-    (
-        defs,
         Setup {
             active: caster,
             life: [20; 2],
             objects,
-        },
-        flow,
-    )
+        }
+    }
 }
 
 fn blue_cost(generic: u16) -> ManaCost {
@@ -170,6 +180,78 @@ impl Script<'_> {
         payment[Mana::Blue.index()] = blue;
         self.act(Action::CastSpell { spell, payment });
         self.pair();
+    }
+
+    fn disenchant_eon_hub(&mut self) {
+        let actor = self.caster.opponent();
+        assert_eq!(self.game.decision_actor(), Some(actor));
+        let view = self.game.observe(actor);
+        let spell = view
+            .state
+            .own_hand
+            .iter()
+            .find(|o| o.card == "Disenchant")
+            .unwrap()
+            .id;
+        let hub = view
+            .state
+            .public_objects
+            .iter()
+            .find(|o| o.card == "Eon Hub" && o.zone == Zone::Battlefield)
+            .unwrap()
+            .id;
+        let target = Target::Object(hub);
+        let prompt = self
+            .game
+            .cast_prompt_for_payment(actor, spell, true)
+            .unwrap();
+        assert_eq!(prompt.targets, [target]);
+        let white = Mana::White.index();
+        assert_eq!((prompt.cost.generic, prompt.cost.required[white]), (1, 1));
+        let mut payment = [0; 6];
+        for (card, mana) in [("Island", Mana::Blue), ("Plains", Mana::White)] {
+            let source = view
+                .state
+                .public_objects
+                .iter()
+                .find(|o| o.zone == Zone::Battlefield && o.controller == actor && o.card == card)
+                .unwrap()
+                .id;
+            self.act(Action::TapLand { source, mana });
+            payment[mana.index()] = 1;
+        }
+        self.act(Action::Cast {
+            spell,
+            target,
+            payment,
+        });
+        let stacked = self.game.observe(actor);
+        assert!(matches!(stacked.stack.as_slice(), [Spell {
+            controller,
+            kind: SpellKind::Targeted { target: chosen, effect: Effect::DestroyArtifactOrEnchantment },
+            ..
+        }] if *controller == actor && *chosen == target));
+        assert!(
+            stacked
+                .state
+                .public_objects
+                .iter()
+                .any(|o| o.id == hub && o.zone == Zone::Battlefield)
+        );
+        self.pair();
+        let resolved = self.game.observe(actor);
+        assert!(resolved.stack.is_empty());
+        assert!(resolved.state.public_objects.iter().any(|o| {
+            o.card == "Eon Hub"
+                && o.owner == self.caster
+                && o.zone == Zone::Graveyard
+                && o.id != hub
+        }));
+        assert!(
+            resolved.state.public_objects.iter().any(|o| {
+                o.card == "Disenchant" && o.owner == actor && o.zone == Zone::Graveyard
+            })
+        );
     }
 
     fn bauble(&mut self, turn: u32, upkeep: u32, trace: &mut Value) {
@@ -304,17 +386,29 @@ impl Script<'_> {
         panic!("end step not reached");
     }
 
-    fn verify(self, defs: &Definitions, setup: Setup, flow: Flow, name: String, trace: &Value) {
+    fn verify(self, defs: &Definitions, setup: Setup, flow: Flow, branch: &str, trace: &Value) {
+        let name = format!("{branch}-{:?}", self.caster);
         let final_view = &self.live_views.last().unwrap()[0];
+        let (revision, method) = if branch == EON_HUB {
+            (
+                "card18-m08-eon-hub-v1",
+                "authored public actions using the registered Eon Hub, Disenchant and Bauble definitions",
+            )
+        } else {
+            (
+                "card18-m08-bauble-schedule-v1",
+                "authored public actions using the registered Bauble definition",
+            )
+        };
         let case = Case {
             schema: 5,
             flow,
             name: name.clone(),
             source: Source {
                 engine: "project".into(),
-                revision: "card18-m08-bauble-schedule-v1".into(),
+                revision: revision.into(),
                 file: "crates/mtg-runner/tests/bauble_schedule.rs".into(),
-                method: "authored public actions using the registered Bauble definition".into(),
+                method: method.into(),
                 license: "project-original".into(),
             },
             setup: Some(setup),
@@ -373,9 +467,74 @@ impl Script<'_> {
 
 #[test]
 fn printed_bauble_through_turn_schedule_in_both_seats() {
+    run_schedule(&[EXTRA_UPKEEP, SKIPPED_UPKEEP, EXTRA_TURN, SKIPPED_TURN]);
+}
+
+#[test]
+fn printed_eon_hub_and_disenchant_through_bauble_in_both_seats() {
+    run_schedule(&[EON_HUB]);
+}
+
+#[test]
+fn registered_eon_hub_casts_for_five_mana() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let caster = Player::One;
+    let mut objects = vec![SetupObject {
+        card: "Eon Hub".into(),
+        owner: caster,
+        zone: Zone::Hand,
+    }];
+    objects.extend((0..5).map(|_| SetupObject {
+        card: "Island".into(),
+        owner: caster,
+        zone: Zone::Battlefield,
+    }));
+    objects.push(SetupObject {
+        card: "Forest".into(),
+        owner: caster.opponent(),
+        zone: Zone::Library,
+    });
+    let game = Game::with_beginning_turns(
+        &defs,
+        &Setup {
+            active: caster,
+            life: [20; 2],
+            objects,
+        },
+        &[],
+    )
+    .unwrap();
+    let mut script = Script {
+        caster,
+        game,
+        decisions: vec![],
+        live_views: vec![],
+    };
+    assert_eq!(script.turn().step, Step::Upkeep);
+    script.pair();
+    assert_eq!(script.turn().step, Step::PrecombatMain);
+    script.cast(caster, "Eon Hub", 5);
+    assert_eq!(
+        script.point(1)["players"][0]["battlefield"],
+        json!([
+            "Eon Hub|false",
+            "Island|true",
+            "Island|true",
+            "Island|true",
+            "Island|true",
+            "Island|true"
+        ])
+    );
+    script.finish_main_to_end();
+    script.pair();
+    assert_eq!(script.turn().step, Step::Draw);
+    assert_eq!(script.point(0)["players"][1]["hand"], json!(["Forest"]));
+}
+
+fn run_schedule(branches: &[&str]) {
     let fixture: Fixture =
         serde_json::from_str(include_str!("../../../fixtures/card18-m08/setup.json")).unwrap();
-    for branch in [EXTRA_UPKEEP, SKIPPED_UPKEEP, EXTRA_TURN, SKIPPED_TURN] {
+    for &branch in branches {
         for caster in [Player::One, Player::Two] {
             let other = caster.opponent();
             let (defs, setup, flow) = scenario(&fixture, branch, caster);
@@ -393,7 +552,7 @@ fn printed_bauble_through_turn_schedule_in_both_seats() {
             };
             script.live_views.push(script.views());
             let mut trace = json!({"points": {}});
-            let fire_turn = if matches!(branch, EXTRA_UPKEEP | SKIPPED_UPKEEP) {
+            let fire_turn = if matches!(branch, EXTRA_UPKEEP | SKIPPED_UPKEEP | EON_HUB) {
                 3
             } else {
                 2
@@ -402,6 +561,17 @@ fn printed_bauble_through_turn_schedule_in_both_seats() {
                 let prefix = format!("turn_{number}_");
                 let mut upkeep = 0;
                 assert_eq!(script.turn().number, number);
+                if branch == EON_HUB {
+                    assert_eq!(script.turn().schedule, TurnSchedule::default());
+                    assert_eq!(
+                        script.turn().step,
+                        match number {
+                            1 => Step::PrecombatMain,
+                            2 => Step::Draw,
+                            _ => Step::Upkeep,
+                        }
+                    );
+                }
                 while script.turn().step == Step::Upkeep {
                     upkeep += 1;
                     assert!(upkeep <= 2);
@@ -438,7 +608,7 @@ fn printed_bauble_through_turn_schedule_in_both_seats() {
                 if script.turn().step == Step::Draw {
                     assert!(number > 1);
                     let draw = script.point(upkeep);
-                    if branch == SKIPPED_UPKEEP && number == 2 {
+                    if matches!(branch, SKIPPED_UPKEEP | EON_HUB) && number == 2 {
                         assert_eq!(upkeep, 0);
                         assert_eq!(draw["pending_bauble"], true);
                     }
@@ -462,6 +632,10 @@ fn printed_bauble_through_turn_schedule_in_both_seats() {
                         _ => {}
                     }
                 }
+                if branch == EON_HUB && number == 2 {
+                    script.disenchant_eon_hub();
+                    assert_eq!(script.point(upkeep)["pending_bauble"], true);
+                }
                 trace["points"][format!("{prefix}main")] = script.point(upkeep);
                 if number == 4 {
                     break;
@@ -474,7 +648,7 @@ fn printed_bauble_through_turn_schedule_in_both_seats() {
                 trace["points"][format!("{prefix}end")] = script.point(upkeep);
                 script.pair();
             }
-            script.verify(&defs, setup, flow, format!("{branch}-{caster:?}"), &trace);
+            script.verify(&defs, setup, flow, branch, &trace);
         }
     }
 }

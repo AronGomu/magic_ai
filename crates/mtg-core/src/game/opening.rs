@@ -285,7 +285,7 @@ pub(super) fn apply_choice(
             if actor == s.active && !pregame_candidates(defs, s, actor.opponent()).is_empty() {
                 s.opening.as_mut().unwrap().actor = actor.opponent();
             } else {
-                finish_opening(s);
+                finish_opening(defs, s)?;
             }
         }
         (OpeningStage::Declare, Action::Mulligan { take }) => {
@@ -314,7 +314,7 @@ pub(super) fn apply_choice(
                     o.bottom_pending[p.index()] = true;
                 }
             }
-            next_bottom_or_round(defs, s);
+            next_bottom_or_round(defs, s)?;
         }
         (OpeningStage::Bottom, Action::Bottom { cards }) => {
             let candidates: BTreeSet<_> = hand(s, actor).into_iter().collect();
@@ -330,13 +330,13 @@ pub(super) fn apply_choice(
                 s.turn.as_mut().unwrap().libraries[actor.index()].push_back(new);
             }
             s.opening.as_mut().unwrap().bottom_pending[actor.index()] = false;
-            next_bottom_or_round(defs, s);
+            next_bottom_or_round(defs, s)?;
         }
         _ => return Err(Error::Choice),
     }
     Ok(())
 }
-fn next_bottom_or_round(defs: &Definitions, s: &mut Snapshot) {
+fn next_bottom_or_round(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     if let Some(actor) = order(s)
         .into_iter()
         .find(|p| s.opening.as_ref().unwrap().bottom_pending[p.index()])
@@ -344,7 +344,7 @@ fn next_bottom_or_round(defs: &Definitions, s: &mut Snapshot) {
         let o = s.opening.as_mut().unwrap();
         o.actor = actor;
         o.stage = OpeningStage::Bottom;
-        return;
+        return Ok(());
     }
     if let Some(actor) = order(s)
         .into_iter()
@@ -354,7 +354,7 @@ fn next_bottom_or_round(defs: &Definitions, s: &mut Snapshot) {
         o.actor = actor;
         o.stage = OpeningStage::Declare;
         o.declarations = [None; 2];
-        return;
+        return Ok(());
     }
     if let Some(actor) = order(s)
         .into_iter()
@@ -363,9 +363,9 @@ fn next_bottom_or_round(defs: &Definitions, s: &mut Snapshot) {
         let opening = s.opening.as_mut().unwrap();
         opening.actor = actor;
         opening.stage = OpeningStage::Pregame;
-        return;
+        return Ok(());
     }
-    finish_opening(s);
+    finish_opening(defs, s)
 }
 fn pregame_candidates(defs: &Definitions, s: &Snapshot, actor: Player) -> Vec<ObjectId> {
     hand(s, actor)
@@ -373,10 +373,10 @@ fn pregame_candidates(defs: &Definitions, s: &Snapshot, actor: Player) -> Vec<Ob
         .filter(|id| defs.may_begin_on_battlefield(&s.state.objects[id].card))
         .collect()
 }
-fn finish_opening(s: &mut Snapshot) {
+fn finish_opening(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     s.opening = None;
-    s.turn.as_mut().unwrap().step = Step::Upkeep;
     s.state.priority = s.active;
+    turns::start_upkeep_or_draw(defs, s)
 }
 
 #[cfg(test)]

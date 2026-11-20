@@ -235,6 +235,8 @@ pub enum StaticAbility {
     },
     SuppressCreatureEntryTriggers,
     SuppressArtifactAndCreatureEntryTriggers,
+    /// Players skip their upkeep steps while this battlefield ability applies.
+    SkipUpkeeps,
     /// Matching creatures enter under this source's control.
     ControlOpponentCreatureEntry,
     /// This entrant may copy a matching permanent from the pre-entry battlefield.

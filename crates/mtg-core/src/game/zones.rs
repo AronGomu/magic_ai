@@ -98,6 +98,9 @@ pub enum ReplacementEvent {
     Draw {
         draw: Player,
     },
+    Upkeep {
+        upkeep: Player,
+    },
     TokenCreation {
         token_creation: String,
         count: u16,

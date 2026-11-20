@@ -142,6 +142,74 @@ fn zone(g: &Game<'_>, card: &str) -> Option<Zone> {
 }
 
 #[test]
+fn targeted_artifact_or_enchantment_destruction_uses_current_types() {
+    let mut defs = defs();
+    defs.insert(
+        "remove".into(),
+        Definition::Instant {
+            cost: ManaCost::default(),
+            effect: Effect::DestroyArtifactOrEnchantment,
+        },
+    );
+    defs.insert(
+        "change".into(),
+        Definition::Instant {
+            cost: ManaCost::default(),
+            effect: Effect::ChangeCharacteristics {
+                target_type: None,
+                changes: vec![layers::Change::Types {
+                    add: BTreeSet::new(),
+                    remove: [CardType::Artifact].into(),
+                }],
+                duration: continuous::Duration::UntilCleanup,
+            },
+        },
+    );
+    let mut setup = setup(&[("mortal", B), ("lock", B), ("bear", B), ("both", B)]);
+    setup.objects[0].card = "remove".into();
+    setup.objects.push(SetupObject {
+        card: "change".into(),
+        owner: B,
+        zone: Zone::Hand,
+    });
+    for (target, respond) in [
+        (ObjectId(2), true),
+        (ObjectId(3), false),
+        (ObjectId(5), true),
+    ] {
+        let mut g = Game::with_turns(&defs, &setup).unwrap();
+        assert_eq!(
+            g.cast_prompt(A, ObjectId(1)).unwrap().targets,
+            [ObjectId(2), ObjectId(3), ObjectId(5)].map(Target::Object),
+        );
+        let action = |spell, id| Action::Cast {
+            spell: ObjectId(spell),
+            target: Target::Object(id),
+            payment: [0; 6],
+        };
+        assert_eq!(g.act(A, &action(1, ObjectId(4))), Err(Error::Target));
+        g.act(A, &action(1, target)).unwrap();
+        if respond {
+            g.act(A, &Action::Pass).unwrap();
+            g.act(B, &action(6, target)).unwrap();
+            resolve(&mut g);
+        }
+        resolve(&mut g);
+        assert_eq!(zone(&g, "remove"), Some(Zone::Graveyard));
+        // A dual-type permanent remains legal after losing just one type.
+        let expected = if target == ObjectId(2) {
+            Zone::Battlefield
+        } else {
+            Zone::Graveyard
+        };
+        assert_eq!(
+            zone(&g, &setup.objects[target.0 as usize - 1].card),
+            Some(expected)
+        );
+    }
+}
+
+#[test]
 fn destruction_counts_each_success_once_and_life_gain_precedes_death_triggers() {
     let defs = defs();
     let mut g = Game::with_turns(

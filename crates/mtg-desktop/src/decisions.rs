@@ -1156,6 +1156,9 @@ impl Form {
                     ReplacementEvent::Draw { .. } => {
                         ui.label("You would draw a card");
                     }
+                    ReplacementEvent::Upkeep { .. } => {
+                        ui.label("Your upkeep would begin");
+                    }
                     ReplacementEvent::TokenCreation {
                         token_creation,
                         count,
