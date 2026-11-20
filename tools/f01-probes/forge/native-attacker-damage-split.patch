@@ -1,0 +1,72 @@
+--- a/forge-game/src/main/java/forge/game/combat/Combat.java
++++ b/forge-game/src/main/java/forge/game/combat/Combat.java
+@@ -880,7 +880,9 @@
+ 
+             assignedDamage = true;
+             // If the Attacker is unblocked, or it's a trampler and has 0 blockers, deal damage to defender
+-            if (defender instanceof Card && !((Card) defender).isBattle() && attacker.hasKeyword("Trample:Planeswalker")) {
++            boolean trampleOverPlaneswalker = defender instanceof Card && !((Card) defender).isBattle()
++                    && attacker.hasKeyword("Trample:Planeswalker");
++            if (trampleOverPlaneswalker) {
+                 if (orderedBlockers == null || orderedBlockers.isEmpty()) {
+                     orderedBlockers = new CardCollection((Card) defender);
+                 } else {
+@@ -908,8 +910,18 @@
+                     damageMap.get().put(attacker, defender, damageDealt);
+                 } // No damage happens if blocked but no blockers left
+             } else {
++                boolean freeOrder = divideCombatDamageAsChoose || attacker.getController() != assigningPlayer || !this.legacyOrderCombatants;
++                boolean validateSplit = !this.legacyOrderCombatants && orderedBlockers.size() > 1
++                        && !trampler && !trampleOverPlaneswalker && !divideCombatDamageAsChoose
++                        && attacker.getController() == assigningPlayer;
+                 Map<Card, Integer> map = assigningPlayer.getController().assignCombatDamage(attacker, orderedBlockers, attackers,
+-                        damageDealt, defender, divideCombatDamageAsChoose || attacker.getController() != assigningPlayer || !this.legacyOrderCombatants);
++                        damageDealt, defender, freeOrder);
++                while (validateSplit && (map == null ? attackers.size() <= 1
++                        : !isValidAttackerDamageSplit(orderedBlockers, damageDealt, map))) {
++                    assigningPlayer.getController().onInvalidCombatDamageAssignment(attacker);
++                    map = assigningPlayer.getController().assignCombatDamage(attacker, orderedBlockers, attackers,
++                            damageDealt, defender, freeOrder);
++                }
+ 
+                 attackers.remove(attacker);
+                 // player wants to assign another first
+@@ -937,6 +949,20 @@
+         return assignedDamage;
+     }
+ 
++    // With unordered blockers and no overflow recipient, only recipient identity and the total constrain the split.
++    private static boolean isValidAttackerDamageSplit(CardCollectionView blockers, int damage, Map<Card, Integer> split) {
++        long total = 0;
++        for (Entry<Card, Integer> allocation : split.entrySet()) {
++            Card recipient = allocation.getKey();
++            Integer amount = allocation.getValue();
++            if (amount == null || amount < 0 || blockers.stream().noneMatch(blocker -> blocker == recipient)) {
++                return false;
++            }
++            total += amount;
++        }
++        return total == damage;
++    }
++
+     private boolean dealDamageThisPhase(Card combatant, boolean firstStrikeDamage) {
+         // During first strike damage, double strike and first strike deal damage
+         // During regular strike damage, double strike and anyone who hasn't dealt damage deal damage
+--- a/forge-game/src/main/java/forge/game/player/PlayerController.java
++++ b/forge-game/src/main/java/forge/game/player/PlayerController.java
+@@ -135,6 +135,15 @@
+     public abstract List<PaperCard> chooseCardsYouWonToAddToDeck(List<PaperCard> losses);
+ 
+     public abstract Map<Card, Integer> assignCombatDamage(Card attacker, CardCollectionView blockers, CardCollectionView remaining, int damageDealt, GameEntity defender, boolean overrideOrder);
++
++    /**
++     * Called before an invalid combat damage proposal is queued. Returning requests the same
++     * assignment again. A controller without a retry path fails the game on an invalid proposal.
++     */
++    public void onInvalidCombatDamageAssignment(Card source) {
++        throw new IllegalArgumentException("Invalid combat damage assignment for " + source);
++    }
++
+     public abstract Map<GameEntity, Integer> divideShield(Card effectSource, Map<GameEntity, Integer> affected, int shieldAmount);
+     public abstract Map<Byte, Integer> specifyManaCombo(SpellAbility sa, ColorSet colorSet, int manaAmount, boolean different);
+ 
