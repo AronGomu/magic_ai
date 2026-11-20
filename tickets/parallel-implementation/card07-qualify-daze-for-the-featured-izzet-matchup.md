@@ -46,7 +46,7 @@ Readiness remains blocked on the explicit mechanic prerequisites below and P03; 
 ## Q02 decision evidence
 
 The [counterspell decision receipt](../../docs/coverage/q02/COUNTERS.md) records ordinary Session and replay coverage, pinned comparisons and the remaining qualification gates.
-The [CARD07 return-cost and tax-window packet](../../docs/coverage/q02/CARD07.md) records the tapped-dual and Veil cases, interference with the target and counter, and their current replay and pinned-engine receipts.
+The [CARD07 comparison packet](../../docs/coverage/q02/CARD07.md) records the tapped-dual and Veil cases, interference with the target and counter, printed {1}{U} payment and Consign's spell color restriction, with Rust replay and pinned-engine receipts.
 
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks

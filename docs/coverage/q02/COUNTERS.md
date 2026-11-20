@@ -76,7 +76,9 @@ them to those native projections. It left the original files intact.
 The [CARD07 Daze packet](CARD07.md) adds six fresh pinned comparisons for
 tapped Volcanic Island and Thundering Falls, the payer's choice under Veil,
 a lost target, and a countered Daze. XMage and Forge match the Rust Session
-projections from both Rust seat orders.
+projections from both Rust seat orders. A separate comparison covers the
+printed {1}{U} cast with {U} and {R}, and Consign's targeting of Torpor Orb
+with a blue Daze also on the stack.
 
 The historical ordinary seed-17 match lives under
 `artifacts/q02-alternate-seat-two-UfKVb9`. Its recording SHA-256 is
@@ -140,9 +142,7 @@ For the development match, run
 
 ## Remaining gates
 
-- **CARD07.** Native current-source comparisons still need the staged
-  normal {1}{U} branch and the colored spell versus Consign restriction.
-  Complete the applicable Forge strategy case and record the disposition
+- **CARD07.** Complete the applicable Forge strategy case and record the disposition
   of the opening-hand candidate originals. Verify controller/owner
   divergence, relevant return or mana triggers and replacement
   continuations through ordinary decisions.
