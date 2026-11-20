@@ -221,6 +221,18 @@ fn qualified_campaign_rejects_every_invalid_registered_pool_before_starting() {
             .contains("Island: unknown card")
     );
     let catalog = test_catalog(&c);
+    for id in ["", " test:Island", "test:Island "] {
+        let mut malformed = catalog.clone();
+        malformed.cards.get_mut("Island").unwrap().oracle_id = Some(id.into());
+        let error =
+            gauntlet::run_qualified_matches(c.clone(), malformed, &dir, executable(), 1, WATCHDOG)
+                .unwrap_err();
+        assert!(
+            error.contains("Island: Oracle identity missing or malformed"),
+            "{error}"
+        );
+        assert!(!dir.exists());
+    }
     let mut duplicate = c.clone();
     duplicate.seeds.push(duplicate.seeds[0]);
     assert!(
