@@ -42,13 +42,14 @@ impl ObjectFaces<'_> {
     /// CR 202.3b and 712.6. An actual back face borrows the front's value,
     /// while a permanent copying a back face has no mana value contribution.
     pub fn mana_value(self, defs: &Definitions) -> u32 {
-        if self.copying {
+        if self.effective_back_face() {
             if self.copies_back_face {
-                return 0;
+                0
+            } else {
+                defs[self.original].mana_value()
             }
-            defs[self.effective].mana_value()
         } else {
-            defs[self.original].mana_value()
+            self.definition(defs).mana_value()
         }
     }
 
@@ -77,6 +78,16 @@ impl State {
 
     pub(super) fn faces<'a>(&'a self, object: &'a crate::Object) -> ObjectFaces<'a> {
         let uncopied = object.uncopied_face.as_deref().unwrap_or(&object.card);
+        if let Some(front) = self.adventure_fronts.get(&object.id) {
+            return ObjectFaces {
+                original: front,
+                underlying: front,
+                effective: &object.card,
+                copying: false,
+                copies_back_face: false,
+                permanent_copy: None,
+            };
+        }
         let original = self
             .transformed_fronts
             .get(&object.id)
@@ -99,6 +110,14 @@ impl State {
         debug_assert!(!self.transformed_fronts.contains_key(&id));
         let front = std::mem::replace(&mut object.card, back.into());
         self.transformed_fronts.insert(id, front);
+    }
+
+    pub(super) fn set_adventure_spell(&mut self, id: ObjectId, spell: &str) {
+        let object = self.objects.get_mut(&id).unwrap();
+        debug_assert_eq!(object.zone, Zone::Stack);
+        debug_assert!(!self.adventure_fronts.contains_key(&id));
+        let front = std::mem::replace(&mut object.card, spell.into());
+        self.adventure_fronts.insert(id, front);
     }
 }
 

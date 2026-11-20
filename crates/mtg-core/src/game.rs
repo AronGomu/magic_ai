@@ -595,6 +595,8 @@ pub struct Snapshot {
     devour: Option<devour::Pending>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     exile_play_permissions: Vec<ExilePlayPermission>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    adventure_permissions: BTreeMap<ObjectId, Player>,
     /// Creatures that have not been controlled since their controller's most recent turn began.
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     tap_unready: BTreeSet<ObjectId>,
@@ -652,6 +654,8 @@ pub struct View {
     pub siege_cast: Option<SiegeCastPrompt>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub transformed_fronts: BTreeMap<ObjectId, String>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub adventure_fronts: BTreeMap<ObjectId, String>,
     /// Players whose controlled spells cannot be countered until cleanup.
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     pub uncounterable_players: BTreeSet<Player>,
@@ -669,6 +673,9 @@ pub struct View {
     pub targeting_restrictions: Vec<TargetingGrant>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub exile_play_permissions: Vec<ExilePlayPermission>,
+    /// Normal casts permitted from exile after the named card's Adventure resolved.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub adventure_permissions: BTreeMap<ObjectId, Player>,
     #[serde(default)]
     pub permanent_left_battlefield_this_turn: [bool; 2],
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -801,6 +808,7 @@ pub enum Action {
         source: ObjectId,
         mana: Mana,
     },
+    /// An untargeted spell, including the Adventure of a registered creature.
     CastSpell {
         spell: ObjectId,
         payment: [u16; 6],
@@ -876,6 +884,9 @@ pub struct PriorityPrompt {
     pub divided_damage_spells: Vec<ObjectId>,
     pub creature_spells: Vec<ObjectId>,
     pub untargeted_spells: Vec<ObjectId>,
+    /// Announced Adventure names for the corresponding untargeted spells.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub adventure_spells: BTreeMap<ObjectId, String>,
     pub lands: Vec<ObjectId>,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -911,6 +922,8 @@ pub struct CostPrompt {
     pub spell: ObjectId,
     pub cost: ManaCost,
     pub available: [u16; 6],
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub adventure: Option<String>,
 }
 pub type CreatureCastPrompt = CostPrompt;
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
@@ -963,6 +976,9 @@ pub struct Game<'a> {
 impl<'a> Game<'a> {
     pub fn new(definitions: &'a Definitions, setup: &Setup) -> Result<Self, Error> {
         siege::validate_definitions(definitions)?;
+        if let Some(card) = definitions.invalid_adventure() {
+            return Err(Error::Unsupported(format!("invalid Adventure for {card}")));
+        }
         if setup.life.iter().any(|life| *life <= 0) {
             return Err(Error::Unsupported("initial life must be positive".into()));
         }
@@ -972,7 +988,8 @@ impl<'a> Game<'a> {
             ..State::default()
         };
         for entry in &setup.objects {
-            if !definitions.contains_key(&entry.card) {
+            if !definitions.contains_key(&entry.card) || definitions.is_adventure_spell(&entry.card)
+            {
                 return Err(Error::Unsupported(entry.card.clone()));
             }
             if entry.zone == Zone::Stack {
@@ -1055,6 +1072,7 @@ impl<'a> Game<'a> {
                 revealed_cards: vec![],
                 devour: None,
                 exile_play_permissions: vec![],
+                adventure_permissions: Default::default(),
                 tap_unready: BTreeSet::new(),
                 replacement: None,
                 zone_decisions: Default::default(),
@@ -1114,6 +1132,7 @@ impl<'a> Game<'a> {
             battles: siege::visible(self.definitions, &self.snapshot),
             siege_cast: resolution::siege_prompt(self.definitions, &self.snapshot),
             transformed_fronts: state.transformed_fronts.clone(),
+            adventure_fronts: state.adventure_fronts.clone(),
             targeting_restrictions: targeting::visible(self.definitions, &self.snapshot),
             cast_colors_this_turn: self.snapshot.cast_colors_this_turn.clone(),
             uncounterable_players: self.snapshot.uncounterable_players.clone(),
@@ -1121,6 +1140,7 @@ impl<'a> Game<'a> {
             uncounterable_spells: countering::protected_spells(&self.snapshot),
             revealed_cards: self.snapshot.revealed_cards.clone(),
             exile_play_permissions: self.snapshot.exile_play_permissions.clone(),
+            adventure_permissions: self.snapshot.adventure_permissions.clone(),
             permanent_left_battlefield_this_turn: self
                 .snapshot
                 .state
@@ -1195,6 +1215,7 @@ impl<'a> Game<'a> {
             divided_damage_spells: vec![],
             creature_spells: vec![],
             untargeted_spells: vec![],
+            adventure_spells: BTreeMap::new(),
             lands: vec![],
         };
         for (id, object) in &self.snapshot.state.objects {
@@ -1299,12 +1320,20 @@ impl<'a> Game<'a> {
                 {
                     prompt.modal_spells.push(*id);
                 }
-                Definition::Creature { .. }
+                Definition::Creature { .. } => {
                     if self
                         .creature_cast_prompt_for_payment(actor, *id, staged)
-                        .is_ok() =>
-                {
-                    prompt.creature_spells.push(*id);
+                        .is_ok()
+                    {
+                        prompt.creature_spells.push(*id);
+                    }
+                    if self.definitions.adventure(&object.card).is_some()
+                        && let Ok(p) = self.spell_cast_prompt_for_payment(actor, *id, staged)
+                        && let Some(name) = p.adventure
+                    {
+                        prompt.untargeted_spells.push(*id);
+                        prompt.adventure_spells.insert(*id, name);
+                    }
                 }
                 Definition::Spell { .. }
                     if self

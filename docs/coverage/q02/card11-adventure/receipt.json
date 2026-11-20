@@ -1,0 +1,158 @@
+{
+  "fixture": {
+    "path": "fixtures/card11-adventure/windows.json",
+    "sha256": "05d420cd1eeaa5d358981632829d2a89672f6ad806c6d0fa289fa1b6abbd8b77"
+  },
+  "isolation": "Offline headless runs with separate build trees and the exclusive Git-common BUILD lock.",
+  "oracle": {
+    "oracle_ids": {
+      "Force of Negation": "ac2173f9-f223-440a-9231-fd98762bdc6f",
+      "Foulmire Knight // Profane Insight": "10c0f814-e302-49ff-aded-1b8d8424fd60"
+    },
+    "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "source": "data/oracle/oracle-cards-20261114220204.jsonl.gz"
+  },
+  "packet_sha256": {
+    "comparison.json": "9327b729728a78e081251c65f508fc9b9e2fbb0640a214115e57bd5c160c0121",
+    "raw.json.gz": "c4863bc22966b56e4ee6309529cb299db4706fc165b823829782c33734d5088a"
+  },
+  "project_revision": "6960121b641101a567d0cfc6e2ea660b9ef8f801",
+  "runs": {
+    "forge": {
+      "adapter_sha256": "fb59f3b175bf5d5f42d2c639fafee737b0335c126b9dd5d2e7276518b54eb8a8",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "card_sources": [
+        "9042412b2b412542c2bc8629fba7e64dd278e665acaca5733857c7933d4213e4  forge-gui/res/cardsfolder/f/foulmire_knight_profane_insight.txt",
+        "3192c07dec13fa5105b53a8d7ac367fe3970455f18b0ec981f78b5734b075b2c  forge-gui/res/cardsfolder/f/force_of_negation.txt",
+        "e590434de75aa3e39a03555d0c91788cdabe37f5fdf91ce7c1a189c79f4cade6  forge-gui/res/cardsfolder/i/island.txt",
+        "c601c10f40ccfbb4a0f2dcd797a0a9f50c1288ce12eed5372ac9fcbc9e6f7410  forge-gui/res/cardsfolder/p/ponder.txt",
+        "96a473942577dee4fffe52906874ef343a7e8d1413872334baa576066112d252  forge-gui/res/cardsfolder/s/swamp.txt"
+      ],
+      "files_sha256": {
+        "adapter.log": "03ec940e7b6eb781da18a5f451d6d07ab731f892337600bfa39a44bb8f6fd589",
+        "adapter.sha256": "9ca97c8d379d84f2f93b960be9070c84914f8504e16e79948a566f1a1c448162",
+        "archive.sha256": "25c06766993ad5a11753b05240843c89f0f9869b8bafe4fa7708eaf320f3b67e",
+        "build-lock.log": "7310384cac429edb3d09a0e16840166049b4ea8998c966ce38abf46cfd9afebe",
+        "card-sources-check.log": "3ebe756f68de8115738352c4bc6d423ef04570c4ed63b4cb4e9bca47f5258cfa",
+        "card-sources.sha256": "4d3293cfd600d937a854f5aa92f775d846182a3cc8cef81660c0e1a38171f61e",
+        "classes.sha256": "98944682c27d2fc11104765238a06acbf7aacb8984057790a35adf185e20c68a",
+        "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "input.json": "05d420cd1eeaa5d358981632829d2a89672f6ad806c6d0fa289fa1b6abbd8b77",
+        "java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+        "junit.xml": "675dbf94a5cb19f4037e03fd3359a9f06e0b158701249aef163def9435a8f040",
+        "maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+        "project.revision": "1c0b43d32e305ec10856aaa1a3240d6be24f292b32a308c5781768295d8527de",
+        "project.status": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "projection/force-counters.json": "78fe77fc7ef3ffe9c72bf02214dabe1ad20e4d27fb9cde9e2f05b8ce1de059a8",
+        "projection/resolves.json": "342f40ba39db783b06f01e900ef829bd7b97bd70bedafd6700667188ee6a5246",
+        "revision": "ed7ed56ecb0f1eb58338de7066fbc09f9c5e69398fedae3f8a569b41cfdb3586"
+      },
+      "junit": {
+        "names": [
+          "run[{\"name\":\"force-counters\",\"countered\":true}, [[\"Foulmire Knight\",\"active\",\"Hand\"],[\"Swamp\",\"active\",\"Battlefield\"],[\"Swamp\",\"active\",\"Battlefield\"],[\"Swamp\",\"active\",\"Battlefield\"],[\"Swamp\",\"active\",\"Battlefield\"],[\"Swamp\",\"active\",\"Battlefield\"],[\"Swamp\",\"active\",\"Battlefield\"],[\"Island\",\"active\",\"Library\"],[\"Force of Negation\",\"responder\",\"Hand\"],[\"Ponder\",\"responder\",\"Hand\"]]](2)",
+          "run[{\"name\":\"resolves\",\"countered\":false}, [[\"Foulmire Knight\",\"active\",\"Hand\"],[\"Swamp\",\"active\",\"Battlefield\"],[\"Swamp\",\"active\",\"Battlefield\"],[\"Swamp\",\"active\",\"Battlefield\"],[\"Swamp\",\"active\",\"Battlefield\"],[\"Swamp\",\"active\",\"Battlefield\"],[\"Swamp\",\"active\",\"Battlefield\"],[\"Island\",\"active\",\"Library\"],[\"Force of Negation\",\"responder\",\"Hand\"],[\"Ponder\",\"responder\",\"Hand\"]]](1)"
+        ],
+        "tests": 2
+      },
+      "lock": [
+        "Acquired:2026-11-20T18:32:14Z",
+        "Released:2026-11-20T18:32:53Z"
+      ],
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0"
+    },
+    "rust": {
+      "files_sha256": {
+        "build-lock.log": "b7d693c6d9823742035fc066e815c33ee196d4478469256694c8f418e91be931",
+        "build.log": "8daf96c00c738314ae382e495ca86f7e5c7395bd5277860586566502ed6b1f60",
+        "cargo.version": "592b8e1f7f709dcd433e4e4f6241fbbf25ff44631594700524c6fa0654ad3119",
+        "clippy.log": "769043a879f360d01f5c3af64d70f9e23ae4e12b99018ae27da50a2f217107da",
+        "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "input.json": "05d420cd1eeaa5d358981632829d2a89672f6ad806c6d0fa289fa1b6abbd8b77",
+        "project-source.status": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "project.revision": "1c0b43d32e305ec10856aaa1a3240d6be24f292b32a308c5781768295d8527de",
+        "project.status": "5c2a173bed588ca4064ee679295a567c70b092f84e38680d2984f3d36d4149f0",
+        "recordings/force-counters-One-human-play.json": "b66faef90587e18471f8d1ead3a9738d19a87830b9fd8c3cdfa49e3522e9fd0c",
+        "recordings/force-counters-Two-human-play.json": "30242815b6539160b516e607b5e889ef59ba892e82235e0f12f42bd8f624fd3d",
+        "recordings/resolves-One-human-play.json": "4932e86856c8c180a8d75ad0e50ed786cab91b1e2e73fdb0bb41e9b6e655aab9",
+        "recordings/resolves-Two-human-play.json": "aa4dece08ff94978a36ec71325ab472642474d930f118a765b293c56ad4ac8b0",
+        "rules-tests.log": "00114e84e77a1a5a5287b85d6d1171e0e1345e03657ba54b0e0b9ee3cc316bf0",
+        "runner-tests.log": "144641e16579086714ca5c0888e79c34384504479bae8a010dc941d19a9c997a",
+        "runner.sha256": "031062f07ac211f8f6a261234b03c72fbf9e4edd30849103c3014d34f423a8ac",
+        "rustc.version": "5ceb9590041aa7c7fac067f941fef4ba7b210666dd5d363a2fa298b490f3cd5e",
+        "steps/force-counters-One.json": "383518919bee3190e638c7674b8a46211c945b912ab14ea0220b8b5c4f82b8dc",
+        "steps/force-counters-Two.json": "383518919bee3190e638c7674b8a46211c945b912ab14ea0220b8b5c4f82b8dc",
+        "steps/resolves-One.json": "8da18ed3b50de97f934438ab1330c6bbecea78f6a8d3d95c6f08b7904728e59a",
+        "steps/resolves-Two.json": "8da18ed3b50de97f934438ab1330c6bbecea78f6a8d3d95c6f08b7904728e59a",
+        "verifier.sha256": "2a7cdc4c50e2d6d246b887795993513616b1d775213797a7ecdfbae0719dc606",
+        "verify.log": "05142d1d679fa3059844b3c097ecc595eaabbd39801c0cb18d735c8dae7e618c"
+      },
+      "lock": [
+        "Acquired:2026-11-20T19:09:46Z",
+        "Released:2026-11-20T19:18:56Z"
+      ]
+    },
+    "xmage": {
+      "adapter_sha256": "b20f05a1fadc8288a1f836bf814a56070e90ea73abdd10a9531c58f15d2c2c11",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "card_sources": [
+        "a0909f57d69fd2d7d5fbe4b8a4207f3098fd96b728d9d394793fbb2556f85ef9  Mage.Sets/src/mage/cards/f/FoulmireKnight.java",
+        "ee323202e44137232d65eb7b8b741582719ce67d5a6c86ff60441b8e0c0fa82e  Mage.Sets/src/mage/cards/f/ForceOfNegation.java",
+        "7682f3ec6801cbff3e40da9d234a2ddb06897ac512e17ddb7ace9ff9089ca6bb  Mage.Sets/src/mage/cards/p/Ponder.java",
+        "5a9765a9f49e22aa89884834780c0cd7c8e2cc8696daab1d841fd13f40c58c96  Mage/src/main/java/mage/cards/basiclands/Island.java",
+        "b292314acab07bf9e658419b7c2cebf25c9cf7fe0267792c1cdfb73d9ebd3855  Mage/src/main/java/mage/cards/basiclands/Swamp.java"
+      ],
+      "files_sha256": {
+        "adapter.log": "c9e081c102c3ecc368b2468c6f7e76c83414cea25fa29c9e904587de1eab8702",
+        "adapter.sha256": "b1deb15a36a6b1d48e6cd32c17fbaae4321733da7da68c890a33502efb839b0d",
+        "archive.sha256": "868e6880a9fb247ca1cdb54bb920d4c5a96d94f2c238e27c3199a88a6a8503f6",
+        "build-lock.log": "eaa33b20772459885996696280356e01b9d06b580c111521de4fb58900029276",
+        "card-sources-check.log": "b11cdefbe9f940f59266728b02f296c5265ba21132f8a984cd1133b4c1e578e2",
+        "card-sources.sha256": "262de19a0e10a4ed3635004d5eb6e7c9cce8e45a1819ad5d2f07d61b52ca284d",
+        "classes.sha256": "7bedd0a185ecf24bfb99c18934ca0142ab2b0721e6acbff31cfa1e3d516c2669",
+        "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "input.json": "05d420cd1eeaa5d358981632829d2a89672f6ad806c6d0fa289fa1b6abbd8b77",
+        "java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+        "junit.xml": "e0a3ecb69937029c122f4fbe37fa59bcfa9084fd219e37e754d9139fcc7a1260",
+        "maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+        "original-check.log": "090b57dc4ea4de70fee0913093c599b9db5d4c4c0c7cb887a84794c368ce43be",
+        "original.log": "c8cba6f9fd0b7d2e8db0c1366768eda89a3bfb89dfa81311d60f282440e59868",
+        "original.sha256": "24b885a1ae205b532f52e8e229b21b0e42ac37a08f54fe247f11292201515b0f",
+        "original.xml": "58636a14820e041044b39ae0d723e0fbeacd086ac28c2c3ffcb5b535470d9cb6",
+        "project.revision": "1c0b43d32e305ec10856aaa1a3240d6be24f292b32a308c5781768295d8527de",
+        "project.status": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "projection/force-counters.json": "ae92f1e3c4b1d68e76f661501f1fdd8224e58976216621db8fc64bc9869b95a0",
+        "projection/resolves.json": "9be5dba5d1593b0a7e58420cfd60e873925cd4706848ddd2c24ebc47d822551c",
+        "revision": "ee91268f9199bf59c5d2ed9a267e63cd13d6c2327def4132e4d985d50a9b6628"
+      },
+      "junit": {
+        "names": [
+          "run[force-counters]",
+          "run[resolves]"
+        ],
+        "tests": 2
+      },
+      "lock": [
+        "Acquired:2026-11-20T18:32:53Z",
+        "Released:2026-11-20T18:34:36Z"
+      ],
+      "original_junit": {
+        "names": [
+          "testCantCastTreatsToShareTwice",
+          "testCastOpponentsHandTreatsToShare",
+          "testCastTreatsToShareAndCopy",
+          "testCastTreatsToShareAndCounter",
+          "testCastTreatsToShareAndCuriousPair"
+        ],
+        "tests": 5
+      },
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+    }
+  },
+  "rust_recording_binding": {
+    "content_hash": "3c690f71b9fcbb235408ed264620f01bf99b6ac4bb323a2e16a08aa4c68ac96d",
+    "engine_source_hash": "8bfcdb190a32a6dec87f2dec5e79eabb0f2d40f704f53c753690854c64fdf67e",
+    "schema": 60
+  },
+  "rust_verifier_sha256": "738cd2355851a21be37cb70ede946fc5bfee96ce60d10dd80a93f66ccaf0765d"
+}

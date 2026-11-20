@@ -51,24 +51,37 @@ pub enum Choice {
     AbilitySource(ObjectId),
 }
 fn playable_cards(view: &View) -> impl Iterator<Item = &mtg_core::PublicObject> {
-    view.state.own_hand.iter().chain(
-        view.exile_play_permissions
+    let exiled = |card| {
+        view.state
+            .public_objects
             .iter()
-            .filter(|p| {
-                p.player == view.state.actor
-                    && view.turn.as_ref().is_some_and(|t| t.number == p.turn)
-            })
-            .filter_map(|p| {
-                view.state
-                    .public_objects
-                    .iter()
-                    .find(|o| o.id == p.card && o.zone == mtg_core::Zone::Exile)
-            }),
-    )
+            .find(|o| o.id == card && o.zone == mtg_core::Zone::Exile)
+    };
+    view.state
+        .own_hand
+        .iter()
+        .chain(
+            view.exile_play_permissions
+                .iter()
+                .filter(|p| {
+                    p.player == view.state.actor
+                        && view.turn.as_ref().is_some_and(|t| t.number == p.turn)
+                })
+                .filter_map(move |p| exiled(p.card)),
+        )
+        .chain(
+            view.adventure_permissions
+                .iter()
+                .filter(|(_, player)| **player == view.state.actor)
+                .filter_map(move |(&card, _)| exiled(card)),
+        )
+}
+fn exile_lookup_work(view: &View) -> u64 {
+    (view.exile_play_permissions.len() + view.adventure_permissions.len()) as u64
+        * view.state.public_objects.len() as u64
 }
 fn playable_lookup_work(view: &View) -> u64 {
-    view.state.own_hand.len() as u64
-        + view.exile_play_permissions.len() as u64 * view.state.public_objects.len() as u64
+    view.state.own_hand.len() as u64 + exile_lookup_work(view)
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) enum FundingMode {
@@ -400,9 +413,7 @@ impl ControlledPolicy {
                 t.active == actor && matches!(t.step, Step::PrecombatMain | Step::PostcombatMain)
             });
         let mut costs = vec![];
-        budget.spend(
-            view.exile_play_permissions.len() as u64 * view.state.public_objects.len() as u64,
-        )?;
+        budget.spend(exile_lookup_work(view))?;
         for card in playable_cards(view) {
             budget.spend(1)?;
             if legacy_only && self.staged_casts.contains(&card.card) {
@@ -448,7 +459,9 @@ impl ControlledPolicy {
                         )
                         .spell_cost(
                             &card.card,
-                            &if card.zone == mtg_core::Zone::Exile {
+                            &if card.zone == mtg_core::Zone::Exile
+                                && view.adventure_permissions.get(&card.id) != Some(&actor)
+                            {
                                 ManaCost::default()
                             } else {
                                 cost.clone()
@@ -1550,7 +1563,11 @@ impl ControlledPolicy {
                 for spell in &p.untargeted_spells {
                     budget.spend(playable_lookup_work(view))?;
                     if let Some(card) = playable_cards(view).find(|o| o.id == *spell)
-                        && self.useful_untargeted(view, &card.card, budget)?
+                        && self.useful_untargeted(
+                            view,
+                            p.adventure_spells.get(spell).unwrap_or(&card.card),
+                            budget,
+                        )?
                     {
                         return Ok(Choice::SpellCast(*spell));
                     }

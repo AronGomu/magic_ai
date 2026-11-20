@@ -150,15 +150,37 @@ pub(super) fn modifiers(defs: &Definitions, s: &Snapshot, actor: Player) -> Spel
     modifiers
 }
 
-pub(super) fn for_back_face(
+#[derive(Clone, Copy)]
+pub(super) enum AlternateCharacteristics<'a> {
+    Back(&'a str),
+    Adventure(&'a str),
+}
+
+impl<'a> AlternateCharacteristics<'a> {
+    fn name(self) -> &'a str {
+        match self {
+            Self::Back(name) | Self::Adventure(name) => name,
+        }
+    }
+
+    fn apply(self, state: &mut State, spell: ObjectId) {
+        match self {
+            Self::Back(name) => state.set_back_face(spell, name),
+            Self::Adventure(name) => state.set_adventure_spell(spell, name),
+        }
+    }
+}
+
+pub(super) fn for_alternate_characteristics(
     defs: &Definitions,
     s: &Snapshot,
     actor: Player,
     card: ObjectId,
-    name: &str,
+    face: AlternateCharacteristics<'_>,
 ) -> Result<SpellCostModifiers, Error> {
-    let modifiers = modifiers(defs, s, actor).with_named_tax(name, &named::restrictions(defs, s));
-    select_spell_type(defs, s, actor, card, Some(name), modifiers)
+    let modifiers =
+        modifiers(defs, s, actor).with_named_tax(face.name(), &named::restrictions(defs, s));
+    select_spell_type(defs, s, actor, card, Some(face), modifiers)
 }
 
 pub(super) fn for_spell(
@@ -179,7 +201,7 @@ fn select_spell_type(
     s: &Snapshot,
     actor: Player,
     spell: ObjectId,
-    back_face: Option<&str>,
+    alternate: Option<AlternateCharacteristics<'_>>,
     modifiers: SpellCostModifiers,
 ) -> Result<SpellCostModifiers, Error> {
     if modifiers.noncreature_increase == 0 {
@@ -187,8 +209,11 @@ fn select_spell_type(
     }
     let card = &s.state.objects[&spell];
     let types = if !continuous::active(defs, &s.state) {
-        back_face
-            .map_or_else(|| s.state.faces(card).definition(defs), |face| &defs[face])
+        alternate
+            .map_or_else(
+                || s.state.faces(card).definition(defs),
+                |face| &defs[face.name()],
+            )
             .card_types()
     } else if card.zone == Zone::Stack {
         continuous::types(defs, &s.state, spell)
@@ -200,8 +225,8 @@ fn select_spell_type(
             .move_object(spell, Zone::Stack)
             .map_err(|_| Error::Capacity)?;
         projected.objects.get_mut(&id).unwrap().controller = actor;
-        if let Some(face) = back_face {
-            projected.set_back_face(id, face);
+        if let Some(face) = alternate {
+            face.apply(&mut projected, id);
         }
         continuous::evaluate_state(defs, &projected)?
             .remove(&id)

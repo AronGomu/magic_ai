@@ -1,0 +1,478 @@
+{
+  "matched_impls": [
+    "rust_One",
+    "rust_Two",
+    "forge",
+    "xmage"
+  ],
+  "windows": {
+    "force-counters": {
+      "exile_cast_choices": [
+        false,
+        false
+      ],
+      "force_targets_adventure": true,
+      "payments": {
+        "adventure": [
+          0,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        "force": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "points": {
+        "adventure-departed": {
+          "exile": [
+            [
+              "Foulmire Knight"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "graveyards": [
+            [],
+            [
+              "Force of Negation"
+            ]
+          ],
+          "hands": [
+            [],
+            []
+          ],
+          "knight": {
+            "black": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 1,
+            "name": "Foulmire Knight",
+            "subtypes": [
+              "Knight",
+              "Zombie"
+            ],
+            "zone": "Exile"
+          },
+          "library_sizes": [
+            1,
+            0
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": [],
+          "swamps_tapped": 3
+        },
+        "adventure-on-stack": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Force of Negation",
+              "Ponder"
+            ]
+          ],
+          "knight": {
+            "black": true,
+            "creature": false,
+            "instant": true,
+            "mana_value": 3,
+            "name": "Profane Insight",
+            "subtypes": [
+              "Adventure"
+            ],
+            "zone": "Stack"
+          },
+          "library_sizes": [
+            1,
+            0
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": [
+            "Profane Insight"
+          ],
+          "swamps_tapped": 3
+        },
+        "final": {
+          "exile": [
+            [
+              "Foulmire Knight"
+            ],
+            [
+              "Ponder"
+            ]
+          ],
+          "graveyards": [
+            [],
+            [
+              "Force of Negation"
+            ]
+          ],
+          "hands": [
+            [],
+            []
+          ],
+          "knight": {
+            "black": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 1,
+            "name": "Foulmire Knight",
+            "subtypes": [
+              "Knight",
+              "Zombie"
+            ],
+            "zone": "Exile"
+          },
+          "library_sizes": [
+            1,
+            0
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": [],
+          "swamps_tapped": 3
+        },
+        "force-on-stack": {
+          "exile": [
+            [],
+            [
+              "Ponder"
+            ]
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            []
+          ],
+          "knight": {
+            "black": true,
+            "creature": false,
+            "instant": true,
+            "mana_value": 3,
+            "name": "Profane Insight",
+            "subtypes": [
+              "Adventure"
+            ],
+            "zone": "Stack"
+          },
+          "library_sizes": [
+            1,
+            0
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": [
+            "Profane Insight",
+            "Force of Negation"
+          ],
+          "swamps_tapped": 3
+        },
+        "setup": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [
+              "Foulmire Knight"
+            ],
+            [
+              "Force of Negation",
+              "Ponder"
+            ]
+          ],
+          "knight": {
+            "black": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 1,
+            "name": "Foulmire Knight",
+            "subtypes": [
+              "Knight",
+              "Zombie"
+            ],
+            "zone": "Hand"
+          },
+          "library_sizes": [
+            1,
+            0
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": [],
+          "swamps_tapped": 0
+        }
+      }
+    },
+    "resolves": {
+      "exile_cast_choices": [
+        true,
+        false
+      ],
+      "force_targets_adventure": true,
+      "force_targets_knight": false,
+      "payments": {
+        "adventure": [
+          0,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        "knight": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "points": {
+        "adventure-departed": {
+          "exile": [
+            [
+              "Foulmire Knight"
+            ],
+            []
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [
+              "Island"
+            ],
+            [
+              "Force of Negation",
+              "Ponder"
+            ]
+          ],
+          "knight": {
+            "black": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 1,
+            "name": "Foulmire Knight",
+            "subtypes": [
+              "Knight",
+              "Zombie"
+            ],
+            "zone": "Exile"
+          },
+          "library_sizes": [
+            0,
+            0
+          ],
+          "life": [
+            19,
+            20
+          ],
+          "stack": [],
+          "swamps_tapped": 3
+        },
+        "adventure-on-stack": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Force of Negation",
+              "Ponder"
+            ]
+          ],
+          "knight": {
+            "black": true,
+            "creature": false,
+            "instant": true,
+            "mana_value": 3,
+            "name": "Profane Insight",
+            "subtypes": [
+              "Adventure"
+            ],
+            "zone": "Stack"
+          },
+          "library_sizes": [
+            1,
+            0
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": [
+            "Profane Insight"
+          ],
+          "swamps_tapped": 3
+        },
+        "final": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [
+              "Island"
+            ],
+            [
+              "Force of Negation",
+              "Ponder"
+            ]
+          ],
+          "knight": {
+            "black": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 1,
+            "name": "Foulmire Knight",
+            "subtypes": [
+              "Knight",
+              "Zombie"
+            ],
+            "zone": "Battlefield"
+          },
+          "library_sizes": [
+            0,
+            0
+          ],
+          "life": [
+            19,
+            20
+          ],
+          "stack": [],
+          "swamps_tapped": 4
+        },
+        "knight-on-stack": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [
+              "Island"
+            ],
+            [
+              "Force of Negation",
+              "Ponder"
+            ]
+          ],
+          "knight": {
+            "black": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 1,
+            "name": "Foulmire Knight",
+            "subtypes": [
+              "Knight",
+              "Zombie"
+            ],
+            "zone": "Stack"
+          },
+          "library_sizes": [
+            0,
+            0
+          ],
+          "life": [
+            19,
+            20
+          ],
+          "stack": [
+            "Foulmire Knight"
+          ],
+          "swamps_tapped": 4
+        },
+        "setup": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyards": [
+            [],
+            []
+          ],
+          "hands": [
+            [
+              "Foulmire Knight"
+            ],
+            [
+              "Force of Negation",
+              "Ponder"
+            ]
+          ],
+          "knight": {
+            "black": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 1,
+            "name": "Foulmire Knight",
+            "subtypes": [
+              "Knight",
+              "Zombie"
+            ],
+            "zone": "Hand"
+          },
+          "library_sizes": [
+            1,
+            0
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack": [],
+          "swamps_tapped": 0
+        }
+      }
+    }
+  }
+}

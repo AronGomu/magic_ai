@@ -795,14 +795,21 @@ impl Form {
                 ];
                 for (group, ids, query) in groups {
                     for id in *ids {
+                        let query = query(*id);
+                        let label = if matches!(query, Query::SpellCast(_)) {
+                            p.adventure_spells.get(id)
+                        } else {
+                            None
+                        };
                         if ui
                             .push_id((group, id.0), |ui| {
-                                ui.button(format!("{group}: {}", name(&names, *id)))
+                                let label = label.cloned().unwrap_or_else(|| name(&names, *id));
+                                ui.button(format!("{group}: {label}"))
                             })
                             .inner
                             .clicked()
                         {
-                            return Some(Intent::Query(query(*id)));
+                            return Some(Intent::Query(query));
                         }
                     }
                 }
@@ -907,7 +914,8 @@ impl Form {
                 cast_form.finish(ui, "Cast spell", cost, action)
             }
             Prompt::CreatureCast(p) | Prompt::SpellCast(p) => {
-                ui.heading(format!("Cast {}", name(&names, p.spell)));
+                let title = p.adventure.clone().unwrap_or_else(|| name(&names, p.spell));
+                ui.heading(format!("Cast {title}"));
                 let action = if matches!(prompt, Prompt::CreatureCast(_)) {
                     Action::CastCreature {
                         spell: p.spell,

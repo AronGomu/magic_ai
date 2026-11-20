@@ -794,6 +794,7 @@ fn plan_and_move(
                 .map_err(|_| Error::Capacity)?;
         }
         s.exile_play_permissions.retain(|p| p.card != *id);
+        s.adventure_permissions.remove(id);
         s.exile_triggers_used.remove(id);
         s.tap_unready.remove(id);
         s.damage.remove(id);
