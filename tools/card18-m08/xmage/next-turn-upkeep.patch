@@ -1,0 +1,44 @@
+--- a/Mage.Sets/src/mage/cards/m/MishrasBauble.java
++++ b/Mage.Sets/src/mage/cards/m/MishrasBauble.java
+@@ -17,2 +17,4 @@
+ import mage.constants.Zone;
++import mage.game.Game;
++import mage.game.events.GameEvent;
+ import mage.target.TargetPlayer;
+@@ -32,3 +34,3 @@
+         ability.addEffect(new CreateDelayedTriggeredAbilityEffect(
+-                new AtTheBeginOfNextUpkeepDelayedTriggeredAbility(new DrawCardSourceControllerEffect(1), Duration.OneUse), false));
++                new NextTurnUpkeepDraw(), false));
+         ability.addTarget(new TargetPlayer());
+@@ -45,2 +47,31 @@
+     }
++
++    private static final class NextTurnUpkeepDraw extends AtTheBeginOfNextUpkeepDelayedTriggeredAbility {
++
++        private int creationTurn;
++
++        private NextTurnUpkeepDraw() {
++            super(new DrawCardSourceControllerEffect(1), Duration.OneUse);
++        }
++
++        private NextTurnUpkeepDraw(final NextTurnUpkeepDraw ability) {
++            super(ability);
++            this.creationTurn = ability.creationTurn;
++        }
++
++        @Override
++        public void init(Game game) {
++            creationTurn = game.getTurnNum();
++        }
++
++        @Override
++        public boolean checkTrigger(GameEvent event, Game game) {
++            return game.getTurnNum() > creationTurn;
++        }
++
++        @Override
++        public NextTurnUpkeepDraw copy() {
++            return new NextTurnUpkeepDraw(this);
++        }
++    }
+ }

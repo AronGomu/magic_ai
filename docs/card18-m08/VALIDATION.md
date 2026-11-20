@@ -1,5 +1,8 @@
 # Mishra's Bauble across extra and skipped turns and upkeeps
 
+The pristine runs below are the baseline for the [repo-local native
+corrections and regression results](CORRECTIONS.md).
+
 The [four setups](../../fixtures/card18-m08/setup.json) start with the actual
 Mishra's Bauble on the battlefield and an ordered library in each seat. The
 caster sacrifices Bauble, targets their own library, and privately sees
