@@ -80,13 +80,26 @@ replay verification. [Rust test](../../crates/mtg-runner/tests/common/cantrip_co
 - CARD04 still needs reviewed applicability or translation of the Miracle
   original and a controlled fetch or Bauble interaction around resolution.
   CARD22 still needs a reviewed Gift original disposition or
-  translation, fetch interference, and an accepted shuffle through a
-  complete seeded Session. Forge parity for the earlier joined Bauble
+  translation and fetch interference. Forge parity for the earlier joined Bauble
   sequence also remains open.
 - Both cards still need review of other applicable originals,
   production-admitted Session and worker/reopen evidence, human client
   acceptance under the focus policy, and independent review. CARD04 and
   CARD22 remain at bounded evidence and Q02 M3 remains pending.
+
+## Accepted shuffle in a complete seeded Session
+
+The stock featured 60+15 mirror completed all three games at seed 7 with
+seat One controlled by the Generalist and seat Two scripted through the
+ordinary human Session API. At game 2 decision 226 (zero-based), seat Two
+accepted Ponder's shuffle and the model recorded 46 random outcomes for
+that action. Both seat views matched the independent rules model throughout.
+Seat Two won 2–1 and the standalone `match-verify` command accepted the
+export. This is development Session evidence.
+
+The recording and log are under
+`artifacts/q02-ponder-shuffle-CdXjzU/`. The recording SHA-256 is
+`bf549611e180f9b46d35a022798a8db532fc3d23a71828f3c49a5a86bd8acbb7`.
 
 ## Reproduction
 
@@ -109,4 +122,14 @@ unset DISPLAY WAYLAND_DISPLAY WAYLAND_SOCKET XAUTHORITY DBUS_SESSION_BUS_ADDRESS
 CARGO_HOME="$run/cargo-home" CARGO_TARGET_DIR="$run/target" \
   MAGIC_CANTRIP_OUTPUT="$run/rust" MAGIC_CANTRIP_NATIVE="$run/native" \
   flock "$build_lock" cargo test --locked --offline -j 1 -p mtg-runner --test private_library
+```
+
+With the same headless environment and build lock, reproduce the Session
+evidence with a new output path:
+
+```sh
+flock "$build_lock" cargo run --locked --offline -p mtg-runner \
+  --example q02_torpor_orb -- "$run/ponder-shuffle.json" ponder-shuffle 7
+flock "$build_lock" cargo run --locked --offline -p mtg-runner \
+  -- match-verify "$run/ponder-shuffle.json"
 ```

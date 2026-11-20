@@ -1,4 +1,4 @@
-//! Drive the alternate featured match through a development Session. The
+//! Drive the featured match through a development Session. The
 //! scripted seat uses only its typed announcements and views.
 #[path = "q02_torpor_orb/drake.rs"]
 mod drake;
@@ -148,13 +148,16 @@ fn keep_cards(frame: &mtg_runner::session::Frame, fallback: &mut Action, keep: &
 fn main() {
     let mut args = std::env::args_os().skip(1);
     let output = args.next().expect("recording output path");
-    let mut drake = args
-        .next()
-        .map(|mode| drake::Script::new(mode.to_str().unwrap()));
-    let mut config: Config = serde_json::from_str(include_str!(
-        "../../../fixtures/matches/featured-izzet-alternate-sideboard.json"
-    ))
-    .unwrap();
+    let mode = args.next();
+    let mode = mode.as_ref().map(|mode| mode.to_str().unwrap());
+    let ponder_shuffle = mode == Some("ponder-shuffle");
+    let mut drake = mode.filter(|_| !ponder_shuffle).map(drake::Script::new);
+    let fixture = if ponder_shuffle {
+        include_str!("../../../fixtures/matches/featured-izzet-mirror.json")
+    } else {
+        include_str!("../../../fixtures/matches/featured-izzet-alternate-sideboard.json")
+    };
+    let mut config: Config = serde_json::from_str(fixture).unwrap();
     if let Some(drake) = &drake {
         drake.configure(&mut config);
     }
@@ -172,6 +175,7 @@ fn main() {
     // and checks that the actual bot seat follows the same bounded policy.
     let mut model = Match::development(config.setup.clone(), &defs).unwrap();
     let mut witness = None;
+    let mut shuffle_witness = None;
     while model.summary().winner.is_none() {
         if let Status::Decision { actor, control } = session.status() {
             let frame = session.observe(actor).unwrap();
@@ -205,7 +209,20 @@ fn main() {
             assert_eq!(other.game, Some(game.observe(actor.opponent())));
             assert!(frame.prompt.is_some() && other.prompt.is_none());
             let mut decision = choose_decision(&game, &mut policy, &mut budget()).unwrap();
-            if request.number > 1 && actor == Two {
+            let accept_shuffle = ponder_shuffle
+                && actor == Two
+                && shuffle_witness.is_none()
+                && matches!(
+                    frame.prompt,
+                    Some(Prompt::Resolution(ResolutionPrompt::Shuffle { .. }))
+                );
+            let random_before = game.recorded_random_outcomes().len();
+            if accept_shuffle {
+                decision.action = Action::Resolve {
+                    choice: ResolutionChoice::Shuffle { shuffle: true },
+                };
+            }
+            if !ponder_shuffle && request.number > 1 && actor == Two {
                 if let Some(drake) = &mut drake {
                     drake.retain(&frame, &mut decision.action);
                     if let Some(action) =
@@ -239,6 +256,11 @@ fn main() {
                 session.advance().unwrap();
             }
             game.act(actor, &decision.action).unwrap();
+            if accept_shuffle {
+                let consumed = game.recorded_random_outcomes().len() - random_before;
+                assert!(consumed > 0);
+                shuffle_witness = Some((request.number, decisions.len(), consumed));
+            }
             decisions.push(decision);
         }
         for actor in [One, Two] {
@@ -289,7 +311,12 @@ fn main() {
     if let Some(drake) = &drake {
         drake.verify(&recording);
     }
-    if drake.as_ref().is_none_or(drake::Script::uses_orb) {
+    if ponder_shuffle {
+        let (game, decision, consumed) = shuffle_witness.expect("no accepted Ponder shuffle");
+        println!(
+            "Ponder: game {game}, seat Two, shuffle decision {decision}, random outcomes {consumed}"
+        );
+    } else if drake.as_ref().is_none_or(drake::Script::uses_orb) {
         verify_orb(&recording, witness.expect("no post-board Torpor Orb cast"));
     }
     matches::verify(&recording, &defs).unwrap();
