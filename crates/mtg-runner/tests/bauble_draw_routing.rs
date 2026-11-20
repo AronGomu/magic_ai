@@ -219,7 +219,9 @@ impl Script<'_> {
 
     fn replacements(&mut self, branch: &Branch, turn: u32, step: Step) {
         for _ in 0..3 {
-            let actor = self.game.decision_actor().unwrap();
+            let Some(actor) = self.game.decision_actor() else {
+                return;
+            };
             let Some(prompt) = self.game.replacement_prompt(actor).unwrap() else {
                 return;
             };
@@ -392,6 +394,7 @@ impl Script<'_> {
 
 fn run(defs: &Definitions, mut setup: Setup, case_name: &str, branch: &Branch, caster: Player) {
     let opponent = caster.opponent();
+    let terminal_redirect = case_name == "redirect-empty-destination";
     if branch.empty_activator {
         setup
             .objects
@@ -496,7 +499,7 @@ fn run(defs: &Definitions, mut setup: Setup, case_name: &str, branch: &Branch, c
         "redirect-empty" | "familiar-first-decline" => &[Some(opponent)],
         "skip-empty" | "familiar-first-skip" | "thief-first" => &[None],
         "limit" => &[Some(caster), None],
-        "limit-redirect" => &[Some(opponent), None],
+        "limit-redirect" | "redirect-empty-destination" => &[Some(opponent), None],
         other => panic!("missing expectation for {other}"),
     };
     assert_eq!(script.turn().active, opponent);
@@ -515,6 +518,14 @@ fn run(defs: &Definitions, mut setup: Setup, case_name: &str, branch: &Branch, c
         script.replacements(branch, 2, Step::Upkeep);
         let drawn = drawer.map(|p| (p, if p == caster { "Island" } else { "Mountain" }));
         script.assert_draw(hands, drawn);
+        if terminal_redirect && ordinal == drawers.len() {
+            assert_eq!(script.view(caster).progress, Progress::Winner(caster));
+            assert_eq!(script.turn().step, Step::Upkeep);
+            assert!(script.view(caster).stack.is_empty());
+            assert_eq!(script.game.decision_actor(), None);
+            assert_eq!(script.view(caster).state.life, life);
+            break;
+        }
         if let Some(drawer) = drawer {
             script.select_observer_target(drawer);
             assert_eq!(script.view(caster).stack.len(), pending + 1);
@@ -541,26 +552,28 @@ fn run(defs: &Definitions, mut setup: Setup, case_name: &str, branch: &Branch, c
             script.capture(format!("after_draw_{ordinal}"));
         }
     }
-    let hands = SEATS.map(|p| script.hand(p));
-    script.pass_pair(opponent);
-    script.replacements(branch, 2, Step::Draw);
-    let natural = match case_name {
-        "limit-redirect" => None,
-        "redirect-empty" | "familiar-first-decline" => Some((opponent, "Brainstorm")),
-        _ => Some((opponent, "Mountain")),
-    };
-    script.assert_draw(hands, natural);
-    assert_eq!(script.game.trigger_target_prompt(opponent), Ok(None));
-    assert!(script.view(caster).stack.is_empty());
-    script.capture("draw_step");
-    if branch.through_turn_three {
-        script.advance_to_upkeep(3);
+    if !terminal_redirect {
         let hands = SEATS.map(|p| script.hand(p));
-        script.pass_pair(caster);
-        script.replacements(branch, 3, Step::Draw);
-        script.assert_draw(hands, Some((caster, "Ponder")));
+        script.pass_pair(opponent);
+        script.replacements(branch, 2, Step::Draw);
+        let natural = match case_name {
+            "limit-redirect" => None,
+            "redirect-empty" | "familiar-first-decline" => Some((opponent, "Brainstorm")),
+            _ => Some((opponent, "Mountain")),
+        };
+        script.assert_draw(hands, natural);
+        assert_eq!(script.game.trigger_target_prompt(opponent), Ok(None));
         assert!(script.view(caster).stack.is_empty());
-        script.capture("next_turn_draw");
+        script.capture("draw_step");
+        if branch.through_turn_three {
+            script.advance_to_upkeep(3);
+            let hands = SEATS.map(|p| script.hand(p));
+            script.pass_pair(caster);
+            script.replacements(branch, 3, Step::Draw);
+            script.assert_draw(hands, Some((caster, "Ponder")));
+            assert!(script.view(caster).stack.is_empty());
+            script.capture("next_turn_draw");
+        }
     }
 
     let case = Case {
@@ -641,5 +654,33 @@ fn printed_draw_routing_and_observers_replay_in_both_seats() {
         for caster in SEATS {
             run(&defs, fixture.setup.clone(), &case_name, &branch, caster);
         }
+    }
+}
+
+#[test]
+fn bauble_redirect_to_empty_library_loses_for_the_recipient() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let mut fixture: Fixture = serde_json::from_str(include_str!(
+        "../../../fixtures/card18-m08/draw-routing.json"
+    ))
+    .unwrap();
+    fixture
+        .setup
+        .objects
+        .retain(|object| object.card != "Brainstorm" || object.zone != Zone::Library);
+    let mut branch = fixture.cases.remove("redirect-empty").unwrap();
+    branch.objects.push(SetupObject {
+        card: BAUBLE.into(),
+        owner: fixture.setup.active,
+        zone: Zone::Battlefield,
+    });
+    for caster in SEATS {
+        run(
+            &defs,
+            fixture.setup.clone(),
+            "redirect-empty-destination",
+            &branch,
+            caster,
+        );
     }
 }
