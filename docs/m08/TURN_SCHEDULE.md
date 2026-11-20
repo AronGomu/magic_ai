@@ -46,7 +46,10 @@ The scheduler is for two players and individual turn grants. Simultaneous
 multi-player grants, effects tied to a specified future turn, additional
 beginning phases or steps outside the current upkeep, permanent effects that
 repeat skips or grant additional upkeeps, and skip-then-act effects are open.
-Native reference comparison, desktop acceptance, and whole-card
-qualification including CARD18 remain open.
+[CARD18/M08 scheduling validation](../card18-m08/VALIDATION.md) adds the
+bounded native comparison with printed Mishra's Bauble, plus Rust replay
+in both seat orientations. It retains two native differences and the Rust
+upkeep fixture limits. Desktop acceptance and whole-card qualification
+including CARD18 remain open.
 
 [Validation receipt](turn-schedule-receipt.json)

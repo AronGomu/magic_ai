@@ -44,6 +44,11 @@ Readiness remains blocked on the explicit mechanic prerequisites below and P03; 
 
 [CARD08/CARD18 validation](../../docs/card08-card18/VALIDATION.md) records the cast, copy, surveil, sacrifice, private look and delayed Consign branches. The card remains at controlled-slice status.
 
+[CARD18/M08 scheduling validation](../../docs/card18-m08/VALIDATION.md)
+records the printed Bauble across extra and skipped turns and upkeeps.
+The report retains the early XMage trigger with Paradox Haze, the missing
+Forge trigger with Eon Hub, and the Rust upkeep fixture limits.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

@@ -1,0 +1,43 @@
+{
+  "common": [
+    {"card": "Mishra's Bauble", "owner": "One", "zone": "Battlefield"},
+    {"card": "Mountain", "owner": "One", "zone": "Library"},
+    {"card": "Island", "owner": "One", "zone": "Library"},
+    {"card": "Forest", "owner": "One", "zone": "Library"},
+    {"card": "Plains", "owner": "One", "zone": "Library"},
+    {"card": "Swamp", "owner": "One", "zone": "Library"},
+    {"card": "Forest", "owner": "Two", "zone": "Library"},
+    {"card": "Mountain", "owner": "Two", "zone": "Library"},
+    {"card": "Plains", "owner": "Two", "zone": "Library"},
+    {"card": "Swamp", "owner": "Two", "zone": "Library"},
+    {"card": "Forest", "owner": "Two", "zone": "Library"},
+    {"card": "Island", "owner": "Two", "zone": "Library"},
+    {"card": "Plains", "owner": "Two", "zone": "Library"},
+    {"card": "Swamp", "owner": "Two", "zone": "Library"}
+  ],
+  "cases": {
+    "extra-upkeep": [
+      {"card": "Paradox Haze", "owner": "One", "zone": "Hand"},
+      {"card": "Island", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Battlefield"}
+    ],
+    "skipped-upkeep": [
+      {"card": "Eon Hub", "owner": "One", "zone": "Battlefield"},
+      {"card": "Disenchant", "owner": "Two", "zone": "Hand"},
+      {"card": "Island", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Plains", "owner": "Two", "zone": "Battlefield"}
+    ],
+    "extra-turn": [
+      {"card": "Time Walk", "owner": "One", "zone": "Hand"},
+      {"card": "Island", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Battlefield"}
+    ],
+    "skipped-turn": [
+      {"card": "Meditate", "owner": "Two", "zone": "Hand"},
+      {"card": "Island", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Island", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Island", "owner": "Two", "zone": "Battlefield"}
+    ]
+  }
+}
