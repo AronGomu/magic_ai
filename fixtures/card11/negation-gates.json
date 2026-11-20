@@ -1,0 +1,43 @@
+[
+  {
+    "name": "copy-cessation",
+    "objects": [
+      ["Mishra's Bauble", "active", "Hand"],
+      ["Dragon's Rage Channeler", "active", "Battlefield"],
+      ["Consign to Memory", "caster", "Hand"],
+      ["Island", "caster", "Battlefield"],
+      ["Mountain", "caster", "Battlefield"],
+      ["Force of Negation", "caster", "Hand"],
+      ["Hydroblast", "caster", "Hand"]
+    ]
+  },
+  {
+    "name": "excluded-targets",
+    "objects": [
+      ["Gilded Drake", "active", "Hand"],
+      ["Island", "active", "Battlefield"],
+      ["Island", "active", "Battlefield"],
+      ["Mishra's Bauble", "active", "Battlefield"],
+      ["Mountain", "active", "Battlefield"],
+      ["Lightning Bolt", "active", "Hand"],
+      ["Force of Negation", "caster", "Hand"],
+      ["Ponder", "caster", "Hand"]
+    ]
+  },
+  {
+    "name": "live-stack-type",
+    "objects": [
+      ["Gilded Drake", "active", "Hand"],
+      ["Abrade", "active", "Hand"],
+      ["Island", "active", "Battlefield"],
+      ["Island", "active", "Battlefield"],
+      ["Mountain", "active", "Battlefield"],
+      ["Mountain", "active", "Battlefield"],
+      ["Stack Lens", "caster", "Battlefield"],
+      ["Force of Negation", "caster", "Hand"],
+      ["Island", "caster", "Battlefield"],
+      ["Island", "caster", "Battlefield"],
+      ["Island", "caster", "Battlefield"]
+    ]
+  }
+]

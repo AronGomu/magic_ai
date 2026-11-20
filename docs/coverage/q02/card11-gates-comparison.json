@@ -1,0 +1,356 @@
+{
+  "copy-cessation": {
+    "choices": {
+      "printed_cost": "{1}{U}{U}",
+      "targets": [
+        "active/spell/Mishra's Bauble#1",
+        "caster/copy/Consign to Memory#1",
+        "caster/spell/Consign to Memory#1"
+      ],
+      "pitch_candidates": [
+        "caster/Hand/Hydroblast#1"
+      ]
+    },
+    "payment": {
+      "mode": "pitch",
+      "mana_spent": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "life_paid": 0,
+      "target": "caster/copy/Consign to Memory#1",
+      "pitched_card": "caster/Hand/Hydroblast#1"
+    },
+    "stack_by_checkpoint": {
+      "initial": [],
+      "before_cast": [
+        "active/spell/Mishra's Bauble#1",
+        "active/triggered/Dragon's Rage Channeler#1",
+        "caster/spell/Consign to Memory#1",
+        "caster/copy/Consign to Memory#1"
+      ],
+      "after_cast": [
+        "active/spell/Mishra's Bauble#1",
+        "active/triggered/Dragon's Rage Channeler#1",
+        "caster/spell/Consign to Memory#1",
+        "caster/copy/Consign to Memory#1",
+        "caster/spell/Force of Negation#1"
+      ],
+      "after_negation": [
+        "active/spell/Mishra's Bauble#1",
+        "active/triggered/Dragon's Rage Channeler#1",
+        "caster/spell/Consign to Memory#1"
+      ],
+      "after_original": [
+        "active/triggered/Dragon's Rage Channeler#1"
+      ],
+      "after_stack": []
+    },
+    "zone_transfers": {
+      "Force of Negation Hand to Stack": true,
+      "Force of Negation Stack to Graveyard": true,
+      "Hydroblast Hand to Exile": true,
+      "Mishra's Bauble Stack to Graveyard": true,
+      "Consign to Memory Stack to Graveyard": true
+    },
+    "differences": {
+      "rust-Two": [],
+      "xmage": [],
+      "forge": [
+        {
+          "path": "/checkpoints/after_cast/stack/0/card_id",
+          "actual": "active/Hand/Mishra's Bauble#1",
+          "expected": "active/Stack/Mishra's Bauble#1"
+        },
+        {
+          "path": "/checkpoints/after_cast/stack/2/card_id",
+          "actual": "caster/Hand/Consign to Memory#1",
+          "expected": "caster/Stack/Consign to Memory#1"
+        },
+        {
+          "path": "/checkpoints/after_cast/stack/3/card_id",
+          "actual": "caster/Stack/Consign to Memory#1",
+          "expected": "caster/Stack/Consign to Memory#2"
+        },
+        {
+          "path": "/checkpoints/after_cast/stack/4/card_id",
+          "actual": "caster/Hand/Force of Negation#1",
+          "expected": "caster/Stack/Force of Negation#1"
+        },
+        {
+          "path": "/checkpoints/after_negation/stack/0/card_id",
+          "actual": "active/Hand/Mishra's Bauble#1",
+          "expected": "active/Stack/Mishra's Bauble#1"
+        },
+        {
+          "path": "/checkpoints/after_negation/stack/2/card_id",
+          "actual": "caster/Hand/Consign to Memory#1",
+          "expected": "caster/Stack/Consign to Memory#1"
+        },
+        {
+          "path": "/checkpoints/before_cast/stack/0/card_id",
+          "actual": "active/Hand/Mishra's Bauble#1",
+          "expected": "active/Stack/Mishra's Bauble#1"
+        },
+        {
+          "path": "/checkpoints/before_cast/stack/2/card_id",
+          "actual": "caster/Hand/Consign to Memory#1",
+          "expected": "caster/Stack/Consign to Memory#1"
+        },
+        {
+          "path": "/checkpoints/before_cast/stack/3/card_id",
+          "actual": "caster/Stack/Consign to Memory#1",
+          "expected": "caster/Stack/Consign to Memory#2"
+        },
+        {
+          "path": "/zone_transfers/Force of Negation Hand to Stack",
+          "actual": false,
+          "expected": true
+        }
+      ]
+    }
+  },
+  "excluded-targets": {
+    "choices": {
+      "printed_cost": "{1}{U}{U}",
+      "targets": [
+        "active/spell/Lightning Bolt#1"
+      ],
+      "pitch_candidates": [
+        "caster/Hand/Ponder#1"
+      ]
+    },
+    "payment": {
+      "mode": "pitch",
+      "mana_spent": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "life_paid": 0,
+      "target": "active/spell/Lightning Bolt#1",
+      "pitched_card": "caster/Hand/Ponder#1"
+    },
+    "stack_by_checkpoint": {
+      "initial": [],
+      "before_cast": [
+        "active/spell/Gilded Drake#1",
+        "active/activated/Mishra's Bauble#1",
+        "active/spell/Lightning Bolt#1"
+      ],
+      "after_cast": [
+        "active/spell/Gilded Drake#1",
+        "active/activated/Mishra's Bauble#1",
+        "active/spell/Lightning Bolt#1",
+        "caster/spell/Force of Negation#1"
+      ],
+      "after_negation": [
+        "active/spell/Gilded Drake#1",
+        "active/activated/Mishra's Bauble#1"
+      ]
+    },
+    "zone_transfers": {
+      "Force of Negation Hand to Stack": true,
+      "Force of Negation Stack to Graveyard": true,
+      "Mishra's Bauble Battlefield to Graveyard": true,
+      "Ponder Hand to Exile": true,
+      "Lightning Bolt Stack to Exile": true
+    },
+    "differences": {
+      "rust-Two": [],
+      "xmage": [],
+      "forge": [
+        {
+          "path": "/checkpoints/after_cast/stack/0/card_id",
+          "actual": "active/Hand/Gilded Drake#1",
+          "expected": "active/Stack/Gilded Drake#1"
+        },
+        {
+          "path": "/checkpoints/after_cast/stack/2/card_id",
+          "actual": "active/Hand/Lightning Bolt#1",
+          "expected": "active/Stack/Lightning Bolt#1"
+        },
+        {
+          "path": "/checkpoints/after_cast/stack/3/card_id",
+          "actual": "caster/Hand/Force of Negation#1",
+          "expected": "caster/Stack/Force of Negation#1"
+        },
+        {
+          "path": "/checkpoints/after_negation/stack/0/card_id",
+          "actual": "active/Hand/Gilded Drake#1",
+          "expected": "active/Stack/Gilded Drake#1"
+        },
+        {
+          "path": "/checkpoints/before_cast/stack/0/card_id",
+          "actual": "active/Hand/Gilded Drake#1",
+          "expected": "active/Stack/Gilded Drake#1"
+        },
+        {
+          "path": "/checkpoints/before_cast/stack/2/card_id",
+          "actual": "active/Hand/Lightning Bolt#1",
+          "expected": "active/Stack/Lightning Bolt#1"
+        },
+        {
+          "path": "/zone_transfers/Force of Negation Hand to Stack",
+          "actual": false,
+          "expected": true
+        }
+      ]
+    }
+  },
+  "live-stack-type": {
+    "choices": {
+      "printed_cost": "{1}{U}{U}",
+      "targets": [
+        "active/spell/Gilded Drake#1"
+      ],
+      "pitch_candidates": []
+    },
+    "payment": {
+      "mode": "mana",
+      "mana_spent": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "life_paid": 0,
+      "target": "active/spell/Gilded Drake#1",
+      "pitched_card": null
+    },
+    "stack_by_checkpoint": {
+      "initial": [],
+      "before_cast": [
+        "active/spell/Gilded Drake#1"
+      ],
+      "after_cast": [
+        "active/spell/Gilded Drake#1",
+        "caster/spell/Force of Negation#1"
+      ],
+      "after_reply": [
+        "active/spell/Gilded Drake#1",
+        "caster/spell/Force of Negation#1",
+        "active/spell/Abrade#1"
+      ],
+      "after_type_change": [
+        "active/spell/Gilded Drake#1",
+        "caster/spell/Force of Negation#1"
+      ],
+      "after_negation": [
+        "active/spell/Gilded Drake#1"
+      ]
+    },
+    "zone_transfers": {
+      "Force of Negation Hand to Stack": true,
+      "Force of Negation Stack to Graveyard": true,
+      "Stack Lens Battlefield to Graveyard": true,
+      "Abrade Stack to Graveyard": true
+    },
+    "differences": {
+      "rust-Two": [],
+      "xmage": [
+        {
+          "path": "/checkpoints/after_cast/zones/1/tapped",
+          "actual": false,
+          "expected": true
+        },
+        {
+          "path": "/checkpoints/after_cast/zones/2/tapped",
+          "actual": true,
+          "expected": false
+        },
+        {
+          "path": "/checkpoints/before_cast/zones/1/tapped",
+          "actual": false,
+          "expected": true
+        },
+        {
+          "path": "/checkpoints/before_cast/zones/2/tapped",
+          "actual": true,
+          "expected": false
+        }
+      ],
+      "forge": [
+        {
+          "path": "/checkpoints/after_cast/stack/0/card_id",
+          "actual": "active/Hand/Gilded Drake#1",
+          "expected": "active/Stack/Gilded Drake#1"
+        },
+        {
+          "path": "/checkpoints/after_cast/stack/1/card_id",
+          "actual": "caster/Hand/Force of Negation#1",
+          "expected": "caster/Stack/Force of Negation#1"
+        },
+        {
+          "path": "/checkpoints/after_cast/zones/1/tapped",
+          "actual": false,
+          "expected": true
+        },
+        {
+          "path": "/checkpoints/after_cast/zones/2/tapped",
+          "actual": true,
+          "expected": false
+        },
+        {
+          "path": "/checkpoints/after_negation/stack/0/card_id",
+          "actual": "active/Hand/Gilded Drake#1",
+          "expected": "active/Stack/Gilded Drake#1"
+        },
+        {
+          "path": "/checkpoints/after_reply/stack/0/card_id",
+          "actual": "active/Hand/Gilded Drake#1",
+          "expected": "active/Stack/Gilded Drake#1"
+        },
+        {
+          "path": "/checkpoints/after_reply/stack/1/card_id",
+          "actual": "caster/Hand/Force of Negation#1",
+          "expected": "caster/Stack/Force of Negation#1"
+        },
+        {
+          "path": "/checkpoints/after_reply/stack/2/card_id",
+          "actual": "active/Hand/Abrade#1",
+          "expected": "active/Stack/Abrade#1"
+        },
+        {
+          "path": "/checkpoints/after_type_change/stack/0/card_id",
+          "actual": "active/Hand/Gilded Drake#1",
+          "expected": "active/Stack/Gilded Drake#1"
+        },
+        {
+          "path": "/checkpoints/after_type_change/stack/1/card_id",
+          "actual": "caster/Hand/Force of Negation#1",
+          "expected": "caster/Stack/Force of Negation#1"
+        },
+        {
+          "path": "/checkpoints/before_cast/stack/0/card_id",
+          "actual": "active/Hand/Gilded Drake#1",
+          "expected": "active/Stack/Gilded Drake#1"
+        },
+        {
+          "path": "/checkpoints/before_cast/zones/1/tapped",
+          "actual": false,
+          "expected": true
+        },
+        {
+          "path": "/checkpoints/before_cast/zones/2/tapped",
+          "actual": true,
+          "expected": false
+        },
+        {
+          "path": "/zone_transfers/Force of Negation Hand to Stack",
+          "actual": false,
+          "expected": true
+        }
+      ]
+    }
+  }
+}

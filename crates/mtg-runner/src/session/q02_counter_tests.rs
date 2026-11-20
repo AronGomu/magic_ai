@@ -6,6 +6,8 @@ use mtg_core::{ObjectId as Id, Zone, Zone::*};
 mod daze_windows;
 #[path = "q02_falls_tests.rs"]
 mod falls;
+#[path = "q02_negation_gates.rs"]
+mod negation_gates;
 #[path = "q02_negation_windows.rs"]
 mod negation_windows;
 #[path = "q02_replicate_divided_tests.rs"]
@@ -735,115 +737,5 @@ fn last_life_will_is_a_human_option_but_the_bot_uses_mana_or_passes() {
     assert_eq!(after.stack[0].object, target);
     assert_eq!(public(&after, PITCH, Exile), 1);
     assert!(g.game().decision_actor().is_none());
-    g.replay();
-}
-
-#[test]
-fn negation_rechecks_current_spell_type_after_the_layer_source_leaves() {
-    use continuous::{Selection, StaticEffect};
-    use layers::Change;
-
-    let mut defs = mtg_cards::turn_scenario_definitions();
-    let lens = "Stack Lens";
-    defs.insert(
-        lens.into(),
-        Definition::Artifact {
-            cost: ManaCost::default(),
-            mana_ability: None,
-            enter_triggers: vec![],
-            static_abilities: Default::default(),
-            ability: None,
-        },
-    );
-    defs.set_continuous_effects(
-        lens,
-        vec![StaticEffect {
-            selection: Selection::Matching {
-                zone: Stack,
-                card_type: Some(CardType::Creature),
-                color: None,
-                controller: None,
-            },
-            changes: vec![Change::Types {
-                add: [CardType::Artifact].into(),
-                remove: [CardType::Creature].into(),
-            }],
-        }],
-    )
-    .unwrap();
-    let a = Player::One;
-    let b = Player::Two;
-    let mut g = Fixture::new(
-        &defs,
-        "negation-spell-type-recheck",
-        a,
-        [20; 2],
-        vec![
-            object("Gilded Drake", a, Hand),
-            object("Abrade", a, Hand),
-            object("Island", a, Battlefield),
-            object("Island", a, Battlefield),
-            object("Mountain", a, Battlefield),
-            object("Mountain", a, Battlefield),
-            object(lens, b, Battlefield),
-            object(NEGATION, b, Hand),
-            object("Island", b, Battlefield),
-            object("Island", b, Battlefield),
-            object("Island", b, Battlefield),
-        ],
-    );
-    g.act(staged(
-        Action::CastCreature {
-            spell: Id(1),
-            payment: [0, 2, 0, 0, 0, 0],
-        },
-        [3, 4].map(|id| use_mana(id, Mana::Blue)).to_vec(),
-    ));
-    let drake = g.top(a);
-    g.pass();
-    assert_eq!(g.query_cast(b, Id(8)).targets, [Target::Object(drake)]);
-    // The legacy mana heuristic also reads the current type. The stack
-    // representation still remembers that the cast used CastCreature.
-    let decision = crate::choose_decision(
-        g.game(),
-        &mut mtg_policy::controlled::ControlledPolicy::new(&defs),
-        &mut WorkBudget { remaining: 10000 },
-    )
-    .unwrap();
-    assert_eq!(
-        decision.action,
-        Action::TapLand {
-            source: Id(9),
-            mana: Mana::Blue,
-        }
-    );
-    g.bot(&staged(
-        cast(8, Target::Object(drake), [0, 3, 0, 0, 0, 0]),
-        [9, 10, 11].map(|id| use_mana(id, Mana::Blue)).to_vec(),
-    ));
-    g.pass();
-    g.act(staged(
-        Action::CastMode {
-            spell: Id(2),
-            mode: 1,
-            target: Target::Object(Id(7)),
-            payment: [0, 0, 0, 2, 0, 0],
-        },
-        [5, 6].map(|id| use_mana(id, Mana::Red)).to_vec(),
-    ));
-    g.pair();
-    let after = g.view(b);
-    assert!(
-        after.characteristics[&drake]
-            .types
-            .contains(&CardType::Creature)
-    );
-    g.pair();
-    let after = g.view(b);
-    assert_eq!(after.stack[0].object, drake);
-    assert_eq!(after.stack.len(), 1);
-    assert_eq!(public(&after, "Gilded Drake", Exile), 0);
-    assert_eq!(public(&after, NEGATION, Graveyard), 1);
-    assert_eq!(after.mana[b.index()], [0; 6]);
     g.replay();
 }
