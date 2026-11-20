@@ -63,6 +63,11 @@ and delayed draw, and the failed resolution when the target gains hexproof.
 It includes strict Rust replays and pinned Forge and XMage comparisons in
 both seat orientations.
 
+[Delayed draw routing and observer evidence](../../docs/card18-m08/DRAW_ROUTING.md)
+compares printed Obstinate Familiar, Notion Thief, Spirit of the Labyrinth
+and Orcish Bowmasters around Bauble’s delayed draw in both seats. It
+retains strict decisions, native traces and the remaining draw branches.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

@@ -1,0 +1,846 @@
+{
+  "decline-One": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Island",
+        "player": "One",
+        "point": "after_draw_1"
+      },
+      {
+        "card": "Mountain",
+        "player": "Two",
+        "point": "draw_step"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "after_draw_1",
+      "after_observer_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "upkeep_start"
+    ],
+    "observer_targets": [
+      {
+        "actor": "Two",
+        "offered_players": [
+          "One",
+          "Two"
+        ],
+        "source": "Orcish Bowmasters",
+        "target": "One"
+      }
+    ],
+    "replacements": [
+      {
+        "accept": false,
+        "actor": "One",
+        "kind": "confirm",
+        "source": "Obstinate Familiar",
+        "step": "Upkeep",
+        "turn": 2
+      }
+    ]
+  },
+  "decline-Two": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Island",
+        "player": "Two",
+        "point": "after_draw_1"
+      },
+      {
+        "card": "Mountain",
+        "player": "One",
+        "point": "draw_step"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "after_draw_1",
+      "after_observer_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "upkeep_start"
+    ],
+    "observer_targets": [
+      {
+        "actor": "One",
+        "offered_players": [
+          "One",
+          "Two"
+        ],
+        "source": "Orcish Bowmasters",
+        "target": "Two"
+      }
+    ],
+    "replacements": [
+      {
+        "accept": false,
+        "actor": "Two",
+        "kind": "confirm",
+        "source": "Obstinate Familiar",
+        "step": "Upkeep",
+        "turn": 2
+      }
+    ]
+  },
+  "draw-One": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Island",
+        "player": "One",
+        "point": "after_draw_1"
+      },
+      {
+        "card": "Mountain",
+        "player": "Two",
+        "point": "draw_step"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "after_draw_1",
+      "after_observer_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "upkeep_start"
+    ],
+    "observer_targets": [
+      {
+        "actor": "Two",
+        "offered_players": [
+          "One",
+          "Two"
+        ],
+        "source": "Orcish Bowmasters",
+        "target": "One"
+      }
+    ],
+    "replacements": []
+  },
+  "draw-Two": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Island",
+        "player": "Two",
+        "point": "after_draw_1"
+      },
+      {
+        "card": "Mountain",
+        "player": "One",
+        "point": "draw_step"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "after_draw_1",
+      "after_observer_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "upkeep_start"
+    ],
+    "observer_targets": [
+      {
+        "actor": "One",
+        "offered_players": [
+          "One",
+          "Two"
+        ],
+        "source": "Orcish Bowmasters",
+        "target": "Two"
+      }
+    ],
+    "replacements": []
+  },
+  "familiar-first-decline-One": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Mountain",
+        "player": "Two",
+        "point": "after_draw_1"
+      },
+      {
+        "card": "Brainstorm",
+        "player": "Two",
+        "point": "draw_step"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "after_draw_1",
+      "after_observer_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "upkeep_start"
+    ],
+    "observer_targets": [
+      {
+        "actor": "One",
+        "offered_players": [
+          "One",
+          "Two"
+        ],
+        "source": "Orcish Bowmasters",
+        "target": "Two"
+      }
+    ],
+    "replacements": [
+      {
+        "actor": "One",
+        "kind": "order",
+        "offered": [
+          "Notion Thief",
+          "Obstinate Familiar"
+        ],
+        "selected": "Obstinate Familiar",
+        "step": "Upkeep",
+        "turn": 2
+      },
+      {
+        "accept": false,
+        "actor": "One",
+        "kind": "confirm",
+        "source": "Obstinate Familiar",
+        "step": "Upkeep",
+        "turn": 2
+      }
+    ]
+  },
+  "familiar-first-decline-Two": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Mountain",
+        "player": "One",
+        "point": "after_draw_1"
+      },
+      {
+        "card": "Brainstorm",
+        "player": "One",
+        "point": "draw_step"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "after_draw_1",
+      "after_observer_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "upkeep_start"
+    ],
+    "observer_targets": [
+      {
+        "actor": "Two",
+        "offered_players": [
+          "One",
+          "Two"
+        ],
+        "source": "Orcish Bowmasters",
+        "target": "One"
+      }
+    ],
+    "replacements": [
+      {
+        "actor": "Two",
+        "kind": "order",
+        "offered": [
+          "Notion Thief",
+          "Obstinate Familiar"
+        ],
+        "selected": "Obstinate Familiar",
+        "step": "Upkeep",
+        "turn": 2
+      },
+      {
+        "accept": false,
+        "actor": "Two",
+        "kind": "confirm",
+        "source": "Obstinate Familiar",
+        "step": "Upkeep",
+        "turn": 2
+      }
+    ]
+  },
+  "familiar-first-skip-One": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Mountain",
+        "player": "Two",
+        "point": "draw_step"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "after_draw_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "upkeep_start"
+    ],
+    "observer_targets": [],
+    "replacements": [
+      {
+        "actor": "One",
+        "kind": "order",
+        "offered": [
+          "Notion Thief",
+          "Obstinate Familiar"
+        ],
+        "selected": "Obstinate Familiar",
+        "step": "Upkeep",
+        "turn": 2
+      },
+      {
+        "accept": true,
+        "actor": "One",
+        "kind": "confirm",
+        "source": "Obstinate Familiar",
+        "step": "Upkeep",
+        "turn": 2
+      }
+    ]
+  },
+  "familiar-first-skip-Two": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Mountain",
+        "player": "One",
+        "point": "draw_step"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "after_draw_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "upkeep_start"
+    ],
+    "observer_targets": [],
+    "replacements": [
+      {
+        "actor": "Two",
+        "kind": "order",
+        "offered": [
+          "Notion Thief",
+          "Obstinate Familiar"
+        ],
+        "selected": "Obstinate Familiar",
+        "step": "Upkeep",
+        "turn": 2
+      },
+      {
+        "accept": true,
+        "actor": "Two",
+        "kind": "confirm",
+        "source": "Obstinate Familiar",
+        "step": "Upkeep",
+        "turn": 2
+      }
+    ]
+  },
+  "limit-One": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Island",
+        "player": "One",
+        "point": "after_draw_1"
+      },
+      {
+        "card": "Mountain",
+        "player": "Two",
+        "point": "draw_step"
+      },
+      {
+        "card": "Ponder",
+        "player": "One",
+        "point": "next_turn_draw"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "activation_2",
+      "after_draw_1",
+      "after_draw_2",
+      "after_observer_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "look_finished_2",
+      "next_turn_draw",
+      "upkeep_start"
+    ],
+    "observer_targets": [
+      {
+        "actor": "Two",
+        "offered_players": [
+          "One",
+          "Two"
+        ],
+        "source": "Orcish Bowmasters",
+        "target": "One"
+      }
+    ],
+    "replacements": [
+      {
+        "accept": false,
+        "actor": "One",
+        "kind": "confirm",
+        "source": "Obstinate Familiar",
+        "step": "Upkeep",
+        "turn": 2
+      },
+      {
+        "accept": false,
+        "actor": "One",
+        "kind": "confirm",
+        "source": "Obstinate Familiar",
+        "step": "Draw",
+        "turn": 3
+      }
+    ]
+  },
+  "limit-Two": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Island",
+        "player": "Two",
+        "point": "after_draw_1"
+      },
+      {
+        "card": "Mountain",
+        "player": "One",
+        "point": "draw_step"
+      },
+      {
+        "card": "Ponder",
+        "player": "Two",
+        "point": "next_turn_draw"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "activation_2",
+      "after_draw_1",
+      "after_draw_2",
+      "after_observer_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "look_finished_2",
+      "next_turn_draw",
+      "upkeep_start"
+    ],
+    "observer_targets": [
+      {
+        "actor": "One",
+        "offered_players": [
+          "One",
+          "Two"
+        ],
+        "source": "Orcish Bowmasters",
+        "target": "Two"
+      }
+    ],
+    "replacements": [
+      {
+        "accept": false,
+        "actor": "Two",
+        "kind": "confirm",
+        "source": "Obstinate Familiar",
+        "step": "Upkeep",
+        "turn": 2
+      },
+      {
+        "accept": false,
+        "actor": "Two",
+        "kind": "confirm",
+        "source": "Obstinate Familiar",
+        "step": "Draw",
+        "turn": 3
+      }
+    ]
+  },
+  "limit-redirect-One": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Mountain",
+        "player": "Two",
+        "point": "after_draw_1"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "activation_2",
+      "after_draw_1",
+      "after_draw_2",
+      "after_observer_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "look_finished_2",
+      "upkeep_start"
+    ],
+    "observer_targets": [
+      {
+        "actor": "One",
+        "offered_players": [
+          "One",
+          "Two"
+        ],
+        "source": "Orcish Bowmasters",
+        "target": "Two"
+      }
+    ],
+    "replacements": []
+  },
+  "limit-redirect-Two": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Mountain",
+        "player": "One",
+        "point": "after_draw_1"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "activation_2",
+      "after_draw_1",
+      "after_draw_2",
+      "after_observer_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "look_finished_2",
+      "upkeep_start"
+    ],
+    "observer_targets": [
+      {
+        "actor": "Two",
+        "offered_players": [
+          "One",
+          "Two"
+        ],
+        "source": "Orcish Bowmasters",
+        "target": "One"
+      }
+    ],
+    "replacements": []
+  },
+  "reciprocal-One": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Island",
+        "player": "One",
+        "point": "after_draw_1"
+      },
+      {
+        "card": "Mountain",
+        "player": "Two",
+        "point": "draw_step"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "after_draw_1",
+      "after_observer_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "upkeep_start"
+    ],
+    "observer_targets": [
+      {
+        "actor": "Two",
+        "offered_players": [
+          "One",
+          "Two"
+        ],
+        "source": "Orcish Bowmasters",
+        "target": "One"
+      }
+    ],
+    "replacements": []
+  },
+  "reciprocal-Two": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Island",
+        "player": "Two",
+        "point": "after_draw_1"
+      },
+      {
+        "card": "Mountain",
+        "player": "One",
+        "point": "draw_step"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "after_draw_1",
+      "after_observer_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "upkeep_start"
+    ],
+    "observer_targets": [
+      {
+        "actor": "One",
+        "offered_players": [
+          "One",
+          "Two"
+        ],
+        "source": "Orcish Bowmasters",
+        "target": "Two"
+      }
+    ],
+    "replacements": []
+  },
+  "redirect-empty-One": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Mountain",
+        "player": "Two",
+        "point": "after_draw_1"
+      },
+      {
+        "card": "Brainstorm",
+        "player": "Two",
+        "point": "draw_step"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "after_draw_1",
+      "after_observer_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "upkeep_start"
+    ],
+    "observer_targets": [
+      {
+        "actor": "One",
+        "offered_players": [
+          "One",
+          "Two"
+        ],
+        "source": "Orcish Bowmasters",
+        "target": "Two"
+      }
+    ],
+    "replacements": []
+  },
+  "redirect-empty-Two": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Mountain",
+        "player": "One",
+        "point": "after_draw_1"
+      },
+      {
+        "card": "Brainstorm",
+        "player": "One",
+        "point": "draw_step"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "after_draw_1",
+      "after_observer_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "upkeep_start"
+    ],
+    "observer_targets": [
+      {
+        "actor": "Two",
+        "offered_players": [
+          "One",
+          "Two"
+        ],
+        "source": "Orcish Bowmasters",
+        "target": "One"
+      }
+    ],
+    "replacements": []
+  },
+  "skip-empty-One": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Mountain",
+        "player": "Two",
+        "point": "draw_step"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "after_draw_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "upkeep_start"
+    ],
+    "observer_targets": [],
+    "replacements": [
+      {
+        "accept": true,
+        "actor": "One",
+        "kind": "confirm",
+        "source": "Obstinate Familiar",
+        "step": "Upkeep",
+        "turn": 2
+      }
+    ]
+  },
+  "skip-empty-Two": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Mountain",
+        "player": "One",
+        "point": "draw_step"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "after_draw_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "upkeep_start"
+    ],
+    "observer_targets": [],
+    "replacements": [
+      {
+        "accept": true,
+        "actor": "Two",
+        "kind": "confirm",
+        "source": "Obstinate Familiar",
+        "step": "Upkeep",
+        "turn": 2
+      }
+    ]
+  },
+  "thief-first-One": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Mountain",
+        "player": "Two",
+        "point": "draw_step"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "after_draw_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "upkeep_start"
+    ],
+    "observer_targets": [],
+    "replacements": [
+      {
+        "actor": "One",
+        "kind": "order",
+        "offered": [
+          "Notion Thief",
+          "Obstinate Familiar"
+        ],
+        "selected": "Notion Thief",
+        "step": "Upkeep",
+        "turn": 2
+      },
+      {
+        "accept": true,
+        "actor": "Two",
+        "kind": "confirm",
+        "source": "Obstinate Familiar",
+        "step": "Upkeep",
+        "turn": 2
+      },
+      {
+        "accept": false,
+        "actor": "Two",
+        "kind": "confirm",
+        "source": "Obstinate Familiar",
+        "step": "Draw",
+        "turn": 2
+      }
+    ]
+  },
+  "thief-first-Two": {
+    "differences": {},
+    "draws": [
+      {
+        "card": "Mountain",
+        "player": "One",
+        "point": "draw_step"
+      }
+    ],
+    "exact_checkpoints": [
+      "activation_1",
+      "after_draw_1",
+      "draw_step",
+      "initial",
+      "look_finished_1",
+      "upkeep_start"
+    ],
+    "observer_targets": [],
+    "replacements": [
+      {
+        "actor": "Two",
+        "kind": "order",
+        "offered": [
+          "Notion Thief",
+          "Obstinate Familiar"
+        ],
+        "selected": "Notion Thief",
+        "step": "Upkeep",
+        "turn": 2
+      },
+      {
+        "accept": true,
+        "actor": "One",
+        "kind": "confirm",
+        "source": "Obstinate Familiar",
+        "step": "Upkeep",
+        "turn": 2
+      },
+      {
+        "accept": false,
+        "actor": "One",
+        "kind": "confirm",
+        "source": "Obstinate Familiar",
+        "step": "Draw",
+        "turn": 2
+      }
+    ]
+  }
+}
