@@ -61,6 +61,7 @@ public class MagicAiTormodsCryptTest extends CardTestPlayerBase {
     private int battlefieldCounter;
     private boolean onStack;
     private boolean entered;
+    private boolean responseOnStack;
 
     public MagicAiTormodsCryptTest(String name, JsonObject spec, JsonObject window, boolean mirrored) {
         this.spec = spec;
@@ -141,6 +142,11 @@ public class MagicAiTormodsCryptTest extends CardTestPlayerBase {
             handCounter = hand.getZoneChangeCounter(game);
         }
         StackObject top = game.getStack().getFirstOrNull();
+        if (plating.equals("Response") && top instanceof Spell && top.getName().equals(PLATING)) {
+            assertTrue(result.has("activation"));
+            assertEquals(2, game.getStack().size());
+            responseOnStack = true;
+        }
         if (!onStack && top instanceof Spell && sourceId.equals(top.getSourceId())) {
             assertEquals(0, top.getStackAbility().getManaCostsToPay().getPayment().count());
             castCounter = game.getState().getZoneChangeCounter(sourceId);
@@ -217,15 +223,18 @@ public class MagicAiTormodsCryptTest extends CardTestPlayerBase {
         if (flag("leyline")) addCard(Zone.BATTLEFIELD, b, "Leyline of the Void");
         if (plating.equals("Before")) castSpell(1, PhaseStep.UPKEEP, b, PLATING);
         castSpell(1, MAIN, a, CRYPT);
-        waitStackResolved(1, MAIN);
+        waitStackResolved(1, MAIN, a);
         activateAbility(1, MAIN, a, "{T}, Sacrifice", target);
-        if (plating.equals("Response")) castSpell(1, MAIN, b, PLATING, TestPlayer.NO_TARGET, "{T}, Sacrifice");
+        if (plating.equals("Response")) {
+            castSpell(1, MAIN, b, PLATING, TestPlayer.NO_TARGET, "Exile target player's graveyard.");
+        }
         setStrictChooseMode(true);
         setStopAt(1, PhaseStep.BEGIN_COMBAT);
         execute();
 
         Game game = currentGame;
         assertTrue(result.has("activation"));
+        assertEquals(plating.equals("Response"), responseOnStack);
         assertTrue(game.getStack().isEmpty());
         assertEquals(Collections.singletonList(a.getId()), game.getState().getWatcher(TapTrace.class).controllers);
         for (Map.Entry<UUID, Integer> old : affected.entrySet()) {
