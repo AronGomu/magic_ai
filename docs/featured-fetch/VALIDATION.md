@@ -185,7 +185,6 @@ prompts and serialized replay. The [headless test log](../../artifacts/m05-searc
 covers this fixture and the existing forbidden-search and Surgical
 regressions. The [pinned finite-window comparison](search-window-native/REPORT.md)
 covers selection, decline and deep-only eligibility for all five fetches.
-Native comparisons for effects that change who searches remain open.
 
 The search-then-top regression also checks a two-card window, mandatory
 selection and a whole-library shuffle before the selected card goes on top.
@@ -213,7 +212,7 @@ original player and picks outside the permitted window, and replay the
 accepted decisions. Named exile also transfers its combined choice when
 the library search is allowed. If the library search is prohibited, the
 original caster still chooses from the hand and graveyard. Both-seat
-replay checks cover these branches. Native comparison remains open.
+replay checks cover these branches.
 
 The offscreen form also accepts the transferred prompt and submits either
 the visible Island or decline as the designated chooser. The host display and
@@ -221,3 +220,8 @@ session bus were disconnected. The [joined log](../../artifacts/m05-joined-searc
 records 17 runner tests, 12 form tests and workspace Clippy. The
 [follow-up log](../../artifacts/m05-joined-search-LLrbpD/transferred-form.log)
 records the expanded form test and scoped strict Clippy.
+
+The [transferred fetch comparison](search-transfer-native/REPORT.md) joins
+both-seat Rust replay with pinned XMage and Forge's native search-control
+paths. It covers selection, decline and deep-only eligibility for each of the
+five fetches. Search-then-top and multi-zone transfer retain their Rust scope.

@@ -62,3 +62,11 @@ plus battlefield damage-source attribution and source-specific unpreventability.
 The headless runner and desktop worker exercise the shared response. Entry-copy
 and DFC priority, general event coverage, native evidence, and card
 qualification remain open.
+
+## Transferred fetch search
+
+The [native transfer report](../../docs/featured-fetch/search-transfer-native/REPORT.md)
+records authored top-four search cases for the five featured fetches. It
+compares the private chooser, original library and destination, decline,
+and whole-library shuffle under the pinned engines. Broader transferred
+search consumers and full M05 acceptance remain open.
