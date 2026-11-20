@@ -126,6 +126,10 @@ pub enum Instruction {
         power: i16,
         toughness: i16,
     },
+    PutCountersOnSource {
+        kind: crate::CounterKind,
+        amount: u16,
+    },
     CreateToken {
         token: String,
         may_attach_source: bool,
@@ -1299,6 +1303,19 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 }
                 None
             }
+            Some(Instruction::PutCountersOnSource { kind, amount }) => {
+                if let Some(source) = s.resolving.as_ref().unwrap().spell.kind.source()
+                    && s.state
+                        .objects
+                        .get(&source)
+                        .is_some_and(|o| o.zone == Zone::Battlefield)
+                {
+                    s.state
+                        .add_permanent_counters(source, kind, amount)
+                        .map_err(|_| Error::Capacity)?;
+                }
+                None
+            }
             Some(Instruction::CreateToken {
                 token,
                 may_attach_source,
@@ -2118,7 +2135,8 @@ pub(super) fn siege_prompt(defs: &Definitions, s: &Snapshot) -> Option<SiegeCast
         return None;
     }
     let actor = r.actor();
-    let cost = spell_costs::for_name(defs, s, actor, back_face)
+    let cost = spell_costs::for_back_face(defs, s, actor, *card, back_face)
+        .ok()?
         .apply(&ManaCost::default())
         .ok()?;
     let mana_sources = mana_payment::sources(defs, s, actor);

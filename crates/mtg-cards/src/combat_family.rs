@@ -152,6 +152,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 keywords: Default::default(),
                 abilities: mtg_core::game::CreatureAbilities {
                     draw_watchers: vec![],
+                    your_turn_exile_trigger: None,
                     entry_watchers: vec![],
                     static_abilities: Default::default(),
                     enter_triggers: vec![],

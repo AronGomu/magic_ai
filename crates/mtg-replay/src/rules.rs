@@ -169,6 +169,7 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-cards/src/veil_family.rs"),
             include_str!("../../mtg-cards/src/veil_companions.rs"),
             include_str!("../../mtg-cards/src/mistrise_companions.rs"),
+            include_str!("../../mtg-cards/src/negation_companions.rs"),
             include_str!("../../mtg-cards/src/combat_family.rs"),
             include_str!("../../mtg-cards/src/damage_family.rs"),
             include_str!("../../mtg-cards/src/spells_tokens_family.rs"),

@@ -572,6 +572,8 @@ pub struct Snapshot {
     regeneration_shields: Vec<RegenerationShield>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     loyalty_used: BTreeSet<ObjectId>,
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    exile_triggers_used: BTreeSet<ObjectId>,
     /// Public cast-time colors per caster; independent of later object identity/control.
     #[serde(default)]
     cast_colors_this_turn: [BTreeSet<Color>; 2],
@@ -1040,6 +1042,7 @@ impl<'a> Game<'a> {
                 departed_damage_sources: BTreeMap::new(),
                 regeneration_shields: vec![],
                 loyalty_used: BTreeSet::new(),
+                exile_triggers_used: BTreeSet::new(),
                 battle_protectors: BTreeMap::new(),
                 targeting_grants: vec![],
                 cast_colors_this_turn: Default::default(),

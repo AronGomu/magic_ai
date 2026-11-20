@@ -30,6 +30,10 @@ fn no_required_increase(increase: &[u64; 6]) -> bool {
     *increase == [0; 6]
 }
 
+fn zero(value: &u64) -> bool {
+    *value == 0
+}
+
 /// Applicable fixed spell cost adjustments from public sources.
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SpellCostModifiers {
@@ -37,11 +41,16 @@ pub struct SpellCostModifiers {
     reduce: u64,
     #[serde(default, skip_serializing_if = "no_required_increase")]
     required_increase: [u64; 6],
+    #[serde(default, skip_serializing_if = "zero")]
+    noncreature_increase: u64,
 }
 
 impl SpellCostModifiers {
     pub(super) fn is_empty(&self) -> bool {
-        self.increase == 0 && self.reduce == 0 && !self.has_required_increase()
+        self.increase == 0
+            && self.reduce == 0
+            && !self.has_required_increase()
+            && self.noncreature_increase == 0
     }
 
     pub(super) fn generic(self, base: u64) -> Result<u16, Error> {
@@ -77,6 +86,15 @@ impl SpellCostModifiers {
         self
     }
 
+    /// Select the fixed increases that apply to the spell's announced type.
+    pub fn for_spell_type(mut self, is_creature: bool) -> Self {
+        if !is_creature {
+            self.increase = self.increase.saturating_add(self.noncreature_increase);
+        }
+        self.noncreature_increase = 0;
+        self
+    }
+
     /// Apply the observed spell cost modifiers and any matching public name taxes.
     pub fn spell_cost(
         self,
@@ -100,40 +118,47 @@ pub(super) fn modifiers(defs: &Definitions, s: &Snapshot, actor: Player) -> Spel
         let Some(abilities) = definition.static_abilities() else {
             continue;
         };
-        let mut changes = abilities
+        let mut abilities = abilities
             .iter()
-            .filter_map(|ability| match *ability {
-                StaticAbility::ModifySpellCost { player, change }
-                    if player.applies_to(actor, source.controller) =>
-                {
-                    Some(change)
+            .filter(|ability| match **ability {
+                StaticAbility::ModifySpellCost { player, .. } => {
+                    player.applies_to(actor, source.controller)
                 }
-                _ => None,
+                StaticAbility::IncreaseNoncreatureSpellCost(_) => true,
+                _ => false,
             })
             .peekable();
-        if changes.peek().is_none() || !continuous::printed_abilities(defs, &s.state, source.id) {
+        if abilities.peek().is_none() || !continuous::printed_abilities(defs, &s.state, source.id) {
             continue;
         }
-        for change in changes {
-            match change {
-                GenericCostChange::Increase(n) => modifiers.increase += u64::from(n),
-                GenericCostChange::Reduce(n) => modifiers.reduce += u64::from(n),
-                GenericCostChange::IncreaseRequired { mana, amount } => {
-                    modifiers.required_increase[mana.index()] += u64::from(amount);
+        for ability in abilities {
+            match *ability {
+                StaticAbility::IncreaseNoncreatureSpellCost(n) => {
+                    modifiers.noncreature_increase += u64::from(n);
                 }
+                StaticAbility::ModifySpellCost { change, .. } => match change {
+                    GenericCostChange::Increase(n) => modifiers.increase += u64::from(n),
+                    GenericCostChange::Reduce(n) => modifiers.reduce += u64::from(n),
+                    GenericCostChange::IncreaseRequired { mana, amount } => {
+                        modifiers.required_increase[mana.index()] += u64::from(amount);
+                    }
+                },
+                _ => unreachable!("only spell cost abilities passed the filter"),
             }
         }
     }
     modifiers
 }
 
-pub(super) fn for_name(
+pub(super) fn for_back_face(
     defs: &Definitions,
     s: &Snapshot,
     actor: Player,
+    card: ObjectId,
     name: &str,
-) -> SpellCostModifiers {
-    modifiers(defs, s, actor).with_named_tax(name, &named::restrictions(defs, s))
+) -> Result<SpellCostModifiers, Error> {
+    let modifiers = modifiers(defs, s, actor).with_named_tax(name, &named::restrictions(defs, s));
+    select_spell_type(defs, s, actor, card, Some(name), modifiers)
 }
 
 pub(super) fn for_spell(
@@ -145,5 +170,43 @@ pub(super) fn for_spell(
     let object = s.state.objects.get(&spell).ok_or(Error::Object)?;
     let current = continuous::current(defs, &s.state, spell);
     let name = current.as_ref().map_or(object.card.as_str(), |v| &v.name);
-    Ok(for_name(defs, s, actor, name))
+    let modifiers = modifiers(defs, s, actor).with_named_tax(name, &named::restrictions(defs, s));
+    select_spell_type(defs, s, actor, spell, None, modifiers)
+}
+
+fn select_spell_type(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    spell: ObjectId,
+    back_face: Option<&str>,
+    modifiers: SpellCostModifiers,
+) -> Result<SpellCostModifiers, Error> {
+    if modifiers.noncreature_increase == 0 {
+        return Ok(modifiers);
+    }
+    let card = &s.state.objects[&spell];
+    let types = if !continuous::active(defs, &s.state) {
+        back_face
+            .map_or_else(|| s.state.faces(card).definition(defs), |face| &defs[face])
+            .card_types()
+    } else if card.zone == Zone::Stack {
+        continuous::types(defs, &s.state, spell)
+    } else {
+        // Costs are locked after announcement (CR 601.2a, 601.2f).
+        // Fixed effects on the origin identity do not follow it to the stack.
+        let mut projected = s.state.clone();
+        let id = projected
+            .move_object(spell, Zone::Stack)
+            .map_err(|_| Error::Capacity)?;
+        projected.objects.get_mut(&id).unwrap().controller = actor;
+        if let Some(face) = back_face {
+            projected.set_back_face(id, face);
+        }
+        continuous::evaluate_state(defs, &projected)?
+            .remove(&id)
+            .unwrap()
+            .types
+    };
+    Ok(modifiers.for_spell_type(types.contains(&CardType::Creature)))
 }

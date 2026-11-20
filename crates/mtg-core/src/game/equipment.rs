@@ -191,6 +191,7 @@ mod tests {
                     keywords: BTreeSet::new(),
                     abilities: CreatureAbilities {
                         draw_watchers: vec![],
+                        your_turn_exile_trigger: None,
                         entry_watchers: vec![],
                         static_abilities: Default::default(),
                         enter_triggers: vec![],

@@ -102,6 +102,15 @@ The [CARD11 Mistrise Village Generalist packet](CARD11_MISTRISE_GENERALIST.md)
 covers ordinary activation and follow-up casting from both seats. It checks
 public-information selection, staged funding, and deterministic Session replay.
 
+The [CARD11 Cutter and Talent packet](card11-abilities/REPORT.md) covers the
+registered Cutter and Talent spell targets, the excluded abilities, and
+survival of the independent cast triggers.
+
+The [CARD11 printed cost and exile packet](card11-cost-exile/REPORT.md) compares
+Thalia's pitch tax and Stonebinder's Familiar with direct Force exile and
+Dauthi's replacement of an ordinary Counterspell. It also separates Rest in
+Peace's redirection of the resolving Force from Force's own exile of its target.
+
 The historical ordinary seed-17 match lives under
 `artifacts/q02-alternate-seat-two-UfKVb9`. Its recording SHA-256 is
 `97b25c5e4be854178ab6b4be9531f651dd41d0271a90f68825aef5e43bfa98fe`.
@@ -168,8 +177,9 @@ For the development match, run
   of the opening-hand candidate originals. Verify controller/owner
   divergence, relevant return or mana triggers and replacement
   continuations through ordinary decisions.
-- **CARD11.** Compare remaining registered Cutter/Talent target branches and
-  relevant pitch-color, cost and exile replacement/trigger continuations.
+- **CARD11.** Compare the remaining pitch-color controls, other cost effects,
+  and counter-event replacement and trigger interactions listed in the
+  [printed cost and exile packet](card11-cost-exile/REPORT.md#remaining-card11-checks).
   Review the retained native identity and resource differences from the stack
   targeting packet. Broader decision parity and production qualification are
   pending.

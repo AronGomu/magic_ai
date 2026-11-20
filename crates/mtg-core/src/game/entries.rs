@@ -244,11 +244,13 @@ fn commit_entries(
     zones::move_batch(defs, s, &sacrifices, Zone::Graveyard)?;
     let mut moved = Vec::with_capacity(entries.len());
     let mut entered = Vec::with_capacity(entries.len());
+    let mut exiled_card = false;
     for entry in entries {
         let chosen_name = entry.source.and_then(|id| names.get(&id)).cloned();
         if let Some(source) = entry.source
             && entry.exiled
         {
+            exiled_card |= zones::is_card_moving_to_exile(&s.state.objects[&source], Zone::Exile);
             moved.push(zones::move_entry(defs, s, source, Zone::Exile)?);
             continue;
         }
@@ -278,6 +280,9 @@ fn commit_entries(
         entered.push(id);
     }
     detect_batch(defs, s, &entered)?;
+    if exiled_card {
+        triggers::card_exiled(defs, s)?;
+    }
     Ok(moved)
 }
 

@@ -651,6 +651,14 @@ pub(super) fn move_entry(
     )?[0])
 }
 
+pub(super) fn is_card_moving_to_exile(object: &crate::Object, destination: Zone) -> bool {
+    destination == Zone::Exile
+        && object.zone != Zone::Exile
+        && !object.token
+        && !object.spell_copy
+        && !object.card_copy
+}
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum MovePurpose {
     Normal,
@@ -770,8 +778,10 @@ fn plan_and_move(
             .iter()
             .any(|&id| effect.references(Target::Object(id)))
     });
+    let mut exiled_card = false;
     for ((id, destination), counter) in &movers {
         let destination = *destination;
+        exiled_card |= is_card_moving_to_exile(&s.state.objects[id], destination);
         let fresh = s
             .state
             .move_object(*id, destination)
@@ -784,6 +794,7 @@ fn plan_and_move(
                 .map_err(|_| Error::Capacity)?;
         }
         s.exile_play_permissions.retain(|p| p.card != *id);
+        s.exile_triggers_used.remove(id);
         s.tap_unready.remove(id);
         s.damage.remove(id);
         s.deathtouch_damage.remove(id);
@@ -798,6 +809,9 @@ fn plan_and_move(
     }
     for trigger in death_triggers {
         trigger.queue(s)?;
+    }
+    if exiled_card && purpose != MovePurpose::Entry {
+        triggers::card_exiled(defs, s)?;
     }
     Ok(moved)
 }

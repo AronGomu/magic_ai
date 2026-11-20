@@ -10,6 +10,8 @@ mod falls;
 mod mistrise_originals;
 #[path = "q02_negation_abilities.rs"]
 mod negation_abilities;
+#[path = "q02_negation_cost_exile.rs"]
+mod negation_cost_exile;
 #[path = "q02_negation_gates.rs"]
 mod negation_gates;
 #[path = "q02_negation_windows.rs"]
