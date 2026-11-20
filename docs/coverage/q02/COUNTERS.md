@@ -168,8 +168,10 @@ For the development match, run
   of the opening-hand candidate originals. Verify controller/owner
   divergence, relevant return or mana triggers and replacement
   continuations through ordinary decisions.
-- **CARD11.** Compare remaining registered Cutter/Talent target branches and
-  relevant pitch-color, cost and exile replacement/trigger continuations.
+- **CARD11.** The [Cutter and Talent comparison](card11-abilities/REPORT.md)
+  covers the printed spells and excludes their Equip, Class level and
+  triggered abilities. Review the remaining pitch-color, cost and exile
+  replacement or trigger continuations.
   Review the retained native identity and resource differences from the stack
   targeting packet. Broader decision parity and production qualification are
   pending.
