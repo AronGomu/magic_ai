@@ -124,11 +124,13 @@ public class MagicAiTormodsCryptTest extends AITest {
         if (flag(window, "leyline")) addCard("Leyline of the Void", b);
         settle(game);
 
-        long handStamp = hand.getGameTimestamp();
+        assertTrue(hand.isInZone(ZoneType.Hand));
         var spell = cast(game, a, hand);
         assertEquals(spell.getPayingMana().size(), 0);
+        // Forge preserves its timestamp when a card goes onto the stack.
+        assertTrue(spell.getHostCard().isInZone(ZoneType.Stack));
+        assertFalse(a.getCardsIn(ZoneType.Hand).contains(hand));
         long castStamp = spell.getHostCard().getGameTimestamp();
-        assertNotEquals(castStamp, handStamp);
         game.getStack().resolveStack();
         settle(game);
         var source = game.getCardState(hand);

@@ -174,7 +174,7 @@ public class MagicAiTormodsCryptTest extends CardTestPlayerBase {
             assertTrue(top.getStackAbility() instanceof ActivatedAbility);
             assertNotEquals(sourceId, top.getId());
             assertEquals(a.getId(), top.getControllerId());
-            assertEquals(target.getId(), top.getFirstTarget());
+            assertEquals(target.getId(), top.getStackAbility().getFirstTarget());
             assertNull(source);
             Zone paidTo = flag("leyline") ? Zone.EXILED : Zone.GRAVEYARD;
             assertEquals(paidTo, game.getState().getZone(sourceId));
