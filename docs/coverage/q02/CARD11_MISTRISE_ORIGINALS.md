@@ -78,11 +78,11 @@ Those uses supply no Force of Negation rules assertion.
 
 The companion definitions cover the printed actions exercised by these
 originals. Spellbomb's activated abilities, Illumination's cycling and
-Narset's planeswalker subtype metadata are outside this port. The
-Generalist's strategic use of the Village activation and qualified manual
-play are still open. The existing payment and stack receipts and the
-remaining whole-card gates are recorded in the counterspell ledger.
-[Counterspell ledger](COUNTERS.md#remaining-gates)
+Narset's planeswalker subtype metadata are outside this port. A follow-up
+records strategic Generalist use of the Village activation. Qualified
+manual play and the remaining whole-card gates are tracked in the
+counterspell ledger.
+[Generalist evidence](CARD11_MISTRISE_GENERALIST.md) · [Counterspell ledger](COUNTERS.md#remaining-gates)
 
 ## Reproduction
 

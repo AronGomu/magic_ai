@@ -10,6 +10,7 @@ use mtg_policy::{
 const MAX_ACTIVATIONS: usize = 8;
 const MAX_PREVIEWS: usize = 24;
 const MAX_ANNOUNCEMENTS: usize = 4;
+const MAX_PROTECTION_SOURCES: usize = 2;
 
 pub(crate) fn priority(
     game: &Game<'_>,
@@ -19,24 +20,98 @@ pub(crate) fn priority(
     budget: &mut WorkBudget,
 ) -> Result<Choice, String> {
     let fallback = policy.choose(view, Prompt::Priority(pooled), budget)?;
-    if !policy.stages_mana() || pooled.mana_sources.is_empty() {
+    if !policy.stages_mana() {
         return Ok(fallback);
     }
     // Finish the ordinary decision before spending optional search work.
     // A typed cast choice can itself decline after inspecting legal targets.
     let fallback = crate::finish_choice(game, view, policy, fallback, budget, false)?;
-    if !matches!(
+    let ordinary = if matches!(
         fallback,
         Choice::Action(Action::TapLand { .. } | Action::Pass)
-    ) {
-        return Ok(fallback);
-    }
-
-    match priority_plan(game, view, policy, budget) {
+    ) && !pooled.mana_sources.is_empty()
+    {
+        match priority_plan(game, view, policy, budget) {
+            Ok(Some(action)) => Choice::Action(action),
+            Ok(None) => fallback,
+            Err(error) if error == WorkBudget::EXHAUSTED => fallback,
+            Err(error) => return Err(error),
+        }
+    } else {
+        fallback
+    };
+    let Choice::Action(cast) = &ordinary else {
+        return Ok(ordinary);
+    };
+    let cast = match cast {
+        Action::PayWithManaAbilities { action, .. } => action.as_ref(),
+        action => action,
+    };
+    match with_half_budget(budget, |work| {
+        protection_plan(game, view, policy, cast, work)
+    }) {
         Ok(Some(action)) => Ok(Choice::Action(action)),
-        Ok(None) => Ok(fallback),
-        Err(error) if error == WorkBudget::EXHAUSTED => Ok(fallback),
+        Ok(None) => Ok(ordinary),
+        Err(error) if error == WorkBudget::EXHAUSTED => Ok(ordinary),
         Err(error) => Err(error),
+    }
+}
+
+fn protection_plan(
+    game: &Game<'_>,
+    view: &View,
+    policy: &impl DecisionPolicy,
+    cast: &Action,
+    budget: &mut WorkBudget,
+) -> Result<Option<Action>, String> {
+    let sources = policy.next_spell_protection(view, cast, budget)?;
+    if sources.is_empty() {
+        return Ok(None);
+    }
+    let actor = view.state.actor;
+    budget.spend(1 + snapshot_size(view))?;
+    let Ok(follow_up) = game.mana_payment_prompt(actor, cast, &[]) else {
+        return Ok(None);
+    };
+    for source in sources.into_iter().take(MAX_PROTECTION_SOURCES) {
+        budget.spend(1 + view.state.public_objects.len() as u64)?;
+        let Ok(activation) = game.tap_ability_prompt_for_payment(actor, source, true) else {
+            continue;
+        };
+        let Some(reservation) = ManaReservation::new(&follow_up.cost, &activation.cost) else {
+            continue;
+        };
+        let action = Action::ActivateTapAbility {
+            source,
+            payment: [0; 6],
+        };
+        if let Some(action) = search(game, view, &action, Some(&reservation), budget)? {
+            return Ok(Some(action));
+        }
+    }
+    Ok(None)
+}
+
+struct ManaReservation {
+    total: ManaCost,
+    activation_payment: [u16; 6],
+}
+
+impl ManaReservation {
+    fn new(cast: &ManaCost, activation: &ManaCost) -> Option<Self> {
+        // An exact fixed activation payment leaves a provably payable pool
+        // for the cast. The ability goes on the stack and spends only its cost.
+        if activation.generic != 0 || activation.has_hybrid() || activation.has_phyrexian() {
+            return None;
+        }
+        let mut total = cast.clone();
+        for (required, extra) in total.required.iter_mut().zip(activation.required) {
+            *required = required.checked_add(extra)?;
+        }
+        Some(Self {
+            total,
+            activation_payment: activation.required,
+        })
     }
 }
 
@@ -144,31 +219,43 @@ fn plan(
     action: &Action,
     budget: &mut WorkBudget,
 ) -> Result<Option<Action>, String> {
+    with_half_budget(budget, |work| search(game, view, action, None, work))
+}
+
+fn with_half_budget<T>(
+    budget: &mut WorkBudget,
+    f: impl FnOnce(&mut WorkBudget) -> Result<T, String>,
+) -> Result<T, String> {
     // Keep work available for normal routing and further announcements if
     // this optional search spends its allotment without finding payment.
     let limit = budget.remaining.div_ceil(2);
     let mut work = WorkBudget { remaining: limit };
-    let result = search(game, view, action, &mut work);
+    let result = f(&mut work);
     budget.spend(limit - work.remaining)?;
     result
+}
+
+fn snapshot_size(view: &View) -> u64 {
+    view.state.public_objects.len() as u64
+        + view.stack.len() as u64
+        + view
+            .state
+            .library_sizes
+            .iter()
+            .chain(&view.state.hand_sizes)
+            .map(|&count| count as u64)
+            .sum::<u64>()
 }
 
 fn search(
     game: &Game<'_>,
     view: &View,
     action: &Action,
+    reservation: Option<&ManaReservation>,
     budget: &mut WorkBudget,
 ) -> Result<Option<Action>, String> {
     let actor = view.state.actor;
-    let snapshot_size = view.state.public_objects.len() as u64
-        + view.stack.len() as u64
-        + view
-            .state
-            .library_sizes
-            .iter()
-            .map(|&n| n as u64)
-            .sum::<u64>()
-        + view.state.hand_sizes.iter().map(|&n| n as u64).sum::<u64>();
+    let snapshot_size = snapshot_size(view);
     let mut pending = vec![Vec::new()];
     for attempt in 0..MAX_PREVIEWS {
         let Some(abilities) = pending.pop() else {
@@ -185,13 +272,15 @@ fn search(
             Err(Error::IllegalObject | Error::Payment | Error::Unsupported(_)) => continue,
             Err(error) => return Err(error.to_string()),
         };
+        let cost = reservation.map_or(&prompt.cost, |reserve| &reserve.total);
         if budget
-            .spend(if prompt.cost.has_hybrid() { 1024 } else { 6 })
+            .spend(if cost.has_hybrid() { 1024 } else { 6 })
             .is_err()
         {
             break;
         }
-        if let Some(payment) = prompt.cost.mana_payment(prompt.available) {
+        if let Some(payment) = cost.mana_payment(prompt.available) {
+            let payment = reservation.map_or(payment, |reserve| reserve.activation_payment);
             let action = action
                 .clone()
                 .with_mana_allocation(payment)
@@ -221,13 +310,12 @@ fn search(
                 .filter(usable)
                 .map(|source| u64::from(source.amount))
                 .sum::<u64>();
-        let needed = u64::from(prompt.cost.generic)
-            + prompt
-                .cost
+        let needed = u64::from(cost.generic)
+            + cost
                 .required
                 .into_iter()
-                .chain(prompt.cost.hybrid)
-                .chain(prompt.cost.phyrexian)
+                .chain(cost.hybrid)
+                .chain(cost.phyrexian)
                 .map(u64::from)
                 .sum::<u64>();
         if potential < needed {
@@ -235,8 +323,7 @@ fn search(
         }
         let mut candidates = Vec::new();
         let room = MAX_PREVIEWS - attempt - 1;
-        let missing_fixed = prompt
-            .cost
+        let missing_fixed = cost
             .required
             .iter()
             .zip(prompt.available)
@@ -244,7 +331,7 @@ fn search(
         for source in prompt.mana_sources.iter().filter(usable) {
             for &mana in &source.choices {
                 let color = mana.index();
-                if (!missing_fixed || prompt.available[color] < prompt.cost.required[color])
+                if (!missing_fixed || prompt.available[color] < cost.required[color])
                     && candidates.len() < room
                 {
                     candidates.push(ManaUse {
