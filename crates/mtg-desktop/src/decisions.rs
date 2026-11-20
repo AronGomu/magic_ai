@@ -1739,7 +1739,9 @@ impl Form {
                 let targets: Vec<_> = cards.iter().map(|c| Target::Object(c.id)).collect();
                 target(ui, &mut self.target, &targets, names);
                 self.target.and_then(|t| {
-                    if let Target::Object(id) = t {
+                    if let Target::Object(id) = t
+                        && targets.contains(&t)
+                    {
                         Some(ResolutionChoice::SearchLibrary { card: Some(id) })
                     } else {
                         None
@@ -1751,15 +1753,13 @@ impl Form {
                 ui.radio_value(&mut self.target, None, "Find no card");
                 let targets: Vec<_> = cards.iter().map(|c| Target::Object(c.id)).collect();
                 target(ui, &mut self.target, &targets, names);
-                Some(ResolutionChoice::SearchLand {
-                    card: self.target.and_then(|t| {
-                        if let Target::Object(id) = t {
-                            Some(id)
-                        } else {
-                            None
-                        }
-                    }),
-                })
+                match self.target {
+                    None => Some(ResolutionChoice::SearchLand { card: None }),
+                    Some(target @ Target::Object(id)) if targets.contains(&target) => {
+                        Some(ResolutionChoice::SearchLand { card: Some(id) })
+                    }
+                    _ => None,
+                }
             }
             ResolutionPrompt::HandToTop {
                 candidates, count, ..

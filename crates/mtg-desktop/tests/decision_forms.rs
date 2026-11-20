@@ -580,6 +580,22 @@ fn exercise_limited_fetch_form(transferred: bool) {
                     h.query_by_role_and_label(Role::RadioButton, "Ponder")
                         .is_none()
                 );
+                if selection.is_none() {
+                    use egui_kittest::kittest::NodeT;
+                    click(h, Role::RadioButton, "Island");
+                    let Prompt::Resolution(ResolutionPrompt::SearchLand { cards, .. }) =
+                        &mut h.state_mut().prompt
+                    else {
+                        panic!("expected a fetch prompt");
+                    };
+                    cards.clear();
+                    h.run();
+                    assert!(
+                        h.get_by_role_and_label(Role::Button, "Confirm choice")
+                            .accesskit_node()
+                            .is_disabled()
+                    );
+                }
                 let label = if selection.is_some() {
                     "Island"
                 } else {
