@@ -146,6 +146,9 @@ pub struct State {
     objects: BTreeMap<ObjectId, Object>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     transformed_fronts: BTreeMap<ObjectId, String>,
+    /// Represented creature card for each physical card cast as an Adventure.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    adventure_fronts: BTreeMap<ObjectId, String>,
     next_id: u64,
     life: [i32; 2],
     priority: Player,
@@ -175,6 +178,7 @@ impl Default for State {
             permanent_left_battlefield_this_turn: [false; 2],
             objects: BTreeMap::new(),
             transformed_fronts: BTreeMap::new(),
+            adventure_fronts: BTreeMap::new(),
             next_id: 1,
             life: [20, 20],
             priority: Player::One,
@@ -289,6 +293,9 @@ impl State {
             } else {
                 object.card = front;
             }
+        }
+        if let Some(front) = self.adventure_fronts.remove(&id) {
+            object.card = front;
         }
         object.zone = zone;
         object.spell_uncounterable = false;

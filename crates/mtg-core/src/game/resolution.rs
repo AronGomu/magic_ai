@@ -610,17 +610,32 @@ impl<'a> Game<'a> {
         spell: ObjectId,
         staged: bool,
     ) -> Result<CostPrompt, Error> {
-        let (cost, _) = spell_definition(self.definitions, &self.snapshot, actor, spell)?;
-        let available = self.snapshot.mana[actor.index()];
-        let cost = permissions::spell_cost(self.definitions, &self.snapshot, actor, spell, cost)?;
+        let defs = self.definitions;
+        let s = &self.snapshot;
+        let (def, adventure) = spell_definition(defs, s, actor, spell)?;
+        let printed = def.mana_cost().expect("castable spell has a cost");
+        let available = s.mana[actor.index()];
+        let cost = if let Some(name) = adventure {
+            spell_costs::for_alternate_characteristics(
+                defs,
+                s,
+                actor,
+                spell,
+                spell_costs::AlternateCharacteristics::Adventure(name),
+            )?
+            .apply(&permissions::mana_cost(s, actor, spell, printed))?
+        } else {
+            permissions::spell_cost(defs, s, actor, spell, printed)?
+        };
         if !staged && !can_pay(&cost, &available) {
             return Err(Error::Payment);
         }
         Ok(CostPrompt {
             actor,
             spell,
-            cost: cost.clone(),
+            cost,
             available,
+            adventure: adventure.map(str::to_owned),
         })
     }
     pub fn resolution_prompt(&self, actor: Player) -> Result<Option<ResolutionPrompt>, Error> {
@@ -882,37 +897,40 @@ fn spell_definition<'a>(
     s: &Snapshot,
     actor: Player,
     id: ObjectId,
-) -> Result<(&'a ManaCost, &'a [Instruction]), Error> {
+) -> Result<(&'a Definition, Option<&'a str>), Error> {
     if s.turn.is_none() {
         return Err(Error::Unsupported(
             "library effects require turn flow".into(),
         ));
     }
     let o = s.state.objects.get(&id).ok_or(Error::Object)?;
-    permissions::require_origin(s, actor, id)?;
-    match &defs[&o.card] {
-        Definition::Spell {
-            cost,
-            timing,
-            instructions,
-        } => {
+    let adventure = defs.adventure(&o.card);
+    let definition = if let Some(name) = adventure {
+        permissions::require_adventure_origin(s, actor, id)?;
+        &defs[name]
+    } else {
+        permissions::require_origin(s, actor, id)?;
+        &defs[&o.card]
+    };
+    match definition {
+        Definition::Spell { timing, .. } => {
             if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, id) {
                 return Err(Error::Timing);
             }
-            Ok((cost, instructions))
+            Ok((definition, adventure))
         }
-        Definition::Planeswalker { cost, .. }
-        | Definition::NonSiegeBattle { cost, .. }
-        | Definition::Siege { cost, .. }
-        | Definition::Enchantment { cost, .. }
-        | Definition::Class { cost, .. }
-        | Definition::Equipment { cost, .. }
-        | Definition::Fortification { cost, .. }
-        | Definition::Artifact { cost, .. } => {
-            if !turns::sorcery_timing(s, actor) && !defs[&o.card].has_flash() {
+        Definition::Planeswalker { .. }
+        | Definition::NonSiegeBattle { .. }
+        | Definition::Siege { .. }
+        | Definition::Enchantment { .. }
+        | Definition::Class { .. }
+        | Definition::Equipment { .. }
+        | Definition::Fortification { .. }
+        | Definition::Artifact { .. } => {
+            if !turns::sorcery_timing(s, actor) && !definition.has_flash() {
                 return Err(Error::Timing);
             }
-            Ok((cost, &[]))
+            Ok((definition, None))
         }
         _ => Err(Error::IllegalObject),
     }
@@ -924,30 +942,30 @@ pub(super) fn cast(
     id: ObjectId,
     payment: &[u16; 6],
 ) -> Result<(), Error> {
-    let (cost, instructions) = spell_definition(defs, s, actor, id)?;
-    let cost_choice =
-        casting::pay_cost(defs, s, actor, id, cost, None, &CastPayment::Mana(*payment))?;
-    let object = casting::move_to_stack(defs, s, actor, id)?;
+    let (definition, adventure) = spell_definition(defs, s, actor, id)?;
+    let printed = definition.mana_cost().expect("castable spell has a cost");
+    let payment = CastPayment::Mana(*payment);
+    let (object, cost_choice) = if let Some(name) = adventure {
+        let free = permissions::free(s, actor, id);
+        let cost = permissions::mana_cost(s, actor, id, printed);
+        // Announce the alternative characteristics before locking the cost.
+        let object = casting::move_to_stack(defs, s, actor, id)?;
+        s.state.set_adventure_spell(object, name);
+        casting::pay_cost(defs, s, actor, object, &cost, None, &payment)?;
+        (object, free.then_some(CastCostChoice::WithoutManaCost))
+    } else {
+        let cost_choice = casting::pay_cost(defs, s, actor, id, printed, None, &payment)?;
+        (casting::move_to_stack(defs, s, actor, id)?, cost_choice)
+    };
     s.stack.push(Spell {
         cost_choice,
         object,
         controller: actor,
-        kind: if matches!(
-            defs[&s.state.objects[&object].card],
-            Definition::Planeswalker { .. }
-                | Definition::NonSiegeBattle { .. }
-                | Definition::Siege { .. }
-                | Definition::Enchantment { .. }
-                | Definition::Class { .. }
-                | Definition::Equipment { .. }
-                | Definition::Fortification { .. }
-                | Definition::Artifact { .. }
-        ) {
-            SpellKind::Permanent
-        } else {
-            SpellKind::Instructions {
-                instructions: instructions.to_vec(),
-            }
+        kind: match definition {
+            Definition::Spell { instructions, .. } => SpellKind::Instructions {
+                instructions: instructions.clone(),
+            },
+            _ => SpellKind::Permanent,
         },
     });
     triggers::spell_cast(defs, s, actor, object)?;
@@ -1507,7 +1525,22 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 if !r.spell.kind.is_ability()
                     && !matches!(r.spell.kind, SpellKind::Creature | SpellKind::Permanent)
                 {
-                    zones::move_object(defs, s, r.spell.object, Zone::Graveyard)?;
+                    let id = r.spell.object;
+                    let object = &s.state.objects[&id];
+                    let physical_adventure = s.state.adventure_fronts.contains_key(&id);
+                    let destination = if physical_adventure
+                        || (object.spell_copy && defs.is_adventure_spell(&object.card))
+                    {
+                        Zone::Exile
+                    } else {
+                        Zone::Graveyard
+                    };
+                    let moved = zones::move_object(defs, s, id, destination)?;
+                    // CR 716.3d: resolving the Adventure grants permission to its
+                    // controller on the new exile identity. A copy has no card.
+                    if physical_adventure {
+                        s.adventure_permissions.insert(moved, r.spell.controller);
+                    }
                 }
                 state_based_actions(defs, s)?;
                 s.state.priority = s.active;
@@ -2135,10 +2168,16 @@ pub(super) fn siege_prompt(defs: &Definitions, s: &Snapshot) -> Option<SiegeCast
         return None;
     }
     let actor = r.actor();
-    let cost = spell_costs::for_back_face(defs, s, actor, *card, back_face)
-        .ok()?
-        .apply(&ManaCost::default())
-        .ok()?;
+    let cost = spell_costs::for_alternate_characteristics(
+        defs,
+        s,
+        actor,
+        *card,
+        spell_costs::AlternateCharacteristics::Back(back_face),
+    )
+    .ok()?
+    .apply(&ManaCost::default())
+    .ok()?;
     let mana_sources = mana_payment::sources(defs, s, actor);
     Some(SiegeCastPrompt {
         actor,

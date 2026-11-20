@@ -1,0 +1,18 @@
+{
+  "objects": [
+    ["Foulmire Knight", "active", "Hand"],
+    ["Swamp", "active", "Battlefield"],
+    ["Swamp", "active", "Battlefield"],
+    ["Swamp", "active", "Battlefield"],
+    ["Swamp", "active", "Battlefield"],
+    ["Swamp", "active", "Battlefield"],
+    ["Swamp", "active", "Battlefield"],
+    ["Island", "active", "Library"],
+    ["Force of Negation", "responder", "Hand"],
+    ["Ponder", "responder", "Hand"]
+  ],
+  "windows": [
+    {"name": "resolves", "countered": false},
+    {"name": "force-counters", "countered": true}
+  ]
+}

@@ -254,6 +254,126 @@ fn permission_cannot_survive_a_zone_change_or_attach_to_a_new_exile_identity() {
 }
 
 #[test]
+fn adventure_permission_follows_the_resolving_controller_and_exile_identity() {
+    let mut d = defs();
+    d.set_adventure("creature", "sorcery").unwrap();
+    let mut g = game(&d, &[("creature", B, Zone::Exile)]);
+    let original = ObjectId(1);
+    assert_eq!(g.spell_cast_prompt(A, original), Err(Error::IllegalObject));
+    // An independent permission can cast either form of an opponent's card.
+    permit(&mut g, 1);
+    assert!(g.spell_cast_prompt(A, original).unwrap().cost.is_zero());
+    g.act(
+        A,
+        &Action::CastSpell {
+            spell: original,
+            payment: [0; 6],
+        },
+    )
+    .unwrap();
+    let spell = g.snapshot.stack[0].clone();
+    assert_eq!(spell.cost_choice, Some(CastCostChoice::WithoutManaCost));
+    let view = g.observe(B);
+    assert_eq!(view.characteristics[&spell.object].name, "sorcery");
+    assert_eq!(
+        view.characteristics[&spell.object].types,
+        [CardType::Sorcery].into()
+    );
+    assert_eq!(
+        view.characteristics[&spell.object].colors,
+        [Color::Red].into()
+    );
+    assert_eq!(view.mana_values[&spell.object], 5);
+    assert!(!g.snapshot.state.objects.contains_key(&original));
+
+    stack_copy::place(
+        &d,
+        &mut g.snapshot,
+        A,
+        &spell,
+        "sorcery",
+        stack_copy::NewTargets::Keep,
+    )
+    .unwrap();
+    let copy = g.snapshot.stack[1].object;
+    assert!(
+        g.observe(A).characteristics[&copy]
+            .subtypes
+            .contains("Adventure")
+    );
+    pass(&mut g);
+    pass(&mut g);
+    assert_eq!(g.snapshot.state.life, [21, 20]);
+    assert!(g.snapshot.adventure_permissions.is_empty());
+    assert_eq!(g.snapshot.stack, [spell]);
+    assert!(!g.snapshot.state.objects.values().any(|o| o.spell_copy));
+
+    pass(&mut g);
+    pass(&mut g);
+    assert_eq!(g.snapshot.state.life, [22, 20]);
+    let (&exile, &controller) = g.snapshot.adventure_permissions.first_key_value().unwrap();
+    assert_eq!(controller, A);
+    assert_eq!(g.snapshot.state.objects[&exile].owner, B);
+    assert_eq!(g.snapshot.state.objects[&exile].card, "creature");
+    assert!(g.snapshot.exile_play_permissions.is_empty());
+    assert_eq!(g.spell_cast_prompt(A, exile), Err(Error::IllegalObject));
+    assert_eq!(
+        g.creature_cast_prompt_for_payment(A, exile, true)
+            .unwrap()
+            .cost
+            .generic,
+        5
+    );
+    assert_eq!(
+        require_origin(&g.snapshot, B, exile),
+        Err(Error::IllegalObject)
+    );
+
+    g.snapshot.turn.as_mut().unwrap().step = Step::End;
+    pass(&mut g);
+    pass(&mut g);
+    assert_eq!(g.snapshot.active, B);
+    assert_eq!(g.snapshot.adventure_permissions.get(&exile), Some(&A));
+    let fresh = zones::move_object(&d, &mut g.snapshot, exile, Zone::Exile).unwrap();
+    assert_ne!(fresh, exile);
+    assert!(g.snapshot.adventure_permissions.is_empty());
+    assert_eq!(
+        require_origin(&g.snapshot, A, fresh),
+        Err(Error::IllegalObject)
+    );
+}
+
+#[test]
+fn adventure_spell_cannot_be_prepared_as_a_standalone_card() {
+    let mut d = defs();
+    d.set_adventure("creature", "sorcery").unwrap();
+    let setup = Setup {
+        active: A,
+        life: [20; 2],
+        objects: vec![SetupObject {
+            card: "sorcery".into(),
+            owner: A,
+            zone: Zone::Hand,
+        }],
+    };
+    assert!(matches!(
+        Game::with_turns(&d, &setup),
+        Err(Error::Unsupported(_))
+    ));
+    d.remove("creature");
+    assert!(matches!(
+        Game::with_turns(
+            &d,
+            &Setup {
+                objects: vec![],
+                ..setup
+            }
+        ),
+        Err(Error::Unsupported(_))
+    ));
+}
+
+#[test]
 fn choice_requires_opponent_owned_noncopy_card_with_void_counter() {
     let d = defs();
     let mut g = game(

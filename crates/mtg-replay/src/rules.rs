@@ -3,14 +3,14 @@ use crate::hash;
 use mtg_core::{
     Player,
     game::{
-        Action, ActivationPrompt, CastPrompt, CreatureState, Definitions, Game, LegendPrompt,
-        OpeningPrompt, OpeningSetup, PriorityPrompt, Progress, ResolutionPrompt, Setup, Step,
-        TriggerPrompt, TriggerTargetPrompt, TurnPrompt, View,
+        Action, ActivationPrompt, CastPrompt, CostPrompt, CreatureState, Definitions, Game,
+        LegendPrompt, OpeningPrompt, OpeningSetup, PriorityPrompt, Progress, ResolutionPrompt,
+        Setup, Step, TriggerPrompt, TriggerTargetPrompt, TurnPrompt, View,
     },
 };
 use serde::{Deserialize, Serialize};
 
-pub const SCHEMA_VERSION: u32 = 59;
+pub const SCHEMA_VERSION: u32 = 60;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Decision {
@@ -79,6 +79,8 @@ pub struct Checkpoint {
     pub priority_prompt: Option<PriorityPrompt>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub cast_prompts: Vec<CastPrompt>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub adventure_cast_prompts: Vec<CostPrompt>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub fortify_prompts: Vec<mtg_core::game::FortifyPrompt>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -299,6 +301,19 @@ fn checkpoint(game: &Game<'_>) -> Result<Checkpoint, String> {
         })
         .transpose()?
         .unwrap_or_default();
+    let adventure_cast_prompts = priority_prompt
+        .as_ref()
+        .map(|p| {
+            p.adventure_spells
+                .keys()
+                .map(|spell| {
+                    game.spell_cast_prompt(p.actor, *spell)
+                        .map_err(|e| e.to_string())
+                })
+                .collect::<Result<Vec<_>, _>>()
+        })
+        .transpose()?
+        .unwrap_or_default();
     let fortify_prompts = priority_prompt
         .as_ref()
         .map(|p| {
@@ -346,6 +361,7 @@ fn checkpoint(game: &Game<'_>) -> Result<Checkpoint, String> {
         observations: [game.observe(Player::One), game.observe(Player::Two)],
         priority_prompt,
         cast_prompts,
+        adventure_cast_prompts,
         fortify_prompts,
         legend_prompt,
         activation_prompts,

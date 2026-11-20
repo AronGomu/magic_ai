@@ -355,6 +355,9 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
             if matches!(def, Definition::Class { .. }) {
                 subtypes.insert("Class".into());
             }
+            if o.zone == Zone::Stack && defs.is_adventure_spell(faces.effective) {
+                subtypes.insert("Adventure".into());
+            }
             subtypes.extend(o.added_subtypes.iter().cloned());
             match def {
                 Definition::TypedLand { types } | Definition::TriggeredLand { types, .. } => {

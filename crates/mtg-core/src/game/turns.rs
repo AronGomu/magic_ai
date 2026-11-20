@@ -550,6 +550,7 @@ impl Game<'_> {
             spell,
             cost: cost.clone(),
             available,
+            adventure: None,
         })
     }
 }

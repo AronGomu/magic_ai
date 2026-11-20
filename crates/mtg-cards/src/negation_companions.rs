@@ -119,6 +119,48 @@ pub fn negation_pitch_color_definitions() -> Definitions {
     defs
 }
 
+/// Printed Foulmire Knight and Profane Insight for Adventure comparisons.
+pub fn negation_adventure_definitions() -> Definitions {
+    let mut defs = crate::turn_scenario_definitions();
+    let knight = "Foulmire Knight";
+    let insight = "Profane Insight";
+    let black = ManaCost {
+        required: [0, 0, 1, 0, 0, 0],
+        ..Default::default()
+    };
+    defs.insert(
+        knight.into(),
+        Definition::Creature {
+            additional_types: Default::default(),
+            cost: black.clone(),
+            stats: Stats::Fixed {
+                power: 1,
+                toughness: 1,
+            },
+            keywords: [Keyword::Deathtouch].into(),
+            abilities: Default::default(),
+        },
+    );
+    defs.set_creature_subtypes(knight, ["Zombie".into(), "Knight".into()])
+        .unwrap();
+    defs.insert(
+        insight.into(),
+        Definition::Spell {
+            cost: ManaCost {
+                generic: 2,
+                ..black
+            },
+            timing: SpellTiming::Instant,
+            instructions: vec![
+                Instruction::Draw { count: 1 },
+                Instruction::LoseLife { amount: 1 },
+            ],
+        },
+    );
+    defs.set_adventure(knight, insight).unwrap();
+    defs
+}
+
 fn white_cost(generic: u16) -> ManaCost {
     ManaCost {
         generic,

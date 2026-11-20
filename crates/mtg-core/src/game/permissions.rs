@@ -1,5 +1,4 @@
-//! Identity-bound permission to play an exiled card until cleanup. This changes
-//! origin and mana cost, never timing, land limits, targets or additional costs.
+//! Identity-bound exile permissions. Timing and additional costs still apply.
 use super::*;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -35,10 +34,35 @@ pub(super) fn require_origin(s: &Snapshot, actor: Player, card: ObjectId) -> Res
             .map(|_| ())
             .ok_or(Error::IllegalObject);
     }
-    if (object.zone == Zone::Hand && object.owner == actor) || free(s, actor, card) {
+    if (object.zone == Zone::Exile && s.adventure_permissions.get(&card) == Some(&actor))
+        || has_cast_origin(s, actor, object)
+    {
         Ok(())
     } else {
         Err(Error::IllegalObject)
+    }
+}
+
+/// CR 716.3d grants the normal cast only. An independent permission such as
+/// Dauthi Voidwalker's may still allow either form.
+pub(super) fn require_adventure_origin(
+    s: &Snapshot,
+    actor: Player,
+    card: ObjectId,
+) -> Result<(), Error> {
+    let object = s.state.objects.get(&card).ok_or(Error::Object)?;
+    if !object.card_copy && has_cast_origin(s, actor, object) {
+        Ok(())
+    } else {
+        Err(Error::IllegalObject)
+    }
+}
+
+fn has_cast_origin(s: &Snapshot, actor: Player, object: &crate::Object) -> bool {
+    match object.zone {
+        Zone::Hand => object.owner == actor,
+        Zone::Exile => free(s, actor, object.id),
+        _ => false,
     }
 }
 
