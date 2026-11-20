@@ -56,6 +56,12 @@ exercises a fetch in response to Brainstorm and after its put-back. Pinned
 XMage and Forge match the Rust checkpoints, with Rust privacy and replay
 verified from both seats.
 
+The [original-case review](../../docs/card04-card22/ORIGINAL_CASES.md) records
+the unchanged XMage Miracle pass and the missing Rust hand-reveal and
+triggered cast dependencies. Two Forge next-play assertions also pass through
+the Rust Generalist as behavioral ports. The exact Miracle translation
+remains open.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

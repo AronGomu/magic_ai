@@ -58,6 +58,11 @@ exercises a fetch in response to Ponder and after Ponder's keep and shuffle
 branches. Pinned XMage and Forge match the Rust checkpoints, with Rust
 privacy and replay verified from both seats.
 
+The [original-case review](../../docs/card04-card22/ORIGINAL_CASES.md) records
+the unchanged XMage Gift and Eye of Ojer Taq passes, including the gift draw
+before Ponder is countered and the Eye test's turn-one cast-availability
+check. Exact Rust translations still require Gift and Craft behavior.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 
