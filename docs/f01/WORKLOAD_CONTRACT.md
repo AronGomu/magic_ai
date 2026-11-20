@@ -189,10 +189,8 @@ Reproduce from the project root with the cached toolchain and dependencies:
 The archive's offline audit reverified three Rust warm processes and 15 durable
 recordings. This audit produced zero timing samples.
 
-## Interrupted validation attempt
+## Completed Forge validation
 
-A later run retained a [pinned baseline report](../../artifacts/f01-validated-allocation-0FP5s6/pinned.xml)
-with three passing observations. Its [patched build log](../../artifacts/f01-validated-allocation-0FP5s6/patched.log)
-ends during desktop-module checks, before a patched allocation test report.
-The baseline verifies the earlier probe. Patched validation and benchmark
-eligibility remain open.
+The interrupted run later completed. The [Forge damage split receipt](FORGE_DAMAGE_SPLIT.md)
+records all six passing patched cases and three pinned baseline observations.
+The XMage response path and full-game benchmark gates remain open.
