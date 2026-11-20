@@ -138,13 +138,13 @@ fn new_zone_id(g: &Fixture<'_>, card: &str, owner: Player, zone: Zone, previous:
 fn pitch_negation(
     g: &mut Fixture<'_>,
     evidence: &mut Evidence,
-    caster: Player,
     force: u64,
     paid: (u64, &str),
     target: Id,
     legal: &[Id],
     excluded: &[Id],
 ) -> (Id, Id) {
+    let caster = g.game().decision_actor().unwrap();
     let before = g.0.inspect().unwrap();
     let prompt = g.query_cast(caster, Id(force));
     assert_eq!(
@@ -247,7 +247,6 @@ fn negation_counters_the_replicate_copy_and_the_original_resolves() {
         let (force, exiled) = pitch_negation(
             g,
             evidence,
-            caster,
             6,
             (7, HYDROBLAST),
             copy,
@@ -307,16 +306,8 @@ fn negation_excludes_an_activated_ability_and_a_creature_spell() {
         g.pass();
         stack_is(g, &[drake, ability, bolt]);
         step(g, evidence, "before_cast");
-        let (force, exiled) = pitch_negation(
-            g,
-            evidence,
-            caster,
-            7,
-            (8, PITCH),
-            bolt,
-            &[bolt],
-            &[drake, ability],
-        );
+        let (force, exiled) =
+            pitch_negation(g, evidence, 7, (8, PITCH), bolt, &[bolt], &[drake, ability]);
         stack_is(g, &[drake, ability, bolt, force]);
         step(g, evidence, "after_cast");
 
