@@ -61,6 +61,13 @@ spell. Existing counterspells cover the counter and zone move. They cannot
 establish the conditional target and draw sequence of this method.
 [Pinned rules 601.2b–c and 702.174](../../data/rules/MagicCompRules-20261106.txt) · [Rust cast decisions](../../crates/mtg-core/src/game/casting.rs) · [Native game log](originals-raw/xmage-magetest.log.gz)
 
+Gift a card also occurs in the frozen playable pool on Dawn's Truce. Its
+recipient choice and draw ordering can use the same rules implementation.
+Long River's Pull additionally needs the alternate target domain, while
+Dawn's Truce uses the promise to grant indestructible. The selected-card
+ticket remains the owner of Dawn's Truce qualification.
+[Dawn's Truce ticket](../../tickets/parallel-implementation/selected/card-37c06f89-db36-4937-9404-2b07cd22e1a6.md)
+
 ### Ponder and Eye of Ojer Taq
 
 Q01 lists this file without a method because the test refers to Ponder through a
