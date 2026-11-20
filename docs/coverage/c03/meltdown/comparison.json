@@ -1,0 +1,82 @@
+{
+  "reduced-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "reduced-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "simultaneous-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "simultaneous-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "stack-copy-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "stack-copy-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "zero-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "zero-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "c03_generator": {
+    "cards": 745,
+    "deck_gates": 20,
+    "generated_files": 846,
+    "mechanics": 8,
+    "new_cards": 712,
+    "objects": 67,
+    "qualification_granted": false,
+    "reused_card_owners": 33,
+    "tests_passed": 13,
+    "variants": 1595
+  },
+  "comparison_sha256": "18aa0e14ab998d78f342cc95c837ced0658126369d327bfa582f827f3f8d8c70",
+  "isolation": {
+    "display": "No display server or workspace opened",
+    "input": "Session commands, in-memory AccessKit, and JVM test callbacks",
+    "serial_build_lock": "$(git rev-parse --path-format=absolute --git-common-dir)/magic-ai-serial-build.lock",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ]
+  },
+  "oracle_clause": "8f323e60b0bf0049f94312bca72f6f3240c7828107ecd357fe72a19e4daa3219",
+  "oracle_definition": {
+    "cmc": 1.0,
+    "color_identity": [
+      "R"
+    ],
+    "colors": [
+      "R"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{X}{R}",
+    "name": "Meltdown",
+    "oracle_text": "Destroy each artifact with mana value X or less.",
+    "type_line": "Sorcery"
+  },
+  "oracle_definition_sha256": "2a943f20207797ebc0488d7d878208460539d16cb67fcc699bc7d3c12beb6053",
+  "oracle_id": "8fd85a54-f0c7-4e9f-a4b4-b9b513b98d95",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "2a943f20207797ebc0488d7d878208460539d16cb67fcc699bc7d3c12beb6053",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/173369d2-dc39-4bfe-a602-b47156570365"
+  },
+  "qualification_granted": false,
+  "raw_archive_sha256": "59e04f99a624b542ccd6f72bce8abad1892510471e768e9e9432c54480e065b3",
+  "references": {
+    "forge": {
+      "adapter_classes": [
+        "ba7eb10c63beb99f7e609b552fab3095bfd5cd603b92920ccc8a7e7d388b219b  ./MagicAiMeltdownTest.class"
+      ],
+      "adapter_path": "tools/meltdown/forge/MagicAiMeltdownTest.java",
+      "adapter_sha256": "7450e3709c7719b1870c66c8eef150c7d1487f910d9279e43f990c775d6ca323",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "jvm": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "lock": [
+        "Acquired:2026-11-20T21:14:18Z",
+        "Released:2026-11-20T21:14:59Z"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+        "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+        "Default locale: en, platform encoding: UTF-8",
+        "OS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\""
+      ],
+      "native_definition": "0bb314a71a0e5d4debec0ce9cd2b2010e49d7e96c3789e243f68800700eafa91  forge-gui/res/cardsfolder/m/meltdown.txt",
+      "original_search_matches": 0,
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source": "https://github.com/Card-Forge/forge",
+      "tests_passed": 8
+    },
+    "xmage": {
+      "adapter_classes": [
+        "9392280ad641eb7694ab8ffd143888ab40ef4ea4914119dd2edeb10f89a6a97b  ./MagicAiMeltdownTest$Observer.class",
+        "b657401728c04c1f3e0f2e7bf0de240faba69d9c89c9779c6b5b09137e2024ea  ./MagicAiMeltdownTest.class"
+      ],
+      "adapter_path": "tools/meltdown/xmage/MagicAiMeltdownTest.java",
+      "adapter_sha256": "42f48251a1609e9a503acbf7d8346edf5e2cc08d63077d9790e9ed274949fbe2",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "jvm": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "lock": [
+        "Acquired:2026-11-20T21:14:59Z",
+        "Released:2026-11-20T21:16:27Z"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+        "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+        "Default locale: en, platform encoding: UTF-8",
+        "OS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\""
+      ],
+      "native_definition": "093cd886eaecaea2a976acce197303721b50ce41d02d09ecbdf2774575e4b7a5  Mage.Sets/src/mage/cards/m/Meltdown.java",
+      "original_search_matches": 0,
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source": "https://github.com/magefree/mage",
+      "tests_passed": 8
+    }
+  },
+  "remaining": [
+    "Independent integration review and native comparisons for the Rust-only response, permission, and locked-cost windows",
+    "Live worker-to-desktop Meltdown decisions in both seats",
+    "Whole-card, deck admission, full-match, and campaign qualification",
+    "Seven historical runner catalogue expectations that also fail on the isolated base"
+  ],
+  "rules": {
+    "clauses": [
+      "107.3",
+      "115.1a",
+      "117.1a",
+      "202.3",
+      "307.1",
+      "400.7",
+      "601.2b",
+      "601.2f\u2013h",
+      "608.2h",
+      "614.6",
+      "701.8",
+      "702.12",
+      "704.5d\u2013e",
+      "707.2",
+      "707.10",
+      "707.12"
+    ],
+    "path": "data/rules/MagicCompRules-20261106.txt"
+  },
+  "rust": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "commands": {
+      "baseline": {
+        "command": "cargo test --locked --offline -j 2 -p mtg-runner --no-fail-fast --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier catalogue",
+        "exit": 101,
+        "failed_tests": [
+          "bowmasters_catalogue_delta_is_bounded_to_the_card_and_army_token",
+          "devour_catalogue_delta_preserves_all_previous_definitions",
+          "gust_catalogue_delta_is_five_cards_with_complete_printed_mechanics",
+          "mill_catalogue_delta_preserves_every_old_definition",
+          "pashalik_catalogue_addition_preserves_prior_content",
+          "radiation_metadata_is_the_only_catalogue_delta",
+          "supplier_catalogue_delta_preserves_all_prior_definitions"
+        ],
+        "ignored": 0,
+        "lock": [
+          "Acquired:2026-11-20T21:13:29Z",
+          "Released:2026-11-20T21:13:45Z"
+        ],
+        "passed": 0,
+        "test_binaries_sha256": {
+          "bowmasters-90494e4304da9007": "e4af2f74a710a43888f5d6eed50247505e4345ebfc6df8660aada07472b29aa9",
+          "devour-7d269b416101ff3f": "e524be686c2939b7b0da3c0970bc9f08a94f43385ff3750ec9c8a0b33d5a4a2a",
+          "gust-a2e58dc5eb10b826": "39a97ab540aadfd37b4c693c3a2d9984e223b395abe80158d55f9017d70e67e6",
+          "mill_watchers-de358bb29be4b134": "d2f08aa2582542719a93181054e82ffa2d30aa65c0ec8f58fdc89c3274672c0b",
+          "pashalik-19195c5ecd1213e9": "f7141024505d068b3c8fcdb8860e310a1b814a7958c417c3f7f4eb78168c5d9b",
+          "radiation-05be249e8c231bdf": "cbb867d557afc2cc8de4c5a217543caf53c67528f58e896f318401e1e036fa0d",
+          "supplier-a1f15e91d7238d2e": "85e9581feb8231185702c350b3fea33b724d370956c84ef4b0a9409a508a4d6c"
+        },
+        "test_log_sha256": "4987353d01d0ff91efcf20e7a7495fed440a8562f0824c14f3ed77a0d33908ff"
+      },
+      "cards": {
+        "command": "cargo test --locked --offline -j 2 -p mtg-cards --test family_registration",
+        "exit": 0,
+        "failed_tests": [],
+        "ignored": 0,
+        "lock": [
+          "Acquired:2026-11-20T21:10:55Z",
+          "Released:2026-11-20T21:10:56Z"
+        ],
+        "passed": 8,
+        "test_binaries_sha256": {
+          "family_registration-918976633cda945f": "70a002ce764f1846d05c74b982f25d53690da04a123e952b86d08ba62145e143"
+        },
+        "test_log_sha256": "6b224a52c6a1852788d80d68b0263333c83b7e9707973abc100cdfd36c52fab4"
+      },
+      "clippy": {
+        "command": "cargo clippy --locked --offline -j 2 --workspace --lib --features mtg-desktop/gui-tests -- -D warnings",
+        "exit": 0,
+        "failed_tests": [],
+        "ignored": 0,
+        "lock": [
+          "Acquired:2026-11-20T21:12:49Z",
+          "Released:2026-11-20T21:13:25Z"
+        ],
+        "passed": 0,
+        "test_binaries_sha256": {},
+        "test_log_sha256": "7c2ed9c9589a01eeef5b4c711f2aff5ef2920ea9f1140f21a7e1179db0e3af20"
+      },
+      "fmt": {
+        "command": "cargo fmt --all --check",
+        "exit": 0,
+        "failed_tests": [],
+        "ignored": 0,
+        "lock": [],
+        "passed": 0,
+        "test_binaries_sha256": {},
+        "test_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "forms": {
+        "command": "cargo test --locked --offline -j 2 -p mtg-desktop --features gui-tests --test decision_forms",
+        "exit": 0,
+        "failed_tests": [],
+        "ignored": 0,
+        "lock": [
+          "Acquired:2026-11-20T21:12:36Z",
+          "Released:2026-11-20T21:12:49Z"
+        ],
+        "passed": 15,
+        "test_binaries_sha256": {
+          "decision_forms-a60f36741fada69d": "d42b77c78264bb408604ad0837087b844aae33281abb18247d500759de5fde92"
+        },
+        "test_log_sha256": "4b8522bfebfe71fedc0ccd4d3c1ed2fa1c1cbae3995dd38fd5a40988399c0488"
+      },
+      "historical": {
+        "command": "cargo test --locked --offline -j 2 -p mtg-runner --no-fail-fast --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier catalogue",
+        "exit": 101,
+        "failed_tests": [
+          "bowmasters_catalogue_delta_is_bounded_to_the_card_and_army_token",
+          "devour_catalogue_delta_preserves_all_previous_definitions",
+          "gust_catalogue_delta_is_five_cards_with_complete_printed_mechanics",
+          "mill_catalogue_delta_preserves_every_old_definition",
+          "pashalik_catalogue_addition_preserves_prior_content",
+          "radiation_metadata_is_the_only_catalogue_delta",
+          "supplier_catalogue_delta_preserves_all_prior_definitions"
+        ],
+        "ignored": 0,
+        "lock": [
+          "Acquired:2026-11-20T21:13:26Z",
+          "Released:2026-11-20T21:13:29Z"
+        ],
+        "passed": 0,
+        "test_binaries_sha256": {
+          "bowmasters-90494e4304da9007": "bb1f81d69975edf7e1160ebf9c0030e7c17d05c5ace6353ba3b2c2cb08eaac29",
+          "devour-7d269b416101ff3f": "db248e0f00cb7fba290ca3ad6b8b71bccb2a7dd22b677dafee7f450550b855c6",
+          "gust-a2e58dc5eb10b826": "cc7a764c6a5b04bf1f35350804ea59359bb9b342e30df1ec5eefa8c089a0ad22",
+          "mill_watchers-de358bb29be4b134": "ceafe7b3a71920cb55dea91b06486b20617a12b59117f87af4906c8033cbce2b",
+          "pashalik-19195c5ecd1213e9": "6f47ca076d532b842c28e25e3bb1121717e7b2c6408241ead35354520855341a",
+          "radiation-05be249e8c231bdf": "2ba182f448474acd1e74da4ab077b99bc5fc963a5d564023ff90f3c1e26e3b8b",
+          "supplier-a1f15e91d7238d2e": "1999bcf1da9b9691b7da5e845a7f94ce701b1010a9ea1216fe996f4cd75a3462"
+        },
+        "test_log_sha256": "c173ce293c231bbefed8fa421e23bb954c916f0cd244a05b03efd75286e97da4"
+      },
+      "integrations": {
+        "command": "cargo test --locked --offline -j 2 -p mtg-runner --test decision_contract --test policy_routing --test m09_card_copy --test m09_permanent_copy --test m09_ability_copy --test graveyard_replacements",
+        "exit": 0,
+        "failed_tests": [],
+        "ignored": 0,
+        "lock": [
+          "Acquired:2026-11-20T21:12:27Z",
+          "Released:2026-11-20T21:12:36Z"
+        ],
+        "passed": 27,
+        "test_binaries_sha256": {
+          "decision_contract-6b97033eaa825ebf": "79af15dff6c21b492518a3b2bdbe2bc32f71ef5d8870e6e62a44d6e612cc466b",
+          "graveyard_replacements-08b888c0a45c23f9": "1fdd9cf69cf7295bb3a641c57bd0b9957dc8887718f54256c9a91dd0e4642848",
+          "m09_ability_copy-b659e18768341e7d": "00c064949198a20a707a41c1ef695ad3b7b97ea353ae0f7132dab6dd8af9568a",
+          "m09_card_copy-b9af86e1a24fd0b3": "ae18d052c27882aa76a7ed87d5a6086a5e56f9ceeb0022aacd65ea92469ddaba",
+          "m09_permanent_copy-ed8e2c0b13debeaa": "f6410f7195b501d7a368d731c27cf74fd46ea9a6820eb8ac3f7ded698163052c",
+          "policy_routing-84f89b0b539f19b8": "f3d53e55f7b7b17b404ad512972924193c52a6abbf1b78ea9bf32e292ccc63c7"
+        },
+        "test_log_sha256": "6f27163985e77242cf26581e8ac85bed6c200bd50f6d674d27b8660ee0bf7706"
+      },
+      "libs": {
+        "command": "cargo test --locked --offline -j 2 --workspace --lib",
+        "exit": 0,
+        "failed_tests": [],
+        "ignored": 8,
+        "lock": [
+          "Acquired:2026-11-20T21:09:34Z",
+          "Released:2026-11-20T21:10:19Z"
+        ],
+        "passed": 418,
+        "test_binaries_sha256": {
+          "mtg_cards-d5ff07cadeb3a536": "ce641ab3e35ca76a321f358a3cdddfc322c69a5da2b438bd2dfd2e65c321fcce",
+          "mtg_core-b775c07fa3f8c8c8": "3f18145d99e49827e09a5c95d34f86206e4c411590a2a6272c81c1dbe65f77bf",
+          "mtg_desktop-cbf4536565d652ee": "c2a977f47a0e6b383535cf673948256c61a32e20f4e07d3c1a21cbe55239c0c6",
+          "mtg_policy-3dfcd63fcc1e2adf": "61a863f2af0ba08099698b619d45a99b406e27b5af39b37151788684bc8024b7",
+          "mtg_replay-5dfec62e367b3d60": "78218619e9fbad1bcfaa99253c2261949cc99293f576a7dc0d32dff9944408f3",
+          "mtg_runner-f73a2baf3c5a23d7": "f0d6870c0bda815b8523259c255a34f8387e797c4b41162af091064b3b161f75"
+        },
+        "test_log_sha256": "e612f54eebd54769673c0ca72644f16b4cfebba21a40ca7f7656dfae426c1606"
+      }
+    },
+    "observations_audited": 248,
+    "passed_tests": 468,
+    "recordings": {
+      "meltdown-bot-One.json": "7af35e642d3f06ac68c2a972fde95c7a8b013f878eb2689ebadf4d7e18189f6e",
+      "meltdown-bot-Two.json": "32cf8b788257b4d8b3fdd70d78074dd88b4b7adf349d73463f777ad50069701e",
+      "meltdown-changed-characteristics-One.json": "ac6b1bd78ad16af81da5a85cc62a241c424a33004cd121a02f81b4a2902c5f8a",
+      "meltdown-changed-characteristics-Two.json": "44f8b8e02667616189eab5090982533608edc18a87304ecdf43dca64d1c6e791",
+      "meltdown-free-card-copy-One.json": "8bdc9a1a7d8fd193d9bb8177962fee5213affafb496691db82f3ddf3565b7cd6",
+      "meltdown-free-card-copy-Two.json": "2063e95955c1e59cf47a5e979980ca5e2801f4519ad7866c10df11790bdc58d1",
+      "meltdown-locked-cost-One.json": "66ecf1619a0ef286581817d18811be94fbe53e6a743848bc7a64a598dd98756b",
+      "meltdown-locked-cost-Two.json": "6bcb995821a303e7f1a16c2bf8afcf04425d680af9731049b127e9452d15e0e8",
+      "reduced-One.json": "3de53bee072edb9877a2ca873ab6ad1e83a4aeb5a993020fafee8e2dd015d138",
+      "reduced-Two.json": "9d1615b69065d032a0577c08035260ed20365157d0059975af10d5d9e70a40b3",
+      "simultaneous-One.json": "1a841337571f23aed58abf12aaf49e4edb9848876681a89137839902d8313eaf",
+      "simultaneous-Two.json": "527e520dcbe7e461bad74ff5668d3c2295e9b957928fb2386f6d1a1390b94504",
+      "stack-copy-One.json": "649ad9da3519a634c74adef93c136cb23408dc9ae201c6eb585255e257bf0113",
+      "stack-copy-Two.json": "57d4df64a21fd27779aed19116e92e089270ab5f6598219c6caf357a3b3b7db3",
+      "zero-One.json": "931a3c72e68399e553e0dde623f57fe3a58cec2814cd2e686793dfaa4e1d7a9c",
+      "zero-Two.json": "19b41f3bf3f3b89ebf89f2e44f8281a722ec46b8bad7bece894939246bda5a01"
+    },
+    "replay_engine_source_hash": "79674f354b36a9291fae4ff73c84011cb47469e23261fc8702f50f321b2a852d",
+    "replay_schema": 60,
+    "rustc": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ]
+  },
+  "schema": 1,
+  "source": {
+    "a01_generated_block_matches_sha256": "22beb68a51a914e08ba6c6fb0e631ceedeae76e97c81cb6d8d48f791639a8988",
+    "base": "6e4cbbbcd0ea0a92b1ddbdc0eb19f3d61bf86ab6",
+    "native_adapter_tested_revision": "e3b51dbf8f4c0d7a0ca3bd89ae3ec4034857d77f",
+    "native_adapter_tested_tree": "3e0da1468dffcfe1e87946cc476d951250133a5d",
+    "pinned_files": {
+      "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+      "crates/mtg-desktop/tests/decision_forms.rs": "1245fe1d97976d90709e102fb5868d4c45b76de01f05743ee0703449912a45a3",
+      "crates/mtg-runner/src/session/meltdown_tests.rs": "483df0f793d81e5f12dcec0a57057dbdda9f99ed5ed85d3ae31986552e184af0",
+      "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+      "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+      "docs/TEST_FOCUS_POLICY.md": "6cf3d0780991f04245a79d79ffa92f09088e029f62f7121d95fa2ada1cd68d15",
+      "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+      "fixtures/meltdown/windows.json": "4ff251d20eaeb1f22fdcb7d874ffc3e5de07cf5b1bc6b7a5cd004b90dbb0ebab",
+      "tickets/parallel-implementation/selected/card-8fd85a54-f0c7-4e9f-a4b4-b9b513b98d95.md": "9080b1fd86cc7d435a6e0e361fc590ba01dfca4f8ada6f8b6e76594fe46a3582",
+      "tools/meltdown/compare.py": "05f6332c464480b17b30148d09724b1db9aba02e95b0b0113a037d270ceecb69",
+      "tools/meltdown/run-native.sh": "17ad532cb469f1ed7090b5494fd022b53dfca093f021c8b72a3f5c942771aba5"
+    },
+    "runtime_rules_and_authored_windows_equal_across_tested_revisions": true,
+    "rust_tested_revision": "0fd4a75b23a23d8b914335d3d34c97ba6d4c6552",
+    "rust_tested_tree": "47505924bd2bec5a08ce25d2c2663083ab6083f6"
+  }
+}
