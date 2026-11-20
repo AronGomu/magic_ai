@@ -1,0 +1,265 @@
+{
+  "scope": "CARD18 terminal draw loss from two simultaneous Mishra's Bauble triggers, mirrored across both physical seats in Rust, Forge and XMage",
+  "baseline_commit": "9c963dde94d6e533fae1c61e1ab77d07ccfce642",
+  "original_regression_commit": "f50c63367ef3c9f97463c8ea5e5a9144f12bebf2",
+  "qualification_status": "controlled slice",
+  "qualification_promoted": false,
+  "local_artifact_directory": "artifacts/card18-terminal-WxxXrq",
+  "oracle": {
+    "id": "63afc3d1-7653-476e-838f-fc18d4a62a21",
+    "printing_id_in_snapshot": "45bbbf9b-8fee-4c32-a513-02dac6ac8a39",
+    "name": "Mishra's Bauble",
+    "oracle_text": "{T}, Sacrifice this artifact: Look at the top card of target player's library. Draw a card at the beginning of the next turn's upkeep.",
+    "c03_definition_hash": "12ea50486b878187ebdde913dcdfa007826f9126f42e42a0bc4fd8113f758d67"
+  },
+  "rules": [
+    "104.1",
+    "104.2a",
+    "104.3c",
+    "104.5",
+    "117.3b",
+    "117.4",
+    "117.5",
+    "121.4",
+    "405.2",
+    "503.1a",
+    "603.3b",
+    "603.7a",
+    "603.7b",
+    "603.7e",
+    "608.2n",
+    "704.3",
+    "704.4",
+    "704.5b",
+    "800.1",
+    "800.4a"
+  ],
+  "input_sha256": {
+    "AGENTS.md": "4ede388d7f9e4f1454fbfdd351ecb94495abdf971eb2eb890db5e18f9f09244e",
+    "docs/TEST_FOCUS_POLICY.md": "6cf3d0780991f04245a79d79ffa92f09088e029f62f7121d95fa2ada1cd68d15",
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "fixtures/card18-m08/terminal-draw-loss.json": "eaf9c9069fefa8de937ff26a08417082823c86280c5f8de0232ec57482aff19c",
+    "fixtures/card18-m08/terminal-draw-loss-comparison.json": "ea966b7ded711ad62222574f061bdd3d6c379d055cc67f0667294c7c6210b995",
+    "crates/mtg-cards/tests/bauble.rs": "203f9e9b372a72d98655a7b477328a3cceb15c0421a063a50066828733e9955e",
+    "crates/mtg-runner/tests/bauble_draw_loss.rs": "e5f7e6b595ead9d18703bf747f6314e9de8eb7359b852c9157de6c280b83246a",
+    "tools/card18-m08/run-terminal-draw-loss.sh": "1988200e7f728e076e75997f95e076d4c22c027ca59aaece02c1d6c4b84e1d34",
+    "tools/card18-m08/compare-terminal-draw-loss.py": "24105677c45aaed431a77aa9f2edd7c754f8322ed60e68dcde7980e6f904471d",
+    "tools/card18-m08/compare.py": "c5c4d27eb74c72a58028d7ff513b11e764d63abd7173cde3b0c8b888f8b45a8f"
+  },
+  "isolation": {
+    "build_lock": "Git common directory / magic-ai-serial-build.lock",
+    "recorded_build_intervals_do_not_overlap": true,
+    "desktop_environment_unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "test_workspace": "Headless processes without a desktop display or workspace",
+    "input_method": "In-process game/controller actions and native priority loops",
+    "host_input_focus_and_workspace_changes": false,
+    "builds": "Isolated Cargo target and fresh native archives with offline Maven cache copies, separate Java user homes and AWT headless mode"
+  },
+  "commands": [
+    "tools/card18-m08/run-terminal-draw-loss.sh artifacts/card18-terminal-WxxXrq/forge forge",
+    "tools/card18-m08/run-terminal-draw-loss.sh artifacts/card18-terminal-WxxXrq/xmage xmage",
+    "tools/card18-m08/run-terminal-draw-loss.sh artifacts/card18-terminal-WxxXrq/rust rust",
+    "tools/card18-m08/run-terminal-draw-loss.sh artifacts/card18-terminal-WxxXrq/xmage-fixed xmage",
+    "cargo fmt --all -- --check",
+    "cargo clippy --locked --offline -j 1 -p mtg-runner --test bauble_draw_loss -- -D warnings",
+    "python3 tools/card18-m08/compare-terminal-draw-loss.py docs/card18-m08/terminal-draw-loss-raw/forge docs/card18-m08/terminal-draw-loss-raw/xmage docs/card18-m08/terminal-draw-loss-raw/rust OUTPUT --expected fixtures/card18-m08/terminal-draw-loss-comparison.json",
+    "mtg-runner rules-verify DECOMPRESSED_RECORDING"
+  ],
+  "native": {
+    "forge": {
+      "source": "https://github.com/Card-Forge/forge",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "archived_regular_files_verified": 59604,
+      "changed_archived_files": [],
+      "pinned_card_source": {
+        "path": "forge-gui/res/cardsfolder/m/mishras_bauble.txt",
+        "sha256": "302cf6599fe9998c4561f52b8211c3189dd8fe1dac8b3c294b93341399f23baf"
+      },
+      "pinned_resolution_and_loss_sources": {
+        "forge-game/src/main/java/forge/game/phase/PhaseHandler.java": "c17290fa5e970b07774f2f7d60f09790ee8627190d1df8fa002fac1d90a66e38",
+        "forge-game/src/main/java/forge/game/zone/MagicStack.java": "6c870844ea744567acc952c79c9bb19deee114af3b125d68646ec0078300d5da",
+        "forge-game/src/main/java/forge/game/player/Player.java": "8e19293ce617e0516dd249a818df57afd003aa3f133a00d39ef0dd052630fd77",
+        "forge-game/src/main/java/forge/game/GameAction.java": "48c92ec84b43bd661a38f4ae6f1aff87d90f9c85df7dfefa16ae7983778f0bbe",
+        "forge-game/src/main/java/forge/game/Game.java": "77552c7971a8fb379f108ba495918cbd362fea732ef62b3bae1a480a4d4f7491"
+      },
+      "authored_adapter": {
+        "path": "tools/card18-m08/forge/MagicAiBaubleDrawLossTest.java",
+        "sha256": "4f90dd2c87d53b0bb6662b7f2e4b1e54b93ee57564748aa7fe4eda6894f7fbe0"
+      },
+      "toolchain": {
+        "java": "openjdk version \"27\" 2026-09-15",
+        "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)"
+      },
+      "build_lock": {
+        "concurrent_acquisition_exit": 1,
+        "acquired_utc": "2026-11-20T10:59:45Z",
+        "released_utc": "2026-11-20T11:00:24Z",
+        "log_sha256": "d76212f5f8dcb2ae7b2e5c53f3f0a91438087211403cb7e205bba7f4b2180f4c"
+      },
+      "maven_exit": 0,
+      "tests_passed": 2,
+      "local_build_directory": "artifacts/card18-terminal-WxxXrq/forge"
+    },
+    "xmage": {
+      "source": "https://github.com/magefree/mage",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "archived_regular_files_verified": 42479,
+      "changed_archived_files": [],
+      "pinned_card_source": {
+        "path": "Mage.Sets/src/mage/cards/m/MishrasBauble.java",
+        "sha256": "0161a6c97313cb1f3ec9b4b28a9449e31a5aeb1dec8aaf8b04baf76298e1a182"
+      },
+      "pinned_resolution_and_loss_sources": {
+        "Mage/src/main/java/mage/game/GameImpl.java": "7aba04ead0ef0af12e4ffd15faec649d5c3c114a0e5e64f840f5b0c8a1989e0e",
+        "Mage/src/main/java/mage/game/stack/StackAbility.java": "b0f26eb28c42e2e5ea7aaac45cdb926a2ccd77cf5e7feff09961b8d4d4db0d23",
+        "Mage/src/main/java/mage/players/PlayerImpl.java": "b55972f2c7ff3caf033c662c36d1d61b0b4060af94e1c6c80ee6118403628286"
+      },
+      "authored_adapter": {
+        "path": "tools/card18-m08/xmage/MagicAiBaubleDrawLossTest.java",
+        "sha256": "60b3da56981e27ccfcceb24204e45fd7c28802080d711e47c683dfdec00dcd2b"
+      },
+      "toolchain": {
+        "java": "openjdk version \"27\" 2026-09-15",
+        "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)"
+      },
+      "build_lock": {
+        "concurrent_acquisition_exit": 1,
+        "acquired_utc": "2026-11-20T11:02:33Z",
+        "released_utc": "2026-11-20T11:04:01Z",
+        "log_sha256": "098a8f4893c8275949c6f58a700141c2c914bf76b5e5ab8c89f9bfcf982d76dd"
+      },
+      "maven_exit": 0,
+      "tests_passed": 2,
+      "local_build_directory": "artifacts/card18-terminal-WxxXrq/xmage-fixed"
+    }
+  },
+  "native_adapter_attempts": [
+    {
+      "engine": "xmage",
+      "maven_exit": 1,
+      "cause": "The fixture loader passed a Player where the authored test harness requires TestPlayer. The adapter type was corrected and rerun from a fresh archive.",
+      "build_lock": {
+        "concurrent_acquisition_exit": 1,
+        "acquired_utc": "2026-11-20T11:00:24Z",
+        "released_utc": "2026-11-20T11:01:43Z",
+        "log_sha256": "f1628fb25c55248e864a9b8249f338639c61167b47eceec893f2731b6127101a"
+      },
+      "retained_build_log": "docs/card18-m08/terminal-draw-loss-raw/xmage/adapter-compile-attempt.log.gz"
+    }
+  ],
+  "rust": {
+    "build_lock": {
+      "concurrent_acquisition_exit": 1,
+      "acquired_utc": "2026-11-20T11:01:43Z",
+      "released_utc": "2026-11-20T11:02:06Z",
+      "log_sha256": "4777f3b79a1517b91b60afcba3bd14601af90d3c93c8e2007006f4c49cf4cf67"
+    },
+    "toolchain": {
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)"
+    },
+    "runner_sha256": "f133f5c9089ed0d984501a4c6e8c390a3b4252e5e39dd9c704f11d2daa8f4c00",
+    "tests_passed": {
+      "mtg-cards/bauble": 9,
+      "mtg-runner/bauble_draw_loss": 1
+    },
+    "format_and_clippy_exit": 0,
+    "recordings": {
+      "One": {
+        "schema": 59,
+        "engine_source_hash": "aa67474003e928f8caa9e3d54e3d2bd88b080dbb3631675651d1b8f96d243a59",
+        "definition_set_hash": "150e9b5a237045f26da09342f5cbae18c85fa5fadad0b78de37fe17c71efbbf8",
+        "decisions": 24,
+        "checkpoints": 25,
+        "winning_seat": "Two",
+        "uncompressed_sha256": "2d73f840a242b506f988f76580f0009d9ff15e4057e2ae9dc89826fb9a2a92e7",
+        "runner_cli_verified": true
+      },
+      "Two": {
+        "schema": 59,
+        "engine_source_hash": "aa67474003e928f8caa9e3d54e3d2bd88b080dbb3631675651d1b8f96d243a59",
+        "definition_set_hash": "150e9b5a237045f26da09342f5cbae18c85fa5fadad0b78de37fe17c71efbbf8",
+        "decisions": 24,
+        "checkpoints": 25,
+        "winning_seat": "One",
+        "uncompressed_sha256": "7b17e1a50292c56cc27202a9bf74ddf25dd28a3368b3cd172fac5352fb3d43b5",
+        "runner_cli_verified": true
+      }
+    }
+  },
+  "comparison": {
+    "common_pre_loss_checkpoints_per_seat": 7,
+    "native_post_resolution_pre_loss_match": true,
+    "terminal_upkeep": {
+      "turn": 2,
+      "ordinal": 1
+    },
+    "failed_draw_source_activation": 1,
+    "terminal_delta": {
+      "engine": "xmage",
+      "seat": "losing Bauble controller in each orientation",
+      "hand": {
+        "rust_and_forge": [
+          "Island"
+        ],
+        "xmage": []
+      },
+      "graveyard": {
+        "rust_and_forge": [
+          "Mishra's Bauble",
+          "Mishra's Bauble"
+        ],
+        "xmage": []
+      },
+      "disposition": "Exact post-duel containers under R01. Timing, outcome, and every compared live state remain exact under CR 104.1, 104.2a, 104.5 and 800.1/800.4a."
+    },
+    "negative_checks": {
+      "omitted_last_upkeep_priority": "rejected",
+      "cleanup_before_loss": "rejected",
+      "silenced_XMage_terminal_hand_difference": "rejected",
+      "premature_winner_in_one_Rust_replay_view": "rejected"
+    }
+  },
+  "historical_comparisons_exact": [
+    "fixtures/card18-m08/comparison.json",
+    "fixtures/card18-m08/corrected-comparison.json",
+    "fixtures/card18-m08/eon-hub-comparison.json",
+    "fixtures/card18-m08/printed-turns-comparison.json"
+  ],
+  "raw_files_sha256": {
+    "docs/card18-m08/terminal-draw-loss-raw/forge/One.json.gz": "6938a83a4d9641b3cba6cc0cdf605b13a79d87b00295f91d0125895cf2d6089e",
+    "docs/card18-m08/terminal-draw-loss-raw/forge/Two.json.gz": "8ab6e207c9dd7b4b2a3d0f12cd08005e645de18fec10dca7c4d65f4cc5ab871d",
+    "docs/card18-m08/terminal-draw-loss-raw/forge/junit.xml.gz": "2244255858eaf16e38a91634983f43ca25351f8a3cde4f88ad94998000dbcb4b",
+    "docs/card18-m08/terminal-draw-loss-raw/forge/maven.log.gz": "9ff0314b5d4975d93da56eab8cada0d45737cdc2f6a47e3c1fc1b34ea0d02a36",
+    "docs/card18-m08/terminal-draw-loss-raw/historical-comparisons.log.gz": "8ee9638d5d5e5bf77d307c44b05694ad41d2f626f173b41c4218f8a5a9e25d28",
+    "docs/card18-m08/terminal-draw-loss-raw/negative-comparison.log.gz": "2505cbce2874d411082e6f918201fb156cecb0526f4a7b77a869b4c3514ca5f7",
+    "docs/card18-m08/terminal-draw-loss-raw/negative-replay.log.gz": "6b4ade2530b77df1572057c68c7612176f271502627243089dfb754bb581cc06",
+    "docs/card18-m08/terminal-draw-loss-raw/retained-comparison.log.gz": "76b35b75c154d4f6ade28e955f49ae4fafb0e3463584a05af6471f8f3915473f",
+    "docs/card18-m08/terminal-draw-loss-raw/retained-replays.log.gz": "324938bfb5a0c32b10a5fb896cecaba1b051d0cd709ebee8537e92eea5badff2",
+    "docs/card18-m08/terminal-draw-loss-raw/rust/One.json.gz": "b4d12c705b64c0851583f13bc5f19c85667315aa629139b109b6da34aa676ee9",
+    "docs/card18-m08/terminal-draw-loss-raw/rust/One.replay.json.gz": "be3c896d3a41243e84f48a4b88297b339697b760ea375cd3c7db2d720bdcb085",
+    "docs/card18-m08/terminal-draw-loss-raw/rust/Two.json.gz": "213773b06d1ec2b259d05a6d489a1725fc5e26f0b47986973415c03cd7f268bc",
+    "docs/card18-m08/terminal-draw-loss-raw/rust/Two.replay.json.gz": "8b9710831ec925ca0e97d6c680167c8138efadb8d7f2902e74a54ae6ded530d5",
+    "docs/card18-m08/terminal-draw-loss-raw/rust/bauble.log.gz": "1074d1b0ebd2657010ddee12f2ce5329b7d856650dc22061772b6c8edc673ac2",
+    "docs/card18-m08/terminal-draw-loss-raw/rust/replay-tests.log.gz": "7d72156ce47dff7ae87dc3206253adab5bb09ddfae2e351e96e110d452a9bdf4",
+    "docs/card18-m08/terminal-draw-loss-raw/rust/style.log.gz": "f5f2bdf0a857432167cc01494801c30a9f19cda209af8d42bfab0936f7ca62eb",
+    "docs/card18-m08/terminal-draw-loss-raw/rust/verify.log.gz": "6736befa74c2cc3da45295782650b3a16567e6f22802d5a713b3e5ce25197ff6",
+    "docs/card18-m08/terminal-draw-loss-raw/xmage/One.json.gz": "0ac12d9482cfc7d19c14a6d9a0307072277f94bdc64f856f1da3366adcf16865",
+    "docs/card18-m08/terminal-draw-loss-raw/xmage/Two.json.gz": "40bdec1a2477e7cedaea56387636791793fd91fc0a3653565af8333e7b39744c",
+    "docs/card18-m08/terminal-draw-loss-raw/xmage/adapter-compile-attempt.log.gz": "82f44e7d6258c355d30ab4699abdb5bc1b782d30bf074a4dd88359a6b01c2380",
+    "docs/card18-m08/terminal-draw-loss-raw/xmage/junit.xml.gz": "dbb4fd1649fbf72b8947dbace192fa9d36929921c99943474bd16da2f2489952",
+    "docs/card18-m08/terminal-draw-loss-raw/xmage/maven.log.gz": "223d488c3a76cb86f75e66beead33349119e4e190b309f2a083fad83fc564a54"
+  }
+}

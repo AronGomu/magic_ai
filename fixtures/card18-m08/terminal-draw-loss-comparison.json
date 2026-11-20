@@ -1,0 +1,184 @@
+{
+  "One": {
+    "common_pre_loss_checkpoints": [
+      "activation_1",
+      "activation_2",
+      "after_first_draw",
+      "initial",
+      "look_resolved_1",
+      "look_resolved_2",
+      "upkeep_ordered"
+    ],
+    "comparisons": {
+      "forge vs rust": {
+        "pre_loss_differences": {},
+        "terminal_differences": {}
+      },
+      "forge vs xmage": {
+        "pre_loss_differences": {},
+        "terminal_differences": {
+          "/players/One/graveyard": {
+            "left": [
+              "Mishra's Bauble",
+              "Mishra's Bauble"
+            ],
+            "right": []
+          },
+          "/players/One/hand": {
+            "left": [
+              "Island"
+            ],
+            "right": []
+          }
+        }
+      },
+      "xmage vs rust": {
+        "pre_loss_differences": {},
+        "terminal_differences": {
+          "/players/One/graveyard": {
+            "left": [],
+            "right": [
+              "Mishra's Bauble",
+              "Mishra's Bauble"
+            ]
+          },
+          "/players/One/hand": {
+            "left": [],
+            "right": [
+              "Island"
+            ]
+          }
+        }
+      }
+    },
+    "forge_vs_xmage_after_resolution_before_loss": {},
+    "ordering": {
+      "actor": "One",
+      "offered": [
+        1,
+        2
+      ]
+    },
+    "stack_bottom_to_top": [
+      1,
+      2
+    ],
+    "terminal": {
+      "active": "Two",
+      "progress": "Winner:Two",
+      "stack": [],
+      "step": "Upkeep",
+      "turn": 2,
+      "upkeep": 1
+    },
+    "upkeep_passes": [
+      {
+        "actor": "Two",
+        "top": 2
+      },
+      {
+        "actor": "One",
+        "top": 2
+      },
+      {
+        "actor": "Two",
+        "top": 1
+      },
+      {
+        "actor": "One",
+        "top": 1
+      }
+    ]
+  },
+  "Two": {
+    "common_pre_loss_checkpoints": [
+      "activation_1",
+      "activation_2",
+      "after_first_draw",
+      "initial",
+      "look_resolved_1",
+      "look_resolved_2",
+      "upkeep_ordered"
+    ],
+    "comparisons": {
+      "forge vs rust": {
+        "pre_loss_differences": {},
+        "terminal_differences": {}
+      },
+      "forge vs xmage": {
+        "pre_loss_differences": {},
+        "terminal_differences": {
+          "/players/Two/graveyard": {
+            "left": [
+              "Mishra's Bauble",
+              "Mishra's Bauble"
+            ],
+            "right": []
+          },
+          "/players/Two/hand": {
+            "left": [
+              "Island"
+            ],
+            "right": []
+          }
+        }
+      },
+      "xmage vs rust": {
+        "pre_loss_differences": {},
+        "terminal_differences": {
+          "/players/Two/graveyard": {
+            "left": [],
+            "right": [
+              "Mishra's Bauble",
+              "Mishra's Bauble"
+            ]
+          },
+          "/players/Two/hand": {
+            "left": [],
+            "right": [
+              "Island"
+            ]
+          }
+        }
+      }
+    },
+    "forge_vs_xmage_after_resolution_before_loss": {},
+    "ordering": {
+      "actor": "Two",
+      "offered": [
+        1,
+        2
+      ]
+    },
+    "stack_bottom_to_top": [
+      1,
+      2
+    ],
+    "terminal": {
+      "active": "One",
+      "progress": "Winner:One",
+      "stack": [],
+      "step": "Upkeep",
+      "turn": 2,
+      "upkeep": 1
+    },
+    "upkeep_passes": [
+      {
+        "actor": "One",
+        "top": 2
+      },
+      {
+        "actor": "Two",
+        "top": 2
+      },
+      {
+        "actor": "One",
+        "top": 1
+      },
+      {
+        "actor": "Two",
+        "top": 1
+      }
+    ]
+  }
+}

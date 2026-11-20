@@ -1,0 +1,9 @@
+{
+  "active": "One",
+  "life": [20, 20],
+  "objects": [
+    {"card": "Mishra's Bauble", "owner": "One", "zone": "Battlefield"},
+    {"card": "Mishra's Bauble", "owner": "One", "zone": "Battlefield"},
+    {"card": "Island", "owner": "One", "zone": "Library"}
+  ]
+}
