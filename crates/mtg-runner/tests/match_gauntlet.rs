@@ -183,6 +183,34 @@ fn qualified_campaign_rejects_every_invalid_registered_pool_before_starting() {
     // A card on the second player's sideboard only, with no plan to bring it in.
     c.plans.iter_mut().for_each(|plan| plan.rules.clear());
     c.decks[1].sideboard.insert("Island".into(), 1);
+    use mtg_runner::session::{Control, Session};
+
+    let definitions = mtg_cards::turn_scenario_definitions();
+    let session_config = matches::Config {
+        setup: matches::Setup {
+            decks: c.decks.clone(),
+            first_chooser: Player::One,
+            seed: c.seeds[0],
+        },
+        plans: c.plans.clone(),
+        max_games: c.max_games,
+        max_decisions: c.max_decisions,
+        work_per_decision: c.work_per_decision,
+    };
+    assert!(
+        !session_config.setup.decks[0]
+            .sideboard
+            .contains_key("Island")
+    );
+    assert!(
+        Session::new(
+            session_config.clone(),
+            &test_catalog(&c),
+            &definitions,
+            [Control::Human, Control::Bot],
+        )
+        .is_ok()
+    );
     for (label, change) in [
         (
             "Legacy legality",
@@ -208,6 +236,15 @@ fn qualified_campaign_rejects_every_invalid_registered_pool_before_starting() {
     ] {
         let mut catalog = test_catalog(&c);
         catalog.cards.insert("Island".into(), change);
+        for controls in [
+            [Control::Human, Control::Bot],
+            [Control::Bot, Control::Human],
+        ] {
+            let error = Session::new(session_config.clone(), &catalog, &definitions, controls)
+                .err()
+                .expect("invalid reserved sideboard card must reject Session admission");
+            assert!(error.contains("Island") && error.contains(label), "{error}");
+        }
         let error =
             gauntlet::run_qualified_matches(c.clone(), catalog, &dir, executable(), 1, WATCHDOG)
                 .unwrap_err();
