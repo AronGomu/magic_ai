@@ -356,6 +356,9 @@ pub(super) struct TurnState {
     pub schedule: TurnSchedule,
     #[serde(default, skip_serializing_if = "no_draws")]
     pub draws_this_draw_step: [u32; 2],
+    /// Successful draws from all steps, including before a limit enters.
+    #[serde(default, skip_serializing_if = "no_draws")]
+    pub draws_this_turn: [u32; 2],
     pub spells_cast: [u32; 2],
     pub number: u32,
     pub step: Step,
@@ -414,6 +417,7 @@ impl Game<'_> {
         game.snapshot.turn = Some(TurnState {
             schedule: TurnSchedule::default(),
             draws_this_draw_step: [0; 2],
+            draws_this_turn: [0; 2],
             spells_cast: [0; 2],
             number: 1,
             step: Step::PrecombatMain,
@@ -853,6 +857,7 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     turn.number = turn.number.checked_add(1).ok_or(Error::Capacity)?;
     turn.lands_played = 0;
     turn.spells_cast = [0; 2];
+    turn.draws_this_turn = [0; 2];
     turn.pending = None;
     turn.ready.clear();
     // Untap is automatic and grants no priority (CR 502.3–4).

@@ -269,6 +269,11 @@ pub enum StaticAbility {
         controller: EntryController,
         replacement: TokenCreationReplacement,
     },
+    /// Prohibits a draw once the player has already drawn this many cards this turn.
+    LimitDrawsPerTurn {
+        player: DrawPlayer,
+        max: u16,
+    },
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum EntryTrigger {

@@ -1,0 +1,75 @@
+{
+  "setup": {
+    "active": "One",
+    "life": [20, 20],
+    "objects": [
+      {"card": "Mishra's Bauble", "owner": "One", "zone": "Battlefield"},
+      {"card": "Orcish Bowmasters", "owner": "One", "zone": "Battlefield"},
+      {"card": "Orcish Bowmasters", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Library"},
+      {"card": "Ponder", "owner": "One", "zone": "Library"},
+      {"card": "Mountain", "owner": "Two", "zone": "Library"},
+      {"card": "Brainstorm", "owner": "Two", "zone": "Library"}
+    ]
+  },
+  "cases": {
+    "draw": {},
+    "skip-empty": {
+      "empty_activator": true,
+      "objects": [{"card": "Obstinate Familiar", "owner": "One", "zone": "Battlefield"}],
+      "accept_skip_in_upkeep": true
+    },
+    "decline": {
+      "objects": [{"card": "Obstinate Familiar", "owner": "One", "zone": "Battlefield"}]
+    },
+    "redirect-empty": {
+      "empty_activator": true,
+      "objects": [{"card": "Notion Thief", "owner": "Two", "zone": "Battlefield"}]
+    },
+    "familiar-first-skip": {
+      "objects": [
+        {"card": "Obstinate Familiar", "owner": "One", "zone": "Battlefield"},
+        {"card": "Notion Thief", "owner": "Two", "zone": "Battlefield"}
+      ],
+      "first_replacement": "Obstinate Familiar",
+      "accept_skip_in_upkeep": true
+    },
+    "familiar-first-decline": {
+      "objects": [
+        {"card": "Obstinate Familiar", "owner": "One", "zone": "Battlefield"},
+        {"card": "Notion Thief", "owner": "Two", "zone": "Battlefield"}
+      ],
+      "first_replacement": "Obstinate Familiar"
+    },
+    "thief-first": {
+      "objects": [
+        {"card": "Obstinate Familiar", "owner": "One", "zone": "Battlefield"},
+        {"card": "Notion Thief", "owner": "Two", "zone": "Battlefield"},
+        {"card": "Obstinate Familiar", "owner": "Two", "zone": "Battlefield"}
+      ],
+      "first_replacement": "Notion Thief",
+      "accept_skip_in_upkeep": true
+    },
+    "reciprocal": {
+      "objects": [
+        {"card": "Notion Thief", "owner": "One", "zone": "Battlefield"},
+        {"card": "Notion Thief", "owner": "Two", "zone": "Battlefield"}
+      ]
+    },
+    "limit": {
+      "objects": [
+        {"card": "Mishra's Bauble", "owner": "One", "zone": "Battlefield"},
+        {"card": "Obstinate Familiar", "owner": "One", "zone": "Battlefield"},
+        {"card": "Spirit of the Labyrinth", "owner": "Two", "zone": "Battlefield"}
+      ],
+      "through_turn_three": true
+    },
+    "limit-redirect": {
+      "objects": [
+        {"card": "Mishra's Bauble", "owner": "One", "zone": "Battlefield"},
+        {"card": "Notion Thief", "owner": "Two", "zone": "Battlefield"},
+        {"card": "Spirit of the Labyrinth", "owner": "Two", "zone": "Battlefield"}
+      ]
+    }
+  }
+}

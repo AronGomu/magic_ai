@@ -37,6 +37,85 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Notion Thief".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    generic: 2,
+                    required: [0, 1, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 3,
+                    toughness: 1,
+                },
+                keywords: [Keyword::Flash].into(),
+                abilities: CreatureAbilities {
+                    static_abilities: [StaticAbility::ReplaceDraw {
+                        player: DrawPlayer::Opponent,
+                        replacement: DrawReplacement::DrawForController {
+                            except_first_in_own_draw_step: true,
+                        },
+                    }]
+                    .into(),
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes("Notion Thief", ["Human".into(), "Rogue".into()])
+            .expect("Notion Thief is a creature");
+        defs.insert(
+            "Obstinate Familiar".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                keywords: Default::default(),
+                abilities: CreatureAbilities {
+                    static_abilities: [StaticAbility::MayReplaceDraw {
+                        player: DrawPlayer::You,
+                        replacement: DrawReplacement::Skip,
+                    }]
+                    .into(),
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes("Obstinate Familiar", ["Lizard".into()])
+            .expect("Obstinate Familiar is a creature");
+        defs.insert(
+            "Spirit of the Labyrinth".into(),
+            Definition::Creature {
+                additional_types: [CardType::Enchantment].into(),
+                cost: ManaCost {
+                    generic: 1,
+                    required: [1, 0, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 3,
+                    toughness: 1,
+                },
+                keywords: Default::default(),
+                abilities: CreatureAbilities {
+                    static_abilities: [StaticAbility::LimitDrawsPerTurn {
+                        player: DrawPlayer::Any,
+                        max: 1,
+                    }]
+                    .into(),
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes("Spirit of the Labyrinth", ["Spirit".into()])
+            .expect("Spirit of the Labyrinth is a creature");
+        defs.insert(
             "Eon Hub".into(),
             Definition::Artifact {
                 cost: ManaCost {
