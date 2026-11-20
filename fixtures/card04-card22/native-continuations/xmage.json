@@ -1,0 +1,638 @@
+[
+  {
+    "scenario": "brainstorm-empty",
+    "draw_replacements": [],
+    "callbacks": [
+      {
+        "kind": "brainstorm-select",
+        "offered": [
+          "Daze"
+        ],
+        "selected": "Daze"
+      }
+    ],
+    "return": {
+      "actor": "One",
+      "zones": {
+        "hand": [
+          "Daze"
+        ],
+        "library": [],
+        "graveyard": [],
+        "exile": []
+      },
+      "cards": [
+        "Daze"
+      ]
+    },
+    "before_loss": {
+      "hand": [],
+      "library": [
+        "Daze"
+      ],
+      "graveyard": [
+        "Brainstorm"
+      ],
+      "exile": []
+    },
+    "final": {
+      "zones": {
+        "hand": [],
+        "library": [],
+        "graveyard": [],
+        "exile": []
+      },
+      "outcome": "Winner:Two"
+    }
+  },
+  {
+    "scenario": "brainstorm-one",
+    "draw_replacements": [],
+    "callbacks": [
+      {
+        "kind": "brainstorm-select",
+        "offered": [
+          "Daze",
+          "Force of Will",
+          "Unholy Heat"
+        ],
+        "selected": "Daze"
+      },
+      {
+        "kind": "brainstorm-select",
+        "offered": [
+          "Force of Will",
+          "Unholy Heat"
+        ],
+        "selected": "Unholy Heat"
+      }
+    ],
+    "return": {
+      "actor": "One",
+      "zones": {
+        "hand": [
+          "Daze",
+          "Force of Will",
+          "Unholy Heat"
+        ],
+        "library": [],
+        "graveyard": [],
+        "exile": []
+      },
+      "cards": [
+        "Daze",
+        "Force of Will",
+        "Unholy Heat"
+      ]
+    },
+    "before_loss": {
+      "hand": [
+        "Force of Will"
+      ],
+      "library": [
+        "Unholy Heat",
+        "Daze"
+      ],
+      "graveyard": [
+        "Brainstorm"
+      ],
+      "exile": []
+    },
+    "final": {
+      "zones": {
+        "hand": [],
+        "library": [],
+        "graveyard": [],
+        "exile": []
+      },
+      "outcome": "Winner:Two"
+    }
+  },
+  {
+    "scenario": "brainstorm-two",
+    "draw_replacements": [],
+    "callbacks": [
+      {
+        "kind": "brainstorm-select",
+        "offered": [
+          "Daze",
+          "Force of Will",
+          "Lightning Bolt",
+          "Unholy Heat"
+        ],
+        "selected": "Unholy Heat"
+      },
+      {
+        "kind": "brainstorm-select",
+        "offered": [
+          "Daze",
+          "Force of Will",
+          "Lightning Bolt"
+        ],
+        "selected": "Daze"
+      }
+    ],
+    "return": {
+      "actor": "One",
+      "zones": {
+        "hand": [
+          "Daze",
+          "Force of Will",
+          "Lightning Bolt",
+          "Unholy Heat"
+        ],
+        "library": [],
+        "graveyard": [],
+        "exile": []
+      },
+      "cards": [
+        "Daze",
+        "Force of Will",
+        "Lightning Bolt",
+        "Unholy Heat"
+      ]
+    },
+    "before_loss": {
+      "hand": [
+        "Force of Will",
+        "Lightning Bolt"
+      ],
+      "library": [
+        "Daze",
+        "Unholy Heat"
+      ],
+      "graveyard": [
+        "Brainstorm"
+      ],
+      "exile": []
+    },
+    "final": {
+      "zones": {
+        "hand": [],
+        "library": [],
+        "graveyard": [],
+        "exile": []
+      },
+      "outcome": "Winner:Two"
+    }
+  },
+  {
+    "scenario": "ponder-empty",
+    "draw_replacements": [],
+    "callbacks": [
+      {
+        "kind": "ponder-look",
+        "offered": [],
+        "selected": null
+      }
+    ],
+    "shuffle": {
+      "actor": "One",
+      "zones": {
+        "hand": [
+          "Daze"
+        ],
+        "library": [],
+        "graveyard": [],
+        "exile": []
+      },
+      "accept": false
+    },
+    "before_loss": {
+      "hand": [
+        "Daze"
+      ],
+      "library": [],
+      "graveyard": [
+        "Ponder"
+      ],
+      "exile": []
+    },
+    "final": {
+      "zones": {
+        "hand": [],
+        "library": [],
+        "graveyard": [],
+        "exile": []
+      },
+      "outcome": "Winner:Two"
+    }
+  },
+  {
+    "scenario": "ponder-one",
+    "draw_replacements": [],
+    "callbacks": [
+      {
+        "kind": "ponder-look",
+        "offered": [
+          "Lightning Bolt"
+        ],
+        "selected": null
+      }
+    ],
+    "order": {
+      "actor": "One",
+      "zones": {
+        "hand": [
+          "Daze"
+        ],
+        "library": [
+          "Lightning Bolt"
+        ],
+        "graveyard": [],
+        "exile": []
+      },
+      "cards": [
+        "Lightning Bolt"
+      ]
+    },
+    "shuffle": {
+      "actor": "One",
+      "zones": {
+        "hand": [
+          "Daze"
+        ],
+        "library": [
+          "Lightning Bolt"
+        ],
+        "graveyard": [],
+        "exile": []
+      },
+      "accept": false
+    },
+    "final": {
+      "zones": {
+        "hand": [
+          "Daze",
+          "Lightning Bolt"
+        ],
+        "library": [],
+        "graveyard": [
+          "Ponder"
+        ],
+        "exile": []
+      },
+      "outcome": "Active"
+    }
+  },
+  {
+    "scenario": "ponder-two-shuffle",
+    "draw_replacements": [],
+    "callbacks": [
+      {
+        "kind": "ponder-look",
+        "offered": [
+          "Lightning Bolt",
+          "Unholy Heat"
+        ],
+        "selected": null
+      },
+      {
+        "kind": "ponder-select",
+        "offered": [
+          "Lightning Bolt",
+          "Unholy Heat"
+        ],
+        "selected": "Lightning Bolt"
+      }
+    ],
+    "order": {
+      "actor": "One",
+      "zones": {
+        "hand": [
+          "Daze"
+        ],
+        "library": [
+          "Lightning Bolt",
+          "Unholy Heat"
+        ],
+        "graveyard": [],
+        "exile": []
+      },
+      "cards": [
+        "Lightning Bolt",
+        "Unholy Heat"
+      ]
+    },
+    "shuffle": {
+      "actor": "One",
+      "zones": {
+        "hand": [
+          "Daze"
+        ],
+        "library": [
+          "Unholy Heat",
+          "Lightning Bolt"
+        ],
+        "graveyard": [],
+        "exile": []
+      },
+      "accept": true
+    },
+    "shuffled": {
+      "library": [
+        "Lightning Bolt",
+        "Unholy Heat"
+      ]
+    },
+    "final": {
+      "zones": {
+        "hand": [
+          "Daze",
+          "Lightning Bolt"
+        ],
+        "library": [
+          "Unholy Heat"
+        ],
+        "graveyard": [
+          "Ponder"
+        ],
+        "exile": []
+      },
+      "outcome": "Active"
+    }
+  },
+  {
+    "scenario": "brainstorm-mixed-replacements",
+    "draw_replacements": [
+      {
+        "actor": "One",
+        "zones": {
+          "hand": [
+            "Daze",
+            "Force of Will"
+          ],
+          "library": [
+            "Unholy Heat",
+            "Lightning Bolt"
+          ],
+          "graveyard": [],
+          "exile": []
+        },
+        "source": "Blind Archive",
+        "accept": true
+      },
+      {
+        "actor": "One",
+        "zones": {
+          "hand": [
+            "Daze",
+            "Force of Will"
+          ],
+          "library": [
+            "Lightning Bolt"
+          ],
+          "graveyard": [],
+          "exile": [
+            "Unholy Heat"
+          ]
+        },
+        "source": "Blind Archive",
+        "accept": false
+      },
+      {
+        "actor": "One",
+        "zones": {
+          "hand": [
+            "Daze",
+            "Force of Will",
+            "Lightning Bolt"
+          ],
+          "library": [],
+          "graveyard": [],
+          "exile": [
+            "Unholy Heat"
+          ]
+        },
+        "source": "Blind Archive",
+        "accept": true
+      }
+    ],
+    "callbacks": [
+      {
+        "kind": "brainstorm-select",
+        "offered": [
+          "Daze",
+          "Force of Will",
+          "Lightning Bolt"
+        ],
+        "selected": "Lightning Bolt"
+      },
+      {
+        "kind": "brainstorm-select",
+        "offered": [
+          "Daze",
+          "Force of Will"
+        ],
+        "selected": "Daze"
+      }
+    ],
+    "return": {
+      "actor": "One",
+      "zones": {
+        "hand": [
+          "Daze",
+          "Force of Will",
+          "Lightning Bolt"
+        ],
+        "library": [],
+        "graveyard": [],
+        "exile": [
+          "Unholy Heat"
+        ]
+      },
+      "cards": [
+        "Daze",
+        "Force of Will",
+        "Lightning Bolt"
+      ]
+    },
+    "final": {
+      "zones": {
+        "hand": [
+          "Force of Will"
+        ],
+        "library": [
+          "Daze",
+          "Lightning Bolt"
+        ],
+        "graveyard": [
+          "Brainstorm"
+        ],
+        "exile": [
+          "Unholy Heat"
+        ]
+      },
+      "outcome": "Active"
+    }
+  },
+  {
+    "scenario": "ponder-shuffle-replacement",
+    "draw_replacements": [
+      {
+        "actor": "One",
+        "zones": {
+          "hand": [
+            "Daze"
+          ],
+          "library": [
+            "Lightning Bolt",
+            "Wasteland",
+            "Unholy Heat",
+            "Force of Will"
+          ],
+          "graveyard": [],
+          "exile": []
+        },
+        "source": "Blind Archive",
+        "accept": true
+      }
+    ],
+    "callbacks": [
+      {
+        "kind": "ponder-look",
+        "offered": [
+          "Lightning Bolt",
+          "Unholy Heat",
+          "Force of Will"
+        ],
+        "selected": null
+      },
+      {
+        "kind": "ponder-select",
+        "offered": [
+          "Force of Will",
+          "Lightning Bolt",
+          "Unholy Heat"
+        ],
+        "selected": "Lightning Bolt"
+      },
+      {
+        "kind": "ponder-select",
+        "offered": [
+          "Force of Will",
+          "Unholy Heat"
+        ],
+        "selected": "Unholy Heat"
+      }
+    ],
+    "order": {
+      "actor": "One",
+      "zones": {
+        "hand": [
+          "Daze"
+        ],
+        "library": [
+          "Lightning Bolt",
+          "Unholy Heat",
+          "Force of Will",
+          "Wasteland"
+        ],
+        "graveyard": [],
+        "exile": []
+      },
+      "cards": [
+        "Lightning Bolt",
+        "Unholy Heat",
+        "Force of Will"
+      ]
+    },
+    "shuffle": {
+      "actor": "One",
+      "zones": {
+        "hand": [
+          "Daze"
+        ],
+        "library": [
+          "Force of Will",
+          "Unholy Heat",
+          "Lightning Bolt",
+          "Wasteland"
+        ],
+        "graveyard": [],
+        "exile": []
+      },
+      "accept": true
+    },
+    "shuffled": {
+      "library": [
+        "Lightning Bolt",
+        "Wasteland",
+        "Unholy Heat",
+        "Force of Will"
+      ]
+    },
+    "final": {
+      "zones": {
+        "hand": [
+          "Daze"
+        ],
+        "library": [
+          "Wasteland",
+          "Unholy Heat",
+          "Force of Will"
+        ],
+        "graveyard": [
+          "Ponder"
+        ],
+        "exile": [
+          "Lightning Bolt"
+        ]
+      },
+      "outcome": "Active"
+    }
+  },
+  {
+    "scenario": "ponder-empty-shuffle-replacement",
+    "draw_replacements": [
+      {
+        "actor": "One",
+        "zones": {
+          "hand": [
+            "Daze"
+          ],
+          "library": [],
+          "graveyard": [],
+          "exile": []
+        },
+        "source": "Blind Archive",
+        "accept": true
+      }
+    ],
+    "callbacks": [
+      {
+        "kind": "ponder-look",
+        "offered": [],
+        "selected": null
+      }
+    ],
+    "shuffle": {
+      "actor": "One",
+      "zones": {
+        "hand": [
+          "Daze"
+        ],
+        "library": [],
+        "graveyard": [],
+        "exile": []
+      },
+      "accept": true
+    },
+    "shuffled": {
+      "library": []
+    },
+    "final": {
+      "zones": {
+        "hand": [
+          "Daze"
+        ],
+        "library": [],
+        "graveyard": [
+          "Ponder"
+        ],
+        "exile": []
+      },
+      "outcome": "Active"
+    }
+  }
+]

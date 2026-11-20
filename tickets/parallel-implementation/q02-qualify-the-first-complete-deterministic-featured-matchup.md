@@ -29,6 +29,11 @@ Session/replay slice for ordinary Thundering Falls play and the independently
 queued surveil. Its receipt records the reference comparison and outstanding
 CARD28 and shared production gates.
 
+The [CARD04/CARD22 follow-up](../../docs/card04-card22/CONTINUATIONS.md) adds
+fresh pinned Forge and XMage comparisons for short libraries and draw
+replacement, with both-seat Rust rules replay. It records the remaining
+card-specific gates and leaves the M3 decision pending.
+
 ## Acceptance criteria
 
 - [ ] All featured registered main/sideboard card tickets and their discovered mechanic dependencies pass.

@@ -47,6 +47,12 @@ records both-seat featured development Session and replay, headless form
 coverage, and two fresh pinned XMage branches. Whole-card qualification
 remains pending on the gates listed in the receipt.
 
+The [short-library and replacement follow-up](../../docs/card04-card22/CONTINUATIONS.md)
+compares empty and short order windows, the separate shuffle, and replacement
+of the mandatory post-shuffle draw in fresh pinned Forge and XMage runs. Rust
+verifies private windows, exact order and replay from both seats. The receipt
+retains XMage's terminal cleanup and the open original-case and Session gates.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 
