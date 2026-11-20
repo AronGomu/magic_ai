@@ -225,3 +225,7 @@ The [transferred fetch comparison](search-transfer-native/REPORT.md) joins
 both-seat Rust replay with pinned XMage and Forge's native search-control
 paths. It covers selection, decline and deep-only eligibility for each of the
 five fetches. Search-then-top and multi-zone transfer retain their Rust scope.
+
+The [merged-source regression](../../artifacts/m05-merged-transfer-RFrHOx/test.log)
+at `6e4bb502` passed 42 headless tests spanning fetch, Surgical, replacement
+and prevention, plus formatting and strict featured-fetch Clippy.
