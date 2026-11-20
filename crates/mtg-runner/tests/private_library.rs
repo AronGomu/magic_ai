@@ -4,9 +4,13 @@ use mtg_policy::{WorkBudget, generalist::GeneralistPolicy};
 use mtg_replay::rules::{self, Case, Decision, Expected, Flow, Source};
 use serde::Deserialize;
 use serde_json::{Value, json};
+use std::{fs, path::Path};
 
 #[path = "common/cantrip_continuations.rs"]
 mod cantrip_continuations;
+
+const BAUBLE: &str = "Mishra's Bauble";
+const BAUBLE_SOURCE: ObjectId = ObjectId(3);
 
 #[derive(Deserialize)]
 struct Fixture {
@@ -102,9 +106,157 @@ fn state(game: &Game<'_>, actor: Player) -> Value {
 
 fn point(game: &Game<'_>, actor: Player, choice: Value) -> Value {
     let mut point = state(game, actor);
-    point["actor"] = json!(actor);
+    assert_eq!(game.decision_actor(), Some(actor));
+    // The native comparison calls the caster One in both seat orientations.
+    point["actor"] = json!(Player::One);
     point["choice"] = choice;
     point
+}
+
+// In the native traces One is always the caster. Keep seat roles consistent
+// while exercising either physical Rust seat as caster.
+fn role(player: Player, caster: Player) -> Player {
+    if player == caster {
+        Player::One
+    } else {
+        Player::Two
+    }
+}
+
+fn bauble_point(game: &Game<'_>, caster: Player) -> Value {
+    let view = game.observe(caster);
+    let turn = view.turn.unwrap();
+    let players = [caster, caster.opponent()].map(|player| {
+        let mut zones = state(game, player);
+        let mut battlefield: Vec<_> = view
+            .state
+            .public_objects
+            .iter()
+            .filter(|o| o.controller == player && o.zone == Zone::Battlefield)
+            .map(|o| format!("{}|{}", o.card, o.tapped))
+            .collect();
+        battlefield.sort();
+        zones["battlefield"] = json!(battlefield);
+        zones["life"] = json!(view.state.life[player.index()]);
+        zones
+    });
+    let stack: Vec<_> = view
+        .stack
+        .iter()
+        .map(|spell| {
+            let kind = match &spell.kind {
+                SpellKind::TargetedAbility {
+                    source,
+                    source_card,
+                    target,
+                    effect: Effect::LookAndDelayedDraw { look: 1, draw: 1 },
+                } => {
+                    assert_eq!((*source, source_card.as_str()), (BAUBLE_SOURCE, BAUBLE));
+                    assert_eq!(*target, Target::Player(caster));
+                    "look"
+                }
+                SpellKind::TriggeredAbility {
+                    source,
+                    source_card,
+                    instructions,
+                } => {
+                    assert_eq!((*source, source_card.as_str()), (BAUBLE_SOURCE, BAUBLE));
+                    assert_eq!(instructions, &[Instruction::Draw { count: 1 }]);
+                    "draw"
+                }
+                other => panic!("unexpected stack entry {other:?}"),
+            };
+            format!("{BAUBLE}|{:?}|{kind}", role(spell.controller, caster))
+        })
+        .collect();
+    json!({
+        "turn": turn.number,
+        "active": role(turn.active, caster),
+        "step": turn.step,
+        "players": players,
+        "stack": stack,
+    })
+}
+
+fn advance_to_bauble_draw(script: &mut Script<'_>, caster: Player, trace: &mut Value) {
+    let before = script.game.observe(caster);
+    let [delayed] = before.delayed_triggers.as_slice() else {
+        panic!("Bauble must schedule one draw after the look");
+    };
+    assert_eq!(delayed.controller, caster);
+    assert_eq!(delayed.created_turn, 1);
+    assert_eq!(
+        (delayed.source, delayed.source_card.as_str()),
+        (BAUBLE_SOURCE, BAUBLE)
+    );
+    assert_eq!(delayed.instructions, [Instruction::Draw { count: 1 }]);
+    trace["look_resolved"] = bauble_point(&script.game, caster);
+
+    for _ in 0..30 {
+        let view = script.game.observe(caster);
+        let turn = view.turn.unwrap();
+        if turn.step == Step::Upkeep {
+            break;
+        }
+        assert_eq!((turn.number, turn.active), (1, caster));
+        assert_eq!(
+            view.delayed_triggers.as_slice(),
+            std::slice::from_ref(delayed)
+        );
+        assert!(view.stack.is_empty());
+        if turn.step == Step::End && trace.get("turn_end").is_none() {
+            trace["turn_end"] = bauble_point(&script.game, caster);
+        }
+        let actor = script.game.decision_actor().unwrap();
+        let action = match script.game.turn_prompt(actor).unwrap() {
+            None => Action::Pass,
+            Some(TurnPrompt::Attackers(_)) => Action::DeclareAttackers { attackers: vec![] },
+            Some(TurnPrompt::Blockers(_)) => Action::DeclareBlockers { blocks: vec![] },
+            Some(TurnPrompt::CombatDamage(_)) => Action::AssignCombatDamage {
+                assignments: vec![],
+            },
+            prompt => panic!("unexpected turn prompt {prompt:?}"),
+        };
+        script.act(action);
+    }
+    let view = script.game.observe(caster);
+    let turn = view.turn.unwrap();
+    assert_eq!(
+        (turn.number, turn.active, turn.step),
+        (2, caster.opponent(), Step::Upkeep)
+    );
+    assert_eq!(script.game.decision_actor(), Some(caster.opponent()));
+    assert!(view.delayed_triggers.is_empty());
+    let [draw] = view.stack.as_slice() else {
+        panic!("expected one delayed draw on the stack");
+    };
+    assert_eq!(draw.controller, caster);
+    assert!(matches!(draw.kind, SpellKind::TriggeredAbility { .. }));
+    trace["upkeep_pending"] = bauble_point(&script.game, caster);
+    assert_eq!(
+        trace["look_resolved"]["players"],
+        trace["turn_end"]["players"]
+    );
+    assert_eq!(
+        trace["turn_end"]["players"],
+        trace["upkeep_pending"]["players"]
+    );
+
+    let top = trace["bauble_prompt"]["choice"][0].as_str().unwrap();
+    let mut expected = trace["upkeep_pending"].clone();
+    let library = expected["players"][0]["library"].as_array_mut().unwrap();
+    assert_eq!(library.remove(0), top);
+    let hand = expected["players"][0]["hand"].as_array_mut().unwrap();
+    hand.push(json!(top));
+    hand.sort_by(|a, b| a.as_str().cmp(&b.as_str()));
+    expected["stack"] = json!([]);
+    script.pass_to_resolution();
+    trace["upkeep_resolved"] = bauble_point(&script.game, caster);
+    assert_eq!(trace["upkeep_resolved"], expected);
+    let after = script.game.observe(caster);
+    assert_eq!(after.progress, Progress::Active);
+    assert!(after.delayed_triggers.is_empty());
+    assert_eq!(after.turn.unwrap().draws_this_draw_step, [0; 2]);
 }
 
 fn order_named(cards: &[PublicObject], names: &[String]) -> Vec<ObjectId> {
@@ -229,9 +381,20 @@ fn trace_cantrips(
     }
 
     script.act(Action::ActivateArtifact {
-        source: ObjectId(3),
+        source: BAUBLE_SOURCE,
         target: actor,
     });
+    let view = script.game.observe(actor);
+    assert!(view.delayed_triggers.is_empty());
+    assert_eq!(view.stack.len(), 1);
+    assert_eq!(view.stack[0].controller, actor);
+    assert!(
+        view.state
+            .public_objects
+            .iter()
+            .any(|o| o.card == BAUBLE && o.zone == Zone::Graveyard && o.id != BAUBLE_SOURCE)
+    );
+    trace["activation"] = bauble_point(&script.game, actor);
     script.pass_to_resolution();
     let Some(ResolutionPrompt::LookAtLibrary { player, cards, .. }) =
         script.game.resolution_prompt(actor).unwrap()
@@ -239,6 +402,7 @@ fn trace_cantrips(
         panic!("Bauble look choice")
     };
     assert_eq!(player, actor);
+    assert!(script.game.observe(actor).delayed_triggers.is_empty());
     let expected = if shuffle { "Unholy Heat" } else { "Daze" };
     assert_eq!(
         cards.iter().map(|o| o.card.as_str()).collect::<Vec<_>>(),
@@ -246,24 +410,43 @@ fn trace_cantrips(
     );
     trace["bauble_prompt"] = point(&script.game, actor, json!([expected]));
     script.resolve(ResolutionChoice::AcknowledgeLook);
-    assert_eq!(script.game.observe(actor).delayed_triggers.len(), 1);
     assert_eq!(script.game.observe(actor).progress, Progress::Active);
     trace["final"] = state(&script.game, actor);
 
     let mut sizes = [1; 2];
     sizes[actor.index()] = 3;
+    let after_look = Expected {
+        checkpoint: script.decisions.len(),
+        life: [20; 2],
+        stack_size: 0,
+        progress: Progress::Active,
+        step: Some(Step::PrecombatMain),
+        creatures: None,
+        hand_sizes: Some(sizes),
+        library_sizes: Some(sizes),
+    };
+    advance_to_bauble_draw(&mut script, actor, &mut trace);
+    let mut hand = sizes;
+    let mut library = sizes;
+    hand[actor.index()] += 1;
+    library[actor.index()] -= 1;
+    let after_draw = Expected {
+        checkpoint: script.decisions.len(),
+        step: Some(Step::Upkeep),
+        hand_sizes: Some(hand),
+        library_sizes: Some(library),
+        ..after_look.clone()
+    };
     let case = Case {
         schema: 5,
         flow: Flow::Turns,
-        name: if shuffle {
-            "bauble-after-cantrips-shuffle"
-        } else {
-            "bauble-after-cantrips-keep"
-        }
-        .into(),
+        name: format!(
+            "bauble-after-cantrips-{}-{actor:?}",
+            if shuffle { "shuffle" } else { "keep" }
+        ),
         source: Source {
             engine: "project".into(),
-            revision: "card04-card22-v1".into(),
+            revision: "card04-card22-v2".into(),
             file: "fixtures/card04-card22/bauble-after-cantrips.json".into(),
             method: "Brainstorm into Ponder into Bauble".into(),
             license: "project-original".into(),
@@ -271,22 +454,13 @@ fn trace_cantrips(
         setup: Some(setup),
         opening: None,
         random_outcomes,
-        assertions: vec![Expected {
-            checkpoint: script.decisions.len(),
-            life: [20; 2],
-            stack_size: 0,
-            progress: Progress::Active,
-            step: Some(Step::PrecombatMain),
-            creatures: None,
-            hand_sizes: Some(sizes),
-            library_sizes: Some(sizes),
-        }],
+        assertions: vec![after_look, after_draw],
         decisions: script.decisions,
     };
     (case, trace)
 }
 
-fn check_private_prefixes(case: &Case, defs: &Definitions) {
+fn verify_private_replay(case: &Case, defs: &Definitions) -> rules::Recording {
     let setup = case.setup.as_ref().unwrap();
     let actor = setup.active;
     let opponent = actor.opponent();
@@ -301,7 +475,16 @@ fn check_private_prefixes(case: &Case, defs: &Definitions) {
     hidden_caster.objects[7].card = "Dragon's Rage Channeler".into(); // drawn/returned
     let mut changed_caster = create(&hidden_caster);
     let mut compared = 0;
-    for decision in &case.decisions {
+    let recording = rules::execute(case, defs).unwrap();
+    for (checkpoint, decision) in recording.checkpoints.iter().zip(&case.decisions) {
+        assert_eq!(
+            checkpoint.state_hash,
+            mtg_replay::hash(ordinary.snapshot()).unwrap()
+        );
+        assert_eq!(
+            checkpoint.observations,
+            [ordinary.observe(Player::One), ordinary.observe(Player::Two)]
+        );
         if let Some(prompt) = ordinary.resolution_prompt(decision.actor).unwrap() {
             compared += 1;
             assert_eq!(decision.actor, actor);
@@ -361,13 +544,19 @@ fn check_private_prefixes(case: &Case, defs: &Definitions) {
         assert_eq!(ordinary.observe(opponent), changed_caster.observe(opponent));
     }
     assert_eq!(compared, 4);
-    let recording = rules::execute(case, defs).unwrap();
+    let last = recording.checkpoints.last().unwrap();
     assert_eq!(
-        recording.checkpoints.last().unwrap().state_hash,
+        last.state_hash,
         mtg_replay::hash(ordinary.snapshot()).unwrap()
     );
-    rules::verify(&recording, defs).unwrap();
-    let mut tampered = recording;
+    assert_eq!(
+        last.observations,
+        [ordinary.observe(Player::One), ordinary.observe(Player::Two)]
+    );
+    let mut tampered =
+        serde_json::from_slice::<rules::Recording>(&serde_json::to_vec(&recording).unwrap())
+            .unwrap();
+    rules::verify(&tampered, defs).unwrap();
     let index = tampered
         .checkpoints
         .iter()
@@ -383,14 +572,19 @@ fn check_private_prefixes(case: &Case, defs: &Definitions) {
         rules::verify(&tampered, defs).unwrap_err(),
         "rules recording mismatch"
     );
+    recording
 }
 
 #[test]
 fn bauble_reads_post_ponder_top_after_brainstorm_for_both_seats() {
     let fixture = fixture();
     let defs = mtg_cards::turn_scenario_definitions();
+    let upkeep: Value = serde_json::from_str(include_str!(
+        "../../../fixtures/card04-card22/bauble-upkeep.json"
+    ))
+    .unwrap();
     for shuffle in [false, true] {
-        let branch = if shuffle { "shuffle.json" } else { "keep.json" };
+        let branch = if shuffle { "shuffle" } else { "keep" };
         for actor in [Player::One, Player::Two] {
             let mut setup = fixture.setup.clone();
             if actor != setup.active {
@@ -400,27 +594,45 @@ fn bauble_reads_post_ponder_top_after_brainstorm_for_both_seats() {
                 }
             }
             let (case, trace) = trace_cantrips(&defs, &fixture, setup, shuffle);
-            check_private_prefixes(&case, &defs);
-            if actor == Player::One {
-                let accepted = if shuffle {
-                    include_str!("../../../fixtures/card04-card22/xmage/shuffle.json")
-                } else {
-                    include_str!("../../../fixtures/card04-card22/xmage/keep.json")
-                };
+            let recording = verify_private_replay(&case, &defs);
+            if let Some(dir) = std::env::var_os("MTG_PRIVATE_LIBRARY_UPKEEP") {
+                let dir = Path::new(&dir);
+                fs::write(
+                    dir.join(format!("{}.trace.json", case.name)),
+                    serde_json::to_vec_pretty(&trace).unwrap(),
+                )
+                .unwrap();
+                fs::write(
+                    dir.join(format!("{}.rules.json", case.name)),
+                    serde_json::to_vec(&recording).unwrap(),
+                )
+                .unwrap();
+            }
+            let accepted = if shuffle {
+                include_str!("../../../fixtures/card04-card22/xmage/shuffle.json")
+            } else {
+                include_str!("../../../fixtures/card04-card22/xmage/keep.json")
+            };
+            let accepted = serde_json::from_str::<Value>(accepted).unwrap();
+            let mut historical = trace.clone();
+            for (key, expected) in upkeep[branch].as_object().unwrap() {
                 assert_eq!(
-                    trace,
-                    serde_json::from_str::<Value>(accepted).unwrap(),
-                    "{branch}"
+                    historical.as_object_mut().unwrap().remove(key).as_ref(),
+                    Some(expected),
+                    "{branch} from {actor:?} at {key}"
                 );
+            }
+            assert_eq!(historical, accepted, "{branch} from {actor:?}");
+            if actor == Player::One {
+                let filename = format!("{branch}.json");
                 if let Some(dir) = std::env::var_os("MTG_PRIVATE_LIBRARY_RUST") {
-                    let path = std::path::Path::new(&dir).join(branch);
-                    std::fs::write(path, serde_json::to_vec_pretty(&trace).unwrap()).unwrap();
+                    let path = Path::new(&dir).join(&filename);
+                    fs::write(path, serde_json::to_vec_pretty(&historical).unwrap()).unwrap();
                 }
                 if let Some(dir) = std::env::var_os("MTG_PRIVATE_LIBRARY_XMAGE") {
-                    let path = std::path::Path::new(&dir).join(branch);
-                    let native: Value =
-                        serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
-                    assert_eq!(trace, native, "{branch}");
+                    let path = Path::new(&dir).join(&filename);
+                    let native: Value = serde_json::from_slice(&fs::read(path).unwrap()).unwrap();
+                    assert_eq!(historical, native, "{branch}");
                 }
             }
         }

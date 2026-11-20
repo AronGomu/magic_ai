@@ -126,7 +126,11 @@ terminal diagnosis remain byte-preserved at SHA-256
 `707d429252fca6c13a08bac55263d09e5ac9026b1fe749b3770c42c20d451f19` and
 `d4b34a9f04cb6a22a7509201b0aba8e1813d8027d4c4b5c8335de055a15877e5`.
 
-## Outstanding gates
+## Outstanding gates at the initial checkpoint
+
+Later evidence is recorded in the [short-library continuations](CONTINUATIONS.md),
+the [Flooded Strand comparisons](FETCH_INTERFERENCE.md), and the
+[joined Bauble comparison](#joined-brainstorm-ponder-and-bauble-through-upkeep).
 
 - **CARD04** still needs fresh native short/empty and replacement
   continuation, a reviewed Miracle translation or disposition, and a
@@ -186,4 +190,117 @@ flock "$build_lock" "$xm_maven" -B -ntp -o "-Dmaven.repo.local=$xm_cache" -pl Ma
   '-Dtest=MagicAiPrivateLibraryTest,MiracleTest#testMiracleWillWorkFromHand,GiftTest#testLongRiversPull' \
   -Dsurefire.failIfNoSpecifiedTests=false -Djava.awt.headless=true \
   "-Dmagicai.privateLibrary.input=$xm_fixture" "-Dmagicai.privateLibrary.output=$xm_output" test
+```
+
+## Joined Brainstorm, Ponder and Bauble through upkeep
+
+The [existing setup](../../fixtures/card04-card22/bauble-after-cantrips.json)
+now runs through the start of turn two and resolution of the delayed draw.
+It starts with an untapped Bauble and two Islands in play. Brainstorm puts
+an old Daze above a drawn Unholy Heat. Ponder orders Volcanic Island first,
+then keeps or accepts the fixture's three bounded shuffle swaps. The caster
+activates Bauble targeting their own library.
+
+| Ponder choice | Ponder draws | Bauble looks at | Bauble draws in the opponent's upkeep |
+| --- | --- | --- | --- |
+| Keep | Volcanic Island | Daze | Daze |
+| Shuffle | Daze | Unholy Heat | Unholy Heat |
+
+Fresh pinned Forge and XMage runs matched the six earlier keep entries and
+seven earlier shuffle entries. Each branch adds five compared checkpoints:
+activation after the sacrifice, completed look, caster's end step, next
+upkeep with the trigger on the stack, and resolution in that same upkeep.
+All 23 named entries agree with both Rust seat orientations. The native
+traces label the caster One and the opponent Two. Rust uses those role
+labels in the comparison and preserves the physical seats in its four
+rules recordings. [Original XMage projections](../../fixtures/card04-card22/xmage).
+[Upkeep projections](../../fixtures/card04-card22/bauble-upkeep.json).
+
+The new checkpoints include both hands, ordered libraries, graveyards,
+battlefields with tapped state, life, turn, active seat, phase and stack.
+Bauble is in the graveyard while its activated look is on the stack. The
+look changes no cards in either player's zones. In XMage and Rust one draw
+is scheduled after the look and remains pending through the caster's end
+step. At the opponent's first upkeep, all three engines show a single
+untargeted trigger controlled by the caster. The caster draws one card while
+the opponent's hand and library stay the same. This compares the upkeep
+trigger before the ordinary draw step under rules 503.1a and 603.7a–e.
+[Pinned rules](../../data/rules/MagicCompRules-20261106.txt).
+
+XMage samples the native priority loop using the observer pattern from the
+[Channeler and Bauble harness](../../tools/card08-card18/MagicAiChannelerBaubleTest.java).
+Forge supplies native controller choices, then uses native phase hooks to
+advance to the upkeep and resolves the actual stack entry. The Forge phase
+helper skips priority passes. Rust executes the turn decisions and priority
+passes, checks both permitted observations against the replay at each action,
+and verifies all four recordings after JSON round-trip and with `rules-verify`.
+Both native look adapters reject a callback to the opponent. Rust also
+perturbs hidden information in each seat and exercises rejected responses.
+Each repeat Rust trace and recording is byte-identical to its first run.
+
+The [upkeep receipt](bauble-upkeep-receipt.json) records the source pins,
+tests, and location of the native traces, Rust recordings, test reports,
+raw byte diffs and JSON diffs. The JSON diffs are empty. The raw diffs retain
+formatting and key-order differences. The earlier fixture and projections,
+R01 raw comparison and terminal diagnosis, and separate Flooded Strand and
+Channeler receipts retain their evidence. The original XMage adapter source
+is available at `377756247d9d80ae034d6ab80720efe4f55124ac`.
+
+### Remaining requirements at this checkpoint
+
+- **CARD04 and CARD22.** Review applicability and Rust translation of the
+  pinned Miracle and Gift originals named above and the other Q01 candidates.
+  The existing [replacement continuations](CONTINUATIONS.md) use the
+  authored Blind Archive source. Applicable registered replacement and draw
+  observer interactions still require evidence. The
+  [Flooded Strand comparison](FETCH_INTERFERENCE.md) supplies before- and
+  after-resolution fetch evidence. The joined Bauble case covers a
+  post-resolution self-look. The complete seed-7 acceptance of Ponder's
+  shuffle is development Session evidence.
+- **CARD18.** Compare changed target legality and player protection, changed
+  control, animation and tap readiness, applicable sacrifice and draw
+  replacements and draw observers, terminal empty draws, and simultaneous
+  delayed draws. Native extra and skipped turn or upkeep comparisons remain
+  open. The zero-cost cast, opponent and empty looks, and countered ability
+  cases retain their separate [Q01](../coverage/q01/CARDS.md#card18--mishras-bauble)
+  and [Channeler](../card08-card18/VALIDATION.md) evidence. The joined cantrip
+  runs cover the ordinary unopposed upkeep. The Channeler, Bauble and Consign
+  branches still need their own fresh Forge comparison. Review CARD18's
+  literal-name Forge candidates in Q01 for applicability.
+- **All three cards.** Complete independent rules and legal-choice review,
+  actual human acceptance in the installed client under the
+  [focus policy](../TEST_FOCUS_POLICY.md), and evidence-backed production
+  admission of the exact featured 60+15 pools. Verify qualified games and
+  matches across both starting seats and sideboard plans, catalog-gated
+  export and reopen, worker parity, and interrupted and resumed campaign
+  parity. The three cards remain at bounded evidence and Q02 M3 is pending.
+
+### Reproduce the joined comparison
+
+Run from the repository root with pinned reference clones and the offline
+Maven cache in the common checkout's `.tmp`. The native driver uses fresh
+archives and a separate Maven cache and JVM home for each engine. All builds
+use the Git common `magic-ai-serial-build.lock`. The JVMs run in AWT headless
+mode. No display, host workspace, window or desktop input is used.
+
+```sh
+mkdir -p artifacts
+run=$(mktemp -d "$PWD/artifacts/card04-card22-bauble-upkeep-XXXXXX")
+tools/card04-card22/run-bauble-upkeep.sh "$run/native" forge xmage
+mkdir "$run/cargo-home" "$run/rust"
+cp -a --reflink=auto "${CARGO_HOME:-$HOME/.cargo}/registry" "$run/cargo-home/"
+build_lock="$(git rev-parse --path-format=absolute --git-common-dir)/magic-ai-serial-build.lock"
+unset DISPLAY WAYLAND_DISPLAY WAYLAND_SOCKET XAUTHORITY DBUS_SESSION_BUS_ADDRESS XDG_RUNTIME_DIR
+export CARGO_HOME="$run/cargo-home" CARGO_TARGET_DIR="$run/target"
+export CARGO_PROFILE_TEST_DEBUG=0 CARGO_PROFILE_DEV_DEBUG=0
+export MTG_PRIVATE_LIBRARY_UPKEEP="$run/rust"
+flock "$build_lock" cargo test --locked --offline -j 1 -p mtg-runner \
+  --test private_library --test cantrip_fetch --test cantrips --test channeler_bauble --test m08_turn_schedule
+flock "$build_lock" cargo test --locked --offline -j 1 -p mtg-cards --test bauble --test cantrips
+flock "$build_lock" cargo build --locked --offline -j 1 -p mtg-runner
+for replay in "$run"/rust/*.rules.json; do
+  "$run/target/debug/mtg-runner" rules-verify "$replay"
+done
+python3 tools/card04-card22/compare-bauble-upkeep.py "$run/native" "$run/rust" "$run/comparison"
+tools/card08-card18/run-xmage.sh "$run/channeler-bauble-xmage"
 ```

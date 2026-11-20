@@ -1,0 +1,210 @@
+{
+  "scope": "Q02 CARD04, CARD22 and CARD18, authored keep and shuffle branches through the first next-turn upkeep",
+  "artifact_root": "/home/aron/.t3/worktrees/Magic_AI/t3-f3461cdc-a62006d54e891197/artifacts/card04-card22-bauble-upkeep-XSez8s",
+  "baseline_commit": "f8adf1e13f9651edc04838b2d58ca8edd7b69e84",
+  "baseline_crates_tree": "06b6ea8e71e6e63057f66331bb8b84f0cb814435",
+  "source_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-runner/tests/private_library.rs": "129c4d203265d4179c78c6559f6c96595084d6eb1b4fc385bd8cb225ffeca1c1",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "fixtures/card04-card22/bauble-after-cantrips.json": "c2b291e12b31f2b691f4764b7c9604ced2d70e16d05e344aca6a1aa1bb7edcc5",
+    "fixtures/card04-card22/bauble-upkeep.json": "9a036b1a10f0ad4522f17c5eb25012d2771666b9b15081a68d47894505be4d93",
+    "tools/card04-card22/MagicAiPrivateLibraryTest.java": "b854d24555e7a75420c906fe7ae9af674ee1abd08e1d2c66464a4f8079217737",
+    "tools/card04-card22/forge/MagicAiPrivateLibraryTest.java": "1021b45651c1b60a792a9cdcedaea247aa57733e89f7a6d6060d8aa022683cdf",
+    "tools/card04-card22/run-bauble-upkeep.sh": "445bec0cd9e4c4375b213b6630b771965d2e3ae546b13351f1917339c7db3526",
+    "tools/card04-card22/compare-bauble-upkeep.py": "5adb38355a8fb3b04386f54b9e7a4e2cae965056b25428091169b027af4d7622",
+    "tools/card08-card18/MagicAiChannelerBaubleTest.java": "c19d2dd04e6be07d9551fd5ff3bc7171d40411fcd87eed137b76f1df705f35fe",
+    "tools/card08-card18/run-xmage.sh": "2cd8789d1e0957a0fd69ceed6ce4f9a9f7e986a87739cd3850b432ee2336d393"
+  },
+  "preserved_evidence_sha256": {
+    "fixtures/card04-card22/xmage/keep.json": "737c226cbe401c7b28515eedf370b722253c026ed3a76608c03321bf9b2df6c8",
+    "fixtures/card04-card22/xmage/shuffle.json": "1046948e6181c148096253e714108cbd4c8df0bbc9657e20c8e6d85cb80a61dd",
+    "docs/card04-card22/continuations-receipt.json": "9c3c9c2a5a8cf017637b84406968d2d81b0e9194c03117a64e018bd16f40394d",
+    "docs/card04-card22/fetch-interference-receipt.json": "3012877920932705001d57000c8de297ad5cb8a27d22a352f632eeaf459755f3",
+    "docs/card08-card18/receipt.json": "05bc545adb25d2412661318294e8dece43dee95a711d7ea43f3e7320722f3e24",
+    "docs/r01/IMPLEMENTATION.md": "8040549d5958b84299a059f7222cfef91f5ee24ca233da344d678d68fea65e21",
+    "docs/r01/REPORT.md": "6a16a580808b0258645c02cfdb4f9daf70fbd01d6c7600f89771f0a35411feda",
+    "/home/aron/Projects/Magic_AI/artifacts/differential/cantrips-comparison.json": "707d429252fca6c13a08bac55263d09e5ac9026b1fe749b3770c42c20d451f19",
+    "/home/aron/Projects/Magic_AI/artifacts/differential/cantrips-terminal-diagnosis.json": "d4b34a9f04cb6a22a7509201b0aba8e1813d8027d4c4b5c8335de055a15877e5",
+    "/home/aron/Projects/Magic_AI/artifacts/differential/bauble-comparison.json": "3217dddd7e08ba66330bc5797f58e9d944ec2307acbcab8dec2f34c77843f338",
+    "377756247d9d80ae034d6ab80720efe4f55124ac:tools/card04-card22/MagicAiPrivateLibraryTest.java": "0b09044d469cbba26072588a1ce0dddfccffe26cf3ef8221608c0757f3a71492"
+  },
+  "toolchains": {
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "java": "openjdk version \"27\" 2026-09-15",
+    "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)"
+  },
+  "isolation": {
+    "common_build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "concurrent_probe_exit_while_held": 1,
+    "post_release_probe_exit": 0,
+    "unset_environment": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "native": "Fresh pinned archives, separate offline Maven caches and JVM homes, AWT headless",
+    "rust": "Offline locked Cargo, private registry and target, one build job",
+    "host_focus_workspace_or_input_used": false
+  },
+  "native": {
+    "forge": {
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "archived_regular_files_verified": 59604,
+      "card_source_sha256": {
+        "forge-gui/res/cardsfolder/b/brainstorm.txt": "8a50afb3cb15223e9ae0a2bb9e1eabe575e4b04925b252dc2dff18bb7f47499e",
+        "forge-gui/res/cardsfolder/p/ponder.txt": "c601c10f40ccfbb4a0f2dcd797a0a9f50c1288ce12eed5372ac9fcbc9e6f7410",
+        "forge-gui/res/cardsfolder/m/mishras_bauble.txt": "302cf6599fe9998c4561f52b8211c3189dd8fe1dac8b3c294b93341399f23baf"
+      },
+      "junit": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "raw_trace_sha256": {
+        "keep.json": "93e38afebfe84aa32a5a7eac9a8d48e5eb66f4cd77376b9b471cb93a2c6af82e",
+        "shuffle.json": "1bca923e31dbf5e5fc7843830604e4dde5370c54199eb33ce9940542bcc545db"
+      }
+    },
+    "xmage": {
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "archived_regular_files_verified": 42479,
+      "card_source_sha256": {
+        "Mage.Sets/src/mage/cards/b/Brainstorm.java": "71f2f0b8a48fa27aa3c9eb745c2ac34fae6c286c09ec10f580ed02468efdc00c",
+        "Mage.Sets/src/mage/cards/p/Ponder.java": "7682f3ec6801cbff3e40da9d234a2ddb06897ac512e17ddb7ace9ff9089ca6bb",
+        "Mage.Sets/src/mage/cards/m/MishrasBauble.java": "0161a6c97313cb1f3ec9b4b28a9449e31a5aeb1dec8aaf8b04baf76298e1a182"
+      },
+      "junit": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "raw_trace_sha256": {
+        "keep.json": "49f7f6163f1c784e6673a6e4d2628195363ba56acc242592df894250194d1054",
+        "shuffle.json": "7dbdea2613ac2d7f045ade2283dd050d31514ecc7343e7f60cfc89932b125f93"
+      }
+    }
+  },
+  "comparison": {
+    "native_caster": "One",
+    "rust_casters": [
+      "One",
+      "Two"
+    ],
+    "entries_per_orientation": 23,
+    "report": "comparison-verified/comparison.json",
+    "by_branch": {
+      "keep": {
+        "equal": {
+          "expected-vs-forge": true,
+          "forge-vs-xmage": true,
+          "xmage-vs-rust-One": true,
+          "xmage-vs-rust-Two": true
+        },
+        "historical": 6,
+        "upkeep": 5
+      },
+      "shuffle": {
+        "equal": {
+          "expected-vs-forge": true,
+          "forge-vs-xmage": true,
+          "xmage-vs-rust-One": true,
+          "xmage-vs-rust-Two": true
+        },
+        "historical": 7,
+        "upkeep": 5
+      }
+    },
+    "raw_and_sorted_json_diffs": "comparison-verified/",
+    "mutation_probe": "A scratch trace with the wrong active seat at upkeep failed with exit 1 and retained the exact JSON difference."
+  },
+  "rust": {
+    "recording_schema": 59,
+    "engine_source_hash": "dd8543e6389675b85251a0433a19bd72c697deb8e4f50b2f0097f41dfe3f3d6d",
+    "definition_content_hash": "524f2fd79c3dfb23fd2a4d1379b58694015f4b1e3f29e17b390607e63cdeda99",
+    "test_binary_sha256": "865fdf6aeee5612a9c14acba56adf3dc4d5f524a87c8c5d7f64a888cc8dcd513",
+    "rules_verify_binary_sha256": "79bdffd08c2adcb8840b94d8d4918b3a1cfb621d6a4f6b9ae78960aabe39d1bd",
+    "runner_tests_passed": 9,
+    "card_tests_passed": 17,
+    "log_directory": "rust-verified/",
+    "verified_replays": 4,
+    "repeat_recordings_and_traces_byte_equal": true,
+    "recordings": {
+      "bauble-after-cantrips-keep-One": {
+        "sha256": "2e1697ba67b17383028a80a096ec6dd947cab5c5893bb5294f4208cad83fbe85",
+        "trace_sha256": "9cf4ae4aa187be93b2a53378bebec8aaecb2be8ef4822b6cde43c30f19e9c091",
+        "checkpoints": 31,
+        "decisions": 30,
+        "random_outcomes": []
+      },
+      "bauble-after-cantrips-keep-Two": {
+        "sha256": "8f90c47f85e91a3982e8f00b4f49aadb69cac1e0c5ec9d48677acfd3dcaee033",
+        "trace_sha256": "9cf4ae4aa187be93b2a53378bebec8aaecb2be8ef4822b6cde43c30f19e9c091",
+        "checkpoints": 31,
+        "decisions": 30,
+        "random_outcomes": []
+      },
+      "bauble-after-cantrips-shuffle-One": {
+        "sha256": "8bcff6e26ceb6b393a56bb50081590b1ac308efa4537d3d38cf57bb7473d61c9",
+        "trace_sha256": "41dfd8c07d389bb98bcd0682208d6427be9cd45f252bf6b105789ea579a8eef3",
+        "checkpoints": 31,
+        "decisions": 30,
+        "random_outcomes": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bauble-after-cantrips-shuffle-Two": {
+        "sha256": "e1794d5b223214811e07c46758eaed115dc2151abbf8d9a2d1092cbeef46353f",
+        "trace_sha256": "41dfd8c07d389bb98bcd0682208d6427be9cd45f252bf6b105789ea579a8eef3",
+        "checkpoints": 31,
+        "decisions": 30,
+        "random_outcomes": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "clippy": "Passed with -D warnings after removing a redundant test-side clone. Initial lint retained in rust-final/clippy.log."
+  },
+  "channeler_bauble_xmage_regression": {
+    "artifact_directory": "channeler-bauble-xmage/",
+    "channeler_bauble": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "delirium_original": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "archived_regular_files_verified": 42479,
+    "traces_byte_equal_to_tracked_projections": true
+  },
+  "q01_c03": {
+    "tests_passed": 19,
+    "generated_files_verified": 846
+  },
+  "evidence_manifest": {
+    "path": "evidence.sha256",
+    "files": 102,
+    "sha256": "65c848870bd8dc21519479623af9c404d10a5cb9695ca5268f4f90b42a81b95b"
+  },
+  "qualification_promoted": false,
+  "q02_m3": "pending"
+}
