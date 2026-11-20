@@ -7,9 +7,11 @@ combat damage, including the intermediate state. [The original probes](CROSS_ENG
 show both native engines bypass those submissions during unblocked combat.
 A new contract can explicitly classify forced assignments as engine work. For
 a contract that retains genuine damage allocation, the pinned headless Forge
-controller interface also needs a native validation seam. The probe below
-demonstrates that independent gap. A narrower game with exclusively forced
-damage is plausible, with no complete three-engine preflight yet.
+controller interface also needs a native validation seam. The original probe
+below demonstrates that gap at the pin. A [project-local Forge patch and
+headless receipt](FORGE_DAMAGE_SPLIT.md) cover unordered attacker splits with
+no defender overflow. A narrower game with exclusively forced damage is
+plausible, with no complete three-engine preflight yet.
 
 ## Candidate contract `f01-interactive-v2`
 
@@ -153,14 +155,16 @@ Reproduce from the project root with the cached toolchain and dependencies:
 
 ## Open timing gates
 
-1. Choose and pin the new boundary and fixture. Keeping genuine divided damage
-   requires headless native validation in Forge plus an XMage response-path
-   check. Preserving the original pending seat submissions requires changes in
-   both engines. A narrower contract must explicitly specify forced damage and
-   reject any state in which damage allocation has alternatives, including
-   states reached after a real multi-block choice. Use original card
-   definitions compiled from common inputs and align opening order and
-   random consumption before starting the full-game adapters.
+1. Choose and pin the new boundary and fixture. The local Forge patch covers
+   unordered attacker splits among multiple blockers. Keeping genuine divided
+   damage requires an XMage response-path check and native validation for any
+   additional allocation shapes reached by the fixture. Preserving the
+   original pending seat submissions requires changes in both engines. A
+   narrower contract must explicitly specify forced damage and reject any
+   state in which damage allocation has alternatives, including states
+   reached after a real multi-block choice. Use original card definitions
+   compiled from common inputs and align opening order and random consumption
+   before starting the full-game adapters.
 2. Run untimed live self-play on both seats in all three with the shared policy.
    Require a rules winner, creature casts by both seats, a genuine target
    choice and a nonempty block chosen from alternatives. Match the full
