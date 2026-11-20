@@ -1,0 +1,32 @@
+{
+  "setup": {
+    "active": "One",
+    "life": [20, 20],
+    "objects": [
+      {"card": "Mishra's Bauble", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Mishra's Bauble", "owner": "One", "zone": "Battlefield"},
+      {"card": "Invoke the Winds", "owner": "One", "zone": "Hand"},
+      {"card": "Island", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Battlefield"},
+      {"card": "Island", "owner": "One", "zone": "Battlefield"},
+      {"card": "Ponder", "owner": "One", "zone": "Library"},
+      {"card": "Island", "owner": "One", "zone": "Library"},
+      {"card": "Lightning Bolt", "owner": "Two", "zone": "Library"},
+      {"card": "Mountain", "owner": "Two", "zone": "Library"}
+    ]
+  },
+  "responses": {
+    "unprotected": [],
+    "hexproof": [
+      {"card": "Lazotep Plating", "owner": "Two", "zone": "Hand"},
+      {"card": "Island", "owner": "Two", "zone": "Battlefield"},
+      {"card": "Island", "owner": "Two", "zone": "Battlefield"}
+    ],
+    "veil": [
+      {"card": "Veil of Summer", "owner": "Two", "zone": "Hand"},
+      {"card": "Forest", "owner": "Two", "zone": "Battlefield"}
+    ]
+  }
+}

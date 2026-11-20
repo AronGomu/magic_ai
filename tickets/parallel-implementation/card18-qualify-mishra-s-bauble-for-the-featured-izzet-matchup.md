@@ -57,6 +57,12 @@ recordings of the ordinary casts.
 verifies both-seat replays and fresh pinned Forge and XMage comparisons for
 the two-trigger upkeep. It retains XMage’s exact post-loss zone cleanup.
 
+[Control and player hexproof evidence](../../docs/card18-m08/TARGET_PROTECTION_CONTROL.md)
+records the stolen Bauble’s tap and sacrifice, its activator’s private look
+and delayed draw, and the failed resolution when the target gains hexproof.
+It includes strict Rust replays and pinned Forge and XMage comparisons in
+both seat orientations.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 frozen identity and dependency backlinks
 

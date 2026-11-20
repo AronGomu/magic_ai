@@ -1,0 +1,338 @@
+{
+  "scope": "CARD18 stolen Bauble control, target revalidation and delayed draw in both physical seats",
+  "based_on_main": "db828a73371b75946a8cf72e38802c34800a8d24",
+  "scenario_source_commit": "0a83d9dc68757eddc417b1ce143504e6bae489dd",
+  "local_build_directory": "artifacts/card18-target-control-final",
+  "qualification_status": "controlled slice",
+  "qualification_promoted": false,
+  "oracle_snapshot": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+  "oracle": {
+    "Veil of Summer": {
+      "id": "aa686c34-1c11-469f-93c2-f9891aea521f",
+      "oracle_id": "002965be-a36f-4a09-9ce0-c6535bca1703",
+      "type_line": "Instant",
+      "mana_cost": "{G}",
+      "oracle_text": "Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn. (You and they can't be the targets of blue or black spells or abilities your opponents control.)"
+    },
+    "Mishra's Bauble": {
+      "id": "45bbbf9b-8fee-4c32-a513-02dac6ac8a39",
+      "oracle_id": "63afc3d1-7653-476e-838f-fc18d4a62a21",
+      "type_line": "Artifact",
+      "mana_cost": "{0}",
+      "oracle_text": "{T}, Sacrifice this artifact: Look at the top card of target player's library. Draw a card at the beginning of the next turn's upkeep."
+    },
+    "Invoke the Winds": {
+      "id": "ad7b423a-bfd1-47aa-bd2c-64a169b96924",
+      "oracle_id": "721c3255-953c-49cd-a5dd-852c3d09eae4",
+      "type_line": "Sorcery",
+      "mana_cost": "{1}{U}{U}{U}{U}",
+      "oracle_text": "Gain control of target artifact or creature. Untap it."
+    },
+    "Lazotep Plating": {
+      "id": "f03b5405-6016-405b-a504-a454731b9276",
+      "oracle_id": "ba0082fb-2d4c-489e-8140-93a6fa693fd0",
+      "type_line": "Instant",
+      "mana_cost": "{1}{U}",
+      "oracle_text": "Amass Zombies 1. (Put a +1/+1 counter on an Army you control. It's also a Zombie. If you don't control an Army, create a 0/0 black Zombie Army creature token first.)\nYou and permanents you control gain hexproof until end of turn. (You and they can't be the targets of spells or abilities your opponents control.)"
+    }
+  },
+  "pinned_rules": [
+    "110.2",
+    "113.7",
+    "113.8",
+    "400.7",
+    "601.2c",
+    "601.2h",
+    "602.2b",
+    "603.7e",
+    "608.2b",
+    "701.21a",
+    "702.11c",
+    "702.11d"
+  ],
+  "isolation": {
+    "serial_build_lock": "magic-ai-serial-build.lock in the Git common directory",
+    "unset_environment": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "input": "In-process decisions and private callbacks on headless game loops",
+    "display_and_workspace": "None",
+    "host_focus_and_global_input_used": false,
+    "native_dependencies": "Fresh pinned archives with independent Maven cache copies, Java user homes, and AWT headless mode"
+  },
+  "commands": [
+    "tools/card18-m08/run-target-control.sh artifacts/card18-target-control-final/ENGINE ENGINE (rust, forge, xmage)",
+    "python3 tools/card18-m08/compare-target-control.py RUST_DIR FORGE_DIR XMAGE_DIR OUTPUT --expected fixtures/card18-m08/target-protection-control-comparison.json",
+    "cargo test --locked --offline -j 1 -p mtg-core -p mtg-cards -p mtg-replay",
+    "cargo test --locked --offline -j 1 -p mtg-runner --test bauble_draw_loss --test bauble_schedule --test channeler_bauble --test control",
+    "cargo clippy --locked --offline -j 1 -p mtg-runner --test bauble_target_control -- -D warnings",
+    "cargo fmt --all -- --check",
+    "bash -n tools/card18-m08/run-target-control.sh",
+    "python3 -m py_compile tools/card18-m08/compare-target-control.py",
+    "mtg-runner rules-verify EACH_RETAINED_RECORDING"
+  ],
+  "rust": {
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "runner_sha256": "c46d2fd4c486801ebd7eb2711d8d7683fe6ef563d5a21a2d4e59554919abd276",
+    "engine_source_hash": "fe7a42e599bd4af9c838ec2fa3ea574017483ca97136d2bf42656502a69e06ce",
+    "definition_content_hash": "2a3c93fe301068e52106c2347f90769081fa88e9c87c9d5dee57de8754ddad90",
+    "rules_regressions": {
+      "passed": 588,
+      "ignored": 0
+    },
+    "runner_regressions": {
+      "passed": 11,
+      "ignored": 0
+    },
+    "scenario_recordings": {
+      "hexproof-One": {
+        "decisions": 30,
+        "checkpoints": 31,
+        "replay_sha256": "82468a6769b8c4a46a5a3d495f1b5a0386086c8c63559454960a9d0722fd1671",
+        "compared_checkpoint_indices": {
+          "activated": 9,
+          "control_cast": 6,
+          "control_resolved": 8,
+          "initial": 0,
+          "look_finished": 17,
+          "response_cast": 13,
+          "response_resolved": 15,
+          "upkeep": 30,
+          "upkeep_finished": 30
+        }
+      },
+      "hexproof-Two": {
+        "decisions": 30,
+        "checkpoints": 31,
+        "replay_sha256": "85f52300d1cba7daf13bb5ea553748f35ebe4788061385f80deeedefc24c6110",
+        "compared_checkpoint_indices": {
+          "activated": 9,
+          "control_cast": 6,
+          "control_resolved": 8,
+          "initial": 0,
+          "look_finished": 17,
+          "response_cast": 13,
+          "response_resolved": 15,
+          "upkeep": 30,
+          "upkeep_finished": 30
+        }
+      },
+      "unprotected-One": {
+        "decisions": 27,
+        "checkpoints": 28,
+        "replay_sha256": "5aea6caa3a6f8141905f445217f8a188a5c00e5d8f5082f839b22309dfaa113d",
+        "compared_checkpoint_indices": {
+          "activated": 9,
+          "control_cast": 6,
+          "control_resolved": 8,
+          "initial": 0,
+          "look_finished": 12,
+          "private_look": 11,
+          "upkeep": 25,
+          "upkeep_finished": 27
+        }
+      },
+      "unprotected-Two": {
+        "decisions": 27,
+        "checkpoints": 28,
+        "replay_sha256": "602aa6a326180a20e6d143b77b99bd09c0c9e7fef00c9e220fd83f8a15e68dde",
+        "compared_checkpoint_indices": {
+          "activated": 9,
+          "control_cast": 6,
+          "control_resolved": 8,
+          "initial": 0,
+          "look_finished": 12,
+          "private_look": 11,
+          "upkeep": 25,
+          "upkeep_finished": 27
+        }
+      },
+      "veil-One": {
+        "decisions": 32,
+        "checkpoints": 33,
+        "replay_sha256": "0cb13bce42f9719ad28b6b03b59773dad63841923974feca272aa1b56ad51049",
+        "compared_checkpoint_indices": {
+          "activated": 9,
+          "control_cast": 6,
+          "control_resolved": 8,
+          "initial": 0,
+          "look_finished": 17,
+          "private_look": 16,
+          "response_cast": 12,
+          "response_resolved": 14,
+          "upkeep": 30,
+          "upkeep_finished": 32
+        }
+      },
+      "veil-Two": {
+        "decisions": 32,
+        "checkpoints": 33,
+        "replay_sha256": "ac29c0f12d923dc5e39608c3f8d4d71b330fe0c0407af264fcfa634974935f3e",
+        "compared_checkpoint_indices": {
+          "activated": 9,
+          "control_cast": 6,
+          "control_resolved": 8,
+          "initial": 0,
+          "look_finished": 17,
+          "private_look": 16,
+          "response_cast": 12,
+          "response_resolved": 14,
+          "upkeep": 30,
+          "upkeep_finished": 32
+        }
+      }
+    },
+    "compiled_verifier_passes": 6,
+    "retained_verifier_passes": 6,
+    "format_and_clippy": "passed",
+    "registry_contract": "111 current turn definitions and matching P02B projection bytes"
+  },
+  "native": {
+    "forge": {
+      "repository": "https://github.com/Card-Forge/forge",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "java_version": "openjdk version \"27\" 2026-09-15",
+      "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "archived_regular_files_verified": 59604,
+      "changed_pinned_files": [],
+      "adapter": "tools/card18-m08/forge/MagicAiBaubleTargetControlTest.java",
+      "adapter_sha256": "3a3ae3ce437b67296cd6299c080ab6a0b4ceda49b55db8d5635f26503ecb9e36",
+      "printed_source_sha256": {
+        "forge-gui/res/cardsfolder/m/mishras_bauble.txt": "302cf6599fe9998c4561f52b8211c3189dd8fe1dac8b3c294b93341399f23baf",
+        "forge-gui/res/cardsfolder/i/invoke_the_winds.txt": "6a09fba57ae612f3fb337466898c13477b85a5d4911d0710bafc359f4f657418",
+        "forge-gui/res/cardsfolder/l/lazotep_plating.txt": "084155d6bd4e8cc59314f6405de9e6da95cd5cd04a28d59c9fdfa3269c5da27f",
+        "forge-gui/res/cardsfolder/v/veil_of_summer.txt": "dffba2329b5d946625412df1d1fb7648fef1f925ee436d9e4076b5780476034d"
+      },
+      "tests_passed": 6
+    },
+    "xmage": {
+      "repository": "https://github.com/magefree/mage",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "java_version": "openjdk version \"27\" 2026-09-15",
+      "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "archived_regular_files_verified": 42479,
+      "changed_pinned_files": [],
+      "adapter": "tools/card18-m08/xmage/MagicAiBaubleTargetControlTest.java",
+      "adapter_sha256": "e2c70073743c2adc72c18a9e659ac80a2a1e16d0f38f8a21044ce728450c0842",
+      "printed_source_sha256": {
+        "Mage.Sets/src/mage/cards/m/MishrasBauble.java": "0161a6c97313cb1f3ec9b4b28a9449e31a5aeb1dec8aaf8b04baf76298e1a182",
+        "Mage.Sets/src/mage/cards/i/InvokeTheWinds.java": "793c1648c5ce1ad73cdddbb2790ebb48689ed882814521052ba30ee822c58aa0",
+        "Mage.Sets/src/mage/cards/l/LazotepPlating.java": "5064925c16c4beea099fbb92cd857ffab42fea4eb7e77b6e7e78790cc46d70a8",
+        "Mage.Sets/src/mage/cards/v/VeilOfSummer.java": "340265c1f583a0ed111e631736c7079795405925c2f5fa4acb65a83307fe2950"
+      },
+      "tests_passed": 6
+    }
+  },
+  "comparison": {
+    "expected_result": "fixtures/card18-m08/target-protection-control-comparison.json",
+    "scenarios_across_both_seats": 6,
+    "exact_checkpoints": 50,
+    "retained_comparison_matches_fresh_bytes": true,
+    "altered_private_callback": "rejected by comparison, exit 1",
+    "altered_replay_ability_controller": "rules recording mismatch, exit 1"
+  },
+  "retained_attempts": [
+    {
+      "log": "attempts/rust-first-test.log.gz",
+      "cause": "View field name in the test did not compile."
+    },
+    {
+      "log": "attempts/rust-second-test.log.gz",
+      "cause": "Live setup used a different default random mode than strict replay."
+    },
+    {
+      "log": "attempts/xmage-attempt1.log.gz",
+      "cause": "The adapter used a newer Java syntax than the pinned test release."
+    },
+    {
+      "log": "attempts/xmage-attempt2.log.gz",
+      "cause": "The adapter used the newer no-argument Optional.orElseThrow overload."
+    },
+    {
+      "log": "attempts/xmage-attempt3.log.gz",
+      "cause": "The stack filter included a wrapper that the test player omits from its ability string."
+    }
+  ],
+  "inputs_sha256": {
+    "AGENTS.md": "4ede388d7f9e4f1454fbfdd351ecb94495abdf971eb2eb890db5e18f9f09244e",
+    "docs/TEST_FOCUS_POLICY.md": "6cf3d0780991f04245a79d79ffa92f09088e029f62f7121d95fa2ada1cd68d15",
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "fixtures/card18-m08/target-protection-control.json": "828f9348205457a1184320243ad4ad7754ebd0730b410240c6abb89a09ef1eee",
+    "fixtures/card18-m08/target-protection-control-comparison.json": "08c5c862dcd99dd77da814c28769d5188cf141ceedd930346acca94526b38681",
+    "crates/mtg-core/src/game.rs": "1dd1a0d042431bfe5ae90140590f08aebafa02df4ddff5f83298ae53f56022d0",
+    "crates/mtg-core/src/game/control.rs": "4e6d115b50da2d1526333a77dba715d800e20b68e33289eddbbb386be0debff6",
+    "crates/mtg-cards/src/interaction_family.rs": "145013866a23dfb2090e8c6484bf14ddc0b2abc8a3ff49d5446999d9161dd8ed",
+    "crates/mtg-cards/tests/family_registration.rs": "b8523e6f9dedacc867145f23206a62717342dafbb0acbf2e66011ec5e9fca858",
+    "crates/mtg-runner/tests/bauble_target_control.rs": "d880bb403c0a1d1fdef231749da88d3e5cb2dbb723c22bbcb99c60797287c235",
+    "tools/card18-m08/run-target-control.sh": "f83f23d0174721a7365e9fc7dd0a8e7b9d38c73bf7f4438f13776a67f03e27c8",
+    "tools/card18-m08/compare-target-control.py": "53d0db9f71d3af873544429fc344afab88cd9df0335bb3ea45855e6cc79c5534",
+    "tools/card18-m08/compare.py": "c5c4d27eb74c72a58028d7ff513b11e764d63abd7173cde3b0c8b888f8b45a8f"
+  },
+  "retained_evidence_sha256": {
+    "target-protection-control-raw/attempts/rust-first-test.log.gz": "f5620f9055fd9ad4eb6833e06513c4d3f1a755c69f7e6af834f1c02989c979dd",
+    "target-protection-control-raw/attempts/rust-second-test.log.gz": "4b486401514a9ece9ca591a013c578f2017d84c2f1cdec973dfed1f3a8fb91ef",
+    "target-protection-control-raw/attempts/xmage-attempt1.log.gz": "8f505a8ee55c2fa341ba18e5c5ecf8fe1fa854f54c8be211d858467bfaf62e7a",
+    "target-protection-control-raw/attempts/xmage-attempt2.log.gz": "da9dbfc80e5d35e1e41ab2eb408247c6970d5fd6c64f8b4c4a231155eb82d662",
+    "target-protection-control-raw/attempts/xmage-attempt3.log.gz": "06e86139c0585171e9fe9ce8d676af2d0edb32c0a58f14d50d5ba6c34242be75",
+    "target-protection-control-raw/attempts/xmage-junit-attempt3.xml.gz": "6358820da99cf9b4cab8dd219c1da5eeb16aae83fe553f3b399f69a80bf72af8",
+    "target-protection-control-raw/clippy.log.gz": "0089eff394e2aca968fcfc68c99140f89787136daaab8955e58127371bb2a094",
+    "target-protection-control-raw/comparison.log.gz": "ee2a607b6bfc077b51316f969ef6e111deb28f57b08f6bf5429aca4f35809e13",
+    "target-protection-control-raw/forge/adapter-check.log.gz": "b34638735925cbbe1250242cfee9b1481371cdd7676965fd7e102a16318f61d3",
+    "target-protection-control-raw/forge/build-lock.log.gz": "5158e220f896fdec7bb494705084a541cc5a1b56533610d24ae4ba59586e99ad",
+    "target-protection-control-raw/forge/hexproof-One.json.gz": "a840025e9bfab403c0a9cfa8f167a7d2328efd8fe1e77ec41a38d783e83814e8",
+    "target-protection-control-raw/forge/hexproof-Two.json.gz": "b9fae4c84164a04993ca59ae47038b3f3e69d4197dbf90d8ecac68f874a4374e",
+    "target-protection-control-raw/forge/junit.xml.gz": "36a98dff36637168d33839add0566bee15b11516671c48e69ecbfaed2c0207d7",
+    "target-protection-control-raw/forge/maven.log.gz": "8fe4d00c4dd30a92eb9ef6b66fd94e5b479cb5d16f1c744548de3dcbed930a30",
+    "target-protection-control-raw/forge/source-check.json.gz": "0a3a473d086da1972a6f55f67e49a670363f955824d0ad570f1ca1507d06e7b7",
+    "target-protection-control-raw/forge/unprotected-One.json.gz": "eb08b917c7d309e9a9c7b4911df00650e34f7aef39b186c68cbe70e33c7d4786",
+    "target-protection-control-raw/forge/unprotected-Two.json.gz": "e14cb5cbdd77596548393b6c53864b31cb94e04489feafd2d75b777acd64381c",
+    "target-protection-control-raw/forge/veil-One.json.gz": "3b337e422bf9a04cf47b779e0c67e8e4cc563a5cc346cd568e672291c478db7c",
+    "target-protection-control-raw/forge/veil-Two.json.gz": "9d62cf06316dc7eeddb72a16921940d48baf10623a16753a5506ea20484d93f2",
+    "target-protection-control-raw/format.log.gz": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2",
+    "target-protection-control-raw/negative-comparison.log.gz": "eed26280aacdb5220731ccaf94ff664fb3ba8f0898182d5542b5aa1758a99d4a",
+    "target-protection-control-raw/negative-verification.log.gz": "0d3a171ed3da8036561186bacc5febc750075fcfd9b66cf5dab94801772229a3",
+    "target-protection-control-raw/regression-lock.log.gz": "f058ace5b76548842446d1f60a563f530faf632c0ba11cbfbeb60c4e60435873",
+    "target-protection-control-raw/retained-comparison.log.gz": "ee2a607b6bfc077b51316f969ef6e111deb28f57b08f6bf5429aca4f35809e13",
+    "target-protection-control-raw/retained-verification.log.gz": "b0817e73ca9466e385352b6e4e14aedcff2d6136303af39943b96f3287e84446",
+    "target-protection-control-raw/rules-regressions.log.gz": "e5b40465f5b2e8cb64505fdf003249b0e1b5329cada93590fc04b6ff927156bb",
+    "target-protection-control-raw/runner-regressions.log.gz": "d8e7cc5fd90e4616d2f6b843f58283dde8ade34ac890a4d249a9345d0944aec9",
+    "target-protection-control-raw/rust/build-lock.log.gz": "0164517845a57d3fbac28b562980d738ac7cbe919f72d0ad2945b0d456f93b6d",
+    "target-protection-control-raw/rust/build.log.gz": "cb2fcf8badabe8d1feaeadcbda085f82b525c037eebbff387e69ed3a1f2a3bb8",
+    "target-protection-control-raw/rust/hexproof-One.json.gz": "5de6f5ccc7373f0aad45612be99f9cdafa85cc799d1d5213eda6c59427bbedcd",
+    "target-protection-control-raw/rust/hexproof-One.replay.json.gz": "8fbd6f4bf01d8113da827d1d561cf2584ac56ff56ed688ff60f7e677e33974d7",
+    "target-protection-control-raw/rust/hexproof-Two.json.gz": "842bae7812d87783edf7e1e79b1d173041cfb314389e7446c921a27e93bbfc74",
+    "target-protection-control-raw/rust/hexproof-Two.replay.json.gz": "cbccb7f9cbbc78c1ed15fad103c8f9c5600cef93551435d413dc9e71fe6aa0f8",
+    "target-protection-control-raw/rust/replay-tests.log.gz": "28c189ff126b7bd60a05f3182af71cd1368bf71188408edbc87acc59c2746179",
+    "target-protection-control-raw/rust/unprotected-One.json.gz": "6b7fbe024527f2694a008b16dfdd67239ebdb4da91c30a040e02e5753c80ebcd",
+    "target-protection-control-raw/rust/unprotected-One.replay.json.gz": "484eaa19a949204aa482f89a1ddb5815fa9159ac4b6dd880d38ae215102b9728",
+    "target-protection-control-raw/rust/unprotected-Two.json.gz": "a0e349e1a84587e3fa9af2e63729ee3063bacaa70de869b0d3d13a64b877c3b4",
+    "target-protection-control-raw/rust/unprotected-Two.replay.json.gz": "25bdfbe9c2fd1a8fed77029d929899a8f58b98d19f7b528eceaee33476bb5be6",
+    "target-protection-control-raw/rust/veil-One.json.gz": "2a08556421021a5bcdc80310e3e9b8c36d84a15c1d336416116d7314eb05e3c5",
+    "target-protection-control-raw/rust/veil-One.replay.json.gz": "11e6c4bd9e7e0fc2dc41c6b66b030736aa59644e08f57a68a75e0592364538d3",
+    "target-protection-control-raw/rust/veil-Two.json.gz": "170853459512f533f84b42706296710109af5d62cab59b6937f8d1c89a39b0ba",
+    "target-protection-control-raw/rust/veil-Two.replay.json.gz": "14e4ee8d13e4a9db83b1d3351cc6e60e13d6a203fbc113d3ba3943731c5ec376",
+    "target-protection-control-raw/rust/verify.log.gz": "22bf2c80ad77ba01654133e7fde776f64286a3d8b110c30339740d3d629fa38d",
+    "target-protection-control-raw/xmage/adapter-check.log.gz": "9111d8ab89e3a22af3f560d256251b782e3fc3a1882115d66f415d6d894e5665",
+    "target-protection-control-raw/xmage/build-lock.log.gz": "e6ecf46c66b2b5f19efffe7ab377be6534a8daf5533d2e56336dfbc6330f12bf",
+    "target-protection-control-raw/xmage/hexproof-One.json.gz": "08a5737180f7355ed8e55f5bdaa15d6493729f712756c1ab39a2506167908cdf",
+    "target-protection-control-raw/xmage/hexproof-Two.json.gz": "6d3c885d8a6a54e9acb52d166697ae1706a8a5455c973915bdff64535f29b7fd",
+    "target-protection-control-raw/xmage/junit.xml.gz": "0392993344920994c9ab27f2c68953ce641f67d4d579d302ef781b75b5159661",
+    "target-protection-control-raw/xmage/maven.log.gz": "88862c2059cd0f9af8810a73f62143aa5443d7766949431e66e5c9a480ebd1ff",
+    "target-protection-control-raw/xmage/source-check.json.gz": "be1b2be5fb7701865c4a90b0a8cfa49fcdef6040747cddbaec08a91660ed333b",
+    "target-protection-control-raw/xmage/unprotected-One.json.gz": "5747b91697b976c8dbc0469d547a1067f5dd24bedb3a05442aa74b99c9589cc8",
+    "target-protection-control-raw/xmage/unprotected-Two.json.gz": "f9cd1997b4042b3f9d4c279dce8b1119de267895a4dc3438c923ebb118de2dc8",
+    "target-protection-control-raw/xmage/veil-One.json.gz": "6bd9ee78230b359612fbd0f1b9c44343fb579c524c805e55e8e2c1746b56e5a6",
+    "target-protection-control-raw/xmage/veil-Two.json.gz": "86f7430ecb29ff42b7f62710fc73bb62f78780fed699c37a6ab4ff7e14011c7e"
+  }
+}

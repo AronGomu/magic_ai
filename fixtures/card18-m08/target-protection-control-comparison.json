@@ -1,0 +1,104 @@
+{
+  "hexproof-One": {
+    "draw_to": null,
+    "exact_checkpoints": [
+      "activated",
+      "control_cast",
+      "control_resolved",
+      "initial",
+      "look_finished",
+      "response_cast",
+      "response_resolved",
+      "upkeep",
+      "upkeep_finished"
+    ],
+    "looked_at": null,
+    "response_targets": [
+      "One"
+    ]
+  },
+  "hexproof-Two": {
+    "draw_to": null,
+    "exact_checkpoints": [
+      "activated",
+      "control_cast",
+      "control_resolved",
+      "initial",
+      "look_finished",
+      "response_cast",
+      "response_resolved",
+      "upkeep",
+      "upkeep_finished"
+    ],
+    "looked_at": null,
+    "response_targets": [
+      "Two"
+    ]
+  },
+  "unprotected-One": {
+    "draw_to": "One",
+    "exact_checkpoints": [
+      "activated",
+      "control_cast",
+      "control_resolved",
+      "initial",
+      "look_finished",
+      "upkeep",
+      "upkeep_finished"
+    ],
+    "looked_at": "Lightning Bolt",
+    "response_targets": null
+  },
+  "unprotected-Two": {
+    "draw_to": "Two",
+    "exact_checkpoints": [
+      "activated",
+      "control_cast",
+      "control_resolved",
+      "initial",
+      "look_finished",
+      "upkeep",
+      "upkeep_finished"
+    ],
+    "looked_at": "Lightning Bolt",
+    "response_targets": null
+  },
+  "veil-One": {
+    "draw_to": "One",
+    "exact_checkpoints": [
+      "activated",
+      "control_cast",
+      "control_resolved",
+      "initial",
+      "look_finished",
+      "response_cast",
+      "response_resolved",
+      "upkeep",
+      "upkeep_finished"
+    ],
+    "looked_at": "Mountain",
+    "response_targets": [
+      "One",
+      "Two"
+    ]
+  },
+  "veil-Two": {
+    "draw_to": "Two",
+    "exact_checkpoints": [
+      "activated",
+      "control_cast",
+      "control_resolved",
+      "initial",
+      "look_finished",
+      "response_cast",
+      "response_resolved",
+      "upkeep",
+      "upkeep_finished"
+    ],
+    "looked_at": "Mountain",
+    "response_targets": [
+      "One",
+      "Two"
+    ]
+  }
+}
