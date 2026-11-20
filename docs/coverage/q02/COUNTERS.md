@@ -98,6 +98,10 @@ records five unchanged XMage methods, including four direct Negation cases,
 and the ten verified Rust Session ports. It also records the pinned Forge
 Omniscience candidate's applicability.
 
+The [CARD11 Mistrise Village Generalist packet](CARD11_MISTRISE_GENERALIST.md)
+covers ordinary activation and follow-up casting from both seats. It checks
+public-information selection, staged funding, and deterministic Session replay.
+
 The historical ordinary seed-17 match lives under
 `artifacts/q02-alternate-seat-two-UfKVb9`. Its recording SHA-256 is
 `97b25c5e4be854178ab6b4be9531f651dd41d0271a90f68825aef5e43bfa98fe`.
