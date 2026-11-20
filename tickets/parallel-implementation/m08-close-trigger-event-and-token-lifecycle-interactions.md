@@ -33,6 +33,10 @@ records extra and skipped turns and upkeeps on the pinned native engines and
 the supported Rust timing branches. The comparison retains the native timing
 differences and the scope of the test-local Rust scheduling definitions.
 
+[Registered Time Walk and Meditate](../../docs/card18-m08/TURN_SPELLS.md)
+exercises controller-relative extra and skipped turns, including four
+separate draw events before a turn skip and ordering with a copied extra-turn spell.
+
 ## Acceptance criteria
 
 - [ ] Preserve APNAP and controller ordering across Channeler/prowess/flurry/Class triggers, and independent targeted/optional trigger identities Consign can counter.

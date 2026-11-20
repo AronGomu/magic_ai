@@ -6,6 +6,37 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
     FAMILY.get_or_init(|| {
         let mut defs = Definitions::default();
         defs.insert(
+            "Time Walk".into(),
+            Definition::Spell {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                instructions: vec![Instruction::ScheduleControllerTurn {
+                    effect: TurnEffect::Extra,
+                }],
+            },
+        );
+        defs.insert(
+            "Meditate".into(),
+            Definition::Spell {
+                cost: ManaCost {
+                    generic: 2,
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                instructions: vec![
+                    Instruction::Draw { count: 4 },
+                    Instruction::ScheduleControllerTurn {
+                        effect: TurnEffect::SkipNext,
+                    },
+                ],
+            },
+        );
+        defs.insert(
             "Eon Hub".into(),
             Definition::Artifact {
                 cost: ManaCost {

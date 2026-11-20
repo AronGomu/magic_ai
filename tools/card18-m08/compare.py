@@ -11,7 +11,8 @@ LOOK = {"source": BAUBLE, "controller": "One", "kind": "look", "target": "One"}
 DRAW = {"source": BAUBLE, "controller": "One", "kind": "draw"}
 HAZE = {"source": "Paradox Haze", "controller": "One", "kind": "trigger"}
 SEATS = ("One", "Two")
-BRANCHES = ("extra-upkeep", "skipped-upkeep", "extra-turn", "skipped-turn")
+TURN_BRANCHES = ("extra-turn", "skipped-turn")
+BRANCHES = ("extra-upkeep", "skipped-upkeep", *TURN_BRANCHES)
 ACTIVATION = {
     "extra-upkeep": (2, "Two", "Upkeep", 1),
     "skipped-upkeep": (1, "One", "PrecombatMain", 0),
@@ -127,8 +128,14 @@ def validate(case, engine, trace, *, corrected=False):
     if case == "extra-turn":
         check("Time Walk" in points["turn_1_main"]["players"][0]["graveyard"], "Time Walk did not resolve")
     if case == "skipped-turn":
+        two_main = points["turn_1_main"]["players"][1]
         two_end = points["turn_1_end"]["players"][1]
-        check("Meditate" in two_end["graveyard"] and len(two_end["hand"]) == 4, "Meditate did not resolve")
+        check(two_main["hand"] == ["Meditate"] and "Meditate" in two_end["graveyard"],
+              "Meditate did not resolve")
+        check(len(two_main["library"]) >= 4
+              and two_end["hand"] == sorted(two_main["library"][:4])
+              and two_end["library"] == two_main["library"][4:],
+              "Meditate did not draw the first four cards")
     draws = [key for key, point in points.items() if DRAW in point["stack"]]
     check(draws == ([fire] if fire else []), f"wrong Bauble trigger locations: {draws}")
     return {
@@ -170,10 +177,15 @@ def differences(left, right, path=""):
     return {path: {"left": left, "right": right}}
 
 
-def compare(forge, xmage, rust, *, corrected=False, eon_hub=False):
+def compare(forge, xmage, rust, *, corrected=False, eon_hub=False, printed_turns=False):
     corrected = corrected or eon_hub
+    cases = BRANCHES
+    if eon_hub:
+        cases = ("skipped-upkeep",)
+    elif printed_turns:
+        cases = TURN_BRANCHES
     report = {}
-    for case in ("skipped-upkeep",) if eon_hub else BRANCHES:
+    for case in cases:
         try:
             rust_case = "eon-hub" if eon_hub else case
             traces = {
@@ -191,7 +203,7 @@ def compare(forge, xmage, rust, *, corrected=False, eon_hub=False):
                     raise ValueError(f"{engine}: {error}") from error
             pairs = {}
             engines = [("forge", "xmage"), ("forge", "rust-One"), ("xmage", "rust-One")]
-            if eon_hub:
+            if eon_hub or printed_turns:
                 engines.extend((("forge", "rust-Two"), ("xmage", "rust-Two")))
             for a, b in engines:
                 timing_only = not eon_hub and b.startswith("rust") and case.endswith("upkeep")
@@ -222,8 +234,12 @@ def main():
     variant = parser.add_mutually_exclusive_group()
     variant.add_argument("--corrected", action="store_true", help="require agreement at all common checkpoints")
     variant.add_argument("--eon-hub", action="store_true", help="compare printed Rust Eon Hub with the corrected skipped-upkeep traces")
+    variant.add_argument("--printed-turns", action="store_true", help="compare Time Walk and Meditate in both Rust seat orientations")
     args = parser.parse_args()
-    report = compare(args.forge, args.xmage, args.rust, corrected=args.corrected, eon_hub=args.eon_hub)
+    report = compare(
+        args.forge, args.xmage, args.rust,
+        corrected=args.corrected, eon_hub=args.eon_hub, printed_turns=args.printed_turns,
+    )
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     if args.expected:
         check(report == json.loads(args.expected.read_text()), f"comparison changed: {args.output}")

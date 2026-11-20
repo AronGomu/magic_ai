@@ -150,11 +150,22 @@ fn orphan_metadata_is_rejected_instead_of_overwriting_other_families() {
 fn contracted_catalogues_preserve_accepted_p02b_bytes() {
     use sha2::{Digest, Sha256};
 
+    // Compare the historical P02B projection, excluding subsequent registrations.
+    let mut turns = mtg_cards::turn_scenario_definitions();
+    for card in [
+        "Veil of Summer",
+        "Disenchant",
+        "Eon Hub",
+        "Meditate",
+        "Time Walk",
+    ] {
+        assert!(turns.remove(card).is_some());
+    }
     // Accepted P02B full serialization, including every auxiliary metadata field.
     // Source identity changes independently; these are content hashes only.
-    for (mut definitions, expected) in [
+    for (definitions, expected) in [
         (
-            mtg_cards::turn_scenario_definitions(),
+            turns,
             "c41a79d689af229b521e21555cb23c16ae1d8c1fc7f57c91639282fd791a02f3",
         ),
         (
@@ -162,8 +173,6 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
             "31035fa5a3dc9ab3b515362e46684beea12e92285e2bb0bb6d2e37b286b7ac78",
         ),
     ] {
-        // Preserve the frozen pre-Veil catalogue projection byte-for-byte.
-        definitions.remove("Veil of Summer");
         let bytes = serde_json::to_vec(&definitions).unwrap();
         assert_eq!(format!("{:x}", Sha256::digest(bytes)), expected);
     }
@@ -173,7 +182,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
 fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
     let turns = mtg_cards::turn_scenario_definitions();
     let damage = mtg_cards::damage_scenario_definitions();
-    assert_eq!(turns.len(), 105);
+    assert_eq!(turns.len(), 109);
     assert!(turns.contains_key("Veil of Summer"));
     assert_eq!(
         turns.nameable_cards().collect::<Vec<_>>(),
@@ -197,6 +206,10 @@ fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
         "Dauthi Voidwalker",
         "Stitcher's Supplier",
         "Zulaport Cutthroat",
+        "Disenchant",
+        "Eon Hub",
+        "Meditate",
+        "Time Walk",
     ] {
         assert!(turns.contains_key(card));
         let deck = mtg_cards::Deck::parse(&format!("56 Island\n4 {card}")).unwrap();
