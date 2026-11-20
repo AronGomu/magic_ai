@@ -1,0 +1,1000 @@
+{
+  "artifacts": {
+    "draw-routing-raw/attempts/forge-attempt1-junit.xml.gz": {
+      "decoded_sha256": "4627482c5f6f2b88a3f62b374dafbff0ffc08c2211470451e314b949db8b3264",
+      "sha256": "3a6d8b60776f354a96cfaa463018584408caaa003236d0384757d280ffad331f"
+    },
+    "draw-routing-raw/attempts/forge-attempt1-maven.log.gz": {
+      "decoded_sha256": "6b5d4c1070602335444e00ed52804b74dc90eea35d98e92359bb5661817e71e2",
+      "sha256": "30ffc71bfe8d0a3ee5930f95a69a64b83a20b39536e370386fea92b5992931e3"
+    },
+    "draw-routing-raw/attempts/forge-attempt2-maven.log.gz": {
+      "decoded_sha256": "99419bd132eab2def2471b26f02ab3988154c5f83cd61553a461543745eb462e",
+      "sha256": "4a59288d538c2e444ec73fb4bb778c785ef46d6c710789980647f634b3a9cc6f"
+    },
+    "draw-routing-raw/attempts/rust-attempt1.log.gz": {
+      "decoded_sha256": "96d7b85b4c904c4d69994306ffa68eec644a53c9b2b9a9dc5025f3e3c3d07005",
+      "sha256": "4ba857133b32d37d4be1b2be2c2511a1daf71c77273c8aa3b5e552a691cea805"
+    },
+    "draw-routing-raw/attempts/xmage-attempt1-junit.xml.gz": {
+      "decoded_sha256": "bb52193338d50d9d90da598b92e3cf9b7d47eda9011f86586d4226a289f234cd",
+      "sha256": "ce12d8990f89a2593b03df16ea314ac07937b4ca3394ce68b7a2db5e29a25de1"
+    },
+    "draw-routing-raw/attempts/xmage-attempt1-maven.log.gz": {
+      "decoded_sha256": "6f98c998c6e2fabf903b1e39a6f8b0fae913e5d8af08065e6cca930a17ead02a",
+      "sha256": "a480bbfd2f7b588a89bebb92873f54da204ef9b6f8b8b5ee23c5d8a2fe90f941"
+    },
+    "draw-routing-raw/attempts/xmage-attempt2-junit.xml.gz": {
+      "decoded_sha256": "86db384faa3bd689695342c0cb7517b94af9d4e65336a157ce08ee6304381fd7",
+      "sha256": "12c25685641a45fa5b70f6f444be69778f8e07d64ccc32feb92bdbfb922c5e55"
+    },
+    "draw-routing-raw/attempts/xmage-attempt2-maven.log.gz": {
+      "decoded_sha256": "e68c4e6c720c8892140de0c8c0b625f699e1a4514b02b7a3a7803da4b21bc6a5",
+      "sha256": "09e47b32033e6c7bf770ca6b88a695e0ab15a9fc4784e53c80eafb79037442d8"
+    },
+    "draw-routing-raw/clippy.log.gz": {
+      "decoded_sha256": "b1b2da71e051f64c88163bdf60a0358c194c7dab98e3b579b195329f4bee9ae4",
+      "sha256": "686a3aad52dd97547098d0404ebef76736fb6c6aba73021c9e7226d4ff3ebb05"
+    },
+    "draw-routing-raw/comparison.log.gz": {
+      "decoded_sha256": "a698053eaebcead25fb7542ca3401fcefbb36b984522b88b264f51ecd0b0cb0a",
+      "sha256": "824fe1808397c5ff8068a1d7ee1eda9087b7fc83a7aed35185f62b4a32b6c388"
+    },
+    "draw-routing-raw/forge/adapter-check.log.gz": {
+      "decoded_sha256": "dcd919623f7ad941829569ba8b28041befe2673678b015f6786fd8241a59b9fa",
+      "sha256": "9fa634e9b38f4e7288e8c05de6538a930c034bd213f18cf8d3e1475219051145"
+    },
+    "draw-routing-raw/forge/build-lock.log.gz": {
+      "decoded_sha256": "d83d45fd3f4367e408163e523523d0a95028b785e1a6005790e79fa7fa9b11db",
+      "sha256": "9f697116d9d38d18cca9391a7a9bcbb609f80a2200ae2c5fff8f9697034c8c2b"
+    },
+    "draw-routing-raw/forge/decline-One.json.gz": {
+      "decoded_sha256": "869b0b71530240b29ad339d460b8f6dc32ab24896f052d1b956286318c0060ed",
+      "sha256": "fbbbf806997d7143ca6810c4be418acae129dcd7eb3a7dbcc508c548b49bfab3"
+    },
+    "draw-routing-raw/forge/decline-Two.json.gz": {
+      "decoded_sha256": "4ae18464f54665d6e07fb174b7c2547b993beee41d4063992e6efbeb8c82e36c",
+      "sha256": "6fe72a5ad0a1ed4f8d8177dc0250a53311f914dd5ce56308888ccfccb79fa551"
+    },
+    "draw-routing-raw/forge/draw-One.json.gz": {
+      "decoded_sha256": "f1b23f47f02aa2a60195f7190f1782ae8b3afd09c577c96f41e001e6cca3817c",
+      "sha256": "94ccf46a1a19f8f4f6360f310960b5a2cd1f68c657da59e78b1fdb1eefa522c0"
+    },
+    "draw-routing-raw/forge/draw-Two.json.gz": {
+      "decoded_sha256": "b88b83c2ce43886d317cb047653115b3934ae2834223d17cec04fa82dbaf38ac",
+      "sha256": "2e7e7f7f4ba386e68d45397046b0682f7b08e18c4de7cb1e9913517e1a9ad92b"
+    },
+    "draw-routing-raw/forge/familiar-first-decline-One.json.gz": {
+      "decoded_sha256": "321048d782cddcc3aee5ce98ffea629d90168c2d807969a2eecc931991a6e77c",
+      "sha256": "bc2b9591af3d51603e7a3f7a095e80a271611ac8bfb146505ff1f4d9f7e84cea"
+    },
+    "draw-routing-raw/forge/familiar-first-decline-Two.json.gz": {
+      "decoded_sha256": "69e5594e870d6f0d8680f6b3408d547268d7620d9f99435f7e5cb7ce25265734",
+      "sha256": "35560103df95f9889cdac759f1b785c05e3a81f49a793c85d1dc8eb2a6d554ed"
+    },
+    "draw-routing-raw/forge/familiar-first-skip-One.json.gz": {
+      "decoded_sha256": "6199c5688207adadf906dc79dab8648c8801aae7250deb92340784546c62cbe7",
+      "sha256": "7f51c8f7c98eb24c43b3b3388b0022b70f2fa7e44a2133069a96b0c9e4425c61"
+    },
+    "draw-routing-raw/forge/familiar-first-skip-Two.json.gz": {
+      "decoded_sha256": "b34c32147d87910b0032c29cbfd01fd77b6614ee73c65fea15b26f502fcd5aef",
+      "sha256": "462f45bc096934e025e4315b5cc4bc1584b86a72fcf32329856847bd7f937085"
+    },
+    "draw-routing-raw/forge/junit.xml.gz": {
+      "decoded_sha256": "f410f97e8d6520723c325ca96b9f64cf261fb154b3cb0f9ed8a2a7c95ad05ea4",
+      "sha256": "433d2bbdf6474110916f41a3c38dd00875bcb1cd8ad2c778d1f780e3beb9f555"
+    },
+    "draw-routing-raw/forge/limit-One.json.gz": {
+      "decoded_sha256": "73e620f0bcaa7dc25d25961d234f000cafd35055881b782a808c30bd7fe58cc9",
+      "sha256": "5ec15271a46647f298097daff48214926ad6e7602860cb3b447b6ee212bb3ad8"
+    },
+    "draw-routing-raw/forge/limit-Two.json.gz": {
+      "decoded_sha256": "cc21ce21ed9d27e9b06a62896408f269f2c80cf0f11ccc4be906e7f680fb2f8b",
+      "sha256": "4f82feea1e2bfe99e2ce5ef2c7b6a56e788b4be8ea2719e8de8dde90ade817e2"
+    },
+    "draw-routing-raw/forge/limit-redirect-One.json.gz": {
+      "decoded_sha256": "b9ef5ce843f8892b424dae6c79f8e0aac27fd22e75753bde60af60c23d4dce4e",
+      "sha256": "063ac7795bd2974da631e52e1e5476a97da01b576e9469dd5f6ec1c344eb3330"
+    },
+    "draw-routing-raw/forge/limit-redirect-Two.json.gz": {
+      "decoded_sha256": "0f4c1c01ef72fd2ea23d8573cd58a7c4e3036155257a080ac80d300685cc788d",
+      "sha256": "16905bcc29b58ba8990f5f027503297c7ad14be855463974e87c21c7872515ca"
+    },
+    "draw-routing-raw/forge/maven.log.gz": {
+      "decoded_sha256": "bc7378fad6f04b4f758b4b0919403f8b963e3a8a4452f26ad350f6ab4d66cde0",
+      "sha256": "102c36f988e79eb83748ffa12117ddb3603e094ae35a94785bc0798fc6e871eb"
+    },
+    "draw-routing-raw/forge/reciprocal-One.json.gz": {
+      "decoded_sha256": "87bd04e205d6054db3635d44f59397e81f3c2c57d3996c7714ffbdd26be1e051",
+      "sha256": "aff5bb76848cd74aecc78e8934f0ef6bd3b18117a1c6ab4a259030d10fa82fe2"
+    },
+    "draw-routing-raw/forge/reciprocal-Two.json.gz": {
+      "decoded_sha256": "361c227229f1a794af3caf37d0bc6e4b4dddfd58d60f9542f31f400b59dade91",
+      "sha256": "d451887c87a9a07b8abc3155c0296c75aeb09f3e3c3b08dfd3b1d07e4fb87276"
+    },
+    "draw-routing-raw/forge/redirect-empty-One.json.gz": {
+      "decoded_sha256": "1d1279592f9ea6ed59e0405b175c3a54718b189d1b49d6397cd21874d7e81689",
+      "sha256": "77048f750af0fc1bceeb37cc303d5a2e7dd61d60125efadaf9cd01d42545e006"
+    },
+    "draw-routing-raw/forge/redirect-empty-Two.json.gz": {
+      "decoded_sha256": "1f456b6e1983e508f11418d6a03eafc6714d20f43e83d102b72fe3163640671e",
+      "sha256": "14d25113bb1b0690140b65704491a0b37ddaea9b2993f9d7adff1f34bc3611a3"
+    },
+    "draw-routing-raw/forge/skip-empty-One.json.gz": {
+      "decoded_sha256": "8106792bca90fff43f09f174da0e72b98e9611f7cef3ea75e60d85bd971e81e8",
+      "sha256": "7c2fe0525c2f11b21e3c772c9d3f9a539fe167cb35fd6fe1a1982411a8433e2f"
+    },
+    "draw-routing-raw/forge/skip-empty-Two.json.gz": {
+      "decoded_sha256": "6dbbf886d9cbbe34242162c71b4da18f3c6ac2c0c0a741ab633d7d0a9aaec7f0",
+      "sha256": "c646e761c1e5c68873a9317b74d40c8b497011afe3873dae5eb4650c785edecd"
+    },
+    "draw-routing-raw/forge/source-check.json.gz": {
+      "decoded_sha256": "bdf01c70e217ddab214369a1bf790d2a19e57656c497fbc8519e8c78a6e0239d",
+      "sha256": "fbd23e812924514ab98b83e536d83fc05569e84d5b8d1af4039bfc98d1a390a4"
+    },
+    "draw-routing-raw/forge/thief-first-One.json.gz": {
+      "decoded_sha256": "35aa555091d1ae50f0e7188a807032e751e63b6607c5337524eadf23bf1da5b5",
+      "sha256": "1859fd70baed57ed584f50e340be086b8b0dc235edd6d28848428905c7ee0055"
+    },
+    "draw-routing-raw/forge/thief-first-Two.json.gz": {
+      "decoded_sha256": "6896d6d781997658e9356f2693636b0388d49d2426215a6fe2834bd753d3e494",
+      "sha256": "63f1de21c9957c463eeb6ba88e3aa2ddafd8c83bcb259918c1006ee53a8a1f3f"
+    },
+    "draw-routing-raw/historical-integrity.log.gz": {
+      "decoded_sha256": "f460ce6198e6df7b436aa4682d54edf233abd59877dd6ce6f8446370967dc245",
+      "sha256": "dfec1b862c42921ebc30df7d2a429e635f6b5454c884f54948173c03cfd19b34"
+    },
+    "draw-routing-raw/historical-verification.log.gz": {
+      "decoded_sha256": "3f8cb17fa36674594248179c39eaf075a69aba7d5e954272836fcf0f32cac21b",
+      "sha256": "132fcaeb717428b9adf3fa35094568ddfd9eb08754a828e28a0fc2ab7780e667"
+    },
+    "draw-routing-raw/negative-comparison.log.gz": {
+      "decoded_sha256": "74dc78be6ecb89b314c0266e94cf9f0fe79a3658033cea114c15bb7f96c37936",
+      "sha256": "b47560fe4bae31e0d6b68bd6cb092f7f41f04d2a5e0fe8ded10f3853e834d2de"
+    },
+    "draw-routing-raw/negative-verification.log.gz": {
+      "decoded_sha256": "a66eb356594254b9b0ff7be1de025d7f86ca674aedc6e47f790d63230ee52862",
+      "sha256": "8a85c078380c19bca7fb62c84e5fa23022772e053912674207c65b090a5f1b1a"
+    },
+    "draw-routing-raw/raw-callback-differences.json.gz": {
+      "decoded_sha256": "1164ef5580666817b16aaf62719bdb8de470e7d6a15b55c42d0b8a616bc5a8f2",
+      "sha256": "e323bc8c3244b95f05ee980d9ef537316a14989ccdd9771d2b804f602142df4b"
+    },
+    "draw-routing-raw/regression-lock.log.gz": {
+      "decoded_sha256": "ab12c466982d92c6aa54422f3f7b7d7e611313f98feae82673755cb9f2bde74f",
+      "sha256": "6e7bc608d99dca6fef50553f8f731dc7e5f2be78712698f81936247705f4707d"
+    },
+    "draw-routing-raw/release.log.gz": {
+      "decoded_sha256": "eeeaed0243aabb025fbc4d4aa090127c783debab66a8b1f13f35dc0c418c8a72",
+      "sha256": "a0bdb942d2570ba9cb9f04574013284f9ace9c34f65511ce292ef11595665088"
+    },
+    "draw-routing-raw/retained-comparison.log.gz": {
+      "decoded_sha256": "a698053eaebcead25fb7542ca3401fcefbb36b984522b88b264f51ecd0b0cb0a",
+      "sha256": "824fe1808397c5ff8068a1d7ee1eda9087b7fc83a7aed35185f62b4a32b6c388"
+    },
+    "draw-routing-raw/retained-replays.log.gz": {
+      "decoded_sha256": "244beb9f44135a7771936ad2c2a3b5d839c590a5f85b096638b12920d1246fa4",
+      "sha256": "890cf48700a3ca79f431304df4c95ecad1baa20a0f1755585ec75b1a878988e0"
+    },
+    "draw-routing-raw/rules-regressions.log.gz": {
+      "decoded_sha256": "00883d2e1cb1514eb7052859e7260fae716f0ab10054926ad6f407c3da4d31c8",
+      "sha256": "02d4c3660f9831d8e9af5f1d919d5570120f1151febe0eaf41775e50c40e391c"
+    },
+    "draw-routing-raw/runner-regressions.log.gz": {
+      "decoded_sha256": "457e85e336c8ebea1cb2f5e8a5147c91be04915fc54ba329ce50589abacc24a4",
+      "sha256": "6469816edf3fbbd06e1f3c106df5e6da0aede4d93566b6d7e404989a6a8debf9"
+    },
+    "draw-routing-raw/rust/build-lock.log.gz": {
+      "decoded_sha256": "8b711d66ee9080f1db96b79ea27b66405b220bcd7bcabefad025ed89a5eddf5e",
+      "sha256": "899fe989ed1f8041649b8f6317d5da4dfafc1377bcf78410ba3040ae4e80170f"
+    },
+    "draw-routing-raw/rust/build.log.gz": {
+      "decoded_sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c",
+      "sha256": "b7e5863fbc52b25a764d916ee2e54a24bd8aa2ad05493465828e5411164f1f2e"
+    },
+    "draw-routing-raw/rust/decline-One.json.gz": {
+      "decoded_sha256": "3fa1089e8e348fbda3dc81c63dd6d1a807918b067846e07d8a6f33f14e094d29",
+      "sha256": "35500602c41fbd7082a36661b9da57397b459bfa32f9b948b1ed13b7536a52b2"
+    },
+    "draw-routing-raw/rust/decline-One.replay.json.gz": {
+      "decoded_sha256": "9d37485eba5fc11e6575eef9223cd6e912f26b4206e8d5771e64b51adfc3c692",
+      "sha256": "cae19e2126faea61fd56f24b1b1c47e9d61218ce855a8ba3c7202d21905a384a"
+    },
+    "draw-routing-raw/rust/decline-Two.json.gz": {
+      "decoded_sha256": "ae4c0fe01f007eb2fa3f65cb94816791308ce9ac621bd793850d8275be72d422",
+      "sha256": "e8f2b49972bd83c2048281331a5896b3b903c3b264e0b27d7ab0a6ac0cafb9be"
+    },
+    "draw-routing-raw/rust/decline-Two.replay.json.gz": {
+      "decoded_sha256": "70a7422b2a0c8492e79bd3089aca58ae567a541ed34294cd1f57677552b77cdd",
+      "sha256": "76c2d14af845a9a254fb5da24086342b72d6c72baaeb7e91a001aef97acd2bb1"
+    },
+    "draw-routing-raw/rust/draw-One.json.gz": {
+      "decoded_sha256": "e86edef36ba50a0b87426057888b1ac5233565df982dc032b03a381bf6de39a5",
+      "sha256": "274bf65d9abfaf8d08b9f8e1bd15376ea381f2e45afb4d340ba8037100ef2f81"
+    },
+    "draw-routing-raw/rust/draw-One.replay.json.gz": {
+      "decoded_sha256": "45ebd588e2d7a2f0cfdff91a541cd0dc21150912172113f5a7f8848aff9ec786",
+      "sha256": "7b4783cb00dabd8d460f793f2c29b4b5cedb8c70c95343273e73f88f03041637"
+    },
+    "draw-routing-raw/rust/draw-Two.json.gz": {
+      "decoded_sha256": "3ecc48a4e2ddd5155130d6e53b6dc4c817f7d8e2b4310e62169f541f8edbd1a1",
+      "sha256": "22b75f15d8021be30c1b9d70afdfeb010c7a3ce68c72ee53b8cc2327edd00503"
+    },
+    "draw-routing-raw/rust/draw-Two.replay.json.gz": {
+      "decoded_sha256": "01fefa6420be7fe391cbc9dc9da16b8223fe8be02e8124f5b8da09dd1f50b560",
+      "sha256": "5fab1b07565d7cd2981158eec16480920364a98018603ae79b5cd68674af74db"
+    },
+    "draw-routing-raw/rust/familiar-first-decline-One.json.gz": {
+      "decoded_sha256": "3869f4d29c6bf0c2d60f5ea0321ecc4232d774d1f933081ac891a0e4e035b2eb",
+      "sha256": "570964d747204ac50de38c8084a6f00c341bb545309621373da6d197c832b181"
+    },
+    "draw-routing-raw/rust/familiar-first-decline-One.replay.json.gz": {
+      "decoded_sha256": "c89cd9436640ea0837185649d003d66050958061920cd070e006aac992e15070",
+      "sha256": "b67aa988132554a676e317f0099f35fdf402a04a054a52bb1641d80535656ccd"
+    },
+    "draw-routing-raw/rust/familiar-first-decline-Two.json.gz": {
+      "decoded_sha256": "c4e6142831870b6dec7d8b8e2a9872e4bdd4ccaa83047150b7d91a314a9fb65d",
+      "sha256": "644938d5d05dfa2f20fbace6a2bf8aa92bf5b2040cfc60423edb52050c78d3a5"
+    },
+    "draw-routing-raw/rust/familiar-first-decline-Two.replay.json.gz": {
+      "decoded_sha256": "d0b049a6098e2dcbae7e265e25a60658cbc8db43e40faf91e58398e3f1d23c0a",
+      "sha256": "5eb53f3b8cbd9488bf021e9fe99e87f9767dbccfbcff86e5434548c9e0caefb6"
+    },
+    "draw-routing-raw/rust/familiar-first-skip-One.json.gz": {
+      "decoded_sha256": "7592126af7b3a41b55076e39afa87ce8160e35409b9110e7a46e3eb49c83a3ca",
+      "sha256": "e8d76edc221b3e9e0853f9c11db1d789563f318eed4554f03c914d244804fe59"
+    },
+    "draw-routing-raw/rust/familiar-first-skip-One.replay.json.gz": {
+      "decoded_sha256": "6786ccdc48bca38df9c9fc37c5cceafe902001937f11ed9cb52e35d861433994",
+      "sha256": "9ef08bca9d86f4e3744331d9bb4bebbf582c0b9f40d35eaa07d059ba62095d58"
+    },
+    "draw-routing-raw/rust/familiar-first-skip-Two.json.gz": {
+      "decoded_sha256": "49711f8ad56fa67a1ae951155a805673e784a5fc9de41a89794819ff5c821b99",
+      "sha256": "e442711e88923c3720cbc625c869ba7b308468b7995a75d7edf368ec9659a97f"
+    },
+    "draw-routing-raw/rust/familiar-first-skip-Two.replay.json.gz": {
+      "decoded_sha256": "e3b641c808d75abaa1d669b48c9fbd981c538f928edbffd811cab22e1a09c6b9",
+      "sha256": "d1cafe587cd0c863a62705c3d7c0d03f25971d040d60f2b99f2205dfacefa96c"
+    },
+    "draw-routing-raw/rust/limit-One.json.gz": {
+      "decoded_sha256": "6a65d30e51559e67feef02650d51f8ec64beee6783f13ae15bc2967f386b56bc",
+      "sha256": "d17f249a3c8926348e075f76aeb742694bb4b2c66ef8297f46098f1f23c37b22"
+    },
+    "draw-routing-raw/rust/limit-One.replay.json.gz": {
+      "decoded_sha256": "c269bfec336940b17bc41091942f6663b8cede90ec780830cf421538b8764573",
+      "sha256": "ad56d05b1257465bb18e5c9e6eba97a8c8a9655a3a9614aff0c9969ea17bf58c"
+    },
+    "draw-routing-raw/rust/limit-Two.json.gz": {
+      "decoded_sha256": "98f7b098391900ac4a1e9a3aa529e3bdb038ab62164814064eabccbc820781cb",
+      "sha256": "755675f02bd4b36da002ff91a865c9c0fc5d2e782c4f5f0b7685d2e53792bb90"
+    },
+    "draw-routing-raw/rust/limit-Two.replay.json.gz": {
+      "decoded_sha256": "e1fece6932ed599d6c50fd595289ec2ece7a86ec30b9e221cbe432b01c86e4fa",
+      "sha256": "aab67dc3b8a82246161c1bff57ff7fe7a835e681bb9a5312fd5cba878be6ddc4"
+    },
+    "draw-routing-raw/rust/limit-redirect-One.json.gz": {
+      "decoded_sha256": "a0fa6ab5d487bb52d5895a32ccd13a360d133c2ae5c95edc81f5097c64ff46dd",
+      "sha256": "c01749c482e6fd4cdf3519a8ffed7fe27844960ff29c9659fcffa2e8cbd41c1f"
+    },
+    "draw-routing-raw/rust/limit-redirect-One.replay.json.gz": {
+      "decoded_sha256": "6cc05615f706c93ccb2dd10bd5debe9880731b7488bcd7f43e55f58fda03f3f7",
+      "sha256": "25be6bb06c84b82e2f6d13462964cd90fee6cb5e21b351060432b4e52f498448"
+    },
+    "draw-routing-raw/rust/limit-redirect-Two.json.gz": {
+      "decoded_sha256": "fed0c4ea12fae23f879ae5fb7cd033c3defa624b299355d583875e48ecfa0807",
+      "sha256": "1310e76cab8e9485c7ca4acf97de5fa14d11e97f1ed614dab9c037eb501c42f8"
+    },
+    "draw-routing-raw/rust/limit-redirect-Two.replay.json.gz": {
+      "decoded_sha256": "29eae964b5f18b066ac7c250c374b3e29c0bfb5b391458d15d78f982da26c51e",
+      "sha256": "18fef331fdd51327ac6f03a7328a1e88be0a8b6cd60294c751de45acb15de0cb"
+    },
+    "draw-routing-raw/rust/reciprocal-One.json.gz": {
+      "decoded_sha256": "eab15be853bb8a592a13bb2bd40651af8cc2db683a93fb3415994a8e6ff8e29f",
+      "sha256": "9b847452a03a388357d5977a2797d0ad0ae92834a41841d2b344a21aade2ba11"
+    },
+    "draw-routing-raw/rust/reciprocal-One.replay.json.gz": {
+      "decoded_sha256": "5d7a17cf292f74d8b13d8959427b94350a96d0dbf1faa2dbd709f237626ed9d3",
+      "sha256": "4a6d20bf224c5a5c8f1ea6b3d071b0ed2d65898f6164c58c551ae9a552746d11"
+    },
+    "draw-routing-raw/rust/reciprocal-Two.json.gz": {
+      "decoded_sha256": "3de724c4d37cf4d6b8c1c6e805bc9418d07fbcf0ef28c1c27b6d06fb6b922ca9",
+      "sha256": "521593c8ab6b81388f7d5c43036f38d9db12343918ee71337d8afb8d1fb962b8"
+    },
+    "draw-routing-raw/rust/reciprocal-Two.replay.json.gz": {
+      "decoded_sha256": "189acf7f4fb81c1f0ef2b2421a80938f8da9f0904ad051baab48d28681f27fbf",
+      "sha256": "186e00ce9dc9c072e4a0f37268269ae658037d8d33b52b6a1031245f448c5ac8"
+    },
+    "draw-routing-raw/rust/redirect-empty-One.json.gz": {
+      "decoded_sha256": "c5a6eb2f23512a8b5c02a8b4fff5f1e4b1efa25f6a424bd2d0ffdf480cb8b931",
+      "sha256": "60b150d1855c257eda8654b0fb0d172fc1ec9c3a0f5c0da32c614968bd7be6d8"
+    },
+    "draw-routing-raw/rust/redirect-empty-One.replay.json.gz": {
+      "decoded_sha256": "8b4d1f1b155191fbfdc07478cc374d8a3e5591b49f85b5789e1fe6ac5489e687",
+      "sha256": "aadf63956a33244b51d9a576fd5d8534e6bfd0b5199085876a9fedb97f22d7a4"
+    },
+    "draw-routing-raw/rust/redirect-empty-Two.json.gz": {
+      "decoded_sha256": "9b1c9d4939a1a3a343e5c2ef1877e5a343915874a5d025a281ded4ccb638a457",
+      "sha256": "027dab03af084980fa223bc0fa7ada581084ab5016e4f5eb9bd59b8eaf2cdb47"
+    },
+    "draw-routing-raw/rust/redirect-empty-Two.replay.json.gz": {
+      "decoded_sha256": "181a192f4f4f6bb6305845a69e7c67d19c4303fa4f2c234f909165e5981d3c4c",
+      "sha256": "0b2624d205e691ebcd8f39288b019ba4f9e0cabf069be9fa85616a36b49305eb"
+    },
+    "draw-routing-raw/rust/replay-tests.log.gz": {
+      "decoded_sha256": "8c41a23e0b847d42ea39649813fecc4c1b2a53107531a96b299336f90d9ff806",
+      "sha256": "c8122855fceed8e6cc9827a0428d4b5f2f97d08d938336ea1b2d7d87b47ba91e"
+    },
+    "draw-routing-raw/rust/skip-empty-One.json.gz": {
+      "decoded_sha256": "b086d2320321b72ae41e18388424da7426a4112113487737ff772726bbf0c060",
+      "sha256": "ba7ebdcf862ff459f7d29e270b23e2d891b8432dd9e03f807b9bc25168bf333f"
+    },
+    "draw-routing-raw/rust/skip-empty-One.replay.json.gz": {
+      "decoded_sha256": "396a3339c63c795f09d0c711e54bcdf04c96702bd44d876b8001dfc0296d4960",
+      "sha256": "d17c5f78a27fb91ad1dc9e36326db0e85107d1cc2bc7bd6dc5a2086b295e467e"
+    },
+    "draw-routing-raw/rust/skip-empty-Two.json.gz": {
+      "decoded_sha256": "05768558f12ccb86ad2b99ed50354677482ac67c6728f378dd31e3daddce75a9",
+      "sha256": "124b8aca97ffc56b00ab1962f25ee54fc52269d6dc60f95779d0407de3738abf"
+    },
+    "draw-routing-raw/rust/skip-empty-Two.replay.json.gz": {
+      "decoded_sha256": "977245a2c393a14dd247bf2b47c4184aa83fcd4daf31dd0524ea95359fe72a83",
+      "sha256": "95669dcff8c9d93788b30d69880c579e569271bdfc93974859bba716f5bc6cce"
+    },
+    "draw-routing-raw/rust/thief-first-One.json.gz": {
+      "decoded_sha256": "b111738b1a2c21e6c5dcb6229205a70962919fa0b294ac69f83364612e8e663c",
+      "sha256": "940d5a59289a369dea9c24a85d1ebad5afd69e8f7b2b0d8c3adea4cdec994df5"
+    },
+    "draw-routing-raw/rust/thief-first-One.replay.json.gz": {
+      "decoded_sha256": "fde50cd7732ffa5a24d4fce031549f3b2f87a03380c31bdb00e71875f5bee319",
+      "sha256": "5398926c52c38becfbed07782b94f1d36c38ddd35f2d1c66f7ec835f83a75475"
+    },
+    "draw-routing-raw/rust/thief-first-Two.json.gz": {
+      "decoded_sha256": "27046d4204b0188b8d6d071f6355b4a9a82e9650cb9981e180ce4651a2105634",
+      "sha256": "00b8832589c2e1b2c31917f7775394cfe21b9e39fe8ba0865c136489f4dce0ab"
+    },
+    "draw-routing-raw/rust/thief-first-Two.replay.json.gz": {
+      "decoded_sha256": "2e0bdb40ac7736a58f2981d67f54e75726acb9563b7638a476ae45ea7efd6e6a",
+      "sha256": "76d00554ce59061d14ff5a87a71cfe7516548c70bb273191c1fa9cbd59cb0da7"
+    },
+    "draw-routing-raw/rust/verify.log.gz": {
+      "decoded_sha256": "244beb9f44135a7771936ad2c2a3b5d839c590a5f85b096638b12920d1246fa4",
+      "sha256": "890cf48700a3ca79f431304df4c95ecad1baa20a0f1755585ec75b1a878988e0"
+    },
+    "draw-routing-raw/style.log.gz": {
+      "decoded_sha256": "e92cc439999cafecfd6f8c5d1f4dceb0a245f0f696bb94ffe13a15f4ae8ce4d5",
+      "sha256": "98f0aa48a2361bfd296fdb7e21d714ed12dcda3b96c204c9ce0083fb4a632f57"
+    },
+    "draw-routing-raw/xmage/DrawEffectsTest.xml.gz": {
+      "decoded_sha256": "d3d9bc60e7900a582980f53b047b7dedaab79f37672d5d86ae073a4d8996273a",
+      "sha256": "7d9554cd41b0eac53e88a7a0bf270657e4f7d5064ab4d935f5dde19691dc25bd"
+    },
+    "draw-routing-raw/xmage/SpiritOfTheLabyrinthTest.xml.gz": {
+      "decoded_sha256": "34b843430795be25d4630ab9418d13700d605107009c43414cfe02b0e897ecbc",
+      "sha256": "6d83d1e4e546ea3ee92cc51a2872e5b4d9aa496094b7afe2c2cb11610ed588c5"
+    },
+    "draw-routing-raw/xmage/adapter-check.log.gz": {
+      "decoded_sha256": "f0b44a1a14521f2c7d41e96cdab18c8e71e2bf382324e0c8b4bbdb56f2569ba1",
+      "sha256": "2e08650b3449b2e48d2b932bce57420bc9483ec09f2da0d67a9dc0cc57e416af"
+    },
+    "draw-routing-raw/xmage/build-lock.log.gz": {
+      "decoded_sha256": "5d09dbe20cfd4455d38f6b45bf3821b2fae271974107e0dfc7efe3941911cd85",
+      "sha256": "41242ce7fc19a7b69943f6b0f91253c45a761e4c78b7d6c253d137768097e6b2"
+    },
+    "draw-routing-raw/xmage/decline-One.json.gz": {
+      "decoded_sha256": "1995500417c5d0159c4dfcd9df8c3b61e0bd00151d71eae44f9cfa6e909c5191",
+      "sha256": "1a8621c4582b75093a76594e9fd045de37d30ea5dee769c4c4cf492a96007489"
+    },
+    "draw-routing-raw/xmage/decline-Two.json.gz": {
+      "decoded_sha256": "780fd676694a8063055b098ecc555fbc3121bd3ce0e70646993b54c753d79d69",
+      "sha256": "a29162126b32efcfacc0df43db298025ebfa498b06d676ce79b5b8131e7ffd36"
+    },
+    "draw-routing-raw/xmage/draw-One.json.gz": {
+      "decoded_sha256": "beecf90d006857f6b09aeb165c21d13bc273b57e3c89d0b4b890e191d0daa370",
+      "sha256": "8ff128dbd1d3f25537c4e396a92c31db41c17ddbd33159d16ef7778d98e16913"
+    },
+    "draw-routing-raw/xmage/draw-Two.json.gz": {
+      "decoded_sha256": "1ec5debd4bf62e56844e67552e90129a52394303a8792d5a0190e51916e24b61",
+      "sha256": "9f7b429dfcb989cc97d9ac6ae609e4b93d306eadcfb3447e429e479e9edf0c35"
+    },
+    "draw-routing-raw/xmage/familiar-first-decline-One.json.gz": {
+      "decoded_sha256": "de06b73d61323a8fbb1ab94637bd4e54dfe54ff511701f966da2ca3619ad1c82",
+      "sha256": "18a4ab86b579befbf7975fb25b1f5efd1b74e84c6e44e5a57e94570e0f7d3455"
+    },
+    "draw-routing-raw/xmage/familiar-first-decline-Two.json.gz": {
+      "decoded_sha256": "617a90e801d79336173a8d347312b27b8b6fe573f529a5dd44745f61a075f216",
+      "sha256": "5e7f9ecf9a3fa220e37daa137ed5cb3188243e326feb95efdfdb339e00e183c7"
+    },
+    "draw-routing-raw/xmage/familiar-first-skip-One.json.gz": {
+      "decoded_sha256": "fb6911c96f92ed8424b8748a4f3858133835bd088a881444ed8295719ec7093e",
+      "sha256": "3dd4b8bb6b6095941e062fb98772b27327658451c0c86c0f1dd8b72eca61ea35"
+    },
+    "draw-routing-raw/xmage/familiar-first-skip-Two.json.gz": {
+      "decoded_sha256": "71912992ca2f8a2022e87785baaeb67563fbd38797a443fad4df7bb07c39c86d",
+      "sha256": "2dff45c5744a11a5f5df36fa98272988c8875ba9c787e8f37ab9c9e1f1aade6a"
+    },
+    "draw-routing-raw/xmage/junit.xml.gz": {
+      "decoded_sha256": "57d5f82c6daa30f2e2fbac97b7c7b7c76143e4f8e45e76eed46169ae0eff5caa",
+      "sha256": "f12ceee7b600050d561c953038b3fe5d579be774955e2bd4ce1dbf86eb2e7806"
+    },
+    "draw-routing-raw/xmage/limit-One.json.gz": {
+      "decoded_sha256": "286c586022abf61e82342cf373262533422d66b149d7f12dbf61a1fa9317e665",
+      "sha256": "d7e31257af479eee4430c0ed58054406571fc1bcaaa369317374a39ede62d2ff"
+    },
+    "draw-routing-raw/xmage/limit-Two.json.gz": {
+      "decoded_sha256": "bdb07910ba38ef21a85238af0d181f0c3def091b129fe685dbabc4607623b897",
+      "sha256": "303f76dab04efd3d098e85c075878677a8d0b5f736ae888d3b643256c11dc60b"
+    },
+    "draw-routing-raw/xmage/limit-redirect-One.json.gz": {
+      "decoded_sha256": "4a6f408f29a9aa65a17aa7f313f36dcaa3ff3ce26aa0071e37e8b638980a9c70",
+      "sha256": "a1e0d50f2dcb2bb6a108ed02b7304e7c06693fc0343eef33e59e9f7b93686209"
+    },
+    "draw-routing-raw/xmage/limit-redirect-Two.json.gz": {
+      "decoded_sha256": "fb40bd2117127920518f5fd1d5f4adb11a8912ef81898424377d2c978362de8b",
+      "sha256": "b7f096ff76373269c991550903186599ea2621180f565418eaec1940156d442f"
+    },
+    "draw-routing-raw/xmage/maven.log.gz": {
+      "decoded_sha256": "7e782b92fa1e480af9ebf0198d06b2055bdd6e028b4d71fa4cf6ad133bca6142",
+      "sha256": "691b3f04129b3e62d067bff8499e5eb14598afeb32cae1b5710ed244d12e8729"
+    },
+    "draw-routing-raw/xmage/reciprocal-One.json.gz": {
+      "decoded_sha256": "af9beb8b9d0cd278bd3beb27ef847281439ee22536508041a67eea6614eab220",
+      "sha256": "7b2ce6afe235f607737fc40bcd754a53c96ea361af1dc08079475873da6a968c"
+    },
+    "draw-routing-raw/xmage/reciprocal-Two.json.gz": {
+      "decoded_sha256": "99bf9c932fffefadf740b00614eeaba72f6a498175372fe35c5e821873aff075",
+      "sha256": "c2c8021c9d6fc3a6eb22c6d34a6e71eb4f37b3f6ff7ff9ca56261b490439c777"
+    },
+    "draw-routing-raw/xmage/redirect-empty-One.json.gz": {
+      "decoded_sha256": "678b872f3b55106c10514d8f51d1ce8ae503f76ca457c69f3f8aa1654d78f1ea",
+      "sha256": "8acc80a77ebe76457faa842983abf61437f7375bc004ab821a1500b29b81ead8"
+    },
+    "draw-routing-raw/xmage/redirect-empty-Two.json.gz": {
+      "decoded_sha256": "75dd956366e92f0cda8bc3b7dc7de35e53b1a9c456684d553d80c48394dd9db2",
+      "sha256": "77a7cf8d8b8af20664d1034ff1266d048e7d84d672f5010dbb8f3fe4f8c17fe8"
+    },
+    "draw-routing-raw/xmage/skip-empty-One.json.gz": {
+      "decoded_sha256": "9114f0bb499c9b0e109952786f3698fc8165e4bad5d9f536e261f5b84b7d298e",
+      "sha256": "59c0afebf4004bf36b7cc8a93d4bfcf3ad6f8045e4d0b5a1ea5544e2d2791d7f"
+    },
+    "draw-routing-raw/xmage/skip-empty-Two.json.gz": {
+      "decoded_sha256": "d5e4d16b1182aaffb27cb2534752e47f7df95dc99100854d3341b9fb814bb906",
+      "sha256": "8650e9987dbbc53ed1a9c26d488e2d8fbc007df3608a3427affad6461739aa9d"
+    },
+    "draw-routing-raw/xmage/source-check.json.gz": {
+      "decoded_sha256": "606dca722f2463481af6b104d9a6848d942bcca5c0dbc14de8b251c5a1c41538",
+      "sha256": "b98874ba57ab8c6f84b6f9ca8b0fa963561fa6862252cef4f266b280f9a1effc"
+    },
+    "draw-routing-raw/xmage/thief-first-One.json.gz": {
+      "decoded_sha256": "35acebcd536d7d36683536a417d4d92e1f930eef8cd17002500b65585c8b9694",
+      "sha256": "2134a07a648f7e56caf05ace0a52bed64d17ec9fb609172f77cecc22a923a593"
+    },
+    "draw-routing-raw/xmage/thief-first-Two.json.gz": {
+      "decoded_sha256": "6ba7d9027c6c835955564ca332db255e21e7b7a8d3db9067f1103a3da1ae2022",
+      "sha256": "aa8561295268c72cf6ed40ca564b1224adefd1270b59fceb98eeea46db824db7"
+    }
+  },
+  "base_commit": "1d26bf9d621834c94211e3a039cc3a4849e36dfd",
+  "commands": [
+    "tools/card18-m08/run-draw-routing.sh artifacts/card18-draw-routing-final/ENGINE ENGINE",
+    "python3 tools/card18-m08/compare-draw-routing.py RUST_DIR FORGE_DIR XMAGE_DIR OUTPUT --expected fixtures/card18-m08/draw-routing-comparison.json",
+    "cargo test --locked --offline -j 1 -p mtg-core -p mtg-cards -p mtg-replay",
+    "cargo test --locked --offline -j 1 -p mtg-runner --test bauble_draw_loss --test bauble_schedule --test bauble_target_control --test channeler_bauble --test m05_mechanics --test bowmasters_boundaries",
+    "cargo clippy --locked --offline -j 1 -p mtg-core -p mtg-cards -p mtg-replay -p mtg-runner --all-targets -- -D warnings",
+    "cargo fmt --all -- --check",
+    "bash -n tools/card18-m08/run-draw-routing.sh",
+    "python3 -m py_compile tools/card18-m08/compare-draw-routing.py",
+    "mtg-runner rules-verify EACH_RETAINED_RECORDING"
+  ],
+  "comparison": {
+    "exact_priority_checkpoints": 148,
+    "forge_forced_selection_callbacks": 24,
+    "forge_forced_selection_cases": 16,
+    "path": "fixtures/card18-m08/draw-routing-comparison.json",
+    "raw_option_order_cases": 9,
+    "raw_presentation_differences": "docs/card18-m08/draw-routing-raw/raw-callback-differences.json.gz",
+    "scenario_count": 20,
+    "scenario_rules_differences": 0,
+    "sha256": "16f5ba43272de8b636dfd421d72d280fd7024215cdd4d8e519226f599230ab37"
+  },
+  "fixture_sha256": "cc0f09384087e44376ef7db849f5acb747ec4308554b05603565a6c9f5622272",
+  "headless": {
+    "display_and_workspace": "none",
+    "headless_tests": "Game::act and reference in-process controller callbacks; AWT headless mode",
+    "host_focus_and_global_input_used": false,
+    "serial_build_lock": "magic-ai-serial-build.lock in the Git common directory",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ]
+  },
+  "historical": {
+    "compared_reports": 6,
+    "content_updated": false,
+    "strict_replays_verified_with_frozen_runners": 8
+  },
+  "native": {
+    "forge": {
+      "adapters": {
+        "forge-gui-desktop/src/test/java/forge/ai/simulation/MagicAiBaubleDrawRoutingTest.java": "d070b4e8fa1c1e61b46c5417214297cfef2e38bdaf62a4352912128d0c64bc50",
+        "forge-gui-desktop/src/test/java/magicai/BaubleDrawRoutingTrace.java": "1cfa4f7047a0f353dce3e5b9f957ade116673ce138de8419c94a8e7f8673e900"
+      },
+      "archive_files_verified": 59604,
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "authored_tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 20
+      },
+      "card_sources": {
+        "forge-gui/res/cardsfolder/m/mishras_bauble.txt": "302cf6599fe9998c4561f52b8211c3189dd8fe1dac8b3c294b93341399f23baf",
+        "forge-gui/res/cardsfolder/n/notion_thief.txt": "80c663b5333d9f50d6541dd21746753642631121f04050f314ab3eaa1688a46b",
+        "forge-gui/res/cardsfolder/o/obstinate_familiar.txt": "06ae13f4ef9765dddad3590bda061264b3500094abadf3ab64dbf4d60aafa04e",
+        "forge-gui/res/cardsfolder/o/orcish_bowmasters.txt": "2143b5941c7063d7e34eb433a6cb7df839cf3e50148b586033ec74a134729b36",
+        "forge-gui/res/cardsfolder/s/spirit_of_the_labyrinth.txt": "58cb34e876573c9b13ef3689d42704dd7e8c4610aa59ac47653bbe096e4ab875"
+      },
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "url": "https://github.com/Card-Forge/forge",
+      "version": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment (build 27)\nOpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+    },
+    "xmage": {
+      "adapters": {
+        "Mage.Tests/src/test/java/magicai/BaubleDrawRoutingTrace.java": "1cfa4f7047a0f353dce3e5b9f957ade116673ce138de8419c94a8e7f8673e900",
+        "Mage.Tests/src/test/java/org/mage/test/magicai/MagicAiBaubleDrawRoutingTest.java": "58942993b9b425626e3f707e779cab4d929aaab58898bee1eefe05d5e38b04f1"
+      },
+      "archive_files_verified": 42479,
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "authored_tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 20
+      },
+      "card_sources": {
+        "Mage.Sets/src/mage/cards/m/MishrasBauble.java": "0161a6c97313cb1f3ec9b4b28a9449e31a5aeb1dec8aaf8b04baf76298e1a182",
+        "Mage.Sets/src/mage/cards/n/NotionThief.java": "bcd13c71cd705172f8eafed0a05cb8d76afc048a6a801c121bdb415112b9d175",
+        "Mage.Sets/src/mage/cards/o/ObstinateFamiliar.java": "5ebc3a1711b7b97b10cace96ef41b4b188166043da03762d2473457068362ea5",
+        "Mage.Sets/src/mage/cards/o/OrcishBowmasters.java": "d06197039d4281f714cfc5394cb1a496fe3bc1486ae8445109cb9f273f9d69f4",
+        "Mage.Sets/src/mage/cards/s/SpiritOfTheLabyrinth.java": "d7330cbfdc46f4edc7d85a5f6b0e326a0d3f1c544507e0498953be7e352a24d9"
+      },
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "originals": {
+        "DrawEffectsTest": {
+          "counts": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 7
+          },
+          "disposition": "passed at the pin; literal Rust translation pending",
+          "license": "upstream XMage",
+          "methods": [
+            "testReflectionNotionThief1",
+            "testNotionThief2",
+            "testNotionThief",
+            "testNotionThiefReflection1",
+            "testNotionThiefReflection2",
+            "testNotionThiefReflection3",
+            "testAncientExcavationNotionThief"
+          ],
+          "source": "Mage.Tests/src/test/java/org/mage/test/cards/replacement/DrawEffectsTest.java",
+          "source_sha256": "eaaa6b23242294c4c39d598b1fa5dda91c8c0aa555363089a3af8ffa9789fcf7"
+        },
+        "SpiritOfTheLabyrinthTest": {
+          "counts": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 2
+          },
+          "disposition": "passed at the pin; literal Rust translation pending",
+          "license": "upstream XMage",
+          "methods": [
+            "testDrawCard",
+            "testDrawCardHondenOfSeeingWinds"
+          ],
+          "source": "Mage.Tests/src/test/java/org/mage/test/cards/watchers/SpiritOfTheLabyrinthTest.java",
+          "source_sha256": "3d16eaa309a1e958baa3990aae96a1fed2b81ac9ae62690b9e5bb40770da93e3"
+        }
+      },
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "url": "https://github.com/magefree/mage",
+      "version": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment (build 27)\nOpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+    }
+  },
+  "oracle": {
+    "cards": {
+      "Mishra's Bauble": {
+        "id": "45bbbf9b-8fee-4c32-a513-02dac6ac8a39",
+        "mana_cost": "{0}",
+        "oracle_id": "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "oracle_text": "{T}, Sacrifice this artifact: Look at the top card of target player's library. Draw a card at the beginning of the next turn's upkeep.",
+        "record_sha256": "48242db94c40ee6b9bf6bebebe1a5a2bae81ab4615dbccbd8ec5601969cd8a32",
+        "type_line": "Artifact"
+      },
+      "Notion Thief": {
+        "id": "f675f509-4343-4568-96dd-265626cb6c2b",
+        "mana_cost": "{2}{U}{B}",
+        "oracle_id": "f8dab16e-1d50-443e-9431-8b6f1cf61c9c",
+        "oracle_text": "Flash\nIf an opponent would draw a card except the first one they draw in each of their draw steps, instead that player skips that draw and you draw a card.",
+        "record_sha256": "00a9486f2be6e792e48bdbd2841463d97e978cb0e86581e98fae6be5ce52094f",
+        "type_line": "Creature \u2014 Human Rogue"
+      },
+      "Obstinate Familiar": {
+        "id": "88468a76-1f64-4189-bbb8-7c333181d57c",
+        "mana_cost": "{R}",
+        "oracle_id": "fbfa8b3f-58a7-44ca-8c22-6747b56fdcb9",
+        "oracle_text": "If you would draw a card, you may skip that draw instead.",
+        "record_sha256": "1b8f263b9ab5d2d86ce8bec2e7cf1c0d08297b33069a2e7d067ef67acf78001c",
+        "type_line": "Creature \u2014 Lizard"
+      },
+      "Orcish Bowmasters": {
+        "id": "7c024bae-5631-4e20-ac69-df392ac9e109",
+        "mana_cost": "{1}{B}",
+        "oracle_id": "ea5103f5-27e0-4eb1-902c-7f34652d6bf3",
+        "oracle_text": "Flash\nWhen this creature enters and whenever an opponent draws a card except the first one they draw in each of their draw steps, this creature deals 1 damage to any target. Then amass Orcs 1.",
+        "record_sha256": "c9807ee98c910e4007a5f4c6483250623e91f4008ed1900a6ee883239f2576f6",
+        "type_line": "Creature \u2014 Orc Archer"
+      },
+      "Spirit of the Labyrinth": {
+        "id": "f44e5128-e146-4e46-b313-a40d82719d1d",
+        "mana_cost": "{1}{W}",
+        "oracle_id": "1463795b-ec0c-44d6-ae1a-55f78d9843ec",
+        "oracle_text": "Each player can't draw more than one card each turn.",
+        "record_sha256": "086f7a7645c6575643baac74fbb255090ac71c50142935a3efe8a7bd1232d9ce",
+        "type_line": "Enchantment Creature \u2014 Spirit"
+      }
+    },
+    "sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "snapshot": "data/oracle/oracle-cards-20261114220204.jsonl.gz"
+  },
+  "qualifications_granted": 0,
+  "rules": {
+    "paragraphs": [
+      "121.2",
+      "121.2b",
+      "121.4",
+      "121.5",
+      "121.6",
+      "121.7",
+      "603.3",
+      "614.5",
+      "614.6",
+      "614.11",
+      "614.17c",
+      "616.1"
+    ],
+    "path": "data/rules/MagicCompRules-20261106.txt",
+    "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+  },
+  "rust": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "content_hash": "a2a44334321267c4f64edd1f3df5ea0c9c2047b6bd0f512e5c1fa97cadd932a0",
+    "engine_source_hash": "f75871826f6d36f4c3de6883c7519ff6081f1a12d4d8338221719ea7bb8f4c9b",
+    "rules_regressions": {
+      "ignored": 0,
+      "passed": 589
+    },
+    "runner_regressions": {
+      "ignored": 0,
+      "passed": 15
+    },
+    "runner_sha256": "2ba641dd658052f54adfab3ada7cfbc1ea0d448f559bfbe6753eb0cbd8386af7  -",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "schema": 59,
+    "strict_recordings": {
+      "decline-One": {
+        "checkpoints": 26,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "after_draw_1": 21,
+          "after_observer_1": 23,
+          "draw_step": 25,
+          "initial": 0,
+          "look_finished_1": 4,
+          "upkeep_start": 17
+        },
+        "decisions": 25,
+        "replay_sha256": "9d37485eba5fc11e6575eef9223cd6e912f26b4206e8d5771e64b51adfc3c692"
+      },
+      "decline-Two": {
+        "checkpoints": 26,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "after_draw_1": 21,
+          "after_observer_1": 23,
+          "draw_step": 25,
+          "initial": 0,
+          "look_finished_1": 4,
+          "upkeep_start": 17
+        },
+        "decisions": 25,
+        "replay_sha256": "70a7422b2a0c8492e79bd3089aca58ae567a541ed34294cd1f57677552b77cdd"
+      },
+      "draw-One": {
+        "checkpoints": 25,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "after_draw_1": 20,
+          "after_observer_1": 22,
+          "draw_step": 24,
+          "initial": 0,
+          "look_finished_1": 4,
+          "upkeep_start": 17
+        },
+        "decisions": 24,
+        "replay_sha256": "45ebd588e2d7a2f0cfdff91a541cd0dc21150912172113f5a7f8848aff9ec786"
+      },
+      "draw-Two": {
+        "checkpoints": 25,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "after_draw_1": 20,
+          "after_observer_1": 22,
+          "draw_step": 24,
+          "initial": 0,
+          "look_finished_1": 4,
+          "upkeep_start": 17
+        },
+        "decisions": 24,
+        "replay_sha256": "01fefa6420be7fe391cbc9dc9da16b8223fe8be02e8124f5b8da09dd1f50b560"
+      },
+      "familiar-first-decline-One": {
+        "checkpoints": 27,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "after_draw_1": 22,
+          "after_observer_1": 24,
+          "draw_step": 26,
+          "initial": 0,
+          "look_finished_1": 4,
+          "upkeep_start": 17
+        },
+        "decisions": 26,
+        "replay_sha256": "c89cd9436640ea0837185649d003d66050958061920cd070e006aac992e15070"
+      },
+      "familiar-first-decline-Two": {
+        "checkpoints": 27,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "after_draw_1": 22,
+          "after_observer_1": 24,
+          "draw_step": 26,
+          "initial": 0,
+          "look_finished_1": 4,
+          "upkeep_start": 17
+        },
+        "decisions": 26,
+        "replay_sha256": "d0b049a6098e2dcbae7e265e25a60658cbc8db43e40faf91e58398e3f1d23c0a"
+      },
+      "familiar-first-skip-One": {
+        "checkpoints": 24,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "after_draw_1": 21,
+          "draw_step": 23,
+          "initial": 0,
+          "look_finished_1": 4,
+          "upkeep_start": 17
+        },
+        "decisions": 23,
+        "replay_sha256": "6786ccdc48bca38df9c9fc37c5cceafe902001937f11ed9cb52e35d861433994"
+      },
+      "familiar-first-skip-Two": {
+        "checkpoints": 24,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "after_draw_1": 21,
+          "draw_step": 23,
+          "initial": 0,
+          "look_finished_1": 4,
+          "upkeep_start": 17
+        },
+        "decisions": 23,
+        "replay_sha256": "e3b641c808d75abaa1d669b48c9fbd981c538f928edbffd811cab22e1a09c6b9"
+      },
+      "limit-One": {
+        "checkpoints": 51,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "activation_2": 5,
+          "after_draw_1": 26,
+          "after_draw_2": 30,
+          "after_observer_1": 28,
+          "draw_step": 32,
+          "initial": 0,
+          "look_finished_1": 4,
+          "look_finished_2": 8,
+          "next_turn_draw": 50,
+          "upkeep_start": 22
+        },
+        "decisions": 50,
+        "replay_sha256": "c269bfec336940b17bc41091942f6663b8cede90ec780830cf421538b8764573"
+      },
+      "limit-Two": {
+        "checkpoints": 51,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "activation_2": 5,
+          "after_draw_1": 26,
+          "after_draw_2": 30,
+          "after_observer_1": 28,
+          "draw_step": 32,
+          "initial": 0,
+          "look_finished_1": 4,
+          "look_finished_2": 8,
+          "next_turn_draw": 50,
+          "upkeep_start": 22
+        },
+        "decisions": 50,
+        "replay_sha256": "e1fece6932ed599d6c50fd595289ec2ece7a86ec30b9e221cbe432b01c86e4fa"
+      },
+      "limit-redirect-One": {
+        "checkpoints": 32,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "activation_2": 5,
+          "after_draw_1": 25,
+          "after_draw_2": 29,
+          "after_observer_1": 27,
+          "draw_step": 31,
+          "initial": 0,
+          "look_finished_1": 4,
+          "look_finished_2": 8,
+          "upkeep_start": 22
+        },
+        "decisions": 31,
+        "replay_sha256": "6cc05615f706c93ccb2dd10bd5debe9880731b7488bcd7f43e55f58fda03f3f7"
+      },
+      "limit-redirect-Two": {
+        "checkpoints": 32,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "activation_2": 5,
+          "after_draw_1": 25,
+          "after_draw_2": 29,
+          "after_observer_1": 27,
+          "draw_step": 31,
+          "initial": 0,
+          "look_finished_1": 4,
+          "look_finished_2": 8,
+          "upkeep_start": 22
+        },
+        "decisions": 31,
+        "replay_sha256": "29eae964b5f18b066ac7c250c374b3e29c0bfb5b391458d15d78f982da26c51e"
+      },
+      "reciprocal-One": {
+        "checkpoints": 25,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "after_draw_1": 20,
+          "after_observer_1": 22,
+          "draw_step": 24,
+          "initial": 0,
+          "look_finished_1": 4,
+          "upkeep_start": 17
+        },
+        "decisions": 24,
+        "replay_sha256": "5d7a17cf292f74d8b13d8959427b94350a96d0dbf1faa2dbd709f237626ed9d3"
+      },
+      "reciprocal-Two": {
+        "checkpoints": 25,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "after_draw_1": 20,
+          "after_observer_1": 22,
+          "draw_step": 24,
+          "initial": 0,
+          "look_finished_1": 4,
+          "upkeep_start": 17
+        },
+        "decisions": 24,
+        "replay_sha256": "189acf7f4fb81c1f0ef2b2421a80938f8da9f0904ad051baab48d28681f27fbf"
+      },
+      "redirect-empty-One": {
+        "checkpoints": 25,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "after_draw_1": 20,
+          "after_observer_1": 22,
+          "draw_step": 24,
+          "initial": 0,
+          "look_finished_1": 4,
+          "upkeep_start": 17
+        },
+        "decisions": 24,
+        "replay_sha256": "8b4d1f1b155191fbfdc07478cc374d8a3e5591b49f85b5789e1fe6ac5489e687"
+      },
+      "redirect-empty-Two": {
+        "checkpoints": 25,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "after_draw_1": 20,
+          "after_observer_1": 22,
+          "draw_step": 24,
+          "initial": 0,
+          "look_finished_1": 4,
+          "upkeep_start": 17
+        },
+        "decisions": 24,
+        "replay_sha256": "181a192f4f4f6bb6305845a69e7c67d19c4303fa4f2c234f909165e5981d3c4c"
+      },
+      "skip-empty-One": {
+        "checkpoints": 23,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "after_draw_1": 20,
+          "draw_step": 22,
+          "initial": 0,
+          "look_finished_1": 4,
+          "upkeep_start": 17
+        },
+        "decisions": 22,
+        "replay_sha256": "396a3339c63c795f09d0c711e54bcdf04c96702bd44d876b8001dfc0296d4960"
+      },
+      "skip-empty-Two": {
+        "checkpoints": 23,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "after_draw_1": 20,
+          "draw_step": 22,
+          "initial": 0,
+          "look_finished_1": 4,
+          "upkeep_start": 17
+        },
+        "decisions": 22,
+        "replay_sha256": "977245a2c393a14dd247bf2b47c4184aa83fcd4daf31dd0524ea95359fe72a83"
+      },
+      "thief-first-One": {
+        "checkpoints": 25,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "after_draw_1": 21,
+          "draw_step": 24,
+          "initial": 0,
+          "look_finished_1": 4,
+          "upkeep_start": 17
+        },
+        "decisions": 24,
+        "replay_sha256": "fde50cd7732ffa5a24d4fce031549f3b2f87a03380c31bdb00e71875f5bee319"
+      },
+      "thief-first-Two": {
+        "checkpoints": 25,
+        "compared_checkpoint_indices": {
+          "activation_1": 1,
+          "after_draw_1": 21,
+          "draw_step": 24,
+          "initial": 0,
+          "look_finished_1": 4,
+          "upkeep_start": 17
+        },
+        "decisions": 24,
+        "replay_sha256": "2e0bdb40ac7736a58f2981d67f54e75726acb9563b7638a476ae45ea7efd6e6a"
+      }
+    }
+  },
+  "scenario_source_commit": "73021d45d572c58f7684e90146ac556f3c4ab270",
+  "scope": "CARD18 delayed draws, replacement decisions, per-turn draw limit, and printed draw observers",
+  "sources_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-cards/src/interaction_family.rs": "cf39287b54a8712914445f364ed3a6f857db08bed31336f5dfdf00c42020fc77",
+    "crates/mtg-cards/tests/family_registration.rs": "dfaf1e12aec44da740aa37686525f78fb95870b45036f59e18bd94b035697f4e",
+    "crates/mtg-core/src/game/draws.rs": "a6a5040e2b5ab91861288cab0895a86a6f9a89619230eb23fbb29e9a86dfc3d1",
+    "crates/mtg-core/src/game/draws/tests.rs": "13a6a1c17b1d607f209e5cd51b8aaed1550338120ee8f9811d3abd6e77a75502",
+    "crates/mtg-core/src/game/triggers.rs": "69ce63f071554e149886088660fbb4dc485aaea0870cbc1ded53ccba3ba38ee9",
+    "crates/mtg-core/src/game/turns.rs": "339d24aba38f7300b972bcdc26ae289c23c2accc677fbc7ea0738fa5b67ebbf2",
+    "crates/mtg-runner/tests/bauble_draw_routing.rs": "667cc13df4d5a7b62b1c9163e311dc640c0d54bceb7803526bb1831c02244f39",
+    "fixtures/card18-m08/draw-routing.json": "cc0f09384087e44376ef7db849f5acb747ec4308554b05603565a6c9f5622272",
+    "tools/card18-m08/BaubleDrawRoutingTrace.java": "1cfa4f7047a0f353dce3e5b9f957ade116673ce138de8419c94a8e7f8673e900",
+    "tools/card18-m08/compare-draw-routing.py": "adc54a9e8575f1482cc695f9bef10c2edf0da1c4ff61629d5a0facfc772f12fa",
+    "tools/card18-m08/forge/MagicAiBaubleDrawRoutingTest.java": "d070b4e8fa1c1e61b46c5417214297cfef2e38bdaf62a4352912128d0c64bc50",
+    "tools/card18-m08/run-draw-routing.sh": "2168e308533eb44e274093c767269a3dee7421d117c9b75d9eadb586fb074af0",
+    "tools/card18-m08/xmage/MagicAiBaubleDrawRoutingTest.java": "58942993b9b425626e3f707e779cab4d929aaab58898bee1eefe05d5e38b04f1"
+  },
+  "status": "controlled slice"
+}

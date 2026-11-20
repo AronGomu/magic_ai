@@ -36,14 +36,24 @@ pub(super) fn route(
 ) -> Result<Option<Player>, Error> {
     let mut considered = BTreeSet::new();
     loop {
+        let turn = s.turn.as_ref().ok_or(Error::Timing)?;
         let first_in_own_draw_step = player == s.active
-            && s.turn.as_ref().is_some_and(|turn| {
-                turn.step == Step::Draw && turn.draws_this_draw_step[player.index()] == 0
-            });
+            && turn.step == Step::Draw
+            && turn.draws_this_draw_step[player.index()] == 0;
         let mut replacements = BTreeMap::new();
         let mut options = vec![];
         for (source, id, rule) in zones::static_replacements(defs, s) {
             let (filter, replacement, optional) = match rule {
+                // An external replacement cannot modify a prohibited draw (CR 614.17c).
+                // Check the current drawer again after every redirection.
+                StaticAbility::LimitDrawsPerTurn {
+                    player: affected,
+                    max,
+                } if affected.matches(player, source.controller)
+                    && turn.draws_this_turn[player.index()] >= u32::from(max) =>
+                {
+                    return Ok(None);
+                }
                 StaticAbility::ReplaceDraw {
                     player,
                     replacement,
@@ -145,6 +155,8 @@ pub(super) fn card_drawn(
     player: Player,
 ) -> Result<(), Error> {
     let turn = s.turn.as_mut().ok_or(Error::Timing)?;
+    let count = &mut turn.draws_this_turn[player.index()];
+    *count = count.checked_add(1).ok_or(Error::Capacity)?;
     let first_in_own_draw_step = if turn.step == Step::Draw {
         let count = &mut turn.draws_this_draw_step[player.index()];
         *count = count.checked_add(1).ok_or(Error::Capacity)?;

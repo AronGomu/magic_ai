@@ -503,3 +503,34 @@ fn redirect_exempts_only_the_first_own_draw_step_draw_and_is_once_per_event() {
         );
     }
 }
+
+#[test]
+fn a_draw_limit_counts_draws_before_its_source_enters() {
+    let mut defs = definitions();
+    defs.insert(
+        "limit".into(),
+        Definition::Enchantment {
+            cost: ManaCost::default(),
+            static_abilities: [StaticAbility::LimitDrawsPerTurn {
+                player: DrawPlayer::Any,
+                max: 1,
+            }]
+            .into(),
+            enter_triggers: vec![],
+            cast_triggers: vec![],
+        },
+    );
+    let mut setup = setup(Zone::Graveyard, "draw", 2);
+    setup.objects.extend([
+        object("limit", B, Zone::Hand),
+        object("draw", B, Zone::Hand),
+    ]);
+    let mut game = Game::with_turns(&defs, &setup).unwrap();
+    cast(&mut game, ObjectId(2));
+    cast(&mut game, ObjectId(5));
+    cast(&mut game, ObjectId(6));
+    let view = game.observe(B);
+    assert_eq!(view.state.hand_sizes, [0, 1]);
+    assert_eq!(view.state.library_sizes, [0, 1]);
+    assert_eq!(view.progress, Progress::Active);
+}
