@@ -17,6 +17,8 @@ pub struct Definitions {
     continuous_effects: BTreeMap<String, Vec<continuous::StaticEffect>>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     color_indicators: BTreeMap<String, BTreeSet<Color>>,
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    devoid: BTreeSet<String>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     controller_anthems: BTreeMap<String, [i16; 2]>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -90,7 +92,23 @@ impl Definitions {
     pub(super) fn color_indicator(&self, name: &str) -> Option<&BTreeSet<Color>> {
         self.color_indicators.get(name)
     }
+    /// Printed characteristic-defining ability (CR 702.114a).
+    pub fn mark_devoid(&mut self, name: &str) -> Result<(), Error> {
+        self.cards.get(name).ok_or(Error::Object)?;
+        self.devoid.insert(name.into());
+        Ok(())
+    }
+    pub(super) fn has_devoid(&self, name: &str) -> bool {
+        self.devoid.contains(name)
+    }
+    /// Colors of this definition in isolation, including its printed CDA.
     pub fn colors(&self, name: &str) -> BTreeSet<Color> {
+        if self.has_devoid(name) {
+            return BTreeSet::new();
+        }
+        self.copiable_colors(name)
+    }
+    pub(super) fn copiable_colors(&self, name: &str) -> BTreeSet<Color> {
         self.color_indicator(name)
             .cloned()
             .unwrap_or_else(|| self[name].colors())
@@ -186,6 +204,7 @@ impl Definitions {
         let Self {
             continuous_effects,
             color_indicators,
+            devoid,
             controller_anthems,
             loyalty_abilities,
             targeting_restrictions,
@@ -205,6 +224,7 @@ impl Definitions {
         for name in continuous_effects
             .keys()
             .chain(color_indicators.keys())
+            .chain(devoid)
             .chain(controller_anthems.keys())
         {
             if !cards.contains_key(name) {
@@ -268,6 +288,7 @@ impl Definitions {
         }
         self.continuous_effects.extend(continuous_effects.clone());
         self.color_indicators.extend(color_indicators.clone());
+        self.devoid.extend(devoid.clone());
         self.controller_anthems.extend(controller_anthems.clone());
         self.loyalty_abilities.extend(loyalty_abilities.clone());
         self.targeting_restrictions
@@ -606,6 +627,7 @@ impl Definitions {
     pub fn insert(&mut self, name: String, definition: Definition) -> Option<Definition> {
         self.continuous_effects.remove(&name);
         self.color_indicators.remove(&name);
+        self.devoid.remove(&name);
         self.controller_anthems.remove(&name);
         self.loyalty_abilities.remove(&name);
         self.targeting_restrictions.remove(&name);
@@ -624,6 +646,7 @@ impl Definitions {
     pub fn remove(&mut self, name: &str) -> Option<Definition> {
         self.continuous_effects.remove(name);
         self.color_indicators.remove(name);
+        self.devoid.remove(name);
         self.controller_anthems.remove(name);
         self.loyalty_abilities.remove(name);
         self.targeting_restrictions.remove(name);
@@ -648,6 +671,7 @@ impl Definitions {
             .retain(|name, _| self.cards.contains_key(name));
         self.color_indicators
             .retain(|name, _| self.cards.contains_key(name));
+        self.devoid.retain(|name| self.cards.contains_key(name));
         self.controller_anthems
             .retain(|name, _| self.cards.contains_key(name));
         self.loyalty_abilities
@@ -708,6 +732,7 @@ impl FromIterator<(String, Definition)> for Definitions {
         Self {
             continuous_effects: Default::default(),
             color_indicators: Default::default(),
+            devoid: Default::default(),
             controller_anthems: Default::default(),
             loyalty_abilities: BTreeMap::new(),
             targeting_restrictions: BTreeMap::new(),

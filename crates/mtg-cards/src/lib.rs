@@ -12,7 +12,7 @@ mod veil_companions;
 mod veil_family;
 pub use cantrip_family::cantrip_family;
 pub use mistrise_companions::mistrise_original_definitions;
-pub use negation_companions::negation_companion_definitions;
+pub use negation_companions::{negation_companion_definitions, negation_pitch_color_definitions};
 pub use veil_companions::veil_original_definitions;
 pub use veil_family::veil_family;
 

@@ -53,12 +53,19 @@ impl ObjectFaces<'_> {
     }
 
     pub fn colors(self, defs: &Definitions) -> BTreeSet<Color> {
+        if defs.has_devoid(self.effective) {
+            return BTreeSet::new();
+        }
+        self.copiable_colors(defs)
+    }
+
+    pub(super) fn copiable_colors(self, defs: &Definitions) -> BTreeSet<Color> {
         if self.effective_back_face() {
             defs.color_indicator(self.effective)
                 .cloned()
                 .unwrap_or_default()
         } else {
-            defs.colors(self.effective)
+            defs.copiable_colors(self.effective)
         }
     }
 }
@@ -142,7 +149,8 @@ impl Definition {
                 .static_abilities()
                 .is_some_and(|a| a.contains(&StaticAbility::Flash))
     }
-    /// Printed colors. Live consumers query `continuous` for current colors.
+    /// Colors from the mana cost or token definition. Live consumers query
+    /// `continuous` to include indicators and color-changing effects.
     pub fn colors(&self) -> BTreeSet<Color> {
         if let Self::TokenCreature { colors, .. } = self {
             return colors.clone();
@@ -300,7 +308,9 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
             types
         }
         Definition::CreatureFixture { .. } => [CardType::Creature].into(),
-        Definition::GraveyardFixture { types } => types.iter().copied().collect(),
+        Definition::GraveyardFixture { types } | Definition::CardFixture { types } => {
+            types.iter().copied().collect()
+        }
     }
 }
 pub(super) fn graveyard_types(

@@ -100,6 +100,43 @@ fn defs() -> Definitions {
 }
 
 #[test]
+fn printed_devoid_works_without_runtime_effects_and_follows_definition_metadata() {
+    let mut source = defs();
+    let Definition::Creature { cost, .. } = source.get_mut("body").unwrap() else {
+        unreachable!();
+    };
+    cost.required[Mana::Blue.index()] = 1;
+    assert_eq!(source.mark_devoid("unknown"), Err(Error::Object));
+    source.mark_devoid("body").unwrap();
+
+    let mut defs = Definitions::default();
+    defs.extend_disjoint(&source).unwrap();
+    let mut defs: Definitions =
+        serde_json::from_slice(&serde_json::to_vec(&defs).unwrap()).unwrap();
+    let game = Game::new(&defs, &setup(vec![("body", A, Zone::Hand)])).unwrap();
+    let id = ObjectId(1);
+    assert!(!active(&defs, &game.snapshot.state));
+    assert_eq!(defs["body"].colors(), [Color::Blue].into());
+    assert!(defs.colors("body").is_empty());
+    assert!(colors(&defs, &game.snapshot.state, id).is_empty());
+    let visible = game.observe(A).characteristics;
+    assert!(visible[&id].colors.is_empty());
+    assert!(visible[&id].abilities.contains(layers::DEVOID));
+    assert!(!game.observe(B).characteristics.contains_key(&id));
+
+    let original = defs["body"].clone();
+    defs.insert("body".into(), original.clone());
+    assert_eq!(defs.colors("body"), [Color::Blue].into());
+    defs.mark_devoid("body").unwrap();
+    defs.retain(|name, _| name != "body");
+    assert!(!defs.has_devoid("body"));
+    defs.insert("body".into(), original);
+    defs.mark_devoid("body").unwrap();
+    defs.remove("body");
+    assert!(!defs.has_devoid("body"));
+}
+
+#[test]
 fn cost_modifier_tracks_current_control_and_printed_abilities() {
     let mut defs = defs();
     defs.insert(

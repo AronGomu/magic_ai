@@ -14,6 +14,8 @@ mod negation_abilities;
 mod negation_cost_exile;
 #[path = "q02_negation_gates.rs"]
 mod negation_gates;
+#[path = "q02_negation_pitch_color.rs"]
+mod negation_pitch_color;
 #[path = "q02_negation_windows.rs"]
 mod negation_windows;
 #[path = "q02_replicate_divided_tests.rs"]

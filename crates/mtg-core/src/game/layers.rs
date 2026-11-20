@@ -4,6 +4,8 @@
 //! and source-ability existence after each application.
 use super::*;
 
+pub(super) const DEVOID: &str = "Devoid";
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Characteristics {
     pub zone: Zone,
@@ -18,6 +20,12 @@ pub struct Characteristics {
     pub stats: Option<(i32, i32)>,
 }
 impl Characteristics {
+    pub(super) fn apply_devoid(&mut self) {
+        if self.abilities.contains(DEVOID) {
+            self.colors.clear();
+        }
+    }
+
     pub(super) fn is_nonbasic_land(&self) -> bool {
         self.types.contains(&CardType::Land) && !self.supertypes.contains("Basic")
     }
@@ -63,6 +71,8 @@ pub enum Change {
     /// abilities in layer 4. Each new basic land type gives intrinsic mana.
     SetBasicLandTypes(BTreeSet<BasicLandType>),
     Colors(BTreeSet<Color>),
+    /// Leave other colors in place.
+    AddColors(BTreeSet<Color>),
     RemoveAbilities,
     Ability(String),
     BaseStats(i32, i32),
@@ -81,7 +91,7 @@ impl Change {
             | Self::Supertypes { .. }
             | Self::Subtypes { .. }
             | Self::SetBasicLandTypes(_) => Layer::Type,
-            Self::Colors(_) => Layer::Color,
+            Self::Colors(_) | Self::AddColors(_) => Layer::Color,
             Self::RemoveAbilities | Self::Ability(_) => Layer::Ability,
             Self::BaseStats(..) => Layer::BaseStats,
             Self::ModifyStats(..) => Layer::ModifyStats,
@@ -140,6 +150,7 @@ impl Change {
                 }
             }
             Self::Colors(c) => value.colors.clone_from(c),
+            Self::AddColors(c) => value.colors.extend(c),
             Self::RemoveAbilities => value.abilities.clear(),
             Self::Ability(a) => {
                 value.abilities.insert(a.clone());
@@ -179,6 +190,7 @@ pub enum Affected {
     CreaturesControlledBySource,
     NonbasicLands,
     Type(CardType),
+    AllObjects,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Component {
@@ -203,8 +215,9 @@ pub enum LayerError {
 }
 
 /// Re-evaluate from immutable base values every time, never from the prior result.
-/// Copy/CDA/text substitution, automatic dependency discovery and duration/control
-/// readiness integration are caller obligations, not implied by this API.
+/// Printed Devoid applies before other layer-5 effects. Other CDA effects,
+/// copy/text substitution, dependency discovery and duration/control readiness
+/// are caller obligations.
 pub fn evaluate(
     base: &BTreeMap<ObjectId, Characteristics>,
     components: &[Component],
@@ -262,6 +275,11 @@ fn evaluate_impl(
         Layer::ModifyStats,
         Layer::SwitchStats,
     ] {
+        if layer == Layer::Color {
+            for value in values.values_mut() {
+                value.apply_devoid();
+            }
+        }
         let mut lands_with_set_types = BTreeSet::new();
         let mut pending: BTreeMap<_, _> = components
             .iter()
@@ -359,6 +377,7 @@ fn plan(
             .iter()
             .filter(|(_, v)| !only_sets_land_types || v.types.contains(&CardType::Land))
             .filter(|(id, v)| match &c.affected {
+                Affected::AllObjects => true,
                 Affected::Object(target) => **id == *target,
                 Affected::Objects(ids) => ids.contains(id),
                 Affected::Matching {
@@ -553,6 +572,40 @@ mod tests {
         assert_eq!(
             evaluate(&b, &[color, types]).unwrap()[&ObjectId(1)].colors,
             [Color::Blue].into()
+        );
+    }
+    #[test]
+    fn devoid_is_applied_in_layer_five_before_additive_colors() {
+        let mut b = base();
+        b.get_mut(&ObjectId(1))
+            .unwrap()
+            .abilities
+            .insert(DEVOID.into());
+        b.insert(ObjectId(2), base().remove(&ObjectId(1)).unwrap());
+        let mut type_change = component(
+            1,
+            10,
+            Change::AddTypesAndSubtypes {
+                types: [CardType::Creature].into(),
+                subtypes: Default::default(),
+            },
+        );
+        type_change.affected = Affected::Matching {
+            zone: Zone::Battlefield,
+            card_type: None,
+            color: Some(Color::White),
+            controller: None,
+        };
+        let mut blue = component(2, 1, Change::AddColors([Color::Blue].into()));
+        blue.affected = Affected::AllObjects;
+        let remove = component(3, 0, Change::RemoveAbilities);
+        let result = evaluate(&b, &[type_change, blue, remove]).unwrap();
+        assert!(result[&ObjectId(1)].types.contains(&CardType::Creature));
+        assert!(result[&ObjectId(1)].abilities.is_empty());
+        assert_eq!(result[&ObjectId(1)].colors, [Color::Blue].into());
+        assert_eq!(
+            result[&ObjectId(2)].colors,
+            [Color::White, Color::Blue].into()
         );
     }
     #[test]
