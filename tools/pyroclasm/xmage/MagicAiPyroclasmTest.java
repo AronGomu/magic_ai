@@ -203,6 +203,7 @@ public class MagicAiPyroclasmTest extends CardTestPlayerBase {
         }
         castSpell(1, MAIN, caster, PYROCLASM);
         if (twincast()) castSpell(1, MAIN, opponent, TWINCAST, PYROCLASM, PYROCLASM);
+        if (name.equals("simultaneous")) setChoice(opponent, "Whenever {this}");
         setStrictChooseMode(true);
         setStopAt(1, PhaseStep.BEGIN_COMBAT);
         execute();

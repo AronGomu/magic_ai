@@ -27,7 +27,7 @@ deps=${PYROCLASM_REFERENCE_DEPS:-$(dirname "$common")/.tmp}
 reference="$deps/references/$engine"
 lock="$common/magic-ai-serial-build.lock"
 mkdir "$out"
-git rev-parse HEAD HEAD^{tree} >"$out/project.revision"
+git rev-parse HEAD 'HEAD^{tree}' >"$out/project.revision"
 git status --porcelain --untracked-files=all -- Cargo.toml Cargo.lock crates data fixtures/pyroclasm tools/pyroclasm >"$out/project-source.status"
 test ! -s "$out/project-source.status"
 cp fixtures/pyroclasm/windows.json "$out/input.json"
