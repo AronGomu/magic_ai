@@ -95,7 +95,15 @@ if [[ -d "$reports" ]]; then
 fi
 (cd "$scratch/source" && sha256sum -c "$out/sources.sha256") >"$out/sources-check.log"
 if (( status != 0 )); then exit "$status"; fi
-test -s "$(find "$out/reports" -name "TEST-*.$class.xml" -print -quit)"
+python3 - "$out/reports" "$package.$class" <<'PY'
+from pathlib import Path
+import sys
+from xml.etree import ElementTree
+
+reports = Path(sys.argv[1]).glob('TEST-*.xml')
+assert any(case.get('classname') == sys.argv[2]
+           for report in reports for case in ElementTree.parse(report).iter('testcase'))
+PY
 classes="$scratch/source/$module/target/test-classes/${package//./\/}"
 (cd "$classes" && find . -name "$class*.class" -print0 | sort -z | xargs -0 -r sha256sum) >"$out/classes.sha256"
 test -s "$out/classes.sha256"
