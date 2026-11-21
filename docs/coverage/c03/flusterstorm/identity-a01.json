@@ -1,0 +1,83 @@
+{
+  "a01_generated_block_sha256": "22beb68a51a914e08ba6c6fb0e631ceedeae76e97c81cb6d8d48f791639a8988",
+  "base_commit": "189766bb4f882ecc91c1328a4afffb2e9b0e25c0",
+  "definition_complete_variants_before_after": [
+    110,
+    112
+  ],
+  "faces": [
+    {
+      "cmc": 1.0,
+      "color_identity": [
+        "U"
+      ],
+      "colors": [
+        "U"
+      ],
+      "keywords": [
+        "Storm"
+      ],
+      "layout": "normal",
+      "mana_cost": "{U}",
+      "name": "Flusterstorm",
+      "oracle_text": "Counter target instant or sorcery spell unless its controller pays {1}.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+      "type_line": "Instant"
+    }
+  ],
+  "frozen_variants": 1595,
+  "newly_definition_complete_variants": {
+    "3f364a77601f46e98510f777139dbad69f6a83808c68b07d4e74f6833051ac41": {
+      "archetypes": [
+        "Izzet Delver"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [],
+      "missing_before": [
+        "86bf58f2-7f25-4e10-b797-25e0e8e67769"
+      ]
+    },
+    "4541819e16c11b50c819feeb4935e8a425ba1df7268e1a0a100b42b34a9848c7": {
+      "archetypes": [
+        "Izzet Delver"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_after": [],
+      "missing_before": [
+        "86bf58f2-7f25-4e10-b797-25e0e8e67769"
+      ]
+    }
+  },
+  "oracle_id": "86bf58f2-7f25-4e10-b797-25e0e8e67769",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "e7ccf37403dbedb9cd1df8e9fe228a4a0063ee22f3a3ab788c5d4e22653e2984",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/f900eeb7-7c45-44bc-ad3a-0bbe594ecf50"
+  },
+  "paragraphs": [
+    {
+      "face": 0,
+      "oracle_text": "Counter target instant or sorcery spell unless its controller pays {1}.",
+      "paragraph_id": "d2e8aaee2502f9112dfb784c8b05938a300d00a6c6ab19d5d4a9173739798b92"
+    },
+    {
+      "face": 0,
+      "oracle_text": "Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+      "paragraph_id": "5bbe807e748f8e12137a6ca84b814b78ef94596d1610172716081e765aa14273"
+    }
+  ],
+  "qualification_granted": false,
+  "registry_sha256": "f36c7d5c645df9e7f381f9fb3399dbb078707c1303aca1dc3e91cfc664eeb2bd",
+  "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "selected_definitions_before_after": [
+    101,
+    102
+  ],
+  "variants_using_flusterstorm": 241
+}

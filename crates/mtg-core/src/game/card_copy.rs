@@ -50,6 +50,7 @@ pub(super) fn template<'a>(
                 Definition::Instant { .. }
                     | Definition::AlternativeInstant { .. }
                     | Definition::TargetedSpell { .. }
+                    | Definition::TargetedStormSpell { .. }
                     | Definition::ReplicateSpell { .. }
                     | Definition::ModalSpell { .. }
                     | Definition::TieredSpell { .. }

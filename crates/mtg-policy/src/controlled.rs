@@ -248,6 +248,7 @@ pub struct ControlledPolicy {
 #[derive(Clone, Copy)]
 enum CounterKind {
     Spell,
+    InstantOrSorcery,
     Noncreature,
     Ability,
     TriggeredOrColorless,
@@ -257,6 +258,12 @@ impl CounterKind {
         let kind = &spell.kind;
         match self {
             Self::Spell => !kind.is_ability(),
+            Self::InstantOrSorcery => {
+                !kind.is_ability()
+                    && view.characteristics.get(&spell.object).is_some_and(|c| {
+                        c.types.contains(&CardType::Instant) || c.types.contains(&CardType::Sorcery)
+                    })
+            }
             Self::Noncreature => {
                 !kind.is_ability()
                     && view
@@ -849,6 +856,10 @@ impl ControlledPolicy {
                                 timing: SpellTiming::Sorcery,
                                 ..
                             }
+                            | Definition::TargetedStormSpell {
+                                timing: SpellTiming::Sorcery,
+                                ..
+                            }
                             | Definition::DividedCreatureDamage {
                                 timing: SpellTiming::Sorcery,
                                 ..
@@ -868,12 +879,16 @@ impl ControlledPolicy {
                         Definition::ReplicateSpell { effect, .. }
                         | Definition::Instant { effect, .. }
                         | Definition::AlternativeInstant { effect, .. }
-                        | Definition::TargetedSpell { effect, .. } => effect,
+                        | Definition::TargetedSpell { effect, .. }
+                        | Definition::TargetedStormSpell { effect, .. } => effect,
                         _ => return None,
                     };
                     match effect {
                         Effect::Counter | Effect::CounterUnlessPay { .. } => {
                             Some((name.clone(), CounterKind::Spell))
+                        }
+                        Effect::CounterInstantOrSorceryUnlessPay { .. } => {
+                            Some((name.clone(), CounterKind::InstantOrSorcery))
                         }
                         Effect::CounterNoncreatureAndExile => {
                             Some((name.clone(), CounterKind::Noncreature))

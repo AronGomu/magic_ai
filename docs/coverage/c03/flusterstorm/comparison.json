@@ -1,0 +1,534 @@
+{
+  "agreement_count": 20,
+  "fixture_sha256": "c4fbef6eedfbaae05594bcc3a85b582980a123dbc3c925a3d47d424305543a3c",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "copy-and-original-paid-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e7292ca2741cc38bb5190bff987ce6f382217342d347939cc2503200dd43579e",
+        "rust": "8ce82d4b036334da5dd60c74333a2e49c608d9b9500ebc4036ccb7fe5eeea8fd",
+        "xmage": "deabec2c7de82f4de44c51b63513d6d40350101fd14cc254da6de005a1a8cc6b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt",
+          "trigger_count": 1
+        },
+        "copies": [
+          "Lightning Bolt"
+        ],
+        "final": {
+          "graveyard": [
+            [
+              "Flusterstorm"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 0
+        },
+        "original_on_stack": true,
+        "taxes": [
+          {
+            "copy": true,
+            "generic": 1,
+            "paid": true,
+            "payer": "opponent",
+            "target": "Lightning Bolt"
+          },
+          {
+            "copy": false,
+            "generic": 1,
+            "paid": true,
+            "payer": "opponent",
+            "target": "Lightning Bolt"
+          }
+        ]
+      }
+    },
+    "copy-and-original-paid-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e7292ca2741cc38bb5190bff987ce6f382217342d347939cc2503200dd43579e",
+        "rust": "8ce82d4b036334da5dd60c74333a2e49c608d9b9500ebc4036ccb7fe5eeea8fd",
+        "xmage": "deabec2c7de82f4de44c51b63513d6d40350101fd14cc254da6de005a1a8cc6b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt",
+          "trigger_count": 1
+        },
+        "copies": [
+          "Lightning Bolt"
+        ],
+        "final": {
+          "graveyard": [
+            [
+              "Flusterstorm"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 0
+        },
+        "original_on_stack": true,
+        "taxes": [
+          {
+            "copy": true,
+            "generic": 1,
+            "paid": true,
+            "payer": "opponent",
+            "target": "Lightning Bolt"
+          },
+          {
+            "copy": false,
+            "generic": 1,
+            "paid": true,
+            "payer": "opponent",
+            "target": "Lightning Bolt"
+          }
+        ]
+      }
+    },
+    "copy-paid-original-declined-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "9fad9de970a118cf0523306296ac6395270a3c32bb1db148a51e313ce4a84d02",
+        "rust": "6ca351e40008b099b4b2c7b73a81552b454740dd20b7aa5ed757115ddfa6d0a8",
+        "xmage": "edd4e5e91209d6282c125b311e5ab746753981df33e71f2e0052771b6a58f998"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt",
+          "trigger_count": 1
+        },
+        "copies": [
+          "Lightning Bolt"
+        ],
+        "final": {
+          "graveyard": [
+            [
+              "Flusterstorm"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "original_on_stack": true,
+        "taxes": [
+          {
+            "copy": true,
+            "generic": 1,
+            "paid": true,
+            "payer": "opponent",
+            "target": "Lightning Bolt"
+          },
+          {
+            "copy": false,
+            "generic": 1,
+            "paid": false,
+            "payer": "opponent",
+            "target": "Lightning Bolt"
+          }
+        ]
+      }
+    },
+    "copy-paid-original-declined-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "9fad9de970a118cf0523306296ac6395270a3c32bb1db148a51e313ce4a84d02",
+        "rust": "6ca351e40008b099b4b2c7b73a81552b454740dd20b7aa5ed757115ddfa6d0a8",
+        "xmage": "edd4e5e91209d6282c125b311e5ab746753981df33e71f2e0052771b6a58f998"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt",
+          "trigger_count": 1
+        },
+        "copies": [
+          "Lightning Bolt"
+        ],
+        "final": {
+          "graveyard": [
+            [
+              "Flusterstorm"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "original_on_stack": true,
+        "taxes": [
+          {
+            "copy": true,
+            "generic": 1,
+            "paid": true,
+            "payer": "opponent",
+            "target": "Lightning Bolt"
+          },
+          {
+            "copy": false,
+            "generic": 1,
+            "paid": false,
+            "payer": "opponent",
+            "target": "Lightning Bolt"
+          }
+        ]
+      }
+    },
+    "independent-retarget-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "63605851da6b93dac2a53bee0758500b33df6a6ee397c08945ca522529ac24f8",
+        "rust": "9a20de6a0ffd3b4f6575ff0f3b866bfadd7142e0914d248d0f94a6769086fdf0",
+        "xmage": "c0e6395c7393ac2bd0e461d059246d85edee5d93ba693a174b38e10c0b87b61b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt",
+          "trigger_count": 1
+        },
+        "copies": [
+          "Daze",
+          "Lightning Bolt"
+        ],
+        "final": {
+          "graveyard": [
+            [
+              "Daze",
+              "Flusterstorm"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "original_on_stack": true,
+        "taxes": [
+          {
+            "copy": true,
+            "generic": 1,
+            "paid": false,
+            "payer": "opponent",
+            "target": "Lightning Bolt"
+          },
+          {
+            "copy": true,
+            "generic": 1,
+            "paid": false,
+            "payer": "caster",
+            "target": "Daze"
+          }
+        ]
+      }
+    },
+    "independent-retarget-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "63605851da6b93dac2a53bee0758500b33df6a6ee397c08945ca522529ac24f8",
+        "rust": "9a20de6a0ffd3b4f6575ff0f3b866bfadd7142e0914d248d0f94a6769086fdf0",
+        "xmage": "c0e6395c7393ac2bd0e461d059246d85edee5d93ba693a174b38e10c0b87b61b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt",
+          "trigger_count": 1
+        },
+        "copies": [
+          "Daze",
+          "Lightning Bolt"
+        ],
+        "final": {
+          "graveyard": [
+            [
+              "Daze",
+              "Flusterstorm"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "original_on_stack": true,
+        "taxes": [
+          {
+            "copy": true,
+            "generic": 1,
+            "paid": false,
+            "payer": "opponent",
+            "target": "Lightning Bolt"
+          },
+          {
+            "copy": true,
+            "generic": 1,
+            "paid": false,
+            "payer": "caster",
+            "target": "Daze"
+          }
+        ]
+      }
+    },
+    "original-countered-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e031e2f25c52c1314b0f8d188900865bff799050147d1af37f8ac993c9cbf2b1",
+        "rust": "6b8ffd15b3b7f554e327b46ebdc8b81cba5a12dcfbae6063b575519992738130",
+        "xmage": "a04d28c7bec0bea3383b14c6b0a9eaf68ca355d2905801d93d756d401dd171e9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt",
+          "trigger_count": 1
+        },
+        "copies": [
+          "Lightning Bolt"
+        ],
+        "final": {
+          "graveyard": [
+            [
+              "Flusterstorm"
+            ],
+            [
+              "Counterspell",
+              "Lightning Bolt"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "original_on_stack": false,
+        "taxes": [
+          {
+            "copy": true,
+            "generic": 1,
+            "paid": false,
+            "payer": "opponent",
+            "target": "Lightning Bolt"
+          }
+        ]
+      }
+    },
+    "original-countered-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e031e2f25c52c1314b0f8d188900865bff799050147d1af37f8ac993c9cbf2b1",
+        "rust": "6b8ffd15b3b7f554e327b46ebdc8b81cba5a12dcfbae6063b575519992738130",
+        "xmage": "a04d28c7bec0bea3383b14c6b0a9eaf68ca355d2905801d93d756d401dd171e9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt",
+          "trigger_count": 1
+        },
+        "copies": [
+          "Lightning Bolt"
+        ],
+        "final": {
+          "graveyard": [
+            [
+              "Flusterstorm"
+            ],
+            [
+              "Counterspell",
+              "Lightning Bolt"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "original_on_stack": false,
+        "taxes": [
+          {
+            "copy": true,
+            "generic": 1,
+            "paid": false,
+            "payer": "opponent",
+            "target": "Lightning Bolt"
+          }
+        ]
+      }
+    },
+    "trigger-countered-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "ec1261b894470ed2b32f482bcf2828b5f4b283b213f64b242ce604966656694f",
+        "rust": "f7fd67abbe529a5a2df97123ab8a85464f0d998d0dbc62d74ddfe19ab1b96b94",
+        "xmage": "51faaa159d6869e28dea6b5b2b9bedef711c3685fdea0dbb0a36f34583dd2db6"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt",
+          "trigger_count": 1
+        },
+        "copies": [],
+        "final": {
+          "graveyard": [
+            [
+              "Flusterstorm"
+            ],
+            [
+              "Lightning Bolt",
+              "Stifle"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "original_on_stack": true,
+        "taxes": [
+          {
+            "copy": false,
+            "generic": 1,
+            "paid": false,
+            "payer": "opponent",
+            "target": "Lightning Bolt"
+          }
+        ]
+      }
+    },
+    "trigger-countered-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "ec1261b894470ed2b32f482bcf2828b5f4b283b213f64b242ce604966656694f",
+        "rust": "f7fd67abbe529a5a2df97123ab8a85464f0d998d0dbc62d74ddfe19ab1b96b94",
+        "xmage": "51faaa159d6869e28dea6b5b2b9bedef711c3685fdea0dbb0a36f34583dd2db6"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt",
+          "trigger_count": 1
+        },
+        "copies": [],
+        "final": {
+          "graveyard": [
+            [
+              "Flusterstorm"
+            ],
+            [
+              "Lightning Bolt",
+              "Stifle"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "original_on_stack": true,
+        "taxes": [
+          {
+            "copy": false,
+            "generic": 1,
+            "paid": false,
+            "payer": "opponent",
+            "target": "Lightning Bolt"
+          }
+        ]
+      }
+    }
+  }
+}

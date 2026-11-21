@@ -168,7 +168,7 @@ pub(super) fn cast(
             vec![Instruction::CopyReplicatedSpell {
                 original: Box::new(spell),
                 card,
-                count: times,
+                count: u32::from(times),
             }],
         )?;
     }

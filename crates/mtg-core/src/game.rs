@@ -297,6 +297,9 @@ pub enum Effect {
     CounterUnlessPay {
         amount: u16,
     },
+    CounterInstantOrSorceryUnlessPay {
+        amount: u16,
+    },
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum CardType {
@@ -463,6 +466,12 @@ pub enum Definition {
         subtypes: BTreeSet<String>,
     },
     TargetedSpell {
+        cost: ManaCost,
+        timing: SpellTiming,
+        effect: Effect,
+    },
+    /// A targeted instant or sorcery with one printed instance of storm.
+    TargetedStormSpell {
         cost: ManaCost,
         timing: SpellTiming,
         effect: Effect,
@@ -1585,6 +1594,7 @@ impl<'a> Game<'a> {
                     prompt.fetch_sources.push(*id);
                 }
                 Definition::ReplicateSpell { .. }
+                | Definition::TargetedStormSpell { .. }
                 | Definition::Instant { .. }
                 | Definition::AlternativeInstant { .. }
                 | Definition::TargetedSpell { .. }
@@ -1865,43 +1875,15 @@ impl<'a> Game<'a> {
                 s.passes = 0;
                 if let Some(mut spell) = s.stack.pop() {
                     let targeting_source = targeting::Source::stack(self.definitions, s, &spell);
-                    if let SpellKind::Targeted {
-                        target,
-                        effect: Effect::CounterUnlessPay { amount },
-                    }
-                    | SpellKind::ReplicatedTargeted {
-                        target,
-                        effect: Effect::CounterUnlessPay { amount },
-                        ..
-                    }
-                    | SpellKind::Modal {
-                        target,
-                        effect: Effect::CounterUnlessPay { amount },
-                        ..
-                    }
-                    | SpellKind::TargetedAbility {
-                        target,
-                        effect: Effect::CounterUnlessPay { amount },
-                        ..
-                    }
-                    | SpellKind::TargetedTrigger {
-                        target: Some(target),
-                        effect: Effect::CounterUnlessPay { amount },
-                        ..
-                    } = &spell.kind
-                        && spell_target(
-                            self.definitions,
-                            s,
-                            &targeting_source,
-                            &Effect::Counter,
-                            *target,
-                        )
+                    if let Some((
+                        effect @ (Effect::CounterUnlessPay { amount }
+                        | Effect::CounterInstantOrSorceryUnlessPay { amount }),
+                        target @ Target::Object(id),
+                    )) = stack_copy::single_target(&spell.kind)
+                        && spell_target(self.definitions, s, &targeting_source, effect, target)
                     {
-                        let Target::Object(target) = *target else {
-                            unreachable!()
-                        };
                         let instruction = Instruction::CounterUnlessPay {
-                            target,
+                            target: id,
                             amount: *amount,
                         };
                         return resolution::begin(self.definitions, s, spell, vec![instruction]);
@@ -2274,7 +2256,8 @@ impl<'a> Game<'a> {
                                             );
                                         }
                                     }
-                                    Effect::CounterUnlessPay { .. } => {
+                                    Effect::CounterUnlessPay { .. }
+                                    | Effect::CounterInstantOrSorceryUnlessPay { .. } => {
                                         unreachable!("handled by resumable resolution")
                                     }
                                     Effect::Damage { amount }
@@ -2774,6 +2757,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         }
         Effect::Counter
         | Effect::CounterUnlessPay { .. }
+        | Effect::CounterInstantOrSorceryUnlessPay { .. }
         | Effect::CounterIfColor { .. }
         | Effect::CounterSpellOfColor { .. } => {
             matches!(target, Target::Object(id)
@@ -2781,6 +2765,9 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
                 && match effect {
                     Effect::CounterSpellOfColor { color } => {
                         continuous::colors(definitions, &s.state, id).contains(color)
+                    }
+                    Effect::CounterInstantOrSorceryUnlessPay { .. } => {
+                        characteristics::is_instant_or_sorcery(definitions, &s.state, id)
                     }
                     _ => true,
                 })

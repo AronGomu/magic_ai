@@ -150,6 +150,11 @@ fn definition<'a>(
             cost,
             timing,
             effect,
+        }
+        | Definition::TargetedStormSpell {
+            cost,
+            timing,
+            effect,
         } => {
             if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, spell) {
                 return Err(Error::Timing);

@@ -1,0 +1,7 @@
+[
+  {"name":"copy-and-original-paid", "copy_targets":[null], "taxes":[true,true]},
+  {"name":"copy-paid-original-declined", "copy_targets":[null], "taxes":[true,false]},
+  {"name":"independent-retarget", "daze":true, "copy_targets":["Daze",null], "taxes":[false,false]},
+  {"name":"original-countered", "response":"Counterspell", "copy_targets":[null], "taxes":[false]},
+  {"name":"trigger-countered", "response":"Stifle", "copy_targets":[], "taxes":[false]}
+]

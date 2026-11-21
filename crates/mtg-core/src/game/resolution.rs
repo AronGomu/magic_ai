@@ -137,7 +137,12 @@ pub enum Instruction {
     CopyReplicatedSpell {
         original: Box<Spell>,
         card: String,
-        count: u16,
+        count: u32,
+    },
+    CopyStormSpell {
+        original: Box<Spell>,
+        card: String,
+        count: u32,
     },
     CopyCardAndMayCast {
         target: ObjectId,
@@ -416,7 +421,7 @@ pub enum ResolutionPrompt {
     CopyTarget {
         actor: Player,
         original: Box<Spell>,
-        remaining: u16,
+        remaining: u32,
         targets: Vec<Target>,
         /// The actor may decline to create the copy.
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
@@ -426,13 +431,13 @@ pub enum ResolutionPrompt {
     CopyDividedTargets {
         actor: Player,
         original: Box<Spell>,
-        remaining: u16,
+        remaining: u32,
         candidates: Vec<ObjectId>,
     },
     CopyModalTargets {
         actor: Player,
         original: Box<Spell>,
-        remaining: u16,
+        remaining: u32,
         candidates: Vec<Target>,
     },
     Attach {
@@ -614,7 +619,7 @@ enum Pending {
     CopyTarget {
         original: Box<Spell>,
         card: String,
-        remaining: u16,
+        remaining: u32,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         optional_chooser: Option<Player>,
     },
@@ -1577,14 +1582,23 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     .ok_or(Error::Capacity)?;
                 None
             }
-            Some(Instruction::CopyReplicatedSpell {
-                original,
-                card,
-                count,
-            }) => {
+            Some(
+                Instruction::CopyReplicatedSpell {
+                    original,
+                    card,
+                    count,
+                }
+                | Instruction::CopyStormSpell {
+                    original,
+                    card,
+                    count,
+                },
+            ) => {
                 if count == 0 {
                     None
                 } else {
+                    // The ability uses the live spell's decisions or its captured
+                    // values if that stack identity has left (CR 608.2h).
                     let original = s
                         .stack
                         .iter()
@@ -1638,7 +1652,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     Some(Pending::CopyTarget {
                         original: Box::new(original.clone()),
                         card: card.into(),
-                        remaining: count,
+                        remaining: u32::from(count),
                         optional_chooser: None,
                     })
                 } else {
