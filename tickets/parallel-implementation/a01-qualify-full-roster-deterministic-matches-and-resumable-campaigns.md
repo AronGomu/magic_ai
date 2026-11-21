@@ -102,6 +102,14 @@ for 20 of 1,595 variants. 3 variants are one definition away. Whole-card
 qualification and production admission remain open.
 [Submerge validation receipt](../../docs/coverage/c03/submerge/REPORT.md)
 
+Volatile Stormdrake closes the sole registry gap for one Izzet Delver
+variant with a single sideboard copy. At the Submerge checkpoint plus
+Stormdrake, 86 of 745 selected identities have definitions and 21 of
+1,595 variants have complete registry definitions. Two variants are one
+definition away. Whole-card qualification, deck admission, and campaign
+validation remain open.
+[Volatile Stormdrake validation receipt](../../docs/coverage/c03/volatile-stormdrake/REPORT.md)
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 

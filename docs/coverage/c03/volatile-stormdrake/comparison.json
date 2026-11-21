@@ -1,0 +1,598 @@
+{
+  "controller-invalidates-target-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "controller-invalidates-target-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "decline-two-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "decline-two-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "decline-zero-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "decline-zero-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "insufficient-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "insufficient-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "no-target-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "no-target-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "opposing-drake-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "opposing-drake-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "pay-two-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "pay-two-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "pay-zero-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "pay-zero-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "sacrifice-exiled-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "sacrifice-exiled-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "same-controller-One": {
+    "forge": {
+      "differences": {
+        "final": {
+          "forge": {
+            "creatures": [
+              [
+                "Child of Night",
+                "caster",
+                "caster"
+              ],
+              [
+                "Volatile Stormdrake",
+                "caster",
+                "opponent"
+              ]
+            ],
+            "energy": [
+              4,
+              0
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              [
+                "Grizzly Bears",
+                "Ray of Command"
+              ]
+            ],
+            "stack_size": 0
+          },
+          "rust": {
+            "creatures": [
+              [
+                "Child of Night",
+                "caster",
+                "caster"
+              ],
+              [
+                "Grizzly Bears",
+                "opponent",
+                "opponent"
+              ],
+              [
+                "Volatile Stormdrake",
+                "caster",
+                "opponent"
+              ]
+            ],
+            "energy": [
+              0,
+              0
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              [
+                "Ray of Command"
+              ]
+            ],
+            "stack_size": 0
+          }
+        },
+        "payment": {
+          "forge": {
+            "amount": 2,
+            "available": 4,
+            "drake_controller": "opponent",
+            "pay": false,
+            "target_controller": "opponent"
+          },
+          "rust": null
+        }
+      },
+      "status": "different"
+    },
+    "xmage": {
+      "differences": {
+        "final": {
+          "rust": {
+            "creatures": [
+              [
+                "Child of Night",
+                "caster",
+                "caster"
+              ],
+              [
+                "Grizzly Bears",
+                "opponent",
+                "opponent"
+              ],
+              [
+                "Volatile Stormdrake",
+                "caster",
+                "opponent"
+              ]
+            ],
+            "energy": [
+              0,
+              0
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              [
+                "Ray of Command"
+              ]
+            ],
+            "stack_size": 0
+          },
+          "xmage": {
+            "creatures": [
+              [
+                "Child of Night",
+                "caster",
+                "caster"
+              ],
+              [
+                "Grizzly Bears",
+                "opponent",
+                "opponent"
+              ],
+              [
+                "Volatile Stormdrake",
+                "caster",
+                "opponent"
+              ]
+            ],
+            "energy": [
+              4,
+              0
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              [
+                "Ray of Command"
+              ]
+            ],
+            "stack_size": 0
+          }
+        },
+        "payment": {
+          "rust": null,
+          "xmage": {
+            "amount": 2,
+            "available": 4,
+            "drake_controller": "opponent",
+            "pay": false,
+            "target_controller": "opponent"
+          }
+        }
+      },
+      "status": "different"
+    }
+  },
+  "same-controller-Two": {
+    "forge": {
+      "differences": {
+        "final": {
+          "forge": {
+            "creatures": [
+              [
+                "Child of Night",
+                "caster",
+                "caster"
+              ],
+              [
+                "Volatile Stormdrake",
+                "caster",
+                "opponent"
+              ]
+            ],
+            "energy": [
+              4,
+              0
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              [
+                "Grizzly Bears",
+                "Ray of Command"
+              ]
+            ],
+            "stack_size": 0
+          },
+          "rust": {
+            "creatures": [
+              [
+                "Child of Night",
+                "caster",
+                "caster"
+              ],
+              [
+                "Grizzly Bears",
+                "opponent",
+                "opponent"
+              ],
+              [
+                "Volatile Stormdrake",
+                "caster",
+                "opponent"
+              ]
+            ],
+            "energy": [
+              0,
+              0
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              [
+                "Ray of Command"
+              ]
+            ],
+            "stack_size": 0
+          }
+        },
+        "payment": {
+          "forge": {
+            "amount": 2,
+            "available": 4,
+            "drake_controller": "opponent",
+            "pay": false,
+            "target_controller": "opponent"
+          },
+          "rust": null
+        }
+      },
+      "status": "different"
+    },
+    "xmage": {
+      "differences": {
+        "final": {
+          "rust": {
+            "creatures": [
+              [
+                "Child of Night",
+                "caster",
+                "caster"
+              ],
+              [
+                "Grizzly Bears",
+                "opponent",
+                "opponent"
+              ],
+              [
+                "Volatile Stormdrake",
+                "caster",
+                "opponent"
+              ]
+            ],
+            "energy": [
+              0,
+              0
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              [
+                "Ray of Command"
+              ]
+            ],
+            "stack_size": 0
+          },
+          "xmage": {
+            "creatures": [
+              [
+                "Child of Night",
+                "caster",
+                "caster"
+              ],
+              [
+                "Grizzly Bears",
+                "opponent",
+                "opponent"
+              ],
+              [
+                "Volatile Stormdrake",
+                "caster",
+                "opponent"
+              ]
+            ],
+            "energy": [
+              4,
+              0
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyards": [
+              [],
+              [
+                "Ray of Command"
+              ]
+            ],
+            "stack_size": 0
+          }
+        },
+        "payment": {
+          "rust": null,
+          "xmage": {
+            "amount": 2,
+            "available": 4,
+            "drake_controller": "opponent",
+            "pay": false,
+            "target_controller": "opponent"
+          }
+        }
+      },
+      "status": "different"
+    }
+  },
+  "source-dies-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "source-dies-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "stifled-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "stifled-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "suppressed-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "suppressed-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "target-dies-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "target-dies-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  }
+}

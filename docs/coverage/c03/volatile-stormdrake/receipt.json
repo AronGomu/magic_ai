@@ -1,0 +1,389 @@
+{
+  "byte_identical_repetitions": {
+    "earlier_projections_also_match": true,
+    "session_recordings_sha256": {
+      "activated-hexproof-recheck-One.json": "9ee8cdd39955ab8a914ce9f023b07adde5617eeed4e7b09904d8526ce7a30b46",
+      "activated-hexproof-recheck-Two.json": "1a4e9e8498c60dce32b504a45b91ec7774a1e81e259c3aaae86c2a7da2c9f755",
+      "banked-energy-One.json": "88fcab2cc436e0de7966ccc03305b26a60e541debd259b0796e09232419387c8",
+      "banked-energy-Two.json": "0eeea44f269be70346c8064e216a5d127a14b021a774efbe3a417fad494d93b4",
+      "controller-invalidates-target-One.json": "9422e12083f1e76649d90b93eaa923c8faaa656dfe9c3cdef1eda700b3e4488a",
+      "controller-invalidates-target-Two.json": "917431f46a2e3d29d777ae0c2b24559ddcb82036e8b183a6102b572c61d1bdcb",
+      "decline-two-One.json": "72c187d3e44b1bd5c7134b2cc93fa8a38ef661e41ccb152365f8d5b319d28c7c",
+      "decline-two-Two.json": "225de0107bdef383d5630f7b94d1dcdc4284bc27bd84a36c76e664237c593b5f",
+      "decline-zero-One.json": "c64e433b858d3bff75d7b7374f374fde6039efa6cfbf355d78a29bff4d459b83",
+      "decline-zero-Two.json": "803c805d0801a964fd2a94fb8c996da2fec9bc763dd616e333efb1dd1bde4952",
+      "insufficient-One.json": "00530c5761eaf95329bb1d54c603e5eb0d53931645cc059768a94391c39dee59",
+      "insufficient-Two.json": "398c65b4189df91a3df7b00f3483a9cd62d515a5c636b9d30323ae0a6c5f0d2f",
+      "no-target-One.json": "97b8fdb35b04949bb8de3c0e5e6c7073f70b3669a1c1053ab2a079e3fdc74fe3",
+      "no-target-Two.json": "249ed5367fac970f9b1c3fed69a2b1e26ec0a161622298513acb649a52e53e12",
+      "opposing-drake-One.json": "e81bda16c074530db39059c8889ac1a6b239ce525154b0f70151388f1e86e019",
+      "opposing-drake-Two.json": "817111bcd6379dfda85f84c2f76174bba29ce56b92e42faf7faa604177a67c55",
+      "pay-two-One.json": "139bbe31f6d41153deceff62e91a5efd0ee546e977e4fca18b4fb76b55ebfa8a",
+      "pay-two-Two.json": "7802f121d01c0a20e39c4a9890894ef548f68a2086f7c0b76049acdf21dd7b3c",
+      "pay-zero-One.json": "566ba3b8f1c55e64cd4a50db0474ae65b65d3f57b49d15b0f5b598adc6eddfc4",
+      "pay-zero-Two.json": "914dbf71223256d1f9be33fd7e60de78693da460ca31c91b03b4402a07c6548e",
+      "sacrifice-exiled-One.json": "3c3803d36affdbcc65dfe84a8bb240d099668acac47b2d6168db362793b5367f",
+      "sacrifice-exiled-Two.json": "747b8523f7558f14a6e91f8616a4c479982a36f5c11e5bf3d56ae3147cd388e0",
+      "same-controller-One.json": "8c372cb5eb7909697e7d454dc93a407eed5a844d0acbe8e3078f14c09ced1d33",
+      "same-controller-Two.json": "cb3909579255ff705c73b2877980f8be3a0f115b02b56db04c675a1268f90099",
+      "source-dies-One.json": "40f78d7717e7e676d64257b0aa0519d00088d9a3c491aa8644fea27812780a2c",
+      "source-dies-Two.json": "2ee3d7bc9bc229c6e2580e04fecc6323f7ccd5feec4dad16df04153ecb2c36fd",
+      "stifled-One.json": "5e5782ef62a1080c21c07e7188927970a3e5c18fca706b5e70d37df4e531ed34",
+      "stifled-Two.json": "302d29ded113bcd17aaa01f81e4e44ccfe6248dd179341e946b4703a6a8675a8",
+      "suppressed-One.json": "a358bb7a06f1b248b2ba1db2f0f695d4b3cd3e7f7f78d9ec84a84e13ac6c4206",
+      "suppressed-Two.json": "ee2ab9a4961ab7811b0d5d8c31598c065fbe281402e2668b5a29a2ab2b4b5457",
+      "target-dies-One.json": "ad7553f7bbc47750d90423286819bcea9d1f39e0bd0c6bbbd929c5e96e70936a",
+      "target-dies-Two.json": "930da6ad869230a0bda6abb6430b311af3339970ecc1ec91553b84c9ec6bd4d5"
+    },
+    "shared_projections_sha256": {
+      "controller-invalidates-target-One.json": "ee6e062e1da2b5ef3f7cc9e5443735929ac953765b3bdbf13611fcfdab1bc6b1",
+      "controller-invalidates-target-Two.json": "ee6e062e1da2b5ef3f7cc9e5443735929ac953765b3bdbf13611fcfdab1bc6b1",
+      "decline-two-One.json": "49a972946be425db0a87f94bf12c3ecff0db7836644bec44505e6ac79de243e7",
+      "decline-two-Two.json": "49a972946be425db0a87f94bf12c3ecff0db7836644bec44505e6ac79de243e7",
+      "decline-zero-One.json": "ba5cb21508325e570c69c95c426ab91d968bbb9306a892343eb81f37957be652",
+      "decline-zero-Two.json": "ba5cb21508325e570c69c95c426ab91d968bbb9306a892343eb81f37957be652",
+      "insufficient-One.json": "5e41d2133b71c02bea66e5231962350ada0e96741d7710a2e7d2d939f04796ee",
+      "insufficient-Two.json": "5e41d2133b71c02bea66e5231962350ada0e96741d7710a2e7d2d939f04796ee",
+      "no-target-One.json": "8e4747542be68274de60f951df72359aa6fad75ddce7b5d926e53d68d1fb9eba",
+      "no-target-Two.json": "8e4747542be68274de60f951df72359aa6fad75ddce7b5d926e53d68d1fb9eba",
+      "opposing-drake-One.json": "ce7bee02bb8cf6dd10809542917109f72b5678549581c6f4dd0afe957d11088f",
+      "opposing-drake-Two.json": "ce7bee02bb8cf6dd10809542917109f72b5678549581c6f4dd0afe957d11088f",
+      "pay-two-One.json": "a5fe08db8032eec681a9ab3cd9c44ace6b6d79e8a6469ab973b3645b8c837a80",
+      "pay-two-Two.json": "a5fe08db8032eec681a9ab3cd9c44ace6b6d79e8a6469ab973b3645b8c837a80",
+      "pay-zero-One.json": "5350ea91a52368a69fc023d66bdb9b14d08fd14567ea1d47d78a1393ddd05afb",
+      "pay-zero-Two.json": "5350ea91a52368a69fc023d66bdb9b14d08fd14567ea1d47d78a1393ddd05afb",
+      "sacrifice-exiled-One.json": "fcf0a414dce77e149bb87796991e62b9f363b417a3d5a25d992491e1ad1d4336",
+      "sacrifice-exiled-Two.json": "fcf0a414dce77e149bb87796991e62b9f363b417a3d5a25d992491e1ad1d4336",
+      "same-controller-One.json": "bcd1c235df500918045dfe0c9f25fcd6313a60bc24b187f1866c858e0be86104",
+      "same-controller-Two.json": "bcd1c235df500918045dfe0c9f25fcd6313a60bc24b187f1866c858e0be86104",
+      "source-dies-One.json": "773c9af41884fcadeb6c008206618aa153b659c6424e10cd30eba76554b60c5d",
+      "source-dies-Two.json": "773c9af41884fcadeb6c008206618aa153b659c6424e10cd30eba76554b60c5d",
+      "stifled-One.json": "c7047e5a2eb88393ba1a151b26fe357fe63694892178f0b2e6a7156520c72763",
+      "stifled-Two.json": "c7047e5a2eb88393ba1a151b26fe357fe63694892178f0b2e6a7156520c72763",
+      "suppressed-One.json": "3f4a66733630deae41d9311fdf84c705676d6c9c01edf4b0e1c1ea01ec07c410",
+      "suppressed-Two.json": "3f4a66733630deae41d9311fdf84c705676d6c9c01edf4b0e1c1ea01ec07c410",
+      "target-dies-One.json": "652524a823466a9c2791e24b4c8c00cd3dbd00f455572bed41e84f2275fc9421",
+      "target-dies-Two.json": "652524a823466a9c2791e24b4c8c00cd3dbd00f455572bed41e84f2275fc9421"
+    }
+  },
+  "comparison": {
+    "all_projections_present": true,
+    "comparator_exit": 1,
+    "differences": 4,
+    "matches": 52,
+    "open_case": "same-controller"
+  },
+  "evidence_sha256": {
+    "comparison.json": "c1bebc0a7379b47a26d8ffe03673788c61b0ba432c679bb7f15d769a317b690e",
+    "identity-a01.json": "8910fac0ae737e7453901158d82d9c304443d72696d705848af9a29c876046f9",
+    "raw.tar.gz": "4a5cd2ac5f42e0238b9175d73e41dd521bf96ff33b3e772e8f89e1ccddbdceaf"
+  },
+  "inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-cards/src/interaction_family.rs": "235e5a1d8c6d403241a148ac03d281590de341103c11263fd85ffb242c834ede",
+    "crates/mtg-core/src/game.rs": "883b7c06b8aa11054ff67163da2a7138cf3241213ed90616fd06b6173124ea72",
+    "crates/mtg-core/src/game/control.rs": "4941dba9471aa8dbe85c268f52f95512b4850d18fe5c1122baacdc8531e82003",
+    "crates/mtg-core/src/game/resolution.rs": "684c9a6eccdab4ead90b6d6ed6219b7068d47789ef93160f1246a0739e538769",
+    "crates/mtg-core/src/game/targeting.rs": "c53aeb16fd624206ef33fbd930baf32e42267e9593701c2865f2f4e4b96cc1da",
+    "crates/mtg-desktop/tests/decision_forms.rs": "4f4d07c14438524cfc2e0696c6ec044e94622e19e0227bb9415c5a2e3554f9d6",
+    "crates/mtg-runner/src/session/volatile_stormdrake_tests.rs": "5ddc8d0018a0d1cedd34434837c67e6a534f3f3cc8cd1a33fc5bcf74f043a5ab",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/volatile-stormdrake/windows.json": "580df972ba31bb1b103ac8d9c34635b6a60e88efd5b408c34f0d33eaefc07999",
+    "tools/volatile-stormdrake/compare.py": "276dd142d7adde45fb2b12c2999e6583e96052952628ffd0d526a5abc446fa03",
+    "tools/volatile-stormdrake/forge/MagicAiVolatileStormdrakeTest.java": "f0a3f3f6d1dd78b33dad6cd256bdb566aa9e9ee63fc0a618e38fd201573c7009",
+    "tools/volatile-stormdrake/run-native.sh": "9274489e9f1f48f91777f562f09d124035745e80ea91e5c80c7b43784218fc3c",
+    "tools/volatile-stormdrake/xmage/MagicAiVolatileStormdrakeTest.java": "6339cc8614acbbaeaabbb512bacbe01b2f0cede1056c0b8ce0d7a6000807c696"
+  },
+  "isolation": {
+    "clippy_lock": [
+      "Acquired:2026-11-21T09:07:26Z",
+      "Released:2026-11-21T09:07:33Z"
+    ],
+    "desktop": "egui_kittest render tree and local AccessKit only",
+    "display": "No display or compositor session passed to test processes",
+    "final_rust_lock": [
+      "Acquired:2026-11-21T09:01:29Z",
+      "Released:2026-11-21T09:02:30Z"
+    ],
+    "native": "Headless JVMs, isolated working directories and Java homes",
+    "rust_lock": [
+      "Acquired:2026-11-21T08:54:01Z",
+      "Released:2026-11-21T08:58:00Z"
+    ],
+    "rust_profiles": "Debug info 0 for dev and test; incremental disabled; two jobs; locked and offline",
+    "rust_toolchain": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)"
+    ],
+    "serial_build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock"
+  },
+  "native": {
+    "forge": {
+      "authored": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 28
+      },
+      "card_pin_check": "forge-gui/res/cardsfolder/v/volatile_stormdrake.txt: OK",
+      "card_sha256": "372493711887b91d010377bd36311806d7d186959d01b49a15635a2d1b44ea16  forge-gui/res/cardsfolder/v/volatile_stormdrake.txt",
+      "class_sha256": [
+        "8df4695c62a33f85d70e6031b1b8bf4f3d1c4d381ea0ff4c2ac4be300457b563  ./MagicAiVolatileStormdrakeTest$1.class",
+        "0284f569be0d4944d143d38e97c3af8b1ae629db6c95ef91f3326b3bcc19fad8  ./MagicAiVolatileStormdrakeTest.class"
+      ],
+      "exit": 0,
+      "java": "openjdk version \"27\" 2026-09-15",
+      "lock": [
+        "Acquired:2026-11-21T08:51:34Z",
+        "Released:2026-11-21T08:52:09Z"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "native_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "original_inventory": [],
+      "project_source_revision": "10794709ca46555bd70506f3344d34b384923109",
+      "reference_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source_digests_for_discrepancy": {
+        "forge-game/src/main/java/forge/game/ability/effects/ControlExchangeEffect.java": "b4bfdfd9c596704cf194f3f62a36e5a3b4ef27dd14229c8839515dc1b62e2638",
+        "forge-game/src/main/java/forge/game/ability/effects/SacrificeAllEffect.java": "ab53b884b339477c5dcf4b2f9e5889ec9d4f77c80ab2b88ae506c6834f25c051"
+      },
+      "source_tree_clean": true
+    },
+    "xmage": {
+      "authored": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 28
+      },
+      "card_pin_check": "Mage.Sets/src/mage/cards/v/VolatileStormdrake.java: OK",
+      "card_sha256": "a85f7e3346ed5be77691fa069dab7c8b22db3b06fa02c39769baeb85543decaf  Mage.Sets/src/mage/cards/v/VolatileStormdrake.java",
+      "class_sha256": [
+        "709e68dc8b892f95af0ddcafb583b86d15ad96102b13b6d34772378195fb60b7  ./MagicAiVolatileStormdrakeTest$Observer.class",
+        "675e436d1c84de4ada9f09aab2a99d234e0bbf1f1164350585e2c8ceb6111d46  ./MagicAiVolatileStormdrakeTest.class"
+      ],
+      "exit": 0,
+      "java": "openjdk version \"27\" 2026-09-15",
+      "lock": [
+        "Acquired:2026-11-21T08:50:12Z",
+        "Released:2026-11-21T08:51:34Z"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "native_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "original_case_dispositions": {
+        "test_CanBeTargetted_BySpell": "Ran unmodified. The paired source-dies window checks spell targeting through Lightning Bolt.",
+        "test_Hexproof_From_Activated": "Ran unmodified. The local loyalty case checks the same source class and a resolution-time controller change.",
+        "test_Hexproof_From_Triggered": "Ran unmodified. The paired opposing-drake window checks the same source class."
+      },
+      "original_inventory": [
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/single/mh3/VolatileStormdrakeTest.java:11:public class VolatileStormdrakeTest extends CardTestPlayerBase {",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/single/mh3/VolatileStormdrakeTest.java:14:     * {@link mage.cards.v.VolatileStormdrake Volatile Stormdrake} {1}{U}",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/single/mh3/VolatileStormdrakeTest.java:17:     * When Volatile Stormdrake enters the battlefield, exchange control of Volatile Stormdrake and target creature an opponent controls. If you do, you get {E}{E}{E}{E}, then sacrifice that creature unless you pay an amount of {E} equal to its mana value.",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/single/mh3/VolatileStormdrakeTest.java:20:    private static final String drake = \"Volatile Stormdrake\";"
+      ],
+      "original_test_source_sha256": "992127e3bb5087c115de007df85e90ce8050612494c9a7984dc891bb23d8c5f5",
+      "original_tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 3
+      },
+      "project_source_revision": "10794709ca46555bd70506f3344d34b384923109",
+      "reference_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source_digests_for_discrepancy": {
+        "Mage/src/main/java/mage/abilities/effects/common/SacrificeTargetEffect.java": "c45c32e2c47bd7f62480c732af33864bcac93ec246a9cf7e292dd32a2d10917c",
+        "Mage/src/main/java/mage/abilities/effects/common/continuous/ExchangeControlTargetEffect.java": "5f8ad7b5c00c2f908e9649cb00107a9595979e02d6b8d8242b41d7f6aab88d20"
+      },
+      "source_tree_clean": true
+    }
+  },
+  "open_gates": [
+    "R01 pinned same-controller exchange discrepancy",
+    "Independent whole-card review",
+    "Production deck admission",
+    "A01 full-roster campaign qualification"
+  ],
+  "preserved_attempts": {
+    "compile.log": "Initial Rust test compilation exposed direct targeting source literals that needed the new source classification.",
+    "forge-first": "Dynamic cost amount was read as a numeric literal in the first adapter.",
+    "rust-clippy-first.log": "The first lint run found a redundant clone on a copyable test value.",
+    "rust-first.log": "Shared-window run before the cross-turn test also exercised flying combat.",
+    "rust-rules.log": "The first broad run exposed a stale executable registry size assertion.",
+    "xmage-first": "The first adapter used a local declaration rejected by the pinned test compiler."
+  },
+  "rust": {
+    "desktop": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-desktop --features gui-tests --test decision_forms --test m07_targeted",
+      "log": "rust-desktop.log",
+      "results": {
+        "failed": 0,
+        "ignored": 8,
+        "passed": 28
+      },
+      "source_revision": "a438bb08becf82db68be24933421123a3d2da651",
+      "test_binaries_sha256": {
+        "decision_forms-a60f36741fada69d": "4684a7eda8a046aa0ec47a721d3e31148f3853a8f475a3172447c9aca1b156ca",
+        "m07_targeted-ff08db77e2e79445": "74aaf5acdaae07c42c52d629a2c6c03e8ffdb14e12e3328558d08a14582697af"
+      }
+    },
+    "rules": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-core -p mtg-cards -p mtg-policy -p mtg-replay",
+      "log": "rust-rules-final.log",
+      "results": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 614
+      },
+      "source_revision": "1943614159b1e703fc99506b74525c1df23b6e5a",
+      "test_binaries_sha256": {
+        "bauble-789b87657227754d": "e0a810f4a437e109798f422137319eeaeddb3ba4e3971f6707400965ccf65406",
+        "boomerang_basics-3d837a83075e8259": "1ce75165f1a4529b040cdc3e48a1951412f42620d506eee6be9ceef538865178",
+        "cantrips-4350e28ec23e1f26": "5a54c6c03d1d262f76f46babf34c7290d2e2d32ff3bf8c0f3587e6ff05f918c3",
+        "channeler-97555b5197b4bc8d": "5e7ab3a181da863df11c74803cb0a7dbf51dae080dcce97e4f801afbed6db855",
+        "control-c649fa531372c498": "a64d0f54a5c8056fd2d9548e525935846be53df619069d88a16723afcb934518",
+        "cutter-132c4f442ab9210e": "d663b407b3f9983b59f66603677849955bfacf7398aa8e04e63f52a1a972724d",
+        "damage-625ce571175b227f": "28694dbf2a4f5aad21fabb58b433554e8c203947b1b0c69daf842cec5e6742f6",
+        "daze-67105765bbd223c2": "5a01050e267581215e9744097f199e5913b75c64c121fc152ac459699abf7024",
+        "divided-84cb1ba8365ae045": "7e20e2d814919128e2a1e4447e0137217fda664fb8a429d6e3afa8f7c11bd695",
+        "family_registration-918976633cda945f": "e261573d7e56bfc545d5ff4f464c11b945561c2b3a8a87917bfccc7100d9d6af",
+        "fetchlands-1079690c97a84f5f": "924ccce84d307a14c1c8d8fe5ab9d3395903cbf61fa9cd5b99645795494a58fe",
+        "flow_state-f230fe6661e21003": "c90adc8cbfa966980673b575d90400fe4183bab94489436e76287ea39441601f",
+        "force_of_negation-b1a1507b34f4e532": "e5e1f06944fc6e7b4f992686ce0ec1f3b218a96a03027a9f231a6f3232e05f56",
+        "force_of_will-7bd299e1a37cac00": "b83e83e6d7435075e4b65188263656eb925ebfe17ce771599be8a3a459e3122b",
+        "hybrid-2804e1f069ece2c4": "322b628d150e88dc078aaba73ef9333bdc818f73d48e8cdb1f6883160ec75a6f",
+        "karakas-955297cd2772ce45": "0df9371c650f94ecc6de9c39147027304818964074d2b03f410481f8c91d9119",
+        "lands-10e5ec63efa4b5c0": "41ac9c5ae8cd34ea3f6cca6930616ae3fc6e1d580e498c4e0fbce06f7a94fa2f",
+        "m01_targeting-ddfcad8eba34e4a5": "9d987dfa3f8dad88889ae00de94c61a5290921e32d097a303ac991a50067508f",
+        "m01_targeting-e335c3ba2b24942f": "fff12380cfb7e58dd8af37cf3d5fec87c3192dadd6421844d0e7415744128302",
+        "m02_countering-6d78b8c3e2bcf8bc": "0e296f2b4e0b7cb4e5784844950f880b0ffa12826291b9f4d517dd07b534723b",
+        "m03_damage-201096616dfb1930": "1e89515cfc951e352ecd7f584add98f15450dffd9ae7df1308078b393fbbc41e",
+        "m03_damage-61f9e4020f5e4031": "363448212a969f9cee1234481928d2eff85345cb9bd6ae6539711c2ffe039c80",
+        "m03_originals-83c0030b17e639f5": "7a975bbbd15e60467ddd58ffc7dc3ee6b0d0471e7241dd6169c60f1588dfca62",
+        "m03c-3976430be27ed066": "c25d965a57b058d87d5789d907ace9ae8b092d1932613ced202fdaa7b55e531d",
+        "m03c-886a84087113f6f4": "33be20b97be17b1180ca3a481e92b3963ce666e27d45a71fe6f0789f12d96cbb",
+        "m04_attachments-17ae2529e7a67e9f": "2997bf5d622381a91fed5cdfd5303e58239641138e63a45959de33f3292ae319",
+        "m04_targeting-92dd1a08953cd0e3": "fdf160b7169bd7f2941cffdbea6eec0940b77b6ae3f3ad12b79ed12e651c8c78",
+        "m05_mechanics-204c90728f2cffd0": "c7d7b8d527ee60aa3ae6e02f9e0f01af38e8f630d379c358360cd1ab69448f93",
+        "m05_prevention-ef941b9db1baafd5": "5f3423fb5961e6e6f2cc4ea4f2036d84db29ee42292259692653e2fc1efa54ce",
+        "m06_consumers-d7ba4ac9d11ccd0c": "f7a0d76b2e56d813eab1abe570f865eeb4f602f30fc01c24ea62cc0198815ea7",
+        "m06_land_subtypes-0a8586d4441fb1d7": "a1bd25e4c984efb80a175942dc43921ce593c687676816aca9f671bfa21af8ea",
+        "m06_runtime-099d2d1368df41c8": "659d0200acb6452daf2cc3981654d9ed08a0cb695cd148cdeaa2eed311f3e9d8",
+        "m07_cost_modifiers-85277a664d349c4f": "a18eb5bb59933684c0e8f8ed1f0ab524ab8cbfa42a58ca12b89937e07ab5776b",
+        "m07_payment-db60879f1fe154ab": "d5ba104ed3807195d3f7af7bc2f69782d4ac65c2592b9edc0fcb3ac5683e3407",
+        "modals-7bbc47c5d147ac5f": "0233c00abf87ddc96217639756120140bd40bfab4883548eba5e1a4fb18ec7cc",
+        "mtg_cards-d5ff07cadeb3a536": "7d750f3ae3745268bee9e8a9a5f4915de750bc7cf040a2cc08f1fd3b7c68822a",
+        "mtg_core-b775c07fa3f8c8c8": "ca9a3ff5e14c56605d4e55c891b4c2672244d563cdd2af28bb643796cbcef335",
+        "mtg_policy-3dfcd63fcc1e2adf": "3991c10f9a19a0959c39d519951ba847c277bb29c2b096f3a41e253f0d753631",
+        "mtg_replay-5dfec62e367b3d60": "b891e4a9979225f9758ce775fd3fb65ff76aa360372f61d64fc687ec67fa0ed0",
+        "opening-b9bfdf892ef49af1": "155e886c4d80e9fb1c5ce10357ec71029d614572022e357bece845f322f88a30",
+        "price-4381c0562a7ac549": "7cb633bff714edc2572aa916e31f36792bf6895a8e9d75cbeb8c1023b2e909c2",
+        "removal-6b21c48729b5afa8": "d3ecc0b78670318d322c877e4a8161821ac8cb60b56a408bbe27c3ca6b26cf2d",
+        "removal-af7e197bcae1e287": "5a0c2497f0d47593a1311d76f1f130595946406aed7666a30da32daff3bf9a34",
+        "replicate-e9334fc7d2b16a1f": "ec67b286ee59dfd293fb6f688bb7a3ea650b31ec6aa0fac69052b1e22041ff67",
+        "sideboarding-ea410856ccf80e23": "891a168f9fc80030cfaa03f0321c11a6772dd6012b0158078304338989d8afc2",
+        "surgical-f8c1bc7d676115af": "1647865e2333aeb20cc831d8da5a97beb93e070812e5320101ee466994b61cd0",
+        "surveil_lands-f5587be532cee174": "1d12bb902d1585aba9a8f98f10c4b9ff491f2692710adb72658235d7e88fa8f8",
+        "talent-68ad9180006dff8b": "f9c21a804fb788629fd0ea2189335a52dc3f72a183e1ff687de466642e786357",
+        "trigger_payment-cb6be8f353f571fb": "df4d0e9034d191582ff04ecf29b0b0956692f4b99fc235e1975784f9687e66da",
+        "turns-afbcfca69fcdb67b": "147f0b47d02bb937de13c084f5d2b3341e667b7a1d3d3c6a557e87ae9366abdf",
+        "unholy_heat-20bb1a33f5185436": "2f71d786b61f3589749ec23c657b0f3cb8ceb8b94b6f28f2957dbed779221c8a",
+        "veil-5f3cdc4f1497bb7e": "8cbd2ba3d07836dfee53916adf316439a31967203a1fa478fd8b7ea691b9b7b9",
+        "veil-8231361f3e0a1a6f": "3c79443dc41b0f5c58514137759cb6509674b325ffd90912330bece203bef8b1",
+        "veil_loyalty-b4ba9901c8d78b60": "bca74a259f4a9671371e624d9e4607e9664c61f3d09a53619dd45a7d92863e4d",
+        "wasteland-2dee3341e71d35e0": "a83d5c3d924e7087e4dbc405141fbe80c6be0cda0b46265a0b5544534317ec8d"
+      }
+    },
+    "runner_regression": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --test control --test m04_session --test m09_ability_copy --test m09_permanent_copy --test graveyard_replacements",
+      "log": "rust-runner-regression.log",
+      "results": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 20
+      },
+      "source_revision": "a438bb08becf82db68be24933421123a3d2da651",
+      "test_binaries_sha256": {
+        "control-ddc12a6d06a9b894": "4e008c200f37dbef8ae9b991f2aa1367437fec53447c2c8decd5368b24b606db",
+        "graveyard_replacements-08b888c0a45c23f9": "ca3bc19edcfabd2fbc90caec3d893ff9cc8faa0ffeda5656dc36968ce58bc47b",
+        "m04_session-872e312e67035400": "36198646485d1ec96d032aa54ac60ce1b2f4df7e690f5beae383311f621d97f6",
+        "m09_ability_copy-b659e18768341e7d": "7d7fa8c3eeb96ad32ed3580ec4f7b879b1211938f868d38d2416c8b347cd8f1d",
+        "m09_permanent_copy-ed8e2c0b13debeaa": "da860509ca721bdc3f83947d0ba178d15b5cc669e4a0278c0f3742d74094703b"
+      }
+    },
+    "session": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib",
+      "log": "rust-session.log",
+      "results": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 79
+      },
+      "source_revision": "a438bb08becf82db68be24933421123a3d2da651",
+      "test_binaries_sha256": {
+        "mtg_runner-f73a2baf3c5a23d7": "65eccfdc4f3b1f3cfc1ca0be4b6e6c9a0207c21fc734d4f056f2d4c5ef0bab9f"
+      }
+    },
+    "stormdrake_run_1": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib volatile_stormdrake -- --nocapture",
+      "log": "rust-repeat.log",
+      "results": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3
+      },
+      "source_revision": "a438bb08becf82db68be24933421123a3d2da651",
+      "test_binaries_sha256": {
+        "mtg_runner-f73a2baf3c5a23d7": "65eccfdc4f3b1f3cfc1ca0be4b6e6c9a0207c21fc734d4f056f2d4c5ef0bab9f"
+      }
+    },
+    "stormdrake_run_2": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib volatile_stormdrake -- --nocapture",
+      "log": "rust-final.log",
+      "results": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3
+      },
+      "source_revision": "1943614159b1e703fc99506b74525c1df23b6e5a",
+      "test_binaries_sha256": {
+        "mtg_runner-f73a2baf3c5a23d7": "5d90d3d45c307546222fd76da4200f24263fdc14a013f2f0b1563365e9753429"
+      }
+    }
+  },
+  "scope": "Controlled registration, paired-seat prepared verification, and pinned native comparison",
+  "source_baseline": "0055c589e3ecc4ca7d792c19338efbe109377041",
+  "static_verification": {
+    "c03_generated": {
+      "cards": 745,
+      "deck_gates": 20,
+      "generated_files": 846,
+      "mechanics": 8,
+      "new_cards": 712,
+      "objects": 67,
+      "qualification_granted": false,
+      "reused_card_owners": 33,
+      "variants": 1595
+    },
+    "c03_tests": {
+      "log": "c03-tests.log",
+      "passed": 13
+    },
+    "cargo_clippy": {
+      "command": "cargo clippy --locked --offline -j 2 --workspace --all-targets --features mtg-desktop/gui-tests -- -D warnings",
+      "log": "rust-clippy.log",
+      "source_revision": "1943614159b1e703fc99506b74525c1df23b6e5a",
+      "status": 0
+    },
+    "cargo_fmt": {
+      "command": "cargo fmt --all --check",
+      "status": 0
+    },
+    "coverage_tests": {
+      "log": "coverage-index.log",
+      "passed": 4
+    },
+    "s02_frozen": "Verified reviewed selected-pool freeze; parent acceptance pending"
+  }
+}

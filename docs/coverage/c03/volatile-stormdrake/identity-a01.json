@@ -1,0 +1,153 @@
+{
+  "backlog_sha256": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+  "base_commit": "0055c589e3ecc4ca7d792c19338efbe109377041",
+  "coverage_auditor": "tools/audit_coverage_reconcile.py",
+  "face": {
+    "cmc": 2.0,
+    "color_identity": [
+      "U"
+    ],
+    "colors": [
+      "U"
+    ],
+    "keywords": [
+      "Flying",
+      "Hexproof from",
+      "Hexproof"
+    ],
+    "layout": "normal",
+    "mana_cost": "{1}{U}",
+    "name": "Volatile Stormdrake",
+    "oracle_text": "Flying, hexproof from activated and triggered abilities\nWhen this creature enters, exchange control of this creature and target creature an opponent controls. If you do, you get {E}{E}{E}{E}, then sacrifice that creature unless you pay an amount of {E} equal to its mana value.",
+    "power": "3",
+    "toughness": "2",
+    "type_line": "Creature — Drake"
+  },
+  "historical_audit": {
+    "path": "artifacts/a01-registry-current-iP65lO/gaps.json",
+    "revision": "75f3501e886f8917361657e281f20bd5bb4559f3",
+    "sha256": "11a95fedb1ad389b17b0bd915fc210f6b7003cc1448f64ee5dcd7479c952e855"
+  },
+  "oracle_id": "08d64b16-9221-4532-890c-d5cdbf181e28",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "10d1394a01129ab76fdcc7f5eff95dc433f49a9ae804d87bc8b2147b0a7ff184",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/2e6e3232-8bb8-4504-9597-dfdfc6d634bd"
+  },
+  "paragraphs": [
+    {
+      "id": "86bfc464ec3346b46231c1e0d52441fdd17b1ba14fe908df5facf96a66700393",
+      "text": "Flying, hexproof from activated and triggered abilities"
+    },
+    {
+      "id": "fb1406509f6b13659be294d591ada67dce73a77dbf03dad54e4bd8776bd96c43",
+      "text": "When this creature enters, exchange control of this creature and target creature an opponent controls. If you do, you get {E}{E}{E}{E}, then sacrifice that creature unless you pay an amount of {E} equal to its mana value."
+    }
+  ],
+  "pool_sha256": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+  "registered_variants": 1595,
+  "registry_source_sha256_after": {
+    "crates/mtg-cards/src/cantrip_family.rs": "d92f6b2f3ba554ff566086b7381aea554d269f4576406a789e24e6ffc865c07d",
+    "crates/mtg-cards/src/combat_family.rs": "67f61bf1617e78d373717fb41df756434b22e6f52fa222c30708bafa3046ef2f",
+    "crates/mtg-cards/src/damage_family.rs": "c1f22731e66b8c9900cc8ed1f899e8c78ad3163970bd6c635a54c0fea21b2e4c",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "12ae46440e369d672b07a125139cfe213e6d0ec5f997b6b8f50fd31923d70e4c",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "235e5a1d8c6d403241a148ac03d281590de341103c11263fd85ffb242c834ede",
+    "crates/mtg-cards/src/lib.rs": "1028ad68f8d3a224c4c6b6b6f2c7cedf4eb41564a52c67c9b74f746a13bdb2d4",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "43641333addade0e7941b4af6bc22ff47895cc7259191e4a51d07d0e9d872a1d"
+  },
+  "registry_source_sha256_before": {
+    "crates/mtg-cards/src/cantrip_family.rs": "d92f6b2f3ba554ff566086b7381aea554d269f4576406a789e24e6ffc865c07d",
+    "crates/mtg-cards/src/combat_family.rs": "67f61bf1617e78d373717fb41df756434b22e6f52fa222c30708bafa3046ef2f",
+    "crates/mtg-cards/src/damage_family.rs": "c1f22731e66b8c9900cc8ed1f899e8c78ad3163970bd6c635a54c0fea21b2e4c",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "12ae46440e369d672b07a125139cfe213e6d0ec5f997b6b8f50fd31923d70e4c",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "cc72f0b3060fb9b3a9241366e3e2ef2be1cab325d7c2851731b8670800d869c3",
+    "crates/mtg-cards/src/lib.rs": "1028ad68f8d3a224c4c6b6b6f2c7cedf4eb41564a52c67c9b74f746a13bdb2d4",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "43641333addade0e7941b4af6bc22ff47895cc7259191e4a51d07d0e9d872a1d"
+  },
+  "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "scope": "Definition presence by Oracle ID. Whole-card qualification and production admission are unverified.",
+  "selected_definitions_before_after": [
+    85,
+    86
+  ],
+  "selected_identity_count": 745,
+  "sole_gap_archetype": "Izzet Delver",
+  "sole_gap_variants": {
+    "0ee82af5786cdc1f7a8dbb4cf7fa574c1ec1fb0de2b929ea84a558bf9a43e20a": {
+      "after": [],
+      "before": [
+        "08d64b16-9221-4532-890c-d5cdbf181e28"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      }
+    }
+  },
+  "variants_using_stormdrake": {
+    "0ee82af5786cdc1f7a8dbb4cf7fa574c1ec1fb0de2b929ea84a558bf9a43e20a": {
+      "after": [],
+      "before": [
+        "08d64b16-9221-4532-890c-d5cdbf181e28"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      }
+    },
+    "c8acd4922f2e3527801ecb1ae89b04713d9aee5f4ebce2eaefcc4407e9a41545": {
+      "after": [
+        "002965be-a36f-4a09-9ce0-c6535bca1703",
+        "22ba474e-f6e6-450d-a4cf-0739f0b51079",
+        "2ffc6372-f63b-4f32-8dd0-2d7938aeb412",
+        "31b4e85d-89fc-4712-8f05-7ec097b1d3b6",
+        "44e02e70-07ab-4795-8037-55185bd11d54",
+        "48712d36-5c13-4ded-87a4-68106da4a5cd",
+        "5bd06f9e-9a42-455d-ad26-24bc04e51c7c",
+        "5f627e45-deee-4a4f-8128-57b0d8ebc553",
+        "6d4e558e-9109-4918-a082-fdcbaffd516b",
+        "730e39e6-c61d-48b5-8827-bfd952bf1be7",
+        "8dd5f5af-d2d8-4356-8617-8381081b930c",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2"
+      ],
+      "before": [
+        "002965be-a36f-4a09-9ce0-c6535bca1703",
+        "08d64b16-9221-4532-890c-d5cdbf181e28",
+        "22ba474e-f6e6-450d-a4cf-0739f0b51079",
+        "2ffc6372-f63b-4f32-8dd0-2d7938aeb412",
+        "31b4e85d-89fc-4712-8f05-7ec097b1d3b6",
+        "44e02e70-07ab-4795-8037-55185bd11d54",
+        "48712d36-5c13-4ded-87a4-68106da4a5cd",
+        "5bd06f9e-9a42-455d-ad26-24bc04e51c7c",
+        "5f627e45-deee-4a4f-8128-57b0d8ebc553",
+        "6d4e558e-9109-4918-a082-fdcbaffd516b",
+        "730e39e6-c61d-48b5-8827-bfd952bf1be7",
+        "8dd5f5af-d2d8-4356-8617-8381081b930c",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      }
+    }
+  },
+  "variants_with_complete_definitions_before_after": [
+    20,
+    21
+  ],
+  "variants_with_one_gap_before_after": [
+    3,
+    2
+  ]
+}
