@@ -481,6 +481,36 @@ pub(super) fn spell_cast(
     for (source, source_card, controller, instructions) in detected {
         queue(s, source, source_card, controller, instructions)?;
     }
+    let card = &s.state.objects[&spell].card;
+    if matches!(defs[card], Definition::TargetedStormSpell { .. })
+        && continuous::printed_abilities(defs, &s.state, spell)
+    {
+        let count = if let Some(turn) = &s.turn {
+            // Use both seats' casts and exclude this cast. A response to the
+            // trigger cannot change the count (CR 702.40a).
+            (cast_count - 1)
+                .checked_add(turn.spells_cast[actor.opponent().index()])
+                .ok_or(Error::Capacity)?
+        } else {
+            0
+        };
+        let original = s
+            .stack
+            .iter()
+            .find(|item| item.object == spell)
+            .ok_or(Error::Object)?;
+        queue(
+            s,
+            spell,
+            card.clone(),
+            actor,
+            vec![Instruction::CopyStormSpell {
+                original: Box::new(original.clone()),
+                card: card.clone(),
+                count,
+            }],
+        )?;
+    }
     Ok(())
 }
 

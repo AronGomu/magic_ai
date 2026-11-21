@@ -18,6 +18,8 @@ mod delver;
 mod falls;
 #[path = "fire_magic_tests.rs"]
 mod fire_magic;
+#[path = "flusterstorm_tests.rs"]
+mod flusterstorm;
 #[path = "grafdiggers_cage_tests.rs"]
 mod grafdiggers_cage;
 #[path = "meltdown_tests.rs"]
