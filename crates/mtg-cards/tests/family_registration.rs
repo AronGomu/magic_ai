@@ -250,6 +250,7 @@ fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
         "Preordain",
         "Prismari Charm",
         "Red Elemental Blast",
+        "Spell Pierce",
         "Spirit of the Labyrinth",
         "Submerge",
         "Time Walk",

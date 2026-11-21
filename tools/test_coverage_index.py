@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 146)
+        self.assertEqual(report['counts']['turn_definitions'], 147)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '59098b5a1d6499c9d41933f5ee53e32f9f3a0d84fe7e99b39ac47d4ea06ac6b9')
+                         '746ee9fdbcc1ec0048c3c44007d0f47c04138a34634c90f94a2bf6e7b30ac0a6')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family'):
@@ -44,6 +44,10 @@ class CoverageIndexTests(unittest.TestCase):
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        pierce = cards['Spell Pierce']
+        self.assertTrue(pierce['definition_registered'])
+        self.assertEqual(pierce['oracle_id'], 'd64b0848-0193-4025-ba62-63ecd8fb9f50')
+        self.assertFalse(pierce['whole_card_or_deck_certified'])
         storm = cards['Flusterstorm']
         self.assertTrue(storm['definition_registered'])
         self.assertEqual(storm['oracle_id'], '86bf58f2-7f25-4e10-b797-25e0e8e67769')

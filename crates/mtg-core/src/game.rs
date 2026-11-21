@@ -300,6 +300,9 @@ pub enum Effect {
     CounterInstantOrSorceryUnlessPay {
         amount: u16,
     },
+    CounterNoncreatureUnlessPay {
+        amount: u16,
+    },
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum CardType {
@@ -1877,7 +1880,8 @@ impl<'a> Game<'a> {
                     let targeting_source = targeting::Source::stack(self.definitions, s, &spell);
                     if let Some((
                         effect @ (Effect::CounterUnlessPay { amount }
-                        | Effect::CounterInstantOrSorceryUnlessPay { amount }),
+                        | Effect::CounterInstantOrSorceryUnlessPay { amount }
+                        | Effect::CounterNoncreatureUnlessPay { amount }),
                         target @ Target::Object(id),
                     )) = stack_copy::single_target(&spell.kind)
                         && spell_target(self.definitions, s, &targeting_source, effect, target)
@@ -2257,7 +2261,8 @@ impl<'a> Game<'a> {
                                         }
                                     }
                                     Effect::CounterUnlessPay { .. }
-                                    | Effect::CounterInstantOrSorceryUnlessPay { .. } => {
+                                    | Effect::CounterInstantOrSorceryUnlessPay { .. }
+                                    | Effect::CounterNoncreatureUnlessPay { .. } => {
                                         unreachable!("handled by resumable resolution")
                                     }
                                     Effect::Damage { amount }
@@ -2751,13 +2756,11 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::CounterAbility => {
             matches!(target,Target::Object(id) if s.stack.iter().any(|item|item.object==id && item.kind.is_ability()))
         }
-        Effect::CounterNoncreatureAndExile => {
-            matches!(target, Target::Object(id) if s.stack.iter().any(|spell| spell.object == id && !spell.kind.is_ability())
-                && s.state.objects.get(&id).is_some_and(|o| !continuous::types(definitions,&s.state,o.id).contains(&CardType::Creature)))
-        }
         Effect::Counter
         | Effect::CounterUnlessPay { .. }
         | Effect::CounterInstantOrSorceryUnlessPay { .. }
+        | Effect::CounterNoncreatureAndExile
+        | Effect::CounterNoncreatureUnlessPay { .. }
         | Effect::CounterIfColor { .. }
         | Effect::CounterSpellOfColor { .. } => {
             matches!(target, Target::Object(id)
@@ -2768,6 +2771,10 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
                     }
                     Effect::CounterInstantOrSorceryUnlessPay { .. } => {
                         characteristics::is_instant_or_sorcery(definitions, &s.state, id)
+                    }
+                    Effect::CounterNoncreatureAndExile | Effect::CounterNoncreatureUnlessPay { .. } => {
+                        s.state.objects.contains_key(&id)
+                            && !continuous::types(definitions, &s.state, id).contains(&CardType::Creature)
                     }
                     _ => true,
                 })
