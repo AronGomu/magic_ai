@@ -123,11 +123,7 @@ fn resolve_cast(g: &mut Fixture<'_>, caster: Player, spell: Id, lands: [Id; 2]) 
     assert_eq!(funds.cost.required, BLUE);
     assert_eq!(funds.cost.generic, 1);
     assert_eq!(g.0.inspect().unwrap(), before);
-    g.reject(
-        caster,
-        g.0.revision,
-        staged(cast.clone(), vec![uses[0].clone()]),
-    );
+    g.reject(caster, g.0.revision, staged(cast.clone(), vec![uses[0]]));
     g.act(staged(cast, uses));
     let stack_id = g.top(caster);
     assert_ne!(spell, stack_id);
