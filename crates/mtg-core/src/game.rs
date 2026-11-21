@@ -193,6 +193,9 @@ pub enum Effect {
         look: usize,
         draw: usize,
     },
+    LookAtRandomHandCardAndDelayedDraw {
+        draw: usize,
+    },
     ExileTargetGraveyard,
     /// A targeted source ability; control changes preserve battlefield identity.
     GainControlOfSource,
@@ -1831,19 +1834,26 @@ impl<'a> Game<'a> {
                                             ],
                                         );
                                     }
-                                    Effect::LookAndDelayedDraw { look, draw } => {
+                                    Effect::LookAndDelayedDraw { draw, .. }
+                                    | Effect::LookAtRandomHandCardAndDelayedDraw { draw } => {
                                         let Target::Player(player) = target else {
                                             unreachable!()
+                                        };
+                                        let look = match effect {
+                                            Effect::LookAndDelayedDraw { look, .. } => {
+                                                Instruction::LookAtLibrary {
+                                                    player,
+                                                    count: look,
+                                                }
+                                            }
+                                            _ => Instruction::LookAtRandomHandCard { player },
                                         };
                                         return resolution::begin(
                                             self.definitions,
                                             s,
                                             resolving_spell,
                                             vec![
-                                                Instruction::LookAtLibrary {
-                                                    player,
-                                                    count: look,
-                                                },
+                                                look,
                                                 Instruction::NextTurnUpkeep {
                                                     instructions: vec![Instruction::Draw {
                                                         count: draw,
@@ -2316,6 +2326,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::SearchGraveyardCardName => named_search::legal_target(definitions, s, target),
         Effect::TargetPlayerDiscard { .. }
         | Effect::LookAndDelayedDraw { .. }
+        | Effect::LookAtRandomHandCardAndDelayedDraw { .. }
         | Effect::ExileTargetGraveyard
         | Effect::RevealHandDiscardNonland { .. }
         | Effect::GainControlOfSource => {

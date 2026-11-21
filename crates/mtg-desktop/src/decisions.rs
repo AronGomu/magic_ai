@@ -1689,6 +1689,18 @@ impl Form {
                 }
                 Some(ResolutionChoice::AcknowledgeLook)
             }
+            ResolutionPrompt::LookAtRandomHandCard {
+                player: owner,
+                card,
+                ..
+            } => {
+                ui.heading(format!(
+                    "Look at a random card in {}'s hand",
+                    player(*owner)
+                ));
+                ui.label(&card.card);
+                Some(ResolutionChoice::AcknowledgeLook)
+            }
             ResolutionPrompt::NameCard { .. } => {
                 ui.heading("Choose a card name");
                 ui.label("Enter the exact name of a card or one of its faces.");

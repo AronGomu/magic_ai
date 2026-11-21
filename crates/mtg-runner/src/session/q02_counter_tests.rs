@@ -30,6 +30,8 @@ mod negation_windows;
 mod replicate_divided;
 #[path = "tormods_crypt_tests.rs"]
 mod tormods_crypt;
+#[path = "urzas_bauble_tests.rs"]
+mod urzas_bauble;
 
 const DAZE: &str = "Daze";
 const NEGATION: &str = "Force of Negation";
