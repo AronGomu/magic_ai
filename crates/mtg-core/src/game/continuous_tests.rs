@@ -100,6 +100,97 @@ fn defs() -> Definitions {
 }
 
 #[test]
+fn attached_effect_moves_to_the_new_recipient_at_its_new_timestamp() {
+    let mut defs = defs();
+    defs.insert(
+        "aura".into(),
+        Definition::Aura {
+            cost: ManaCost::default(),
+            enchant: Enchant::Permanent(CardType::Creature),
+        },
+    );
+    defs.set_continuous_effects(
+        "aura",
+        vec![StaticEffect {
+            selection: Selection::AttachedPermanent,
+            changes: vec![Change::RemoveAbilities, Change::BaseStats(0, 2)],
+        }],
+    )
+    .unwrap();
+    defs.insert(
+        "shape".into(),
+        targeted(
+            vec![Change::Ability("Flying".into()), Change::BaseStats(3, 3)],
+            Duration::UntilCleanup,
+        ),
+    );
+    let mut g = Game::with_turns(
+        &defs,
+        &setup(vec![
+            ("aura", A, Zone::Hand),
+            ("body", A, Zone::Battlefield),
+            ("body", B, Zone::Battlefield),
+            ("shape", A, Zone::Hand),
+        ]),
+    )
+    .unwrap();
+    let first = ObjectId(2);
+    let second = ObjectId(3);
+    assert!(!active(&defs, &g.snapshot.state));
+    cast(&mut g, 1, Some(first.0));
+    let aura = g
+        .snapshot
+        .state
+        .objects
+        .values()
+        .find(|object| object.attached_to == Some(first))
+        .unwrap()
+        .id;
+    assert_eq!(g.observe(A).characteristics[&first].stats, Some((0, 2)));
+    let entered_at = g.snapshot.state.layers.objects[&aura].timestamp;
+    cast(&mut g, 4, Some(second.0));
+    g.snapshot
+        .state
+        .objects
+        .get_mut(&second)
+        .unwrap()
+        .counters
+        .insert(crate::CounterKind::PlusOnePlusOne, 1);
+    let before = g.observe(A).characteristics;
+    assert_eq!(before[&second].stats, Some((4, 4)));
+    assert!(before[&second].abilities.contains("Flying"));
+
+    assert!(attachments::attach(
+        &defs,
+        &mut g.snapshot,
+        aura,
+        second,
+        attachments::Kind::Aura,
+    ));
+    refresh(&defs, &mut g.snapshot).unwrap();
+    let reattached_at = g.snapshot.state.layers.objects[&aura].timestamp;
+    assert!(reattached_at > entered_at);
+    let after = g.observe(B).characteristics;
+    assert_eq!(after[&first].stats, Some((2, 2)));
+    assert!(after[&first].abilities.contains("printed"));
+    assert_eq!(after[&second].stats, Some((1, 3)));
+    assert!(after[&second].abilities.is_empty());
+
+    assert!(attachments::attach(
+        &defs,
+        &mut g.snapshot,
+        aura,
+        second,
+        attachments::Kind::Aura,
+    ));
+    refresh(&defs, &mut g.snapshot).unwrap();
+    assert_eq!(
+        g.snapshot.state.layers.objects[&aura].timestamp,
+        reattached_at
+    );
+}
+
+#[test]
 fn printed_devoid_works_without_runtime_effects_and_follows_definition_metadata() {
     let mut source = defs();
     let Definition::Creature { cost, .. } = source.get_mut("body").unwrap() else {

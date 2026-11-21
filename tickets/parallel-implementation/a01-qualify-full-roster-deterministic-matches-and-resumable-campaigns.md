@@ -27,6 +27,10 @@ The [CARD11 Adventure comparison](../../docs/coverage/q02/card11-adventure/REPOR
 adds evidence for one upstream interaction in both Session seat orders.
 Roster and campaign acceptance remain open.
 
+Unable to Scream closes one sideboard definition gap at the `0055c589`
+base. The [card validation receipt](../../docs/coverage/c03/unable-to-scream/REPORT.md)
+records the paired-seat Aura and layer evidence and the face-down prerequisite.
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen
@@ -116,6 +120,11 @@ Stormdrake, 86 of 745 selected identities have definitions and 21 of
 definition away. Whole-card qualification, deck admission, and campaign
 validation remain open.
 [Volatile Stormdrake validation receipt](../../docs/coverage/c03/volatile-stormdrake/REPORT.md)
+
+With Volatile Stormdrake and Unable to Scream integrated, the source audit
+finds definitions for 87 of 745 selected identities and complete main-deck
+and sideboard definitions for 22 of 1,595 frozen variants. This checkpoint
+leaves card qualification and production admission open.
 
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
