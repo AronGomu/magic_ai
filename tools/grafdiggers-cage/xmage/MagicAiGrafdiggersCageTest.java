@@ -92,11 +92,9 @@ public class MagicAiGrafdiggersCageTest extends CardTestPlayerBase {
         addCard(Zone.BATTLEFIELD, actor, "Misty Rainforest", 2);
         activateAbility(1, MAIN, actor, "{T}, Pay 1 life, Sacrifice");
         addTarget(actor, "Dryad Arbor");
-        addTarget(actor, TestPlayer.TARGET_SKIP);
         waitStackResolved(1, MAIN, actor);
         activateAbility(1, MAIN, actor, "{T}, Pay 1 life, Sacrifice");
         addTarget(actor, "Forest");
-        addTarget(actor, TestPlayer.TARGET_SKIP);
         setStrictChooseMode(true);
         setStopAt(1, PhaseStep.BEGIN_COMBAT);
         execute();
