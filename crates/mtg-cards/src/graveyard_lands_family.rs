@@ -243,13 +243,13 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         defs.mark_legendary("Isamaru, Hound of Konda")
             .expect("Isamaru is a permanent");
 
-        let snow_mountain = "Snow-Covered Mountain";
-        defs.insert(
-            snow_mountain.into(),
-            Definition::BasicLand { mana: Mana::Red },
-        );
-        defs.mark_snow(snow_mountain)
-            .expect("registered Snow basic");
+        for (name, mana) in [
+            ("Snow-Covered Island", Mana::Blue),
+            ("Snow-Covered Mountain", Mana::Red),
+        ] {
+            defs.insert(name.into(), Definition::BasicLand { mana });
+            defs.mark_snow(name).expect("registered Snow basic");
+        }
 
         use mtg_core::game::BasicLandType::*;
         for (name, types) in [

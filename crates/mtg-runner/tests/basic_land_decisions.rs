@@ -12,6 +12,8 @@ use mtg_runner::{
     session::{Control, Prompt, Query, Response, Session},
 };
 
+#[path = "basic_land_decisions/snow_covered_island.rs"]
+mod snow_covered_island;
 #[path = "basic_land_decisions/snow_covered_mountain.rs"]
 mod snow_covered_mountain;
 
