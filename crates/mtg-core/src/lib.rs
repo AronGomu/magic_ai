@@ -86,6 +86,11 @@ pub struct Object {
     /// The effect and immediate template that supplied the copied values.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub permanent_copy: Option<game::PermanentCopyProvenance>,
+    #[serde(
+        default,
+        skip_serializing_if = "game::PermanentCopyAdditions::is_empty"
+    )]
+    copy_additions: game::PermanentCopyAdditions,
     /// The pair of abilities that exiled this exact object identity.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub exiled_with: Option<game::ExileLink>,
@@ -265,6 +270,7 @@ impl State {
                 uncopied_face: None,
                 copies_back_face: false,
                 permanent_copy: None,
+                copy_additions: Default::default(),
                 exiled_with: None,
                 split_card: None,
                 card,
@@ -305,6 +311,7 @@ impl State {
         }
         object.copies_back_face = false;
         object.permanent_copy = None;
+        object.copy_additions = Default::default();
         object.exiled_with = None;
         self.layers.clear_flying_counter(id);
         if let Some(front) = self.transformed_fronts.remove(&id) {

@@ -191,6 +191,35 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         );
         defs.insert("Plains".into(), Definition::BasicLand { mana: Mana::White });
         defs.insert("Swamp".into(), Definition::BasicLand { mana: Mana::Black });
+        defs.insert(
+            "Mockingbird".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                abilities: CreatureAbilities {
+                    variable_mana_cost: true,
+                    static_abilities: [StaticAbility::MayEnterAsCopyWithinManaSpent {
+                        template_type: CardType::Creature,
+                        additions: PermanentCopyAdditions {
+                            creature_subtypes: ["Bird".into()].into(),
+                            keywords: [Keyword::Flying].into(),
+                        },
+                    }]
+                    .into(),
+                    ..Default::default()
+                },
+                cost: ManaCost {
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                keywords: [Keyword::Flying].into(),
+            },
+        );
+        defs.set_creature_subtypes("Mockingbird", ["Bird".into(), "Bard".into()])
+            .unwrap();
         for (name, generic, required, power, toughness, keywords) in [
             ("Grizzly Bears", 1, [0, 0, 0, 0, 1, 0], 2, 2, vec![]),
             ("Craw Wurm", 4, [0, 0, 0, 0, 2, 0], 6, 4, vec![]),

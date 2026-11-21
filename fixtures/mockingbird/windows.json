@@ -1,0 +1,39 @@
+[
+  {
+    "name": "exact-blue-and-opponent-template",
+    "x": 0,
+    "paid": 1,
+    "copy": "Delver of Secrets",
+    "candidates": ["Delver of Secrets", "Ornithopter", "Stitcher's Supplier"]
+  },
+  {
+    "name": "tax-increases-copy-range",
+    "x": 0,
+    "paid": 2,
+    "modifier": "Sphere of Resistance",
+    "copy": "Dauthi Voidwalker",
+    "candidates": ["Dauthi Voidwalker", "Delver of Secrets", "Ornithopter", "Stitcher's Supplier"]
+  },
+  {
+    "name": "discount-limits-copy-range",
+    "x": 1,
+    "paid": 1,
+    "modifier": "Sapphire Medallion",
+    "copy": "Delver of Secrets",
+    "candidates": ["Delver of Secrets", "Ornithopter", "Stitcher's Supplier"]
+  },
+  {
+    "name": "optional-decline",
+    "x": 1,
+    "paid": 2,
+    "copy": null,
+    "candidates": ["Dauthi Voidwalker", "Delver of Secrets", "Ornithopter", "Stitcher's Supplier"]
+  },
+  {
+    "name": "zero-mana-artifact-template",
+    "x": 0,
+    "paid": 1,
+    "copy": "Ornithopter",
+    "candidates": ["Delver of Secrets", "Ornithopter", "Stitcher's Supplier"]
+  }
+]

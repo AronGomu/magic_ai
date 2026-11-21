@@ -77,9 +77,7 @@ impl ObjectFaces<'_> {
 impl Snapshot {
     pub(super) fn mana_value(&self, defs: &Definitions, object: &crate::Object) -> u32 {
         let base = self.state.faces(object).mana_value(defs);
-        if object.zone != Zone::Stack
-            || !matches!(defs[&object.card], Definition::VariableSpell { .. })
-        {
+        if object.zone != Zone::Stack || !defs[&object.card].has_variable_mana_cost() {
             return base;
         }
         // CR 202.3e: X contributes only on the stack, including on a spell copy.
@@ -249,6 +247,13 @@ impl Definition {
                     .sum::<u32>()
         })
     }
+    pub(super) fn has_variable_mana_cost(&self) -> bool {
+        match self {
+            Self::VariableSpell { .. } => true,
+            Self::Creature { abilities, .. } => abilities.variable_mana_cost,
+            _ => false,
+        }
+    }
     /// Printed flash, including while the permanent card is in hand.
     /// Equipment keywords describe the equipped creature, not the Equipment.
     pub fn has_flash(&self) -> bool {
@@ -367,6 +372,9 @@ pub struct ConditionalCreatureEffect {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub struct CreatureAbilities {
+    /// The mana cost includes one {X} in addition to the fixed symbols.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub variable_mana_cost: bool,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub attack_triggers: Vec<TriggeredAbility>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -586,6 +594,9 @@ pub(super) fn has_keyword(
     else {
         return false;
     };
+    if object.copy_additions.keywords.contains(&keyword) {
+        return true;
+    }
     let Some(keywords) = state
         .faces(object)
         .definition(defs)

@@ -1,0 +1,204 @@
+{
+  "a01_generated_block_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+  "affected_variant_copy_counts": {
+    "main": {
+      "1": 2,
+      "2": 19,
+      "3": 60,
+      "4": 32
+    },
+    "sideboard": {
+      "0": 112,
+      "2": 1
+    }
+  },
+  "affected_variant_count": 113,
+  "base_commit": "6b161bff7eecf7001a541d23ea1a853f1969af95",
+  "closest_affected_variants": {
+    "dbbe6b8a9d83d8eec00d6a2f2d0bf8a0439758785ed186ad8abf4f9c0c34ed80": {
+      "archetypes": [
+        "Izzet Delver"
+      ],
+      "copies": {
+        "main": 1,
+        "sideboard": 2
+      },
+      "missing": [],
+      "play_accepted": false
+    }
+  },
+  "definition_complete_variants_before_after": [
+    120,
+    121
+  ],
+  "face": {
+    "cmc": 1.0,
+    "color_identity": [
+      "U"
+    ],
+    "colors": [
+      "U"
+    ],
+    "keywords": [
+      "Flying"
+    ],
+    "layout": "normal",
+    "mana_cost": "{X}{U}",
+    "name": "Mockingbird",
+    "oracle_text": "Flying\nYou may have this creature enter as a copy of any creature on the battlefield with mana value less than or equal to the amount of mana spent to cast this creature, except it's a Bird in addition to its other types and it has flying.",
+    "power": "1",
+    "toughness": "1",
+    "type_line": "Creature — Bird Bard"
+  },
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/combat_family.rs": "f322886d5a87ffc835131ba476b6c9317127bcb3a084d8d22e59af0fcfacc50e",
+    "crates/mtg-cards/src/damage_family.rs": "c1f22731e66b8c9900cc8ed1f899e8c78ad3163970bd6c635a54c0fea21b2e4c",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "290ed328fd1655b882c194b361cb7a166c0549bc25295be049232590205c9dbf",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "83624246383f43789fad72acdda43f3356d31e4c916f24222ef4ba8cbfd8e456",
+    "crates/mtg-cards/src/lib.rs": "9beb52f7a57d1553099f6f8a32fbf272b88b992cd38ff7fd448e3a83f983502a",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a733ece1043960689df7036b33b3b0747e42a119631b29e5345e19a7bbe7a7ba",
+    "crates/mtg-cards/src/tamiyo_family.rs": "98597544ce0386a28a1c0280f9a57d4472eab32c0a6cc4b9ee950a2f971264e6",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "tickets/parallel-implementation/selected/card-b9df2cdf-397c-458d-89cf-911568737ffa.md": "2768edd7dd9bfd055529983756d35b7e949e393ad17c8828999c7d908acf2048"
+  },
+  "name": "Mockingbird",
+  "oracle_id": "b9df2cdf-397c-458d-89cf-911568737ffa",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "39f199f5351546c68fe06e5a70e40cf57c8aaad24c2095e6ce8818699e1909d1",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/ade32396-8841-4ba4-8852-d11146607f21"
+  },
+  "paragraphs": [
+    {
+      "face": 0,
+      "oracle_text": "Flying",
+      "paragraph_id": "75a4c2fe3b9e4d3cd2bd3d7787c7c138adf405fad5c27011227787947baf9b14"
+    },
+    {
+      "face": 0,
+      "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield with mana value less than or equal to the amount of mana spent to cast this creature, except it's a Bird in addition to its other types and it has flying.",
+      "paragraph_id": "959aa55a3fa22b38afccaa94a3d408428c52c47884ebce7bb767bbff3e8c2c8d"
+    }
+  ],
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "107.3a": "b464699bc7c5003bb6c10c04907caa055bb53a16b075d769fe01438bb147fec2",
+    "107.3b": "6ac73489006ac350e1eb41bf8003e372407d202f1979ba80f9f63e3bc5d335fc",
+    "107.3g": "150a17d8a3221076303d3d6969964c57a6b37c574cbc94906f34acb3148ff931",
+    "115.10a": "c963ef9651ebb7449bf9a5b01d73560a01eaffa65666fee6a2676bb9af6ad31d",
+    "202.3b": "df047bbe1b8de995c6031afb7985f90cfc10101c59dc0ee9e12edaccbcfc7732",
+    "202.3e": "20a5360757711758fc4ee25a6b41bfb03ead2b8f979b69bb1550571356d5a9b5",
+    "205.3d": "4ee23105ce3f8ad689a8499a86e0063d0d03f9b6a3b276fc5328194b0bb42435",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "400.7d": "5fe3196636bbe2d65b1cbe3633a229dedf6e5859da7e0b7ab5610711c1225c30",
+    "601.2b": "b29d06932bab059464552b9ff28166320206bd0def60de3639b155e1798308b2",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "603.6a": "626467d194403c4b8a3d8f675df767b73e4fce76275ba4ae15f4ea3a3e2c0942",
+    "614.12": "cc739285bc1258828527fe3c9a2a621e24cb216fdc8e5d86f7aee934a907bbdb",
+    "614.12a": "ee3dc0335cbf9edccf60aed2ebdfc9a2a2ba6ea0fb2a7ccebb2bf8a627c2c7b7",
+    "614.1c": "e0973850575b6f0cf67e23c4c665fceffc50dc847de16f5406702359f7c6b7df",
+    "614.5": "a6d7f764040f9aa3a7b63dd23919f3faf39139afa077b6cd376a6b69bd1e0f5c",
+    "616.1c": "ee997c79f4a1dce2ac069f5aaebe3b618030d1ca8c3c959522b89f83061402d7",
+    "616.1f": "fc1c5aa9123c379348be3910b61c00e59ec544ce96eca84737f906246cd430d7",
+    "702.9b": "08ea778220c7fbe156f303969a8d7641d057979bd89281374136a028c282ce06",
+    "707.2": "c987f80ee4a530ad8d26a002f7ad3b50991761d44af4839b71339569d8211f24",
+    "707.2a": "112d49ece69c288787f9267a1da2ad8d9bca65e74d5c519fbb3c5125f5831ee7",
+    "707.2b": "71ad6739811083c0df720d36fa20a81778f3519b5ea91fdd50140c6cf1c968b4",
+    "707.3": "9ac180531e952cf8438aced50bb22d080aa6d154c6bb1619cd5fd3b3c4d3841f",
+    "707.5": "33bde85332f6fcbeb5d20ef7cfc14fadb545a1e4b0579aa7a9a043a990612cd9",
+    "707.9a": "ce12a54ed09f445b5e6809a77e632796afe8d4c1ce36bef4c3523bce1f73d337",
+    "707.9b": "213ff15df69b5be9140c868ddbcf37e7b15cc35cdef040479d882d8fe33f8945"
+  },
+  "selected_definitions_before_after": [
+    109,
+    110
+  ],
+  "selected_identities": 745,
+  "smallest_remaining_gap_in_affected_variants": 0,
+  "variant_counts_by_missing_identities_before_after": [
+    {
+      "0": 120,
+      "1": 5,
+      "2": 4,
+      "4": 2,
+      "5": 2,
+      "6": 22,
+      "7": 86,
+      "8": 107,
+      "9": 101,
+      "10": 92,
+      "11": 113,
+      "12": 94,
+      "13": 98,
+      "14": 79,
+      "15": 68,
+      "16": 57,
+      "17": 41,
+      "18": 29,
+      "19": 38,
+      "20": 30,
+      "21": 31,
+      "22": 49,
+      "23": 77,
+      "24": 102,
+      "25": 79,
+      "26": 38,
+      "27": 22,
+      "28": 7,
+      "31": 1,
+      "56": 1
+    },
+    {
+      "0": 121,
+      "1": 4,
+      "2": 4,
+      "4": 2,
+      "5": 7,
+      "6": 55,
+      "7": 74,
+      "8": 105,
+      "9": 87,
+      "10": 87,
+      "11": 112,
+      "12": 90,
+      "13": 98,
+      "14": 79,
+      "15": 68,
+      "16": 57,
+      "17": 41,
+      "18": 29,
+      "19": 38,
+      "20": 30,
+      "21": 31,
+      "22": 49,
+      "23": 77,
+      "24": 102,
+      "25": 79,
+      "26": 38,
+      "27": 22,
+      "28": 7,
+      "31": 1,
+      "56": 1
+    }
+  ]
+}

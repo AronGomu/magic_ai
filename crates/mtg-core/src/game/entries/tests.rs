@@ -367,7 +367,7 @@ fn suppression_uses_event_type_and_watchers_filter_current_controller() {
                             Definition::Artifact {
                                 mana_ability: None,
                                 cost: ManaCost::default(),
-                                static_abilities: [suppressor].into(),
+                                static_abilities: [suppressor.clone()].into(),
                                 enter_triggers: vec![],
                                 ability: None,
                             },
@@ -788,7 +788,7 @@ fn creation_uses_only_existing_sources_with_current_abilities() {
                 subtypes: Default::default(),
                 keywords: Default::default(),
                 abilities: CreatureAbilities {
-                    static_abilities: [double].into(),
+                    static_abilities: [double.clone()].into(),
                     ..Default::default()
                 },
             },

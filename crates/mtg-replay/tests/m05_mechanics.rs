@@ -515,7 +515,10 @@ fn library_put_and_bounce_route_as_zone_moves() {
         player: ReplacementPlayer::Any,
     };
     let defs = Definitions::from([
-        ("Pocket Gate".into(), enchantment([library, battlefield])),
+        (
+            "Pocket Gate".into(),
+            enchantment([library.clone(), battlefield.clone()]),
+        ),
         ("Archive Gate".into(), enchantment([library, battlefield])),
         ("Sample".into(), Definition::BasicLand { mana: Mana::Blue }),
         (
@@ -1773,6 +1776,7 @@ fn copy_and_face_priorities_recheck_control_and_intrinsic_abilities() {
             entry_copy,
             entry_object,
             entry_index,
+            ..
         } = &copy.event
         else {
             panic!("copy must precede the competing back-face effects")

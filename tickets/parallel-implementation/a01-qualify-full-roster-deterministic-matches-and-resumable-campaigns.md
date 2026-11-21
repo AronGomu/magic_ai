@@ -160,6 +160,12 @@ identities, and 120 of 1,595 frozen variants have complete main-deck and
 sideboard definitions. Deck admission and campaign qualification remain open.
 [Ghost Vacuum validation receipt](../../docs/coverage/c03/ghost-vacuum/REPORT.md)
 
+Mockingbird supplies the final registry definition for one frozen Izzet
+Delver variant with one main-deck copy and two sideboard copies. From
+`6b161bff`, the registry covers 110 of 745 selected identities, and 121 of
+1,595 variants have complete main-deck and sideboard definitions.
+[Mockingbird validation receipt](../../docs/coverage/c03/mockingbird/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen

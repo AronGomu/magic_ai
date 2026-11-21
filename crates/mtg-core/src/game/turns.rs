@@ -539,12 +539,22 @@ impl Game<'_> {
         staged: bool,
     ) -> Result<CreatureCastPrompt, Error> {
         self.require_priority(actor)?;
-        let cost = creature_cost(self.definitions, &self.snapshot, actor, spell)?;
-        let available = self.snapshot.mana[actor.index()];
-        let cost = permissions::spell_cost(self.definitions, &self.snapshot, actor, spell, cost)?;
-        let definition = &self.definitions[&self.snapshot.state.objects[&spell].card];
-        let delve = (cost.generic > 0 && delve::has_delve(definition))
-            .then(|| delve::candidates(self.definitions, &self.snapshot, actor));
+        let defs = self.definitions;
+        let s = &self.snapshot;
+        let definition = creature_definition(defs, s, actor, spell)?;
+        let printed = definition.mana_cost().unwrap();
+        let (cost, x) = if definition.has_variable_mana_cost() {
+            let (cost, x) = spell_costs::for_variable_spell(defs, s, actor, spell, printed)?;
+            (cost, Some(x))
+        } else {
+            (
+                permissions::spell_cost(defs, s, actor, spell, printed)?,
+                None,
+            )
+        };
+        let available = s.mana[actor.index()];
+        let delve = (x.is_none() && cost.generic > 0 && delve::has_delve(definition))
+            .then(|| delve::candidates(defs, s, actor));
         if !staged
             && !delve.as_ref().map_or_else(
                 || can_pay(&cost, &available),
@@ -559,7 +569,7 @@ impl Game<'_> {
             cost,
             available,
             adventure: None,
-            x: None,
+            x,
             delve,
         })
     }
@@ -627,16 +637,16 @@ pub(super) fn play_land(
     s.passes = 0;
     Ok(())
 }
-fn creature_cost<'a>(
+pub(super) fn creature_definition<'a>(
     defs: &'a Definitions,
     s: &Snapshot,
     actor: Player,
     id: ObjectId,
-) -> Result<&'a ManaCost, Error> {
+) -> Result<&'a Definition, Error> {
     let object = s.state.objects.get(&id).ok_or(Error::Object)?;
     permissions::require_cast_origin(defs, s, actor, id)?;
     match &defs[&object.card] {
-        definition @ Definition::Creature { cost, .. } => {
+        definition @ Definition::Creature { .. } => {
             if !sorcery_timing(s, actor)
                 && !(s.turn.is_some()
                     && continuous::current(defs, &s.state, id)
@@ -645,7 +655,7 @@ fn creature_cost<'a>(
             {
                 return Err(Error::Timing);
             }
-            Ok(cost)
+            Ok(definition)
         }
         _ => Err(Error::IllegalObject),
     }
@@ -658,8 +668,12 @@ pub(super) fn cast_creature(
     exile: &[ObjectId],
     payment: &[u16; 6],
 ) -> Result<(), Error> {
-    let cost = creature_cost(defs, s, actor, id)?;
-    let (object, cost_choice) = if delve::has_delve(&defs[&s.state.objects[&id].card]) {
+    let definition = creature_definition(defs, s, actor, id)?;
+    if definition.has_variable_mana_cost() {
+        return Err(Error::Choice);
+    }
+    let cost = definition.mana_cost().unwrap();
+    let (object, cost_choice) = if delve::has_delve(definition) {
         delve::cast(defs, s, actor, id, cost, exile, payment)?
     } else {
         if !exile.is_empty() {

@@ -278,6 +278,17 @@ pub(super) fn for_spell(
     select_spell_type(defs, s, actor, spell, None, modifiers)
 }
 
+pub(super) fn for_variable_spell(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    spell: ObjectId,
+    printed: &ManaCost,
+) -> Result<(ManaCost, XCost), Error> {
+    let base = permissions::mana_cost(s, actor, spell, printed).mana_payment_cost([0; 5])?;
+    for_spell(defs, s, actor, spell)?.variable(&base, permissions::free(s, actor, spell))
+}
+
 fn select_spell_type(
     defs: &Definitions,
     s: &Snapshot,

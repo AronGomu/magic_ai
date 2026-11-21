@@ -114,6 +114,8 @@ pub enum ReplacementEvent {
         entry_copy: Vec<ObjectId>,
         entry_object: Option<ObjectId>,
         entry_index: usize,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        maximum_mana_value: Option<u32>,
     },
     EntryLife {
         entry_life: u16,

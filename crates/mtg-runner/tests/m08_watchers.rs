@@ -446,6 +446,7 @@ fn extra_entry_triggers_follow_journaled_entry_and_keep_independent_identities()
                 entry_copy: vec![Id(10)],
                 entry_object: None,
                 entry_index,
+                maximum_mana_value: None,
             },
         );
         assert!(game.trigger_prompt(A).unwrap().is_none());
@@ -813,6 +814,7 @@ fn creation_order_changes_batch_size_before_entry_control_and_triggers() {
                     entry_copy: vec![Id(1), Id(2), Id(3), Id(4)],
                     entry_object: None,
                     entry_index,
+                    maximum_mana_value: None,
                 }
             );
             assert_eq!(game.replacement_prompt(A), Err(Error::Priority));

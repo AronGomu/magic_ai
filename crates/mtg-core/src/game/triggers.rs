@@ -71,7 +71,7 @@ mod suppression_tests {
                             };
                             let suppressor = if source_is_creature {
                                 creature(CreatureAbilities {
-                                    static_abilities: [ability].into(),
+                                    static_abilities: [ability.clone()].into(),
                                     ..Default::default()
                                 })
                             } else {
@@ -79,7 +79,7 @@ mod suppression_tests {
                                     mana_ability: None,
                                     cost: ManaCost::default(),
                                     enter_triggers: vec![],
-                                    static_abilities: [ability].into(),
+                                    static_abilities: [ability.clone()].into(),
                                     ability: None,
                                 }
                             };
@@ -186,7 +186,7 @@ mod suppression_tests {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum StaticAbility {
     DamageCantBePrevented,
     /// Damage dealt by this permanent can't be prevented.
@@ -289,6 +289,10 @@ pub enum StaticAbility {
     ThisSpellCantBeCountered,
     /// This permanent protects its current controller's spells on the stack.
     SpellsYouControlCantBeCountered,
+    MayEnterAsCopyWithinManaSpent {
+        template_type: CardType,
+        additions: PermanentCopyAdditions,
+    },
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum EntryTrigger {
