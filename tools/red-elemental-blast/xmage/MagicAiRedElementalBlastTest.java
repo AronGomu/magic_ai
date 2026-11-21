@@ -46,6 +46,7 @@ public class MagicAiRedElementalBlastTest extends CardTestPlayerBase {
     private final String targetName;
     private final int mode;
     private final boolean counter;
+    private final int blastTurn;
     private final JsonObject result = new JsonObject();
     private TestPlayer caster;
     private TestPlayer opponent;
@@ -65,6 +66,9 @@ public class MagicAiRedElementalBlastTest extends CardTestPlayerBase {
         this.targetName = window.get("target").getAsString();
         this.mode = window.get("mode").getAsInt();
         this.counter = mode == 0;
+        // The nonactive player's script runs as soon as it gets priority.
+        // Give Painter its own turn so a destroy mode cannot run while it is still a spell.
+        this.blastTurn = flag("painter") ? 3 : 1;
     }
 
     @Parameterized.Parameters(name = "{0}, mirrored={2}")
@@ -171,7 +175,7 @@ public class MagicAiRedElementalBlastTest extends CardTestPlayerBase {
     }
 
     private void capture(Game game) {
-        if (game.getTurnNum() != 1 || game.getTurnStepType() != MAIN) return;
+        if (game.getTurnNum() != blastTurn || game.getTurnStepType() != MAIN) return;
         if (!result.has("initial")) captureInitial(game);
         if (!(game.getStack().getFirstOrNull() instanceof Spell)) return;
         Spell top = (Spell) game.getStack().getFirstOrNull();
@@ -249,8 +253,8 @@ public class MagicAiRedElementalBlastTest extends CardTestPlayerBase {
         skipInitShuffling();
         removeAllCardsFromLibrary(caster);
         removeAllCardsFromLibrary(opponent);
-        addCard(Zone.LIBRARY, caster, "Plains");
-        addCard(Zone.LIBRARY, opponent, "Plains");
+        addCard(Zone.LIBRARY, caster, "Plains", blastTurn);
+        addCard(Zone.LIBRARY, opponent, "Plains", blastTurn);
         addCard(Zone.HAND, caster, blast);
         addCard(Zone.HAND, opponent, "Swamp");
         addCard(Zone.BATTLEFIELD, caster, "Mountain");
@@ -260,21 +264,21 @@ public class MagicAiRedElementalBlastTest extends CardTestPlayerBase {
         if (flag("painter")) {
             addCard(Zone.HAND, opponent, PAINTER);
             addCard(Zone.BATTLEFIELD, opponent, "Plains", 2);
-            castSpell(1, MAIN, opponent, PAINTER, true);
+            castSpell(1, MAIN, opponent, PAINTER);
             setChoice(opponent, "Blue");
         }
-        if (counter) castSpell(1, MAIN, owner, targetName);
+        if (counter) castSpell(blastTurn, MAIN, owner, targetName);
         if (!flag("blocked")) {
-            if (counter) castSpell(1, MAIN, caster, blast, targetName, targetName);
-            else castSpell(1, MAIN, caster, blast, targetName);
+            if (counter) castSpell(blastTurn, MAIN, caster, blast, targetName, targetName);
+            else castSpell(blastTurn, MAIN, caster, blast, targetName);
         }
         if (window.has("exile")) {
             addCard(Zone.HAND, opponent, "Swords to Plowshares");
             addCard(Zone.BATTLEFIELD, opponent, "Plains");
-            castSpell(1, MAIN, opponent, "Swords to Plowshares", window.get("exile").getAsString(), blast);
+            castSpell(blastTurn, MAIN, opponent, "Swords to Plowshares", window.get("exile").getAsString(), blast);
         }
         setStrictChooseMode(true);
-        setStopAt(1, PhaseStep.BEGIN_COMBAT);
+        setStopAt(blastTurn, PhaseStep.BEGIN_COMBAT);
         execute();
 
         Game game = currentGame;
