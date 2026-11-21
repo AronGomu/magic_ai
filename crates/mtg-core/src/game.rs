@@ -88,6 +88,7 @@ mod entries;
 pub use draws::{DrawPlayer, DrawReplacement, DrawWatcher};
 mod attachments;
 mod equipment;
+mod graveyard_cast;
 pub use attachments::Enchant;
 pub use casting::{
     AlternativeCost, AlternativePayment, AlternativePrompt, CastCostChoice, CastPayment, Color,
@@ -107,7 +108,8 @@ pub use payments::HYBRID_COLORS;
 mod phyrexian;
 pub use phyrexian::{PhyrexianPayment, PhyrexianPrompt};
 mod card_copy;
-pub use card_copy::{CardCopyCastPrompt, CardCopyOptions, CardCopyZone};
+pub use card_copy::{CardCopyCastPrompt, CardCopyOptions, CardCopyZone, ResolutionCastOptions};
+pub use graveyard_cast::{GraveyardCastOption, SpellGraveyardExile};
 mod permanent_copy;
 mod replicate;
 mod resolution;
@@ -813,6 +815,8 @@ pub struct Snapshot {
     exile_play_permissions: Vec<ExilePlayPermission>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     adventure_permissions: BTreeMap<ObjectId, Player>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    spell_graveyard_exile: BTreeMap<ObjectId, SpellGraveyardExile>,
     /// Creatures that have not been controlled since their controller's most recent turn began.
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     tap_unready: BTreeSet<ObjectId>,
@@ -898,6 +902,9 @@ pub struct View {
     /// Normal casts permitted from exile after the named card's Adventure resolved.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub adventure_permissions: BTreeMap<ObjectId, Player>,
+    /// Stack identities marked for exile instead of going to their owners' graveyards.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub spell_graveyard_exile: BTreeMap<ObjectId, SpellGraveyardExile>,
     #[serde(default)]
     pub permanent_left_battlefield_this_turn: [bool; 2],
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -1520,6 +1527,7 @@ impl<'a> Game<'a> {
                 devour: None,
                 exile_play_permissions: vec![],
                 adventure_permissions: Default::default(),
+                spell_graveyard_exile: Default::default(),
                 tap_unready: BTreeSet::new(),
                 replacement: None,
                 zone_decisions: Default::default(),
@@ -1592,6 +1600,7 @@ impl<'a> Game<'a> {
             revealed_cards: self.snapshot.revealed_cards.clone(),
             exile_play_permissions: self.snapshot.exile_play_permissions.clone(),
             adventure_permissions: self.snapshot.adventure_permissions.clone(),
+            spell_graveyard_exile: self.snapshot.spell_graveyard_exile.clone(),
             permanent_left_battlefield_this_turn: self
                 .snapshot
                 .state

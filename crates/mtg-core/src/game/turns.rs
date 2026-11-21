@@ -539,6 +539,15 @@ impl Game<'_> {
         staged: bool,
     ) -> Result<CreatureCastPrompt, Error> {
         self.require_priority(actor)?;
+        self.creature_cast_prompt_in_window(actor, spell, staged)
+    }
+
+    pub(super) fn creature_cast_prompt_in_window(
+        &self,
+        actor: Player,
+        spell: ObjectId,
+        staged: bool,
+    ) -> Result<CreatureCastPrompt, Error> {
         let defs = self.definitions;
         let s = &self.snapshot;
         let definition = creature_definition(defs, s, actor, spell)?;
@@ -553,8 +562,11 @@ impl Game<'_> {
             )
         };
         let available = s.mana[actor.index()];
-        let delve = (x.is_none() && cost.generic > 0 && delve::has_delve(definition))
-            .then(|| delve::candidates(defs, s, actor));
+        let delve = (x.is_none() && cost.generic > 0 && delve::has_delve(definition)).then(|| {
+            let mut prompt = delve::candidates(defs, s, actor);
+            prompt.candidates.retain(|card| card.object != spell);
+            prompt
+        });
         if !staged
             && !delve.as_ref().map_or_else(
                 || can_pay(&cost, &available),
@@ -647,7 +659,7 @@ pub(super) fn creature_definition<'a>(
     permissions::require_cast_origin(defs, s, actor, id)?;
     match &defs[&object.card] {
         definition @ Definition::Creature { .. } => {
-            if !sorcery_timing(s, actor)
+            if !permissions::sorcery_timing(s, actor, id)
                 && !(s.turn.is_some()
                     && continuous::current(defs, &s.state, id)
                         .map(|v| v.abilities.contains("Flash"))

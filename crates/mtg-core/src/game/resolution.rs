@@ -177,6 +177,7 @@ pub enum Instruction {
         zone: CardCopyZone,
         without_mana_cost: bool,
     },
+    MayCastArtifactInstantOrSorceryFromGraveyard,
     CopyInstantOrSorcery {
         target: ObjectId,
         count: u16,
@@ -340,6 +341,9 @@ pub enum ResolutionChoice {
     CastCardCopy {
         cast: Option<Box<Action>>,
     },
+    CastFromGraveyard {
+        cast: Option<Box<Action>>,
+    },
     /// None retains the original target even if it is no longer legal.
     CopyTarget {
         target: Option<Target>,
@@ -469,6 +473,10 @@ pub enum ResolutionPrompt {
         optional: bool,
     },
     CastCardCopy(Box<CardCopyCastPrompt>),
+    CastFromGraveyard {
+        actor: Player,
+        spells: Vec<GraveyardCastOption>,
+    },
     CopyDividedTargets {
         actor: Player,
         original: Box<Spell>,
@@ -592,6 +600,7 @@ impl ResolutionPrompt {
             | Self::ChooseManaColor { actor } => *actor,
             Self::Devour(prompt) => prompt.actor,
             Self::CastCardCopy(prompt) => prompt.actor,
+            Self::CastFromGraveyard { actor, .. } => *actor,
             Self::ReturnSourceToHand { actor, .. }
             | Self::MayPutGraveyardCardOnLibraryTop { actor, .. } => *actor,
             Self::ExilePlayPermission { actor, .. } => *actor,
@@ -670,6 +679,7 @@ enum Pending {
         copy: ObjectId,
         without_mana_cost: bool,
     },
+    CastFromGraveyard,
     CopyTarget {
         original: Box<Spell>,
         card: String,
@@ -784,6 +794,12 @@ pub(super) fn copy_cast_permission(s: &Snapshot, actor: Player, copy: ObjectId) 
     }
 }
 
+pub(super) fn permits_graveyard_cast(s: &Snapshot, actor: Player) -> bool {
+    s.resolving.as_ref().is_some_and(|r| {
+        r.actor() == actor && matches!(r.pending, Some(Pending::CastFromGraveyard))
+    })
+}
+
 fn ward_payment(s: &Snapshot, target: ObjectId, actor: Player, cost: WardCost) -> Option<Pending> {
     s.stack
         .iter()
@@ -880,6 +896,16 @@ impl<'a> Game<'a> {
         })
     }
     pub fn resolution_prompt(&self, actor: Player) -> Result<Option<ResolutionPrompt>, Error> {
+        self.resolution_prompt_for_payment(actor, true)
+    }
+
+    /// With staged funding, include announcements whose costs can be paid
+    /// by activating mana abilities during the cast.
+    pub fn resolution_prompt_for_payment(
+        &self,
+        actor: Player,
+        staged: bool,
+    ) -> Result<Option<ResolutionPrompt>, Error> {
         if self.snapshot.replacement.is_some() {
             return Ok(None);
         }
@@ -935,6 +961,10 @@ impl<'a> Game<'a> {
                 *copy,
                 *without_mana_cost,
             ))),
+            Pending::CastFromGraveyard => ResolutionPrompt::CastFromGraveyard {
+                actor,
+                spells: graveyard_cast::options(self, actor, staged),
+            },
             Pending::ReturnSourceToHand { source } => ResolutionPrompt::ReturnSourceToHand {
                 actor,
                 source: *source,
@@ -1289,7 +1319,7 @@ fn spell_definition<'a>(
         | Definition::Fortification { .. }
         | Definition::Artifact { .. }
         | Definition::Vehicle { .. } => {
-            if !turns::sorcery_timing(s, actor) && !definition.has_flash() {
+            if !permissions::sorcery_timing(s, actor, id) && !definition.has_flash() {
                 return Err(Error::Timing);
             }
             Ok((definition, None))
@@ -1749,6 +1779,10 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     without_mana_cost,
                 })
             }
+            Some(Instruction::MayCastArtifactInstantOrSorceryFromGraveyard) => {
+                graveyard_cast::has_eligible_card(defs, s, actor)?
+                    .then_some(Pending::CastFromGraveyard)
+            }
             Some(
                 instruction @ (Instruction::CopyInstantOrSorcery {
                     target,
@@ -2136,18 +2170,12 @@ pub(super) fn move_resolved_spell(
 ) -> Result<(), Error> {
     let id = spell.object;
     let object = &s.state.objects[&id];
-    let physical_adventure = s.state.adventure_fronts.contains_key(&id);
-    let destination =
-        if physical_adventure || (object.spell_copy && defs.is_adventure_spell(&object.card)) {
-            Zone::Exile
-        } else {
-            Zone::Graveyard
-        };
-    let moved = zones::move_object(defs, s, id, destination)?;
-    // CR 716.3d: grant permission to the resolving controller on the new exile
-    // identity. A spell copy is also an Adventure, but has no card to play.
-    if physical_adventure {
-        s.adventure_permissions.insert(moved, spell.controller);
+    if s.state.adventure_fronts.contains_key(&id)
+        || (object.spell_copy && defs.is_adventure_spell(&object.card))
+    {
+        zones::move_resolved_adventure(defs, s, id, spell.controller)?;
+    } else {
+        zones::move_object(defs, s, id, Zone::Graveyard)?;
     }
     Ok(())
 }
@@ -2417,6 +2445,11 @@ pub(super) fn choose(
         (Pending::CastCardCopy { copy, .. }, ResolutionChoice::CastCardCopy { cast }) => {
             if let Some(cast) = cast {
                 card_copy::cast(defs, s, actor, *copy, cast)?;
+            }
+        }
+        (Pending::CastFromGraveyard, ResolutionChoice::CastFromGraveyard { cast }) => {
+            if let Some(cast) = cast {
+                graveyard_cast::cast(defs, s, actor, cast)?;
             }
         }
         (

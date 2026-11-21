@@ -199,6 +199,9 @@ impl TurnPolicy {
                 ResolutionChoice::CopyTarget { target }
             }
             ResolutionPrompt::CastCardCopy(_) => ResolutionChoice::CastCardCopy { cast: None },
+            ResolutionPrompt::CastFromGraveyard { .. } => {
+                ResolutionChoice::CastFromGraveyard { cast: None }
+            }
             ResolutionPrompt::CopyTarget {
                 optional: true,
                 targets,

@@ -175,7 +175,7 @@ fn definition<'a>(
             (cost, &Effect::ReturnOpponentCreature, None)
         }
         Definition::Aura { cost, .. } => {
-            if !turns::sorcery_timing(s, actor) {
+            if !permissions::sorcery_timing(s, actor, spell) {
                 return Err(Error::Timing);
             }
             (cost, &Effect::Enchant, None)
@@ -722,17 +722,19 @@ pub(super) fn cast_adventure(
 ) -> Result<(ObjectId, Option<CastCostChoice>), Error> {
     let free = permissions::free(s, actor, card);
     let cost = permissions::mana_cost(s, actor, card, printed);
+    let origin = s.state.objects[&card].zone;
     // Announce the alternative characteristics before locking the cost.
     let spell = move_to_stack(defs, s, actor, card)?;
     s.state.set_adventure_spell(spell, name);
-    let choice = pay_cost(defs, s, actor, spell, &cost, None, payment).map_err(|error| {
-        if let Error::ManaPaymentPreview(mut prompt) = error {
-            prompt.adventure = Some(name.to_owned());
-            Error::ManaPaymentPreview(prompt)
-        } else {
-            error
-        }
-    })?;
+    let choice =
+        pay_cost_from(defs, s, actor, (spell, origin), &cost, None, payment).map_err(|error| {
+            if let Error::ManaPaymentPreview(mut prompt) = error {
+                prompt.adventure = Some(name.to_owned());
+                Error::ManaPaymentPreview(prompt)
+            } else {
+                error
+            }
+        })?;
     Ok((
         spell,
         if free {
@@ -748,6 +750,27 @@ pub(super) fn pay_cost(
     s: &mut Snapshot,
     actor: Player,
     spell: ObjectId,
+    cost: &ManaCost,
+    alternative_cost: Option<&AlternativeCost>,
+    payment: &CastPayment,
+) -> Result<Option<CastCostChoice>, Error> {
+    let origin = s.state.objects.get(&spell).ok_or(Error::Object)?.zone;
+    pay_cost_from(
+        defs,
+        s,
+        actor,
+        (spell, origin),
+        cost,
+        alternative_cost,
+        payment,
+    )
+}
+
+pub(super) fn pay_cost_from(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    (spell, origin): (ObjectId, Zone),
     cost: &ManaCost,
     alternative_cost: Option<&AlternativeCost>,
     payment: &CastPayment,
@@ -778,7 +801,7 @@ pub(super) fn pay_cost(
         cost.mana_payment_cost(life_symbols)?
     };
     let life_paid = life_symbols.into_iter().map(u32::from).sum::<u32>() * 2;
-    let total = spell_costs::for_spell(defs, s, actor, spell)?.apply(&base)?;
+    let total = spell_costs::for_spell_from_zone(defs, s, actor, spell, origin)?.apply(&base)?;
     let waive_mana = matches!(alternative, Some(AlternativePayment::WithoutManaCost));
     // Eligibility to choose the alternative is checked before funding. Costs
     // paid later (including mana abilities) can change which lands are controlled.
@@ -927,6 +950,14 @@ pub(super) fn announce(
         Action::CastSpellWithX { spell, x, payment } => {
             resolution::cast(defs, s, actor, *spell, Some(*x), payment)
         }
+        Action::CastCreature { spell, payment } => {
+            turns::cast_creature(defs, s, actor, *spell, &[], payment)
+        }
+        Action::CastCreatureWithDelve {
+            spell,
+            exile,
+            payment,
+        } if !exile.is_empty() => turns::cast_creature(defs, s, actor, *spell, exile, payment),
         _ => Err(Error::Choice),
     }
 }

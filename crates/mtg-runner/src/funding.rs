@@ -203,6 +203,34 @@ pub(crate) fn resolution(
     prompt: Prompt<'_>,
     budget: &mut WorkBudget,
 ) -> Result<Choice, String> {
+    if let Prompt::Resolution(ResolutionPrompt::CastFromGraveyard { spells, .. }) = prompt {
+        let staged = policy.stages_mana();
+        let announced = with_half_budget(budget, |work| {
+            if !staged {
+                return graveyard_plan(game, view, policy, spells, false, work);
+            }
+            // Spells payable from the current pool, including zero-cost casts,
+            // can use the ordinary choice without a funding transaction.
+            let actor = view.state.actor;
+            work.spend(1 + snapshot_size(view))?;
+            let Some(ResolutionPrompt::CastFromGraveyard { spells: pooled, .. }) = game
+                .resolution_prompt_for_payment(actor, false)
+                .map_err(|error| error.to_string())?
+            else {
+                return Err("missing graveyard cast window".into());
+            };
+            if let Some(action) = graveyard_plan(game, view, policy, &pooled, false, work)? {
+                return Ok(Some(action));
+            }
+            graveyard_plan(game, view, policy, spells, true, work)
+        });
+        return match announced {
+            Ok(Some(action)) => Ok(Choice::Action(action)),
+            Ok(None) => policy.choose(view, prompt, budget),
+            Err(error) if error == WorkBudget::EXHAUSTED => policy.choose(view, prompt, budget),
+            Err(error) => Err(error),
+        };
+    }
     if !policy.stages_mana() {
         return policy.choose(view, prompt, budget);
     }
@@ -251,6 +279,43 @@ pub(crate) fn resolution(
     Ok(Choice::Action(
         plan(game, view, &action, budget)?.unwrap_or(decline),
     ))
+}
+
+fn graveyard_plan(
+    game: &Game<'_>,
+    view: &View,
+    policy: &mut impl DecisionPolicy,
+    spells: &[GraveyardCastOption],
+    staged: bool,
+    budget: &mut WorkBudget,
+) -> Result<Option<Action>, String> {
+    for spell in spells.iter().take(MAX_ANNOUNCEMENTS) {
+        budget.spend(1)?;
+        let prompt = Prompt::ResolutionCast(&spell.options);
+        let choice = if staged {
+            policy.announce_payment(view, prompt, budget)?
+        } else {
+            policy.choose(view, prompt, budget)?
+        };
+        let Choice::Action(cast) = choice else {
+            return Err("policy did not finish the graveyard cast announcement".into());
+        };
+        if cast == Action::Pass {
+            continue;
+        }
+        let action = Action::Resolve {
+            choice: ResolutionChoice::CastFromGraveyard {
+                cast: Some(Box::new(cast)),
+            },
+        };
+        if !staged {
+            return Ok(Some(action));
+        }
+        if let Some(funded) = search(game, view, &action, None, budget)? {
+            return Ok(Some(funded));
+        }
+    }
+    Ok(None)
 }
 
 fn plan(

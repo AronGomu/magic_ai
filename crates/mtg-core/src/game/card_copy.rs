@@ -8,14 +8,17 @@ pub enum CardCopyZone {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub enum CardCopyOptions {
+pub enum ResolutionCastOptions {
     Targeted(CastPrompt),
     Modal(Vec<(ModeOption, CastPrompt)>),
     Tiered(TieredCastPrompt),
     Split(SplitCastPrompt),
     DividedDamage(DividedDamagePrompt),
     Untargeted(CostPrompt),
+    Creature(CostPrompt),
 }
+
+pub type CardCopyOptions = ResolutionCastOptions;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CardCopyCastPrompt {
@@ -92,10 +95,25 @@ pub(super) fn prompt(
     copy: ObjectId,
     without_mana_cost: bool,
 ) -> CardCopyCastPrompt {
+    CardCopyCastPrompt {
+        actor,
+        original,
+        copy,
+        without_mana_cost,
+        options: options_in_window(game, actor, copy, true),
+    }
+}
+
+pub(super) fn options_in_window(
+    game: &Game<'_>,
+    actor: Player,
+    spell: ObjectId,
+    staged: bool,
+) -> Option<ResolutionCastOptions> {
     let s = &game.snapshot;
-    let options = match &game.definitions[&s.state.objects[&copy].card] {
+    match &game.definitions[&s.state.objects[&spell].card] {
         Definition::ModalSpell { .. } => game
-            .modal_prompt_in_window(actor, copy, true)
+            .modal_prompt_in_window(actor, spell, staged)
             .ok()
             .filter(|p| !p.modes.is_empty())
             .map(|p| {
@@ -104,7 +122,7 @@ pub(super) fn prompt(
                         .into_iter()
                         .filter_map(|mode| {
                             let cast = game
-                                .mode_cast_prompt_in_window(actor, copy, mode.index, true)
+                                .mode_cast_prompt_in_window(actor, spell, mode.index, staged)
                                 .ok()?;
                             Some((mode, cast))
                         })
@@ -112,33 +130,27 @@ pub(super) fn prompt(
                 )
             }),
         Definition::DividedCreatureDamage { .. } => game
-            .divided_damage_prompt_in_window(actor, copy, true)
+            .divided_damage_prompt_in_window(actor, spell, staged)
             .ok()
             .map(CardCopyOptions::DividedDamage),
         Definition::TieredSpell { .. } => game
-            .tiered_prompt_in_window(actor, copy, true)
+            .tiered_prompt_in_window(actor, spell, staged)
             .ok()
             .map(CardCopyOptions::Tiered),
         Definition::SplitSpell { .. } => game
-            .split_prompt_in_window(actor, copy, true)
+            .split_prompt_in_window(actor, spell, staged)
             .ok()
             .map(CardCopyOptions::Split),
-        Definition::Spell { .. } | Definition::VariableSpell { .. } => game
-            .spell_cast_prompt_for_payment_in_window(actor, copy, true)
-            .ok()
-            .map(CardCopyOptions::Untargeted),
         _ => game
-            .cast_prompt_in_window(actor, copy, true)
+            .cast_prompt_in_window(actor, spell, staged)
             .ok()
             .filter(CastPrompt::has_targets)
-            .map(CardCopyOptions::Targeted),
-    };
-    CardCopyCastPrompt {
-        actor,
-        original,
-        copy,
-        without_mana_cost,
-        options,
+            .map(CardCopyOptions::Targeted)
+            .or_else(|| {
+                game.spell_cast_prompt_for_payment_in_window(actor, spell, staged)
+                    .ok()
+                    .map(CardCopyOptions::Untargeted)
+            }),
     }
 }
 

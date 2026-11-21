@@ -140,7 +140,9 @@ impl Action {
     pub fn with_mana_allocation(mut self, allocation: [u16; 6]) -> Option<Self> {
         let payment = match &mut self {
             Self::Resolve {
-                choice: ResolutionChoice::CastCardCopy { cast: Some(cast) },
+                choice:
+                    ResolutionChoice::CastCardCopy { cast: Some(cast) }
+                    | ResolutionChoice::CastFromGraveyard { cast: Some(cast) },
             } => {
                 **cast = cast.as_ref().clone().with_mana_allocation(allocation)?;
                 return Some(self);
@@ -209,6 +211,13 @@ impl Action {
     /// Fill in the graveyard cards chosen in a creature's funding prompt.
     pub fn with_delve_exiles(self, exile: Vec<ObjectId>) -> Option<Self> {
         match self {
+            Self::Resolve {
+                choice: ResolutionChoice::CastFromGraveyard { cast: Some(cast) },
+            } => Some(Self::Resolve {
+                choice: ResolutionChoice::CastFromGraveyard {
+                    cast: Some(Box::new(cast.with_delve_exiles(exile)?)),
+                },
+            }),
             Self::CastCreature { spell, payment } if !exile.is_empty() => {
                 Some(Self::CastCreatureWithDelve {
                     spell,
@@ -304,7 +313,8 @@ fn check_window(game: &Game<'_>, actor: Player, action: &Action) -> Result<(), E
         Action::Resolve {
             choice:
                 ResolutionChoice::PayMana { payment: Some(_) }
-                | ResolutionChoice::CastCardCopy { cast: Some(_) },
+                | ResolutionChoice::CastCardCopy { cast: Some(_) }
+                | ResolutionChoice::CastFromGraveyard { cast: Some(_) },
         }
         | Action::ResolveSiege { cast: true, .. } => {
             if game.snapshot.progress != Progress::Active {

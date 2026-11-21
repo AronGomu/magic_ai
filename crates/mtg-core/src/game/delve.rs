@@ -74,8 +74,9 @@ pub(super) fn cast(
 ) -> Result<(ObjectId, Option<CastCostChoice>), Error> {
     let free = permissions::free(s, actor, id);
     let base = permissions::mana_cost(s, actor, id, printed).mana_payment_cost([0; 5])?;
+    let origin = s.state.objects[&id].zone;
     let spell = casting::move_to_stack(defs, s, actor, id)?;
-    let total = spell_costs::for_spell(defs, s, actor, spell)?.apply(&base)?;
+    let total = spell_costs::for_spell_from_zone(defs, s, actor, spell, origin)?.apply(&base)?;
     let can_delve = total.generic > 0 && continuous::printed_abilities(defs, &s.state, spell);
     let scope = mana_payment::Scope::for_spell(defs, s, spell);
     let preview = mana_payment::fund(defs, s, actor, &total)?;

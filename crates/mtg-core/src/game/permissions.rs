@@ -9,7 +9,9 @@ pub struct ExilePlayPermission {
 }
 
 pub(super) fn sorcery_timing(s: &Snapshot, actor: Player, card: ObjectId) -> bool {
-    resolution::copy_cast_permission(s, actor, card).is_some() || turns::sorcery_timing(s, actor)
+    resolution::copy_cast_permission(s, actor, card).is_some()
+        || graveyard_cast::in_window(s, actor, card)
+        || turns::sorcery_timing(s, actor)
 }
 
 pub(super) fn free(s: &Snapshot, actor: Player, card: ObjectId) -> bool {
@@ -39,6 +41,7 @@ pub(super) fn require_cast_origin(
     } else {
         (object.zone == Zone::Exile && s.adventure_permissions.get(&card) == Some(&actor))
             || has_play_origin(s, actor, object)
+            || graveyard_cast::permits(defs, s, actor, card, None)?
     };
     if !permitted {
         return Err(Error::IllegalObject);
@@ -55,7 +58,12 @@ pub(super) fn require_adventure_origin(
     card: ObjectId,
 ) -> Result<(), Error> {
     let object = s.state.objects.get(&card).ok_or(Error::Object)?;
-    if !object.card_copy && has_play_origin(s, actor, object) {
+    let face = defs
+        .adventure(&object.card)
+        .map(spell_costs::AlternateCharacteristics::Adventure);
+    if (!object.card_copy && has_play_origin(s, actor, object))
+        || graveyard_cast::permits(defs, s, actor, card, face)?
+    {
         prohibitions::check_cast(defs, s, object.zone)
     } else {
         Err(Error::IllegalObject)

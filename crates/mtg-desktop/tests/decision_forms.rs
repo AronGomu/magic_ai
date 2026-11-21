@@ -3996,3 +3996,180 @@ fn chandra_form_announces_zero_or_positive_loyalty_x_and_surveys_privately() {
         );
     }
 }
+
+#[test]
+fn bilbo_form_funds_a_graveyard_adventure_in_both_seats() {
+    use mtg_runner::session::Query;
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        let mut game = Game::with_turns(
+            &defs,
+            &Setup {
+                active: actor,
+                life: [20; 2],
+                objects: [
+                    ("Bilbo, Thief in the Night", actor, Zone::Battlefield),
+                    ("Brazen Borrower", actor, Zone::Graveyard),
+                    ("Island", actor, Zone::Battlefield),
+                    ("Grizzly Bears", opponent, Zone::Battlefield),
+                ]
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .into(),
+            },
+        )
+        .unwrap();
+        let act = |game: &mut Game<'_>, action| {
+            game.act(game.decision_actor().unwrap(), &action).unwrap();
+        };
+        for _ in 0..4 {
+            act(&mut game, Action::Pass);
+        }
+        act(
+            &mut game,
+            Action::DeclareAttackers {
+                attackers: vec![ObjectId(1)],
+            },
+        );
+        act(&mut game, Action::Pass);
+        act(&mut game, Action::Pass);
+        let prompt = Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap());
+        assert!(game.resolution_prompt(opponent).is_err());
+        let frame = Frame {
+            revision: 0,
+            status: Status::Decision {
+                actor,
+                control: Control::Human,
+            },
+            match_view: session.observe(actor).unwrap().match_view,
+            game: Some(game.observe(actor)),
+            prompt: Some(prompt.clone()),
+        };
+        let mut harness = Harness::builder()
+            .with_size([600.0, 900.0])
+            .with_context_setup(configure)
+            .build_ui_state(
+                |ui, (state, funding): &mut (FormState, Option<(Action, Vec<ManaUse>)>)| {
+                    let intent = match (&state.prompt, funding) {
+                        (Prompt::ManaPayment(prompt), Some((action, abilities))) => state
+                            .form
+                            .show_payment(ui, &state.frame, prompt, action, abilities),
+                        _ => state.form.show_staged(ui, &state.frame, &state.prompt),
+                    };
+                    if intent.is_some() {
+                        state.output = intent;
+                    }
+                },
+                (
+                    FormState {
+                        form: Form::default(),
+                        frame,
+                        prompt,
+                        output: None,
+                    },
+                    None,
+                ),
+            );
+        let before = game.snapshot().clone();
+        harness.run();
+        harness.get_by_label("Cast a spell from your graveyard?");
+        harness.get_by_role_and_label(Role::Button, "Decline cast");
+        harness.get_by_label("Petty Theft").click_accesskit();
+        harness.run();
+        harness
+            .get_by_role_and_label(Role::RadioButton, "Grizzly Bears")
+            .click_accesskit();
+        harness.run();
+        for label in ["Cast from graveyard", "Island (#3): Add Blue"] {
+            harness
+                .get_by_role_and_label(Role::Button, label)
+                .click_accesskit();
+            harness.run();
+            let (state, funding) = harness.state_mut();
+            let Some(Intent::Query(Query::ManaPayment { action, abilities })) = state.output.take()
+            else {
+                panic!("expected funding query from {label}");
+            };
+            assert_eq!(
+                *action,
+                Action::Resolve {
+                    choice: ResolutionChoice::CastFromGraveyard {
+                        cast: Some(Box::new(Action::Cast {
+                            spell: ObjectId(2),
+                            target: Target::Object(ObjectId(4)),
+                            payment: [0; 6],
+                        })),
+                    },
+                }
+            );
+            let prompt = game
+                .mana_payment_prompt(actor, &action, &abilities)
+                .unwrap();
+            assert_eq!(
+                prompt.cost,
+                ManaCost {
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                }
+            );
+            state.prompt = Prompt::ManaPayment(prompt);
+            state.form.reset_payment();
+            *funding = Some((*action, abilities));
+            harness.run();
+            harness.get_by_label("Fund the cast of Petty Theft");
+        }
+        assert_eq!(game.snapshot(), &before);
+        harness
+            .get_by_role_and_label(Role::Button, "Confirm payment")
+            .click_accesskit();
+        harness.run();
+        let Some(Intent::Submit(Response::Game(action))) = harness.state_mut().0.output.take()
+        else {
+            panic!("expected the funded cast");
+        };
+        game.act(actor, &action).unwrap();
+        let view = game.observe(opponent);
+        let spell = view.stack.last().unwrap().object;
+        assert_eq!(view.characteristics[&spell].name, "Petty Theft");
+        assert!(view.spell_graveyard_exile.contains_key(&spell));
+        assert!(!view.characteristics.contains_key(&ObjectId(2)));
+
+        act(&mut game, Action::Pass);
+        act(&mut game, Action::Pass);
+        let replacement = game.replacement_prompt(actor).unwrap().unwrap();
+        let label = format!(
+            "Petty Theft (#{}): Exile as an Adventure with permission to play the card",
+            spell.0
+        );
+        let (state, funding) = harness.state_mut();
+        state.frame.game = Some(game.observe(actor));
+        state.prompt = Prompt::Replacement(replacement);
+        state.form = Form::default();
+        *funding = None;
+        harness.run();
+        harness
+            .get_by_role_and_label(Role::RadioButton, &label)
+            .click_accesskit();
+        harness.run();
+        harness
+            .get_by_role_and_label(Role::Button, "Apply replacement")
+            .click_accesskit();
+        harness.run();
+        let Some(Intent::Submit(Response::Game(action))) = harness.state_mut().0.output.take()
+        else {
+            panic!("expected the Adventure replacement");
+        };
+        game.act(actor, &action).unwrap();
+        assert_eq!(game.observe(actor).adventure_permissions.len(), 1);
+    }
+}
