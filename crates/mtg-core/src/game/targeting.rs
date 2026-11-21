@@ -153,6 +153,11 @@ impl Source {
                 source_card,
                 ..
             }
+            | SpellKind::LinkedGraveyardExile {
+                link: ExileLink { source, .. },
+                source_card,
+                ..
+            }
             | SpellKind::Ability {
                 source,
                 source_card,

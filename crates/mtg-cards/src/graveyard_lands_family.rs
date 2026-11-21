@@ -189,6 +189,18 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 }),
             },
         );
+        defs.insert(
+            "Unlicensed Hearse".into(),
+            Definition::Vehicle {
+                cost: ManaCost {
+                    generic: 2,
+                    ..Default::default()
+                },
+                stats: Stats::ExiledWithSource,
+                crew: 2,
+                ability: Some(ArtifactAbility::ExileLinkedGraveyardCards { maximum: 2 }),
+            },
+        );
         // Graveyard replacement sources; complete card qualification remains separate.
         for (name, cost, player, include_tokens, enter_triggers) in [
             (

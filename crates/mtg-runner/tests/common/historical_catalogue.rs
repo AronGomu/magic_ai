@@ -53,6 +53,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Time Walk",
         "Tumble",
         "Unable to Scream",
+        "Unlicensed Hearse",
         "Urza's Bauble",
         "Volatile Stormdrake",
     ] {

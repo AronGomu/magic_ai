@@ -194,11 +194,12 @@ impl Definition {
         }
     }
 
-    pub(super) fn printed_creature_stats(&self) -> Option<&Stats> {
+    pub(super) fn printed_stats(&self) -> Option<&Stats> {
         match self {
             Self::Creature { stats, .. }
             | Self::CreatureBackFace { stats, .. }
             | Self::CreatureFixture { stats }
+            | Self::Vehicle { stats, .. }
             | Self::TokenCreature { stats, .. } => Some(stats),
             _ => None,
         }
@@ -226,6 +227,7 @@ impl Definition {
             | Self::Aura { cost, .. }
             | Self::Fortification { cost, .. }
             | Self::Artifact { cost, .. }
+            | Self::Vehicle { cost, .. }
             | Self::Instant { cost, .. }
             | Self::AlternativeInstant { cost, .. }
             | Self::Spell { cost, .. }
@@ -406,7 +408,8 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
         Definition::Equipment { .. }
         | Definition::Fortification { .. }
         | Definition::TokenArtifact { .. }
-        | Definition::Artifact { .. } => [CardType::Artifact].into(),
+        | Definition::Artifact { .. }
+        | Definition::Vehicle { .. } => [CardType::Artifact].into(),
         Definition::BasicLand { .. }
         | Definition::ManaLand { .. }
         | Definition::ModalLandFace { .. }
@@ -503,10 +506,11 @@ pub(super) fn creature_stats(
             .flatten();
     }
 
-    let stats = state
-        .faces(object)
-        .definition(defs)
-        .printed_creature_stats()?;
+    let def = state.faces(object).definition(defs);
+    if matches!(def, Definition::Vehicle { .. }) {
+        return None;
+    }
+    let stats = def.printed_stats()?;
     let (mut power, mut toughness) = match stats {
         Stats::Fixed { power, toughness } => (i32::from(*power), i32::from(*toughness)),
         Stats::GraveyardCardTypes {
@@ -519,6 +523,7 @@ pub(super) fn creature_stats(
                 count + i32::from(*toughness_offset),
             )
         }
+        Stats::ExiledWithSource => linked_exile_stats(state, object),
     };
     if let Some(effect) = modifier(defs, state, id) {
         power += i32::from(effect.power);
@@ -561,6 +566,12 @@ pub(super) fn creature_stats(
         }
     }
     Some((power, toughness))
+}
+
+pub(super) fn linked_exile_stats(state: &State, object: &crate::Object) -> (i32, i32) {
+    let count = artifacts::linked_cards(state, ExileLink::of(object)).count();
+    let count = i32::try_from(count).unwrap_or(i32::MAX);
+    (count, count)
 }
 pub(super) fn creature_subtypes(
     defs: &Definitions,

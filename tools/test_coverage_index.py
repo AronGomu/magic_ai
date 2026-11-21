@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 154)
+        self.assertEqual(report['counts']['turn_definitions'], 155)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '6582d4272e28f6c39d33e9bac537c8821dc592f4d9ac2458d877ed2626522ef5')
+                         '2260a2c7d114822c54ea25e50f8682208bbe761df36f2e31100c19a06b257d4a')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family'):
@@ -44,6 +44,10 @@ class CoverageIndexTests(unittest.TestCase):
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        hearse = cards['Unlicensed Hearse']
+        self.assertTrue(hearse['definition_registered'])
+        self.assertEqual(hearse['oracle_id'], 'c640654c-487e-4a2c-aced-126ed835b78f')
+        self.assertFalse(hearse['whole_card_or_deck_certified'])
         bird = cards['Mockingbird']
         self.assertTrue(bird['definition_registered'])
         self.assertEqual(bird['oracle_id'], 'b9df2cdf-397c-458d-89cf-911568737ffa')

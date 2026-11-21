@@ -90,6 +90,7 @@ pub(super) fn template(
                     | Definition::TokenCreature { .. }
                     | Definition::TokenArtifact { .. }
                     | Definition::Artifact { .. }
+                    | Definition::Vehicle { .. }
                     | Definition::Enchantment { .. }
                     | Definition::Equipment { .. }
                     | Definition::Class { .. }

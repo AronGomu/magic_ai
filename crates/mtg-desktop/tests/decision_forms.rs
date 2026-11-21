@@ -1941,6 +1941,139 @@ fn ghost_vacuum_forms_distinguish_graveyards_and_announce_the_sacrifice_cost() {
 }
 
 #[test]
+fn unlicensed_hearse_forms_limit_graveyard_targets_and_require_crew_power() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let source = ObjectId(1);
+    for actor in [Player::One, Player::Two] {
+        let other = actor.opponent();
+        let make = |card: &str, owner, zone| SetupObject {
+            card: card.into(),
+            owner,
+            zone,
+        };
+        let mut case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: "Unlicensed Hearse forms".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "Unlicensed Hearse forms v1".into(),
+                file: file!().into(),
+                method: "unlicensed_hearse_forms_limit_graveyard_targets_and_require_crew_power"
+                    .into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: vec![
+                    make("Unlicensed Hearse", actor, Zone::Battlefield),
+                    make("Ponder", actor, Zone::Graveyard),
+                    make("Ponder", other, Zone::Graveyard),
+                    make("Ornithopter", other, Zone::Graveyard),
+                    make("Preordain", other, Zone::Graveyard),
+                    make("Counterspell", other, Zone::Hand),
+                    make("Orcish Bowmasters", actor, Zone::Battlefield),
+                    make("Delver of Secrets", actor, Zone::Battlefield),
+                ],
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![Decision {
+                actor,
+                action: Action::ActivateArtifactExileCards {
+                    source,
+                    cards: vec![ObjectId(3), ObjectId(4)],
+                },
+            }],
+            assertions: vec![],
+        };
+        let activate = |game: &Game<'_>, actor| {
+            Prompt::ArtifactActivation(game.artifact_activation_prompt(actor, source).unwrap())
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            0,
+            activate,
+            |h| {
+                let (mine, theirs) = if actor == Player::One { (1, 2) } else { (2, 1) };
+                assert!(h.query_by_label("Counterspell").is_none());
+                click(
+                    h,
+                    Role::CheckBox,
+                    &format!("Ponder (#3) — Player {theirs}'s graveyard"),
+                );
+                assert!(
+                    h.get_by_role_and_label(
+                        Role::CheckBox,
+                        &format!("Ponder (#2) — Player {mine}'s graveyard")
+                    )
+                    .accesskit_node()
+                    .is_disabled()
+                );
+                click(
+                    h,
+                    Role::CheckBox,
+                    &format!("Ornithopter (#4) — Player {theirs}'s graveyard"),
+                );
+                assert!(
+                    h.get_by_role_and_label(
+                        Role::CheckBox,
+                        &format!("Preordain (#5) — Player {theirs}'s graveyard")
+                    )
+                    .accesskit_node()
+                    .is_disabled()
+                );
+                click(h, Role::Button, "Tap to exile selected cards");
+            },
+            true,
+        );
+        case.decisions[0].action = Action::ActivateArtifactExileCards {
+            source,
+            cards: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            0,
+            activate,
+            |h| click(h, Role::Button, "Tap without exiling"),
+            true,
+        );
+        case.decisions[0].action = Action::Crew {
+            source,
+            creatures: vec![ObjectId(7), ObjectId(8)],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            0,
+            |game, actor| Prompt::Crew(game.crew_prompt(actor, source).unwrap()),
+            |h| {
+                assert!(
+                    h.get_by_role_and_label(Role::Button, "Activate Crew")
+                        .accesskit_node()
+                        .is_disabled()
+                );
+                click(h, Role::CheckBox, "Orcish Bowmasters (#7) — 1 power");
+                assert!(
+                    h.get_by_role_and_label(Role::Button, "Activate Crew")
+                        .accesskit_node()
+                        .is_disabled()
+                );
+                click(h, Role::CheckBox, "Delver of Secrets (#8) — 1 power");
+                click(h, Role::Button, "Activate Crew");
+            },
+            true,
+        );
+    }
+}
+
+#[test]
 fn urzas_bauble_form_and_replay_show_the_look_only_to_its_actor() {
     use mtg_desktop::replay::{Content, GamePrompt, Replay};
     use mtg_replay::rules::{Expected, execute};

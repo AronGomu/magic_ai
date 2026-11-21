@@ -23,6 +23,7 @@ pub enum Prompt<'a> {
     Fortify(&'a FortifyPrompt),
     ArtifactActivation(&'a ArtifactActivationPrompt),
     ArtifactReturn(&'a ArtifactReturnPrompt),
+    Crew(&'a CrewPrompt),
     SacrificeActivation(&'a SacrificeActivationPrompt),
     ChannelActivation(&'a ChannelActivationPrompt),
     Triggers(&'a TriggerPrompt),
@@ -49,6 +50,7 @@ pub enum Choice {
     FortifySource(ObjectId),
     ArtifactSource(ObjectId),
     ArtifactReturnSource(ObjectId),
+    CrewSource(ObjectId),
     SacrificeSource(ObjectId),
     ChannelSource(ObjectId),
     Action(Action),
@@ -90,6 +92,54 @@ fn exile_lookup_work(view: &View) -> u64 {
 }
 fn playable_lookup_work(view: &View) -> u64 {
     view.state.own_hand.len() as u64 + exile_lookup_work(view)
+}
+
+fn vehicle_action(
+    view: &View,
+    p: &PriorityPrompt,
+    budget: &mut WorkBudget,
+) -> Result<Option<Choice>, String> {
+    let attack = view.turn.as_ref().is_some_and(|turn| {
+        turn.active == p.actor && matches!(turn.step, Step::PrecombatMain | Step::BeginningCombat)
+    });
+    let block = view.turn.as_ref().is_some_and(|turn| {
+        turn.step == Step::DeclareAttackers
+            && turn
+                .combat
+                .attackers
+                .values()
+                .any(|a| a.defending_player == Some(p.actor))
+    });
+    let creature = |id| {
+        view.characteristics
+            .get(&id)
+            .is_some_and(|c| c.types.contains(&CardType::Creature))
+    };
+    if view.stack.is_empty() && (attack || block) {
+        let public = &view.state.public_objects;
+        budget.spend(p.crew_sources.len() as u64 * (1 + 2 * public.len() as u64))?;
+        for option in &p.crew_sources {
+            if creature(option.source) || (attack && !option.ready_to_attack) {
+                continue;
+            }
+            let Some(object) = public.iter().find(|o| o.id == option.source && !o.tapped) else {
+                continue;
+            };
+            // The registered Vehicle needs a linked card to survive animation.
+            let link = ExileLink {
+                source: object.id,
+                copy: object.permanent_copy,
+            };
+            if public.iter().any(|o| o.exiled_with == Some(link)) {
+                return Ok(Some(Choice::CrewSource(object.id)));
+            }
+        }
+    }
+    budget.spend(p.graveyard_exile_sources.len() as u64)?;
+    Ok(p.graveyard_exile_sources
+        .iter()
+        .find(|option| option.has_targets && (!(attack || block) || !creature(option.source)))
+        .map(|option| Choice::ArtifactSource(option.source)))
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) enum FundingMode {
@@ -839,6 +889,7 @@ impl ControlledPolicy {
                             | Definition::Enchantment { .. }
                             | Definition::Class { .. }
                             | Definition::Artifact { .. }
+                            | Definition::Vehicle { .. }
                             | Definition::Equipment { .. }
                             | Definition::Fortification { .. }
                             | Definition::Aura { .. }
@@ -995,6 +1046,7 @@ impl ControlledPolicy {
                         def,
                         Definition::Creature { .. }
                             | Definition::Artifact { .. }
+                            | Definition::Vehicle { .. }
                             | Definition::Planeswalker { .. }
                             | Definition::NonSiegeBattle { .. }
                             | Definition::Siege { .. }
@@ -1560,6 +1612,30 @@ impl ControlledPolicy {
                 if p.actor != view.state.actor || p.actor != view.state.priority {
                     return Err("activation prompt does not match actor observation".into());
                 }
+                if let Some(groups) = &p.same_graveyard {
+                    let mut cards = groups.cards[p.actor.opponent().index()].clone();
+                    if cards.is_empty() {
+                        cards.clone_from(&groups.cards[p.actor.index()]);
+                    }
+                    budget.spend(
+                        cards.len() as u64
+                            * (1 + u64::from(cards.len().checked_ilog2().unwrap_or(0))),
+                    )?;
+                    cards.sort_by_key(|id| {
+                        std::cmp::Reverse((
+                            view.characteristics
+                                .get(id)
+                                .is_some_and(|c| c.types.contains(&CardType::Creature)),
+                            view.mana_values.get(id).copied().unwrap_or_default(),
+                            std::cmp::Reverse(*id),
+                        ))
+                    });
+                    cards.truncate(groups.maximum);
+                    return Ok(Choice::Action(Action::ActivateArtifactExileCards {
+                        source: p.source,
+                        cards,
+                    }));
+                }
                 if let Some(targets) = &p.graveyard_targets {
                     budget.spend(
                         targets.len() as u64 * (1 + view.state.public_objects.len() as u64),
@@ -1608,6 +1684,33 @@ impl ControlledPolicy {
                         source: p.source,
                         payment: allocate(&p.cost, view.mana[p.actor.index()], budget)?,
                     }
+                }
+            }
+            Prompt::Crew(p) => {
+                if p.actor != view.state.actor || p.actor != view.state.priority {
+                    return Err("crew prompt does not match actor observation".into());
+                }
+                budget.spend(
+                    1 + p.candidates.len() as u64
+                        * (1 + u64::from(p.candidates.len().checked_ilog2().unwrap_or(0))),
+                )?;
+                let mut candidates: Vec<_> = p.candidates.iter().filter(|c| c.power > 0).collect();
+                candidates.sort_by_key(|c| (std::cmp::Reverse(c.power), c.creature));
+                let mut remaining = i64::from(p.required_power);
+                let mut creatures = vec![];
+                for c in candidates {
+                    if remaining <= 0 {
+                        break;
+                    }
+                    creatures.push(c.creature);
+                    remaining -= i64::from(c.power);
+                }
+                if remaining > 0 {
+                    return Err("crew prompt has insufficient power".into());
+                }
+                Action::Crew {
+                    source: p.source,
+                    creatures,
                 }
             }
             Prompt::Replacement(p) => {
@@ -1778,6 +1881,11 @@ impl ControlledPolicy {
                     .find(|option| option.creature_count > 0)
                 {
                     return Ok(Choice::ArtifactReturnSource(option.source));
+                }
+                if funding != FundingMode::Announce
+                    && let Some(choice) = vehicle_action(view, p, budget)?
+                {
+                    return Ok(choice);
                 }
                 if funding != FundingMode::Announce
                     && let Some(source) = p.artifact_ability_sources.first()
