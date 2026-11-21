@@ -183,6 +183,10 @@ fn finish_choice(
             ),
             budget,
         )?,
+        Choice::CrewSource(id) => choose(
+            Prompt::Crew(&game.crew_prompt(actor, id).map_err(|e| e.to_string())?),
+            budget,
+        )?,
         Choice::AbilitySource(id) => choose(
             Prompt::Activation(
                 &game

@@ -845,6 +845,7 @@ pub(crate) fn details(
                         format!("{source_card} — triggered ability")
                     }
                     SpellKind::TargetedAbility { source_card, .. }
+                    | SpellKind::LinkedGraveyardExile { source_card, .. }
                     | SpellKind::Ability { source_card, .. } => {
                         format!("{source_card} — activated ability")
                     }
@@ -1026,6 +1027,8 @@ fn action_label(action: &Action) -> &'static str {
         Action::TapForMana { .. } | Action::TapLand { .. } => "added mana",
         Action::ActivateTapAbility { .. }
         | Action::ActivateArtifactExile { .. }
+        | Action::ActivateArtifactExileCards { .. }
+        | Action::Crew { .. }
         | Action::ActivateArtifactReturn { .. } => "activated an ability",
         Action::ActivateChannel { .. } => "activated Channel",
         Action::CastPaid { .. }

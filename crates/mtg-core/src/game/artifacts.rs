@@ -12,6 +12,9 @@ pub enum ArtifactAbility {
         draw: usize,
     },
     ExileTargetGraveyard,
+    ExileLinkedGraveyardCards {
+        maximum: usize,
+    },
     LinkedExile {
         return_cost: ManaCost,
         add_subtype: String,
@@ -28,7 +31,7 @@ impl ArtifactAbility {
                 Effect::LookAtRandomHandCardAndDelayedDraw { draw }
             }
             Self::ExileTargetGraveyard => Effect::ExileTargetGraveyard,
-            Self::LinkedExile { .. } => return None,
+            Self::LinkedExile { .. } | Self::ExileLinkedGraveyardCards { .. } => return None,
         })
     }
 }
@@ -43,7 +46,7 @@ pub struct ExileLink {
 }
 
 impl ExileLink {
-    fn of(source: &crate::Object) -> Self {
+    pub(super) fn of(source: &crate::Object) -> Self {
         Self {
             source: source.id,
             copy: source.permanent_copy,
@@ -58,6 +61,8 @@ pub struct ArtifactActivationPrompt {
     pub targets: Vec<Player>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub graveyard_targets: Option<Vec<ObjectId>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub same_graveyard: Option<SameGraveyardTargets>,
 }
 
 impl ArtifactActivationPrompt {
@@ -67,6 +72,53 @@ impl ArtifactActivationPrompt {
                 .graveyard_targets
                 .as_ref()
                 .is_some_and(|ids| !ids.is_empty())
+            || self
+                .same_graveyard
+                .as_ref()
+                .is_some_and(|group| group.cards.iter().any(|ids| !ids.is_empty()))
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SameGraveyardTargets {
+    pub maximum: usize,
+    /// Legal public targets, indexed by graveyard owner.
+    pub cards: [Vec<ObjectId>; 2],
+}
+
+impl SameGraveyardTargets {
+    pub fn accepts(&self, cards: &[ObjectId]) -> bool {
+        cards.len() <= self.maximum
+            && cards.iter().collect::<BTreeSet<_>>().len() == cards.len()
+            && self
+                .cards
+                .iter()
+                .any(|legal| cards.iter().all(|id| legal.contains(id)))
+    }
+
+    pub fn accepts_replacements(
+        &self,
+        original: &[ObjectId],
+        replacements: &[Option<ObjectId>],
+    ) -> bool {
+        if original.len() != replacements.len() {
+            return false;
+        }
+        let mut seen = BTreeSet::new();
+        let mut legal = vec![];
+        for (&old, &new) in original.iter().zip(replacements) {
+            let target = new.unwrap_or(old);
+            if !seen.insert(target) {
+                return false;
+            }
+            if self.cards.iter().any(|ids| ids.contains(&target)) {
+                legal.push(target);
+            } else if new.is_some() {
+                return false;
+            }
+        }
+        // An already-illegal target may be kept under CR 115.7d.
+        self.accepts(&legal)
     }
 }
 
@@ -74,6 +126,12 @@ impl ArtifactActivationPrompt {
 pub struct ArtifactReturnSource {
     pub source: ObjectId,
     pub creature_count: usize,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct GraveyardExileSource {
+    pub source: ObjectId,
+    pub has_targets: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -104,10 +162,14 @@ fn ability<'a>(
     if !can_tap(defs, s, actor, object) {
         return Err(Error::IllegalObject);
     }
-    let Definition::Artifact {
+    let (Definition::Artifact {
         ability: Some(ability),
         ..
-    } = &defs[&object.card]
+    }
+    | Definition::Vehicle {
+        ability: Some(ability),
+        ..
+    }) = s.state.faces(object).definition(defs)
     else {
         return Err(Error::IllegalObject);
     };
@@ -139,6 +201,7 @@ impl Game<'_> {
             source,
             targets: vec![],
             graveyard_targets: None,
+            same_graveyard: None,
         };
         if let Some(effect) = ability.player_effect() {
             prompt.targets = [Player::One, Player::Two]
@@ -146,20 +209,20 @@ impl Game<'_> {
                 .filter(|&p| spell_target(defs, s, &targeting_source, &effect, Target::Player(p)))
                 .collect();
         } else {
-            let effect = Effect::ExileLinkedGraveyardCard {
-                link: ExileLink::of(&s.state.objects[&source]),
-            };
-            prompt.graveyard_targets = Some(
-                s.state
-                    .objects
-                    .values()
-                    .filter(|object| object.zone == Zone::Graveyard)
-                    .map(|object| object.id)
-                    .filter(|&id| {
-                        spell_target(defs, s, &targeting_source, &effect, Target::Object(id))
-                    })
-                    .collect(),
-            );
+            let link = ExileLink::of(&s.state.objects[&source]);
+            if let ArtifactAbility::ExileLinkedGraveyardCards { maximum } = ability {
+                prompt.same_graveyard = Some(same_graveyard_targets(
+                    defs,
+                    s,
+                    &targeting_source,
+                    link,
+                    *maximum,
+                ));
+            } else {
+                let effect = Effect::ExileLinkedGraveyardCard { link };
+                prompt.graveyard_targets =
+                    Some(graveyard_targets(defs, s, &targeting_source, &effect).collect());
+            }
         }
         Ok(prompt)
     }
@@ -196,6 +259,35 @@ impl Game<'_> {
     }
 }
 
+fn graveyard_targets<'a>(
+    defs: &'a Definitions,
+    s: &'a Snapshot,
+    source: &'a targeting::Source,
+    effect: &'a Effect,
+) -> impl Iterator<Item = ObjectId> + 'a {
+    s.state
+        .objects
+        .values()
+        .filter(|o| o.zone == Zone::Graveyard)
+        .map(|o| o.id)
+        .filter(|&id| spell_target(defs, s, source, effect, Target::Object(id)))
+}
+
+pub(super) fn same_graveyard_targets(
+    defs: &Definitions,
+    s: &Snapshot,
+    source: &targeting::Source,
+    link: ExileLink,
+    maximum: usize,
+) -> SameGraveyardTargets {
+    let mut cards = [vec![], vec![]];
+    let effect = Effect::ExileLinkedGraveyardCard { link };
+    for card in graveyard_targets(defs, s, source, &effect) {
+        cards[s.state.objects[&card].owner.index()].push(card);
+    }
+    SameGraveyardTargets { maximum, cards }
+}
+
 pub(super) fn activate(
     defs: &Definitions,
     s: &mut Snapshot,
@@ -226,6 +318,46 @@ pub(super) fn activate_exile(
         link: ExileLink::of(&s.state.objects[&source]),
     };
     activate_targeted(defs, s, actor, source, Target::Object(card), effect, false)
+}
+
+pub(super) fn activate_exile_cards(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    source: ObjectId,
+    cards: &[ObjectId],
+) -> Result<(), Error> {
+    let ArtifactAbility::ExileLinkedGraveyardCards { maximum } =
+        ability(defs, s, actor, source).map_err(linked_source_error)?
+    else {
+        return Err(Error::IllegalObject);
+    };
+    let object = &s.state.objects[&source];
+    let link = ExileLink::of(object);
+    let targeting_source = targeting::Source::ability(defs, s, actor, source);
+    let effect = Effect::ExileLinkedGraveyardCard { link };
+    if cards.len() > *maximum
+        || cards.iter().collect::<BTreeSet<_>>().len() != cards.len()
+        || !cards
+            .iter()
+            .all(|&id| spell_target(defs, s, &targeting_source, &effect, Target::Object(id)))
+    {
+        return Err(Error::Target);
+    }
+    let graveyard = cards.first().map(|id| s.state.objects[id].owner);
+    if cards
+        .iter()
+        .any(|id| Some(s.state.objects[id].owner) != graveyard)
+    {
+        return Err(Error::Target);
+    }
+    let kind = SpellKind::LinkedGraveyardExile {
+        source_card: object.card.clone(),
+        link,
+        cards: cards.to_vec(),
+    };
+    tap(s, source);
+    push(s, actor, kind)
 }
 
 fn activate_targeted(
@@ -316,7 +448,7 @@ fn tap(s: &mut Snapshot, source: ObjectId) {
     s.state.objects.get_mut(&source).unwrap().tapped = true;
 }
 
-fn push(s: &mut Snapshot, actor: Player, kind: SpellKind) -> Result<(), Error> {
+pub(super) fn push(s: &mut Snapshot, actor: Player, kind: SpellKind) -> Result<(), Error> {
     let object = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
     s.stack.push(Spell {
@@ -329,30 +461,16 @@ fn push(s: &mut Snapshot, actor: Player, kind: SpellKind) -> Result<(), Error> {
     Ok(())
 }
 
-pub(super) fn exile(
-    defs: &Definitions,
-    s: &mut Snapshot,
-    card: ObjectId,
-    link: ExileLink,
-) -> Result<(), Error> {
-    let exiled = zones::move_object(defs, s, card, Zone::Exile)?;
-    let object = s.state.objects.get_mut(&exiled).unwrap();
-    if object.zone == Zone::Exile {
-        object.exiled_with = Some(link);
-    }
-    Ok(())
+pub(super) fn linked_cards(state: &State, link: ExileLink) -> impl Iterator<Item = &crate::Object> {
+    state
+        .objects
+        .values()
+        .filter(move |o| o.zone == Zone::Exile && o.is_card() && o.exiled_with == Some(link))
 }
 
 fn linked_creatures(defs: &Definitions, s: &Snapshot, link: ExileLink) -> Vec<ObjectId> {
-    s.state
-        .objects
-        .values()
-        .filter(|o| {
-            o.zone == Zone::Exile
-                && o.is_card()
-                && o.exiled_with == Some(link)
-                && continuous::types(defs, &s.state, o.id).contains(&CardType::Creature)
-        })
+    linked_cards(&s.state, link)
+        .filter(|o| continuous::types(defs, &s.state, o.id).contains(&CardType::Creature))
         .map(|o| o.id)
         .collect()
 }
@@ -370,6 +488,10 @@ pub(super) fn return_creatures(
 #[cfg(test)]
 #[path = "artifacts/linked_exile_tests.rs"]
 mod linked_exile_tests;
+
+#[cfg(test)]
+#[path = "artifacts/vehicle_tests.rs"]
+mod vehicle_tests;
 
 #[cfg(test)]
 mod tests {

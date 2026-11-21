@@ -137,6 +137,7 @@ impl<'a> Game<'a> {
                         | Definition::Fortification { .. }
                         | Definition::Aura { .. }
                         | Definition::Artifact { .. }
+                        | Definition::Vehicle { .. }
                         | Definition::BasicLand { .. }
                         | Definition::ManaLand { .. }
                         | Definition::UtilityLand { .. }

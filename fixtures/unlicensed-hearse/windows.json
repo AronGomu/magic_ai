@@ -1,0 +1,35 @@
+[
+  {
+    "name": "zero-targets",
+    "targets": [],
+    "empty_graveyards": true
+  },
+  {
+    "name": "one-from-own-graveyard",
+    "targets": ["Preordain"],
+    "crew": true
+  },
+  {
+    "name": "two-from-one-graveyard",
+    "targets": ["Ornithopter", "Ponder"],
+    "crew": true,
+    "cleanup": true
+  },
+  {
+    "name": "only-the-surviving-target",
+    "targets": ["Ornithopter", "Ponder"],
+    "response": "vacuum",
+    "crew": true
+  },
+  {
+    "name": "all-targets-illegal",
+    "targets": ["Ornithopter", "Ponder"],
+    "response": "crypt",
+    "crew": true
+  },
+  {
+    "name": "source-leaves-before-resolution",
+    "targets": ["Ornithopter", "Ponder"],
+    "response": "destroy"
+  }
+]

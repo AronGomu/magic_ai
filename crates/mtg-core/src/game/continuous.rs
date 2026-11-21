@@ -422,6 +422,9 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
             subtypes.extend(o.copy_additions.creature_subtypes.iter().cloned());
             match def {
                 Definition::TokenArtifact { subtypes: printed } => subtypes.extend(printed.clone()),
+                Definition::Vehicle { .. } => {
+                    subtypes.insert("Vehicle".into());
+                }
                 Definition::PlaneswalkerBackFace { subtype, .. } => {
                     subtypes.insert(subtype.clone());
                 }
@@ -478,7 +481,7 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
                     colors: faces.copiable_colors(defs),
                     abilities,
                     granted_wards: vec![],
-                    stats: def.printed_creature_stats().map(|stats| match stats {
+                    stats: def.printed_stats().map(|stats| match stats {
                         Stats::Fixed { power, toughness } => {
                             (i32::from(*power), i32::from(*toughness))
                         }
@@ -503,6 +506,7 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
                                 n + i32::from(*toughness_offset),
                             )
                         }
+                        Stats::ExiledWithSource => (0, 0),
                     }),
                 },
             )
@@ -624,7 +628,7 @@ pub(super) fn evaluate_state(
     for object in state.objects.values() {
         let id = object.id;
         let def = state.faces(object).definition(defs);
-        if let Some(stats) = def.printed_creature_stats() {
+        if let Some(stats) = def.printed_stats() {
             base.get_mut(&id).unwrap().stats = Some(match stats {
                 Stats::Fixed { power, toughness } => (i32::from(*power), i32::from(*toughness)),
                 Stats::GraveyardCardTypes {
@@ -640,6 +644,15 @@ pub(super) fn evaluate_state(
                         n + i32::from(*power_offset),
                         n + i32::from(*toughness_offset),
                     )
+                }
+                Stats::ExiledWithSource => {
+                    if types[&id].abilities.contains("printed")
+                        && types[&id].types.contains(&CardType::Creature)
+                    {
+                        characteristics::linked_exile_stats(state, object)
+                    } else {
+                        (0, 0)
+                    }
                 }
             });
         }
@@ -869,6 +882,11 @@ pub(super) fn visible(
             v.apply_devoid();
             if state.objects[id].zone == Zone::Battlefield {
                 v.stats = characteristics::creature_stats(defs, state, *id);
+            } else if matches!(
+                state.faces(&state.objects[id]).definition(defs),
+                Definition::Vehicle { .. }
+            ) {
+                v.stats = None;
             }
             if state.objects[id].zone == Zone::Battlefield {
                 let object = &state.objects[id];

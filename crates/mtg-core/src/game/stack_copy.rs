@@ -20,6 +20,7 @@ pub(super) fn ability(s: &Snapshot, id: ObjectId) -> Option<(&Spell, &str)> {
     let card = match &item.kind {
         SpellKind::Ability { source_card, .. }
         | SpellKind::TargetedAbility { source_card, .. }
+        | SpellKind::LinkedGraveyardExile { source_card, .. }
         | SpellKind::TriggeredAbility { source_card, .. }
         | SpellKind::TargetedTrigger { source_card, .. } => source_card,
         _ => return None,
@@ -86,6 +87,7 @@ pub(super) fn can_retarget(kind: &SpellKind) -> bool {
     single_target(kind).is_some()
         || matches!(kind, SpellKind::DividedCreatureDamage { assignments } if !assignments.is_empty())
         || matches!(kind, SpellKind::ModalDamage { targets, .. } if !targets.is_empty())
+        || matches!(kind, SpellKind::LinkedGraveyardExile { cards, .. } if !cards.is_empty())
 }
 
 pub(super) fn divided_candidates(
@@ -121,6 +123,7 @@ pub(super) enum NewTargets<'a> {
     Single(Target),
     Divided(&'a [Option<ObjectId>]),
     Modal(&'a [Option<Target>]),
+    Graveyard(&'a [Option<ObjectId>]),
 }
 
 pub(super) fn copy_single(
@@ -213,6 +216,20 @@ pub(super) fn place(
                 }
             }
         }
+        (
+            SpellKind::LinkedGraveyardExile { link, cards, .. },
+            NewTargets::Graveyard(replacements),
+        ) => {
+            let legal = artifacts::same_graveyard_targets(defs, s, &source, *link, cards.len());
+            if !legal.accepts_replacements(cards, replacements) {
+                return Err(Error::Target);
+            }
+            for (card, replacement) in cards.iter_mut().zip(replacements) {
+                if let Some(id) = replacement {
+                    *card = *id;
+                }
+            }
+        }
         _ => return Err(Error::Choice),
     }
 
@@ -222,6 +239,9 @@ pub(super) fn place(
             .map(|assignment| Target::Object(assignment.target))
             .collect(),
         SpellKind::ModalDamage { targets, .. } => targets.clone(),
+        SpellKind::LinkedGraveyardExile { cards, .. } => {
+            cards.iter().map(|&id| Target::Object(id)).collect()
+        }
         SpellKind::Instructions { .. }
         | SpellKind::ModalInstructions { .. }
         | SpellKind::Tiered { .. }

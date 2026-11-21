@@ -641,6 +641,23 @@ pub(super) fn exile_graveyard_cards(
     Ok(())
 }
 
+pub(super) fn move_to_linked_exile(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    ids: &[ObjectId],
+    link: ExileLink,
+) -> Result<(), Error> {
+    plan_and_move(
+        defs,
+        s,
+        ids,
+        Zone::Exile,
+        &BTreeSet::new(),
+        MovePurpose::LinkedExile(link),
+    )?;
+    Ok(())
+}
+
 pub(super) fn move_to_graveyard(
     defs: &Definitions,
     s: &mut Snapshot,
@@ -706,6 +723,7 @@ pub(super) fn is_card_moving_to_exile(object: &crate::Object, destination: Zone)
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum MovePurpose {
     Normal,
+    LinkedExile(ExileLink),
     Cost(ZoneCost),
     Draw,
     Entry,
@@ -827,11 +845,17 @@ fn plan_and_move(
     let mut exiled_card = false;
     for ((id, destination), counter) in &movers {
         let destination = *destination;
-        exiled_card |= is_card_moving_to_exile(&s.state.objects[id], destination);
+        let moving_to_exile = is_card_moving_to_exile(&s.state.objects[id], destination);
+        exiled_card |= moving_to_exile;
         let fresh = s
             .state
             .move_object(*id, destination)
             .map_err(|_| Error::Capacity)?;
+        if let MovePurpose::LinkedExile(link) = purpose
+            && moving_to_exile
+        {
+            s.state.objects.get_mut(&fresh).unwrap().exiled_with = Some(link);
+        }
         combat::remove_destination(s, *id);
         s.battle_protectors.remove(id);
         if let Some(&counter) = counter.as_ref() {

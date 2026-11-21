@@ -202,6 +202,16 @@ fn spell_name(s: &Spell) -> String {
         | SpellKind::PendingTargetedTrigger { source_card, .. } => {
             format!("{source_card} — ability")
         }
+        SpellKind::LinkedGraveyardExile { source_card, .. } => {
+            format!("{source_card} — exile cards")
+        }
+        SpellKind::Ability {
+            source_card,
+            instructions,
+            ..
+        } if instructions.as_slice() == [Instruction::Crew] => {
+            format!("{source_card} — Crew")
+        }
         SpellKind::TargetedAbility { source_card, .. } | SpellKind::Ability { source_card, .. } => {
             format!("{source_card} — activated ability")
         }
@@ -225,6 +235,13 @@ fn target_label(names: &BTreeMap<ObjectId, String>, target: Target) -> String {
         Target::Player(p) => player(p).into(),
         Target::Object(id) => format!("{} (#{})", name(names, id), id.0),
     }
+}
+fn graveyard_label(names: &BTreeMap<ObjectId, String>, card: ObjectId, owner: Player) -> String {
+    format!(
+        "{} — {}'s graveyard",
+        target_label(names, Target::Object(card)),
+        player(owner)
+    )
 }
 fn damage_label(names: &BTreeMap<ObjectId, String>, damage: &DamageEvent) -> String {
     format!(
@@ -956,6 +973,30 @@ impl Form {
                         return Some(Intent::Query(Query::ArtifactReturn(option.source)));
                     }
                 }
+                for option in &p.graveyard_exile_sources {
+                    let label = format!("Exile cards with {}", name(&names, option.source));
+                    if ui
+                        .push_id(("graveyard exile", option.source.0), |ui| ui.button(label))
+                        .inner
+                        .clicked()
+                    {
+                        return Some(Intent::Query(Query::ArtifactActivation(option.source)));
+                    }
+                }
+                for option in &p.crew_sources {
+                    let label = format!(
+                        "Crew {}: {}",
+                        option.required_power,
+                        name(&names, option.source)
+                    );
+                    if ui
+                        .push_id(("crew", option.source.0), |ui| ui.button(label))
+                        .inner
+                        .clicked()
+                    {
+                        return Some(Intent::Query(Query::Crew(option.source)));
+                    }
+                }
                 type Group<'a> = (&'static str, &'a [ObjectId], fn(ObjectId) -> Query);
                 let groups: &[Group<'_>] = &[
                     ("Mana", &p.mana_sources, Query::Mana),
@@ -1281,6 +1322,55 @@ impl Form {
                 announce_payment(ui, "Pay and sacrifice", &p.cost, action)
             }
             Prompt::ArtifactActivation(p) => {
+                if let Some(groups) = &p.same_graveyard {
+                    ui.heading(format!(
+                        "Choose up to {} cards from one graveyard",
+                        groups.maximum
+                    ));
+                    for owner in [Player::One, Player::Two] {
+                        for &card in &groups.cards[owner.index()] {
+                            let label = graveyard_label(&names, card, owner);
+                            let mut selected = self.selected.contains(&card);
+                            let enabled = selected
+                                || self.selected.len() < groups.maximum
+                                    && self
+                                        .selected
+                                        .iter()
+                                        .all(|id| groups.cards[owner.index()].contains(id));
+                            let changed = ui
+                                .push_id(card.0, |ui| {
+                                    ui.add_enabled(
+                                        enabled,
+                                        egui::Checkbox::new(&mut selected, label),
+                                    )
+                                    .changed()
+                                })
+                                .inner;
+                            if changed {
+                                if selected {
+                                    self.selected.push(card);
+                                } else {
+                                    self.selected.retain(|id| *id != card);
+                                }
+                            }
+                        }
+                    }
+                    let label = if self.selected.is_empty() {
+                        "Tap without exiling"
+                    } else {
+                        "Tap to exile selected cards"
+                    };
+                    return submit(
+                        ui,
+                        label,
+                        groups.accepts(&self.selected).then(|| {
+                            Action::ActivateArtifactExileCards {
+                                source: p.source,
+                                cards: self.selected.clone(),
+                            }
+                        }),
+                    );
+                }
                 if let Some(cards) = &p.graveyard_targets {
                     ui.heading("Choose a card in a graveyard");
                     for &card in cards {
@@ -1333,6 +1423,44 @@ impl Form {
                             None
                         }
                     }),
+                )
+            }
+            Prompt::Crew(p) => {
+                ui.heading(format!(
+                    "Tap creatures with total power {} or greater",
+                    p.required_power
+                ));
+                for candidate in &p.candidates {
+                    let id = candidate.creature;
+                    let label = format!(
+                        "{} — {} power",
+                        target_label(&names, Target::Object(id)),
+                        candidate.power
+                    );
+                    let mut selected = self.selected.contains(&id);
+                    if ui
+                        .push_id(id.0, |ui| ui.checkbox(&mut selected, label))
+                        .inner
+                        .changed()
+                    {
+                        if selected {
+                            self.selected.push(id);
+                        } else {
+                            self.selected.retain(|picked| *picked != id);
+                        }
+                    }
+                }
+                let power = p.selected_power(&self.selected);
+                ui.label(format!("Selected power: {}", power.unwrap_or_default()));
+                submit(
+                    ui,
+                    "Activate Crew",
+                    power
+                        .is_some_and(|power| power >= i64::from(p.required_power))
+                        .then(|| Action::Crew {
+                            source: p.source,
+                            creatures: self.selected.clone(),
+                        }),
                 )
             }
             Prompt::ArtifactReturn(p) => {
@@ -2039,6 +2167,43 @@ impl Form {
                 }
                 valid.then(|| ResolutionChoice::CopyModalTargets {
                     targets: self.modal_copy_targets.clone(),
+                })
+            }
+            ResolutionPrompt::CopyGraveyardTargets {
+                original, targets, ..
+            } => {
+                let SpellKind::LinkedGraveyardExile { cards, .. } = &original.kind else {
+                    return None;
+                };
+                ui.heading("Choose targets for the copy");
+                self.copy_targets.resize(cards.len(), None);
+                for (index, (&original, target)) in
+                    cards.iter().zip(&mut self.copy_targets).enumerate()
+                {
+                    egui::ComboBox::from_id_salt(("graveyard-copy-target", index))
+                        .selected_text(target_label(
+                            names,
+                            Target::Object(target.unwrap_or(original)),
+                        ))
+                        .show_ui(ui, |ui| {
+                            ui.selectable_value(target, None, "Keep the original target");
+                            for owner in [Player::One, Player::Two] {
+                                for &candidate in &targets.cards[owner.index()] {
+                                    ui.selectable_value(
+                                        target,
+                                        Some(candidate),
+                                        graveyard_label(names, candidate, owner),
+                                    );
+                                }
+                            }
+                        });
+                }
+                let valid = targets.accepts_replacements(cards, &self.copy_targets);
+                if !valid {
+                    ui.label("Choose distinct targets from one graveyard.");
+                }
+                valid.then(|| ResolutionChoice::CopyGraveyardTargets {
+                    cards: self.copy_targets.clone(),
                 })
             }
             ResolutionPrompt::Attach {

@@ -233,6 +233,15 @@ impl TurnPolicy {
                     targets: vec![None; targets.len()],
                 }
             }
+            ResolutionPrompt::CopyGraveyardTargets { original, .. } => {
+                let SpellKind::LinkedGraveyardExile { cards, .. } = &original.kind else {
+                    return Err("graveyard copy prompt requires announced cards".into());
+                };
+                budget.spend(cards.len() as u64)?;
+                ResolutionChoice::CopyGraveyardTargets {
+                    cards: vec![None; cards.len()],
+                }
+            }
             ResolutionPrompt::Attach { .. } => ResolutionChoice::Attach { attach: true },
             ResolutionPrompt::AttachCreatedToken { creatures, .. } => {
                 ResolutionChoice::AttachCreatedToken {

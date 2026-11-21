@@ -82,6 +82,8 @@ mod tamiyo;
 mod tormods_crypt;
 #[path = "unable_to_scream_tests.rs"]
 mod unable_to_scream;
+#[path = "unlicensed_hearse_tests.rs"]
+mod unlicensed_hearse;
 #[path = "urzas_bauble_tests.rs"]
 mod urzas_bauble;
 #[path = "volatile_stormdrake_tests.rs"]

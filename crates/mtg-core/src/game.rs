@@ -9,7 +9,7 @@ pub use zones::{
 mod artifacts;
 pub use artifacts::{
     ArtifactAbility, ArtifactActivationPrompt, ArtifactReturnPrompt, ArtifactReturnSource,
-    ExileLink,
+    ExileLink, GraveyardExileSource, SameGraveyardTargets,
 };
 mod channel;
 pub use channel::{ChannelAbility, ChannelActivationPrompt, ChannelEffect};
@@ -73,6 +73,8 @@ mod radiation;
 pub use combat_triggers::{AttackDebuff, CombatDamageAmount, CombatDamagePlayerAbility};
 pub use radiation::PlayerTriggeredAbility;
 mod control;
+mod crew;
+pub use crew::{CrewCandidate, CrewPrompt, CrewSource};
 mod deaths;
 mod delve;
 mod devour;
@@ -347,6 +349,7 @@ pub enum Stats {
         power_offset: i16,
         toughness_offset: i16,
     },
+    ExiledWithSource,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum Target {
@@ -362,6 +365,12 @@ pub struct CreatureState {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Definition {
+    Vehicle {
+        cost: ManaCost,
+        stats: Stats,
+        crew: u16,
+        ability: Option<ArtifactAbility>,
+    },
     /// A real planeswalker permanent. Loyalty abilities are registered separately.
     Planeswalker {
         cost: ManaCost,
@@ -668,6 +677,11 @@ pub enum SpellKind {
         target: Target,
         effect: Effect,
     },
+    LinkedGraveyardExile {
+        source_card: String,
+        link: ExileLink,
+        cards: Vec<ObjectId>,
+    },
     Ability {
         source: ObjectId,
         source_card: String,
@@ -705,6 +719,7 @@ impl SpellKind {
             | Self::Ability { source, .. }
             | Self::TriggeredAbility { source, .. }
             | Self::TargetedAbility { source, .. } => Some(*source),
+            Self::LinkedGraveyardExile { link, .. } => Some(link.source),
             _ => None,
         }
     }
@@ -725,6 +740,7 @@ impl SpellKind {
                 | Self::TargetedTrigger { .. }
                 | Self::Ability { .. }
                 | Self::TargetedAbility { .. }
+                | Self::LinkedGraveyardExile { .. }
                 | Self::TriggeredAbility { .. }
         )
     }
@@ -1009,6 +1025,14 @@ pub enum Action {
         source: ObjectId,
         card: ObjectId,
     },
+    ActivateArtifactExileCards {
+        source: ObjectId,
+        cards: Vec<ObjectId>,
+    },
+    Crew {
+        source: ObjectId,
+        creatures: Vec<ObjectId>,
+    },
     ActivateArtifactReturn {
         source: ObjectId,
         payment: [u16; 6],
@@ -1119,6 +1143,10 @@ pub struct PriorityPrompt {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub fortify_sources: Vec<ObjectId>,
     pub artifact_ability_sources: Vec<ObjectId>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub graveyard_exile_sources: Vec<GraveyardExileSource>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub crew_sources: Vec<CrewSource>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub artifact_return_sources: Vec<ArtifactReturnSource>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -1414,6 +1442,7 @@ impl<'a> Game<'a> {
                         | Definition::Equipment { .. }
                         | Definition::Fortification { .. }
                         | Definition::Artifact { .. }
+                        | Definition::Vehicle { .. }
                         | Definition::ManaLand { .. }
                         | Definition::UtilityLand { .. }
                         | Definition::TypedLand { .. }
@@ -1605,6 +1634,8 @@ impl<'a> Game<'a> {
             equip_sources: vec![],
             fortify_sources: vec![],
             artifact_ability_sources: vec![],
+            graveyard_exile_sources: vec![],
+            crew_sources: vec![],
             artifact_return_sources: vec![],
             tap_ability_sources: vec![],
             actor,
@@ -1665,9 +1696,18 @@ impl<'a> Game<'a> {
             {
                 prompt.fortify_sources.push(*id);
             }
+            if matches!(self.definitions[&object.card], Definition::Vehicle { .. })
+                && let Ok(crew) = self.crew_prompt(actor, *id)
+                && crew.can_pay()
+            {
+                prompt
+                    .crew_sources
+                    .push(crew.source_option(self.definitions, &self.snapshot));
+            }
             if matches!(
                 self.definitions[&object.card],
                 Definition::Artifact { .. }
+                    | Definition::Vehicle { .. }
                     | Definition::Planeswalker { .. }
                     | Definition::NonSiegeBattle { .. }
                     | Definition::Siege { .. }
@@ -1676,11 +1716,16 @@ impl<'a> Game<'a> {
                     | Definition::Equipment { .. }
                     | Definition::Fortification { .. }
             ) {
-                if self
-                    .artifact_activation_prompt(actor, *id)
-                    .is_ok_and(|p| p.has_targets())
-                {
-                    prompt.artifact_ability_sources.push(*id);
+                if let Ok(activation) = self.artifact_activation_prompt(actor, *id) {
+                    let has_targets = activation.has_targets();
+                    if activation.same_graveyard.is_some() {
+                        prompt.graveyard_exile_sources.push(GraveyardExileSource {
+                            source: *id,
+                            has_targets,
+                        });
+                    } else if has_targets {
+                        prompt.artifact_ability_sources.push(*id);
+                    }
                 }
                 if matches!(
                     self.definitions[&object.card],
@@ -1939,6 +1984,12 @@ impl<'a> Game<'a> {
             Action::ActivateArtifactExile { source, card } => {
                 artifacts::activate_exile(self.definitions, s, actor, *source, *card)?
             }
+            Action::ActivateArtifactExileCards { source, cards } => {
+                artifacts::activate_exile_cards(self.definitions, s, actor, *source, cards)?
+            }
+            Action::Crew { source, creatures } => {
+                crew::activate(self.definitions, s, actor, *source, creatures)?
+            }
             Action::ActivateArtifactReturn { source, payment } => {
                 artifacts::activate_return(self.definitions, s, actor, *source, payment)?
             }
@@ -2065,6 +2116,24 @@ impl<'a> Game<'a> {
                         };
                     }
                     match spell.kind {
+                        SpellKind::LinkedGraveyardExile { link, cards, .. } => {
+                            let effect = Effect::ExileLinkedGraveyardCard { link };
+                            let legal: Vec<_> = cards
+                                .into_iter()
+                                .filter(|&id| {
+                                    spell_target(
+                                        self.definitions,
+                                        s,
+                                        &targeting_source,
+                                        &effect,
+                                        Target::Object(id),
+                                    )
+                                })
+                                .collect();
+                            if !legal.is_empty() {
+                                zones::move_to_linked_exile(self.definitions, s, &legal, link)?;
+                            }
+                        }
                         SpellKind::PlayerTrigger {
                             ability: PlayerTriggeredAbility::Radiation,
                         } => {
@@ -2281,7 +2350,12 @@ impl<'a> Game<'a> {
                                         let Target::Object(card) = target else {
                                             unreachable!()
                                         };
-                                        artifacts::exile(self.definitions, s, card, link)?;
+                                        zones::move_to_linked_exile(
+                                            self.definitions,
+                                            s,
+                                            &[card],
+                                            link,
+                                        )?;
                                     }
                                     Effect::GainControlOfSource => {
                                         let Target::Player(player) = target else {

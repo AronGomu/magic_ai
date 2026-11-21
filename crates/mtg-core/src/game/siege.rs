@@ -53,6 +53,7 @@ pub(super) fn validate_definitions(defs: &Definitions) -> Result<(), Error> {
                         Definition::Creature { .. }
                             | Definition::Enchantment { .. }
                             | Definition::Artifact { .. }
+                            | Definition::Vehicle { .. }
                             | Definition::Equipment { .. }
                     )
                 )

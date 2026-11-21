@@ -19,6 +19,7 @@ impl SpellTiming {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Instruction {
+    Crew,
     /// Fixed source identity; prevention lasts through this turn's cleanup.
     PreventDamageToSourceUntilEndOfTurn,
     RegenerateSource,
@@ -344,6 +345,9 @@ pub enum ResolutionChoice {
     CopyModalTargets {
         targets: Vec<Option<Target>>,
     },
+    CopyGraveyardTargets {
+        cards: Vec<Option<ObjectId>>,
+    },
     Attach {
         attach: bool,
     },
@@ -470,6 +474,12 @@ pub enum ResolutionPrompt {
         remaining: u32,
         candidates: Vec<Target>,
     },
+    CopyGraveyardTargets {
+        actor: Player,
+        original: Box<Spell>,
+        remaining: u32,
+        targets: SameGraveyardTargets,
+    },
     Attach {
         actor: Player,
         equipment: ObjectId,
@@ -582,6 +592,7 @@ impl ResolutionPrompt {
             Self::CopyTarget { actor, .. }
             | Self::CopyDividedTargets { actor, .. }
             | Self::CopyModalTargets { actor, .. }
+            | Self::CopyGraveyardTargets { actor, .. }
             | Self::Attach { actor, .. }
             | Self::AttachCreatedToken { actor, .. } => *actor,
             Self::LookAtLibrary { actor, .. }
@@ -1169,6 +1180,19 @@ impl<'a> Game<'a> {
                             &Effect::Damage { amount },
                         ),
                     }
+                } else if let SpellKind::LinkedGraveyardExile { link, cards, .. } = &original.kind {
+                    ResolutionPrompt::CopyGraveyardTargets {
+                        actor,
+                        original: original.clone(),
+                        remaining: *remaining,
+                        targets: artifacts::same_graveyard_targets(
+                            self.definitions,
+                            &self.snapshot,
+                            &source,
+                            *link,
+                            cards.len(),
+                        ),
+                    }
                 } else {
                     let (effect, _) =
                         stack_copy::single_target(&original.kind).ok_or(Error::Choice)?;
@@ -1239,7 +1263,8 @@ fn spell_definition<'a>(
         | Definition::Class { .. }
         | Definition::Equipment { .. }
         | Definition::Fortification { .. }
-        | Definition::Artifact { .. } => {
+        | Definition::Artifact { .. }
+        | Definition::Vehicle { .. } => {
             if !turns::sorcery_timing(s, actor) && !definition.has_flash() {
                 return Err(Error::Timing);
             }
@@ -1423,6 +1448,18 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 let spell = &s.resolving.as_ref().unwrap().spell;
                 let source = spell.kind.source().unwrap_or(spell.object);
                 continuous::install(defs, s, source, actor, selection, changes, duration)?;
+                None
+            }
+            Some(Instruction::Crew) => {
+                let source = s
+                    .resolving
+                    .as_ref()
+                    .unwrap()
+                    .spell
+                    .kind
+                    .source()
+                    .ok_or(Error::Object)?;
+                crew::resolve(defs, s, source, actor)?;
                 None
             }
 
@@ -2288,7 +2325,8 @@ pub(super) fn choose(
             },
             choice @ (ResolutionChoice::CopyTarget { .. }
             | ResolutionChoice::CopyDividedTargets { .. }
-            | ResolutionChoice::CopyModalTargets { .. }),
+            | ResolutionChoice::CopyModalTargets { .. }
+            | ResolutionChoice::CopyGraveyardTargets { .. }),
         ) => {
             let (original, card, remaining, optional_chooser) = (
                 original.clone(),
@@ -2318,6 +2356,16 @@ pub(super) fn choose(
                         &original,
                         &card,
                         stack_copy::NewTargets::Modal(targets),
+                    )?;
+                }
+                ResolutionChoice::CopyGraveyardTargets { cards } => {
+                    stack_copy::place(
+                        defs,
+                        s,
+                        actor,
+                        &original,
+                        &card,
+                        stack_copy::NewTargets::Graveyard(cards),
                     )?;
                 }
                 _ => unreachable!(),
