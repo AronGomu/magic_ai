@@ -1,0 +1,848 @@
+{
+  "agreement_count": 36,
+  "comparison_count": 36,
+  "qualification_granted": false,
+  "scope": "Compare Chandra's paired-seat checkpoints across Rust, Forge and XMage.",
+  "windows": {
+    "emblem-draw-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Chandra, Chill of Compliance"
+          ],
+          "hand": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Ornithopter"
+          ],
+          "library": 5,
+          "loyalty": 0,
+          "stack": 1,
+          "target": null
+        },
+        "cast": {
+          "emblems": 1,
+          "exile": [],
+          "graveyard": [
+            "Chandra, Chill of Compliance"
+          ],
+          "hand": [
+            "Forest",
+            "Forest",
+            "Forest"
+          ],
+          "library": 5,
+          "loyalty": 0,
+          "stack": 2,
+          "target": null
+        },
+        "drawn": {
+          "emblems": 1,
+          "exile": [],
+          "graveyard": [
+            "Chandra, Chill of Compliance"
+          ],
+          "hand": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ],
+          "library": 4,
+          "loyalty": 0,
+          "stack": 1,
+          "target": null
+        },
+        "emblem": {
+          "emblems": 1,
+          "exile": [],
+          "graveyard": [
+            "Chandra, Chill of Compliance"
+          ],
+          "hand": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Ornithopter"
+          ],
+          "library": 5,
+          "loyalty": 0,
+          "stack": 0,
+          "target": null
+        },
+        "final": {
+          "emblems": 1,
+          "exile": [],
+          "graveyard": [
+            "Chandra, Chill of Compliance"
+          ],
+          "hand": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ],
+          "library": 4,
+          "loyalty": 0,
+          "stack": 0,
+          "target": null
+        }
+      }
+    },
+    "emblem-draw-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Chandra, Chill of Compliance"
+          ],
+          "hand": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Ornithopter"
+          ],
+          "library": 5,
+          "loyalty": 0,
+          "stack": 1,
+          "target": null
+        },
+        "cast": {
+          "emblems": 1,
+          "exile": [],
+          "graveyard": [
+            "Chandra, Chill of Compliance"
+          ],
+          "hand": [
+            "Forest",
+            "Forest",
+            "Forest"
+          ],
+          "library": 5,
+          "loyalty": 0,
+          "stack": 2,
+          "target": null
+        },
+        "drawn": {
+          "emblems": 1,
+          "exile": [],
+          "graveyard": [
+            "Chandra, Chill of Compliance"
+          ],
+          "hand": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ],
+          "library": 4,
+          "loyalty": 0,
+          "stack": 1,
+          "target": null
+        },
+        "emblem": {
+          "emblems": 1,
+          "exile": [],
+          "graveyard": [
+            "Chandra, Chill of Compliance"
+          ],
+          "hand": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Ornithopter"
+          ],
+          "library": 5,
+          "loyalty": 0,
+          "stack": 0,
+          "target": null
+        },
+        "final": {
+          "emblems": 1,
+          "exile": [],
+          "graveyard": [
+            "Chandra, Chill of Compliance"
+          ],
+          "hand": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ],
+          "library": 4,
+          "loyalty": 0,
+          "stack": 0,
+          "target": null
+        }
+      }
+    },
+    "last-loyalty-artifact-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Chandra, Chill of Compliance"
+          ],
+          "hand": [],
+          "library": 8,
+          "loyalty": 0,
+          "stack": 1,
+          "target": {
+            "stun": 0,
+            "tapped": false
+          }
+        },
+        "after_untap": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Chandra, Chill of Compliance"
+          ],
+          "hand": [],
+          "library": 8,
+          "loyalty": 0,
+          "stack": 0,
+          "target": {
+            "stun": 2,
+            "tapped": true
+          }
+        },
+        "resolved": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Chandra, Chill of Compliance"
+          ],
+          "hand": [],
+          "library": 8,
+          "loyalty": 0,
+          "stack": 0,
+          "target": {
+            "stun": 3,
+            "tapped": true
+          }
+        },
+        "x": 3
+      }
+    },
+    "last-loyalty-artifact-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Chandra, Chill of Compliance"
+          ],
+          "hand": [],
+          "library": 8,
+          "loyalty": 0,
+          "stack": 1,
+          "target": {
+            "stun": 0,
+            "tapped": false
+          }
+        },
+        "after_untap": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Chandra, Chill of Compliance"
+          ],
+          "hand": [],
+          "library": 8,
+          "loyalty": 0,
+          "stack": 0,
+          "target": {
+            "stun": 2,
+            "tapped": true
+          }
+        },
+        "resolved": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Chandra, Chill of Compliance"
+          ],
+          "hand": [],
+          "library": 8,
+          "loyalty": 0,
+          "stack": 0,
+          "target": {
+            "stun": 3,
+            "tapped": true
+          }
+        },
+        "x": 3
+      }
+    },
+    "mana-for-noncreature-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [],
+          "hand": [
+            "Delver of Secrets",
+            "Grafdigger's Cage"
+          ],
+          "library": 8,
+          "loyalty": 4,
+          "stack": 1,
+          "target": null
+        },
+        "cast": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [],
+          "hand": [
+            "Delver of Secrets"
+          ],
+          "library": 8,
+          "loyalty": 4,
+          "stack": 1,
+          "target": null
+        },
+        "final": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [],
+          "hand": [
+            "Delver of Secrets"
+          ],
+          "library": 8,
+          "loyalty": 4,
+          "stack": 0,
+          "target": null
+        },
+        "resolved_blue": 1
+      }
+    },
+    "mana-for-noncreature-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [],
+          "hand": [
+            "Delver of Secrets",
+            "Grafdigger's Cage"
+          ],
+          "library": 8,
+          "loyalty": 4,
+          "stack": 1,
+          "target": null
+        },
+        "cast": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [],
+          "hand": [
+            "Delver of Secrets"
+          ],
+          "library": 8,
+          "loyalty": 4,
+          "stack": 1,
+          "target": null
+        },
+        "final": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [],
+          "hand": [
+            "Delver of Secrets"
+          ],
+          "library": 8,
+          "loyalty": 4,
+          "stack": 0,
+          "target": null
+        },
+        "resolved_blue": 1
+      }
+    },
+    "surveil-creature-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [],
+          "library": 9,
+          "loyalty": 4,
+          "stack": 1,
+          "target": null
+        },
+        "final": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Lightning Bolt",
+            "Ornithopter"
+          ],
+          "hand": [],
+          "library": 8,
+          "loyalty": 4,
+          "stack": 0,
+          "target": null
+        },
+        "looked_at": "Ornithopter"
+      }
+    },
+    "surveil-creature-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [],
+          "library": 9,
+          "loyalty": 4,
+          "stack": 1,
+          "target": null
+        },
+        "final": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Lightning Bolt",
+            "Ornithopter"
+          ],
+          "hand": [],
+          "library": 8,
+          "loyalty": 4,
+          "stack": 0,
+          "target": null
+        },
+        "looked_at": "Ornithopter"
+      }
+    },
+    "surveil-diverted-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [],
+          "library": 9,
+          "loyalty": 4,
+          "stack": 1,
+          "target": null
+        },
+        "final": {
+          "emblems": 0,
+          "exile": [
+            "Preordain"
+          ],
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [],
+          "library": 8,
+          "loyalty": 4,
+          "stack": 0,
+          "target": null
+        },
+        "looked_at": "Preordain"
+      }
+    },
+    "surveil-diverted-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [],
+          "library": 9,
+          "loyalty": 4,
+          "stack": 1,
+          "target": null
+        },
+        "final": {
+          "emblems": 0,
+          "exile": [
+            "Preordain"
+          ],
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [],
+          "library": 8,
+          "loyalty": 4,
+          "stack": 0,
+          "target": null
+        },
+        "looked_at": "Preordain"
+      }
+    },
+    "surveil-keep-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [],
+          "library": 9,
+          "loyalty": 4,
+          "stack": 1,
+          "target": null
+        },
+        "final": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [],
+          "library": 9,
+          "loyalty": 4,
+          "stack": 0,
+          "target": null
+        },
+        "looked_at": "Preordain"
+      }
+    },
+    "surveil-keep-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [],
+          "library": 9,
+          "loyalty": 4,
+          "stack": 1,
+          "target": null
+        },
+        "final": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [],
+          "library": 9,
+          "loyalty": 4,
+          "stack": 0,
+          "target": null
+        },
+        "looked_at": "Preordain"
+      }
+    },
+    "surveil-land-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [],
+          "library": 9,
+          "loyalty": 4,
+          "stack": 1,
+          "target": null
+        },
+        "final": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Island",
+            "Lightning Bolt"
+          ],
+          "hand": [],
+          "library": 8,
+          "loyalty": 4,
+          "stack": 0,
+          "target": null
+        },
+        "looked_at": "Island"
+      }
+    },
+    "surveil-land-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [],
+          "library": 9,
+          "loyalty": 4,
+          "stack": 1,
+          "target": null
+        },
+        "final": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Island",
+            "Lightning Bolt"
+          ],
+          "hand": [],
+          "library": 8,
+          "loyalty": 4,
+          "stack": 0,
+          "target": null
+        },
+        "looked_at": "Island"
+      }
+    },
+    "surveil-recover-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [],
+          "library": 9,
+          "loyalty": 4,
+          "stack": 1,
+          "target": null
+        },
+        "final": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [
+            "Preordain"
+          ],
+          "library": 8,
+          "loyalty": 4,
+          "stack": 0,
+          "target": null
+        },
+        "looked_at": "Preordain"
+      }
+    },
+    "surveil-recover-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [],
+          "library": 9,
+          "loyalty": 4,
+          "stack": 1,
+          "target": null
+        },
+        "final": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [
+            "Lightning Bolt"
+          ],
+          "hand": [
+            "Preordain"
+          ],
+          "library": 8,
+          "loyalty": 4,
+          "stack": 0,
+          "target": null
+        },
+        "looked_at": "Preordain"
+      }
+    },
+    "zero-stun-creature-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [],
+          "hand": [],
+          "library": 8,
+          "loyalty": 3,
+          "stack": 1,
+          "target": {
+            "stun": 0,
+            "tapped": false
+          }
+        },
+        "after_untap": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [],
+          "hand": [],
+          "library": 8,
+          "loyalty": 3,
+          "stack": 0,
+          "target": {
+            "stun": 0,
+            "tapped": false
+          }
+        },
+        "resolved": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [],
+          "hand": [],
+          "library": 8,
+          "loyalty": 3,
+          "stack": 0,
+          "target": {
+            "stun": 0,
+            "tapped": true
+          }
+        },
+        "x": 0
+      }
+    },
+    "zero-stun-creature-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "mismatches": {},
+      "rust": {
+        "activation": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [],
+          "hand": [],
+          "library": 8,
+          "loyalty": 3,
+          "stack": 1,
+          "target": {
+            "stun": 0,
+            "tapped": false
+          }
+        },
+        "after_untap": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [],
+          "hand": [],
+          "library": 8,
+          "loyalty": 3,
+          "stack": 0,
+          "target": {
+            "stun": 0,
+            "tapped": false
+          }
+        },
+        "resolved": {
+          "emblems": 0,
+          "exile": [],
+          "graveyard": [],
+          "hand": [],
+          "library": 8,
+          "loyalty": 3,
+          "stack": 0,
+          "target": {
+            "stun": 0,
+            "tapped": true
+          }
+        },
+        "x": 0
+      }
+    }
+  }
+}

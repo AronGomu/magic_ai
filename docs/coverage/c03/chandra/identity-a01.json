@@ -1,0 +1,713 @@
+{
+  "a01_generated_block_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+  "affected_variants": {
+    "155337b282e80e106cf47390dc19aa433050f433410f7859f07b40cdb6743863": {
+      "archetypes": [
+        "Sewer-Cam Combo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Agatha's Soul Cauldron",
+        "Aphetto Alchemist",
+        "Arena of Glory",
+        "Chromatic Star",
+        "Emry, Lurker of the Loch",
+        "Faerie Macabre",
+        "Goblin Welder",
+        "Hawkeye's Bow",
+        "Haywire Mite",
+        "Legion Extruder",
+        "Legolas's Quick Reflexes",
+        "Mox Opal",
+        "Seat of the Synod",
+        "Sewer-veillance Cam",
+        "Skateboard",
+        "Soul-Guide Lantern",
+        "Transmute Artifact",
+        "Twinshot Sniper",
+        "Urza's Saga"
+      ]
+    },
+    "19883dd04d44b13aca8ec47e51132f12b6278cfa26e1afea47c44aa70ef4bf6c": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Containment Priest",
+        "Erode",
+        "Forth Eorlingas!",
+        "From the Ashes",
+        "Harbinger of the Seas",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Supreme Verdict",
+        "Teferi, Time Raveler",
+        "Wrath of the Skies"
+      ]
+    },
+    "26cff0bd0c39a3997177adbfa167ac59b9510bea37dabc968426c07c611846ba": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Containment Priest",
+        "Erode",
+        "Forth Eorlingas!",
+        "Harbinger of the Seas",
+        "Narset, Parter of Veils",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Ruination",
+        "Supreme Verdict",
+        "Teferi, Time Raveler",
+        "Terminus",
+        "Wrath of the Skies"
+      ]
+    },
+    "2876c96bdc7c2c53990b155a6c2bacce659574aef95f25d7d98b17e02e5bf4cb": {
+      "archetypes": [
+        "Izzet Delver"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": []
+    },
+    "2b0165bc0ead613cf4368c60c5edff3b3354a564845135bddccd1ed1559e846d": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Deafening Silence",
+        "Erode",
+        "Forth Eorlingas!",
+        "Jace, the Mind Sculptor",
+        "Lavinia, Azorius Renegade",
+        "Narset, Parter of Veils",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Supreme Verdict",
+        "Teferi, Time Raveler",
+        "Wrath of the Skies"
+      ]
+    },
+    "2c9ef2f6fbdae87fc496c087116a46120a8da7db67b18109c5010428d241ca47": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb"
+      ]
+    },
+    "2f77edbc0533981c28ee197701b252c5135e042603c959ef48945c12af664c0f": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Containment Priest",
+        "Erode",
+        "Forth Eorlingas!",
+        "Harbinger of the Seas",
+        "Narset, Parter of Veils",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Ruination",
+        "Supreme Verdict",
+        "Teferi, Time Raveler",
+        "Terminus",
+        "Triumph of Saint Katherine",
+        "Wrath of the Skies"
+      ]
+    },
+    "442ca2f1d619a8866c8b22d0a330514c8ade3eccc684c355aa7b5206d345e537": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Containment Priest",
+        "Erode",
+        "Forth Eorlingas!",
+        "Monastery Mentor",
+        "Narset, Parter of Veils",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Ruination",
+        "Supreme Verdict",
+        "Teferi, Time Raveler",
+        "Wrath of the Skies"
+      ]
+    },
+    "498d7139ea0c2287677e0bede39255608da02c487a6c993096b0944b88437d55": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Bilbo, Thief in the Night",
+        "Erode",
+        "Forth Eorlingas!",
+        "Lavinia, Azorius Renegade",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Sailors' Bane",
+        "Supreme Verdict",
+        "Teferi, Time Raveler",
+        "Wrath of the Skies"
+      ]
+    },
+    "51cd4907c356b56667e5ccef50b83784c2a8f533456edafcd8b15bd7072b5657": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Blood Moon",
+        "Containment Priest",
+        "Erode",
+        "Forth Eorlingas!",
+        "Narset, Parter of Veils",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Quantum Riddler",
+        "Supreme Verdict",
+        "Teferi, Time Raveler",
+        "Terminus",
+        "Wrath of the Skies"
+      ]
+    },
+    "57790b150e91546ede7dbf20dab2e00dd51e1d83ad142137da0260f4f4f6eb94": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Containment Priest",
+        "Erode",
+        "Forth Eorlingas!",
+        "Lavinia, Azorius Renegade",
+        "Lórien Revealed",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Supreme Verdict",
+        "Teferi, Time Raveler",
+        "The Theorist, Jace Beleren",
+        "Wrath of the Skies"
+      ]
+    },
+    "69259fc75da7613781d6dcaa8dcee08a83efe621aace1e1338c224b7ab7a9b77": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Blood Moon",
+        "Containment Priest",
+        "Erode",
+        "Forth Eorlingas!",
+        "Narset, Parter of Veils",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Quantum Riddler",
+        "Supreme Verdict",
+        "Teferi, Time Raveler",
+        "Terminus",
+        "Wrath of the Skies"
+      ]
+    },
+    "8173bafa52a2e58939b8125c7b22b5446406ea40394d7b1c6bbfa0ad3835907e": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Comet, Stellar Pup",
+        "Containment Priest",
+        "Forth Eorlingas!",
+        "Narset, Parter of Veils",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Ruination",
+        "Supreme Verdict",
+        "Teferi, Time Raveler",
+        "The Theorist, Jace Beleren",
+        "Wrath of the Skies"
+      ]
+    },
+    "91896c243aa2fcdba61dd9d8db329982b48810b6c595486158c26de65b5cc10f": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Comet, Stellar Pup",
+        "Containment Priest",
+        "Dress Down",
+        "Erode",
+        "Forth Eorlingas!",
+        "Harbinger of the Seas",
+        "Humility",
+        "Lavinia, Azorius Renegade",
+        "Narset, Parter of Veils",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Ruination",
+        "Supreme Verdict",
+        "Teferi, Time Raveler",
+        "Temporary Lockdown",
+        "Triumph of Saint Katherine",
+        "Wrath of the Skies"
+      ]
+    },
+    "9d6496e2c7fd9c32d379b86ec65a1425121e581cdc1acdabade826bddd882c76": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Erode",
+        "Forth Eorlingas!",
+        "Monastery Mentor",
+        "Narset, Parter of Veils",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Ruination",
+        "Supreme Verdict",
+        "Teferi, Time Raveler",
+        "Triumph of Saint Katherine",
+        "Wrath of the Skies"
+      ]
+    },
+    "b419300a43b6f30ef86b0b30f82afd270390dec4c33b341fd7b1ea3414fc683f": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Comet, Stellar Pup",
+        "Deafening Silence",
+        "Forth Eorlingas!",
+        "Narset, Parter of Veils",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Ruination",
+        "Supreme Verdict",
+        "Teferi, Time Raveler",
+        "The Theorist, Jace Beleren",
+        "Wrath of the Skies"
+      ]
+    },
+    "b665ea4cd88372645b38766796eb7f80cf72840c77a0f95db649ae48460212dc": {
+      "archetypes": [
+        "Sewer-Cam Combo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Agatha's Soul Cauldron",
+        "Aphetto Alchemist",
+        "Arena of Glory",
+        "Chromatic Star",
+        "Emry, Lurker of the Loch",
+        "Ensnaring Bridge",
+        "Goblin Welder",
+        "Hawkeye's Bow",
+        "Haywire Mite",
+        "Legion Extruder",
+        "Legolas's Quick Reflexes",
+        "Mox Opal",
+        "Seat of the Synod",
+        "Sewer-veillance Cam",
+        "Skateboard",
+        "Soul-Guide Lantern",
+        "The Filigree Sylex",
+        "Transmute Artifact",
+        "Twinshot Sniper",
+        "Urza's Saga"
+      ]
+    },
+    "d95852570304de3b273ee20db6616426d3c62016c8a44486bf33386c14404e6f": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Containment Priest",
+        "Erode",
+        "Forth Eorlingas!",
+        "Harbinger of the Seas",
+        "Narset, Parter of Veils",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Ruination",
+        "Supreme Verdict",
+        "Teferi, Time Raveler",
+        "Terminus",
+        "The Wandering Emperor",
+        "Wrath of the Skies"
+      ]
+    },
+    "e392131f4f2d1b3e559d86d18dfa7d32d38b1620f6a96dc466cdc7eae7e8b2b0": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Containment Priest",
+        "Erode",
+        "Forth Eorlingas!",
+        "Lavinia, Azorius Renegade",
+        "Lórien Revealed",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Teferi, Time Raveler",
+        "The Theorist, Jace Beleren",
+        "Triumph of Saint Katherine",
+        "Wrath of the Skies"
+      ]
+    },
+    "e9b5cddd2949e0797299a78b1f86cadd2bfc4b3fb82a8270529ed40913e8821a": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Containment Priest",
+        "Erode",
+        "Forth Eorlingas!",
+        "Lavinia, Azorius Renegade",
+        "Narset, Parter of Veils",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Supreme Verdict",
+        "Teferi, Time Raveler",
+        "Wrath of the Skies"
+      ]
+    },
+    "eabdacb24c1ada034415019974157556e86d221ef83fcbc29a64cf94f873f1a1": {
+      "archetypes": [
+        "Sewer-Cam Combo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Agatha's Soul Cauldron",
+        "Aphetto Alchemist",
+        "Arena of Glory",
+        "Chromatic Star",
+        "Emry, Lurker of the Loch",
+        "Ensnaring Bridge",
+        "Goblin Welder",
+        "Hawkeye's Bow",
+        "Haywire Mite",
+        "Legion Extruder",
+        "Legolas's Quick Reflexes",
+        "Mox Opal",
+        "Ratchet Bomb",
+        "Seat of the Synod",
+        "Sewer-veillance Cam",
+        "Skateboard",
+        "Soul-Guide Lantern",
+        "Transmute Artifact",
+        "Twinshot Sniper",
+        "Urza's Saga"
+      ]
+    }
+  },
+  "base_commit": "0bef771c8f3950a8b23aa634e3c86a8f4d088478",
+  "definition_complete_variants_before_after": [
+    123,
+    124
+  ],
+  "emblem_reference": {
+    "component": "combo_piece",
+    "id": "ce0ece65-ba13-4243-b343-b4da443fceff",
+    "name": "Chandra, Chill of Compliance Emblem",
+    "object": "related_card",
+    "type_line": "Emblem",
+    "uri": "https://api.scryfall.com/cards/ce0ece65-ba13-4243-b343-b4da443fceff"
+  },
+  "face": {
+    "cmc": 3.0,
+    "color_identity": [
+      "U"
+    ],
+    "colors": [
+      "U"
+    ],
+    "keywords": [
+      "Surveil"
+    ],
+    "layout": "normal",
+    "loyalty": "3",
+    "mana_cost": "{1}{U}{U}",
+    "name": "Chandra, Chill of Compliance",
+    "oracle_text": "+1: Surveil 1. If you put a noncreature, nonland card into your graveyard this way, put that card into your hand.\n+1: Add {U}. Spend this mana only to cast a noncreature spell.\n−X: Tap target artifact or creature. Put X stun counters on it.\n−6: You get an emblem with \"Whenever you cast a spell, draw a card.\"",
+    "type_line": "Legendary Planeswalker — Chandra"
+  },
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "f322886d5a87ffc835131ba476b6c9317127bcb3a084d8d22e59af0fcfacc50e",
+    "crates/mtg-cards/src/damage_family.rs": "c1f22731e66b8c9900cc8ed1f899e8c78ad3163970bd6c635a54c0fea21b2e4c",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "571ee041c6b09b66a17d0461e61a1b50a7068e45da0b1f3fef45ab8512c0670e",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "83624246383f43789fad72acdda43f3356d31e4c916f24222ef4ba8cbfd8e456",
+    "crates/mtg-cards/src/lib.rs": "264cbe36910cbd2149f586f93ba55c63f2d1e22efdd6877c19bfdd807a91f36c",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a733ece1043960689df7036b33b3b0747e42a119631b29e5345e19a7bbe7a7ba",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "tickets/parallel-implementation/a01-qualify-full-roster-deterministic-matches-and-resumable-campaigns.md": "f1ed01a251402210d68a10b3185b87441b500fc56df05f80faaddfd29e58adf3",
+    "tickets/parallel-implementation/selected/card-c3dfa1e2-6785-49a0-a194-fb842a8eb63c.md": "9700f7fb2c55334d6d1b9991efc822bd042f341a5510b4697fb58b84ce372c67"
+  },
+  "name": "Chandra, Chill of Compliance",
+  "newly_definition_complete_variants": [
+    "2876c96bdc7c2c53990b155a6c2bacce659574aef95f25d7d98b17e02e5bf4cb"
+  ],
+  "oracle_id": "c3dfa1e2-6785-49a0-a194-fb842a8eb63c",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "342bb779707244d6167891b1599d5fca01caa7910bddc45827e11e8db6e3b900",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/240f58ab-944c-4f4c-9df9-5f40b132bf3e"
+  },
+  "paragraphs": [
+    {
+      "face": 0,
+      "oracle_text": "+1: Add {U}. Spend this mana only to cast a noncreature spell.",
+      "paragraph_id": "dcd0377d1756462808b3c571ceac74a1be45189c09919c295d5d654180a1d1a1"
+    },
+    {
+      "face": 0,
+      "oracle_text": "+1: Surveil 1. If you put a noncreature, nonland card into your graveyard this way, put that card into your hand.",
+      "paragraph_id": "0ab4c4bbb2978adc14fc050e9d741ccdf9907d93a87afa30b611fb916f54dad5"
+    },
+    {
+      "face": 0,
+      "oracle_text": "−6: You get an emblem with \"Whenever you cast a spell, draw a card.\"",
+      "paragraph_id": "058ce282aa1390d0d4c8f71115e7a34f9f79fd3944d127efb94526ea94b6d800"
+    },
+    {
+      "face": 0,
+      "oracle_text": "−X: Tap target artifact or creature. Put X stun counters on it.",
+      "paragraph_id": "990616cf283badb3ca17fdbd7cad83cd1411955840c76825a57bc135a7c56efa"
+    }
+  ],
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "106.4": "a578d027e65943cb93b495d58cd933902f62d971d1ceb5f404eeaa2c72f01c9e",
+    "106.6": "c27b87b970b3ea95d4dcc565780bce10bdb96f51fcac000ec2f10c15572af93d",
+    "107.3a": "b464699bc7c5003bb6c10c04907caa055bb53a16b075d769fe01438bb147fec2",
+    "114.2": "9304011007e39ce8fc7fae65368d95af3c49c953e92907cc8ec7913ad0d0dec8",
+    "114.5": "8dff338b553b3e0277823d294236435a3755b7c4e066d7e2939679303dbd518c",
+    "122.1d": "816fe21b426b70d95beaba9590fbbbaf644eaf5217d0fbcd71e3a3654a278b1f",
+    "306.5b": "b524b68cee5be0c208ec1410225ac21a4fe20d41872b2cdcb52bb73993e62f5a",
+    "400.7j": "0f13423df45dcadc300a332aceb223a1436807cb2a0f45c6c13e58148db3f910",
+    "502.3": "819b587a6f4443ae6fa746230bbfcdd0b044b5c5ce1a7afdcb5b61b578efcc25",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "601.2i": "483c59e2092745af49cee6e5aa79339b165456084f22b33164dd4a24f6caa596",
+    "603.3a": "999ec08e8cd927aff2cda5d7b8d8a54b65d59d9975b670459dd6926b82a60eb9",
+    "605.1a": "ab1518e4c1e43bc256e57837e21bf57b5244655d36b7753201efb02d1a648e89",
+    "606.3": "6a42f010cbbce20694993ac4bfddd46ed66958afdd84782d1be393eb58edbdbe",
+    "606.4": "2aa7704d34055718630070a88f84b100d03af7d9b5c4d415c4f991ab62f136f8",
+    "606.6": "3c09079dabe286d9de7da64083cc3bd1dd3ef3daf25d59f8e3e47b9c3350537b",
+    "608.2b": "86d54f6f6f03d52decaea9892ce74f682fcfa43a93e612930b3a2564a3c4c542",
+    "608.2c": "44f2057e47f7054f6c4561dbee417fc1df2b984260409fc6564c9dd073551678",
+    "701.25a": "335754b1bfac9e021ed10a0087dffe1443566aa1ef989eafb919e14b8ba2ea61",
+    "704.5i": "9cabfbdbdc750ad01f7a6a5e9f53d2f718510d23bc93b3bb299b3eabb7aa4942",
+    "707.10": "960c6d6e54af22cf24c8b9d5bb0f00811c76589d3a6ef828d015fe31ccc42c14",
+    "707.10c": "c3a057dc786440a23cb99d0517de92c1f5e44ae220bfd66f51f4574557b28ca1"
+  },
+  "selected_definitions_before_after": [
+    111,
+    112
+  ],
+  "selected_identities": 745,
+  "variant_counts_by_missing_identities_before_after": [
+    {
+      "0": 123,
+      "1": 2,
+      "2": 4,
+      "4": 2,
+      "5": 7,
+      "6": 56,
+      "7": 74,
+      "8": 105,
+      "9": 86,
+      "10": 87,
+      "11": 112,
+      "12": 90,
+      "13": 98,
+      "14": 79,
+      "15": 68,
+      "16": 57,
+      "17": 41,
+      "18": 33,
+      "19": 36,
+      "20": 28,
+      "21": 31,
+      "22": 50,
+      "23": 77,
+      "24": 101,
+      "25": 79,
+      "26": 38,
+      "27": 22,
+      "28": 7,
+      "31": 1,
+      "56": 1
+    },
+    {
+      "0": 124,
+      "1": 1,
+      "2": 4,
+      "4": 2,
+      "5": 7,
+      "6": 57,
+      "7": 73,
+      "8": 105,
+      "9": 86,
+      "10": 87,
+      "11": 115,
+      "12": 94,
+      "13": 94,
+      "14": 78,
+      "15": 66,
+      "16": 57,
+      "17": 41,
+      "18": 34,
+      "19": 36,
+      "20": 29,
+      "21": 29,
+      "22": 50,
+      "23": 77,
+      "24": 101,
+      "25": 79,
+      "26": 38,
+      "27": 22,
+      "28": 7,
+      "31": 1,
+      "56": 1
+    }
+  ]
+}
