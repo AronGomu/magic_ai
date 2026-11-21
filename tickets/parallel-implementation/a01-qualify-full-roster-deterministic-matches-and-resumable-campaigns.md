@@ -58,6 +58,13 @@ definitions and leaves 42 of 1,595 variants definition-complete. Seventeen
 of the 54 main-deck variants using it now lack one definition.
 [Preordain validation receipt](../../docs/coverage/c03/preordain/REPORT.md)
 
+Blue Elemental Blast closes the final registry gap for one frozen Izzet
+Delver variant with two sideboard copies. From `18383241`, registry coverage
+rises from 93 to 94 of 745 selected identities and from 42 to 43 of 1,595
+definition-complete variants. Whole-card review, production admission, and
+campaign qualification remain open.
+[Blue Elemental Blast validation receipt](../../docs/coverage/c03/blue-elemental-blast/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen
