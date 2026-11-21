@@ -30,7 +30,7 @@ fn definition<'a>(
     spell: ObjectId,
 ) -> Result<&'a Definition, Error> {
     let object = s.state.objects.get(&spell).ok_or(Error::Object)?;
-    permissions::require_origin(s, actor, spell)?;
+    permissions::require_cast_origin(defs, s, actor, spell)?;
     let definition = &defs[&object.card];
     let Definition::DividedCreatureDamage {
         timing,

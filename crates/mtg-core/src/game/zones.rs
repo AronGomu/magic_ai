@@ -270,34 +270,17 @@ pub(super) fn static_replacements<'a>(
     defs: &'a Definitions,
     s: &'a Snapshot,
 ) -> impl Iterator<Item = (&'a crate::Object, ReplacementId, StaticAbility)> + 'a {
-    s.state
-        .objects
-        .values()
-        .filter(|o| {
-            o.zone == Zone::Battlefield
-                && defs[&o.card]
-                    .static_abilities()
-                    .is_some_and(|rules| !rules.is_empty())
-                && continuous::printed_abilities(defs, &s.state, o.id)
-        })
-        .flat_map(move |o| {
-            defs[&o.card]
-                .static_abilities()
-                .into_iter()
-                .flatten()
-                .enumerate()
-                .map(move |(ability, rule)| {
-                    (
-                        o,
-                        ReplacementId {
-                            source: o.id,
-                            ability,
-                            temporary: false,
-                        },
-                        *rule,
-                    )
-                })
-        })
+    continuous::battlefield_static_abilities(defs, &s.state).map(|(source, ability, rule)| {
+        (
+            source,
+            ReplacementId {
+                source: source.id,
+                ability,
+                temporary: false,
+            },
+            rule,
+        )
+    })
 }
 
 pub(super) fn option(
@@ -658,14 +641,22 @@ pub(super) fn move_entry(
     id: ObjectId,
     destination: Zone,
 ) -> Result<ObjectId, Error> {
-    Ok(plan_and_move(
+    let object = s.state.objects.get(&id).ok_or(Error::Object)?;
+    let library_owner = (object.zone == Zone::Library).then_some(object.owner);
+    let fresh = plan_and_move(
         defs,
         s,
         &[id],
         destination,
         &BTreeSet::new(),
         MovePurpose::Entry,
-    )?[0])
+    )?[0];
+    if let Some(owner) = library_owner
+        && let Some(turn) = &mut s.turn
+    {
+        turn.libraries[owner.index()].retain(|card| *card != id);
+    }
+    Ok(fresh)
 }
 
 pub(super) fn is_card_moving_to_exile(object: &crate::Object, destination: Zone) -> bool {

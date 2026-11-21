@@ -117,7 +117,7 @@ pub(super) fn cast(
     payment: &[u16; 6],
 ) -> Result<(), Error> {
     let object = s.state.objects.get(&id).ok_or(Error::Object)?;
-    permissions::require_origin(s, actor, id)?;
+    permissions::require_cast_origin(defs, s, actor, id)?;
     let Definition::ReplicateSpell {
         cost,
         timing,

@@ -460,7 +460,9 @@ fn entry_exile_can_preempt_devour_and_reexiles_a_fresh_identity() {
                     creatures: vec![ObjectId(3)],
                 });
         }
-        let fresh = enter_battlefield(&defs, &mut g.snapshot, ObjectId(2)).unwrap();
+        let fresh = enter_battlefield(&defs, &mut g.snapshot, ObjectId(2))
+            .unwrap()
+            .unwrap();
         assert_ne!(fresh, ObjectId(2));
         assert_eq!(g.snapshot.state.objects[&fresh].zone, Zone::Exile);
         assert!(!g.snapshot.state.objects.contains_key(&ObjectId(2)));
@@ -523,7 +525,9 @@ fn entry_uses_prospective_land_abilities_and_ignores_simultaneous_new_sources() 
     );
     let newcomers = enter_batch(&defs, &mut g.snapshot, &[ObjectId(2), ObjectId(3)]).unwrap();
     assert!(!g.snapshot.state.objects[&newcomers[0]].tapped);
-    let later = enter_battlefield(&defs, &mut g.snapshot, ObjectId(4)).unwrap();
+    let later = enter_battlefield(&defs, &mut g.snapshot, ObjectId(4))
+        .unwrap()
+        .unwrap();
     assert!(g.snapshot.state.objects[&later].tapped);
 }
 
@@ -811,7 +815,9 @@ fn creation_uses_only_existing_sources_with_current_abilities() {
             .is_empty()
     );
     assert_eq!(g.snapshot, before);
-    let entered = enter_battlefield(&defs, &mut g.snapshot, ObjectId(3)).unwrap();
+    let entered = enter_battlefield(&defs, &mut g.snapshot, ObjectId(3))
+        .unwrap()
+        .unwrap();
     assert!(!g.snapshot.state.objects[&entered].token);
     assert_eq!(
         g.snapshot

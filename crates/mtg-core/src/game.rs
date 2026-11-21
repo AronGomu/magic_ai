@@ -30,6 +30,7 @@ pub use prevention::{DamagePrevention, DamageReplacement, DamageReplacementKind}
 mod life;
 mod permissions;
 mod phase_triggers;
+mod prohibitions;
 pub use definitions::{BattlefieldWatchers, Definitions};
 pub use permissions::ExilePlayPermission;
 pub use phase_triggers::{PhaseAbility, PhaseEvent, PhaseWatcher};
@@ -1346,10 +1347,9 @@ impl<'a> Game<'a> {
                 | Definition::AlternativeInstant { .. }
                 | Definition::TargetedSpell { .. }
                 | Definition::Aura { .. }
-                    if permissions::require_origin(&self.snapshot, actor, *id).is_ok()
-                        && self
-                            .cast_prompt_in_window(actor, *id, staged)
-                            .is_ok_and(|p| !p.targets.is_empty()) =>
+                    if self
+                        .cast_prompt_in_window(actor, *id, staged)
+                        .is_ok_and(|p| !p.targets.is_empty()) =>
                 {
                     prompt.spells.push(*id);
                 }
@@ -1396,7 +1396,7 @@ impl<'a> Game<'a> {
                 | Definition::TriggeredLand { .. }
                 | Definition::FetchLand { .. }
                 | Definition::ActivatedLand { .. }
-                    if permissions::require_origin(&self.snapshot, actor, *id).is_ok()
+                    if permissions::has_play_origin(&self.snapshot, actor, object)
                         && turns::can_play_land(&self.snapshot, actor) =>
                 {
                     prompt.lands.push(*id);

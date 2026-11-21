@@ -696,6 +696,28 @@ pub(super) fn entering(
 pub(super) fn printed_abilities(defs: &Definitions, state: &State, id: ObjectId) -> bool {
     current(defs, state, id).is_none_or(|v| v.abilities.contains("printed"))
 }
+pub(super) fn battlefield_static_abilities<'a>(
+    defs: &'a Definitions,
+    state: &'a State,
+) -> impl Iterator<Item = (&'a crate::Object, usize, StaticAbility)> + 'a {
+    state
+        .objects
+        .values()
+        .filter(|object| object.zone == Zone::Battlefield)
+        .filter_map(|object| {
+            let abilities = defs[&object.card]
+                .static_abilities()
+                .filter(|abilities| !abilities.is_empty())?;
+            printed_abilities(defs, state, object.id).then_some((object, abilities))
+        })
+        .flat_map(|(object, abilities)| {
+            abilities
+                .iter()
+                .copied()
+                .enumerate()
+                .map(move |(index, ability)| (object, index, ability))
+        })
+}
 pub(super) fn types(defs: &Definitions, state: &State, id: ObjectId) -> BTreeSet<CardType> {
     current(defs, state, id)
         .map(|v| v.types)

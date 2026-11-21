@@ -248,7 +248,7 @@ fn permission_cannot_survive_a_zone_change_or_attach_to_a_new_exile_identity() {
     assert!(g.snapshot.exile_play_permissions.is_empty());
     assert!(g.snapshot.state.objects[&fresh].counters.is_empty());
     assert_eq!(
-        require_origin(&g.snapshot, A, fresh),
+        require_cast_origin(&d, &g.snapshot, A, fresh),
         Err(Error::IllegalObject)
     );
 }
@@ -325,7 +325,7 @@ fn adventure_permission_follows_the_resolving_controller_and_exile_identity() {
         5
     );
     assert_eq!(
-        require_origin(&g.snapshot, B, exile),
+        require_cast_origin(&d, &g.snapshot, B, exile),
         Err(Error::IllegalObject)
     );
 
@@ -338,7 +338,7 @@ fn adventure_permission_follows_the_resolving_controller_and_exile_identity() {
     assert_ne!(fresh, exile);
     assert!(g.snapshot.adventure_permissions.is_empty());
     assert_eq!(
-        require_origin(&g.snapshot, A, fresh),
+        require_cast_origin(&d, &g.snapshot, A, fresh),
         Err(Error::IllegalObject)
     );
 }

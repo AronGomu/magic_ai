@@ -239,7 +239,9 @@ fn entry_reinitializes_counters_and_signed_cost_is_atomic_and_defers_sba() {
         .find(|o| o.card == "walker")
         .unwrap()
         .id;
-    let fresh = entries::enter_battlefield(&d, &mut g.snapshot, old).unwrap();
+    let fresh = entries::enter_battlefield(&d, &mut g.snapshot, old)
+        .unwrap()
+        .unwrap();
     assert_ne!(old, fresh);
     assert_eq!(
         g.snapshot.state.objects[&fresh].counters[&CounterKind::Loyalty],
