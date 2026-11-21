@@ -1,0 +1,512 @@
+{
+  "artifacts_sha256": {
+    "comparison.json": "8e32e37a081971bc9a65a0b33f36dd30002defb12dbdea15bbacd66db9bd43f4",
+    "identity-a01.json": "47388a63d9ec6c8d97975f77499905464da9d8e8206b499f0b616072f18861b8",
+    "raw.tar.gz": "61dbe0376f8d58e7402ec56aac46eb616c72496d8ecee28314b5656e2ad54497"
+  },
+  "base_commit": "b8089c8ff394b6e2e4a3d43a5cf3c9c5d6ccf879",
+  "coverage": {
+    "a01_generated_block_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+    "frozen_definition_complete_before_after": [
+      118,
+      119
+    ],
+    "registry_before_after": [
+      107,
+      108
+    ]
+  },
+  "focus_policy": {
+    "host_display_and_session_endpoints_unset": true,
+    "input": "in-process Session submissions and app-local AccessKit events",
+    "isolated_workspace": "fresh in-memory egui harness; no compositor workspace used",
+    "lock": "exclusive Git-common magic-ai-serial-build.lock for all Cargo and native execution",
+    "native": "headless AWT with pinned source archives, separate Java homes and offline Maven repositories"
+  },
+  "native": {
+    "forge": {
+      "adapter_sha256": "e3d12411f7493f12187d55dceae0cff2e308e54080892c9681a5cf0b5631cec6",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "authored_cases_passed": 16,
+      "direct_card_mentions_in_original_tests": 3,
+      "java_version": "openjdk version \"27\" 2026-09-15",
+      "log_sha256": "522d07b31ae261042a13132afd30221315f177ee1678ad33984ad9486d7e98bb",
+      "native_sources_sha256": {
+        "forge-game/src/main/java/forge/game/ability/effects/CounterEffect.java": "705aef411e6838a286f2e83c256af702852b6a89e74b499b9db9abaa1a0644eb",
+        "forge-game/src/main/java/forge/game/card/CardFactoryUtil.java": "3c819f75c8352083b0f8505d8316af62d78f8363827c8b289213df650ecadab6",
+        "forge-game/src/main/java/forge/game/keyword/Ward.java": "135d36268d185604a7d7ec05b85dff1bcc6fef4ce248ed2efd8da07b4116ff89",
+        "forge-game/src/main/java/forge/game/trigger/TriggerBecomesTarget.java": "f24b553f6aa8dbcaa9bd924d9dd05fc49a5a6fc856c86c7077b7335be0a9a177",
+        "forge-gui-desktop/src/test/java/forge/ai/ability/StoriedCardsTest.java": "563dbde6a7888ebe46c4727aad59f6eb2f04dfd337530016447344dab17597e0",
+        "forge-gui/res/cardsfolder/h/hexing_squelcher.txt": "4c3a71207a42d4a01b687ffb15d73ed93582176336042ef94b53d2e54bdf6791"
+      },
+      "original_cases_passed": [
+        {
+          "class": "forge.ai.ability.StoriedCardsTest",
+          "method": "thorinGrantsWardOnlyWithAnEnduringStory"
+        },
+        {
+          "class": "forge.ai.ability.StoriedCardsTest",
+          "method": "wardIsLostIfTheStaticConditionWereUnmet"
+        }
+      ],
+      "pinned_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "project_head_at_launch": "b8089c8ff394b6e2e4a3d43a5cf3c9c5d6ccf879",
+      "project_tree_at_launch": "9d45d9debd791f3443c4dddb16e2ecc9b5b0940e",
+      "projection_sha256": {
+        "controlled-spell-One.json": "5456f1d3908a84eed6e3f34b50dcdbd48b6b2da1bee5c210f873e3163eed8386",
+        "controlled-spell-Two.json": "5456f1d3908a84eed6e3f34b50dcdbd48b6b2da1bee5c210f873e3163eed8386",
+        "friendly-target-One.json": "51dae437d10cc9aba6a3058bb6afd548b22e8b3b2807b8df9f0204f4def8de8a",
+        "friendly-target-Two.json": "51dae437d10cc9aba6a3058bb6afd548b22e8b3b2807b8df9f0204f4def8de8a",
+        "granted-ward-pay-One.json": "8ba213d648dfc3ce56275b13edefadcf19425c23cbe3725499525d869fa4588f",
+        "granted-ward-pay-Two.json": "8ba213d648dfc3ce56275b13edefadcf19425c23cbe3725499525d869fa4588f",
+        "opponent-spell-One.json": "da82d6696e03c08b4e9a04c67116325b51765116523c5a0bc8a0783e329f304e",
+        "opponent-spell-Two.json": "da82d6696e03c08b4e9a04c67116325b51765116523c5a0bc8a0783e329f304e",
+        "printed-counter-One.json": "868a8d088e88fecf82d4b7cb4ec2f19ed30eaa2a65be10e946f37aa7a24619b4",
+        "printed-counter-Two.json": "868a8d088e88fecf82d4b7cb4ec2f19ed30eaa2a65be10e946f37aa7a24619b4",
+        "printed-ward-decline-One.json": "c7e1f7fcb69d1162bb18392714c280af14131c9004aeb0f9941324b78d8c2f1a",
+        "printed-ward-decline-Two.json": "c7e1f7fcb69d1162bb18392714c280af14131c9004aeb0f9941324b78d8c2f1a",
+        "protected-ward-decline-One.json": "873749886ed7be1804afd015acf63bfdeda5565719ed9e27f8de1ea78e9ff8e0",
+        "protected-ward-decline-Two.json": "873749886ed7be1804afd015acf63bfdeda5565719ed9e27f8de1ea78e9ff8e0",
+        "two-wards-one-payment-One.json": "2f27d39fef747f2fe9161a6c00dcac151fb0d414636bb07a93b00f1ab81f1f8e",
+        "two-wards-one-payment-Two.json": "2f27d39fef747f2fe9161a6c00dcac151fb0d414636bb07a93b00f1ab81f1f8e"
+      },
+      "reports_sha256": {
+        "TEST-TestSuite.xml": "543dac8f79fc5c95e8cbae440aa58bdbb91b4c847a4e3f9acc50d14d81b7533f"
+      }
+    },
+    "xmage": {
+      "adapter_sha256": "effc8e093d7989592897a150a35416147a00224596eae514685690ffae5bf803",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "authored_cases_passed": 16,
+      "direct_card_mentions_in_original_tests": 0,
+      "java_version": "openjdk version \"27\" 2026-09-15",
+      "log_sha256": "a3c143685034bd307208b73ab0fc79555ad678b91ca1f2a3b47dbb0c9813aa6e",
+      "native_sources_sha256": {
+        "Mage.Sets/src/mage/cards/h/HexingSquelcher.java": "016bc9744a2be31fa79e09e7fa51b1516c154f1169a3da2b66081cf12bb9882d",
+        "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/WardTest.java": "620fdfd8dcea9eeaee84220646429f45c44e0109f6b51c7e71c4a9cfb4bc98b8",
+        "Mage/src/main/java/mage/abilities/common/CantBeCounteredSourceAbility.java": "ab592d3d97f245e6b3ca9971e1c559a7063c8717a4a5963b64564a13abd768de",
+        "Mage/src/main/java/mage/abilities/effects/common/CantBeCounteredControlledEffect.java": "27fc63b4a9057d305e6356dfcbeb00c952df15e838118ff0b63af6e135e968c3",
+        "Mage/src/main/java/mage/abilities/effects/common/CounterUnlessPaysEffect.java": "5ffa921304ee0b483a705a1348d308bcfcbfd5f6093ab59e679b0d8f858a34e4",
+        "Mage/src/main/java/mage/abilities/effects/common/continuous/GainAbilityControlledEffect.java": "4d0179305bf4650cd782fa4f3c2df12c5966416ecebe5a9fd239a9e32e649e59",
+        "Mage/src/main/java/mage/abilities/keyword/WardAbility.java": "0faa4983a1bca62b83046bb50132641059988b79ddac19b918a72fd46312d09c"
+      },
+      "original_cases_passed": [
+        {
+          "class": "org.mage.test.cards.abilities.keywords.WardTest",
+          "method": "wardRecastAuraPaySecond"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.WardTest",
+          "method": "wardPanharmonicon"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.WardTest",
+          "method": "wardRecastAuraPayBoth"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.WardTest",
+          "method": "wardMultipleAbilities"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.WardTest",
+          "method": "wardPanharmoniconCounter"
+        },
+        {
+          "class": "org.mage.test.cards.abilities.keywords.WardTest",
+          "method": "wardRecastAuraNoPay"
+        }
+      ],
+      "pinned_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "project_head_at_launch": "b84a6ff2ae8c5c32c15e0d96d3a9eb6bdf5bb437",
+      "project_tree_at_launch": "ecd19b2c404269ac2699b6e93699a9cae539f9b8",
+      "projection_sha256": {
+        "controlled-spell-One.json": "a42be4aa562fa7e749f01a9d975548e7e439350542b8fbf1141c6cb8766dd881",
+        "controlled-spell-Two.json": "a42be4aa562fa7e749f01a9d975548e7e439350542b8fbf1141c6cb8766dd881",
+        "friendly-target-One.json": "426264efa3943180ecdc97832bd6dc1e6baa09f9bde805922e59a22675c63dcc",
+        "friendly-target-Two.json": "426264efa3943180ecdc97832bd6dc1e6baa09f9bde805922e59a22675c63dcc",
+        "granted-ward-pay-One.json": "76bc14d205c90571a560f764979ed88eaa6d92cd0758a60ed5b46fefd84529ee",
+        "granted-ward-pay-Two.json": "76bc14d205c90571a560f764979ed88eaa6d92cd0758a60ed5b46fefd84529ee",
+        "opponent-spell-One.json": "2e1e549f877e61eebb5fbe30741695aa7ea0a0be7315c8ca40fd8d0b4b6f83b1",
+        "opponent-spell-Two.json": "2e1e549f877e61eebb5fbe30741695aa7ea0a0be7315c8ca40fd8d0b4b6f83b1",
+        "printed-counter-One.json": "66648e6771d852b98aafe8059210f02cd6f42901f4cbd893df8a43dde8e8a5f9",
+        "printed-counter-Two.json": "66648e6771d852b98aafe8059210f02cd6f42901f4cbd893df8a43dde8e8a5f9",
+        "printed-ward-decline-One.json": "8593136ed9af217466b7f51de7c2aeaa84be0ffc56569fc3ab4e413ef33c9711",
+        "printed-ward-decline-Two.json": "8593136ed9af217466b7f51de7c2aeaa84be0ffc56569fc3ab4e413ef33c9711",
+        "protected-ward-decline-One.json": "3ec2fcd9e5a82c26b9d01f34c2d5dcdb037a99a6791446a661913d0f10873083",
+        "protected-ward-decline-Two.json": "3ec2fcd9e5a82c26b9d01f34c2d5dcdb037a99a6791446a661913d0f10873083",
+        "two-wards-one-payment-One.json": "8db8a4064124933d81dec6bd3a4467f1c55f2dc3395e31b02bd511ec85d3f85a",
+        "two-wards-one-payment-Two.json": "8db8a4064124933d81dec6bd3a4467f1c55f2dc3395e31b02bd511ec85d3f85a"
+      },
+      "reports_sha256": {
+        "TEST-org.mage.test.cards.abilities.keywords.WardTest.xml": "9e6e3de1bda7a5a3de071f0be923849c4f24c1b6e21d0bbe2b97b50f17f54242",
+        "TEST-org.mage.test.magicai.MagicAiHexingSquelcherTest.xml": "c9eece35da312e22ab88d4ad3c1c3fdc68f7c8aaf3f004b003eabc2c1b716169"
+      }
+    }
+  },
+  "preserved_intermediate_failures": [
+    "Initial Rust build and fixture assertions were corrected before the repeat run.",
+    "The first offscreen assertion used a test node directly instead of its AccessKit node.",
+    "Workspace Clippy exposed the private form-call signature change in desktop unit tests. The form heading now reads public stack protection at dispatch.",
+    "The historical verifier first ran without its ignored inputs, then passed with the primary checkout archives bound by hash.",
+    "Initial Forge and XMage adapters used syntax above their pinned source release.",
+    "XMage sampling immediately after a cast ran before Ward triggers were placed on the stack. Capture moved to the priority callback after trigger placement.",
+    "The second XMage probe expected an uppercase payment label and used an ambiguous permanent name when both seats held Squelcher. The final probe matches the native label and selects the exact target by alias."
+  ],
+  "qualification_granted": false,
+  "remaining": [
+    "Independent whole-card and shared-mechanic review and broader upstream applicability review.",
+    "Pinned native projections for control transfer, ability loss, type changes and low-life boundaries.",
+    "P03 live desktop acceptance.",
+    "Production admission and A01 paired full matches, sideboarding, worker-count parity and resumed campaign equivalence."
+  ],
+  "rust_replay": {
+    "checkpoints_verified_both_views": 266,
+    "projection_sha256": {
+      "controlled-spell-One.json": "8c85eb34c1270e47c421d571d6b76a9a301aee91297bcc1aafc3f69dc75d9dc6",
+      "controlled-spell-Two.json": "8c85eb34c1270e47c421d571d6b76a9a301aee91297bcc1aafc3f69dc75d9dc6",
+      "friendly-target-One.json": "d5d9d76ffa498d5ed97640ef8171d7142cada74f81591eccf0491e0f0109c5fe",
+      "friendly-target-Two.json": "d5d9d76ffa498d5ed97640ef8171d7142cada74f81591eccf0491e0f0109c5fe",
+      "granted-ward-pay-One.json": "86816c438312fa7fe06b097c0f53f9415544c0d752f128cd804d6cd638b98cfe",
+      "granted-ward-pay-Two.json": "86816c438312fa7fe06b097c0f53f9415544c0d752f128cd804d6cd638b98cfe",
+      "opponent-spell-One.json": "7864ece6825700107f61fb1b7e37a5c5bb94a2ed9c50aa6be593abde8ecf11b9",
+      "opponent-spell-Two.json": "7864ece6825700107f61fb1b7e37a5c5bb94a2ed9c50aa6be593abde8ecf11b9",
+      "printed-counter-One.json": "99c0c9d3cd49ae92b1e3b5198f277ed63e73533c39c6e39a00c94ce793231b3b",
+      "printed-counter-Two.json": "99c0c9d3cd49ae92b1e3b5198f277ed63e73533c39c6e39a00c94ce793231b3b",
+      "printed-ward-decline-One.json": "1c39c74db6c175d86f7ffe731eba979439fc47ab132f89520e20ab740f3b3b91",
+      "printed-ward-decline-Two.json": "1c39c74db6c175d86f7ffe731eba979439fc47ab132f89520e20ab740f3b3b91",
+      "protected-ward-decline-One.json": "ebbec88a0eaad0ad321562bdd98896071dd9cbaa96d2f08183b084eccd8aa2e7",
+      "protected-ward-decline-Two.json": "ebbec88a0eaad0ad321562bdd98896071dd9cbaa96d2f08183b084eccd8aa2e7",
+      "two-wards-one-payment-One.json": "5b480d2dd24775c256cd93add435769f3665e63d4c5125855b6deaef142795a1",
+      "two-wards-one-payment-Two.json": "5b480d2dd24775c256cd93add435769f3665e63d4c5125855b6deaef142795a1"
+    },
+    "recording_count": 34,
+    "recordings": {
+      "control-and-stifle-One.json": {
+        "checkpoints": 14,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "ac4b821e273232ba596460fad675f8855eb1b0f38056e90cc72f7e17c675c5d8"
+      },
+      "control-and-stifle-Two.json": {
+        "checkpoints": 14,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "5067712b03e6d3932b707f0dce5104beaa789a414487b05add15833a01427576"
+      },
+      "controlled-spell-One.json": {
+        "checkpoints": 8,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "c484963006a6d9cd8aa6c0087c098ca1915868e9959f175142ecad36a71a8136"
+      },
+      "controlled-spell-Two.json": {
+        "checkpoints": 8,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "d8e71e55fd4295ea7c2e086d266875d0b859556b7dbbc568cffbae4c07a008b7"
+      },
+      "counter-live-source-false-One.json": {
+        "checkpoints": 10,
+        "content_hash": "022e4fddda2906adaa0008bf820239132005bc09df3cc4fa8a07a5f6c01aca21",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "4791c21e440f8860d0b9ee0d468934a372b1911207785ebdd095fa04033ec992"
+      },
+      "counter-live-source-false-Two.json": {
+        "checkpoints": 10,
+        "content_hash": "022e4fddda2906adaa0008bf820239132005bc09df3cc4fa8a07a5f6c01aca21",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "08c27f9570294e2efb9aaeaa69eb7e98f171bb34aa514b1c71e7b9d764a108f0"
+      },
+      "counter-live-source-true-One.json": {
+        "checkpoints": 10,
+        "content_hash": "022e4fddda2906adaa0008bf820239132005bc09df3cc4fa8a07a5f6c01aca21",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "ade59a2434505731527d8350afb0a61b6a7857649eb9219a39511fb39dadc066"
+      },
+      "counter-live-source-true-Two.json": {
+        "checkpoints": 10,
+        "content_hash": "022e4fddda2906adaa0008bf820239132005bc09df3cc4fa8a07a5f6c01aca21",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "6a3ed721050d8ebdd169f619a487e2680d4f1754d4e2d65ca0637521c9698055"
+      },
+      "creature-timing-One.json": {
+        "checkpoints": 8,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "87bb4176d4fa9c806f46ec32cd5c55d4ec6df3d5be9daf6819981e687ba9eeeb"
+      },
+      "creature-timing-Two.json": {
+        "checkpoints": 8,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "35c7e445be637d36d70e3e7d8868c1a631b91a1d21fbd818104c7c0ef81f9fb4"
+      },
+      "friendly-target-One.json": {
+        "checkpoints": 4,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "c03a6e179188dc912cf1807a7b2d791aa9a346f205c56c0c214d94bdf6850a9f"
+      },
+      "friendly-target-Two.json": {
+        "checkpoints": 4,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "6eff845b1479a9acb4bae2b693d5b329e55236ceb4f0a3d6ce44e389a7913611"
+      },
+      "granted-ward-pay-One.json": {
+        "checkpoints": 7,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "2229403a8cfc0915b3f669e5dbc53569d2917bbb584509be2309d00a4aa800f3"
+      },
+      "granted-ward-pay-Two.json": {
+        "checkpoints": 7,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "52a05c007857bfc7c6b08401fc698bb9d7451e5d9448420bda4138a3fde98a7a"
+      },
+      "opponent-spell-One.json": {
+        "checkpoints": 6,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "3433d7eb456e237f9db6e8cad48f46dd472ae789f6045f20985ca1a75aea2940"
+      },
+      "opponent-spell-Two.json": {
+        "checkpoints": 6,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "5fc3dfd5f0607c67c38778718975b38e822bc3bfc6bfb15b37c32798116153a2"
+      },
+      "printed-counter-One.json": {
+        "checkpoints": 8,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "36c707276e8143176153c1284adb8f74b490e2eef36e38ef8c939d361a2b0f9e"
+      },
+      "printed-counter-Two.json": {
+        "checkpoints": 8,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "e7d44fab325f8963d8b1fd9812a7635b041a431e08d85987f2281a9f9bfa5e85"
+      },
+      "printed-ward-decline-One.json": {
+        "checkpoints": 5,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "22ae6a038fa28518467c46eb3abc1a7982f38d2c07b955bed15368a343b974a7"
+      },
+      "printed-ward-decline-Two.json": {
+        "checkpoints": 5,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "3aa22920c3d0ffa2ea2aa1a43d621dffe3dae8d88feefb9261bf78f371d33b4a"
+      },
+      "protected-ward-decline-One.json": {
+        "checkpoints": 7,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "e3b46aeaa0b01572accd0dfda0bfe69b68740c18be6f9b9c4b5dd8d7f0d5a78c"
+      },
+      "protected-ward-decline-Two.json": {
+        "checkpoints": 7,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "1f5eb5e1294623655c211536e8ac63440aa9477f0e6c4ce3e2c144c1b5411c7a"
+      },
+      "two-wards-one-payment-One.json": {
+        "checkpoints": 9,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "d2c6cd9645b33c16b2dc757e1210686446affa611c885522be65c7a0aced7958"
+      },
+      "two-wards-one-payment-Two.json": {
+        "checkpoints": 9,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "a190fafbf06a6b33d68e085b8bbfe3b323fedf965007fa8585706bcbd099e2e8"
+      },
+      "ward-after-granter-leaves-One.json": {
+        "checkpoints": 9,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "46a4c8845c91db9065731836410c8c3ff54d770ef76422d27c3855002e810a22"
+      },
+      "ward-after-granter-leaves-Two.json": {
+        "checkpoints": 9,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "cd726fa8aa779450445825706a8c3f63237e75089989059d8041591afeae8c7a"
+      },
+      "ward-life-1-One.json": {
+        "checkpoints": 5,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "fcad9c0fa09c4c965188b8e08cda06a43968a3f774ea47ad44ed0a4944bd0232"
+      },
+      "ward-life-1-Two.json": {
+        "checkpoints": 5,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "5e7ec3a5aeb6a2e37bcd7b58c8c1e113e1c9fe8b2cd6bd25660dbcb67638e8f7"
+      },
+      "ward-life-2-One.json": {
+        "checkpoints": 5,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "605774c8571a09960c3819d597322ac48ff496a3179b530ff296e3142f9898c8"
+      },
+      "ward-life-2-Two.json": {
+        "checkpoints": 5,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "9cbcd9b32e2476b1771c0160e30f2ef80ba45f026e90a28f5a273db964231dd7"
+      },
+      "ward-targeting-ability-One.json": {
+        "checkpoints": 8,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "5fd23ad7fe5e3ea9a4fe2fe4974ef6c664d876fee13eaf57c02d7740d6b9a08d"
+      },
+      "ward-targeting-ability-Two.json": {
+        "checkpoints": 8,
+        "content_hash": "e5e0cd539f407176635e946ce01f0052b7a2afea2fc71f83f37a82ddece23fad",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "17c75777a1d7b98974ac14c03e87c258d3be2410792aa049cf5681814b83d011"
+      },
+      "ward-type-and-timestamp-One.json": {
+        "checkpoints": 10,
+        "content_hash": "bed372a24750f2f3fa379bc5110d06c3ac6109fed8a7219fb0b33863491dff24",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "35b23543b8706138fca5e699d2fcf004372d9c83a292768e4f1d5884feda1ec6"
+      },
+      "ward-type-and-timestamp-Two.json": {
+        "checkpoints": 10,
+        "content_hash": "bed372a24750f2f3fa379bc5110d06c3ac6109fed8a7219fb0b33863491dff24",
+        "engine_source_hash": "2386705e06efc5d7f2f6dcfefce325b5a171cb8e8a1543c5ed49e0bef76dcafc",
+        "sha256": "95bad798600c4f4eeee3ecf46b3781ec2d1394e71109e280193a584d3c8433aa"
+      }
+    },
+    "stock_cli_verified": 28
+  },
+  "scope": "A01/C03 authored Hexing Squelcher coverage",
+  "shared_native_checkpoints_matched": 32,
+  "source_sha256": {
+    "AGENTS.md": "4ede388d7f9e4f1454fbfdd351ecb94495abdf971eb2eb890db5e18f9f09244e",
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-cards/src/interaction_family.rs": "83624246383f43789fad72acdda43f3356d31e4c916f24222ef4ba8cbfd8e456",
+    "crates/mtg-cards/tests/family_registration.rs": "de86038379eec332f589e5f6d800aa1b4574a2ff6cd46f1186e1ca5f5b6353eb",
+    "crates/mtg-core/src/game.rs": "7b43e767309ac812d2f7e9e78e65a24d58f9b9c8dcd703dcc49b0e8fcff7a6f5",
+    "crates/mtg-core/src/game/continuous.rs": "4e4ac6b53201af54643efb70cde4b2ef65bb10b6fb1c931763351a15df3f6564",
+    "crates/mtg-core/src/game/countering.rs": "40238a7d1e6ef00c9162acb9659163f98ba257662abf7794e6c4d1f134ddd268",
+    "crates/mtg-core/src/game/countering_tests.rs": "887a8af5a9f38c82201569b638a2f6b42c098e97277481604a89daeafc3908fe",
+    "crates/mtg-core/src/game/layers.rs": "44d1c749ad26ca88e395036577157d5eba75b8fedb310b2da20b325071088cea",
+    "crates/mtg-core/src/game/targeting.rs": "9d46e965fb2974778edb8e132e4e82f107c32ddc918e994d4f4b24df5f616b17",
+    "crates/mtg-core/src/game/triggers.rs": "eb5d68ebd88dda8270d791212d1fd1da9f89ea30281af79685a2dfe9a7afadd2",
+    "crates/mtg-desktop/src/decisions.rs": "4382c28f56970439e6a7f37c6745b9e35b8885ba4020c3200d8370d4f7a2b8f2",
+    "crates/mtg-desktop/tests/decision_forms.rs": "8863b4ae3f941a0f5fe34839df5999271a95c7a150b723139750b9465ac3fc8c",
+    "crates/mtg-policy/src/decisions.rs": "8d067941e4cc1c90d203b8d79d8b01c6b68811a793077741500ef801bdcc8477",
+    "crates/mtg-runner/src/session/hexing_squelcher_tests.rs": "1987c7cb591494b7f5be6a275aebecc14c09710d1bdd9cd494eeb9bca316c034",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "440d71924d3ebc95f6c4eab48d698b079e28e608e6684b67e6cc149953b9bff2",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "473d56ef20183458f7ece10b8e2a31f3f467dd2c5632bc43e18f041d75827fde",
+    "docs/TEST_FOCUS_POLICY.md": "6cf3d0780991f04245a79d79ffa92f09088e029f62f7121d95fa2ada1cd68d15",
+    "fixtures/hexing-squelcher/windows.json": "3f8b0944d07acf15bd985b332b7e455f60df5e122763d34e1c83df1cd51cbd76",
+    "tools/delver/compare.py": "8165c62df11c20a3866636d29453981bb0c6538f87f5a4039dacc743fce5bb6a",
+    "tools/hexing-squelcher/audit.py": "bd8d40041dc68155ee50261e756a5a8e619838c3ae54e6945d67de83565e6e2f",
+    "tools/hexing-squelcher/forge/MagicAiHexingSquelcherTest.java": "e3d12411f7493f12187d55dceae0cff2e308e54080892c9681a5cf0b5631cec6",
+    "tools/hexing-squelcher/run-native.sh": "d0f6d55ceb38ca69c8645ca4047554fce13057f7de889bd0e0e985a2ea5be6df",
+    "tools/hexing-squelcher/xmage/MagicAiHexingSquelcherTest.java": "effc8e093d7989592897a150a35416147a00224596eae514685690ffae5bf803",
+    "tools/test_coverage_index.py": "b308640dfa4b7693f0bfcdb043d00ce5757025ec59a42a9e2de8c0d4864b36af"
+  },
+  "validation_head": "b84a6ff2ae8c5c32c15e0d96d3a9eb6bdf5bb437",
+  "validation_tree": "ecd19b2c404269ac2699b6e93699a9cae539f9b8",
+  "verification": {
+    "affected_crates_and_runner": {
+      "affected_crates_passed": 627,
+      "commands": [
+        "cargo test --locked --offline -j 3 -p mtg-core -p mtg-cards -p mtg-policy -p mtg-replay",
+        "cargo test --locked --offline -j 3 -p mtg-runner --lib"
+      ],
+      "log_sha256": "73bb91456cbcea72740bb8cdd497a74136354af6e2d61d1e836cd43122e5b5bd",
+      "note": "The later offscreen compile in this combined log was rerun separately after the test API correction.",
+      "runner_library_passed": 170
+    },
+    "c03": {
+      "command": "python3 tools/generate_c03_backlog.py --verify (846 files)",
+      "exit": 0,
+      "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+    },
+    "clippy": {
+      "command": "cargo clippy --locked --offline -j 3 --workspace --all-targets --features mtg-desktop/gui-tests -- -D warnings",
+      "exit": 0,
+      "log_sha256": "da9eb38877a8b0822abff880d7038449739c3c0c75c50bc172626045cebd03cb"
+    },
+    "desktop": {
+      "command": "cargo test --locked --offline -j 3 -p mtg-desktop --features gui-tests --lib --test decision_forms",
+      "decision_forms_passed": 34,
+      "log_sha256": "d421a1bc269ca9a1808a639b1a932ac6c53b6a7b576306dd82bc1149f2c02e64",
+      "tests": {
+        "failed": 0,
+        "ignored": 8,
+        "passed": 51
+      }
+    },
+    "format": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen_pool": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+      "exit": 0,
+      "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+    },
+    "historical_a01_audits": {
+      "command": "sha256sum -c historical-a01.sha256 (two audits)",
+      "exit": 0,
+      "log_sha256": "3f013cfb957f62f43e3bcef2659d6ecb4347599802a3dda0180485d09d42b3e2"
+    },
+    "historical_sources": {
+      "command": "python3 tools/verify_coverage_reconcile.py --mode historical (94 sources)",
+      "exit": 0,
+      "log_sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb"
+    },
+    "python_tests": {
+      "command": "PYTHONPATH=tools python3 -m unittest test_selected_pool_freeze test_c03_backlog test_coverage_index (29 tests)",
+      "exit": 0,
+      "log_sha256": "601c46b476412d71af9502fbebf49d33010d2cedbcea1e4b1f02608a707b0380"
+    },
+    "replay_bytes": {
+      "command": "diff -rq on both pairs of projection and recording directories",
+      "exit": 0,
+      "log_sha256": "294a1b304700e0979a32f1db5105e20f69cc7798b30e8498387bffa82ca2db1b"
+    },
+    "runner_build": {
+      "command": "cargo build --locked --offline -j 3 -p mtg-runner --bin mtg-runner",
+      "exit": 0,
+      "log_sha256": "b4a2c416c368a4396df03e5ba7b3af891d59c00cfedc2754fdd1ef75646e2c7d"
+    },
+    "runner_cli": {
+      "command": "mtg-runner rules-verify RECORDING (each of 28 stock recordings)",
+      "exit": 0,
+      "log_sha256": "a4514d3c0bc35e1978fd6b98f778987f705012e2f12c8a726a0e44ac32e62637"
+    },
+    "runner_integrations": {
+      "command": "cargo test --locked --offline -j 3 -p mtg-runner --test gust --test bowmasters --test m09_card_copy --test m09_permanent_copy",
+      "log_sha256": "ea305f7ab59f8f0a242a2e694ffe32ea195187ba684b9fc3425013cc2ddd6035",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 19
+      }
+    },
+    "runner_repeat": {
+      "command": "cargo test --locked --offline -j 3 -p mtg-runner --lib hexing_squelcher",
+      "log_sha256": "189c4a7aa51f5bd6a0ebcd7442533a43c389f4d8ab221ec5289e69d54cc6f496",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 8
+      }
+    }
+  }
+}

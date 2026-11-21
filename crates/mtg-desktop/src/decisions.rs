@@ -1628,7 +1628,20 @@ impl Form {
             Prompt::Resolution(ResolutionPrompt::CastCardCopy(p)) => {
                 self.card_copy(ui, frame, p, &names)
             }
-            Prompt::Resolution(p) => self.resolution(ui, p, &names),
+            Prompt::Resolution(p) => {
+                if let ResolutionPrompt::PayLife { target, .. } = p {
+                    let protected = frame
+                        .game
+                        .as_ref()
+                        .is_some_and(|view| view.spell_is_uncounterable(*target));
+                    ui.heading(if protected {
+                        "This spell can't be countered"
+                    } else {
+                        "Pay to prevent the counter"
+                    });
+                }
+                self.resolution(ui, p, &names)
+            }
             Prompt::Turn(p) => self.turn(ui, p, &names),
         }
     }
@@ -2241,7 +2254,6 @@ impl Form {
             ResolutionPrompt::PayLife {
                 amount, can_pay, ..
             } => {
-                ui.heading("Pay to prevent the counter");
                 if let Some(intent) = submit(
                     ui,
                     &format!("Pay {amount} life"),

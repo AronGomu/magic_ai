@@ -1,0 +1,224 @@
+{
+  "a01_generated_block_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+  "affected_variant_copy_counts": {
+    "main": {
+      "0": 113,
+      "1": 12,
+      "2": 78,
+      "3": 19,
+      "4": 19
+    },
+    "sideboard": {
+      "0": 124,
+      "1": 6,
+      "2": 28,
+      "3": 82,
+      "4": 1
+    }
+  },
+  "affected_variant_count": 241,
+  "base_commit": "b8089c8ff394b6e2e4a3d43a5cf3c9c5d6ccf879",
+  "closest_affected_variants": {
+    "97363c373a6172936b0205465ca9f3aecb4334f6f8aa66635c1155e630fc00fb": {
+      "archetypes": [
+        "Izzet Delver"
+      ],
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing": [],
+      "play_accepted": false
+    }
+  },
+  "definition_complete_variants_before_after": [
+    118,
+    119
+  ],
+  "face": {
+    "cmc": 2.0,
+    "color_identity": [
+      "R"
+    ],
+    "colors": [
+      "R"
+    ],
+    "keywords": [
+      "Ward"
+    ],
+    "layout": "normal",
+    "mana_cost": "{1}{R}",
+    "name": "Hexing Squelcher",
+    "oracle_text": "This spell can't be countered.\nWard—Pay 2 life.\nSpells you control can't be countered.\nOther creatures you control have \"Ward—Pay 2 life.\"",
+    "power": "2",
+    "toughness": "2",
+    "type_line": "Creature — Goblin Sorcerer"
+  },
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/combat_family.rs": "e4837e8a8b9a309ef478fb5ae099c046ceddb4999078903e55c0e174fb3477b7",
+    "crates/mtg-cards/src/damage_family.rs": "c1f22731e66b8c9900cc8ed1f899e8c78ad3163970bd6c635a54c0fea21b2e4c",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "852116b59dafb031344056be897fe1fb29e5f78c6b6d8bd057f1c53a0fa13d0f",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "83624246383f43789fad72acdda43f3356d31e4c916f24222ef4ba8cbfd8e456",
+    "crates/mtg-cards/src/lib.rs": "9beb52f7a57d1553099f6f8a32fbf272b88b992cd38ff7fd448e3a83f983502a",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a733ece1043960689df7036b33b3b0747e42a119631b29e5345e19a7bbe7a7ba",
+    "crates/mtg-cards/src/tamiyo_family.rs": "98597544ce0386a28a1c0280f9a57d4472eab32c0a6cc4b9ee950a2f971264e6",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "tickets/parallel-implementation/selected/card-96c2d71e-0fc9-42aa-bc6b-6d0ae3f66f8b.md": "19c64b97d9b88a2086f136364db903f443bea7025bd361dee2cd1ada76645901"
+  },
+  "name": "Hexing Squelcher",
+  "oracle_id": "96c2d71e-0fc9-42aa-bc6b-6d0ae3f66f8b",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "38f6ad4fc05ce0e1ce9dd02c889ffdd199ef8f79e51edeaca2190315c725eeef",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/674960ce-ff33-4d5e-a24a-a4582b2e9809"
+  },
+  "paragraphs": [
+    {
+      "face": 0,
+      "oracle_text": "Other creatures you control have \"Ward—Pay 2 life.\"",
+      "paragraph_id": "d8f82787815318edd5e2c2b02d8dace8a6a2365e28b373f18d4f9ab02d6da02c"
+    },
+    {
+      "face": 0,
+      "oracle_text": "Spells you control can't be countered.",
+      "paragraph_id": "4670c84e04e9b1d7a8e0a18b307e1feec927f54afd41b8209b6f480459f259c6"
+    },
+    {
+      "face": 0,
+      "oracle_text": "This spell can't be countered.",
+      "paragraph_id": "b6e2dc81d5ef491281ca80e959b0e857bd22667bd5895015e01afef12d510f9c"
+    },
+    {
+      "face": 0,
+      "oracle_text": "Ward—Pay 2 life.",
+      "paragraph_id": "337c3703bebeaaa437fafd7a8d7807cb3d9b4d8260b1a01ac67f6aedc8239fd3"
+    }
+  ],
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "101.2": "a740a6798b9adcfd6a8678c6f7b9d9c3af2024a6cf1a6cbf8f8ec9fd75ede82d",
+    "113.6g": "2d269cfc4caf896c611cbae0b7ac0adda52ebd917691842b26e7c52ec7ae7602",
+    "113.7a": "6eafae30a8edc3e7edf339f3ddde24448548b1168c84306e00b01ad4028ffe3d",
+    "115.1a": "df411e629794d1c56c50f0bdf2cb6838844513f818e0ea444e1122a2568c4a9a",
+    "117.3b": "a21fd5f28fc19103832b1796b72dbf7f82ce31562a5af9769582927a2eae3377",
+    "118.12a": "e1f1edde0930af023c3366fc2861751ce18dae4be8671b2d3947730d8f3e9b00",
+    "119.4": "3ab79ef171a8f6bc7f7359885110a7ac1302c4872f88826cdb01ef65b3bcaa27",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "302.1": "8f1cb7e141db38134f5a18f36a56b9d70404b08087dece3d218d53f3f052d5e5",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2c": "2e68e453a443fd2bc4ac361f48a844d572a04ff0f7113b5c11220293e848bec4",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "601.2i": "483c59e2092745af49cee6e5aa79339b165456084f22b33164dd4a24f6caa596",
+    "603.2e": "e0f19d333df5b4b1d44f60ce8085b8478e568645709e8195c4dfdd043fd780f7",
+    "603.3a": "999ec08e8cd927aff2cda5d7b8d8a54b65d59d9975b670459dd6926b82a60eb9",
+    "603.3b": "81584e76d6cb11e4f87018ba5c6fc6b48a2351e003eae16d74a39745c909b22c",
+    "604.2": "b3a8b1f572fdab69174cb7484f73761d9f497af0f96271a41b45702352847dd4",
+    "611.3a": "987b63118f7f6cd61d8ab0284eb115ec3345449ca5409e561b3467ab50a0df14",
+    "611.3b": "1607ec73232b8652647581ed3cfcb6abfbd68793d3ad2c42d4f5bb06419f335a",
+    "613.11": "751278309d9710973daefe67a9d39b1b11df8041e989db9885a9018884cd6452",
+    "613.1b": "cf41cbcd56355ad378a62bf6150a560dd5f7d81031dde1761df3eed228c2959d",
+    "613.1d": "a35adc2c8389013ba540687337d2dacf287d5328957c3951a39964c09cb7bf03",
+    "613.1f": "5989d9ab6130f2aaebc881d62143c33697d5475e811b27946283769b49858044",
+    "613.7a": "909962b527136940f5d2ab9bbab9abf8d4765d29e65e4b1690bb5365b71799f2",
+    "613.8a": "4fac407290df14e154d6693ce764920a3fc62d7d5f90ef5dc3ef236ecf27fc75",
+    "613.8b": "c9c0519243b83ad1d144391e2d2c885e332e178569f032b86ad5097f0a144442",
+    "701.6a": "c3142ba4935a36de94b31ae34bc1ac09ce9ef8c4f0f0e7f51076dfa29ce9737d",
+    "702.21a": "90a69da9509895f791e5f43677d89ee9f21aa2d91644ed944af10885e0bdd538",
+    "704.5a": "c7194366d1f4f3ea1c396cd4d1699458364938d44a56dcee8600fa009fde87cf",
+    "707.2": "c987f80ee4a530ad8d26a002f7ad3b50991761d44af4839b71339569d8211f24"
+  },
+  "selected_definitions_before_after": [
+    107,
+    108
+  ],
+  "selected_identities": 745,
+  "smallest_remaining_gap_in_affected_variants": 0,
+  "variant_counts_by_missing_identities_before_after": [
+    {
+      "0": 118,
+      "1": 7,
+      "2": 4,
+      "4": 2,
+      "5": 2,
+      "6": 22,
+      "7": 85,
+      "8": 97,
+      "9": 93,
+      "10": 80,
+      "11": 112,
+      "12": 105,
+      "13": 94,
+      "14": 74,
+      "15": 72,
+      "16": 61,
+      "17": 59,
+      "18": 23,
+      "19": 32,
+      "20": 39,
+      "21": 38,
+      "22": 47,
+      "23": 78,
+      "24": 101,
+      "25": 80,
+      "26": 39,
+      "27": 21,
+      "28": 7,
+      "29": 1,
+      "31": 1,
+      "56": 1
+    },
+    {
+      "0": 119,
+      "1": 6,
+      "2": 4,
+      "4": 2,
+      "5": 2,
+      "6": 22,
+      "7": 86,
+      "8": 106,
+      "9": 99,
+      "10": 89,
+      "11": 113,
+      "12": 97,
+      "13": 101,
+      "14": 79,
+      "15": 68,
+      "16": 56,
+      "17": 42,
+      "18": 29,
+      "19": 38,
+      "20": 30,
+      "21": 31,
+      "22": 48,
+      "23": 78,
+      "24": 101,
+      "25": 80,
+      "26": 38,
+      "27": 22,
+      "28": 6,
+      "29": 1,
+      "31": 1,
+      "56": 1
+    }
+  ]
+}

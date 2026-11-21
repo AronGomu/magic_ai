@@ -1,0 +1,10 @@
+[
+  {"name": "printed-counter", "spell": "Hexing Squelcher", "counter": true, "resolves": true},
+  {"name": "controlled-spell", "caster_board": ["Hexing Squelcher"], "counter": true, "resolves": true},
+  {"name": "opponent-spell", "opponent_board": ["Hexing Squelcher"], "counter": true, "resolves": false},
+  {"name": "printed-ward-decline", "opponent_board": ["Hexing Squelcher"], "target": "Hexing Squelcher", "pay": [false], "resolves": false},
+  {"name": "granted-ward-pay", "opponent_board": ["Hexing Squelcher", "Grizzly Bears"], "target": "Grizzly Bears", "pay": [true], "resolves": true},
+  {"name": "two-wards-one-payment", "opponent_board": ["Hexing Squelcher", "Hexing Squelcher", "Grizzly Bears"], "target": "Grizzly Bears", "pay": [true, false], "resolves": false},
+  {"name": "protected-ward-decline", "caster_board": ["Hexing Squelcher"], "opponent_board": ["Hexing Squelcher"], "target": "Hexing Squelcher", "pay": [false], "resolves": true},
+  {"name": "friendly-target", "caster_board": ["Hexing Squelcher", "Grizzly Bears"], "target": "Grizzly Bears", "friendly": true, "resolves": true}
+]

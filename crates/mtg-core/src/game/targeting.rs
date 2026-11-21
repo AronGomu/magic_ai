@@ -199,7 +199,7 @@ pub(super) fn permits(defs: &Definitions, s: &Snapshot, source: &Source, target:
     let Some(controller) = controller(s, target) else {
         return true;
     };
-    let mut active = restrictions(defs, s, target);
+    let mut active = restrictions(defs, s, target, None);
     matching_protections(active.clone(), &source.qualities)
         .next()
         .is_none()
@@ -220,10 +220,15 @@ fn restrictions<'a>(
     defs: &'a Definitions,
     s: &'a Snapshot,
     target: Target,
+    printed_abilities: Option<bool>,
 ) -> impl Iterator<Item = &'a TargetingRestriction> + Clone {
     let current = controller(s, target).is_some();
     let printed = match target {
-        Target::Object(id) if current && continuous::printed_abilities(defs, &s.state, id) => {
+        Target::Object(id)
+            if current
+                && printed_abilities
+                    .unwrap_or_else(|| continuous::printed_abilities(defs, &s.state, id)) =>
+        {
             defs.targeting_restrictions(&s.state.objects[&id].card)
         }
         Target::Object(_) => &[],
@@ -243,7 +248,7 @@ pub(super) fn protections<'a>(
     target: Target,
     source: &'a SourceQualities,
 ) -> impl Iterator<Item = ()> {
-    matching_protections(restrictions(defs, s, target), source)
+    matching_protections(restrictions(defs, s, target, None), source)
 }
 
 fn matching_protections<'a>(
@@ -287,23 +292,38 @@ pub(super) fn wards(
     targets: impl IntoIterator<Item = Target>,
 ) -> Vec<Ward> {
     let mut seen = BTreeSet::new();
+    let mut sources = targets
+        .into_iter()
+        .filter_map(|target| {
+            let Target::Object(source) = target else {
+                return None;
+            };
+            (seen.insert(source) && controller(s, target) == Some(actor.opponent()))
+                .then_some(source)
+        })
+        .peekable();
+    let characteristics =
+        (sources.peek().is_some() && continuous::active(defs, &s.state)).then(|| {
+            continuous::evaluate_state(defs, &s.state)
+                .expect("validated persisted continuous effects")
+        });
     let mut wards = Vec::new();
-    for target in targets {
-        let Target::Object(source) = target else {
-            continue;
-        };
-        if !seen.insert(source) || controller(s, target) != Some(actor.opponent()) {
-            continue;
-        }
-        for restriction in restrictions(defs, s, target) {
-            if let Some(cost) = restriction.ward_cost() {
-                wards.push(Ward {
-                    source,
-                    source_card: s.state.objects[&source].card.clone(),
-                    controller: actor.opponent(),
-                    cost,
-                });
-            }
+    for source in sources {
+        let current = characteristics.as_ref().map(|values| &values[&source]);
+        let printed = current.map(|value| value.abilities.contains("printed"));
+        let granted = current
+            .into_iter()
+            .flat_map(|value| value.granted_wards.iter().copied());
+        for cost in restrictions(defs, s, Target::Object(source), printed)
+            .filter_map(TargetingRestriction::ward_cost)
+            .chain(granted)
+        {
+            wards.push(Ward {
+                source,
+                source_card: s.state.objects[&source].card.clone(),
+                controller: actor.opponent(),
+                cost,
+            });
         }
     }
     wards
@@ -373,22 +393,39 @@ pub(super) fn grant(
         }
     }
 }
-pub(super) fn visible(defs: &Definitions, s: &Snapshot) -> Vec<TargetingGrant> {
+pub(super) fn visible(
+    defs: &Definitions,
+    s: &Snapshot,
+    characteristics: &BTreeMap<ObjectId, layers::Characteristics>,
+) -> Vec<TargetingGrant> {
     let mut result: Vec<_> = s
         .targeting_grants
         .iter()
         .filter(|g| controller(s, g.target).is_some())
         .cloned()
         .collect();
-    for o in s.state.objects.values().filter(|o| {
-        o.zone == Zone::Battlefield && continuous::printed_abilities(defs, &s.state, o.id)
-    }) {
+    for (id, value) in characteristics
+        .iter()
+        .filter(|(_, value)| value.zone == Zone::Battlefield)
+    {
+        let printed = if value.abilities.contains("printed") {
+            defs.targeting_restrictions(&s.state.objects[id].card)
+        } else {
+            &[]
+        };
         result.extend(
-            defs.targeting_restrictions(&o.card)
+            printed
                 .iter()
                 .cloned()
+                .chain(
+                    value
+                        .granted_wards
+                        .iter()
+                        .copied()
+                        .map(TargetingRestriction::WardWithCost),
+                )
                 .map(|restriction| TargetingGrant {
-                    target: Target::Object(o.id),
+                    target: Target::Object(*id),
                     restriction,
                 }),
         );

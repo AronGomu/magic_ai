@@ -17,24 +17,60 @@ pub(super) fn spell_cast(s: &mut Snapshot, actor: Player, spell: ObjectId) {
     }
 }
 
-pub(super) fn protected_spells(s: &Snapshot) -> BTreeSet<ObjectId> {
+pub(super) fn protected_spells(defs: &Definitions, s: &Snapshot) -> BTreeSet<ObjectId> {
     s.stack
         .iter()
-        .filter(|spell| protected(s, spell.object))
+        .filter(|spell| !spell.kind.is_ability() && individually_protected(defs, s, spell.object))
         .map(|spell| spell.object)
         .collect()
 }
 
-fn protected(s: &Snapshot, spell: ObjectId) -> bool {
-    s.state
-        .objects
-        .get(&spell)
-        .is_some_and(|object| object.spell_uncounterable)
+fn individually_protected(defs: &Definitions, s: &Snapshot, spell: ObjectId) -> bool {
+    s.state.objects.get(&spell).is_some_and(|object| {
+        object.spell_uncounterable
+            || (s
+                .state
+                .faces(object)
+                .definition(defs)
+                .static_abilities()
+                .is_some_and(|abilities| {
+                    abilities.contains(&StaticAbility::ThisSpellCantBeCountered)
+                })
+                && continuous::printed_abilities(defs, &s.state, spell))
+    })
 }
 
-pub(super) fn permits(s: &Snapshot, spell: &Spell) -> bool {
+fn protected_controllers<'a>(
+    defs: &'a Definitions,
+    s: &'a Snapshot,
+) -> impl Iterator<Item = Player> + 'a {
+    s.state.objects.values().filter_map(move |source| {
+        (source.zone == Zone::Battlefield
+            && s.state
+                .faces(source)
+                .definition(defs)
+                .static_abilities()
+                .is_some_and(|abilities| {
+                    abilities.contains(&StaticAbility::SpellsYouControlCantBeCountered)
+                })
+            && continuous::printed_abilities(defs, &s.state, source.id))
+        .then_some(source.controller)
+    })
+}
+
+pub(super) fn protected_players(defs: &Definitions, s: &Snapshot) -> BTreeSet<Player> {
+    s.uncounterable_players
+        .iter()
+        .copied()
+        .chain(protected_controllers(defs, s))
+        .collect()
+}
+
+pub(super) fn permits(defs: &Definitions, s: &Snapshot, spell: &Spell) -> bool {
     spell.kind.is_ability()
-        || !(s.uncounterable_players.contains(&spell.controller) || protected(s, spell.object))
+        || !(s.uncounterable_players.contains(&spell.controller)
+            || individually_protected(defs, s, spell.object)
+            || protected_controllers(defs, s).any(|player| player == spell.controller))
 }
 
 #[cfg(test)]

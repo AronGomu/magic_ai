@@ -342,11 +342,15 @@ impl TurnPolicy {
                 }
             }
             ResolutionPrompt::PayLife {
-                amount, can_pay, ..
+                target,
+                amount,
+                can_pay,
+                ..
             } => {
                 budget.spend(1)?;
                 ResolutionChoice::PayLife {
                     pay: *can_pay
+                        && !view.spell_is_uncounterable(*target)
                         && (*amount == 0
                             || view.state.life[view.state.actor.index()] > i32::from(*amount)),
                 }
@@ -380,11 +384,8 @@ impl TurnPolicy {
             ResolutionPrompt::MayRevealTopToCounterSpell { spell, .. } => {
                 budget.spend(1)?;
                 ResolutionChoice::RevealTop {
-                    reveal: !view.uncounterable_spells.contains(spell)
-                        && view.stack.iter().any(|item| {
-                            item.object == *spell
-                                && !view.uncounterable_players.contains(&item.controller)
-                        }),
+                    reveal: view.stack.iter().any(|item| item.object == *spell)
+                        && !view.spell_is_uncounterable(*spell),
                 }
             }
             ResolutionPrompt::MaySearchLand { actor } => {

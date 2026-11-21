@@ -17,6 +17,9 @@ pub struct Characteristics {
     pub colors: BTreeSet<Color>,
     /// Stable ability identities; removing an ability removes its source guard.
     pub abilities: BTreeSet<String>,
+    /// Each grant is a separate triggered ability, even when two costs match.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub granted_wards: Vec<WardCost>,
     pub stats: Option<(i32, i32)>,
 }
 impl Characteristics {
@@ -75,6 +78,7 @@ pub enum Change {
     AddColors(BTreeSet<Color>),
     RemoveAbilities,
     Ability(String),
+    GrantWard(WardCost),
     BaseStats(i32, i32),
     ModifyStats(i16, i16),
     SwitchStats,
@@ -92,7 +96,7 @@ impl Change {
             | Self::Subtypes { .. }
             | Self::SetBasicLandTypes(_) => Layer::Type,
             Self::Colors(_) | Self::AddColors(_) => Layer::Color,
-            Self::RemoveAbilities | Self::Ability(_) => Layer::Ability,
+            Self::RemoveAbilities | Self::Ability(_) | Self::GrantWard(_) => Layer::Ability,
             Self::BaseStats(..) => Layer::BaseStats,
             Self::ModifyStats(..) => Layer::ModifyStats,
             Self::SwitchStats => Layer::SwitchStats,
@@ -151,10 +155,14 @@ impl Change {
             }
             Self::Colors(c) => value.colors.clone_from(c),
             Self::AddColors(c) => value.colors.extend(c),
-            Self::RemoveAbilities => value.abilities.clear(),
+            Self::RemoveAbilities => {
+                value.abilities.clear();
+                value.granted_wards.clear();
+            }
             Self::Ability(a) => {
                 value.abilities.insert(a.clone());
             }
+            Self::GrantWard(cost) => value.granted_wards.push(*cost),
             Self::BaseStats(p, t) => value.stats = Some((*p, *t)),
             Self::ModifyStats(p, t) => {
                 if let Some(stats) = &mut value.stats {
@@ -188,6 +196,7 @@ pub enum Affected {
     },
     Object(ObjectId),
     CreaturesControlledBySource,
+    OtherCreaturesControlledBySource,
     NonbasicLands,
     Type(CardType),
     AllObjects,
@@ -393,10 +402,13 @@ fn plan(
                 }
                 Affected::Type(t) => v.types.contains(t),
                 Affected::NonbasicLands => v.zone == Zone::Battlefield && v.is_nonbasic_land(),
-                Affected::CreaturesControlledBySource => {
+                Affected::CreaturesControlledBySource
+                | Affected::OtherCreaturesControlledBySource => {
                     v.zone == Zone::Battlefield
                         && Some(v.controller) == source_controller
                         && v.types.contains(&CardType::Creature)
+                        && (c.affected != Affected::OtherCreaturesControlledBySource
+                            || c.source.as_ref().is_some_and(|(source, _)| source != *id))
                 }
             })
             .map(|(id, _)| *id)
@@ -471,6 +483,7 @@ mod tests {
                 subtypes: Default::default(),
                 colors: [Color::White].into(),
                 abilities: ["animate".into()].into(),
+                granted_wards: vec![],
                 stats: None,
             },
         )]

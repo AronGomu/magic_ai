@@ -93,6 +93,44 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 }],
             },
         );
+        let ward = WardCost::Life(2);
+        let squelcher = "Hexing Squelcher";
+        defs.insert(
+            squelcher.into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 2,
+                    toughness: 2,
+                },
+                keywords: Default::default(),
+                abilities: CreatureAbilities {
+                    static_abilities: [
+                        StaticAbility::ThisSpellCantBeCountered,
+                        StaticAbility::SpellsYouControlCantBeCountered,
+                    ]
+                    .into(),
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes(squelcher, ["Goblin".into(), "Sorcerer".into()])
+            .expect("valid creature subtypes");
+        defs.set_targeting_restrictions(squelcher, vec![TargetingRestriction::WardWithCost(ward)])
+            .expect("valid creature ward");
+        defs.set_continuous_effects(
+            squelcher,
+            vec![StaticEffect {
+                selection: Selection::OtherCreaturesYouControl,
+                changes: vec![Change::GrantWard(ward)],
+            }],
+        )
+        .expect("valid ward grant");
         defs.insert(
             "Sink into Stupor".into(),
             Definition::TargetedSpell {

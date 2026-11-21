@@ -1,0 +1,1038 @@
+{
+  "agreement_count": 32,
+  "fixture_sha256": "3f8b0944d07acf15bd985b332b7e455f60df5e122763d34e1c83df1cd51cbd76",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "controlled-spell-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "5456f1d3908a84eed6e3f34b50dcdbd48b6b2da1bee5c210f873e3163eed8386",
+        "rust": "8c85eb34c1270e47c421d571d6b76a9a301aee91297bcc1aafc3f69dc75d9dc6",
+        "xmage": "a42be4aa562fa7e749f01a9d975548e7e439350542b8fbf1141c6cb8766dd881"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_counter": {
+          "battlefield": [
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "lands_tapped": 1,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "stack_size": 1,
+          "target": "opponent",
+          "ward_triggers": 0
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Lightning Bolt"
+            ],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            20,
+            17
+          ],
+          "stack_size": 0
+        },
+        "initial_wards": 0,
+        "payments": []
+      }
+    },
+    "controlled-spell-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "5456f1d3908a84eed6e3f34b50dcdbd48b6b2da1bee5c210f873e3163eed8386",
+        "rust": "8c85eb34c1270e47c421d571d6b76a9a301aee91297bcc1aafc3f69dc75d9dc6",
+        "xmage": "a42be4aa562fa7e749f01a9d975548e7e439350542b8fbf1141c6cb8766dd881"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_counter": {
+          "battlefield": [
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "lands_tapped": 1,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "stack_size": 1,
+          "target": "opponent",
+          "ward_triggers": 0
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Lightning Bolt"
+            ],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            20,
+            17
+          ],
+          "stack_size": 0
+        },
+        "initial_wards": 0,
+        "payments": []
+      }
+    },
+    "friendly-target-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "51dae437d10cc9aba6a3058bb6afd548b22e8b3b2807b8df9f0204f4def8de8a",
+        "rust": "d5d9d76ffa498d5ed97640ef8171d7142cada74f81591eccf0491e0f0109c5fe",
+        "xmage": "426264efa3943180ecdc97832bd6dc1e6baa09f9bde805922e59a22675c63dcc"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "lands_tapped": 1,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "stack_size": 1,
+          "target": "Grizzly Bears",
+          "ward_triggers": 0
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "initial_wards": 1,
+        "payments": []
+      }
+    },
+    "friendly-target-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "51dae437d10cc9aba6a3058bb6afd548b22e8b3b2807b8df9f0204f4def8de8a",
+        "rust": "d5d9d76ffa498d5ed97640ef8171d7142cada74f81591eccf0491e0f0109c5fe",
+        "xmage": "426264efa3943180ecdc97832bd6dc1e6baa09f9bde805922e59a22675c63dcc"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "lands_tapped": 1,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "stack_size": 1,
+          "target": "Grizzly Bears",
+          "ward_triggers": 0
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "initial_wards": 1,
+        "payments": []
+      }
+    },
+    "granted-ward-pay-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "8ba213d648dfc3ce56275b13edefadcf19425c23cbe3725499525d869fa4588f",
+        "rust": "86816c438312fa7fe06b097c0f53f9415544c0d752f128cd804d6cd638b98cfe",
+        "xmage": "76bc14d205c90571a560f764979ed88eaa6d92cd0758a60ed5b46fefd84529ee"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "lands_tapped": 1,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "stack_size": 2,
+          "target": "Grizzly Bears",
+          "ward_triggers": 1
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Lightning Bolt"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "life": [
+            18,
+            20
+          ],
+          "stack_size": 0
+        },
+        "initial_wards": 1,
+        "payments": [
+          {
+            "amount": 2,
+            "payer_life_after": 18,
+            "payer_life_before": 20,
+            "spell_on_stack": true,
+            "stack_size": 1
+          }
+        ]
+      }
+    },
+    "granted-ward-pay-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "8ba213d648dfc3ce56275b13edefadcf19425c23cbe3725499525d869fa4588f",
+        "rust": "86816c438312fa7fe06b097c0f53f9415544c0d752f128cd804d6cd638b98cfe",
+        "xmage": "76bc14d205c90571a560f764979ed88eaa6d92cd0758a60ed5b46fefd84529ee"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "lands_tapped": 1,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "stack_size": 2,
+          "target": "Grizzly Bears",
+          "ward_triggers": 1
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Lightning Bolt"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "life": [
+            18,
+            20
+          ],
+          "stack_size": 0
+        },
+        "initial_wards": 1,
+        "payments": [
+          {
+            "amount": 2,
+            "payer_life_after": 18,
+            "payer_life_before": 20,
+            "spell_on_stack": true,
+            "stack_size": 1
+          }
+        ]
+      }
+    },
+    "opponent-spell-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "da82d6696e03c08b4e9a04c67116325b51765116523c5a0bc8a0783e329f304e",
+        "rust": "7864ece6825700107f61fb1b7e37a5c5bb94a2ed9c50aa6be593abde8ecf11b9",
+        "xmage": "2e1e549f877e61eebb5fbe30741695aa7ea0a0be7315c8ca40fd8d0b4b6f83b1"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_counter": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Lightning Bolt"
+            ],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "cast": {
+          "lands_tapped": 1,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "stack_size": 1,
+          "target": "opponent",
+          "ward_triggers": 0
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Lightning Bolt"
+            ],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "initial_wards": 0,
+        "payments": []
+      }
+    },
+    "opponent-spell-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "da82d6696e03c08b4e9a04c67116325b51765116523c5a0bc8a0783e329f304e",
+        "rust": "7864ece6825700107f61fb1b7e37a5c5bb94a2ed9c50aa6be593abde8ecf11b9",
+        "xmage": "2e1e549f877e61eebb5fbe30741695aa7ea0a0be7315c8ca40fd8d0b4b6f83b1"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_counter": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Lightning Bolt"
+            ],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "cast": {
+          "lands_tapped": 1,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "stack_size": 1,
+          "target": "opponent",
+          "ward_triggers": 0
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Lightning Bolt"
+            ],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "initial_wards": 0,
+        "payments": []
+      }
+    },
+    "printed-counter-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "868a8d088e88fecf82d4b7cb4ec2f19ed30eaa2a65be10e946f37aa7a24619b4",
+        "rust": "99c0c9d3cd49ae92b1e3b5198f277ed63e73533c39c6e39a00c94ce793231b3b",
+        "xmage": "66648e6771d852b98aafe8059210f02cd6f42901f4cbd893df8a43dde8e8a5f9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_counter": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "lands_tapped": 2,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "name": "Hexing Squelcher",
+          "stack_size": 1,
+          "target": null,
+          "ward_triggers": 0
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "initial_wards": 0,
+        "payments": []
+      }
+    },
+    "printed-counter-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "868a8d088e88fecf82d4b7cb4ec2f19ed30eaa2a65be10e946f37aa7a24619b4",
+        "rust": "99c0c9d3cd49ae92b1e3b5198f277ed63e73533c39c6e39a00c94ce793231b3b",
+        "xmage": "66648e6771d852b98aafe8059210f02cd6f42901f4cbd893df8a43dde8e8a5f9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_counter": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "lands_tapped": 2,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "name": "Hexing Squelcher",
+          "stack_size": 1,
+          "target": null,
+          "ward_triggers": 0
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "initial_wards": 0,
+        "payments": []
+      }
+    },
+    "printed-ward-decline-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "c7e1f7fcb69d1162bb18392714c280af14131c9004aeb0f9941324b78d8c2f1a",
+        "rust": "1c39c74db6c175d86f7ffe731eba979439fc47ab132f89520e20ab740f3b3b91",
+        "xmage": "8593136ed9af217466b7f51de7c2aeaa84be0ffc56569fc3ab4e413ef33c9711"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "lands_tapped": 1,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "stack_size": 2,
+          "target": "Hexing Squelcher",
+          "ward_triggers": 1
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Lightning Bolt"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "initial_wards": 1,
+        "payments": [
+          {
+            "amount": 2,
+            "payer_life_after": 20,
+            "payer_life_before": 20,
+            "spell_on_stack": false,
+            "stack_size": 0
+          }
+        ]
+      }
+    },
+    "printed-ward-decline-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "c7e1f7fcb69d1162bb18392714c280af14131c9004aeb0f9941324b78d8c2f1a",
+        "rust": "1c39c74db6c175d86f7ffe731eba979439fc47ab132f89520e20ab740f3b3b91",
+        "xmage": "8593136ed9af217466b7f51de7c2aeaa84be0ffc56569fc3ab4e413ef33c9711"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "lands_tapped": 1,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "stack_size": 2,
+          "target": "Hexing Squelcher",
+          "ward_triggers": 1
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Lightning Bolt"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "initial_wards": 1,
+        "payments": [
+          {
+            "amount": 2,
+            "payer_life_after": 20,
+            "payer_life_before": 20,
+            "spell_on_stack": false,
+            "stack_size": 0
+          }
+        ]
+      }
+    },
+    "protected-ward-decline-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "873749886ed7be1804afd015acf63bfdeda5565719ed9e27f8de1ea78e9ff8e0",
+        "rust": "ebbec88a0eaad0ad321562bdd98896071dd9cbaa96d2f08183b084eccd8aa2e7",
+        "xmage": "3ec2fcd9e5a82c26b9d01f34c2d5dcdb037a99a6791446a661913d0f10873083"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "lands_tapped": 1,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "stack_size": 2,
+          "target": "Hexing Squelcher",
+          "ward_triggers": 1
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Lightning Bolt"
+            ],
+            [
+              "Hexing Squelcher"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "initial_wards": 1,
+        "payments": [
+          {
+            "amount": 2,
+            "payer_life_after": 20,
+            "payer_life_before": 20,
+            "spell_on_stack": true,
+            "stack_size": 1
+          }
+        ]
+      }
+    },
+    "protected-ward-decline-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "873749886ed7be1804afd015acf63bfdeda5565719ed9e27f8de1ea78e9ff8e0",
+        "rust": "ebbec88a0eaad0ad321562bdd98896071dd9cbaa96d2f08183b084eccd8aa2e7",
+        "xmage": "3ec2fcd9e5a82c26b9d01f34c2d5dcdb037a99a6791446a661913d0f10873083"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "lands_tapped": 1,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "stack_size": 2,
+          "target": "Hexing Squelcher",
+          "ward_triggers": 1
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Hexing Squelcher",
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Lightning Bolt"
+            ],
+            [
+              "Hexing Squelcher"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "initial_wards": 1,
+        "payments": [
+          {
+            "amount": 2,
+            "payer_life_after": 20,
+            "payer_life_before": 20,
+            "spell_on_stack": true,
+            "stack_size": 1
+          }
+        ]
+      }
+    },
+    "two-wards-one-payment-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "2f27d39fef747f2fe9161a6c00dcac151fb0d414636bb07a93b00f1ab81f1f8e",
+        "rust": "5b480d2dd24775c256cd93add435769f3665e63d4c5125855b6deaef142795a1",
+        "xmage": "8db8a4064124933d81dec6bd3a4467f1c55f2dc3395e31b02bd511ec85d3f85a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "lands_tapped": 1,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "stack_size": 3,
+          "target": "Grizzly Bears",
+          "ward_triggers": 2
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Grizzly Bears",
+              "Hexing Squelcher",
+              "Hexing Squelcher",
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Lightning Bolt"
+            ],
+            []
+          ],
+          "life": [
+            18,
+            20
+          ],
+          "stack_size": 0
+        },
+        "initial_wards": 2,
+        "payments": [
+          {
+            "amount": 2,
+            "payer_life_after": 18,
+            "payer_life_before": 20,
+            "spell_on_stack": true,
+            "stack_size": 2
+          },
+          {
+            "amount": 2,
+            "payer_life_after": 18,
+            "payer_life_before": 18,
+            "spell_on_stack": false,
+            "stack_size": 0
+          }
+        ]
+      }
+    },
+    "two-wards-one-payment-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "2f27d39fef747f2fe9161a6c00dcac151fb0d414636bb07a93b00f1ab81f1f8e",
+        "rust": "5b480d2dd24775c256cd93add435769f3665e63d4c5125855b6deaef142795a1",
+        "xmage": "8db8a4064124933d81dec6bd3a4467f1c55f2dc3395e31b02bd511ec85d3f85a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "lands_tapped": 1,
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "stack_size": 3,
+          "target": "Grizzly Bears",
+          "ward_triggers": 2
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain"
+            ],
+            [
+              "Grizzly Bears",
+              "Hexing Squelcher",
+              "Hexing Squelcher",
+              "Island",
+              "Island"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Lightning Bolt"
+            ],
+            []
+          ],
+          "life": [
+            18,
+            20
+          ],
+          "stack_size": 0
+        },
+        "initial_wards": 2,
+        "payments": [
+          {
+            "amount": 2,
+            "payer_life_after": 18,
+            "payer_life_before": 20,
+            "spell_on_stack": true,
+            "stack_size": 2
+          },
+          {
+            "amount": 2,
+            "payer_life_after": 18,
+            "payer_life_before": 18,
+            "spell_on_stack": false,
+            "stack_size": 0
+          }
+        ]
+      }
+    }
+  }
+}
