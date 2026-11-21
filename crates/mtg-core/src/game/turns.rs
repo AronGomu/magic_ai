@@ -578,35 +578,51 @@ pub(super) fn sorcery_timing(s: &Snapshot, actor: Player) -> bool {
             t.pending.is_none() && matches!(t.step, Step::PrecombatMain | Step::PostcombatMain)
         })
 }
-pub(super) fn can_play_land(s: &Snapshot, actor: Player) -> bool {
+fn can_play_land(s: &Snapshot, actor: Player) -> bool {
     sorcery_timing(s, actor) && s.turn.as_ref().is_some_and(|t| t.lands_played == 0)
 }
+
+pub(super) fn land_face_for_play<'a>(
+    defs: &'a Definitions,
+    s: &Snapshot,
+    actor: Player,
+    object: &'a crate::Object,
+) -> Result<&'a str, Error> {
+    if !can_play_land(s, actor) {
+        return Err(Error::Timing);
+    }
+    if !object.is_card() || !permissions::has_play_origin(s, actor, object) {
+        return Err(Error::IllegalObject);
+    }
+    let def = &defs[&object.card];
+    if matches!(def, Definition::ModalLandFace { .. }) {
+        return Err(Error::IllegalObject);
+    }
+    if matches!(def, Definition::BasicLand { .. }) || def.is_nonbasic_land() {
+        return Ok(&object.card);
+    }
+    defs.modal_land_face(&object.card)
+        .ok_or(Error::IllegalObject)
+}
+
 pub(super) fn play_land(
     defs: &Definitions,
     s: &mut Snapshot,
     actor: Player,
     id: ObjectId,
 ) -> Result<(), Error> {
-    if !can_play_land(s, actor) {
-        return Err(Error::Timing);
-    }
     let object = s.state.objects.get(&id).ok_or(Error::Object)?;
-    if !permissions::has_play_origin(s, actor, object)
-        || !matches!(
-            defs[&object.card],
-            Definition::BasicLand { .. }
-                | Definition::ManaLand { .. }
-                | Definition::UtilityLand { .. }
-                | Definition::TypedLand { .. }
-                | Definition::TriggeredLand { .. }
-                | Definition::FetchLand { .. }
-                | Definition::ActivatedLand { .. }
-        )
-    {
-        return Err(Error::IllegalObject);
+    let face = land_face_for_play(defs, s, actor, object)?;
+    if face == object.card {
+        s.state.objects.get_mut(&id).unwrap().controller = actor;
+        triggers::enter_battlefield(defs, s, id)?.ok_or(Error::IllegalObject)?;
+    } else {
+        entries::enter_played_face(
+            defs,
+            s,
+            entries::Entry::new(Some(id), face.into(), object.owner, actor),
+        )?;
     }
-    s.state.objects.get_mut(&id).unwrap().controller = actor;
-    triggers::enter_battlefield(defs, s, id)?.ok_or(Error::IllegalObject)?;
     s.turn.as_mut().unwrap().lands_played += 1;
     s.passes = 0;
     Ok(())

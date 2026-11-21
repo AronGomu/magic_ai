@@ -73,6 +73,34 @@ impl Definitions {
         })
     }
 
+    pub(super) fn invalid_modal_land_face(&self) -> Option<&str> {
+        let mut fronts = BTreeSet::new();
+        self.cards.iter().find_map(|(name, def)| {
+            let Definition::ModalLandFace { front_face, .. } = def else {
+                return None;
+            };
+            (!matches!(
+                self.cards.get(front_face),
+                Some(Definition::TargetedSpell { .. } | Definition::Spell { .. })
+            ) || self.is_adventure_spell(front_face)
+                || !fronts.insert(front_face))
+            .then_some(name.as_str())
+        })
+    }
+
+    pub(super) fn modal_land_face(&self, front: &str) -> Option<&str> {
+        if !matches!(
+            self.cards.get(front),
+            Some(Definition::TargetedSpell { .. } | Definition::Spell { .. })
+        ) {
+            return None;
+        }
+        self.cards.iter().find_map(|(name, def)| {
+            matches!(def, Definition::ModalLandFace { front_face, .. } if front_face == front)
+                .then_some(name.as_str())
+        })
+    }
+
     /// Select the back face from the physical card, after copy values are gone.
     pub(super) fn transformed_back_face(&self, front: &str) -> Option<&str> {
         if let Definition::Siege { back_face, .. } = &self[front] {

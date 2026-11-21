@@ -40,10 +40,12 @@ impl ObjectFaces<'_> {
     }
 
     /// Mana value from the face and its copiable values, before a stack X choice.
-    /// CR 202.3b and 712.6. An actual back face borrows the front's value,
-    /// while a permanent copying a back face has no mana value contribution.
+    /// CR 202.3b and 712.6. A nonmodal back face borrows the front's value.
+    /// A land face of a modal card uses its own value.
     pub fn mana_value(self, defs: &Definitions) -> u32 {
-        if self.effective_back_face() {
+        if self.effective_back_face()
+            && !matches!(self.definition(defs), Definition::ModalLandFace { .. })
+        {
             if self.copies_back_face {
                 0
             } else {
@@ -289,6 +291,7 @@ impl Definition {
         matches!(
             self,
             Self::ManaLand { .. }
+                | Self::ModalLandFace { .. }
                 | Self::UtilityLand { .. }
                 | Self::TypedLand { .. }
                 | Self::TriggeredLand { .. }
@@ -396,6 +399,7 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
         | Definition::Artifact { .. } => [CardType::Artifact].into(),
         Definition::BasicLand { .. }
         | Definition::ManaLand { .. }
+        | Definition::ModalLandFace { .. }
         | Definition::UtilityLand { .. }
         | Definition::TypedLand { .. }
         | Definition::TriggeredLand { .. }

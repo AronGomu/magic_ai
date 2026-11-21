@@ -24,6 +24,8 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Null Rod",
         "Obstinate Familiar",
         "Pithing Needle",
+        "Sink into Stupor",
+        "Soporific Springs",
         "Preordain",
         "Petty Theft",
         "Prismari Charm",

@@ -1,0 +1,85 @@
+[
+  {
+    "name": "return-spell",
+    "actor": [
+      {"card": "Sink into Stupor", "zone": "Hand"},
+      {"card": "Island", "zone": "Battlefield", "count": 3},
+      {"card": "Grizzly Bears", "zone": "Battlefield"}
+    ],
+    "opponent": [
+      {"card": "Sink into Stupor", "zone": "Hand"},
+      {"card": "Island", "zone": "Battlefield", "count": 3}
+    ]
+  },
+  {
+    "name": "return-copy",
+    "actor": [
+      {"card": "Sink into Stupor", "zone": "Hand"},
+      {"card": "Island", "zone": "Battlefield", "count": 3}
+    ],
+    "opponent": [
+      {"card": "Lightning Bolt", "zone": "Hand"},
+      {"card": "Twincast", "zone": "Hand"},
+      {"card": "Mountain", "zone": "Battlefield"},
+      {"card": "Island", "zone": "Battlefield", "count": 2}
+    ]
+  },
+  {
+    "name": "return-owned",
+    "actor": [
+      {"card": "Sink into Stupor", "zone": "Hand"},
+      {"card": "Island", "zone": "Battlefield", "count": 3},
+      {"card": "Grizzly Bears", "zone": "Battlefield"}
+    ],
+    "opponent": [
+      {"card": "Invoke the Winds", "zone": "Hand"},
+      {"card": "Island", "zone": "Battlefield", "count": 5}
+    ]
+  },
+  {
+    "name": "target-departs",
+    "actor": [
+      {"card": "Sink into Stupor", "zone": "Hand"},
+      {"card": "Island", "zone": "Battlefield", "count": 3}
+    ],
+    "opponent": [
+      {"card": "Lightning Bolt", "zone": "Hand"},
+      {"card": "Mountain", "zone": "Battlefield"},
+      {"card": "Grizzly Bears", "zone": "Battlefield"}
+    ]
+  },
+  {
+    "name": "land-pay",
+    "actor": [
+      {"card": "Sink into Stupor", "zone": "Hand"},
+      {"card": "Island", "zone": "Hand"},
+      {"card": "Island", "zone": "Battlefield", "count": 3}
+    ],
+    "opponent": [{"card": "Grizzly Bears", "zone": "Battlefield"}]
+  },
+  {
+    "name": "land-decline",
+    "actor": [
+      {"card": "Sink into Stupor", "zone": "Hand"},
+      {"card": "Island", "zone": "Hand"}
+    ],
+    "opponent": []
+  },
+  {
+    "name": "land-unaffordable",
+    "life": 2,
+    "actor": [
+      {"card": "Sink into Stupor", "zone": "Hand"},
+      {"card": "Island", "zone": "Hand"}
+    ],
+    "opponent": []
+  },
+  {
+    "name": "land-blood-moon",
+    "actor": [
+      {"card": "Sink into Stupor", "zone": "Hand"},
+      {"card": "Island", "zone": "Hand"}
+    ],
+    "opponent": [{"card": "Blood Moon", "zone": "Battlefield"}]
+  }
+]

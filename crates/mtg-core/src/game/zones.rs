@@ -115,6 +115,10 @@ pub enum ReplacementEvent {
         entry_object: Option<ObjectId>,
         entry_index: usize,
     },
+    EntryLife {
+        entry_life: u16,
+        entry_index: usize,
+    },
     Destroy {
         destroy: ObjectId,
     },
@@ -544,6 +548,18 @@ pub(super) fn move_object(
     destination: Zone,
 ) -> Result<ObjectId, Error> {
     Ok(move_batch(defs, s, &[id], destination)?[0])
+}
+
+pub(super) fn return_to_hand(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    id: ObjectId,
+) -> Result<(), Error> {
+    // This is a zone change, including for uncounterable spells. A spell/card
+    // copy ceases to exist at the next state-based action check.
+    move_object(defs, s, id, Zone::Hand)?;
+    s.stack.retain(|spell| spell.object != id);
+    Ok(())
 }
 
 pub(super) fn move_to_library_top(

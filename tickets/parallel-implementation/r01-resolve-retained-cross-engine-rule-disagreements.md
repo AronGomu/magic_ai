@@ -56,3 +56,11 @@ payment. The authored shared comparison covers paths where the player
 makes the copy or declines payment. The additional Rust decline path
 and the native difference remain open for whole-card review.
 [Chain Lightning validation](../../docs/coverage/c03/chain-lightning/REPORT.md)
+
+## Soporific Springs under Blood Moon
+
+Rust and pinned Forge apply Blood Moon to the prospective entrant:
+Soporific Springs enters untapped and produces red mana. Pinned XMage
+offers the three-life choice and enters tapped if the player declines.
+The two seat-specific differences remain open for disposition.
+[Validation and comparison](../../docs/coverage/c03/sink-into-stupor/REPORT.md)
