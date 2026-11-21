@@ -724,6 +724,7 @@ fn modification_labels(object: &PublicObject) -> Vec<String> {
             mtg_core::CounterKind::PlusOnePlusOne => format!("+1/+1 counters: {count}"),
             mtg_core::CounterKind::Loyalty => format!("Loyalty counters: {count}"),
             mtg_core::CounterKind::Defense => format!("Defense counters: {count}"),
+            mtg_core::CounterKind::Flying => format!("Flying counters: {count}"),
         })
         .collect();
     if !object.added_subtypes.is_empty() {
@@ -1023,7 +1024,9 @@ fn action_label(action: &Action) -> &'static str {
         Action::OrderTriggers { .. } => "ordered triggers",
         Action::ChooseTriggerTarget { .. } => "chose a trigger target",
         Action::TapForMana { .. } | Action::TapLand { .. } => "added mana",
-        Action::ActivateTapAbility { .. } => "activated an ability",
+        Action::ActivateTapAbility { .. }
+        | Action::ActivateArtifactExile { .. }
+        | Action::ActivateArtifactReturn { .. } => "activated an ability",
         Action::ActivateChannel { .. } => "activated Channel",
         Action::CastPaid { .. }
         | Action::Cast { .. }

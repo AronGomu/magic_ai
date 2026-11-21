@@ -110,6 +110,7 @@ pub(super) fn plan(
     defs: &Definitions,
     s: &mut Snapshot,
     entries: &mut [Entry],
+    modification: Option<&EntryModification>,
 ) -> Result<Vec<ObjectId>, Error> {
     let mut sacrifices = vec![];
     let mut life_payments = [0u32; 2];
@@ -137,7 +138,7 @@ pub(super) fn plan(
         .filter(|(_, entry)| !entry.done)
         .min_by_key(|(_, entry)| entry.controller != s.active)
     {
-        let mut choices = options(defs, s, entry, &external, &sacrifices)?;
+        let mut choices = options(defs, s, entry, &external, &sacrifices, modification)?;
         // CR 616.1b–f. Rebuild the priority tiers after each decision.
         if let Some(first) = choices.iter().map(|(_, change)| change.priority()).min() {
             choices.retain(|(_, change)| change.priority() == first);
@@ -239,6 +240,7 @@ fn options(
     entry: &Entry,
     external: &[External],
     sacrifices: &[ObjectId],
+    modification: Option<&EntryModification>,
 ) -> Result<Vec<(ReplacementOption, Change)>, Error> {
     let card = entry.card();
     let definition = &defs[card];
@@ -282,7 +284,7 @@ fn options(
         return Ok(vec![]);
     }
     let object = entry.source.map(|id| &s.state.objects[&id]);
-    let projection = continuous::entering(defs, s, entry)?;
+    let projection = continuous::entering(defs, s, entry, modification)?;
     let types = &projection.types;
     let creature = types.contains(&CardType::Creature);
     let mut choices = vec![];

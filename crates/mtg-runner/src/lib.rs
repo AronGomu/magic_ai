@@ -175,6 +175,14 @@ fn finish_choice(
             ),
             budget,
         )?,
+        Choice::ArtifactReturnSource(id) => choose(
+            Prompt::ArtifactReturn(
+                &game
+                    .artifact_return_prompt_for_payment(actor, id, announce)
+                    .map_err(|e| e.to_string())?,
+            ),
+            budget,
+        )?,
         Choice::AbilitySource(id) => choose(
             Prompt::Activation(
                 &game

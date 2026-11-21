@@ -579,7 +579,8 @@ impl Form {
             Action::ActivateSacrifice { sacrifice, .. } => {
                 format!("Fund the ability sacrificing {}", name(&names, *sacrifice))
             }
-            Action::ActivateTapAbility { source, .. } => {
+            Action::ActivateTapAbility { source, .. }
+            | Action::ActivateArtifactReturn { source, .. } => {
                 format!("Fund the ability of {}", name(&names, *source))
             }
             Action::ActivateChannel { source, .. } => {
@@ -945,6 +946,16 @@ impl Form {
                         return Some(intent);
                     }
                 }
+                for option in &p.artifact_return_sources {
+                    let label = format!("Return creatures with {}", name(&names, option.source));
+                    if ui
+                        .push_id(("artifact return", option.source.0), |ui| ui.button(label))
+                        .inner
+                        .clicked()
+                    {
+                        return Some(Intent::Query(Query::ArtifactReturn(option.source)));
+                    }
+                }
                 type Group<'a> = (&'static str, &'a [ObjectId], fn(ObjectId) -> Query);
                 let groups: &[Group<'_>] = &[
                     ("Mana", &p.mana_sources, Query::Mana),
@@ -1270,6 +1281,35 @@ impl Form {
                 announce_payment(ui, "Pay and sacrifice", &p.cost, action)
             }
             Prompt::ArtifactActivation(p) => {
+                if let Some(cards) = &p.graveyard_targets {
+                    ui.heading("Choose a card in a graveyard");
+                    for &card in cards {
+                        let mut label = target_label(&names, Target::Object(card));
+                        if let Some(object) = frame
+                            .game
+                            .as_ref()
+                            .and_then(|g| g.state.public_objects.iter().find(|o| o.id == card))
+                        {
+                            label.push_str(&format!(" — {}'s graveyard", player(object.owner)));
+                        }
+                        ui.push_id(card.0, |ui| {
+                            ui.radio_value(&mut self.target, Some(Target::Object(card)), label)
+                        });
+                    }
+                    return submit(
+                        ui,
+                        "Tap to exile the selected card",
+                        match self.target {
+                            Some(Target::Object(card)) if cards.contains(&card) => {
+                                Some(Action::ActivateArtifactExile {
+                                    source: p.source,
+                                    card,
+                                })
+                            }
+                            _ => None,
+                        },
+                    );
+                }
                 ui.heading("Choose target player");
                 target(
                     ui,
@@ -1292,6 +1332,24 @@ impl Form {
                         } else {
                             None
                         }
+                    }),
+                )
+            }
+            Prompt::ArtifactReturn(p) => {
+                ui.heading("Return exiled creatures");
+                if p.creatures.is_empty() {
+                    ui.label("No linked creature cards in exile");
+                }
+                for &card in &p.creatures {
+                    ui.label(name(&names, card));
+                }
+                announce_payment(
+                    ui,
+                    "Tap and sacrifice",
+                    &p.cost,
+                    Some(Action::ActivateArtifactReturn {
+                        source: p.source,
+                        payment: [0; 6],
                     }),
                 )
             }

@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 152)
+        self.assertEqual(report['counts']['turn_definitions'], 153)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         'ef56962ee5054cf5517e3f94d05b78c4b15e53431ac0dd694f9410c874434830')
+                         '20eed015cfe2bbb8968df620c751679946c32058ecd9f7d72c46f4d44b90e237')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family'):
@@ -44,6 +44,10 @@ class CoverageIndexTests(unittest.TestCase):
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        vacuum = cards['Ghost Vacuum']
+        self.assertTrue(vacuum['definition_registered'])
+        self.assertEqual(vacuum['oracle_id'], '4ef583ab-e0a0-4e4b-bd65-af766038b1fd')
+        self.assertFalse(vacuum['whole_card_or_deck_certified'])
         squelcher = cards['Hexing Squelcher']
         self.assertTrue(squelcher['definition_registered'])
         self.assertEqual(squelcher['oracle_id'], '96c2d71e-0fc9-42aa-bc6b-6d0ae3f66f8b')

@@ -49,6 +49,7 @@ pub enum Prompt {
     Equip(EquipPrompt),
     Fortify(FortifyPrompt),
     ArtifactActivation(ArtifactActivationPrompt),
+    ArtifactReturn(ArtifactReturnPrompt),
     SacrificeActivation(SacrificeActivationPrompt),
     ChannelActivation(ChannelActivationPrompt),
     TapActivation(TapAbilityPrompt),
@@ -75,6 +76,7 @@ pub enum Query {
     Equip(ObjectId),
     Fortify(ObjectId),
     ArtifactActivation(ObjectId),
+    ArtifactReturn(ObjectId),
     SacrificeActivation(ObjectId),
     ChannelActivation(ObjectId),
     TapActivation(ObjectId),
@@ -306,7 +308,17 @@ impl<'a> Session<'a> {
             ),
             Query::ArtifactActivation(id) => Prompt::ArtifactActivation(
                 game.artifact_activation_prompt(actor, id)
-                    .map_err(|e| e.to_string())?,
+                    .map_err(|error| {
+                        match error {
+                            Error::Object => Error::IllegalObject,
+                            other => other,
+                        }
+                        .to_string()
+                    })?,
+            ),
+            Query::ArtifactReturn(id) => Prompt::ArtifactReturn(
+                game.artifact_return_prompt_for_payment(actor, id, staged)
+                    .map_err(cast_error)?,
             ),
             Query::Activation(id) => Prompt::Activation(
                 game.activation_prompt(actor, id)

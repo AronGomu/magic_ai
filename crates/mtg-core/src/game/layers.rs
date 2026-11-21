@@ -70,6 +70,8 @@ pub enum Change {
         add: BTreeSet<String>,
         remove: BTreeSet<String>,
     },
+    /// Creature types can be added to creatures and kindreds (CR 205.3d, 205.3m).
+    AddCreatureSubtype(String),
     /// CR 305.7. Replace a land's land subtypes and suppress its copiable
     /// abilities in layer 4. Each new basic land type gives intrinsic mana.
     SetBasicLandTypes(BTreeSet<BasicLandType>),
@@ -94,6 +96,7 @@ impl Change {
             | Self::Types { .. }
             | Self::Supertypes { .. }
             | Self::Subtypes { .. }
+            | Self::AddCreatureSubtype(_)
             | Self::SetBasicLandTypes(_) => Layer::Type,
             Self::Colors(_) | Self::AddColors(_) => Layer::Color,
             Self::RemoveAbilities | Self::Ability(_) | Self::GrantWard(_) => Layer::Ability,
@@ -140,6 +143,13 @@ impl Change {
             Self::Subtypes { add, remove } => {
                 value.subtypes.retain(|t| !remove.contains(t));
                 value.subtypes.extend(add.iter().cloned());
+            }
+            Self::AddCreatureSubtype(subtype) => {
+                if value.types.contains(&CardType::Creature)
+                    || value.types.contains(&CardType::Kindred)
+                {
+                    value.subtypes.insert(subtype.clone());
+                }
             }
             Self::SetBasicLandTypes(types) => {
                 if value.types.contains(&CardType::Land) {
@@ -385,6 +395,11 @@ fn plan(
         values
             .iter()
             .filter(|(_, v)| !only_sets_land_types || v.types.contains(&CardType::Land))
+            .filter(|(_, v)| {
+                !matches!(c.change, Change::AddCreatureSubtype(_))
+                    || v.types.contains(&CardType::Creature)
+                    || v.types.contains(&CardType::Kindred)
+            })
             .filter(|(id, v)| match &c.affected {
                 Affected::AllObjects => true,
                 Affected::Object(target) => **id == *target,

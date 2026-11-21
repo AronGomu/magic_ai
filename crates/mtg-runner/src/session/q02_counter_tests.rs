@@ -24,6 +24,8 @@ mod falls;
 mod fire_magic;
 #[path = "flusterstorm_tests.rs"]
 mod flusterstorm;
+#[path = "ghost_vacuum_tests.rs"]
+mod ghost_vacuum;
 #[path = "grafdiggers_cage_tests.rs"]
 mod grafdiggers_cage;
 #[path = "hexing_squelcher_tests.rs"]

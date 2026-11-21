@@ -47,6 +47,11 @@ struct ObjectStamp {
     attachment: Option<ObjectId>,
     ids: BTreeMap<String, u64>,
 }
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+struct CounterStamp {
+    identity: u64,
+    timestamp: u64,
+}
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub(crate) struct Runtime {
     clock: u64,
@@ -56,6 +61,8 @@ pub(crate) struct Runtime {
     bases: BTreeMap<ObjectId, Player>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     permanent_copy_timestamps: BTreeMap<ObjectId, u64>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    flying_counter_stamps: BTreeMap<ObjectId, CounterStamp>,
     controlled: BTreeSet<ObjectId>,
 }
 fn error(e: layers::LayerError) -> Error {
@@ -91,9 +98,37 @@ impl Runtime {
         self.next_id = self.next_id.checked_add(1).ok_or(Error::Capacity)?;
         Ok(self.next_id)
     }
+    pub(crate) fn stamp_flying_counter(
+        &mut self,
+        object: ObjectId,
+    ) -> Result<(), crate::RuleError> {
+        let timestamp = self
+            .clock
+            .checked_add(1)
+            .ok_or(crate::RuleError::CounterCapacity)?;
+        let identity = match self.flying_counter_stamps.get(&object) {
+            Some(stamp) => stamp.identity,
+            None => self
+                .identity()
+                .map_err(|_| crate::RuleError::CounterCapacity)?,
+        };
+        self.clock = timestamp;
+        self.flying_counter_stamps.insert(
+            object,
+            CounterStamp {
+                identity,
+                timestamp,
+            },
+        );
+        Ok(())
+    }
+    pub(crate) fn clear_flying_counter(&mut self, object: ObjectId) {
+        self.flying_counter_stamps.remove(&object);
+    }
 }
 pub(super) fn active(defs: &Definitions, state: &State) -> bool {
     !state.layers.effects.is_empty()
+        || !state.layers.flying_counter_stamps.is_empty()
         || defs.has_continuous_effects()
             && state.objects.values().any(|object| {
                 object.zone == Zone::Battlefield
@@ -193,9 +228,19 @@ pub(super) fn install(
     }
     let values = evaluate_state(defs, &s.state)?;
     let targets = selected(&selection, &s.state, source, actor, &values);
-    let id = s.state.layers.identity()?;
-    let timestamp = s.state.layers.tick()?;
-    s.state.layers.effects.push(Instance {
+    install_fixed(&mut s.state, source, targets, changes, duration)?;
+    refresh(defs, s)
+}
+pub(super) fn install_fixed(
+    state: &mut State,
+    source: ObjectId,
+    targets: BTreeSet<ObjectId>,
+    changes: Vec<Change>,
+    duration: Duration,
+) -> Result<(), Error> {
+    let id = state.layers.identity()?;
+    let timestamp = state.layers.tick()?;
+    state.layers.effects.push(Instance {
         id,
         timestamp,
         source,
@@ -203,7 +248,7 @@ pub(super) fn install(
         changes,
         duration,
     });
-    refresh(defs, s)
+    Ok(())
 }
 /// The permanent retains its own timestamp. The copy receives a new one
 /// for the static abilities it grants (CR 613.7a–b).
@@ -520,6 +565,23 @@ pub(super) fn evaluate_state(
             &e.changes,
         )?;
     }
+    // A keyword counter grants its ability in layer 6 at its own timestamp.
+    for (&id, stamp) in &state.layers.flying_counter_stamps {
+        if state
+            .objects
+            .get(&id)
+            .is_some_and(|o| o.counters.contains_key(&crate::CounterKind::Flying))
+        {
+            add(
+                &mut components,
+                stamp.identity,
+                stamp.timestamp,
+                None,
+                Affected::Object(id),
+                &[Change::Ability("Flying".into())],
+            )?;
+        }
+    }
     for (id, stamp) in &state.layers.objects {
         let Some(object) = state
             .objects
@@ -708,8 +770,12 @@ pub(super) fn entering(
     defs: &Definitions,
     s: &Snapshot,
     entry: &entries::Entry,
+    modification: Option<&entries::EntryModification>,
 ) -> Result<EntryCharacteristics, Error> {
-    if defs.continuous_effects(entry.card()).is_empty() && !active(defs, &s.state) {
+    if modification.is_none()
+        && defs.continuous_effects(entry.card()).is_empty()
+        && !active(defs, &s.state)
+    {
         return Ok(EntryCharacteristics {
             types: defs[entry.card()].card_types(),
             printed_abilities: true,
@@ -725,6 +791,10 @@ pub(super) fn entering(
     }
     .map_err(|_| Error::Capacity)?;
     entry.apply(&mut projected.state, id);
+    if let Some(modification) = modification {
+        modification.add_counter(&mut projected.state, id)?;
+        modification.install(&mut projected.state, &[id])?;
+    }
     refresh(defs, &mut projected)?;
     let value = evaluate_state(defs, &projected.state)?.remove(&id).unwrap();
     Ok(EntryCharacteristics {

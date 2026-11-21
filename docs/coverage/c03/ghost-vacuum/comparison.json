@@ -1,0 +1,644 @@
+{
+  "agreement_count": 20,
+  "fixture_sha256": "718a3a5b695dc10683f88def99c2a34922344bb50d87709eccb20eeaff9d909a",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "countered-return-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "9ae4d0912652be2e3514530782c4f876d56618dcc1bbfe6cf382d5cf6ba83bc6",
+        "rust": "ea42d0c126ce5612de1d4b3ed4839fde625a71dc2fac001bdb5e02cabcf79f95",
+        "xmage": "01541141dd5fe0fe46dac5eb4714072441ec3c56661a5520fe7f556af17d02b3"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "exiles": [
+          {
+            "owner": "opponent",
+            "source_tapped": true,
+            "stack_size": 1,
+            "target": "Ornithopter",
+            "turn": 1
+          }
+        ],
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ornithopter"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Delver of Secrets",
+              "Ghost Vacuum"
+            ],
+            [
+              "Ponder",
+              "Stifle"
+            ]
+          ],
+          "returned": [],
+          "stack_size": 0
+        },
+        "return_activation": {
+          "lands_tapped": 6,
+          "mana_paid": 6,
+          "source_in_graveyard": true,
+          "stack_size": 1,
+          "targets": 0,
+          "turn": 3
+        }
+      }
+    },
+    "countered-return-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "9ae4d0912652be2e3514530782c4f876d56618dcc1bbfe6cf382d5cf6ba83bc6",
+        "rust": "ea42d0c126ce5612de1d4b3ed4839fde625a71dc2fac001bdb5e02cabcf79f95",
+        "xmage": "01541141dd5fe0fe46dac5eb4714072441ec3c56661a5520fe7f556af17d02b3"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "exiles": [
+          {
+            "owner": "opponent",
+            "source_tapped": true,
+            "stack_size": 1,
+            "target": "Ornithopter",
+            "turn": 1
+          }
+        ],
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ornithopter"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Delver of Secrets",
+              "Ghost Vacuum"
+            ],
+            [
+              "Ponder",
+              "Stifle"
+            ]
+          ],
+          "returned": [],
+          "stack_size": 0
+        },
+        "return_activation": {
+          "lands_tapped": 6,
+          "mana_paid": 6,
+          "source_in_graveyard": true,
+          "stack_size": 1,
+          "targets": 0,
+          "turn": 3
+        }
+      }
+    },
+    "mixed-batch-from-exile-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "3a9748c876e663ee0b476d8089cbbc1dcc95ac24a708765a6814b0699e2aedc9",
+        "rust": "423ed9c7a8903da8be2501536d21848925eef480e59a923c68a404b7417fa226",
+        "xmage": "3f9d518beda98e31cd00f17ce46b5b2fbfc00eab2d29f85ef27fc9cbd3aadb0c"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "exiles": [
+          {
+            "owner": "opponent",
+            "source_tapped": true,
+            "stack_size": 1,
+            "target": "Ornithopter",
+            "turn": 2
+          },
+          {
+            "owner": "activator",
+            "source_tapped": true,
+            "stack_size": 1,
+            "target": "Delver of Secrets",
+            "turn": 3
+          },
+          {
+            "owner": "opponent",
+            "source_tapped": true,
+            "stack_size": 1,
+            "target": "Ponder",
+            "turn": 5
+          }
+        ],
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ghost Vacuum"
+            ],
+            []
+          ],
+          "returned": [
+            {
+              "artifact": false,
+              "card": "Delver of Secrets",
+              "controller": "activator",
+              "flying": true,
+              "flying_counters": 1,
+              "owner": "activator",
+              "stats": [
+                1,
+                1
+              ],
+              "subtypes": [
+                "Human",
+                "Spirit",
+                "Wizard"
+              ],
+              "tapped": false
+            },
+            {
+              "artifact": true,
+              "card": "Ornithopter",
+              "controller": "activator",
+              "flying": true,
+              "flying_counters": 1,
+              "owner": "opponent",
+              "stats": [
+                1,
+                1
+              ],
+              "subtypes": [
+                "Spirit",
+                "Thopter"
+              ],
+              "tapped": false
+            }
+          ],
+          "stack_size": 0
+        },
+        "return_activation": {
+          "lands_tapped": 6,
+          "mana_paid": 6,
+          "source_in_graveyard": true,
+          "stack_size": 1,
+          "targets": 0,
+          "turn": 7
+        }
+      }
+    },
+    "mixed-batch-from-exile-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "3a9748c876e663ee0b476d8089cbbc1dcc95ac24a708765a6814b0699e2aedc9",
+        "rust": "423ed9c7a8903da8be2501536d21848925eef480e59a923c68a404b7417fa226",
+        "xmage": "3f9d518beda98e31cd00f17ce46b5b2fbfc00eab2d29f85ef27fc9cbd3aadb0c"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "exiles": [
+          {
+            "owner": "opponent",
+            "source_tapped": true,
+            "stack_size": 1,
+            "target": "Ornithopter",
+            "turn": 2
+          },
+          {
+            "owner": "activator",
+            "source_tapped": true,
+            "stack_size": 1,
+            "target": "Delver of Secrets",
+            "turn": 3
+          },
+          {
+            "owner": "opponent",
+            "source_tapped": true,
+            "stack_size": 1,
+            "target": "Ponder",
+            "turn": 5
+          }
+        ],
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ghost Vacuum"
+            ],
+            []
+          ],
+          "returned": [
+            {
+              "artifact": false,
+              "card": "Delver of Secrets",
+              "controller": "activator",
+              "flying": true,
+              "flying_counters": 1,
+              "owner": "activator",
+              "stats": [
+                1,
+                1
+              ],
+              "subtypes": [
+                "Human",
+                "Spirit",
+                "Wizard"
+              ],
+              "tapped": false
+            },
+            {
+              "artifact": true,
+              "card": "Ornithopter",
+              "controller": "activator",
+              "flying": true,
+              "flying_counters": 1,
+              "owner": "opponent",
+              "stats": [
+                1,
+                1
+              ],
+              "subtypes": [
+                "Spirit",
+                "Thopter"
+              ],
+              "tapped": false
+            }
+          ],
+          "stack_size": 0
+        },
+        "return_activation": {
+          "lands_tapped": 6,
+          "mana_paid": 6,
+          "source_in_graveyard": true,
+          "stack_size": 1,
+          "targets": 0,
+          "turn": 7
+        }
+      }
+    },
+    "source-destroyed-in-response-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "afd3a5bfce2800e87f101d16fa72714cb57d85025535e89db152d13debf2850c",
+        "rust": "4145d39dba7f94ab742d482f2ae816969ebbc87ddf92b1dc816449b13108eec6",
+        "xmage": "2013a0189b149363522389d12b5f2f4296d6a1eab8aedc615a2e3c8e95c16a6a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "exiles": [
+          {
+            "owner": "opponent",
+            "source_tapped": true,
+            "stack_size": 1,
+            "target": "Ornithopter",
+            "turn": 1
+          }
+        ],
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ornithopter"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Delver of Secrets",
+              "Ghost Vacuum"
+            ],
+            [
+              "Disenchant",
+              "Ponder"
+            ]
+          ],
+          "returned": [],
+          "stack_size": 0
+        },
+        "return_activation": null
+      }
+    },
+    "source-destroyed-in-response-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "afd3a5bfce2800e87f101d16fa72714cb57d85025535e89db152d13debf2850c",
+        "rust": "4145d39dba7f94ab742d482f2ae816969ebbc87ddf92b1dc816449b13108eec6",
+        "xmage": "2013a0189b149363522389d12b5f2f4296d6a1eab8aedc615a2e3c8e95c16a6a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "exiles": [
+          {
+            "owner": "opponent",
+            "source_tapped": true,
+            "stack_size": 1,
+            "target": "Ornithopter",
+            "turn": 1
+          }
+        ],
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ornithopter"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Delver of Secrets",
+              "Ghost Vacuum"
+            ],
+            [
+              "Disenchant",
+              "Ponder"
+            ]
+          ],
+          "returned": [],
+          "stack_size": 0
+        },
+        "return_activation": null
+      }
+    },
+    "source-recast-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4b2035963ee963281025bbd39b27ce283c3e1de649a49bcf0b289cbc47ba370a",
+        "rust": "518f839565b75c9c4310a45d768d86843cd40e7f28a44661213969fb4f738670",
+        "xmage": "62a5eb6075c3fb6a1120665ad5fca18d6be5b9f7f61ffd2a860fc9293d428017"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "exiles": [
+          {
+            "owner": "opponent",
+            "source_tapped": true,
+            "stack_size": 1,
+            "target": "Ornithopter",
+            "turn": 1
+          },
+          {
+            "owner": "activator",
+            "source_tapped": true,
+            "stack_size": 1,
+            "target": "Delver of Secrets",
+            "turn": 3
+          }
+        ],
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ornithopter"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ghost Vacuum"
+            ],
+            [
+              "Boomerang Basics",
+              "Ponder"
+            ]
+          ],
+          "returned": [
+            {
+              "artifact": false,
+              "card": "Delver of Secrets",
+              "controller": "activator",
+              "flying": true,
+              "flying_counters": 1,
+              "owner": "activator",
+              "stats": [
+                1,
+                1
+              ],
+              "subtypes": [
+                "Human",
+                "Spirit",
+                "Wizard"
+              ],
+              "tapped": false
+            }
+          ],
+          "stack_size": 0
+        },
+        "return_activation": {
+          "lands_tapped": 6,
+          "mana_paid": 6,
+          "source_in_graveyard": true,
+          "stack_size": 1,
+          "targets": 0,
+          "turn": 5
+        }
+      }
+    },
+    "source-recast-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4b2035963ee963281025bbd39b27ce283c3e1de649a49bcf0b289cbc47ba370a",
+        "rust": "518f839565b75c9c4310a45d768d86843cd40e7f28a44661213969fb4f738670",
+        "xmage": "62a5eb6075c3fb6a1120665ad5fca18d6be5b9f7f61ffd2a860fc9293d428017"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "exiles": [
+          {
+            "owner": "opponent",
+            "source_tapped": true,
+            "stack_size": 1,
+            "target": "Ornithopter",
+            "turn": 1
+          },
+          {
+            "owner": "activator",
+            "source_tapped": true,
+            "stack_size": 1,
+            "target": "Delver of Secrets",
+            "turn": 3
+          }
+        ],
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ornithopter"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Ghost Vacuum"
+            ],
+            [
+              "Boomerang Basics",
+              "Ponder"
+            ]
+          ],
+          "returned": [
+            {
+              "artifact": false,
+              "card": "Delver of Secrets",
+              "controller": "activator",
+              "flying": true,
+              "flying_counters": 1,
+              "owner": "activator",
+              "stats": [
+                1,
+                1
+              ],
+              "subtypes": [
+                "Human",
+                "Spirit",
+                "Wizard"
+              ],
+              "tapped": false
+            }
+          ],
+          "stack_size": 0
+        },
+        "return_activation": {
+          "lands_tapped": 6,
+          "mana_paid": 6,
+          "source_in_graveyard": true,
+          "stack_size": 1,
+          "targets": 0,
+          "turn": 5
+        }
+      }
+    },
+    "target-exiled-in-response-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4f62e3ee85a51b451ef1344ec58aa513ae1a9e62939f81120715ad77d0933589",
+        "rust": "562394067518c3abb9820c11e4b1c1ebc98dec4571788caec4f1dc996d46dd80",
+        "xmage": "353a1474cdc915b4c9cd89d2f9dcd97930ff24c7a324ecbc449d0ef914a3c439"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "exiles": [
+          {
+            "owner": "opponent",
+            "source_tapped": true,
+            "stack_size": 1,
+            "target": "Ornithopter",
+            "turn": 1
+          }
+        ],
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder",
+              "Tormod's Crypt"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Delver of Secrets",
+              "Ghost Vacuum"
+            ],
+            []
+          ],
+          "returned": [],
+          "stack_size": 0
+        },
+        "return_activation": {
+          "lands_tapped": 6,
+          "mana_paid": 6,
+          "source_in_graveyard": true,
+          "stack_size": 1,
+          "targets": 0,
+          "turn": 3
+        }
+      }
+    },
+    "target-exiled-in-response-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4f62e3ee85a51b451ef1344ec58aa513ae1a9e62939f81120715ad77d0933589",
+        "rust": "562394067518c3abb9820c11e4b1c1ebc98dec4571788caec4f1dc996d46dd80",
+        "xmage": "353a1474cdc915b4c9cd89d2f9dcd97930ff24c7a324ecbc449d0ef914a3c439"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "exiles": [
+          {
+            "owner": "opponent",
+            "source_tapped": true,
+            "stack_size": 1,
+            "target": "Ornithopter",
+            "turn": 1
+          }
+        ],
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder",
+              "Tormod's Crypt"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Delver of Secrets",
+              "Ghost Vacuum"
+            ],
+            []
+          ],
+          "returned": [],
+          "stack_size": 0
+        },
+        "return_activation": {
+          "lands_tapped": 6,
+          "mana_paid": 6,
+          "source_in_graveyard": true,
+          "stack_size": 1,
+          "targets": 0,
+          "turn": 3
+        }
+      }
+    }
+  }
+}

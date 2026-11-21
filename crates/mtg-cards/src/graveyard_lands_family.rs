@@ -168,6 +168,27 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 ability: Some(ArtifactAbility::ExileTargetGraveyard),
             },
         );
+        defs.insert(
+            "Ghost Vacuum".into(),
+            Definition::Artifact {
+                mana_ability: None,
+                enter_triggers: vec![],
+                static_abilities: Default::default(),
+                cost: ManaCost {
+                    generic: 1,
+                    ..Default::default()
+                },
+                ability: Some(ArtifactAbility::LinkedExile {
+                    return_cost: ManaCost {
+                        generic: 6,
+                        ..Default::default()
+                    },
+                    add_subtype: "Spirit".into(),
+                    base_stats: [1, 1],
+                    counter: mtg_core::CounterKind::Flying,
+                }),
+            },
+        );
         // Graveyard replacement sources; complete card qualification remains separate.
         for (name, cost, player, include_tokens, enter_triggers) in [
             (
