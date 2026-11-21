@@ -1,0 +1,2106 @@
+{
+  "agreement_count": 28,
+  "fixture_sha256": "6d491e03f3329c1574bbb73d4cc8d29ff2c3272d79902717936ac424a1b159f6",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "artifacts-empty-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "c7d258944875afe6a83e4e245cedbafbc23fe76941ae70706470d5ebe0df5cf0",
+        "rust": "46055c129046c89f65685c7c1977254dcb257dec7033f110829536b420a06082",
+        "xmage": "aabd05cf0c9f5511c950cc03194132f0bbd0e5fa981c4e87694b487b1362d8d9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "mode": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Mountain",
+                "Mountain"
+              ],
+              []
+            ],
+            "damage": [
+              {},
+              {}
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "loyalty": [
+              {},
+              {}
+            ],
+            "mana_values": [
+              {
+                "Island": 0,
+                "Mountain": 0
+              },
+              {}
+            ],
+            "stack_size": 1
+          },
+          "targets": []
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain",
+              "Mountain"
+            ],
+            []
+          ],
+          "damage": [
+            {},
+            {}
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brotherhood's End"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "loyalty": [
+            {},
+            {}
+          ],
+          "mana_values": [
+            {
+              "Island": 0,
+              "Mountain": 0
+            },
+            {}
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 3,
+          "modes": [
+            0,
+            1
+          ],
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "artifacts-empty-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "c7d258944875afe6a83e4e245cedbafbc23fe76941ae70706470d5ebe0df5cf0",
+        "rust": "46055c129046c89f65685c7c1977254dcb257dec7033f110829536b420a06082",
+        "xmage": "aabd05cf0c9f5511c950cc03194132f0bbd0e5fa981c4e87694b487b1362d8d9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "mode": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Mountain",
+                "Mountain"
+              ],
+              []
+            ],
+            "damage": [
+              {},
+              {}
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "loyalty": [
+              {},
+              {}
+            ],
+            "mana_values": [
+              {
+                "Island": 0,
+                "Mountain": 0
+              },
+              {}
+            ],
+            "stack_size": 1
+          },
+          "targets": []
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain",
+              "Mountain"
+            ],
+            []
+          ],
+          "damage": [
+            {},
+            {}
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brotherhood's End"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "loyalty": [
+            {},
+            {}
+          ],
+          "mana_values": [
+            {
+              "Island": 0,
+              "Mountain": 0
+            },
+            {}
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 3,
+          "modes": [
+            0,
+            1
+          ],
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "artifacts-exile-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "a7dfc28ac94098e04821b3bd661e0713030ff54fe129347de2e549df5e72ac7e",
+        "rust": "9e3f386286e692eff07fff8ec2e77e855a54b83033991699274f8c324d147fc5",
+        "xmage": "bd29c772f5e5f1e23c39c3ab9f48b6df44c51069857daff460650b2e0948cfb2"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "mode": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Mountain",
+                "Mountain",
+                "Ornithopter"
+              ],
+              [
+                "Rest in Peace",
+                "Torpor Orb"
+              ]
+            ],
+            "damage": [
+              {},
+              {}
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "loyalty": [
+              {},
+              {}
+            ],
+            "mana_values": [
+              {
+                "Island": 0,
+                "Mountain": 0,
+                "Ornithopter": 0
+              },
+              {
+                "Rest in Peace": 2,
+                "Torpor Orb": 2
+              }
+            ],
+            "stack_size": 1
+          },
+          "targets": []
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain",
+              "Mountain"
+            ],
+            [
+              "Rest in Peace"
+            ]
+          ],
+          "damage": [
+            {},
+            {}
+          ],
+          "exile": [
+            [
+              "Brotherhood's End",
+              "Ornithopter"
+            ],
+            [
+              "Torpor Orb"
+            ]
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "loyalty": [
+            {},
+            {}
+          ],
+          "mana_values": [
+            {
+              "Island": 0,
+              "Mountain": 0
+            },
+            {
+              "Rest in Peace": 2
+            }
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 3,
+          "modes": [
+            0,
+            1
+          ],
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "artifacts-exile-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "a7dfc28ac94098e04821b3bd661e0713030ff54fe129347de2e549df5e72ac7e",
+        "rust": "9e3f386286e692eff07fff8ec2e77e855a54b83033991699274f8c324d147fc5",
+        "xmage": "bd29c772f5e5f1e23c39c3ab9f48b6df44c51069857daff460650b2e0948cfb2"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "mode": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Mountain",
+                "Mountain",
+                "Ornithopter"
+              ],
+              [
+                "Rest in Peace",
+                "Torpor Orb"
+              ]
+            ],
+            "damage": [
+              {},
+              {}
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "loyalty": [
+              {},
+              {}
+            ],
+            "mana_values": [
+              {
+                "Island": 0,
+                "Mountain": 0,
+                "Ornithopter": 0
+              },
+              {
+                "Rest in Peace": 2,
+                "Torpor Orb": 2
+              }
+            ],
+            "stack_size": 1
+          },
+          "targets": []
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain",
+              "Mountain"
+            ],
+            [
+              "Rest in Peace"
+            ]
+          ],
+          "damage": [
+            {},
+            {}
+          ],
+          "exile": [
+            [
+              "Brotherhood's End",
+              "Ornithopter"
+            ],
+            [
+              "Torpor Orb"
+            ]
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "loyalty": [
+            {},
+            {}
+          ],
+          "mana_values": [
+            {
+              "Island": 0,
+              "Mountain": 0
+            },
+            {
+              "Rest in Peace": 2
+            }
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 3,
+          "modes": [
+            0,
+            1
+          ],
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "artifacts-mixed-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "f92fca1dad797e8d577160030cdb1c63c2fe7aa9e7e2857ba0f5c744919b6484",
+        "rust": "5024af074b133d3366cacfbd2d3a6455e3d8070bab2fda3e32c5ca3462700562",
+        "xmage": "4eccf3496315439cac2f5a7f2752cb483b4cee17eb5b618a4d7dcd7ee4176293"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "mode": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Darksteel Myr",
+                "Island",
+                "Jace Beleren",
+                "Mountain",
+                "Mountain",
+                "Ornithopter",
+                "Tormod's Crypt"
+              ],
+              [
+                "Engineered Explosives",
+                "Ensnaring Bridge",
+                "Grizzly Bears",
+                "Guardian Automaton",
+                "Mishra's Bauble"
+              ]
+            ],
+            "damage": [
+              {},
+              {}
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "loyalty": [
+              {
+                "Jace Beleren": 3
+              },
+              {}
+            ],
+            "mana_values": [
+              {
+                "Darksteel Myr": 3,
+                "Island": 0,
+                "Jace Beleren": 3,
+                "Mountain": 0,
+                "Ornithopter": 0,
+                "Tormod's Crypt": 0
+              },
+              {
+                "Engineered Explosives": 0,
+                "Ensnaring Bridge": 3,
+                "Grizzly Bears": 2,
+                "Guardian Automaton": 4,
+                "Mishra's Bauble": 0
+              }
+            ],
+            "stack_size": 1
+          },
+          "targets": []
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Darksteel Myr",
+              "Island",
+              "Jace Beleren",
+              "Mountain",
+              "Mountain"
+            ],
+            [
+              "Grizzly Bears",
+              "Guardian Automaton"
+            ]
+          ],
+          "damage": [
+            {},
+            {}
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brotherhood's End",
+              "Ornithopter",
+              "Tormod's Crypt"
+            ],
+            [
+              "Engineered Explosives",
+              "Ensnaring Bridge",
+              "Mishra's Bauble"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "loyalty": [
+            {
+              "Jace Beleren": 3
+            },
+            {}
+          ],
+          "mana_values": [
+            {
+              "Darksteel Myr": 3,
+              "Island": 0,
+              "Jace Beleren": 3,
+              "Mountain": 0
+            },
+            {
+              "Grizzly Bears": 2,
+              "Guardian Automaton": 4
+            }
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 3,
+          "modes": [
+            0,
+            1
+          ],
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "artifacts-mixed-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "f92fca1dad797e8d577160030cdb1c63c2fe7aa9e7e2857ba0f5c744919b6484",
+        "rust": "5024af074b133d3366cacfbd2d3a6455e3d8070bab2fda3e32c5ca3462700562",
+        "xmage": "4eccf3496315439cac2f5a7f2752cb483b4cee17eb5b618a4d7dcd7ee4176293"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "mode": 1,
+          "public": {
+            "battlefield": [
+              [
+                "Darksteel Myr",
+                "Island",
+                "Jace Beleren",
+                "Mountain",
+                "Mountain",
+                "Ornithopter",
+                "Tormod's Crypt"
+              ],
+              [
+                "Engineered Explosives",
+                "Ensnaring Bridge",
+                "Grizzly Bears",
+                "Guardian Automaton",
+                "Mishra's Bauble"
+              ]
+            ],
+            "damage": [
+              {},
+              {}
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "loyalty": [
+              {
+                "Jace Beleren": 3
+              },
+              {}
+            ],
+            "mana_values": [
+              {
+                "Darksteel Myr": 3,
+                "Island": 0,
+                "Jace Beleren": 3,
+                "Mountain": 0,
+                "Ornithopter": 0,
+                "Tormod's Crypt": 0
+              },
+              {
+                "Engineered Explosives": 0,
+                "Ensnaring Bridge": 3,
+                "Grizzly Bears": 2,
+                "Guardian Automaton": 4,
+                "Mishra's Bauble": 0
+              }
+            ],
+            "stack_size": 1
+          },
+          "targets": []
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Darksteel Myr",
+              "Island",
+              "Jace Beleren",
+              "Mountain",
+              "Mountain"
+            ],
+            [
+              "Grizzly Bears",
+              "Guardian Automaton"
+            ]
+          ],
+          "damage": [
+            {},
+            {}
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brotherhood's End",
+              "Ornithopter",
+              "Tormod's Crypt"
+            ],
+            [
+              "Engineered Explosives",
+              "Ensnaring Bridge",
+              "Mishra's Bauble"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "loyalty": [
+            {
+              "Jace Beleren": 3
+            },
+            {}
+          ],
+          "mana_values": [
+            {
+              "Darksteel Myr": 3,
+              "Island": 0,
+              "Jace Beleren": 3,
+              "Mountain": 0
+            },
+            {
+              "Grizzly Bears": 2,
+              "Guardian Automaton": 4
+            }
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 3,
+          "modes": [
+            0,
+            1
+          ],
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "damage-copy-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "31ef04a94b0b60f34ba80cc6f32d4228e0b26da06dcb33d112d551773ccfba24",
+        "rust": "20d41f879b1b6ea149bb1a51f18888f848de03374727509668c0a093c852b36f",
+        "xmage": "922a4a1118f37a055413072f85ae9d26750713a7e035a8db078aa68378a708a7"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_copy": {
+          "battlefield": [
+            [
+              "Chandra, Torch of Defiance",
+              "Craw Wurm",
+              "Island",
+              "Mountain",
+              "Mountain"
+            ],
+            [
+              "Darksteel Myr",
+              "Island",
+              "Island"
+            ]
+          ],
+          "damage": [
+            {
+              "Craw Wurm": 3
+            },
+            {
+              "Darksteel Myr": 3
+            }
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Grizzly Bears",
+              "Twincast"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "loyalty": [
+            {
+              "Chandra, Torch of Defiance": 1
+            },
+            {}
+          ],
+          "mana_values": [
+            {
+              "Chandra, Torch of Defiance": 4,
+              "Craw Wurm": 6,
+              "Island": 0,
+              "Mountain": 0
+            },
+            {
+              "Darksteel Myr": 3,
+              "Island": 0
+            }
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "mode": 0,
+          "public": {
+            "battlefield": [
+              [
+                "Chandra, Torch of Defiance",
+                "Craw Wurm",
+                "Island",
+                "Mountain",
+                "Mountain"
+              ],
+              [
+                "Darksteel Myr",
+                "Grizzly Bears",
+                "Island",
+                "Island"
+              ]
+            ],
+            "damage": [
+              {},
+              {}
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "loyalty": [
+              {
+                "Chandra, Torch of Defiance": 4
+              },
+              {}
+            ],
+            "mana_values": [
+              {
+                "Chandra, Torch of Defiance": 4,
+                "Craw Wurm": 6,
+                "Island": 0,
+                "Mountain": 0
+              },
+              {
+                "Darksteel Myr": 3,
+                "Grizzly Bears": 2,
+                "Island": 0
+              }
+            ],
+            "stack_size": 1
+          },
+          "targets": []
+        },
+        "copy": {
+          "mana_value": 3,
+          "mode": 0,
+          "targets": []
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain",
+              "Mountain"
+            ],
+            [
+              "Darksteel Myr",
+              "Island",
+              "Island"
+            ]
+          ],
+          "damage": [
+            {},
+            {
+              "Darksteel Myr": 6
+            }
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brotherhood's End",
+              "Chandra, Torch of Defiance",
+              "Craw Wurm"
+            ],
+            [
+              "Grizzly Bears",
+              "Twincast"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "loyalty": [
+            {},
+            {}
+          ],
+          "mana_values": [
+            {
+              "Island": 0,
+              "Mountain": 0
+            },
+            {
+              "Darksteel Myr": 3,
+              "Island": 0
+            }
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 3,
+          "modes": [
+            0,
+            1
+          ],
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "damage-copy-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "31ef04a94b0b60f34ba80cc6f32d4228e0b26da06dcb33d112d551773ccfba24",
+        "rust": "20d41f879b1b6ea149bb1a51f18888f848de03374727509668c0a093c852b36f",
+        "xmage": "922a4a1118f37a055413072f85ae9d26750713a7e035a8db078aa68378a708a7"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_copy": {
+          "battlefield": [
+            [
+              "Chandra, Torch of Defiance",
+              "Craw Wurm",
+              "Island",
+              "Mountain",
+              "Mountain"
+            ],
+            [
+              "Darksteel Myr",
+              "Island",
+              "Island"
+            ]
+          ],
+          "damage": [
+            {
+              "Craw Wurm": 3
+            },
+            {
+              "Darksteel Myr": 3
+            }
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Grizzly Bears",
+              "Twincast"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "loyalty": [
+            {
+              "Chandra, Torch of Defiance": 1
+            },
+            {}
+          ],
+          "mana_values": [
+            {
+              "Chandra, Torch of Defiance": 4,
+              "Craw Wurm": 6,
+              "Island": 0,
+              "Mountain": 0
+            },
+            {
+              "Darksteel Myr": 3,
+              "Island": 0
+            }
+          ],
+          "stack_size": 1
+        },
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "mode": 0,
+          "public": {
+            "battlefield": [
+              [
+                "Chandra, Torch of Defiance",
+                "Craw Wurm",
+                "Island",
+                "Mountain",
+                "Mountain"
+              ],
+              [
+                "Darksteel Myr",
+                "Grizzly Bears",
+                "Island",
+                "Island"
+              ]
+            ],
+            "damage": [
+              {},
+              {}
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "loyalty": [
+              {
+                "Chandra, Torch of Defiance": 4
+              },
+              {}
+            ],
+            "mana_values": [
+              {
+                "Chandra, Torch of Defiance": 4,
+                "Craw Wurm": 6,
+                "Island": 0,
+                "Mountain": 0
+              },
+              {
+                "Darksteel Myr": 3,
+                "Grizzly Bears": 2,
+                "Island": 0
+              }
+            ],
+            "stack_size": 1
+          },
+          "targets": []
+        },
+        "copy": {
+          "mana_value": 3,
+          "mode": 0,
+          "targets": []
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain",
+              "Mountain"
+            ],
+            [
+              "Darksteel Myr",
+              "Island",
+              "Island"
+            ]
+          ],
+          "damage": [
+            {},
+            {
+              "Darksteel Myr": 6
+            }
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brotherhood's End",
+              "Chandra, Torch of Defiance",
+              "Craw Wurm"
+            ],
+            [
+              "Grizzly Bears",
+              "Twincast"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "loyalty": [
+            {},
+            {}
+          ],
+          "mana_values": [
+            {
+              "Island": 0,
+              "Mountain": 0
+            },
+            {
+              "Darksteel Myr": 3,
+              "Island": 0
+            }
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 3,
+          "modes": [
+            0,
+            1
+          ],
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "damage-empty-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "ea4add8b2000a8fd1c82f826da0d7cbb9e52c3ce0211a23b29e21011e3255bc0",
+        "rust": "cbb9aee9618ca603a48db6570031a1a141e9c714b24ca3b24c71eb322571e0d3",
+        "xmage": "226f21afa668dd47bb20311f25219192e2026a8494a96944f8727110cd57d2fb"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "mode": 0,
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Mountain",
+                "Mountain"
+              ],
+              []
+            ],
+            "damage": [
+              {},
+              {}
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "loyalty": [
+              {},
+              {}
+            ],
+            "mana_values": [
+              {
+                "Island": 0,
+                "Mountain": 0
+              },
+              {}
+            ],
+            "stack_size": 1
+          },
+          "targets": []
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain",
+              "Mountain"
+            ],
+            []
+          ],
+          "damage": [
+            {},
+            {}
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brotherhood's End"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "loyalty": [
+            {},
+            {}
+          ],
+          "mana_values": [
+            {
+              "Island": 0,
+              "Mountain": 0
+            },
+            {}
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 3,
+          "modes": [
+            0,
+            1
+          ],
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "damage-empty-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "ea4add8b2000a8fd1c82f826da0d7cbb9e52c3ce0211a23b29e21011e3255bc0",
+        "rust": "cbb9aee9618ca603a48db6570031a1a141e9c714b24ca3b24c71eb322571e0d3",
+        "xmage": "226f21afa668dd47bb20311f25219192e2026a8494a96944f8727110cd57d2fb"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "mode": 0,
+          "public": {
+            "battlefield": [
+              [
+                "Island",
+                "Mountain",
+                "Mountain"
+              ],
+              []
+            ],
+            "damage": [
+              {},
+              {}
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "loyalty": [
+              {},
+              {}
+            ],
+            "mana_values": [
+              {
+                "Island": 0,
+                "Mountain": 0
+              },
+              {}
+            ],
+            "stack_size": 1
+          },
+          "targets": []
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain",
+              "Mountain"
+            ],
+            []
+          ],
+          "damage": [
+            {},
+            {}
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brotherhood's End"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "loyalty": [
+            {},
+            {}
+          ],
+          "mana_values": [
+            {
+              "Island": 0,
+              "Mountain": 0
+            },
+            {}
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 3,
+          "modes": [
+            0,
+            1
+          ],
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "damage-mixed-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "06e3690f501aa38c1f70126512ed740a6221550d2043cfc02713eee422ec4362",
+        "rust": "70fb576e6b89a19851084d47c71a79337b1f2caceeecb5a85d7bb293f3820928",
+        "xmage": "18e71a06b223c1771baf57b92f9ec95cabc8d4c937561d00910d46f1fc40980a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "mode": 0,
+          "public": {
+            "battlefield": [
+              [
+                "Craw Wurm",
+                "Island",
+                "Jace Beleren",
+                "Mountain",
+                "Mountain",
+                "Torpor Orb"
+              ],
+              [
+                "Burrenton Forge-Tender",
+                "Chandra, Torch of Defiance",
+                "Darksteel Myr",
+                "Invisible Stalker"
+              ]
+            ],
+            "damage": [
+              {},
+              {}
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "loyalty": [
+              {
+                "Jace Beleren": 3
+              },
+              {
+                "Chandra, Torch of Defiance": 4
+              }
+            ],
+            "mana_values": [
+              {
+                "Craw Wurm": 6,
+                "Island": 0,
+                "Jace Beleren": 3,
+                "Mountain": 0,
+                "Torpor Orb": 2
+              },
+              {
+                "Burrenton Forge-Tender": 1,
+                "Chandra, Torch of Defiance": 4,
+                "Darksteel Myr": 3,
+                "Invisible Stalker": 2
+              }
+            ],
+            "stack_size": 1
+          },
+          "targets": []
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Craw Wurm",
+              "Island",
+              "Mountain",
+              "Mountain",
+              "Torpor Orb"
+            ],
+            [
+              "Burrenton Forge-Tender",
+              "Chandra, Torch of Defiance",
+              "Darksteel Myr"
+            ]
+          ],
+          "damage": [
+            {
+              "Craw Wurm": 3
+            },
+            {
+              "Darksteel Myr": 3
+            }
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brotherhood's End",
+              "Jace Beleren"
+            ],
+            [
+              "Invisible Stalker"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "loyalty": [
+            {},
+            {
+              "Chandra, Torch of Defiance": 1
+            }
+          ],
+          "mana_values": [
+            {
+              "Craw Wurm": 6,
+              "Island": 0,
+              "Mountain": 0,
+              "Torpor Orb": 2
+            },
+            {
+              "Burrenton Forge-Tender": 1,
+              "Chandra, Torch of Defiance": 4,
+              "Darksteel Myr": 3
+            }
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 3,
+          "modes": [
+            0,
+            1
+          ],
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "damage-mixed-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "06e3690f501aa38c1f70126512ed740a6221550d2043cfc02713eee422ec4362",
+        "rust": "70fb576e6b89a19851084d47c71a79337b1f2caceeecb5a85d7bb293f3820928",
+        "xmage": "18e71a06b223c1771baf57b92f9ec95cabc8d4c937561d00910d46f1fc40980a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "mode": 0,
+          "public": {
+            "battlefield": [
+              [
+                "Craw Wurm",
+                "Island",
+                "Jace Beleren",
+                "Mountain",
+                "Mountain",
+                "Torpor Orb"
+              ],
+              [
+                "Burrenton Forge-Tender",
+                "Chandra, Torch of Defiance",
+                "Darksteel Myr",
+                "Invisible Stalker"
+              ]
+            ],
+            "damage": [
+              {},
+              {}
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "loyalty": [
+              {
+                "Jace Beleren": 3
+              },
+              {
+                "Chandra, Torch of Defiance": 4
+              }
+            ],
+            "mana_values": [
+              {
+                "Craw Wurm": 6,
+                "Island": 0,
+                "Jace Beleren": 3,
+                "Mountain": 0,
+                "Torpor Orb": 2
+              },
+              {
+                "Burrenton Forge-Tender": 1,
+                "Chandra, Torch of Defiance": 4,
+                "Darksteel Myr": 3,
+                "Invisible Stalker": 2
+              }
+            ],
+            "stack_size": 1
+          },
+          "targets": []
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Craw Wurm",
+              "Island",
+              "Mountain",
+              "Mountain",
+              "Torpor Orb"
+            ],
+            [
+              "Burrenton Forge-Tender",
+              "Chandra, Torch of Defiance",
+              "Darksteel Myr"
+            ]
+          ],
+          "damage": [
+            {
+              "Craw Wurm": 3
+            },
+            {
+              "Darksteel Myr": 3
+            }
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brotherhood's End",
+              "Jace Beleren"
+            ],
+            [
+              "Invisible Stalker"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "loyalty": [
+            {},
+            {
+              "Chandra, Torch of Defiance": 1
+            }
+          ],
+          "mana_values": [
+            {
+              "Craw Wurm": 6,
+              "Island": 0,
+              "Mountain": 0,
+              "Torpor Orb": 2
+            },
+            {
+              "Burrenton Forge-Tender": 1,
+              "Chandra, Torch of Defiance": 4,
+              "Darksteel Myr": 3
+            }
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 3,
+          "modes": [
+            0,
+            1
+          ],
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "damage-simultaneous-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "a06c5267a4b26acc4afca3b25f630b2717f63dd32b63b829c467b86b478c6907",
+        "rust": "ee7da8a102124513cf440085d3daaae6ee3baba965af1a0daf33dba72c6a47d0",
+        "xmage": "a34a51da57bf79385f9a047d0d35776bd39a0b39f6907dd46c6ded299ef630ec"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_damage": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain",
+              "Mountain"
+            ],
+            []
+          ],
+          "damage": [
+            {},
+            {}
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brotherhood's End",
+              "Grizzly Bears"
+            ],
+            [
+              "Grizzly Bears",
+              "Zulaport Cutthroat"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "loyalty": [
+            {},
+            {}
+          ],
+          "mana_values": [
+            {
+              "Island": 0,
+              "Mountain": 0
+            },
+            {}
+          ],
+          "stack_size": 2
+        },
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "mode": 0,
+          "public": {
+            "battlefield": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Mountain",
+                "Mountain"
+              ],
+              [
+                "Grizzly Bears",
+                "Zulaport Cutthroat"
+              ]
+            ],
+            "damage": [
+              {},
+              {}
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "loyalty": [
+              {},
+              {}
+            ],
+            "mana_values": [
+              {
+                "Grizzly Bears": 2,
+                "Island": 0,
+                "Mountain": 0
+              },
+              {
+                "Grizzly Bears": 2,
+                "Zulaport Cutthroat": 2
+              }
+            ],
+            "stack_size": 1
+          },
+          "targets": []
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain",
+              "Mountain"
+            ],
+            []
+          ],
+          "damage": [
+            {},
+            {}
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brotherhood's End",
+              "Grizzly Bears"
+            ],
+            [
+              "Grizzly Bears",
+              "Zulaport Cutthroat"
+            ]
+          ],
+          "life": [
+            18,
+            22
+          ],
+          "loyalty": [
+            {},
+            {}
+          ],
+          "mana_values": [
+            {
+              "Island": 0,
+              "Mountain": 0
+            },
+            {}
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 3,
+          "modes": [
+            0,
+            1
+          ],
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "damage-simultaneous-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "a06c5267a4b26acc4afca3b25f630b2717f63dd32b63b829c467b86b478c6907",
+        "rust": "ee7da8a102124513cf440085d3daaae6ee3baba965af1a0daf33dba72c6a47d0",
+        "xmage": "a34a51da57bf79385f9a047d0d35776bd39a0b39f6907dd46c6ded299ef630ec"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_damage": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain",
+              "Mountain"
+            ],
+            []
+          ],
+          "damage": [
+            {},
+            {}
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brotherhood's End",
+              "Grizzly Bears"
+            ],
+            [
+              "Grizzly Bears",
+              "Zulaport Cutthroat"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "loyalty": [
+            {},
+            {}
+          ],
+          "mana_values": [
+            {
+              "Island": 0,
+              "Mountain": 0
+            },
+            {}
+          ],
+          "stack_size": 2
+        },
+        "cast": {
+          "mana_paid": 3,
+          "mana_value": 3,
+          "mode": 0,
+          "public": {
+            "battlefield": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Mountain",
+                "Mountain"
+              ],
+              [
+                "Grizzly Bears",
+                "Zulaport Cutthroat"
+              ]
+            ],
+            "damage": [
+              {},
+              {}
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "loyalty": [
+              {},
+              {}
+            ],
+            "mana_values": [
+              {
+                "Grizzly Bears": 2,
+                "Island": 0,
+                "Mountain": 0
+              },
+              {
+                "Grizzly Bears": 2,
+                "Zulaport Cutthroat": 2
+              }
+            ],
+            "stack_size": 1
+          },
+          "targets": []
+        },
+        "final": {
+          "battlefield": [
+            [
+              "Island",
+              "Mountain",
+              "Mountain"
+            ],
+            []
+          ],
+          "damage": [
+            {},
+            {}
+          ],
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brotherhood's End",
+              "Grizzly Bears"
+            ],
+            [
+              "Grizzly Bears",
+              "Zulaport Cutthroat"
+            ]
+          ],
+          "life": [
+            18,
+            22
+          ],
+          "loyalty": [
+            {},
+            {}
+          ],
+          "mana_values": [
+            {
+              "Island": 0,
+              "Mountain": 0
+            },
+            {}
+          ],
+          "stack_size": 0
+        },
+        "initial": {
+          "mana_value": 3,
+          "modes": [
+            0,
+            1
+          ],
+          "target_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

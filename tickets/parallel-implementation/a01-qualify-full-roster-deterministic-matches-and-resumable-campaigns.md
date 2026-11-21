@@ -140,6 +140,13 @@ complete main-deck and sideboard definitions. Deck admission and campaign
 qualification remain open.
 [Mystic Sanctuary validation receipt](../../docs/coverage/c03/mystic-sanctuary/REPORT.md)
 
+Brotherhood's End supplies the final registry definition for one frozen
+Izzet Delver variant with a sideboard copy. From `4f667d9b`, the registry
+covers 107 of 745 selected identities and 118 of 1,595 frozen variants
+have complete main-deck and sideboard definitions. Deck admission and
+campaign qualification remain open.
+[Brotherhood's End validation receipt](../../docs/coverage/c03/brotherhoods-end/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen
