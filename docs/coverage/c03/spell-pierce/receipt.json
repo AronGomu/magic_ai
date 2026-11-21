@@ -1,0 +1,241 @@
+{
+  "base_commit": "871d34d1829afb2e2cbd14c871853f0c1e321f58",
+  "build_serialization": "Exclusive flock on Git-common magic-ai-serial-build.lock for Cargo and Maven.",
+  "compatibility": {
+    "accepted_p02b_damage_catalogue_sha256": "31035fa5a3dc9ab3b515362e46684beea12e92285e2bb0bb6d2e37b286b7ac78",
+    "accepted_p02b_turn_catalogue_sha256": "c41a79d689af229b521e21555cb23c16ae1d8c1fc7f57c91639282fd791a02f3",
+    "frozen_source_inputs": 228,
+    "generated_a01_block_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+    "generated_c03_files": 846,
+    "historical_runtime_inputs": 94,
+    "python_passed": 50
+  },
+  "engine_source_hash": "04f4ae0fd92cc0a839fbe3204e3134deb9dd39d046c48e7be3ef6faf50decbdd",
+  "focus": {
+    "display": "No display socket or host window. Offscreen egui harness in process and Java AWT in headless mode.",
+    "input": "App-local synthetic AccessKit form actions. Scripted game-engine decisions in the native adapters.",
+    "live_desktop_accepted": false,
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ]
+  },
+  "native": {
+    "forge": {
+      "cases": {
+        "forge.ai.MagicAiSpellPierceTest#spellPierce[{\"name\":\"artifact-decline\",\"target\":\"Tormod's Crypt\",\"pay\":false}, 0](5)": "passed",
+        "forge.ai.MagicAiSpellPierceTest#spellPierce[{\"name\":\"artifact-decline\",\"target\":\"Tormod's Crypt\",\"pay\":false}, 1](6)": "passed",
+        "forge.ai.MagicAiSpellPierceTest#spellPierce[{\"name\":\"decline-two\",\"target\":\"Lightning Bolt\",\"pay\":false}, 0](3)": "passed",
+        "forge.ai.MagicAiSpellPierceTest#spellPierce[{\"name\":\"decline-two\",\"target\":\"Lightning Bolt\",\"pay\":false}, 1](4)": "passed",
+        "forge.ai.MagicAiSpellPierceTest#spellPierce[{\"name\":\"pay-two\",\"target\":\"Lightning Bolt\",\"pay\":true}, 0](1)": "passed",
+        "forge.ai.MagicAiSpellPierceTest#spellPierce[{\"name\":\"pay-two\",\"target\":\"Lightning Bolt\",\"pay\":true}, 1](2)": "passed",
+        "forge.ai.MagicAiSpellPierceTest#spellPierce[{\"name\":\"protected-decline\",\"target\":\"Lightning Bolt\",\"veil\":true,\"pay\":false}, 0](7)": "passed",
+        "forge.ai.MagicAiSpellPierceTest#spellPierce[{\"name\":\"protected-decline\",\"target\":\"Lightning Bolt\",\"veil\":true,\"pay\":false}, 1](8)": "passed",
+        "forge.ai.MagicAiSpellPierceTest#spellPierce[{\"name\":\"protected-pay\",\"target\":\"Lightning Bolt\",\"veil\":true,\"pay\":true}, 0](9)": "passed",
+        "forge.ai.MagicAiSpellPierceTest#spellPierce[{\"name\":\"protected-pay\",\"target\":\"Lightning Bolt\",\"veil\":true,\"pay\":true}, 1](10)": "passed"
+      },
+      "checkout_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "compiled_adapter_sha256": {
+        "./MagicAiSpellPierceTest$1.class": "f4eeccb57568d0d5e6e8a65417d375e62b99595492c1f55e72bbeceebe0af888",
+        "./MagicAiSpellPierceTest.class": "084271cb242ca69817966bc50640b264c9a0bbabbb7c98c540ac6ac4d35028c7"
+      },
+      "exit": 0,
+      "inputs_sha256": {
+        "adapter.java": "ca5a8941f3e60e0eef85be10aaf85df0e4b04a58b536f8c0e42a94b5d7673ab8",
+        "input.json": "87f2dc795958b625f305aa42c92997561a1f3bb01fb34b9c94bc74d43c4129a0"
+      },
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "original_inventory_direct_spell_pierce_test_methods": 0,
+      "original_inventory_paths": [
+        "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloStandardMetaTest.java",
+        "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloVintageMetaTest.java"
+      ],
+      "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "pinned_source_files_sha256": {
+        "forge-game/src/main/java/forge/game/ability/SpellAbilityEffect.java": "e303abdbb1c5cea1a7916837dc0e108fc450809ea1bc54eaf33bffffc00d29da",
+        "forge-game/src/main/java/forge/game/ability/effects/CounterEffect.java": "705aef411e6838a286f2e83c256af702852b6a89e74b499b9db9abaa1a0644eb",
+        "forge-gui/res/cardsfolder/l/lightning_bolt.txt": "330ba48b8090d1b2312f9404d71612cd3bbf49b960974b99ebf5c0804bb4711e",
+        "forge-gui/res/cardsfolder/s/spell_pierce.txt": "6bc03d2fb80af594a06ecd4cd2da4bafdcda9e98211a93c6a415729c99af35f2",
+        "forge-gui/res/cardsfolder/t/tormods_crypt.txt": "c3aace5bb9f743e347e79c557d947cf13c56bcdf72fe63420f6eef714d5542c0",
+        "forge-gui/res/cardsfolder/v/veil_of_summer.txt": "dffba2329b5d946625412df1d1fb7648fef1f925ee436d9e4076b5780476034d"
+      }
+    },
+    "xmage": {
+      "cases": {
+        "org.mage.test.magicai.MagicAiSpellPierceTest#spellPierce[artifact-decline, mirrored=false]": "passed",
+        "org.mage.test.magicai.MagicAiSpellPierceTest#spellPierce[artifact-decline, mirrored=true]": "passed",
+        "org.mage.test.magicai.MagicAiSpellPierceTest#spellPierce[decline-two, mirrored=false]": "passed",
+        "org.mage.test.magicai.MagicAiSpellPierceTest#spellPierce[decline-two, mirrored=true]": "passed",
+        "org.mage.test.magicai.MagicAiSpellPierceTest#spellPierce[pay-two, mirrored=false]": "passed",
+        "org.mage.test.magicai.MagicAiSpellPierceTest#spellPierce[pay-two, mirrored=true]": "passed",
+        "org.mage.test.magicai.MagicAiSpellPierceTest#spellPierce[protected-decline, mirrored=false]": "passed",
+        "org.mage.test.magicai.MagicAiSpellPierceTest#spellPierce[protected-decline, mirrored=true]": "passed",
+        "org.mage.test.magicai.MagicAiSpellPierceTest#spellPierce[protected-pay, mirrored=false]": "passed",
+        "org.mage.test.magicai.MagicAiSpellPierceTest#spellPierce[protected-pay, mirrored=true]": "passed"
+      },
+      "checkout_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "compiled_adapter_sha256": {
+        "./MagicAiSpellPierceTest$Observer.class": "1814c0b88363567dd09a5b72841008f93d3d2f32227098da11102db4684fde38",
+        "./MagicAiSpellPierceTest.class": "78ac11f318b9123298b7c6da8fe8589573f21565d0e12cf98042e46fc0bd58c7"
+      },
+      "exit": 0,
+      "inputs_sha256": {
+        "adapter.java": "fa9622dd441459f28957ce66d78b6b5a3f0f19587d1c6ffb857709397bfbc5b0",
+        "input.json": "87f2dc795958b625f305aa42c92997561a1f3bb01fb34b9c94bc74d43c4129a0"
+      },
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "original_inventory_direct_spell_pierce_test_methods": 0,
+      "original_inventory_paths": [
+        "Mage.Tests/Oathbreaker_UR.dck"
+      ],
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "pinned_source_files_sha256": {
+        "Mage.Sets/src/mage/cards/l/LightningBolt.java": "95c838633c635c52a4f2ff67e68f77e8866f0ea6ae987463d85ab81dc5e9b05a",
+        "Mage.Sets/src/mage/cards/s/SpellPierce.java": "454f24549dd316d1a6873f41cc11fb0f969af68ee7c0650b4c5439e58c66ccd4",
+        "Mage.Sets/src/mage/cards/t/TormodsCrypt.java": "670b7edd334a74d23067afc46909222db4ed2c3b53c6ffffc5e80de94de53eaf",
+        "Mage.Sets/src/mage/cards/v/VeilOfSummer.java": "340265c1f583a0ed111e631736c7079795405925c2f5fa4acb65a83307fe2950",
+        "Mage/src/main/java/mage/abilities/effects/common/CounterUnlessPaysEffect.java": "5ffa921304ee0b483a705a1348d308bcfcbfd5f6093ab59e679b0d8f858a34e4",
+        "Mage/src/main/java/mage/filter/StaticFilters.java": "2bb1c12daa0e1344e542f0516f2e0438755bae7c12018595939f4c8d64761155",
+        "Mage/src/main/java/mage/target/TargetSpell.java": "349d67f29235bc2e3ad846c3b177f18dc1097e87e80327a77c852667289f94cc"
+      }
+    }
+  },
+  "published_sha256": {
+    "comparison.json": "8e25bae864c6fc8b55474d8ed9b93d8f0f1ad47b92c5694f82daf7031170e72f",
+    "identity-a01.json": "fad86d31ce2639fce737bced889c77a6bb12436013464baf79b153c922ace0f8",
+    "raw.tar.gz": "e8e28dda9294002a9f9f4d76c35d4592920b36e74131241e0e4b3ff84fd74924"
+  },
+  "qualification_granted": false,
+  "regression_commit": "fe3685296dfc37111f1a509e52bddfb286f58cc9",
+  "regression_tree": "8795045d1d192f244179bb5a4e272b7c2d5ccb05",
+  "regressions": {
+    "cli-build": {
+      "command": "cargo build --locked --offline -j 2 -p mtg-runner",
+      "exit": 0,
+      "log_sha256": "9ddcb7a97f3589835ba8f354c41d25b0a805bd5f85ddbccaff009e6f6dc7236c"
+    },
+    "clippy": {
+      "command": "cargo clippy --locked --offline -j 2 --workspace --lib --tests --features mtg-desktop/gui-tests -- -D warnings",
+      "exit": 0,
+      "log_sha256": "4c88652f1c15cfc95acf3780521463b9bc63435010e518ff31f8efbf7409dc6f"
+    },
+    "core": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-core -p mtg-cards -p mtg-policy -p mtg-replay",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "053d8d5b15e637f513f186a3dc9178e998caf8b9fbae6c9b8d8be4c5cb1a80a6",
+      "passed": 626
+    },
+    "desktop": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-desktop --features gui-tests --lib --test decision_forms --test replay",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 8,
+      "log_sha256": "32be2894b4ae02e963566c08a957a8325149b2c721b6a20920f90d42521634e3",
+      "passed": 58
+    },
+    "format": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runner": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib --test mana --test m07_workflows --test m08_watchers --test m09_stack_copy --test m09_card_copy --test q02_cutter --test bowmasters --test devour --test gust --test supplier --test pashalik --test radiation --test mill_watchers",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "cfd53f1975681137243763356cc8ef91926214526d8b4ef75073764fab10f572",
+      "passed": 202
+    },
+    "rust-windows": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib spell_pierce",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "3943bf5dd9b9763f8c35efd92c05f94f9949acba61bbab458d771e93ed3a1dd1",
+      "passed": 4
+    },
+    "rust-windows-repeat": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib spell_pierce",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "e2faf4b85e18ed03845e5f6f4263bb09c7ffdd47f6bad8a87b8b213418d00176",
+      "passed": 4
+    }
+  },
+  "remaining_gates": [
+    "Independent C03 whole-card review and applicability review of indirect upstream deck fixtures.",
+    "Live desktop acceptance.",
+    "Reviewed production deck and sideboard admission plans.",
+    "A01 full-roster paired matches, worker-count and resume trace equivalence, and required R01/R02/B02 clearance."
+  ],
+  "retained_attempts": {
+    "c03-first.log": "Linked read-only historical A01 evidence into the worktree where the generator checks existing links.",
+    "desktop-first.log": "Imported the AccessKit NodeT trait in the new form test.",
+    "runner-first.log": "Corrected the expected copy target list to include the copy-producing spell still resolving on the stack."
+  },
+  "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "runtime_commit": "1960ab5cd0bc6f1a4102f8a7a2a16b8f5089a843",
+  "runtime_to_regression_change": "Only the expected live catalogue count in the registration test.",
+  "runtime_tree": "47e907aaa4c21e1e29b29e77fcd6a74471ea3369",
+  "rust": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "offline": true,
+    "profile": {
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0"
+    },
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "rust_replay": {
+    "both_seats": true,
+    "checkpoints": 208,
+    "cli_binary_sha256": "4ae773396ebe97ff9c60dce4774bda482e7d3f15a5097de3086e9ccc6b58303c",
+    "cli_verified_controlled_catalogue_recordings": 14,
+    "identical_repeat": true,
+    "projections": {
+      "artifact-decline-One.json": "577818ef1e2e4a0fb4994b59d7e6450e551106a83ee5f64d6c9a4199f28adb68",
+      "artifact-decline-Two.json": "577818ef1e2e4a0fb4994b59d7e6450e551106a83ee5f64d6c9a4199f28adb68",
+      "decline-two-One.json": "eba7e74e644bfe3ed86ce414dcc50ffd89164ca7b372c3299a102f54188cfa0a",
+      "decline-two-Two.json": "eba7e74e644bfe3ed86ce414dcc50ffd89164ca7b372c3299a102f54188cfa0a",
+      "pay-two-One.json": "814987f3ac035f7227ab47b6d95336f54342a9f2852bbd7886e044e47be10ee8",
+      "pay-two-Two.json": "814987f3ac035f7227ab47b6d95336f54342a9f2852bbd7886e044e47be10ee8",
+      "protected-decline-One.json": "ac586911ccd0355d6ae584f00ff57c211fd71294ee1052f484b07958922ba6ac",
+      "protected-decline-Two.json": "ac586911ccd0355d6ae584f00ff57c211fd71294ee1052f484b07958922ba6ac",
+      "protected-pay-One.json": "0add0d804ece8ad2d18c3ceb4ff8f3e03271bfbf3e33657cd80c8d2141ac38cd",
+      "protected-pay-Two.json": "0add0d804ece8ad2d18c3ceb4ff8f3e03271bfbf3e33657cd80c8d2141ac38cd"
+    },
+    "recordings": {
+      "artifact-decline-One.json": "c27d48b8bf6fcded2da925fcc2d25ed56df7a9f61e91505691e6a8bd42759128",
+      "artifact-decline-Two.json": "98f67f6370c78bb59191e9626f88af93b8b51a3eceb907fa0934a58e4969a6b3",
+      "decline-two-One.json": "1e4010773b996c1cef1a551bc4044269a52b3782cb3a402fc6c968baf022522d",
+      "decline-two-Two.json": "11c3b2ece93cbb8331242c1f349d255eacc9b5ec4a766c733f1aa41d7d902e9c",
+      "pay-two-One.json": "fd63f4cdff2408557262c8de6e6ae6b55099693b9f8aefdcfd76bf727c88610f",
+      "pay-two-Two.json": "5afa75821e857b022a7f10b996309835efbac3ecf3efcc427c26477acbbd940b",
+      "protected-decline-One.json": "9220bc2f97cc991f71ecc33e2f8a0b77de90cbefd535444e797aecc72978af57",
+      "protected-decline-Two.json": "a27b693b9730528163407a88c666918f9386b7103e35332cc96e8ec5e233ca63",
+      "protected-pay-One.json": "48aadb49b66b52b26096d6bda0891d56744137a9d5bd05d8fb894ac5ac139a0e",
+      "protected-pay-Two.json": "fa1fbd46ec62515d2fe6b488aa747b32962264ede950a61201332eb198b005d3",
+      "spell-pierce-bot-1-One.json": "e0bda9f27e5c340172c1568a8893391bce390d0a991e64838da2c3b778ddf363",
+      "spell-pierce-bot-1-Two.json": "a45bc27f47124e02557294adc02577ac98528af2ff8958d68f0a232a9dff74ae",
+      "spell-pierce-bot-2-One.json": "62e37d48165cfdc2effba38b8bbad20a0d788edeb5376e782c01284f3ae45fe5",
+      "spell-pierce-bot-2-Two.json": "473a7112fa2b190ae98c74ce03fda81daef8dba1c622a8095313be122b056603",
+      "spell-pierce-copy-One.json": "e70fd9c8b4f6ee7e8b06f72c96b76908f05ee642b077d5165755c98f1ce6dcfd",
+      "spell-pierce-copy-Two.json": "d67ce5e478057f51fdefbff67c232b2393e11e13e2c880506a981d2f8b22cff1",
+      "spell-pierce-type-change-false-One.json": "a39b504d82fe5ab287eca0a922d775f5f38e14c7a725056b9e4937ea889f2f61",
+      "spell-pierce-type-change-false-Two.json": "9ea3733b026f30398808d1262356d910f75941b503512e248806c39eb8703348",
+      "spell-pierce-type-change-true-One.json": "3198e3cb8b756e0e6f9bfbce52da7e04d83ff0831771474ab739e758c82a46ba",
+      "spell-pierce-type-change-true-Two.json": "890c5b8c1ad2a57915211bf57f4dd6a59ff698e3ac96970ccbd3ebf55b7e0ed1"
+    },
+    "test_catalogue_type_and_copy_recordings_verified_in_session": 6
+  }
+}

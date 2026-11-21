@@ -1,0 +1,462 @@
+{
+  "agreement_count": 20,
+  "fixture_sha256": "87f2dc795958b625f305aa42c92997561a1f3bb01fb34b9c94bc74d43c4129a0",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "artifact-decline-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "61277bda6b3caac78dfb017c1e5df97d485ee54e7a941e8d34ef4f3bf1a20801",
+        "rust": "577818ef1e2e4a0fb4994b59d7e6450e551106a83ee5f64d6c9a4199f28adb68",
+        "xmage": "61277bda6b3caac78dfb017c1e5df97d485ee54e7a941e8d34ef4f3bf1a20801"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_tax": {
+          "target_survived": false,
+          "tax_sources_tapped": 0
+        },
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Tormod's Crypt"
+        },
+        "final": {
+          "graveyard": [
+            [
+              "Spell Pierce"
+            ],
+            [
+              "Tormod's Crypt"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "tax": {
+          "generic": 2,
+          "paid": false,
+          "payer": "target controller",
+          "protected": false,
+          "target": "Tormod's Crypt"
+        }
+      }
+    },
+    "artifact-decline-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "61277bda6b3caac78dfb017c1e5df97d485ee54e7a941e8d34ef4f3bf1a20801",
+        "rust": "577818ef1e2e4a0fb4994b59d7e6450e551106a83ee5f64d6c9a4199f28adb68",
+        "xmage": "61277bda6b3caac78dfb017c1e5df97d485ee54e7a941e8d34ef4f3bf1a20801"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_tax": {
+          "target_survived": false,
+          "tax_sources_tapped": 0
+        },
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Tormod's Crypt"
+        },
+        "final": {
+          "graveyard": [
+            [
+              "Spell Pierce"
+            ],
+            [
+              "Tormod's Crypt"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "tax": {
+          "generic": 2,
+          "paid": false,
+          "payer": "target controller",
+          "protected": false,
+          "target": "Tormod's Crypt"
+        }
+      }
+    },
+    "decline-two-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "059807cd7c46b5383a2a7d836014b6a7b771936cc012a0a506e1a9d532c1c12a",
+        "rust": "eba7e74e644bfe3ed86ce414dcc50ffd89164ca7b372c3299a102f54188cfa0a",
+        "xmage": "059807cd7c46b5383a2a7d836014b6a7b771936cc012a0a506e1a9d532c1c12a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_tax": {
+          "target_survived": false,
+          "tax_sources_tapped": 0
+        },
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt"
+        },
+        "final": {
+          "graveyard": [
+            [
+              "Spell Pierce"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "tax": {
+          "generic": 2,
+          "paid": false,
+          "payer": "target controller",
+          "protected": false,
+          "target": "Lightning Bolt"
+        }
+      }
+    },
+    "decline-two-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "059807cd7c46b5383a2a7d836014b6a7b771936cc012a0a506e1a9d532c1c12a",
+        "rust": "eba7e74e644bfe3ed86ce414dcc50ffd89164ca7b372c3299a102f54188cfa0a",
+        "xmage": "059807cd7c46b5383a2a7d836014b6a7b771936cc012a0a506e1a9d532c1c12a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_tax": {
+          "target_survived": false,
+          "tax_sources_tapped": 0
+        },
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt"
+        },
+        "final": {
+          "graveyard": [
+            [
+              "Spell Pierce"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0
+        },
+        "tax": {
+          "generic": 2,
+          "paid": false,
+          "payer": "target controller",
+          "protected": false,
+          "target": "Lightning Bolt"
+        }
+      }
+    },
+    "pay-two-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "52f3bb035e7659faa6a79728e821eb0d3ce0a1f0059ff53b603bb68784a0996d",
+        "rust": "814987f3ac035f7227ab47b6d95336f54342a9f2852bbd7886e044e47be10ee8",
+        "xmage": "52f3bb035e7659faa6a79728e821eb0d3ce0a1f0059ff53b603bb68784a0996d"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_tax": {
+          "target_survived": true,
+          "tax_sources_tapped": 2
+        },
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt"
+        },
+        "final": {
+          "graveyard": [
+            [
+              "Spell Pierce"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 0
+        },
+        "tax": {
+          "generic": 2,
+          "paid": true,
+          "payer": "target controller",
+          "protected": false,
+          "target": "Lightning Bolt"
+        }
+      }
+    },
+    "pay-two-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "52f3bb035e7659faa6a79728e821eb0d3ce0a1f0059ff53b603bb68784a0996d",
+        "rust": "814987f3ac035f7227ab47b6d95336f54342a9f2852bbd7886e044e47be10ee8",
+        "xmage": "52f3bb035e7659faa6a79728e821eb0d3ce0a1f0059ff53b603bb68784a0996d"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_tax": {
+          "target_survived": true,
+          "tax_sources_tapped": 2
+        },
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt"
+        },
+        "final": {
+          "graveyard": [
+            [
+              "Spell Pierce"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 0
+        },
+        "tax": {
+          "generic": 2,
+          "paid": true,
+          "payer": "target controller",
+          "protected": false,
+          "target": "Lightning Bolt"
+        }
+      }
+    },
+    "protected-decline-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "fc83cd713f8d7e6f51cb7d2c61946c0547973f70d33fa7dc3051ad0c3e799419",
+        "rust": "ac586911ccd0355d6ae584f00ff57c211fd71294ee1052f484b07958922ba6ac",
+        "xmage": "fc83cd713f8d7e6f51cb7d2c61946c0547973f70d33fa7dc3051ad0c3e799419"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_tax": {
+          "target_survived": true,
+          "tax_sources_tapped": 0
+        },
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt"
+        },
+        "final": {
+          "graveyard": [
+            [
+              "Spell Pierce"
+            ],
+            [
+              "Lightning Bolt",
+              "Veil of Summer"
+            ]
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 0
+        },
+        "tax": {
+          "generic": 2,
+          "paid": false,
+          "payer": "target controller",
+          "protected": true,
+          "target": "Lightning Bolt"
+        }
+      }
+    },
+    "protected-decline-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "fc83cd713f8d7e6f51cb7d2c61946c0547973f70d33fa7dc3051ad0c3e799419",
+        "rust": "ac586911ccd0355d6ae584f00ff57c211fd71294ee1052f484b07958922ba6ac",
+        "xmage": "fc83cd713f8d7e6f51cb7d2c61946c0547973f70d33fa7dc3051ad0c3e799419"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_tax": {
+          "target_survived": true,
+          "tax_sources_tapped": 0
+        },
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt"
+        },
+        "final": {
+          "graveyard": [
+            [
+              "Spell Pierce"
+            ],
+            [
+              "Lightning Bolt",
+              "Veil of Summer"
+            ]
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 0
+        },
+        "tax": {
+          "generic": 2,
+          "paid": false,
+          "payer": "target controller",
+          "protected": true,
+          "target": "Lightning Bolt"
+        }
+      }
+    },
+    "protected-pay-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "c8eaf7d010805c008fd5fd5618357d9eb150a151d28f336bfa8e03fa3a20aaaf",
+        "rust": "0add0d804ece8ad2d18c3ceb4ff8f3e03271bfbf3e33657cd80c8d2141ac38cd",
+        "xmage": "c8eaf7d010805c008fd5fd5618357d9eb150a151d28f336bfa8e03fa3a20aaaf"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_tax": {
+          "target_survived": true,
+          "tax_sources_tapped": 2
+        },
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt"
+        },
+        "final": {
+          "graveyard": [
+            [
+              "Spell Pierce"
+            ],
+            [
+              "Lightning Bolt",
+              "Veil of Summer"
+            ]
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 0
+        },
+        "tax": {
+          "generic": 2,
+          "paid": true,
+          "payer": "target controller",
+          "protected": true,
+          "target": "Lightning Bolt"
+        }
+      }
+    },
+    "protected-pay-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "c8eaf7d010805c008fd5fd5618357d9eb150a151d28f336bfa8e03fa3a20aaaf",
+        "rust": "0add0d804ece8ad2d18c3ceb4ff8f3e03271bfbf3e33657cd80c8d2141ac38cd",
+        "xmage": "c8eaf7d010805c008fd5fd5618357d9eb150a151d28f336bfa8e03fa3a20aaaf"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_tax": {
+          "target_survived": true,
+          "tax_sources_tapped": 2
+        },
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "target": "Lightning Bolt"
+        },
+        "final": {
+          "graveyard": [
+            [
+              "Spell Pierce"
+            ],
+            [
+              "Lightning Bolt",
+              "Veil of Summer"
+            ]
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 0
+        },
+        "tax": {
+          "generic": 2,
+          "paid": true,
+          "payer": "target controller",
+          "protected": true,
+          "target": "Lightning Bolt"
+        }
+      }
+    }
+  }
+}

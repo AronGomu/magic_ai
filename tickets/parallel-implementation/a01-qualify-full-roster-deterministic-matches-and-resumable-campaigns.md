@@ -119,6 +119,13 @@ have all main and sideboard definitions. Production admission and campaign
 qualification remain open.
 [Damping Sphere validation receipt](../../docs/coverage/c03/damping-sphere/REPORT.md)
 
+Spell Pierce supplies the final registry definition for one frozen Izzet
+Delver variant with one sideboard copy. From `871d34d1`, the registry rises
+to 104 of 745 selected identities and 115 of 1,595 variants with complete
+main and sideboard definitions. Production admission and campaign
+qualification remain open.
+[Spell Pierce validation receipt](../../docs/coverage/c03/spell-pierce/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen
