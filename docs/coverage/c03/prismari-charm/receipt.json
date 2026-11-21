@@ -1,0 +1,315 @@
+{
+  "attempts": {
+    "native_initial_queue": {
+      "entry": "candidate-7bc2798b/native-preflight.txt",
+      "sha256": "c4a24f66e944aed0099b4afd913c579965eaf1099dcc20e42fd8f80392178bd0"
+    },
+    "regression_initial_queue": {
+      "entry": "regression/first-attempt.txt",
+      "sha256": "ca5bb332d157574fc63df984b4d39733b2fecd76d01856c896e30e194b8bb0da"
+    },
+    "xmage_initial_compile": {
+      "entry": "candidate-deefcb1c/xmage/adapter.log",
+      "sha256": "68b0918a705f128b2f47f1249c0d219c8861dc14dae841a1ba198a819052a10e"
+    }
+  },
+  "base_commit": "d7a255fbf63640809806742eb43729acc854c3df",
+  "campaign_qualification_granted": false,
+  "cargo_toolchain": {
+    "entry": "regression/cargo.version",
+    "sha256": "14ab5dfd23578f447306a242015826f1669cdcb09ea7c3773c0aed7e33b803fc"
+  },
+  "comparison": {
+    "matches": 48,
+    "sha256": "616adffb8c903c660cd338c9b53ac47c3438a81777919a75535885ab7537646d",
+    "total": 48
+  },
+  "focus_policy": {
+    "cargo_and_native_serial_lock": "Git-common magic-ai-serial-build.lock",
+    "desktop": "Fresh in-memory egui Harness with app-local AccessKit events",
+    "host_display_and_session_variables_unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "host_focus_input_or_workspace_switch": false,
+    "manual_live_session_verified": false,
+    "path": "docs/TEST_FOCUS_POLICY.md",
+    "references": "Headless Maven and native rules, scoped Java user home and temp directory, scripted player choices"
+  },
+  "historical_verification": {
+    "a01_prior_audit_hashes": {
+      "entry": "audit/historical-a01.sha256",
+      "sha256": "9eca79091b0dbfbca2807f1136698345523ed0ed15cfdabfc3433ebba00e4d50"
+    },
+    "c03_generated_files": {
+      "entry": "audit/c03-generated.log",
+      "sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+    },
+    "s02_and_c03_unittests": {
+      "entry": "audit/c03-s02-tests.log",
+      "sha256": "9ee47f1a8cf92ca16caf2dc8cd8ecdc850d348269b00b14278230a7aeb3a699d"
+    },
+    "s02_frozen_pool": {
+      "entry": "audit/s02-freeze.log",
+      "sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+    },
+    "xmage_original_surveil_baseline": {
+      "entry": "audit/xmage-surveil-original-baseline.json",
+      "sha256": "bb0c785435fe52970b8bb41c901babde74eed702e1c8f750da5cbf947b362bc2"
+    }
+  },
+  "identity_audit_sha256": "aed39dea043f3a34798e5403daffb6bf34a5e4516d2dfbd107a713178dab6e54",
+  "implementation_commit": "7bc2798bd17c26ba0d948ad6e953d747a5da75bc",
+  "input_fixture_sha256": "52f4cf0222f136c2f2040cf9c5bb8877de69dc3be0c3880ea90c98090b59c4b5",
+  "native": {
+    "forge": {
+      "build_log": {
+        "entry": "candidate-deefcb1c/forge/adapter.log",
+        "sha256": "de1cb3ab35b0bbb24b226a79ade2b6b857f97367497b4c8b6bb7ee43a18a0004"
+      },
+      "compiled_adapter_hashes": {
+        "entry": "candidate-deefcb1c/forge/classes.sha256",
+        "sha256": "3bcbdfa29b604e478fbb14ff2f4a711c8420ee013f2c89e32e88cc5206529b22"
+      },
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 24
+      },
+      "direct_original_cases": 0,
+      "direct_original_inventory": {
+        "entry": "candidate-deefcb1c/forge/originals.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_and_adapter_hashes": {
+        "entry": "candidate-deefcb1c/forge/inputs.sha256",
+        "sha256": "ff0cc64e7321a28f0a3b535264b0d4d618673dbe45c3e09a08c1d5301a88b65e"
+      },
+      "headless_build_lock_log": {
+        "entry": "candidate-deefcb1c/forge/build-lock.log",
+        "sha256": "ef274e285e569be77da4e1bc50f84275e7d38ce8e79bb0654760bdf87796e1c7"
+      },
+      "java_toolchain": {
+        "entry": "candidate-deefcb1c/forge/java.version",
+        "sha256": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7"
+      },
+      "junit": {
+        "entry": "candidate-deefcb1c/forge/adapter.xml",
+        "sha256": "c03e4ce151ff65a63ee30b046bbf833276405fe1832ff3d72e747f21a223a806"
+      },
+      "maven_toolchain": {
+        "entry": "candidate-deefcb1c/forge/maven.version",
+        "sha256": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a"
+      },
+      "printed_card_hashes": {
+        "entry": "candidate-deefcb1c/forge/cards.sha256",
+        "sha256": "f09f6aefaf3af929d7033b8395635c255417a05863e35d9e24cedecdbe2bc3fa"
+      },
+      "project_source": {
+        "commit": "deefcb1c646e47f04afb2150fcc965cf1d4116c1",
+        "tree": "fa743b145ae9afb3973c7a62b549575cca1e75e3"
+      },
+      "reference_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "reference_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "runner_hash": {
+        "entry": "candidate-deefcb1c/forge/runner.sha256",
+        "sha256": "c8028c225180e0158b2b04ef0c6c7d0d55168fc7507f37c2cd69b2f4712a39be"
+      },
+      "unchanged_printed_card_check": {
+        "entry": "candidate-deefcb1c/forge/cards-check.log",
+        "sha256": "8890427a02c3f84b88959d2ed8a096bd75acf1dece97c84c0273026665372bdb"
+      }
+    },
+    "xmage": {
+      "build_log": {
+        "entry": "candidate-9295af25/xmage/adapter.log",
+        "sha256": "986bbaaac96d561f2351a44ffa8d2c4f70b337758ad2f50fdc6148fa923528b6"
+      },
+      "compiled_adapter_hashes": {
+        "entry": "candidate-9295af25/xmage/classes.sha256",
+        "sha256": "0d4bcdae63cb0f5e005ab78770c5a4ec4d4949a5a19d3ed2d7341457fb90313f"
+      },
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 24
+      },
+      "direct_original_cases": 0,
+      "direct_original_inventory": {
+        "entry": "candidate-9295af25/xmage/originals.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_and_adapter_hashes": {
+        "entry": "candidate-9295af25/xmage/inputs.sha256",
+        "sha256": "931a95b8c6bec0d9bb0c161f5d1f3f90f7f098088f60b174ef84b180d048cf7f"
+      },
+      "headless_build_lock_log": {
+        "entry": "candidate-9295af25/xmage/build-lock.log",
+        "sha256": "956bf8ddf6a600cfe651aa2dfa712b6d665ab43fc4c23e86cd21a87980183ca8"
+      },
+      "java_toolchain": {
+        "entry": "candidate-9295af25/xmage/java.version",
+        "sha256": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7"
+      },
+      "junit": {
+        "entry": "candidate-9295af25/xmage/adapter.xml",
+        "sha256": "4604f0450221ec6ac6db66e6439333a928555ef972ce372d5b6390cb883eaca2"
+      },
+      "maven_toolchain": {
+        "entry": "candidate-9295af25/xmage/maven.version",
+        "sha256": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a"
+      },
+      "printed_card_hashes": {
+        "entry": "candidate-9295af25/xmage/cards.sha256",
+        "sha256": "2671602e794e386e192c5e7bf3347888b97aa99bdab6bd8afe536b655d9e631e"
+      },
+      "project_source": {
+        "commit": "9295af25654a8a3c5729b4984ffcb0ecf37bbf1e",
+        "tree": "8b0e74895f16fe0be6936b13f3e68602c926cd41"
+      },
+      "reference_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "reference_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "runner_hash": {
+        "entry": "candidate-9295af25/xmage/runner.sha256",
+        "sha256": "c8028c225180e0158b2b04ef0c6c7d0d55168fc7507f37c2cd69b2f4712a39be"
+      },
+      "unchanged_printed_card_check": {
+        "entry": "candidate-9295af25/xmage/cards-check.log",
+        "sha256": "d65d8e2b8b68101fd83229474b75bf83e4e5e143265c709e126c4a2c97351d0a"
+      }
+    }
+  },
+  "parent_integration": {
+    "legacy_pin_test": {
+      "entry": "audit/coverage-index.log",
+      "sha256": "34dad324706a7c4d07a7633b7e0f2bfc87c20a3c3ca6a03e8eea3e05a2f262ec"
+    },
+    "source_audit_catalogue_name_hash_on_this_branch": "ae6fa6af7aaf7c92d81738ebfbd32e04c754885cb16fa294d0b6486c289428f5",
+    "source_audit_live_registry_count_expected_at_base": 126,
+    "source_audit_live_registry_count_on_this_branch": 127
+  },
+  "production_deck_admission_granted": false,
+  "raw_archive": {
+    "path": "raw.tar.gz",
+    "sha256": "d61058f1811ef340f0742a9f0dac2608d561f0a3196d8b175ae805db05046aeb"
+  },
+  "rust_build_lock_log": {
+    "entry": "regression/build-lock.log",
+    "sha256": "db572efc2e4a48116d967bde48cbb7e831699393b00c5a9c5716cbffb16100cb"
+  },
+  "rust_final_source": {
+    "commit": "9295af25654a8a3c5729b4984ffcb0ecf37bbf1e",
+    "tree": "8b0e74895f16fe0be6936b13f3e68602c926cd41"
+  },
+  "rust_first_run_source": {
+    "commit": "44526ea16188790a6ad7260cd468ee685f4ff6ee",
+    "tree": "564b51710a4719d0970085c2191ba9ef57a9567d"
+  },
+  "rust_toolchain": {
+    "entry": "regression/rustc.version",
+    "sha256": "5ceb9590041aa7c7fac067f941fef4ba7b210666dd5d363a2fa298b490f3cd5e"
+  },
+  "rust_trace_equivalence": {
+    "byte_identical_projection_files": 24,
+    "byte_identical_recordings": 44,
+    "checkpoints_with_both_observations": 266,
+    "checks": [
+      "deserialization and verify",
+      "complete deterministic replay",
+      "private decision and view isolation",
+      "rejected mode tampering"
+    ],
+    "recording_content_hashes": [
+      "54aafdf5a0737b5917966c4f92d8f51c5c0fe43f0e17e5f0ae449eea921ac07f",
+      "873033c4ae64878bf63800d168e5c3e41db7663b99ed936d1eb61030013fda8e",
+      "88a7e1ea5cc059a6ffd9243f2a5d841a0b02ceb90c4bad3fb8f3146cbb9c250a",
+      "c42f3e5f84fbb7f31068702b0b2af7ed1a1a89594111d0f7eaeb03a92a49ebbc"
+    ],
+    "recording_engine_source_hash": "de5d5ee0b2f7d827bdbf19b758dcb573a0150b8a36309122025f4980a688856d",
+    "recording_schema": 60
+  },
+  "rust_verification": {
+    "clippy": {
+      "exit": 0,
+      "log": {
+        "entry": "regression/clippy.log",
+        "sha256": "1230bf0984215762abcd57fce2f95e5fa6adf913f262852f8eff17b60a51a73d"
+      }
+    },
+    "desktop-forms": {
+      "exit": 0,
+      "log": {
+        "entry": "regression/desktop-forms.log",
+        "sha256": "f7ad8c7376c61d4b2334f91c2a31f57625d2370884b1a8b304bfc92313386b66"
+      },
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 21
+      }
+    },
+    "fmt": {
+      "exit": 0,
+      "log": {
+        "entry": "regression/fmt.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "rust-prismari": {
+      "exit": 0,
+      "log": {
+        "entry": "regression/rust-prismari.log",
+        "sha256": "a28083a06c4fa9382f823b542aaa2615e67654ba24d44109f6e55d411aef5eb1"
+      },
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      }
+    },
+    "rust-routing": {
+      "exit": 0,
+      "log": {
+        "entry": "regression/rust-routing.log",
+        "sha256": "d912bdf5a45cd27fca766ba72d7b5744084d09e89ce80de6016757f19694edd1"
+      },
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 21
+      }
+    },
+    "rust-rules": {
+      "exit": 0,
+      "log": {
+        "entry": "regression/rust-rules.log",
+        "sha256": "cdeefebdbb6dff8c875ea95b5fb2ca946270fb3ca293592b32187950f4ba4742"
+      },
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 615
+      }
+    },
+    "rust-runner": {
+      "exit": 0,
+      "log": {
+        "entry": "regression/rust-runner.log",
+        "sha256": "dbbd856d5796694c6a59652cca8af953568287074bc6f8ad5755b52f791a65fe"
+      },
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 90
+      }
+    }
+  },
+  "scope": "Bounded implementation and evidence for the frozen Prismari Charm clauses, Oracle ID c3c25a2c-f71c-4cb7-9117-0bcda9248bfd.",
+  "whole_card_qualification_granted": false
+}

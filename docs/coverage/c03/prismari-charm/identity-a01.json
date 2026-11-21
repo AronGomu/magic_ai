@@ -1,0 +1,82 @@
+{
+  "backlog_sha256": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+  "base_commit": "d7a255fbf63640809806742eb43729acc854c3df",
+  "closest_variants_using_prismari_charm_before_after": [
+    3,
+    2
+  ],
+  "face": {
+    "cmc": 2.0,
+    "color_identity": [
+      "R",
+      "U"
+    ],
+    "colors": [
+      "R",
+      "U"
+    ],
+    "keywords": [
+      "Surveil"
+    ],
+    "layout": "normal",
+    "mana_cost": "{U}{R}",
+    "name": "Prismari Charm",
+    "type_line": "Instant"
+  },
+  "frozen_variants": 1595,
+  "oracle_id": "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "2c81873d064b3b52e16148012932d128a9c9a15876625b800a85ecc7b17e62a5",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/8f6c2a5e-fe13-407c-aadd-c9caf2884ff1"
+  },
+  "paragraphs_in_printed_order": [
+    {
+      "clause": "mode selection",
+      "id": "d8f104740f0de272d0d204669c940c6c2383c0f2f3ddd4b64022db31145cfaa9"
+    },
+    {
+      "clause": "surveil and draw",
+      "id": "733fd32fa4f3a850f047cf069c7d6a38cc93ec791769f53ca8c7afb3d711795f"
+    },
+    {
+      "clause": "damage",
+      "id": "775f062caca00cbc92bcbf43f269517f858ce50aa1e9a6616174be8d97453901"
+    },
+    {
+      "clause": "return to hand",
+      "id": "3a5b8977a7c0f2d5e7e3f6855706e85258673f83c37c3fc21c012494434733b8"
+    }
+  ],
+  "pool_sha256": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+  "qualification_granted": false,
+  "registry_source_path": "crates/mtg-cards/src/spells_tokens_family.rs",
+  "registry_source_sha256": "b2630af2d86f542eea0eb8de95f5740c7f7e9f3aad584b0d8b8c3120ec216d75",
+  "rules_source": {
+    "path": "data/rules/MagicCompRules-20261106.txt",
+    "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "surveil_rule": "701.25"
+  },
+  "scope": "Definition presence at the implementation base. Deck admission and qualification remain open.",
+  "selected_definitions_before_after": [
+    88,
+    89
+  ],
+  "selected_identities": 745,
+  "source_commit": "deefcb1c646e47f04afb2150fcc965cf1d4116c1",
+  "variants_gaining_last_definition": [],
+  "variants_one_definition_away_before_after": [
+    0,
+    0
+  ],
+  "variants_using_prismari_charm": {
+    "main": 113,
+    "sideboard": 3,
+    "total": 115
+  },
+  "variants_with_complete_definitions_before_after": [
+    23,
+    23
+  ]
+}

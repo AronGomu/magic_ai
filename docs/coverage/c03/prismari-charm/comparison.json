@@ -1,0 +1,251 @@
+{
+  "cases": {
+    "bounce-opponent-artifact-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "bounce-opponent-artifact-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "bounce-own-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "bounce-own-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "bounce-target-lost-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "bounce-target-lost-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "damage-all-lost-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "damage-all-lost-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "damage-both-players-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "damage-both-players-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "damage-one-player-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "damage-one-player-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "damage-partial-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "damage-partial-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "damage-two-deaths-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "damage-two-deaths-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "damage-two-kinds-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "damage-two-kinds-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "surveil-bin-both-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "surveil-bin-both-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "surveil-keep-one-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "surveil-keep-one-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "surveil-reorder-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "surveil-reorder-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    }
+  },
+  "matches": 48,
+  "total": 48,
+  "unexpected_files": {
+    "forge": [],
+    "rust": [],
+    "xmage": []
+  }
+}
