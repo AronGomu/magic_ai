@@ -30,6 +30,8 @@ mod negation_pitch_color;
 mod negation_windows;
 #[path = "pyroclasm_tests.rs"]
 mod pyroclasm;
+#[path = "red_elemental_blast_tests.rs"]
+mod red_elemental_blast;
 #[path = "q02_replicate_divided_tests.rs"]
 mod replicate_divided;
 #[path = "submerge_tests.rs"]

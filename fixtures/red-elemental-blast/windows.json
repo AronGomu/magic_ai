@@ -1,0 +1,17 @@
+[
+  {"name": "counter-blue", "mode": 0, "target": "Stormchaser's Talent", "final_zone": "Graveyard"},
+  {"name": "destroy-blue", "mode": 1, "target": "Stormchaser's Talent", "final_zone": "Graveyard"},
+  {"name": "counter-own-blue", "mode": 0, "target": "Stormchaser's Talent", "own_target": true, "final_zone": "Graveyard"},
+  {"name": "destroy-own-blue", "mode": 1, "target": "Stormchaser's Talent", "own_target": true, "final_zone": "Graveyard"},
+  {"name": "counter-no-blue", "mode": 0, "target": "Mishra's Bauble", "blocked": true, "final_zone": "Battlefield"},
+  {"name": "destroy-no-blue", "mode": 1, "target": "Forest", "blocked": true, "final_zone": "Battlefield"},
+  {"name": "pyro-counter-nonblue", "card": "Pyroblast", "mode": 0, "target": "Mishra's Bauble", "final_zone": "Battlefield"},
+  {"name": "pyro-destroy-nonblue", "card": "Pyroblast", "mode": 1, "target": "Forest", "final_zone": "Battlefield"},
+  {"name": "counter-with-painter", "mode": 0, "target": "Mishra's Bauble", "painter": true, "final_zone": "Graveyard"},
+  {"name": "destroy-with-painter", "mode": 1, "target": "Forest", "painter": true, "final_zone": "Graveyard"},
+  {"name": "counter-loses-blue", "mode": 0, "target": "Mishra's Bauble", "painter": true, "exile": "Painter's Servant", "final_zone": "Battlefield"},
+  {"name": "destroy-loses-blue", "mode": 1, "target": "Forest", "painter": true, "exile": "Painter's Servant", "final_zone": "Battlefield"},
+  {"name": "pyro-counter-loses-blue", "card": "Pyroblast", "mode": 0, "target": "Mishra's Bauble", "painter": true, "exile": "Painter's Servant", "final_zone": "Battlefield"},
+  {"name": "pyro-destroy-loses-blue", "card": "Pyroblast", "mode": 1, "target": "Forest", "painter": true, "exile": "Painter's Servant", "final_zone": "Battlefield"},
+  {"name": "destroy-target-leaves", "mode": 1, "target": "Gilded Drake", "exile": "Gilded Drake", "alternate_target": "Stormchaser's Talent", "final_zone": "Exile"}
+]

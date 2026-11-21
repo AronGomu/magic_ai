@@ -1,0 +1,105 @@
+{
+  "backlog_sha256": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+  "base_commit": "0055c589e3ecc4ca7d792c19338efbe109377041",
+  "comparison_card": {
+    "face": {
+      "cmc": 1.0,
+      "color_identity": [
+        "R"
+      ],
+      "colors": [
+        "R"
+      ],
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{R}",
+      "name": "Pyroblast",
+      "oracle_text": "Choose one —\n• Counter target spell if it's blue.\n• Destroy target permanent if it's blue.",
+      "type_line": "Instant"
+    },
+    "oracle_id": "ecc435e2-deb1-420a-a79f-01dd08747314",
+    "oracle_source_binding": {
+      "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "object_sha256": "3d887988e1a10ca359156281916677e6512b44dd66b498449e8c2a1d0fb647f8",
+      "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+      "uri": "https://api.scryfall.com/cards/b029eb9a-dd7a-40c2-96c4-0063d9cc002c"
+    }
+  },
+  "face": {
+    "cmc": 1.0,
+    "color_identity": [
+      "R"
+    ],
+    "colors": [
+      "R"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{R}",
+    "name": "Red Elemental Blast",
+    "oracle_text": "Choose one —\n• Counter target blue spell.\n• Destroy target blue permanent.",
+    "type_line": "Instant"
+  },
+  "frozen_variants": 1595,
+  "oracle_id": "bb329a5c-b9f9-4973-a53f-090024146325",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "f7ff38afab96b7ce5c9bc4e7c3d2c3ca6694c010897a1de07c98df7ebba2846d",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/70a45e9b-699e-425a-9f3d-267274830d3e"
+  },
+  "paragraphs": [
+    {
+      "id": "d8f104740f0de272d0d204669c940c6c2383c0f2f3ddd4b64022db31145cfaa9",
+      "text": "Choose one —"
+    },
+    {
+      "id": "f9f3dc4fd8bacb972a9cf71f29536bf6c0568208ca080373b13eeea7c5178b14",
+      "text": "• Counter target blue spell."
+    },
+    {
+      "id": "24e1c25de21ac0109a789a3b049bf18c0dfc2de933d2a1369d7c1306077584e6",
+      "text": "• Destroy target blue permanent."
+    }
+  ],
+  "pool_sha256": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+  "qualification_granted": false,
+  "registry_source_path": "crates/mtg-cards/src/spells_tokens_family.rs",
+  "registry_source_sha256": "723b083beb8a94a1a6eca2eafc383f2d819e7cc7d81c0697617be9ec049f89b9",
+  "rules_source": {
+    "path": "data/rules/MagicCompRules-20261106.txt",
+    "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+  },
+  "scope": "Controlled registry presence by frozen Oracle ID. Full card and deck qualification remain open.",
+  "selected_definitions_before_after": [
+    85,
+    86
+  ],
+  "selected_identities": 745,
+  "sole_gap_variants": {
+    "605184321a53b2c9080b491eaaf77d4eff8800b9a4536ff03cdba3d18da215cf": {
+      "archetype": "Izzet Delver",
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_at_base": [
+        "bb329a5c-b9f9-4973-a53f-090024146325"
+      ],
+      "missing_with_red_elemental_blast": []
+    }
+  },
+  "variants_one_definition_away_before_after": [
+    3,
+    2
+  ],
+  "variants_using_red_elemental_blast": {
+    "main": 0,
+    "sideboard": 129,
+    "total": 129
+  },
+  "variants_with_complete_definitions_before_after": [
+    20,
+    21
+  ]
+}

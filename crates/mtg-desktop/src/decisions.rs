@@ -1459,6 +1459,8 @@ fn cast_payment_cost(
 
 fn effect_name(effect: &Effect) -> String {
     match effect {
+        Effect::CounterSpellOfColor { color } => format!("Counter target {color:?} spell"),
+        Effect::DestroyPermanentOfColor { color } => format!("Destroy target {color:?} permanent"),
         Effect::CounterIfColor { color } => format!("Counter a {color:?} spell"),
         Effect::DestroyIfColor { color } => format!("Destroy a {color:?} permanent"),
         Effect::DestroyArtifact => "Destroy an artifact".into(),

@@ -298,7 +298,7 @@ impl ControlledPolicy {
                 continue;
             }
             let useful = match effect {
-                Effect::CounterIfColor { color } => {
+                Effect::CounterIfColor { color } | Effect::CounterSpellOfColor { color } => {
                     budget.spend(view.stack.len() as u64)?;
                     view.characteristics
                         .get(&object.id)
@@ -309,7 +309,7 @@ impl ControlledPolicy {
                                 && s.controller != view.state.actor
                         })
                 }
-                Effect::DestroyIfColor { color } => {
+                Effect::DestroyIfColor { color } | Effect::DestroyPermanentOfColor { color } => {
                     object.zone == mtg_core::Zone::Battlefield
                         && view
                             .characteristics
