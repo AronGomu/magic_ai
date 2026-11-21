@@ -945,3 +945,53 @@ fn prismari_charm_surveils_empty_library_then_attempts_draw() {
         replay(&g);
     }
 }
+
+#[test]
+fn prismari_charm_surveils_on_the_opponents_turn_with_graveyard_replacement() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in SEATS {
+        let opponent = caster.opponent();
+        let mut objects = core_objects(caster);
+        objects.extend([
+            object("Dauthi Voidwalker", opponent, Battlefield),
+            object("Ponder", caster, Library),
+            object("Forest", caster, Library),
+        ]);
+        let name = format!("surveil-replace-graveyard-{caster:?}");
+        let mut g = fixture(&defs, &name, opponent, objects);
+        g.pass();
+        tap(&mut g, 2, Mana::Blue);
+        tap(&mut g, 3, Mana::Red);
+        let p = mode_prompt(&g, caster, 0);
+        assert!(p.mana_payable);
+        g.act(p.mode_action(0, &[], COST).unwrap());
+        g.pair();
+        let Some(Prompt::Resolution(ResolutionPrompt::Surveil { actor, cards })) =
+            g.0.observe(caster).unwrap().prompt
+        else {
+            panic!("expected off-turn surveil");
+        };
+        assert_eq!(actor, caster);
+        assert_eq!(
+            cards.iter().map(|card| card.id).collect::<Vec<_>>(),
+            [Id(6), Id(7)]
+        );
+        g.act(Action::Resolve {
+            choice: ResolutionChoice::Surveil {
+                graveyard: vec![Id(6)],
+                top: vec![Id(7)],
+            },
+        });
+        let after = g.view(caster);
+        let exiled = after
+            .state
+            .public_objects
+            .iter()
+            .find(|o| o.card == "Ponder")
+            .unwrap();
+        assert_eq!(exiled.zone, Exile);
+        assert_eq!(exiled.counters[&CounterKind::Void], 1);
+        assert_eq!(after.state.own_hand[0].card, "Forest");
+        replay(&g);
+    }
+}

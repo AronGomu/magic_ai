@@ -1,7 +1,10 @@
 #![cfg(feature = "gui-tests")]
 //! App-local AccessKit events in an empty, in-memory egui harness.
 use eframe::egui::accesskit::Role;
-use egui_kittest::{Harness, kittest::Queryable};
+use egui_kittest::{
+    Harness,
+    kittest::{NodeT, Queryable},
+};
 use mtg_core::{ObjectId, Player, Zone, game::*};
 use mtg_desktop::{
     decisions::{Form, Intent},
