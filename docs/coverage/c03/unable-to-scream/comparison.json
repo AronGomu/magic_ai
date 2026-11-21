@@ -1,0 +1,82 @@
+{
+  "artifact-destruction-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "artifact-destruction-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "layers-and-removal-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "layers-and-removal-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "own-creature-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "own-creature-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "target-dies-in-response-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "target-dies-in-response-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "base": "0055c589e3ecc4ca7d792c19338efbe109377041",
+  "bound_project_inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-cards/src/interaction_family.rs": "720b65badb2e951aac6aa45b1297a97d035ade6376f62fe8ddaf52f1ca8f7c02",
+    "crates/mtg-cards/tests/family_registration.rs": "effbd47a7dcb192afa7bf9045b2e79acb02c38ceaae9af5a4ec5581f969230ca",
+    "crates/mtg-core/src/game/continuous.rs": "cbc20a59671797178fad15f9e48879e7592c88ff4eb99fa807e920afc7f4df77",
+    "crates/mtg-core/src/game/continuous_tests.rs": "7bb7d5d21bc8dd90917b4458889c8cae971cd6548bcb8ab7d85b760b6aaa37e8",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "3935b959f180c494e8271fa7dd70b8ad4afa41129a21943907011f56f4791733",
+    "crates/mtg-runner/src/session/unable_to_scream_tests.rs": "7ebf54a16ff1501160ac111e0412a5b56949d74bbe70648e24c985323dc0f127",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/unable-to-scream/windows.json": "f7b4d69669545adc62097dd6ea62592a42918d6a0c797117ab1803442b5e091b",
+    "tools/test_coverage_index.py": "a4c2edec17b9f00456a6b52d2e9a99028538b6ac3f0de6aeff356279728b8c59",
+    "tools/unable-to-scream/compare.py": "888096656c3ffe561ffa085cfca89b17b8a3aeaf9267682bca3759a67aca75a4",
+    "tools/unable-to-scream/forge/MagicAiUnableToScreamTest.java": "65413dbaf908c22e5b48b35b4e44d21270e94ad7c40e1f4c91d3bfe8b2385b8b",
+    "tools/unable-to-scream/run-native.sh": "17fbdcc8bb7db2a3da42ff0c83e76d6080da131e9aa773a64594c9aebbb46cd2",
+    "tools/unable-to-scream/xmage/MagicAiUnableToScreamTest.java": "8b04a9783ec77604aa75cd33aa76d38b48939055223189a255a1940d5fb5120f"
+  },
+  "comparison_sha256": "85a3abcac44987865b03e7e7064507b7365bc03d604ec28dd6e41f663ec2fd2e",
+  "focus": {
+    "build_lock_git_common": "magic-ai-serial-build.lock",
+    "desktop_input": false,
+    "host_workspace_or_focus_changed": false,
+    "surface": "Headless Rust processes and isolated JVM homes. Tests use in-process actions and scripted native decisions.",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ]
+  },
+  "identity_audit_sha256": "68d22ff5271c0e409598e7760cb1d086f85395eca7b72b9705e61da2d469013e",
+  "match_counts": {
+    "matched": 16,
+    "total": 16
+  },
+  "native": {
+    "forge": {
+      "adapter_classes_sha256": [
+        "22bc86014f4eb62feefd047dc53d3e2ca825dcf3b07fe29c9071bf5c5976f0ed  ./MagicAiUnableToScreamTest.class"
+      ],
+      "input_sha256": [
+        "17fbdcc8bb7db2a3da42ff0c83e76d6080da131e9aa773a64594c9aebbb46cd2  tools/unable-to-scream/run-native.sh",
+        "65413dbaf908c22e5b48b35b4e44d21270e94ad7c40e1f4c91d3bfe8b2385b8b  tools/unable-to-scream/forge/MagicAiUnableToScreamTest.java",
+        "f7b4d69669545adc62097dd6ea62592a42918d6a0c797117ab1803442b5e091b  /home/aron/.t3/worktrees/Magic_AI/t3-8f077338-be9fd0ce2105fa4a/artifacts/unable-to-scream-validation.Xc29Id/forge-first/input.json"
+      ],
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+        "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+        "Default locale: en, platform encoding: UTF-8",
+        "OS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\""
+      ],
+      "named_upstream_test_search_hits": 0,
+      "project_revision": "c804502b9afef587ba970f885635ad739e58ed90",
+      "projections": 8,
+      "raw_directory": "forge-first",
+      "reference_files_sha256": [
+        "6f284b4e0dc006ee4aad8c00b2d895bdbd61c3b2366c65ac287892c6ff6df699  forge-gui/res/cardsfolder/u/unable_to_scream.txt"
+      ],
+      "reference_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "test_xml_counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 8
+      }
+    },
+    "xmage": {
+      "adapter_classes_sha256": [
+        "e58bebe5cc0d6ac5cef3957e72cd04a1733503d338f73ae0a41d1146db254fa0  ./MagicAiUnableToScreamTest$Observer.class",
+        "cbf6f402edb7545407986a1881c885d64a022544527e614f2d47d196580ddad4  ./MagicAiUnableToScreamTest.class"
+      ],
+      "input_sha256": [
+        "17fbdcc8bb7db2a3da42ff0c83e76d6080da131e9aa773a64594c9aebbb46cd2  tools/unable-to-scream/run-native.sh",
+        "8b04a9783ec77604aa75cd33aa76d38b48939055223189a255a1940d5fb5120f  tools/unable-to-scream/xmage/MagicAiUnableToScreamTest.java",
+        "f7b4d69669545adc62097dd6ea62592a42918d6a0c797117ab1803442b5e091b  /home/aron/.t3/worktrees/Magic_AI/t3-8f077338-be9fd0ce2105fa4a/artifacts/unable-to-scream-validation.Xc29Id/xmage-retry/input.json"
+      ],
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+        "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+        "Default locale: en, platform encoding: UTF-8",
+        "OS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\""
+      ],
+      "named_upstream_test_search_hits": 17,
+      "project_revision": "772bfb101ce470152d4f9bf18256993ca436a02c",
+      "projections": 8,
+      "raw_directory": "xmage-retry",
+      "reference_files_sha256": [
+        "3ee039f390917095ba800e6d1093fb21c40881bba8d0c3d510d29a7397cca15f  Mage.Sets/src/mage/cards/u/UnableToScream.java",
+        "9f6c659f1640bb86b18b6cf0a08707c57258baf4ca59d58e99ea02eae4611763  Mage.Tests/src/test/java/org/mage/test/cards/single/dsk/UnableToScreamTest.java"
+      ],
+      "reference_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "test_xml_counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 8
+      },
+      "upstream_methods": [
+        {
+          "name": "preventFromTurningFaceUpTest",
+          "native_result": "passed",
+          "project_disposition": "CR 708 object state, visibility, and turn-face-up event prerequisite"
+        },
+        {
+          "name": "becomesEffectTest",
+          "native_result": "passed",
+          "project_disposition": "Equivalent face-up layers and restoration covered by authored windows; exact Llanowar Elves scenario unported"
+        }
+      ],
+      "upstream_test_xml_counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 2
+      }
+    }
+  },
+  "raw_archive_sha256": "d93091acbacd4baa7d9b313b169a340011b9af7833f8a0b95c293ec6980a364c",
+  "remaining": [
+    "Face-down characteristics and visibility and a common turn-face-up event",
+    "Independent whole-card review and production deck admission",
+    "A01 full-roster campaign acceptance"
+  ],
+  "rust": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "commands": {
+      "c03_publication": "python tools/generate_c03_backlog.py --verify",
+      "clippy": "cargo clippy --locked --offline -j 2 --workspace --all-targets -- -D warnings",
+      "coverage_tests": "PYTHONPATH=tools python -m unittest test_c03_backlog test_q01 test_coverage_index",
+      "format": "cargo fmt --all --check",
+      "repeat": "cargo test --locked --offline -j 2 -p mtg-runner --lib unable_to_scream",
+      "rules_regression": "cargo test --locked --offline -j 2 -p mtg-core -p mtg-cards -p mtg-policy -p mtg-replay",
+      "s02_frozen": "python tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+      "session_regression": "cargo test --locked --offline -j 2 -p mtg-runner --lib",
+      "workspace": "cargo test --locked --offline -j 2 --workspace"
+    },
+    "compiled_test_sha256": {
+      "family_registration-918976633cda945f": "c51bd5788aafaef3f126d1c46daf9ea235a73043d19722b3a68f787c472fbd90",
+      "mtg_core-b775c07fa3f8c8c8": "7c9d25113636f61baccddaaa6c1bff42c08419701f9bf90f889ba9600d6d300f",
+      "mtg_runner-f73a2baf3c5a23d7": "84db9bf09ee47839edcb3dd5d5116332c0363201f9e48d6cf7172eed1aa59a2c"
+    },
+    "determinism": "Both runs produced byte-identical projections and action/observation recordings in both seats.",
+    "optional_workspace": {
+      "disposition": "Stopped the optional workspace test at B01 live integration to run the scoped rules and Session regressions.",
+      "exit": 101
+    },
+    "project_revision": "772bfb101ce470152d4f9bf18256993ca436a02c",
+    "projections": {
+      "artifact-destruction-One": "585aa3ec864614d77c1755c090ff246d9a94bb882517ee092bd5babd3c85cb4d",
+      "artifact-destruction-Two": "585aa3ec864614d77c1755c090ff246d9a94bb882517ee092bd5babd3c85cb4d",
+      "layers-and-removal-One": "e8f8ada838481f4426ec85c8b230ef87d12d7a06be9de414b852971483a91d38",
+      "layers-and-removal-Two": "e8f8ada838481f4426ec85c8b230ef87d12d7a06be9de414b852971483a91d38",
+      "own-creature-One": "54e0eafe8089c1708d3e576d5dcfaa701d9d4d07ac55670b1526728cbb22fe0c",
+      "own-creature-Two": "54e0eafe8089c1708d3e576d5dcfaa701d9d4d07ac55670b1526728cbb22fe0c",
+      "target-dies-in-response-One": "f905f003ed18bef6e3fd21dc0753f8cb65e950ca8bab719bead3fe0c81fd0de0",
+      "target-dies-in-response-Two": "f905f003ed18bef6e3fd21dc0753f8cb65e950ca8bab719bead3fe0c81fd0de0"
+    },
+    "recordings": {
+      "artifact-destruction-One": "c9f87ca04d7e75ea13b04802f4f6cd75e05aca62507698c6cd4a738bf1b2d945",
+      "artifact-destruction-Two": "d4f9efefc2d799a5c68c2d0a8d2c57457b78ad21e1f240df03342587eb62e277",
+      "layers-and-removal-One": "12a1f4b3dcae61924451b5ba48fb75f64b602d0fd38b2e3c0b0998a8252e2287",
+      "layers-and-removal-Two": "b8c262d45f8fe84e916a7feb815c460052e6d9e0fb55a0b86ad03bc3c314ae12",
+      "own-creature-One": "a296fa471821903c5eb6d09758f138bfbf1901ad45837e7839cc409a86dc3221",
+      "own-creature-Two": "4f20aad37cd14ab6bc551fb87a2a2e84fe9225cee8b8429d9590a58628c1d1a2",
+      "target-dies-in-response-One": "80fefad10efa1b1be89b05698300584fe21b2499a5d207de7f478889847eeb98",
+      "target-dies-in-response-Two": "cd853fe573653c2d8f3162dcabd3fa8f7cfea8c7f936b370bab66a21afc2e628"
+    },
+    "rules_regression": {
+      "ignored": 0,
+      "passed": 615
+    },
+    "rustc": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ],
+    "session_regression": {
+      "ignored": 0,
+      "passed": 78
+    },
+    "status": {
+      "c03-verify": 0,
+      "clippy": 0,
+      "coverage-tests": 0,
+      "fmt": 0,
+      "preservation": 0,
+      "projection-determinism": 0,
+      "recording-determinism": 0,
+      "rules-regression": 0,
+      "rust-repeat": 0,
+      "s02-verify": 0,
+      "session-regression": 0
+    }
+  },
+  "schema": 1
+}

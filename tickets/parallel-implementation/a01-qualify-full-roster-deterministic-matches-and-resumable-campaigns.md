@@ -27,6 +27,10 @@ The [CARD11 Adventure comparison](../../docs/coverage/q02/card11-adventure/REPOR
 adds evidence for one upstream interaction in both Session seat orders.
 Roster and campaign acceptance remain open.
 
+Unable to Scream closes one sideboard definition gap at the `0055c589`
+base. The [card validation receipt](../../docs/coverage/c03/unable-to-scream/REPORT.md)
+records the paired-seat Aura and layer evidence and the face-down prerequisite.
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen
