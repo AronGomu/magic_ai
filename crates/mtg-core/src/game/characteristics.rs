@@ -152,6 +152,7 @@ impl Definition {
             | Self::ReplicateSpell { cost, .. }
             | Self::DividedCreatureDamage { cost, .. }
             | Self::ModalSpell { cost, .. }
+            | Self::TieredSpell { cost, .. }
             | Self::TargetedSpell { cost, .. }
             | Self::Enchantment { cost, .. }
             | Self::Class { cost, .. }
@@ -330,6 +331,7 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
         | Definition::DividedCreatureDamage { timing, .. }
         | Definition::Spell { timing, .. }
         | Definition::VariableSpell { timing, .. }
+        | Definition::TieredSpell { timing, .. }
         | Definition::TargetedSpell { timing, .. }
         | Definition::ModalSpell { timing, .. } => [if *timing == SpellTiming::Instant {
             CardType::Instant

@@ -34,6 +34,24 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Fire Magic".into(),
+            Definition::TieredSpell {
+                cost: ManaCost {
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                modes: [("Fire", 0, 1), ("Fira", 2, 2), ("Firaga", 5, 3)]
+                    .into_iter()
+                    .map(|(name, additional_generic, amount)| TieredMode {
+                        name: name.into(),
+                        additional_generic,
+                        instructions: vec![Instruction::DamageEachCreature { amount }],
+                    })
+                    .collect(),
+            },
+        );
+        defs.insert(
             "Time Walk".into(),
             Definition::Spell {
                 cost: ManaCost {

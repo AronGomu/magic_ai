@@ -197,6 +197,7 @@ pub(super) fn place(
             .map(|assignment| Target::Object(assignment.target))
             .collect(),
         SpellKind::Instructions { .. }
+        | SpellKind::Tiered { .. }
         | SpellKind::Ability { .. }
         | SpellKind::TriggeredAbility { .. }
         | SpellKind::TargetedTrigger { target: None, .. } => vec![],

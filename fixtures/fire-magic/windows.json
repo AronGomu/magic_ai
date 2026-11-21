@@ -1,0 +1,38 @@
+[
+  {
+    "name": "fire",
+    "mode": 0,
+    "mountains": 1,
+    "caster_battlefield": ["Savannah Lions", "Grizzly Bears"],
+    "opponent_battlefield": ["Invisible Stalker", "Burrenton Forge-Tender", "Darksteel Myr"]
+  },
+  {
+    "name": "fira-reduced",
+    "mode": 1,
+    "mountains": 2,
+    "caster_battlefield": ["Goblin Electromancer"],
+    "opponent_battlefield": ["Grizzly Bears", "Centaur Courser"]
+  },
+  {
+    "name": "firaga-twincast",
+    "mode": 2,
+    "mountains": 6,
+    "twincast": true,
+    "caster_battlefield": ["Centaur Courser"],
+    "opponent_battlefield": ["Grizzly Bears", "Rumbling Baloth"]
+  },
+  {
+    "name": "empty",
+    "mode": 0,
+    "mountains": 1,
+    "caster_battlefield": [],
+    "opponent_battlefield": []
+  },
+  {
+    "name": "fira-exile",
+    "mode": 1,
+    "mountains": 3,
+    "caster_battlefield": ["Grizzly Bears"],
+    "opponent_battlefield": ["Rest in Peace", "Savannah Lions", "Centaur Courser"]
+  }
+]

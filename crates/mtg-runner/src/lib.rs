@@ -111,6 +111,14 @@ fn finish_choice(
             },
             budget,
         )?,
+        Choice::TieredCast(id) => choose(
+            Prompt::TieredCast(
+                &game
+                    .tiered_prompt_for_payment(actor, id, announce)
+                    .map_err(|e| e.to_string())?,
+            ),
+            budget,
+        )?,
         Choice::ClassSource(id) => choose(
             Prompt::ClassLevel(
                 &game
