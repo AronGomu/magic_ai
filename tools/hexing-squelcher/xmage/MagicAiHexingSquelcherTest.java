@@ -42,6 +42,7 @@ public class MagicAiHexingSquelcherTest extends CardTestPlayerBase {
     private static final PhaseStep MAIN = PhaseStep.PRECOMBAT_MAIN;
     private static final String SQUELCHER = "Hexing Squelcher";
     private static final String COUNTERSPELL = "Counterspell";
+    private static final String TARGET_ALIAS = "@windowTarget";
 
     private final JsonObject input;
     private final boolean mirrored;
@@ -156,6 +157,10 @@ public class MagicAiHexingSquelcherTest extends CardTestPlayerBase {
         }
         assertEquals(caster.getId(), original.getControllerId());
         spellId = original.getId();
+        UUID chosen = original.getSpellAbility().getFirstTarget();
+        if (permanentTarget != null) {
+            assertEquals(permanentTarget, chosen);
+        }
         int wards = 0;
         for (StackObject item : game.getStack()) {
             if (!(item instanceof StackAbility)) continue;
@@ -173,9 +178,7 @@ public class MagicAiHexingSquelcherTest extends CardTestPlayerBase {
         cast.addProperty("mana_paid", original.getStackAbility().getManaCostsToPay().getPayment().count());
         cast.addProperty("lands_tapped", game.getBattlefield().getAllActivePermanents().stream()
                 .filter(p -> p.getControllerId().equals(caster.getId()) && p.isTapped()).count());
-        UUID chosen = original.getSpellAbility().getFirstTarget();
         if (permanentTarget != null) {
-            assertEquals(permanentTarget, chosen);
             cast.addProperty("target", game.getPermanent(permanentTarget).getName());
         } else if (spellName.equals(SQUELCHER)) {
             assertNull(chosen);
@@ -205,7 +208,7 @@ public class MagicAiHexingSquelcherTest extends CardTestPlayerBase {
             if (!(source instanceof WardAbility)) {
                 return super.chooseUse(outcome, message, second, yes, no, source, game);
             }
-            assertEquals("Pay 2 life?", message);
+            assertEquals("pay 2 life?", message);
             assertEquals(caster.getId(), getId());
             assertEquals(opponent.getId(), source.getControllerId());
             assertEquals(permanentTarget, source.getSourceId());
@@ -223,6 +226,15 @@ public class MagicAiHexingSquelcherTest extends CardTestPlayerBase {
         return new Observer(name, range);
     }
 
+    private void addPermanents(String key, TestPlayer owner) {
+        TestPlayer targetOwner = flag("friendly") ? caster : opponent;
+        list(key).forEach(entry -> {
+            String card = entry.getAsString();
+            addCard(Zone.BATTLEFIELD, owner, owner == targetOwner && card.equals(targetName)
+                    ? card + TARGET_ALIAS : card);
+        });
+    }
+
     @Test public void hexingSquelcher() throws Exception {
         caster = mirrored ? playerB : playerA;
         opponent = mirrored ? playerA : playerB;
@@ -237,11 +249,11 @@ public class MagicAiHexingSquelcherTest extends CardTestPlayerBase {
         addCard(Zone.BATTLEFIELD, caster, "Mountain");
         addCard(Zone.BATTLEFIELD, caster, "Island");
         addCard(Zone.BATTLEFIELD, opponent, "Island", 2);
-        list("caster_board").forEach(c -> addCard(Zone.BATTLEFIELD, caster, c.getAsString()));
-        list("opponent_board").forEach(c -> addCard(Zone.BATTLEFIELD, opponent, c.getAsString()));
+        addPermanents("caster_board", caster);
+        addPermanents("opponent_board", opponent);
 
         if (targetName != null) {
-            castSpell(1, MAIN, caster, spellName, targetName);
+            castSpell(1, MAIN, caster, spellName, TARGET_ALIAS);
         } else if (spellName.equals(SQUELCHER)) {
             castSpell(1, MAIN, caster, spellName);
         } else {
