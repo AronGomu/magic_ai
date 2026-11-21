@@ -199,11 +199,11 @@ fn current_stack_controller_not_owner_or_underlying_card_controller() {
         .get_mut(&target)
         .unwrap()
         .controller = B;
-    assert!(!permits(&g.snapshot, &g.snapshot.stack[0]));
+    assert!(!permits(&defs, &g.snapshot, &g.snapshot.stack[0]));
     g.snapshot.stack[0].controller = B;
-    assert!(permits(&g.snapshot, &g.snapshot.stack[0]));
+    assert!(permits(&defs, &g.snapshot, &g.snapshot.stack[0]));
     grant_until_cleanup(&mut g.snapshot, B);
-    assert!(!permits(&g.snapshot, &g.snapshot.stack[0]));
+    assert!(!permits(&defs, &g.snapshot, &g.snapshot.stack[0]));
     counter_target(
         &defs,
         &mut g.snapshot,

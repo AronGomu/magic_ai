@@ -831,7 +831,7 @@ pub struct View {
     pub transformed_fronts: BTreeMap<ObjectId, String>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub adventure_fronts: BTreeMap<ObjectId, String>,
-    /// Players whose controlled spells cannot be countered until cleanup.
+    /// Players whose controlled spells currently cannot be countered.
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     pub uncounterable_players: BTreeSet<Player>,
     /// Players whose next spell cast this turn cannot be countered.
@@ -871,6 +871,16 @@ pub struct View {
     pub turn: Option<TurnView>,
     pub opening: Option<OpeningView>,
     pub resolving: Option<ResolutionView>,
+}
+impl View {
+    pub fn spell_is_uncounterable(&self, id: ObjectId) -> bool {
+        self.uncounterable_spells.contains(&id)
+            || self.stack.iter().any(|item| {
+                item.object == id
+                    && !item.kind.is_ability()
+                    && self.uncounterable_players.contains(&item.controller)
+            })
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Action {
@@ -1468,6 +1478,8 @@ impl<'a> Game<'a> {
     pub fn observe(&self, actor: Player) -> View {
         let state = &self.snapshot.state;
         let characteristics = continuous::visible(self.definitions, state, actor);
+        let targeting_restrictions =
+            targeting::visible(self.definitions, &self.snapshot, &characteristics);
         let mana_values = characteristics
             .keys()
             .map(|&id| {
@@ -1491,11 +1503,11 @@ impl<'a> Game<'a> {
             siege_cast: resolution::siege_prompt(self.definitions, &self.snapshot),
             transformed_fronts: state.transformed_fronts.clone(),
             adventure_fronts: state.adventure_fronts.clone(),
-            targeting_restrictions: targeting::visible(self.definitions, &self.snapshot),
+            targeting_restrictions,
             cast_colors_this_turn: self.snapshot.cast_colors_this_turn.clone(),
-            uncounterable_players: self.snapshot.uncounterable_players.clone(),
+            uncounterable_players: countering::protected_players(self.definitions, &self.snapshot),
             next_spell_uncounterable: self.snapshot.next_spell_uncounterable.clone(),
-            uncounterable_spells: countering::protected_spells(&self.snapshot),
+            uncounterable_spells: countering::protected_spells(self.definitions, &self.snapshot),
             revealed_cards: self.snapshot.revealed_cards.clone(),
             exile_play_permissions: self.snapshot.exile_play_permissions.clone(),
             adventure_permissions: self.snapshot.adventure_permissions.clone(),
@@ -2699,7 +2711,7 @@ fn counter_target(
         .iter()
         .position(|spell| spell.object == id)
         .ok_or(Error::Target)?;
-    if !countering::permits(s, &s.stack[index]) {
+    if !countering::permits(definitions, s, &s.stack[index]) {
         return Ok(());
     }
     let removed = s.stack.remove(index);

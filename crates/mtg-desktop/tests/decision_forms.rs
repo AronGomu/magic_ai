@@ -3279,3 +3279,164 @@ fn flood_maw_forms_choose_gift_before_target_and_fund_both_seats() {
         }
     }
 }
+
+#[test]
+fn hexing_squelcher_forms_announce_the_creature_and_offer_ward_life_choices() {
+    let squelcher = "Hexing Squelcher";
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let object = |card: &str, owner, zone| SetupObject {
+            card: card.into(),
+            owner,
+            zone,
+        };
+        let decision = |actor, action| Decision { actor, action };
+        let source = Source {
+            engine: "project-original".into(),
+            revision: "C03 Hexing Squelcher forms v1".into(),
+            file: file!().into(),
+            method: "hexing_squelcher_forms_announce_the_creature_and_offer_ward_life_choices"
+                .into(),
+            license: "project".into(),
+        };
+        let mut case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: source.method.clone(),
+            source,
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: vec![
+                    object(squelcher, actor, Zone::Hand),
+                    object("Mountain", actor, Zone::Battlefield),
+                    object("Island", actor, Zone::Battlefield),
+                ],
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![
+                decision(
+                    actor,
+                    Action::TapLand {
+                        source: ObjectId(2),
+                        mana: Mana::Red,
+                    },
+                ),
+                decision(
+                    actor,
+                    Action::TapLand {
+                        source: ObjectId(3),
+                        mana: Mana::Blue,
+                    },
+                ),
+                decision(
+                    actor,
+                    Action::CastCreature {
+                        spell: ObjectId(1),
+                        payment: [0, 1, 0, 1, 0, 0],
+                    },
+                ),
+            ],
+            assertions: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            2,
+            |game, payer| {
+                Prompt::CreatureCast(
+                    game.creature_cast_prompt_for_payment(payer, ObjectId(1), true)
+                        .unwrap(),
+                )
+            },
+            |h| {
+                h.get_by_label("Cast Hexing Squelcher");
+                click(h, Role::Button, "Cast spell");
+            },
+            true,
+        );
+
+        let other = actor.opponent();
+        for (remaining, protected, pay) in [
+            (20, false, true),
+            (20, false, false),
+            (20, true, false),
+            (1, false, false),
+        ] {
+            let mut life = [20; 2];
+            life[actor.index()] = remaining;
+            let mut board = vec![
+                object("Lightning Bolt", actor, Zone::Hand),
+                object("Mountain", actor, Zone::Battlefield),
+                object(squelcher, other, Zone::Battlefield),
+            ];
+            if protected {
+                board.push(object(squelcher, actor, Zone::Battlefield));
+            }
+            case.setup = Some(Setup {
+                active: actor,
+                life,
+                objects: board,
+            });
+            case.decisions = vec![
+                decision(
+                    actor,
+                    Action::TapLand {
+                        source: ObjectId(2),
+                        mana: Mana::Red,
+                    },
+                ),
+                decision(
+                    actor,
+                    Action::Cast {
+                        spell: ObjectId(1),
+                        target: Target::Object(ObjectId(3)),
+                        payment: [0, 0, 0, 1, 0, 0],
+                    },
+                ),
+                decision(actor, Action::Pass),
+                decision(other, Action::Pass),
+                decision(
+                    actor,
+                    Action::Resolve {
+                        choice: ResolutionChoice::PayLife { pay },
+                    },
+                ),
+            ];
+            exercise_case(
+                &case.name,
+                &case,
+                &defs,
+                4,
+                |game, payer| {
+                    let prompt = game.resolution_prompt(payer).unwrap().unwrap();
+                    assert!(matches!(prompt,
+                        ResolutionPrompt::PayLife { actor: who, amount: 2, can_pay, .. }
+                            if who == payer && can_pay == (remaining >= 2)
+                    ));
+                    Prompt::Resolution(prompt)
+                },
+                |h| {
+                    h.get_by_label(if protected {
+                        "This spell can't be countered"
+                    } else {
+                        "Pay to prevent the counter"
+                    });
+                    assert_eq!(
+                        h.get_by_role_and_label(Role::Button, "Pay 2 life")
+                            .is_disabled(),
+                        remaining < 2
+                    );
+                    click(
+                        h,
+                        Role::Button,
+                        if pay { "Pay 2 life" } else { "Decline payment" },
+                    );
+                },
+                false,
+            );
+        }
+    }
+}

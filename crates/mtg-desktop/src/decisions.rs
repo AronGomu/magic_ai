@@ -1628,7 +1628,7 @@ impl Form {
             Prompt::Resolution(ResolutionPrompt::CastCardCopy(p)) => {
                 self.card_copy(ui, frame, p, &names)
             }
-            Prompt::Resolution(p) => self.resolution(ui, p, &names),
+            Prompt::Resolution(p) => self.resolution(ui, p, &names, frame.game.as_ref()),
             Prompt::Turn(p) => self.turn(ui, p, &names),
         }
     }
@@ -1753,6 +1753,7 @@ impl Form {
         ui: &mut Ui,
         p: &ResolutionPrompt,
         names: &BTreeMap<ObjectId, String>,
+        view: Option<&View>,
     ) -> Option<Intent> {
         let action = match p {
             ResolutionPrompt::CastCardCopy(_) => unreachable!("rendered by the cast form"),
@@ -2239,9 +2240,16 @@ impl Form {
                 );
             }
             ResolutionPrompt::PayLife {
-                amount, can_pay, ..
+                target,
+                amount,
+                can_pay,
+                ..
             } => {
-                ui.heading("Pay to prevent the counter");
+                if view.is_some_and(|view| view.spell_is_uncounterable(*target)) {
+                    ui.heading("This spell can't be countered");
+                } else {
+                    ui.heading("Pay to prevent the counter");
+                }
                 if let Some(intent) = submit(
                     ui,
                     &format!("Pay {amount} life"),

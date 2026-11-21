@@ -20,6 +20,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Fire Magic",
         "Fish Token",
         "Grafdigger's Cage",
+        "Hexing Squelcher",
         "Invoke the Winds",
         "Into the Flood Maw",
         "Lazotep Plating",

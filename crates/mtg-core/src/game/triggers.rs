@@ -285,6 +285,10 @@ pub enum StaticAbility {
     IncreaseNoncreatureSpellCost(u16),
     /// Replace two or more mana from a land tapped for mana with one colorless mana.
     ReplaceMultipleLandManaWithColorless,
+    /// This object's own spell is protected while its printed abilities apply.
+    ThisSpellCantBeCountered,
+    /// This permanent protects its current controller's spells on the stack.
+    SpellsYouControlCantBeCountered,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum EntryTrigger {

@@ -10,6 +10,7 @@ pub enum Selection {
     /// The battlefield permanent this source is currently attached to.
     AttachedPermanent,
     CreaturesYouControl,
+    OtherCreaturesYouControl,
     NonbasicLands,
     Matching {
         zone: Zone,
@@ -118,6 +119,7 @@ fn affected(selection: &Selection, state: &State, source: ObjectId) -> Option<Af
         Selection::Source => Affected::Object(source),
         Selection::AttachedPermanent => Affected::Object(attached_permanent(state, source)?),
         Selection::CreaturesYouControl => Affected::CreaturesControlledBySource,
+        Selection::OtherCreaturesYouControl => Affected::OtherCreaturesControlledBySource,
         Selection::NonbasicLands => Affected::NonbasicLands,
         Selection::Matching {
             zone,
@@ -147,10 +149,11 @@ fn selected(
             Selection::Object(target) => **id == *target,
             Selection::Source => **id == source,
             Selection::AttachedPermanent => Some(**id) == attached,
-            Selection::CreaturesYouControl => {
+            Selection::CreaturesYouControl | Selection::OtherCreaturesYouControl => {
                 v.zone == Zone::Battlefield
                     && v.controller == actor
                     && v.types.contains(&CardType::Creature)
+                    && (*selection != Selection::OtherCreaturesYouControl || **id != source)
             }
             Selection::NonbasicLands => v.zone == Zone::Battlefield && v.is_nonbasic_land(),
             Selection::Matching {
@@ -427,6 +430,7 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
                     subtypes,
                     colors: faces.copiable_colors(defs),
                     abilities,
+                    granted_wards: vec![],
                     stats: def.printed_creature_stats().map(|stats| match stats {
                         Stats::Fixed { power, toughness } => {
                             (i32::from(*power), i32::from(*toughness))
