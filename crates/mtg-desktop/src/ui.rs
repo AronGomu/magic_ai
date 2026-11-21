@@ -724,6 +724,7 @@ fn modification_labels(object: &PublicObject) -> Vec<String> {
             mtg_core::CounterKind::PlusOnePlusOne => format!("+1/+1 counters: {count}"),
             mtg_core::CounterKind::Loyalty => format!("Loyalty counters: {count}"),
             mtg_core::CounterKind::Defense => format!("Defense counters: {count}"),
+            mtg_core::CounterKind::Flying => format!("Flying counters: {count}"),
         })
         .collect();
     if !object.added_subtypes.is_empty() {
