@@ -158,6 +158,7 @@ fn names(frame: &Frame, prompt: &Prompt) -> BTreeMap<ObjectId, String> {
         | ResolutionPrompt::RevealHandDiscardNonland { cards, .. }
         | ResolutionPrompt::LookAtLibrary { cards, .. }
         | ResolutionPrompt::Surveil { cards, .. }
+        | ResolutionPrompt::Scry { cards, .. }
         | ResolutionPrompt::SearchLand { cards, .. }
         | ResolutionPrompt::RevealAndKeep { cards, .. }
         | ResolutionPrompt::OrderTop { cards, .. }
@@ -2052,6 +2053,26 @@ impl Form {
                 Some(ResolutionChoice::Surveil {
                     graveyard: self.selected.clone(),
                     top: order.clone(),
+                })
+            }
+            ResolutionPrompt::Scry { cards, .. } => {
+                ui.heading("Scry");
+                ui.label("Select cards to put on the bottom of your library.");
+                let ids: Vec<_> = cards.iter().map(|card| card.id).collect();
+                select(ui, &mut self.selected, &ids, names);
+                let remaining: Vec<_> = ids
+                    .into_iter()
+                    .filter(|id| !self.selected.contains(id))
+                    .collect();
+                let top = self.order.get_or_insert_with(|| remaining.clone());
+                reconcile(top, &remaining);
+                ui.label("Top cards in draw order");
+                reorder(ui, top, names);
+                ui.label("Bottom cards in draw order");
+                reorder(ui, &mut self.selected, names);
+                Some(ResolutionChoice::Scry {
+                    top: top.clone(),
+                    bottom: self.selected.clone(),
                 })
             }
             ResolutionPrompt::PayMana { cost, .. } => {

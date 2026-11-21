@@ -350,6 +350,132 @@ fn private_surveil_and_ordered_library_choices_submit_the_selected_cards() {
 }
 
 #[test]
+fn preordain_form_submits_every_scry_partition_and_order() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
+    let defs = mtg_cards::turn_scenario_definitions();
+    let spell = ObjectId(1);
+    let ponder = ObjectId(3);
+    let mountain = ObjectId(4);
+    for actor in [Player::One, Player::Two] {
+        for (selected, reverse, top, bottom) in [
+            (&[][..], false, vec![ponder, mountain], vec![]),
+            (&[], true, vec![mountain, ponder], vec![]),
+            (&["Ponder"], false, vec![mountain], vec![ponder]),
+            (&["Mountain"], false, vec![ponder], vec![mountain]),
+            (
+                &["Ponder", "Mountain"],
+                false,
+                vec![],
+                vec![ponder, mountain],
+            ),
+            (
+                &["Ponder", "Mountain"],
+                true,
+                vec![],
+                vec![mountain, ponder],
+            ),
+        ] {
+            let case = Case {
+                schema: 5,
+                flow: Flow::Turns,
+                name: "Preordain scry form".into(),
+                source: Source {
+                    engine: "project-original".into(),
+                    revision: "C03 Preordain form v1".into(),
+                    file: file!().into(),
+                    method: "preordain_form_submits_every_scry_partition_and_order".into(),
+                    license: "project".into(),
+                },
+                setup: Some(Setup {
+                    active: actor,
+                    life: [20; 2],
+                    objects: [
+                        ("Preordain", Zone::Hand),
+                        ("Island", Zone::Battlefield),
+                        ("Ponder", Zone::Library),
+                        ("Mountain", Zone::Library),
+                        ("Forest", Zone::Library),
+                    ]
+                    .map(|(card, zone)| SetupObject {
+                        card: card.into(),
+                        owner: actor,
+                        zone,
+                    })
+                    .into(),
+                }),
+                opening: None,
+                random_outcomes: vec![],
+                decisions: [
+                    (
+                        actor,
+                        Action::TapForMana {
+                            source: ObjectId(2),
+                        },
+                    ),
+                    (
+                        actor,
+                        Action::CastSpell {
+                            spell,
+                            payment: [0, 1, 0, 0, 0, 0],
+                        },
+                    ),
+                    (actor, Action::Pass),
+                    (actor.opponent(), Action::Pass),
+                    (
+                        actor,
+                        Action::Resolve {
+                            choice: ResolutionChoice::Scry { top, bottom },
+                        },
+                    ),
+                ]
+                .into_iter()
+                .map(|(actor, action)| Decision { actor, action })
+                .collect(),
+                assertions: vec![],
+            };
+            if selected.is_empty() && !reverse {
+                exercise_case(
+                    &case.name,
+                    &case,
+                    &defs,
+                    1,
+                    |g, p| {
+                        Prompt::SpellCast(g.spell_cast_prompt_for_payment(p, spell, true).unwrap())
+                    },
+                    |h| click(h, Role::Button, "Cast spell"),
+                    true,
+                );
+            }
+            exercise_case(
+                &case.name,
+                &case,
+                &defs,
+                4,
+                |g, p| {
+                    assert_eq!(g.resolution_prompt(p.opponent()), Err(Error::Priority));
+                    Prompt::Resolution(g.resolution_prompt(p).unwrap().unwrap())
+                },
+                |h| {
+                    assert!(h.query_by_label("Forest").is_none());
+                    for name in selected {
+                        click(h, Role::CheckBox, name);
+                    }
+                    if reverse {
+                        h.query_all_by_role_and_label(Role::Button, "Up")
+                            .nth(1)
+                            .unwrap()
+                            .click_accesskit();
+                        h.run();
+                    }
+                    click(h, Role::Button, "Confirm choice");
+                },
+                true,
+            );
+        }
+    }
+}
+
+#[test]
 fn private_cantrip_forms_submit_top_first_order_and_explicit_shuffle_choice() {
     use egui_kittest::kittest::NodeT;
     let _shutdown = mtg_desktop::worker_process::ShutdownGuard;

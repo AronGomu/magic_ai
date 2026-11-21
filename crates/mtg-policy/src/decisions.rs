@@ -344,6 +344,13 @@ impl TurnPolicy {
                     top: cards.iter().map(|c| c.id).collect(),
                 }
             }
+            ResolutionPrompt::Scry { cards, .. } => {
+                budget.spend(cards.len() as u64)?;
+                ResolutionChoice::Scry {
+                    top: cards.iter().map(|c| c.id).collect(),
+                    bottom: vec![],
+                }
+            }
             ResolutionPrompt::MaySearchLand { actor } => {
                 budget.spend(1)?;
                 ResolutionChoice::MaySearchLand {

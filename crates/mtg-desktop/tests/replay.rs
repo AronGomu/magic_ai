@@ -148,6 +148,7 @@ fn hidden_resolution_choices_require_the_actor_or_explicit_inspection() {
     for file in [
         "fixtures/cantrips/brainstormReturn.json",
         "fixtures/cantrips/ponderExplicitShuffle.json",
+        "fixtures/preordain/replay.json",
     ] {
         let record = scenario(file);
         let mut replay = Replay::game(record.clone(), &defs).unwrap();

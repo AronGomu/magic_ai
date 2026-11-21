@@ -1,0 +1,11 @@
+[
+  {"name":"top-top","library":["Ponder","Mountain","Forest","Brainstorm"],"top":[0,1],"bottom":[],"draw":"Ponder","remaining":["Mountain","Forest","Brainstorm"]},
+  {"name":"top-top-reversed","library":["Ponder","Mountain","Forest","Brainstorm"],"top":[1,0],"bottom":[],"draw":"Mountain","remaining":["Ponder","Forest","Brainstorm"]},
+  {"name":"top-bottom","library":["Ponder","Mountain","Forest","Brainstorm"],"top":[0],"bottom":[1],"draw":"Ponder","remaining":["Forest","Brainstorm","Mountain"]},
+  {"name":"bottom-top","library":["Ponder","Mountain","Forest","Brainstorm"],"top":[1],"bottom":[0],"draw":"Mountain","remaining":["Forest","Brainstorm","Ponder"]},
+  {"name":"bottom-bottom","library":["Ponder","Mountain","Forest","Brainstorm"],"top":[],"bottom":[0,1],"draw":"Forest","remaining":["Brainstorm","Ponder","Mountain"]},
+  {"name":"bottom-bottom-reversed","library":["Ponder","Mountain","Forest","Brainstorm"],"top":[],"bottom":[1,0],"draw":"Forest","remaining":["Brainstorm","Mountain","Ponder"]},
+  {"name":"one-top","library":["Ponder"],"top":[0],"bottom":[],"draw":"Ponder","remaining":[]},
+  {"name":"one-bottom","library":["Ponder"],"top":[],"bottom":[0],"draw":"Ponder","remaining":[]},
+  {"name":"empty","library":[],"top":[],"bottom":[],"draw":null,"remaining":[]}
+]

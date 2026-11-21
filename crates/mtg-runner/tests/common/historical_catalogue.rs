@@ -17,6 +17,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Murktide Regent",
         "Notion Thief",
         "Obstinate Familiar",
+        "Preordain",
         "Prismari Charm",
         "Pyroclasm",
         "Red Elemental Blast",
