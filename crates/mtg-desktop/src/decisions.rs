@@ -1876,6 +1876,32 @@ impl Form {
                     }),
                 );
             }
+            ResolutionPrompt::PayEnergy {
+                target,
+                amount,
+                available,
+                ..
+            } => {
+                let creature = name(names, *target);
+                ui.heading(format!("Keep {creature}?"));
+                ui.label(format!("{available} energy available"));
+                if let Some(intent) = submit(
+                    ui,
+                    &format!("Pay {amount} energy"),
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::PayEnergy { pay: true },
+                    }),
+                ) {
+                    return Some(intent);
+                }
+                return submit(
+                    ui,
+                    &format!("Sacrifice {creature}"),
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::PayEnergy { pay: false },
+                    }),
+                );
+            }
             ResolutionPrompt::DiscardHand { cards, count, .. } => {
                 ui.heading(format!("Discard {count} card(s)"));
                 let ids: Vec<_> = cards.iter().map(|o| o.id).collect();

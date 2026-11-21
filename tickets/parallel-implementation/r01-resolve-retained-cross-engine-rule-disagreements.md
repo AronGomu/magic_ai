@@ -28,3 +28,14 @@ explicitly patched ticket-local reference copies. Seven terminal-container
 dispositions retain the exact raw mismatches and full agreement predicates.
 Pristine upstream outputs and the historical shared seal remain unchanged.
 This does not certify whole cards, decks or release acceptance.
+
+## Volatile Stormdrake same-controller exchange
+
+The paired-seat comparison retains four disagreements when Ray of
+Command leaves both creatures under one controller. Rust reports no
+exchange or energy gain. Both reference engines grant energy, and Forge
+also sacrifices the target after payment is declined. The report traces
+the difference to the pinned exchange paths and records the CR 701.12b
+interpretation. Reconciliation remains open.
+[Validation report](../../docs/coverage/c03/volatile-stormdrake/REPORT.md) ·
+[Exact comparison](../../docs/coverage/c03/volatile-stormdrake/comparison.json)

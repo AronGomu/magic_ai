@@ -25,7 +25,7 @@ fn activation_target(
         && targeting::permits(
             defs,
             s,
-            &targeting::Source::object(defs, s, actor, source),
+            &targeting::Source::ability(defs, s, actor, source),
             Target::Object(target),
         )
 }

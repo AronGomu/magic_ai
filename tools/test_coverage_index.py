@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 123)
+        self.assertEqual(report['counts']['turn_definitions'], 124)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '4fffc15320e03f8ce19d5e3765ca0e3eab3707d5072fa67f0f7fd5587fe8dc2b')
+                         '778ba0905eac9be9691e20169f4427ced7325db3a16a10cb898d70c486391af7')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family'):
             self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
@@ -47,6 +47,11 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(submerge['definition_registered'])
         self.assertEqual(submerge['oracle_id'], '99427ebe-c00d-4206-84ca-9764f6e952c6')
         self.assertFalse(submerge['whole_card_or_deck_certified'])
+        stormdrake = cards['Volatile Stormdrake']
+        self.assertTrue(stormdrake['definition_registered'])
+        self.assertEqual(stormdrake['oracle_id'], '08d64b16-9221-4532-890c-d5cdbf181e28')
+        self.assertEqual(stormdrake['bulk_oracle_matches'], [stormdrake['oracle_id']])
+        self.assertFalse(stormdrake['whole_card_or_deck_certified'])
         pyroclasm = cards['Pyroclasm']
         self.assertTrue(pyroclasm['definition_registered'])
         self.assertEqual(pyroclasm['oracle_id'], 'e4bcd4ea-e7cd-4471-8f3b-18bb51d3d70c')

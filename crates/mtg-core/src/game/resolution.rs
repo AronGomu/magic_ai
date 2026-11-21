@@ -1,7 +1,7 @@
 //! Resumable choices during spell resolution. No player has priority
 //! between instructions; SBAs are checked after the entire spell finishes.
 use super::*;
-use crate::{PublicObject, RandomTape};
+use crate::{PlayerCounterKind, PublicObject, RandomTape};
 use std::collections::VecDeque;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -53,6 +53,10 @@ pub enum Instruction {
         player: Player,
         kind: crate::PlayerCounterKind,
         amount: u32,
+    },
+    /// The energy cost is the specified permanent's current mana value.
+    SacrificeUnlessPayEnergy {
+        target: ObjectId,
     },
     Radiation,
     MayReturnSourceFromGraveyard,
@@ -285,6 +289,9 @@ pub enum ResolutionChoice {
     PayLife {
         pay: bool,
     },
+    PayEnergy {
+        pay: bool,
+    },
     TapMana {
         source: ObjectId,
         mana: Mana,
@@ -402,6 +409,12 @@ pub enum ResolutionPrompt {
         amount: u16,
         can_pay: bool,
     },
+    PayEnergy {
+        actor: Player,
+        target: ObjectId,
+        amount: u32,
+        available: u32,
+    },
     MaySearchLand {
         actor: Player,
     },
@@ -458,6 +471,7 @@ impl ResolutionPrompt {
             | Self::Surveil { actor, .. }
             | Self::PayMana { actor, .. }
             | Self::PayLife { actor, .. }
+            | Self::PayEnergy { actor, .. }
             | Self::MaySearchLand { actor }
             | Self::SearchLand { actor, .. }
             | Self::HandToTop { actor, .. }
@@ -541,6 +555,10 @@ enum Pending {
         actor: Player,
         target: ObjectId,
         amount: u16,
+    },
+    PayEnergy {
+        target: ObjectId,
+        amount: u32,
     },
     MaySearchLand {
         player: Player,
@@ -852,6 +870,15 @@ impl<'a> Game<'a> {
                 target: *target,
                 amount: *amount,
                 can_pay: life::can_pay(self.definitions, &self.snapshot, actor, u32::from(*amount)),
+            },
+            Pending::PayEnergy { target, amount } => ResolutionPrompt::PayEnergy {
+                actor,
+                target: *target,
+                amount: *amount,
+                available: self
+                    .snapshot
+                    .state
+                    .player_counter(actor, PlayerCounterKind::Energy),
             },
             Pending::MaySearchLand { .. } => ResolutionPrompt::MaySearchLand { actor },
             Pending::SearchLand { types, searcher } => {
@@ -1236,6 +1263,21 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     .add_player_counters(player, kind, amount)
                     .map_err(|_| Error::Capacity)?;
                 None
+            }
+            Some(Instruction::SacrificeUnlessPayEnergy { target }) => {
+                if let Some(object) = s.state.objects.get(&target)
+                    && object.zone == Zone::Battlefield
+                {
+                    let amount = s.mana_value(defs, object);
+                    if s.state.player_counter(actor, PlayerCounterKind::Energy) >= amount {
+                        Some(Pending::PayEnergy { target, amount })
+                    } else {
+                        control::sacrifice(defs, s, actor, target)?;
+                        None
+                    }
+                } else {
+                    None
+                }
             }
             Some(Instruction::GrantTargetingRestrictionUntilEndOfTurn {
                 restriction,
@@ -1941,6 +1983,17 @@ pub(super) fn choose(
                 life::pay(defs, s, actor, u32::from(*amount))?;
             } else {
                 counter_target(defs, s, Target::Object(*target), &Effect::Counter)?;
+            }
+        }
+        (Pending::PayEnergy { target, amount }, ResolutionChoice::PayEnergy { pay }) => {
+            if *pay {
+                if s.state.player_counter(actor, PlayerCounterKind::Energy) < *amount {
+                    return Err(Error::Choice);
+                }
+                s.state
+                    .remove_player_counters(actor, PlayerCounterKind::Energy, *amount);
+            } else {
+                control::sacrifice(defs, s, actor, *target)?;
             }
         }
         (

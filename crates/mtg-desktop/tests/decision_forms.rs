@@ -125,6 +125,112 @@ fn click(h: &mut Harness<'_, FormState>, role: Role, label: &str) {
 }
 
 #[test]
+fn stormdrake_energy_form_submits_payment_or_sacrifice() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
+    let defs = mtg_cards::turn_scenario_definitions();
+    for caster in [Player::One, Player::Two] {
+        let opponent = caster.opponent();
+        let setup = Setup {
+            active: caster,
+            life: [20; 2],
+            objects: [
+                ("Volatile Stormdrake", caster, Zone::Hand),
+                ("Island", caster, Zone::Battlefield),
+                ("Island", caster, Zone::Battlefield),
+                ("Grizzly Bears", opponent, Zone::Battlefield),
+            ]
+            .into_iter()
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .collect(),
+        };
+        let mut game = Game::with_turns_and_random(&defs, &setup, &[]).unwrap();
+        let announce = Action::PayWithManaAbilities {
+            action: Box::new(Action::CastCreature {
+                spell: ObjectId(1),
+                payment: [0, 2, 0, 0, 0, 0],
+            }),
+            abilities: [ObjectId(2), ObjectId(3)]
+                .into_iter()
+                .map(|source| ManaUse {
+                    source,
+                    mana: Mana::Blue,
+                })
+                .collect(),
+        };
+        let mut decisions = Vec::new();
+        for (actor, action) in [
+            (caster, announce),
+            (caster, Action::Pass),
+            (opponent, Action::Pass),
+        ] {
+            game.act(actor, &action).unwrap();
+            decisions.push(Decision { actor, action });
+        }
+        let trigger = game.trigger_target_prompt(caster).unwrap().unwrap();
+        decisions.extend([
+            Decision {
+                actor: caster,
+                action: Action::ChooseTriggerTarget {
+                    ability: trigger.ability.object,
+                    target: Some(Target::Object(ObjectId(4))),
+                },
+            },
+            Decision {
+                actor: caster,
+                action: Action::Pass,
+            },
+            Decision {
+                actor: opponent,
+                action: Action::Pass,
+            },
+        ]);
+        for (pay, button) in [(true, "Pay 2 energy"), (false, "Sacrifice Grizzly Bears")] {
+            let mut decisions = decisions.clone();
+            let index = decisions.len();
+            decisions.push(Decision {
+                actor: caster,
+                action: Action::Resolve {
+                    choice: ResolutionChoice::PayEnergy { pay },
+                },
+            });
+            let case = Case {
+                schema: 5,
+                flow: Flow::Turns,
+                name: "Stormdrake payment form".into(),
+                source: Source {
+                    engine: "project-original".into(),
+                    revision: "1".into(),
+                    file: file!().into(),
+                    method: "stormdrake_energy_form_submits_payment_or_sacrifice".into(),
+                    license: "project".into(),
+                },
+                setup: Some(setup.clone()),
+                opening: None,
+                random_outcomes: vec![],
+                decisions,
+                assertions: vec![],
+            };
+            exercise_case(
+                "Volatile Stormdrake",
+                &case,
+                &defs,
+                index,
+                |game, actor| Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap()),
+                |h| {
+                    h.get_by_label("4 energy available");
+                    click(h, Role::Button, button);
+                },
+                true,
+            );
+        }
+    }
+}
+
+#[test]
 fn overlapping_replacements_require_a_choice_and_submit_the_selected_source() {
     let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     use egui_kittest::kittest::NodeT;

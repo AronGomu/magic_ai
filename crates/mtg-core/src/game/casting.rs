@@ -246,7 +246,7 @@ impl Game<'_> {
                 !legal_targets(
                     self.definitions,
                     &self.snapshot,
-                    &targeting::Source::object(self.definitions, &self.snapshot, actor, spell),
+                    &targeting::Source::spell(self.definitions, &self.snapshot, actor, spell),
                     e,
                 )
                 .is_empty()
@@ -310,7 +310,7 @@ impl Game<'_> {
             targets: legal_targets(
                 self.definitions,
                 &self.snapshot,
-                &targeting::Source::object(self.definitions, &self.snapshot, actor, spell),
+                &targeting::Source::spell(self.definitions, &self.snapshot, actor, spell),
                 effect,
             ),
         })
@@ -369,7 +369,7 @@ impl Game<'_> {
         let targets = legal_targets(
             self.definitions,
             s,
-            &targeting::Source::object(self.definitions, s, actor, spell),
+            &targeting::Source::spell(self.definitions, s, actor, spell),
             effect,
         );
         Ok(CastPrompt {
@@ -431,7 +431,7 @@ pub(super) fn cast_mode(
     if !spell_target(
         defs,
         s,
-        &targeting::Source::object(defs, s, actor, spell),
+        &targeting::Source::spell(defs, s, actor, spell),
         effect,
         target,
     ) {
@@ -503,7 +503,7 @@ pub(super) fn cast_paid(
     if !spell_target(
         defs,
         s,
-        &targeting::Source::object(defs, s, actor, spell),
+        &targeting::Source::spell(defs, s, actor, spell),
         effect,
         target,
     ) {

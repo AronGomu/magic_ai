@@ -60,7 +60,7 @@ impl Game<'_> {
         self.require_priority(actor)?;
         let effect = ability(self.definitions, &self.snapshot, actor, source)?.effect();
         let targeting_source =
-            targeting::Source::object(self.definitions, &self.snapshot, actor, source);
+            targeting::Source::ability(self.definitions, &self.snapshot, actor, source);
         Ok(ArtifactActivationPrompt {
             actor,
             source,
@@ -90,7 +90,7 @@ pub(super) fn activate(
     if !spell_target(
         defs,
         s,
-        &targeting::Source::object(defs, s, actor, source),
+        &targeting::Source::ability(defs, s, actor, source),
         &effect,
         Target::Player(target),
     ) {

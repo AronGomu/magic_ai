@@ -14,6 +14,7 @@ pub enum TargetingRestriction {
         amount: u16,
     },
     WardWithCost(WardCost),
+    HexproofFromAbilities,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum WardCost {
@@ -74,6 +75,7 @@ pub(super) struct Source {
     pub(super) controller: Player,
     pub(super) object: Option<ObjectId>,
     qualities: SourceQualities,
+    is_ability: bool,
 }
 impl Source {
     pub(super) fn card(defs: &Definitions, controller: Player, card: &str) -> Self {
@@ -81,9 +83,10 @@ impl Source {
             controller,
             object: None,
             qualities: SourceQualities::card(defs, card),
+            is_ability: false,
         }
     }
-    pub(super) fn object(
+    pub(super) fn spell(
         defs: &Definitions,
         s: &Snapshot,
         controller: Player,
@@ -93,6 +96,18 @@ impl Source {
             controller,
             object: Some(id),
             qualities: SourceQualities::object(defs, &s.state, id),
+            is_ability: false,
+        }
+    }
+    pub(super) fn ability(
+        defs: &Definitions,
+        s: &Snapshot,
+        controller: Player,
+        id: ObjectId,
+    ) -> Self {
+        Self {
+            is_ability: true,
+            ..Self::spell(defs, s, controller, id)
         }
     }
     pub(super) fn stack(defs: &Definitions, s: &Snapshot, spell: &Spell) -> Self {
@@ -123,23 +138,28 @@ impl Source {
                 ..
             } => {
                 if s.state.objects.contains_key(source) {
-                    Self::object(defs, s, spell.controller, *source)
+                    Self::ability(defs, s, spell.controller, *source)
                 } else if let Some(last_known) = s.departed_damage_sources.get(source) {
                     Self {
                         controller: spell.controller,
                         object: None,
                         qualities: last_known.qualities.clone(),
+                        is_ability: true,
                     }
                 } else {
-                    Self::card(defs, spell.controller, source_card)
+                    Self {
+                        is_ability: true,
+                        ..Self::card(defs, spell.controller, source_card)
+                    }
                 }
             }
             SpellKind::PlayerTrigger { .. } => Self {
                 controller: spell.controller,
                 object: None,
                 qualities: SourceQualities::default(),
+                is_ability: true,
             },
-            _ => Self::object(defs, s, spell.controller, spell.object),
+            _ => Self::spell(defs, s, spell.controller, spell.object),
         }
     }
 }
@@ -165,6 +185,9 @@ pub(super) fn permits(defs: &Definitions, s: &Snapshot, source: &Source, target:
         && active.all(|restriction| match restriction {
             TargetingRestriction::Shroud => false,
             TargetingRestriction::Hexproof => source.controller == controller,
+            TargetingRestriction::HexproofFromAbilities => {
+                source.controller == controller || !source.is_ability
+            }
             TargetingRestriction::HexproofFromColors(colors) => {
                 source.controller == controller || colors.is_disjoint(&source.qualities.colors)
             }

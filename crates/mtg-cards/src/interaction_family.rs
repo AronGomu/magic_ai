@@ -252,6 +252,35 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Volatile Stormdrake".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 3,
+                    toughness: 2,
+                },
+                keywords: [Keyword::Flying].into(),
+                abilities: CreatureAbilities {
+                    enter_triggers: vec![EntryTrigger::Targeted(
+                        Effect::ExchangeControlForEnergy { amount: 4 },
+                    )],
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes("Volatile Stormdrake", ["Drake".into()])
+            .unwrap();
+        defs.set_targeting_restrictions(
+            "Volatile Stormdrake",
+            vec![TargetingRestriction::HexproofFromAbilities],
+        )
+        .unwrap();
+        defs.insert(
             "Doorkeeper Thrull".into(),
             Definition::Creature {
                 additional_types: Default::default(),
