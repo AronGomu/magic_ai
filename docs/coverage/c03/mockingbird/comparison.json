@@ -1,0 +1,518 @@
+{
+  "agreement_count": 20,
+  "fixture_sha256": "858a32bcb8e8d4812693b44c4924518e09a61abe4901b37ce98c6ff7e28f2598",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "discount-limits-copy-range-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "6d32bb20295ef4f7423b32bf9170447df5b731fd46d9755fbaff4b67b9593f22",
+        "rust": "8f68a3b6188341c3a1ca834c02e5546321e3801236766e44362f54412e760ca5",
+        "xmage": "411a958d85eb154ac8a571c9b063c2ea90d67aa68fc36597e7430844c55b1a99"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 2,
+          "stack_size": 1,
+          "targets": 0,
+          "x": 1
+        },
+        "entry": {
+          "candidates": [
+            "Delver of Secrets",
+            "Ornithopter",
+            "Stitcher's Supplier"
+          ],
+          "chosen": "Delver of Secrets",
+          "optional": true,
+          "permanent": {
+            "actor_controls": true,
+            "actor_owns": true,
+            "artifact": false,
+            "flying": true,
+            "mana_value": 1,
+            "name": "Delver of Secrets",
+            "plus_counters": 0,
+            "shadow": false,
+            "stats": [
+              1,
+              1
+            ],
+            "subtypes": [
+              "Bird",
+              "Human",
+              "Wizard"
+            ],
+            "tapped": false,
+            "token": false
+          },
+          "stack_size": 0
+        }
+      }
+    },
+    "discount-limits-copy-range-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "6d32bb20295ef4f7423b32bf9170447df5b731fd46d9755fbaff4b67b9593f22",
+        "rust": "8f68a3b6188341c3a1ca834c02e5546321e3801236766e44362f54412e760ca5",
+        "xmage": "411a958d85eb154ac8a571c9b063c2ea90d67aa68fc36597e7430844c55b1a99"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 2,
+          "stack_size": 1,
+          "targets": 0,
+          "x": 1
+        },
+        "entry": {
+          "candidates": [
+            "Delver of Secrets",
+            "Ornithopter",
+            "Stitcher's Supplier"
+          ],
+          "chosen": "Delver of Secrets",
+          "optional": true,
+          "permanent": {
+            "actor_controls": true,
+            "actor_owns": true,
+            "artifact": false,
+            "flying": true,
+            "mana_value": 1,
+            "name": "Delver of Secrets",
+            "plus_counters": 0,
+            "shadow": false,
+            "stats": [
+              1,
+              1
+            ],
+            "subtypes": [
+              "Bird",
+              "Human",
+              "Wizard"
+            ],
+            "tapped": false,
+            "token": false
+          },
+          "stack_size": 0
+        }
+      }
+    },
+    "exact-blue-and-opponent-template-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "34ea8f5805182b4180dac4bbb55dd01eeeed828118f8c66a67cbb16b6af6663a",
+        "rust": "89e695cd30add483ac94039282077d27b1c8e6dad2cb82ca1e4e444fea44ba77",
+        "xmage": "e0dd0a86f63cb56ef979a0e1d1364651533946e1c79199bc5730af6b9015e91f"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "stack_size": 1,
+          "targets": 0,
+          "x": 0
+        },
+        "entry": {
+          "candidates": [
+            "Delver of Secrets",
+            "Ornithopter",
+            "Stitcher's Supplier"
+          ],
+          "chosen": "Delver of Secrets",
+          "optional": true,
+          "permanent": {
+            "actor_controls": true,
+            "actor_owns": true,
+            "artifact": false,
+            "flying": true,
+            "mana_value": 1,
+            "name": "Delver of Secrets",
+            "plus_counters": 0,
+            "shadow": false,
+            "stats": [
+              1,
+              1
+            ],
+            "subtypes": [
+              "Bird",
+              "Human",
+              "Wizard"
+            ],
+            "tapped": false,
+            "token": false
+          },
+          "stack_size": 0
+        }
+      }
+    },
+    "exact-blue-and-opponent-template-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "34ea8f5805182b4180dac4bbb55dd01eeeed828118f8c66a67cbb16b6af6663a",
+        "rust": "89e695cd30add483ac94039282077d27b1c8e6dad2cb82ca1e4e444fea44ba77",
+        "xmage": "e0dd0a86f63cb56ef979a0e1d1364651533946e1c79199bc5730af6b9015e91f"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "stack_size": 1,
+          "targets": 0,
+          "x": 0
+        },
+        "entry": {
+          "candidates": [
+            "Delver of Secrets",
+            "Ornithopter",
+            "Stitcher's Supplier"
+          ],
+          "chosen": "Delver of Secrets",
+          "optional": true,
+          "permanent": {
+            "actor_controls": true,
+            "actor_owns": true,
+            "artifact": false,
+            "flying": true,
+            "mana_value": 1,
+            "name": "Delver of Secrets",
+            "plus_counters": 0,
+            "shadow": false,
+            "stats": [
+              1,
+              1
+            ],
+            "subtypes": [
+              "Bird",
+              "Human",
+              "Wizard"
+            ],
+            "tapped": false,
+            "token": false
+          },
+          "stack_size": 0
+        }
+      }
+    },
+    "optional-decline-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "fa0f7172758bf150360d16ea5cb2b118bbe0b595eb287e63d400598b77a1650c",
+        "rust": "7ad0de65b92b38860f4268a3419110b287bb0c09c7d1e631417adf9c117c2645",
+        "xmage": "0db72c87c98ec101af57717ea19ccd68764cb8a56ed01df5a0f929af287f6b75"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 2,
+          "mana_value": 2,
+          "stack_size": 1,
+          "targets": 0,
+          "x": 1
+        },
+        "entry": {
+          "candidates": null,
+          "chosen": null,
+          "optional": true,
+          "permanent": {
+            "actor_controls": true,
+            "actor_owns": true,
+            "artifact": false,
+            "flying": true,
+            "mana_value": 1,
+            "name": "Mockingbird",
+            "plus_counters": 0,
+            "shadow": false,
+            "stats": [
+              1,
+              1
+            ],
+            "subtypes": [
+              "Bard",
+              "Bird"
+            ],
+            "tapped": false,
+            "token": false
+          },
+          "stack_size": 0
+        }
+      }
+    },
+    "optional-decline-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "fa0f7172758bf150360d16ea5cb2b118bbe0b595eb287e63d400598b77a1650c",
+        "rust": "7ad0de65b92b38860f4268a3419110b287bb0c09c7d1e631417adf9c117c2645",
+        "xmage": "0db72c87c98ec101af57717ea19ccd68764cb8a56ed01df5a0f929af287f6b75"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 2,
+          "mana_value": 2,
+          "stack_size": 1,
+          "targets": 0,
+          "x": 1
+        },
+        "entry": {
+          "candidates": null,
+          "chosen": null,
+          "optional": true,
+          "permanent": {
+            "actor_controls": true,
+            "actor_owns": true,
+            "artifact": false,
+            "flying": true,
+            "mana_value": 1,
+            "name": "Mockingbird",
+            "plus_counters": 0,
+            "shadow": false,
+            "stats": [
+              1,
+              1
+            ],
+            "subtypes": [
+              "Bard",
+              "Bird"
+            ],
+            "tapped": false,
+            "token": false
+          },
+          "stack_size": 0
+        }
+      }
+    },
+    "tax-increases-copy-range-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "22fdcb05a6969155bb336445da7e36fcfc2b0bdee9e9f96244dbfb3e3819d009",
+        "rust": "f80413343feeafd6dba560f0e97311fe705ee484dd0576b041eb9067f9c880e0",
+        "xmage": "871b522c96ee0c88aa6caa567074e289bdbb6b9da2dc1a19eafc223b3e9316e1"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 2,
+          "mana_value": 1,
+          "stack_size": 1,
+          "targets": 0,
+          "x": 0
+        },
+        "entry": {
+          "candidates": [
+            "Dauthi Voidwalker",
+            "Delver of Secrets",
+            "Ornithopter",
+            "Stitcher's Supplier"
+          ],
+          "chosen": "Dauthi Voidwalker",
+          "optional": true,
+          "permanent": {
+            "actor_controls": true,
+            "actor_owns": true,
+            "artifact": false,
+            "flying": true,
+            "mana_value": 2,
+            "name": "Dauthi Voidwalker",
+            "plus_counters": 0,
+            "shadow": true,
+            "stats": [
+              3,
+              2
+            ],
+            "subtypes": [
+              "Bird",
+              "Dauthi",
+              "Rogue"
+            ],
+            "tapped": false,
+            "token": false
+          },
+          "stack_size": 0
+        }
+      }
+    },
+    "tax-increases-copy-range-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "22fdcb05a6969155bb336445da7e36fcfc2b0bdee9e9f96244dbfb3e3819d009",
+        "rust": "f80413343feeafd6dba560f0e97311fe705ee484dd0576b041eb9067f9c880e0",
+        "xmage": "871b522c96ee0c88aa6caa567074e289bdbb6b9da2dc1a19eafc223b3e9316e1"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 2,
+          "mana_value": 1,
+          "stack_size": 1,
+          "targets": 0,
+          "x": 0
+        },
+        "entry": {
+          "candidates": [
+            "Dauthi Voidwalker",
+            "Delver of Secrets",
+            "Ornithopter",
+            "Stitcher's Supplier"
+          ],
+          "chosen": "Dauthi Voidwalker",
+          "optional": true,
+          "permanent": {
+            "actor_controls": true,
+            "actor_owns": true,
+            "artifact": false,
+            "flying": true,
+            "mana_value": 2,
+            "name": "Dauthi Voidwalker",
+            "plus_counters": 0,
+            "shadow": true,
+            "stats": [
+              3,
+              2
+            ],
+            "subtypes": [
+              "Bird",
+              "Dauthi",
+              "Rogue"
+            ],
+            "tapped": false,
+            "token": false
+          },
+          "stack_size": 0
+        }
+      }
+    },
+    "zero-mana-artifact-template-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "679ff9055a5955a5e3847e281f3b12a2040869e35a0811c08860474de3e1151c",
+        "rust": "dc60e07fd4b1a34e7ae66e05b9d34d3e073eb5ba90ad5c21c5ebaddf3dc03f81",
+        "xmage": "11ea75cac46291bfc416dda078b558bc045d0ed57011d377107f9e8b400376f2"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "stack_size": 1,
+          "targets": 0,
+          "x": 0
+        },
+        "entry": {
+          "candidates": [
+            "Delver of Secrets",
+            "Ornithopter",
+            "Stitcher's Supplier"
+          ],
+          "chosen": "Ornithopter",
+          "optional": true,
+          "permanent": {
+            "actor_controls": true,
+            "actor_owns": true,
+            "artifact": true,
+            "flying": true,
+            "mana_value": 0,
+            "name": "Ornithopter",
+            "plus_counters": 0,
+            "shadow": false,
+            "stats": [
+              0,
+              2
+            ],
+            "subtypes": [
+              "Bird",
+              "Thopter"
+            ],
+            "tapped": false,
+            "token": false
+          },
+          "stack_size": 0
+        }
+      }
+    },
+    "zero-mana-artifact-template-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "679ff9055a5955a5e3847e281f3b12a2040869e35a0811c08860474de3e1151c",
+        "rust": "dc60e07fd4b1a34e7ae66e05b9d34d3e073eb5ba90ad5c21c5ebaddf3dc03f81",
+        "xmage": "11ea75cac46291bfc416dda078b558bc045d0ed57011d377107f9e8b400376f2"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "stack_size": 1,
+          "targets": 0,
+          "x": 0
+        },
+        "entry": {
+          "candidates": [
+            "Delver of Secrets",
+            "Ornithopter",
+            "Stitcher's Supplier"
+          ],
+          "chosen": "Ornithopter",
+          "optional": true,
+          "permanent": {
+            "actor_controls": true,
+            "actor_owns": true,
+            "artifact": true,
+            "flying": true,
+            "mana_value": 0,
+            "name": "Ornithopter",
+            "plus_counters": 0,
+            "shadow": false,
+            "stats": [
+              0,
+              2
+            ],
+            "subtypes": [
+              "Bird",
+              "Thopter"
+            ],
+            "tapped": false,
+            "token": false
+          },
+          "stack_size": 0
+        }
+      }
+    }
+  }
+}

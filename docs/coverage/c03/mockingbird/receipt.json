@@ -1,0 +1,347 @@
+{
+  "artifacts_sha256": {
+    "REPORT.md": "0462e1bf24d247119bd075269f4f8b8044d649a63cdc22bf6451d276ef72b698",
+    "comparison.json": "51b7c0cd278f8798da1bb635a918b8fd238ffbaf56f3200dea68f6ee02f65246",
+    "identity-a01.json": "ce11a9ed6bd0d2f8cc0cbf225d7038bcc5a3fd40975cbc5983dbe855644a0504",
+    "raw.tar.gz": "9a740ef2c0d55e2b9a8b238a255c0f41539e593abadbfe6b06ebd83520787df4"
+  },
+  "base_commit": "6b161bff7eecf7001a541d23ea1a853f1969af95",
+  "comparisons_passed": 20,
+  "focus_policy": {
+    "host_display_session_endpoints_unset": true,
+    "host_input_focus_or_workspace_activity": false,
+    "input": "local rules commands and application-local AccessKit events",
+    "path": "docs/TEST_FOCUS_POLICY.md",
+    "serialization": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "surface": "in-process Session and AccessKit, plus headless native AWT"
+  },
+  "implementation_commit": "abccc4965536f7e60f903dc1ab732a5730249ef4",
+  "implementation_tree": "e7e8615237ed6ee57033723b2a00cc487097cfb7",
+  "inputs": {
+    "frozen_a01_block_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+    "native_engine_pins": "data/reference-engines.json",
+    "oracle_object_sha256": "39f199f5351546c68fe06e5a70e40cf57c8aaad24c2095e6ce8818699e1909d1",
+    "oracle_paragraph_ids": [
+      "75a4c2fe3b9e4d3cd2bd3d7787c7c138adf405fad5c27011227787947baf9b14",
+      "959aa55a3fa22b38afccaa94a3d408428c52c47884ebce7bb767bbff3e8c2c8d"
+    ],
+    "original_fixture": "fixtures/mockingbird/windows.json",
+    "rules_source_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+  },
+  "native": {
+    "forge": {
+      "artifacts_sha256": {
+        "adapter.java": "02d238f972df604dff3d0abc6f9245831bf3314ef4790eac068595c2ba4a1b9a",
+        "adapter.log": "8d80977ad30d1a795b70562acb94385c94d8ff26bb5ed2e29aab06351d49b122",
+        "archive.sha256": "25c06766993ad5a11753b05240843c89f0f9869b8bafe4fa7708eaf320f3b67e",
+        "build-lock.log": "cbb2cca41a44a3a59ef72387d5d407a0997e30b6e589be0b03212f94f33cd8c3",
+        "classes.sha256": "44cb5dcb13c73bfe3f8e849a91148af8762d36d37f5777205dd7f8207e8133c5",
+        "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "input.json": "858a32bcb8e8d4812693b44c4924518e09a61abe4901b37ce98c6ff7e28f2598",
+        "inputs.sha256": "a81a7bcb213e56746414138883105734d626c34dc0b19c07b66f68ecb5705105",
+        "java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+        "maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+        "originals.log": "4206bc9fd2c4d4442b4a7a9f7ec4f551290a8c2f99c5d5661fb34875fe9a74bd",
+        "project.revision": "2ae59e5eb35f56f3cef2abd6847fa71b3dcf9680180663db14d95b4b9c341930",
+        "projection/discount-limits-copy-range-One.json": "6d32bb20295ef4f7423b32bf9170447df5b731fd46d9755fbaff4b67b9593f22",
+        "projection/discount-limits-copy-range-Two.json": "6d32bb20295ef4f7423b32bf9170447df5b731fd46d9755fbaff4b67b9593f22",
+        "projection/exact-blue-and-opponent-template-One.json": "34ea8f5805182b4180dac4bbb55dd01eeeed828118f8c66a67cbb16b6af6663a",
+        "projection/exact-blue-and-opponent-template-Two.json": "34ea8f5805182b4180dac4bbb55dd01eeeed828118f8c66a67cbb16b6af6663a",
+        "projection/optional-decline-One.json": "fa0f7172758bf150360d16ea5cb2b118bbe0b595eb287e63d400598b77a1650c",
+        "projection/optional-decline-Two.json": "fa0f7172758bf150360d16ea5cb2b118bbe0b595eb287e63d400598b77a1650c",
+        "projection/tax-increases-copy-range-One.json": "22fdcb05a6969155bb336445da7e36fcfc2b0bdee9e9f96244dbfb3e3819d009",
+        "projection/tax-increases-copy-range-Two.json": "22fdcb05a6969155bb336445da7e36fcfc2b0bdee9e9f96244dbfb3e3819d009",
+        "projection/zero-mana-artifact-template-One.json": "679ff9055a5955a5e3847e281f3b12a2040869e35a0811c08860474de3e1151c",
+        "projection/zero-mana-artifact-template-Two.json": "679ff9055a5955a5e3847e281f3b12a2040869e35a0811c08860474de3e1151c",
+        "reports/TEST-forge.ai.simulation.MagicAiMockingbirdTest.xml": "bf37a8e0f0c58592011e47c6205df78a6960cb64cf1da9c704656305aa1055de",
+        "revision": "ed7ed56ecb0f1eb58338de7066fbc09f9c5e69398fedae3f8a569b41cfdb3586",
+        "runner.sha256": "f348188d292f355ec296e3f5365e6c430eb5999f30bfb3ae5daf053419d928b1",
+        "sources-check.log": "449bcc0a3945059b5b6ea43b5c2faabae6ccfac6ba62113aa8a2fbcccefdc79b",
+        "sources.sha256": "45453d17416fffcb25903a512cbaec4b0171022c4d26583aad122e490d81011f"
+      },
+      "authored_tests_passed": 10,
+      "exact_name_originals_run": [],
+      "originals_inventory": 1,
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -"
+    },
+    "xmage": {
+      "artifacts_sha256": {
+        "adapter.java": "8773733e94fb3c0fa9ffc5a3767dd995cfb93469c966008e04598d9f5f560c92",
+        "adapter.log": "13a0e3035bd75554519392b20ba3da930c341ba997114892e86a46e93b829577",
+        "archive.sha256": "868e6880a9fb247ca1cdb54bb920d4c5a96d94f2c238e27c3199a88a6a8503f6",
+        "build-lock.log": "c7fa8e96b7b2248d468320ec94f1e004a3dba360a1d28ed6b4ccec05352a0da8",
+        "classes.sha256": "470784e33fada602d07817710dcd5cf2dbdaff936c80401e209d665d98d73968",
+        "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "input.json": "858a32bcb8e8d4812693b44c4924518e09a61abe4901b37ce98c6ff7e28f2598",
+        "inputs.sha256": "1b38fdaf44d947eb151ce3c90d87fe260ebd91ab88a730a697f0fbc81ffd0986",
+        "java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+        "maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+        "originals.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "project.revision": "2ae59e5eb35f56f3cef2abd6847fa71b3dcf9680180663db14d95b4b9c341930",
+        "projection/discount-limits-copy-range-One.json": "411a958d85eb154ac8a571c9b063c2ea90d67aa68fc36597e7430844c55b1a99",
+        "projection/discount-limits-copy-range-Two.json": "411a958d85eb154ac8a571c9b063c2ea90d67aa68fc36597e7430844c55b1a99",
+        "projection/exact-blue-and-opponent-template-One.json": "e0dd0a86f63cb56ef979a0e1d1364651533946e1c79199bc5730af6b9015e91f",
+        "projection/exact-blue-and-opponent-template-Two.json": "e0dd0a86f63cb56ef979a0e1d1364651533946e1c79199bc5730af6b9015e91f",
+        "projection/optional-decline-One.json": "0db72c87c98ec101af57717ea19ccd68764cb8a56ed01df5a0f929af287f6b75",
+        "projection/optional-decline-Two.json": "0db72c87c98ec101af57717ea19ccd68764cb8a56ed01df5a0f929af287f6b75",
+        "projection/tax-increases-copy-range-One.json": "871b522c96ee0c88aa6caa567074e289bdbb6b9da2dc1a19eafc223b3e9316e1",
+        "projection/tax-increases-copy-range-Two.json": "871b522c96ee0c88aa6caa567074e289bdbb6b9da2dc1a19eafc223b3e9316e1",
+        "projection/zero-mana-artifact-template-One.json": "11ea75cac46291bfc416dda078b558bc045d0ed57011d377107f9e8b400376f2",
+        "projection/zero-mana-artifact-template-Two.json": "11ea75cac46291bfc416dda078b558bc045d0ed57011d377107f9e8b400376f2",
+        "reports/TEST-org.mage.test.magicai.MagicAiMockingbirdTest.xml": "1cccbb60c73780a535de6dd1cee76d41b96e9b15e1fd5f227c18f61c102a188a",
+        "revision": "ee91268f9199bf59c5d2ed9a267e63cd13d6c2327def4132e4d985d50a9b6628",
+        "runner.sha256": "f348188d292f355ec296e3f5365e6c430eb5999f30bfb3ae5daf053419d928b1",
+        "sources-check.log": "53bd34cadf6fc4c08a10a7e29b18b5dee3ff9fc6b11636fb3e02c49d91f30679",
+        "sources.sha256": "39aef15f0b90d61867713369a1cac0e138b47df0b4ca7be566f2a498d2bc8557"
+      },
+      "authored_tests_passed": 10,
+      "exact_name_originals_run": [],
+      "originals_inventory": 0,
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -"
+    }
+  },
+  "previous_attempts": {
+    "c03.log": {
+      "artifacts_sha256": {
+        "c03.log": "d96f54a69137283c70392f73c32f3d857aaf88598c01988c66134bed00f92a4a"
+      },
+      "disposition": "The worktree initially lacked the previously archived A01 gap audit linked by the authored ticket."
+    },
+    "check-1.log": {
+      "artifacts_sha256": {
+        "check-1.log": "1b1b1c0ec81b8300207cd244d0c5c6ae02c50fd51dad2c6e3bfb761b8bff2028"
+      },
+      "disposition": "The first all-target check found test fixtures relying on Copy for StaticAbility. Those fixtures now clone the ability."
+    },
+    "check-all-targets-2.log": {
+      "artifacts_sha256": {
+        "check-all-targets-2.log": "a0dcee3825f7794fd2bcccea1106e0c00cda3aa4a802472d347a0712c67f58df"
+      },
+      "disposition": "The new combat test used the wrong field name for the legal blocker pairs."
+    },
+    "check-all-targets.log": {
+      "artifacts_sha256": {
+        "check-all-targets.log": "8c74b23611e690846486d31a1f0a11ddfd685f6100f99a4f15e840be6d22a514"
+      },
+      "disposition": "An integration fixture still relied on Copy for StaticAbility."
+    },
+    "forge-attempt1": {
+      "artifacts_sha256": {
+        "forge-attempt1/adapter.java": "d3a6ca9983f705d8542e0432b0938ccca3a9f00af9fe87e41ce47dede53583a0",
+        "forge-attempt1/adapter.log": "483054e6cb09a65361b0035fb47d8e3812c78b397a2feec981ac99f68adb67c7",
+        "forge-attempt1/archive.sha256": "25c06766993ad5a11753b05240843c89f0f9869b8bafe4fa7708eaf320f3b67e",
+        "forge-attempt1/build-lock.log": "10a72e80c94f456b6ccb764c03d4246a224400a3c1e5c65931b52ff6e09adacb",
+        "forge-attempt1/exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "forge-attempt1/input.json": "858a32bcb8e8d4812693b44c4924518e09a61abe4901b37ce98c6ff7e28f2598",
+        "forge-attempt1/inputs.sha256": "6682bcff91fc5a8bc2733f89660001828fcad38305f9ca7997fe95937eb11d5d",
+        "forge-attempt1/java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+        "forge-attempt1/maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+        "forge-attempt1/originals.log": "4206bc9fd2c4d4442b4a7a9f7ec4f551290a8c2f99c5d5661fb34875fe9a74bd",
+        "forge-attempt1/project.revision": "4de2607109776c4c31709e016176e822b040024a556b0e1d692af114f5a661a6",
+        "forge-attempt1/reports/TEST-forge.ai.simulation.MagicAiMockingbirdTest.xml": "d868de31b2eece398bebe72c49e47531ad5d8ca5832f6883348d39fc7c838b03",
+        "forge-attempt1/revision": "ed7ed56ecb0f1eb58338de7066fbc09f9c5e69398fedae3f8a569b41cfdb3586",
+        "forge-attempt1/runner.sha256": "2172c9d2052e6c1f0f3f897b0ade7cc22fdcb05a85e4a467b9e1150c32f6f4b6",
+        "forge-attempt1/sources-check.log": "449bcc0a3945059b5b6ea43b5c2faabae6ccfac6ba62113aa8a2fbcccefdc79b",
+        "forge-attempt1/sources.sha256": "45453d17416fffcb25903a512cbaec4b0171022c4d26583aad122e490d81011f"
+      },
+      "disposition": "Forge's physical card has the same timestamp in hand and on the stack. The adapter now checks zones at announcement and keeps the timestamp assertion across battlefield entry."
+    },
+    "headless-forms.log": {
+      "artifacts_sha256": {
+        "headless-forms.log": "6b25e92ac06499bec1685a6ebd0c293d0dc5301dac9519b173a3220f83376e59"
+      },
+      "disposition": "The first harness retained its draft allocation across funding previews. It now resets the payment form as the ordinary desktop client does."
+    },
+    "historical-final.log": {
+      "artifacts_sha256": {
+        "historical-final.log": "ffefaaf26b35d5554830be1f4189457638c064ef91bec091aae1c81d0873c14f"
+      },
+      "disposition": "An additional old comparison path was needed by the verifier."
+    },
+    "historical.log": {
+      "artifacts_sha256": {
+        "historical.log": "856b709c7ddfd8a95a281b41fb02b9be1851dbefb7059e41a023a20a092881b5"
+      },
+      "disposition": "The worktree initially lacked one of the original archive directories required by the historical verifier."
+    },
+    "rust-test-1.log": {
+      "artifacts_sha256": {
+        "rust-test-1.log": "5c65af09feb3da85d520795575f9eab6d45810dd06d1b2fe20fac77630f351bb"
+      },
+      "disposition": "A test fixture omitted the required cast_triggers field for an enchantment."
+    },
+    "xmage-attempt1": {
+      "artifacts_sha256": {
+        "xmage-attempt1/adapter.java": "21a53e209aaf103c6386dc43677ef1102090cda2a773db648f2600022078e6a8",
+        "xmage-attempt1/adapter.log": "f9058897086952f5d55886fb2fae0ad2424e91a237077b37fe2accb723ac9785",
+        "xmage-attempt1/archive.sha256": "868e6880a9fb247ca1cdb54bb920d4c5a96d94f2c238e27c3199a88a6a8503f6",
+        "xmage-attempt1/build-lock.log": "742f621c4c469847187daed1dfc88c1ab5fb03714ee272a25423a57751c3a13e",
+        "xmage-attempt1/exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "xmage-attempt1/input.json": "858a32bcb8e8d4812693b44c4924518e09a61abe4901b37ce98c6ff7e28f2598",
+        "xmage-attempt1/inputs.sha256": "d22ec9ef26bf042bc4765812be6f7f7c8d8cb9f24bb38057eeceae3205d831e4",
+        "xmage-attempt1/java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+        "xmage-attempt1/maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+        "xmage-attempt1/originals.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "xmage-attempt1/project.revision": "4de2607109776c4c31709e016176e822b040024a556b0e1d692af114f5a661a6",
+        "xmage-attempt1/revision": "ee91268f9199bf59c5d2ed9a267e63cd13d6c2327def4132e4d985d50a9b6628",
+        "xmage-attempt1/runner.sha256": "2172c9d2052e6c1f0f3f897b0ade7cc22fdcb05a85e4a467b9e1150c32f6f4b6",
+        "xmage-attempt1/sources-check.log": "53bd34cadf6fc4c08a10a7e29b18b5dee3ff9fc6b11636fb3e02c49d91f30679",
+        "xmage-attempt1/sources.sha256": "39aef15f0b90d61867713369a1cac0e138b47df0b4ca7be566f2a498d2bc8557"
+      },
+      "disposition": "The pinned test compiler uses Java 8. The adapter now uses explicit local types."
+    }
+  },
+  "qualification_granted": false,
+  "rules_recordings": {
+    "additional_fixture_definition_recordings_verified_in_process": 6,
+    "binary_sha256": "fea53a088e9bdc63eb4a4c52446640acae57e1eb0f86fbd48eeb9e9f19b2668f",
+    "content_hash": "d37c6c82ceb1e59f91dccd78ff3b866489a261aefcdb86876ed7ed44bec75e85",
+    "engine_source_hash": "e2f0d4a6d9af4cba49ec6d4e3f0327121d8c56f9df933b654c166603837caff3",
+    "exact_head_runs": 2,
+    "ordinary_registry_checkpoints_both_seats": 498,
+    "ordinary_registry_recordings": 26,
+    "projections": 10,
+    "schema": 60
+  },
+  "runtime_and_fixture_changes_sha256": {
+    "crates/mtg-cards/src/combat_family.rs": "f322886d5a87ffc835131ba476b6c9317127bcb3a084d8d22e59af0fcfacc50e",
+    "crates/mtg-cards/tests/family_registration.rs": "6512acfb9b376c096858a3e3bb4a86ddfb4a34c8ab8f1cec983dc753caccefc8",
+    "crates/mtg-core/src/game.rs": "94779fe89fafcb5ab393bae226aa8d092efb54ce3850a55aa845275f2c837a03",
+    "crates/mtg-core/src/game/characteristics.rs": "116fbc2cfcb240ee671a9f7f3805846555adf251845b8612cf9988649063bd20",
+    "crates/mtg-core/src/game/continuous.rs": "ad37ee0da36ac6b61d04cb1a8aa488952ef5ddc135fedeacba8ffbd7769eb3e6",
+    "crates/mtg-core/src/game/entries/replacements.rs": "dc69af8a45c94ebede0d1bb659d1c74425c91df1b8ff6b2e5b6df0473112a016",
+    "crates/mtg-core/src/game/entries/tests.rs": "57d5177d2b0f67ed0b1dbf20f42f89381c961dd6469c63f53b694a1f6ab0c8f5",
+    "crates/mtg-core/src/game/permanent_copy.rs": "2c56629df2ae1d4d15392c38facec2b6d9657a9c8a27cc4911527a6c16837e42",
+    "crates/mtg-core/src/game/resolution.rs": "232e38a2bcdd7fbf2f4a20f683c58812ed64bb0197d92afffa0db87e98da3b91",
+    "crates/mtg-core/src/game/spell_costs.rs": "7e91c47e75ccb1834c0098a477d913c177ee596daac5dc563092102d264e0a3a",
+    "crates/mtg-core/src/game/triggers.rs": "376b585659ae20a63fe1d3b89c8ab947c6a6d867b528addd548c9d6655ff593d",
+    "crates/mtg-core/src/game/turns.rs": "89b920e3c797cdbd028783e0cf69cc1c2822d0b145422f992e901b6564982bd1",
+    "crates/mtg-core/src/game/zones.rs": "f4219bd03c487193a0b98a4feb8502a4ee2e53e31bfbbe07627578c30b3c8053",
+    "crates/mtg-core/src/lib.rs": "b52b72cb7101ef020b44edb132911caddde93d3b14e74ab8b09d63616be495c9",
+    "crates/mtg-desktop/src/decisions.rs": "53af4213ce14a4b15dfa84d9ee66eab789a723b94cec7dcf8f717274b508c3f9",
+    "crates/mtg-desktop/tests/decision_forms.rs": "95ef86c5d08670b32b10e73d1eed6c1a4231145f19fa5500738b8a98b2a4c816",
+    "crates/mtg-replay/tests/m05_mechanics.rs": "4be56531541218cbff81e4e895d5b59d58609de95a20ecc3c3cab4aadd60b8ab",
+    "crates/mtg-runner/src/session/mockingbird_tests.rs": "ed79a299d11aa642169fae95378ed543cd7489f4635b8bbcc5a1d9e28c46d454",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "86a301a7c8ca033b375b52b55e4b3e3347b3159d4bac3ab927fb6c76eef865e0",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "1961202cdd39dbea03e60040e457cd44abfbb16f4eab535422ae31ff9cfe9dbf",
+    "crates/mtg-runner/tests/m08_watchers.rs": "9beaccf70f20ffb841278aad7485524fb3cb90bfb44855c5126a67ffdda5d122",
+    "fixtures/mockingbird/windows.json": "858a32bcb8e8d4812693b44c4924518e09a61abe4901b37ce98c6ff7e28f2598",
+    "tools/mockingbird/audit.py": "6f8896c385ca28211550f2b3a8e4bef33bee652b099eb0df7a30cfb529e8af16",
+    "tools/mockingbird/forge/MagicAiMockingbirdTest.java": "02d238f972df604dff3d0abc6f9245831bf3314ef4790eac068595c2ba4a1b9a",
+    "tools/mockingbird/run-native.sh": "24532a22f1d475cc3efb7e6f36e1a6b258e22937c76d18102df063f5df12b868",
+    "tools/mockingbird/xmage/MagicAiMockingbirdTest.java": "8773733e94fb3c0fa9ffc5a3767dd995cfb93469c966008e04598d9f5f560c92",
+    "tools/test_coverage_index.py": "e2d0e54665bd0df272b45106f494ad8a79b3e3fba31b6cacb79c3310ab2672cf"
+  },
+  "schema": 1,
+  "validation": {
+    "c03.log": {
+      "command": "python3 tools/generate_c03_backlog.py --verify",
+      "exit": 0,
+      "sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+    },
+    "check-all-targets.log": {
+      "command": "cargo check --locked --offline -j 3 --workspace --all-targets",
+      "exit": 0,
+      "sha256": "ff37f57dd6a07ecdc78452148adb2b55b63e1c5028d043dc580a374577230784"
+    },
+    "clippy.log": {
+      "command": "cargo clippy --locked --offline -j 3 --workspace --all-targets --features mtg-desktop/gui-tests -- -D warnings",
+      "exit": 0,
+      "sha256": "339c57583c85d9182dcb855d6d7b10b71dea447f7ebf6f634181b50819a66905"
+    },
+    "compare.log": {
+      "command": "python3 tools/delver/compare.py with the committed fixture and exact-head projection directories",
+      "exit": 0,
+      "sha256": "2c71e9e256796ea0d7ee6e1cd0c4895f438b373a8049e978e63bf52377fbab89"
+    },
+    "format.log": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "forms.log": {
+      "command": "cargo test --locked --offline -j 3 -p mtg-desktop --features gui-tests --test decision_forms",
+      "exit": 0,
+      "ignored": 0,
+      "passed": 36,
+      "sha256": "d50c60007f591dc4d104ba5e27c3fe6cad4e51dc252279b139ce64e619ae9ce1"
+    },
+    "git-diff-check.log": {
+      "command": "git diff --check",
+      "exit": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "historical-a01.log": {
+      "command": "sha256sum -c historical-a01.sha256",
+      "exit": 0,
+      "sha256": "3f013cfb957f62f43e3bcef2659d6ecb4347599802a3dda0180485d09d42b3e2"
+    },
+    "historical.log": {
+      "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+      "exit": 0,
+      "sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb"
+    },
+    "python.log": {
+      "command": "PYTHONPATH=tools python3 -m unittest test_selected_pool_freeze test_c03_backlog test_coverage_index",
+      "exit": 0,
+      "sha256": "a38c70ee499a90291318698a7d86dab6e5b6b90282d926ef244feda85436ec69"
+    },
+    "replay-bytes.log": {
+      "command": "diff -rq on each pair of Rust projection and recording directories",
+      "exit": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "replay-regressions.log": {
+      "command": "cargo test --locked --offline -j 3 -p mtg-replay --test m05_mechanics --test m07_cost_modifiers --test m07_payment",
+      "exit": 0,
+      "ignored": 0,
+      "passed": 19,
+      "sha256": "71c2c69887c637c018970d5dc0275165120387111e12985014a7ae59dddf9965"
+    },
+    "runner-build.log": {
+      "command": "cargo build --locked --offline -j 3 -p mtg-runner --bin mtg-runner",
+      "exit": 0,
+      "sha256": "84b8d24acdb068281c67362d07a1fb8bd79612ebacde364126fcf62eef664bab"
+    },
+    "runner-cli.log": {
+      "command": "target/debug/mtg-runner rules-verify for each ordinary-registry recording",
+      "exit": 0,
+      "sha256": "e25bf4e5d3dd67526172182463ccca48b3671552fea685e363739edce3d31f16"
+    },
+    "runner-regressions.log": {
+      "command": "cargo test --locked --offline -j 3 -p mtg-runner --test m05_mechanics --test m07_session --test m08_watchers --test m09_permanent_copy --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+      "exit": 0,
+      "ignored": 0,
+      "passed": 42,
+      "sha256": "89053b4b2d8ab8b9e96e140641c568afcc74e724fffcfc77dc5eb2bb3efbd2b2"
+    },
+    "rust-1.log": {
+      "command": "cargo test --locked --offline -j 3 -p mtg-runner --lib mockingbird",
+      "exit": 0,
+      "ignored": 0,
+      "passed": 9,
+      "sha256": "8d747234db96d6612ee0264bbc4ee7c5b529dfbf11090af9488316b7dd2c603d"
+    },
+    "rust-2.log": {
+      "command": "same exact-head Rust command with a fresh output directory",
+      "exit": 0,
+      "ignored": 0,
+      "passed": 9,
+      "sha256": "2b8a92c7e2c2448ff875de22836eb11837c1c879a4726fffa3abb08e56c41389"
+    },
+    "s02.log": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+      "exit": 0,
+      "sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+    },
+    "workspace-lib.log": {
+      "command": "cargo test --locked --offline -j 3 --workspace --lib",
+      "exit": 0,
+      "ignored": 8,
+      "passed": 569,
+      "sha256": "880237ebef914b05e9aec124b50ed0519701ce6319bbd7edab075b0c77b34c1c"
+    }
+  }
+}
