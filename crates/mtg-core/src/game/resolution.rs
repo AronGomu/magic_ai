@@ -77,6 +77,10 @@ pub enum Instruction {
         target: Target,
         amount: u16,
     },
+    /// Damage all current creatures in a single event, with no targets (CR 120.4).
+    DamageEachCreature {
+        amount: u16,
+    },
     SearchNameAndExile {
         player: Player,
         name: String,
@@ -1601,6 +1605,26 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     target: Target::Player(player),
                     amount: amounts[player.index()],
                 });
+                deal_damage_batch(defs, s, &events)?;
+                None
+            }
+            Some(Instruction::DamageEachCreature { amount }) => {
+                let source =
+                    prevention::Source::spell(defs, s, &s.resolving.as_ref().unwrap().spell);
+                let events: Vec<_> = s
+                    .state
+                    .objects
+                    .values()
+                    .filter(|o| {
+                        o.zone == Zone::Battlefield
+                            && continuous::types(defs, &s.state, o.id).contains(&CardType::Creature)
+                    })
+                    .map(|o| prevention::Damage {
+                        source: &source,
+                        target: Target::Object(o.id),
+                        amount: u32::from(amount),
+                    })
+                    .collect();
                 deal_damage_batch(defs, s, &events)?;
                 None
             }

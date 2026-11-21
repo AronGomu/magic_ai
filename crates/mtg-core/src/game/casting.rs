@@ -630,6 +630,11 @@ pub(super) fn announce(
             target,
             payment,
         } => cast_mode(defs, s, actor, *spell, *mode, *target, payment),
+        Action::CastTiered {
+            spell,
+            mode,
+            payment,
+        } => tiered::cast(defs, s, actor, *spell, *mode, payment),
         Action::CastAlternative {
             spell,
             target,

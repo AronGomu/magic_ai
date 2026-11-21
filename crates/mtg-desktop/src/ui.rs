@@ -857,6 +857,9 @@ pub(crate) fn details(
                             if let Some(x) = spell.announced_x() {
                                 ui.label(format!("X = {x}"));
                             }
+                            if let SpellKind::Tiered { name, .. } = &spell.kind {
+                                ui.label(name);
+                            }
                             if view.uncounterable_spells.contains(&spell.object)
                                 || view.uncounterable_players.contains(&spell.controller)
                             {
@@ -1014,6 +1017,7 @@ fn action_label(action: &Action) -> &'static str {
         | Action::CastSpell { .. }
         | Action::CastSpellWithX { .. }
         | Action::CastMode { .. }
+        | Action::CastTiered { .. }
         | Action::CastDividedDamage { .. }
         | Action::CastReplicate { .. } => "cast a spell",
         _ => "made a game decision",

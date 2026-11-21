@@ -95,8 +95,16 @@ impl SpellCostModifiers {
     }
 
     pub(super) fn apply(self, base: &ManaCost) -> Result<ManaCost, Error> {
+        self.apply_with_additional_generic(base, 0)
+    }
+
+    pub(super) fn apply_with_additional_generic(
+        self,
+        base: &ManaCost,
+        additional: u16,
+    ) -> Result<ManaCost, Error> {
         let mut cost = base.clone();
-        cost.generic = self.generic(u64::from(base.generic))?;
+        cost.generic = self.generic(u64::from(base.generic) + u64::from(additional))?;
         self.apply_required(&mut cost.required)?;
         Ok(cost)
     }

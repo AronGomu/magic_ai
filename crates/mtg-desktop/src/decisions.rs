@@ -96,7 +96,7 @@ pub struct Form {
     payment_for: Option<ManaCost>,
     repetitions: u16,
     x: u16,
-    copy_mode: Option<usize>,
+    mode: Option<usize>,
     amounts: BTreeMap<(ObjectId, usize), u32>,
     blocks: BTreeMap<ObjectId, Option<ObjectId>>,
     attack_destinations: BTreeMap<ObjectId, Target>,
@@ -313,6 +313,31 @@ impl Form {
         ))
     }
 
+    fn tiered_announcement<'a>(
+        &mut self,
+        ui: &mut Ui,
+        prompt: &'a TieredCastPrompt,
+    ) -> Option<(&'a ManaCost, Action)> {
+        for option in &prompt.modes {
+            let mode = &option.mode;
+            let mut label = format!("{} · {{{}}} additional", mode.name, mode.additional_generic);
+            if let [Instruction::DamageEachCreature { amount }] = mode.instructions.as_slice() {
+                label.push_str(&format!(" · {amount} damage to each creature"));
+            }
+            ui.radio_value(&mut self.mode, Some(option.index), label);
+        }
+        let selected = self.mode?;
+        let option = prompt.modes.iter().find(|mode| mode.index == selected)?;
+        Some((
+            &option.cost,
+            Action::CastTiered {
+                spell: prompt.spell,
+                mode: selected,
+                payment: [0; 6],
+            },
+        ))
+    }
+
     fn mana(&mut self, ui: &mut Ui, cost: &ManaCost, available: [u16; 6]) -> Option<[u16; 6]> {
         let cost = cost.mana_payment_cost([0; 5]).ok()?;
         let cost = &cost;
@@ -489,6 +514,7 @@ impl Form {
             | Action::CastPaid { spell, .. }
             | Action::CastAlternative { spell, .. }
             | Action::CastMode { spell, .. }
+            | Action::CastTiered { spell, .. }
             | Action::CastReplicate { spell, .. }
             | Action::CastDividedDamage { spell, .. } => {
                 format!("Fund the cast of {}", name(&names, *spell))
@@ -541,7 +567,7 @@ impl Form {
             Action::CastSpellWithX { x, .. } => {
                 ui.label(format!("X = {x}"));
             }
-            Action::CastMode { mode, .. } => {
+            Action::CastMode { mode, .. } | Action::CastTiered { mode, .. } => {
                 ui.label(format!("Mode {}", mode + 1));
             }
             Action::CastReplicate { times, .. } => {
@@ -806,6 +832,7 @@ impl Form {
                     ("Cast creature", &p.creature_spells, Query::CreatureCast),
                     ("Cast", &p.untargeted_spells, Query::SpellCast),
                     ("Choose mode", &p.modal_spells, Query::Modal),
+                    ("Choose mode", &p.tiered_spells, Query::TieredCast),
                     (
                         "Divide damage",
                         &p.divided_damage_spells,
@@ -879,6 +906,16 @@ impl Form {
                     }
                 }
                 None
+            }
+            Prompt::TieredCast(p) => {
+                ui.heading(format!("Cast {}", name(&names, p.spell)));
+                let (cost, action) = self.tiered_announcement(ui, p)?;
+                let label = if cost.is_zero() {
+                    "Cast spell"
+                } else {
+                    "Continue to payment"
+                };
+                announce_payment(ui, label, cost, Some(action))
             }
             Prompt::TargetedCast(p) | Prompt::ModeCast { cast: p, .. } => {
                 ui.heading(format!("Cast {}", name(&names, p.spell)));
@@ -1441,18 +1478,23 @@ impl Form {
             CardCopyOptions::DividedDamage(cast) => Prompt::DividedDamage(cast.clone()),
             CardCopyOptions::Modal(modes) => {
                 for (mode, _) in modes {
-                    ui.radio_value(
-                        &mut self.copy_mode,
-                        Some(mode.index),
-                        effect_name(&mode.effect),
-                    );
+                    ui.radio_value(&mut self.mode, Some(mode.index), effect_name(&mode.effect));
                 }
-                let mode = self.copy_mode?;
+                let mode = self.mode?;
                 let (_, cast) = modes.iter().find(|(option, _)| option.index == mode)?;
                 Prompt::ModeCast {
                     mode,
                     cast: cast.clone(),
                 }
+            }
+            CardCopyOptions::Tiered(cast) => {
+                let (cost, action) = self.tiered_announcement(ui, cast)?;
+                return announce_payment(
+                    ui,
+                    "Cast copy",
+                    cost,
+                    Some(resolve(Some(Box::new(action)))),
+                );
             }
             CardCopyOptions::Untargeted(cast) => {
                 let (cost, action) = self.untargeted_announcement(ui, cast)?;

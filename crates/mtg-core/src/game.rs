@@ -22,6 +22,8 @@ pub use damageable::pay_loyalty_cost;
 pub use siege::{BattleState, SiegeCastPrompt};
 mod targeting;
 pub use targeting::{TargetingGrant, TargetingRestriction, WardCost};
+mod tiered;
+pub use tiered::{TieredCastPrompt, TieredMode, TieredOption};
 mod definitions;
 mod destruction;
 mod prevention;
@@ -354,6 +356,12 @@ pub enum Definition {
         timing: SpellTiming,
         modes: Vec<Effect>,
     },
+    /// Choose one untargeted mode with a fixed additional generic mana cost.
+    TieredSpell {
+        cost: ManaCost,
+        timing: SpellTiming,
+        modes: Vec<TieredMode>,
+    },
     Class {
         cost: ManaCost,
         enter_triggers: Vec<TriggeredAbility>,
@@ -511,6 +519,11 @@ pub enum SpellKind {
         mode: usize,
         target: Target,
         effect: Effect,
+    },
+    Tiered {
+        mode: usize,
+        name: String,
+        instructions: Vec<Instruction>,
     },
     PendingTargetedTrigger {
         source: ObjectId,
@@ -783,6 +796,11 @@ pub enum Action {
         target: Target,
         payment: [u16; 6],
     },
+    CastTiered {
+        spell: ObjectId,
+        mode: usize,
+        payment: [u16; 6],
+    },
     GainClassLevel {
         source: ObjectId,
         payment: [u16; 6],
@@ -918,6 +936,8 @@ pub struct PriorityPrompt {
     pub spells: Vec<ObjectId>,
     #[serde(default)]
     pub modal_spells: Vec<ObjectId>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tiered_spells: Vec<ObjectId>,
     #[serde(default)]
     pub divided_damage_spells: Vec<ObjectId>,
     pub creature_spells: Vec<ObjectId>,
@@ -1253,6 +1273,7 @@ impl<'a> Game<'a> {
             targeted_ability_sources: vec![],
             spells: vec![],
             modal_spells: vec![],
+            tiered_spells: vec![],
             divided_damage_spells: vec![],
             creature_spells: vec![],
             untargeted_spells: vec![],
@@ -1369,6 +1390,11 @@ impl<'a> Game<'a> {
                         .is_ok_and(|p| !p.modes.is_empty()) =>
                 {
                     prompt.modal_spells.push(*id);
+                }
+                Definition::TieredSpell { .. }
+                    if self.tiered_prompt_in_window(actor, *id, staged).is_ok() =>
+                {
+                    prompt.tiered_spells.push(*id);
                 }
                 Definition::Creature { .. } => {
                     if self
@@ -1576,6 +1602,7 @@ impl<'a> Game<'a> {
             | Action::CastReplicate { .. }
             | Action::CastDividedDamage { .. }
             | Action::CastMode { .. }
+            | Action::CastTiered { .. }
             | Action::CastAlternative { .. }
             | Action::CastSpell { .. }
             | Action::CastSpellWithX { .. } => {
@@ -2176,6 +2203,9 @@ impl<'a> Game<'a> {
                             );
                         }
                         SpellKind::Instructions {
+                            ref instructions, ..
+                        }
+                        | SpellKind::Tiered {
                             ref instructions, ..
                         }
                         | SpellKind::TriggeredAbility {

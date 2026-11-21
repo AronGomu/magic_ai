@@ -11,6 +11,7 @@ pub enum CardCopyZone {
 pub enum CardCopyOptions {
     Targeted(CastPrompt),
     Modal(Vec<(ModeOption, CastPrompt)>),
+    Tiered(TieredCastPrompt),
     DividedDamage(DividedDamagePrompt),
     Untargeted(CostPrompt),
 }
@@ -50,6 +51,7 @@ pub(super) fn template<'a>(
                     | Definition::TargetedSpell { .. }
                     | Definition::ReplicateSpell { .. }
                     | Definition::ModalSpell { .. }
+                    | Definition::TieredSpell { .. }
                     | Definition::DividedCreatureDamage { .. }
                     | Definition::Spell { .. }
                     | Definition::VariableSpell { .. }
@@ -109,6 +111,10 @@ pub(super) fn prompt(
             .divided_damage_prompt_in_window(actor, copy, true)
             .ok()
             .map(CardCopyOptions::DividedDamage),
+        Definition::TieredSpell { .. } => game
+            .tiered_prompt_in_window(actor, copy, true)
+            .ok()
+            .map(CardCopyOptions::Tiered),
         Definition::Spell { .. } | Definition::VariableSpell { .. } => game
             .spell_cast_prompt_for_payment_in_window(actor, copy, true)
             .ok()
@@ -140,6 +146,7 @@ pub(super) fn cast(
         | Action::CastPaid { spell, .. }
         | Action::CastAlternative { spell, .. }
         | Action::CastMode { spell, .. }
+        | Action::CastTiered { spell, .. }
         | Action::CastDividedDamage { spell, .. }
         | Action::CastReplicate { spell, .. }
         | Action::CastSpell { spell, .. }

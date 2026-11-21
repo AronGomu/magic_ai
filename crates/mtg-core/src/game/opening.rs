@@ -126,6 +126,7 @@ impl<'a> Game<'a> {
                         | Definition::DividedCreatureDamage { .. }
                         | Definition::TargetedSpell { .. }
                         | Definition::ModalSpell { .. }
+                        | Definition::TieredSpell { .. }
                         | Definition::Planeswalker { .. }
                         | Definition::NonSiegeBattle { .. }
                         | Definition::Siege { .. }

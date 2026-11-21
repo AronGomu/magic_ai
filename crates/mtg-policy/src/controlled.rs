@@ -15,6 +15,7 @@ pub enum Prompt<'a> {
     DividedDamage(&'a DividedDamagePrompt),
     Modal(&'a ModalPrompt),
     ModeCast { mode: usize, cast: &'a CastPrompt },
+    TieredCast(&'a TieredCastPrompt),
     ClassLevel(&'a ClassLevelPrompt),
     TriggerTarget(&'a TriggerTargetPrompt),
     Equip(&'a EquipPrompt),
@@ -39,6 +40,7 @@ pub enum Choice {
     DividedDamageCast(ObjectId),
     ModalCast(ObjectId),
     ModeCast { spell: ObjectId, mode: usize },
+    TieredCast(ObjectId),
     ClassSource(ObjectId),
     EquipSource(ObjectId),
     FortifySource(ObjectId),
@@ -761,6 +763,10 @@ impl ControlledPolicy {
                                 timing: SpellTiming::Sorcery,
                                 ..
                             }
+                            | Definition::TieredSpell {
+                                timing: SpellTiming::Sorcery,
+                                ..
+                            }
                             | Definition::ReplicateSpell {
                                 timing: SpellTiming::Sorcery,
                                 ..
@@ -898,6 +904,7 @@ impl ControlledPolicy {
                             | Definition::Fortification { .. }
                             | Definition::Spell { .. }
                             | Definition::VariableSpell { .. }
+                            | Definition::TieredSpell { .. }
                     )
                 })
                 .map(|(name, _)| name.clone())
@@ -1290,6 +1297,19 @@ impl ControlledPolicy {
                     } else {
                         action
                     }
+                }
+            }
+            Prompt::TieredCast(p) => {
+                if p.actor != view.state.actor || p.actor != view.state.priority {
+                    return Err("tiered cast prompt does not match actor observation".into());
+                }
+                let Some(option) = useful_tier(view, p, budget)? else {
+                    return Ok(Choice::Action(Action::Pass));
+                };
+                Action::CastTiered {
+                    spell: p.spell,
+                    mode: option.index,
+                    payment: allocate(&option.cost, p.available, budget)?,
                 }
             }
             Prompt::CreatureCast(p) | Prompt::SpellCast(p) => {
@@ -1730,6 +1750,11 @@ impl ControlledPolicy {
                         return Ok(Choice::FortifySource(*source));
                     }
                 }
+                if let Some(&spell) = p.tiered_spells.first()
+                    && !view.stack.last().is_some_and(|s| s.controller == p.actor)
+                {
+                    return Ok(Choice::TieredCast(spell));
+                }
                 if funding != FundingMode::Announce
                     && !self
                         .pending_costs(view, funding == FundingMode::Staged, budget)?
@@ -1769,4 +1794,47 @@ impl ControlledPolicy {
         };
         Ok(Choice::Action(action))
     }
+}
+
+fn useful_tier<'a>(
+    view: &View,
+    prompt: &'a TieredCastPrompt,
+    budget: &mut WorkBudget,
+) -> Result<Option<&'a TieredOption>, String> {
+    budget.spend(view.state.public_objects.len() as u64)?;
+    let controllers: std::collections::BTreeMap<_, _> = view
+        .state
+        .public_objects
+        .iter()
+        .filter(|object| object.zone == mtg_core::Zone::Battlefield)
+        .map(|object| (object.id, object.controller))
+        .collect();
+    let mut best = None;
+    for option in &prompt.modes {
+        budget.spend(1)?;
+        let [Instruction::DamageEachCreature { amount }] = option.mode.instructions.as_slice()
+        else {
+            continue;
+        };
+        budget.spend(view.creatures.len() as u64)?;
+        let mut losses = [0usize; 2];
+        for creature in &view.creatures {
+            if i64::from(creature.damage) + i64::from(*amount) >= i64::from(creature.toughness)
+                && let Some(controller) = controllers.get(&creature.object)
+                && view
+                    .characteristics
+                    .get(&creature.object)
+                    .is_some_and(|c| !c.abilities.contains("Indestructible"))
+            {
+                losses[controller.index()] += 1;
+            }
+        }
+        if losses[prompt.actor.opponent().index()] > losses[prompt.actor.index()]
+            && best
+                .is_none_or(|previous: &TieredOption| option.cost.generic < previous.cost.generic)
+        {
+            best = Some(option);
+        }
+    }
+    Ok(best)
 }
