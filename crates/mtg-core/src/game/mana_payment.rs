@@ -13,6 +13,8 @@ pub struct ManaPaymentPrompt {
     pub cost: ManaCost,
     pub available: [u16; 6],
     pub mana_sources: Vec<ManaPrompt>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub delve: Option<DelvePrompt>,
 }
 
 impl Action {
@@ -41,6 +43,7 @@ impl Action {
             }
             Self::Cast { payment, .. }
             | Self::CastCreature { payment, .. }
+            | Self::CastCreatureWithDelve { payment, .. }
             | Self::CastSpell { payment, .. }
             | Self::CastSpellWithX { payment, .. }
             | Self::CastMode { payment, .. }
@@ -80,6 +83,21 @@ impl Action {
         };
         *payment = allocation;
         Some(self)
+    }
+
+    /// Fill in the graveyard cards chosen in a creature's funding prompt.
+    pub fn with_delve_exiles(self, exile: Vec<ObjectId>) -> Option<Self> {
+        match self {
+            Self::CastCreature { spell, payment } if !exile.is_empty() => {
+                Some(Self::CastCreatureWithDelve {
+                    spell,
+                    exile,
+                    payment,
+                })
+            }
+            Self::CastCreature { .. } => Some(self),
+            _ => None,
+        }
     }
 }
 
@@ -145,6 +163,7 @@ fn check_window(game: &Game<'_>, actor: Player, action: &Action) -> Result<(), E
         | Action::CastPaid { .. }
         | Action::CastAlternative { .. }
         | Action::CastCreature { .. }
+        | Action::CastCreatureWithDelve { .. }
         | Action::CastSpell { .. }
         | Action::CastSpellWithX { .. }
         | Action::CastMode { .. }
@@ -287,49 +306,68 @@ pub(super) fn prepare<T>(
     payment: &[u16; 6],
     check_nonmana: impl FnOnce(&Snapshot) -> Result<T, Error>,
 ) -> Result<T, Error> {
-    let mut preview = false;
-    if let Some(funding) = s.mana_payment.take() {
-        preview = funding.preview;
-        if cost.is_zero() {
-            return Err(Error::Payment);
-        }
-        for ability in funding.abilities {
-            match mana::activate(defs, s, actor, ability.source, ability.mana) {
-                Err(Error::ReplacementRequired(prompt))
-                    if !prompt.confirm
-                        && (matches!(prompt.event, ReplacementEvent::Zone {
-                            object, from: Zone::Battlefield, destination: Zone::Graveyard,
-                        } if object == ability.source)
-                            && prompt.actor == actor
-                            && prompt.cost == Some(ZoneCost::Sacrifice)
-                            || matches!(prompt.event, ReplacementEvent::Damage { damage }
-                                if damage.source == ability.source)
-                                && prompt.cost.is_none())
-                        && prompt.effects.len() <= MAX_REPLACEMENT_OPTIONS =>
-                {
-                    return Err(Error::FundingReplacementRequired(prompt));
-                }
-                Err(Error::ReplacementRequired(_)) => {
-                    return Err(unsupported_replacement());
-                }
-                result => result?,
-            }
-            continuous::refresh(defs, s)?;
-        }
-    }
-    if !preview {
+    let is_preview = fund(defs, s, actor, cost)?;
+    if !is_preview {
         validate_payment(cost, payment, &s.mana[actor.index()])?;
     }
     let nonmana = check_nonmana(s)?;
-    if preview {
-        return Err(Error::ManaPaymentPreview(Box::new(ManaPaymentPrompt {
-            actor,
-            cost: cost.clone(),
-            available: s.mana[actor.index()],
-            mana_sources: sources(defs, s, actor),
-        })));
+    if is_preview {
+        return Err(preview(defs, s, actor, cost.clone(), None));
     }
     Ok(nonmana)
+}
+
+/// Run the mana-ability step for the locked total before spending costs.
+pub(super) fn fund(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    total: &ManaCost,
+) -> Result<bool, Error> {
+    let Some(funding) = s.mana_payment.take() else {
+        return Ok(false);
+    };
+    if total.is_zero() {
+        return Err(Error::Payment);
+    }
+    for ability in funding.abilities {
+        match mana::activate(defs, s, actor, ability.source, ability.mana) {
+            Err(Error::ReplacementRequired(prompt))
+                if !prompt.confirm
+                    && (matches!(prompt.event, ReplacementEvent::Zone {
+                        object, from: Zone::Battlefield, destination: Zone::Graveyard,
+                    } if object == ability.source)
+                        && prompt.actor == actor
+                        && prompt.cost == Some(ZoneCost::Sacrifice)
+                        || matches!(prompt.event, ReplacementEvent::Damage { damage }
+                            if damage.source == ability.source)
+                            && prompt.cost.is_none())
+                    && prompt.effects.len() <= MAX_REPLACEMENT_OPTIONS =>
+            {
+                return Err(Error::FundingReplacementRequired(prompt));
+            }
+            Err(Error::ReplacementRequired(_)) => return Err(unsupported_replacement()),
+            result => result?,
+        }
+        continuous::refresh(defs, s)?;
+    }
+    Ok(funding.preview)
+}
+
+pub(super) fn preview(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    cost: ManaCost,
+    delve: Option<DelvePrompt>,
+) -> Error {
+    Error::ManaPaymentPreview(Box::new(ManaPaymentPrompt {
+        actor,
+        cost,
+        available: s.mana[actor.index()],
+        mana_sources: sources(defs, s, actor),
+        delve,
+    }))
 }
 
 pub(super) fn deduct(s: &mut Snapshot, actor: Player, payment: &[u16; 6]) {

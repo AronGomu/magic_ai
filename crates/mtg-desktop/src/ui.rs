@@ -1017,6 +1017,7 @@ fn action_label(action: &Action) -> &'static str {
         | Action::Cast { .. }
         | Action::CastAlternative { .. }
         | Action::CastCreature { .. }
+        | Action::CastCreatureWithDelve { .. }
         | Action::CastSpell { .. }
         | Action::CastSpellWithX { .. }
         | Action::CastMode { .. }

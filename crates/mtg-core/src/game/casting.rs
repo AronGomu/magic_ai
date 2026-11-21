@@ -46,7 +46,7 @@ pub enum CastPayment {
         payment: [u16; 6],
     },
 }
-/// Cost decisions that can affect a spell after payment (CR 707.10).
+/// Cost choices and paid objects that can matter after payment.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CastCostChoice {
     WithoutManaCost,
@@ -56,6 +56,12 @@ pub enum CastCostChoice {
     },
     PhyrexianLife {
         symbols: [u16; 5],
+    },
+    Delve {
+        /// The new public exile identities, in payment order.
+        exiled: Vec<ObjectId>,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        without_mana_cost: bool,
     },
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

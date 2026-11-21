@@ -223,7 +223,10 @@ impl DecisionPolicy for GeneralistPolicy {
         {
             return Ok(vec![]);
         }
-        let (Action::CastCreature { spell, .. } | Action::CastSpell { spell, .. }) = cast else {
+        let (Action::CastCreature { spell, .. }
+        | Action::CastCreatureWithDelve { spell, .. }
+        | Action::CastSpell { spell, .. }) = cast
+        else {
             return Ok(vec![]);
         };
         // Spend the extra tempo on a substantial cast from hand. An opponent

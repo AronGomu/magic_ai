@@ -16,6 +16,8 @@ mod grafdiggers_cage;
 mod meltdown;
 #[path = "q02_mistrise_originals.rs"]
 mod mistrise_originals;
+#[path = "murktide_regent_tests.rs"]
+mod murktide_regent;
 #[path = "q02_negation_abilities.rs"]
 mod negation_abilities;
 #[path = "q02_negation_adventure.rs"]

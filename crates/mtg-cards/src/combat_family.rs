@@ -184,6 +184,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                         keywords: [Keyword::Flying].into(),
                         attacks_if_able: true,
                     }),
+                    ..Default::default()
                 },
             },
         );

@@ -711,6 +711,7 @@ impl<'a> Game<'a> {
             available,
             adventure: adventure.map(str::to_owned),
             x,
+            delve: None,
         })
     }
     pub fn resolution_prompt(&self, actor: Player) -> Result<Option<ResolutionPrompt>, Error> {

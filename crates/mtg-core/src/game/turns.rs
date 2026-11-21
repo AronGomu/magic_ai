@@ -542,16 +542,25 @@ impl Game<'_> {
         let cost = creature_cost(self.definitions, &self.snapshot, actor, spell)?;
         let available = self.snapshot.mana[actor.index()];
         let cost = permissions::spell_cost(self.definitions, &self.snapshot, actor, spell, cost)?;
-        if !staged && !can_pay(&cost, &available) {
+        let definition = &self.definitions[&self.snapshot.state.objects[&spell].card];
+        let delve = (cost.generic > 0 && delve::has_delve(definition))
+            .then(|| delve::candidates(self.definitions, &self.snapshot, actor));
+        if !staged
+            && !delve.as_ref().map_or_else(
+                || can_pay(&cost, &available),
+                |delve| can_pay(&delve.minimum_cost(&cost), &available),
+            )
+        {
             return Err(Error::Payment);
         }
         Ok(CreatureCastPrompt {
             actor,
             spell,
-            cost: cost.clone(),
+            cost,
             available,
             adventure: None,
             x: None,
+            delve,
         })
     }
 }
@@ -630,13 +639,21 @@ pub(super) fn cast_creature(
     s: &mut Snapshot,
     actor: Player,
     id: ObjectId,
+    exile: &[ObjectId],
     payment: &[u16; 6],
 ) -> Result<(), Error> {
     let cost = creature_cost(defs, s, actor, id)?;
-    casting::pay_cost(defs, s, actor, id, cost, None, &CastPayment::Mana(*payment))?;
-    let object = casting::move_to_stack(defs, s, actor, id)?;
+    let (object, cost_choice) = if delve::has_delve(&defs[&s.state.objects[&id].card]) {
+        delve::cast(defs, s, actor, id, cost, exile, payment)?
+    } else {
+        if !exile.is_empty() {
+            return Err(Error::Payment);
+        }
+        casting::pay_cost(defs, s, actor, id, cost, None, &CastPayment::Mana(*payment))?;
+        (casting::move_to_stack(defs, s, actor, id)?, None)
+    };
     s.stack.push(Spell {
-        cost_choice: None,
+        cost_choice,
         object,
         controller: actor,
         kind: SpellKind::Creature,
