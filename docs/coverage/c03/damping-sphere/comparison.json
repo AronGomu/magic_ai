@@ -1,0 +1,302 @@
+{
+  "agreement_count": 12,
+  "fixture_sha256": "6aaa1a5ce52e00df811ca084842b3b64e87e4606743da0b59087f37ecb465753",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "no-sphere-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "98eb544b5e75906e6f1e8fd4916816217fe3c66e80414646e58e9b3fee5faf8e",
+        "rust": "946b15b5f4524885b1951b50755d8620ddd06f020d742c435316e47d8267a0a6",
+        "xmage": "5d2bf34a8726a2893bb681153a83ecdd200ddd8e3b7001821955f7d3c8e06597"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_artifact": {
+          "colorless": 4,
+          "life": 18,
+          "red": 0,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "after_mountain": {
+          "colorless": 4,
+          "life": 18,
+          "red": 1,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "after_tomb": {
+          "colorless": 2,
+          "life": 18,
+          "red": 0,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "paid": [
+          1,
+          1,
+          1
+        ],
+        "settled": {
+          "bolts_in_graveyard": 3,
+          "life": [
+            18,
+            11
+          ],
+          "spheres": 0,
+          "stack_size": 0
+        }
+      }
+    },
+    "no-sphere-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "98eb544b5e75906e6f1e8fd4916816217fe3c66e80414646e58e9b3fee5faf8e",
+        "rust": "946b15b5f4524885b1951b50755d8620ddd06f020d742c435316e47d8267a0a6",
+        "xmage": "5d2bf34a8726a2893bb681153a83ecdd200ddd8e3b7001821955f7d3c8e06597"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_artifact": {
+          "colorless": 4,
+          "life": 18,
+          "red": 0,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "after_mountain": {
+          "colorless": 4,
+          "life": 18,
+          "red": 1,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "after_tomb": {
+          "colorless": 2,
+          "life": 18,
+          "red": 0,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "paid": [
+          1,
+          1,
+          1
+        ],
+        "settled": {
+          "bolts_in_graveyard": 3,
+          "life": [
+            18,
+            11
+          ],
+          "spheres": 0,
+          "stack_size": 0
+        }
+      }
+    },
+    "one-sphere-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e02fdc8aaa13084f03fc77cfda4c66588eecac3be26196cc4545bbe073f696b2",
+        "rust": "b11b0a62722dee10ad9697f8b52469637a9b4362002749336d90e8382d87884b",
+        "xmage": "badf84d7ed7398cfff2c41b383250a633499e8a6a58d96ed788216892f475787"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_artifact": {
+          "colorless": 3,
+          "life": 18,
+          "red": 0,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "after_mountain": {
+          "colorless": 3,
+          "life": 18,
+          "red": 1,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "after_tomb": {
+          "colorless": 1,
+          "life": 18,
+          "red": 0,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "paid": [
+          1,
+          2,
+          3
+        ],
+        "settled": {
+          "bolts_in_graveyard": 3,
+          "life": [
+            18,
+            11
+          ],
+          "spheres": 1,
+          "stack_size": 0
+        }
+      }
+    },
+    "one-sphere-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e02fdc8aaa13084f03fc77cfda4c66588eecac3be26196cc4545bbe073f696b2",
+        "rust": "b11b0a62722dee10ad9697f8b52469637a9b4362002749336d90e8382d87884b",
+        "xmage": "badf84d7ed7398cfff2c41b383250a633499e8a6a58d96ed788216892f475787"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_artifact": {
+          "colorless": 3,
+          "life": 18,
+          "red": 0,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "after_mountain": {
+          "colorless": 3,
+          "life": 18,
+          "red": 1,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "after_tomb": {
+          "colorless": 1,
+          "life": 18,
+          "red": 0,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "paid": [
+          1,
+          2,
+          3
+        ],
+        "settled": {
+          "bolts_in_graveyard": 3,
+          "life": [
+            18,
+            11
+          ],
+          "spheres": 1,
+          "stack_size": 0
+        }
+      }
+    },
+    "two-spheres-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "8110abeca93b2f39f12c4e29c316f01f04910ef8f800172ac0c59c7cc78e1b87",
+        "rust": "21ecfc9301649b877b6a85ba8047f119a556dfa8cc4ff2b85544f159bfda3b94",
+        "xmage": "96701c7bbe5c7540e850c8b206cd1eb02f38b8e020e89b1fddd2e6717c4864fb"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_artifact": {
+          "colorless": 3,
+          "life": 18,
+          "red": 0,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "after_mountain": {
+          "colorless": 3,
+          "life": 18,
+          "red": 1,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "after_tomb": {
+          "colorless": 1,
+          "life": 18,
+          "red": 0,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "paid": [
+          1,
+          3,
+          5
+        ],
+        "settled": {
+          "bolts_in_graveyard": 3,
+          "life": [
+            18,
+            11
+          ],
+          "spheres": 2,
+          "stack_size": 0
+        }
+      }
+    },
+    "two-spheres-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "8110abeca93b2f39f12c4e29c316f01f04910ef8f800172ac0c59c7cc78e1b87",
+        "rust": "21ecfc9301649b877b6a85ba8047f119a556dfa8cc4ff2b85544f159bfda3b94",
+        "xmage": "96701c7bbe5c7540e850c8b206cd1eb02f38b8e020e89b1fddd2e6717c4864fb"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_artifact": {
+          "colorless": 3,
+          "life": 18,
+          "red": 0,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "after_mountain": {
+          "colorless": 3,
+          "life": 18,
+          "red": 1,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "after_tomb": {
+          "colorless": 1,
+          "life": 18,
+          "red": 0,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "paid": [
+          1,
+          3,
+          5
+        ],
+        "settled": {
+          "bolts_in_graveyard": 3,
+          "life": [
+            18,
+            11
+          ],
+          "spheres": 2,
+          "stack_size": 0
+        }
+      }
+    }
+  }
+}

@@ -70,7 +70,7 @@ impl Definition {
 }
 fn current_ability(
     definition: &Definition,
-    current: Option<layers::Characteristics>,
+    current: Option<&layers::Characteristics>,
 ) -> Option<ManaAbility> {
     let printed = definition.mana_ability();
     let Some(value) = current else {
@@ -132,19 +132,36 @@ pub(super) fn prompt(
         return Err(Error::IllegalObject);
     }
     let current = prohibitions::check_activation(defs, s, object)?;
-    let ability = current_ability(&defs[&object.card], current).ok_or(Error::IllegalObject)?;
+    let definition = s.state.faces(object).definition(defs);
+    let ability = current_ability(definition, current.as_ref()).ok_or(Error::IllegalObject)?;
     if ability.amount == 0 || !continuous::tap_ready(defs, s, source) {
         return Err(Error::IllegalObject);
     }
     s.state.life[actor.index()]
         .checked_sub(i32::from(ability.damage_controller))
         .ok_or(Error::Capacity)?;
-    let choices: BTreeSet<_> = ability
-        .choices
+    // Both supported activation costs tap the source. Replace only the mana
+    // production (CR 106.12b); the tap, sacrifice and damage still happen.
+    let (choices, amount) = if ability.amount >= 2
+        && !ability.choices.is_empty()
+        && current.as_ref().map_or_else(
+            || definition.card_types().contains(&CardType::Land),
+            |value| value.types.contains(&CardType::Land),
+        )
+        && continuous::battlefield_static_abilities(defs, &s.state)
+            .any(|(_, _, ability)| ability == StaticAbility::ReplaceMultipleLandManaWithColorless)
+    {
+        // Once replaced, the event produces only one mana. Any other instance
+        // of this replacement therefore has nothing further to apply to.
+        (vec![Mana::Colorless], 1)
+    } else {
+        (ability.choices, ability.amount)
+    };
+    let choices: BTreeSet<_> = choices
         .into_iter()
         .filter(|m| {
             s.mana[actor.index()][m.index()]
-                .checked_add(ability.amount)
+                .checked_add(amount)
                 .is_some()
         })
         .collect();
@@ -155,7 +172,7 @@ pub(super) fn prompt(
         actor,
         source,
         choices: choices.into_iter().collect(),
-        amount: ability.amount,
+        amount,
         cost: ability.cost,
         damage_controller: ability.damage_controller,
     })

@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 145)
+        self.assertEqual(report['counts']['turn_definitions'], 146)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '1c17bca606e7c78135a13cd4591a6675a1b2e3f5dffe79019def720eb9f0c612')
+                         '59098b5a1d6499c9d41933f5ee53e32f9f3a0d84fe7e99b39ac47d4ea06ac6b9')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family'):
@@ -48,6 +48,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(storm['definition_registered'])
         self.assertEqual(storm['oracle_id'], '86bf58f2-7f25-4e10-b797-25e0e8e67769')
         self.assertFalse(storm['whole_card_or_deck_certified'])
+        sphere = cards['Damping Sphere']
+        self.assertTrue(sphere['definition_registered'])
+        self.assertEqual(sphere['oracle_id'], 'fd50d76c-7654-47b9-a5b6-d075874e4357')
+        self.assertFalse(sphere['whole_card_or_deck_certified'])
         balance = cards['Counterbalance']
         self.assertTrue(balance['definition_registered'])
         self.assertEqual(balance['oracle_id'], '088dfd02-c0e0-41d1-9923-efe023fb2ad1')

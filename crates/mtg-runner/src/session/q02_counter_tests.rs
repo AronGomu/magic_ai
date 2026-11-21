@@ -10,6 +10,8 @@ mod brazen_borrower;
 mod chain_lightning;
 #[path = "counterbalance_tests.rs"]
 mod counterbalance;
+#[path = "damping_sphere_tests.rs"]
+mod damping_sphere;
 #[path = "q02_daze_windows.rs"]
 mod daze_windows;
 #[path = "delver_tests.rs"]

@@ -23,7 +23,12 @@ impl SpellCostPlayer {
 pub enum GenericCostChange {
     Increase(u16),
     Reduce(u16),
-    IncreaseRequired { mana: Mana, amount: u16 },
+    IncreaseRequired {
+        mana: Mana,
+        amount: u16,
+    },
+    /// Increase by this much for each spell the caster has already cast this turn.
+    IncreasePerPriorSpell(u16),
 }
 
 fn no_required_increase(increase: &[u64; 6]) -> bool {
@@ -157,6 +162,10 @@ impl SpellCostModifiers {
 
 pub(super) fn modifiers(defs: &Definitions, s: &Snapshot, actor: Player) -> SpellCostModifiers {
     let mut modifiers = SpellCostModifiers::default();
+    let prior_casts = s
+        .turn
+        .as_ref()
+        .map_or(0, |turn| turn.spells_cast[actor.index()]);
     for source in s
         .state
         .objects
@@ -190,6 +199,9 @@ pub(super) fn modifiers(defs: &Definitions, s: &Snapshot, actor: Player) -> Spel
                     GenericCostChange::Reduce(n) => modifiers.reduce += u64::from(n),
                     GenericCostChange::IncreaseRequired { mana, amount } => {
                         modifiers.required_increase[mana.index()] += u64::from(amount);
+                    }
+                    GenericCostChange::IncreasePerPriorSpell(n) => {
+                        modifiers.increase += u64::from(n) * u64::from(prior_casts);
                     }
                 },
                 _ => unreachable!("only spell cost abilities passed the filter"),

@@ -112,6 +112,13 @@ The paired validation retains Forge and XMage rules differences for R01.
 Production admission and campaign qualification remain open.
 [Counterbalance validation receipt](../../docs/coverage/c03/counterbalance/REPORT.md)
 
+Damping Sphere supplies the final registry definition for two frozen Izzet
+Delver variants at `189766bb`. Each has one sideboard copy. The controlled
+registry now covers 102 of 745 identities and 112 of 1,595 frozen variants
+have all main and sideboard definitions. Production admission and campaign
+qualification remain open.
+[Damping Sphere validation receipt](../../docs/coverage/c03/damping-sphere/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen
@@ -224,6 +231,11 @@ admission and qualification remain open.
 After integrating Rough // Tumble and Prismari Charm, the source audit
 finds 92 of 745 selected identities defined and 42 of 1,595 frozen
 variants with every main-deck and sideboard identity defined.
+
+With Damping Sphere and Flusterstorm integrated, 103 of 745
+selected card identities and all cards in 114 of 1,595 frozen variants
+have definitions. Production admission and qualification remain open.
+[Damping Sphere validation](../../docs/coverage/c03/damping-sphere/REPORT.md)
 
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites

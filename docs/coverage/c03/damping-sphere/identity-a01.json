@@ -1,0 +1,171 @@
+{
+  "a01_generated_block_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+  "affected_variant_count": 264,
+  "base_commit": "189766bb4f882ecc91c1328a4afffb2e9b0e25c0",
+  "completed_variants": {
+    "6917ec5c2cb5f467f0586687385e150efcdf18a1dba4e659520f2a0d9d627fa9": {
+      "archetypes": [
+        "Izzet Delver"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [],
+      "missing_before": [
+        "fd50d76c-7654-47b9-a5b6-d075874e4357"
+      ],
+      "play_accepted": false
+    },
+    "aa59dc5215eafe15a9e1831600d774d44d900152a0f84527ef2897d5bde33626": {
+      "archetypes": [
+        "Izzet Delver"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [],
+      "missing_before": [
+        "fd50d76c-7654-47b9-a5b6-d075874e4357"
+      ],
+      "play_accepted": false
+    }
+  },
+  "definition_complete_variants_before_after": [
+    110,
+    112
+  ],
+  "faces": [
+    {
+      "cmc": 2.0,
+      "color_identity": [],
+      "colors": [],
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Damping Sphere",
+      "oracle_text": "If a land is tapped for two or more mana, it produces {C} instead of any other type and amount.\nEach spell a player casts costs {1} more to cast for each other spell that player has cast this turn.",
+      "type_line": "Artifact"
+    }
+  ],
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/combat_family.rs": "e4837e8a8b9a309ef478fb5ae099c046ceddb4999078903e55c0e174fb3477b7",
+    "crates/mtg-cards/src/damage_family.rs": "c1f22731e66b8c9900cc8ed1f899e8c78ad3163970bd6c635a54c0fea21b2e4c",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "12ae46440e369d672b07a125139cfe213e6d0ec5f997b6b8f50fd31923d70e4c",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "c23c2920bdb4b995f25c7a699f3a3dac890127b52a2a2efb7fd3d43e5ff36788",
+    "crates/mtg-cards/src/lib.rs": "9beb52f7a57d1553099f6f8a32fbf272b88b992cd38ff7fd448e3a83f983502a",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a733ece1043960689df7036b33b3b0747e42a119631b29e5345e19a7bbe7a7ba",
+    "crates/mtg-cards/src/tamiyo_family.rs": "98597544ce0386a28a1c0280f9a57d4472eab32c0a6cc4b9ee950a2f971264e6",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b"
+  },
+  "oracle_id": "fd50d76c-7654-47b9-a5b6-d075874e4357",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "fa1a27245ee7d4890ce1cdee0c49b461872ade9fce8c6c82e67ac402e03f8b65",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/550860b4-887d-423a-8add-816c2a8da615"
+  },
+  "paragraphs": [
+    {
+      "face": 0,
+      "oracle_text": "Each spell a player casts costs {1} more to cast for each other spell that player has cast this turn.",
+      "paragraph_id": "64c3b3895d89bfdf20c24b99c90eea0867e8632e772faf49f68fac2d1cc901f9"
+    },
+    {
+      "face": 0,
+      "oracle_text": "If a land is tapped for two or more mana, it produces {C} instead of any other type and amount.",
+      "paragraph_id": "b333890c954e37b2567e5c584de87a5841b7df7921e301a8bb50376bb591a563"
+    }
+  ],
+  "qualification_granted": false,
+  "selected_definitions_before_after": [
+    101,
+    102
+  ],
+  "selected_identities": 745,
+  "variant_counts_by_missing_identities_before_after": [
+    {
+      "0": 110,
+      "1": 12,
+      "2": 7,
+      "4": 2,
+      "5": 2,
+      "6": 17,
+      "7": 75,
+      "8": 88,
+      "9": 85,
+      "10": 76,
+      "11": 82,
+      "12": 84,
+      "13": 95,
+      "14": 112,
+      "15": 94,
+      "16": 69,
+      "17": 68,
+      "18": 23,
+      "19": 31,
+      "20": 26,
+      "21": 31,
+      "22": 31,
+      "23": 80,
+      "24": 104,
+      "25": 90,
+      "26": 54,
+      "27": 32,
+      "28": 9,
+      "29": 4,
+      "31": 1,
+      "56": 1
+    },
+    {
+      "0": 112,
+      "1": 10,
+      "2": 7,
+      "4": 2,
+      "5": 2,
+      "6": 19,
+      "7": 80,
+      "8": 101,
+      "9": 78,
+      "10": 66,
+      "11": 87,
+      "12": 79,
+      "13": 95,
+      "14": 115,
+      "15": 94,
+      "16": 65,
+      "17": 66,
+      "18": 28,
+      "19": 27,
+      "20": 33,
+      "21": 41,
+      "22": 45,
+      "23": 83,
+      "24": 104,
+      "25": 86,
+      "26": 39,
+      "27": 21,
+      "28": 7,
+      "29": 1,
+      "31": 1,
+      "56": 1
+    }
+  ]
+}
