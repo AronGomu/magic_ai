@@ -79,6 +79,13 @@ variants with complete registry definitions. Five variants lack one definition.
 Whole-card and deck admission gates remain open.
 [Snow-Covered Mountain validation receipt](../../docs/coverage/c03/snow-covered-mountain/REPORT.md)
 
+The Snow-Covered Island checkpoint adds intrinsic blue mana, Island fetch
+eligibility, and Daze's alternative cost in both seat orders. The source
+audit finds 83 of 745 selected definitions and 17 of 1,595 variants with
+all registry definitions at this checkpoint. Snow-source mana provenance,
+deck admission, and campaign qualification remain open.
+[Snow-Covered Island validation receipt](../../docs/coverage/c03/snow-covered-island/REPORT.md)
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 

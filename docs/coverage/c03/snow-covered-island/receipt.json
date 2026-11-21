@@ -1,0 +1,523 @@
+{
+  "base": "c30017c148f4453d647136e69e8b0696764a199d",
+  "commands": {
+    "c03": "python3 tools/generate_c03_backlog.py --verify",
+    "c03_tests": "python3 -m unittest discover -s tools -p test_c03_backlog.py",
+    "clippy": "cargo clippy --locked --offline -j 2 -p mtg-cards -p mtg-runner --all-targets -- -D warnings",
+    "forge": "tools/snow-covered-island/run-native.sh forge FRESH_OUT",
+    "format": "cargo fmt --all --check",
+    "registry_audit": "PYTHONPATH=tools python3 EXTRACTED_RAW/audit_membership.py",
+    "registry_tests": "python3 -m unittest discover -s tools -p test_coverage_index.py",
+    "replay_cli": "mtg-runner rules-verify RECORDING",
+    "rust_focused": "cargo test --locked --offline -j 2 -p mtg-runner --test basic_land_decisions snow_covered_island",
+    "rust_rules": "cargo test --locked --offline -j 2 -p mtg-core -p mtg-cards -p mtg-replay",
+    "rust_runner": "cargo test --locked --offline -j 2 -p mtg-runner --test basic_land_decisions --test featured_fetch --test featured_lands --test featured_modals --test mana --test price --test self_play",
+    "s02": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+    "xmage": "tools/snow-covered-island/run-native.sh xmage FRESH_OUT"
+  },
+  "comparison_sha256": "7d0aa08f76ed631bec89ce47e67cf994d48319f417c9d7bd1c2474960aac6d1c",
+  "focus": {
+    "input": "Rules actions, headless Session queries and submissions, and native test callbacks",
+    "serial_build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "surface": "Displayless Rust and Maven test processes, headless AWT with isolated Java profiles",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ]
+  },
+  "identity_and_a01": {
+    "audit_sha256": "15c78966fbf7f3df88329caae34f8f0a9c7a3037c09f3b2f9bb6780d0671e6de",
+    "base_revision": "c30017c148f4453d647136e69e8b0696764a199d",
+    "deck_limit_exception_basic": true,
+    "frozen_playable_identities": 745,
+    "frozen_variants": 1595,
+    "frozen_variants_using_identity": 51,
+    "inputs_sha256": {
+      "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+      "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+      "tickets/parallel-implementation/selected/card-5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0.md": "4628ea21d6c5da94bcab787704e0aa303c49c2d4dbd6b9d6ec21dd7ee9e6a5f5"
+    },
+    "oracle_id": "5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0",
+    "oracle_source": {
+      "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "object_sha256": "3d3fe86721ee5c1fbc95cb441c98b940358dd19cb0494ba050987da5c5bba427",
+      "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+      "uri": "https://api.scryfall.com/cards/3bfa5ebc-5623-4eec-89ea-dc187489ee4a"
+    },
+    "paragraph_id": "a6050f1a6c1f21586486a1e21aa8be9bc41340fa0beb2ae1a5952cf26b7f4a57",
+    "printed_face": {
+      "cmc": 0.0,
+      "color_identity": [
+        "U"
+      ],
+      "colors": [],
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Snow-Covered Island",
+      "oracle_text": "({T}: Add {U}.)",
+      "type_line": "Basic Snow Land \u2014 Island"
+    },
+    "prior_audit": {
+      "sha256": "11a95fedb1ad389b17b0bd915fc210f6b7003cc1448f64ee5dcd7479c952e855",
+      "source_revision": "75f3501e886f8917361657e281f20bd5bb4559f3"
+    },
+    "registered_selected": {
+      "after": 83,
+      "before": 82
+    },
+    "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "scope": "Source-audited registry membership by Oracle ID only",
+    "sole_gap_variant": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "id": "0a23b45249ccbc0a8de3e4bf98bdead5adc252b191b41563451ed9d11e4e099e",
+      "missing_after": [],
+      "missing_before": [
+        "5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0"
+      ]
+    },
+    "source_registry_definitions": {
+      "after": 121,
+      "before": 120
+    },
+    "source_revision": "d6bc2f982f44dfbd282399f29e69ff3ff794b984",
+    "variant_counts_by_missing_identity": {
+      "after": {
+        "0": 17,
+        "1": 5,
+        "10": 102,
+        "11": 118,
+        "12": 78,
+        "13": 81,
+        "14": 94,
+        "15": 120,
+        "16": 110,
+        "17": 84,
+        "18": 53,
+        "19": 34,
+        "2": 1,
+        "20": 33,
+        "21": 30,
+        "22": 25,
+        "23": 51,
+        "24": 92,
+        "25": 89,
+        "26": 73,
+        "27": 53,
+        "28": 26,
+        "29": 8,
+        "3": 6,
+        "30": 4,
+        "31": 1,
+        "4": 41,
+        "5": 33,
+        "57": 1,
+        "6": 21,
+        "7": 16,
+        "8": 41,
+        "9": 54
+      },
+      "before": {
+        "0": 16,
+        "1": 5,
+        "10": 103,
+        "11": 117,
+        "12": 74,
+        "13": 77,
+        "14": 95,
+        "15": 119,
+        "16": 115,
+        "17": 84,
+        "18": 56,
+        "19": 34,
+        "2": 2,
+        "20": 33,
+        "21": 29,
+        "22": 27,
+        "23": 51,
+        "24": 92,
+        "25": 89,
+        "26": 73,
+        "27": 53,
+        "28": 26,
+        "29": 8,
+        "3": 6,
+        "30": 4,
+        "31": 1,
+        "4": 41,
+        "5": 31,
+        "57": 1,
+        "6": 23,
+        "7": 16,
+        "8": 40,
+        "9": 54
+      }
+    },
+    "variants_moving_from_two_gaps_to_one": {
+      "605184321a53b2c9080b491eaaf77d4eff8800b9a4536ff03cdba3d18da215cf": {
+        "id": "bb329a5c-b9f9-4973-a53f-090024146325",
+        "name": "Red Elemental Blast"
+      }
+    },
+    "whole_card_or_deck_certified": false
+  },
+  "native": {
+    "forge": {
+      "class_hashes": [
+        "b4b9b8d58da982d678eae66690ac2400099bc700770ac65d298217a5e240e74d  ./MagicAiSnowCoveredIslandTest$1.class",
+        "84920b00757c8d3aab1433f13a1e6e3c4e09c6db912ee8663ebe82e7766bfe3d  ./MagicAiSnowCoveredIslandTest$2.class",
+        "b0c85a2313b16c88687d03105c10ae1af612ca5d0ea72b0e5fa0bd30f6bcb413  ./MagicAiSnowCoveredIslandTest.class"
+      ],
+      "input_hashes": [
+        "397cb6900afe4c717147712cf3eadfbec02912c72aa5884eba2baae13bf846b2  tools/snow-covered-island/run-native.sh",
+        "a02fe53519cf1862018900b8ddc4b048157e4b2a9295fa9176f90b05f05da2b4  tools/snow-covered-island/forge/MagicAiSnowCoveredIslandTest.java"
+      ],
+      "java_runtime": "openjdk version \"27\" 2026-09-15",
+      "matched_checkpoints": [
+        "bloodstained-mire-One",
+        "bloodstained-mire-Two",
+        "daze-One",
+        "daze-Two",
+        "flooded-strand-One",
+        "flooded-strand-Two",
+        "play-One",
+        "play-Two"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "original_inventory_hits": 2,
+      "project_source_commit": "d6bc2f982f44dfbd282399f29e69ff3ff794b984",
+      "reference_inputs": [
+        "7d156a63884dce734098f4b56f376054a406e7feb64c6c299dcac607d8fb7935  forge-gui/res/cardsfolder/s/snow_covered_island.txt",
+        "53ae4e9b7c365906c5658b973293af4f905d18ae5edb733748806fcbaafcae20  forge-gui/res/cardsfolder/s/snow_covered_mountain.txt",
+        "8f7ace5f0eb307d318c8953de57017a1b0dca7b17ced1dc076ff8560282b8d9c  forge-gui/res/cardsfolder/f/flooded_strand.txt",
+        "24c8517b9bc01b91a1c51158285fdbb01a71660b03dc0c1df23ea272d7a7b18a  forge-gui/res/cardsfolder/b/bloodstained_mire.txt",
+        "a84057878faa6337acc5f3d294f48a88e96cb6af012bfa467c4435e9a6d08a2d  forge-gui/res/cardsfolder/d/daze.txt",
+        "330ba48b8090d1b2312f9404d71612cd3bbf49b960974b99ebf5c0804bb4711e  forge-gui/res/cardsfolder/l/lightning_bolt.txt",
+        "24b60711596e0da3f1956b1ea48b38562157b2c8ba9f0bacb368f2c4a34e2c13  forge-gui-desktop/src/test/java/forge/card/CardDbCardMockTestCase.java",
+        "7e6fd664bb4d3561317e6c5fc17d88b88646aa154dda9de733d80e95e432a09f  forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloGraveyardLandsTest.java"
+      ],
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "suites_passed": {
+        "forge.ai.simulation.MagicAiSnowCoveredIslandTest": [
+          "daze[0, One](1)",
+          "daze[1, Two](2)",
+          "islandFetch[0, One](1)",
+          "islandFetch[1, Two](2)",
+          "mountainFetch[0, One](1)",
+          "mountainFetch[1, Two](2)",
+          "play[0, One](1)",
+          "play[1, Two](2)"
+        ],
+        "forge.card.CardDbCardMockTestCase": [
+          "testSnowCoveredBasicLandsWithCartArtPreference"
+        ]
+      }
+    },
+    "xmage": {
+      "class_hashes": [
+        "e4110238e861cd949e90fd2582b01b9a8c9965a8a5ad65909595b3e62bdb29ec  ./MagicAiSnowCoveredIslandTest$Scripted.class",
+        "2f4e661fb8589ccc76f7534b6dd4d0e3da0f6e84cce7f2ab347e6c4001e84103  ./MagicAiSnowCoveredIslandTest.class"
+      ],
+      "input_hashes": [
+        "397cb6900afe4c717147712cf3eadfbec02912c72aa5884eba2baae13bf846b2  tools/snow-covered-island/run-native.sh",
+        "7507f178718336995175e4aa677fc729c63a654fa860fcd6d6786815b20594cb  tools/snow-covered-island/xmage/MagicAiSnowCoveredIslandTest.java"
+      ],
+      "java_runtime": "openjdk version \"27\" 2026-09-15",
+      "matched_checkpoints": [
+        "bloodstained-mire-One",
+        "bloodstained-mire-Two",
+        "daze-One",
+        "daze-Two",
+        "flooded-strand-One",
+        "flooded-strand-Two",
+        "play-One",
+        "play-Two"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "original_inventory_hits": 3,
+      "project_source_commit": "fa9305f9811dc11b7ed6f1eb4e70973afa258a18",
+      "reference_inputs": [
+        "1998a6865b93d8d53ba3bc2c6f7d022d305dfd6b6c8671b91bea24d162dbf7cd  Mage.Sets/src/mage/cards/s/SnowCoveredIsland.java",
+        "0e0177bb8f8d92c1f74965f468b0f754051fabfe5f6061e1b2346490608327ed  Mage.Sets/src/mage/cards/s/SnowCoveredMountain.java",
+        "43c7e8e23621978279daef2a7d10a6697753a4bd309192baf3a8a652f1c1475e  Mage.Sets/src/mage/cards/f/FloodedStrand.java",
+        "ad7b75c9e75559f73faa1cc900cf37d2c8469abdb53952ca03d462e19973c98b  Mage.Sets/src/mage/cards/b/BloodstainedMire.java",
+        "1e5192d6045400625f1cf7a6842cc763ffec1f342c6b7c0e2743d5c9320ee389  Mage.Sets/src/mage/cards/d/Daze.java",
+        "95c838633c635c52a4f2ff67e68f77e8866f0ea6ae987463d85ab81dc5e9b05a  Mage.Sets/src/mage/cards/l/LightningBolt.java",
+        "8ca65bb04dc7b380652fab76c77ca01e99b8e1eb9841ab2363cd53ed2a89b1cf  Mage.Tests/src/test/java/org/mage/test/cards/single/khm/GravenLoreTest.java",
+        "594fc88bd5b65ff20d839a63fd7913f921c1ab6a59910bec71f622fb6d1b4d5f  Mage.Tests/src/test/java/org/mage/test/cards/conditional/ManaWasSpentToCastTest.java",
+        "b1618028b8847d730a88931b5828c81c70cb77959151a59df0c086cf064c83e7  Mage.Tests/src/test/java/org/mage/test/sets/BoosterGenerationTest.java"
+      ],
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "suites_passed": {
+        "org.mage.test.cards.conditional.ManaWasSpentToCastTest": [
+          "testSnowMana3"
+        ],
+        "org.mage.test.cards.single.khm.GravenLoreTest": [
+          "test_scry2"
+        ],
+        "org.mage.test.magicai.MagicAiSnowCoveredIslandTest": [
+          "dazeOne",
+          "dazeTwo",
+          "islandFetchOne",
+          "islandFetchTwo",
+          "mountainFetchOne",
+          "mountainFetchTwo",
+          "playOne",
+          "playTwo"
+        ]
+      }
+    }
+  },
+  "preservation": {
+    "a01_generated_block_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+    "a01_prior_authored_content_preserved": true,
+    "baseline": "c30017c148f4453d647136e69e8b0696764a199d",
+    "generated_card_owner_sha256": "4628ea21d6c5da94bcab787704e0aa303c49c2d4dbd6b9d6ec21dd7ee9e6a5f5",
+    "historical_local_audit_copies_sha256": {
+      "artifacts/a01-registry-current-iP65lO/gaps.json": "11a95fedb1ad389b17b0bd915fc210f6b7003cc1448f64ee5dcd7479c952e855",
+      "artifacts/a01-registry-gap-0vPRbn/gaps.json": "4845845bec9a74eeeaf5d5e2490a62081a020642cd39eea6290901aa981afe4c"
+    },
+    "prior_evidence_and_frozen_data_preserved": true
+  },
+  "preserved_attempts": [
+    {
+      "log": "rust-first.log",
+      "resolved_by": "Assert on the actor and target separately from the cost",
+      "result": "A test assertion moved the Daze ManaCost before reading its generic amount"
+    },
+    {
+      "log": "forge-first/maven.log",
+      "resolved_by": "Index the asserted single candidate with List.get(0)",
+      "result": "The pinned Forge compile level lacks java.util.List.getFirst()"
+    }
+  ],
+  "publication": {
+    "c03_files_verified": 846,
+    "c03_tests_passed": 13,
+    "registry_tests_passed": 4,
+    "s02_verified": true
+  },
+  "qualification": {
+    "a01_campaign": "open",
+    "deck_admission": "open",
+    "p03_live_human": "open",
+    "snow_mana_provenance": "open shared work",
+    "whole_card": "open"
+  },
+  "raw_archive_sha256": "36a62394be345f85d4cfdfc560976c00236c4075c4a613096b158a4c31d77f76",
+  "raw_files_sha256": {
+    "audit_membership.py": "a4cfbe0f122a366fc79327ec3ca5c712a926a37c4d39f2173c482c3ff71e3095",
+    "c03-final.log": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367",
+    "c03-tests.log": "3007786a09bb7120bc899895aad695b37654a2bc6f9bbe58dcf1a907da8d21bc",
+    "c03.log": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367",
+    "cargo.version": "592b8e1f7f709dcd433e4e4f6241fbbf25ff44631594700524c6fa0654ad3119",
+    "clippy.log": "bcd78386a54ca96d8746940580394c9d196c052a0013bd2215b00228d43ac629",
+    "debug-binary.sha256": "3176f1a41cc27b5f5edbbf96567e0a4c0c7fe97c0565f06c767ac121867f53d0",
+    "debug-rules-verify.log": "b5b5504b2a94ce85b7f8f10b2bc532fb1195506c2e5c2d851bb81ba3ed6a2c40",
+    "forge-first/archive.sha256": "25c06766993ad5a11753b05240843c89f0f9869b8bafe4fa7708eaf320f3b67e",
+    "forge-first/build-lock.log": "6441f94eb01dad9477172792d552a1bfb0cec14540fb220e863fce0526e50272",
+    "forge-first/exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "forge-first/inputs.sha256": "8b802c0412c053175577b428d62a5b1da9074207c60d8213e6ec438f2845637f",
+    "forge-first/java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+    "forge-first/maven.log": "1f296d44b4ca6feac73272421c8385d5ef217eafed93a78acf44a0efd83d43f7",
+    "forge-first/maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+    "forge-first/originals.log": "5c73c9487f96eb70d120d0f667a3ba9742a9ee4ea36e04437211c03539fbe808",
+    "forge-first/project-source.status": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "forge-first/project.revision": "7d93c1e671f77a8e9496c00315d491fd6c12c414b7555db0e038775b0fbe8884",
+    "forge-first/reference-inputs-check.log": "9997a6c095481dc2d6e6f3151d6082604ce700ee02a2a3f90faa81aa71b069dd",
+    "forge-first/reference-inputs.sha256": "d0c628c5cb784a584b7cd3b0a1558101410c4f06196683148db4b818797f49c6",
+    "forge-first/revision": "ed7ed56ecb0f1eb58338de7066fbc09f9c5e69398fedae3f8a569b41cfdb3586",
+    "forge/TEST-TestSuite.xml": "28c1a649077b9eda4b7fac79fd300f1237c3f7c042a093156726fa67c407382a",
+    "forge/archive.sha256": "25c06766993ad5a11753b05240843c89f0f9869b8bafe4fa7708eaf320f3b67e",
+    "forge/build-lock.log": "597611e7e08e7dd068d117f8ee0c295cceab0eab9e732d9c6f94f55e7ea2c5d6",
+    "forge/classes.sha256": "086baf4f067b52bd6a78bf1f91b4c3651762bd40842994b83a72b7a7e6575092",
+    "forge/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "forge/inputs.sha256": "4d0d74ae9ca46fceb72b92d0b7e7290a282042c4106e1383156252d2d60a20ec",
+    "forge/java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+    "forge/maven.log": "c7a22a33e2f5ce9fba6cbfcc0adbf8e199f0209905dec533d27892a52e22afd3",
+    "forge/maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+    "forge/originals.log": "5c73c9487f96eb70d120d0f667a3ba9742a9ee4ea36e04437211c03539fbe808",
+    "forge/project-source.status": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "forge/project.revision": "32cc492edc150cedab5bf6994df12043333ed32f423c903a7f91f0af0751e2e8",
+    "forge/projection/bloodstained-mire-One.json": "41c845f0a74d182a79c3cb8fa8027fc205487a3de7cca94748abb9ed60235667",
+    "forge/projection/bloodstained-mire-Two.json": "41c845f0a74d182a79c3cb8fa8027fc205487a3de7cca94748abb9ed60235667",
+    "forge/projection/daze-One.json": "36470ff1dc9029ed1359517060daf2d3d0e77765736a6f4278a214d1ff2997da",
+    "forge/projection/daze-Two.json": "36470ff1dc9029ed1359517060daf2d3d0e77765736a6f4278a214d1ff2997da",
+    "forge/projection/flooded-strand-One.json": "7429cb0000d4381d7368f04d3bedd61221db44c5c5cab764d7fea1cd97e21179",
+    "forge/projection/flooded-strand-Two.json": "7429cb0000d4381d7368f04d3bedd61221db44c5c5cab764d7fea1cd97e21179",
+    "forge/projection/play-One.json": "c3f2e2a17e8e3dd8e6d3680fa7934398756599e30e20815cb4a4b422dcd23bc3",
+    "forge/projection/play-Two.json": "c3f2e2a17e8e3dd8e6d3680fa7934398756599e30e20815cb4a4b422dcd23bc3",
+    "forge/reference-inputs-check.log": "9997a6c095481dc2d6e6f3151d6082604ce700ee02a2a3f90faa81aa71b069dd",
+    "forge/reference-inputs.sha256": "d0c628c5cb784a584b7cd3b0a1558101410c4f06196683148db4b818797f49c6",
+    "forge/revision": "ed7ed56ecb0f1eb58338de7066fbc09f9c5e69398fedae3f8a569b41cfdb3586",
+    "format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "optimized-runner.status": "1d824d81ee488a9711cff944db797f6bbcf0d118a34c8dc5fc75bb1d327cef8d",
+    "preservation.json": "51bea3dd09046722afcf4205b729fdffff29cd7764901ca9bb2c2d7fade6f99e",
+    "registry-audit.json": "15c78966fbf7f3df88329caae34f8f0a9c7a3037c09f3b2f9bb6780d0671e6de",
+    "registry-tests.log": "ed444e45f34cfd91655be8ebfa0499503100117152761d198949c6a9bc3def3a",
+    "repeat.log": "9fa90aef2dbbe96c8ec616815449d18a13cdb8b8f15621b57b7f21c8380e70f2",
+    "rust-first.lock": "c6850deb972241414a79c955bf382814adff842a1359ca1f7131b422251fa6d4",
+    "rust-first.log": "e1bff26c0502375436c3c23602fd5b31c0fb1af4382a7ce1ab796d0975080e73",
+    "rust-regression.lock": "010d9b6e057bf241f777439b1585cb207eecfcce779562329f1b94263c516dad",
+    "rust-rules.log": "8462825e95ea33ad123b81b0c20c95709e90863637296f4600998a8c8177fa48",
+    "rust-runner.log": "54e9d5b31085cb2d93342b2057c9a6e5394ccf27ef7fc341c0f83b9ad168eb2f",
+    "rust-second.lock": "18a0ad3b25727bdc7b154d8e0cadf1ecf0188cd49dd62d78c11eea5e70eab0de",
+    "rust-second.log": "29ee618e9cec68b7ee1acb6a8c084dc0fcdc3853f5bcf82de5ad6114afb42a77",
+    "rust.log": "2d259e9e12dbfc99096752d006c944ed419f7ab4e3c795c9460da54de19bc78b",
+    "rust.revision": "32cc492edc150cedab5bf6994df12043333ed32f423c903a7f91f0af0751e2e8",
+    "rust/Snow-Covered Island-human-One.json": "5f32d02fbeec9888673f1aa1afdfd58695fac231fca0a89883f40a4e62275b25",
+    "rust/Snow-Covered Island-human-Two.json": "5f32d02fbeec9888673f1aa1afdfd58695fac231fca0a89883f40a4e62275b25",
+    "rust/Snow-Covered Island-match.json": "7066b24ed47904fc3d21950589c91088c691f018a006b2458a9efb972f42b62e",
+    "rust/projection-bloodstained-mire-One-snow-island.json": "2ca753af12b8e723b54b22b69d2d33bbf40f31ab09194de8999b7e31565aa7b3",
+    "rust/projection-bloodstained-mire-Two-snow-island.json": "2ca753af12b8e723b54b22b69d2d33bbf40f31ab09194de8999b7e31565aa7b3",
+    "rust/projection-daze-One-snow-island.json": "09a9e6fe12495a44aab9ff6ee0d3147cae9f69fda98dd926dc3ab070813c271c",
+    "rust/projection-daze-Two-snow-island.json": "09a9e6fe12495a44aab9ff6ee0d3147cae9f69fda98dd926dc3ab070813c271c",
+    "rust/projection-flooded-strand-One-snow-island.json": "dbef45561cecfd38b5a2c664aa47cd7c5f2561e7ec9a27d233b4007eab00dd48",
+    "rust/projection-flooded-strand-Two-snow-island.json": "dbef45561cecfd38b5a2c664aa47cd7c5f2561e7ec9a27d233b4007eab00dd48",
+    "rust/projection-misty-rainforest-One-snow-island.json": "cb23e1aa0df1531f8ceec7f6e2ba3faa7c2b80a5330b7be56cbd00129048d99f",
+    "rust/projection-misty-rainforest-Two-snow-island.json": "cb23e1aa0df1531f8ceec7f6e2ba3faa7c2b80a5330b7be56cbd00129048d99f",
+    "rust/projection-play-One-snow-island.json": "074f4216c602d6357b73c711ece0920eee117f66e96175b540bd118c920ecec1",
+    "rust/projection-play-Two-snow-island.json": "074f4216c602d6357b73c711ece0920eee117f66e96175b540bd118c920ecec1",
+    "rust/projection-polluted-delta-One-snow-island.json": "dbef45561cecfd38b5a2c664aa47cd7c5f2561e7ec9a27d233b4007eab00dd48",
+    "rust/projection-polluted-delta-Two-snow-island.json": "dbef45561cecfd38b5a2c664aa47cd7c5f2561e7ec9a27d233b4007eab00dd48",
+    "rust/projection-scalding-tarn-One-snow-island.json": "2d204ac06cfe44726ca1c739297a4869595ef306e2054544ed360a06f1035b54",
+    "rust/projection-scalding-tarn-Two-snow-island.json": "2d204ac06cfe44726ca1c739297a4869595ef306e2054544ed360a06f1035b54",
+    "rust/snow-island-bloodstained-mire-One.json": "547ea44f17cc8b7b72dcaad9c1c2ea7765678a37fedf9e9adb3366a9ebfbe190",
+    "rust/snow-island-bloodstained-mire-Two.json": "32730dab606e0ca98bb8a2bd527c93fb24c6e50d790654c93a7128f8932e2111",
+    "rust/snow-island-daze-One.json": "6a7ef0392388b424d657fe8b868ed300725011fab67eb0446f21e8bf40e75ba5",
+    "rust/snow-island-daze-Two.json": "123c4754addb532466ad64d124e5a39d9802f57401161c13980cc2981804a09c",
+    "rust/snow-island-flooded-strand-One.json": "b75111c068d72eb208fa6536096d47731be77e225c85ca5a41033c0eada8c17b",
+    "rust/snow-island-flooded-strand-Two.json": "2407474a840b45f539cb0d45c608df76e4c4277f77edbe2bfe42812815b55780",
+    "rust/snow-island-misty-rainforest-One.json": "f8071176b4b96f83af8e23df1f442e82b40783de06bcf8006f584f2c709cd58b",
+    "rust/snow-island-misty-rainforest-Two.json": "1617344f744e8f056fe9e5518c9d2863b2c8c1cd0c7b175d023f13308eddc177",
+    "rust/snow-island-play-One.json": "40b3e7c64a7d51b685ec34efb51200bd7b9895dc645eda6daf3df0b19e29e103",
+    "rust/snow-island-play-Two.json": "ced3220537ac4f5cf268f13c6e047ac5939e111bd305fe478cf49ab67897ae56",
+    "rust/snow-island-polluted-delta-One.json": "dc2858f7b77efffc48544630aef5aa3b15ccc9ca3ba80b20f04c199f082019ee",
+    "rust/snow-island-polluted-delta-Two.json": "03793d2160dd3b62178eea335e6ed844cd95b81a0ff9c0ff9c3e3578f1d7e649",
+    "rust/snow-island-scalding-tarn-One.json": "43686e263e177409a98c427302c0dc4dbe5b66b4295e5476d5a81de40f0a230d",
+    "rust/snow-island-scalding-tarn-Two.json": "927252743e2fd36ac170225fb50d094b0f5f3d803d89c21f25a0ed0a9d29c460",
+    "rustc.version": "5ceb9590041aa7c7fac067f941fef4ba7b210666dd5d363a2fa298b490f3cd5e",
+    "s02.log": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7",
+    "xmage/TEST-org.mage.test.cards.conditional.ManaWasSpentToCastTest.xml": "4159df48b5b9849f6a8af6ef54baff9f6d62240c51de29243420744cd0fd1fbd",
+    "xmage/TEST-org.mage.test.cards.single.khm.GravenLoreTest.xml": "eb4c9efaa9c0f341809bb44a1117f14c7b566913abe479a1fdf0812bf54387d3",
+    "xmage/TEST-org.mage.test.magicai.MagicAiSnowCoveredIslandTest.xml": "4f0830e53200a699f1e3de43014805a8496f38c1ad87eb24480d8a3b3f19c78b",
+    "xmage/archive.sha256": "868e6880a9fb247ca1cdb54bb920d4c5a96d94f2c238e27c3199a88a6a8503f6",
+    "xmage/build-lock.log": "471050e9653f633c8ffe4336ee77c0f3cfab9da7c30ccafb15a910a6e98fb297",
+    "xmage/classes.sha256": "f8c0d8930677112c25fc536d64c28b6dd3490c4f63cbdd642127f0b4f763c60a",
+    "xmage/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "xmage/inputs.sha256": "edebb7927b3032300659a6a9435f8a3a6ee6f52a87cf893ffa32a45b4365a6a4",
+    "xmage/java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+    "xmage/maven.log": "63b44f4be1a34bc292896cd9ab8558ab8ba585165ef39c947f5abe14ef058ae1",
+    "xmage/maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+    "xmage/originals.log": "0582239f777522d3da7c472d3fde429294bcae4574d4260304626c64f0e20014",
+    "xmage/project-source.status": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "xmage/project.revision": "7d93c1e671f77a8e9496c00315d491fd6c12c414b7555db0e038775b0fbe8884",
+    "xmage/projection/bloodstained-mire-One.json": "3a966b1746df8ed91628ac3b0886932a92f000b26480ebb7b96edfa888df5d2d",
+    "xmage/projection/bloodstained-mire-Two.json": "3a966b1746df8ed91628ac3b0886932a92f000b26480ebb7b96edfa888df5d2d",
+    "xmage/projection/daze-One.json": "d3baaf3f2f73e8235949a16aa2873158efe72ec4f579ffb915168ff0288b4580",
+    "xmage/projection/daze-Two.json": "d3baaf3f2f73e8235949a16aa2873158efe72ec4f579ffb915168ff0288b4580",
+    "xmage/projection/flooded-strand-One.json": "a401571e1b3dc7d03b82b7a46609b6a965a0dd541aeba38a649334f76fe8e035",
+    "xmage/projection/flooded-strand-Two.json": "a401571e1b3dc7d03b82b7a46609b6a965a0dd541aeba38a649334f76fe8e035",
+    "xmage/projection/play-One.json": "8eba585789e99bd8fd166431ea593a1c1584d029e1b75fa4ee1c1a4e01409d38",
+    "xmage/projection/play-Two.json": "8eba585789e99bd8fd166431ea593a1c1584d029e1b75fa4ee1c1a4e01409d38",
+    "xmage/reference-inputs-check.log": "4802cd7450a5210ac3765d4964174d8d17febe4f5dd7fcfdf55982a187ba6423",
+    "xmage/reference-inputs.sha256": "9a1779527e11afaae880b7b9a58ee9887fecb78098605e168d34c4b9e980e4ea",
+    "xmage/revision": "ee91268f9199bf59c5d2ed9a267e63cd13d6c2327def4132e4d985d50a9b6628"
+  },
+  "rust": {
+    "clippy_changed_packages": "passed with warnings denied",
+    "debug_runner_binary_sha256": "231d977d140750218443f4ca812d334b2f12cea33a08c0bee807ecb3bd505c96",
+    "focused": {
+      "ignored": 0,
+      "passed": 4
+    },
+    "format": "passed",
+    "optimized_runner_status": "Extra optimized runner build was still queued on the shared lock at handoff. Debug runner verified all 14 prepared rules recordings.",
+    "repeat_byte_identical_outputs": 31,
+    "rules_regression": {
+      "ignored": 0,
+      "passed": 599
+    },
+    "rules_replays_verified_by_debug_cli": [
+      "snow-island-bloodstained-mire-One.json",
+      "snow-island-bloodstained-mire-Two.json",
+      "snow-island-daze-One.json",
+      "snow-island-daze-Two.json",
+      "snow-island-flooded-strand-One.json",
+      "snow-island-flooded-strand-Two.json",
+      "snow-island-misty-rainforest-One.json",
+      "snow-island-misty-rainforest-Two.json",
+      "snow-island-play-One.json",
+      "snow-island-play-Two.json",
+      "snow-island-polluted-delta-One.json",
+      "snow-island-polluted-delta-Two.json",
+      "snow-island-scalding-tarn-One.json",
+      "snow-island-scalding-tarn-Two.json"
+    ],
+    "runner_regression": {
+      "ignored": 0,
+      "passed": 79
+    },
+    "session_matches": {
+      "bot": {
+        "engine": "Magic_AI development policy",
+        "game_decision_counts": [
+          223,
+          95,
+          110
+        ],
+        "games": 3,
+        "recording": "Snow-Covered Island-match.json"
+      },
+      "human_one": {
+        "engine": "Magic_AI development human/bot session",
+        "game_decision_counts": [
+          223,
+          95,
+          110
+        ],
+        "games": 3,
+        "recording": "Snow-Covered Island-human-One.json"
+      },
+      "human_two": {
+        "engine": "Magic_AI development human/bot session",
+        "game_decision_counts": [
+          223,
+          95,
+          110
+        ],
+        "games": 3,
+        "recording": "Snow-Covered Island-human-Two.json"
+      }
+    },
+    "toolchains": {
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+    }
+  },
+  "scope": "Controlled Snow-Covered Island registration, ordinary mana, Island searches and Daze",
+  "source_commit": "d6bc2f982f44dfbd282399f29e69ff3ff794b984",
+  "source_inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "12ae46440e369d672b07a125139cfe213e6d0ec5f997b6b8f50fd31923d70e4c",
+    "crates/mtg-cards/tests/family_registration.rs": "40e0260b015bd29754afab8a62ae5d97ae4065260fd68433262f702414003beb",
+    "crates/mtg-runner/tests/basic_land_decisions.rs": "8912c162c0e6fca5c737abcaec94ace4aec2f5c7da6cd5a9d6a113cda99121d1",
+    "crates/mtg-runner/tests/basic_land_decisions/snow_covered_island.rs": "379f7734e70bb6f08f7bab3af2fe1de47970310dc7d8bd1babf63e8b7decbe82",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "tools/snow-covered-island/forge/MagicAiSnowCoveredIslandTest.java": "a02fe53519cf1862018900b8ddc4b048157e4b2a9295fa9176f90b05f05da2b4",
+    "tools/snow-covered-island/run-native.sh": "397cb6900afe4c717147712cf3eadfbec02912c72aa5884eba2baae13bf846b2",
+    "tools/snow-covered-island/xmage/MagicAiSnowCoveredIslandTest.java": "7507f178718336995175e4aa677fc729c63a654fa860fcd6d6786815b20594cb",
+    "tools/test_coverage_index.py": "5ec98fa8a9a1c0f556c12f896b4583691e03b7b342b53a110f3a64d85d71e14d"
+  },
+  "source_tree": "6a754d4bcab389f2c56e6adcf0610bdd0c6186a1"
+}

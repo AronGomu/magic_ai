@@ -1,0 +1,233 @@
+{
+  "scope": "Seat-relative play, Flooded Strand, Bloodstained Mire, and Daze checkpoints in both seats.",
+  "windows": {
+    "bloodstained-mire-One": {
+      "matched_references": [
+        "forge",
+        "xmage"
+      ],
+      "projection": {
+        "activation": {
+          "library_size": 4,
+          "life": 19,
+          "source_in_graveyard": true,
+          "stack_size": 1
+        },
+        "candidates": [
+          "Snow-Covered Mountain"
+        ],
+        "resolution": {
+          "land": {
+            "basic": true,
+            "island": false,
+            "name": "Snow-Covered Mountain",
+            "snow": true,
+            "untapped": true
+          },
+          "library_size": 3,
+          "stack_size": 0
+        }
+      }
+    },
+    "bloodstained-mire-Two": {
+      "matched_references": [
+        "forge",
+        "xmage"
+      ],
+      "projection": {
+        "activation": {
+          "library_size": 4,
+          "life": 19,
+          "source_in_graveyard": true,
+          "stack_size": 1
+        },
+        "candidates": [
+          "Snow-Covered Mountain"
+        ],
+        "resolution": {
+          "land": {
+            "basic": true,
+            "island": false,
+            "name": "Snow-Covered Mountain",
+            "snow": true,
+            "untapped": true
+          },
+          "library_size": 3,
+          "stack_size": 0
+        }
+      }
+    },
+    "daze-One": {
+      "matched_references": [
+        "forge",
+        "xmage"
+      ],
+      "projection": {
+        "after_cast": {
+          "blue_in_pool": 1,
+          "new_identity": true,
+          "returned": "Snow-Covered Island",
+          "stack_size": 2
+        },
+        "eligible_return": [
+          "Snow-Covered Island"
+        ],
+        "resolution": {
+          "bolt_in_graveyard": true,
+          "caster_life": 20,
+          "daze_in_graveyard": true,
+          "stack_size": 0
+        },
+        "tax": {
+          "generic": 1,
+          "paid": false,
+          "target": "Lightning Bolt"
+        }
+      }
+    },
+    "daze-Two": {
+      "matched_references": [
+        "forge",
+        "xmage"
+      ],
+      "projection": {
+        "after_cast": {
+          "blue_in_pool": 1,
+          "new_identity": true,
+          "returned": "Snow-Covered Island",
+          "stack_size": 2
+        },
+        "eligible_return": [
+          "Snow-Covered Island"
+        ],
+        "resolution": {
+          "bolt_in_graveyard": true,
+          "caster_life": 20,
+          "daze_in_graveyard": true,
+          "stack_size": 0
+        },
+        "tax": {
+          "generic": 1,
+          "paid": false,
+          "target": "Lightning Bolt"
+        }
+      }
+    },
+    "flooded-strand-One": {
+      "matched_references": [
+        "forge",
+        "xmage"
+      ],
+      "projection": {
+        "activation": {
+          "library_size": 4,
+          "life": 19,
+          "source_in_graveyard": true,
+          "stack_size": 1
+        },
+        "candidates": [
+          "Island",
+          "Snow-Covered Island"
+        ],
+        "resolution": {
+          "land": {
+            "basic": true,
+            "island": true,
+            "name": "Snow-Covered Island",
+            "snow": true,
+            "untapped": true
+          },
+          "library_size": 3,
+          "stack_size": 0
+        }
+      }
+    },
+    "flooded-strand-Two": {
+      "matched_references": [
+        "forge",
+        "xmage"
+      ],
+      "projection": {
+        "activation": {
+          "library_size": 4,
+          "life": 19,
+          "source_in_graveyard": true,
+          "stack_size": 1
+        },
+        "candidates": [
+          "Island",
+          "Snow-Covered Island"
+        ],
+        "resolution": {
+          "land": {
+            "basic": true,
+            "island": true,
+            "name": "Snow-Covered Island",
+            "snow": true,
+            "untapped": true
+          },
+          "library_size": 3,
+          "stack_size": 0
+        }
+      }
+    },
+    "play-One": {
+      "matched_references": [
+        "forge",
+        "xmage"
+      ],
+      "projection": {
+        "after_play": {
+          "land": {
+            "basic": true,
+            "island": true,
+            "name": "Snow-Covered Island",
+            "snow": true,
+            "untapped": true
+          },
+          "stack_size": 0
+        },
+        "after_tap": {
+          "blue": 1,
+          "pool": 1,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "empty_at_combat": true,
+        "rejected": {
+          "opposing_turn": true,
+          "second_land": true
+        }
+      }
+    },
+    "play-Two": {
+      "matched_references": [
+        "forge",
+        "xmage"
+      ],
+      "projection": {
+        "after_play": {
+          "land": {
+            "basic": true,
+            "island": true,
+            "name": "Snow-Covered Island",
+            "snow": true,
+            "untapped": true
+          },
+          "stack_size": 0
+        },
+        "after_tap": {
+          "blue": 1,
+          "pool": 1,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "empty_at_combat": true,
+        "rejected": {
+          "opposing_turn": true,
+          "second_land": true
+        }
+      }
+    }
+  }
+}
