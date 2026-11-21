@@ -448,7 +448,7 @@ fn native_window(defs: &Definitions, window: &Window, a: Player) {
         projection["copy"] = state;
         g.pair();
         let after = g.view(a);
-        assert_eq!(after.stack, [original.clone()]);
+        assert_eq!(after.stack.as_slice(), std::slice::from_ref(original));
         assert!(!after.mana_values.contains_key(&copy.object));
         assert_eq!(
             public_state(&after, a)["marked"],
