@@ -238,6 +238,7 @@ fn verify_toll_sessions(toll: Toll) {
                         cost,
                         available,
                         mana_sources,
+                        may_copy_spell: false,
                     },
                 ) => {
                     assert_eq!(actor, caster);
