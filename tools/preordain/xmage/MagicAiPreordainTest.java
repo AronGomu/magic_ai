@@ -47,6 +47,7 @@ public class MagicAiPreordainTest extends CardTestPlayerBase {
     private UUID spellCardId;
     private Card firstOrderChoice;
     private boolean ordered;
+    private JsonObject beforeLoss;
 
     public MagicAiPreordainTest(String name, JsonObject input, boolean mirrored) {
         this.input = input;
@@ -125,6 +126,19 @@ public class MagicAiPreordainTest extends CardTestPlayerBase {
             ordered = true;
             return true;
         }
+
+        @Override public boolean lost(Game game) {
+            assertEquals(caster.getId(), getId());
+            assertTrue(getLibrary().isEmptyDraw());
+            assertTrue(getGraveyard().contains(spellCardId));
+            assertTrue(game.getStack().isEmpty());
+            assertNull(beforeLoss);
+            beforeLoss = new JsonObject();
+            beforeLoss.addProperty("empty_draw", getLibrary().isEmptyDraw());
+            beforeLoss.add("graveyard_before_loss", JSON.toJsonTree(names(getGraveyard().getCards(game))));
+            beforeLoss.addProperty("stack_size_before_loss", game.getStack().size());
+            return super.lost(game);
+        }
     }
 
     @Override protected TestPlayer createNewPlayer(String name, RangeOfInfluence range) {
@@ -174,6 +188,11 @@ public class MagicAiPreordainTest extends CardTestPlayerBase {
         result.add("cast", cast);
         result.add("scry", scry.has("looked") ? scry : JsonNull.INSTANCE);
         result.add("final", finalState);
+        assertEquals(library.size() == 0, beforeLoss != null);
+        if (beforeLoss != null) {
+            beforeLoss.addProperty("caster_left", seats.get(0).hasLeft());
+            result.add("terminal_cleanup", beforeLoss);
+        }
         String filename = input.get("name").getAsString() + (mirrored ? "-Two.json" : "-One.json");
         Files.write(Paths.get(System.getProperty("magicai.preordain.output"), filename),
                 result.toString().getBytes(StandardCharsets.UTF_8));
