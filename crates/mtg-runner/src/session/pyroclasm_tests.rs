@@ -538,7 +538,8 @@ fn timing_wrong_color_and_bot_funding_replay_in_both_seats() {
             vec![
                 object(PYROCLASM, actor, Hand),
                 object(PYROCLASM, opponent, Hand),
-                object("Urza's Bauble", actor, Hand),
+                object("Grafdigger's Cage", actor, Hand),
+                object("Island", actor, Battlefield),
                 object("Island", actor, Battlefield),
                 object("Island", actor, Battlefield),
                 object("Mountain", actor, Battlefield),
@@ -562,16 +563,18 @@ fn timing_wrong_color_and_bot_funding_replay_in_both_seats() {
                 Err(error.clone())
             );
         }
+        let mut blue_only = sources(&g, actor, "Island", Mana::Blue);
+        blue_only.truncate(2);
         g.reject(
             actor,
             revision,
-            staged(
-                announce(spell, BLUE_BLUE),
-                sources(&g, actor, "Island", Mana::Blue),
-            ),
+            staged(announce(spell, BLUE_BLUE), blue_only),
         );
         assert_eq!(SEATS.map(|p| staged_frame(&g, p)), before);
-        g.act(announce(hand(&g, actor, "Urza's Bauble"), [0; 6]));
+        g.act(staged(
+            announce(hand(&g, actor, "Grafdigger's Cage"), [0, 1, 0, 0, 0, 0]),
+            vec![sources(&g, actor, "Island", Mana::Blue)[0]],
+        ));
         reject_timing(&mut g, actor, spell);
         g.pass();
         reject_timing(&mut g, opponent, other);
