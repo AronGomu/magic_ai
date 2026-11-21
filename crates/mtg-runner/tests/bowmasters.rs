@@ -159,9 +159,42 @@ fn bowmasters_policy_targets_opponent_in_both_seats_and_selects_a_legal_army() {
 #[test]
 fn bowmasters_catalogue_delta_is_bounded_to_the_card_and_army_token() {
     let mut defs = mtg_cards::turn_scenario_definitions();
-    defs.remove("Boseiju, Who Endures").unwrap();
-    // Veil was registered after this frozen historical catalogue delta.
-    defs.remove("Veil of Summer").unwrap();
+    // Compare the frozen catalogue before subsequent registrations.
+    for name in [
+        "Clue Token",
+        "Boseiju, Who Endures",
+        "Tormod's Crypt",
+        "Veil of Summer",
+        "Disenchant",
+        "Eon Hub",
+        "Fire Magic",
+        "Grafdigger's Cage",
+        "Invoke the Winds",
+        "Lazotep Plating",
+        "Meltdown",
+        "Meditate",
+        "Murktide Regent",
+        "Notion Thief",
+        "Obstinate Familiar",
+        "Prismari Charm",
+        "Pyroclasm",
+        "Red Elemental Blast",
+        "Rough // Tumble",
+        "Rough",
+        "Snow-Covered Island",
+        "Snow-Covered Mountain",
+        "Spirit of the Labyrinth",
+        "Submerge",
+        "Tamiyo, Inquisitive Student",
+        "Tamiyo, Seasoned Scholar",
+        "Time Walk",
+        "Tumble",
+        "Unable to Scream",
+        "Urza's Bauble",
+        "Volatile Stormdrake",
+    ] {
+        defs.remove(name).unwrap();
+    }
     // Remove the later devour catalogue additions before the historical hash.
     defs.remove("Zulaport Cutthroat").unwrap();
     defs.remove("Gluttonous Slime").unwrap();
