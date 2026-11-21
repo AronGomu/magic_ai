@@ -79,6 +79,16 @@ variants with complete registry definitions. Five variants lack one definition.
 Whole-card and deck admission gates remain open.
 [Snow-Covered Mountain validation receipt](../../docs/coverage/c03/snow-covered-mountain/REPORT.md)
 
+The controlled registry includes Pyroclasm with ordinary staged payment,
+spell copying, and simultaneous creature damage in both seat orders.
+The source audit now finds definitions for 83 of 745 selected identities
+and complete main and sideboard definitions for 17 of 1,595 variants.
+One Izzet Delver variant gained its last definition. The other variant
+that lacked Pyroclasm and Volatile Stormdrake now lacks only Volatile
+Stormdrake. Five variants lack one definition. Independent whole-card
+review, deck admission, and campaign qualification remain open.
+[Pyroclasm validation receipt](../../docs/coverage/c03/pyroclasm/REPORT.md)
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 
