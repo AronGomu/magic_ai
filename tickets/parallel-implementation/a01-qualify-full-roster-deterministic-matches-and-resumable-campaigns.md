@@ -35,6 +35,12 @@ Red Elemental Blast supplies the last registry definition for one frozen
 Izzet Delver variant with a sideboard copy.
 [Red Elemental Blast validation receipt](../../docs/coverage/c03/red-elemental-blast/REPORT.md)
 
+At the `d7a255fb` base, Murktide Regent raises registry coverage to 89 of
+745 selected identities and brings 12 frozen Izzet Delver variants to
+within two definitions. Twenty-three of 1,595 variants have complete main
+and sideboard definitions. Deck admission and campaign qualification remain open.
+[Murktide Regent validation receipt](../../docs/coverage/c03/murktide-regent/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen

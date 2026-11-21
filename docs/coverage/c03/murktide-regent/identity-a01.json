@@ -1,0 +1,352 @@
+{
+  "backlog_sha256": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+  "base_commit": "d7a255fbf63640809806742eb43729acc854c3df",
+  "closest_variants_with_murktide_regent": {
+    "2120f76887bbe3d94b4c3ea3b3a91e9c38bc7ec43795c583935f34c9e3fe75f3": {
+      "archetype": "Izzet Delver",
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_at_base": [
+        "7f993ac7-c2cd-413c-a106-2c051a77ebf6",
+        "bcc6eece-75ea-494c-b33a-d4477d504e0b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "remaining_definitions": {
+        "bcc6eece-75ea-494c-b33a-d4477d504e0b": "Sink into Stupor // Soporific Springs",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf": "Delver of Secrets // Insectile Aberration"
+      }
+    },
+    "24f67a598f15c148abf6e1fb243b4313ed4135ffed8df0685fb4c3ee9e088269": {
+      "archetype": "Izzet Delver",
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_at_base": [
+        "5e2bf834-7f92-4da5-beac-0dad817dc233",
+        "7f993ac7-c2cd-413c-a106-2c051a77ebf6",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "remaining_definitions": {
+        "5e2bf834-7f92-4da5-beac-0dad817dc233": "Rough // Tumble",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf": "Delver of Secrets // Insectile Aberration"
+      }
+    },
+    "2a823c48cd783d901d03baf5b0c787cd9a447a8f03c62daf7560f8e8d646c1c4": {
+      "archetype": "Izzet Delver",
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_at_base": [
+        "72a9a85d-7cfc-4b3c-82db-9d35be6c0982",
+        "7f993ac7-c2cd-413c-a106-2c051a77ebf6",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b"
+      ],
+      "remaining_definitions": {
+        "72a9a85d-7cfc-4b3c-82db-9d35be6c0982": "Bilbo, Thief in the Night",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b": "Brazen Borrower // Petty Theft"
+      }
+    },
+    "46ab7a135fe4a25f274d0fd5406078cbae4431a5dcacd9addf6dd7e2e48a2f8a": {
+      "archetype": "Izzet Delver",
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_at_base": [
+        "7f993ac7-c2cd-413c-a106-2c051a77ebf6",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "remaining_definitions": {
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd": "Prismari Charm",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf": "Delver of Secrets // Insectile Aberration"
+      }
+    },
+    "6f12d72f96c62792cb3feba64098991f70aa958abcebfb3632f195924a7b2676": {
+      "archetype": "Izzet Delver",
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_at_base": [
+        "1ed9e351-0000-4b75-8ecb-d15bd88df68a",
+        "7f993ac7-c2cd-413c-a106-2c051a77ebf6",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "remaining_definitions": {
+        "1ed9e351-0000-4b75-8ecb-d15bd88df68a": "Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd": "Prismari Charm"
+      }
+    },
+    "7f79ebc78085bec2924e6a802d200bdc67ac621bcdc8950485793674fe284225": {
+      "archetype": "Izzet Delver",
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_at_base": [
+        "7f993ac7-c2cd-413c-a106-2c051a77ebf6",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "remaining_definitions": {
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b": "Brazen Borrower // Petty Theft",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf": "Delver of Secrets // Insectile Aberration"
+      }
+    },
+    "8c1ddf1fad72adbec4a269e70567f79ae7d6428504d6556a2c1620e7f880b3d0": {
+      "archetype": "Izzet Delver",
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_at_base": [
+        "1ed9e351-0000-4b75-8ecb-d15bd88df68a",
+        "7f993ac7-c2cd-413c-a106-2c051a77ebf6",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "remaining_definitions": {
+        "1ed9e351-0000-4b75-8ecb-d15bd88df68a": "Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd": "Prismari Charm"
+      }
+    },
+    "942f95b4cf5bee40c784b14cb69d0d892b2c967c8a8ba5adc34c8206499ed94e": {
+      "archetype": "Izzet Delver",
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_at_base": [
+        "1ed9e351-0000-4b75-8ecb-d15bd88df68a",
+        "7f993ac7-c2cd-413c-a106-2c051a77ebf6",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "remaining_definitions": {
+        "1ed9e351-0000-4b75-8ecb-d15bd88df68a": "Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd": "Prismari Charm"
+      }
+    },
+    "b98ea0056abf1525474f8a136fd95102546507af51ed5cc8db161425c6af514a": {
+      "archetype": "Izzet Delver",
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_at_base": [
+        "1ed9e351-0000-4b75-8ecb-d15bd88df68a",
+        "7f993ac7-c2cd-413c-a106-2c051a77ebf6",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "remaining_definitions": {
+        "1ed9e351-0000-4b75-8ecb-d15bd88df68a": "Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd": "Prismari Charm"
+      }
+    },
+    "cda73042c6b3f4947fbe91f681652eeaf9567562ce6b05349d1da4b02f75e05b": {
+      "archetype": "Izzet Delver",
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_at_base": [
+        "1ed9e351-0000-4b75-8ecb-d15bd88df68a",
+        "7f993ac7-c2cd-413c-a106-2c051a77ebf6",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "remaining_definitions": {
+        "1ed9e351-0000-4b75-8ecb-d15bd88df68a": "Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd": "Prismari Charm"
+      }
+    },
+    "d3a821b2afd4c712cf32a855356a0e45100ce77beaf46c66c8c87721239aa28f": {
+      "archetype": "Izzet Delver",
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_at_base": [
+        "65e1558c-6b09-4ddc-b520-f19f4fb972af",
+        "7f993ac7-c2cd-413c-a106-2c051a77ebf6",
+        "ac641490-ca14-48d7-8cc4-b69ce984befa"
+      ],
+      "remaining_definitions": {
+        "65e1558c-6b09-4ddc-b520-f19f4fb972af": "Blue Elemental Blast",
+        "ac641490-ca14-48d7-8cc4-b69ce984befa": "Preordain"
+      }
+    },
+    "fdece71106a91b6cf26ea6793895706238163415fc350feeffdb4e1e6d02205d": {
+      "archetype": "Izzet Delver",
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_at_base": [
+        "1ed9e351-0000-4b75-8ecb-d15bd88df68a",
+        "7f993ac7-c2cd-413c-a106-2c051a77ebf6",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "remaining_definitions": {
+        "1ed9e351-0000-4b75-8ecb-d15bd88df68a": "Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd": "Prismari Charm"
+      }
+    }
+  },
+  "definition_complete_before_after": [
+    23,
+    23
+  ],
+  "face": {
+    "cmc": 7.0,
+    "color_identity": [
+      "U"
+    ],
+    "colors": [
+      "U"
+    ],
+    "keywords": [
+      "Flying",
+      "Delve"
+    ],
+    "layout": "normal",
+    "mana_cost": "{5}{U}{U}",
+    "name": "Murktide Regent",
+    "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nFlying\nThis creature enters with a +1/+1 counter on it for each instant and sorcery card exiled with it.\nWhenever an instant or sorcery card leaves your graveyard, put a +1/+1 counter on this creature.",
+    "power": "3",
+    "toughness": "3",
+    "type_line": "Creature — Dragon"
+  },
+  "frozen_variants": 1595,
+  "method": "Read-only source registry audit matched to the S02 frozen Oracle IDs, counting both deck sections.",
+  "oracle_id": "7f993ac7-c2cd-413c-a106-2c051a77ebf6",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "e400302def94223320496deb15e8c80054b9db3302e758896cf8ee140e090ab2",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/20c4aae1-7665-4df7-bd51-a1d95bf8a17d"
+  },
+  "paragraphs": [
+    {
+      "id": "ed3df00a735d87a6d259bf298910f8f971c681544ccc9d22f00c91e57f0eaecc",
+      "text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)"
+    },
+    {
+      "id": "75a4c2fe3b9e4d3cd2bd3d7787c7c138adf405fad5c27011227787947baf9b14",
+      "text": "Flying"
+    },
+    {
+      "id": "30cd0ae83fabe5df1bee7549d8fc78ff3ac061cc70b371b08816a8c4721dd5fd",
+      "text": "This creature enters with a +1/+1 counter on it for each instant and sorcery card exiled with it."
+    },
+    {
+      "id": "f267f4c33a2b0818ba0f857ab40711a7fd53f6fc123a499ca3a3e815c0ba982f",
+      "text": "Whenever an instant or sorcery card leaves your graveyard, put a +1/+1 counter on this creature."
+    }
+  ],
+  "pool_sha256": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+  "qualification_granted": false,
+  "registered_selected_before_after": [
+    88,
+    89
+  ],
+  "registry_source_path": "crates/mtg-cards/src/interaction_family.rs",
+  "registry_source_sha256": "f56e14385293c98c310930ce4af029665bceb6d3b54c4d4d0a7f2e93e7801571",
+  "rules": {
+    "clauses": [
+      "122.2",
+      "202.3",
+      "400.7d",
+      "400.7j",
+      "406.6",
+      "509.1b",
+      "601.2a",
+      "601.2f–h",
+      "603.2c",
+      "603.3b",
+      "603.10a",
+      "607.2q",
+      "614.1c",
+      "614.12",
+      "702.9",
+      "702.66"
+    ],
+    "path": "data/rules/MagicCompRules-20261106.txt",
+    "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+  },
+  "selected_identities": 745,
+  "variants_by_gap_after": {
+    "0": 23,
+    "2": 12,
+    "3": 39,
+    "4": 28,
+    "5": 22,
+    "6": 6,
+    "7": 14,
+    "8": 45,
+    "9": 71,
+    "10": 118,
+    "11": 112,
+    "12": 88,
+    "13": 86,
+    "14": 113,
+    "15": 110,
+    "16": 90,
+    "17": 60,
+    "18": 41,
+    "19": 35,
+    "20": 31,
+    "21": 29,
+    "22": 24,
+    "23": 51,
+    "24": 92,
+    "25": 90,
+    "26": 74,
+    "27": 51,
+    "28": 26,
+    "29": 8,
+    "30": 4,
+    "31": 1,
+    "57": 1
+  },
+  "variants_by_gap_before": {
+    "0": 23,
+    "3": 14,
+    "4": 39,
+    "5": 33,
+    "6": 18,
+    "7": 15,
+    "8": 40,
+    "9": 53,
+    "10": 105,
+    "11": 125,
+    "12": 84,
+    "13": 83,
+    "14": 114,
+    "15": 124,
+    "16": 89,
+    "17": 76,
+    "18": 43,
+    "19": 35,
+    "20": 31,
+    "21": 29,
+    "22": 24,
+    "23": 51,
+    "24": 92,
+    "25": 89,
+    "26": 75,
+    "27": 51,
+    "28": 26,
+    "29": 8,
+    "30": 4,
+    "31": 1,
+    "57": 1
+  },
+  "variants_using_murktide_regent": {
+    "main": 266,
+    "sideboard": 67,
+    "total": 320
+  }
+}
