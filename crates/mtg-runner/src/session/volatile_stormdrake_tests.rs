@@ -558,6 +558,22 @@ fn accumulated_energy_persists_across_turns_and_funds_bot_payment() {
                     );
                     g.act(Action::DeclareBlockers { blocks: vec![] });
                 }
+                Some(Prompt::Turn(TurnPrompt::CombatDamage(prompt))) => {
+                    let assignments = if actor == other {
+                        assert_eq!(prompt.sources.len(), 1);
+                        vec![DamageAssignment {
+                            source: first_drake,
+                            damage: vec![DamagePortion {
+                                recipient: Target::Player(caster),
+                                amount: 3,
+                            }],
+                        }]
+                    } else {
+                        assert!(prompt.sources.is_empty());
+                        vec![]
+                    };
+                    g.act(Action::AssignCombatDamage { assignments });
+                }
                 prompt => panic!("unexpected turn action: {prompt:?}"),
             }
         }
