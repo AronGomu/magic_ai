@@ -1,0 +1,285 @@
+{
+  "base_commit": "c45c9275b03889ec372d3b62404435cac8da3e66",
+  "catalogue_test_commit": "2f4ef84809937a2a77581d1cb525dcb25257faf2",
+  "catalogue_test_tree": "19d1c1b275d0298f1b4405fd9442746602fdaec9",
+  "comparison_sha256": "540560f86657a60ac07e16e6c4468a517b821961878fcea761a2a9b25eca4890",
+  "identity_audit_sha256": "7002e744f97a83ccbeb882cad03ff7e0abb82c3c4f623c8105721f16b8515ecc",
+  "implementation_commit": "9224ffe4257c2f5519b8b382f67999f35b343033",
+  "implementation_tree": "ec4128782af90c8536d54515da78ab9917748463",
+  "logs_sha256": {
+    "bilbo-first.exit": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+    "bilbo-first.log": "e1ff66e894f431dd690c99eee405a662870b94b39f4243daa271a33ce5f6327f",
+    "bilbo-second.exit": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+    "bilbo-second.log": "f19b08e6a1978a5720e8afab69af6b03fc8dcd77109e3a08ff8765d2c6460c2c",
+    "bilbo-third.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bilbo-third.log": "60b4cb0f42247ad1793c73eb04ada279293d14a52aee22d7f46c8896ce69e474",
+    "build-inputs.sha256": "0b217627bea71634708e02425a23c08900a050e7ef5d70625cee9301792da7c1",
+    "build-lock": "a909cac618a8821846b2950aa0b7a4de771162e79cdfc14fdbd2c419f09977be",
+    "c03-primary-verify.log": "2a868212b38cad2a570d994510ad0520197fd1903d97a2413f55502a5ff7513c",
+    "cargo-version.log": "592b8e1f7f709dcd433e4e4f6241fbbf25ff44631594700524c6fa0654ad3119",
+    "catalogue-final.command": "b9dccec407fc5a6228c398ad52a702e4d71b1c2182b9c82146694312832d59d1",
+    "catalogue-final.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "catalogue-final.log": "2738d57e33387ae1c682ee57244aa6f69f5e3ec3cd6583eb671f83b0d8a8b0e4",
+    "check-first.exit": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+    "check-first.log": "d7d0ad2eceb855f67a8cb501e13ff805a3e0cf42080709a265f931dddcc683b8",
+    "check-second.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "check-second.log": "909546a2d83d47c6ef34b02102904d9114da4b94788ef521c7c1dfc8f2571bd3",
+    "clippy.command": "e0894920172772c29fad289e9b0aff3af874ed159fead234a275b77a8a7e039d",
+    "clippy.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "clippy.log": "67597e7d7da13774eab9dba9f97b454aa19c0622cc069c16cd7d0e6499567af4",
+    "decision-forms-first.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "decision-forms-first.log": "25081166acb0d384aecaf8bd3549c05fbe97b27e06e65bb7f44497579758a8a4",
+    "final-build-inputs.sha256": "75db1b98bc77d32c008ddc0a714ad0ee2148decf1e7482ae4b3efec608e4be42",
+    "final-build-lock.log": "0c227e16d7cb29378d67897bd35ebc6132a290ba0755072f6ba77e3643e0aa27",
+    "final-recordings.sha256": "026ac5b2ac60e7b93fbc4f939f012d92dfe096d7ec324753a1c03d59e6ffc52b",
+    "final-rust.sha256": "b2377f3930cf5820a25be45bd094b905c3b9ad6d65b50936d15c754dc0101265",
+    "fmt.command": "34a7a3c1f8d13df619d03d79e4c19403a390e1a19250d563741754ff39c89f01",
+    "fmt.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "focused.command": "6a31880080171aac64d9bbf0c8ec71e340ea3450ffc53a57cd4a156bca7e545f",
+    "focused.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "focused.log": "8de59b5efda5d32d12cbc46c2d97293dedd99af186551058cc94c01b73d52dac",
+    "form-suite.command": "738f5891fbadfd0c9c3559fcdb05a84fba3a6924dd196476c823f454841e9051",
+    "form-suite.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "form-suite.log": "af387c75345ca0a8ff12c8bd03905158789c81642adfa81caeddba3c9b59eb73",
+    "historical-a01.log": "0945feb8c1139b7ca301de1d9e0d6ed4acc9a2f3c0b7cd96e113eaca121574af",
+    "native-compare.log": "c3145758054fcc5335dc95967b4ab50e5a2c7e5bcf607da28b06d1b0d73e66df",
+    "projection-byte-compare.command": "a3dbdac55ad7d903a1c36a67e95f7737dcd87c9f26c8ef60d8a11a73cfc02034",
+    "projection-byte-compare.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "projection-byte-compare.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "python-audits.log": "f0745a8c91126ae26755752dafed88c9182c8ae62083267add9435f23b230b0b",
+    "python-registry.log": "e953e46788fd7a5708b7a9f5f369272561804d860ac751325b0aa10d02d0d055",
+    "recording-byte-compare.command": "5569d9450b8f75c7212ffcdb40bfeee0dd4f51d902ce3bc3fe7aeac8a17e94f7",
+    "recording-byte-compare.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "recording-byte-compare.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "repeat-recordings.sha256": "026ac5b2ac60e7b93fbc4f939f012d92dfe096d7ec324753a1c03d59e6ffc52b",
+    "repeat-rust.sha256": "b2377f3930cf5820a25be45bd094b905c3b9ad6d65b50936d15c754dc0101265",
+    "repeat.command": "2fcc898872e1e88630188862c7ba174216936e961f5e5cbd386b57babc10fe30",
+    "repeat.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "repeat.log": "979567e174492aff66261d39c2a0f11e139653225a651dcdd38b4a98c8439f7e",
+    "replay-bins.command": "f8e0e3ecfebe37521e43a8506e65d65b7806fafec7be08df6fc9b495c4b1b570",
+    "replay-bins.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "replay-bins.log": "63bd8a3ac13f8b1c160887cdaf9b30715b07e638d60df463cb8815f661518191",
+    "replay-bins.sha256": "109ef3e7eac371578ae88461af4c442dfea8a15d99f5a1505e5bfcd4c9bf9bb7",
+    "replay-host-check.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "replay-host-check.log": "4abe24f80992bb7d0adea7816cbbb6133422017d2f124355c3c8e9c5310d6a20",
+    "replay-host-final.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "replay-host-final.log": "ed084b824ef40d745e9221475bcc462ac0999ab39eaf87d37ea5e9c02cae97dc",
+    "runner-bounded.command": "a522439248ee78acf851fe36becfe113020c89c27750f5bb0a8b7d29c8af0a74",
+    "runner-bounded.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "runner-bounded.log": "bd3db9c9755ad0abda758bb6c46dfc27677a6d93de4268d756b44d9fefc81f4a",
+    "runner-integrations-disposition.log": "1587d579668b52e8aff64c5a060a81dc5aca2d5eabf74e850507ead911d59b26",
+    "runner-integrations-final.command": "5c56a396c7163f54543873c410f5244a0c692e2699a10e57100440c5c458d9bc",
+    "runner-integrations-final.exit": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+    "runner-integrations-final.log": "f076c8349f6dcffed707717e021689c53b7a9b97d65a246825957d67ef754c7a",
+    "runner-selected-disposition.log": "595c35049e82b8af594ae0b39753e09448a691fda54e207ce090d3ebd116d78a",
+    "runner-selected-final.command": "beffdf35f55d0d218da557d7b3d2dd9172b87182bc2a47be75cc91497de7e178",
+    "runner-selected-final.exit": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+    "runner-selected-final.log": "d1ec0c5c66ba98e7c13ac73aecc7b3660328504a2b8265f5d85ecee8aea1b3ff",
+    "rust-project.revision": "72d9e960f11c9edd4ac19ebbd4bc840d96f23dd244e555e4fd2bba9936ccd836",
+    "rustc-version.log": "5ceb9590041aa7c7fac067f941fef4ba7b210666dd5d363a2fa298b490f3cd5e",
+    "s02-verify.log": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7",
+    "selected-clippy-final.command": "e0894920172772c29fad289e9b0aff3af874ed159fead234a275b77a8a7e039d",
+    "selected-clippy-final.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "selected-clippy-final.log": "bf03cb7102c48175e5c27ed88977d11da2b3be71a18fc5bda9663faa83f02189",
+    "selected-final-lock.log": "5b22300a0e3126a1b3047a52104a37e0e487a8a652eebed60bfd5206e458f89a",
+    "stack-copies-final.command": "4dc88806b75797b04215ab3c29ad29f8782816da955cde6bdd26b21209ce7562",
+    "stack-copies-final.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "stack-copies-final.log": "7abe6f7ecc416a0e47fc28f646cf0eb66e94d6116bfcbfa406668fd92d32e6fc",
+    "tracked-preservation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workspace-final-lock.log": "3fbbd28200195200c9bbcfd4b045e64998f5328b0de1269119061d3b458e9a0d",
+    "workspace-final.exit": "9d9b18720961e9b4689fd763b85e7b6f36160ccd3a8a1c9ddc5103bb0f66c396",
+    "workspace-final.log": "4365421168a93d46106c605b7cc5cd42d152a93b820c7f42f0e9691a69059db5",
+    "workspace-final.revision": "1e89a2966d01c7f9975220fb39bc746fe7fbdf8dbf577657e9f93b23b55d2b50",
+    "workspace-interrupted-lock.log": "dfb7eb48c8cd24bb68518ff4715d63d03d8c9757ef662f394406e702d6110c68",
+    "workspace-interrupted.exit": "9d9b18720961e9b4689fd763b85e7b6f36160ccd3a8a1c9ddc5103bb0f66c396",
+    "workspace-interrupted.log": "cb512c09d1cc10b24a8ebaada8fc22deb784ec885ded45fe58484f7a9302148b",
+    "workspace-lib-final.command": "01684ee34c5ebfb053b45ae1ac2b8edbc83254d4feab2de41fea970a35224609",
+    "workspace-lib-final.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "workspace-lib-final.log": "16e36042583321493c99c9f54b022636aed7ad6ee93827f583b5f1b5cc844916",
+    "workspace-suite.command": "3848614bdf3395ba740332f198c3049b6fd22cb134bc64f55055cc46179846fc",
+    "workspace-suite.exit": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+    "workspace-suite.log": "355c64967290a0eb00fe317d063ca7b216021e6d14c3b59675563280e6e4e414"
+  },
+  "native": {
+    "agreements": {
+      "forge": 22,
+      "xmage": 16
+    },
+    "comparisons_per_engine": 22,
+    "forge": {
+      "adapter_sha256": "95effa62c66b11db3351127f27b07cfdffc098ee13c1040356d0dd9e921cc686",
+      "archive_directory": "forge-3",
+      "fixture_sha256": "8f3b4d2c42f3ddf0168b422db7342b7c0b8febc8139dfd393ddc0cac3f8019e8",
+      "reference_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source_checkout_used_to_launch_adapter": [
+        "c45c9275b03889ec372d3b62404435cac8da3e66",
+        "b357562c40810338c07358a1db97def8f7204bf8"
+      ],
+      "sources_manifest_sha256": "b4d6ed64279c2e78a5b1243ecf429516838bca8f2741f5bda419a80b9b0d3c26",
+      "test_class_counts": {
+        "forge.ai.simulation.MagicAiBilboTest": 22
+      },
+      "test_script_sha256": "8b1f67c241fb417eed5265aaf0242a7c439e72ddc315f7424c2a5824abb26987"
+    },
+    "retained_differences": {
+      "adventure-One": {
+        "xmage": "pinned_xmage_prefilters_the_creature_face"
+      },
+      "adventure-Two": {
+        "xmage": "pinned_xmage_prefilters_the_creature_face"
+      },
+      "adventure-bilbo-replacement-One": {
+        "xmage": "pinned_xmage_prefilters_the_creature_face"
+      },
+      "adventure-bilbo-replacement-Two": {
+        "xmage": "pinned_xmage_prefilters_the_creature_face"
+      },
+      "adventure-countered-One": {
+        "xmage": "pinned_xmage_prefilters_the_creature_face"
+      },
+      "adventure-countered-Two": {
+        "xmage": "pinned_xmage_prefilters_the_creature_face"
+      }
+    },
+    "xmage": {
+      "adapter_sha256": "e94217294fb0c03ef27266e3189c0b0b3e0c8055817a3ffd2fc786dc9af8b539",
+      "archive_directory": "xmage-3",
+      "fixture_sha256": "8f3b4d2c42f3ddf0168b422db7342b7c0b8febc8139dfd393ddc0cac3f8019e8",
+      "reference_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source_checkout_used_to_launch_adapter": [
+        "c45c9275b03889ec372d3b62404435cac8da3e66",
+        "b357562c40810338c07358a1db97def8f7204bf8"
+      ],
+      "sources_manifest_sha256": "90616914f24110ec479cbc73c7d97f81d91cbbd03430190a3fd774ed70a0199f",
+      "test_class_counts": {
+        "org.mage.test.cards.cost.adventure.AdventureCardsTest": 35,
+        "org.mage.test.cards.cost.modification.CostReduceTest": 1,
+        "org.mage.test.magicai.MagicAiBilboTest": 22
+      },
+      "test_script_sha256": "8b1f67c241fb417eed5265aaf0242a7c439e72ddc315f7424c2a5824abb26987"
+    }
+  },
+  "native_original_dispositions": {
+    "forge": "Six decklist references in two Monte Carlo suites. No Bilbo rules assertions.",
+    "xmage": "No Bilbo-specific test references. AdventureCardsTest and CostReduceTest ran unmodified."
+  },
+  "preservation": {
+    "c03_generated_files_verified": 846,
+    "c03_validation_checkout": "Primary checkout with tracked generation inputs matching the base commit, and original artifacts available",
+    "historical_gap_audits_verified": 2,
+    "historical_p02b_content_hashes_verified": true,
+    "s02_freeze_verified": true
+  },
+  "qualification_granted": false,
+  "raw_archive_sha256": "412e979b66c4c21102cd851370eb8eb3b7d68a55a8db085565c94cdd2865260b",
+  "rust": {
+    "build_inputs_manifest_sha256": "75db1b98bc77d32c008ddc0a714ad0ee2148decf1e7482ae4b3efec608e4be42",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "catalogue_tests": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 9
+    },
+    "checkpoints": 502,
+    "cli_checks": {
+      "desktop_perspectives": 68,
+      "edited_recording_rejected_by_both": true,
+      "runner_recordings": 34
+    },
+    "content_hash": "e38eb3aa9540e93e7735914e00e9c754dc26e77fc0b31b8e644bc1d5090964a2",
+    "decisions": 468,
+    "engine_source_hash": "bcb4dc9f5bc5b4e1aa842cc413f2588a24af34e82fa338a4e55891300cfadb54",
+    "format_check": true,
+    "offscreen_form_tests": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 39
+    },
+    "recordings": {
+      "adventure-One.json": "a75a8d6552ef6f17b660b5502ffb892bf325e377458dd3ca0cc5229d7648bcff",
+      "adventure-Two.json": "93c0c5194ce18011bc0af1aadcdfff6acd9b7dfcc2541f5d4d40a5d90d0917de",
+      "adventure-bilbo-replacement-One.json": "63aff31e98f4910930867bc420eed5ffe2420e09b11d93c462fa195a4a4663ac",
+      "adventure-bilbo-replacement-Two.json": "bc0d28d863a8a3be329f93d7c49c9d118f84b1c0adf2beb2043af3887cd95836",
+      "adventure-countered-One.json": "0acc8aad13bb529cf0d2d619ee3d7490e294ae1cfbda3e26ba626b1d7344dc59",
+      "adventure-countered-Two.json": "7a475ecd840c54726429b58f875ce008e8a243241fca499655fd95dfa96c1558",
+      "artifact-One.json": "48a10073f02a59cc92f176a1aded2e61979ccce6a67d2f30de1586f26e6120c8",
+      "artifact-Two.json": "ab4d06f665f73af4f5e20b1eb39f47d9169c42108a5d2c8bd55d9c2f8004a13b",
+      "artifact-countered-One.json": "0eb4ef933415a5af68232fa0924bd59920aaf1ff8e71f255f9eb5dedf7808dd3",
+      "artifact-countered-Two.json": "febf3c24d4b34dd621e23fec5f264b02669ad74aaf7438a339fe04f87bfc4b79",
+      "artifact-creature-One.json": "d52e94b0c6e845c3f9bdff039579d0426cabfa8cfb6087bca8ed4494f09a07ec",
+      "artifact-creature-Two.json": "80e62164d7494cf82023e1673d1f1dad01008e08775d0236433e1d5c5ead7ae0",
+      "cage-One.json": "7327ac1cc593ee10a479449458eb4def8bcb4dc38a20523c974ab359c6d9f761",
+      "cage-Two.json": "c7d45566b4ae933363a4fbdae2de5068ed2013bdc30bb33b44fa80a4d382263d",
+      "dauthi-replacement-false-One.json": "2b4d67a0252c2e6d5b993330c9ef7217e811f25cf98d848b08cf41cb3a891534",
+      "dauthi-replacement-false-Two.json": "5085b7cec31335304c2da2d954578155856d1003e7ee291410c93d16ebf2ebd4",
+      "dauthi-replacement-true-One.json": "991569949bc941dbb97413d028ceac2bd555db53a66626be0ded71b817328be7",
+      "dauthi-replacement-true-Two.json": "6e815286cf84f74d3a5e6d283937e27a33798e71746add9c646ba5e2550e2583",
+      "decline-One.json": "e3ef58ee385357a3647857fdf36fe8bb8e016eb2dd199a5e6a8b1dbe51e6d0ec",
+      "decline-Two.json": "caa9b75d0fbf7cda3b34abddcfebdda5fbf37a936f8106e2a17aec55f11b030f",
+      "instant-One.json": "ea35d8d9c6233784605d151963d6d2c666c4d4464afa0367a5dd54f0ce9527d5",
+      "instant-Two.json": "719e05e95931d237aedb7cc4cf061a4be7c28f3e471498ee8e4e64fe1cf84ca1",
+      "instant-countered-One.json": "310cbf275a073a60b30968f0326cb127fb4f31254eacf0d4a320bfcda61c3b10",
+      "instant-countered-Two.json": "66cd13004f186359c53003aa3ce73e4be92234c42297a0d2b295db26c5735af7",
+      "ordinary-and-bot-One.json": "752fa8c3d45664085836eea83d5b611473f5aa8a1af2fe3b73f732e63cd88b60",
+      "ordinary-and-bot-Two.json": "5cfac38b6a7a5bd40c68db09f77d570d0faa189456fc1e15f6d989b7ac27f7eb",
+      "removed-source-illegal-target-One.json": "0e9b9def30cd1d8ae293a4f830c6098303b87f9878112d98951daed4da5214ea",
+      "removed-source-illegal-target-Two.json": "c6f2767d2ea3601d5ecd5230d1e0f92b1e9915bb28b49695de1f140e1efd068c",
+      "return-to-hand-One.json": "31d464791a4e93c44f98277d749b7134e14db8985e9e0d416ed3cad67fc5d63e",
+      "return-to-hand-Two.json": "d301593dcdee21d82038953614e32b36572654f6381d936010f042a1d216f385",
+      "sorcery-One.json": "4674444c9366e4f613a020e9a2be3b7807a8f88f2357d1810cc615b9a25908ec",
+      "sorcery-Two.json": "0bd0e438e3c45748fd1d2d0bdf28ce1dab4f96fa1376199f4508dfde4c955e65",
+      "tier-additional-cost-One.json": "072b9b2a1ca626aea494e9ff66a28d1e1ef890c9bcf3b93731affbd468f5f180",
+      "tier-additional-cost-Two.json": "f29879295268e0138e30d26a7e108b881f2384c42e06b52de641bee9225df8ef"
+    },
+    "replay_binary_manifest_sha256": "109ef3e7eac371578ae88461af4c442dfea8a15d99f5a1505e5bfcd4c9bf9bb7",
+    "rules_schema": 60,
+    "second_run_byte_identical": {
+      "native_shared_projections": 22,
+      "recordings": 34
+    },
+    "selected_runner_integrations": {
+      "passed": 26
+    },
+    "strict_all_feature_clippy": true,
+    "toolchain": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ],
+    "workspace_complete_sweep": false,
+    "workspace_library_tests": {
+      "failed": 0,
+      "ignored": 8,
+      "passed": 588
+    },
+    "workspace_suite_execution": "B01 passed in the first sweep before interruption. The continuation filtered out that test. The ledger counts only completed test groups.",
+    "workspace_tests": {
+      "failed": 0,
+      "ignored": 16,
+      "passed": 571
+    }
+  },
+  "test_isolation": {
+    "build_lock": "Git-common magic-ai-serial-build.lock for every Cargo and Maven build",
+    "desktop_variables_cleared": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "SWAYSOCK",
+      "HYPRLAND_INSTANCE_SIGNATURE"
+    ],
+    "graphical_surface": "Offscreen in-process egui context, AccessKit test events",
+    "manual_desktop_acceptance": "open",
+    "native_build": "Pinned git archive plus offline dependency copy, test-only adapter, headless JVM",
+    "runtime_directory": "Empty run-local XDG_RUNTIME_DIR for Rust, cleared for Maven"
+  }
+}

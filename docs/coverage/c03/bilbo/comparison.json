@@ -1,0 +1,1827 @@
+{
+  "agreements": {
+    "forge": 22,
+    "xmage": 16
+  },
+  "comparisons_per_engine": 22,
+  "differences": {
+    "adventure-One": {
+      "xmage": "pinned_xmage_prefilters_the_creature_face"
+    },
+    "adventure-Two": {
+      "xmage": "pinned_xmage_prefilters_the_creature_face"
+    },
+    "adventure-bilbo-replacement-One": {
+      "xmage": "pinned_xmage_prefilters_the_creature_face"
+    },
+    "adventure-bilbo-replacement-Two": {
+      "xmage": "pinned_xmage_prefilters_the_creature_face"
+    },
+    "adventure-countered-One": {
+      "xmage": "pinned_xmage_prefilters_the_creature_face"
+    },
+    "adventure-countered-Two": {
+      "xmage": "pinned_xmage_prefilters_the_creature_face"
+    }
+  },
+  "qualification_granted": false,
+  "scope": "Compare paired Bilbo checkpoints and retain the pinned XMage Adventure divergence.",
+  "windows": {
+    "adventure-One": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": true,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Hand"
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": true,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Hand"
+        }
+      },
+      "xmage": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        }
+      }
+    },
+    "adventure-Two": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": true,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Hand"
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": true,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Hand"
+        }
+      },
+      "xmage": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        }
+      }
+    },
+    "adventure-bilbo-replacement-One": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Hand"
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Hand"
+        }
+      },
+      "xmage": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        }
+      }
+    },
+    "adventure-bilbo-replacement-Two": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Hand"
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Hand"
+        }
+      },
+      "xmage": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        }
+      }
+    },
+    "adventure-countered-One": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        }
+      },
+      "xmage": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        }
+      }
+    },
+    "adventure-countered-Two": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        }
+      },
+      "xmage": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        }
+      }
+    },
+    "artifact-One": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Battlefield",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Battlefield",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      },
+      "xmage": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Battlefield",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      }
+    },
+    "artifact-Two": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Battlefield",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Battlefield",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      },
+      "xmage": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Battlefield",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      }
+    },
+    "artifact-countered-One": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      },
+      "xmage": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      }
+    },
+    "artifact-countered-Two": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      },
+      "xmage": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      }
+    },
+    "artifact-creature-One": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Battlefield",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Battlefield",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      },
+      "xmage": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Battlefield",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      }
+    },
+    "artifact-creature-Two": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Battlefield",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Battlefield",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      },
+      "xmage": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Battlefield",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      }
+    },
+    "cage-One": {
+      "forge": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      },
+      "rust": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      },
+      "xmage": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      }
+    },
+    "cage-Two": {
+      "forge": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      },
+      "rust": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      },
+      "xmage": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      }
+    },
+    "decline-One": {
+      "forge": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      },
+      "rust": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      },
+      "xmage": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      }
+    },
+    "decline-Two": {
+      "forge": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      },
+      "rust": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      },
+      "xmage": {
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 0,
+          "target_zone": null
+        }
+      }
+    },
+    "instant-One": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 17,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 17,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      },
+      "xmage": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 17,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      }
+    },
+    "instant-Two": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 17,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 17,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      },
+      "xmage": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 17,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      }
+    },
+    "instant-countered-One": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      },
+      "xmage": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      }
+    },
+    "instant-countered-Two": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      },
+      "xmage": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": null
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": null
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": null
+        }
+      }
+    },
+    "sorcery-One": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Graveyard",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Graveyard"
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Graveyard",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Graveyard"
+        }
+      },
+      "xmage": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Graveyard",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Graveyard"
+        }
+      }
+    },
+    "sorcery-Two": {
+      "forge": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Graveyard",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Graveyard"
+        }
+      },
+      "rust": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Graveyard",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Graveyard"
+        }
+      },
+      "xmage": {
+        "cast": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Stack",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 1,
+          "target_zone": "Battlefield"
+        },
+        "declared": {
+          "adventure_permission": false,
+          "bilbo_zone": "Battlefield",
+          "card_zone": "Graveyard",
+          "opponent_life": 20,
+          "stack": 1,
+          "tapped_lands": 0,
+          "target_zone": "Battlefield"
+        },
+        "final": {
+          "adventure_permission": false,
+          "bilbo_zone": "Graveyard",
+          "card_zone": "Exile",
+          "opponent_life": 20,
+          "stack": 0,
+          "tapped_lands": 1,
+          "target_zone": "Graveyard"
+        }
+      }
+    }
+  }
+}
