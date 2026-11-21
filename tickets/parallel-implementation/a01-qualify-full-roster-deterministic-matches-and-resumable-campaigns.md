@@ -97,6 +97,14 @@ identities and 102 of 1,595 variants with complete main and sideboard definition
 Production deck admission and campaign qualification remain open.
 [Pithing Needle validation receipt](../../docs/coverage/c03/pithing-needle/REPORT.md)
 
+Sink into Stupor // Soporific Springs supplies the final registry definition
+for six frozen variants at `15ebcc04`. Each has a single main-deck copy.
+The audit finds 100 of 745 selected identities and 108 of 1,595 variants
+with complete main and sideboard definitions. The paired Blood Moon windows
+retain a pinned XMage rules discrepancy for R01. Production admission and
+campaign qualification remain open.
+[Sink into Stupor validation receipt](../../docs/coverage/c03/sink-into-stupor/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen

@@ -1,0 +1,485 @@
+{
+  "base_commit": "15ebcc048e3899a2693d4e7da4ded3fc9f3a4e20",
+  "cargo_checks": {
+    "clippy": {
+      "command": "cargo clippy --locked --offline -j 2 --workspace --features mtg-desktop/gui-tests --tests -- -D warnings",
+      "exit": 0,
+      "log_sha256": "a547b02e4b207d14cba1001c7c4d49744d4698fa3876e13e95362b6556112f6a"
+    },
+    "desktop": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-desktop --features gui-tests --lib --test decision_forms --test replay",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 8,
+      "log_sha256": "1f0023c1073171c1d35c490a22f86e9b9ddfe4e6077adf66f016e4a740ba3d71",
+      "passed": 56
+    },
+    "engine": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-core -p mtg-cards -p mtg-policy -p mtg-replay",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "7ca697e0d823968463d90a93f9af2d0ecb584229839a90defdf0e2fcd066543a",
+      "passed": 624
+    },
+    "format": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reproducibility": {
+      "command": "diff -rq /home/aron/.t3/worktrees/Magic_AI/t3-268e4adb-89fe4122d3c4d72f/artifacts/sink-into-stupor.Rzlmzg/final-rust/run1 /home/aron/.t3/worktrees/Magic_AI/t3-268e4adb-89fe4122d3c4d72f/artifacts/sink-into-stupor.Rzlmzg/final-rust/run2",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run1": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib sink_into_stupor",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "9c5046ff69eb3449cca453693509f1188bba883c83ccd04f4ff3ad943cec2c18",
+      "passed": 5
+    },
+    "run2": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib sink_into_stupor",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "6e7ea3ad16a2744be42ab0e8f5634978a81ec979a0ddfc32f9bb35b9c7c75f59",
+      "passed": 5
+    },
+    "runner-integration": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --test basic_land_decisions --test featured_lands --test m04_session --test m05_mechanics --test m07_session --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "fc33edb9de28ff99a16b7effeee38080a6f3d01bcb6766f22de0fa1b8d8a073f",
+      "passed": 58
+    },
+    "runner-lib": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "865c1768dc1f77e93097c99ca163c0e4db6acdc3475600401252b6cd384a7297",
+      "passed": 130
+    }
+  },
+  "comparison": {
+    "agreement_count": 30,
+    "unresolved": [
+      "land-blood-moon-One/xmage",
+      "land-blood-moon-Two/xmage"
+    ]
+  },
+  "deterministic_replay": {
+    "byte_identical_repetitions": 2,
+    "checkpoints": 604,
+    "files": {
+      "Land entry restriction-One-human-play": {
+        "checkpoints": 19,
+        "content_hash": "e3124e62c41295542aae62be24ddf8fe22e3ce444b876dde51af9afc4709ae4f",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "77b586696049322d5597e0048710d6824064fe76d1e551682a35ba5621d9cc81"
+      },
+      "Land entry restriction-Two-human-play": {
+        "checkpoints": 19,
+        "content_hash": "e3124e62c41295542aae62be24ddf8fe22e3ce444b876dde51af9afc4709ae4f",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "bf5b1f63b71e01c658f4d3c4cec91cc8817eac484f27e6a8c077ee968131f0e8"
+      },
+      "Life payment restriction-One-human-play": {
+        "checkpoints": 17,
+        "content_hash": "e3124e62c41295542aae62be24ddf8fe22e3ce444b876dde51af9afc4709ae4f",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "60ec5eb0b3c760dc26a361ee65e50cae730a7c4fd85ceb396cc0fc5b776a4689"
+      },
+      "Life payment restriction-Two-human-play": {
+        "checkpoints": 17,
+        "content_hash": "e3124e62c41295542aae62be24ddf8fe22e3ce444b876dde51af9afc4709ae4f",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "f0093ddd2f14a2bbc24125630aac3befc5d5e7e5dba6cd60ffa4904a6ea20149"
+      },
+      "exile-play-false-One-human-play": {
+        "checkpoints": 27,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "068fe2510b96fba09589ac16f88523327579b8f274fb8096a6e96c99c5352678"
+      },
+      "exile-play-false-Two-human-play": {
+        "checkpoints": 27,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "a747b8277328aa03917631fb24a59df0e2f10d9fbbc257563ee92b6b315b4182"
+      },
+      "exile-play-true-One-human-play": {
+        "checkpoints": 30,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "61c1beab9600263ee94a110e603c312db2296da0f3e9329dfcd299b2ca0a5aff"
+      },
+      "exile-play-true-Two-human-play": {
+        "checkpoints": 30,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "0dd9e6e3b2cc8586f124a9a2cad3f826707f0861f3bf54466bac281fba80fca9"
+      },
+      "land-blood-moon-One-human-play": {
+        "checkpoints": 18,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "c9308d2537200aa1e79f21c8de1f40e8fb4e62f4ceb848635f78062643d87e90"
+      },
+      "land-blood-moon-Two-human-play": {
+        "checkpoints": 18,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "54a7de533f28792cb38715aa3a58612eea839514a4ed49a8f5c68dd4efcf3cf9"
+      },
+      "land-decline-One-human-play": {
+        "checkpoints": 18,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "029cd70d304622018bb91ee70c5a3c03a7785259b53e951d19882f9aee83723f"
+      },
+      "land-decline-Two-human-play": {
+        "checkpoints": 18,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "e76f01b8403766ad52036cec832ae9ed3825baeaff6799fdb774dc4d32ee7723"
+      },
+      "land-last-life-One-human-play": {
+        "checkpoints": 3,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "ae8161509d59981155725c11f1662af36deb0943c3c3b1c3eb368ca8743d6998"
+      },
+      "land-last-life-Two-human-play": {
+        "checkpoints": 3,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "65d16a693101b018a8eb8b3d3138ed4595413525e175a344d12f739bee306cd0"
+      },
+      "land-pay-One-human-play": {
+        "checkpoints": 19,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "4f8b8498ecfb9fe4f6319a7c629c84712801cdc0dd83c4d212268f869bbcf0af"
+      },
+      "land-pay-Two-human-play": {
+        "checkpoints": 19,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "973570fe15251be74500f4a4e84a608273e990e4b05a71e5d0969a2b97bd727d"
+      },
+      "land-unaffordable-One-human-play": {
+        "checkpoints": 17,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "54027b424c0cd2f03c943c9f503ed1d862c2bda90bf4a35759ec3aa674a3b679"
+      },
+      "land-unaffordable-Two-human-play": {
+        "checkpoints": 17,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "c4b9bcedd4c1fe296943eafb6281faf97ed6d4bdc372ba6d4f819aaaf1a2b764"
+      },
+      "return-copy-One-human-play": {
+        "checkpoints": 27,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "0303944fe0158dc30935452e5342d2e96468470f397e5623659c04c06db98515"
+      },
+      "return-copy-Two-human-play": {
+        "checkpoints": 27,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "69f99b1374061f8e90a8b64ff8e923ace6b2a3ac50959596645aaad9aea57b73"
+      },
+      "return-owned-One-human-play": {
+        "checkpoints": 23,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "6cb64c4f914e29b385db16dc891b8579a9766d837e5567d928efba5cc9d715a8"
+      },
+      "return-owned-Two-human-play": {
+        "checkpoints": 23,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "9b95b512fbece62603a346cf1e745785b993e5110612e4d7b7099ebfe9375a87"
+      },
+      "return-spell-One-human-play": {
+        "checkpoints": 29,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "738722fe2cab5966fb77c5016e1982d26347d7370c6256097197014d31d64bae"
+      },
+      "return-spell-Two-human-play": {
+        "checkpoints": 29,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "6f8bcc1cb0487220eadfdc7e626906f64045286cc8936fe00105de4d4b6c8845"
+      },
+      "target-departs-One-human-play": {
+        "checkpoints": 23,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "f957340860422084e0fb9b01619c4d2ddfe6e506239dcaa341c406539a847730"
+      },
+      "target-departs-Two-human-play": {
+        "checkpoints": 23,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "da6a4b1126448a7ccc22c3a296ac9533d54e192fdb875a3ee77c428b78b68bf5"
+      },
+      "uncounterable-and-target-domain-One-human-play": {
+        "checkpoints": 32,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "b343e31e1e4af10f5a782208a6c8f5b838a1b998e7500d7f6afce0b86a66b4e5"
+      },
+      "uncounterable-and-target-domain-Two-human-play": {
+        "checkpoints": 32,
+        "content_hash": "9f575ffb023d4aad5768f41108061825b561a41e6b7e4d64af0fa92d1c563a55",
+        "engine_source_hash": "2ef99e8f3173f287a1c728fa525a34588a719d6869ddb088c7588a323359d413",
+        "schema": 60,
+        "sha256": "d2de41cc3fd0d835e148e0a00fe466df88798934f6b977dc3105f4c663f71ca1"
+      }
+    },
+    "projections": 16,
+    "recordings": 28
+  },
+  "evidence_sha256": {
+    "comparison.json": "4dc70c83a912d9eb81d788dfe2800ddd18514820ee9bf93d3968b5461636bce3",
+    "identity-a01.json": "13fc658575c0ed4ad2b3bbd2e286fc98b222d904e4b3bb12fe20324f8b057af0",
+    "raw.tar.gz": "b731b6a792483186e0638a6076df6ac42d274f5116a6d2b43bd8982ac394e72d"
+  },
+  "execution": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "desktop_surface": "Empty in-memory egui harness, application-local AccessKit events",
+    "display_environment_removed": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "focus_policy": "docs/TEST_FOCUS_POLICY.md",
+    "native_surface": "Offline Maven with isolated XDG directories and headless JVMs",
+    "rust_build_lock": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Queued:2026-11-21T15:39:09Z",
+      "Acquired:2026-11-21T15:40:09Z",
+      "Released:2026-11-21T15:47:11Z"
+    ],
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "implementation_commit": "f00c30ae653516b7f37a4a7f56460d409b32f7a5",
+  "implementation_tree": "184b674e9cd991999314ca4e111c70bb7f38714a",
+  "native_reference_runs": {
+    "forge": {
+      "adapter_sha256": "5a573308c418c1e4bddd74bf4ee17f13ac58a680daa23c374dd29ed9645d3053",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "build_lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-21T15:48:15Z",
+        "Acquired:2026-11-21T15:48:15Z",
+        "Released:2026-11-21T15:48:53Z"
+      ],
+      "compiled_classes_manifest_sha256": "9213b157bbf055a060dec321b356b97347799c4489b07d3848c80cb6dd1797af",
+      "exit": 0,
+      "fixture_sha256": "70a4604e42be0b197a0bd94cb48d3dcffa512079945021c4b765213d803ae73f",
+      "java": "openjdk version \"27\" 2026-09-15",
+      "log_sha256": "b73faa2ed7844f6b775799a4eb618169a17f4da955b1e80b72c9a04b815c2ae5",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "printed_sources_sha256": {
+        "forge-game/src/main/java/forge/game/ability/effects/ChangeZoneEffect.java": "3a4dc685785dce98d040192193ce805ed9b0dcf4be4a15cf6b5102c88a2c2658",
+        "forge-game/src/main/java/forge/game/spellability/LandAbility.java": "26488be402f9bea5d100f991975cbf4da9eb77a4d250c908cf76cdb0613d62c2",
+        "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloVintageMetaTest.java": "5d23b85edf2f94daba1858d56c8d09ba7000b8a19a740829b548eff390c35bc7",
+        "forge-gui/res/cardsfolder/b/blood_moon.txt": "715bdb371170d82137743a947e6413cc97634471b02db76b0cf1bca8e8187fd3",
+        "forge-gui/res/cardsfolder/g/grizzly_bears.txt": "31964bb8465c2e815f106b34838e8b1a8d5c567c420ad6f88ed915427fafb651",
+        "forge-gui/res/cardsfolder/i/invoke_the_winds.txt": "6a09fba57ae612f3fb337466898c13477b85a5d4911d0710bafc359f4f657418",
+        "forge-gui/res/cardsfolder/l/lightning_bolt.txt": "330ba48b8090d1b2312f9404d71612cd3bbf49b960974b99ebf5c0804bb4711e",
+        "forge-gui/res/cardsfolder/s/sink_into_stupor_soporific_springs.txt": "716d1c671d0c0baa31bc61950e42d1551ae71fbf705e288d51354f573ba1349d",
+        "forge-gui/res/cardsfolder/t/twincast.txt": "eb72faf4a2e62e93060ab06be45d81bf4ae30317accbf65fcf8ce92a9ba32d80"
+      },
+      "project_head": "23df536900a90ade46fa66019f9bfa0cd582f768",
+      "project_tree": "8eb030e41f93c154dbd0e4032286ff1767c52707",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "runner_sha256": "929fdab017f76ba958294fba7566fdff277265095140b5bffee24dd848ca2add",
+      "selector": "MagicAiSinkIntoStuporTest,FlatMonteCarloVintageMetaTest#jewelShopsIsAnArtifactEngineDeck+theNonComboDecksAreNotReadAsACombo",
+      "source_check_sha256": "764a7916425e46dfe31b7523a6150eab2e7bf1ac0471a19fd1bbaf21a8eb2e3c",
+      "xml_reports": {
+        "forge.ai.FlatMonteCarloVintageMetaTest": {
+          "errors": 0,
+          "failures": 0,
+          "file": "TEST-TestSuite.xml",
+          "original_methods": [
+            "jewelShopsIsAnArtifactEngineDeck",
+            "theNonComboDecksAreNotReadAsACombo"
+          ],
+          "sha256": "635a3caa2bbdeafe34b20d120383475faa7001a656140293c854a91b51c4ecee",
+          "skipped": 0,
+          "tests": 2
+        },
+        "forge.ai.MagicAiSinkIntoStuporTest": {
+          "errors": 0,
+          "failures": 0,
+          "file": "TEST-TestSuite.xml",
+          "original_methods": [],
+          "sha256": "635a3caa2bbdeafe34b20d120383475faa7001a656140293c854a91b51c4ecee",
+          "skipped": 0,
+          "tests": 16
+        }
+      }
+    },
+    "xmage": {
+      "adapter_sha256": "452eb92b1c7bb5ff35e6fce11b5457b0c8d45f28c6f9484d436ac57392ff3c34",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "build_lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-21T15:38:40Z",
+        "Acquired:2026-11-21T15:38:40Z",
+        "Released:2026-11-21T15:40:09Z"
+      ],
+      "compiled_classes_manifest_sha256": "867d3c22289cccbf9390a342ab40fd38dbc8f05a490e1abc328c3477c395ba80",
+      "exit": 0,
+      "fixture_sha256": "70a4604e42be0b197a0bd94cb48d3dcffa512079945021c4b765213d803ae73f",
+      "java": "openjdk version \"27\" 2026-09-15",
+      "log_sha256": "fd3cb4d95cb1fbd7f49d8542597b60be5a44f828cca61fdbf5407d1d3f629e81",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "printed_sources_sha256": {
+        "Mage.Sets/src/mage/cards/b/BloodMoon.java": "bb2ee5d76abdca282dff175a47d0d7db6ff46bef80de9ec2ecb742668ad43ed0",
+        "Mage.Sets/src/mage/cards/g/GrizzlyBears.java": "fe99fc39c9c3d74e71e7f7d34c4697f8eb68f15f1278b36597d1dafc135c9d4a",
+        "Mage.Sets/src/mage/cards/i/InvokeTheWinds.java": "793c1648c5ce1ad73cdddbb2790ebb48689ed882814521052ba30ee822c58aa0",
+        "Mage.Sets/src/mage/cards/l/LightningBolt.java": "95c838633c635c52a4f2ff67e68f77e8866f0ea6ae987463d85ab81dc5e9b05a",
+        "Mage.Sets/src/mage/cards/s/SinkIntoStupor.java": "b6819955da40269833df7c402d06d5262c12260fbd6aae59711ef4f5550a9c07",
+        "Mage.Sets/src/mage/cards/t/Twincast.java": "55af6be9f6616e11a358c335a725fc749ae1110486f5dd18c9747042cde5dd6d",
+        "Mage.Tests/src/test/java/org/mage/test/cards/abilities/enters/BloodMoonTest.java": "a6a4f85429a70392e44d156ee92ea193561f228cc38c07d25633d1f3e8a8d23b",
+        "Mage.Tests/src/test/java/org/mage/test/cards/conditional/twofaced/TwoFacedLandAllowedTest.java": "17ac127732fd34f61c7695c7c95b8dafb99af0cd14c1d55fbd0a98b545fb5b34",
+        "Mage.Tests/src/test/java/org/mage/test/cards/triggers/ReturnToHandEffectsTest.java": "16d3c7d009a9945706cf08d24b4ab2733fbe1f048ff28957a907342d758f4c60",
+        "Mage/src/main/java/mage/abilities/effects/common/TapSourceUnlessPaysEffect.java": "b7552cdecc20c75a2b82111cfa50f8af64ebd3b108dc8a71c7f7e5e3bc59bfc8",
+        "Mage/src/main/java/mage/target/common/TargetSpellOrPermanent.java": "f4fde3baee915c47ef06d6b71eb32c64243958f8c65497765fe6e0bed068f807"
+      },
+      "project_head": "f00c30ae653516b7f37a4a7f56460d409b32f7a5",
+      "project_tree": "184b674e9cd991999314ca4e111c70bb7f38714a",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "runner_sha256": "95c94eeb08fe56148300ac97dcf540bc5af488746ac3830bd3e3a137c7bcd463",
+      "selector": "MagicAiSinkIntoStuporTest,TwoFacedLandAllowedTest,ReturnToHandEffectsTest#testZendikonPathwayBottom,BloodMoonTest#testBloodMoonDoesNotPreventETBReplacementEffects",
+      "source_check_sha256": "2acaba7cae1a8d22082d5f25328406e7c96a905e36fd2ea68846d3b828705a09",
+      "xml_reports": {
+        "org.mage.test.cards.abilities.enters.BloodMoonTest": {
+          "errors": 0,
+          "failures": 0,
+          "file": "TEST-org.mage.test.cards.abilities.enters.BloodMoonTest.xml",
+          "original_methods": [
+            "testBloodMoonDoesNotPreventETBReplacementEffects"
+          ],
+          "sha256": "960fa8646a4f1b1e39f4be2251b446df4fed630bf07c11dade164db265ab4856",
+          "skipped": 0,
+          "tests": 1
+        },
+        "org.mage.test.cards.conditional.twofaced.TwoFacedLandAllowedTest": {
+          "errors": 0,
+          "failures": 0,
+          "file": "TEST-org.mage.test.cards.conditional.twofaced.TwoFacedLandAllowedTest.xml",
+          "original_methods": [
+            "testModalAllowed",
+            "testTransformingNotAllowed",
+            "testTransformingFront",
+            "testActivateTransformationAllowed"
+          ],
+          "sha256": "409fd5387d94ffb90e98a84bd2a9cf45f46e518ff3344714a65b6c0d89d90242",
+          "skipped": 0,
+          "tests": 4
+        },
+        "org.mage.test.cards.triggers.ReturnToHandEffectsTest": {
+          "errors": 0,
+          "failures": 0,
+          "file": "TEST-org.mage.test.cards.triggers.ReturnToHandEffectsTest.xml",
+          "original_methods": [
+            "testZendikonPathwayBottom"
+          ],
+          "sha256": "5d21548d3d4c9c32a4e05aa0e920125d1fe2b76f2cddb70dcce4379a25e27385",
+          "skipped": 0,
+          "tests": 1
+        },
+        "org.mage.test.magicai.MagicAiSinkIntoStuporTest": {
+          "errors": 0,
+          "failures": 0,
+          "file": "TEST-org.mage.test.magicai.MagicAiSinkIntoStuporTest.xml",
+          "original_methods": [],
+          "sha256": "c78ea5bbcfa45be2f9b4bc4cea2d1ed448fefa492de8eb883e1b11a5dedb93f2",
+          "skipped": 0,
+          "tests": 16
+        }
+      }
+    }
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "d7f40f5cc367eb1005fb4693ed11f026987f89af5300ef8c26b1795d483ade62",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/5358b87a-1a29-426d-b165-40c97da2c14d"
+  },
+  "prior_attempts": {
+    "forge": "All 18 tests passed; the evidence wrapper needed to recognize the combined TestNG XML file.",
+    "forge-attempt-1": "Authored adapter used a List method unavailable in Forge\u2019s Java release level.",
+    "historical-final.log and c03-linked.log": "The fresh worktree needed read-only links to primary checkout artifacts.",
+    "rust.log through rust-third.log": "The test assertions were corrected to use the staged priority menu and Veil\u2019s per-player prevention flag.",
+    "xmage-attempt-1 and xmage-attempt-2": "Authored adapter used language or file APIs unavailable under XMage\u2019s Java 8 target.",
+    "xmage-attempt-3": "The adapter expected an uppercase pay prefix. Its replacement callback also exposed the retained Blood Moon rules difference."
+  },
+  "project_inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "Cargo.toml": "df706dadda9738d0d886d6a3e609bd9ffd8223a53f879a7be615f014a7c79dc2",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "docs/TEST_FOCUS_POLICY.md": "6cf3d0780991f04245a79d79ffa92f09088e029f62f7121d95fa2ada1cd68d15",
+    "fixtures/sink-into-stupor/windows.json": "70a4604e42be0b197a0bd94cb48d3dcffa512079945021c4b765213d803ae73f",
+    "tools/sink-into-stupor/run-native.sh": "929fdab017f76ba958294fba7566fdff277265095140b5bffee24dd848ca2add"
+  },
+  "qualification_granted": false,
+  "regression_checks": {
+    "a01_generated_block_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+    "c03_generated_files": 846,
+    "frozen_pool_verified": true,
+    "historical_runtime_inputs_verified": 94,
+    "python_tests": 46
+  },
+  "remaining_gates": [
+    "R01 disposition of the Blood Moon difference against pinned XMage.",
+    "Independent whole-card review and remaining shared mechanics.",
+    "Live desktop and assistive-technology acceptance.",
+    "Production deck admission.",
+    "A01 full-roster matches, sideboarding, worker parity and resumable trace equivalence."
+  ]
+}

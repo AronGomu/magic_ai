@@ -1,0 +1,691 @@
+{
+  "agreement_count": 30,
+  "fixture_sha256": "70a4604e42be0b197a0bd94cb48d3dcffa512079945021c4b765213d803ae73f",
+  "qualification_granted": false,
+  "unresolved": [
+    "land-blood-moon-One/xmage",
+    "land-blood-moon-Two/xmage"
+  ],
+  "windows": {
+    "land-blood-moon-One": {
+      "differences": {
+        "xmage": {
+          "choice": {
+            "amount": 3,
+            "life_before": 20,
+            "stack_size": 0
+          },
+          "entered": {
+            "land_plays": 1,
+            "life": 20,
+            "mana": null,
+            "mana_value": 0,
+            "name": "Soporific Springs",
+            "stack_size": 0,
+            "tapped": true
+          }
+        }
+      },
+      "inputs_sha256": {
+        "forge": "1811cded97d2974afd4818da9fa651ad8f65d6f75893bcc40c9de27a2280b12e",
+        "rust": "37a53cb54abaf9637db0f57f400de17933f9e99449f7958c4c6dd95964165c07",
+        "xmage": "f0218270f185ed5ccfe15374bc1f03c097a17256a7e035d7b7b3f43797df311e"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": false
+      },
+      "rust": {
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "life": 20,
+          "mana": "Red",
+          "mana_value": 0,
+          "name": "Soporific Springs",
+          "stack_size": 0,
+          "tapped": false
+        }
+      }
+    },
+    "land-blood-moon-Two": {
+      "differences": {
+        "xmage": {
+          "choice": {
+            "amount": 3,
+            "life_before": 20,
+            "stack_size": 0
+          },
+          "entered": {
+            "land_plays": 1,
+            "life": 20,
+            "mana": null,
+            "mana_value": 0,
+            "name": "Soporific Springs",
+            "stack_size": 0,
+            "tapped": true
+          }
+        }
+      },
+      "inputs_sha256": {
+        "forge": "1811cded97d2974afd4818da9fa651ad8f65d6f75893bcc40c9de27a2280b12e",
+        "rust": "37a53cb54abaf9637db0f57f400de17933f9e99449f7958c4c6dd95964165c07",
+        "xmage": "f0218270f185ed5ccfe15374bc1f03c097a17256a7e035d7b7b3f43797df311e"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": false
+      },
+      "rust": {
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "life": 20,
+          "mana": "Red",
+          "mana_value": 0,
+          "name": "Soporific Springs",
+          "stack_size": 0,
+          "tapped": false
+        }
+      }
+    },
+    "land-decline-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "5bf79759caa9241d62b07b9bd58b22d0802f9474972ea7f2dc0c983397a283fc",
+        "rust": "f6b5557d12e2bafb81256bb8d36ff675147ecbfb060fb5058c015f2a718c6134",
+        "xmage": "f0218270f185ed5ccfe15374bc1f03c097a17256a7e035d7b7b3f43797df311e"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "choice": {
+          "amount": 3,
+          "life_before": 20,
+          "stack_size": 0
+        },
+        "entered": {
+          "land_plays": 1,
+          "life": 20,
+          "mana": null,
+          "mana_value": 0,
+          "name": "Soporific Springs",
+          "stack_size": 0,
+          "tapped": true
+        }
+      }
+    },
+    "land-decline-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "5bf79759caa9241d62b07b9bd58b22d0802f9474972ea7f2dc0c983397a283fc",
+        "rust": "f6b5557d12e2bafb81256bb8d36ff675147ecbfb060fb5058c015f2a718c6134",
+        "xmage": "f0218270f185ed5ccfe15374bc1f03c097a17256a7e035d7b7b3f43797df311e"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "choice": {
+          "amount": 3,
+          "life_before": 20,
+          "stack_size": 0
+        },
+        "entered": {
+          "land_plays": 1,
+          "life": 20,
+          "mana": null,
+          "mana_value": 0,
+          "name": "Soporific Springs",
+          "stack_size": 0,
+          "tapped": true
+        }
+      }
+    },
+    "land-pay-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "0ef3ad1acd4c3aa19e6c2b26c9ca7a397b2088c518de215a7d05d8f8fb14f9e6",
+        "rust": "c7c156b3a757b739f57ad55ca149e3ec2c42c25e70b627af387363e59c794e50",
+        "xmage": "d9c650e08ec35ed6223bc585fec3bd6d42646e4bca871c8a5266fbde8401948b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "choice": {
+          "amount": 3,
+          "life_before": 20,
+          "stack_size": 0
+        },
+        "entered": {
+          "land_plays": 1,
+          "life": 17,
+          "mana": "Blue",
+          "mana_value": 0,
+          "name": "Soporific Springs",
+          "stack_size": 0,
+          "tapped": false
+        }
+      }
+    },
+    "land-pay-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "0ef3ad1acd4c3aa19e6c2b26c9ca7a397b2088c518de215a7d05d8f8fb14f9e6",
+        "rust": "c7c156b3a757b739f57ad55ca149e3ec2c42c25e70b627af387363e59c794e50",
+        "xmage": "d9c650e08ec35ed6223bc585fec3bd6d42646e4bca871c8a5266fbde8401948b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "choice": {
+          "amount": 3,
+          "life_before": 20,
+          "stack_size": 0
+        },
+        "entered": {
+          "land_plays": 1,
+          "life": 17,
+          "mana": "Blue",
+          "mana_value": 0,
+          "name": "Soporific Springs",
+          "stack_size": 0,
+          "tapped": false
+        }
+      }
+    },
+    "land-unaffordable-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "8692adbc8077661154fe1c16c0a7c03e809e658fce4410041b01bef111db2b3f",
+        "rust": "e4fd37dcb62afa848054ee3aa5491494905e0b597ae8752c6ab7da68de5b8bfb",
+        "xmage": "ea11dc2e920de25c1eeecb4e991d19b62eea83d43d8d3789397ce7cadd871864"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "life": 2,
+          "mana": null,
+          "mana_value": 0,
+          "name": "Soporific Springs",
+          "stack_size": 0,
+          "tapped": true
+        }
+      }
+    },
+    "land-unaffordable-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "8692adbc8077661154fe1c16c0a7c03e809e658fce4410041b01bef111db2b3f",
+        "rust": "e4fd37dcb62afa848054ee3aa5491494905e0b597ae8752c6ab7da68de5b8bfb",
+        "xmage": "ea11dc2e920de25c1eeecb4e991d19b62eea83d43d8d3789397ce7cadd871864"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "choice": null,
+        "entered": {
+          "land_plays": 1,
+          "life": 2,
+          "mana": null,
+          "mana_value": 0,
+          "name": "Soporific Springs",
+          "stack_size": 0,
+          "tapped": true
+        }
+      }
+    },
+    "return-copy-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b770e60d3ff1c2e206b5e0470d57cd5b6cf285630c8a5ff90731990c59bf43f2",
+        "rust": "1287c9486a954e864dccbea4c1818482b8b0f8d812e93a1216e5634b774164a3",
+        "xmage": "b770e60d3ff1c2e206b5e0470d57cd5b6cf285630c8a5ff90731990c59bf43f2"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced": {
+          "mana_value": 3,
+          "stack_size": 3,
+          "tapped_islands": 3,
+          "target": "Lightning Bolt",
+          "target_copy": true
+        },
+        "resolved": {
+          "actor_graveyard": [
+            "Sink into Stupor"
+          ],
+          "actor_hand": [],
+          "life": [
+            20,
+            20
+          ],
+          "opponent_graveyard": [
+            "Twincast"
+          ],
+          "opponent_hand": [],
+          "stack_size": 1,
+          "target_on_battlefield": false
+        },
+        "settled": {
+          "actor_graveyard": [
+            "Sink into Stupor"
+          ],
+          "actor_hand": [],
+          "life": [
+            17,
+            20
+          ],
+          "opponent_graveyard": [
+            "Lightning Bolt",
+            "Twincast"
+          ],
+          "opponent_hand": [],
+          "stack_size": 0,
+          "target_on_battlefield": false
+        }
+      }
+    },
+    "return-copy-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b770e60d3ff1c2e206b5e0470d57cd5b6cf285630c8a5ff90731990c59bf43f2",
+        "rust": "1287c9486a954e864dccbea4c1818482b8b0f8d812e93a1216e5634b774164a3",
+        "xmage": "b770e60d3ff1c2e206b5e0470d57cd5b6cf285630c8a5ff90731990c59bf43f2"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced": {
+          "mana_value": 3,
+          "stack_size": 3,
+          "tapped_islands": 3,
+          "target": "Lightning Bolt",
+          "target_copy": true
+        },
+        "resolved": {
+          "actor_graveyard": [
+            "Sink into Stupor"
+          ],
+          "actor_hand": [],
+          "life": [
+            20,
+            20
+          ],
+          "opponent_graveyard": [
+            "Twincast"
+          ],
+          "opponent_hand": [],
+          "stack_size": 1,
+          "target_on_battlefield": false
+        },
+        "settled": {
+          "actor_graveyard": [
+            "Sink into Stupor"
+          ],
+          "actor_hand": [],
+          "life": [
+            17,
+            20
+          ],
+          "opponent_graveyard": [
+            "Lightning Bolt",
+            "Twincast"
+          ],
+          "opponent_hand": [],
+          "stack_size": 0,
+          "target_on_battlefield": false
+        }
+      }
+    },
+    "return-owned-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "5354d5c8cd8feaf4eef3c5dbd33d48ea789bb84c3678139cd3f75643c9e93795",
+        "rust": "24dcb4b564f4a1e09f13bcf536e0185d26a851ce4fb099cb124987f3dbe86110",
+        "xmage": "5354d5c8cd8feaf4eef3c5dbd33d48ea789bb84c3678139cd3f75643c9e93795"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced": {
+          "mana_value": 3,
+          "stack_size": 1,
+          "tapped_islands": 3,
+          "target": "Grizzly Bears",
+          "target_copy": false
+        },
+        "resolved": {
+          "actor_graveyard": [
+            "Sink into Stupor"
+          ],
+          "actor_hand": [
+            "Grizzly Bears"
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "opponent_graveyard": [
+            "Invoke the Winds"
+          ],
+          "opponent_hand": [],
+          "stack_size": 0,
+          "target_on_battlefield": false
+        },
+        "settled": {
+          "actor_graveyard": [
+            "Sink into Stupor"
+          ],
+          "actor_hand": [
+            "Grizzly Bears"
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "opponent_graveyard": [
+            "Invoke the Winds"
+          ],
+          "opponent_hand": [],
+          "stack_size": 0,
+          "target_on_battlefield": false
+        }
+      }
+    },
+    "return-owned-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "5354d5c8cd8feaf4eef3c5dbd33d48ea789bb84c3678139cd3f75643c9e93795",
+        "rust": "24dcb4b564f4a1e09f13bcf536e0185d26a851ce4fb099cb124987f3dbe86110",
+        "xmage": "5354d5c8cd8feaf4eef3c5dbd33d48ea789bb84c3678139cd3f75643c9e93795"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced": {
+          "mana_value": 3,
+          "stack_size": 1,
+          "tapped_islands": 3,
+          "target": "Grizzly Bears",
+          "target_copy": false
+        },
+        "resolved": {
+          "actor_graveyard": [
+            "Sink into Stupor"
+          ],
+          "actor_hand": [
+            "Grizzly Bears"
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "opponent_graveyard": [
+            "Invoke the Winds"
+          ],
+          "opponent_hand": [],
+          "stack_size": 0,
+          "target_on_battlefield": false
+        },
+        "settled": {
+          "actor_graveyard": [
+            "Sink into Stupor"
+          ],
+          "actor_hand": [
+            "Grizzly Bears"
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "opponent_graveyard": [
+            "Invoke the Winds"
+          ],
+          "opponent_hand": [],
+          "stack_size": 0,
+          "target_on_battlefield": false
+        }
+      }
+    },
+    "return-spell-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b73efddba8f2ff17fc79aa919cc5e39a77b0b799aa2d125b75af7b259660013e",
+        "rust": "c6d2278fd502de0f135c810130f2b2395d17f474ab9da690bcdb28de04800766",
+        "xmage": "b73efddba8f2ff17fc79aa919cc5e39a77b0b799aa2d125b75af7b259660013e"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced": {
+          "mana_value": 3,
+          "stack_size": 2,
+          "tapped_islands": 3,
+          "target": "Sink into Stupor",
+          "target_copy": false
+        },
+        "resolved": {
+          "actor_graveyard": [
+            "Sink into Stupor"
+          ],
+          "actor_hand": [],
+          "life": [
+            20,
+            20
+          ],
+          "opponent_graveyard": [],
+          "opponent_hand": [
+            "Sink into Stupor"
+          ],
+          "stack_size": 0,
+          "target_on_battlefield": false
+        },
+        "settled": {
+          "actor_graveyard": [
+            "Sink into Stupor"
+          ],
+          "actor_hand": [],
+          "life": [
+            20,
+            20
+          ],
+          "opponent_graveyard": [],
+          "opponent_hand": [
+            "Sink into Stupor"
+          ],
+          "stack_size": 0,
+          "target_on_battlefield": false
+        }
+      }
+    },
+    "return-spell-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b73efddba8f2ff17fc79aa919cc5e39a77b0b799aa2d125b75af7b259660013e",
+        "rust": "c6d2278fd502de0f135c810130f2b2395d17f474ab9da690bcdb28de04800766",
+        "xmage": "b73efddba8f2ff17fc79aa919cc5e39a77b0b799aa2d125b75af7b259660013e"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced": {
+          "mana_value": 3,
+          "stack_size": 2,
+          "tapped_islands": 3,
+          "target": "Sink into Stupor",
+          "target_copy": false
+        },
+        "resolved": {
+          "actor_graveyard": [
+            "Sink into Stupor"
+          ],
+          "actor_hand": [],
+          "life": [
+            20,
+            20
+          ],
+          "opponent_graveyard": [],
+          "opponent_hand": [
+            "Sink into Stupor"
+          ],
+          "stack_size": 0,
+          "target_on_battlefield": false
+        },
+        "settled": {
+          "actor_graveyard": [
+            "Sink into Stupor"
+          ],
+          "actor_hand": [],
+          "life": [
+            20,
+            20
+          ],
+          "opponent_graveyard": [],
+          "opponent_hand": [
+            "Sink into Stupor"
+          ],
+          "stack_size": 0,
+          "target_on_battlefield": false
+        }
+      }
+    },
+    "target-departs-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "7e0fe95fac1723cecaf02b6ffe9c06d06867bfb3fd6c5ae6d47071d9a9334136",
+        "rust": "3df08d0d910536e3a447064dcfa15f3a5588208bc23f194f76514f292961a7cd",
+        "xmage": "7e0fe95fac1723cecaf02b6ffe9c06d06867bfb3fd6c5ae6d47071d9a9334136"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced": {
+          "mana_value": 3,
+          "stack_size": 1,
+          "tapped_islands": 3,
+          "target": "Grizzly Bears",
+          "target_copy": false
+        },
+        "resolved": {
+          "actor_graveyard": [
+            "Sink into Stupor"
+          ],
+          "actor_hand": [],
+          "life": [
+            20,
+            20
+          ],
+          "opponent_graveyard": [
+            "Grizzly Bears",
+            "Lightning Bolt"
+          ],
+          "opponent_hand": [],
+          "stack_size": 0,
+          "target_on_battlefield": false
+        },
+        "settled": {
+          "actor_graveyard": [
+            "Sink into Stupor"
+          ],
+          "actor_hand": [],
+          "life": [
+            20,
+            20
+          ],
+          "opponent_graveyard": [
+            "Grizzly Bears",
+            "Lightning Bolt"
+          ],
+          "opponent_hand": [],
+          "stack_size": 0,
+          "target_on_battlefield": false
+        }
+      }
+    },
+    "target-departs-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "7e0fe95fac1723cecaf02b6ffe9c06d06867bfb3fd6c5ae6d47071d9a9334136",
+        "rust": "3df08d0d910536e3a447064dcfa15f3a5588208bc23f194f76514f292961a7cd",
+        "xmage": "7e0fe95fac1723cecaf02b6ffe9c06d06867bfb3fd6c5ae6d47071d9a9334136"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced": {
+          "mana_value": 3,
+          "stack_size": 1,
+          "tapped_islands": 3,
+          "target": "Grizzly Bears",
+          "target_copy": false
+        },
+        "resolved": {
+          "actor_graveyard": [
+            "Sink into Stupor"
+          ],
+          "actor_hand": [],
+          "life": [
+            20,
+            20
+          ],
+          "opponent_graveyard": [
+            "Grizzly Bears",
+            "Lightning Bolt"
+          ],
+          "opponent_hand": [],
+          "stack_size": 0,
+          "target_on_battlefield": false
+        },
+        "settled": {
+          "actor_graveyard": [
+            "Sink into Stupor"
+          ],
+          "actor_hand": [],
+          "life": [
+            20,
+            20
+          ],
+          "opponent_graveyard": [
+            "Grizzly Bears",
+            "Lightning Bolt"
+          ],
+          "opponent_hand": [],
+          "stack_size": 0,
+          "target_on_battlefield": false
+        }
+      }
+    }
+  }
+}
