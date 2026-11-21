@@ -63,6 +63,12 @@ The controlled registry includes Fire Magic with staged tier selection,
 simultaneous creature damage, paired-seat replay, and pinned Forge and
 XMage comparisons. [Fire Magic validation receipt](../../docs/coverage/c03/fire-magic/REPORT.md)
 
+The controlled registry includes Snow-Covered Mountain with Basic and Snow
+supertypes, intrinsic red mana, and paired-seat play and fetch replay. The
+historical sole-gap variant now has all its registry definitions. Whole-card
+and deck admission gates remain open.
+[Snow-Covered Mountain validation receipt](../../docs/coverage/c03/snow-covered-mountain/REPORT.md)
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 
