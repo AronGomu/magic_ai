@@ -1,0 +1,1330 @@
+{
+  "agreement_count": 24,
+  "fixture_sha256": "11676321eac95c43c858cb21d7128806270909d636a333cbde648890130a9090",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "all-targets-illegal-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "d2be7ff04812a0fb01fb82b79f307a9b94290a49771b3ed895e2a2033431005e",
+        "rust": "d5341a6367388fd1e8d5eda26f42dc44a3577da4645e8a4793f209303e84c53a",
+        "xmage": "1ec7707110c87e8c4b55f04928b1caebdfef93d9d8cbf592c51d0ceb1e9b5020"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_cleanup": null,
+        "after_exile": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder",
+              "Tormod's Crypt"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": false,
+          "stack_size": 0
+        },
+        "crew_announcement": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder",
+              "Tormod's Crypt"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": true,
+          "stack_size": 1
+        },
+        "exile_announcement": {
+          "state": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Preordain"
+              ],
+              [
+                "Ornithopter",
+                "Ponder"
+              ]
+            ],
+            "hearse": {
+              "artifact": true,
+              "creature": false,
+              "stats": null,
+              "tapped": true,
+              "vehicle": true
+            },
+            "pilot_tapped": false,
+            "stack_size": 1
+          },
+          "targets": [
+            "Ornithopter",
+            "Ponder"
+          ]
+        },
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder",
+              "Tormod's Crypt"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain",
+              "Unlicensed Hearse"
+            ],
+            []
+          ],
+          "hearse": null,
+          "pilot_tapped": true,
+          "stack_size": 0
+        }
+      }
+    },
+    "all-targets-illegal-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "d2be7ff04812a0fb01fb82b79f307a9b94290a49771b3ed895e2a2033431005e",
+        "rust": "d5341a6367388fd1e8d5eda26f42dc44a3577da4645e8a4793f209303e84c53a",
+        "xmage": "1ec7707110c87e8c4b55f04928b1caebdfef93d9d8cbf592c51d0ceb1e9b5020"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_cleanup": null,
+        "after_exile": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder",
+              "Tormod's Crypt"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": false,
+          "stack_size": 0
+        },
+        "crew_announcement": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder",
+              "Tormod's Crypt"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": true,
+          "stack_size": 1
+        },
+        "exile_announcement": {
+          "state": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Preordain"
+              ],
+              [
+                "Ornithopter",
+                "Ponder"
+              ]
+            ],
+            "hearse": {
+              "artifact": true,
+              "creature": false,
+              "stats": null,
+              "tapped": true,
+              "vehicle": true
+            },
+            "pilot_tapped": false,
+            "stack_size": 1
+          },
+          "targets": [
+            "Ornithopter",
+            "Ponder"
+          ]
+        },
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder",
+              "Tormod's Crypt"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain",
+              "Unlicensed Hearse"
+            ],
+            []
+          ],
+          "hearse": null,
+          "pilot_tapped": true,
+          "stack_size": 0
+        }
+      }
+    },
+    "one-from-own-graveyard-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "57fed01c57063916eec28cd6e370d13e100f681dfd6fd332e32cc86933f82714",
+        "rust": "126ab9757d93f097b130ce0da9747054c5233fad07b147a31920f47627796058",
+        "xmage": "8e057e2775045c752248201a5e6e52490e17ebbca1a2919c3bd2253a29cb417d"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_cleanup": null,
+        "after_exile": {
+          "exile": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": false,
+          "stack_size": 0
+        },
+        "crew_announcement": {
+          "exile": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": true,
+          "stack_size": 1
+        },
+        "exile_announcement": {
+          "state": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Preordain"
+              ],
+              [
+                "Ornithopter",
+                "Ponder"
+              ]
+            ],
+            "hearse": {
+              "artifact": true,
+              "creature": false,
+              "stats": null,
+              "tapped": true,
+              "vehicle": true
+            },
+            "pilot_tapped": false,
+            "stack_size": 1
+          },
+          "targets": [
+            "Preordain"
+          ]
+        },
+        "final": {
+          "exile": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": true,
+            "stats": [
+              1,
+              1
+            ],
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": true,
+          "stack_size": 0
+        }
+      }
+    },
+    "one-from-own-graveyard-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "57fed01c57063916eec28cd6e370d13e100f681dfd6fd332e32cc86933f82714",
+        "rust": "126ab9757d93f097b130ce0da9747054c5233fad07b147a31920f47627796058",
+        "xmage": "8e057e2775045c752248201a5e6e52490e17ebbca1a2919c3bd2253a29cb417d"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_cleanup": null,
+        "after_exile": {
+          "exile": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": false,
+          "stack_size": 0
+        },
+        "crew_announcement": {
+          "exile": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": true,
+          "stack_size": 1
+        },
+        "exile_announcement": {
+          "state": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Preordain"
+              ],
+              [
+                "Ornithopter",
+                "Ponder"
+              ]
+            ],
+            "hearse": {
+              "artifact": true,
+              "creature": false,
+              "stats": null,
+              "tapped": true,
+              "vehicle": true
+            },
+            "pilot_tapped": false,
+            "stack_size": 1
+          },
+          "targets": [
+            "Preordain"
+          ]
+        },
+        "final": {
+          "exile": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": true,
+            "stats": [
+              1,
+              1
+            ],
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": true,
+          "stack_size": 0
+        }
+      }
+    },
+    "only-the-surviving-target-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "64a778537c9b9576c2e4745616c98939402df3be60fef15dd45dd1e440e1b6bd",
+        "rust": "9d2403c61a5d787f070540a5df808450ad0b6bec0b1d92a76626a757f12a9a22",
+        "xmage": "83ed24a3a1d7a5a1fea23efdc82391af351d39f0b61d66d882e90f6219463171"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_cleanup": null,
+        "after_exile": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": false,
+          "stack_size": 0
+        },
+        "crew_announcement": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": true,
+          "stack_size": 1
+        },
+        "exile_announcement": {
+          "state": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Preordain"
+              ],
+              [
+                "Ornithopter",
+                "Ponder"
+              ]
+            ],
+            "hearse": {
+              "artifact": true,
+              "creature": false,
+              "stats": null,
+              "tapped": true,
+              "vehicle": true
+            },
+            "pilot_tapped": false,
+            "stack_size": 1
+          },
+          "targets": [
+            "Ornithopter",
+            "Ponder"
+          ]
+        },
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": true,
+            "stats": [
+              1,
+              1
+            ],
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": true,
+          "stack_size": 0
+        }
+      }
+    },
+    "only-the-surviving-target-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "64a778537c9b9576c2e4745616c98939402df3be60fef15dd45dd1e440e1b6bd",
+        "rust": "9d2403c61a5d787f070540a5df808450ad0b6bec0b1d92a76626a757f12a9a22",
+        "xmage": "83ed24a3a1d7a5a1fea23efdc82391af351d39f0b61d66d882e90f6219463171"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_cleanup": null,
+        "after_exile": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": false,
+          "stack_size": 0
+        },
+        "crew_announcement": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": true,
+          "stack_size": 1
+        },
+        "exile_announcement": {
+          "state": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Preordain"
+              ],
+              [
+                "Ornithopter",
+                "Ponder"
+              ]
+            ],
+            "hearse": {
+              "artifact": true,
+              "creature": false,
+              "stats": null,
+              "tapped": true,
+              "vehicle": true
+            },
+            "pilot_tapped": false,
+            "stack_size": 1
+          },
+          "targets": [
+            "Ornithopter",
+            "Ponder"
+          ]
+        },
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": true,
+            "stats": [
+              1,
+              1
+            ],
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": true,
+          "stack_size": 0
+        }
+      }
+    },
+    "source-leaves-before-resolution-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b33e4aeeb9237d47d93d09226714c50db490707b2fb6904ea4faade0cf24f509",
+        "rust": "ae3a32a5fd1671035924f34147bef999a8073214dc69c0792d30286dded64781",
+        "xmage": "27a58950c35aa6bc7d6bb85965bd70837b1bf93eec6b3fc228e6573a906c3afd"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_cleanup": null,
+        "after_exile": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain",
+              "Unlicensed Hearse"
+            ],
+            [
+              "Disenchant"
+            ]
+          ],
+          "hearse": null,
+          "pilot_tapped": false,
+          "stack_size": 0
+        },
+        "crew_announcement": null,
+        "exile_announcement": {
+          "state": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Preordain"
+              ],
+              [
+                "Ornithopter",
+                "Ponder"
+              ]
+            ],
+            "hearse": {
+              "artifact": true,
+              "creature": false,
+              "stats": null,
+              "tapped": true,
+              "vehicle": true
+            },
+            "pilot_tapped": false,
+            "stack_size": 1
+          },
+          "targets": [
+            "Ornithopter",
+            "Ponder"
+          ]
+        },
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain",
+              "Unlicensed Hearse"
+            ],
+            [
+              "Disenchant"
+            ]
+          ],
+          "hearse": null,
+          "pilot_tapped": false,
+          "stack_size": 0
+        }
+      }
+    },
+    "source-leaves-before-resolution-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b33e4aeeb9237d47d93d09226714c50db490707b2fb6904ea4faade0cf24f509",
+        "rust": "ae3a32a5fd1671035924f34147bef999a8073214dc69c0792d30286dded64781",
+        "xmage": "27a58950c35aa6bc7d6bb85965bd70837b1bf93eec6b3fc228e6573a906c3afd"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_cleanup": null,
+        "after_exile": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain",
+              "Unlicensed Hearse"
+            ],
+            [
+              "Disenchant"
+            ]
+          ],
+          "hearse": null,
+          "pilot_tapped": false,
+          "stack_size": 0
+        },
+        "crew_announcement": null,
+        "exile_announcement": {
+          "state": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Preordain"
+              ],
+              [
+                "Ornithopter",
+                "Ponder"
+              ]
+            ],
+            "hearse": {
+              "artifact": true,
+              "creature": false,
+              "stats": null,
+              "tapped": true,
+              "vehicle": true
+            },
+            "pilot_tapped": false,
+            "stack_size": 1
+          },
+          "targets": [
+            "Ornithopter",
+            "Ponder"
+          ]
+        },
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain",
+              "Unlicensed Hearse"
+            ],
+            [
+              "Disenchant"
+            ]
+          ],
+          "hearse": null,
+          "pilot_tapped": false,
+          "stack_size": 0
+        }
+      }
+    },
+    "two-from-one-graveyard-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b0a3ef90c5e2dd4d49745c861252f545246f41124993ea700552ea1685221c3c",
+        "rust": "5caad423815b2f10df9ba572056d5712c4359c347e5d8f48d21785c58880d164",
+        "xmage": "0b2fb01d8e6b5813772ff746db8ee7ae2ffe0e0186fd5fd9ea0136754094f95c"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_cleanup": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": true,
+          "stack_size": 0
+        },
+        "after_exile": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": false,
+          "stack_size": 0
+        },
+        "crew_announcement": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": true,
+          "stack_size": 1
+        },
+        "exile_announcement": {
+          "state": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Preordain"
+              ],
+              [
+                "Ornithopter",
+                "Ponder"
+              ]
+            ],
+            "hearse": {
+              "artifact": true,
+              "creature": false,
+              "stats": null,
+              "tapped": true,
+              "vehicle": true
+            },
+            "pilot_tapped": false,
+            "stack_size": 1
+          },
+          "targets": [
+            "Ornithopter",
+            "Ponder"
+          ]
+        },
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": true,
+            "stats": [
+              2,
+              2
+            ],
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": true,
+          "stack_size": 0
+        }
+      }
+    },
+    "two-from-one-graveyard-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b0a3ef90c5e2dd4d49745c861252f545246f41124993ea700552ea1685221c3c",
+        "rust": "5caad423815b2f10df9ba572056d5712c4359c347e5d8f48d21785c58880d164",
+        "xmage": "0b2fb01d8e6b5813772ff746db8ee7ae2ffe0e0186fd5fd9ea0136754094f95c"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_cleanup": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": true,
+          "stack_size": 0
+        },
+        "after_exile": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": false,
+          "stack_size": 0
+        },
+        "crew_announcement": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": true,
+          "stack_size": 1
+        },
+        "exile_announcement": {
+          "state": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Preordain"
+              ],
+              [
+                "Ornithopter",
+                "Ponder"
+              ]
+            ],
+            "hearse": {
+              "artifact": true,
+              "creature": false,
+              "stats": null,
+              "tapped": true,
+              "vehicle": true
+            },
+            "pilot_tapped": false,
+            "stack_size": 1
+          },
+          "targets": [
+            "Ornithopter",
+            "Ponder"
+          ]
+        },
+        "final": {
+          "exile": [
+            [],
+            [
+              "Ornithopter",
+              "Ponder"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": true,
+            "stats": [
+              2,
+              2
+            ],
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": true,
+          "stack_size": 0
+        }
+      }
+    },
+    "zero-targets-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "3856262b9c3ae4ffb42784eaca4b54145c5efe9986f6bf5041de1b94820cb1be",
+        "rust": "610d4a7ea62bd76505703915580a3564ebbb71d31fd6bf3c9fc9f990d55dfe9b",
+        "xmage": "f32b48b8dff33bc8d976b3110a27c78052be01a507994a25b91079d707313d26"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_cleanup": null,
+        "after_exile": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": false,
+          "stack_size": 0
+        },
+        "crew_announcement": null,
+        "exile_announcement": {
+          "state": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hearse": {
+              "artifact": true,
+              "creature": false,
+              "stats": null,
+              "tapped": true,
+              "vehicle": true
+            },
+            "pilot_tapped": false,
+            "stack_size": 1
+          },
+          "targets": []
+        },
+        "final": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": false,
+          "stack_size": 0
+        }
+      }
+    },
+    "zero-targets-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "3856262b9c3ae4ffb42784eaca4b54145c5efe9986f6bf5041de1b94820cb1be",
+        "rust": "610d4a7ea62bd76505703915580a3564ebbb71d31fd6bf3c9fc9f990d55dfe9b",
+        "xmage": "f32b48b8dff33bc8d976b3110a27c78052be01a507994a25b91079d707313d26"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_cleanup": null,
+        "after_exile": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": false,
+          "stack_size": 0
+        },
+        "crew_announcement": null,
+        "exile_announcement": {
+          "state": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hearse": {
+              "artifact": true,
+              "creature": false,
+              "stats": null,
+              "tapped": true,
+              "vehicle": true
+            },
+            "pilot_tapped": false,
+            "stack_size": 1
+          },
+          "targets": []
+        },
+        "final": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hearse": {
+            "artifact": true,
+            "creature": false,
+            "stats": null,
+            "tapped": true,
+            "vehicle": true
+          },
+          "pilot_tapped": false,
+          "stack_size": 0
+        }
+      }
+    }
+  }
+}

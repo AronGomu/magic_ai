@@ -21,5 +21,10 @@ The recovered validation evidence includes the passing XMage suite, repeated
 Rust projections and recordings, and the earlier failed checks.
 [Recovered evidence](../../../../artifacts/hearse-recovered-65ikeH)
 
-Forge comparison, independent whole-card review, live desktop acceptance,
-production admission, and A01 campaign qualification remain open.
+The Forge rerun passed. The comparison matched Rust against pinned Forge
+and XMage for all 24 comparisons across 12 authored windows.
+[Exact comparison](comparison.json) ·
+[Forge adapter log](../../../../artifacts/hearse-recovered-65ikeH/forge-retry/adapter.log)
+
+Independent whole-card review, live desktop acceptance, production admission,
+and A01 campaign qualification remain open.
