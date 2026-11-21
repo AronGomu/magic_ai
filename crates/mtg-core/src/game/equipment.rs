@@ -169,7 +169,7 @@ mod tests {
                     keywords: [Keyword::Haste, Keyword::Trample].into(),
                     cast_triggers: vec![CastTrigger {
                         filter: CastFilter::SecondSpell,
-                        ability: TriggeredAbility {
+                        ability: CastAbility::Instructions {
                             instructions: vec![Instruction::CreateToken {
                                 token: "token".into(),
                                 may_attach_source: true,
@@ -198,7 +198,7 @@ mod tests {
                         enter_triggers: vec![],
                         cast_triggers: vec![CastTrigger {
                             filter: CastFilter::NoncreatureSpell,
-                            ability: TriggeredAbility {
+                            ability: CastAbility::Instructions {
                                 instructions: vec![Instruction::BoostSourceUntilEndOfTurn {
                                     power: 1,
                                     toughness: 1,

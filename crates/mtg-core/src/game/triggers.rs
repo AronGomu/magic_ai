@@ -300,11 +300,23 @@ pub enum CastFilter {
     SecondSpell,
     AnySpell,
     NoncreatureSpell,
+    OpponentSpell,
 }
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum CastAbility {
+    MayRevealTopToCounterSpell,
+    // Keep the serialized form of existing cast triggers.
+    #[serde(untagged)]
+    Instructions {
+        instructions: Vec<Instruction>,
+    },
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CastTrigger {
     pub filter: CastFilter,
-    pub ability: TriggeredAbility,
+    pub ability: CastAbility,
 }
 
 /// Public delayed effect created by a resolved spell or ability. Its controller
@@ -405,10 +417,10 @@ pub(super) fn spell_cast(
     // Record every cast path, before the object can resolve, be countered or leave.
     // Spell copies do not call this hook and are not casts.
     s.cast_colors_this_turn[actor.index()].extend(continuous::colors(defs, &s.state, object.id));
-    let instant_or_sorcery = continuous::types(defs, &s.state, object.id)
-        .iter()
-        .any(|t| matches!(t, CardType::Instant | CardType::Sorcery));
-    let noncreature = !continuous::types(defs, &s.state, object.id).contains(&CardType::Creature);
+    let types = continuous::types(defs, &s.state, object.id);
+    let instant_or_sorcery =
+        types.contains(&CardType::Instant) || types.contains(&CardType::Sorcery);
+    let noncreature = !types.contains(&CardType::Creature);
     let mana_value = s.mana_value(defs, object);
     countering::spell_cast(s, actor, spell);
     let cast_count = if let Some(turn) = s.turn.as_mut() {
@@ -419,11 +431,12 @@ pub(super) fn spell_cast(
         0
     };
     let mut detected = vec![];
-    for source in s.state.objects.values().filter(|o| {
-        o.zone == Zone::Battlefield
-            && o.controller == actor
-            && continuous::printed_abilities(defs, &s.state, o.id)
-    }) {
+    for source in s
+        .state
+        .objects
+        .values()
+        .filter(|o| o.zone == Zone::Battlefield)
+    {
         let class_triggers;
         let triggers = match &defs[&source.card] {
             Definition::Class { levels, .. } => {
@@ -440,22 +453,28 @@ pub(super) fn spell_cast(
             | Definition::Enchantment { cast_triggers, .. } => &cast_triggers[..],
             _ => &[],
         };
-        {
-            for trigger in triggers {
-                if match trigger.filter {
-                    CastFilter::ManaValueAtLeast { minimum } => mana_value >= minimum,
-                    CastFilter::InstantOrSorcery => instant_or_sorcery,
-                    CastFilter::AnySpell => true,
-                    CastFilter::NoncreatureSpell => noncreature,
-                    CastFilter::SecondSpell => cast_count == 2,
-                } {
-                    detected.push((
-                        source.id,
-                        source.card.clone(),
-                        source.controller,
-                        trigger.ability.instructions.clone(),
-                    ));
-                }
+        for trigger in triggers {
+            let matches = match (trigger.filter, source.controller == actor) {
+                (CastFilter::OpponentSpell, false) | (CastFilter::AnySpell, true) => true,
+                (CastFilter::ManaValueAtLeast { minimum }, true) => mana_value >= minimum,
+                (CastFilter::InstantOrSorcery, true) => instant_or_sorcery,
+                (CastFilter::NoncreatureSpell, true) => noncreature,
+                (CastFilter::SecondSpell, true) => cast_count == 2,
+                _ => false,
+            };
+            if matches && continuous::printed_abilities(defs, &s.state, source.id) {
+                let instructions = match &trigger.ability {
+                    CastAbility::MayRevealTopToCounterSpell => {
+                        vec![Instruction::MayRevealTopToCounterSpell { spell }]
+                    }
+                    CastAbility::Instructions { instructions } => instructions.clone(),
+                };
+                detected.push((
+                    source.id,
+                    source.card.clone(),
+                    source.controller,
+                    instructions,
+                ));
             }
         }
     }
@@ -1084,7 +1103,7 @@ mod cast_tests {
                 enter_triggers: vec![],
                 cast_triggers: vec![CastTrigger {
                     filter: CastFilter::NoncreatureSpell,
-                    ability: TriggeredAbility {
+                    ability: CastAbility::Instructions {
                         instructions: vec![Instruction::Draw { count: 0 }],
                     },
                 }],

@@ -177,7 +177,7 @@ fn divided_copies_preserve_allocations_and_alternative_costs_without_casting() {
                 enter_triggers: vec![],
                 cast_triggers: vec![CastTrigger {
                     filter: CastFilter::SecondSpell,
-                    ability: TriggeredAbility {
+                    ability: CastAbility::Instructions {
                         instructions: vec![Instruction::GainLife { amount: 1 }],
                     },
                 }],

@@ -186,7 +186,7 @@ fn modal_copy_pays_tax_fires_second_cast_and_ceases_after_counter_to_exile() {
                 enter_triggers: vec![],
                 cast_triggers: vec![CastTrigger {
                     filter: CastFilter::SecondSpell,
-                    ability: TriggeredAbility {
+                    ability: CastAbility::Instructions {
                         instructions: vec![Instruction::GainLife { amount: 1 }],
                     },
                 }],
@@ -880,7 +880,7 @@ fn untargeted_cast_and_triggers_wait_above_the_still_resolving_producer() {
                 enter_triggers: vec![],
                 cast_triggers: vec![CastTrigger {
                     filter: CastFilter::SecondSpell,
-                    ability: TriggeredAbility {
+                    ability: CastAbility::Instructions {
                         instructions: vec![Instruction::GainLife { amount: 1 }],
                     },
                 }],

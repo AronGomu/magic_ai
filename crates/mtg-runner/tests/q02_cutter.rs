@@ -296,11 +296,11 @@ fn response_point(s: &Script<'_>) -> Value {
             };
             let prowess = abilities.cast_triggers.iter().any(|trigger| {
                 trigger.filter == CastFilter::NoncreatureSpell
-                    && trigger.ability.instructions
-                        == [Instruction::BoostSourceUntilEndOfTurn {
-                            power: 1,
-                            toughness: 1,
-                        }]
+                    && matches!(&trigger.ability, CastAbility::Instructions { instructions }
+                    if instructions == &[Instruction::BoostSourceUntilEndOfTurn {
+                        power: 1,
+                        toughness: 1,
+                    }])
             });
             json!([
                 o.card,

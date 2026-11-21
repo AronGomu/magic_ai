@@ -663,6 +663,92 @@ fn delver_form_submits_reveal_or_decline_in_both_seats() {
 }
 
 #[test]
+fn counterbalance_form_keeps_the_top_card_hidden_until_revealed() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for owner in [Player::One, Player::Two] {
+        let caster = owner.opponent();
+        for (reveal, button) in [(true, "Reveal top card"), (false, "Decline reveal")] {
+            let case = Case {
+                schema: 5,
+                flow: Flow::Turns,
+                name: "Counterbalance reveal".into(),
+                source: Source {
+                    engine: "project-original".into(),
+                    revision: "C03 Counterbalance windows v1".into(),
+                    file: file!().into(),
+                    method: "counterbalance_form_keeps_the_top_card_hidden_until_revealed".into(),
+                    license: "project".into(),
+                },
+                setup: Some(Setup {
+                    active: caster,
+                    life: [20; 2],
+                    objects: [
+                        ("Mountain", caster, Zone::Battlefield),
+                        ("Lightning Bolt", caster, Zone::Hand),
+                        ("Counterbalance", owner, Zone::Battlefield),
+                        ("Preordain", owner, Zone::Library),
+                    ]
+                    .into_iter()
+                    .map(|(card, owner, zone)| SetupObject {
+                        card: card.into(),
+                        owner,
+                        zone,
+                    })
+                    .collect(),
+                }),
+                opening: None,
+                random_outcomes: vec![],
+                assertions: vec![],
+                decisions: [
+                    (
+                        caster,
+                        Action::TapLand {
+                            source: ObjectId(1),
+                            mana: Mana::Red,
+                        },
+                    ),
+                    (
+                        caster,
+                        Action::Cast {
+                            spell: ObjectId(2),
+                            target: Target::Player(owner),
+                            payment: [0, 0, 0, 1, 0, 0],
+                        },
+                    ),
+                    (caster, Action::Pass),
+                    (owner, Action::Pass),
+                    (
+                        owner,
+                        Action::Resolve {
+                            choice: ResolutionChoice::RevealTop { reveal },
+                        },
+                    ),
+                ]
+                .into_iter()
+                .map(|(actor, action)| Decision { actor, action })
+                .collect(),
+            };
+            exercise_case(
+                "Counterbalance reveal",
+                &case,
+                &defs,
+                4,
+                |game, actor| {
+                    assert_eq!(game.resolution_prompt(caster), Err(Error::Priority));
+                    Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap())
+                },
+                |h| {
+                    h.get_by_label("Spell · Lightning Bolt");
+                    assert!(h.query_by_label("Preordain").is_none());
+                    click(h, Role::Button, button);
+                },
+                false,
+            );
+        }
+    }
+}
+
+#[test]
 fn blue_elemental_blast_form_announces_and_funds_both_modes_in_both_seats() {
     use mtg_runner::session::Query;
 

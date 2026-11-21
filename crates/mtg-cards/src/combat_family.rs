@@ -169,7 +169,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     enter_triggers: vec![],
                     cast_triggers: vec![mtg_core::game::CastTrigger {
                         filter: mtg_core::game::CastFilter::NoncreatureSpell,
-                        ability: mtg_core::game::TriggeredAbility {
+                        ability: mtg_core::game::CastAbility::Instructions {
                             instructions: vec![Instruction::Look {
                                 count: 1,
                                 choice: LookChoice::Surveil,

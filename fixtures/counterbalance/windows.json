@@ -1,0 +1,17 @@
+[
+  {"name":"match","card":"Lightning Bolt","mana":1,"top":"Preordain","choices":[true],"countered":true},
+  {"name":"miss","card":"Lightning Bolt","mana":1,"top":"Grizzly Bears","choices":[true],"countered":false},
+  {"name":"decline","card":"Lightning Bolt","mana":1,"top":"Preordain","choices":[false],"countered":false},
+  {"name":"empty-library","card":"Lightning Bolt","mana":1,"top":null,"choices":[],"countered":false},
+  {"name":"empty-library-zero","card":"Lotus Petal","mana":0,"top":null,"choices":[],"countered":false},
+  {"name":"zero-mana-value","card":"Lotus Petal","mana":0,"top":"Island","choices":[true],"countered":true},
+  {"name":"x-on-stack","card":"Meltdown","x":1,"mana":2,"top":"Grizzly Bears","choices":[true],"countered":true},
+  {"name":"x-in-library","card":"Meltdown","x":1,"mana":2,"top":"Meltdown","choices":[true],"countered":false},
+  {"name":"split-card-total","card":"Meltdown","x":7,"mana":8,"top":"Rough // Tumble","choices":[true],"countered":true},
+  {"name":"split-card-miss","card":"Rough // Tumble","half":"Rough","mana":2,"top":"Rough // Tumble","choices":[true],"countered":false},
+  {"name":"split-first-half","card":"Rough // Tumble","half":"Rough","mana":2,"top":"Grizzly Bears","choices":[true],"countered":true},
+  {"name":"split-second-half","card":"Rough // Tumble","half":"Tumble","mana":6,"top":"Craw Wurm","choices":[true],"countered":true},
+  {"name":"two-triggers","card":"Lightning Bolt","mana":1,"top":"Preordain","copies":2,"choices":[true,true],"countered":true},
+  {"name":"first-trigger-declines","card":"Lightning Bolt","mana":1,"top":"Preordain","copies":2,"choices":[false,true],"countered":true},
+  {"name":"uncounterable","card":"Lightning Bolt","mana":1,"top":"Preordain","veil":true,"choices":[true],"countered":false}
+]
