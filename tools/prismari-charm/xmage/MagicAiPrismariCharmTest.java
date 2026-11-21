@@ -125,7 +125,7 @@ public class MagicAiPrismariCharmTest extends CardTestPlayerBase {
             assertFalse(result.has("surveil"));
             assertEquals(2, target.getMaxNumberOfTargets());
             assertTrue(getHand().isEmpty());
-            List<Card> looked = getLibrary().getTopCards(game, 2);
+            List<Card> looked = new ArrayList<>(getLibrary().getTopCards(game, 2));
             assertEquals(Arrays.asList("Ponder", "Mountain"), looked.stream().map(Card::getName).collect(Collectors.toList()));
             List<String> graveyard = new ArrayList<>();
             for (Card card : looked) {
