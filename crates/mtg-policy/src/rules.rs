@@ -366,6 +366,7 @@ mod tests {
         let defs = definitions();
         let game = Game::new(&defs, &setup("Mountain")).unwrap();
         let prompt = CastPrompt {
+            adventure: None,
             phyrexian: None,
             alternative_mana: ManaCost::default(),
             replicate: None,

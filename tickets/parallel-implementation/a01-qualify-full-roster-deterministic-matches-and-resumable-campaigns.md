@@ -72,6 +72,13 @@ to complete main-deck and sideboard definitions. Whole-card review,
 production deck admission, and campaign qualification remain open.
 [Delver validation receipt](../../docs/coverage/c03/delver/REPORT.md)
 
+Brazen Borrower // Petty Theft supplies the final registry definition for
+11 frozen variants at `c31a67e6`. The definition audit rises to 96 of 745
+selected identities and 81 of 1,595 variants with complete main-deck and
+sideboard definitions. Production admission and campaign qualification
+remain open.
+[Brazen Borrower validation receipt](../../docs/coverage/c03/brazen-borrower/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen

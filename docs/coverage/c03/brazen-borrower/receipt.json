@@ -1,0 +1,247 @@
+{
+  "base_commit": "c31a67e69d2a45fa5f9dabb66ec0a33b364dee53",
+  "cargo_checks": {
+    "clippy": {
+      "exit": 0,
+      "log_sha256": "94f61a6a6133980e962b12c96db172eb53244788eae4a799072160e3616dc091"
+    },
+    "desktop": {
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "e23ae26f769bf9c7dcce6a46ff0888947dffc1d72824cfb8653e626292d12db1",
+      "passed": 36
+    },
+    "engine": {
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "d3e67136ead9843a49b1a2763ee549dd26e4d1d300ab4045f1631889b54ed724",
+      "passed": 621
+    },
+    "format": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "recheck-format": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runner-integration": {
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "369157afb08df5252f15dc175866c61fe82cdab060c56d027417eb12d6a7f92a",
+      "passed": 20
+    },
+    "runner-lib": {
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "d11be40c637f97d527d4b6bbade92b802b4b36fc220f68e4b9a2587b7bffc5a0",
+      "passed": 117
+    },
+    "rust-1": {
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "58abb28f4db244a2a65e605a52383999ab7bf582fcd4d1e5701cf11ad829d8ec",
+      "passed": 4
+    },
+    "rust-2": {
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "478c2de3370e324915551753e8d74db937d09ed5b4b346045bb614b9e3cbe0bd",
+      "passed": 4
+    },
+    "rust-projection-equivalence": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rust-recheck": {
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "762c2a29f1b6adb0742bcd461a3c994a9f37fa980b1650ebe5c47c3919886c74",
+      "passed": 4
+    },
+    "rust-recheck-projections": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rust-recheck-recordings": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rust-replay-equivalence": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "comparison": {
+    "exact": 32,
+    "unresolved": [],
+    "windows": 16
+  },
+  "evidence_sha256": {
+    "comparison.json": "180870cf0936cea07d66280e0d06fb4fdd90d19c7599a0d427cc8a7adcf270cb",
+    "identity-a01.json": "0a5ba1e1d74aa428eef8f11df167772f6140ce188fe23cfff966ab37c87eb4a8",
+    "raw.tar.gz": "c767f8a00334a10ab5df0fdb364ac2330117096a1762d2065cd7f10f5bba7a95"
+  },
+  "execution": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "desktop_surface": "In-memory egui/AccessKit application-local input.",
+    "display_environment_removed": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "engine_source_hash": "c30e481877a61a0f7ef62131ca5ce3bba8834c6cfb66dba84d541d636f2493ff",
+    "headless": true,
+    "lock": "Git common directory magic-ai-serial-build.lock",
+    "native_surface": "Headless JVMs in isolated source trees, Java homes and Maven cache copies.",
+    "policy": "docs/TEST_FOCUS_POLICY.md",
+    "recording_schema": 60,
+    "rustc": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ]
+  },
+  "first_attempts": [
+    "The initial Forge adapter used a List method unavailable under the pinned module release.",
+    "The initial XMage adapter used syntax unavailable under Java 8 source compatibility.",
+    "The initial Cargo tests found an attacker ID type mismatch and a copy prompt shape mismatch.",
+    "Clippy flagged one redundant clone in a combat assertion. The test-only follow-up changed the assertion and reproduced the projections and recordings.",
+    "Early desktop fixture revisions omitted the assertions array and needed the production payment reset after each preview.",
+    "C03 validation initially lacked the two historical A01 artifacts in this linked worktree. Their exact files were copied from the main checkout and both hashes were verified."
+  ],
+  "frozen_checks": {
+    "c03": {
+      "exit": 0,
+      "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+    },
+    "freeze": {
+      "exit": 0,
+      "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+    },
+    "preservation": {
+      "exit": 0,
+      "log_sha256": "3e1b926b2fbf09b38eb2c77ce3a52ba6b73fae454f31910a193bf0154fa1234a"
+    },
+    "python": {
+      "exit": 0,
+      "log_sha256": "6e531d5adca94e1e2c5a7e5ce0abf1b5cf0650637216a8e677c515687de012ed"
+    }
+  },
+  "historic_audits": [
+    "4845845bec9a74eeeaf5d5e2490a62081a020642cd39eea6290901aa981afe4c  artifacts/a01-registry-gap-0vPRbn/gaps.json",
+    "11a95fedb1ad389b17b0bd915fc210f6b7003cc1448f64ee5dcd7479c952e855  artifacts/a01-registry-current-iP65lO/gaps.json"
+  ],
+  "implementation_commit": "81469b92c92b8db54df32cea37530b12bad491db",
+  "implementation_tree": "e45ae6f4314d2e537ebc90ebff0bbedd15d4a2dd",
+  "native": {
+    "forge": {
+      "adapter_sha256": "b8e70fd63ad8e444c58a8faed615eefbf12d635a3c9838e87d089ed26a0c0aff",
+      "compiled_classes_manifest_sha256": "2b7b8e50671111602bba5257169169496bb5e41846794279f29463d2ecb9de56",
+      "exit": 0,
+      "java_version": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven_log_sha256": "042cd786ca910439224b4e2cec6096dc981d0ad750e49cc0b7638d3d6269c2e2",
+      "maven_version_path": "forge/maven.version",
+      "original_inventory_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pinned_sources_sha256": {
+        "forge-game/src/main/java/forge/game/ability/effects/ChangeZoneEffect.java": "3a4dc685785dce98d040192193ce805ed9b0dcf4be4a15cf6b5102c88a2c2658",
+        "forge-game/src/main/java/forge/game/combat/CombatUtil.java": "07c8af72c1883f63e9f0abd556828156943c35ecd99039ba225b4e5be5c421d2",
+        "forge-gui/res/cardsfolder/b/brazen_borrower_petty_theft.txt": "e8ba578592a0c2fe8aeef2f0b823917fe76addf9bdf285cc198220b163dd7bcd"
+      },
+      "project_commit_and_tree": [
+        "81469b92c92b8db54df32cea37530b12bad491db",
+        "e45ae6f4314d2e537ebc90ebff0bbedd15d4a2dd"
+      ],
+      "project_source_clean": true,
+      "projection_count": 16,
+      "reports": {
+        "TEST-forge.ai.simulation.MagicAiBrazenBorrowerTest.xml": {
+          "errors": 0,
+          "failures": 0,
+          "sha256": "bc689d4e80a6e3e68eb6fa16941839729ddf73f0f564cbe28b72ea7b8f9d59c1",
+          "skipped": 0,
+          "tests": 16
+        }
+      },
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "runner_sha256": "a5c7647a231a577ba490c6daa00073edd44416790e86dd8a2646bedba6fd705d",
+      "selectors": "MagicAiBrazenBorrowerTest",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78"
+    },
+    "xmage": {
+      "adapter_sha256": "dfeafa9cabbbd30c27593f9c3f358b56da477b0315a66443a13226a5b8859c92",
+      "compiled_classes_manifest_sha256": "bb73f2050922154135a17351889b9d07346fc48c3cc2c7a73398eee752989065",
+      "exit": 0,
+      "java_version": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven_log_sha256": "b27ea107d8d0e9602072a9447aa120acc32068840396cb5e2c6d555778ff1d80",
+      "maven_version_path": "xmage/maven.version",
+      "original_inventory_sha256": "641bf8403c114585c54347484e513eeab56c19bc12d0754f9286a2274b6ab588",
+      "pinned_sources_sha256": {
+        "Mage.Sets/src/mage/cards/b/BrazenBorrower.java": "119b947824321645331449d618c6947b5928a5a4fe12da642b1775da9f67854f",
+        "Mage.Tests/src/test/java/org/mage/test/cards/cost/adventure/AdventureCardsTest.java": "20b603b78e4cfbde84eab8a6f9f7915b80d98dc2d15ccac1d3915a4f4dadd799",
+        "Mage/src/main/java/mage/abilities/common/CanBlockOnlyFlyingAbility.java": "87823f56d6bf407f68e320a5a06c155e80f2a6fbd86725fdf83f1fb6367e00cd",
+        "Mage/src/main/java/mage/cards/AdventureSpellCard.java": "0267f0994ee62c311d6d160c9709f110715cd736f1528429cbb3de6fff03c592"
+      },
+      "project_commit_and_tree": [
+        "81469b92c92b8db54df32cea37530b12bad491db",
+        "e45ae6f4314d2e537ebc90ebff0bbedd15d4a2dd"
+      ],
+      "project_source_clean": true,
+      "projection_count": 16,
+      "reports": {
+        "TEST-org.mage.test.cards.cost.adventure.AdventureCardsTest.xml": {
+          "errors": 0,
+          "failures": 0,
+          "sha256": "06f5c402286013f17fa9fbd63251508ad7096fd1d4d4c846064d3d69e342b008",
+          "skipped": 0,
+          "tests": 4
+        },
+        "TEST-org.mage.test.magicai.MagicAiBrazenBorrowerTest.xml": {
+          "errors": 0,
+          "failures": 0,
+          "sha256": "485b342630800d0854e978f53aa0a8e02e4811dca72dadcac173992ff3ca7ca7",
+          "skipped": 0,
+          "tests": 16
+        }
+      },
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "runner_sha256": "a5c7647a231a577ba490c6daa00073edd44416790e86dd8a2646bedba6fd705d",
+      "selectors": "MagicAiBrazenBorrowerTest,AdventureCardsTest#test_PlayableAbiities_NoneByMana+test_PlayableAbiities_NoneByTarget+test_PlayableAbiities_OnlyAdventure+test_PlayableAbiities_All",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d"
+    }
+  },
+  "optional_workspace_run": {
+    "exit": 143,
+    "failed": 0,
+    "ignored": 8,
+    "log_sha256": "925624e609103ccdba232f47c701573959f2e01ce798a639bc8bf1d49c245a93",
+    "passed": 545,
+    "status": "The optional workspace run was stopped after the B01 headless worker pass. The affected suites ran separately."
+  },
+  "qualification_granted": false,
+  "recordings": 24,
+  "test_only_followup_commit": "766c34694fe331fdf7021c84e8219b4230075d0a",
+  "test_only_followup_tree": "69f2f1b8ff215ed88f6026bfcfd06b763982708d"
+}

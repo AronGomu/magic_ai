@@ -1,0 +1,342 @@
+{
+  "affected_variant_gap_changes": {
+    "1 to 0": 11,
+    "10 to 9": 65,
+    "11 to 10": 26,
+    "12 to 11": 11,
+    "13 to 12": 3,
+    "14 to 13": 5,
+    "15 to 14": 6,
+    "16 to 15": 3,
+    "18 to 17": 1,
+    "2 to 1": 17,
+    "20 to 19": 1,
+    "3 to 2": 7,
+    "4 to 3": 3,
+    "5 to 4": 2,
+    "6 to 5": 2,
+    "7 to 6": 11,
+    "8 to 7": 41,
+    "9 to 8": 52
+  },
+  "affected_variants_by_zone": {
+    "main": 173,
+    "sideboard": 154
+  },
+  "base_commit": "c31a67e69d2a45fa5f9dabb66ec0a33b364dee53",
+  "definition_complete_variants_before_after": [
+    70,
+    81
+  ],
+  "faces": [
+    {
+      "mana_cost": "{1}{U}{U}",
+      "name": "Brazen Borrower",
+      "oracle_text": "Flash\nFlying\nThis creature can block only creatures with flying.",
+      "power": "3",
+      "toughness": "1",
+      "type_line": "Creature — Faerie Rogue"
+    },
+    {
+      "mana_cost": "{1}{U}",
+      "name": "Petty Theft",
+      "oracle_text": "Return target nonland permanent an opponent controls to its owner's hand.",
+      "type_line": "Instant — Adventure"
+    }
+  ],
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b"
+  },
+  "name": "Brazen Borrower // Petty Theft",
+  "oracle_id": "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "b3cdc4bbac83decc6e101443a9a5edff2abd48fe828b66e7bd39d005aeeec971",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/25d309d6-9e56-441e-bd29-5c903d5221bf"
+  },
+  "paragraphs": [
+    {
+      "face": 0,
+      "oracle_text": "Flash",
+      "paragraph_id": "f3577cb543db90ce388e8461dd0e5f65b7d5b2f9ae4c4e497b104f4dc72539dd"
+    },
+    {
+      "face": 0,
+      "oracle_text": "Flying",
+      "paragraph_id": "75a4c2fe3b9e4d3cd2bd3d7787c7c138adf405fad5c27011227787947baf9b14"
+    },
+    {
+      "face": 1,
+      "oracle_text": "Return target nonland permanent an opponent controls to its owner's hand.",
+      "paragraph_id": "a5b4e812359fb4553931eb3bb4c23d202e2e006b6bdbbe0daf542fcdf3dddb03"
+    },
+    {
+      "face": 0,
+      "oracle_text": "This creature can block only creatures with flying.",
+      "paragraph_id": "18e5a5c7cd546e53fbb3086662a03e9b5e805f536ea1ed2d2596039535b7de0f"
+    }
+  ],
+  "qualification_granted": false,
+  "scope": "Oracle identity definition presence in both main decks and sideboards",
+  "selected_definitions_before_after": [
+    95,
+    96
+  ],
+  "selected_identities": 745,
+  "sole_gap_variants": {
+    "0b736ad56418d225a6dc213ff173b560b951ef321998fad05326e9cc88d008c8": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "19c4c12d50b4ba1e859428f95605e2d79150cbebd077a1e8f9ce8e499d9f0f93": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "1fdb838058b600e84646f62a9142de6206096762e79f70244163011256072e77": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "2819ffb870ec8af78a7d4dc746452d77987de0c3cc2513d83895dfba91c9d4e9": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "35ea1484f6511d0b0387f5809026cb80423b73755e73cb46733a3aa9d757f89a": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "54e141a4c95224ab9ca5f4c894a4c1da401332366cd496574a6a01bd80720a63": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "6079993abbcec44849b63b4d4ea78958452a7b4938b8b2b55a3fe2db45df50f7": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "7f79ebc78085bec2924e6a802d200bdc67ac621bcdc8950485793674fe284225": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "9bb318f3bd31c3f46125df0fc03727aa91bcbf5046b945726b0119e5ad7afa27": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "d47834a34f3330476a81643e08301b70c3020efb98bc2ac3d54051176b307122": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "e4af788b31203ee254e3b0574d3f296176a54cfae83d2b4c8a2262909e6953d1": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    }
+  },
+  "variant_counts_by_missing_identities_before_after": [
+    {
+      "0": 70,
+      "1": 25,
+      "2": 21,
+      "3": 10,
+      "4": 3,
+      "5": 2,
+      "6": 3,
+      "7": 20,
+      "8": 63,
+      "9": 86,
+      "10": 129,
+      "11": 100,
+      "12": 91,
+      "13": 92,
+      "14": 105,
+      "15": 93,
+      "16": 78,
+      "17": 51,
+      "18": 36,
+      "19": 36,
+      "20": 31,
+      "21": 29,
+      "22": 24,
+      "23": 50,
+      "24": 94,
+      "25": 89,
+      "26": 75,
+      "27": 50,
+      "28": 25,
+      "29": 8,
+      "30": 4,
+      "31": 1,
+      "57": 1
+    },
+    {
+      "0": 81,
+      "1": 31,
+      "2": 11,
+      "3": 6,
+      "4": 2,
+      "5": 2,
+      "6": 12,
+      "7": 50,
+      "8": 74,
+      "9": 99,
+      "10": 90,
+      "11": 85,
+      "12": 83,
+      "13": 94,
+      "14": 106,
+      "15": 90,
+      "16": 75,
+      "17": 52,
+      "18": 35,
+      "19": 37,
+      "20": 30,
+      "21": 29,
+      "22": 24,
+      "23": 50,
+      "24": 94,
+      "25": 89,
+      "26": 75,
+      "27": 50,
+      "28": 25,
+      "29": 8,
+      "30": 4,
+      "31": 1,
+      "57": 1
+    }
+  ]
+}

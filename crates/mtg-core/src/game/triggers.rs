@@ -216,6 +216,7 @@ pub enum StaticAbility {
     Delve,
     EnterWithCountersForDelvedSpells,
     CantBlock,
+    BlocksOnlyFlying,
     PlayersCantGainLife,
     PlayersCantPayLife,
     CantSearchLibraries(SearchPlayer),

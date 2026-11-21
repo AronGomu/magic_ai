@@ -83,7 +83,7 @@ impl Definitions {
         })
     }
 
-    /// Pair a creature with its printed untargeted instant or sorcery Adventure.
+    /// Pair a creature with its printed instant or sorcery Adventure.
     /// The spell name is reserved for the alternative characteristics.
     pub fn set_adventure(&mut self, card: &str, spell: &str) -> Result<(), Error> {
         if !self.supports_adventure_pair(card, spell)
@@ -109,7 +109,14 @@ impl Definitions {
 
     fn supports_adventure_pair(&self, card: &str, spell: &str) -> bool {
         matches!(self.cards.get(card), Some(Definition::Creature { .. }))
-            && matches!(self.cards.get(spell), Some(Definition::Spell { .. }))
+            && matches!(
+                self.cards.get(spell),
+                Some(
+                    Definition::Spell { .. }
+                        | Definition::Instant { .. }
+                        | Definition::TargetedSpell { .. }
+                )
+            )
     }
 
     pub(super) fn invalid_adventure(&self) -> Option<&str> {

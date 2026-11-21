@@ -206,6 +206,78 @@ fn hidden_resolution_choices_require_the_actor_or_explicit_inspection() {
 }
 
 #[test]
+fn borrower_replay_shows_the_targeted_adventure_and_its_permission_in_both_seats() {
+    use mtg_core::{ObjectId, Zone, game::Target};
+
+    let defs = turn_scenario_definitions();
+    let base = scenario("fixtures/brazen-borrower/replay.json").case;
+    for actor in [Player::One, Player::Two] {
+        let mut case = base.clone();
+        if actor == Player::Two {
+            let setup = case.setup.as_mut().unwrap();
+            setup.active = actor;
+            for object in &mut setup.objects {
+                object.owner = object.owner.opponent();
+            }
+            for decision in &mut case.decisions {
+                decision.actor = decision.actor.opponent();
+            }
+        }
+        let record = rules::execute(&case, &defs).unwrap();
+        let mut replay = Replay::game(record.clone(), &defs).unwrap();
+        replay.seek(2).unwrap();
+        assert_game_views(&mut replay, &record, 2);
+        assert!(record.checkpoints[2].adventure_cast_prompts.is_empty());
+        for viewer in [actor, actor.opponent()] {
+            replay.set_perspective(viewer);
+            let Content::Game(frame) = replay.frame().content else {
+                unreachable!()
+            };
+            if viewer == actor {
+                let Some(GamePrompt::Priority { prompt, casts, .. }) = frame.prompt else {
+                    panic!("expected priority")
+                };
+                assert_eq!(prompt.adventure_spells[&ObjectId(1)], "Petty Theft");
+                let [cast] = casts else {
+                    panic!("expected one targeted cast")
+                };
+                assert_eq!(cast.adventure.as_deref(), Some("Petty Theft"));
+                assert_eq!(cast.targets, [Target::Object(ObjectId(4))]);
+            } else {
+                assert!(frame.prompt.is_none());
+                assert!(!frame.observation.characteristics.contains_key(&ObjectId(1)));
+            }
+        }
+        replay.seek(3).unwrap();
+        assert_game_views(&mut replay, &record, 3);
+        for viewer in [actor, actor.opponent()] {
+            let view = replay.game_observation(viewer).unwrap();
+            let [spell] = view.stack.as_slice() else {
+                panic!("expected Adventure stack entry")
+            };
+            assert_eq!(view.characteristics[&spell.object].name, "Petty Theft");
+        }
+        replay.seek(5).unwrap();
+        assert_game_views(&mut replay, &record, 5);
+        for viewer in [actor, actor.opponent()] {
+            let view = replay.game_observation(viewer).unwrap();
+            let exile = view
+                .state
+                .public_objects
+                .iter()
+                .find(|o| o.card == "Brazen Borrower" && o.zone == Zone::Exile)
+                .unwrap();
+            assert_eq!(view.adventure_permissions[&exile.id], actor);
+            assert!(!view.characteristics.contains_key(&ObjectId(4)));
+            assert_eq!(
+                view.state.own_hand.iter().any(|o| o.card == "Goblin Piker"),
+                viewer == actor.opponent()
+            );
+        }
+    }
+}
+
+#[test]
 fn delver_replay_delivers_public_reveal_only_after_acceptance_in_both_seats() {
     use mtg_core::{
         ObjectId,

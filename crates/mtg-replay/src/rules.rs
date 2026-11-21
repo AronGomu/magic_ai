@@ -313,8 +313,9 @@ fn checkpoint(game: &Game<'_>) -> Result<Checkpoint, String> {
     let adventure_cast_prompts = priority_prompt
         .as_ref()
         .map(|p| {
-            p.adventure_spells
-                .keys()
+            p.untargeted_spells
+                .iter()
+                .filter(|spell| p.adventure_spells.contains_key(spell))
                 .map(|spell| {
                     game.spell_cast_prompt(p.actor, *spell)
                         .map_err(|e| e.to_string())

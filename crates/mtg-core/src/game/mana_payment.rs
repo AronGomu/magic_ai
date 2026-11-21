@@ -14,6 +14,8 @@ pub struct ManaPaymentPrompt {
     pub available: [u16; 6],
     pub mana_sources: Vec<ManaPrompt>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub adventure: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delve: Option<DelvePrompt>,
 }
 
@@ -366,6 +368,7 @@ pub(super) fn preview(
     delve: Option<DelvePrompt>,
 ) -> Error {
     Error::ManaPaymentPreview(Box::new(ManaPaymentPrompt {
+        adventure: None,
         actor,
         cost,
         available: s.mana[actor.index()],
