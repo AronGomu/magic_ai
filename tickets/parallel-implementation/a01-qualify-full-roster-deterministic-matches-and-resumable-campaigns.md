@@ -96,6 +96,12 @@ Stormdrake. Five variants lack one definition. Independent whole-card
 review, deck admission, and campaign qualification remain open.
 [Pyroclasm validation receipt](../../docs/coverage/c03/pyroclasm/REPORT.md)
 
+Submerge closes the sole registry gap for two variants. This checkpoint has
+definitions for 85 selected identities and complete registry definitions
+for 20 of 1,595 variants. 3 variants are one definition away. Whole-card
+qualification and production admission remain open.
+[Submerge validation receipt](../../docs/coverage/c03/submerge/REPORT.md)
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 

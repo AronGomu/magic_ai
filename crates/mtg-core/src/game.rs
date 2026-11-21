@@ -222,6 +222,7 @@ pub enum Effect {
     ExchangeControlOrSacrificeSource,
     ReturnGraveyardSpell,
     ReturnLegendaryCreature,
+    PutCreatureOnLibraryTop,
     Equip,
     Fortify,
     Enchant,
@@ -2118,6 +2119,12 @@ impl<'a> Game<'a> {
                                         s.damage.remove(&id);
                                         s.deathtouch_damage.remove(&id);
                                     }
+                                    Effect::PutCreatureOnLibraryTop => {
+                                        let Target::Object(id) = target else {
+                                            unreachable!()
+                                        };
+                                        zones::move_to_library_top(self.definitions, s, id)?;
+                                    }
                                     Effect::ExileCreatureAndGainLife => {
                                         let Target::Object(id) = target else {
                                             unreachable!()
@@ -2374,6 +2381,8 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::DamageToCreatureOrPlaneswalker { .. } => matches!(target, Target::Object(id)
             if creature_stats(definitions, &s.state, id).is_some()
                 || damageable::is_type(definitions, &s.state, id, CardType::Planeswalker)),
+        Effect::PutCreatureOnLibraryTop => matches!(target, Target::Object(id)
+            if damageable::is_type(definitions, &s.state, id, CardType::Creature)),
         Effect::Equip
         | Effect::DestroyCreatureByManaValue { .. }
         | Effect::ExchangeControlOrSacrificeSource

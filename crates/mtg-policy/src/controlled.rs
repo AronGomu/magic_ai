@@ -3,7 +3,7 @@ use crate::{
     WorkBudget,
     decisions::TurnPolicy,
     opening::{LandCountPolicy, OpeningPolicy},
-    rules::{DamagePolicy, RulesPolicy, payment},
+    rules::{DamagePolicy, RulesPolicy, first_alternative_payment, payment},
 };
 use mtg_core::{ObjectId, game::*};
 
@@ -103,7 +103,7 @@ fn announce_cast_payment(
     budget: &mut WorkBudget,
 ) -> Result<CastPayment, String> {
     budget.spend(1)?;
-    if !mana_payable {
+    if !mana_payable || matches!(alternative, Some(AlternativePrompt::WithoutManaCost)) {
         if let Some(phyrexian) = phyrexian {
             budget.spend(10)?;
             let mut remaining = phyrexian.maximum_life_symbols;
@@ -129,16 +129,8 @@ fn announce_cast_payment(
             }
         }
         if let Some(alternative) = alternative {
-            let alternative = match alternative {
-                AlternativePrompt::ExileCard { candidates, .. } => AlternativePayment::ExileCard {
-                    card: *candidates.first().ok_or("no exile candidate")?,
-                },
-                AlternativePrompt::ReturnLand { candidates } => AlternativePayment::ReturnLand {
-                    land: *candidates.first().ok_or("no return-land candidate")?,
-                },
-            };
             return Ok(CastPayment::AlternativeAndMana {
-                alternative,
+                alternative: first_alternative_payment(alternative)?,
                 payment: [0; 6],
             });
         }
@@ -1017,19 +1009,9 @@ impl ControlledPolicy {
                     }
                 } else {
                     budget.spend(1)?;
-                    let alternative =
-                        match p.alternative.as_ref().ok_or("no payable divided cast")? {
-                            AlternativePrompt::ExileCard { candidates, .. } => {
-                                AlternativePayment::ExileCard {
-                                    card: *candidates.first().ok_or("no exile candidate")?,
-                                }
-                            }
-                            AlternativePrompt::ReturnLand { candidates } => {
-                                AlternativePayment::ReturnLand {
-                                    land: *candidates.first().ok_or("no return-land candidate")?,
-                                }
-                            }
-                        };
+                    let alternative = first_alternative_payment(
+                        p.alternative.as_ref().ok_or("no payable divided cast")?,
+                    )?;
                     if p.alternative_mana.is_zero() {
                         CastPayment::Alternative(alternative)
                     } else {

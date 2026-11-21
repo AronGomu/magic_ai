@@ -1,0 +1,77 @@
+{
+  "backlog_sha256": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+  "base_commit": "c30017c148f4453d647136e69e8b0696764a199d",
+  "face": {
+    "cmc": 5.0,
+    "color_identity": [
+      "U"
+    ],
+    "colors": [
+      "U"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{4}{U}",
+    "name": "Submerge",
+    "oracle_text": "If an opponent controls a Forest and you control an Island, you may cast this spell without paying its mana cost.\nPut target creature on top of its owner's library.",
+    "type_line": "Instant"
+  },
+  "historical_audit": {
+    "revision": "75f3501e886f8917361657e281f20bd5bb4559f3",
+    "sha256": "11a95fedb1ad389b17b0bd915fc210f6b7003cc1448f64ee5dcd7479c952e855"
+  },
+  "oracle_id": "99427ebe-c00d-4206-84ca-9764f6e952c6",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "1f9a8668e741cce1a9a1069cfbf0cb8261c7abe1ff1ffed0d3b1e4a5ea885454",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/d2741fe4-37fe-427f-ae85-5107991d4eee"
+  },
+  "paragraphs": [
+    {
+      "id": "8eb4d1ad2b117d7fb72c43d58d9be37e585eea4af0f642b8dbb7656872df504a",
+      "text": "If an opponent controls a Forest and you control an Island, you may cast this spell without paying its mana cost."
+    },
+    {
+      "id": "31532dd2a4b05bf10a021a1244094c9aa3e0221d3976cd031d525026cebb136e",
+      "text": "Put target creature on top of its owner's library."
+    }
+  ],
+  "pool_sha256": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+  "scope": "Definition membership by Oracle ID, without admission or whole-card qualification",
+  "selected_definitions_before_after": [
+    82,
+    83
+  ],
+  "sole_gap_variants": {
+    "b60f4ad5a881347c320ab54c529ad65f44123a9aaa9bee96b2572cb8e906e858": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_at_base": [
+        "99427ebe-c00d-4206-84ca-9764f6e952c6"
+      ],
+      "missing_with_submerge": []
+    },
+    "deb76c393d59fe29f1fc5e3d6bdf7c0e8308b57d872336977739d0298fd936bb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_at_base": [
+        "99427ebe-c00d-4206-84ca-9764f6e952c6"
+      ],
+      "missing_with_submerge": []
+    }
+  },
+  "variants_using_submerge": [
+    "24f67a598f15c148abf6e1fb243b4313ed4135ffed8df0685fb4c3ee9e088269",
+    "b60f4ad5a881347c320ab54c529ad65f44123a9aaa9bee96b2572cb8e906e858",
+    "deb76c393d59fe29f1fc5e3d6bdf7c0e8308b57d872336977739d0298fd936bb"
+  ],
+  "variants_with_complete_definitions_before_after": [
+    16,
+    18
+  ]
+}

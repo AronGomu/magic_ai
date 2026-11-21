@@ -1058,3 +1058,70 @@ fn fire_magic_form_announces_firaga_before_funding_in_both_seats() {
         );
     }
 }
+
+#[test]
+fn submerge_form_casts_without_choosing_a_land_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let spell = ObjectId(1);
+    let target = ObjectId(4);
+    for actor in [Player::One, Player::Two] {
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: format!("submerge-form-{actor:?}"),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "Submerge form v1".into(),
+                file: file!().into(),
+                method: "submerge_form_casts_without_choosing_a_land_in_both_seats".into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: [
+                    ("Submerge", actor, Zone::Hand),
+                    ("Island", actor, Zone::Battlefield),
+                    ("Forest", actor.opponent(), Zone::Battlefield),
+                    ("Grizzly Bears", actor.opponent(), Zone::Battlefield),
+                ]
+                .into_iter()
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .collect(),
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![Decision {
+                actor,
+                action: Action::CastAlternative {
+                    spell,
+                    target: Target::Object(target),
+                    alternative: AlternativePayment::WithoutManaCost,
+                },
+            }],
+            assertions: vec![],
+        };
+        for staged in [false, true] {
+            exercise_case(
+                &case.name,
+                &case,
+                &defs,
+                0,
+                |g, p| Prompt::TargetedCast(g.cast_prompt_for_payment(p, spell, staged).unwrap()),
+                |h| {
+                    click(h, Role::RadioButton, "Grizzly Bears");
+                    if staged {
+                        click(h, Role::CheckBox, "Use alternative cost");
+                    }
+                    h.get_by_role_and_label(Role::Label, "Cast without paying the mana cost");
+                    click(h, Role::Button, "Cast spell");
+                },
+                staged,
+            );
+        }
+    }
+}
