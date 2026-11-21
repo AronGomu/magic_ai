@@ -19,6 +19,8 @@ pub fn definitions() -> Definitions {
                         Instruction::Draw { count: 2 },
                     ],
                 }],
+                enters_tapped_unless: None,
+                untapped_triggers: vec![],
             },
         ),
         (

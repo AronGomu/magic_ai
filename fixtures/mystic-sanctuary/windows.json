@@ -1,0 +1,9 @@
+[
+  {"name":"two-islands", "islands":2},
+  {"name":"three-islands-instant", "islands":3, "target":"Brainstorm", "put_card":true},
+  {"name":"more-than-three-decline", "islands":4, "target":"Ponder", "put_card":false},
+  {"name":"fetch-sorcery", "islands":3, "fetch":true, "target":"Ponder", "put_card":true},
+  {"name":"no-legal-target", "islands":3, "no_spells":true},
+  {"name":"forced-tapped", "islands":3, "force_tap":true},
+  {"name":"target-exiled", "islands":3, "target":"Brainstorm", "exile":true}
+]

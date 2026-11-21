@@ -248,25 +248,27 @@ fn options(
         } => Some(life_for_untapped),
         _ => None,
     };
-    let intrinsically_tapped = match definition {
+    let (intrinsically_tapped, land_requirement) = match definition {
         Definition::TriggeredLand {
-            enters_tapped: true,
+            enters_tapped,
+            enters_tapped_unless,
             ..
-        } => true,
+        } => (
+            *enters_tapped,
+            enters_tapped_unless
+                .as_ref()
+                .map(|count| (&count.types, usize::from(count.minimum))),
+        ),
         Definition::UtilityLand {
             untapped_with: Some(types),
             ..
-        } => !s.state.objects.values().any(|object| {
-            object.zone == Zone::Battlefield
-                && object.controller == entry.controller
-                && !sacrifices.contains(&object.id)
-                && lands::matches_current(defs, &s.state, object.id, types)
-        }),
-        _ => false,
+        } => (false, Some((types, 1))),
+        _ => (false, None),
     };
     let intrinsic_abilities = definition.static_abilities().into_iter().flatten();
     if external.is_empty()
         && !intrinsically_tapped
+        && land_requirement.is_none()
         && life_for_untapped.is_none()
         && !intrinsic_abilities.clone().any(|rule| {
             matches!(
@@ -280,7 +282,8 @@ fn options(
         return Ok(vec![]);
     }
     let object = entry.source.map(|id| &s.state.objects[&id]);
-    let (types, printed) = continuous::entering(defs, s, entry)?;
+    let projection = continuous::entering(defs, s, entry)?;
+    let types = &projection.types;
     let creature = types.contains(&CardType::Creature);
     let mut choices = vec![];
     for &External {
@@ -347,7 +350,7 @@ fn options(
         };
         choices.push((zones::option(id, source_card, description), change));
     }
-    if !printed {
+    if !projection.printed_abilities {
         return Ok(choices);
     }
     let source_card = if object.is_some_and(|o| {
@@ -364,7 +367,24 @@ fn options(
         ability,
         temporary: false,
     };
-    if intrinsically_tapped {
+    // Only other lands on the pre-entry battlefield count. Entries being
+    // planned as part of the same batch are still outside it (CR 614.12).
+    if intrinsically_tapped
+        || land_requirement.is_some_and(|(types, minimum)| {
+            s.state
+                .objects
+                .values()
+                .filter(|object| {
+                    object.zone == Zone::Battlefield
+                        && object.controller == projection.controller
+                        && !sacrifices.contains(&object.id)
+                        && lands::matches_current(defs, &s.state, object.id, types)
+                })
+                .take(minimum)
+                .count()
+                < minimum
+        })
+    {
         let id = intrinsic(0);
         if !entry.applied.contains(&entry.effect_key(id)) {
             choices.push((

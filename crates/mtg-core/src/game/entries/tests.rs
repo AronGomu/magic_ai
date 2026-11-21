@@ -42,6 +42,44 @@ fn game<'a>(defs: &'a Definitions, objects: &[(&str, Player, Zone)]) -> Game<'a>
 }
 
 #[test]
+fn land_entry_threshold_excludes_other_simultaneous_entrants() {
+    let defs = Definitions::from([
+        (
+            "threshold land".into(),
+            Definition::TriggeredLand {
+                types: [BasicLandType::Island].into(),
+                enters_tapped: false,
+                enter_triggers: vec![],
+                enters_tapped_unless: Some(LandTypeCount {
+                    types: [BasicLandType::Island].into(),
+                    minimum: 3,
+                }),
+                untapped_triggers: vec![EntryTrigger::Instructions(vec![Instruction::Draw {
+                    count: 1,
+                }])],
+            },
+        ),
+        ("Island".into(), Definition::BasicLand { mana: Mana::Blue }),
+    ]);
+    for preexisting in [2, 3] {
+        for order in [[ObjectId(1), ObjectId(2)], [ObjectId(2), ObjectId(1)]] {
+            let mut objects =
+                [("threshold land", A, Zone::Hand), ("Island", A, Zone::Hand)].to_vec();
+            objects.extend((0..preexisting).map(|_| ("Island", A, Zone::Battlefield)));
+            let mut g = game(&defs, &objects);
+            let entrants = enter_batch(&defs, &mut g.snapshot, &order).unwrap();
+            let land_id = entrants[usize::from(order[0] != ObjectId(1))];
+            let land = &g.snapshot.state.objects[&land_id];
+            assert_eq!(land.tapped, preexisting < 3);
+            assert_eq!(
+                g.snapshot.waiting_triggers.len(),
+                usize::from(preexisting >= 3)
+            );
+        }
+    }
+}
+
+#[test]
 fn simultaneous_newcomers_see_one_another_and_a_new_suppressor_sees_the_whole_batch() {
     let defs = Definitions::from([
         (
@@ -482,6 +520,8 @@ fn entry_uses_prospective_land_abilities_and_ignores_simultaneous_new_sources() 
         types: [BasicLandType::Island].into(),
         enters_tapped: true,
         enter_triggers: vec![],
+        enters_tapped_unless: None,
+        untapped_triggers: vec![],
     };
     let terrain = Definition::Enchantment {
         cost: ManaCost::default(),

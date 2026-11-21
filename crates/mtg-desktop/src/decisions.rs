@@ -1795,6 +1795,25 @@ impl Form {
                 );
                 return yes.or(no);
             }
+            ResolutionPrompt::MayPutGraveyardCardOnLibraryTop { target, .. } => {
+                ui.heading("Put a card on top of your library?");
+                ui.label(format!("{} is in your graveyard.", name(names, *target)));
+                let put = submit(
+                    ui,
+                    "Put on top of library",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::PutGraveyardCardOnLibraryTop { put_card: true },
+                    }),
+                );
+                let leave = submit(
+                    ui,
+                    "Leave in graveyard",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::PutGraveyardCardOnLibraryTop { put_card: false },
+                    }),
+                );
+                return put.or(leave);
+            }
             ResolutionPrompt::ExilePlayPermission { cards, .. } => {
                 ui.heading("Choose an exiled card");
                 ui.label("You may play the chosen card this turn without paying its mana cost. Normal timing and additional costs still apply.");

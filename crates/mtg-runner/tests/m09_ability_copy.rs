@@ -444,6 +444,8 @@ fn untargeted_trigger_copy_of_copy_and_departed_template() {
                 enter_triggers: vec![TriggeredAbility {
                     instructions: vec![Instruction::GainLife { amount: 3 }],
                 }],
+                enters_tapped_unless: None,
+                untapped_triggers: vec![],
             },
         ),
         ("Echo Once".into(), copier(1, true)),

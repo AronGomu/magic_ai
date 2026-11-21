@@ -133,6 +133,13 @@ main-deck and sideboard definition. Deck admission and campaign qualification
 remain open.
 [Into the Flood Maw validation receipt](../../docs/coverage/c03/into-the-flood-maw/REPORT.md)
 
+Mystic Sanctuary supplies the final registry definition for one frozen
+Izzet Delver variant with a main-deck copy. From `1de1d411`, the registry
+covers 106 of 745 selected identities and 117 of 1,595 frozen variants have
+complete main-deck and sideboard definitions. Deck admission and campaign
+qualification remain open.
+[Mystic Sanctuary validation receipt](../../docs/coverage/c03/mystic-sanctuary/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen

@@ -978,6 +978,116 @@ fn blue_elemental_blast_form_announces_and_funds_both_modes_in_both_seats() {
 }
 
 #[test]
+fn mystic_sanctuary_forms_announce_a_target_then_offer_both_resolution_choices() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for owner in [Player::One, Player::Two] {
+        let opponent = owner.opponent();
+        let setup = Setup {
+            active: owner,
+            life: [20; 2],
+            objects: [
+                ("Mystic Sanctuary", owner, Zone::Hand),
+                ("Island", owner, Zone::Battlefield),
+                ("Snow-Covered Island", owner, Zone::Battlefield),
+                ("Volcanic Island", owner, Zone::Battlefield),
+                ("Ponder", owner, Zone::Graveyard),
+                ("Lightning Bolt", opponent, Zone::Graveyard),
+            ]
+            .into_iter()
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .collect(),
+        };
+        let land = ObjectId(1);
+        let target = ObjectId(5);
+        let play = Action::PlayLand { land };
+        let mut game = Game::with_turns_and_random(&defs, &setup, &[]).unwrap();
+        game.act(owner, &play).unwrap();
+        let prompt = game.trigger_target_prompt(owner).unwrap().unwrap();
+        let mut case = Case {
+            schema: 5,
+            name: "mystic-sanctuary-form".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "C03 Mystic Sanctuary forms v1".into(),
+                file: file!().into(),
+                method: format!("{owner:?}"),
+                license: "project".into(),
+            },
+            flow: Flow::Turns,
+            setup: Some(setup),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![
+                Decision {
+                    actor: owner,
+                    action: play,
+                },
+                Decision {
+                    actor: owner,
+                    action: Action::ChooseTriggerTarget {
+                        ability: prompt.ability.object,
+                        target: Some(Target::Object(target)),
+                    },
+                },
+                Decision {
+                    actor: owner,
+                    action: Action::Pass,
+                },
+                Decision {
+                    actor: opponent,
+                    action: Action::Pass,
+                },
+            ],
+            assertions: vec![],
+        };
+        exercise_case(
+            "Mystic Sanctuary trigger",
+            &case,
+            &defs,
+            1,
+            |game, actor| {
+                Prompt::TriggerTarget(game.trigger_target_prompt(actor).unwrap().unwrap())
+            },
+            |h| {
+                assert!(h.query_by_label("Choose no target").is_none());
+                assert!(h.query_by_label("Lightning Bolt").is_none());
+                click(h, Role::RadioButton, "Ponder");
+                click(h, Role::Button, "Confirm trigger target");
+            },
+            false,
+        );
+        for (put_card, label) in [
+            (true, "Put on top of library"),
+            (false, "Leave in graveyard"),
+        ] {
+            case.decisions.push(Decision {
+                actor: owner,
+                action: Action::Resolve {
+                    choice: ResolutionChoice::PutGraveyardCardOnLibraryTop { put_card },
+                },
+            });
+            exercise_case(
+                "Mystic Sanctuary resolution",
+                &case,
+                &defs,
+                4,
+                |game, actor| Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap()),
+                |h| {
+                    assert!(h.query_by_label("Ponder is in your graveyard.").is_some());
+                    click(h, Role::Button, label);
+                },
+                false,
+            );
+            case.decisions.pop();
+        }
+    }
+}
+
+#[test]
 fn stormdrake_energy_form_submits_payment_or_sacrifice() {
     let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let defs = mtg_cards::turn_scenario_definitions();

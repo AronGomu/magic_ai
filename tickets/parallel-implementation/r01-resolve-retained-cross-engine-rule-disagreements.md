@@ -72,3 +72,11 @@ prompts, Forge countering without a reveal, and XMage skipping a second
 reveal after the linked spell leaves the stack. The cases remain open
 for disposition.
 [Validation and comparison](../../docs/coverage/c03/counterbalance/REPORT.md)
+
+## Mystic Sanctuary under Root Maze
+
+Both pinned engines offer a replacement-order prompt even when three other
+Islands make Sanctuary's own tapped-entry effect inapplicable. Rust applies
+Root Maze directly. All three enter Sanctuary tapped and omit its trigger.
+The prompt difference remains open for disposition.
+[Validation and comparison](../../docs/coverage/c03/mystic-sanctuary/REPORT.md)

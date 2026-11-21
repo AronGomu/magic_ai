@@ -32,6 +32,8 @@ mod meltdown;
 mod mistrise_originals;
 #[path = "murktide_regent_tests.rs"]
 mod murktide_regent;
+#[path = "mystic_sanctuary_tests.rs"]
+mod mystic_sanctuary;
 #[path = "q02_negation_abilities.rs"]
 mod negation_abilities;
 #[path = "q02_negation_adventure.rs"]

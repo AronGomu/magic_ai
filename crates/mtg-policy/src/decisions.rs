@@ -164,6 +164,9 @@ impl TurnPolicy {
             ResolutionPrompt::ReturnSourceToHand { .. } => {
                 ResolutionChoice::ReturnSourceToHand { return_card: true }
             }
+            ResolutionPrompt::MayPutGraveyardCardOnLibraryTop { .. } => {
+                ResolutionChoice::PutGraveyardCardOnLibraryTop { put_card: true }
+            }
             ResolutionPrompt::ExilePlayPermission { cards, .. } => {
                 budget.spend(cards.len() as u64)?;
                 ResolutionChoice::ExilePlayPermission {

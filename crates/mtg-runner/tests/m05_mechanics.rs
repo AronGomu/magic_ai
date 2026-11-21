@@ -243,6 +243,8 @@ fn host_resumes_a_fetch_entry_before_mandatory_shuffle_without_repaying() {
                 types: [BasicLandType::Island].into(),
                 enters_tapped: true,
                 enter_triggers: vec![],
+                enters_tapped_unless: None,
+                untapped_triggers: vec![],
             },
         ),
         ("Marker".into(), Definition::BasicLand { mana: Mana::Red }),
