@@ -372,10 +372,12 @@ fn window(defs: &Definitions, spec: &Window, a: Player) {
     assert!(view.stack.is_empty());
     projection["entry"] = json!({
         "counters": counters(&view, entrant),
-        "old_counters": old.map(|id| counters(&view, id)),
         "flying": current.abilities.contains("Flying"),
         "size": current.stats,
     });
+    if let Some(old) = old {
+        projection["entry"]["old_counters"] = json!(counters(&view, old));
+    }
     if let Some(sweep) = &spec.sweep {
         let target = if sweep == "caster" { a } else { a.opponent() };
         let source = object_id(&view, CRYPT, a, Battlefield);

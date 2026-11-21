@@ -650,6 +650,7 @@ mod tests {
                             keywords: [Keyword::Flying].into(),
                             attacks_if_able: true,
                         }),
+                        ..Default::default()
                     },
                 },
             ),

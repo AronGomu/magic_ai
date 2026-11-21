@@ -1082,6 +1082,7 @@ mod cast_tests {
                     },
                 }],
                 conditional: None,
+                ..Default::default()
             },
         }
     }
