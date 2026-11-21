@@ -131,7 +131,7 @@ public class MagicAiSubmergeTest extends AITest {
         } else {
             long targetStamp = target.getGameTimestamp();
             long handStamp = hand.getGameTimestamp();
-            var selected = payment.equals("alternative") ? alternatives.getFirst() : printed;
+            var selected = payment.equals("alternative") ? alternatives.get(0) : printed;
             var stacked = cast(game, caster, selected, target);
             assertNotEquals(stacked.getHostCard().getGameTimestamp(), handStamp);
             var actualTarget = stacked.getTargets().getTargetCards().getFirst();
