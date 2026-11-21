@@ -513,7 +513,7 @@ fn accumulated_energy_persists_across_turns_and_funds_bot_payment() {
             object(CARD, caster, Hand),
         ]);
         let mut g = fixture(&defs, "banked-energy", caster, objects);
-        resolve_cast(&mut g, caster, Id(1), [Id(2), Id(3)]);
+        let first_drake = resolve_cast(&mut g, caster, Id(1), [Id(2), Id(3)]);
         choose_target(
             &mut g,
             caster,
@@ -534,14 +534,36 @@ fn accumulated_energy_persists_across_turns_and_funds_bot_payment() {
             let actor = g.game().decision_actor().unwrap();
             match g.0.observe(actor).unwrap().prompt {
                 Some(Prompt::Priority(_)) => g.pass(),
-                Some(Prompt::Turn(TurnPrompt::Attackers(_))) => {
-                    g.act(Action::DeclareAttackers { attackers: vec![] });
+                Some(Prompt::Turn(TurnPrompt::Attackers(prompt))) => {
+                    let attackers = if actor == other {
+                        assert!(prompt.candidates.contains(&first_drake));
+                        vec![first_drake]
+                    } else {
+                        vec![]
+                    };
+                    g.act(Action::DeclareAttackers { attackers });
+                }
+                Some(Prompt::Turn(TurnPrompt::Blockers(prompt))) => {
+                    assert_eq!(actor, caster);
+                    assert!(prompt.legal_pairs.is_empty());
+                    g.reject(
+                        caster,
+                        g.0.revision,
+                        Action::DeclareBlockers {
+                            blocks: vec![Block {
+                                blocker: Id(7),
+                                attacker: first_drake,
+                            }],
+                        },
+                    );
+                    g.act(Action::DeclareBlockers { blocks: vec![] });
                 }
                 prompt => panic!("unexpected turn action: {prompt:?}"),
             }
         }
         let turn = g.view(caster).turn.unwrap();
         assert_eq!((turn.number, turn.step), (3, Step::PrecombatMain));
+        assert_eq!(g.view(caster).state.life[caster.index()], 17);
         assert_eq!(energy(&g, other, caster), 2);
         resolve_cast(&mut g, caster, Id(9), [Id(2), Id(3)]);
         // The first drake now belongs to the opponent, and its hexproof

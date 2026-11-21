@@ -221,7 +221,7 @@ fn stormdrake_energy_form_submits_payment_or_sacrifice() {
                 index,
                 |game, actor| Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap()),
                 |h| {
-                    h.get_by_label("Available energy: 4");
+                    h.get_by_label("4 energy available");
                     click(h, Role::Button, button);
                 },
                 true,

@@ -1884,7 +1884,7 @@ impl Form {
             } => {
                 let creature = name(names, *target);
                 ui.heading(format!("Keep {creature}?"));
-                ui.label(format!("Available energy: {available}"));
+                ui.label(format!("{available} energy available"));
                 if let Some(intent) = submit(
                     ui,
                     &format!("Pay {amount} energy"),
