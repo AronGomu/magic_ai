@@ -36,6 +36,8 @@ mod replicate_divided;
 mod submerge;
 #[path = "tormods_crypt_tests.rs"]
 mod tormods_crypt;
+#[path = "unable_to_scream_tests.rs"]
+mod unable_to_scream;
 #[path = "urzas_bauble_tests.rs"]
 mod urzas_bauble;
 

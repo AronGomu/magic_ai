@@ -7,6 +7,8 @@ use layers::{Affected, Change, Characteristics, Component};
 pub enum Selection {
     Object(ObjectId),
     Source,
+    /// The battlefield permanent this source is currently attached to.
+    AttachedPermanent,
     CreaturesYouControl,
     NonbasicLands,
     Matching {
@@ -90,13 +92,31 @@ impl Runtime {
     }
 }
 pub(super) fn active(defs: &Definitions, state: &State) -> bool {
-    !state.layers.effects.is_empty() || defs.has_continuous_effects()
+    !state.layers.effects.is_empty()
+        || defs.has_continuous_effects()
+            && state.objects.values().any(|object| {
+                object.zone == Zone::Battlefield
+                    && !defs.continuous_effects(&object.card).is_empty()
+            })
 }
-fn affected(selection: &Selection, source: ObjectId) -> Affected {
-    match selection {
+
+fn attached_permanent(state: &State, source: ObjectId) -> Option<ObjectId> {
+    let attachment = state.objects.get(&source)?;
+    let target = attachment.attached_to?;
+    (attachment.zone == Zone::Battlefield
+        && state
+            .objects
+            .get(&target)
+            .is_some_and(|object| object.zone == Zone::Battlefield))
+    .then_some(target)
+}
+
+fn affected(selection: &Selection, state: &State, source: ObjectId) -> Option<Affected> {
+    Some(match selection {
         Selection::AllObjects => Affected::AllObjects,
         Selection::Object(id) => Affected::Object(*id),
         Selection::Source => Affected::Object(source),
+        Selection::AttachedPermanent => Affected::Object(attached_permanent(state, source)?),
         Selection::CreaturesYouControl => Affected::CreaturesControlledBySource,
         Selection::NonbasicLands => Affected::NonbasicLands,
         Selection::Matching {
@@ -110,20 +130,23 @@ fn affected(selection: &Selection, source: ObjectId) -> Affected {
             color: *color,
             controller: *controller,
         },
-    }
+    })
 }
 fn selected(
     selection: &Selection,
+    state: &State,
     source: ObjectId,
     actor: Player,
     values: &BTreeMap<ObjectId, Characteristics>,
 ) -> BTreeSet<ObjectId> {
+    let attached = attached_permanent(state, source);
     values
         .iter()
         .filter(|(id, v)| match selection {
             Selection::AllObjects => true,
             Selection::Object(target) => **id == *target,
             Selection::Source => **id == source,
+            Selection::AttachedPermanent => Some(**id) == attached,
             Selection::CreaturesYouControl => {
                 v.zone == Zone::Battlefield
                     && v.controller == actor
@@ -166,7 +189,7 @@ pub(super) fn install(
         return Ok(());
     }
     let values = evaluate_state(defs, &s.state)?;
-    let targets = selected(&selection, source, actor, &values);
+    let targets = selected(&selection, &s.state, source, actor, &values);
     let id = s.state.layers.identity()?;
     let timestamp = s.state.layers.tick()?;
     s.state.layers.effects.push(Instance {
@@ -502,12 +525,15 @@ pub(super) fn evaluate_state(
             continue;
         };
         for (i, effect) in defs.continuous_effects(&object.card).iter().enumerate() {
+            let Some(affected) = affected(&effect.selection, state, *id) else {
+                continue;
+            };
             add(
                 &mut components,
                 stamp.ids[&format!("definition:{i}")],
                 printed_timestamp(state, *id, stamp),
                 Some((*id, "printed".into())),
-                affected(&effect.selection, *id),
+                affected,
                 &effect.changes,
             )?;
         }
@@ -679,7 +705,7 @@ pub(super) fn entering(
     s: &Snapshot,
     entry: &entries::Entry,
 ) -> Result<(BTreeSet<CardType>, bool), Error> {
-    if !active(defs, &s.state) {
+    if defs.continuous_effects(entry.card()).is_empty() && !active(defs, &s.state) {
         return Ok((defs[entry.card()].card_types(), true));
     }
     let mut projected = s.clone();

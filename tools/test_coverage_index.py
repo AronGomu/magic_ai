@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 123)
+        self.assertEqual(report['counts']['turn_definitions'], 124)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '4fffc15320e03f8ce19d5e3765ca0e3eab3707d5072fa67f0f7fd5587fe8dc2b')
+                         'e36227aeeae843741c6b449d1034ebe903acae16ffa4321f24f83c40e5a235b8')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family'):
             self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
@@ -47,6 +47,11 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(submerge['definition_registered'])
         self.assertEqual(submerge['oracle_id'], '99427ebe-c00d-4206-84ca-9764f6e952c6')
         self.assertFalse(submerge['whole_card_or_deck_certified'])
+        aura = cards['Unable to Scream']
+        self.assertTrue(aura['definition_registered'])
+        self.assertEqual(aura['oracle_id'], '3d240726-5214-4493-8537-29bf65db1e4b')
+        self.assertEqual(aura['bulk_oracle_matches'], [aura['oracle_id']])
+        self.assertFalse(aura['whole_card_or_deck_certified'])
         pyroclasm = cards['Pyroclasm']
         self.assertTrue(pyroclasm['definition_registered'])
         self.assertEqual(pyroclasm['oracle_id'], 'e4bcd4ea-e7cd-4471-8f3b-18bb51d3d70c')

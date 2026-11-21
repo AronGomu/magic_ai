@@ -1,0 +1,6 @@
+[
+  {"name": "layers-and-removal", "case": "layers", "target": "Child of Night"},
+  {"name": "artifact-destruction", "case": "artifact", "target": "Pashalik Mons"},
+  {"name": "target-dies-in-response", "case": "response", "target": "Child of Night"},
+  {"name": "own-creature", "case": "friendly", "target": "Grizzly Bears"}
+]

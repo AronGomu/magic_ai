@@ -1,10 +1,41 @@
 //! Controlled interaction family definitions; qualification remains separate.
 use mtg_core::game::*;
+use mtg_core::game::{
+    continuous::{Selection, StaticEffect},
+    layers::Change,
+};
+
 pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
     static FAMILY: std::sync::OnceLock<crate::registration::DefinitionFamily> =
         std::sync::OnceLock::new();
     FAMILY.get_or_init(|| {
         let mut defs = Definitions::default();
+        defs.insert(
+            "Unable to Scream".into(),
+            Definition::Aura {
+                cost: ManaCost {
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                enchant: Enchant::Permanent(CardType::Creature),
+            },
+        );
+        // The face-up prohibition needs CR 708 state and a turn-face-up event.
+        defs.set_continuous_effects(
+            "Unable to Scream",
+            vec![StaticEffect {
+                selection: Selection::AttachedPermanent,
+                changes: vec![
+                    Change::AddTypesAndSubtypes {
+                        types: [CardType::Artifact, CardType::Creature].into(),
+                        subtypes: ["Toy".into()].into(),
+                    },
+                    Change::RemoveAbilities,
+                    Change::BaseStats(0, 2),
+                ],
+            }],
+        )
+        .expect("valid Aura layer effect");
         defs.insert(
             "Grafdigger's Cage".into(),
             Definition::Artifact {
