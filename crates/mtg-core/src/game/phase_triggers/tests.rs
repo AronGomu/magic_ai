@@ -1,6 +1,128 @@
 use super::super::*;
 use Player::{One as A, Two as B};
 
+#[test]
+fn in_place_transform_keeps_counters_damage_control_and_layers() {
+    let front = "Front";
+    let back = "Back";
+    let mut defs = Definitions::from([
+        (
+            front.into(),
+            Definition::Creature {
+                cost: ManaCost::default(),
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                additional_types: BTreeSet::new(),
+                keywords: BTreeSet::new(),
+                abilities: CreatureAbilities::default(),
+            },
+        ),
+        (
+            back.into(),
+            Definition::CreatureBackFace {
+                front_face: front.into(),
+                stats: Stats::Fixed {
+                    power: 3,
+                    toughness: 2,
+                },
+                keywords: [Keyword::Flying].into(),
+            },
+        ),
+        (
+            "Hit".into(),
+            Definition::Spell {
+                timing: SpellTiming::Sorcery,
+                cost: ManaCost::default(),
+                instructions: vec![],
+            },
+        ),
+    ]);
+    defs.set_phase_watchers(
+        front,
+        vec![PhaseWatcher {
+            event: PhaseEvent::Upkeep,
+            ability: PhaseAbility::Instructions(vec![
+                Instruction::LookAtTopMayRevealAndTransformSource,
+            ]),
+        }],
+    )
+    .unwrap();
+    let setup = Setup {
+        active: B,
+        life: [20; 2],
+        objects: vec![
+            SetupObject {
+                card: front.into(),
+                owner: A,
+                zone: Zone::Battlefield,
+            },
+            SetupObject {
+                card: "Hit".into(),
+                owner: B,
+                zone: Zone::Library,
+            },
+        ],
+    };
+    let mut game = Game::with_turns(&defs, &setup).unwrap();
+    let s = &mut game.snapshot;
+    let source = ObjectId(1);
+    continuous::install(
+        &defs,
+        s,
+        source,
+        B,
+        continuous::Selection::Source,
+        vec![
+            layers::Change::Control(B),
+            layers::Change::ModifyStats(1, 1),
+        ],
+        continuous::Duration::Indefinite,
+    )
+    .unwrap();
+    continuous::refresh(&defs, s).unwrap();
+    s.state.objects.get_mut(&source).unwrap().tapped = true;
+    s.state
+        .add_permanent_counters(source, crate::CounterKind::PlusOnePlusOne, 1)
+        .unwrap();
+    s.damage.insert(source, 1);
+    let mut expected = s.state.objects[&source].clone();
+    assert_eq!(expected.controller, B);
+    assert_eq!(expected.owner, A);
+    expected.card = back.into();
+    turns::start_upkeep_or_draw(&defs, s).unwrap();
+    triggers::prepare(&defs, s).unwrap();
+    assert_eq!(game.snapshot.stack[0].controller, B);
+    resolve(&mut game);
+    assert!(matches!(
+        game.resolution_prompt(B).unwrap(),
+        Some(ResolutionPrompt::RevealTop { card, would_transform: true, .. })
+            if card.card == "Hit"
+    ));
+    game.act(
+        B,
+        &Action::Resolve {
+            choice: ResolutionChoice::RevealTop { reveal: true },
+        },
+    )
+    .unwrap();
+    assert_eq!(game.snapshot.state.objects[&source], expected);
+    assert_eq!(game.snapshot.damage[&source], 1);
+    let view = game.observe(B);
+    assert_eq!(
+        view.creatures,
+        [CreatureState {
+            object: source,
+            power: 5,
+            toughness: 4,
+            damage: 1
+        }]
+    );
+    assert!(view.characteristics[&source].abilities.contains("Flying"));
+    assert_eq!(view.revealed_cards, ["Hit"]);
+}
+
 fn defs() -> Definitions {
     let mut defs = Definitions::from([
         (

@@ -61,12 +61,10 @@ impl std::ops::Deref for Definitions {
     }
 }
 impl Definitions {
-    pub(super) fn invalid_planeswalker_back_face(&self) -> Option<&str> {
+    pub(super) fn invalid_linked_back_face(&self) -> Option<&str> {
         let mut fronts = BTreeSet::new();
         self.cards.iter().find_map(|(name, def)| {
-            let Definition::PlaneswalkerBackFace { front_face, .. } = def else {
-                return None;
-            };
+            let front_face = def.linked_front_face()?;
             (!matches!(
                 self.cards.get(front_face),
                 Some(Definition::Creature { .. })
@@ -80,11 +78,8 @@ impl Definitions {
         if let Definition::Siege { back_face, .. } = &self[front] {
             return Some(back_face);
         }
-        self.cards.iter().find_map(|(name, def)| match def {
-            Definition::PlaneswalkerBackFace { front_face, .. } if front_face == front => {
-                Some(name.as_str())
-            }
-            _ => None,
+        self.cards.iter().find_map(|(name, def)| {
+            (def.linked_front_face() == Some(front)).then_some(name.as_str())
         })
     }
 
@@ -300,7 +295,7 @@ impl Definitions {
         if let Some(card) = source.invalid_adventure() {
             return Err(card.into());
         }
-        if let Some(card) = source.invalid_planeswalker_back_face() {
+        if let Some(card) = source.invalid_linked_back_face() {
             return Err(card.into());
         }
         if let Some(card) = split::invalid_definition(source) {
@@ -499,7 +494,7 @@ impl Definitions {
     pub fn channel_ability(&self, name: &str) -> Option<&ChannelAbility> {
         self.channel_abilities.get(name)
     }
-    /// Battlefield abilities that look back at each creature's actual death.
+    /// Printed abilities that trigger as a step of the controller's turn begins.
     pub fn set_phase_watchers(
         &mut self,
         name: &str,
@@ -690,7 +685,9 @@ impl Definitions {
         let types: BTreeSet<_> = types.into_iter().collect();
         match self.cards.get_mut(name).ok_or(Error::Object)? {
             Definition::TokenCreature { subtypes, .. } => *subtypes = types,
-            Definition::Creature { .. } | Definition::CreatureFixture { .. } => {
+            Definition::Creature { .. }
+            | Definition::CreatureBackFace { .. }
+            | Definition::CreatureFixture { .. } => {
                 if types.is_empty() {
                     self.creature_subtypes.remove(name);
                 } else {
@@ -709,7 +706,11 @@ impl Definitions {
     pub fn creature_subtypes(&self, name: &str) -> BTreeSet<String> {
         match self.cards.get(name) {
             Some(Definition::TokenCreature { subtypes, .. }) => subtypes.clone(),
-            Some(Definition::Creature { .. } | Definition::CreatureFixture { .. }) => self
+            Some(
+                Definition::Creature { .. }
+                | Definition::CreatureBackFace { .. }
+                | Definition::CreatureFixture { .. },
+            ) => self
                 .creature_subtypes
                 .get(name)
                 .cloned()

@@ -46,6 +46,9 @@ pub enum Instruction {
         back_face: String,
     },
     ExileSourceAndReturnTransformed,
+    /// Privately look at the controller's top card. Optionally reveal it;
+    /// an instant or sorcery turns the source's physical back face up.
+    LookAtTopMayRevealAndTransformSource,
     /// Trigger for each creature that attacks the controller or their planeswalkers.
     DebuffAttacksUntilNextTurn {
         power: i16,
@@ -308,6 +311,9 @@ pub enum ResolutionChoice {
         creature: Option<ObjectId>,
     },
     AcknowledgeLook,
+    RevealTop {
+        reveal: bool,
+    },
     Surveil {
         graveyard: Vec<ObjectId>,
         /// Remaining cards in top-first order.
@@ -437,6 +443,11 @@ pub enum ResolutionPrompt {
         player: Player,
         card: PublicObject,
     },
+    RevealTop {
+        actor: Player,
+        card: PublicObject,
+        would_transform: bool,
+    },
     Surveil {
         actor: Player,
         cards: Vec<PublicObject>,
@@ -520,6 +531,7 @@ impl ResolutionPrompt {
             | Self::AttachCreatedToken { actor, .. } => *actor,
             Self::LookAtLibrary { actor, .. }
             | Self::LookAtRandomHandCard { actor, .. }
+            | Self::RevealTop { actor, .. }
             | Self::Surveil { actor, .. }
             | Self::Scry { actor, .. }
             | Self::PayMana { actor, .. }
@@ -598,6 +610,9 @@ enum Pending {
     },
     LookAtRandomHandCard {
         player: Player,
+        card: ObjectId,
+    },
+    RevealTop {
         card: ObjectId,
     },
     PayMana {
@@ -920,6 +935,17 @@ impl<'a> Game<'a> {
                     card: public(card),
                 }
             }
+            Pending::RevealTop { card } => ResolutionPrompt::RevealTop {
+                actor,
+                card: public(card),
+                would_transform: reveal_transform(
+                    self.definitions,
+                    &self.snapshot,
+                    &r.spell,
+                    *card,
+                )
+                .is_some(),
+            },
             Pending::PayMana { target, cost, .. } => ResolutionPrompt::PayMana {
                 actor,
                 target: *target,
@@ -1263,6 +1289,22 @@ fn discard_candidates(defs: &Definitions, s: &Snapshot, player: Player) -> Vec<O
         .filter(|id| !continuous::types(defs, &s.state, *id).contains(&CardType::Land))
         .collect()
 }
+
+fn reveal_transform<'a>(
+    defs: &'a Definitions,
+    s: &Snapshot,
+    spell: &Spell,
+    card: ObjectId,
+) -> Option<(ObjectId, &'a str)> {
+    let source = spell.kind.source()?;
+    if !characteristics::is_instant_or_sorcery(defs, &s.state, card) {
+        return None;
+    }
+    s.state
+        .back_face_for_transform(defs, source)
+        .map(|back| (source, back))
+}
+
 fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     loop {
         continuous::refresh(defs, s)?;
@@ -1806,6 +1848,11 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     .collect();
                 (!cards.is_empty()).then_some(Pending::Look { cards, choice })
             }
+            Some(Instruction::LookAtTopMayRevealAndTransformSource) => {
+                s.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()]
+                    .front()
+                    .map(|&card| Pending::RevealTop { card })
+            }
             Some(Instruction::SearchLand { types }) => {
                 if library_search::limit(defs, s, actor) == 0 {
                     None
@@ -2100,6 +2147,14 @@ pub(super) fn choose(
             Pending::LookAtLibrary { .. } | Pending::LookAtRandomHandCard { .. },
             ResolutionChoice::AcknowledgeLook,
         ) => {}
+        (Pending::RevealTop { card }, ResolutionChoice::RevealTop { reveal }) => {
+            if *reveal {
+                s.revealed_cards.push(s.state.objects[card].card.clone());
+                if let Some((source, back)) = reveal_transform(defs, s, &r.spell, *card) {
+                    s.state.set_back_face(source, back);
+                }
+            }
+        }
         (
             Pending::PayMana { .. } | Pending::SiegeCast { .. },
             ResolutionChoice::TapMana { source, mana },

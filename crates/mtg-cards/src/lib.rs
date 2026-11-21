@@ -2,6 +2,7 @@
 mod cantrip_family;
 mod combat_family;
 mod damage_family;
+mod delver_family;
 mod graveyard_lands_family;
 mod interaction_family;
 mod mistrise_companions;
@@ -275,6 +276,7 @@ pub fn turn_scenario_definitions() -> mtg_core::game::Definitions {
             dauthi::family(),
             mill_watchers::family(),
             devour::family(),
+            delver_family::family(),
             tamiyo_family::family(),
         ],
     )

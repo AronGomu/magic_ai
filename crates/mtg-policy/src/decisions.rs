@@ -351,6 +351,14 @@ impl TurnPolicy {
                     bottom: vec![],
                 }
             }
+            ResolutionPrompt::RevealTop {
+                would_transform, ..
+            } => {
+                budget.spend(1)?;
+                ResolutionChoice::RevealTop {
+                    reveal: *would_transform,
+                }
+            }
             ResolutionPrompt::MaySearchLand { actor } => {
                 budget.spend(1)?;
                 ResolutionChoice::MaySearchLand {

@@ -1,0 +1,9 @@
+[
+  {"name": "instant-reveal", "library": ["Lightning Bolt", "Island"], "reveal": true},
+  {"name": "sorcery-reveal", "library": ["Preordain", "Island"], "reveal": true},
+  {"name": "instant-decline", "library": ["Lightning Bolt", "Island"], "reveal": false},
+  {"name": "land-reveal", "library": ["Forest", "Island"], "reveal": true},
+  {"name": "land-decline", "library": ["Forest", "Island"], "reveal": false},
+  {"name": "empty", "library": [], "reveal": null},
+  {"name": "removed-source", "library": ["Preordain", "Island"], "reveal": true, "response": "Lightning Bolt"}
+]

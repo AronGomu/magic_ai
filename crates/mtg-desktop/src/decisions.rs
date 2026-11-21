@@ -2075,6 +2075,34 @@ impl Form {
                     bottom: self.selected.clone(),
                 })
             }
+            ResolutionPrompt::RevealTop {
+                card,
+                would_transform,
+                ..
+            } => {
+                ui.heading("Top of your library");
+                ui.label(&card.card);
+                if let Some(intent) = submit(
+                    ui,
+                    if *would_transform {
+                        "Reveal and transform"
+                    } else {
+                        "Reveal card"
+                    },
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::RevealTop { reveal: true },
+                    }),
+                ) {
+                    return Some(intent);
+                }
+                return submit(
+                    ui,
+                    "Keep private",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::RevealTop { reveal: false },
+                    }),
+                );
+            }
             ResolutionPrompt::PayMana { cost, .. } => {
                 ui.heading("Pay to prevent the counter");
                 if let Some(intent) = announce_payment(

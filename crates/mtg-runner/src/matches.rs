@@ -110,6 +110,7 @@ impl<'a> Match<'a> {
                         Definition::CreatureFixture { .. }
                         | Definition::GraveyardFixture { .. }
                         | Definition::PlaneswalkerBackFace { .. }
+                        | Definition::CreatureBackFace { .. }
                         | Definition::SplitSpellHalf { .. },
                     ) => return Err(format!("{name}: no supported game definition")),
                     Some(definition) if definition.is_token() => {

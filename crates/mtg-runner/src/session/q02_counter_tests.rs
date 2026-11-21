@@ -6,6 +6,8 @@ use mtg_core::{ObjectId as Id, Zone, Zone::*};
 mod boseiju;
 #[path = "q02_daze_windows.rs"]
 mod daze_windows;
+#[path = "delver_tests.rs"]
+mod delver;
 #[path = "q02_falls_tests.rs"]
 mod falls;
 #[path = "fire_magic_tests.rs"]

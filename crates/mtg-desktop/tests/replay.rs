@@ -149,6 +149,7 @@ fn hidden_resolution_choices_require_the_actor_or_explicit_inspection() {
         ("fixtures/cantrips/brainstormReturn.json", 1),
         ("fixtures/cantrips/ponderExplicitShuffle.json", 2),
         ("fixtures/preordain/replay.json", 1),
+        ("fixtures/delver/replay.json", 1),
     ] {
         let record = scenario(file);
         let mut replay = Replay::game(record.clone(), &defs).unwrap();
@@ -201,6 +202,69 @@ fn hidden_resolution_choices_require_the_actor_or_explicit_inspection() {
             checked += 1;
         }
         assert_eq!(checked, expected, "{file}");
+    }
+}
+
+#[test]
+fn delver_replay_delivers_public_reveal_only_after_acceptance_in_both_seats() {
+    use mtg_core::{
+        ObjectId,
+        game::{Action, ResolutionChoice, ResolutionPrompt},
+    };
+
+    let defs = turn_scenario_definitions();
+    let base = scenario("fixtures/delver/replay.json").case;
+    for actor in [Player::One, Player::Two] {
+        for reveal in [false, true] {
+            let mut case = base.clone();
+            let setup = case.setup.as_mut().unwrap();
+            setup.active = actor;
+            for object in &mut setup.objects {
+                object.owner = actor;
+            }
+            if actor == Player::Two {
+                for decision in &mut case.decisions {
+                    decision.actor = decision.actor.opponent();
+                }
+            }
+            case.decisions[3].action = Action::Resolve {
+                choice: ResolutionChoice::RevealTop { reveal },
+            };
+            let record = rules::execute(&case, &defs).unwrap();
+            let mut replay = Replay::game(record.clone(), &defs).unwrap();
+            replay.seek(3).unwrap();
+            assert_game_views(&mut replay, &record, 3);
+            for perspective in [actor, actor.opponent()] {
+                replay.set_perspective(perspective);
+                let Content::Game(frame) = replay.frame().content else {
+                    unreachable!()
+                };
+                assert!(frame.observation.revealed_cards.is_empty());
+                if perspective == actor {
+                    assert!(matches!(
+                        frame.prompt,
+                        Some(GamePrompt::Resolution(ResolutionPrompt::RevealTop { card, .. }))
+                            if card.card == "Preordain"
+                    ));
+                } else {
+                    assert!(frame.prompt.is_none());
+                }
+            }
+            replay.seek(4).unwrap();
+            assert_game_views(&mut replay, &record, 4);
+            for perspective in [actor, actor.opponent()] {
+                let view = replay.game_observation(perspective).unwrap();
+                if reveal {
+                    assert_eq!(view.revealed_cards, ["Preordain"]);
+                    assert_eq!(view.transformed_fronts[&ObjectId(1)], "Delver of Secrets");
+                } else {
+                    assert!(view.revealed_cards.is_empty());
+                    assert!(view.transformed_fronts.is_empty());
+                }
+                assert!(!view.characteristics.contains_key(&ObjectId(2)));
+                assert!(!view.characteristics.contains_key(&ObjectId(3)));
+            }
+        }
     }
 }
 

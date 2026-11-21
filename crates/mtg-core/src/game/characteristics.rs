@@ -132,10 +132,32 @@ impl State {
     pub(super) fn set_back_face(&mut self, id: ObjectId, back: &str) {
         let object = self.objects.get_mut(&id).unwrap();
         debug_assert!(matches!(object.zone, Zone::Stack | Zone::Battlefield));
-        debug_assert!(object.uncopied_face.is_none());
         debug_assert!(!self.transformed_fronts.contains_key(&id));
-        let front = std::mem::replace(&mut object.card, back.into());
+        // A copy effect continues to supply the same copiable values when
+        // the underlying physical card changes faces (CR 701.27c–d).
+        let face = object.uncopied_face.as_mut().unwrap_or(&mut object.card);
+        let front = std::mem::replace(face, back.into());
         self.transformed_fronts.insert(id, front);
+    }
+
+    pub(super) fn back_face_for_transform<'a>(
+        &self,
+        defs: &'a Definitions,
+        source: ObjectId,
+    ) -> Option<&'a str> {
+        let object = self.objects.get(&source)?;
+        if object.zone != Zone::Battlefield || !object.is_card() {
+            return None;
+        }
+        let faces = self.faces(object);
+        // This instruction is for front-face triggers. If one copy already
+        // changed the face, another copy of the ability cannot change it again.
+        if faces.is_back_face_up() {
+            return None;
+        }
+        let back = defs.transformed_back_face(faces.original)?;
+        let types = defs[back].card_types();
+        (!types.contains(&CardType::Instant) && !types.contains(&CardType::Sorcery)).then_some(back)
     }
 
     pub(super) fn set_adventure_spell(&mut self, id: ObjectId, spell: &str) {
@@ -155,6 +177,33 @@ impl State {
 }
 
 impl Definition {
+    pub(super) fn linked_front_face(&self) -> Option<&str> {
+        match self {
+            Self::CreatureBackFace { front_face, .. }
+            | Self::PlaneswalkerBackFace { front_face, .. } => Some(front_face),
+            _ => None,
+        }
+    }
+
+    pub(super) fn printed_creature_keywords(&self) -> Option<&BTreeSet<Keyword>> {
+        match self {
+            Self::Creature { keywords, .. }
+            | Self::CreatureBackFace { keywords, .. }
+            | Self::TokenCreature { keywords, .. } => Some(keywords),
+            _ => None,
+        }
+    }
+
+    pub(super) fn printed_creature_stats(&self) -> Option<&Stats> {
+        match self {
+            Self::Creature { stats, .. }
+            | Self::CreatureBackFace { stats, .. }
+            | Self::CreatureFixture { stats }
+            | Self::TokenCreature { stats, .. } => Some(stats),
+            _ => None,
+        }
+    }
+
     /// Fixed printed mana symbols. An announced X belongs to the stack spell.
     /// Alternative and additional payments do not change the printed cost (CR 202.3, 118.9c).
     pub fn mana_cost(&self) -> Option<&ManaCost> {
@@ -374,7 +423,9 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
             types.insert(CardType::Creature);
             types
         }
-        Definition::CreatureFixture { .. } => [CardType::Creature].into(),
+        Definition::CreatureBackFace { .. } | Definition::CreatureFixture { .. } => {
+            [CardType::Creature].into()
+        }
         Definition::GraveyardFixture { types } | Definition::CardFixture { types } => {
             types.iter().copied().collect()
         }
@@ -436,12 +487,10 @@ pub(super) fn creature_stats(
             .flatten();
     }
 
-    let stats = match state.faces(object).definition(defs) {
-        Definition::TokenCreature { stats, .. }
-        | Definition::CreatureFixture { stats }
-        | Definition::Creature { stats, .. } => stats,
-        _ => return None,
-    };
+    let stats = state
+        .faces(object)
+        .definition(defs)
+        .printed_creature_stats()?;
     let (mut power, mut toughness) = match stats {
         Stats::Fixed { power, toughness } => (i32::from(*power), i32::from(*toughness)),
         Stats::GraveyardCardTypes {
@@ -522,19 +571,30 @@ pub(super) fn has_keyword(
             && (keyword == Keyword::Indestructible || value.types.contains(&CardType::Creature))
             && value.abilities.contains(&format!("{keyword:?}"));
     }
-    state.objects.get(&id).is_some_and(|o| {
-        o.zone == Zone::Battlefield
-            && match state.faces(o).definition(defs) {
-                Definition::TokenCreature { keywords, .. } | Definition::Creature { keywords, .. } => {
-                    state.objects.values().any(|equipment| equipment.zone == Zone::Battlefield && equipment.attached_to == Some(id)
-                        && matches!(state.faces(equipment).definition(defs), Definition::Equipment {keywords, ..} if keywords.contains(&keyword)))
-                        || keywords.contains(&keyword)
-                        || modifier(defs, state, id)
-                            .is_some_and(|effect| effect.keywords.contains(&keyword))
-                }
-                _ => false,
-            }
-    })
+    let Some(object) = state
+        .objects
+        .get(&id)
+        .filter(|o| o.zone == Zone::Battlefield)
+    else {
+        return false;
+    };
+    let Some(keywords) = state
+        .faces(object)
+        .definition(defs)
+        .printed_creature_keywords()
+    else {
+        return false;
+    };
+    keywords.contains(&keyword)
+        || modifier(defs, state, id).is_some_and(|effect| effect.keywords.contains(&keyword))
+        || state.objects.values().any(|equipment| {
+            equipment.zone == Zone::Battlefield
+                && equipment.attached_to == Some(id)
+                && matches!(
+                    state.faces(equipment).definition(defs),
+                    Definition::Equipment { keywords, .. } if keywords.contains(&keyword)
+                )
+        })
 }
 pub(super) fn must_attack(defs: &Definitions, state: &State, id: ObjectId) -> bool {
     continuous::printed_abilities(defs, state, id)
