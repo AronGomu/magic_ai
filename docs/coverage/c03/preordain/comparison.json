@@ -1,0 +1,1010 @@
+{
+  "agreement_count": 34,
+  "confirmed_terminal_cleanups": 2,
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "bottom-bottom-One": {
+      "differences": {},
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Forest"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Brainstorm",
+              "Ponder",
+              "Mountain"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "scry": {
+          "bottom": [
+            "Ponder",
+            "Mountain"
+          ],
+          "looked": [
+            "Ponder",
+            "Mountain"
+          ],
+          "top": []
+        }
+      }
+    },
+    "bottom-bottom-Two": {
+      "differences": {},
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Forest"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Brainstorm",
+              "Ponder",
+              "Mountain"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "scry": {
+          "bottom": [
+            "Ponder",
+            "Mountain"
+          ],
+          "looked": [
+            "Ponder",
+            "Mountain"
+          ],
+          "top": []
+        }
+      }
+    },
+    "bottom-bottom-reversed-One": {
+      "differences": {},
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Forest"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Brainstorm",
+              "Mountain",
+              "Ponder"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "scry": {
+          "bottom": [
+            "Mountain",
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder",
+            "Mountain"
+          ],
+          "top": []
+        }
+      }
+    },
+    "bottom-bottom-reversed-Two": {
+      "differences": {},
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Forest"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Brainstorm",
+              "Mountain",
+              "Ponder"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "scry": {
+          "bottom": [
+            "Mountain",
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder",
+            "Mountain"
+          ],
+          "top": []
+        }
+      }
+    },
+    "bottom-top-One": {
+      "differences": {},
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Mountain"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Forest",
+              "Brainstorm",
+              "Ponder"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "scry": {
+          "bottom": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder",
+            "Mountain"
+          ],
+          "top": [
+            "Mountain"
+          ]
+        }
+      }
+    },
+    "bottom-top-Two": {
+      "differences": {},
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Mountain"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Forest",
+              "Brainstorm",
+              "Ponder"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "scry": {
+          "bottom": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder",
+            "Mountain"
+          ],
+          "top": [
+            "Mountain"
+          ]
+        }
+      }
+    },
+    "empty-One": {
+      "differences": {
+        "xmage": {
+          "cast": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "targets": 0
+          },
+          "final": {
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [],
+              [
+                "Lightning Bolt"
+              ]
+            ],
+            "libraries": [
+              [],
+              [
+                "Swamp",
+                "Plains"
+              ]
+            ],
+            "opponent_won": true,
+            "stack_size": 0
+          },
+          "scry": null
+        }
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": false
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": true,
+          "stack_size": 0
+        },
+        "scry": null
+      },
+      "xmage_terminal_cleanup": {
+        "checkpoint": {
+          "caster_left": true,
+          "empty_draw": true,
+          "graveyard_before_loss": [
+            "Preordain"
+          ],
+          "stack_size_before_loss": 0
+        },
+        "confirmed": true
+      }
+    },
+    "empty-Two": {
+      "differences": {
+        "xmage": {
+          "cast": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "targets": 0
+          },
+          "final": {
+            "graveyards": [
+              [],
+              []
+            ],
+            "hands": [
+              [],
+              [
+                "Lightning Bolt"
+              ]
+            ],
+            "libraries": [
+              [],
+              [
+                "Swamp",
+                "Plains"
+              ]
+            ],
+            "opponent_won": true,
+            "stack_size": 0
+          },
+          "scry": null
+        }
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": false
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": true,
+          "stack_size": 0
+        },
+        "scry": null
+      },
+      "xmage_terminal_cleanup": {
+        "checkpoint": {
+          "caster_left": true,
+          "empty_draw": true,
+          "graveyard_before_loss": [
+            "Preordain"
+          ],
+          "stack_size_before_loss": 0
+        },
+        "confirmed": true
+      }
+    },
+    "one-bottom-One": {
+      "differences": {},
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Ponder"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "scry": {
+          "bottom": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      }
+    },
+    "one-bottom-Two": {
+      "differences": {},
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Ponder"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "scry": {
+          "bottom": [
+            "Ponder"
+          ],
+          "looked": [
+            "Ponder"
+          ],
+          "top": []
+        }
+      }
+    },
+    "one-top-One": {
+      "differences": {},
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Ponder"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "scry": {
+          "bottom": [],
+          "looked": [
+            "Ponder"
+          ],
+          "top": [
+            "Ponder"
+          ]
+        }
+      }
+    },
+    "one-top-Two": {
+      "differences": {},
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Ponder"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "scry": {
+          "bottom": [],
+          "looked": [
+            "Ponder"
+          ],
+          "top": [
+            "Ponder"
+          ]
+        }
+      }
+    },
+    "top-bottom-One": {
+      "differences": {},
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Ponder"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Forest",
+              "Brainstorm",
+              "Mountain"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "scry": {
+          "bottom": [
+            "Mountain"
+          ],
+          "looked": [
+            "Ponder",
+            "Mountain"
+          ],
+          "top": [
+            "Ponder"
+          ]
+        }
+      }
+    },
+    "top-bottom-Two": {
+      "differences": {},
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Ponder"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Forest",
+              "Brainstorm",
+              "Mountain"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "scry": {
+          "bottom": [
+            "Mountain"
+          ],
+          "looked": [
+            "Ponder",
+            "Mountain"
+          ],
+          "top": [
+            "Ponder"
+          ]
+        }
+      }
+    },
+    "top-top-One": {
+      "differences": {},
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Ponder"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Mountain",
+              "Forest",
+              "Brainstorm"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "scry": {
+          "bottom": [],
+          "looked": [
+            "Ponder",
+            "Mountain"
+          ],
+          "top": [
+            "Ponder",
+            "Mountain"
+          ]
+        }
+      }
+    },
+    "top-top-Two": {
+      "differences": {},
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Ponder"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Mountain",
+              "Forest",
+              "Brainstorm"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "scry": {
+          "bottom": [],
+          "looked": [
+            "Ponder",
+            "Mountain"
+          ],
+          "top": [
+            "Ponder",
+            "Mountain"
+          ]
+        }
+      }
+    },
+    "top-top-reversed-One": {
+      "differences": {},
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Mountain"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Ponder",
+              "Forest",
+              "Brainstorm"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "scry": {
+          "bottom": [],
+          "looked": [
+            "Ponder",
+            "Mountain"
+          ],
+          "top": [
+            "Mountain",
+            "Ponder"
+          ]
+        }
+      }
+    },
+    "top-top-reversed-Two": {
+      "differences": {},
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "targets": 0
+        },
+        "final": {
+          "graveyards": [
+            [
+              "Preordain"
+            ],
+            []
+          ],
+          "hands": [
+            [
+              "Mountain"
+            ],
+            [
+              "Lightning Bolt"
+            ]
+          ],
+          "libraries": [
+            [
+              "Ponder",
+              "Forest",
+              "Brainstorm"
+            ],
+            [
+              "Swamp",
+              "Plains"
+            ]
+          ],
+          "opponent_won": false,
+          "stack_size": 0
+        },
+        "scry": {
+          "bottom": [],
+          "looked": [
+            "Ponder",
+            "Mountain"
+          ],
+          "top": [
+            "Mountain",
+            "Ponder"
+          ]
+        }
+      }
+    }
+  }
+}

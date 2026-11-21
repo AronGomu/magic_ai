@@ -53,6 +53,11 @@ definition-complete. Both halves agree with pinned Forge and XMage in
 paired-seat play. Whole-card qualification and campaign acceptance remain open.
 [Rough // Tumble validation receipt](../../docs/coverage/c03/rough-tumble/REPORT.md)
 
+At the `3f57a9f3` checkpoint, Preordain adds the 93rd of 745 selected
+definitions and leaves 42 of 1,595 variants definition-complete. Seventeen
+of the 54 main-deck variants using it now lack one definition.
+[Preordain validation receipt](../../docs/coverage/c03/preordain/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen
