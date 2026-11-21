@@ -30,26 +30,6 @@ fn definitions() -> Definitions {
         )
     });
     defs.extend_disjoint(&domains).unwrap();
-    // The native Delver remains on its front face throughout this main phase.
-    assert!(
-        defs.insert(
-            "Delver of Secrets".into(),
-            Definition::Creature {
-                additional_types: Default::default(),
-                cost: ManaCost {
-                    required: [0, 1, 0, 0, 0, 0],
-                    ..Default::default()
-                },
-                stats: Stats::Fixed {
-                    power: 1,
-                    toughness: 1
-                },
-                keywords: Default::default(),
-                abilities: CreatureAbilities::default(),
-            },
-        )
-        .is_none()
-    );
     defs
 }
 
