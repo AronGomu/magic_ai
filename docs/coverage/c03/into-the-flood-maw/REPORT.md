@@ -15,6 +15,8 @@ The registry binds the frozen blue `{U}` instant under Oracle ID
 `bdb03306-355c-41e5-96bc-f60483e59b2a`. The latter is printed as Fish in the
 frozen token record. The rules name the in-game object Fish Token and its
 creature subtype is Fish. It is a nonplayable definition.
+The ticket-local audit binds the complete CR 702.174 section alongside the
+frozen keyword row.
 [Frozen spell](../../../../tickets/parallel-implementation/selected/card-8cb36a67-9206-4665-a03f-64f52ba559c4.md) ·
 [Frozen token](../../../../tickets/parallel-implementation/selected/object-bdb03306-355c-41e5-96bc-f60483e59b2a.md) ·
 [Controlled definitions](../../../../crates/mtg-cards/src/interaction_family.rs)
@@ -44,15 +46,20 @@ player gives a gift are separate mechanics.
 
 ## Validation
 
-The shared native windows exercise declining for a creature, promising for an
+All 24 comparisons against pinned Forge and XMage match Rust. The six shared
+windows run in both seats and exercise declining for a creature, promising for an
 artifact or creature, and making a Fish before returning Essence Warden.
 Essence Warden observes the entry, waits until the spell finishes, then gains
 its controller 1 life. A response that removes the target and a response that
 counters the spell each prevent token creation. The comparison captures the
 announced target, the gift choice and recipient, paid mana, token
 characteristics, the target's destination and final life and graveyard
-state in both seat orders.
+state in both seat orders. The pinned inventory includes XMage's keyword-level
+`GiftTest`. All 16 of its original tests passed. Its other Gift payloads, permanent
+triggers, convoke and rollback cases have their own applicability scope. The
+Flood Maw comparisons use authored cases on the original engine card scripts.
 [Shared input](../../../../fixtures/into-the-flood-maw/windows.json) ·
+[Comparison](comparison.json) ·
 [Reference pins](../../../../data/reference-engines.json)
 
 Rust Session tests also cover the bot's ordinary staged announcement and
@@ -60,8 +67,10 @@ funding in both seats, private hands, and atomic rejection of stale, wrong-seat,
 invalid-target, invalid-recipient and unfunded submissions. Additional paired
 fixtures cover creature-land type changes, control changes and owner's hand,
 recipient-owned token replacements, token cessation, copies with a new
-controller and free casting of a card copy. Replay verifies the public
-announcement and both seat observations at each recorded checkpoint.
+controller and free casting of a card copy. A repeat produced byte-identical
+projections and 28 recordings across 192 checkpoints. Replay verifies the
+public announcement and both seat observations at each checkpoint. The CLI
+also verified 16 recordings that use the standard controlled catalogue.
 [Session tests](../../../../crates/mtg-runner/src/session/into_the_flood_maw_tests.rs)
 
 The desktop form test uses an in-memory egui context and app-local AccessKit
@@ -72,6 +81,13 @@ tests run in headless JVMs with isolated homes. All native builds use the
 exclusive Git-common `magic-ai-serial-build.lock`.
 [Decision form test](../../../../crates/mtg-desktop/tests/decision_forms.rs) ·
 [Test focus policy](../../../TEST_FOCUS_POLICY.md)
+
+Formatting and Clippy passed, along with 626 core, registry, policy and
+replay tests, 211 runner tests, 59 desktop tests and 38 Python checks.
+The desktop runner lists eight subprocess fixtures as ignored in direct
+execution. The historical P02B catalogue hashes, 228 frozen source bindings,
+94 archived runtime inputs and all 846 generated C03 files verified.
+[Validation receipt](receipt.json) · [Raw evidence](raw.tar.gz)
 
 ## Open qualification gates
 

@@ -1,0 +1,588 @@
+{
+  "agreement_count": 24,
+  "fixture_sha256": "dfe9984ff35dac48c0be1a557b541f6a549e7ea8a340fb94b0aad827772aaa01",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "countered-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "f70cd7eaf05e4af447b25ba67bae70687dda96a90a013f28095b7e35f66b42b8",
+        "rust": "909f5870d682d4e58398b014042a62bab292e0fd4d4f1420bc3498c16e433ebb",
+        "xmage": "f70cd7eaf05e4af447b25ba67bae70687dda96a90a013f28095b7e35f66b42b8"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "caster_island_tapped": true,
+          "fish_count": 0,
+          "gift_recipient": "opponent",
+          "mana_paid": 1,
+          "target": "Tormod's Crypt"
+        },
+        "final": {
+          "fish": [],
+          "graveyard": [
+            [
+              "Into the Flood Maw"
+            ],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_in_owner_hand": false,
+          "target_on_battlefield": true
+        }
+      }
+    },
+    "countered-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "f70cd7eaf05e4af447b25ba67bae70687dda96a90a013f28095b7e35f66b42b8",
+        "rust": "909f5870d682d4e58398b014042a62bab292e0fd4d4f1420bc3498c16e433ebb",
+        "xmage": "f70cd7eaf05e4af447b25ba67bae70687dda96a90a013f28095b7e35f66b42b8"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "caster_island_tapped": true,
+          "fish_count": 0,
+          "gift_recipient": "opponent",
+          "mana_paid": 1,
+          "target": "Tormod's Crypt"
+        },
+        "final": {
+          "fish": [],
+          "graveyard": [
+            [
+              "Into the Flood Maw"
+            ],
+            [
+              "Counterspell"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_in_owner_hand": false,
+          "target_on_battlefield": true
+        }
+      }
+    },
+    "decline-creature-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "1170f6707a765c58a7bfc21fe934950c33104d185cfeea74a6f89eee9e4f7247",
+        "rust": "327d06aad230ce61ca7e759aa0236fa3415823018deff9cf02513276aef792a9",
+        "xmage": "1170f6707a765c58a7bfc21fe934950c33104d185cfeea74a6f89eee9e4f7247"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "caster_island_tapped": true,
+          "fish_count": 0,
+          "gift_recipient": null,
+          "mana_paid": 1,
+          "target": "Grizzly Bears"
+        },
+        "final": {
+          "fish": [],
+          "graveyard": [
+            [
+              "Into the Flood Maw"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_in_owner_hand": true,
+          "target_on_battlefield": false
+        }
+      }
+    },
+    "decline-creature-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "1170f6707a765c58a7bfc21fe934950c33104d185cfeea74a6f89eee9e4f7247",
+        "rust": "327d06aad230ce61ca7e759aa0236fa3415823018deff9cf02513276aef792a9",
+        "xmage": "1170f6707a765c58a7bfc21fe934950c33104d185cfeea74a6f89eee9e4f7247"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "caster_island_tapped": true,
+          "fish_count": 0,
+          "gift_recipient": null,
+          "mana_paid": 1,
+          "target": "Grizzly Bears"
+        },
+        "final": {
+          "fish": [],
+          "graveyard": [
+            [
+              "Into the Flood Maw"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_in_owner_hand": true,
+          "target_on_battlefield": false
+        }
+      }
+    },
+    "fish-enters-before-bounce-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "bd9a303cb8321846f1252ff938a6468476ffcf45988f72f0876ea36d4fbbeb15",
+        "rust": "aa431476b4db144e55b5a3f61c709277ebb99f7ba28fc498eb2dc45e844ea87a",
+        "xmage": "bd9a303cb8321846f1252ff938a6468476ffcf45988f72f0876ea36d4fbbeb15"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "caster_island_tapped": true,
+          "fish_count": 0,
+          "gift_recipient": "opponent",
+          "mana_paid": 1,
+          "target": "Essence Warden"
+        },
+        "final": {
+          "fish": [
+            {
+              "colors": [
+                "Blue"
+              ],
+              "controller": "opponent",
+              "name": "Fish Token",
+              "owner": "opponent",
+              "stats": [
+                1,
+                1
+              ],
+              "subtypes": [
+                "Fish"
+              ],
+              "tapped": true,
+              "token": true,
+              "types": [
+                "Creature"
+              ]
+            }
+          ],
+          "graveyard": [
+            [
+              "Into the Flood Maw"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            21
+          ],
+          "stack_size": 0,
+          "target_in_owner_hand": true,
+          "target_on_battlefield": false
+        }
+      }
+    },
+    "fish-enters-before-bounce-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "bd9a303cb8321846f1252ff938a6468476ffcf45988f72f0876ea36d4fbbeb15",
+        "rust": "aa431476b4db144e55b5a3f61c709277ebb99f7ba28fc498eb2dc45e844ea87a",
+        "xmage": "bd9a303cb8321846f1252ff938a6468476ffcf45988f72f0876ea36d4fbbeb15"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "caster_island_tapped": true,
+          "fish_count": 0,
+          "gift_recipient": "opponent",
+          "mana_paid": 1,
+          "target": "Essence Warden"
+        },
+        "final": {
+          "fish": [
+            {
+              "colors": [
+                "Blue"
+              ],
+              "controller": "opponent",
+              "name": "Fish Token",
+              "owner": "opponent",
+              "stats": [
+                1,
+                1
+              ],
+              "subtypes": [
+                "Fish"
+              ],
+              "tapped": true,
+              "token": true,
+              "types": [
+                "Creature"
+              ]
+            }
+          ],
+          "graveyard": [
+            [
+              "Into the Flood Maw"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            21
+          ],
+          "stack_size": 0,
+          "target_in_owner_hand": true,
+          "target_on_battlefield": false
+        }
+      }
+    },
+    "promise-creature-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "40ee1f699f3ade62bc93fb026a5549226590cabf28213febd40cf0acaa606062",
+        "rust": "46ce60d589c58bbd10214bb58359d3a22a09c9d14636dda32223b6840b9f4241",
+        "xmage": "40ee1f699f3ade62bc93fb026a5549226590cabf28213febd40cf0acaa606062"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "caster_island_tapped": true,
+          "fish_count": 0,
+          "gift_recipient": "opponent",
+          "mana_paid": 1,
+          "target": "Grizzly Bears"
+        },
+        "final": {
+          "fish": [
+            {
+              "colors": [
+                "Blue"
+              ],
+              "controller": "opponent",
+              "name": "Fish Token",
+              "owner": "opponent",
+              "stats": [
+                1,
+                1
+              ],
+              "subtypes": [
+                "Fish"
+              ],
+              "tapped": true,
+              "token": true,
+              "types": [
+                "Creature"
+              ]
+            }
+          ],
+          "graveyard": [
+            [
+              "Into the Flood Maw"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_in_owner_hand": true,
+          "target_on_battlefield": false
+        }
+      }
+    },
+    "promise-creature-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "40ee1f699f3ade62bc93fb026a5549226590cabf28213febd40cf0acaa606062",
+        "rust": "46ce60d589c58bbd10214bb58359d3a22a09c9d14636dda32223b6840b9f4241",
+        "xmage": "40ee1f699f3ade62bc93fb026a5549226590cabf28213febd40cf0acaa606062"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "caster_island_tapped": true,
+          "fish_count": 0,
+          "gift_recipient": "opponent",
+          "mana_paid": 1,
+          "target": "Grizzly Bears"
+        },
+        "final": {
+          "fish": [
+            {
+              "colors": [
+                "Blue"
+              ],
+              "controller": "opponent",
+              "name": "Fish Token",
+              "owner": "opponent",
+              "stats": [
+                1,
+                1
+              ],
+              "subtypes": [
+                "Fish"
+              ],
+              "tapped": true,
+              "token": true,
+              "types": [
+                "Creature"
+              ]
+            }
+          ],
+          "graveyard": [
+            [
+              "Into the Flood Maw"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_in_owner_hand": true,
+          "target_on_battlefield": false
+        }
+      }
+    },
+    "promise-noncreature-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "64eb7bc9e71d611637079b75c86f53cbe99d426a9b32a5e6eed57e4741efd510",
+        "rust": "8e0d4c8fbb4ca061904b124df0646b5d3650cbf3e807a9d98cefb2d6df28ebe5",
+        "xmage": "64eb7bc9e71d611637079b75c86f53cbe99d426a9b32a5e6eed57e4741efd510"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "caster_island_tapped": true,
+          "fish_count": 0,
+          "gift_recipient": "opponent",
+          "mana_paid": 1,
+          "target": "Tormod's Crypt"
+        },
+        "final": {
+          "fish": [
+            {
+              "colors": [
+                "Blue"
+              ],
+              "controller": "opponent",
+              "name": "Fish Token",
+              "owner": "opponent",
+              "stats": [
+                1,
+                1
+              ],
+              "subtypes": [
+                "Fish"
+              ],
+              "tapped": true,
+              "token": true,
+              "types": [
+                "Creature"
+              ]
+            }
+          ],
+          "graveyard": [
+            [
+              "Into the Flood Maw"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_in_owner_hand": true,
+          "target_on_battlefield": false
+        }
+      }
+    },
+    "promise-noncreature-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "64eb7bc9e71d611637079b75c86f53cbe99d426a9b32a5e6eed57e4741efd510",
+        "rust": "8e0d4c8fbb4ca061904b124df0646b5d3650cbf3e807a9d98cefb2d6df28ebe5",
+        "xmage": "64eb7bc9e71d611637079b75c86f53cbe99d426a9b32a5e6eed57e4741efd510"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "caster_island_tapped": true,
+          "fish_count": 0,
+          "gift_recipient": "opponent",
+          "mana_paid": 1,
+          "target": "Tormod's Crypt"
+        },
+        "final": {
+          "fish": [
+            {
+              "colors": [
+                "Blue"
+              ],
+              "controller": "opponent",
+              "name": "Fish Token",
+              "owner": "opponent",
+              "stats": [
+                1,
+                1
+              ],
+              "subtypes": [
+                "Fish"
+              ],
+              "tapped": true,
+              "token": true,
+              "types": [
+                "Creature"
+              ]
+            }
+          ],
+          "graveyard": [
+            [
+              "Into the Flood Maw"
+            ],
+            []
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_in_owner_hand": true,
+          "target_on_battlefield": false
+        }
+      }
+    },
+    "target-gone-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "75569424ed2622fa077f33fc2cf607c64a04df222de8ec5424b27f466ffac1b9",
+        "rust": "2181da7502f0d15bcdec57c7de1f05df9e3cef8084851c8ba24ee0fc17bacf32",
+        "xmage": "75569424ed2622fa077f33fc2cf607c64a04df222de8ec5424b27f466ffac1b9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "caster_island_tapped": true,
+          "fish_count": 0,
+          "gift_recipient": "opponent",
+          "mana_paid": 1,
+          "target": "Grizzly Bears"
+        },
+        "final": {
+          "fish": [],
+          "graveyard": [
+            [
+              "Into the Flood Maw"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_in_owner_hand": false,
+          "target_on_battlefield": false
+        }
+      }
+    },
+    "target-gone-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "75569424ed2622fa077f33fc2cf607c64a04df222de8ec5424b27f466ffac1b9",
+        "rust": "2181da7502f0d15bcdec57c7de1f05df9e3cef8084851c8ba24ee0fc17bacf32",
+        "xmage": "75569424ed2622fa077f33fc2cf607c64a04df222de8ec5424b27f466ffac1b9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "caster_island_tapped": true,
+          "fish_count": 0,
+          "gift_recipient": "opponent",
+          "mana_paid": 1,
+          "target": "Grizzly Bears"
+        },
+        "final": {
+          "fish": [],
+          "graveyard": [
+            [
+              "Into the Flood Maw"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_in_owner_hand": false,
+          "target_on_battlefield": false
+        }
+      }
+    }
+  }
+}
