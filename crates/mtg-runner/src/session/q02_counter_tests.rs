@@ -36,6 +36,8 @@ mod red_elemental_blast;
 mod replicate_divided;
 #[path = "submerge_tests.rs"]
 mod submerge;
+#[path = "tamiyo_tests.rs"]
+mod tamiyo;
 #[path = "tormods_crypt_tests.rs"]
 mod tormods_crypt;
 #[path = "unable_to_scream_tests.rs"]

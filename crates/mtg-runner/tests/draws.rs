@@ -18,6 +18,7 @@ fn draw_damage_triggers_replay_and_policy_targets_the_opponent_in_both_seats() {
                     draw_watchers: vec![DrawWatcher {
                         player: DrawPlayer::Opponent,
                         except_first_in_own_draw_step: true,
+                        draw_number: None,
                         ability: EntryTrigger::Targeted(Effect::Damage { amount: 1 }),
                     }],
                     ..Default::default()

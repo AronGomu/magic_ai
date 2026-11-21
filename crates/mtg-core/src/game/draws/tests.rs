@@ -5,6 +5,7 @@ fn definitions() -> Definitions {
     let watcher = DrawWatcher {
         player: DrawPlayer::Opponent,
         except_first_in_own_draw_step: true,
+        draw_number: None,
         ability: EntryTrigger::Targeted(Effect::Damage { amount: 1 }),
     };
     Definitions::from([
@@ -400,6 +401,7 @@ fn token_draw_watchers_use_apnap_order_and_instruction_effects() {
                 draw_watchers: vec![DrawWatcher {
                     player: DrawPlayer::Any,
                     except_first_in_own_draw_step: false,
+                    draw_number: None,
                     ability: EntryTrigger::Instructions(vec![Instruction::GainLife { amount: 1 }]),
                 }],
                 ..Default::default()

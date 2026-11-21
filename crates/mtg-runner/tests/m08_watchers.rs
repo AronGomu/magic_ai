@@ -82,6 +82,7 @@ fn definitions() -> Definitions {
             draw: vec![DrawWatcher {
                 player: DrawPlayer::You,
                 except_first_in_own_draw_step: true,
+                draw_number: None,
                 ability: gain(2),
             }],
         },

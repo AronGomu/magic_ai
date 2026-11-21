@@ -372,6 +372,13 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
                 abilities.extend(keywords.iter().map(|k| format!("{k:?}")));
             }
             let mut subtypes = defs.creature_subtypes(faces.effective);
+            match def {
+                Definition::TokenArtifact { subtypes: printed } => subtypes.extend(printed.clone()),
+                Definition::PlaneswalkerBackFace { subtype, .. } => {
+                    subtypes.insert(subtype.clone());
+                }
+                _ => {}
+            }
             if let Some(kind) = attachments::Kind::printed(def) {
                 subtypes.insert(kind.subtype().into());
             }

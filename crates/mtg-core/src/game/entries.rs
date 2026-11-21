@@ -34,7 +34,7 @@ pub struct EntryWatcher {
     pub ability: EntryTrigger,
 }
 
-/// Changes one creation event for a homogeneous batch of registered creature tokens.
+/// Changes one creation event for a homogeneous batch of registered tokens.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum TokenCreationReplacement {
     Double,
@@ -48,6 +48,34 @@ pub(super) fn enter_battlefield(
     id: ObjectId,
 ) -> Result<Option<ObjectId>, Error> {
     Ok(enter_batch(defs, s, &[id])?.into_iter().next())
+}
+
+/// Exile the original permanent, then move the physical card back face up.
+/// Tokens and one-faced cards copying a front face cannot return this way.
+pub(super) fn exile_and_return_transformed(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    source: ObjectId,
+) -> Result<(), Error> {
+    if !s
+        .state
+        .objects
+        .get(&source)
+        .is_some_and(|o| o.zone == Zone::Battlefield)
+    {
+        return Ok(());
+    }
+    let id = zones::move_object(defs, s, source, Zone::Exile)?;
+    let object = &s.state.objects[&id];
+    if object.token || object.card_copy || object.spell_copy {
+        return Ok(());
+    }
+    let Some(back) = defs.transformed_back_face(&object.card) else {
+        return Ok(());
+    };
+    let entry = Entry::new(Some(id), back.into(), object.owner, object.owner);
+    commit_entries(defs, s, vec![entry], &BTreeMap::new())?;
+    Ok(())
 }
 
 pub(super) fn enter_attached(
@@ -141,7 +169,7 @@ pub(super) fn create_tokens(
     card: String,
     count: u16,
 ) -> Result<Vec<ObjectId>, Error> {
-    if !matches!(defs.get(&card), Some(Definition::TokenCreature { .. })) {
+    if !defs.get(&card).is_some_and(Definition::is_token) {
         return Err(Error::Unsupported(card));
     }
     let count = replace_creation(defs, s, creator, &card, count)?;

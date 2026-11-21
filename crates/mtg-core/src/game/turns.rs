@@ -485,7 +485,7 @@ impl Game<'_> {
                     .collect();
                 TurnPrompt::Discard(DiscardPrompt {
                     actor,
-                    count: candidates.len().saturating_sub(7),
+                    count: excess_hand_cards(&self.snapshot, actor, candidates.len()),
                     candidates,
                 })
             }
@@ -685,7 +685,7 @@ pub(super) fn apply_choice(
                 .collect();
             let selected: BTreeSet<_> = cards.iter().copied().collect();
             if selected.len() != cards.len()
-                || selected.len() != hand.len().saturating_sub(7)
+                || selected.len() != excess_hand_cards(s, actor, hand.len())
                 || !selected.is_subset(&hand)
             {
                 return Err(Error::Choice);
@@ -814,6 +814,17 @@ fn next_upkeep_or_draw(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error
     }
     Ok(())
 }
+fn excess_hand_cards(s: &Snapshot, player: Player, hand_size: usize) -> usize {
+    if s.emblems
+        .iter()
+        .any(|emblem| emblem.player == player && emblem.ability == EmblemAbility::NoMaximumHandSize)
+    {
+        0
+    } else {
+        hand_size.saturating_sub(7)
+    }
+}
+
 fn begin_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     s.turn.as_mut().unwrap().step = Step::Cleanup;
     let hand_size = s
@@ -822,7 +833,7 @@ fn begin_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
         .values()
         .filter(|o| o.zone == Zone::Hand && o.owner == s.active)
         .count();
-    if hand_size > 7 {
+    if excess_hand_cards(s, s.active, hand_size) > 0 {
         s.turn.as_mut().unwrap().pending = Some(Pending::Discard);
         Ok(())
     } else {
@@ -856,6 +867,8 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     s.cast_colors_this_turn = Default::default();
     let turn = s.turn.as_mut().unwrap();
     s.active = turn.schedule.next_player(s.active);
+    s.attack_debuffs
+        .retain(|effect| effect.controller != s.active);
     s.state.permanent_left_battlefield_this_turn = [false; 2];
     s.state.priority = s.active;
     s.passes = 0;

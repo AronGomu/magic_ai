@@ -13,7 +13,8 @@ pub(super) fn is_type(defs: &Definitions, state: &State, id: ObjectId, kind: Car
 pub(super) fn initialize(defs: &Definitions, state: &mut State, id: ObjectId) -> Result<(), Error> {
     let object = state.objects.get(&id).ok_or(Error::Object)?;
     let (kind, count) = match &defs[&object.card] {
-        Definition::Planeswalker { loyalty, .. } => (CounterKind::Loyalty, *loyalty),
+        Definition::Planeswalker { loyalty, .. }
+        | Definition::PlaneswalkerBackFace { loyalty, .. } => (CounterKind::Loyalty, *loyalty),
         Definition::NonSiegeBattle { defense, .. } | Definition::Siege { defense, .. } => {
             (CounterKind::Defense, *defense)
         }

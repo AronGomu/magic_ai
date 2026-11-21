@@ -398,6 +398,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     draw_watchers: vec![mtg_core::game::DrawWatcher {
                         player: mtg_core::game::DrawPlayer::Opponent,
                         except_first_in_own_draw_step: true,
+                        draw_number: None,
                         ability: bowmasters_trigger,
                     }],
                     ..Default::default()

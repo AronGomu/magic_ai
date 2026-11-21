@@ -139,6 +139,7 @@ pub(super) fn retain_departed_sources(s: &mut Snapshot) {
         .chain(s.resolving.iter().map(|r| &r.spell))
         .filter_map(|spell| spell.kind.source())
         .chain(s.delayed_triggers.iter().map(|trigger| trigger.source))
+        .chain(s.attack_debuffs.iter().map(|trigger| trigger.source))
         .collect();
     s.departed_damage_sources
         .retain(|id, _| referenced.contains(id));

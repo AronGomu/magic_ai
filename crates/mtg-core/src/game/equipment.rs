@@ -190,6 +190,7 @@ mod tests {
                     subtypes: ["Monk".into()].into(),
                     keywords: BTreeSet::new(),
                     abilities: CreatureAbilities {
+                        attack_triggers: vec![],
                         draw_watchers: vec![],
                         your_turn_exile_trigger: None,
                         entry_watchers: vec![],

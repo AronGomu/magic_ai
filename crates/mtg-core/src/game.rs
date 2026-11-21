@@ -65,7 +65,7 @@ pub use loyalty::LoyaltyAbility;
 mod combat;
 mod combat_triggers;
 mod radiation;
-pub use combat_triggers::{CombatDamageAmount, CombatDamagePlayerAbility};
+pub use combat_triggers::{AttackDebuff, CombatDamageAmount, CombatDamagePlayerAbility};
 pub use radiation::PlayerTriggeredAbility;
 mod control;
 mod deaths;
@@ -226,6 +226,9 @@ pub enum Effect {
         amount: u32,
     },
     ReturnGraveyardSpell,
+    ReturnOwnGraveyardSpellWithMana {
+        color: Color,
+    },
     ReturnLegendaryCreature,
     PutCreatureOnLibraryTop,
     Equip,
@@ -322,6 +325,12 @@ pub enum Definition {
         #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
         static_abilities: BTreeSet<StaticAbility>,
     },
+    /// The noncastable back face of a physical transforming card.
+    PlaneswalkerBackFace {
+        front_face: String,
+        loyalty: u16,
+        subtype: String,
+    },
     /// An untyped battle (not a substitute for a Siege card).
     NonSiegeBattle {
         cost: ManaCost,
@@ -407,6 +416,9 @@ pub enum Definition {
         subtypes: BTreeSet<String>,
         keywords: BTreeSet<Keyword>,
         abilities: CreatureAbilities,
+    },
+    TokenArtifact {
+        subtypes: BTreeSet<String>,
     },
     TargetedSpell {
         cost: ManaCost,
@@ -610,6 +622,20 @@ impl SpellKind {
         )
     }
 }
+/// A command-zone object with no card or permanent characteristics.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Emblem {
+    pub object: ObjectId,
+    /// The player who owns and controls this emblem.
+    pub player: Player,
+    pub ability: EmblemAbility,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum EmblemAbility {
+    NoMaximumHandSize,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Progress {
     Active,
@@ -619,6 +645,10 @@ pub enum Progress {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Snapshot {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    attack_debuffs: Vec<AttackDebuff>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    emblems: Vec<Emblem>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     damage_prevention: Vec<DamagePrevention>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -684,6 +714,10 @@ pub struct Snapshot {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct View {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub attack_debuffs: Vec<AttackDebuff>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub emblems: Vec<Emblem>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub damage_prevention: Vec<DamagePrevention>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -1051,6 +1085,11 @@ pub struct Game<'a> {
 impl<'a> Game<'a> {
     pub fn new(definitions: &'a Definitions, setup: &Setup) -> Result<Self, Error> {
         siege::validate_definitions(definitions)?;
+        if let Some(card) = definitions.invalid_planeswalker_back_face() {
+            return Err(Error::Unsupported(format!(
+                "invalid planeswalker back face: {card}"
+            )));
+        }
         if let Some(card) = definitions.invalid_adventure() {
             return Err(Error::Unsupported(format!("invalid Adventure for {card}")));
         }
@@ -1066,6 +1105,14 @@ impl<'a> Game<'a> {
             if !definitions.contains_key(&entry.card) || definitions.is_adventure_spell(&entry.card)
             {
                 return Err(Error::Unsupported(entry.card.clone()));
+            }
+            if matches!(
+                definitions[&entry.card],
+                Definition::PlaneswalkerBackFace { .. }
+            ) {
+                return Err(Error::Unsupported(
+                    "setup requires the physical front face".into(),
+                ));
             }
             if entry.zone == Zone::Stack {
                 return Err(Error::Unsupported(
@@ -1090,6 +1137,7 @@ impl<'a> Game<'a> {
                         | Definition::NonSiegeBattle { .. }
                         | Definition::Siege { .. }
                         | Definition::TokenCreature { .. }
+                        | Definition::TokenArtifact { .. }
                         | Definition::Enchantment { .. }
                         | Definition::Class { .. }
                         | Definition::Equipment { .. }
@@ -1116,7 +1164,7 @@ impl<'a> Game<'a> {
                     "fixture-only card must stay in graveyard".into(),
                 ));
             }
-            let token = matches!(definitions[&entry.card], Definition::TokenCreature { .. });
+            let token = definitions[&entry.card].is_token();
             if token && entry.zone != Zone::Battlefield {
                 return Err(Error::Unsupported(
                     "token fixture must start on battlefield".into(),
@@ -1133,6 +1181,8 @@ impl<'a> Game<'a> {
         let mut game = Self {
             definitions,
             snapshot: Snapshot {
+                attack_debuffs: vec![],
+                emblems: vec![],
                 damage_prevention: vec![],
                 damage_replacements: vec![],
                 departed_damage_sources: BTreeMap::new(),
@@ -1197,6 +1247,8 @@ impl<'a> Game<'a> {
             })
             .collect();
         View {
+            attack_debuffs: self.snapshot.attack_debuffs.clone(),
+            emblems: self.snapshot.emblems.clone(),
             damage_prevention: self.snapshot.damage_prevention.clone(),
             damage_replacements: self.snapshot.damage_replacements.clone(),
             regeneration_shields: self.snapshot.regeneration_shields.clone(),
@@ -1976,17 +2028,29 @@ impl<'a> Game<'a> {
                                             );
                                         }
                                     }
-                                    Effect::ReturnGraveyardSpell => {
+                                    Effect::ReturnGraveyardSpell
+                                    | Effect::ReturnOwnGraveyardSpellWithMana { .. } => {
                                         let Target::Object(id) = target else {
                                             unreachable!()
                                         };
                                         if s.state.objects[&id].owner == spell.controller {
+                                            let add_mana = matches!(effect,
+                                                Effect::ReturnOwnGraveyardSpellWithMana { color }
+                                                    if continuous::colors(self.definitions, &s.state, id).contains(&color));
                                             zones::move_object(
                                                 self.definitions,
                                                 s,
                                                 id,
                                                 Zone::Hand,
                                             )?;
+                                            if add_mana {
+                                                return resolution::begin(
+                                                    self.definitions,
+                                                    s,
+                                                    resolving_spell,
+                                                    vec![Instruction::AddManaOfAnyColor],
+                                                );
+                                            }
                                         }
                                     }
                                     Effect::Enchant => {
@@ -2372,6 +2436,13 @@ fn spell_target(
                 damageable::is_type(definitions, &s.state, id, CardType::Creature)
                     && s.state.objects[&id].controller != source.controller
             }
+            (Effect::ReturnOwnGraveyardSpellWithMana { .. }, Target::Object(id)) => {
+                s.state
+                    .objects
+                    .get(&id)
+                    .is_some_and(|o| o.owner == source.controller)
+                    && effect_target(definitions, s, effect, target)
+            }
             _ => effect_target(definitions, s, effect, target),
         }
 }
@@ -2415,7 +2486,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::ReturnLegendaryCreature => matches!(target, Target::Object(id)
             if creature_stats(definitions, &s.state, id).is_some()
             && s.state.objects.get(&id).is_some_and(|o| continuous::current(definitions,&s.state,id).map(|v|v.supertypes.contains("Legendary")).unwrap_or_else(||definitions.is_legendary(&o.card)))),
-        Effect::ReturnGraveyardSpell => {
+        Effect::ReturnGraveyardSpell | Effect::ReturnOwnGraveyardSpellWithMana { .. } => {
             matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && !o.token && !o.spell_copy && !o.card_copy && continuous::types(definitions,&s.state,o.id).iter().any(|t| matches!(t, CardType::Instant | CardType::Sorcery))))
         }
         Effect::Damage { .. }

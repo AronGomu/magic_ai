@@ -55,7 +55,7 @@ fn validate<'a>(
     let o = s.state.objects.get(&source).ok_or(Error::IllegalObject)?;
     if o.zone != Zone::Battlefield
         || o.controller != actor
-        || !matches!(defs[&o.card], Definition::Planeswalker { .. })
+        || !damageable::is_type(defs, &s.state, source, CardType::Planeswalker)
     {
         return Err(Error::IllegalObject);
     }

@@ -268,6 +268,9 @@ pub(super) fn declare_attacks(
     turn.pending = None;
     s.state.priority = s.active;
     s.passes = 0;
+    for attack in attacks {
+        combat_triggers::declared_attack(defs, s, attack.attacker, attack.destination)?;
+    }
     Ok(())
 }
 pub(super) fn block_prompt(defs: &Definitions, s: &Snapshot) -> BlockPrompt {

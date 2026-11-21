@@ -1,7 +1,84 @@
-//! Supported source abilities triggered by positive combat damage to a player.
-//! Detect before SBAs, preserving the damaged player, amount and controller.
+//! Attack declarations and positive combat damage to players queue triggers
+//! at their event boundaries, before the next priority and SBA checks.
 use super::*;
 use crate::PlayerCounterKind;
+
+/// An attack trigger with a duration, independent of its source's lifetime.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AttackDebuff {
+    pub source: ObjectId,
+    pub source_card: String,
+    pub controller: Player,
+    pub power: i16,
+}
+
+pub(super) fn delay_debuff(s: &mut Snapshot, spell: &Spell, power: i16) -> Result<(), Error> {
+    let (source, source_card) = triggers::origin(s, spell)?;
+    s.attack_debuffs.push(AttackDebuff {
+        source,
+        source_card,
+        controller: spell.controller,
+        power,
+    });
+    Ok(())
+}
+
+pub(super) fn declared_attack(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    attacker: ObjectId,
+    destination: Target,
+) -> Result<(), Error> {
+    let source = &s.state.objects[&attacker];
+    if let Definition::Creature { abilities, .. } | Definition::TokenCreature { abilities, .. } =
+        &defs[&source.card]
+        && !abilities.attack_triggers.is_empty()
+        && continuous::printed_abilities(defs, &s.state, attacker)
+    {
+        let card = source.card.clone();
+        let controller = source.controller;
+        for ability in &abilities.attack_triggers {
+            triggers::queue(
+                s,
+                attacker,
+                card.clone(),
+                controller,
+                ability.instructions.clone(),
+            )?;
+        }
+    }
+    if s.attack_debuffs.is_empty() {
+        return Ok(());
+    }
+    let protected_player = match destination {
+        Target::Player(player) => player,
+        Target::Object(id) if damageable::is_type(defs, &s.state, id, CardType::Planeswalker) => {
+            s.state.objects[&id].controller
+        }
+        // Attacking a battle is distinct from attacking its protector.
+        Target::Object(_) => return Ok(()),
+    };
+    let delayed: Vec<_> = s
+        .attack_debuffs
+        .iter()
+        .filter(|effect| effect.controller == protected_player)
+        .cloned()
+        .collect();
+    for effect in delayed {
+        triggers::queue(
+            s,
+            effect.source,
+            effect.source_card,
+            effect.controller,
+            vec![Instruction::ContinuousEffect {
+                selection: continuous::Selection::Object(attacker),
+                changes: vec![layers::Change::ModifyStats(effect.power, 0)],
+                duration: continuous::Duration::UntilCleanup,
+            }],
+        )?;
+    }
+    Ok(())
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CombatDamageAmount {
