@@ -582,21 +582,22 @@ pub(super) fn play_land(
         return Err(Error::Timing);
     }
     let object = s.state.objects.get(&id).ok_or(Error::Object)?;
-    permissions::require_origin(s, actor, id)?;
-    if !matches!(
-        defs[&object.card],
-        Definition::BasicLand { .. }
-            | Definition::ManaLand { .. }
-            | Definition::UtilityLand { .. }
-            | Definition::TypedLand { .. }
-            | Definition::TriggeredLand { .. }
-            | Definition::FetchLand { .. }
-            | Definition::ActivatedLand { .. }
-    ) {
+    if !permissions::has_play_origin(s, actor, object)
+        || !matches!(
+            defs[&object.card],
+            Definition::BasicLand { .. }
+                | Definition::ManaLand { .. }
+                | Definition::UtilityLand { .. }
+                | Definition::TypedLand { .. }
+                | Definition::TriggeredLand { .. }
+                | Definition::FetchLand { .. }
+                | Definition::ActivatedLand { .. }
+        )
+    {
         return Err(Error::IllegalObject);
     }
     s.state.objects.get_mut(&id).unwrap().controller = actor;
-    triggers::enter_battlefield(defs, s, id)?;
+    triggers::enter_battlefield(defs, s, id)?.ok_or(Error::IllegalObject)?;
     s.turn.as_mut().unwrap().lands_played += 1;
     s.passes = 0;
     Ok(())
@@ -608,7 +609,7 @@ fn creature_cost<'a>(
     id: ObjectId,
 ) -> Result<&'a ManaCost, Error> {
     let object = s.state.objects.get(&id).ok_or(Error::Object)?;
-    permissions::require_origin(s, actor, id)?;
+    permissions::require_cast_origin(defs, s, actor, id)?;
     match &defs[&object.card] {
         definition @ Definition::Creature { cost, .. } => {
             if !sorcery_timing(s, actor)

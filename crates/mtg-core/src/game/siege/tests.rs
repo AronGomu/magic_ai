@@ -199,7 +199,9 @@ fn removing_zero_again_does_not_trigger_and_zone_change_is_not_removal() {
     assert!(g.snapshot.state.objects.contains_key(&ObjectId(2)));
     let fresh = zones::move_object(&d, &mut g.snapshot, ObjectId(2), Zone::Hand).unwrap();
     assert_eq!(g.snapshot.waiting_triggers.len(), 1);
-    let new = entries::enter_battlefield(&d, &mut g.snapshot, fresh).unwrap();
+    let new = entries::enter_battlefield(&d, &mut g.snapshot, fresh)
+        .unwrap()
+        .unwrap();
     assert_eq!(
         g.snapshot.state.objects[&new].counters[&CounterKind::Defense],
         3
@@ -239,7 +241,9 @@ fn protector_repairs_after_control_change_and_reentry_resets() {
     state_based_actions(&d, &mut g.snapshot).unwrap();
     assert_eq!(g.observe(A).battles[0].protector, A);
     let hand = zones::move_object(&d, &mut g.snapshot, ObjectId(2), Zone::Hand).unwrap();
-    let fresh = entries::enter_battlefield(&d, &mut g.snapshot, hand).unwrap();
+    let fresh = entries::enter_battlefield(&d, &mut g.snapshot, hand)
+        .unwrap()
+        .unwrap();
     assert_eq!(g.snapshot.battle_protectors[&fresh], B);
     assert!(!g.snapshot.battle_protectors.contains_key(&ObjectId(2)));
 }

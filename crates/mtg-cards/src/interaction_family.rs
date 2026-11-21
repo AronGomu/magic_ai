@@ -6,6 +6,23 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
     FAMILY.get_or_init(|| {
         let mut defs = Definitions::default();
         defs.insert(
+            "Grafdigger's Cage".into(),
+            Definition::Artifact {
+                cost: ManaCost {
+                    generic: 1,
+                    ..Default::default()
+                },
+                mana_ability: None,
+                enter_triggers: vec![],
+                static_abilities: [
+                    StaticAbility::CreatureCardsCantEnterFromGraveyardsOrLibraries,
+                    StaticAbility::CantCastFromGraveyardsOrLibraries,
+                ]
+                .into(),
+                ability: None,
+            },
+        );
+        defs.insert(
             "Meltdown".into(),
             Definition::VariableSpell {
                 cost: ManaCost {

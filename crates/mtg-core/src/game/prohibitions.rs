@@ -1,0 +1,39 @@
+//! Battlefield prohibitions constrain attempted events before costs or replacements.
+use super::*;
+
+pub(super) fn check_cast(defs: &Definitions, s: &Snapshot, origin: Zone) -> Result<(), Error> {
+    if restricted_origin(origin)
+        && active(defs, s, StaticAbility::CantCastFromGraveyardsOrLibraries)
+    {
+        return Err(Error::IllegalObject);
+    }
+    Ok(())
+}
+
+pub(super) fn blocks_creature_entry(
+    defs: &Definitions,
+    s: &Snapshot,
+    object: &crate::Object,
+) -> bool {
+    // The restriction describes the card in its origin zone. A different
+    // type after an entry replacement or a battlefield effect is immaterial.
+    restricted_origin(object.zone)
+        && active(
+            defs,
+            s,
+            StaticAbility::CreatureCardsCantEnterFromGraveyardsOrLibraries,
+        )
+        && continuous::types(defs, &s.state, object.id).contains(&CardType::Creature)
+}
+
+fn restricted_origin(zone: Zone) -> bool {
+    matches!(zone, Zone::Graveyard | Zone::Library)
+}
+
+fn active(defs: &Definitions, s: &Snapshot, prohibition: StaticAbility) -> bool {
+    continuous::battlefield_static_abilities(defs, &s.state)
+        .any(|(_, _, ability)| ability == prohibition)
+}
+
+#[cfg(test)]
+mod tests;

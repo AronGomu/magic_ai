@@ -233,6 +233,8 @@ pub enum StaticAbility {
         player: SpellCostPlayer,
         change: GenericCostChange,
     },
+    CreatureCardsCantEnterFromGraveyardsOrLibraries,
+    CantCastFromGraveyardsOrLibraries,
     SuppressCreatureEntryTriggers,
     SuppressArtifactAndCreatureEntryTriggers,
     /// Players skip their upkeep steps while this battlefield ability applies.

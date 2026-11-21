@@ -1,4 +1,4 @@
-//! Identity-bound exile permissions. Timing and additional costs still apply.
+//! Shared casting origin and identity-bound play permissions.
 use super::*;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -27,38 +27,42 @@ pub(super) fn free(s: &Snapshot, actor: Player, card: ObjectId) -> bool {
         })
 }
 
-pub(super) fn require_origin(s: &Snapshot, actor: Player, card: ObjectId) -> Result<(), Error> {
-    let object = s.state.objects.get(&card).ok_or(Error::Object)?;
-    if object.card_copy {
-        return resolution::copy_cast_permission(s, actor, card)
-            .map(|_| ())
-            .ok_or(Error::IllegalObject);
-    }
-    if (object.zone == Zone::Exile && s.adventure_permissions.get(&card) == Some(&actor))
-        || has_cast_origin(s, actor, object)
-    {
-        Ok(())
-    } else {
-        Err(Error::IllegalObject)
-    }
-}
-
-/// CR 716.3d grants the normal cast only. An independent permission such as
-/// Dauthi Voidwalker's may still allow either form.
-pub(super) fn require_adventure_origin(
+pub(super) fn require_cast_origin(
+    defs: &Definitions,
     s: &Snapshot,
     actor: Player,
     card: ObjectId,
 ) -> Result<(), Error> {
     let object = s.state.objects.get(&card).ok_or(Error::Object)?;
-    if !object.card_copy && has_cast_origin(s, actor, object) {
-        Ok(())
+    let permitted = if object.card_copy {
+        resolution::copy_cast_permission(s, actor, card).is_some()
+    } else {
+        (object.zone == Zone::Exile && s.adventure_permissions.get(&card) == Some(&actor))
+            || has_play_origin(s, actor, object)
+    };
+    if !permitted {
+        return Err(Error::IllegalObject);
+    }
+    prohibitions::check_cast(defs, s, object.zone)
+}
+
+/// CR 716.3d grants the normal cast only. An independent permission such as
+/// Dauthi Voidwalker's may still allow either form.
+pub(super) fn require_adventure_origin(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    card: ObjectId,
+) -> Result<(), Error> {
+    let object = s.state.objects.get(&card).ok_or(Error::Object)?;
+    if !object.card_copy && has_play_origin(s, actor, object) {
+        prohibitions::check_cast(defs, s, object.zone)
     } else {
         Err(Error::IllegalObject)
     }
 }
 
-fn has_cast_origin(s: &Snapshot, actor: Player, object: &crate::Object) -> bool {
+pub(super) fn has_play_origin(s: &Snapshot, actor: Player, object: &crate::Object) -> bool {
     match object.zone {
         Zone::Hand => object.owner == actor,
         Zone::Exile => free(s, actor, object.id),

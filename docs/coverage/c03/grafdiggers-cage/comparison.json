@@ -1,0 +1,116 @@
+{
+  "cast-and-reanimate-One": {
+    "fields": {
+      "before_cage": {
+        "forge": {
+          "graveyard_cast": true,
+          "library_cast": true
+        },
+        "xmage": {
+          "graveyard_cast": true,
+          "library_cast": true
+        }
+      },
+      "graveyard_creature": {
+        "forge": "Graveyard",
+        "xmage": "Graveyard"
+      },
+      "reanimator_life": {
+        "forge": 14,
+        "xmage": 14
+      },
+      "with_cage": {
+        "forge": {
+          "graveyard_cast": false,
+          "library_cast": false
+        },
+        "xmage": {
+          "graveyard_cast": false,
+          "library_cast": false
+        }
+      }
+    },
+    "matches": true
+  },
+  "cast-and-reanimate-Two": {
+    "fields": {
+      "before_cage": {
+        "forge": {
+          "graveyard_cast": true,
+          "library_cast": true
+        },
+        "xmage": {
+          "graveyard_cast": true,
+          "library_cast": true
+        }
+      },
+      "graveyard_creature": {
+        "forge": "Graveyard",
+        "xmage": "Graveyard"
+      },
+      "reanimator_life": {
+        "forge": 14,
+        "xmage": 14
+      },
+      "with_cage": {
+        "forge": {
+          "graveyard_cast": false,
+          "library_cast": false
+        },
+        "xmage": {
+          "graveyard_cast": false,
+          "library_cast": false
+        }
+      }
+    },
+    "matches": true
+  },
+  "fetch-payment-One": {
+    "fields": {
+      "fetch_life": {
+        "rust": 18,
+        "xmage": 18
+      }
+    },
+    "matches": true
+  },
+  "fetch-payment-Two": {
+    "fields": {
+      "fetch_life": {
+        "rust": 18,
+        "xmage": 18
+      }
+    },
+    "matches": true
+  },
+  "library-movement-One": {
+    "fields": {
+      "library_creature": {
+        "forge": "Library",
+        "rust": "Library",
+        "xmage": "Library"
+      },
+      "library_noncreature": {
+        "forge": "Battlefield",
+        "rust": "Battlefield",
+        "xmage": "Battlefield"
+      }
+    },
+    "matches": true
+  },
+  "library-movement-Two": {
+    "fields": {
+      "library_creature": {
+        "forge": "Library",
+        "rust": "Library",
+        "xmage": "Library"
+      },
+      "library_noncreature": {
+        "forge": "Battlefield",
+        "rust": "Battlefield",
+        "xmage": "Battlefield"
+      }
+    },
+    "matches": true
+  }
+}

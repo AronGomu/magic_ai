@@ -966,10 +966,10 @@ fn spell_definition<'a>(
     let o = s.state.objects.get(&id).ok_or(Error::IllegalObject)?;
     let adventure = defs.adventure(&o.card);
     let definition = if let Some(name) = adventure {
-        permissions::require_adventure_origin(s, actor, id)?;
+        permissions::require_adventure_origin(defs, s, actor, id)?;
         &defs[name]
     } else {
-        permissions::require_origin(s, actor, id)?;
+        permissions::require_cast_origin(defs, s, actor, id)?;
         &defs[&o.card]
     };
     match definition {
@@ -1905,16 +1905,12 @@ pub(super) fn choose(
             if let Some(id) = card {
                 let player = searcher.unwrap_or(r.spell.controller);
                 let limit = library_search::limit(defs, s, player);
-                let library = &mut s.turn.as_mut().ok_or(Error::Timing)?.libraries[player.index()];
-                let position = library
-                    .iter()
-                    .take(limit)
-                    .position(|candidate| candidate == id)
-                    .ok_or(Error::Choice)?;
-                if !lands::matches_current(defs, &s.state, *id, types) {
+                let library = &s.turn.as_ref().ok_or(Error::Timing)?.libraries[player.index()];
+                if !library.iter().take(limit).any(|candidate| candidate == id)
+                    || !lands::matches_current(defs, &s.state, *id, types)
+                {
                     return Err(Error::Choice);
                 }
-                library.remove(position);
                 triggers::enter_battlefield(defs, s, *id)?;
             }
             if let Some(player) = searcher {

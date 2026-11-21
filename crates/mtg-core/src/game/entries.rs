@@ -46,8 +46,8 @@ pub(super) fn enter_battlefield(
     defs: &Definitions,
     s: &mut Snapshot,
     id: ObjectId,
-) -> Result<ObjectId, Error> {
-    Ok(enter_batch(defs, s, &[id])?[0])
+) -> Result<Option<ObjectId>, Error> {
+    Ok(enter_batch(defs, s, &[id])?.into_iter().next())
 }
 
 pub(super) fn enter_attached(
@@ -71,6 +71,8 @@ pub(super) fn enter_attached(
     Ok(())
 }
 
+/// Return fresh identities for actual moves, including an exile replacement.
+/// A prohibited entry leaves the original object in its zone.
 pub(super) fn enter_batch(
     defs: &Definitions,
     s: &mut Snapshot,
@@ -84,8 +86,9 @@ pub(super) fn enter_named(
     s: &mut Snapshot,
     id: ObjectId,
     name: String,
-) -> Result<ObjectId, Error> {
-    Ok(enter_batch_with_names(defs, s, &[id], &BTreeMap::from([(id, name)]))?[0])
+) -> Result<(), Error> {
+    enter_batch_with_names(defs, s, &[id], &BTreeMap::from([(id, name)]))?;
+    Ok(())
 }
 
 fn enter_batch_with_names(
@@ -105,6 +108,9 @@ fn enter_batch_with_names(
         {
             return Err(Error::IllegalObject);
         }
+        if prohibitions::blocks_creature_entry(defs, s, object) {
+            continue;
+        }
         if matches!(defs[&object.card], Definition::Aura { .. }) {
             return Err(Error::Unsupported(
                 "Aura entry without a spell target".into(),
@@ -121,6 +127,9 @@ fn enter_batch_with_names(
             object.owner,
             object.controller,
         ));
+    }
+    if entries.is_empty() {
+        return Ok(vec![]);
     }
     commit_entries(defs, s, entries, names)
 }

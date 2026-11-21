@@ -63,7 +63,7 @@ fn definition<'a>(
     spell: ObjectId,
 ) -> Result<(&'a ManaCost, &'a Effect, Option<&'a AlternativeCost>), Error> {
     let o = s.state.objects.get(&spell).ok_or(Error::Object)?;
-    permissions::require_origin(s, actor, spell)?;
+    permissions::require_cast_origin(defs, s, actor, spell)?;
     match &defs[&o.card] {
         Definition::ReplicateSpell {
             cost,
@@ -375,7 +375,7 @@ fn modal_definition<'a>(
     spell: ObjectId,
 ) -> Result<(&'a ManaCost, &'a [Effect]), Error> {
     let object = s.state.objects.get(&spell).ok_or(Error::Object)?;
-    permissions::require_origin(s, actor, spell)?;
+    permissions::require_cast_origin(defs, s, actor, spell)?;
     let Definition::ModalSpell {
         cost,
         timing,
