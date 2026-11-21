@@ -1,0 +1,7 @@
+[
+  {"name":"pay-two","target":"Lightning Bolt","pay":true},
+  {"name":"decline-two","target":"Lightning Bolt","pay":false},
+  {"name":"artifact-decline","target":"Tormod's Crypt","pay":false},
+  {"name":"protected-decline","target":"Lightning Bolt","veil":true,"pay":false},
+  {"name":"protected-pay","target":"Lightning Bolt","veil":true,"pay":true}
+]

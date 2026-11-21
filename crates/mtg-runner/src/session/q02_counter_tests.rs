@@ -60,6 +60,8 @@ mod replicate_divided;
 mod rough_tumble;
 #[path = "sink_into_stupor_tests.rs"]
 mod sink_into_stupor;
+#[path = "spell_pierce_tests.rs"]
+mod spell_pierce;
 #[path = "submerge_tests.rs"]
 mod submerge;
 #[path = "tamiyo_tests.rs"]

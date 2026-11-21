@@ -890,7 +890,8 @@ impl ControlledPolicy {
                         Effect::CounterInstantOrSorceryUnlessPay { .. } => {
                             Some((name.clone(), CounterKind::InstantOrSorcery))
                         }
-                        Effect::CounterNoncreatureAndExile => {
+                        Effect::CounterNoncreatureAndExile
+                        | Effect::CounterNoncreatureUnlessPay { .. } => {
                             Some((name.clone(), CounterKind::Noncreature))
                         }
                         Effect::CounterAbility => Some((name.clone(), CounterKind::Ability)),

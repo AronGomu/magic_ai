@@ -2645,3 +2645,243 @@ fn sink_into_stupor_cast_funding_and_soporific_springs_entry_forms() {
         );
     }
 }
+
+#[test]
+fn spell_pierce_forms_target_fund_and_resolve_the_two_mana_tax_in_both_seats() {
+    use egui_kittest::kittest::NodeT;
+    use mtg_runner::session::Query;
+
+    type FundingForm = (FormState, Option<(Action, Vec<ManaUse>)>);
+    fn click_form(h: &mut Harness<'_, FundingForm>, role: Role, label: &str) {
+        h.get_by_role_and_label(role, label).click_accesskit();
+        h.run();
+    }
+    fn preview(
+        h: &mut Harness<'_, FundingForm>,
+        game: &Game<'_>,
+        actor: Player,
+    ) -> ManaPaymentPrompt {
+        let (state, funding) = h.state_mut();
+        let Some(Intent::Query(Query::ManaPayment { action, abilities })) = state.output.take()
+        else {
+            panic!("expected the form to query the funding plan");
+        };
+        let prompt = game
+            .mana_payment_prompt(actor, &action, &abilities)
+            .unwrap();
+        state.prompt = Prompt::ManaPayment(prompt.clone());
+        state.form.reset_payment();
+        *funding = Some((*action, abilities));
+        h.run();
+        prompt
+    }
+    fn submitted(h: &mut Harness<'_, FundingForm>) -> Action {
+        let Some(Intent::Submit(Response::Game(action))) = h.state_mut().0.output.take() else {
+            panic!("expected the form to submit a game action");
+        };
+        action
+    }
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    let frame = |game: &Game<'_>, actor| Frame {
+        revision: 0,
+        status: Status::Decision {
+            actor,
+            control: Control::Human,
+        },
+        match_view: session.observe(actor).unwrap().match_view,
+        game: Some(game.observe(actor)),
+        prompt: None,
+    };
+    let fund = |action, sources: &[(u64, Mana)]| Action::PayWithManaAbilities {
+        action: Box::new(action),
+        abilities: sources
+            .iter()
+            .map(|&(id, mana)| ManaUse {
+                source: ObjectId(id),
+                mana,
+            })
+            .collect(),
+    };
+    for (caster, pay) in [Player::One, Player::Two]
+        .into_iter()
+        .flat_map(|caster| [(caster, false), (caster, true)])
+    {
+        let payer = caster.opponent();
+        let setup = Setup {
+            active: payer,
+            life: [20; 2],
+            objects: [
+                ("Grizzly Bears", payer, Zone::Hand),
+                ("Lightning Bolt", payer, Zone::Hand),
+                ("Spell Pierce", caster, Zone::Hand),
+                ("Mountain", payer, Zone::Battlefield),
+                ("Forest", payer, Zone::Battlefield),
+                ("Forest", payer, Zone::Battlefield),
+                ("Island", payer, Zone::Battlefield),
+                ("Island", payer, Zone::Battlefield),
+                ("Island", caster, Zone::Battlefield),
+            ]
+            .into_iter()
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .collect(),
+        };
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        game.act(
+            payer,
+            &fund(
+                Action::CastCreature {
+                    spell: ObjectId(1),
+                    payment: [0, 0, 0, 0, 2, 0],
+                },
+                &[(5, Mana::Green), (6, Mana::Green)],
+            ),
+        )
+        .unwrap();
+        game.act(
+            payer,
+            &fund(
+                Action::Cast {
+                    spell: ObjectId(2),
+                    target: Target::Player(caster),
+                    payment: [0, 0, 0, 1, 0, 0],
+                },
+                &[(4, Mana::Red)],
+            ),
+        )
+        .unwrap();
+        let bolt = game.observe(caster).stack.last().unwrap().object;
+        game.act(payer, &Action::Pass).unwrap();
+        let mut h = Harness::builder()
+            .with_size([600.0, 900.0])
+            .with_context_setup(configure)
+            .build_ui_state(
+                |ui, (state, funding): &mut FundingForm| {
+                    let intent = match (&state.prompt, funding) {
+                        (Prompt::ManaPayment(prompt), Some((action, uses))) => state
+                            .form
+                            .show_payment(ui, &state.frame, prompt, action, uses),
+                        _ => state.form.show_staged(ui, &state.frame, &state.prompt),
+                    };
+                    if intent.is_some() {
+                        state.output = intent;
+                    }
+                },
+                (
+                    FormState {
+                        form: Form::default(),
+                        frame: frame(&game, caster),
+                        prompt: Prompt::Priority(
+                            game.priority_prompt_for_payment(caster, true).unwrap(),
+                        ),
+                        output: None,
+                    },
+                    None,
+                ),
+            );
+        h.run();
+        click_form(&mut h, Role::Button, "Cast: Spell Pierce");
+        let Some(Intent::Query(Query::TargetedCast(card))) = h.state_mut().0.output.take() else {
+            panic!("expected a Spell Pierce cast query");
+        };
+        assert_eq!(card, ObjectId(3));
+        h.state_mut().0.prompt =
+            Prompt::TargetedCast(game.cast_prompt_for_payment(caster, card, true).unwrap());
+        h.run();
+        assert!(
+            h.query_by_role_and_label(Role::RadioButton, "Grizzly Bears")
+                .is_none()
+        );
+        click_form(&mut h, Role::RadioButton, "Lightning Bolt");
+        let before = game.snapshot().clone();
+        click_form(&mut h, Role::Button, "Continue to payment");
+        assert_eq!(
+            preview(&mut h, &game, caster).cost.required,
+            [0, 1, 0, 0, 0, 0]
+        );
+        click_form(&mut h, Role::Button, "Island (#9): Add Blue");
+        preview(&mut h, &game, caster);
+        assert_eq!(game.snapshot(), &before);
+        click_form(&mut h, Role::Button, "Confirm payment");
+        let action = submitted(&mut h);
+        assert_eq!(
+            action,
+            fund(
+                Action::Cast {
+                    spell: card,
+                    target: Target::Object(bolt),
+                    payment: [0, 1, 0, 0, 0, 0]
+                },
+                &[(9, Mana::Blue)],
+            )
+        );
+        game.act(caster, &action).unwrap();
+        game.act(caster, &Action::Pass).unwrap();
+        game.act(payer, &Action::Pass).unwrap();
+        assert!(game.resolution_prompt(caster).is_err());
+        let pending = game.resolution_prompt(payer).unwrap().unwrap();
+        let tax_snapshot = game.snapshot().clone();
+
+        let (state, funding) = h.state_mut();
+        state.form = Form::default();
+        state.frame = frame(&game, payer);
+        state.prompt = Prompt::Resolution(pending);
+        *funding = None;
+        h.run();
+        let payment = Action::Resolve {
+            choice: ResolutionChoice::PayMana {
+                payment: pay.then_some([0, 2, 0, 0, 0, 0]),
+            },
+        };
+        if pay {
+            click_form(&mut h, Role::Button, "Pay mana");
+            assert_eq!(preview(&mut h, &game, payer).cost.generic, 2);
+            for (label, available) in [("Island (#7): Add Blue", 1), ("Island (#8): Add Blue", 2)] {
+                click_form(&mut h, Role::Button, label);
+                assert_eq!(preview(&mut h, &game, payer).available[1], available);
+                assert_eq!(
+                    h.get_by_role_and_label(Role::Button, "Confirm payment")
+                        .accesskit_node()
+                        .is_disabled(),
+                    available < 2,
+                );
+            }
+            click_form(&mut h, Role::Button, "Confirm payment");
+        } else {
+            click_form(&mut h, Role::Button, "Decline payment");
+        }
+        assert_eq!(game.snapshot(), &tax_snapshot);
+        let action = submitted(&mut h);
+        assert_eq!(
+            action,
+            if pay {
+                fund(payment, &[(7, Mana::Blue), (8, Mana::Blue)])
+            } else {
+                payment
+            }
+        );
+        game.act(payer, &action).unwrap();
+        let view = game.observe(caster);
+        assert_eq!(view.stack.iter().any(|spell| spell.object == bolt), pay);
+        for id in [ObjectId(7), ObjectId(8)] {
+            assert_eq!(
+                view.state
+                    .public_objects
+                    .iter()
+                    .find(|o| o.id == id)
+                    .unwrap()
+                    .tapped,
+                pay
+            );
+        }
+    }
+}

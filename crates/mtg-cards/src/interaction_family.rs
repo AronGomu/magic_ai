@@ -11,6 +11,17 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
     FAMILY.get_or_init(|| {
         let mut defs = Definitions::default();
         defs.insert(
+            "Spell Pierce".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                effect: Effect::CounterNoncreatureUnlessPay { amount: 2 },
+            },
+        );
+        defs.insert(
             "Flusterstorm".into(),
             Definition::TargetedStormSpell {
                 cost: ManaCost {
