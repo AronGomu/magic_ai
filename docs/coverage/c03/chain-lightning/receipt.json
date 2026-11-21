@@ -1,0 +1,244 @@
+{
+  "base_commit": "86b5fa4d46b5df74623181599eb5ad16d7791c08",
+  "both_seats": true,
+  "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+  "cargo_lock_sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+  "comparisons_matching_rust": 16,
+  "files_sha256": {
+    "comparison.json": "43d8b72f1e3b428966598e113c1e408215f8509280fb4f47e057156861e61194",
+    "identity-a01.json": "c9b2b9e290766f330e4c3f84d21076a1d490486d4ba067e32bc7d1a65883616b",
+    "raw.tar.gz": "2d62993f45b59a72a5a881804b4679fe986bfcc7285f49027a42dc7829297234"
+  },
+  "implementation_commit": "e418eff5912d3944b008c6484ccd298fad3f3212",
+  "implementation_tree": "e476a7bad81632f3c9d1fa5e5c9227107682b00f",
+  "isolation": {
+    "host_endpoints_unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "native": "Headless JVMs, isolated versioned source, Maven repository, Java home and Java scratch directories.",
+    "rust": "Engine and Session actions. The desktop tests use blank in-memory egui surfaces and application-local AccessKit clicks."
+  },
+  "native": {
+    "forge": {
+      "adapter_commit": "e418eff5912d3944b008c6484ccd298fad3f3212",
+      "adapter_sha256": "0575c255f36e603cc43195e28d5836507de7bebfd6f1b7dfca6d18b634fe9499",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "case_count": 8,
+      "compiled_adapter_sha256": {
+        "./MagicAiChainLightningTest$ScriptedPlayer.class": "10a2902f9a0e366141d63725fe1095f4e351218e167c6ba47e64f983fab77209",
+        "./MagicAiChainLightningTest$Trace.class": "2641731732dd0ed9fac5fb2e7a3d7329ac0466de762618c9eba66f00c375d9d1",
+        "./MagicAiChainLightningTest.class": "cd217a659f7708393c439b65e2081406ff02b719c7352090ac5c659b28cdc23c"
+      },
+      "maven_report_sha256": "edbbda00240787223c1b0a434da43ced1f11db7fb3873d2db8687b13e38c45da",
+      "original_mentions": 9,
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "sources_sha256": {
+        "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "21be607678719d0c61bd37fc6c06101fb76516cf1fe72f795cfcd265f8fe6169",
+        "forge-game/src/main/java/forge/game/ability/AbilityUtils.java": "423496c936555ea1a98e2213a52b139f9cc55b91d7193f49fe54a48f1624c4c9",
+        "forge-game/src/main/java/forge/game/ability/effects/CopySpellAbilityEffect.java": "e3d4564ac13a2b9992e3bb72237a1f91b3edd23e21854a24452dda3151b1ad40",
+        "forge-game/src/main/java/forge/game/zone/MagicStack.java": "6c870844ea744567acc952c79c9bb19deee114af3b125d68646ec0078300d5da",
+        "forge-gui/res/cardsfolder/c/chain_lightning.txt": "ce1bde583c0bca81408a71c8f2a50dd84e4417d143b808d2442373891b95ab18"
+      }
+    },
+    "xmage": {
+      "adapter_commit": "e418eff5912d3944b008c6484ccd298fad3f3212",
+      "adapter_sha256": "e4eb499eef8646d8f36f62954274d6b36e1d7d996fc74bc3197759d3e3fda859",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "case_count": 8,
+      "compiled_adapter_sha256": {
+        "./MagicAiChainLightningTest$ScriptedPlayer.class": "28d5f757b9cc50f06aee3afa70dcf2dc3b746dbb08ca16aa8a5f2fc02226ee2c",
+        "./MagicAiChainLightningTest.class": "429ced4ad165978450cf24d8af3eadc3cb431ed81324b238a56b6ee26f3d5b60"
+      },
+      "maven_report_sha256": "8ee2489d9b97a366409f007251c58d2de0bceba0d2c7c946b21d16896f1bcf42",
+      "original_mentions": 0,
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "sources_sha256": {
+        "Mage.Sets/src/mage/cards/c/ChainLightning.java": "bf17d7435d10e78cab9b31b024cacecb924b5229996c6e72c0823a972ae6b8c9",
+        "Mage/src/main/java/mage/abilities/costs/mana/ManaCostsImpl.java": "267057ca96704aa4a0fc9b6a8b563b1e08a58385633779fd5923292c8a159ff7",
+        "Mage/src/main/java/mage/game/stack/Spell.java": "2d0c0e82e4600e7489b6e9e91bc5cf5fde30aa69af0e6e002b30921262a4489b",
+        "Mage/src/main/java/mage/game/stack/StackObject.java": "77eeae064235151b393481d6c3d432b155c64bce0c7b7f50f3ce021dbf615e60"
+      }
+    }
+  },
+  "native_boundary": "The pinned engines copy automatically after payment. The optional post-payment decline is verified in paired Rust Session runs and the in-memory form.",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "1dc279911819df3cf72aed3c2d4224d8758213c391b1fee8b391928b8e867d5c",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/2105a0d9-ea2e-4ffc-be08-424b5617205d"
+  },
+  "projection_count": 8,
+  "qualification_granted": false,
+  "recordings_reproduced_byte_for_byte": true,
+  "reference_pins_sha256": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+  "regression_commit": "9f08950287b75acd40b130778dad3e43be1e21fb",
+  "regression_tree": "ab1c24c47e3e8f1ee410d2ad2bdfa39a4e04cf06",
+  "regressions": {
+    "a01_generated_block_sha256": "22beb68a51a914e08ba6c6fb0e631ceedeae76e97c81cb6d8d48f791639a8988",
+    "clippy_warnings_denied": "passed",
+    "desktop_in_memory": {
+      "ignored": 0,
+      "passed": 37
+    },
+    "engine_cards_policy_replay": {
+      "ignored": 0,
+      "passed": 622
+    },
+    "formatting": "passed",
+    "frozen_pool_verified": true,
+    "generated_c03_files_verified": 846,
+    "historical_runtime_inputs_verified": 94,
+    "python_passed": 35,
+    "runner_library": {
+      "ignored": 0,
+      "passed": 123
+    },
+    "runner_selected_integrations": {
+      "ignored": 0,
+      "passed": 59
+    }
+  },
+  "replays": {
+    "chain-Battle fixture-One-human-play": {
+      "checkpoints": 20,
+      "content_hash": "7780cf701ad535184226458eb830fd52651ac78db8042b07b2cdfb07cd08ce83",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "af358791154e0790c904fdbf36a589ac5dd2e59e5847291dc05478f270c5fd3f"
+    },
+    "chain-Battle fixture-Two-human-play": {
+      "checkpoints": 20,
+      "content_hash": "7780cf701ad535184226458eb830fd52651ac78db8042b07b2cdfb07cd08ce83",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "11178ccef5f36afacf62d4ef2773b94a620fa5ca99d7713f9e8c35131c0ee39a"
+    },
+    "chain-One-human-play": {
+      "checkpoints": 28,
+      "content_hash": "e63113d5a416fc1aa0df58aa0ef67e4173f2f303221151e6b988822aaa8e0e10",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "94e4d812a6c6a15268e859a570dcbd29a2a3724e6c80210302d857e54bd52217"
+    },
+    "chain-Two-human-play": {
+      "checkpoints": 28,
+      "content_hash": "e63113d5a416fc1aa0df58aa0ef67e4173f2f303221151e6b988822aaa8e0e10",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "f28c85e0f530663964eaebbe3331fe78ee86d7d437d9ad6bf740c677c4a46524"
+    },
+    "chain-Walker fixture-One-human-play": {
+      "checkpoints": 20,
+      "content_hash": "7780cf701ad535184226458eb830fd52651ac78db8042b07b2cdfb07cd08ce83",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "c3f165178058c51d92c03d487dc5373344b4feedcf0e555aecb560cf56eeb659"
+    },
+    "chain-Walker fixture-Two-human-play": {
+      "checkpoints": 20,
+      "content_hash": "7780cf701ad535184226458eb830fd52651ac78db8042b07b2cdfb07cd08ce83",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "50eee82f48781a73dfab72d72ee605f6d6f7e4c3d716ada62a166637b0a15223"
+    },
+    "chain-redirect-One-human-play": {
+      "checkpoints": 26,
+      "content_hash": "d250d3c1254d83da17b4c107712fd5b27e4064550f2fb3e4d777884998f0584f",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "8db6f9251644c261b3036135e8433e050860dff24880192c1e2203d1200d8edc"
+    },
+    "chain-redirect-Two-human-play": {
+      "checkpoints": 26,
+      "content_hash": "eb69ff5ebefa28a12081f85ea5f10179ff7ec6bf9f8a2b5924e1bf2e4785c72c",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "7e5410cb227651b6379c9c34ea649a356c87ff7a092ec608e80e3913bbbe0047"
+    },
+    "chain-shield-One-human-play": {
+      "checkpoints": 26,
+      "content_hash": "a32254ea38f3e4a1269068675ff2bec496a3846b639e1c14389b4b1bc77c29ba",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "ecdbb21148c5f2e6f16872360fe2c4e3288afbf3a3daf5fba31952a5f7094a6a"
+    },
+    "chain-shield-Two-human-play": {
+      "checkpoints": 26,
+      "content_hash": "6ccdc75a822fe3ec7a8c2ced60ee3fec4503d2545129d5aa73e7698783fae418",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "1ffa10370a2fa899aa7098ebe50ee0cdc3ce69178b9d88a65438c09e8f5983a5"
+    },
+    "chain-stolen-One-human-play": {
+      "checkpoints": 30,
+      "content_hash": "e63113d5a416fc1aa0df58aa0ef67e4173f2f303221151e6b988822aaa8e0e10",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "9097d176611c0bbe4389b8e2e30b7f6c4a811a0cc0d07b67952a83cedff975c0"
+    },
+    "chain-stolen-Two-human-play": {
+      "checkpoints": 30,
+      "content_hash": "e63113d5a416fc1aa0df58aa0ef67e4173f2f303221151e6b988822aaa8e0e10",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "b27f93df3af466633dcb23395ca92045343bc0df438d57234ba326761b1f2043"
+    },
+    "decline-One-human-play": {
+      "checkpoints": 20,
+      "content_hash": "e63113d5a416fc1aa0df58aa0ef67e4173f2f303221151e6b988822aaa8e0e10",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "2ae42cab14a72017b913107304d13021ea8747ea8fb6d892b0d7f065ac8815e9"
+    },
+    "decline-Two-human-play": {
+      "checkpoints": 20,
+      "content_hash": "e63113d5a416fc1aa0df58aa0ef67e4173f2f303221151e6b988822aaa8e0e10",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "17875091c0c90eeeeea0f565bf6524758c61afaf5fb81e67482cb09cebbbfb38"
+    },
+    "illegal-original-One-human-play": {
+      "checkpoints": 23,
+      "content_hash": "e63113d5a416fc1aa0df58aa0ef67e4173f2f303221151e6b988822aaa8e0e10",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "e35c44b66e5baba2c332d984e032e08637152706fce66141e959bc68829f0054"
+    },
+    "illegal-original-Two-human-play": {
+      "checkpoints": 23,
+      "content_hash": "e63113d5a416fc1aa0df58aa0ef67e4173f2f303221151e6b988822aaa8e0e10",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "902339e05102083c603d746beef5a39fbf42ed276ffa13b26c13d9889d2a8bfc"
+    },
+    "lethal-permanent-One-human-play": {
+      "checkpoints": 23,
+      "content_hash": "e63113d5a416fc1aa0df58aa0ef67e4173f2f303221151e6b988822aaa8e0e10",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "6c59241bd7c742c88dfae2f9535d8743467af881ddc47658d52412caeee30a12"
+    },
+    "lethal-permanent-Two-human-play": {
+      "checkpoints": 23,
+      "content_hash": "e63113d5a416fc1aa0df58aa0ef67e4173f2f303221151e6b988822aaa8e0e10",
+      "engine_source_hash": "f9cd1a309222b1fd017c1aac387bd9b539a4a905db683e56ac01d82828f4a4be",
+      "schema": 60,
+      "sha256": "70bf85b9c6215085f8ffcea0f839ae909a236da738b00185df423a7592080e12"
+    }
+  },
+  "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "rust_version": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+  "trial_dispositions": {
+    "core-regression-final.log": "The current registry test still expected 142 definitions. Its new count is 143. Both P02B content hashes passed with the historical catalogue.",
+    "core-regression.log": "An exhaustive Ward prompt match required the new continuation field. Both Ward integration assertions now verify the established counter path.",
+    "forge-first": "Installing a scripted player with the one-time constructor hook failed. The corrected adapter uses the same controller replacement as the pinned Forge tests.",
+    "initial-build.log": "The first registration used a nonexistent TargetedSpell field. The definition now matches the existing targeted caster.",
+    "python.log, python-final.log, python-verified.log": "The fresh worktree lacked ignored historical inputs. The final tests resolve those inputs against the primary checkout archives."
+  },
+  "windows_sha256": "0cf21570cf09de6873f62eca6d2817d3705c85a2834a1aedfa16c76fcc57b7e2"
+}
