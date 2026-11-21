@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 120)
+        self.assertEqual(report['counts']['turn_definitions'], 121)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '4bac541ca672789d2b3383ffbbfbee974a33f35a170285edb13edd90fb7e1cb8')
+                         '7366f7ebe1d1e1e905448e19ae731b7ac73165a5e709a500d0ffa05b71d564a2')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family'):
             self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
@@ -48,6 +48,11 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertEqual(snow['oracle_id'], 'ca9f660b-e07d-4f42-a46e-abd0ca72510c')
         self.assertEqual(snow['bulk_oracle_matches'], [snow['oracle_id']])
         self.assertFalse(snow['whole_card_or_deck_certified'])
+        pyroclasm = cards['Pyroclasm']
+        self.assertTrue(pyroclasm['definition_registered'])
+        self.assertEqual(pyroclasm['oracle_id'], 'e4bcd4ea-e7cd-4471-8f3b-18bb51d3d70c')
+        self.assertEqual(pyroclasm['bulk_oracle_matches'], [pyroclasm['oracle_id']])
+        self.assertFalse(pyroclasm['whole_card_or_deck_certified'])
         for name in ("Stitcher's Supplier", 'Glowing One', 'Infesting Radroach', 'Zulaport Cutthroat',
                      'Gluttonous Slime', "Urza's Bauble"):
             self.assertTrue(cards[name]['definition_registered'])
