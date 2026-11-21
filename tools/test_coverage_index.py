@@ -32,17 +32,22 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 119)
+        self.assertEqual(report['counts']['turn_definitions'], 120)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '4c98bd6d3aa841848ff19b8a37b2cad41e830c9343dab6e05be7e155614bbb8b')
+                         '4bac541ca672789d2b3383ffbbfbee974a33f35a170285edb13edd90fb7e1cb8')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family'):
             self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        snow = cards['Snow-Covered Mountain']
+        self.assertTrue(snow['definition_registered'])
+        self.assertEqual(snow['oracle_id'], 'ca9f660b-e07d-4f42-a46e-abd0ca72510c')
+        self.assertEqual(snow['bulk_oracle_matches'], [snow['oracle_id']])
+        self.assertFalse(snow['whole_card_or_deck_certified'])
         for name in ("Stitcher's Supplier", 'Glowing One', 'Infesting Radroach', 'Zulaport Cutthroat',
                      'Gluttonous Slime', "Urza's Bauble"):
             self.assertTrue(cards[name]['definition_registered'])

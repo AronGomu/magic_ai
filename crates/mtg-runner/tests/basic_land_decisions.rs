@@ -12,6 +12,9 @@ use mtg_runner::{
     session::{Control, Prompt, Query, Response, Session},
 };
 
+#[path = "basic_land_decisions/snow_covered_mountain.rs"]
+mod snow_covered_mountain;
+
 const BASICS: [(&str, Mana); 2] = [("Island", Mana::Blue), ("Mountain", Mana::Red)];
 const SPELLS: [&str; 4] = [
     "Harbor Signal",
@@ -116,7 +119,7 @@ fn verify_case(
     decisions: Vec<Decision>,
     game: &Game<'_>,
     life: [i32; 2],
-) {
+) -> rules::Recording {
     let case = Case {
         schema: 5,
         flow: Flow::Turns,
@@ -156,6 +159,7 @@ fn verify_case(
         assert!(rules::verify(&changed, defs).is_err());
     }
     record(name, &recording);
+    recording
 }
 
 #[test]
@@ -730,25 +734,28 @@ fn drive_human_seat(
 #[test]
 fn bot_and_either_human_seat_share_land_and_mana_decisions_in_ordinary_replay() {
     for (land, mana) in BASICS {
-        let defs = definitions(mana);
-        let config = config(land);
-        // Exercise production entry points with the shipped absence of a qualified
-        // catalog. The authored definitions never supply admission metadata.
-        assert!(
-            Session::new(
-                config.clone(),
-                &Catalog::default(),
-                &defs,
-                [Control::Human; 2]
-            )
-            .is_err()
-        );
-        let reference = matches::play_development(config, &defs).unwrap();
-        matches::verify(&reference, &defs).unwrap();
-        assert!(matches::verify_qualified(&reference, &defs, &Catalog::default()).is_err());
-        for human in [A, B] {
-            drive_human_seat(&reference, &defs, human, land, mana);
-        }
-        record(&format!("{land}-match"), &reference);
+        verify_match(land, mana);
     }
+}
+
+fn verify_match(land: &str, mana: Mana) {
+    let defs = definitions(mana);
+    let config = config(land);
+    // The authored definitions never supply admission metadata.
+    assert!(
+        Session::new(
+            config.clone(),
+            &Catalog::default(),
+            &defs,
+            [Control::Human; 2]
+        )
+        .is_err()
+    );
+    let reference = matches::play_development(config, &defs).unwrap();
+    matches::verify(&reference, &defs).unwrap();
+    assert!(matches::verify_qualified(&reference, &defs, &Catalog::default()).is_err());
+    for human in [A, B] {
+        drive_human_seat(&reference, &defs, human, land, mana);
+    }
+    record(&format!("{land}-match"), &reference);
 }

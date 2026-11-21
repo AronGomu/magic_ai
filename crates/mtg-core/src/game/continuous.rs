@@ -380,6 +380,9 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
             if defs.is_legendary(faces.effective) {
                 supertypes.insert("Legendary".into());
             }
+            if defs.is_snow(faces.effective) {
+                supertypes.insert("Snow".into());
+            }
             (
                 o.id,
                 Characteristics {
