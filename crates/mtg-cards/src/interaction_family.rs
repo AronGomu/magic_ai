@@ -658,6 +658,33 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 }],
             },
         );
+        defs.insert(
+            "Rough // Tumble".into(),
+            Definition::SplitSpell {
+                halves: ["Rough".into(), "Tumble".into()],
+                cost: ManaCost {
+                    generic: 6,
+                    required: [0, 0, 0, 2, 0, 0],
+                    ..Default::default()
+                },
+                types: [CardType::Sorcery].into(),
+            },
+        );
+        for (half, generic, amount, flying) in [("Rough", 1, 2, false), ("Tumble", 5, 6, true)] {
+            defs.insert(
+                half.into(),
+                Definition::SplitSpellHalf {
+                    card: "Rough // Tumble".into(),
+                    cost: ManaCost {
+                        generic,
+                        required: [0, 0, 0, 1, 0, 0],
+                        ..Default::default()
+                    },
+                    timing: SpellTiming::Sorcery,
+                    instructions: vec![Instruction::DamageEachCreatureByFlying { amount, flying }],
+                },
+            );
+        }
         crate::registration::DefinitionFamily::from_definitions("interaction-family", defs)
             .expect("valid family")
     })

@@ -697,6 +697,11 @@ pub(super) fn announce(
             mode,
             payment,
         } => tiered::cast(defs, s, actor, *spell, *mode, payment),
+        Action::CastSplit {
+            spell,
+            half,
+            payment,
+        } => split::cast(defs, s, actor, *spell, half, payment),
         Action::CastAlternative {
             spell,
             target,

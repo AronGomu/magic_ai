@@ -16,6 +16,7 @@ pub enum Prompt<'a> {
     Modal(&'a ModalPrompt),
     ModeCast { mode: usize, cast: &'a CastPrompt },
     TieredCast(&'a TieredCastPrompt),
+    SplitCast(&'a SplitCastPrompt),
     ClassLevel(&'a ClassLevelPrompt),
     TriggerTarget(&'a TriggerTargetPrompt),
     Equip(&'a EquipPrompt),
@@ -41,6 +42,7 @@ pub enum Choice {
     ModalCast(ObjectId),
     ModeCast { spell: ObjectId, mode: usize },
     TieredCast(ObjectId),
+    SplitCast(ObjectId),
     ClassSource(ObjectId),
     EquipSource(ObjectId),
     FortifySource(ObjectId),
@@ -956,6 +958,8 @@ impl ControlledPolicy {
                 .collect(),
             costs: definitions
                 .iter()
+                // The combined cost is a characteristic, never a payable casting cost.
+                .filter(|(_, d)| !matches!(d, Definition::SplitSpell { .. }))
                 .filter_map(|(name, d)| d.mana_cost().map(|cost| (name.clone(), cost.clone())))
                 .collect(),
         }
@@ -1345,6 +1349,19 @@ impl ControlledPolicy {
                     spell: p.spell,
                     mode: option.index,
                     payment: allocate(&option.cost, p.available, budget)?,
+                }
+            }
+            Prompt::SplitCast(p) => {
+                if p.actor != view.state.actor || p.actor != view.state.priority {
+                    return Err("split cast prompt does not match actor observation".into());
+                }
+                let Some(half) = useful_split_half(view, p, budget)? else {
+                    return Ok(Choice::Action(Action::Pass));
+                };
+                Action::CastSplit {
+                    spell: p.spell,
+                    half: half.name.clone(),
+                    payment: allocate(&half.cost, p.available, budget)?,
                 }
             }
             Prompt::CreatureCast(p) | Prompt::SpellCast(p) => {
@@ -1853,6 +1870,9 @@ impl ControlledPolicy {
                 {
                     return Ok(Choice::TieredCast(spell));
                 }
+                if let Some(&spell) = p.split_spells.first() {
+                    return Ok(Choice::SplitCast(spell));
+                }
                 if funding != FundingMode::Announce
                     && !self
                         .pending_costs(view, funding == FundingMode::Staged, budget)?
@@ -1892,6 +1912,36 @@ impl ControlledPolicy {
         };
         Ok(Choice::Action(action))
     }
+}
+
+fn useful_split_half<'a>(
+    view: &View,
+    prompt: &'a SplitCastPrompt,
+    budget: &mut WorkBudget,
+) -> Result<Option<&'a SplitCastOption>, String> {
+    for half in &prompt.halves {
+        budget.spend(1)?;
+        let [Instruction::DamageEachCreatureByFlying { amount, flying }] =
+            half.instructions.as_slice()
+        else {
+            continue;
+        };
+        budget.spend(view.creatures.len() as u64)?;
+        let mut losses = [0usize; 2];
+        for creature in &view.creatures {
+            if i64::from(creature.damage) + i64::from(*amount) >= i64::from(creature.toughness)
+                && let Some(current) = view.characteristics.get(&creature.object)
+                && current.abilities.contains("Flying") == *flying
+                && !current.abilities.contains("Indestructible")
+            {
+                losses[current.controller.index()] += 1;
+            }
+        }
+        if losses[prompt.actor.opponent().index()] > losses[prompt.actor.index()] {
+            return Ok(Some(half));
+        }
+    }
+    Ok(None)
 }
 
 fn useful_tier<'a>(

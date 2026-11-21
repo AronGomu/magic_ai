@@ -109,7 +109,8 @@ impl<'a> Match<'a> {
                     | Some(
                         Definition::CreatureFixture { .. }
                         | Definition::GraveyardFixture { .. }
-                        | Definition::PlaneswalkerBackFace { .. },
+                        | Definition::PlaneswalkerBackFace { .. }
+                        | Definition::SplitSpellHalf { .. },
                     ) => return Err(format!("{name}: no supported game definition")),
                     Some(definition) if definition.is_token() => {
                         return Err(format!("{name}: no supported game definition"));
@@ -275,7 +276,11 @@ impl<'a> Match<'a> {
             for actor in [Player::One, Player::Two] {
                 for object in &checkpoint.observations[actor.index()].state.public_objects {
                     if object.owner == actor.opponent() {
-                        next.seen_opponent[actor.index()].insert(object.card.clone());
+                        let card = match self.definitions.get(&object.card) {
+                            Some(Definition::SplitSpellHalf { card, .. }) => card,
+                            _ => &object.card,
+                        };
+                        next.seen_opponent[actor.index()].insert(card.clone());
                     }
                 }
             }

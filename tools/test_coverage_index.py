@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 130)
+        self.assertEqual(report['counts']['turn_definitions'], 131)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         'a5dad118e95da035a33e7788f1336e07fea0fdfe367715d605e15c37ddc132e8')
+                         '2f769af08e8d78d6da3e03a1035cb9e46ea7ba5471ac7ce75cbcb318d52a4e39')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family'):
             self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
@@ -76,6 +76,11 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(tamiyo['definition_registered'])
         self.assertEqual(tamiyo['oracle_id'], '1ed9e351-0000-4b75-8ecb-d15bd88df68a')
         self.assertFalse(tamiyo['whole_card_or_deck_certified'])
+        split = cards['Rough // Tumble']
+        self.assertTrue(split['definition_registered'])
+        self.assertEqual(split['oracle_id'], '5e2bf834-7f92-4da5-beac-0dad817dc233')
+        self.assertFalse(split['whole_card_or_deck_certified'])
+        self.assertTrue({'Rough', 'Tumble'}.isdisjoint(registered))
         for name in ('Tamiyo, Seasoned Scholar', 'Clue Token'):
             self.assertTrue(cards[name]['definition_registered'])
             self.assertFalse(cards[name]['candidate_membership'])

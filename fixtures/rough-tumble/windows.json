@@ -1,0 +1,47 @@
+[
+  {
+    "name": "rough",
+    "half": "Rough",
+    "caster_battlefield": ["Craw Wurm", "Grizzly Bears", "Tamiyo, Inquisitive Student"],
+    "opponent_battlefield": ["Burrenton Forge-Tender", "Giant Spider", "Invisible Stalker"]
+  },
+  {
+    "name": "tumble",
+    "half": "Tumble",
+    "caster_battlefield": ["Grizzly Bears", "Tamiyo, Inquisitive Student"],
+    "opponent_battlefield": ["Giant Spider", "Murktide Regent", "Windreader Sphinx"]
+  },
+  {
+    "name": "rough-gains-flying",
+    "half": "Rough",
+    "caster_battlefield": ["Grizzly Bears"],
+    "opponent_battlefield": ["Invisible Stalker", "Giant Spider"],
+    "response": {"card": "Jump", "target": "Grizzly Bears", "mana": 1}
+  },
+  {
+    "name": "tumble-loses-flying",
+    "half": "Tumble",
+    "caster_battlefield": ["Tamiyo, Inquisitive Student"],
+    "opponent_battlefield": ["Murktide Regent", "Giant Spider"],
+    "response": {"card": "Ovinize", "target": "Tamiyo, Inquisitive Student", "mana": 2}
+  },
+  {
+    "name": "rough-simultaneous",
+    "half": "Rough",
+    "caster_battlefield": ["Grizzly Bears"],
+    "opponent_battlefield": ["Grizzly Bears", "Zulaport Cutthroat"]
+  },
+  {
+    "name": "tumble-countered",
+    "half": "Tumble",
+    "caster_battlefield": ["Tamiyo, Inquisitive Student"],
+    "opponent_battlefield": ["Murktide Regent"],
+    "response": {"card": "Counterspell", "target": "Tumble", "mana": 2}
+  },
+  {
+    "name": "tumble-exiled",
+    "half": "Tumble",
+    "caster_battlefield": [],
+    "opponent_battlefield": ["Giant Spider", "Rest in Peace"]
+  }
+]

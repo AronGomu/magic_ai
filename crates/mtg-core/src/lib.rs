@@ -85,6 +85,9 @@ pub struct Object {
     /// The effect and immediate template that supplied the copied values.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub permanent_copy: Option<game::PermanentCopyProvenance>,
+    /// The physical split card represented by this half on the stack.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    split_card: Option<String>,
     pub card: String,
     pub owner: Player,
     pub controller: Player,
@@ -255,6 +258,7 @@ impl State {
                 uncopied_face: None,
                 copies_back_face: false,
                 permanent_copy: None,
+                split_card: None,
                 card,
                 owner,
                 controller: owner,
@@ -302,6 +306,9 @@ impl State {
         }
         if let Some(front) = self.adventure_fronts.remove(&id) {
             object.card = front;
+        }
+        if let Some(card) = object.split_card.take() {
+            object.card = card;
         }
         object.zone = zone;
         object.spell_uncounterable = false;

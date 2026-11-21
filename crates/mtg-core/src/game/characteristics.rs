@@ -98,10 +98,16 @@ impl State {
 
     pub(super) fn faces<'a>(&'a self, object: &'a crate::Object) -> ObjectFaces<'a> {
         let uncopied = object.uncopied_face.as_deref().unwrap_or(&object.card);
-        if let Some(front) = self.adventure_fronts.get(&object.id) {
+        // These spells announce alternate characteristics without transforming
+        // their underlying card.
+        if let Some(card) = self
+            .adventure_fronts
+            .get(&object.id)
+            .or(object.split_card.as_ref())
+        {
             return ObjectFaces {
-                original: front,
-                underlying: front,
+                original: card,
+                underlying: card,
                 effective: &object.card,
                 copying: false,
                 copies_back_face: false,
@@ -139,6 +145,13 @@ impl State {
         let front = std::mem::replace(&mut object.card, spell.into());
         self.adventure_fronts.insert(id, front);
     }
+
+    pub(super) fn set_split_half(&mut self, id: ObjectId, half: &str) {
+        let object = self.objects.get_mut(&id).unwrap();
+        debug_assert_eq!(object.zone, Zone::Stack);
+        debug_assert!(object.split_card.is_none());
+        object.split_card = Some(std::mem::replace(&mut object.card, half.into()));
+    }
 }
 
 impl Definition {
@@ -153,6 +166,8 @@ impl Definition {
             | Self::DividedCreatureDamage { cost, .. }
             | Self::ModalSpell { cost, .. }
             | Self::TieredSpell { cost, .. }
+            | Self::SplitSpell { cost, .. }
+            | Self::SplitSpellHalf { cost, .. }
             | Self::TargetedSpell { cost, .. }
             | Self::Enchantment { cost, .. }
             | Self::Class { cost, .. }
@@ -345,13 +360,10 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
         | Definition::Spell { timing, .. }
         | Definition::VariableSpell { timing, .. }
         | Definition::TieredSpell { timing, .. }
+        | Definition::SplitSpellHalf { timing, .. }
         | Definition::TargetedSpell { timing, .. }
-        | Definition::ModalSpell { timing, .. } => [if *timing == SpellTiming::Instant {
-            CardType::Instant
-        } else {
-            CardType::Sorcery
-        }]
-        .into(),
+        | Definition::ModalSpell { timing, .. } => [timing.card_type()].into(),
+        Definition::SplitSpell { types, .. } => types.clone(),
         Definition::TokenCreature {
             additional_types, ..
         }

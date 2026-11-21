@@ -323,6 +323,7 @@ impl PlayApp {
                             Prompt::TargetedCast(_)
                                 | Prompt::ModeCast { .. }
                                 | Prompt::TieredCast(_)
+                                | Prompt::SplitCast(_)
                                 | Prompt::DividedDamage(_)
                         ))
                     ) && ui.button("Edit announcement").clicked()

@@ -24,6 +24,8 @@ mod targeting;
 pub use targeting::{TargetingGrant, TargetingRestriction, WardCost};
 mod tiered;
 pub use tiered::{TieredCastPrompt, TieredMode, TieredOption};
+mod split;
+pub use split::{SplitCastOption, SplitCastPrompt};
 mod definitions;
 mod destruction;
 mod prevention;
@@ -386,6 +388,19 @@ pub enum Definition {
         cost: ManaCost,
         timing: SpellTiming,
         modes: Vec<TieredMode>,
+    },
+    /// One physical instant/sorcery split card (CR 709.2, 709.4).
+    SplitSpell {
+        halves: [String; 2],
+        cost: ManaCost,
+        types: BTreeSet<CardType>,
+    },
+    /// Stack characteristics only. This entry cannot be used as a physical card.
+    SplitSpellHalf {
+        card: String,
+        cost: ManaCost,
+        timing: SpellTiming,
+        instructions: Vec<Instruction>,
     },
     Class {
         cost: ManaCost,
@@ -851,6 +866,11 @@ pub enum Action {
         mode: usize,
         payment: [u16; 6],
     },
+    CastSplit {
+        spell: ObjectId,
+        half: String,
+        payment: [u16; 6],
+    },
     GainClassLevel {
         source: ObjectId,
         payment: [u16; 6],
@@ -993,6 +1013,8 @@ pub struct PriorityPrompt {
     pub modal_spells: Vec<ObjectId>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub tiered_spells: Vec<ObjectId>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub split_spells: Vec<ObjectId>,
     #[serde(default)]
     pub divided_damage_spells: Vec<ObjectId>,
     pub creature_spells: Vec<ObjectId>,
@@ -1102,6 +1124,9 @@ impl<'a> Game<'a> {
         if let Some(card) = definitions.invalid_adventure() {
             return Err(Error::Unsupported(format!("invalid Adventure for {card}")));
         }
+        if let Some(card) = split::invalid_definition(definitions) {
+            return Err(Error::Unsupported(format!("invalid split spell: {card}")));
+        }
         if setup.life.iter().any(|life| *life <= 0) {
             return Err(Error::Unsupported("initial life must be positive".into()));
         }
@@ -1121,6 +1146,11 @@ impl<'a> Game<'a> {
             ) {
                 return Err(Error::Unsupported(
                     "setup requires the physical front face".into(),
+                ));
+            }
+            if matches!(definitions[&entry.card], Definition::SplitSpellHalf { .. }) {
+                return Err(Error::Unsupported(
+                    "setup requires the physical card".into(),
                 ));
             }
             if entry.zone == Zone::Stack {
@@ -1349,6 +1379,7 @@ impl<'a> Game<'a> {
             spells: vec![],
             modal_spells: vec![],
             tiered_spells: vec![],
+            split_spells: vec![],
             divided_damage_spells: vec![],
             creature_spells: vec![],
             untargeted_spells: vec![],
@@ -1470,6 +1501,11 @@ impl<'a> Game<'a> {
                     if self.tiered_prompt_in_window(actor, *id, staged).is_ok() =>
                 {
                     prompt.tiered_spells.push(*id);
+                }
+                Definition::SplitSpell { .. }
+                    if self.split_prompt_in_window(actor, *id, staged).is_ok() =>
+                {
+                    prompt.split_spells.push(*id);
                 }
                 Definition::Creature { .. } => {
                     if self
@@ -1678,6 +1714,7 @@ impl<'a> Game<'a> {
             | Action::CastDividedDamage { .. }
             | Action::CastMode { .. }
             | Action::CastTiered { .. }
+            | Action::CastSplit { .. }
             | Action::CastAlternative { .. }
             | Action::CastSpell { .. }
             | Action::CastSpellWithX { .. } => {

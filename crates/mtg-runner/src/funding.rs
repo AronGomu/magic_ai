@@ -132,6 +132,7 @@ fn priority_plan(
             Choice::TargetedCast(id) => (id, &mut staged.spells),
             Choice::ModalCast(id) => (id, &mut staged.modal_spells),
             Choice::TieredCast(id) => (id, &mut staged.tiered_spells),
+            Choice::SplitCast(id) => (id, &mut staged.split_spells),
             Choice::DividedDamageCast(id) => (id, &mut staged.divided_damage_spells),
             Choice::CreatureCast(id) => (id, &mut staged.creature_spells),
             Choice::SpellCast(id) => (id, &mut staged.untargeted_spells),

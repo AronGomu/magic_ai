@@ -197,6 +197,8 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
         "Obstinate Familiar",
         "Pyroclasm",
         "Red Elemental Blast",
+        "Rough // Tumble",
+        "Rough",
         "Snow-Covered Island",
         "Snow-Covered Mountain",
         "Spirit of the Labyrinth",
@@ -204,6 +206,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
         "Tamiyo, Inquisitive Student",
         "Tamiyo, Seasoned Scholar",
         "Time Walk",
+        "Tumble",
         "Unable to Scream",
         "Urza's Bauble",
         "Volatile Stormdrake",
@@ -231,7 +234,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
 fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
     let turns = mtg_cards::turn_scenario_definitions();
     let damage = mtg_cards::damage_scenario_definitions();
-    assert_eq!(turns.len(), 131);
+    assert_eq!(turns.len(), 134);
     assert!(turns.contains_key("Veil of Summer"));
     assert_eq!(
         turns.nameable_cards().collect::<Vec<_>>(),

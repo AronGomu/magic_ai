@@ -36,6 +36,8 @@ mod pyroclasm;
 mod red_elemental_blast;
 #[path = "q02_replicate_divided_tests.rs"]
 mod replicate_divided;
+#[path = "rough_tumble_tests.rs"]
+mod rough_tumble;
 #[path = "submerge_tests.rs"]
 mod submerge;
 #[path = "tamiyo_tests.rs"]

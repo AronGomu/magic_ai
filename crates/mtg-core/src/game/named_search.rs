@@ -29,14 +29,17 @@ pub(super) fn cards(s: &Snapshot, player: Player, limit: usize) -> Vec<ObjectId>
 }
 
 pub(super) fn matching<'a>(
+    defs: &'a Definitions,
     s: &'a Snapshot,
     name: &'a str,
     cards: &'a [ObjectId],
 ) -> impl Iterator<Item = ObjectId> + 'a {
-    cards
-        .iter()
-        .copied()
-        .filter(move |id| s.state.objects[id].card == name)
+    cards.iter().copied().filter(move |id| {
+        defs.names(name).any(|name| {
+            defs.names(&s.state.objects[id].card)
+                .any(|candidate| candidate == name)
+        })
+    })
 }
 
 pub(super) fn choose(
@@ -48,7 +51,7 @@ pub(super) fn choose(
     limit: usize,
 ) -> Result<(), Error> {
     let selected: BTreeSet<_> = selection.iter().copied().collect();
-    let candidates: BTreeSet<_> = matching(s, name, &cards(s, player, limit)).collect();
+    let candidates: BTreeSet<_> = matching(defs, s, name, &cards(s, player, limit)).collect();
     if selected.len() != selection.len() || !selected.is_subset(&candidates) {
         return Err(Error::Choice);
     }
