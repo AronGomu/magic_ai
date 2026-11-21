@@ -1,0 +1,425 @@
+{
+  "artifacts_sha256": {
+    "comparison.json": "55e6f2bd17b3f499317588130acd0649fa9677aa0938879ba350c30501e6e8c0",
+    "identity-a01.json": "7002f48afeb40146171aabad8dbb0176dc763f8b060ffccfdf07d5286461ed7b",
+    "raw.tar.gz": "2d070fcbd41d4066ccd1f8b924d632b7a1bd2413991b4e214a13e22b04e90022"
+  },
+  "base_commit": "4f667d9b8b8c978f4acb9cf291b98958d48fde2a",
+  "focus_policy": {
+    "desktop": "Fresh in-memory egui harness with app-local AccessKit events",
+    "host_display_and_session_endpoints_unset": true,
+    "lock": "Exclusive Git-common magic-ai-serial-build.lock for Cargo and native comparisons",
+    "native": "Headless AWT using isolated source archives, Java homes and offline repositories",
+    "rust": "In-process Session and replay CLI"
+  },
+  "implementation_commit": "5b9e5df047b041f042c0590266edf0568c67d65d",
+  "implementation_tree": "903200c1534d548dfbdced159df09df0056704a7",
+  "native": {
+    "forge": {
+      "adapter_sha256": "2a45eea4faf8a06e4ad07463a7ba1778b797e2e5a12fbbc251f93b773b4527cb",
+      "archive_directory": "forge-first",
+      "build_lock_log_sha256": "481b4a887628077ccd12512134ff1aac220931182d505acd439e2c7552150a8d",
+      "checkout_revision_reported_at_execution": "4f667d9b8b8c978f4acb9cf291b98958d48fde2a",
+      "compiled_adapter_sha256": {
+        "./MagicAiBrotherhoodsEndTest$1.class": "d1934d364fa61dfcfbc4759fbcba09111a71d5a3a105817896d67bd4e4f8cb97",
+        "./MagicAiBrotherhoodsEndTest.class": "e51d154880d4ccddc3407734ef8237d53d69d704b22e9d4e974c3d216c494277"
+      },
+      "java": "openjdk version \"27\" 2026-09-15",
+      "junit": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 14
+      },
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "original_test_source_mentions": 0,
+      "project_adapter_and_fixture_match_implementation": true,
+      "reference_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "reference_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source_sha256": {
+        "forge-game/src/main/java/forge/game/ability/effects/CharmEffect.java": "b510d52c336d80602d6ea550cd1025a0f6c57d56ce7f849bc9587586938fb4e8",
+        "forge-game/src/main/java/forge/game/ability/effects/DamageAllEffect.java": "b1ddace4e5aae873a8a18afce36b188cfc6e629282ce9ead3ca67c2ba949d214",
+        "forge-game/src/main/java/forge/game/ability/effects/DestroyAllEffect.java": "a208f330b174bcc1511e385097f4d8061184641f311a31fda56d57852947014a",
+        "forge-gui/res/cardsfolder/b/brotherhoods_end.txt": "1a222d485264c0fe4da91a4ee553f6b90faafc4fde0b7ac5c986fe6f6a0e187e"
+      },
+      "test_report_sha256": "4512c2c62b44ef02ade74ba8e7f16a875c986bee3974a7ed4699a561678a4ab6"
+    },
+    "xmage": {
+      "adapter_sha256": "45cb71cefb57fb44420c914e24a8dd0c892f7d484b54e17538f3aea02772ec90",
+      "archive_directory": "xmage",
+      "build_lock_log_sha256": "7081f3a7ae4b611995d5dcc474b3ffefcc22196f826be2b151e85fbc613aaa54",
+      "checkout_revision_reported_at_execution": "4f667d9b8b8c978f4acb9cf291b98958d48fde2a",
+      "compiled_adapter_sha256": {
+        "./MagicAiBrotherhoodsEndTest$Observer.class": "b04b0c76a675692628b28b0d71a347becb94c61589cee8a2fdba62e93e07df64",
+        "./MagicAiBrotherhoodsEndTest.class": "a0638d584a78401bf718f6589cb7266e97e838b3ed8e7c61e569ce68e4b7d90a"
+      },
+      "java": "openjdk version \"27\" 2026-09-15",
+      "junit": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 14
+      },
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "original_test_source_mentions": 0,
+      "project_adapter_and_fixture_match_implementation": true,
+      "reference_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "reference_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source_sha256": {
+        "Mage.Sets/src/mage/cards/b/BrotherhoodsEnd.java": "876f25d635e2c8f801aeb738820864c7ff1504f98dfb1635fbcd8013bf3c5f20",
+        "Mage/src/main/java/mage/abilities/Modes.java": "aba1a0699596a6f1db972182990d248cad9f8a59146211b4902ceb0a26c882b1",
+        "Mage/src/main/java/mage/abilities/effects/common/DamageAllEffect.java": "0b4150468bb32f733a8cbc6485ae511b5141e87a1efc8b744911d62a7648c313",
+        "Mage/src/main/java/mage/abilities/effects/common/DestroyAllEffect.java": "ff52578966339bd976dc24cb1505f5862e3ee9b7b1abf41d2d8fac78cb43b48d",
+        "Mage/src/main/java/mage/filter/predicate/mageobject/ManaValuePredicate.java": "d3da4263d5b58245e80ab5ed54f19bd8d0ca5ade58cb6360e49a40747c075262"
+      },
+      "test_report_sha256": "d81d15dc8d6153941f7a59b99b0fbb0737ec7c2f529be09ff84c75fc4bd2ea4d"
+    }
+  },
+  "preserved_intermediate_failures": [
+    "The first Rust fixture build needed a conversion from u16 loyalty counters to u32 projection values.",
+    "The first XMage projection queried a printed ability copy with a selected mode. All 14 XMage windows ran successfully, and only the initial mode-list projection differed. The actual casting chooser resolved the instrumentation difference.",
+    "The first isolated coverage checks needed read access to the ignored historical input paths. Symlinks to the existing artifacts and pinned XMage source supplied the original bytes."
+  ],
+  "qualification_granted": false,
+  "remaining": [
+    "Independent per-card and shared mechanic review with broader applicable original cases",
+    "Pinned parity for the Rust-only live type, copied mana value, and bot windows",
+    "P03 live desktop human/worker acceptance",
+    "Production admission and paired full-roster matches, sideboarding, worker-count parity and resumed campaign equivalence"
+  ],
+  "rust_replay": {
+    "checkpoints_verified_both_views": 192,
+    "projection_sha256": {
+      "artifacts-empty-One.json": "46055c129046c89f65685c7c1977254dcb257dec7033f110829536b420a06082",
+      "artifacts-empty-Two.json": "46055c129046c89f65685c7c1977254dcb257dec7033f110829536b420a06082",
+      "artifacts-exile-One.json": "9e3f386286e692eff07fff8ec2e77e855a54b83033991699274f8c324d147fc5",
+      "artifacts-exile-Two.json": "9e3f386286e692eff07fff8ec2e77e855a54b83033991699274f8c324d147fc5",
+      "artifacts-mixed-One.json": "5024af074b133d3366cacfbd2d3a6455e3d8070bab2fda3e32c5ca3462700562",
+      "artifacts-mixed-Two.json": "5024af074b133d3366cacfbd2d3a6455e3d8070bab2fda3e32c5ca3462700562",
+      "damage-copy-One.json": "20d41f879b1b6ea149bb1a51f18888f848de03374727509668c0a093c852b36f",
+      "damage-copy-Two.json": "20d41f879b1b6ea149bb1a51f18888f848de03374727509668c0a093c852b36f",
+      "damage-empty-One.json": "cbb9aee9618ca603a48db6570031a1a141e9c714b24ca3b24c71eb322571e0d3",
+      "damage-empty-Two.json": "cbb9aee9618ca603a48db6570031a1a141e9c714b24ca3b24c71eb322571e0d3",
+      "damage-mixed-One.json": "70fb576e6b89a19851084d47c71a79337b1f2caceeecb5a85d7bb293f3820928",
+      "damage-mixed-Two.json": "70fb576e6b89a19851084d47c71a79337b1f2caceeecb5a85d7bb293f3820928",
+      "damage-simultaneous-One.json": "ee7da8a102124513cf440085d3daaae6ee3baba965af1a0daf33dba72c6a47d0",
+      "damage-simultaneous-Two.json": "ee7da8a102124513cf440085d3daaae6ee3baba965af1a0daf33dba72c6a47d0"
+    },
+    "recording_count": 30,
+    "recordings": {
+      "brotherhoods-end-artifacts-empty-One.json": {
+        "checkpoint_count": 4,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "3184fc17f8941eb7a12bb293cd945a10e4924966b708722237c1edebfbdeb42e"
+      },
+      "brotherhoods-end-artifacts-empty-Two.json": {
+        "checkpoint_count": 4,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "3d5a1b033ca1811fe8eacccc13dfbf62ea2cd42a4234885f8315894bf229ea37"
+      },
+      "brotherhoods-end-artifacts-exile-One.json": {
+        "checkpoint_count": 4,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "43b8c51cc5e24fdb24b45dfc806af9f325a83d98da3699c7930130c1e5afdfaf"
+      },
+      "brotherhoods-end-artifacts-exile-Two.json": {
+        "checkpoint_count": 4,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "6945036512f2b8d63a2d1b67d93a64928ae798fdaf5d945a4016e48c8e62d602"
+      },
+      "brotherhoods-end-artifacts-mixed-One.json": {
+        "checkpoint_count": 4,
+        "content_hash": "9ea2c4334c49dc6223af43f5ab927bc733f2d0bbaa5df6bfd12115f3aafbb451",
+        "sha256": "a9adbdceba7b963727e00e50a701785a142aee2e3d1904b369081ffe703b1ca6"
+      },
+      "brotherhoods-end-artifacts-mixed-Two.json": {
+        "checkpoint_count": 4,
+        "content_hash": "9ea2c4334c49dc6223af43f5ab927bc733f2d0bbaa5df6bfd12115f3aafbb451",
+        "sha256": "8d39eb041f4656a25fa31321ccede0e0a276db6670c36050997d22ddbd4b650d"
+      },
+      "brotherhoods-end-choice-false-0-One.json": {
+        "checkpoint_count": 7,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "a25eacca11d17ec5b2c55ae6fa9f082f1f0d8a62edd808f3a92227eb9525e6cb"
+      },
+      "brotherhoods-end-choice-false-0-Two.json": {
+        "checkpoint_count": 7,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "c224de9004dfcbaf7f04824beb0371d8f0c57cfe4f086e30d3223783088cf099"
+      },
+      "brotherhoods-end-choice-false-1-One.json": {
+        "checkpoint_count": 7,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "8b7769344b36629fb4a51c2e027b8875419fc88e625b82359da8fd451a5ed751"
+      },
+      "brotherhoods-end-choice-false-1-Two.json": {
+        "checkpoint_count": 7,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "46d3d271e7c43b8060297cd48e6298f552f5297fa052ad35cb89758d5821d0be"
+      },
+      "brotherhoods-end-choice-true-0-One.json": {
+        "checkpoint_count": 4,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "ae2dff63ccb17eb514ad89ceb68be549ae5e7fbab9a9ba759d16fbf834a0ff63"
+      },
+      "brotherhoods-end-choice-true-0-Two.json": {
+        "checkpoint_count": 4,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "7896a10530336246ed8c3c825d91da3802205c2bd0b9115ecf03c2a223e9302c"
+      },
+      "brotherhoods-end-choice-true-1-One.json": {
+        "checkpoint_count": 4,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "522da793d4b0dbfcbb9ffb848ddf1e88aa38f337cb86e33c795d24cfba6a3636"
+      },
+      "brotherhoods-end-choice-true-1-Two.json": {
+        "checkpoint_count": 4,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "d57922ad84b1130c570df6cacebe0de13fdede56c59db36ce139ba2c1beb2257"
+      },
+      "brotherhoods-end-damage-copy-One.json": {
+        "checkpoint_count": 10,
+        "content_hash": "9ea2c4334c49dc6223af43f5ab927bc733f2d0bbaa5df6bfd12115f3aafbb451",
+        "sha256": "4b7ce784f03c2560720af85bf43e82a186922407dfba6e41f067eac375ed4970"
+      },
+      "brotherhoods-end-damage-copy-Two.json": {
+        "checkpoint_count": 10,
+        "content_hash": "9ea2c4334c49dc6223af43f5ab927bc733f2d0bbaa5df6bfd12115f3aafbb451",
+        "sha256": "e00f9160901be7f91e841cc5f64bb853a67b1bf63af8078c01166fe011a7ee48"
+      },
+      "brotherhoods-end-damage-empty-One.json": {
+        "checkpoint_count": 4,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "a7ecb839cd537902a4e800deff3a5d0f7710a73a039a74bdd8712aa043731840"
+      },
+      "brotherhoods-end-damage-empty-Two.json": {
+        "checkpoint_count": 4,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "415e9ea30313200aa81b48c68574281f86dadd1928a351654ad0fe225f638c46"
+      },
+      "brotherhoods-end-damage-mixed-One.json": {
+        "checkpoint_count": 4,
+        "content_hash": "9ea2c4334c49dc6223af43f5ab927bc733f2d0bbaa5df6bfd12115f3aafbb451",
+        "sha256": "92c23dddad6fc735076000aed88e36751bb5b37a81e2ca42ee550dba995be257"
+      },
+      "brotherhoods-end-damage-mixed-Two.json": {
+        "checkpoint_count": 4,
+        "content_hash": "9ea2c4334c49dc6223af43f5ab927bc733f2d0bbaa5df6bfd12115f3aafbb451",
+        "sha256": "aef08da2caedf228b8ddf4244cb49a4666b3e9c300c2a8d37afcb0f823f6faf9"
+      },
+      "brotherhoods-end-damage-simultaneous-One.json": {
+        "checkpoint_count": 9,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "f9692cba92706e310326f494470e2caab3c4cf3c2ecc5005f642303b85260d22"
+      },
+      "brotherhoods-end-damage-simultaneous-Two.json": {
+        "checkpoint_count": 9,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "0b224386b498823c62f2e6b7c1a146e86bddbe0137ca67ffa52778f7f421d0de"
+      },
+      "brotherhoods-end-live-artifacts-One.json": {
+        "checkpoint_count": 19,
+        "content_hash": "012946cb55cc2d6787c5d19943e964a45c6ef0f71b6724e4af4ffd1618f4378e",
+        "sha256": "1c6310c745b70750da49740dc20cdfd6ff92acae1ce690ab8ca7b610c72bc5ec"
+      },
+      "brotherhoods-end-live-artifacts-Two.json": {
+        "checkpoint_count": 19,
+        "content_hash": "012946cb55cc2d6787c5d19943e964a45c6ef0f71b6724e4af4ffd1618f4378e",
+        "sha256": "8aa07b2bace563814dae2e1ffacc267269e64b39eb088066ac62b9a1b8bcc589"
+      },
+      "brotherhoods-end-live-damage-One.json": {
+        "checkpoint_count": 8,
+        "content_hash": "83ea19409c874e2199241fa924ed9c36e58253207667d06ea75a90abe002143f",
+        "sha256": "801cf1d18c992e4aaee9fc300589a833dcd87ee4efcc5d70952555ea9d51731f"
+      },
+      "brotherhoods-end-live-damage-Two.json": {
+        "checkpoint_count": 8,
+        "content_hash": "83ea19409c874e2199241fa924ed9c36e58253207667d06ea75a90abe002143f",
+        "sha256": "0b8fb739612221a2faa4a6e1659b0f3ba4b2b175e93fcfeb07b14d5e178e33bf"
+      },
+      "brotherhoods-end-off-turn-One.json": {
+        "checkpoint_count": 2,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "d41be8202fb3642657517a756dbf7c5f5635567dd5b21253fae0d29b935c2eee"
+      },
+      "brotherhoods-end-off-turn-Two.json": {
+        "checkpoint_count": 2,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "03dac1bc22c2191581cfdda32561c45dcf83b120febfbcfbfab686df34376f50"
+      },
+      "brotherhoods-end-timing-One.json": {
+        "checkpoint_count": 6,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "d9d1c511a9c8e8afb663a354c0cac897edddc4d4fdda5797f66d58a381e4c0b2"
+      },
+      "brotherhoods-end-timing-Two.json": {
+        "checkpoint_count": 6,
+        "content_hash": "dd298c4c39da543eeafc779490219878e73193a5f1ca8e663e42ecf2dfb5f257",
+        "sha256": "d0ff852b5066124fb0e4d366158b1376f5047ad655ea49ee1f86d87f7bcb737c"
+      }
+    },
+    "recordings_and_projections_reproduced_byte_for_byte": true
+  },
+  "scope": "C03/A01 controlled Brotherhood's End implementation and bounded paired comparison",
+  "shared_native_checkpoints_matched": 28,
+  "source_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-cards/src/interaction_family.rs": "3e587fb0bd1f8151269cc0e1eff7df4ff3557e3d2775e28787c15aed2ed25343",
+    "crates/mtg-cards/tests/family_registration.rs": "7ccdd8b8de2ad02ac82944b7d1d584dd257a9ef92d9edd013fed8b62dd7ac5d9",
+    "crates/mtg-core/src/game.rs": "75f0fa0fb3f6364e61a67135dffa0b44ba4b2692996514afb7adc5f7c2c218ff",
+    "crates/mtg-core/src/game/casting.rs": "f409a7ab0d409687d2b4ea8a546f75e9ff443fb2deb0ce5122f46386844341d6",
+    "crates/mtg-core/src/game/characteristics.rs": "f64546424f98dcaeb7118bbcb368d9baaf6d15e29ed737dd296187c5364fc0ac",
+    "crates/mtg-core/src/game/destruction.rs": "50943d2597630f9353710b578b7680ced1e78c7970f905a1a31f495aa517facf",
+    "crates/mtg-core/src/game/mana_payment.rs": "90edff83c2f2c4e622f9945b4b49d2a9a99fda8551da625ed9f47ffb88618472",
+    "crates/mtg-core/src/game/prevention.rs": "63e74aabdb9bd539ebb2869dc257aa3e58b6688ae7c3b675c1baf1cc74a30825",
+    "crates/mtg-core/src/game/resolution.rs": "762095d025da2eb6655e37eedbe6be709750a60cc943e5ca30ce41c9a784d503",
+    "crates/mtg-core/src/game/stack_copy.rs": "f8badecfff58a5407d19ea557041a0b3c13ae3c35f7240b071eaa66d5cfc7bc4",
+    "crates/mtg-desktop/src/decisions.rs": "deb3f92a765868c3c384d26c3bc5bf9d925617cf41d357f66f332d1fedb9b586",
+    "crates/mtg-desktop/tests/decision_forms.rs": "8524a26843f9b52b40afc305aa381b488231a8624693d13ae0653024a8ad0dfa",
+    "crates/mtg-policy/src/controlled.rs": "f1212ae67ff4ac83544c4cc6a5709a32d41bee78867fd9ff8ea70cc902363f60",
+    "crates/mtg-runner/src/session/brotherhoods_end_tests.rs": "26f9a09feaeb7f522c1ef9f8fc5d4d527266dc2ce5685777f05a5d34922b49e6",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "b5a2ebb2ead44ef9725d790d45c6f52b8e45c73931ef996189c28b1616c482e8",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "5c3dab046e5d30429014b9b04bfe590305b882c7c5ac0ff6b40469ec8907c389",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "fixtures/brotherhoods-end/windows.json": "6d491e03f3329c1574bbb73d4cc8d29ff2c3272d79902717936ac424a1b159f6",
+    "tools/brotherhoods-end/audit.py": "bc36ec65b1fd66b698b70724743480af67c183f0f57b3704d50f7c403acee85e",
+    "tools/brotherhoods-end/forge/MagicAiBrotherhoodsEndTest.java": "2a45eea4faf8a06e4ad07463a7ba1778b797e2e5a12fbbc251f93b773b4527cb",
+    "tools/brotherhoods-end/run-native.sh": "f953d6a0d800206020dfb82ace5f8eb44ac57ddd732c50498068a7d9ad00f589",
+    "tools/brotherhoods-end/xmage/MagicAiBrotherhoodsEndTest.java": "45cb71cefb57fb44420c914e24a8dd0c892f7d484b54e17538f3aea02772ec90",
+    "tools/delver/compare.py": "8165c62df11c20a3866636d29453981bb0c6538f87f5a4039dacc743fce5bb6a",
+    "tools/test_coverage_index.py": "9cb89710b8275a16ca59c7225d8f70ccaa40c0160815175ae6d8a52470dc546c"
+  },
+  "toolchain": {
+    "python": "Python 3.14.8",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "verification": {
+    "affected_crates": {
+      "command": "cargo test --locked --offline -j 3 -p mtg-core -p mtg-cards -p mtg-policy -p mtg-replay --lib --tests",
+      "exit": 0,
+      "log_sha256": "3a40507be8b987c90ebbd32234324ff8a514b1a6701c6ddad0d5fcf9882eec36",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 627
+      }
+    },
+    "byte_identical_replay": {
+      "command": "diff -rq for projections and recordings",
+      "exit": 0,
+      "log_sha256": "35fb6cd5951500df84a7eef5dbadd0ea906b6baff04594e61dbfb1327b3328b0"
+    },
+    "c03_regeneration": {
+      "command": "python3 tools/generate_c03_backlog.py --output EVIDENCE/c03-output",
+      "exit": 0,
+      "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+    },
+    "c03_verification": {
+      "command": "python3 tools/generate_c03_backlog.py --verify",
+      "exit": 0,
+      "generated_files": 846,
+      "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+    },
+    "cargo_clippy": {
+      "command": "cargo clippy --locked --offline -j 3 --workspace --all-targets --features mtg-desktop/gui-tests -- -D warnings",
+      "exit": 0,
+      "log_sha256": "eb3e0903994b98caf9cad6b28787ab3e5c3ffc757def70f4184fea7314349a9d"
+    },
+    "cargo_format": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log_sha256": "dc85c2b8422fe59212965e1f6c4fb215dee75409bcf84295bbfffaee8e44f5a6"
+    },
+    "existing_modal_regression": {
+      "command": "cargo test --locked --offline -j 3 -p mtg-runner --test featured_modals -- --skip featured_development_session_checks_human_modal_queries_against_bot_replay",
+      "exit": 0,
+      "log_sha256": "0da309d5e711e3605dc2f14c447e6e330d42966f94cbd56f3c6feff28d00706f",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 6
+      }
+    },
+    "frozen_pool": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+      "exit": 0,
+      "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+    },
+    "historical_a01_hashes": {
+      "command": "sha256sum -c for the two preserved A01 gap audits",
+      "exit": 0,
+      "log_sha256": "0945feb8c1139b7ca301de1d9e0d6ed4acc9a2f3c0b7cd96e113eaca121574af",
+      "sha256": {
+        "artifacts/a01-registry-current-iP65lO/gaps.json": "11a95fedb1ad389b17b0bd915fc210f6b7003cc1448f64ee5dcd7479c952e855",
+        "artifacts/a01-registry-gap-0vPRbn/gaps.json": "4845845bec9a74eeeaf5d5e2490a62081a020642cd39eea6290901aa981afe4c"
+      }
+    },
+    "historical_coverage": {
+      "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+      "exit": 0,
+      "historical_sources_verified": 94,
+      "log_sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb"
+    },
+    "offscreen_forms": {
+      "command": "cargo test --locked --offline -j 3 -p mtg-desktop --features gui-tests --test decision_forms --test prismari_charm_forms",
+      "exit": 0,
+      "log_sha256": "a70e602906acce6adaf469e2e242a5aa390a8c6e4e2583090e1531e493170db5",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 34
+      }
+    },
+    "python_regression": {
+      "command": "PYTHONPATH=tools python3 -m unittest test_selected_pool_freeze test_c03_backlog test_coverage_index",
+      "exit": 0,
+      "log_sha256": "e359fcd2017de2f363eea12a272529620936902ef2aed980e81bbfa38aa53cfb",
+      "tests": 29
+    },
+    "runner_build": {
+      "command": "cargo build --locked --offline -j 3 -p mtg-runner --bin mtg-runner",
+      "exit": 0,
+      "log_sha256": "71306a7903aa4b6d2d033bc86112c5405d50d42a68aab20e2d90bfa15f9f6f66"
+    },
+    "runner_cli": {
+      "command": "mtg-runner rules-verify RECORDING (for each stock recording)",
+      "exit": 0,
+      "log_sha256": "b3b5684c1ba73fcb6f8c472a5eed5df86ab0a31315b0304bea5d0e4708606daa",
+      "stock_recordings_verified": 20
+    },
+    "runner_library": {
+      "command": "cargo test --locked --offline -j 3 -p mtg-runner --lib",
+      "exit": 0,
+      "log_sha256": "56e5992083cd7a0e302ba46fdcababf3287e03c9d3412d09fbf3844414c68479",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 162
+      }
+    },
+    "rust_session_repeat": {
+      "command": "cargo test --locked --offline -j 3 -p mtg-runner --lib brotherhoods_end",
+      "exit": 0,
+      "log_sha256": "14e28d23f0d82cb7c686d6123f67e7aeeeef47f7bfae9cc9a848aca7cfd988c5",
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 5
+      }
+    },
+    "workspace_regression_sample": {
+      "command": "cargo test --locked --offline -j 3 --workspace --lib --tests --no-fail-fast",
+      "exit": 143,
+      "interrupted": true,
+      "log_sha256": "80876ece70626dab6a715134b7bf68a6acbeb2c2672ac662f17432c5fafdbf49",
+      "reason": "Ended the optional broad sweep after the headless B01 process test passed and ran the affected suites directly.",
+      "stop_log_sha256": "1c80aae13e2fa4dfff97365c9556e733e903aef2c18dade2f95602030d0d9abf",
+      "tests": {
+        "failed": 0,
+        "ignored": 8,
+        "passed": 551
+      }
+    }
+  }
+}

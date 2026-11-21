@@ -206,6 +206,21 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Brotherhood's End".into(),
+            Definition::ModalSpell {
+                cost: ManaCost {
+                    required: [0, 0, 0, 2, 0, 0],
+                    generic: 1,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                modes: vec![
+                    Effect::DamageEachCreatureAndPlaneswalker { amount: 3 },
+                    Effect::DestroyArtifactsWithManaValueAtMost { maximum: 3 },
+                ],
+            },
+        );
+        defs.insert(
             "Meltdown".into(),
             Definition::VariableSpell {
                 cost: ManaCost {

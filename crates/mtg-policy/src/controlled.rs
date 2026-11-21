@@ -333,7 +333,12 @@ impl ControlledPolicy {
         effect: &Effect,
         budget: &mut WorkBudget,
     ) -> Result<Vec<Target>, String> {
-        if matches!(effect, Effect::SurveilThenDraw { .. }) {
+        if matches!(
+            effect,
+            Effect::SurveilThenDraw { .. }
+                | Effect::DamageEachCreatureAndPlaneswalker { .. }
+                | Effect::DestroyArtifactsWithManaValueAtMost { .. }
+        ) {
             return Ok(vec![]);
         }
         let mut targets = vec![];
@@ -408,10 +413,22 @@ impl ControlledPolicy {
         effect: &Effect,
         budget: &mut WorkBudget,
     ) -> Result<bool, String> {
-        if let Effect::SurveilThenDraw { draw, .. } = effect {
-            Ok(view.state.library_sizes[view.state.actor.index()] >= *draw)
-        } else {
-            Ok(!self.modal_targets(view, effect, budget)?.is_empty())
+        match effect {
+            Effect::SurveilThenDraw { draw, .. } => {
+                Ok(view.state.library_sizes[view.state.actor.index()] >= *draw)
+            }
+            Effect::DamageEachCreatureAndPlaneswalker { .. } => {
+                budget.spend(view.characteristics.len() as u64)?;
+                Ok(view
+                    .characteristics
+                    .values()
+                    .any(|object| Self::opposing_damageable_permanent(view.state.actor, object)))
+            }
+            Effect::DestroyArtifactsWithManaValueAtMost { maximum } => {
+                Ok(Self::opposing_artifact_threshold(view, budget)?
+                    .is_some_and(|value| u32::from(value) <= *maximum))
+            }
+            _ => Ok(!self.modal_targets(view, effect, budget)?.is_empty()),
         }
     }
     fn useful_modes(
