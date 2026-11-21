@@ -38,6 +38,8 @@ mod submerge;
 mod tormods_crypt;
 #[path = "urzas_bauble_tests.rs"]
 mod urzas_bauble;
+#[path = "volatile_stormdrake_tests.rs"]
+mod volatile_stormdrake;
 
 const DAZE: &str = "Daze";
 const NEGATION: &str = "Force of Negation";

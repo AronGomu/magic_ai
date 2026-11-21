@@ -157,7 +157,7 @@ public class MagicAiVolatileStormdrakeTest extends AITest {
                 if (!energy.canPay(ability, caster, true)) return false;
                 var decision = new JsonObject();
                 var taken = game.getCardState(target);
-                decision.addProperty("amount", Integer.parseInt(energy.getAmount()));
+                decision.addProperty("amount", energy.getAbilityAmount(ability));
                 decision.addProperty("available", caster.getCounters(CounterEnumType.ENERGY));
                 decision.addProperty("target_controller", role(taken.getController(), caster));
                 decision.addProperty("drake_controller", role(game.getCardState(hand).getController(), caster));

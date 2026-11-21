@@ -164,7 +164,7 @@ public class MagicAiVolatileStormdrakeTest extends CardTestPlayerBase {
 
     private void capture(Game game) {
         if (game.getTurnNum() != 1 || game.getTurnStepType() != MAIN) return;
-        var top = game.getStack().getFirstOrNull();
+        mage.game.stack.StackObject top = game.getStack().getFirstOrNull();
         if (top instanceof Spell) {
             Spell spell = (Spell) top;
             if (DRAKE.equals(spell.getName())) {
