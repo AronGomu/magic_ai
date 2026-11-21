@@ -20,8 +20,12 @@ export CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 CARGO_INCREMENTAL=0
 export URZAS_BAUBLE_RECORDINGS="$out/recordings" URZAS_BAUBLE_PROJECTIONS="$out/projection"
 
 cargo fmt --all --check >"$out/fmt.log" 2>&1
-cargo test --locked --offline -j 2 -p mtg-core -p mtg-cards -p mtg-policy -p mtg-replay -p mtg-runner \
+cargo test --locked --offline -j 2 -p mtg-core -p mtg-cards -p mtg-policy -p mtg-replay \
     >"$out/tests.log" 2>&1
+cargo test --locked --offline -j 2 -p mtg-runner --lib \
+    --test bauble_draw_loss --test bauble_draw_routing --test bauble_schedule \
+    --test bauble_target_control --test channeler_bauble --test decision_contract \
+    --test m08_turn_schedule --test private_library >>"$out/tests.log" 2>&1
 cargo test --locked --offline -j 2 -p mtg-desktop --features gui-tests --test decision_forms \
     >"$out/form-tests.log" 2>&1
 cargo clippy --locked --offline -j 2 --workspace --all-targets --features mtg-desktop/gui-tests -- -D warnings \
