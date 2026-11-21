@@ -48,6 +48,7 @@ pub enum CounterKind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum PlayerCounterKind {
     Rad,
+    Energy,
 }
 pub type PlayerCounters = [BTreeMap<PlayerCounterKind, u32>; 2];
 fn no_player_counters(counters: &PlayerCounters) -> bool {

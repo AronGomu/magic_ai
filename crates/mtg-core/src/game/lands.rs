@@ -115,7 +115,12 @@ impl Game<'_> {
                     spell_target(
                         self.definitions,
                         &self.snapshot,
-                        &targeting::Source::object(self.definitions, &self.snapshot, actor, source),
+                        &targeting::Source::ability(
+                            self.definitions,
+                            &self.snapshot,
+                            actor,
+                            source,
+                        ),
                         effect,
                         *target,
                     )
@@ -248,7 +253,7 @@ pub(super) fn activate(
     if !spell_target(
         defs,
         s,
-        &targeting::Source::object(defs, s, actor, source),
+        &targeting::Source::ability(defs, s, actor, source),
         &effect,
         target,
     ) {

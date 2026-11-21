@@ -99,7 +99,7 @@ impl Game<'_> {
         }
         let targets = match &ability.effect {
             ChannelEffect::Targeted(effect) => {
-                let origin = targeting::Source::object(defs, s, actor, source);
+                let origin = targeting::Source::ability(defs, s, actor, source);
                 let targets = casting::legal_targets(defs, s, &origin, effect);
                 if targets.is_empty() {
                     return Err(Error::Target);
@@ -133,7 +133,7 @@ pub(super) fn activate(
             if spell_target(
                 defs,
                 s,
-                &targeting::Source::object(defs, s, actor, source),
+                &targeting::Source::ability(defs, s, actor, source),
                 effect,
                 target,
             ) =>

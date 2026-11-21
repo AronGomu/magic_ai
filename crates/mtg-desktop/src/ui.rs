@@ -604,6 +604,9 @@ pub(crate) fn player_area(
                         mtg_core::PlayerCounterKind::Rad => {
                             ui.label(format!("{count} rad counters"));
                         }
+                        mtg_core::PlayerCounterKind::Energy => {
+                            ui.label(format!("{count} energy"));
+                        }
                     }
                 }
                 if game.decision_actor == Some(actor) {

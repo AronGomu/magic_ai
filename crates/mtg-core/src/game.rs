@@ -220,6 +220,11 @@ pub enum Effect {
         life_loss: u16,
     },
     ExchangeControlOrSacrificeSource,
+    /// Exchange the source with an opponent's creature. On success, gain energy
+    /// and sacrifice that creature unless its mana value is paid in energy.
+    ExchangeControlForEnergy {
+        amount: u32,
+    },
     ReturnGraveyardSpell,
     ReturnLegendaryCreature,
     PutCreatureOnLibraryTop,
@@ -1939,6 +1944,30 @@ impl<'a> Game<'a> {
                                             "control exchange requires a source trigger".into(),
                                         ));
                                     }
+                                    Effect::ExchangeControlForEnergy { amount } => {
+                                        let (Some(source), Target::Object(target)) =
+                                            (ability_source, target)
+                                        else {
+                                            return Err(Error::IllegalObject);
+                                        };
+                                        if control::exchange(s, source, target) {
+                                            return resolution::begin(
+                                                self.definitions,
+                                                s,
+                                                resolving_spell,
+                                                vec![
+                                                    Instruction::AddPlayerCounters {
+                                                        player: spell.controller,
+                                                        kind: crate::PlayerCounterKind::Energy,
+                                                        amount,
+                                                    },
+                                                    Instruction::SacrificeUnlessPayEnergy {
+                                                        target,
+                                                    },
+                                                ],
+                                            );
+                                        }
+                                    }
                                     Effect::ReturnGraveyardSpell => {
                                         let Target::Object(id) = target else {
                                             unreachable!()
@@ -2331,6 +2360,10 @@ fn spell_target(
                             || continuous::nonbasic(definitions, &s.state, id))
                 })
             }
+            (Effect::ExchangeControlForEnergy { .. }, Target::Object(id)) => {
+                damageable::is_type(definitions, &s.state, id, CardType::Creature)
+                    && s.state.objects[&id].controller != source.controller
+            }
             _ => effect_target(definitions, s, effect, target),
         }
 }
@@ -2349,7 +2382,9 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             matches!(target, Target::Object(id)
                 if permanent_copy::template(definitions, s, id, *template_type))
         }
-        Effect::Enchant | Effect::DestroyOpponentPermanentThenMaySearchLand => false,
+        Effect::Enchant
+        | Effect::DestroyOpponentPermanentThenMaySearchLand
+        | Effect::ExchangeControlForEnergy { .. } => false,
         Effect::Fortify => matches!(target, Target::Object(id)
             if attachments::Kind::Fortification.recipient(definitions, s, id)),
         Effect::ChangeCharacteristics { target_type, .. } => {

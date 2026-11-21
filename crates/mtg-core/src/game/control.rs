@@ -49,7 +49,7 @@ pub(super) fn materialize(s: &mut Snapshot, id: ObjectId, controller: Player) ->
     true
 }
 
-fn exchange(s: &mut Snapshot, first: ObjectId, second: ObjectId) -> bool {
+pub(super) fn exchange(s: &mut Snapshot, first: ObjectId, second: ObjectId) -> bool {
     let Some(a) = s.state.objects.get(&first) else {
         return false;
     };
@@ -84,14 +84,22 @@ pub(super) fn exchange_or_sacrifice(
     {
         return Ok(());
     }
+    sacrifice(defs, s, actor, source)
+}
+
+/// Sacrifice the specified battlefield identity if the actor still controls it.
+pub(super) fn sacrifice(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    target: ObjectId,
+) -> Result<(), Error> {
     if s.state
         .objects
-        .get(&source)
+        .get(&target)
         .is_some_and(|o| o.zone == Zone::Battlefield && o.controller == actor)
     {
-        zones::move_object(defs, s, source, Zone::Graveyard)?;
-        s.damage.remove(&source);
-        s.deathtouch_damage.remove(&source);
+        zones::move_object(defs, s, target, Zone::Graveyard)?;
     }
     Ok(())
 }

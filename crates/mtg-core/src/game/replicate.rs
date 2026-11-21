@@ -133,7 +133,7 @@ pub(super) fn cast(
     if !spell_target(
         defs,
         s,
-        &targeting::Source::object(defs, s, actor, id),
+        &targeting::Source::spell(defs, s, actor, id),
         effect,
         target,
     ) {

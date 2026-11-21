@@ -19,7 +19,7 @@ pub(super) fn actions(defs: &Definitions, s: &Snapshot, actor: Player) -> Vec<Ac
                 casting::legal_targets(
                     defs,
                     s,
-                    &targeting::Source::object(defs, s, actor, o.id),
+                    &targeting::Source::ability(defs, s, actor, o.id),
                     effect,
                 )
                 .into_iter()
@@ -72,7 +72,7 @@ fn validate<'a>(
             if spell_target(
                 defs,
                 s,
-                &targeting::Source::object(defs, s, actor, source),
+                &targeting::Source::ability(defs, s, actor, source),
                 effect,
                 t,
             ) => {}

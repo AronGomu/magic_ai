@@ -1,0 +1,16 @@
+[
+  {"name": "pay-two", "target": "Grizzly Bears", "pay": true},
+  {"name": "decline-two", "target": "Grizzly Bears", "pay": false},
+  {"name": "insufficient", "target": "Craw Wurm"},
+  {"name": "pay-zero", "target": "Ornithopter", "pay": true},
+  {"name": "decline-zero", "target": "Ornithopter", "pay": false},
+  {"name": "source-dies", "target": "Grizzly Bears", "response": "source_bolt"},
+  {"name": "target-dies", "target": "Grizzly Bears", "response": "target_bolt"},
+  {"name": "same-controller", "target": "Grizzly Bears", "response": "steal_source"},
+  {"name": "controller-invalidates-target", "target": "Grizzly Bears", "response": "steal_target"},
+  {"name": "stifled", "target": "Grizzly Bears", "response": "stifle"},
+  {"name": "no-target"},
+  {"name": "opposing-drake", "target": "Volatile Stormdrake"},
+  {"name": "suppressed", "target": "Grizzly Bears", "support": "Torpor Orb"},
+  {"name": "sacrifice-exiled", "target": "Grizzly Bears", "pay": false, "support": "Rest in Peace"}
+]

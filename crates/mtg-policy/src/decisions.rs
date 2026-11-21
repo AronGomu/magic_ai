@@ -321,6 +321,10 @@ impl TurnPolicy {
                             || view.state.life[view.state.actor.index()] > i32::from(*amount)),
                 }
             }
+            ResolutionPrompt::PayEnergy { .. } => {
+                budget.spend(1)?;
+                ResolutionChoice::PayEnergy { pay: true }
+            }
             ResolutionPrompt::Surveil { cards, .. } => {
                 budget.spend(cards.len() as u64)?;
                 ResolutionChoice::Surveil {

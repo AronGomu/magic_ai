@@ -117,7 +117,7 @@ impl Game<'_> {
                 spell_target(
                     self.definitions,
                     s,
-                    &targeting::Source::object(self.definitions, s, actor, spell),
+                    &targeting::Source::spell(self.definitions, s, actor, spell),
                     &Effect::DamageCreature { amount: *amount },
                     Target::Object(*id),
                 )
@@ -174,7 +174,7 @@ pub(super) fn cast(
             || !spell_target(
                 defs,
                 s,
-                &targeting::Source::object(defs, s, actor, spell),
+                &targeting::Source::spell(defs, s, actor, spell),
                 &Effect::DamageCreature { amount: *amount },
                 Target::Object(assignment.target),
             )

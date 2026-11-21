@@ -151,6 +151,7 @@ fn color_overlap_controller_and_shroud_matrix() {
                     &Source {
                         object: None,
                         controller: A,
+                        is_ability: false,
                         qualities: SourceQualities {
                             colors: colors.clone(),
                             ..Default::default()
@@ -166,6 +167,7 @@ fn color_overlap_controller_and_shroud_matrix() {
                 &Source {
                     object: None,
                     controller: B,
+                    is_ability: false,
                     qualities: SourceQualities {
                         colors,
                         ..Default::default()

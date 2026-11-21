@@ -151,7 +151,7 @@ fn checkpoint(
                 },
             )
         } else {
-            Source::object(g.definitions, &g.snapshot, actor, ids[key])
+            Source::spell(g.definitions, &g.snapshot, actor, ids[key])
         };
         let effect = match context["shape"].as_str().unwrap() {
             "any" => Effect::Damage { amount: 1 },

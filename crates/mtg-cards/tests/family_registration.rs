@@ -200,6 +200,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
         "Submerge",
         "Time Walk",
         "Urza's Bauble",
+        "Volatile Stormdrake",
     ] {
         assert!(turns.remove(card).is_some());
     }
@@ -264,6 +265,7 @@ fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
         "Submerge",
         "Time Walk",
         "Urza's Bauble",
+        "Volatile Stormdrake",
     ] {
         assert!(turns.contains_key(card));
         let deck = mtg_cards::Deck::parse(&format!("56 Island\n4 {card}")).unwrap();
