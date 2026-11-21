@@ -195,10 +195,9 @@ public class MagicAiHexingSquelcherTest extends CardTestPlayerBase {
         @Override public TestPlayer copy() { return new Observer(this); }
 
         @Override public boolean priority(Game game) {
+            // XMage stacks the waiting Ward triggers before the next priority callback.
             capture(game);
-            boolean result = super.priority(game);
-            capture(game);
-            return result;
+            return super.priority(game);
         }
 
         @Override public boolean chooseUse(Outcome outcome, String message, String second,
@@ -250,6 +249,9 @@ public class MagicAiHexingSquelcherTest extends CardTestPlayerBase {
         }
         if (flag("counter")) {
             castSpell(1, MAIN, opponent, COUNTERSPELL, spellName, spellName);
+        }
+        if (decisions.size() > 1) {
+            setChoice(opponent, targetName);
         }
         setStrictChooseMode(true);
         setStopAt(1, PhaseStep.BEGIN_COMBAT);

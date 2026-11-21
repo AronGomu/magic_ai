@@ -3282,6 +3282,8 @@ fn flood_maw_forms_choose_gift_before_target_and_fund_both_seats() {
 
 #[test]
 fn hexing_squelcher_forms_announce_the_creature_and_offer_ward_life_choices() {
+    use egui_kittest::kittest::NodeT;
+
     let squelcher = "Hexing Squelcher";
     let defs = mtg_cards::turn_scenario_definitions();
     for actor in [Player::One, Player::Two] {
@@ -3426,6 +3428,7 @@ fn hexing_squelcher_forms_announce_the_creature_and_offer_ward_life_choices() {
                     });
                     assert_eq!(
                         h.get_by_role_and_label(Role::Button, "Pay 2 life")
+                            .accesskit_node()
                             .is_disabled(),
                         remaining < 2
                     );
