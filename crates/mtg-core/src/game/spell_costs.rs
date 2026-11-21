@@ -207,7 +207,7 @@ pub(super) enum AlternateCharacteristics<'a> {
 }
 
 impl<'a> AlternateCharacteristics<'a> {
-    fn name(self) -> &'a str {
+    pub(super) fn name(self) -> &'a str {
         match self {
             Self::Back(name) | Self::Adventure(name) | Self::Split(name) => name,
         }
@@ -220,6 +220,25 @@ impl<'a> AlternateCharacteristics<'a> {
             Self::Split(name) => state.set_split_half(spell, name),
         }
     }
+}
+
+/// Project the new stack identity, including the announced face, without funding
+/// the spell. Effects on the origin identity do not follow it to the stack.
+pub(super) fn project_stack(
+    state: &State,
+    actor: Player,
+    card: ObjectId,
+    alternate: Option<AlternateCharacteristics<'_>>,
+) -> Result<(State, ObjectId), Error> {
+    let mut projected = state.clone();
+    let spell = projected
+        .move_object(card, Zone::Stack)
+        .map_err(|_| Error::Capacity)?;
+    projected.objects.get_mut(&spell).unwrap().controller = actor;
+    if let Some(face) = alternate {
+        face.apply(&mut projected, spell);
+    }
+    Ok((projected, spell))
 }
 
 pub(super) fn for_alternate_characteristics(
@@ -270,15 +289,7 @@ fn select_spell_type(
         continuous::types(defs, &s.state, spell)
     } else {
         // Costs are locked after announcement (CR 601.2a, 601.2f).
-        // Fixed effects on the origin identity do not follow it to the stack.
-        let mut projected = s.state.clone();
-        let id = projected
-            .move_object(spell, Zone::Stack)
-            .map_err(|_| Error::Capacity)?;
-        projected.objects.get_mut(&id).unwrap().controller = actor;
-        if let Some(face) = alternate {
-            face.apply(&mut projected, id);
-        }
+        let (projected, id) = project_stack(&s.state, actor, spell, alternate)?;
         continuous::evaluate_state(defs, &projected)?
             .remove(&id)
             .unwrap()

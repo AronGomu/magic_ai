@@ -559,7 +559,11 @@ impl Form {
             | Action::CastTiered { spell, .. }
             | Action::CastReplicate { spell, .. }
             | Action::CastDividedDamage { spell, .. } => {
-                format!("Fund the cast of {}", name(&names, *spell))
+                let title = prompt
+                    .adventure
+                    .clone()
+                    .unwrap_or_else(|| name(&names, *spell));
+                format!("Fund the cast of {title}")
             }
             Action::Equip { target, .. } => {
                 format!("Fund Equip targeting {}", name(&names, *target))
@@ -960,7 +964,8 @@ impl Form {
                 for (group, ids, query) in groups {
                     for id in *ids {
                         let query = query(*id);
-                        let label = if matches!(query, Query::SpellCast(_)) {
+                        let label = if matches!(query, Query::TargetedCast(_) | Query::SpellCast(_))
+                        {
                             p.adventure_spells.get(id)
                         } else {
                             None
@@ -1077,7 +1082,11 @@ impl Form {
                 )
             }
             Prompt::TargetedCast(p) | Prompt::ModeCast { cast: p, .. } => {
-                ui.heading(format!("Cast {}", name(&names, p.spell)));
+                let title = p
+                    .adventure
+                    .as_deref()
+                    .map_or_else(|| name(&names, p.spell), str::to_owned);
+                ui.heading(format!("Cast {title}"));
                 target(ui, &mut self.target, &p.targets, &names);
                 let cost = if let Some(replicate) = &p.replicate {
                     count_input(

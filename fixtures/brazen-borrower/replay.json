@@ -1,0 +1,36 @@
+{
+  "schema": 5,
+  "flow": "Turns",
+  "name": "Petty Theft targeted cast and exile permission",
+  "source": {
+    "engine": "project-original",
+    "revision": "C03 Brazen Borrower windows v1",
+    "file": "fixtures/brazen-borrower/replay.json",
+    "method": "targeted cast and exile permission",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [20, 20],
+    "objects": [
+      {"card":"Brazen Borrower","owner":"One","zone":"Hand"},
+      {"card":"Island","owner":"One","zone":"Battlefield"},
+      {"card":"Island","owner":"One","zone":"Battlefield"},
+      {"card":"Goblin Piker","owner":"Two","zone":"Battlefield"},
+      {"card":"Grizzly Bears","owner":"One","zone":"Battlefield"},
+      {"card":"Forest","owner":"Two","zone":"Battlefield"},
+      {"card":"Ponder","owner":"Two","zone":"Hand"}
+    ]
+  },
+  "decisions": [
+    {"actor":"One","action":{"TapForMana":{"source":2}}},
+    {"actor":"One","action":{"TapForMana":{"source":3}}},
+    {"actor":"One","action":{"Cast":{"spell":1,"target":{"Object":4},"payment":[0,2,0,0,0,0]}}},
+    {"actor":"One","action":"Pass"},
+    {"actor":"Two","action":"Pass"}
+  ],
+  "assertions": [
+    {"checkpoint":3,"life":[20,20],"stack_size":1,"progress":"Active","step":"PrecombatMain"},
+    {"checkpoint":5,"life":[20,20],"stack_size":0,"progress":"Active","step":"PrecombatMain"}
+  ]
+}

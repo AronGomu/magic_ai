@@ -90,15 +90,56 @@ pub enum AlternativePrompt {
     },
     WithoutManaCost,
 }
+struct TargetedCast<'a> {
+    cost: &'a ManaCost,
+    effect: &'a Effect,
+    alternative: Option<&'a AlternativeCost>,
+    adventure: Option<&'a str>,
+}
+
+impl TargetedCast<'_> {
+    fn source(
+        &self,
+        defs: &Definitions,
+        s: &Snapshot,
+        actor: Player,
+        spell: ObjectId,
+    ) -> Result<targeting::Source, Error> {
+        if let Some(name) = self.adventure {
+            targeting::Source::alternate_spell(
+                defs,
+                s,
+                actor,
+                spell,
+                spell_costs::AlternateCharacteristics::Adventure(name),
+            )
+        } else {
+            Ok(targeting::Source::spell(defs, s, actor, spell))
+        }
+    }
+}
+
 fn definition<'a>(
     defs: &'a Definitions,
     s: &Snapshot,
     actor: Player,
     spell: ObjectId,
-) -> Result<(&'a ManaCost, &'a Effect, Option<&'a AlternativeCost>), Error> {
+) -> Result<TargetedCast<'a>, Error> {
     let o = s.state.objects.get(&spell).ok_or(Error::Object)?;
-    permissions::require_cast_origin(defs, s, actor, spell)?;
-    match &defs[&o.card] {
+    let adventure = defs.adventure(&o.card).filter(|name| {
+        matches!(
+            defs[*name],
+            Definition::TargetedSpell { .. } | Definition::Instant { .. }
+        )
+    });
+    let name = if let Some(name) = adventure {
+        permissions::require_adventure_origin(defs, s, actor, spell)?;
+        name
+    } else {
+        permissions::require_cast_origin(defs, s, actor, spell)?;
+        &o.card
+    };
+    let (cost, effect, alternative) = match &defs[name] {
         Definition::ReplicateSpell {
             cost,
             timing,
@@ -113,26 +154,32 @@ fn definition<'a>(
             if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, spell) {
                 return Err(Error::Timing);
             }
-            Ok((cost, effect, None))
+            (cost, effect, None)
         }
         Definition::Aura { cost, .. } => {
             if !turns::sorcery_timing(s, actor) {
                 return Err(Error::Timing);
             }
-            Ok((cost, &Effect::Enchant, None))
+            (cost, &Effect::Enchant, None)
         }
-        Definition::Instant { cost, effect } => Ok((cost, effect, None)),
+        Definition::Instant { cost, effect } => (cost, effect, None),
         Definition::AlternativeInstant {
             cost,
             effect,
             alternative,
-        } => Ok((
+        } => (
             cost,
             effect,
             (!permissions::free(s, actor, spell)).then_some(alternative),
-        )),
-        _ => Err(Error::IllegalObject),
-    }
+        ),
+        _ => return Err(Error::IllegalObject),
+    };
+    Ok(TargetedCast {
+        cost,
+        effect,
+        alternative,
+        adventure,
+    })
 }
 pub(super) fn alternative_prompt(
     defs: &Definitions,
@@ -329,6 +376,7 @@ impl Game<'_> {
             )
         };
         Ok(CastPrompt {
+            adventure: None,
             phyrexian: None,
             alternative_mana: ManaCost::default(),
             replicate: None,
@@ -363,12 +411,23 @@ impl Game<'_> {
         staged: bool,
     ) -> Result<CastPrompt, Error> {
         let s = &self.snapshot;
-        let (printed, effect, alternative) = definition(self.definitions, s, actor, spell)?;
+        let defs = self.definitions;
+        let cast = definition(defs, s, actor, spell)?;
         let available = s.mana[actor.index()];
-        let base = permissions::mana_cost(s, actor, spell, printed);
-        let modifiers = spell_costs::for_spell(self.definitions, s, actor, spell)?;
+        let base = permissions::mana_cost(s, actor, spell, cast.cost);
+        let modifiers = if let Some(name) = cast.adventure {
+            spell_costs::for_alternate_characteristics(
+                defs,
+                s,
+                actor,
+                spell,
+                spell_costs::AlternateCharacteristics::Adventure(name),
+            )?
+        } else {
+            spell_costs::for_spell(defs, s, actor, spell)?
+        };
         let cost = modifiers.apply(&base)?;
-        let alternative_mana = if alternative.is_some() {
+        let alternative_mana = if cast.alternative.is_some() {
             modifiers.apply(&ManaCost::default())?
         } else {
             ManaCost::default()
@@ -387,19 +446,16 @@ impl Game<'_> {
             )
         })
         .flatten();
-        let alternative = alternative
+        let alternative = cast
+            .alternative
             .and_then(|c| alternative_prompt(self.definitions, s, actor, spell, c))
             .filter(|_| staged || can_pay(&alternative_mana, &available));
         if !staged && !mana_payable && alternative.is_none() && phyrexian.is_none() {
             return Err(Error::Payment);
         }
-        let targets = legal_targets(
-            self.definitions,
-            s,
-            &targeting::Source::spell(self.definitions, s, actor, spell),
-            effect,
-        );
+        let targets = legal_targets(defs, s, &cast.source(defs, s, actor, spell)?, cast.effect);
         Ok(CastPrompt {
+            adventure: cast.adventure.map(str::to_owned),
             phyrexian,
             alternative_mana,
             replicate: match &self.definitions[&s.state.objects[&spell].card] {
@@ -562,19 +618,23 @@ pub(super) fn cast_paid(
         };
         return replicate::cast(defs, s, actor, spell, target, 0, mana);
     }
-    let (cost, effect, alternative_cost) = definition(defs, s, actor, spell)?;
+    let cast = definition(defs, s, actor, spell)?;
     if !spell_target(
         defs,
         s,
-        &targeting::Source::spell(defs, s, actor, spell),
-        effect,
+        &cast.source(defs, s, actor, spell)?,
+        cast.effect,
         target,
     ) {
         return Err(Error::Target);
     }
     let wards = targeting::wards(defs, s, actor, [target]);
-    let cost_choice = pay_cost(defs, s, actor, spell, cost, alternative_cost, payment)?;
-    let object = casting::move_to_stack(defs, s, actor, spell)?;
+    let (object, cost_choice) = if let Some(name) = cast.adventure {
+        cast_adventure(defs, s, actor, spell, name, cast.cost, payment)?
+    } else {
+        let choice = pay_cost(defs, s, actor, spell, cast.cost, cast.alternative, payment)?;
+        (move_to_stack(defs, s, actor, spell)?, choice)
+    };
     targeting::stack(
         s,
         Spell {
@@ -583,13 +643,45 @@ pub(super) fn cast_paid(
             controller: actor,
             kind: SpellKind::Targeted {
                 target,
-                effect: effect.clone(),
+                effect: cast.effect.clone(),
             },
         },
         wards,
     )?;
     triggers::spell_cast(defs, s, actor, object)?;
     casting::finish_cast(defs, s)
+}
+
+pub(super) fn cast_adventure(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    card: ObjectId,
+    name: &str,
+    printed: &ManaCost,
+    payment: &CastPayment,
+) -> Result<(ObjectId, Option<CastCostChoice>), Error> {
+    let free = permissions::free(s, actor, card);
+    let cost = permissions::mana_cost(s, actor, card, printed);
+    // Announce the alternative characteristics before locking the cost.
+    let spell = move_to_stack(defs, s, actor, card)?;
+    s.state.set_adventure_spell(spell, name);
+    let choice = pay_cost(defs, s, actor, spell, &cost, None, payment).map_err(|error| {
+        if let Error::ManaPaymentPreview(mut prompt) = error {
+            prompt.adventure = Some(name.to_owned());
+            Error::ManaPaymentPreview(prompt)
+        } else {
+            error
+        }
+    })?;
+    Ok((
+        spell,
+        if free {
+            Some(CastCostChoice::WithoutManaCost)
+        } else {
+            choice
+        },
+    ))
 }
 
 pub(super) fn pay_cost(

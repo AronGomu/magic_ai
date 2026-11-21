@@ -1188,21 +1188,15 @@ pub(super) fn cast(
             free.then_some(CastCostChoice::WithoutManaCost),
         )
     } else if let Some(name) = adventure {
-        let free = permissions::free(s, actor, id);
-        let cost = permissions::mana_cost(s, actor, id, printed);
-        // Announce the alternative characteristics before locking the cost.
-        let object = casting::move_to_stack(defs, s, actor, id)?;
-        s.state.set_adventure_spell(object, name);
-        casting::pay_cost(
+        casting::cast_adventure(
             defs,
             s,
             actor,
-            object,
-            &cost,
-            None,
+            id,
+            name,
+            printed,
             &CastPayment::Mana(*payment),
-        )?;
-        (object, free.then_some(CastCostChoice::WithoutManaCost))
+        )?
     } else {
         let cost_choice = casting::pay_cost(
             defs,
@@ -1884,22 +1878,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 if !r.spell.kind.is_ability()
                     && !matches!(r.spell.kind, SpellKind::Creature | SpellKind::Permanent)
                 {
-                    let id = r.spell.object;
-                    let object = &s.state.objects[&id];
-                    let physical_adventure = s.state.adventure_fronts.contains_key(&id);
-                    let destination = if physical_adventure
-                        || (object.spell_copy && defs.is_adventure_spell(&object.card))
-                    {
-                        Zone::Exile
-                    } else {
-                        Zone::Graveyard
-                    };
-                    let moved = zones::move_object(defs, s, id, destination)?;
-                    // CR 716.3d: resolving the Adventure grants permission to its
-                    // controller on the new exile identity. A copy has no card.
-                    if physical_adventure {
-                        s.adventure_permissions.insert(moved, r.spell.controller);
-                    }
+                    move_resolved_spell(defs, s, &r.spell)?;
                 }
                 state_based_actions(defs, s)?;
                 s.state.priority = s.active;
@@ -1913,6 +1892,30 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
         }
     }
 }
+
+pub(super) fn move_resolved_spell(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    spell: &Spell,
+) -> Result<(), Error> {
+    let id = spell.object;
+    let object = &s.state.objects[&id];
+    let physical_adventure = s.state.adventure_fronts.contains_key(&id);
+    let destination =
+        if physical_adventure || (object.spell_copy && defs.is_adventure_spell(&object.card)) {
+            Zone::Exile
+        } else {
+            Zone::Graveyard
+        };
+    let moved = zones::move_object(defs, s, id, destination)?;
+    // CR 716.3d: grant permission to the resolving controller on the new exile
+    // identity. A spell copy is also an Adventure, but has no card to play.
+    if physical_adventure {
+        s.adventure_permissions.insert(moved, spell.controller);
+    }
+    Ok(())
+}
+
 fn unique(ids: &[ObjectId]) -> BTreeSet<ObjectId> {
     ids.iter().copied().collect()
 }

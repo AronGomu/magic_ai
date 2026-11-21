@@ -291,6 +291,7 @@ pub enum Effect {
     },
     ExileCreatureAndGainLife,
     ReturnNonlandPermanent,
+    ReturnOpponentNonlandPermanent,
     ReturnNonlandPermanentAndDrawIfControlled,
     CounterUnlessPay {
         amount: u16,
@@ -959,7 +960,7 @@ pub enum Action {
         source: ObjectId,
         mana: Mana,
     },
-    /// An untargeted spell, including the Adventure of a registered creature.
+    /// An untargeted spell, including an untargeted Adventure.
     CastSpell {
         spell: ObjectId,
         payment: [u16; 6],
@@ -1051,13 +1052,15 @@ pub struct PriorityPrompt {
     pub divided_damage_spells: Vec<ObjectId>,
     pub creature_spells: Vec<ObjectId>,
     pub untargeted_spells: Vec<ObjectId>,
-    /// Announced Adventure names for the corresponding untargeted spells.
+    /// Announced Adventure names for the corresponding targeted or untargeted spells.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub adventure_spells: BTreeMap<ObjectId, String>,
     pub lands: Vec<ObjectId>,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CastPrompt {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub adventure: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub phyrexian: Option<PhyrexianPrompt>,
     #[serde(default, skip_serializing_if = "ManaCost::is_zero")]
@@ -1597,12 +1600,25 @@ impl<'a> Game<'a> {
                     {
                         prompt.creature_spells.push(*id);
                     }
-                    if self.definitions.adventure(&object.card).is_some()
-                        && let Ok(p) = self.spell_cast_prompt_for_payment(actor, *id, staged)
-                        && let Some(name) = p.adventure
-                    {
-                        prompt.untargeted_spells.push(*id);
-                        prompt.adventure_spells.insert(*id, name);
+                    if let Some(name) = self.definitions.adventure(&object.card) {
+                        match self.definitions[name] {
+                            Definition::Spell { .. }
+                                if self
+                                    .spell_cast_prompt_for_payment_in_window(actor, *id, staged)
+                                    .is_ok() =>
+                            {
+                                prompt.untargeted_spells.push(*id);
+                            }
+                            Definition::Instant { .. } | Definition::TargetedSpell { .. }
+                                if self
+                                    .cast_prompt_in_window(actor, *id, staged)
+                                    .is_ok_and(|p| !p.targets.is_empty()) =>
+                            {
+                                prompt.spells.push(*id);
+                            }
+                            _ => continue,
+                        }
+                        prompt.adventure_spells.insert(*id, name.to_owned());
                     }
                 }
                 Definition::Spell { .. } | Definition::VariableSpell { .. }
@@ -1921,8 +1937,14 @@ impl<'a> Game<'a> {
                         | SpellKind::ReplicatedTargeted { target, effect, .. }
                         | SpellKind::Modal { target, effect, .. }
                         | SpellKind::TargetedAbility { target, effect, .. } => {
-                            if spell_target(self.definitions, s, &targeting_source, &effect, target)
-                            {
+                            let legal = spell_target(
+                                self.definitions,
+                                s,
+                                &targeting_source,
+                                &effect,
+                                target,
+                            );
+                            if legal {
                                 match effect {
                                     Effect::CopyInstantOrSorcery {
                                         count,
@@ -2334,6 +2356,7 @@ impl<'a> Game<'a> {
                                         )?;
                                     }
                                     Effect::ReturnNonlandPermanent
+                                    | Effect::ReturnOpponentNonlandPermanent
                                     | Effect::ReturnNonlandPermanentAndDrawIfControlled
                                     | Effect::ReturnLegendaryCreature => {
                                         let Target::Object(id) = target else {
@@ -2412,7 +2435,13 @@ impl<'a> Game<'a> {
                                     }
                                 }
                             }
-                            if !is_ability {
+                            if !is_ability && legal {
+                                resolution::move_resolved_spell(
+                                    self.definitions,
+                                    s,
+                                    &resolving_spell,
+                                )?;
+                            } else if !is_ability {
                                 zones::move_object(
                                     self.definitions,
                                     s,
@@ -2606,9 +2635,20 @@ fn spell_target(
                     .is_some_and(|o| o.owner == source.controller)
                     && effect_target(definitions, s, effect, target)
             }
+            (Effect::ReturnOpponentNonlandPermanent, Target::Object(id)) => {
+                nonland_permanent(definitions, s, id)
+                    && s.state.objects[&id].controller != source.controller
+            }
             _ => effect_target(definitions, s, effect, target),
         }
 }
+fn nonland_permanent(defs: &Definitions, s: &Snapshot, id: ObjectId) -> bool {
+    s.state.objects.get(&id).is_some_and(|o| {
+        o.zone == Zone::Battlefield
+            && !continuous::types(defs, &s.state, id).contains(&CardType::Land)
+    })
+}
+
 fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, target: Target) -> bool {
     match effect {
         Effect::CopyInstantOrSorcery { .. } => {
@@ -2627,6 +2667,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::Enchant
         | Effect::DestroyOpponentPermanentThenMaySearchLand
         | Effect::ExchangeControlForEnergy { .. }
+        | Effect::ReturnOpponentNonlandPermanent
         | Effect::SurveilThenDraw { .. } => false,
         Effect::Fortify => matches!(target, Target::Object(id)
             if attachments::Kind::Fortification.recipient(definitions, s, id)),
@@ -2671,9 +2712,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             if creature_stats(definitions, &s.state, id).is_some())
         }
         Effect::ReturnNonlandPermanent | Effect::ReturnNonlandPermanentAndDrawIfControlled => {
-            matches!(target,Target::Object(id)
-            if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield
-                && !continuous::types(definitions,&s.state,o.id).contains(&CardType::Land)))
+            matches!(target, Target::Object(id) if nonland_permanent(definitions, s, id))
         }
         Effect::DestroyPermanent { .. } | Effect::RegeneratePermanent => matches!(target,
             Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Battlefield)),

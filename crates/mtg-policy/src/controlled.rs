@@ -1313,9 +1313,11 @@ impl ControlledPolicy {
                     playable_lookup_work(view)
                         + p.targets.len() as u64 * view.state.public_objects.len() as u64,
                 )?;
-                let spell_name = playable_cards(view)
-                    .find(|o| o.id == p.spell)
-                    .map(|o| o.card.as_str());
+                let spell_name = p.adventure.as_deref().or_else(|| {
+                    playable_cards(view)
+                        .find(|o| o.id == p.spell)
+                        .map(|o| o.card.as_str())
+                });
                 if spell_name.is_some_and(|name| self.auras.contains(name)) {
                     return Ok(Choice::Action(targeted_action(view, p, funding, budget)?));
                 }
@@ -1785,8 +1787,9 @@ impl ControlledPolicy {
                     budget.spend(1)?;
                     budget.spend(playable_lookup_work(view))?;
                     if let Some(card) = playable_cards(view).find(|o| o.id == *spell)
-                        && (!self.useful_graveyard_exile(view, &card.card, budget)?
-                            || !self.useful_removal(view, &card.card, budget)?)
+                        && let name = p.adventure_spells.get(spell).unwrap_or(&card.card)
+                        && (!self.useful_graveyard_exile(view, name, budget)?
+                            || !self.useful_removal(view, name, budget)?)
                     {
                         continue;
                     }

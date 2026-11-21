@@ -99,6 +99,27 @@ impl Source {
             is_ability: false,
         }
     }
+    pub(super) fn alternate_spell(
+        defs: &Definitions,
+        s: &Snapshot,
+        controller: Player,
+        card: ObjectId,
+        face: spell_costs::AlternateCharacteristics<'_>,
+    ) -> Result<Self, Error> {
+        let qualities = if continuous::active(defs, &s.state) {
+            let (projected, spell) =
+                spell_costs::project_stack(&s.state, controller, card, Some(face))?;
+            SourceQualities::object(defs, &projected, spell)
+        } else {
+            SourceQualities::card(defs, face.name())
+        };
+        Ok(Self {
+            controller,
+            object: Some(card),
+            qualities,
+            is_ability: false,
+        })
+    }
     pub(super) fn ability(
         defs: &Definitions,
         s: &Snapshot,

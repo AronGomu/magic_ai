@@ -1,4 +1,5 @@
 //! Strict text-deck ingestion and evidence-aware card support. No network access.
+mod brazen_borrower_family;
 mod cantrip_family;
 mod combat_family;
 mod damage_family;
@@ -266,6 +267,7 @@ pub fn turn_scenario_definitions() -> mtg_core::game::Definitions {
     registration::register_families(
         &mut defs,
         &[
+            brazen_borrower_family::family(),
             cantrip_family(),
             graveyard_lands_family::family(),
             spells_tokens_family::family(),

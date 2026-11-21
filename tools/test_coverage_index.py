@@ -32,17 +32,22 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 136)
+        self.assertEqual(report['counts']['turn_definitions'], 138)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '284fb7cbac243f666c536ce1e5ac722e0d9498dc6817ae5cc2622315caff22dc')
+                         'f3ca7eb4d998f22ed9b49afe32ea169e908bfc4464b0d85fffd64048a47ba047')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
-                       'spells_tokens_family', 'interaction_family', 'combat_family', 'delver_family'):
+                       'spells_tokens_family', 'interaction_family', 'combat_family',
+                       'delver_family', 'brazen_borrower_family'):
             self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        borrower = cards['Brazen Borrower']
+        self.assertTrue(borrower['definition_registered'])
+        self.assertEqual(borrower['oracle_id'], 'c7b044c3-3cfa-407e-bf20-2875e8e04b7b')
+        self.assertFalse(borrower['whole_card_or_deck_certified'])
         delver = cards['Delver of Secrets']
         self.assertTrue(delver['definition_registered'])
         self.assertEqual(delver['oracle_id'], 'edd531b9-f615-4399-8c8c-1c5e18c4acbf')
@@ -99,7 +104,7 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertEqual(split['oracle_id'], '5e2bf834-7f92-4da5-beac-0dad817dc233')
         self.assertFalse(split['whole_card_or_deck_certified'])
         self.assertTrue({'Rough', 'Tumble'}.isdisjoint(registered))
-        for name in ('Insectile Aberration', 'Tamiyo, Seasoned Scholar', 'Clue Token'):
+        for name in ('Insectile Aberration', 'Tamiyo, Seasoned Scholar', 'Clue Token', 'Petty Theft'):
             self.assertTrue(cards[name]['definition_registered'])
             self.assertFalse(cards[name]['candidate_membership'])
         for name, oracle_id in (('Snow-Covered Island', '5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0'),

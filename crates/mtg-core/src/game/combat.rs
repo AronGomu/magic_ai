@@ -283,6 +283,7 @@ pub(super) fn block_prompt(defs: &Definitions, s: &Snapshot) -> BlockPrompt {
         if has_keyword(defs, &s.state, *attacker, Keyword::Menace) {
             menace.push(*attacker);
         }
+        let attacker_flies = has_keyword(defs, &s.state, *attacker, Keyword::Flying);
         for blocker in s.state.objects.values() {
             if blocker.tapped
                 || !attack
@@ -302,10 +303,13 @@ pub(super) fn block_prompt(defs: &Definitions, s: &Snapshot) -> BlockPrompt {
             {
                 continue;
             }
-            if continuous::printed_abilities(defs, &s.state, blocker.id)
-                && defs[&blocker.card]
-                    .static_abilities()
-                    .is_some_and(|abilities| abilities.contains(&StaticAbility::CantBlock))
+            if defs[&blocker.card]
+                .static_abilities()
+                .is_some_and(|abilities| {
+                    abilities.contains(&StaticAbility::CantBlock)
+                        || (!attacker_flies && abilities.contains(&StaticAbility::BlocksOnlyFlying))
+                })
+                && continuous::printed_abilities(defs, &s.state, blocker.id)
             {
                 continue;
             }
@@ -314,7 +318,7 @@ pub(super) fn block_prompt(defs: &Definitions, s: &Snapshot) -> BlockPrompt {
             {
                 continue;
             }
-            if has_keyword(defs, &s.state, *attacker, Keyword::Flying)
+            if attacker_flies
                 && !(has_keyword(defs, &s.state, blocker.id, Keyword::Flying)
                     || has_keyword(defs, &s.state, blocker.id, Keyword::Reach))
             {

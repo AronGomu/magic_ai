@@ -128,6 +128,151 @@ fn click(h: &mut Harness<'_, FormState>, role: Role, label: &str) {
 }
 
 #[test]
+fn borrower_form_labels_and_funds_the_targeted_adventure_in_both_seats() {
+    use mtg_runner::session::Query;
+
+    struct BorrowerForm {
+        base: FormState,
+        funding: Option<(Action, Vec<ManaUse>)>,
+    }
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let case: Case = serde_json::from_str(include_str!(
+        "../../../fixtures/brazen-borrower/replay.json"
+    ))
+    .unwrap();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    for actor in [Player::One, Player::Two] {
+        let mut setup = case.setup.clone().unwrap();
+        if actor == Player::Two {
+            setup.active = actor;
+            for object in &mut setup.objects {
+                object.owner = object.owner.opponent();
+            }
+        }
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        let frame = Frame {
+            revision: 0,
+            status: Status::Decision {
+                actor,
+                control: Control::Human,
+            },
+            match_view: session.observe(actor).unwrap().match_view,
+            game: Some(game.observe(actor)),
+            prompt: None,
+        };
+        let mut harness = Harness::builder()
+            .with_size([600.0, 900.0])
+            .with_context_setup(configure)
+            .build_ui_state(
+                |ui, state: &mut BorrowerForm| {
+                    let base = &mut state.base;
+                    let intent = match (&base.prompt, &state.funding) {
+                        (Prompt::ManaPayment(prompt), Some((action, uses))) => base
+                            .form
+                            .show_payment(ui, &base.frame, prompt, action, uses),
+                        _ => base.form.show_staged(ui, &base.frame, &base.prompt),
+                    };
+                    if intent.is_some() {
+                        base.output = intent;
+                    }
+                },
+                BorrowerForm {
+                    base: FormState {
+                        form: Form::default(),
+                        frame,
+                        prompt: Prompt::Priority(
+                            game.priority_prompt_for_payment(actor, true).unwrap(),
+                        ),
+                        output: None,
+                    },
+                    funding: None,
+                },
+            );
+        let before = game.snapshot().clone();
+        harness.run();
+        harness.get_by_role_and_label(Role::Button, "Cast creature: Brazen Borrower");
+        harness
+            .get_by_role_and_label(Role::Button, "Cast: Petty Theft")
+            .click_accesskit();
+        harness.run();
+        let spell = ObjectId(1);
+        assert!(matches!(
+            harness.state_mut().base.output.take(),
+            Some(Intent::Query(Query::TargetedCast(id))) if id == spell
+        ));
+        harness.state_mut().base.prompt =
+            Prompt::TargetedCast(game.cast_prompt_for_payment(actor, spell, true).unwrap());
+        harness.run();
+        harness.get_by_label("Cast Petty Theft");
+        for excluded in ["Grizzly Bears", "Forest", "Ponder"] {
+            assert!(
+                harness
+                    .query_by_role_and_label(Role::RadioButton, excluded)
+                    .is_none()
+            );
+        }
+        harness
+            .get_by_role_and_label(Role::RadioButton, "Goblin Piker")
+            .click_accesskit();
+        harness.run();
+        for label in [
+            "Continue to payment",
+            "Island (#2): Add Blue",
+            "Island (#3): Add Blue",
+        ] {
+            harness
+                .get_by_role_and_label(Role::Button, label)
+                .click_accesskit();
+            harness.run();
+            let state = harness.state_mut();
+            let Some(Intent::Query(Query::ManaPayment { action, abilities })) =
+                state.base.output.take()
+            else {
+                panic!("expected payment query from {label}")
+            };
+            assert_eq!(
+                *action,
+                Action::Cast {
+                    spell,
+                    target: Target::Object(ObjectId(4)),
+                    payment: [0; 6],
+                }
+            );
+            state.base.prompt = Prompt::ManaPayment(
+                game.mana_payment_prompt(actor, &action, &abilities)
+                    .unwrap(),
+            );
+            state.funding = Some((*action, abilities));
+            state.base.form.reset_payment();
+            harness.run();
+            harness.get_by_label("Fund the cast of Petty Theft");
+        }
+        assert_eq!(game.snapshot(), &before);
+        harness
+            .get_by_role_and_label(Role::Button, "Confirm payment")
+            .click_accesskit();
+        harness.run();
+        let Some(Intent::Submit(Response::Game(action))) = harness.state_mut().base.output.take()
+        else {
+            panic!("expected funded Adventure")
+        };
+        game.act(actor, &action).unwrap();
+        let observer = game.observe(actor.opponent());
+        let adventure = observer.stack.last().unwrap();
+        assert_eq!(
+            observer.characteristics[&adventure.object].name,
+            "Petty Theft"
+        );
+        assert!(!observer.characteristics.contains_key(&spell));
+    }
+}
+
+#[test]
 fn delver_form_submits_reveal_or_decline_in_both_seats() {
     let defs = mtg_cards::turn_scenario_definitions();
     let base: Case =

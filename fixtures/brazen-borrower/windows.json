@@ -1,0 +1,10 @@
+[
+  {"name":"one-island","islands":1,"target":true,"result":"availability"},
+  {"name":"no-legal-target","islands":2,"target":false,"result":"availability"},
+  {"name":"adventure-only","islands":2,"target":true,"result":"availability"},
+  {"name":"both-forms","islands":3,"target":true,"result":"availability"},
+  {"name":"resolve-and-cast-from-exile","islands":5,"target":true,"result":"resolve"},
+  {"name":"target-leaves","islands":2,"target":true,"result":"fizzle"},
+  {"name":"countered","islands":2,"target":true,"result":"counter"},
+  {"name":"flash-and-block","islands":3,"target":false,"result":"combat"}
+]
