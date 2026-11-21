@@ -425,7 +425,11 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
                 Definition::Vehicle { .. } => {
                     subtypes.insert("Vehicle".into());
                 }
-                Definition::PlaneswalkerBackFace { subtype, .. } => {
+                Definition::PlaneswalkerBackFace { subtype, .. }
+                | Definition::Planeswalker {
+                    subtype: Some(subtype),
+                    ..
+                } => {
                     subtypes.insert(subtype.clone());
                 }
                 _ => {}

@@ -412,7 +412,8 @@ fn stolen_channeler_uses_its_new_controllers_graveyard_and_casts() {
     assert_eq!(v.stack.len(), 2);
     assert_eq!(v.stack[1].controller, A);
     pair(&mut g);
-    let Some(ResolutionPrompt::Surveil { actor, cards }) = g.resolution_prompt(A).unwrap() else {
+    let Some(ResolutionPrompt::Surveil { actor, cards, .. }) = g.resolution_prompt(A).unwrap()
+    else {
         panic!()
     };
     assert_eq!(actor, A);

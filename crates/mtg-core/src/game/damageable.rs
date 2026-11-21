@@ -52,7 +52,7 @@ pub fn pay_loyalty_cost(
     defs: &Definitions,
     state: &mut State,
     id: ObjectId,
-    delta: i16,
+    delta: i32,
 ) -> Result<(), Error> {
     if !is_type(defs, state, id, CardType::Planeswalker) {
         return Err(Error::IllegalObject);
@@ -62,7 +62,7 @@ pub fn pay_loyalty_cost(
         .get(&CounterKind::Loyalty)
         .copied()
         .unwrap_or(0);
-    let next = i32::from(old) + i32::from(delta);
+    let next = i32::from(old).checked_add(delta).ok_or(Error::Payment)?;
     let next = u16::try_from(next).map_err(|_| Error::Payment)?;
     if next == 0 {
         state

@@ -944,6 +944,7 @@ fn finite_shields_and_redirection_track_counters_bypass_and_departure() {
         (
             "Kite Pilot".into(),
             Definition::Planeswalker {
+                subtype: None,
                 cost: ManaCost::default(),
                 loyalty: 7,
                 static_abilities: Default::default(),

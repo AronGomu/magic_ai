@@ -323,7 +323,8 @@ impl Game<'_> {
     ) -> Result<ModalPrompt, Error> {
         let (cost, modes) = modal_definition(self.definitions, &self.snapshot, actor, spell)?;
         let cost = permissions::spell_cost(self.definitions, &self.snapshot, actor, spell, cost)?;
-        if !staged && !can_pay(&cost, &self.snapshot.mana[actor.index()]) {
+        let available = mana_payment::Scope::NoncreatureSpell.available(&self.snapshot, actor);
+        if !staged && !can_pay(&cost, &available) {
             return Err(Error::Payment);
         }
         let source = targeting::Source::spell(self.definitions, &self.snapshot, actor, spell);
@@ -377,7 +378,7 @@ impl Game<'_> {
     ) -> Result<CastPrompt, Error> {
         let (cost, modes) = modal_definition(self.definitions, &self.snapshot, actor, spell)?;
         let effect = modes.get(mode).ok_or(Error::Mode)?;
-        let available = self.snapshot.mana[actor.index()];
+        let available = mana_payment::Scope::NoncreatureSpell.available(&self.snapshot, actor);
         let cost = permissions::spell_cost(self.definitions, &self.snapshot, actor, spell, cost)?;
         let mana_payable = can_pay(&cost, &available);
         if !staged && !mana_payable {
@@ -433,7 +434,12 @@ impl Game<'_> {
         let s = &self.snapshot;
         let defs = self.definitions;
         let cast = definition(defs, s, actor, spell)?;
-        let available = s.mana[actor.index()];
+        let scope = if cast.adventure.is_some() {
+            mana_payment::Scope::NoncreatureSpell
+        } else {
+            mana_payment::Scope::for_spell(defs, s, spell)
+        };
+        let available = scope.available(s, actor);
         let base = permissions::mana_cost(s, actor, spell, cast.cost);
         let modifiers = if let Some(name) = cast.adventure {
             spell_costs::for_alternate_characteristics(
@@ -793,7 +799,8 @@ pub(super) fn pay_cost(
             }
         }
     };
-    let movement = mana_payment::prepare(defs, s, actor, &total, mana, check)?;
+    let scope = mana_payment::Scope::for_spell(defs, s, spell);
+    let movement = scope.prepare(defs, s, actor, &total, mana, check)?;
     let cost_choice = if let Some(payment) = alternative {
         let life_paid = if let Some((object, purpose, life_paid)) = movement {
             life::pay(defs, s, actor, life_paid)?;
@@ -816,7 +823,7 @@ pub(super) fn pay_cost(
             })
         }
     };
-    mana_payment::deduct(s, actor, mana);
+    scope.deduct(s, actor, mana);
 
     Ok(cost_choice)
 }

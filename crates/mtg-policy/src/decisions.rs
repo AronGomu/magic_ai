@@ -368,11 +368,17 @@ impl TurnPolicy {
                 budget.spend(1)?;
                 ResolutionChoice::PayEnergy { pay: true }
             }
-            ResolutionPrompt::Surveil { cards, .. } => {
+            ResolutionPrompt::Surveil {
+                cards, recoverable, ..
+            } => {
                 budget.spend(cards.len() as u64)?;
                 ResolutionChoice::Surveil {
-                    graveyard: vec![],
-                    top: cards.iter().map(|c| c.id).collect(),
+                    graveyard: recoverable.clone(),
+                    top: cards
+                        .iter()
+                        .map(|c| c.id)
+                        .filter(|id| !recoverable.contains(id))
+                        .collect(),
                 }
             }
             ResolutionPrompt::Scry { cards, .. } => {

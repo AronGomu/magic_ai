@@ -616,11 +616,14 @@ pub(crate) fn player_area(
                     "Library {} · Hand {}",
                     view.state.library_sizes[index], view.state.hand_sizes[index]
                 ));
-                if view.emblems.iter().any(|emblem| {
-                    emblem.player == actor
-                        && emblem.ability == mtg_core::game::EmblemAbility::NoMaximumHandSize
-                }) {
-                    ui.label("Emblem · No maximum hand size");
+                for emblem in view.emblems.iter().filter(|emblem| emblem.player == actor) {
+                    use mtg_core::game::EmblemAbility;
+                    ui.label(match emblem.ability {
+                        EmblemAbility::NoMaximumHandSize => "Emblem · No maximum hand size",
+                        EmblemAbility::DrawOnSpellCast => {
+                            "Emblem · Whenever you cast a spell, draw a card"
+                        }
+                    });
                 }
                 for (zone, name) in [(Zone::Graveyard, "graveyard"), (Zone::Exile, "exile")] {
                     let count = view
@@ -642,6 +645,18 @@ pub(crate) fn player_area(
                 ui.label(format!(
                     "Mana   W {}   U {}   B {}   R {}   G {}   C {}",
                     mana[0], mana[1], mana[2], mana[3], mana[4], mana[5]
+                ));
+            }
+            let restricted = view.noncreature_spell_mana[index];
+            if restricted.iter().any(|n| *n > 0) {
+                ui.label(format!(
+                    "Noncreature spells only   W {}   U {}   B {}   R {}   G {}   C {}",
+                    restricted[0],
+                    restricted[1],
+                    restricted[2],
+                    restricted[3],
+                    restricted[4],
+                    restricted[5]
                 ));
             }
             ui.label(RichText::new("BATTLEFIELD").small().color(MUTED));
@@ -725,6 +740,7 @@ fn modification_labels(object: &PublicObject) -> Vec<String> {
             mtg_core::CounterKind::Loyalty => format!("Loyalty counters: {count}"),
             mtg_core::CounterKind::Defense => format!("Defense counters: {count}"),
             mtg_core::CounterKind::Flying => format!("Flying counters: {count}"),
+            mtg_core::CounterKind::Stun => format!("Stun counters: {count}"),
         })
         .collect();
     if !object.added_subtypes.is_empty() {

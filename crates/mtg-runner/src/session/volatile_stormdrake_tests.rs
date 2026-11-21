@@ -605,6 +605,7 @@ fn activated_abilities_use_the_drakes_current_controller_for_hexproof() {
     defs.insert(
         walker.into(),
         Definition::Planeswalker {
+            subtype: None,
             cost: ManaCost::default(),
             loyalty: 3,
             static_abilities: Default::default(),
@@ -613,6 +614,7 @@ fn activated_abilities_use_the_drakes_current_controller_for_hexproof() {
     defs.set_loyalty_abilities(
         walker,
         vec![LoyaltyAbility {
+            variable: None,
             delta: 1,
             effect: Some(Effect::DamageCreature { amount: 1 }),
             instructions: vec![],

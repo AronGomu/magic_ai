@@ -87,7 +87,7 @@ impl Game<'_> {
         else {
             unreachable!()
         };
-        let available = s.mana[actor.index()];
+        let available = mana_payment::Scope::NoncreatureSpell.available(s, actor);
         let modifiers = spell_costs::for_spell(self.definitions, s, actor, spell)?;
         let cost = modifiers.apply(&permissions::mana_cost(s, actor, spell, cost))?;
         let alternative_mana = if alternative.is_some() {

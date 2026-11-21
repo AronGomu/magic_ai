@@ -159,6 +159,7 @@ fn opponent_and_restriction_timing_cost_atomicity_and_metadata_lifecycle() {
     d.insert(
         "Liliana Vess".into(),
         Definition::Planeswalker {
+            subtype: None,
             cost: ManaCost::default(),
             loyalty: 5,
             static_abilities: Default::default(),
@@ -294,6 +295,7 @@ fn unrestricted_multi_discard_is_chosen_by_target_and_empty_hands_finish() {
     d.insert(
         "VEIL discard probe".into(),
         Definition::Planeswalker {
+            subtype: None,
             cost: ManaCost::default(),
             loyalty: 5,
             static_abilities: Default::default(),
@@ -302,6 +304,7 @@ fn unrestricted_multi_discard_is_chosen_by_target_and_empty_hands_finish() {
     d.set_loyalty_abilities(
         "VEIL discard probe",
         vec![LoyaltyAbility {
+            variable: None,
             delta: 0,
             effect: Some(Effect::TargetPlayerDiscard { count: 3 }),
             instructions: vec![],
@@ -393,6 +396,7 @@ fn loyalty_use_follows_exact_object_across_control_and_resets_on_new_identity() 
     d.insert(
         "VEIL loyalty probe".into(),
         Definition::Planeswalker {
+            subtype: None,
             cost: ManaCost::default(),
             loyalty: 3,
             static_abilities: Default::default(),
@@ -401,6 +405,7 @@ fn loyalty_use_follows_exact_object_across_control_and_resets_on_new_identity() 
     d.set_loyalty_abilities(
         "VEIL loyalty probe",
         vec![LoyaltyAbility {
+            variable: None,
             delta: 0,
             effect: None,
             instructions: vec![Instruction::GainLife { amount: 1 }],

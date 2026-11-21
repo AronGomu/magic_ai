@@ -1,0 +1,451 @@
+{
+  "base_commit": "0bef771c8f3950a8b23aa634e3c86a8f4d088478",
+  "build_inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "Cargo.toml": "df706dadda9738d0d886d6a3e609bd9ffd8223a53f879a7be615f014a7c79dc2",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+  },
+  "checks_sha256": {
+    "c03-unittest.log": "8c89bb80f12dff7fc952e52238e39a49a400e1faf44bbd912d6545ad5382eb97",
+    "c03-verify.log": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367",
+    "final-projection-diff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "final-recording-diff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frozen-tracked-diff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-a01.log": "3f013cfb957f62f43e3bcef2659d6ecb4347599802a3dda0180485d09d42b3e2",
+    "historical-coverage.log": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb",
+    "implementation-inputs-verify.log": "1b77a9073986397898b8fc79d9ddbcb057d7614089672bbee0e65cf2e8c39bd4",
+    "python-worktree.log": "e18cb614823b194dc1de91206d469d00a96951c5d9c6c2014b1a7e5aa9c9dcea",
+    "repeat-projection-diff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "repeat-recording-diff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "s02-verify.log": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+  },
+  "comparison_sha256": "6d9f5b775da5a09db684d14baa7f1015cfa04a5e98ca838e40233c95ae725775",
+  "identity_audit_sha256": "6a0408631a4bb5f3c21dbb44ba395268df7a408b2b2900bab3c809d2cdbf71f3",
+  "implementation_commit": "e1537accc01bbdca3f2ccf06f7a776ff74d9117b",
+  "implementation_inputs_sha256": {
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/lib.rs": "264cbe36910cbd2149f586f93ba55c63f2d1e22efdd6877c19bfdd807a91f36c",
+    "crates/mtg-cards/src/mistrise_companions.rs": "e773246161b7d612dbb923c9a8acbd3cf1db033ad672c325d8632690bfc52e95",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "crates/mtg-cards/src/veil_companions.rs": "09abd07d40b2cc0e0e4e174fd40f4c2962bb6ce375287d61d011edf49384b98b",
+    "crates/mtg-cards/tests/control.rs": "142271b9f94a2944b0b79b8fe8fe9ca722d261710fec5822e69c953b0ea559f8",
+    "crates/mtg-cards/tests/family_registration.rs": "fe4ad8c903dc1ffd350e36f722a21ff23116ee20063e53df44c9e8ba3b7b5660",
+    "crates/mtg-cards/tests/m03_damage.rs": "4f85ad9ebfa976415cf9bf615c75f2c38070c803d38ff69299a266c6379f2f54",
+    "crates/mtg-cards/tests/surveil_lands.rs": "7e2eaab1a8b23a0ef5f211df3d5612a1b9c39e85c537d6b10507618be735aeab",
+    "crates/mtg-cards/tests/veil_loyalty.rs": "f769e6a0187a3c76846edf09f9f4801f3f2dab419350b326360664f74caafdae",
+    "crates/mtg-core/src/game.rs": "f56c1d4ad2a4eceff8a850e88c6cdc4f075ff92ce9382d9bbe2c28c4b478fe4c",
+    "crates/mtg-core/src/game/artifacts.rs": "bd24b078a46907075019e04c896b60f0661528ce6496359409b01f7d1d5044fa",
+    "crates/mtg-core/src/game/casting.rs": "ab555071454ccfc2373d2fcfce2662887ad2a6a81329c95446ac8a72cbc6b48b",
+    "crates/mtg-core/src/game/combat/tests.rs": "6b54722e02e2eec53bd5bd18e1e0873d16cf846001c9bd678e383191363dcef2",
+    "crates/mtg-core/src/game/continuous.rs": "6dddeabda3cb0ee9cce3695b263fdfb3ada2c8cb3094ce6ecb9bf9ef04affe06",
+    "crates/mtg-core/src/game/damageable.rs": "526e2e295643324374ad4b8718fa2a0b0d02a1b4da2b5359b07f209ac79f6d78",
+    "crates/mtg-core/src/game/damageable/tests.rs": "18c0a45c4d7e3bb064a018fb2d50168bf6264a518586f76dfef3381cc06815ae",
+    "crates/mtg-core/src/game/definitions.rs": "6ed2b9876b8708c68e86dd289f6dbe1450343b616df652b03a558ae3658dfeb8",
+    "crates/mtg-core/src/game/delve.rs": "9c78192fc50b552215f2ada90d1d92ca57503a3fb708f28f9d77797a3ce834ad",
+    "crates/mtg-core/src/game/divided.rs": "afb3243a972b24ec18555cbdae65beb36cf47fba3a771945f5c551f0109e0640",
+    "crates/mtg-core/src/game/loyalty.rs": "052da91615d789bde85ec8156f9e3099da6b39f71838e8f15e71a7e66b5ec264",
+    "crates/mtg-core/src/game/mana_payment.rs": "07107c639f5eea600a5b81f20fde5b15b49a617be24db7ad426002e8b76070f5",
+    "crates/mtg-core/src/game/replicate.rs": "9ced02884bbc6949cf5317c4f74a71a9e3f70909ed280f6235c0ddb9b414df9a",
+    "crates/mtg-core/src/game/resolution.rs": "bc14bbf7f7cbeb1968d91b2480eb6e179c897bf6d46f5a17e4894d24cb24dfdc",
+    "crates/mtg-core/src/game/split.rs": "aed801d0cb83b16c8046ef22fc6f83bffa5a96f176d861e1575854fa01cbb76e",
+    "crates/mtg-core/src/game/targeting.rs": "5f361241596cb0624a1c6c1ca15ff40d0e14ec0b44685d60a6d802c151d01bfb",
+    "crates/mtg-core/src/game/tiered.rs": "23863734736618cb54a8f547ac2ec5a7bf3ddefb9770533e4b95c7cc58950bf8",
+    "crates/mtg-core/src/game/triggers.rs": "c74bf8f4e5ce160ecb7d841dfe64ad7919de084c820f0fdb353d86fdba9a4882",
+    "crates/mtg-core/src/game/turns.rs": "91f7aac86780dedaa6524edda2cf22b5a56f47fe66f4ee2200bd6ab54a6d08d9",
+    "crates/mtg-core/src/lib.rs": "2725c033341567da81ef0049d01cec759fdb4571e4ccedab319f67bed8f3e699",
+    "crates/mtg-desktop/src/decisions.rs": "0a16e57961667dc6a54ac6ed980e37a6655732aa5d20bb8c71a265bef5408348",
+    "crates/mtg-desktop/src/ui.rs": "a3471161af74319c46f52860b7278cffbca06e18c5bcc42de2244f85491a9619",
+    "crates/mtg-desktop/tests/decision_forms.rs": "bb47738595462bed664aeec6bdf0be7fc8ac9c2ae3560a073914ac3cd2092057",
+    "crates/mtg-policy/src/controlled.rs": "d30bb47b56e39b4f65332790902001bb504028ea2fbf89a581c7a010ebf48551",
+    "crates/mtg-policy/src/decisions.rs": "4835c23e0da754b2be5627ff26c6b63f1c4cb5ac43a5adedc1e948de6bab87bf",
+    "crates/mtg-policy/src/generalist.rs": "f0bcdd7f47828108a81952749329fd36fd07b3123fecb96ee6c450f8a4148767",
+    "crates/mtg-policy/tests/removal.rs": "33fd2469847011adfffa9b03462ab9e3ce56583c29139b4d51411e8ef20daac6",
+    "crates/mtg-replay/tests/m03_damage.rs": "6fa6ffc21d8aa2fc123ee6c8a230809e6628c2c974c663d7aa183e62ade684ea",
+    "crates/mtg-replay/tests/m05_mechanics.rs": "7cbf669527872d23161f62212ffa2503cebe6abc31df10269abc69e75a077e1b",
+    "crates/mtg-replay/tests/m05_prevention.rs": "2f6e1a518260dfa6a65edde731108e1a416c74b3ef4c21bf2c989c8073a492b8",
+    "crates/mtg-runner/src/session/brotherhoods_end_tests.rs": "2cd73e1c0d0ffab022904a2a949f190a7827de0e00311ce4b7ec96eb756411e5",
+    "crates/mtg-runner/src/session/chain_lightning_tests.rs": "42c14f5384224e22e2571d59a40fbfd59563e64b624d384b2c89374ceff387ad",
+    "crates/mtg-runner/src/session/chandra_tests.rs": "16b49212a366a8138098fecd8a1517ca267f4b4377e1fa955d0eec6dc7e2cf32",
+    "crates/mtg-runner/src/session/prismari_charm_tests.rs": "119a79dd6308a051c514ee872f4a42383a6b005f8902feb5b0c5be42dd5c3458",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "bbb3f42518cc62471c9461e945a2f599347640df7253573dab47f599258c0733",
+    "crates/mtg-runner/src/session/q02_falls_tests.rs": "12f8eae59f49769dcaa515897e8144693ef1da2f58b7e8a2b47cea3089aa830e",
+    "crates/mtg-runner/src/session/volatile_stormdrake_tests.rs": "45cf0f6428e9294acd2f928ea5fea413ec5d0720389113e555e53597f9c50d5c",
+    "crates/mtg-runner/tests/channeler_bauble.rs": "94b9172ca6649e4bbcf951f60e5ce1f239efa1ae8799e4e7d833474020b48656",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "fa61e09319744c9f9b7f19db9ccc66ed06917550f8252bbb2d18c8bd83e2969e",
+    "crates/mtg-runner/tests/m09_ability_copy.rs": "64dc179368a2711cba2311fe12b4d08cc2d5d1880ccc34625a89313bb5320999",
+    "crates/mtg-runner/tests/q02_cutter.rs": "2d45a36afdcffe79b101d77b4568a689aa6ecd11673f237fe797201a8f58dc7c",
+    "fixtures/chandra/windows.json": "5a784fa0065b818ad2eb8d50cca9610213f10ff83a969e3d559f5e90253a27f3",
+    "tools/audit_coverage_reconcile.py": "f086949e9fd4da5c098e1e2652a989400546d2a767c013baf102efb16058d196",
+    "tools/chandra/audit.py": "441f49c7f12a3c06e83f56d7000485acd6e9db40d632d276837e62f245a4631b",
+    "tools/chandra/compare.py": "1abba8178aa559554dd870044ac544f0d8d668774caa58d764d6f6e44baf1951",
+    "tools/chandra/forge/MagicAiChandraTest.java": "00e49019681988557b1366fdb29556677ec703f1b7785b8ac9e298f7e459ab0a",
+    "tools/chandra/run-native.sh": "c4d3ef57c777aa6519aea5c217666e91b990687b7010fa4f257d4d64184f8d5f",
+    "tools/chandra/xmage/MagicAiChandraTest.java": "4dfc678050d4c6a816be7d51b7e660ad585add289f1080038ac8809e283a0ced",
+    "tools/test_coverage_index.py": "a13c5ee2821e8d0d30119d7756820a25be3e95c59b3c876e04732c95aa1e87f8"
+  },
+  "implementation_tree": "4ff7fdad4224f6b873b111f180068dc8bab4bfcc",
+  "native": {
+    "forge": {
+      "adapter_log_sha256": "f1737834117f113f3e7d04043220ce01927b159cd0e2aefc3056bd489779e29d",
+      "adapter_sha256": "00e49019681988557b1366fdb29556677ec703f1b7785b8ac9e298f7e459ab0a",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "authored_cases": 18,
+      "compiled_adapter_classes_sha256": {
+        "./MagicAiChandraTest$1.class": "b140a437c80f8bcd7d1d61da575697506b07001d6342f371c5235e18bd8d075c",
+        "./MagicAiChandraTest.class": "747186d08963a6908b50d291971f10fd2bf92ef219017ef961ecbe81b35d4d7d"
+      },
+      "exact_card_test_search_matches": [],
+      "original_cases": [],
+      "project_inputs_match_implementation": true,
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "sources_sha256": {
+        "forge-game/src/main/java/forge/game/cost/CostRemoveCounter.java": "1e34ecda1ee3d4c3bc3312bd6ab53b092faddbedc22be15cdd8a93943812e59d",
+        "forge-game/src/main/java/forge/game/phase/Untap.java": "0c1e4a36deb46cf3558c5b640f902c6df9a60d22782efa9ff154f02327dd1ef9",
+        "forge-game/src/main/java/forge/game/spellability/SpellAbility.java": "a77a302cc46677c8c19ad0fd359df020ff591babdfa0b86f4f8b086242bea519",
+        "forge-gui/res/cardsfolder/c/chandra_chill_of_compliance.txt": "7b24e085df8e881d66e9e68ee6fb487133c2c71c28eb09e6fec983e8d63f2efd"
+      }
+    },
+    "xmage": {
+      "adapter_log_sha256": "12f47e3317ee694436a37156a41b23430add85cac0171b95bc1724b20997a4be",
+      "adapter_sha256": "4dfc678050d4c6a816be7d51b7e660ad585add289f1080038ac8809e283a0ced",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "authored_cases": 18,
+      "compiled_adapter_classes_sha256": {
+        "./MagicAiChandraTest$Observer.class": "47d5022025bc892d6266fbaaa3b2940423de9a887393094b3bb94e7df72b0edf",
+        "./MagicAiChandraTest.class": "db199a3af9d9012592aa33d8baeb051f780ead9e6027cbc294a8bb4b240c6941"
+      },
+      "exact_card_test_search_matches": [],
+      "original_cases": [
+        "org.mage.test.cards.abilities.oneshot.library.SurveilTest#Surveil2_TopYard",
+        "org.mage.test.cards.abilities.oneshot.library.SurveilTest#SurveilX_two_Yard",
+        "org.mage.test.cards.abilities.oneshot.library.SurveilTest#SurveilX_one_Yard",
+        "org.mage.test.cards.abilities.oneshot.library.SurveilTest#Surveil2_TopTop",
+        "org.mage.test.cards.abilities.oneshot.library.SurveilTest#Surveil2_YardYard",
+        "org.mage.test.cards.abilities.oneshot.library.SurveilTest#Surveil2_TopTop_otherorder",
+        "org.mage.test.cards.abilities.oneshot.library.SurveilTest#Surveil2_YardTop",
+        "org.mage.test.cards.planeswalker.UginTest#testCard",
+        "org.mage.test.cards.single.mh3.SuppressionRayTest#test_Simple"
+      ],
+      "project_inputs_match_implementation": true,
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "sources_sha256": {
+        "Mage.Sets/src/mage/cards/c/ChandraChillOfCompliance.java": "4069464999d07fdabd39c43bc5e14430c2d0d791f503dd5ef9c42c7f94f91ce4",
+        "Mage.Tests/src/test/java/org/mage/test/cards/abilities/oneshot/library/SurveilTest.java": "e883dbf58d92378319fccb337f71d6b0ae4f75a4ebec05b5684ce49d6fa56e72",
+        "Mage.Tests/src/test/java/org/mage/test/cards/planeswalker/UginTest.java": "5293ebb69c4e9abedf83de30a1c23f0f9ffc608d521a63cd80c7bbcacf8d8bd3",
+        "Mage.Tests/src/test/java/org/mage/test/cards/single/mh3/SuppressionRayTest.java": "074444e02cbdbc4beaa0d02dda55e6a432102b825cf04286889da43909839997",
+        "Mage/src/main/java/mage/game/command/emblems/ChandraChillOfComplianceEmblem.java": "5a7e715146a3ce2c47e911cbc84f6cb470b698b7b77133d3db180c12bc337b0c"
+      }
+    }
+  },
+  "paired_recordings": {
+    "bot-stun-One": {
+      "accepted_decisions": 3,
+      "checkpoints": 4,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "005449e26b7cae08b8b3511bed4ea098c5b35884217fb91b8fe2e469d1945616",
+      "sha256": "c11fee20e5ca2a6694707c972d6902fee420b47fb47613601e39faccee27e087"
+    },
+    "bot-stun-Two": {
+      "accepted_decisions": 3,
+      "checkpoints": 4,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "6b4f42724eb93ee57d872e7c9779cf804373749eaeb8b2894066be5942427780",
+      "sha256": "b8a8fca36f8614beeec0cdbf9bbbf2d98fb86c1df9fd9c7a79fcd26b93927468"
+    },
+    "cast-and-fund-adventure-One": {
+      "accepted_decisions": 9,
+      "checkpoints": 10,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "4782a09e214f495ea78da92edb4ee61d0f2eca3c8a1e07e0c5281f4fa65201d6",
+      "sha256": "208c785e3437931d3b77aa33928cb610c1a62ff0dce0a79cce7faeda2f136339"
+    },
+    "cast-and-fund-adventure-Two": {
+      "accepted_decisions": 9,
+      "checkpoints": 10,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "f0e207d79618868f925aa18b68859fbd6b9894d1471788909d8e8d42d8f67f1b",
+      "sha256": "6b4f8349714b94076d54ec09524002b1a9afcc23c263a2457e27d6c99621f58e"
+    },
+    "copy-retarget-and-departure-One": {
+      "accepted_decisions": 18,
+      "checkpoints": 19,
+      "content_hash": "5949bda40b05f40921772ecd732086539a747ae353e3d8cb14598e61d5488fa4",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "d46f8952dc41fbe8b607bbc25eb19869c83f3a5e91e75baddb0a10e30b9ce36a",
+      "sha256": "c9ae13d52661e6e6dc757296d4d8e11c639ece98b61188df8c7a4d76dfd1f5dd"
+    },
+    "copy-retarget-and-departure-Two": {
+      "accepted_decisions": 18,
+      "checkpoints": 19,
+      "content_hash": "5949bda40b05f40921772ecd732086539a747ae353e3d8cb14598e61d5488fa4",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "665d79dc28aee609a3425f46040228bdb958ca556e8f11223efb3c8e32374670",
+      "sha256": "94d6c24ab2b2f5ee31545dd04cf7338fa0367a4f43f3f9bd455a113781851db1"
+    },
+    "emblem-copies-One": {
+      "accepted_decisions": 132,
+      "checkpoints": 133,
+      "content_hash": "a2294299ce44a4cc1cabec8e4587c5f5e0a63e315080650ee684bb5cb056b703",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "b8ea9b87aaea0e9e710225d6e94368f22890bd80b6dca6fa6e41848bc18e5e38",
+      "sha256": "a5e18df233cba31b2f4d104d28ed27fe3608db2ee3c70468c35f1a9b0d0f2ed3"
+    },
+    "emblem-copies-Two": {
+      "accepted_decisions": 132,
+      "checkpoints": 133,
+      "content_hash": "a2294299ce44a4cc1cabec8e4587c5f5e0a63e315080650ee684bb5cb056b703",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "fe92745a10a7c6934c38721b93d5a92baae0980a0f9c07d2af53e191b4ac5272",
+      "sha256": "74875df8f2fe90ae1463e337d2717046ce03110e9f4a0538a24193aa1359528a"
+    },
+    "emblem-draw-One": {
+      "accepted_decisions": 119,
+      "checkpoints": 120,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "02b757f5485f4a852ade32b18626842298517180db1f653c26cfdfd08d074831",
+      "sha256": "274ea7e2a8cb7485aca1c9ea518b7eb32c8ca049c5626c4cc589a7562932fd43"
+    },
+    "emblem-draw-Two": {
+      "accepted_decisions": 119,
+      "checkpoints": 120,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "46f503bb1be633a0227049db9055ccf16c8e4abf032aa6cdfb1886177c24c29e",
+      "sha256": "542c6357002610b45d3a212342ae16d7581cbf1317ccca6c4980515476357cf8"
+    },
+    "last-loyalty-artifact-One": {
+      "accepted_decisions": 118,
+      "checkpoints": 119,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "56b46557910481be6032535b6ca43eb2fd1aa8334d701e74a9980e5919fc4a39",
+      "sha256": "70aa9b6d17e7d026ae21c9b5843df6377948b67f67d92bf1cb4d546bac4c4364"
+    },
+    "last-loyalty-artifact-Two": {
+      "accepted_decisions": 118,
+      "checkpoints": 119,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "ab963a4cdfbdcdd08deb782e1e162018aaaa7df72d7cb9864a18cffc20541d17",
+      "sha256": "c7bc0dc095292fef028329cafc5862ce13a00a3eb82362f98fbec1c2666d1f0b"
+    },
+    "mana-for-noncreature-One": {
+      "accepted_decisions": 6,
+      "checkpoints": 7,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "9bba8c2f209a62d66d4638cdab5710b97ad237470e8128796eeec0873bb63171",
+      "sha256": "cf2d27a361dacbac68d62a92143e24170235f15023d29053764f27e282575682"
+    },
+    "mana-for-noncreature-Two": {
+      "accepted_decisions": 6,
+      "checkpoints": 7,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "6fa66dfbb3b65fb0ca0595ba8c3d22f6a73c7c9a73a6f597009a0da554c3d92e",
+      "sha256": "e766daf56a446ca1d3192f9cb682c8a8d89b3dd006109701bd77abb0021610f6"
+    },
+    "mana-tax-and-expiration-One": {
+      "accepted_decisions": 11,
+      "checkpoints": 12,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "214259dca018f2b265ff2463974f42dc99260b90bd314e1c64c1e5fe42807d73",
+      "sha256": "1462be1a540b591f1b875d7a45341716371bed11a2ef5d517288e04a96507f9f"
+    },
+    "mana-tax-and-expiration-Two": {
+      "accepted_decisions": 11,
+      "checkpoints": 12,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "706d489b0458d4bba8d2ffd271d173ecc9bdfa7bf305f27c3390c844fbb318b8",
+      "sha256": "c0885082e984ff323a3048f62b1f4017d1037c61d2d576a9ba11753687d3d13d"
+    },
+    "surveil-creature-One": {
+      "accepted_decisions": 4,
+      "checkpoints": 5,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "a9adfa3fff4054507f8ff58dd50ecca28dc26e1e3a814a1345d22ebdfa9b17e3",
+      "sha256": "5b34082c93da16e53125c4b35ec9ad33238d1aa7fc30e2662bbac3187d47c551"
+    },
+    "surveil-creature-Two": {
+      "accepted_decisions": 4,
+      "checkpoints": 5,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "17a6a0e4455f1c8be516cf5172480feafdce78c1f5557b467d05faadda0537b3",
+      "sha256": "d2db4fcbc3d7b7932b8af4de12d16fcdb17fba70ca5ab6abb6b026ffc7985744"
+    },
+    "surveil-diverted-One": {
+      "accepted_decisions": 4,
+      "checkpoints": 5,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "53b160574c9dfbd8b1afff3ecf9580d0a51fa27652ffa771d7c4f6931f99d2d6",
+      "sha256": "ea99dda6b9679254f16a99fdcf07991b56e33b63af4a36050718003e0801964e"
+    },
+    "surveil-diverted-Two": {
+      "accepted_decisions": 4,
+      "checkpoints": 5,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "e3a0d569be470b250e84bd4c436beab267ceac4f6e518dbbca0dc514e47abb83",
+      "sha256": "1e05ad8a4827ae387ff132b5fb39ad5e6922af1287572562d8e025ee433593b3"
+    },
+    "surveil-keep-One": {
+      "accepted_decisions": 4,
+      "checkpoints": 5,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "b35182dc763a4502cde705cc0c751c60b0add56693f82efef1082f53aeae15df",
+      "sha256": "1f46a754129fe0418519c5d6c9595a8a7130de29378270583d42aa38b231e1ae"
+    },
+    "surveil-keep-Two": {
+      "accepted_decisions": 4,
+      "checkpoints": 5,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "e015708952db85983b15dba237189407627ec1cc63dad1284f9c76a62a18822a",
+      "sha256": "6c048d6c671abf31db59d0d51c289e1ac605de62fb658d8e44f50a260193dd91"
+    },
+    "surveil-land-One": {
+      "accepted_decisions": 4,
+      "checkpoints": 5,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "2b67c5cd6d0ddded8ff5f6adc423a3cc7c123d9e6e89baa1c25d48f9a34fcfe5",
+      "sha256": "dff47ce3e2032506ccf4593c8f8f8cca52c08514395ce70034b9468bc0c82e9c"
+    },
+    "surveil-land-Two": {
+      "accepted_decisions": 4,
+      "checkpoints": 5,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "f00b74a34c2c953e4129da6c6f64bb8aa9b594dea2bf0e8bf7a11ebd57e6b519",
+      "sha256": "5d1d55cccb144ebf45d42bf8ed9f6fae03b29f3960e628fb2d0a39400f84c761"
+    },
+    "surveil-recover-One": {
+      "accepted_decisions": 4,
+      "checkpoints": 5,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "0ff17a76b16397bfee9876f369eb0a09beb22b06d14be0bdc6f32ddf1a51d6f1",
+      "sha256": "44bfdf047c39e91a3f07d4aeeb69fdb4efebb2e8081c1286b9c76e9365dc58eb"
+    },
+    "surveil-recover-Two": {
+      "accepted_decisions": 4,
+      "checkpoints": 5,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "917cabaa8af68050853d44850993afa87df51d385549b5a615a118bca324ee23",
+      "sha256": "b4e469650f2a1287aace0a8ea6416516d66a90ea414d29e96e70eed40b3ac9ec"
+    },
+    "zero-stun-creature-One": {
+      "accepted_decisions": 16,
+      "checkpoints": 17,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "2788928095dfc0434dfb6b4a9f43e7bbbfc5e321e5252eb8942f494c04e50e35",
+      "sha256": "6b74b5f0d27ee7e427b4fa3ad65c2d29618d690ca543874cbd3fd6973e2dd2c7"
+    },
+    "zero-stun-creature-Two": {
+      "accepted_decisions": 16,
+      "checkpoints": 17,
+      "content_hash": "172da2c318f800075d1fd5a4a097109de762ad666de5965ed9da70783eed5c35",
+      "engine_source_hash": "a0df90903be9fcc11d48e8ccc460ea0e3db4aebf82dc9f55452231fc75927004",
+      "last_checkpoint_hash": "111840e7995786fd6496e050b6e32df03515237be1a7043fe92fe52b84635161",
+      "sha256": "30433a8c99ae802a96ac1d6a7f7ff966afbba8108117f2b8d0f65f32068e2c66"
+    }
+  },
+  "qualification_granted": false,
+  "raw_archive_sha256": "b4c2b77c95cd9b1e30e71e7f5b06ff6b802d1a70d6c2d5d0131770ed64d1025a",
+  "rust": {
+    "all-default": {
+      "command": "cargo test --offline --locked --workspace --lib --tests",
+      "exit": 143,
+      "failed": 0,
+      "ignored": 8,
+      "log_sha256": "e1b0d878785858783536bf510ba7e66157da29d8167f0f3e3f6d2e7c1daf46af",
+      "passed": 559
+    },
+    "clippy": {
+      "command": "cargo clippy --offline --locked --workspace --all-targets --features mtg-desktop/gui-tests -- -D warnings",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "298e5f74eeb5915330e4702ec45c2974bd8b90f3db51625eeba063c956ff47b7",
+      "passed": 0
+    },
+    "desktop-forms": {
+      "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "9aa17651770e0007d77ba28b421266416ad98e43356ecdd8aad6d1185a9ca016",
+      "passed": 38
+    },
+    "repeat": {
+      "command": "flock -x /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock cargo test --offline --locked -p mtg-runner --lib chandra_",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "07ff3d313a4d1ff54fac4c13b1bc2c690e45586cb80da786ed6084a51f9848ba",
+      "passed": 6
+    },
+    "replay-final": {
+      "command": "flock -x /home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock cargo test --offline --locked -p mtg-runner --lib chandra_",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "4470fc0d7b5d0abd8ea8084b0e045278ae2765bacfc15eb8e5329afab9066e87",
+      "passed": 6
+    },
+    "runner-shared": {
+      "command": "cargo test --offline --locked -p mtg-runner --test m09_ability_copy --test q02_cutter --test channeler_bauble --test gust --test mill_watchers --test radiation --test bowmasters --test supplier --test pashalik --test devour",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "d11b8b3e94b95a07c1281d8ee19eb4ee674695bd6964e6ce33814a61a8d80ddd",
+      "passed": 36
+    },
+    "rust-4": {
+      "command": "env CHANDRA_RECORDINGS=/dev/shm/magic-ai-chandra.X16eW9/evidence/recordings-4 CHANDRA_PROJECTIONS=/dev/shm/magic-ai-chandra.X16eW9/evidence/rust-4 cargo test --offline --locked -p mtg-runner --lib chandra_ -- --nocapture",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "f504b7aad7a1c604de55f9bde6b59f3fa40494b4078321e3928f292e97e8a20b",
+      "passed": 6
+    },
+    "workspace-lib": {
+      "command": "cargo test --offline --locked --workspace --lib",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 8,
+      "log_sha256": "7cef246a0b860c810017d40ed815e66d74ddc665653c3a85e1bf52b07f4be43c",
+      "passed": 582
+    }
+  },
+  "rust_toolchain": [
+    "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "binary: rustc",
+    "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+    "commit-date: 2026-10-13",
+    "host: x86_64-unknown-linux-gnu",
+    "release: 1.99.1",
+    "LLVM version: 23.1.3"
+  ],
+  "test_isolation": {
+    "build_lock": "Git-common magic-ai-serial-build.lock",
+    "desktop": "Application-local egui context with synthetic AccessKit input",
+    "host_display_and_session": "Display, compositor, X authority and session bus variables cleared",
+    "native": "Offline Maven in RAM-backed source trees and isolated JVM homes, java.awt.headless=true",
+    "rust": "RAM-backed Cargo target and temp directories, development and test debug info off, incremental off"
+  }
+}

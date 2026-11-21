@@ -44,6 +44,7 @@ pub enum CounterKind {
     Loyalty,
     Defense,
     Flying,
+    Stun,
 }
 /// Player counters with implemented rules; these are independent of objects.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -106,6 +107,22 @@ pub struct Object {
 impl Object {
     pub(crate) fn is_card(&self) -> bool {
         !self.token && !self.spell_copy && !self.card_copy
+    }
+
+    pub(crate) fn untap(&mut self) {
+        if !self.tapped {
+            return;
+        }
+        // A stun counter replaces the untap, including outside the untap step.
+        match self.counters.get(&CounterKind::Stun).copied().unwrap_or(0) {
+            0 => self.tapped = false,
+            1 => {
+                self.counters.remove(&CounterKind::Stun);
+            }
+            count => {
+                self.counters.insert(CounterKind::Stun, count - 1);
+            }
+        }
     }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

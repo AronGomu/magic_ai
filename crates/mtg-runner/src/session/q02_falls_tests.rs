@@ -210,6 +210,7 @@ fn ordinary_falls_play_and_independent_surveil_replay_both_seats() {
                 let Some(Prompt::Resolution(ResolutionPrompt::Surveil {
                     actor: decider,
                     cards,
+                    ..
                 })) = g.0.observe(actor).unwrap().prompt
                 else {
                     panic!("Falls trigger lost its surveil decision");

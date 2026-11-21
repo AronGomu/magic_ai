@@ -6,6 +6,7 @@ fn definitions() -> Definitions {
         (
             "Gideon Jura".into(),
             Definition::Planeswalker {
+                subtype: None,
                 cost: ManaCost {
                     generic: 3,
                     required: [2, 0, 0, 0, 0, 0],
@@ -47,6 +48,7 @@ fn definitions() -> Definitions {
     d.set_loyalty_abilities(
         "Gideon Jura",
         vec![LoyaltyAbility {
+            variable: None,
             delta: 0,
             effect: None,
             instructions: vec![

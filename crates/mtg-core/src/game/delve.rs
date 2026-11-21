@@ -77,6 +77,7 @@ pub(super) fn cast(
     let spell = casting::move_to_stack(defs, s, actor, id)?;
     let total = spell_costs::for_spell(defs, s, actor, spell)?.apply(&base)?;
     let can_delve = total.generic > 0 && continuous::printed_abilities(defs, &s.state, spell);
+    let scope = mana_payment::Scope::for_spell(defs, s, spell);
     let preview = mana_payment::fund(defs, s, actor, &total)?;
     // The graveyard can change during mana activation, for example when a
     // mana source is sacrificed. CR 601.2g precedes the payment in 601.2h.
@@ -87,21 +88,15 @@ pub(super) fn cast(
         None => return Err(Error::Payment),
     };
     if preview {
-        return Err(mana_payment::preview(
-            defs,
-            s,
-            actor,
-            cost,
-            prompt.filter(|_| exile.is_empty()),
-        ));
+        return Err(scope.preview(defs, s, actor, cost, prompt.filter(|_| exile.is_empty())));
     }
-    validate_payment(&cost, payment, &s.mana[actor.index()])?;
+    validate_payment(&cost, payment, &scope.available(s, actor))?;
     let exiled = if exile.is_empty() {
         vec![]
     } else {
         zones::move_cost_batch(defs, s, exile, ZoneCost::Exile)?
     };
-    mana_payment::deduct(s, actor, payment);
+    scope.deduct(s, actor, payment);
     let choice = if exiled.is_empty() {
         free.then_some(CastCostChoice::WithoutManaCost)
     } else {

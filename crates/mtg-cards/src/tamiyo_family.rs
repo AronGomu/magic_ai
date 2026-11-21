@@ -60,11 +60,13 @@ pub(crate) fn family() -> &'static DefinitionFamily {
             back,
             vec![
                 LoyaltyAbility {
+                    variable: None,
                     delta: 2,
                     effect: None,
                     instructions: vec![Instruction::DebuffAttacksUntilNextTurn { power: -1 }],
                 },
                 LoyaltyAbility {
+                    variable: None,
                     delta: -3,
                     effect: Some(Effect::ReturnOwnGraveyardSpellWithMana {
                         color: Color::Green,
@@ -72,6 +74,7 @@ pub(crate) fn family() -> &'static DefinitionFamily {
                     instructions: vec![],
                 },
                 LoyaltyAbility {
+                    variable: None,
                     delta: -7,
                     effect: None,
                     instructions: vec![

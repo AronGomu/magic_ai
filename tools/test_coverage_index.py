@@ -32,18 +32,22 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 155)
+        self.assertEqual(report['counts']['turn_definitions'], 156)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '2260a2c7d114822c54ea25e50f8682208bbe761df36f2e31100c19a06b257d4a')
+                         '0c1274f843cf9e4dc9253e96e30afaca0c13b7847f6299acbf249969ec61229d')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
-                       'delver_family', 'brazen_borrower_family'):
+                       'delver_family', 'brazen_borrower_family', 'chandra_family'):
             self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        chandra = cards['Chandra, Chill of Compliance']
+        self.assertTrue(chandra['definition_registered'])
+        self.assertEqual(chandra['oracle_id'], 'c3dfa1e2-6785-49a0-a194-fb842a8eb63c')
+        self.assertFalse(chandra['whole_card_or_deck_certified'])
         hearse = cards['Unlicensed Hearse']
         self.assertTrue(hearse['definition_registered'])
         self.assertEqual(hearse['oracle_id'], 'c640654c-487e-4a2c-aced-126ed835b78f')

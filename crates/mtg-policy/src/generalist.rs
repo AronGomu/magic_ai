@@ -323,11 +323,14 @@ impl DecisionPolicy for GeneralistPolicy {
                     cards: ranked.into_iter().rev().take(*count).collect(),
                 }
             }
-            ResolutionPrompt::Surveil { cards, .. } => {
+            ResolutionPrompt::Surveil {
+                cards, recoverable, ..
+            } => {
                 let need = self.needs_land(view, budget)?;
                 budget.spend(cards.len() as u64)?;
-                let (mut keep, mut bin): (Vec<_>, Vec<_>) =
-                    cards.iter().partition(|o| self.land(&o.card) == need);
+                let (mut keep, mut bin): (Vec<_>, Vec<_>) = cards
+                    .iter()
+                    .partition(|o| !recoverable.contains(&o.id) && self.land(&o.card) == need);
                 if let Some(SpellKind::ModalInstructions { instructions, .. }) =
                     view.stack.last().map(|spell| &spell.kind)
                     && let Some(Instruction::Draw { count }) = instructions.last()

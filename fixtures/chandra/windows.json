@@ -1,0 +1,11 @@
+[
+  {"name":"surveil-recover","ability":"surveil","top":"Preordain","bury":true},
+  {"name":"surveil-creature","ability":"surveil","top":"Ornithopter","bury":true},
+  {"name":"surveil-land","ability":"surveil","top":"Island","bury":true},
+  {"name":"surveil-keep","ability":"surveil","top":"Preordain","bury":false},
+  {"name":"surveil-diverted","ability":"surveil","top":"Preordain","bury":true,"replacement":true},
+  {"name":"mana-for-noncreature","ability":"mana"},
+  {"name":"zero-stun-creature","ability":"stun","x":0,"target":"Ornithopter"},
+  {"name":"last-loyalty-artifact","ability":"stun","x":3,"target":"Tormod's Crypt"},
+  {"name":"emblem-draw","ability":"emblem"}
+]

@@ -5,69 +5,144 @@ pub struct LoyaltyAbility {
     pub delta: i16,
     pub effect: Option<Effect>,
     pub instructions: Vec<Instruction>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub variable: Option<VariableLoyaltyEffect>,
 }
-pub(super) fn actions(defs: &Definitions, s: &Snapshot, actor: Player) -> Vec<Action> {
-    let mut result = vec![];
+
+/// An effect whose parameter is the announced number of loyalty counters paid.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum VariableLoyaltyEffect {
+    TapArtifactOrCreatureAndStun,
+}
+
+impl VariableLoyaltyEffect {
+    fn effect(self, x: u16) -> Effect {
+        match self {
+            Self::TapArtifactOrCreatureAndStun => {
+                Effect::TapArtifactOrCreatureAndStun { counters: x }
+            }
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct VariableLoyaltyAction {
+    pub source: ObjectId,
+    pub ability: usize,
+    pub maximum_x: u16,
+    pub targets: Vec<Target>,
+}
+
+pub(super) fn actions(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+) -> (Vec<Action>, Vec<VariableLoyaltyAction>) {
+    let mut fixed = vec![];
+    let mut variable_actions = vec![];
+    if !turns::sorcery_timing(s, actor) {
+        return (fixed, variable_actions);
+    }
     for o in s
         .state
         .objects
         .values()
         .filter(|o| o.zone == Zone::Battlefield && o.controller == actor)
     {
-        for (ability, a) in defs.loyalty_abilities(&o.card).iter().enumerate() {
-            let targets = if let Some(effect) = &a.effect {
-                casting::legal_targets(
-                    defs,
-                    s,
-                    &targeting::Source::ability(defs, s, actor, o.id),
-                    effect,
-                )
-                .into_iter()
-                .map(Some)
-                .collect()
-            } else {
-                vec![None]
-            };
-            for target in targets {
-                if validate(defs, s, actor, o.id, ability, target).is_ok() {
-                    result.push(Action::ActivateLoyalty {
+        let abilities = defs.loyalty_abilities(&o.card);
+        if abilities.is_empty() || check_source(defs, s, actor, o.id).is_err() {
+            continue;
+        }
+        let source = targeting::Source::ability(defs, s, actor, o.id);
+        let counters = counters(o);
+        for (ability, a) in abilities.iter().enumerate() {
+            if let Some(variable) = a.variable {
+                let targets = casting::legal_targets(defs, s, &source, &variable.effect(0));
+                if !targets.is_empty() {
+                    variable_actions.push(VariableLoyaltyAction {
                         source: o.id,
                         ability,
-                        target,
+                        maximum_x: counters,
+                        targets,
                     });
                 }
+            } else if can_pay(counters, i32::from(a.delta)) {
+                let targets = a.effect.as_ref().map_or_else(
+                    || vec![None],
+                    |effect| {
+                        casting::legal_targets(defs, s, &source, effect)
+                            .into_iter()
+                            .map(Some)
+                            .collect()
+                    },
+                );
+                fixed.extend(targets.into_iter().map(|target| Action::ActivateLoyalty {
+                    source: o.id,
+                    ability,
+                    target,
+                }));
             }
         }
     }
-    result
+    (fixed, variable_actions)
 }
-fn validate<'a>(
-    defs: &'a Definitions,
+
+fn check_source(
+    defs: &Definitions,
     s: &Snapshot,
     actor: Player,
     source: ObjectId,
-    index: usize,
-    target: Option<Target>,
-) -> Result<&'a LoyaltyAbility, Error> {
-    if !turns::sorcery_timing(s, actor) {
-        return Err(Error::Timing);
-    }
+) -> Result<(), Error> {
     let o = s.state.objects.get(&source).ok_or(Error::IllegalObject)?;
     if o.zone != Zone::Battlefield
         || o.controller != actor
         || !damageable::is_type(defs, &s.state, source, CardType::Planeswalker)
+        || !continuous::printed_abilities(defs, &s.state, source)
     {
         return Err(Error::IllegalObject);
     }
     if s.loyalty_used.contains(&source) {
         return Err(Error::Timing);
     }
-    prohibitions::check_nonmana_activation(defs, s, source)?;
+    prohibitions::check_nonmana_activation(defs, s, source)
+}
+
+fn counters(source: &crate::Object) -> u16 {
+    source
+        .counters
+        .get(&crate::CounterKind::Loyalty)
+        .copied()
+        .unwrap_or(0)
+}
+
+fn can_pay(counters: u16, delta: i32) -> bool {
+    u16::try_from(i32::from(counters) + delta).is_ok()
+}
+
+pub(super) fn activate(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    source: ObjectId,
+    index: usize,
+    target: Option<Target>,
+    x: Option<u16>,
+) -> Result<(), Error> {
+    if !turns::sorcery_timing(s, actor) {
+        return Err(Error::Timing);
+    }
+    check_source(defs, s, actor, source)?;
+    let o = &s.state.objects[&source];
     let a = defs
         .loyalty_abilities(&o.card)
         .get(index)
         .ok_or(Error::Choice)?;
-    match (&a.effect, target) {
+    let (delta, effect) = match (a.variable, x) {
+        (Some(variable), Some(x)) => (-i32::from(x), Some(variable.effect(x))),
+        (None, None) => (i32::from(a.delta), a.effect.clone()),
+        _ => return Err(Error::Choice),
+    };
+    match (&effect, target) {
         (Some(effect), Some(t))
             if spell_target(
                 defs,
@@ -79,30 +154,12 @@ fn validate<'a>(
         (None, None) => {}
         _ => return Err(Error::Target),
     }
-    let old = i32::from(
-        o.counters
-            .get(&crate::CounterKind::Loyalty)
-            .copied()
-            .unwrap_or(0),
-    );
-    u16::try_from(old + i32::from(a.delta)).map_err(|_| Error::Payment)?;
-    Ok(a)
-}
-pub(super) fn activate(
-    defs: &Definitions,
-    s: &mut Snapshot,
-    actor: Player,
-    source: ObjectId,
-    index: usize,
-    target: Option<Target>,
-) -> Result<(), Error> {
-    let a = validate(defs, s, actor, source, index, target)?.clone();
-    let source_card = s.state.objects[&source].card.clone();
+    let source_card = o.card.clone();
     let wards = targeting::wards(defs, s, actor, target);
-    pay_loyalty_cost(defs, &mut s.state, source, a.delta)?;
+    pay_loyalty_cost(defs, &mut s.state, source, delta)?;
     let object = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
-    let kind = match a.effect {
+    let kind = match effect {
         Some(effect) => SpellKind::TargetedAbility {
             source,
             source_card,
@@ -112,7 +169,7 @@ pub(super) fn activate(
         None => SpellKind::Ability {
             source,
             source_card,
-            instructions: a.instructions,
+            instructions: a.instructions.clone(),
         },
     };
     s.loyalty_used.insert(source);
@@ -139,6 +196,7 @@ mod tests {
         let mut d = Definitions::from([(
             "walker".into(),
             Definition::Planeswalker {
+                subtype: None,
                 cost: ManaCost::default(),
                 loyalty,
                 static_abilities: Default::default(),
@@ -147,6 +205,7 @@ mod tests {
         d.set_loyalty_abilities(
             "walker",
             vec![LoyaltyAbility {
+                variable: None,
                 delta,
                 effect: None,
                 instructions: vec![Instruction::GainLife { amount: 3 }],
