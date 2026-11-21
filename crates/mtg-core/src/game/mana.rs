@@ -67,18 +67,20 @@ impl Definition {
         })
     }
 }
-fn current_ability(defs: &Definitions, s: &Snapshot, source: ObjectId) -> Option<ManaAbility> {
-    let object = &s.state.objects[&source];
-    let printed = defs[&object.card].mana_ability();
-    let Some(value) = continuous::current(defs, &s.state, source) else {
+fn current_ability(
+    definition: &Definition,
+    current: Option<layers::Characteristics>,
+) -> Option<ManaAbility> {
+    let printed = definition.mana_ability();
+    let Some(value) = current else {
         return printed;
     };
     let has_printed = value.abilities.contains("printed");
     let printed_mana_is_intrinsic = matches!(
-        defs[&object.card],
+        definition,
         Definition::TypedLand { .. } | Definition::TriggeredLand { .. }
-    ) || matches!(defs[&object.card], Definition::BasicLand { mana }
-        if BasicLandType::ALL.iter().any(|t| t.mana() == mana)
+    ) || matches!(definition, Definition::BasicLand { mana }
+        if BasicLandType::ALL.iter().any(|t| t.mana() == *mana)
     );
     let mut choices: Vec<_> = BasicLandType::ALL
         .into_iter()
@@ -128,7 +130,8 @@ pub(super) fn prompt(
     if object.zone != Zone::Battlefield || object.controller != actor || object.tapped {
         return Err(Error::IllegalObject);
     }
-    let ability = current_ability(defs, s, source).ok_or(Error::IllegalObject)?;
+    let current = prohibitions::check_activation(defs, s, object)?;
+    let ability = current_ability(&defs[&object.card], current).ok_or(Error::IllegalObject)?;
     if ability.amount == 0 || !continuous::tap_ready(defs, s, source) {
         return Err(Error::IllegalObject);
     }

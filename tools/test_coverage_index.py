@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 138)
+        self.assertEqual(report['counts']['turn_definitions'], 139)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         'f3ca7eb4d998f22ed9b49afe32ea169e908bfc4464b0d85fffd64048a47ba047')
+                         '035c5e4ea2b383a8c382b9d9a7bf48d3c83362d06b7ced587f9bd03fbd0a87e0')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family'):
@@ -44,6 +44,10 @@ class CoverageIndexTests(unittest.TestCase):
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        rod = cards['Null Rod']
+        self.assertTrue(rod['definition_registered'])
+        self.assertEqual(rod['oracle_id'], '2f83ca86-e23d-40f7-8085-6928d8cfef9b')
+        self.assertFalse(rod['whole_card_or_deck_certified'])
         borrower = cards['Brazen Borrower']
         self.assertTrue(borrower['definition_registered'])
         self.assertEqual(borrower['oracle_id'], 'c7b044c3-3cfa-407e-bf20-2875e8e04b7b')

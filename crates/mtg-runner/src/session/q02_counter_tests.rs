@@ -34,6 +34,8 @@ mod negation_gates;
 mod negation_pitch_color;
 #[path = "q02_negation_windows.rs"]
 mod negation_windows;
+#[path = "null_rod_tests.rs"]
+mod null_rod;
 #[path = "preordain_tests.rs"]
 mod preordain;
 #[path = "prismari_charm_tests.rs"]

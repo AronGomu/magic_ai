@@ -10,6 +10,31 @@ pub(super) fn check_cast(defs: &Definitions, s: &Snapshot, origin: Zone) -> Resu
     Ok(())
 }
 
+pub(super) fn check_activation(
+    defs: &Definitions,
+    s: &Snapshot,
+    source: &crate::Object,
+) -> Result<Option<layers::Characteristics>, Error> {
+    let current = continuous::current(defs, &s.state, source.id);
+    // CR 109.2: "artifacts" here refers to permanents with that current type.
+    if source.zone == Zone::Battlefield
+        && current.as_ref().map_or_else(
+            || {
+                s.state
+                    .faces(source)
+                    .definition(defs)
+                    .card_types()
+                    .contains(&CardType::Artifact)
+            },
+            |value| value.types.contains(&CardType::Artifact),
+        )
+        && active(defs, s, StaticAbility::CantActivateArtifactAbilities)
+    {
+        return Err(Error::IllegalObject);
+    }
+    Ok(current)
+}
+
 pub(super) fn blocks_creature_entry(
     defs: &Definitions,
     s: &Snapshot,

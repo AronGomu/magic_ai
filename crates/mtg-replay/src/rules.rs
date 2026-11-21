@@ -124,6 +124,7 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-core/src/game/life.rs"),
             include_str!("../../mtg-core/src/game/phase_triggers.rs"),
             include_str!("../../mtg-core/src/game/permissions.rs"),
+            include_str!("../../mtg-core/src/game/prohibitions.rs"),
             include_str!("../../mtg-core/src/game/mills.rs"),
             include_str!("../../mtg-core/src/game/radiation.rs"),
             include_str!("../../mtg-core/src/game/combat_triggers.rs"),
