@@ -1,6 +1,9 @@
 //! Submerge windows through the ordinary human and bot Session boundary.
 use super::*;
-use mtg_core::game::layers::Change;
+use mtg_core::game::{
+    continuous::{Selection, StaticEffect},
+    layers::Change,
+};
 use serde_json::{Value, json};
 use std::{collections::BTreeSet, path::Path};
 
