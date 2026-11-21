@@ -68,9 +68,16 @@ At `75f3501e`, the same Oracle-ID source audit found definitions for 81 of
 and sideboard identity present. Six were one definition away. Submerge
 accounts for two, and Pyroclasm, Snow-Covered Island, Snow-Covered Mountain,
 and Unable to Scream account for one each. A further variant lacks both
-Pyroclasm and Volatile Stormdrake. The [current per-variant audit](../../artifacts/a01-registry-current-iP65lO/gaps.json)
+Pyroclasm and Volatile Stormdrake. The [per-variant audit for that revision](../../artifacts/a01-registry-current-iP65lO/gaps.json)
 records each missing identity. This is a definition-presence check. Production
 admission and campaign qualification remain open.
+
+The controlled registry includes Snow-Covered Mountain with Basic and Snow
+supertypes, intrinsic red mana, and paired-seat play and fetch replay. The
+source audit now finds 82 of 745 selected identities and 16 of 1,595
+variants with complete registry definitions. Five variants lack one definition.
+Whole-card and deck admission gates remain open.
+[Snow-Covered Mountain validation receipt](../../docs/coverage/c03/snow-covered-mountain/REPORT.md)
 
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites

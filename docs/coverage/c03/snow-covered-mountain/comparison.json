@@ -1,0 +1,121 @@
+{
+  "scope": "Role-relative play and Bloodstained Mire checkpoints for both seats.",
+  "windows": {
+    "fetch-One": {
+      "matched_references": [
+        "forge",
+        "xmage"
+      ],
+      "projection": {
+        "activation": {
+          "library_size": 4,
+          "life": 19,
+          "source_in_graveyard": true,
+          "stack_size": 1
+        },
+        "candidates": [
+          "Mountain",
+          "Snow-Covered Mountain"
+        ],
+        "resolution": {
+          "land": {
+            "basic": true,
+            "mountain": true,
+            "name": "Snow-Covered Mountain",
+            "snow": true,
+            "untapped": true
+          },
+          "library_size": 3,
+          "stack_size": 0
+        }
+      }
+    },
+    "fetch-Two": {
+      "matched_references": [
+        "forge",
+        "xmage"
+      ],
+      "projection": {
+        "activation": {
+          "library_size": 4,
+          "life": 19,
+          "source_in_graveyard": true,
+          "stack_size": 1
+        },
+        "candidates": [
+          "Mountain",
+          "Snow-Covered Mountain"
+        ],
+        "resolution": {
+          "land": {
+            "basic": true,
+            "mountain": true,
+            "name": "Snow-Covered Mountain",
+            "snow": true,
+            "untapped": true
+          },
+          "library_size": 3,
+          "stack_size": 0
+        }
+      }
+    },
+    "play-One": {
+      "matched_references": [
+        "forge",
+        "xmage"
+      ],
+      "projection": {
+        "after_play": {
+          "land": {
+            "basic": true,
+            "mountain": true,
+            "name": "Snow-Covered Mountain",
+            "snow": true,
+            "untapped": true
+          },
+          "stack_size": 0
+        },
+        "after_tap": {
+          "pool": 1,
+          "red": 1,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "empty_at_combat": true,
+        "rejected": {
+          "opposing_turn": true,
+          "second_land": true
+        }
+      }
+    },
+    "play-Two": {
+      "matched_references": [
+        "forge",
+        "xmage"
+      ],
+      "projection": {
+        "after_play": {
+          "land": {
+            "basic": true,
+            "mountain": true,
+            "name": "Snow-Covered Mountain",
+            "snow": true,
+            "untapped": true
+          },
+          "stack_size": 0
+        },
+        "after_tap": {
+          "pool": 1,
+          "red": 1,
+          "stack_size": 0,
+          "tapped": true
+        },
+        "empty_at_combat": true,
+        "rejected": {
+          "opposing_turn": true,
+          "second_land": true
+        }
+      }
+    }
+  }
+}

@@ -50,6 +50,8 @@ pub struct Definitions {
     cards: BTreeMap<String, Definition>,
     legendary: BTreeSet<String>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    snow: BTreeSet<String>,
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     nameable_cards: BTreeSet<String>,
 }
 impl std::ops::Deref for Definitions {
@@ -262,6 +264,7 @@ impl Definitions {
             adventures,
             cards,
             legendary,
+            snow,
             nameable_cards,
         } = source;
         if let Some(card) = source.invalid_adventure() {
@@ -327,7 +330,7 @@ impl Definitions {
                 return Err(name.clone());
             }
         }
-        for name in legendary {
+        for name in legendary.iter().chain(snow) {
             if !cards.contains_key(name) {
                 return Err(name.clone());
             }
@@ -355,6 +358,7 @@ impl Definitions {
         self.adventures.extend(adventures.clone());
         self.cards.extend(cards.clone());
         self.legendary.extend(legendary.clone());
+        self.snow.extend(snow.clone());
         self.nameable_cards.extend(nameable_cards.clone());
         Ok(())
     }
@@ -705,6 +709,7 @@ impl Definitions {
         self.creature_subtypes.remove(&name);
         self.battlefield_watchers.remove(&name);
         self.legendary.remove(&name);
+        self.snow.remove(&name);
         self.cards.insert(name, definition)
     }
     pub fn remove(&mut self, name: &str) -> Option<Definition> {
@@ -725,6 +730,7 @@ impl Definitions {
         self.creature_subtypes.remove(name);
         self.battlefield_watchers.remove(name);
         self.legendary.remove(name);
+        self.snow.remove(name);
         let removed = self.cards.remove(name);
         self.adventures
             .retain(|card, spell| self.cards.contains_key(card) || self.cards.contains_key(spell));
@@ -765,6 +771,7 @@ impl Definitions {
         self.targeting_restrictions
             .retain(|name, _| self.cards.contains_key(name));
         self.legendary.retain(|name| self.cards.contains_key(name));
+        self.snow.retain(|name| self.cards.contains_key(name));
         self.creature_subtypes
             .retain(|name, _| self.cards.contains_key(name));
         self.battlefield_watchers
@@ -792,6 +799,17 @@ impl Definitions {
     }
     pub fn is_legendary(&self, name: &str) -> bool {
         self.legendary.contains(name)
+    }
+
+    /// Associate the printed Snow supertype with an existing definition.
+    pub fn mark_snow(&mut self, name: &str) -> Result<(), Error> {
+        self.cards.get(name).ok_or(Error::Object)?;
+        self.snow.insert(name.into());
+        Ok(())
+    }
+
+    pub fn is_snow(&self, name: &str) -> bool {
+        self.snow.contains(name)
     }
 }
 impl<const N: usize> From<[(String, Definition); N]> for Definitions {
@@ -821,6 +839,7 @@ impl FromIterator<(String, Definition)> for Definitions {
             adventures: BTreeMap::new(),
             cards: cards.into_iter().collect(),
             legendary: BTreeSet::new(),
+            snow: BTreeSet::new(),
             nameable_cards: BTreeSet::new(),
         }
     }

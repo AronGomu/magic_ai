@@ -137,13 +137,36 @@ fn complete_metadata_families_preserve_value_bytes_and_nameable_union() {
 
 #[test]
 fn orphan_metadata_is_rejected_instead_of_overwriting_other_families() {
-    let mut raw = serde_json::to_value(Definitions::default()).unwrap();
-    raw["legendary"] = serde_json::json!(["Missing"]);
-    let invalid: Definitions = serde_json::from_value(raw).unwrap();
-    assert_eq!(
-        DefinitionFamily::from_definitions("bad", invalid).unwrap_err(),
-        RegistrationError::InvalidMetadata("Missing".into())
-    );
+    for field in ["legendary", "snow"] {
+        let mut raw = serde_json::to_value(Definitions::default()).unwrap();
+        raw[field] = serde_json::json!(["Missing"]);
+        let invalid: Definitions = serde_json::from_value(raw).unwrap();
+        assert_eq!(
+            DefinitionFamily::from_definitions("bad", invalid).unwrap_err(),
+            RegistrationError::InvalidMetadata("Missing".into())
+        );
+    }
+}
+
+#[test]
+fn printed_snow_round_trips_and_follows_the_registered_definition() {
+    let name = "Snow-Covered Mountain";
+    let turns = mtg_cards::turn_scenario_definitions();
+    let legacy = mtg_cards::damage_scenario_definitions();
+    let defs: Definitions = serde_json::from_slice(&serde_json::to_vec(&turns).unwrap()).unwrap();
+    assert_eq!(defs, turns);
+    assert_eq!(defs[name], Definition::BasicLand { mana: Mana::Red });
+    assert!(defs.is_snow(name));
+    assert!(!defs.is_snow("Mountain"));
+    assert!(!legacy.contains_key(name));
+
+    let mut replaced = defs.clone();
+    replaced.insert(name.into(), defs["Mountain"].clone());
+    assert!(!replaced.is_snow(name));
+
+    let mut retained = defs;
+    retained.retain(|card, _| card != name);
+    assert!(!retained.is_snow(name));
 }
 
 #[test]
@@ -166,6 +189,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
         "Meditate",
         "Notion Thief",
         "Obstinate Familiar",
+        "Snow-Covered Mountain",
         "Spirit of the Labyrinth",
         "Time Walk",
         "Urza's Bauble",
@@ -193,7 +217,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
 fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
     let turns = mtg_cards::turn_scenario_definitions();
     let damage = mtg_cards::damage_scenario_definitions();
-    assert_eq!(turns.len(), 120);
+    assert_eq!(turns.len(), 121);
     assert!(turns.contains_key("Veil of Summer"));
     assert_eq!(
         turns.nameable_cards().collect::<Vec<_>>(),

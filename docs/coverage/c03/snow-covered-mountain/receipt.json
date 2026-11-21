@@ -1,0 +1,395 @@
+{
+  "base": "75f3501e886f8917361657e281f20bd5bb4559f3",
+  "commands": {
+    "c03": "python3 tools/generate_c03_backlog.py --verify",
+    "c03_tests": "python3 -m unittest discover -s tools -p test_c03_backlog.py",
+    "clippy": "cargo clippy --locked --offline -j 2 --workspace --all-targets -- -D warnings",
+    "forge": "tools/snow-covered-mountain/run-native.sh forge FRESH_OUT",
+    "format": "cargo fmt --all --check",
+    "registry_tests": "python3 -m unittest discover -s tools -p test_coverage_index.py",
+    "release": "cargo build --release --locked --offline -j 2 --workspace",
+    "release_diagnostic": "mtg-desktop snow-play-One.json --frame 1 --player one|two",
+    "release_replay": "mtg-runner rules-verify RECORDING",
+    "rust_focused": "cargo test --locked --offline -j 2 -p mtg-runner --test basic_land_decisions snow_covered_mountain",
+    "rust_rules": "cargo test --locked --offline -j 2 -p mtg-core -p mtg-cards -p mtg-replay",
+    "rust_runner": "cargo test --locked --offline -j 2 -p mtg-runner --test basic_land_decisions --test featured_fetch --test featured_lands --test mana --test price",
+    "s02": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+    "xmage": "tools/snow-covered-mountain/run-native.sh xmage FRESH_OUT"
+  },
+  "comparison_sha256": "8de9851b3b0ffdb6db5d3532b2f244abde7333ea3fceac44c46ac0c90ce530d3",
+  "focus": {
+    "input": "engine actions, Session queries and responses, reference test callbacks",
+    "serial_build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "surface": "headless Rust processes and headless JVMs with isolated test homes",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ]
+  },
+  "identity_and_a01": {
+    "a01_historical_audit": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "sha256": "4845845bec9a74eeeaf5d5e2490a62081a020642cd39eea6290901aa981afe4c",
+      "sole_gap_variant": "f696da12e07ee3ebf8ee15fbe9b2c46974d907f697ec92a0334fc1c30ab9c52a",
+      "source": "c85608c262c77d27c810f51aad8adbda2746ff3c"
+    },
+    "c03_qualification": "not_granted",
+    "deck_limit_exception_basic": true,
+    "face": {
+      "cmc": 0.0,
+      "color_identity": [
+        "R"
+      ],
+      "colors": [],
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Snow-Covered Mountain",
+      "oracle_text": "({T}: Add {R}.)",
+      "type_line": "Basic Snow Land \u2014 Mountain"
+    },
+    "frozen_variants_using_identity": 14,
+    "live_source_inventory": {
+      "added": {
+        "Snow-Covered Mountain": "ca9f660b-e07d-4f42-a46e-abd0ca72510c"
+      },
+      "definitions": [
+        119,
+        120
+      ],
+      "frozen_playable_defined": [
+        81,
+        82
+      ],
+      "removed": [],
+      "scope": "source-audited definition membership only",
+      "sole_gap_variant_missing": [
+        [
+          "ca9f660b-e07d-4f42-a46e-abd0ca72510c"
+        ],
+        []
+      ],
+      "variants_with_all_definitions": [
+        15,
+        16
+      ]
+    },
+    "oracle_id": "ca9f660b-e07d-4f42-a46e-abd0ca72510c",
+    "oracle_source": {
+      "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "object_sha256": "208dec80add9504d7304f23205e4f3ab1e9e002a2a0d69c5cf5212ac86ede614",
+      "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+      "uri": "https://api.scryfall.com/cards/5474e67c-628f-41b0-aa31-3d85a267265a"
+    },
+    "printed_paragraph_id": "91e8319d188a3c46e5c83ea1023ab6a453d5b028c8b00254c1168bdc23578e3c"
+  },
+  "native": {
+    "forge": {
+      "class_hashes": [
+        "5890595f00d2ae3c5452238838d65da9707739e49e5f8be3bb1eb52d579b5313  ./MagicAiSnowCoveredMountainTest$1.class",
+        "17b85fe3094faf4192e10f6c1fc492762363d7e152a7d5844fb7a361d7ebb109  ./MagicAiSnowCoveredMountainTest.class"
+      ],
+      "initial_project_source_clean": true,
+      "matched_checkpoints": [
+        "play-One",
+        "play-Two",
+        "fetch-One",
+        "fetch-Two"
+      ],
+      "original_inventory_hits": 0,
+      "reference_inputs": [
+        "53ae4e9b7c365906c5658b973293af4f905d18ae5edb733748806fcbaafcae20  forge-gui/res/cardsfolder/s/snow_covered_mountain.txt",
+        "24c8517b9bc01b91a1c51158285fdbb01a71660b03dc0c1df23ea272d7a7b18a  forge-gui/res/cardsfolder/b/bloodstained_mire.txt"
+      ],
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "suites": [
+        {
+          "errors": 0,
+          "failures": 0,
+          "methods": [
+            "fetch[0, One](1)",
+            "fetch[1, Two](2)",
+            "play[0, One](1)",
+            "play[1, Two](2)"
+          ],
+          "name": "forge.ai.simulation.MagicAiSnowCoveredMountainTest",
+          "skipped": 0,
+          "tests": 4
+        }
+      ]
+    },
+    "xmage": {
+      "class_hashes": [
+        "b88a8a84fa72def8e67f836a68b35262757e60b375998745b68fa135b32dc055  ./MagicAiSnowCoveredMountainTest$SearchPlayer.class",
+        "2f6fb3b494935f1cce9ccd15b420fedab6819ae103901d3c47cafc31d1576626  ./MagicAiSnowCoveredMountainTest.class"
+      ],
+      "initial_project_source_clean": true,
+      "matched_checkpoints": [
+        "play-One",
+        "play-Two",
+        "fetch-One",
+        "fetch-Two"
+      ],
+      "original_inventory_hits": 4,
+      "reference_inputs": [
+        "0e0177bb8f8d92c1f74965f468b0f754051fabfe5f6061e1b2346490608327ed  Mage.Sets/src/mage/cards/s/SnowCoveredMountain.java",
+        "ad7b75c9e75559f73faa1cc900cf37d2c8469abdb53952ca03d462e19973c98b  Mage.Sets/src/mage/cards/b/BloodstainedMire.java",
+        "6c8c71051bef1a81efd0cefce42ced700f6c79f7243e7c3d7b3545b9659efe77  Mage.Tests/src/test/java/org/mage/test/cards/single/csp/RimescaleDragonTest.java",
+        "594fc88bd5b65ff20d839a63fd7913f921c1ab6a59910bec71f622fb6d1b4d5f  Mage.Tests/src/test/java/org/mage/test/cards/conditional/ManaWasSpentToCastTest.java"
+      ],
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "suites": [
+        {
+          "errors": 0,
+          "failures": 0,
+          "methods": [
+            "testSnowMana2"
+          ],
+          "name": "org.mage.test.cards.conditional.ManaWasSpentToCastTest",
+          "skipped": 0,
+          "tests": 1
+        },
+        {
+          "errors": 0,
+          "failures": 0,
+          "methods": [
+            "testStaticAbilityEnded",
+            "testActivatedAbility",
+            "testStaticAbility"
+          ],
+          "name": "org.mage.test.cards.single.csp.RimescaleDragonTest",
+          "skipped": 0,
+          "tests": 3
+        },
+        {
+          "errors": 0,
+          "failures": 0,
+          "methods": [
+            "playOne",
+            "playTwo",
+            "fetchOne",
+            "fetchTwo"
+          ],
+          "name": "org.mage.test.magicai.MagicAiSnowCoveredMountainTest",
+          "skipped": 0,
+          "tests": 4
+        }
+      ]
+    }
+  },
+  "preservation": {
+    "a01_generated_block_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+    "a01_local_audit_copy_matches_original": true,
+    "a01_prior_authored_content_preserved": true,
+    "baseline": "75f3501e886f8917361657e281f20bd5bb4559f3",
+    "generated_snow_owner_sha256": "7b687283bc8219f9ab7b3b4d5a81788784952f36ff05b979e371b7edcd848874",
+    "only_modified_historical_doc": "tickets/parallel-implementation/a01-qualify-full-roster-deterministic-matches-and-resumable-campaigns.md",
+    "prior_receipts_and_frozen_data_unchanged": true
+  },
+  "preserved_attempts": [
+    {
+      "log": "c03-before.log",
+      "resolved_by": "Byte-identical local copy from primary checkout",
+      "result": "Missing ignored historical A01 artifact in the worktree",
+      "scope": "C03 preflight"
+    },
+    {
+      "log": "rust-first.log",
+      "resolved_by": "Borrowed the optional views",
+      "result": "Two tests moved optional turn views before reusing their observations",
+      "scope": "Rust focused test compile"
+    },
+    {
+      "resolved_by": "Used the rules recording timeline via --frame 1",
+      "result": "--checkpoint requires --game",
+      "scope": "Release desktop diagnostic"
+    }
+  ],
+  "publication": {
+    "c03_files_verified": 846,
+    "c03_tests_passed": 13,
+    "registry_tests_passed": 4,
+    "s02_verify": "passed"
+  },
+  "qualification": {
+    "a01_campaign": "open",
+    "deck_admission": "open",
+    "remaining": [
+      "Shared Snow-source mana provenance for {S} payments and spent-mana effects",
+      "Broader selected interactions, native applicability, and independent card/mechanic review",
+      "Live P03 human-session evidence and qualified deck admission",
+      "Full-roster matches, sideboarding, worker-count parity, and resume trace equivalence"
+    ],
+    "whole_card": "open"
+  },
+  "raw_archive_sha256": "721b520ac296f8ac5af850d4744a1e69daebf98738387c2c79acdad1892d754b",
+  "raw_files_sha256": {
+    "c03-before.log": "78190e6788e8d2c5d3a8a0065eed024aca5c24093d1f02193bf5397c91f8af6a",
+    "c03-copied-audit.log": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367",
+    "c03-final.log": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367",
+    "c03-tests.log": "95faabcbfae0f27648765a1a96dc0f367a61e9bb87f1271e903205efd89174cf",
+    "cargo.version": "14ab5dfd23578f447306a242015826f1669cdcb09ea7c3773c0aed7e33b803fc",
+    "clippy.log": "eca652e92cb113061e9ed1e334a7d1dd276a9bf55a1eb605572a57e83b4fe122",
+    "forge-first/TEST-forge.ai.simulation.MagicAiSnowCoveredMountainTest.xml": "cbb21fb324e3fce02f6ed2bbaf633fd65aaa4d5086be14500a9311924d4e00f3",
+    "forge-first/archive.sha256": "25c06766993ad5a11753b05240843c89f0f9869b8bafe4fa7708eaf320f3b67e",
+    "forge-first/build-lock.log": "7677db6f497764748270ad87964828ac737c1340e936c8cf9c1271c4263bea8f",
+    "forge-first/classes.sha256": "87be016829740c17860b2db1947af39e20c45ed2fcf90ee4fa63c4ae22807694",
+    "forge-first/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "forge-first/inputs.sha256": "82f0dc34a46b515dec66862fecd9e024581ece6d2644cde2e9f19955b6ab6f44",
+    "forge-first/java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+    "forge-first/maven.log": "94da4fecd73b801f509bf938c4809c1fce3abae53dc7044ffcb83a12cc5af7d4",
+    "forge-first/maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+    "forge-first/originals.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "forge-first/project-source.status": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "forge-first/project.revision": "890000759e7eb72b6c7c169a55d46064f9d0b4d15c28465b1dba1c3624a05ae0",
+    "forge-first/projection/fetch-One.json": "55fc654c376eb33582cbd40d0b6ce7ebfac34fc94140e72824e2583cf4b99a62",
+    "forge-first/projection/fetch-Two.json": "55fc654c376eb33582cbd40d0b6ce7ebfac34fc94140e72824e2583cf4b99a62",
+    "forge-first/projection/play-One.json": "55123f286f11f46d1008bae722d4f3786757084a65a086818b1ba45efff32d00",
+    "forge-first/projection/play-Two.json": "55123f286f11f46d1008bae722d4f3786757084a65a086818b1ba45efff32d00",
+    "forge-first/reference-inputs-check.log": "3dcf5832482704eacf98f91763a4a66dc49c6a9bdd318d75444b8523708a9e32",
+    "forge-first/reference-inputs.sha256": "3aedcc34dc511ee44d708a7d1bebb23de401be8f1c0666f96f71f01e0fbab9ab",
+    "forge-first/revision": "ed7ed56ecb0f1eb58338de7066fbc09f9c5e69398fedae3f8a569b41cfdb3586",
+    "format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "oracle-and-audit.json": "ec189944096aea68a24413eb5bd64058455158543286c877fdaae79bc79cf8f9",
+    "pinned-inputs.sha256": "d84c446fb6110141ea6e1d33baf94fa825f79657eddd45a5ce47374767390397",
+    "preservation.json": "421eb837bd1dc3c7a4e1a3c2e214b0779e00df187b5aaf3cc163578fa898b4c3",
+    "registry-after.json": "cd406fb73bc4b1ec1aea07cfa4a4b3d890010ac0a7b988c4ffe0b052bd6893ff",
+    "registry-before.json": "70bb30b777129a6d80f6e966980b024be460edd8d5dc7d58bbec84bdd5078e71",
+    "registry-tests.log": "65a1594302aa2e14b6ca6791962595168ad1b38e350e0416ee1826cd44be0658",
+    "regression-lock.log": "e03c05bd07ea48cafdd3675ae3f1d9bde4c75101e9ab51679fc4e536e4cbee62",
+    "regression.revision": "890000759e7eb72b6c7c169a55d46064f9d0b4d15c28465b1dba1c3624a05ae0",
+    "release-binaries.sha256": "dfaaac26add21c3400eb26e38796d802e0df6a8c4bbc6227169ee6d1a45220d7",
+    "release-build.log": "020022f4ae858d32cabe6894d77ba19b60af9861aff86b918f4e96b914620c77",
+    "release-lock.log": "a3a96355c15086cb2e3c87cfa21275e915705a7ffe4bc185efcaef5c10f41044",
+    "release-replay.log": "fa44fc1ba8d402ad86be94af62baaaa84c364c255e8aa445fdc7a5792f67bf1f",
+    "release-source.status": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-source.txt": "7704e0e9682778d5909844035380d30dc06f7ce7269839dffab17ec55399363b",
+    "release-view-one.json": "794396c430cf7a6c4044e727154b61462aacd290964607ac2ec517ae6adb6578",
+    "release-view-two.json": "5478d8f38a6dc6e6d39dd7f842c9672395a45673bc2106520e4ef5faeabfb6ed",
+    "rules-regressions.log": "6ce5312b6e87ec11305d22824202beef00cfd2554b82ec1ca64a94a26a334cce",
+    "runner-regressions.log": "741abe405e530ace48f752e9225c0fd011c0226d8cacd30c4d5c2960904e851f",
+    "rust-first.log": "ebf12d5043208eb831e5de37b5176e0351c0da70139fb99b275c6b897634f333",
+    "rust-second.log": "fac5a72bc1372c30a801326684549a758c29876f9ef75b9ee61ccacbf3713986",
+    "rust-second/Snow-Covered Mountain-human-One.json": "e1e16b12aae988a419e9d63c4bab253194da466522f0c1222454cf82556268ce",
+    "rust-second/Snow-Covered Mountain-human-Two.json": "e1e16b12aae988a419e9d63c4bab253194da466522f0c1222454cf82556268ce",
+    "rust-second/Snow-Covered Mountain-match.json": "a4d50a7fcbe9ddc274f0e6905a8337e8c04688231f46f5ed395ea4b566f9b260",
+    "rust-second/projection-fetch-One.json": "90a419f694c3650c77c242d3861623449982b83f46cedcb1e5acd4fc4d5bbf55",
+    "rust-second/projection-fetch-Two.json": "90a419f694c3650c77c242d3861623449982b83f46cedcb1e5acd4fc4d5bbf55",
+    "rust-second/projection-play-One.json": "a0ba6a3b85bf10b2651c9659539ffa153437f09f79d884dffa3fb3d96c88d14d",
+    "rust-second/projection-play-Two.json": "a0ba6a3b85bf10b2651c9659539ffa153437f09f79d884dffa3fb3d96c88d14d",
+    "rust-second/snow-Bloodstained Mire-One.json": "46aec7146095812ab7ae8ba1609594c9234a4e84f1876997c447de1888087781",
+    "rust-second/snow-Bloodstained Mire-Two.json": "c13b8028cf2664339cb552f9d762922500d980c7e8a4625c51c63996bb72bf0b",
+    "rust-second/snow-Flooded Strand-One.json": "7609cb1e69b5152bbe4a344605a563f75099c24abf0009ef970bf7554fedcaed",
+    "rust-second/snow-Flooded Strand-Two.json": "7a95e076f9fa34daf0092ba2d93ccb9f2d7138cb25f540a45e0654bc8a2e0705",
+    "rust-second/snow-play-One.json": "f7ae875a8bd4a5a9240c59601e723127b12e3cb092a1ff792abf132c6f628c1f",
+    "rust-second/snow-play-Two.json": "74203c1b400dd34dbc5d9d82397a9ad51a32f7dc3b7cb2a40d5cbd5248f3a6e5",
+    "rustc.version": "5ceb9590041aa7c7fac067f941fef4ba7b210666dd5d363a2fa298b490f3cd5e",
+    "s02-verify.log": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7",
+    "xmage-first/TEST-org.mage.test.cards.conditional.ManaWasSpentToCastTest.xml": "396bca3cbb6db0d921e445e262a6b93c0aabb819cc0724eaf57cd7bfb0dcf186",
+    "xmage-first/TEST-org.mage.test.cards.single.csp.RimescaleDragonTest.xml": "6d7dfd4bb0914dd50c338e4d5332abc7728b5f16129cf5b76347c7bea2b14205",
+    "xmage-first/TEST-org.mage.test.magicai.MagicAiSnowCoveredMountainTest.xml": "dccf1237396eebac755580465804ef717609c00283a3a73ce94a4f0e0503b006",
+    "xmage-first/archive.sha256": "868e6880a9fb247ca1cdb54bb920d4c5a96d94f2c238e27c3199a88a6a8503f6",
+    "xmage-first/build-lock.log": "7f76a7a1b4e219dea7451f0b6f5a58a363391fc112b04dddd67bafcc35e490e0",
+    "xmage-first/classes.sha256": "6c9aedef8adaadd98b82dc6ad35941eaecb20a2720de8d1fdd53b72a7677f6ec",
+    "xmage-first/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "xmage-first/inputs.sha256": "15a8bcfe0c40fb9af7147accd269c517f9fb5a3c6298bd4b6f211bf1d53a7861",
+    "xmage-first/java.version": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+    "xmage-first/maven.log": "b779e21913ec8d3a952a4f53fb13525d887eb96e9e219a578f8125623d61abc7",
+    "xmage-first/maven.version": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+    "xmage-first/originals.log": "1a54de64d4acce2367d408f4779eda93db5759fa77d5d4ae2dff47c2695b97ba",
+    "xmage-first/project-source.status": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "xmage-first/project.revision": "890000759e7eb72b6c7c169a55d46064f9d0b4d15c28465b1dba1c3624a05ae0",
+    "xmage-first/projection/fetch-One.json": "61da864ecee374aca6a51edae7f3c04520f5d00863fed119aff78f3c477ffc74",
+    "xmage-first/projection/fetch-Two.json": "61da864ecee374aca6a51edae7f3c04520f5d00863fed119aff78f3c477ffc74",
+    "xmage-first/projection/play-One.json": "690ab7ee12c9e5bb2d9d946f0f903cf08cb766345625afbbf23ed0a93d7ed2a7",
+    "xmage-first/projection/play-Two.json": "690ab7ee12c9e5bb2d9d946f0f903cf08cb766345625afbbf23ed0a93d7ed2a7",
+    "xmage-first/reference-inputs-check.log": "353301158a5a3217972d6874df69e8d9f7372297b1d3d94250d245cb01789d50",
+    "xmage-first/reference-inputs.sha256": "9bcf7736f28161c48aeab792e9472845711a169e300a9f62ec4783bdf1509f7e",
+    "xmage-first/revision": "ee91268f9199bf59c5d2ed9a267e63cd13d6c2327def4132e4d985d50a9b6628"
+  },
+  "release": {
+    "binary_sha256": {
+      "mtg-desktop": "831b57dac3191305d71d8953af4a876e9189c27b19dbc10fb1f28fc8cca556f3",
+      "mtg-desktop-worker": "5032fd58a501d5fff5650c98ee76ac97a8c6583edb19a22d151a97582f4a598e",
+      "mtg-runner": "2ce9b178ae691b4110cbe5080835d4bc90ef0b939aac377baaf6d1fc9d6f0fdd"
+    },
+    "diagnostic_perspectives_verified": [
+      "One",
+      "Two"
+    ],
+    "profile": "workspace release, default features",
+    "result": "passed",
+    "rules_replays_verified": 6
+  },
+  "rules_path": "data/rules/MagicCompRules-20261106.txt",
+  "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "rust": {
+    "clippy": "passed",
+    "development_match": {
+      "checkpoints_per_control_pair": 431,
+      "result": {
+        "draws": 0,
+        "games": 3,
+        "winner": "One",
+        "wins": [
+          2,
+          1
+        ]
+      },
+      "roles": [
+        "bot/bot",
+        "human/bot",
+        "bot/human"
+      ],
+      "schema": 1
+    },
+    "engine_source_hash": "b3336d1e5d15f791b7a3d2333a3fefec1eae5bb1090b6d23e0d27b09c7d5ea09",
+    "format": "passed",
+    "recordings_and_projections_reproduced_byte_for_byte": {
+      "Snow-Covered Mountain-human-One.json": "e1e16b12aae988a419e9d63c4bab253194da466522f0c1222454cf82556268ce",
+      "Snow-Covered Mountain-human-Two.json": "e1e16b12aae988a419e9d63c4bab253194da466522f0c1222454cf82556268ce",
+      "Snow-Covered Mountain-match.json": "a4d50a7fcbe9ddc274f0e6905a8337e8c04688231f46f5ed395ea4b566f9b260",
+      "projection-fetch-One.json": "90a419f694c3650c77c242d3861623449982b83f46cedcb1e5acd4fc4d5bbf55",
+      "projection-fetch-Two.json": "90a419f694c3650c77c242d3861623449982b83f46cedcb1e5acd4fc4d5bbf55",
+      "projection-play-One.json": "a0ba6a3b85bf10b2651c9659539ffa153437f09f79d884dffa3fb3d96c88d14d",
+      "projection-play-Two.json": "a0ba6a3b85bf10b2651c9659539ffa153437f09f79d884dffa3fb3d96c88d14d",
+      "snow-Bloodstained Mire-One.json": "46aec7146095812ab7ae8ba1609594c9234a4e84f1876997c447de1888087781",
+      "snow-Bloodstained Mire-Two.json": "c13b8028cf2664339cb552f9d762922500d980c7e8a4625c51c63996bb72bf0b",
+      "snow-Flooded Strand-One.json": "7609cb1e69b5152bbe4a344605a563f75099c24abf0009ef970bf7554fedcaed",
+      "snow-Flooded Strand-Two.json": "7a95e076f9fa34daf0092ba2d93ccb9f2d7138cb25f540a45e0654bc8a2e0705",
+      "snow-play-One.json": "f7ae875a8bd4a5a9240c59601e723127b12e3cb092a1ff792abf132c6f628c1f",
+      "snow-play-Two.json": "74203c1b400dd34dbc5d9d82397a9ad51a32f7dc3b7cb2a40d5cbd5248f3a6e5"
+    },
+    "rules_content_hash": "55b15af9baa2f52608a1633073fd055b5563887a7d843650679a71957d452fbc",
+    "rules_replay_schema": 60,
+    "test_counts": {
+      "rules-regressions.log": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 599
+      },
+      "runner-regressions.log": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 41
+      },
+      "rust-second.log": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      }
+    }
+  },
+  "scope": "Controlled implementation and ticket-local evidence",
+  "source_commit": "3e702ed7cf99cf9f778901968d61265cbfbe041c",
+  "source_tree": "31d10cd024aa3120817c2d89809abd4734940cda"
+}

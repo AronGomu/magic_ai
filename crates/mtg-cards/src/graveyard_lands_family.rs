@@ -1,4 +1,4 @@
-//! Graveyard, legendary and typed-land controlled definitions.
+//! Graveyard, legendary and land controlled definitions.
 use mtg_core::game::*;
 
 pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
@@ -242,6 +242,14 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         );
         defs.mark_legendary("Isamaru, Hound of Konda")
             .expect("Isamaru is a permanent");
+
+        let snow_mountain = "Snow-Covered Mountain";
+        defs.insert(
+            snow_mountain.into(),
+            Definition::BasicLand { mana: Mana::Red },
+        );
+        defs.mark_snow(snow_mountain)
+            .expect("registered Snow basic");
 
         use mtg_core::game::BasicLandType::*;
         for (name, types) in [
