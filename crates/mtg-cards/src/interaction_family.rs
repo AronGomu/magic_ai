@@ -10,6 +10,32 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         std::sync::OnceLock::new();
     FAMILY.get_or_init(|| {
         let mut defs = Definitions::default();
+        let fish = "Fish Token";
+        defs.insert(
+            fish.into(),
+            Definition::TokenCreature {
+                additional_types: Default::default(),
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                colors: [Color::Blue].into(),
+                subtypes: ["Fish".into()].into(),
+                keywords: Default::default(),
+                abilities: Default::default(),
+            },
+        );
+        defs.insert(
+            "Into the Flood Maw".into(),
+            Definition::GiftBounceSpell {
+                cost: ManaCost {
+                    required: [0, 1, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                tapped_token: fish.into(),
+            },
+        );
         defs.insert(
             "Spell Pierce".into(),
             Definition::TargetedSpell {

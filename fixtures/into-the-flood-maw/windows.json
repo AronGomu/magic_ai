@@ -1,0 +1,8 @@
+[
+  {"name":"decline-creature","target":"Grizzly Bears","gift":false},
+  {"name":"promise-noncreature","target":"Tormod's Crypt","gift":true},
+  {"name":"promise-creature","target":"Grizzly Bears","gift":true},
+  {"name":"fish-enters-before-bounce","target":"Essence Warden","gift":true},
+  {"name":"target-gone","target":"Grizzly Bears","gift":true,"response":"Lightning Bolt"},
+  {"name":"countered","target":"Tormod's Crypt","gift":true,"response":"Counterspell"}
+]

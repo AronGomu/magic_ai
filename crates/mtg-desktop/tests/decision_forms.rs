@@ -2885,3 +2885,205 @@ fn spell_pierce_forms_target_fund_and_resolve_the_two_mana_tax_in_both_seats() {
         }
     }
 }
+
+#[test]
+fn flood_maw_forms_choose_gift_before_target_and_fund_both_seats() {
+    use egui_kittest::kittest::NodeT;
+    use mtg_runner::session::Query;
+
+    type FundingForm = (FormState, Option<(Action, Vec<ManaUse>)>);
+    fn click(h: &mut Harness<'_, FundingForm>, role: Role, label: &str) {
+        h.get_by_role_and_label(role, label).click_accesskit();
+        h.run();
+    }
+    let preview = |h: &mut Harness<'_, FundingForm>, game: &Game<'_>, actor| {
+        let (state, funding) = h.state_mut();
+        let Some(Intent::Query(Query::ManaPayment { action, abilities })) = state.output.take()
+        else {
+            panic!("expected the form to query funding");
+        };
+        let prompt = game
+            .mana_payment_prompt(actor, &action, &abilities)
+            .unwrap();
+        state.prompt = Prompt::ManaPayment(prompt.clone());
+        state.form.reset_payment();
+        *funding = Some((*action, abilities));
+        h.run();
+        prompt
+    };
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    let blue = [0, 1, 0, 0, 0, 0];
+    for caster in [Player::One, Player::Two] {
+        let opponent = caster.opponent();
+        let recipient_label = if opponent == Player::One {
+            "Player 1"
+        } else {
+            "Player 2"
+        };
+        let promise_label = format!("Promise {recipient_label} a tapped Fish");
+        for gift in [false, true] {
+            let setup = Setup {
+                active: caster,
+                life: [20; 2],
+                objects: [
+                    ("Into the Flood Maw", caster, Zone::Hand),
+                    ("Island", caster, Zone::Battlefield),
+                    ("Grizzly Bears", opponent, Zone::Battlefield),
+                    ("Tormod's Crypt", opponent, Zone::Battlefield),
+                    ("Forest", opponent, Zone::Battlefield),
+                    ("Craw Wurm", caster, Zone::Battlefield),
+                    ("Ponder", opponent, Zone::Hand),
+                ]
+                .into_iter()
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .collect(),
+            };
+            let mut game = Game::with_turns(&defs, &setup).unwrap();
+            let mut h = Harness::builder()
+                .with_size([600.0, 850.0])
+                .with_context_setup(configure)
+                .build_ui_state(
+                    |ui, (state, funding): &mut FundingForm| {
+                        let intent = match (&state.prompt, funding) {
+                            (Prompt::ManaPayment(prompt), Some((action, uses))) => state
+                                .form
+                                .show_payment(ui, &state.frame, prompt, action, uses),
+                            _ => state.form.show_staged(ui, &state.frame, &state.prompt),
+                        };
+                        if intent.is_some() {
+                            state.output = intent;
+                        }
+                    },
+                    (
+                        FormState {
+                            form: Form::default(),
+                            frame: Frame {
+                                revision: 0,
+                                status: Status::Decision {
+                                    actor: caster,
+                                    control: Control::Human,
+                                },
+                                match_view: session.observe(caster).unwrap().match_view,
+                                game: Some(game.observe(caster)),
+                                prompt: None,
+                            },
+                            prompt: Prompt::Priority(
+                                game.priority_prompt_for_payment(caster, true).unwrap(),
+                            ),
+                            output: None,
+                        },
+                        None,
+                    ),
+                );
+            h.run();
+            click(&mut h, Role::Button, "Cast: Into the Flood Maw");
+            let Some(Intent::Query(Query::TargetedCast(card))) = h.state_mut().0.output.take()
+            else {
+                panic!("expected the targeted cast query");
+            };
+            assert_eq!(card, ObjectId(1));
+            h.state_mut().0.prompt =
+                Prompt::TargetedCast(game.cast_prompt_for_payment(caster, card, true).unwrap());
+            h.run();
+            assert!(
+                h.query_by_role_and_label(Role::RadioButton, "Grizzly Bears")
+                    .is_none()
+            );
+            assert!(h.query_by_label("Ponder").is_none());
+            click(&mut h, Role::RadioButton, "Decline gift");
+            assert!(
+                h.query_by_role_and_label(Role::RadioButton, "Tormod's Crypt")
+                    .is_none()
+            );
+            click(&mut h, Role::RadioButton, "Grizzly Bears");
+            if gift {
+                click(&mut h, Role::RadioButton, &promise_label);
+                assert!(
+                    h.get_by_role_and_label(Role::Button, "Continue to payment")
+                        .accesskit_node()
+                        .is_disabled()
+                );
+                for illegal in ["Craw Wurm", "Forest"] {
+                    assert!(
+                        h.query_by_role_and_label(Role::RadioButton, illegal)
+                            .is_none()
+                    );
+                }
+                click(&mut h, Role::RadioButton, "Tormod's Crypt");
+            }
+            let before = game.snapshot().clone();
+            click(&mut h, Role::Button, "Continue to payment");
+            assert_eq!(preview(&mut h, &game, caster).cost.required, blue);
+            if gift {
+                h.get_by_label(&format!("Gift promised to {recipient_label}"));
+            }
+            assert!(
+                h.get_by_role_and_label(Role::Button, "Confirm payment")
+                    .accesskit_node()
+                    .is_disabled()
+            );
+            click(&mut h, Role::Button, "Island (#2): Add Blue");
+            assert_eq!(preview(&mut h, &game, caster).available, blue);
+            assert_eq!(game.snapshot(), &before);
+
+            click(&mut h, Role::Button, "Confirm payment");
+            let Some(Intent::Submit(Response::Game(action))) = h.state_mut().0.output.take() else {
+                panic!("expected the funded cast");
+            };
+            let expected = if gift {
+                Action::CastWithGift {
+                    spell: card,
+                    recipient: opponent,
+                    target: Target::Object(ObjectId(4)),
+                    payment: CastPayment::Mana(blue),
+                }
+            } else {
+                Action::Cast {
+                    spell: card,
+                    target: Target::Object(ObjectId(3)),
+                    payment: blue,
+                }
+            };
+            assert_eq!(
+                action,
+                Action::PayWithManaAbilities {
+                    action: Box::new(expected),
+                    abilities: vec![ManaUse {
+                        source: ObjectId(2),
+                        mana: Mana::Blue
+                    }],
+                }
+            );
+            game.act(caster, &action).unwrap();
+            assert_eq!(game.observe(opponent).stack.len(), 1);
+            game.act(caster, &Action::Pass).unwrap();
+            game.act(opponent, &Action::Pass).unwrap();
+            let view = game.observe(opponent);
+            assert!(view.stack.is_empty());
+            assert_eq!(
+                view.state
+                    .public_objects
+                    .iter()
+                    .filter(|o| o.card == "Fish Token" && o.tapped && o.controller == opponent)
+                    .count(),
+                usize::from(gift)
+            );
+            assert!(view.state.own_hand.iter().any(|o| o.card
+                == if gift {
+                    "Tormod's Crypt"
+                } else {
+                    "Grizzly Bears"
+                }));
+        }
+    }
+}

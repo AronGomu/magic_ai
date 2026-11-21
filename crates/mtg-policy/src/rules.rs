@@ -2,8 +2,8 @@
 //! This is not the release generalist bot or a complete deck strategy.
 use crate::WorkBudget;
 use mtg_core::{
-    ObjectId,
-    game::{Action, CastPrompt, PriorityPrompt, Target, View},
+    ObjectId, Player,
+    game::{Action, CastPayment, CastPrompt, PriorityPrompt, Target, View},
 };
 use serde::{Deserialize, Serialize};
 
@@ -38,14 +38,17 @@ impl DamagePolicy {
         view: &View,
         prompt: &CastPrompt,
         budget: &mut WorkBudget,
-    ) -> Result<Target, String> {
+    ) -> Result<(Target, Option<Player>), String> {
         budget.spend(1)?;
         if view.state.actor != prompt.actor || view.state.priority != prompt.actor {
             return Err("prompt actor does not match observation/priority".into());
         }
+        // Decline the gift when a creature is already a legal target.
+        let gift = prompt.gift.as_ref().filter(|_| prompt.targets.is_empty());
+        let targets = gift.map_or(&prompt.targets, |gift| &gift.targets);
         let opponent = Target::Player(prompt.actor.opponent());
         let mut target = None;
-        for candidate in &prompt.targets {
+        for candidate in targets {
             budget.spend(1)?;
             if target.is_none() || *candidate == opponent {
                 target = Some(*candidate);
@@ -54,7 +57,9 @@ impl DamagePolicy {
                 break;
             }
         }
-        target.ok_or_else(|| "no legal target".into())
+        target
+            .map(|target| (target, gift.map(|gift| gift.recipient)))
+            .ok_or_else(|| "no legal target".into())
     }
 }
 impl RulesPolicy for DamagePolicy {
@@ -84,13 +89,12 @@ impl RulesPolicy for DamagePolicy {
         prompt: &CastPrompt,
         budget: &mut WorkBudget,
     ) -> Result<Action, String> {
-        let target = Self::target(view, prompt, budget)?;
-        if !prompt.mana_payable
+        let (target, recipient) = Self::target(view, prompt, budget)?;
+        let payment = if !prompt.mana_payable
             || matches!(
                 prompt.alternative,
                 Some(mtg_core::game::AlternativePrompt::WithoutManaCost)
-            )
-        {
+            ) {
             budget.spend(1)?;
             if prompt.phyrexian.is_some() {
                 budget.spend(if prompt.cost.has_hybrid() { 1024 } else { 18 })?;
@@ -98,43 +102,30 @@ impl RulesPolicy for DamagePolicy {
                     .cost
                     .minimum_life_payment(prompt.available, view.state.life[prompt.actor.index()])
                     .ok_or("unpayable Phyrexian cost")?;
-                return Ok(Action::CastPaid {
-                    spell: prompt.spell,
-                    target,
-                    payment: mtg_core::game::CastPayment::Phyrexian {
-                        life_symbols: paid.life_symbols,
-                        payment: paid.payment,
-                    },
-                });
-            }
-            let alternative = first_alternative_payment(
-                prompt
-                    .alternative
-                    .as_ref()
-                    .ok_or("no payable cast option")?,
-            )?;
-            if !prompt.alternative_mana.is_zero() {
-                return Ok(Action::CastPaid {
-                    spell: prompt.spell,
-                    target,
-                    payment: mtg_core::game::CastPayment::AlternativeAndMana {
+                CastPayment::Phyrexian {
+                    life_symbols: paid.life_symbols,
+                    payment: paid.payment,
+                }
+            } else {
+                let alternative = first_alternative_payment(
+                    prompt
+                        .alternative
+                        .as_ref()
+                        .ok_or("no payable cast option")?,
+                )?;
+                if prompt.alternative_mana.is_zero() {
+                    CastPayment::Alternative(alternative)
+                } else {
+                    CastPayment::AlternativeAndMana {
                         alternative,
                         payment: payment(&prompt.alternative_mana, prompt.available, budget)?,
-                    },
-                });
+                    }
+                }
             }
-            return Ok(Action::CastAlternative {
-                spell: prompt.spell,
-                target,
-                alternative,
-            });
-        }
-        let payment = payment(&prompt.cost, prompt.available, budget)?;
-        Ok(Action::Cast {
-            spell: prompt.spell,
-            target,
-            payment,
-        })
+        } else {
+            CastPayment::Mana(payment(&prompt.cost, prompt.available, budget)?)
+        };
+        Ok(prompt.targeted_action(target, recipient, payment))
     }
 }
 
@@ -366,6 +357,7 @@ mod tests {
         let defs = definitions();
         let game = Game::new(&defs, &setup("Mountain")).unwrap();
         let prompt = CastPrompt {
+            gift: None,
             adventure: None,
             phyrexian: None,
             alternative_mana: ManaCost::default(),

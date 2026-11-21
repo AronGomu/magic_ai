@@ -69,20 +69,20 @@ impl Action {
                         payment: Some(payment),
                     },
             } => payment,
-            Self::CastPaid { payment, .. } | Self::CastDividedDamage { payment, .. } => {
-                match payment {
-                    CastPayment::Mana(payment)
-                    | CastPayment::AlternativeAndMana { payment, .. }
-                    | CastPayment::Phyrexian { payment, .. } => payment,
-                    CastPayment::Alternative(alternative) => {
-                        *payment = CastPayment::AlternativeAndMana {
-                            alternative: alternative.clone(),
-                            payment: allocation,
-                        };
-                        return Some(self);
-                    }
+            Self::CastPaid { payment, .. }
+            | Self::CastWithGift { payment, .. }
+            | Self::CastDividedDamage { payment, .. } => match payment {
+                CastPayment::Mana(payment)
+                | CastPayment::AlternativeAndMana { payment, .. }
+                | CastPayment::Phyrexian { payment, .. } => payment,
+                CastPayment::Alternative(alternative) => {
+                    *payment = CastPayment::AlternativeAndMana {
+                        alternative: alternative.clone(),
+                        payment: allocation,
+                    };
+                    return Some(self);
                 }
-            }
+            },
             _ => return None,
         };
         *payment = allocation;
@@ -165,6 +165,7 @@ fn check_window(game: &Game<'_>, actor: Player, action: &Action) -> Result<(), E
     match action {
         Action::Cast { .. }
         | Action::CastPaid { .. }
+        | Action::CastWithGift { .. }
         | Action::CastAlternative { .. }
         | Action::CastCreature { .. }
         | Action::CastCreatureWithDelve { .. }

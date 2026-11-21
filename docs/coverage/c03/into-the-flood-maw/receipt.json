@@ -1,0 +1,314 @@
+{
+  "artifacts_sha256": {
+    "comparison.json": "f47af2d2ecd0ab14ff50fec91d70377743d9da468151bcff1fac2089b6468e5c",
+    "identity-a01.json": "f121a145e1a7b4c96a5a5d7654e29f40d803dc8e9aa32e0aaa417188917e293d",
+    "raw.tar.gz": "828e2f608f51c00e026aa826cd308cf4c92b34db94780fb1749473b272c5e4e3"
+  },
+  "base_commit": "50309586d75a909b5381c5f5d9426293ac5242b7",
+  "cargo_lock_sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+  "comparisons_matched": 24,
+  "fixture_sha256": "dfe9984ff35dac48c0be1a557b541f6a549e7ea8a340fb94b0aad827772aaa01",
+  "native": {
+    "forge": {
+      "cases": {
+        "forge.ai.MagicAiIntoTheFloodMawTest#floodMaw[{\"name\":\"countered\",\"target\":\"Tormod's Crypt\",\"gift\":true,\"response\":\"Counterspell\"}, 0](11)": "passed",
+        "forge.ai.MagicAiIntoTheFloodMawTest#floodMaw[{\"name\":\"countered\",\"target\":\"Tormod's Crypt\",\"gift\":true,\"response\":\"Counterspell\"}, 1](12)": "passed",
+        "forge.ai.MagicAiIntoTheFloodMawTest#floodMaw[{\"name\":\"decline-creature\",\"target\":\"Grizzly Bears\",\"gift\":false}, 0](1)": "passed",
+        "forge.ai.MagicAiIntoTheFloodMawTest#floodMaw[{\"name\":\"decline-creature\",\"target\":\"Grizzly Bears\",\"gift\":false}, 1](2)": "passed",
+        "forge.ai.MagicAiIntoTheFloodMawTest#floodMaw[{\"name\":\"fish-enters-before-bounce\",\"target\":\"Essence Warden\",\"gift\":true}, 0](7)": "passed",
+        "forge.ai.MagicAiIntoTheFloodMawTest#floodMaw[{\"name\":\"fish-enters-before-bounce\",\"target\":\"Essence Warden\",\"gift\":true}, 1](8)": "passed",
+        "forge.ai.MagicAiIntoTheFloodMawTest#floodMaw[{\"name\":\"promise-creature\",\"target\":\"Grizzly Bears\",\"gift\":true}, 0](5)": "passed",
+        "forge.ai.MagicAiIntoTheFloodMawTest#floodMaw[{\"name\":\"promise-creature\",\"target\":\"Grizzly Bears\",\"gift\":true}, 1](6)": "passed",
+        "forge.ai.MagicAiIntoTheFloodMawTest#floodMaw[{\"name\":\"promise-noncreature\",\"target\":\"Tormod's Crypt\",\"gift\":true}, 0](3)": "passed",
+        "forge.ai.MagicAiIntoTheFloodMawTest#floodMaw[{\"name\":\"promise-noncreature\",\"target\":\"Tormod's Crypt\",\"gift\":true}, 1](4)": "passed",
+        "forge.ai.MagicAiIntoTheFloodMawTest#floodMaw[{\"name\":\"target-gone\",\"target\":\"Grizzly Bears\",\"gift\":true,\"response\":\"Lightning Bolt\"}, 0](9)": "passed",
+        "forge.ai.MagicAiIntoTheFloodMawTest#floodMaw[{\"name\":\"target-gone\",\"target\":\"Grizzly Bears\",\"gift\":true,\"response\":\"Lightning Bolt\"}, 1](10)": "passed"
+      },
+      "checkout_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "compiled_adapter_sha256": {
+        "./MagicAiIntoTheFloodMawTest.class": "f8022885892341acf1474ddf5b1dd9f4d61b421c1b0f81625540f22e9af00d73"
+      },
+      "exit": 0,
+      "inputs_sha256": {
+        "adapter.java": "f9c7a0d2c9bef27e8d0a9d8e2a054f1b742247ac063931c5d2bbd81859445c5d",
+        "input.json": "dfe9984ff35dac48c0be1a557b541f6a549e7ea8a340fb94b0aad827772aaa01"
+      },
+      "java": "openjdk version \"27\" 2026-09-15",
+      "log_sha256": "7f4c439b6fa9c275eba53226018b5ae04d263de17fd8caedbcd33170654b503e",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "original_inventory_sha256": "0411f64627980570d299f914723cf6b4fb4d7897f98ef84263000622bd0f4611",
+      "passed_by_class": {
+        "forge.ai.MagicAiIntoTheFloodMawTest": 12
+      },
+      "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "pinned_source_files_sha256": {
+        "forge-game/src/main/java/forge/game/GameActionUtil.java": "2163b22a4780675a62cbbed91555500e2f46ac6356d2deb9abb35dd8b90113a4",
+        "forge-game/src/main/java/forge/game/ability/AbilityUtils.java": "423496c936555ea1a98e2213a52b139f9cc55b91d7193f49fe54a48f1624c4c9",
+        "forge-game/src/main/java/forge/game/ability/effects/TokenEffect.java": "f2852dad5ef263a9db167f29676f0804e8ace57bf458f0ebf065bf1db9b95ba0",
+        "forge-game/src/main/java/forge/game/cost/CostPromiseGift.java": "8ad4869cdfe6494ab5d07e988ab85de42731b017e685a20b688ade9d451c0997",
+        "forge-game/src/main/java/forge/game/zone/MagicStack.java": "6c870844ea744567acc952c79c9bb19deee114af3b125d68646ec0078300d5da",
+        "forge-gui/res/cardsfolder/c/counterspell.txt": "893b826ac94d6c73d4dd80c975ff6e2bbb0fd3d9a8f26fe08b050f7999bb2c0c",
+        "forge-gui/res/cardsfolder/e/essence_warden.txt": "68fca9a0ff5aec1dd633229cd1b9944a5d58ffd86d0353387eb42f23c9d8a732",
+        "forge-gui/res/cardsfolder/i/into_the_flood_maw.txt": "e8071f3f34e4e4109c80f14a9138ac2bb7da0b8dcd52f0b14d0260c586d26879",
+        "forge-gui/res/cardsfolder/l/lightning_bolt.txt": "330ba48b8090d1b2312f9404d71612cd3bbf49b960974b99ebf5c0804bb4711e",
+        "forge-gui/res/cardsfolder/t/tormods_crypt.txt": "c3aace5bb9f743e347e79c557d947cf13c56bcdf72fe63420f6eef714d5542c0",
+        "forge-gui/res/tokenscripts/u_1_1_fish.txt": "904eec1ae5cb671112b7e580e3173b7b0f18a869fac449a00fa2e80431b644c0"
+      },
+      "reports_sha256": {
+        "TEST-forge.ai.MagicAiIntoTheFloodMawTest.xml": "feed229e6dccad717ae16afffca8f22728303ef97a8afe5d1aa85e5b04bf7af8"
+      }
+    },
+    "xmage": {
+      "cases": {
+        "org.mage.test.cards.abilities.keywords.GiftTest#testGerbilGift": "passed",
+        "org.mage.test.cards.abilities.keywords.GiftTest#testGerbilNoGift": "passed",
+        "org.mage.test.cards.abilities.keywords.GiftTest#testGift": "passed",
+        "org.mage.test.cards.abilities.keywords.GiftTest#testGiftExtraTarget": "passed",
+        "org.mage.test.cards.abilities.keywords.GiftTest#testGiftToken": "passed",
+        "org.mage.test.cards.abilities.keywords.GiftTest#testLongRiversPull": "passed",
+        "org.mage.test.cards.abilities.keywords.GiftTest#testNoGift": "passed",
+        "org.mage.test.cards.abilities.keywords.GiftTest#testNoGiftExtraTarget": "passed",
+        "org.mage.test.cards.abilities.keywords.GiftTest#testNoGiftToken": "passed",
+        "org.mage.test.cards.abilities.keywords.GiftTest#testPermanentGift": "passed",
+        "org.mage.test.cards.abilities.keywords.GiftTest#testPermanentNoGift": "passed",
+        "org.mage.test.cards.abilities.keywords.GiftTest#test_CastWithConvoke_NotPromisedGift": "passed",
+        "org.mage.test.cards.abilities.keywords.GiftTest#test_CastWithConvoke_PromisedGift": "passed",
+        "org.mage.test.cards.abilities.keywords.GiftTest#test_Rollback_MustNotLostGift_ManaAbilityCanceledWhilePaying": "passed",
+        "org.mage.test.cards.abilities.keywords.GiftTest#test_Rollback_MustNotLostGift_ManaAbilityFailedWhilePaying": "passed",
+        "org.mage.test.cards.abilities.keywords.GiftTest#test_Rollback_MustNotLostGift_PermanentManaAbilityFailedWhilePaying": "passed",
+        "org.mage.test.magicai.MagicAiIntoTheFloodMawTest#floodMaw[countered, mirrored=false]": "passed",
+        "org.mage.test.magicai.MagicAiIntoTheFloodMawTest#floodMaw[countered, mirrored=true]": "passed",
+        "org.mage.test.magicai.MagicAiIntoTheFloodMawTest#floodMaw[decline-creature, mirrored=false]": "passed",
+        "org.mage.test.magicai.MagicAiIntoTheFloodMawTest#floodMaw[decline-creature, mirrored=true]": "passed",
+        "org.mage.test.magicai.MagicAiIntoTheFloodMawTest#floodMaw[fish-enters-before-bounce, mirrored=false]": "passed",
+        "org.mage.test.magicai.MagicAiIntoTheFloodMawTest#floodMaw[fish-enters-before-bounce, mirrored=true]": "passed",
+        "org.mage.test.magicai.MagicAiIntoTheFloodMawTest#floodMaw[promise-creature, mirrored=false]": "passed",
+        "org.mage.test.magicai.MagicAiIntoTheFloodMawTest#floodMaw[promise-creature, mirrored=true]": "passed",
+        "org.mage.test.magicai.MagicAiIntoTheFloodMawTest#floodMaw[promise-noncreature, mirrored=false]": "passed",
+        "org.mage.test.magicai.MagicAiIntoTheFloodMawTest#floodMaw[promise-noncreature, mirrored=true]": "passed",
+        "org.mage.test.magicai.MagicAiIntoTheFloodMawTest#floodMaw[target-gone, mirrored=false]": "passed",
+        "org.mage.test.magicai.MagicAiIntoTheFloodMawTest#floodMaw[target-gone, mirrored=true]": "passed"
+      },
+      "checkout_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "compiled_adapter_sha256": {
+        "./MagicAiIntoTheFloodMawTest$Observer.class": "56ccfcb0e3c5e753a70a83b4ecf60d800aa2d500769d1af8f8671c0a33c5046e",
+        "./MagicAiIntoTheFloodMawTest.class": "87ada27c69474cea5e7013dead4d2fe5913dea860df7239246ce89e2f886f2fb"
+      },
+      "exit": 0,
+      "inputs_sha256": {
+        "adapter.java": "f55f639b520d670e6e428ea028d3da80b78c4839b2f42a959e66eaa371ec1bd5",
+        "input.json": "dfe9984ff35dac48c0be1a557b541f6a549e7ea8a340fb94b0aad827772aaa01"
+      },
+      "java": "openjdk version \"27\" 2026-09-15",
+      "log_sha256": "ffccb3f95261d04d2c52ed046dfaccb566e6c278565b6186a36b97a0be8891ae",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "original_inventory_sha256": "655ff1ef8907d0092403828453244437c0602320dd3b6ffa7d22754e8b14f7bf",
+      "passed_by_class": {
+        "org.mage.test.cards.abilities.keywords.GiftTest": 16,
+        "org.mage.test.magicai.MagicAiIntoTheFloodMawTest": 12
+      },
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "pinned_source_files_sha256": {
+        "Mage.Sets/src/mage/cards/c/Counterspell.java": "05e1253b5a4615526cb35faf5ccb301b64bc277d4b6bccfa6e03cf2875116d99",
+        "Mage.Sets/src/mage/cards/e/EssenceWarden.java": "467afdb152628086358931b17d2402b6cf92dc5762e2d685540325f9f3a308b2",
+        "Mage.Sets/src/mage/cards/i/IntoTheFloodMaw.java": "3e03a1d99fbb704d55a31b9bd86b2b8df9c11d7fde6837248041efd3826d9085",
+        "Mage.Sets/src/mage/cards/l/LightningBolt.java": "95c838633c635c52a4f2ff67e68f77e8866f0ea6ae987463d85ab81dc5e9b05a",
+        "Mage.Sets/src/mage/cards/t/TormodsCrypt.java": "670b7edd334a74d23067afc46909222db4ed2c3b53c6ffffc5e80de94de53eaf",
+        "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/GiftTest.java": "8d223ebb0695fba665798bdafeb9a44db4bde179ada8f2f1ef1019f7cc9df234",
+        "Mage/src/main/java/mage/abilities/keyword/GiftAbility.java": "e69d165dd5fb0042cc0bb1c8d360a2529688d68726c886ef7ddf9ebc4a5dfbe4",
+        "Mage/src/main/java/mage/constants/GiftType.java": "0d0f7dc6e0fa94f5f11eef293d59604bc558bc6dff9de5bde8eda8d51ddde004",
+        "Mage/src/main/java/mage/game/permanent/token/FishNoAbilityToken.java": "0598de8f369665c2cb4293dd8b597db529a4c985cc766156b86e563038ffb541"
+      },
+      "reports_sha256": {
+        "TEST-org.mage.test.cards.abilities.keywords.GiftTest.xml": "e6b9cf0a1b6339252e2897a2ea568034e3ded625691fce7b264f366da318b030",
+        "TEST-org.mage.test.magicai.MagicAiIntoTheFloodMawTest.xml": "4744c2cc3acd8bad9451834b8bd3a0ed638253fa56fb34243af2e44598dd4509"
+      }
+    }
+  },
+  "preservation": {
+    "a01_generated_block_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+    "archived_runtime_inputs": 94,
+    "c03_generated_files": 846,
+    "frozen_source_bindings": 228,
+    "historical_p02b_catalogue": "verified by contracted_catalogues_preserve_accepted_p02b_bytes"
+  },
+  "qualification_granted": false,
+  "qualification_remaining": [
+    "Independent C03 whole-card review and full upstream applicability review.",
+    "Paired native counterparts for the authored Rust control, type-change, token replacement and copy fixtures.",
+    "Live desktop acceptance.",
+    "Reviewed production deck and sideboard plans.",
+    "A01 full-roster paired matches, worker-count parity, equivalent resume traces, and the R01/R02/B02 prerequisites."
+  ],
+  "retained_attempts": {
+    "clippy.log": "Boxed the optional Gift prompt to keep CastPrompt within the existing enum size budget.",
+    "desktop-initial.log": "Used an ordinary helper signature for the dynamic AccessKit gift label lifetime.",
+    "forge/adapter.log": "Fixed the response helper call in the authored adapter.",
+    "historical-final.log": "Linked additional Supplier fixture references from the historical verifier.",
+    "historical.log": "Linked read-only archived evidence referenced by the historical verifier.",
+    "xmage-retry/adapter.log": "Queued the target through addTarget so the native conditional target adjuster ran before selection.",
+    "xmage/adapter.log": "Used Java 8 types for the pinned test module."
+  },
+  "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "runtime_commit": "5e72a15580f765b6b9110070ad32f8de71e4880a",
+  "runtime_tree": "f92139bf1e1c69420fc63889419e63e4296f656e",
+  "rust": {
+    "build_profile_env": {
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0"
+    },
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "rust_replay": {
+    "both_seats": true,
+    "byte_identical_repeat": true,
+    "checkpoints": 192,
+    "cli_sha256": "87cea4d03551647ec62df83b67f5ae385e21f9dd8a6905fcb543ecf7d93d3943",
+    "cli_verified_controlled_catalogue_recordings": 16,
+    "engine_source_hash": [
+      "dd0460a8fb51b2b80c9d4b13c43394cc8c29f10f6d99eb75cc8e11f1b7357d56"
+    ],
+    "projections_sha256": {
+      "countered-One.json": "909f5870d682d4e58398b014042a62bab292e0fd4d4f1420bc3498c16e433ebb",
+      "countered-Two.json": "909f5870d682d4e58398b014042a62bab292e0fd4d4f1420bc3498c16e433ebb",
+      "decline-creature-One.json": "327d06aad230ce61ca7e759aa0236fa3415823018deff9cf02513276aef792a9",
+      "decline-creature-Two.json": "327d06aad230ce61ca7e759aa0236fa3415823018deff9cf02513276aef792a9",
+      "fish-enters-before-bounce-One.json": "aa431476b4db144e55b5a3f61c709277ebb99f7ba28fc498eb2dc45e844ea87a",
+      "fish-enters-before-bounce-Two.json": "aa431476b4db144e55b5a3f61c709277ebb99f7ba28fc498eb2dc45e844ea87a",
+      "promise-creature-One.json": "46ce60d589c58bbd10214bb58359d3a22a09c9d14636dda32223b6840b9f4241",
+      "promise-creature-Two.json": "46ce60d589c58bbd10214bb58359d3a22a09c9d14636dda32223b6840b9f4241",
+      "promise-noncreature-One.json": "8e0d4c8fbb4ca061904b124df0646b5d3650cbf3e807a9d98cefb2d6df28ebe5",
+      "promise-noncreature-Two.json": "8e0d4c8fbb4ca061904b124df0646b5d3650cbf3e807a9d98cefb2d6df28ebe5",
+      "target-gone-One.json": "2181da7502f0d15bcdec57c7de1f05df9e3cef8084851c8ba24ee0fc17bacf32",
+      "target-gone-Two.json": "2181da7502f0d15bcdec57c7de1f05df9e3cef8084851c8ba24ee0fc17bacf32"
+    },
+    "recordings_sha256": {
+      "countered-One.json": "722e29c086a83f068f107f81ba5e828f4abbfb4f0d6baaf33eaa93d8092b1029",
+      "countered-Two.json": "0acb3ac559abe340a58aa4a6d05b82fcd7fa317490b5d08f4582fe86814806ef",
+      "decline-creature-One.json": "0da621247dde05066c64f63cb7721323f864c037a82f819c8c293576fee92804",
+      "decline-creature-Two.json": "09b64dc12c288b0afd55dbb8364139f8cf6c51be87fb7465cbf5b55fb0fc9f9e",
+      "fish-enters-before-bounce-One.json": "620460bfa1709c1f185b85d07207ea2439e122d6cfb2379a43670496c823a402",
+      "fish-enters-before-bounce-Two.json": "603eef254e1d08238f94ccded3a393e4c33894ea7d8a18f7db2671062ae1fda9",
+      "flood-maw-bot-One-false.json": "bff6b7595e7aee7ef6231565b16a662f37d5526032b3fbeadcb2d0ed40a4466e",
+      "flood-maw-bot-One-true.json": "8a10b79e9d49244a8dfa3140aa987308ef09e6386bbadafbd0635b4af0600250",
+      "flood-maw-bot-Two-false.json": "757a2c80c704eb9a442196c033c5c87f294647ec7c2a3e66636785ee36cd32de",
+      "flood-maw-bot-Two-true.json": "ed2cdc714b30ffb4e6ee5bf730ab5fbe15040c9225df85cc76c1609423ab9682",
+      "flood-maw-card-copy-One.json": "9beff6df252a1bb1bbf1c2a25aac151f671d0c0ec0e6cd20dcc0a6775cd5e631",
+      "flood-maw-card-copy-Two.json": "db837fc3177567e018141e2ca9bb650747349c702057eff826211e4d14c657d6",
+      "flood-maw-control-One-false.json": "cf01c4dbe56b69d14350a0308012389512ba548b0fe0166cb8986927512a031a",
+      "flood-maw-control-One-true.json": "2baa0a81f77d0fd3934b4622d38b3d8ac81aaf3837831b5f396a4d63110f36ed",
+      "flood-maw-control-Two-false.json": "cefca806dc55d4f9257a7a58082b44473a65556a1b1483248eb9819c8c7f95ce",
+      "flood-maw-control-Two-true.json": "65a0924f56516a57bc9334da66fbdd9fa44362561c3e2fa08770302dd4d924bb",
+      "flood-maw-copy-One.json": "59ccab75045afd9ca5ca275b17a238ed813687c8a4e4fe97bb0053512cc68a01",
+      "flood-maw-copy-Two.json": "ec34ff9a504d5f30eea666e850bd3ecbfacedc543024971d068f7a5882b0953e",
+      "flood-maw-current-types-One.json": "0dd554d60572e365246e350f79863e8fad51e4833ec1ff566800f2fe7555bb5e",
+      "flood-maw-current-types-Two.json": "38a7f022332c19060b96d32233a30d1efcc2539cace468b7366d16c88a5986ff",
+      "flood-maw-replacement-One.json": "62432274ac5d4569ff29836f8973749532dfef89a339b815f6931412406d30bc",
+      "flood-maw-replacement-Two.json": "0b2a07174212ccabccaaeb31c446fe4940a78b99ad023967aa6baacfdc21a821",
+      "promise-creature-One.json": "70cf582fd7ce197ef041967ac5cfd0a456f8148348be0135743fea12b971dc70",
+      "promise-creature-Two.json": "9d60b35874f9c81e4fc85415222f651121d60db8399df9fde15ca295e40e15a6",
+      "promise-noncreature-One.json": "307a53e30810292cb9bf4755b9ff81a25217b5db2a4cb0a316b6783b72ca8665",
+      "promise-noncreature-Two.json": "cfd25378b17a94ffe75698bce8082c372b66b782f48c74089f18f60c9e54da83",
+      "target-gone-One.json": "7db3426063e1655b8f6f0eda47d988b2e7b41a298ee57b6edf87bf6e94dfccb7",
+      "target-gone-Two.json": "88fe4425d4671335c38f22d25f4674141808f76936502a0d63e86e6d827e0714"
+    }
+  },
+  "test_isolation": {
+    "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "desktop": "In-memory egui and harness-local AccessKit actions, without a window or native desktop endpoint",
+    "host_endpoints_unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "native": "Exclusive Git-common flock, pinned git archives, offline Maven cache, isolated JVM home and tmp, java.awt.headless=true"
+  },
+  "verification": {
+    "c03": {
+      "command": "python3 tools/generate_c03_backlog.py --verify",
+      "exit": 0,
+      "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+    },
+    "cli-build": {
+      "command": "cargo build --locked --offline -j 2 -p mtg-runner",
+      "exit": 0,
+      "log_sha256": "9ddcb7a97f3589835ba8f354c41d25b0a805bd5f85ddbccaff009e6f6dc7236c"
+    },
+    "clippy": {
+      "command": "cargo clippy --locked --offline -j 2 --workspace --lib --tests --features mtg-desktop/gui-tests -- -D warnings",
+      "exit": 0,
+      "log_sha256": "fcce12e8e9a3743502ec98eb1888a43a32489c10219b715f931aa40675ed5311"
+    },
+    "core": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-core -p mtg-cards -p mtg-policy -p mtg-replay",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "1ba6df9dce49c23c6b4dda74d4acc13faeeed282da2b0af39176056c7be5fa04",
+      "passed": 626
+    },
+    "desktop": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-desktop --features gui-tests --lib --test decision_forms --test replay",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 8,
+      "log_sha256": "2b608eda35ac102dd5f55a03c01f0a6873b613fa8d3952c85b5cfdbcd3f90294",
+      "passed": 59
+    },
+    "format": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen --audit-current RUN/frozen-current.json",
+      "exit": 0,
+      "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+    },
+    "historical": {
+      "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+      "exit": 0,
+      "log_sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb"
+    },
+    "python": {
+      "command": "PYTHONPATH=tools python3 -m unittest tools.test_coverage_index tools.test_c03_backlog tools.test_selected_pool_freeze tools.test_selected_pool_sources",
+      "exit": 0,
+      "log_sha256": "75a689dac12166d52d28e8eb750c1f07af83eb2fa85e367662cc07fea8bf83ff",
+      "passed": 38
+    },
+    "replay-cli": {
+      "command": "target/debug/mtg-runner rules-verify RECORDING",
+      "exit": 0,
+      "log_sha256": "3cdb3a11e1104e327ce28a49e201a25c4f41889074f3cc1f28c5c881a5ddf4fd"
+    },
+    "runner": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib --test mana --test m07_workflows --test m08_watchers --test m09_stack_copy --test m09_card_copy --test q02_cutter --test bowmasters --test devour --test gust --test supplier --test pashalik --test radiation --test mill_watchers --test decision_contract",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "8e64138ef0bb2c56a46c87a14335a9467d5ca7c9afde0ac52ed7a6d596f22137",
+      "passed": 211
+    },
+    "rust-windows": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib into_the_flood_maw",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "5557da9cdce170ff60c3186c921d51ab1652e19bb4cba18e83918fc8a5a7d7ac",
+      "passed": 8
+    },
+    "rust-windows-repeat": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib into_the_flood_maw",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "f91351a6698474427c835d2491fc161c1b690783d40a58f4f1a86ccbc88180fd",
+      "passed": 8
+    }
+  }
+}

@@ -126,6 +126,13 @@ main and sideboard definitions. Production admission and campaign
 qualification remain open.
 [Spell Pierce validation receipt](../../docs/coverage/c03/spell-pierce/REPORT.md)
 
+Into the Flood Maw supplies the final registry definition for one frozen
+Izzet Delver variant with a sideboard copy. From `50309586`, the registry
+covers 105 of 745 selected identities and 116 of 1,595 variants have every
+main-deck and sideboard definition. Deck admission and campaign qualification
+remain open.
+[Into the Flood Maw validation receipt](../../docs/coverage/c03/into-the-flood-maw/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen

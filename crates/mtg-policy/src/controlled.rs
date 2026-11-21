@@ -194,29 +194,16 @@ fn targeted_action(
     if funding != FundingMode::Announce {
         return DamagePolicy.cast(view, prompt, budget);
     }
-    let spell = prompt.spell;
-    let target = DamagePolicy::target(view, prompt, budget)?;
-    Ok(
-        match announce_cast_payment(
-            &prompt.cost,
-            prompt.available,
-            prompt.mana_payable,
-            prompt.phyrexian.as_ref(),
-            prompt.alternative.as_ref(),
-            budget,
-        )? {
-            CastPayment::Mana(payment) => Action::Cast {
-                spell,
-                target,
-                payment,
-            },
-            payment => Action::CastPaid {
-                spell,
-                target,
-                payment,
-            },
-        },
-    )
+    let (target, recipient) = DamagePolicy::target(view, prompt, budget)?;
+    let payment = announce_cast_payment(
+        &prompt.cost,
+        prompt.available,
+        prompt.mana_payable,
+        prompt.phyrexian.as_ref(),
+        prompt.alternative.as_ref(),
+        budget,
+    )?;
+    Ok(prompt.targeted_action(target, recipient, payment))
 }
 
 pub struct ControlledPolicy {
@@ -856,6 +843,10 @@ impl ControlledPolicy {
                                 timing: SpellTiming::Sorcery,
                                 ..
                             }
+                            | Definition::GiftBounceSpell {
+                                timing: SpellTiming::Sorcery,
+                                ..
+                            }
                             | Definition::TargetedStormSpell {
                                 timing: SpellTiming::Sorcery,
                                 ..
@@ -1182,7 +1173,7 @@ impl ControlledPolicy {
                     if filtered.targets.is_empty() {
                         vec![]
                     } else {
-                        vec![DamagePolicy::target(view, &filtered, budget)?]
+                        vec![DamagePolicy::target(view, &filtered, budget)?.0]
                     }
                 };
                 if !cast.target_count.allows(targets.len()) {
@@ -1382,7 +1373,7 @@ impl ControlledPolicy {
                             .iter()
                             .any(|s| *target == Target::Object(s.object) && s.controller == p.actor)
                 });
-                if filtered.targets.is_empty() {
+                if !filtered.has_targets() {
                     Action::Pass
                 } else {
                     let action = targeted_action(view, &filtered, funding, budget)?;
