@@ -62,7 +62,8 @@ public class MagicAiDampingSphereTest extends CardTestPlayerBase {
     private void tap(TestPlayer actor, String alias, String mana, String label) {
         activateManaAbility(1, MAIN, actor, alias + " {T}: Add " + mana);
         runCode(label, 1, MAIN, actor, (info, player, game) -> {
-            Permanent source = game.getPermanent(((TestPlayer) player).getAliasByName(alias));
+            TestPlayer controller = (TestPlayer) game.getPlayer(player.getId());
+            Permanent source = game.getPermanent(controller.getAliasByName(alias));
             assertNotNull(source);
             ManaPool pool = player.getManaPool();
             assertEquals(pool.count(), pool.getRed() + pool.getColorless());
@@ -93,6 +94,9 @@ public class MagicAiDampingSphereTest extends CardTestPlayerBase {
         for (int i = 0; i < copies; i++) addCard(Zone.BATTLEFIELD, i == 0 ? b : a, SPHERE);
         addCard(Zone.HAND, a, BOLT, 4);
 
+        // The two available effects have the same result. Strict scripting
+        // still requires a choice when XMage offers both.
+        if (copies == 2) setChoice(a, SPHERE);
         tap(a, "@tomb", "{C}{C}", "after_tomb");
         tap(a, "@ring", "{C}{C}", "after_artifact");
         tap(a, "@peak", "{R}", "after_mountain");
