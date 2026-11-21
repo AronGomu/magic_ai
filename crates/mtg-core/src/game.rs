@@ -235,6 +235,14 @@ pub enum Effect {
     },
     Counter,
     CounterNoncreatureAndExile,
+    /// Spell of this color required at announcement and again at resolution.
+    CounterSpellOfColor {
+        color: Color,
+    },
+    /// Colored permanent required at announcement and again at resolution.
+    DestroyPermanentOfColor {
+        color: Color,
+    },
     CounterIfColor {
         color: Color,
     },
@@ -2038,6 +2046,7 @@ impl<'a> Game<'a> {
                                     }
                                     Effect::DestroyArtifact
                                     | Effect::DestroyArtifactOrEnchantment
+                                    | Effect::DestroyPermanentOfColor { .. }
                                     | Effect::DestroyIfColor { .. }
                                     | Effect::DestroyCreatureByManaValue { .. } => {
                                         let Target::Object(id) = target else {
@@ -2170,10 +2179,9 @@ impl<'a> Game<'a> {
                                     Effect::Counter
                                     | Effect::CounterTriggeredOrColorless
                                     | Effect::CounterAbility
-                                    | Effect::CounterNoncreatureAndExile => {
-                                        counter_target(self.definitions, s, target, &effect)?;
-                                    }
-                                    Effect::CounterIfColor { .. } => {
+                                    | Effect::CounterNoncreatureAndExile
+                                    | Effect::CounterSpellOfColor { .. }
+                                    | Effect::CounterIfColor { .. } => {
                                         counter_target(self.definitions, s, target, &effect)?;
                                     }
                                 }
@@ -2404,9 +2412,16 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         }
         Effect::DestroyArtifactOrEnchantment => matches!(target, Target::Object(id)
             if destruction::artifact_or_enchantment(definitions, &s.state, id)),
-        // Blasts target any permanent; their color condition is checked only on resolution.
-        Effect::DestroyIfColor { .. } => {
-            matches!(target,Target::Object(id) if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield))
+        Effect::DestroyIfColor { .. } | Effect::DestroyPermanentOfColor { .. } => {
+            matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| {
+                o.zone == Zone::Battlefield
+                    && match effect {
+                        Effect::DestroyPermanentOfColor { color } => {
+                            continuous::colors(definitions, &s.state, id).contains(color)
+                        }
+                        _ => true,
+                    }
+            }))
         }
         Effect::CounterTriggeredOrColorless => {
             matches!(target, Target::Object(id) if s.stack.iter().any(|item| item.object == id && (item.kind.is_triggered_ability() || (!item.kind.is_ability() && s.state.objects.get(&id).is_some_and(|o| continuous::colors(definitions,&s.state,o.id).is_empty())))))
@@ -2418,8 +2433,18 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             matches!(target, Target::Object(id) if s.stack.iter().any(|spell| spell.object == id && !spell.kind.is_ability())
                 && s.state.objects.get(&id).is_some_and(|o| !continuous::types(definitions,&s.state,o.id).contains(&CardType::Creature)))
         }
-        Effect::Counter | Effect::CounterUnlessPay { .. } | Effect::CounterIfColor { .. } => {
-            matches!(target,Target::Object(id) if s.stack.iter().any(|spell|spell.object==id && !spell.kind.is_ability()))
+        Effect::Counter
+        | Effect::CounterUnlessPay { .. }
+        | Effect::CounterIfColor { .. }
+        | Effect::CounterSpellOfColor { .. } => {
+            matches!(target, Target::Object(id)
+            if s.stack.iter().any(|spell| spell.object == id && !spell.kind.is_ability())
+                && match effect {
+                    Effect::CounterSpellOfColor { color } => {
+                        continuous::colors(definitions, &s.state, id).contains(color)
+                    }
+                    _ => true,
+                })
         }
     }
 }

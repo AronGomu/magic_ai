@@ -43,6 +43,20 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             );
         }
         defs.insert(
+            "Red Elemental Blast".into(),
+            Definition::ModalSpell {
+                cost: ManaCost {
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                modes: vec![
+                    Effect::CounterSpellOfColor { color: Color::Blue },
+                    Effect::DestroyPermanentOfColor { color: Color::Blue },
+                ],
+            },
+        );
+        defs.insert(
             "Force of Will".into(),
             Definition::AlternativeInstant {
                 cost: ManaCost {
