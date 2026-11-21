@@ -301,9 +301,17 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 name.into(),
                 Definition::TypedLand {
                     types: types.into(),
+                    life_for_untapped: None,
                 },
             );
         }
+        defs.insert(
+            "Steam Vents".into(),
+            Definition::TypedLand {
+                types: [Island, Mountain].into(),
+                life_for_untapped: Some(2),
+            },
+        );
 
         for (name, types) in [
             ("Meticulous Archive", [Plains, Island]),

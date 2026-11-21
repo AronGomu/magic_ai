@@ -2896,6 +2896,7 @@ mod nonbasic_damage_tests {
                 "Dual Fixture".into(),
                 Definition::TypedLand {
                     types: [BasicLandType::Island, BasicLandType::Mountain].into(),
+                    life_for_untapped: None,
                 },
             ),
             (

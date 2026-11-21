@@ -49,6 +49,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Snow-Covered Mountain",
         "Spell Pierce",
         "Spirit of the Labyrinth",
+        "Steam Vents",
         "Submerge",
         "Tamiyo, Inquisitive Student",
         "Tamiyo, Seasoned Scholar",

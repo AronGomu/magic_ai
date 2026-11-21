@@ -508,6 +508,7 @@ fn type_dependencies_include_new_lands_and_disable_a_land_static_ability_before_
         "Old Causeway".into(),
         Definition::TypedLand {
             types: [Forest].into(),
+            life_for_untapped: None,
         },
     );
     defs.insert(

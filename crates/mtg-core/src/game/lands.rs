@@ -366,7 +366,7 @@ pub(super) fn matches_current(
 }
 pub(super) fn matches_types(def: &Definition, requested: &BTreeSet<BasicLandType>) -> bool {
     match def {
-        Definition::TypedLand { types } | Definition::TriggeredLand { types, .. } => {
+        Definition::TypedLand { types, .. } | Definition::TriggeredLand { types, .. } => {
             !types.is_disjoint(requested)
         }
         Definition::BasicLand { mana } => requested.iter().any(|t| t.mana() == *mana),
