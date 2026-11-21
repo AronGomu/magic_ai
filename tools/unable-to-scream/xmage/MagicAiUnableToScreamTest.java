@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import mage.ObjectColor;
 import mage.abilities.SpellAbility;
 import mage.abilities.keyword.FlyingAbility;
 import mage.abilities.keyword.LifelinkAbility;
@@ -15,6 +16,7 @@ import mage.constants.RangeOfInfluence;
 import mage.constants.SubType;
 import mage.constants.Zone;
 import mage.game.Game;
+import mage.game.permanent.Permanent;
 import mage.game.stack.Spell;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -59,7 +61,7 @@ public class MagicAiUnableToScreamTest extends CardTestPlayerBase {
 
     @Parameterized.Parameters(name = "{0}, mirrored={2}")
     public static List<Object[]> windows() throws Exception {
-        var input = new String(Files.readAllBytes(Paths.get(
+        String input = new String(Files.readAllBytes(Paths.get(
                 System.getProperty("magicai.unable-to-scream.input"))), StandardCharsets.UTF_8);
         List<Object[]> rows = new ArrayList<>();
         JsonParser.parseString(input).getAsJsonArray().forEach(entry -> {
@@ -102,19 +104,19 @@ public class MagicAiUnableToScreamTest extends CardTestPlayerBase {
     }
 
     private JsonObject board(Game game) {
-        var state = new JsonObject();
-        var subject = game.getPermanent(targetId);
+        JsonObject state = new JsonObject();
+        Permanent subject = game.getPermanent(targetId);
         if (subject == null) {
             assertNotEquals(targetStamp, game.getState().getZoneChangeCounter(targetId));
             state.add("subject", JsonNull.INSTANCE);
         } else {
             assertEquals(targetStamp, subject.getZoneChangeCounter(game));
-            var value = new JsonObject();
+            JsonObject value = new JsonObject();
             value.addProperty("artifact", subject.getCardType(game).contains(CardType.ARTIFACT));
             value.addProperty("creature", subject.getCardType(game).contains(CardType.CREATURE));
             value.addProperty("legendary", subject.isLegendary(game));
-            var colors = new ArrayList<String>();
-            var color = subject.getColor(game);
+            List<String> colors = new ArrayList<>();
+            ObjectColor color = subject.getColor(game);
             if (color.isWhite()) colors.add("White");
             if (color.isBlue()) colors.add("Blue");
             if (color.isBlack()) colors.add("Black");
@@ -128,7 +130,7 @@ public class MagicAiUnableToScreamTest extends CardTestPlayerBase {
             value.addProperty("lifelink", subject.hasAbility(LifelinkAbility.getInstance(), game));
             state.add("subject", value);
         }
-        var attached = game.getPermanent(auraId);
+        Permanent attached = game.getPermanent(auraId);
         if (attached == null) {
             state.add("attached_to", JsonNull.INSTANCE);
         } else {
@@ -155,10 +157,10 @@ public class MagicAiUnableToScreamTest extends CardTestPlayerBase {
     private void capture(Game game) {
         if (game.getTurnNum() != 1 || game.getTurnStepType() != MAIN) return;
         if (!result.has("initial")) {
-            var aura = inHand(game, AURA);
+            Card aura = inHand(game, AURA);
             auraId = aura.getId();
             handStamp = aura.getZoneChangeCounter(game);
-            var target = game.getBattlefield().getAllActivePermanents().stream()
+            Permanent target = game.getBattlefield().getAllActivePermanents().stream()
                     .filter(p -> targetName().equals(p.getName())).findFirst().orElseThrow(AssertionError::new);
             targetId = target.getId();
             targetStamp = target.getZoneChangeCounter(game);
@@ -186,8 +188,8 @@ public class MagicAiUnableToScreamTest extends CardTestPlayerBase {
             stackStamp = game.getState().getZoneChangeCounter(auraId);
             assertNotEquals(handStamp, stackStamp);
             assertEquals(targetId, top.getSpellAbility().getTargets().get(0).getFirstTarget());
-            var subject = game.getPermanent(targetId);
-            var announced = new JsonObject();
+            Permanent subject = game.getPermanent(targetId);
+            JsonObject announced = new JsonObject();
             announced.addProperty("target", subject.getName());
             announced.addProperty("controller", caster.getId().equals(subject.getControllerId()) ? "caster" : "opponent");
             announced.addProperty("mana_value", top.getManaValue());
