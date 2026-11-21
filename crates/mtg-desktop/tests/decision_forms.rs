@@ -974,3 +974,87 @@ fn meltdown_form_announces_x_before_funding_in_both_seats() {
         );
     }
 }
+
+#[test]
+fn fire_magic_form_announces_firaga_before_funding_in_both_seats() {
+    let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let spell = ObjectId(1);
+        let mut objects = vec![SetupObject {
+            card: "Fire Magic".into(),
+            owner: actor,
+            zone: Zone::Hand,
+        }];
+        objects.extend((0..6).map(|_| SetupObject {
+            card: "Mountain".into(),
+            owner: actor,
+            zone: Zone::Battlefield,
+        }));
+        let mut decisions: Vec<_> = (2..=7)
+            .map(|id| Decision {
+                actor,
+                action: Action::TapLand {
+                    source: ObjectId(id),
+                    mana: Mana::Red,
+                },
+            })
+            .collect();
+        decisions.push(Decision {
+            actor,
+            action: Action::CastTiered {
+                spell,
+                mode: 2,
+                payment: [0, 0, 0, 6, 0, 0],
+            },
+        });
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: format!("fire-magic-form-{actor:?}"),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "Fire Magic form v1".into(),
+                file: file!().into(),
+                method: "fire_magic_form_announces_firaga_before_funding_in_both_seats".into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects,
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions,
+            assertions: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            6,
+            |g, p| Prompt::TieredCast(g.tiered_prompt_for_payment(p, spell, true).unwrap()),
+            |h| {
+                assert!(h.state().output.is_none());
+                click(
+                    h,
+                    Role::RadioButton,
+                    "Firaga · {5} additional · 3 damage to each creature",
+                );
+                click(
+                    h,
+                    Role::RadioButton,
+                    "Fira · {2} additional · 2 damage to each creature",
+                );
+                click(
+                    h,
+                    Role::RadioButton,
+                    "Firaga · {5} additional · 3 damage to each creature",
+                );
+                click(h, Role::Button, "Continue to payment");
+            },
+            true,
+        );
+    }
+}
