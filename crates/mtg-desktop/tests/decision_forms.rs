@@ -125,6 +125,235 @@ fn click(h: &mut Harness<'_, FormState>, role: Role, label: &str) {
 }
 
 #[test]
+fn blue_elemental_blast_form_announces_and_funds_both_modes_in_both_seats() {
+    use mtg_runner::session::Query;
+
+    struct BlastFormState {
+        form: Form,
+        frame: Frame,
+        prompt: Prompt,
+        output: Option<Intent>,
+        funding: Option<(Action, Vec<ManaUse>)>,
+    }
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    for actor in [Player::One, Player::Two] {
+        for (mode, label, card) in [
+            (0, "Counter target Red spell", "Dragon's Rage Channeler"),
+            (1, "Destroy target Red permanent", "Goblin Piker"),
+        ] {
+            let opponent = actor.opponent();
+            let objects = [
+                ("Blue Elemental Blast", actor, Zone::Hand),
+                ("Island", actor, Zone::Battlefield),
+                ("Mountain", actor, Zone::Battlefield),
+                ("Goblin Piker", opponent, Zone::Battlefield),
+                ("Grizzly Bears", opponent, Zone::Battlefield),
+                ("Mountain", opponent, Zone::Battlefield),
+                ("Dragon's Rage Channeler", opponent, Zone::Hand),
+            ]
+            .into_iter()
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .collect();
+            let setup = Setup {
+                active: opponent,
+                life: [20; 2],
+                objects,
+            };
+            let mut game = Game::with_turns(&defs, &setup).unwrap();
+            game.act(
+                opponent,
+                &Action::PayWithManaAbilities {
+                    action: Box::new(Action::CastCreature {
+                        spell: ObjectId(7),
+                        payment: [0, 0, 0, 1, 0, 0],
+                    }),
+                    abilities: vec![ManaUse {
+                        source: ObjectId(6),
+                        mana: Mana::Red,
+                    }],
+                },
+            )
+            .unwrap();
+            game.act(opponent, &Action::Pass).unwrap();
+            let before = game.snapshot().clone();
+            let spell = ObjectId(1);
+            let target = Target::Object(if mode == 0 {
+                game.observe(actor).stack[0].object
+            } else {
+                ObjectId(4)
+            });
+            let frame = Frame {
+                revision: 0,
+                status: Status::Decision {
+                    actor,
+                    control: Control::Human,
+                },
+                match_view: session.observe(actor).unwrap().match_view,
+                game: Some(game.observe(actor)),
+                prompt: None,
+            };
+            let mut h = Harness::builder()
+                .with_size([600.0, 900.0])
+                .with_context_setup(configure)
+                .build_ui_state(
+                    |ui, state: &mut BlastFormState| {
+                        let intent = match (&state.prompt, &state.funding) {
+                            (Prompt::ManaPayment(prompt), Some((action, abilities))) => state
+                                .form
+                                .show_payment(ui, &state.frame, prompt, action, abilities),
+                            _ => state.form.show_staged(ui, &state.frame, &state.prompt),
+                        };
+                        if intent.is_some() {
+                            state.output = intent;
+                        }
+                    },
+                    BlastFormState {
+                        form: Form::default(),
+                        frame,
+                        prompt: Prompt::Priority(
+                            game.priority_prompt_for_payment(actor, true).unwrap(),
+                        ),
+                        output: None,
+                        funding: None,
+                    },
+                );
+            h.run();
+            let announcement = Action::CastMode {
+                spell,
+                mode,
+                target,
+                payment: [0; 6],
+            };
+            let staged = vec![ManaUse {
+                source: ObjectId(2),
+                mana: Mana::Blue,
+            }];
+            for (role, label, expected_query) in [
+                (
+                    Role::Button,
+                    "Choose mode: Blue Elemental Blast",
+                    Query::Modal(spell),
+                ),
+                (Role::Button, label, Query::ModeCast { spell, mode }),
+                (
+                    Role::Button,
+                    "Continue to payment",
+                    Query::ManaPayment {
+                        action: Box::new(announcement.clone()),
+                        abilities: vec![],
+                    },
+                ),
+                (
+                    Role::Button,
+                    "Mountain (#3): Add Red",
+                    Query::ManaPayment {
+                        action: Box::new(announcement.clone()),
+                        abilities: vec![ManaUse {
+                            source: ObjectId(3),
+                            mana: Mana::Red,
+                        }],
+                    },
+                ),
+                (
+                    Role::Button,
+                    "Undo last mana ability",
+                    Query::ManaPayment {
+                        action: Box::new(announcement.clone()),
+                        abilities: vec![],
+                    },
+                ),
+                (
+                    Role::Button,
+                    "Island (#2): Add Blue",
+                    Query::ManaPayment {
+                        action: Box::new(announcement.clone()),
+                        abilities: staged.clone(),
+                    },
+                ),
+            ] {
+                h.get_by_role_and_label(role, label).click_accesskit();
+                h.run();
+                let state = h.state_mut();
+                let Some(Intent::Query(query)) = state.output.take() else {
+                    panic!("expected query from {label}");
+                };
+                assert_eq!(query, expected_query);
+                state.prompt = match query {
+                    Query::Modal(spell) => {
+                        Prompt::Modal(game.modal_prompt_for_payment(actor, spell, true).unwrap())
+                    }
+                    Query::ModeCast { spell, mode } => Prompt::ModeCast {
+                        mode,
+                        cast: game
+                            .mode_cast_prompt_for_payment(actor, spell, mode, true)
+                            .unwrap(),
+                    },
+                    Query::ManaPayment { action, abilities } => {
+                        let prompt = game
+                            .mana_payment_prompt(actor, &action, &abilities)
+                            .unwrap();
+                        state.funding = Some((*action, abilities));
+                        Prompt::ManaPayment(prompt)
+                    }
+                    _ => unreachable!(),
+                };
+                state.form = Form::default();
+                h.run();
+                if matches!(h.state().prompt, Prompt::ModeCast { .. }) {
+                    assert!(
+                        h.query_by_role_and_label(Role::RadioButton, "Grizzly Bears")
+                            .is_none()
+                    );
+                    h.get_by_role_and_label(Role::RadioButton, card)
+                        .click_accesskit();
+                    h.run();
+                }
+                if matches!(label, "Continue to payment" | "Mountain (#3): Add Red") {
+                    h.get_by_role_and_label(Role::Button, "Confirm payment")
+                        .click_accesskit();
+                    h.run();
+                    assert!(h.state().output.is_none());
+                }
+            }
+            assert_eq!(game.snapshot(), &before);
+            h.get_by_role_and_label(Role::Button, "Confirm payment")
+                .click_accesskit();
+            h.run();
+            let Some(Intent::Submit(Response::Game(action))) = h.state_mut().output.take() else {
+                panic!("expected funded modal cast");
+            };
+            assert_eq!(
+                action,
+                Action::PayWithManaAbilities {
+                    action: Box::new(
+                        announcement
+                            .with_mana_allocation([0, 1, 0, 0, 0, 0])
+                            .unwrap()
+                    ),
+                    abilities: staged,
+                }
+            );
+            game.act(actor, &action).unwrap();
+            assert!(matches!(
+                game.observe(actor).stack.last().unwrap().kind,
+                SpellKind::Modal { mode: chosen, target: selected, .. }
+                    if (chosen, selected) == (mode, target)
+            ));
+        }
+    }
+}
+
+#[test]
 fn stormdrake_energy_form_submits_payment_or_sacrifice() {
     let _shutdown = mtg_desktop::worker_process::ShutdownGuard;
     let defs = mtg_cards::turn_scenario_definitions();

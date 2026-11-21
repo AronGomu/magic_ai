@@ -4,37 +4,56 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 engine=${1:?provide forge or xmage}
 out=$(realpath -m "${2:?provide a fresh output directory}")
+element=${3:-red}
+case "$element" in
+    red)
+        definition=r/red_elemental_blast
+        comparison=p/pyroblast
+        xmage_cards=(r/RedElementalBlast p/Pyroblast)
+        ;;
+    blue)
+        definition=b/blue_elemental_blast
+        comparison=h/hydroblast
+        xmage_cards=(b/BlueElementalBlast h/Hydroblast)
+        ;;
+    *) exit 2 ;;
+esac
+fixture="fixtures/$element-elemental-blast/windows.json"
 class=MagicAiRedElementalBlastTest
 case "$engine" in
     forge)
         module=forge-gui-desktop
         package=forge.ai.simulation
-        cards=(forge-gui/res/cardsfolder/{r/red_elemental_blast,p/pyroblast,p/painters_servant}.txt)
+        cards=(forge-gui/res/cardsfolder/{"$definition","$comparison",p/painters_servant}.txt)
         tests=':(glob)**/src/test/**'
         ;;
     xmage)
         module=Mage.Tests
         package=org.mage.test.magicai
-        cards=(Mage.Sets/src/mage/cards/{r/RedElementalBlast,p/Pyroblast,p/PaintersServant}.java)
+        cards=()
+        for card in "${xmage_cards[@]}" p/PaintersServant; do
+            cards+=("Mage.Sets/src/mage/cards/$card.java")
+        done
         tests=Mage.Tests
         ;;
     *) exit 2 ;;
 esac
 common=$(git rev-parse --path-format=absolute --git-common-dir)
-deps=${RED_ELEMENTAL_BLAST_REFERENCE_DEPS:-$(dirname "$common")/.tmp}
+deps=${ELEMENTAL_BLAST_REFERENCE_DEPS:-${RED_ELEMENTAL_BLAST_REFERENCE_DEPS:-$(dirname "$common")/.tmp}}
 reference="$deps/references/$engine"
 lock="$common/magic-ai-serial-build.lock"
 mkdir "$out"
 git rev-parse HEAD 'HEAD^{tree}' >"$out/project.revision"
 git status --porcelain --untracked-files=all -- Cargo.toml Cargo.lock crates data \
-    fixtures/red-elemental-blast tools/red-elemental-blast >"$out/project-source.status"
+    "$fixture" tools/red-elemental-blast >"$out/project-source.status"
 test ! -s "$out/project-source.status"
-cp fixtures/red-elemental-blast/windows.json "$out/input.json"
+cp "$fixture" "$out/input.json"
+printf '%s\n' "$element" >"$out/element"
 sha256sum "$0" "tools/red-elemental-blast/$engine/$class.java" "$out/input.json" >"$out/inputs.sha256"
 pin=$(python3 -c 'import json,sys; print(json.load(open("data/reference-engines.json"))[sys.argv[1]]["revision"])' "$engine")
 printf '%s\n' "$pin" >"$out/revision"
 status=0
-git -C "$reference" grep -inE 'Red[ _-]*Elemental[ _-]*Blast' "$pin" -- "$tests" >"$out/originals.log" || status=$?
+git -C "$reference" grep -inE "$element[ _-]*Elemental[ _-]*Blast" "$pin" -- "$tests" >"$out/originals.log" || status=$?
 if (( status > 1 )); then exit "$status"; fi
 
 exec 9>>"$lock"
@@ -72,7 +91,7 @@ status=0
     "$maven" -B -ntp -o "-Dmaven.repo.local=$scratch/m2" -pl "$module" -am \
         "-Dtest=$class" -Dsurefire.failIfNoSpecifiedTests=false \
         -Djava.awt.headless=true "-Duser.home=$scratch/java-home" "-Djava.io.tmpdir=$scratch/java-tmp" \
-        "-Dmagicai.blast.input=$out/input.json" "-Dmagicai.blast.output=$out/projection" test
+        "-Dmagicai.blast.element=$element" "-Dmagicai.blast.input=$out/input.json" "-Dmagicai.blast.output=$out/projection" test
 ) >"$out/adapter.log" 2>&1 || status=$?
 reports="$scratch/source/$module/target/surefire-reports"
 report="$reports/TEST-$package.$class.xml"

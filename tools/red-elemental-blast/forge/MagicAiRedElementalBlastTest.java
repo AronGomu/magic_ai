@@ -31,9 +31,14 @@ import static org.testng.Assert.*;
 
 public class MagicAiRedElementalBlastTest extends AITest {
     private static final Gson JSON = new Gson();
-    private static final String BLAST = "Red Elemental Blast";
+    private static final boolean BLUE_BLAST = "blue".equals(System.getProperty("magicai.blast.element"));
+    private static final String BLAST = BLUE_BLAST ? "Blue Elemental Blast" : "Red Elemental Blast";
+    private static final String LAND = BLUE_BLAST ? "Island" : "Mountain";
+    private static final String TARGET_COLOR = BLUE_BLAST ? "red" : "blue";
+    private static final String TARGET_COLOR_FIELD = "target_" + TARGET_COLOR;
     private static final String PAINTER = "Painter's Servant";
     private static final String TALENT = "Stormchaser's Talent";
+    private static final String CHANNELER = "Dragon's Rage Channeler";
 
     @DataProvider
     public Object[][] windows() throws Exception {
@@ -47,6 +52,10 @@ public class MagicAiRedElementalBlastTest extends AITest {
 
     private static boolean flag(JsonObject window, String key) {
         return window.has(key) && window.get(key).getAsBoolean();
+    }
+
+    private static boolean hasTargetColor(Card card) {
+        return BLUE_BLAST ? card.getColor().hasRed() : card.getColor().hasBlue();
     }
 
     private static void settle(Game game) {
@@ -106,8 +115,8 @@ public class MagicAiRedElementalBlastTest extends AITest {
                     assertEquals(source.getHostCard().getName(), PAINTER);
                     assertEquals(min, 1);
                     assertEquals(max, 1);
-                    assertTrue(options.hasBlue());
-                    return ColorSet.fromNames("blue");
+                    assertTrue(BLUE_BLAST ? options.hasRed() : options.hasBlue());
+                    return ColorSet.fromNames(TARGET_COLOR);
                 }
                 @Override public List<AbilitySub> chooseModeForAbility(SpellAbility source,
                         List<AbilitySub> possible, int min, int max, boolean repeat) {
@@ -124,9 +133,10 @@ public class MagicAiRedElementalBlastTest extends AITest {
             });
         }
         var hand = addCardToZone(blastName, caster, ZoneType.Hand);
-        var mountain = addCard("Mountain", caster);
+        var manaLand = addCard(LAND, caster);
         var target = addCardToZone(targetName, owner, counter ? ZoneType.Hand : ZoneType.Battlefield);
         if (counter && targetName.equals(TALENT)) addCard("Island", owner);
+        if (counter && targetName.equals(CHANNELER)) addCard("Mountain", owner);
         if (window.has("alternate_target")) addCard(window.get("alternate_target").getAsString(), owner);
         addCardToZone("Plains", caster, ZoneType.Library);
         addCardToZone("Plains", opponent, ZoneType.Library);
@@ -141,13 +151,18 @@ public class MagicAiRedElementalBlastTest extends AITest {
             swords = addCardToZone("Swords to Plowshares", opponent, ZoneType.Hand);
             addCard("Plains", opponent);
         }
+        Card counterspell = null;
+        if (flag(window, "counterspell")) {
+            counterspell = addCardToZone("Counterspell", opponent, ZoneType.Hand);
+            addCards("Island", 2, opponent);
+        }
         settle(game);
         if (painter != null) {
             cast(game, opponent, painter, spell -> {});
             resolve(game);
             painter = game.getCardState(painter);
             assertTrue(painter.isInZone(ZoneType.Battlefield));
-            assertTrue(painter.getColor().hasBlue());
+            assertTrue(hasTargetColor(painter));
         }
         var stackTarget = counter ? cast(game, owner, target, spell -> {}) : null;
         var selectedCard = counter ? stackTarget.getHostCard() : target;
@@ -197,7 +212,7 @@ public class MagicAiRedElementalBlastTest extends AITest {
             var cast = new JsonObject();
             cast.addProperty("mode", chosenMode[0]);
             cast.addProperty("target", selectedCard.getName());
-            cast.addProperty("target_blue", selectedCard.getColor().hasBlue());
+            cast.addProperty(TARGET_COLOR_FIELD, hasTargetColor(selectedCard));
             cast.addProperty("mana_paid", stackBlast.getPayingMana().size());
             cast.addProperty("stack_size", game.getStack().size());
             result.add("cast", cast);
@@ -210,16 +225,24 @@ public class MagicAiRedElementalBlastTest extends AITest {
                 resolve(game);
                 assertTrue(game.getCardState(exileTarget).isInZone(ZoneType.Exile));
             }
+            if (counterspell != null) {
+                cast(game, opponent, counterspell, ability -> {
+                    assertTrue(ability.canTarget(selected));
+                    ability.getTargets().add(selected);
+                });
+                resolve(game);
+                assertTrue(game.getCardState(selectedCard).isInZone(ZoneType.Graveyard));
+            }
             assertSame(game.getStack().peekAbility(), stackBlast);
             var current = game.getCardState(selectedCard);
             boolean present = current.isInZone(counter ? ZoneType.Stack : ZoneType.Battlefield)
                     && current.getGameTimestamp() == targetStamp;
-            boolean blue = present && current.getColor().hasBlue();
+            boolean targetHasColor = present && hasTargetColor(current);
             assertEquals(stackBlast.getSubAbility().canTarget(selected, true),
-                    present && (!blastName.equals(BLAST) || blue));
+                    present && (!blastName.equals(BLAST) || targetHasColor));
             var beforeResolution = new JsonObject();
             beforeResolution.addProperty("target_present", present);
-            beforeResolution.addProperty("target_blue", blue);
+            beforeResolution.addProperty(TARGET_COLOR_FIELD, targetHasColor);
             beforeResolution.addProperty("stack_size", game.getStack().size());
             result.add("before_resolution", beforeResolution);
             resolve(game);
@@ -232,7 +255,7 @@ public class MagicAiRedElementalBlastTest extends AITest {
         assertTrue(finalTarget.isInZone(ZoneType.valueOf(window.get("final_zone").getAsString())));
         assertEquals(finalTarget.getGameTimestamp() == targetStamp,
                 !counter && finalTarget.isInZone(ZoneType.Battlefield));
-        assertEquals(mountain.isTapped(), !blocked);
+        assertEquals(manaLand.isTapped(), !blocked);
         result.add("final", board(game, caster, opponent));
         var name = window.get("name").getAsString() + (seat == 0 ? "-One.json" : "-Two.json");
         Files.writeString(Path.of(System.getProperty("magicai.blast.output"), name), JSON.toJson(result));

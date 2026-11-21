@@ -1,0 +1,19 @@
+[
+  {"name": "counter-red", "mode": 0, "target": "Dragon's Rage Channeler", "final_zone": "Graveyard"},
+  {"name": "destroy-red", "mode": 1, "target": "Goblin Piker", "alternate_target": "Stormchaser's Talent", "final_zone": "Graveyard"},
+  {"name": "counter-own-red", "mode": 0, "target": "Dragon's Rage Channeler", "own_target": true, "final_zone": "Graveyard"},
+  {"name": "destroy-own-red", "mode": 1, "target": "Goblin Piker", "own_target": true, "final_zone": "Graveyard"},
+  {"name": "counter-no-red", "mode": 0, "target": "Mishra's Bauble", "blocked": true, "final_zone": "Battlefield"},
+  {"name": "destroy-no-red", "mode": 1, "target": "Stormchaser's Talent", "blocked": true, "final_zone": "Battlefield"},
+  {"name": "hydro-counter-nonred", "card": "Hydroblast", "mode": 0, "target": "Mishra's Bauble", "final_zone": "Battlefield"},
+  {"name": "hydro-destroy-nonred", "card": "Hydroblast", "mode": 1, "target": "Stormchaser's Talent", "final_zone": "Battlefield"},
+  {"name": "counter-with-painter", "mode": 0, "target": "Mishra's Bauble", "painter": true, "final_zone": "Graveyard"},
+  {"name": "destroy-with-painter", "mode": 1, "target": "Forest", "painter": true, "final_zone": "Graveyard"},
+  {"name": "destroy-multicolor", "mode": 1, "target": "Stormchaser's Talent", "painter": true, "final_zone": "Graveyard"},
+  {"name": "counter-loses-red", "mode": 0, "target": "Mishra's Bauble", "painter": true, "exile": "Painter's Servant", "final_zone": "Battlefield"},
+  {"name": "destroy-loses-red", "mode": 1, "target": "Stormchaser's Talent", "painter": true, "exile": "Painter's Servant", "final_zone": "Battlefield"},
+  {"name": "hydro-counter-loses-red", "card": "Hydroblast", "mode": 0, "target": "Mishra's Bauble", "painter": true, "exile": "Painter's Servant", "final_zone": "Battlefield"},
+  {"name": "hydro-destroy-loses-red", "card": "Hydroblast", "mode": 1, "target": "Stormchaser's Talent", "painter": true, "exile": "Painter's Servant", "final_zone": "Battlefield"},
+  {"name": "counter-target-leaves", "mode": 0, "target": "Dragon's Rage Channeler", "counterspell": true, "final_zone": "Graveyard"},
+  {"name": "destroy-target-leaves", "mode": 1, "target": "Goblin Piker", "exile": "Goblin Piker", "alternate_target": "Pashalik Mons", "final_zone": "Exile"}
+]

@@ -1,16 +1,48 @@
-//! Red Elemental Blast through the ordinary Session and its replay boundary.
+//! Elemental Blasts through the ordinary Session and its replay boundary.
 use super::*;
+use mtg_core::game::continuous::{Selection, StaticEffect};
 use serde_json::{Value, json};
 use std::{collections::BTreeSet, path::Path};
 
-const BLAST: &str = "Red Elemental Blast";
 const PAINTER: &str = "Painter's Servant";
 const SWORDS: &str = "Swords to Plowshares";
 const TALENT: &str = "Stormchaser's Talent";
+const CHANNELER: &str = "Dragon's Rage Channeler";
+const COUNTERSPELL: &str = "Counterspell";
 const SEATS: [Player; 2] = [Player::One, Player::Two];
 const BLUE: [u16; 6] = [0, 1, 0, 0, 0, 0];
 const WHITE: [u16; 6] = [1, 0, 0, 0, 0, 0];
 const TWO_WHITE: [u16; 6] = [2, 0, 0, 0, 0, 0];
+const TWO_BLUE: [u16; 6] = [0, 2, 0, 0, 0, 0];
+
+struct Blast {
+    card: &'static str,
+    land: &'static str,
+    mana: Mana,
+    color: Color,
+    target_color: Color,
+    target_color_field: &'static str,
+    evidence_env: &'static str,
+}
+
+const RED_BLAST: Blast = Blast {
+    card: "Red Elemental Blast",
+    land: "Mountain",
+    mana: Mana::Red,
+    color: Color::Red,
+    target_color: Color::Blue,
+    target_color_field: "target_blue",
+    evidence_env: "RED_ELEMENTAL_BLAST",
+};
+const BLUE_BLAST: Blast = Blast {
+    card: "Blue Elemental Blast",
+    land: "Island",
+    mana: Mana::Blue,
+    color: Color::Blue,
+    target_color: Color::Red,
+    target_color_field: "target_red",
+    evidence_env: "BLUE_ELEMENTAL_BLAST",
+};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -26,15 +58,10 @@ struct Window {
     own_target: bool,
     #[serde(default)]
     painter: bool,
+    #[serde(default)]
+    counterspell: bool,
     exile: Option<String>,
     alternate_target: Option<String>,
-}
-
-fn windows() -> Vec<Window> {
-    serde_json::from_str(include_str!(
-        "../../../../fixtures/red-elemental-blast/windows.json"
-    ))
-    .unwrap()
 }
 
 fn export(variable: &str, name: &str, bytes: &[u8]) {
@@ -67,7 +94,7 @@ fn public_state(view: &View, caster: Player) -> Value {
     })
 }
 
-fn record(g: &Fixture<'_>, name: &str, cast_blast: bool) {
+fn record(g: &Fixture<'_>, family: &Blast, name: &str, cast_blast: bool) {
     let active = g.0.game.as_ref().unwrap();
     let defs = g.0.definitions;
     let recording = active.log.finish_prepared(&active.game, defs).unwrap();
@@ -119,15 +146,15 @@ fn record(g: &Fixture<'_>, name: &str, cast_blast: bool) {
         *mode = 1 - *mode;
         assert!(rules::verify(&tampered, defs).is_err());
     }
-    export("RED_ELEMENTAL_BLAST_RECORDINGS", name, &bytes);
+    export(&format!("{}_RECORDINGS", family.evidence_env), name, &bytes);
 }
 
-fn run_window(defs: &Definitions, window: &Window, caster: Player, bot: bool) {
+fn run_window(defs: &Definitions, family: &Blast, window: &Window, caster: Player, bot: bool) {
     let opponent = caster.opponent();
     let owner = if window.own_target { caster } else { opponent };
     let mode = window.mode;
     let counter = mode == 0;
-    let blast = window.card.as_deref().unwrap_or(BLAST);
+    let blast = window.card.as_deref().unwrap_or(family.card);
     let name = format!(
         "{}{}-{caster:?}",
         if bot { "bot-" } else { "" },
@@ -139,13 +166,17 @@ fn run_window(defs: &Definitions, window: &Window, caster: Player, bot: bool) {
         Id(objects.len() as u64)
     };
     let spell = add(blast, caster, Hand);
-    let mountain = add("Mountain", caster, Battlefield);
+    let mana_land = add(family.land, caster, Battlefield);
     let target = add(
         &window.target,
         owner,
         if counter { Hand } else { Battlefield },
     );
-    let island = (counter && window.target == TALENT).then(|| add("Island", owner, Battlefield));
+    let target_funding = match (counter, window.target.as_str()) {
+        (true, TALENT) => Some(use_mana(add("Island", owner, Battlefield).0, Mana::Blue)),
+        (true, CHANNELER) => Some(use_mana(add("Mountain", owner, Battlefield).0, Mana::Red)),
+        _ => None,
+    };
     let painter = window.painter.then(|| {
         let painter = add(PAINTER, opponent, Hand);
         let plains = [
@@ -158,6 +189,14 @@ fn run_window(defs: &Definitions, window: &Window, caster: Player, bot: bool) {
         let swords = add(SWORDS, opponent, Hand);
         let plains = add("Plains", opponent, Battlefield);
         (swords, plains)
+    });
+    let counterspell = window.counterspell.then(|| {
+        let spell = add(COUNTERSPELL, opponent, Hand);
+        let sources = [
+            add("Island", opponent, Battlefield),
+            add("Island", opponent, Battlefield),
+        ];
+        (spell, sources)
     });
     let alternate_target = window
         .alternate_target
@@ -174,7 +213,7 @@ fn run_window(defs: &Definitions, window: &Window, caster: Player, bot: bool) {
         objects,
         rules::Source {
             engine: "project-original".into(),
-            revision: "C03 Red Elemental Blast windows v1".into(),
+            revision: format!("C03 {} windows v1", family.card),
             file: file!().into(),
             method: name.clone(),
             license: "project".into(),
@@ -200,14 +239,27 @@ fn run_window(defs: &Definitions, window: &Window, caster: Player, bot: bool) {
             .id
     });
     let target = if counter {
-        let action = Action::CastSpell {
-            spell: target,
-            payment: if island.is_some() { BLUE } else { [0; 6] },
-        };
-        if let Some(island) = island {
-            g.act(staged(action, vec![use_mana(island.0, Mana::Blue)]));
-        } else {
-            g.act(action);
+        match target_funding {
+            Some(source) => {
+                let mut payment = [0; 6];
+                payment[source.mana.index()] = 1;
+                let action = if window.target == CHANNELER {
+                    Action::CastCreature {
+                        spell: target,
+                        payment,
+                    }
+                } else {
+                    Action::CastSpell {
+                        spell: target,
+                        payment,
+                    }
+                };
+                g.act(staged(action, vec![source]));
+            }
+            None => g.act(Action::CastSpell {
+                spell: target,
+                payment: [0; 6],
+            }),
         }
         g.top(caster)
     } else {
@@ -249,24 +301,28 @@ fn run_window(defs: &Definitions, window: &Window, caster: Player, bot: bool) {
         view.characteristics[&spell].types,
         [CardType::Instant].into()
     );
-    let mut colors = BTreeSet::from([Color::Red]);
+    let mut colors = BTreeSet::from([family.color]);
     if window.painter {
-        colors.insert(Color::Blue);
+        colors.insert(family.target_color);
     }
     assert_eq!(view.characteristics[&spell].colors, colors);
     assert_no_private_id(&g.view(opponent), spell);
     assert_no_private_id(&view, hidden);
-    let is_blue = |view: &View| {
+    let has_color = |view: &View| {
         view.characteristics
             .get(&target)
-            .is_some_and(|c| c.colors.contains(&Color::Blue))
+            .is_some_and(|c| c.colors.contains(&family.target_color))
     };
-    assert_eq!(
-        is_blue(&view),
-        window.painter || window.target == TALENT || window.target == "Gilded Drake"
-    );
+    let printed_color_matches = match family.target_color {
+        Color::Blue => matches!(window.target.as_str(), TALENT | "Gilded Drake"),
+        Color::Red => matches!(window.target.as_str(), CHANNELER | "Goblin Piker"),
+        _ => unreachable!(),
+    };
+    assert_eq!(has_color(&view), window.painter || printed_color_matches);
+    let mut payment = [0; 6];
+    payment[family.mana.index()] = 1;
     let cost = ManaCost {
-        required: RED,
+        required: payment,
         ..Default::default()
     };
     let candidates = [0, 1].map(|mode| {
@@ -290,6 +346,14 @@ fn run_window(defs: &Definitions, window: &Window, caster: Player, bot: bool) {
         !window.blocked
     );
     assert!(!candidates[1 - mode].contains(&Target::Object(target)));
+    if let Some(other) = alternate_target {
+        assert_eq!(
+            candidates[1].contains(&Target::Object(other)),
+            view.characteristics[&other]
+                .colors
+                .contains(&family.target_color)
+        );
+    }
     let targets = candidates.map(|group| {
         let mut names: Vec<_> = group
             .iter()
@@ -317,7 +381,7 @@ fn run_window(defs: &Definitions, window: &Window, caster: Player, bot: bool) {
         payment,
     };
     let announced = announce(mode, Target::Object(target), [0; 6]);
-    let uses = vec![use_mana(mountain.0, Mana::Red)];
+    let uses = vec![use_mana(mana_land.0, family.mana)];
     let fund = |g: &Fixture<'_>, action: Action, abilities| {
         g.0.query_for_payment(
             revision,
@@ -329,11 +393,20 @@ fn run_window(defs: &Definitions, window: &Window, caster: Player, bot: bool) {
             true,
         )
     };
-    for invalid in [
-        announce(1 - mode, Target::Object(target), RED),
-        announce(mode, Target::Player(opponent), RED),
-        announce(mode, Target::Object(hidden), RED),
-    ] {
+    let mut invalid_targets = vec![
+        announce(1 - mode, Target::Object(target), payment),
+        announce(mode, Target::Player(opponent), payment),
+        announce(mode, Target::Object(hidden), payment),
+    ];
+    if !counter
+        && let Some(other) = alternate_target
+        && !view.characteristics[&other]
+            .colors
+            .contains(&family.target_color)
+    {
+        invalid_targets.push(announce(mode, Target::Object(other), payment));
+    }
+    for invalid in invalid_targets {
         assert_eq!(
             fund(&g, invalid.clone(), uses.clone()),
             Err(Error::Target.to_string())
@@ -348,13 +421,13 @@ fn run_window(defs: &Definitions, window: &Window, caster: Player, bot: bool) {
         g.reject(
             caster,
             revision,
-            staged(announce(mode, Target::Object(target), RED), uses),
+            staged(announce(mode, Target::Object(target), payment), uses),
         );
         if bot {
             g.bot(&Action::Pass);
         }
     } else {
-        for (abilities, available) in [(vec![], [0; 6]), (uses.clone(), RED)] {
+        for (abilities, available) in [(vec![], [0; 6]), (uses.clone(), payment)] {
             let Prompt::ManaPayment(prompt) = fund(&g, announced.clone(), abilities).unwrap()
             else {
                 panic!("expected payment after a legal announcement");
@@ -367,11 +440,20 @@ fn run_window(defs: &Definitions, window: &Window, caster: Player, bot: bool) {
         assert_eq!(g.0.inspect().unwrap(), before);
         assert_eq!(g.game().snapshot(), &snapshot);
         let action = staged(
-            announced.clone().with_mana_allocation(RED).unwrap(),
+            announced.clone().with_mana_allocation(payment).unwrap(),
             uses.clone(),
         );
         g.reject(caster, revision + 1, action.clone());
         g.reject(opponent, revision, action.clone());
+        let wrong_mana = if family.mana == Mana::Blue { RED } else { BLUE };
+        g.reject(
+            caster,
+            revision,
+            staged(
+                announce(mode, Target::Object(target), wrong_mana),
+                uses.clone(),
+            ),
+        );
         g.reject(caster, revision, staged(announced, uses));
         if bot {
             g.bot(&action);
@@ -392,8 +474,8 @@ fn run_window(defs: &Definitions, window: &Window, caster: Player, bot: bool) {
         projection["cast"] = json!({
             "mode": mode,
             "target": window.target,
-            "target_blue": is_blue(&after),
-            "mana_paid": 1 - after.mana[caster.index()][Mana::Red.index()],
+            (family.target_color_field): has_color(&after),
+            "mana_paid": 1 - after.mana[caster.index()][family.mana.index()],
             "stack_size": after.stack.len()
         });
         let blast_id = cast.object;
@@ -410,14 +492,24 @@ fn run_window(defs: &Definitions, window: &Window, caster: Player, bot: bool) {
             ));
             g.pair();
         }
+        if let Some((counter, islands)) = counterspell {
+            g.pass();
+            g.act(staged(
+                super::cast(counter.0, Target::Object(target), TWO_BLUE),
+                islands
+                    .map(|source| use_mana(source.0, Mana::Blue))
+                    .to_vec(),
+            ));
+            g.pair();
+        }
         let before_resolution = g.view(caster);
         assert_eq!(before_resolution.stack.last().unwrap().object, blast_id);
         assert_eq!(
-            is_blue(&before_resolution),
-            is_blue(&after) && window.exile.is_none()
+            has_color(&before_resolution),
+            has_color(&after) && window.exile.is_none() && !window.counterspell
         );
         projection["before_resolution"] = json!({
-            "target_blue": is_blue(&before_resolution),
+            (family.target_color_field): has_color(&before_resolution),
             "target_present": before_resolution.state.public_objects.iter().any(|o| o.id == target),
             "stack_size": before_resolution.stack.len()
         });
@@ -459,7 +551,7 @@ fn run_window(defs: &Definitions, window: &Window, caster: Player, bot: bool) {
             .state
             .public_objects
             .iter()
-            .find(|o| o.id == mountain)
+            .find(|o| o.id == mana_land)
             .unwrap()
             .tapped,
         !window.blocked
@@ -467,35 +559,134 @@ fn run_window(defs: &Definitions, window: &Window, caster: Player, bot: bool) {
     projection["final"] = public_state(&final_view, caster);
     if !bot {
         export(
-            "RED_ELEMENTAL_BLAST_PROJECTIONS",
+            &format!("{}_PROJECTIONS", family.evidence_env),
             &name,
             &serde_json::to_vec_pretty(&projection).unwrap(),
         );
     }
-    record(&g, &name, !window.blocked);
+    record(&g, family, &name, !window.blocked);
 }
 
-#[test]
-fn red_elemental_blast_modal_windows_replay_in_both_seats() {
-    let defs = mtg_cards::negation_pitch_color_definitions();
-    for window in windows() {
+const RED_WINDOWS: &str = include_str!("../../../../fixtures/red-elemental-blast/windows.json");
+const BLUE_WINDOWS: &str = include_str!("../../../../fixtures/blue-elemental-blast/windows.json");
+
+fn run_windows(defs: &Definitions, family: &Blast, windows: &str, bot: bool) {
+    for window in serde_json::from_str::<Vec<Window>>(windows).unwrap() {
+        if bot
+            && (window.own_target
+                || window.painter
+                || window.card.is_some()
+                || window.exile.is_some()
+                || window.counterspell)
+        {
+            continue;
+        }
         for caster in SEATS {
-            run_window(&defs, &window, caster, false);
+            run_window(defs, family, &window, caster, bot);
         }
     }
 }
 
 #[test]
+fn red_elemental_blast_modal_windows_replay_in_both_seats() {
+    run_windows(
+        &mtg_cards::negation_pitch_color_definitions(),
+        &RED_BLAST,
+        RED_WINDOWS,
+        false,
+    );
+}
+
+#[test]
 fn red_elemental_blast_bot_funds_useful_modes_and_passes_without_blue() {
+    run_windows(
+        &mtg_cards::turn_scenario_definitions(),
+        &RED_BLAST,
+        RED_WINDOWS,
+        true,
+    );
+}
+
+#[test]
+fn blue_elemental_blast_modal_windows_replay_in_both_seats() {
+    let mut defs = mtg_cards::negation_pitch_color_definitions();
+    defs.set_continuous_effects(
+        PAINTER,
+        vec![StaticEffect {
+            selection: Selection::AllObjects,
+            changes: vec![layers::Change::AddColors([Color::Red].into())],
+        }],
+    )
+    .unwrap();
+    run_windows(&defs, &BLUE_BLAST, BLUE_WINDOWS, false);
+}
+
+#[test]
+fn blue_elemental_blast_bot_funds_useful_modes_and_passes_without_red() {
+    run_windows(
+        &mtg_cards::turn_scenario_definitions(),
+        &BLUE_BLAST,
+        BLUE_WINDOWS,
+        true,
+    );
+}
+
+#[test]
+fn blue_elemental_blast_excludes_abilities_from_red_sources() {
     let defs = mtg_cards::turn_scenario_definitions();
-    for window in windows().into_iter().filter(|w| {
-        matches!(
-            w.name.as_str(),
-            "counter-blue" | "destroy-blue" | "counter-no-blue" | "destroy-no-blue"
-        )
-    }) {
-        for caster in SEATS {
-            run_window(&defs, &window, caster, true);
-        }
+    for caster in SEATS {
+        let opponent = caster.opponent();
+        let name = format!("red-source-ability-{caster:?}");
+        let mut g = Fixture::new(
+            &defs,
+            &name,
+            opponent,
+            [20; 2],
+            vec![
+                object(BLUE_BLAST.card, caster, Hand),
+                object("Island", caster, Battlefield),
+                object(CHANNELER, opponent, Battlefield),
+                object("Mishra's Bauble", opponent, Hand),
+                object("Forest", opponent, Library),
+            ],
+        );
+        g.act(Action::CastSpell {
+            spell: Id(4),
+            payment: [0; 6],
+        });
+        g.pass();
+        let view = g.view(caster);
+        let trigger = view.stack.last().unwrap();
+        assert!(trigger.kind.is_ability());
+        assert_eq!(view.characteristics[&Id(3)].colors, [Color::Red].into());
+        let revision = g.0.revision;
+        let Prompt::Modal(prompt) =
+            g.0.query_for_payment(revision, caster, Query::Modal(Id(1)), true)
+                .unwrap()
+        else {
+            panic!("expected modal prompt");
+        };
+        assert_eq!(
+            prompt
+                .modes
+                .iter()
+                .map(|mode| mode.index)
+                .collect::<Vec<_>>(),
+            [1]
+        );
+        g.reject(
+            caster,
+            revision,
+            staged(
+                Action::CastMode {
+                    spell: Id(1),
+                    mode: 0,
+                    target: Target::Object(trigger.object),
+                    payment: BLUE,
+                },
+                vec![use_mana(2, Mana::Blue)],
+            ),
+        );
+        record(&g, &BLUE_BLAST, &name, false);
     }
 }
