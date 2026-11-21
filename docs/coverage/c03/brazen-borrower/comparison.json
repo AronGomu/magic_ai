@@ -1,0 +1,910 @@
+{
+  "agreement_count": 32,
+  "fixture_sha256": "7a7b9f9039f121c9781de3b870a5969fdc30a68d77b8c9fcac7a0f7a45ca3a53",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "adventure-only-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b7ef8a625a6d369ebd1a4377a6995695e1af0ac9cdafc2ab1ecbaf33afbcd63f",
+        "rust": "33c7dc19f268f61d279a30ff2ad23bcd6fcd91caab7883f62c93a1feb80ca7be",
+        "xmage": "b7ef8a625a6d369ebd1a4377a6995695e1af0ac9cdafc2ab1ecbaf33afbcd63f"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "initial": {
+          "hand": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "payable": [
+            false,
+            true
+          ],
+          "targets": [
+            "Goblin Piker"
+          ]
+        }
+      }
+    },
+    "adventure-only-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b7ef8a625a6d369ebd1a4377a6995695e1af0ac9cdafc2ab1ecbaf33afbcd63f",
+        "rust": "33c7dc19f268f61d279a30ff2ad23bcd6fcd91caab7883f62c93a1feb80ca7be",
+        "xmage": "b7ef8a625a6d369ebd1a4377a6995695e1af0ac9cdafc2ab1ecbaf33afbcd63f"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "initial": {
+          "hand": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "payable": [
+            false,
+            true
+          ],
+          "targets": [
+            "Goblin Piker"
+          ]
+        }
+      }
+    },
+    "both-forms-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e5c96de074c30787ca591cb58c3dadd5d5b45047d7342212eb5294aa66b03056",
+        "rust": "3fa458bbef55e2274ec3de25af513516865783b1878112aaddddee81ef114eb9",
+        "xmage": "e5c96de074c30787ca591cb58c3dadd5d5b45047d7342212eb5294aa66b03056"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "initial": {
+          "hand": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "payable": [
+            true,
+            true
+          ],
+          "targets": [
+            "Goblin Piker"
+          ]
+        }
+      }
+    },
+    "both-forms-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e5c96de074c30787ca591cb58c3dadd5d5b45047d7342212eb5294aa66b03056",
+        "rust": "3fa458bbef55e2274ec3de25af513516865783b1878112aaddddee81ef114eb9",
+        "xmage": "e5c96de074c30787ca591cb58c3dadd5d5b45047d7342212eb5294aa66b03056"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "initial": {
+          "hand": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "payable": [
+            true,
+            true
+          ],
+          "targets": [
+            "Goblin Piker"
+          ]
+        }
+      }
+    },
+    "countered-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "1ba1236531df2888de880a206c135c983649359b465708a6bf31d5c2b4f5322c",
+        "rust": "816faa2c22027434e65100ba2feee40ad0fe59be96e2a8a3bdcb367b83b02b30",
+        "xmage": "78b754d34cc9438859686e6acf0fd19d4c2029979415d6d0a14f9f3237d9318c"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "adventure": {
+          "payment": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stack": {
+            "blue": true,
+            "creature": false,
+            "instant": true,
+            "mana_value": 2,
+            "name": "Petty Theft",
+            "subtypes": [
+              "Adventure"
+            ]
+          },
+          "target": "Goblin Piker"
+        },
+        "departed": {
+          "face": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "playable": [
+            false,
+            false
+          ],
+          "target_zone": "Battlefield",
+          "zone": "Graveyard"
+        },
+        "initial": {
+          "hand": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "payable": [
+            false,
+            true
+          ],
+          "targets": [
+            "Goblin Piker",
+            "Tormod's Crypt"
+          ]
+        }
+      }
+    },
+    "countered-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "1ba1236531df2888de880a206c135c983649359b465708a6bf31d5c2b4f5322c",
+        "rust": "816faa2c22027434e65100ba2feee40ad0fe59be96e2a8a3bdcb367b83b02b30",
+        "xmage": "78b754d34cc9438859686e6acf0fd19d4c2029979415d6d0a14f9f3237d9318c"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "adventure": {
+          "payment": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stack": {
+            "blue": true,
+            "creature": false,
+            "instant": true,
+            "mana_value": 2,
+            "name": "Petty Theft",
+            "subtypes": [
+              "Adventure"
+            ]
+          },
+          "target": "Goblin Piker"
+        },
+        "departed": {
+          "face": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "playable": [
+            false,
+            false
+          ],
+          "target_zone": "Battlefield",
+          "zone": "Graveyard"
+        },
+        "initial": {
+          "hand": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "payable": [
+            false,
+            true
+          ],
+          "targets": [
+            "Goblin Piker",
+            "Tormod's Crypt"
+          ]
+        }
+      }
+    },
+    "flash-and-block-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "7d40e0d66fe6e5b72587ced6839c47656b76bc3d514ebbac432694915e8a8409",
+        "rust": "12e6310a7c00abbeb778e77021dfb9f5d90b25998fa1900acdf32849e733deb6",
+        "xmage": "01b2aea63fe638876ab865c61a4aebad83e4fa707a63afabb4840a9cf9239d53"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "blockable_attackers": [
+          "Ornithopter"
+        ],
+        "creature": {
+          "flash": true,
+          "flying": true,
+          "payment": [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stack": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "stats": [
+            3,
+            1
+          ]
+        },
+        "initial": {
+          "hand": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "payable": [
+            true,
+            true
+          ],
+          "targets": [
+            "Grizzly Bears",
+            "Ornithopter"
+          ]
+        }
+      }
+    },
+    "flash-and-block-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "7d40e0d66fe6e5b72587ced6839c47656b76bc3d514ebbac432694915e8a8409",
+        "rust": "12e6310a7c00abbeb778e77021dfb9f5d90b25998fa1900acdf32849e733deb6",
+        "xmage": "01b2aea63fe638876ab865c61a4aebad83e4fa707a63afabb4840a9cf9239d53"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "blockable_attackers": [
+          "Ornithopter"
+        ],
+        "creature": {
+          "flash": true,
+          "flying": true,
+          "payment": [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stack": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "stats": [
+            3,
+            1
+          ]
+        },
+        "initial": {
+          "hand": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "payable": [
+            true,
+            true
+          ],
+          "targets": [
+            "Grizzly Bears",
+            "Ornithopter"
+          ]
+        }
+      }
+    },
+    "no-legal-target-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "2d311297a10f1cf7963dbe5ed59f27fe2121f73fd6235fd07ca4f88f2b585b52",
+        "rust": "aa5d7f4536acab8115a4d15810cec3d1006ae7bbe6f6c16f9c7efcd798e98534",
+        "xmage": "2d311297a10f1cf7963dbe5ed59f27fe2121f73fd6235fd07ca4f88f2b585b52"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "initial": {
+          "hand": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "payable": [
+            false,
+            false
+          ],
+          "targets": []
+        }
+      }
+    },
+    "no-legal-target-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "2d311297a10f1cf7963dbe5ed59f27fe2121f73fd6235fd07ca4f88f2b585b52",
+        "rust": "aa5d7f4536acab8115a4d15810cec3d1006ae7bbe6f6c16f9c7efcd798e98534",
+        "xmage": "2d311297a10f1cf7963dbe5ed59f27fe2121f73fd6235fd07ca4f88f2b585b52"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "initial": {
+          "hand": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "payable": [
+            false,
+            false
+          ],
+          "targets": []
+        }
+      }
+    },
+    "one-island-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "15c01d630b30143e44c788a050627e9658718507e94a0964a364df434cd60fef",
+        "rust": "0d69a7b41c69aa4ca9e540573fe808819b6e56033e2df9f8330389d5a0b412f4",
+        "xmage": "15c01d630b30143e44c788a050627e9658718507e94a0964a364df434cd60fef"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "initial": {
+          "hand": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "payable": [
+            false,
+            false
+          ],
+          "targets": [
+            "Goblin Piker"
+          ]
+        }
+      }
+    },
+    "one-island-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "15c01d630b30143e44c788a050627e9658718507e94a0964a364df434cd60fef",
+        "rust": "0d69a7b41c69aa4ca9e540573fe808819b6e56033e2df9f8330389d5a0b412f4",
+        "xmage": "15c01d630b30143e44c788a050627e9658718507e94a0964a364df434cd60fef"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "initial": {
+          "hand": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "payable": [
+            false,
+            false
+          ],
+          "targets": [
+            "Goblin Piker"
+          ]
+        }
+      }
+    },
+    "resolve-and-cast-from-exile-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "423d5fc181926c3f178df52d16ab4a016ce4bebb51a2107c8aec6727a0e4f239",
+        "rust": "f52ea4e15e549c2a5ed8d034b0cade98b2458bbbe8b5f0b570d91004be9828f0",
+        "xmage": "4a1757dd12e3ad0751d615a1ff081f22264a1566605a32bc8985982366aaf23e"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "adventure": {
+          "payment": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stack": {
+            "blue": true,
+            "creature": false,
+            "instant": true,
+            "mana_value": 2,
+            "name": "Petty Theft",
+            "subtypes": [
+              "Adventure"
+            ]
+          },
+          "target": "Goblin Piker"
+        },
+        "creature": {
+          "flash": true,
+          "flying": true,
+          "payment": [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stack": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "stats": [
+            3,
+            1
+          ]
+        },
+        "departed": {
+          "face": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "playable": [
+            true,
+            false
+          ],
+          "target_zone": "Hand",
+          "zone": "Exile"
+        },
+        "initial": {
+          "hand": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "payable": [
+            true,
+            true
+          ],
+          "targets": [
+            "Goblin Piker",
+            "Tormod's Crypt"
+          ]
+        }
+      }
+    },
+    "resolve-and-cast-from-exile-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "423d5fc181926c3f178df52d16ab4a016ce4bebb51a2107c8aec6727a0e4f239",
+        "rust": "f52ea4e15e549c2a5ed8d034b0cade98b2458bbbe8b5f0b570d91004be9828f0",
+        "xmage": "4a1757dd12e3ad0751d615a1ff081f22264a1566605a32bc8985982366aaf23e"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "adventure": {
+          "payment": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stack": {
+            "blue": true,
+            "creature": false,
+            "instant": true,
+            "mana_value": 2,
+            "name": "Petty Theft",
+            "subtypes": [
+              "Adventure"
+            ]
+          },
+          "target": "Goblin Piker"
+        },
+        "creature": {
+          "flash": true,
+          "flying": true,
+          "payment": [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stack": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "stats": [
+            3,
+            1
+          ]
+        },
+        "departed": {
+          "face": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "playable": [
+            true,
+            false
+          ],
+          "target_zone": "Hand",
+          "zone": "Exile"
+        },
+        "initial": {
+          "hand": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "payable": [
+            true,
+            true
+          ],
+          "targets": [
+            "Goblin Piker",
+            "Tormod's Crypt"
+          ]
+        }
+      }
+    },
+    "target-leaves-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "44377d9342ce53531bdc9ac62bc8052cd5bcda90e58328a458faae362db6134d",
+        "rust": "8ebcb18451d70daa7fdf4556b69ee88ba4a85f26d3c8e67a786b7fa21d26c2bd",
+        "xmage": "dbd30108486a0ba9ea0732fe20aa4853f9a89af90d0377d5d4d7f46e3a058700"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "adventure": {
+          "payment": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stack": {
+            "blue": true,
+            "creature": false,
+            "instant": true,
+            "mana_value": 2,
+            "name": "Petty Theft",
+            "subtypes": [
+              "Adventure"
+            ]
+          },
+          "target": "Goblin Piker"
+        },
+        "departed": {
+          "face": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "playable": [
+            false,
+            false
+          ],
+          "target_zone": "Graveyard",
+          "zone": "Graveyard"
+        },
+        "initial": {
+          "hand": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "payable": [
+            false,
+            true
+          ],
+          "targets": [
+            "Goblin Piker",
+            "Tormod's Crypt"
+          ]
+        }
+      }
+    },
+    "target-leaves-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "44377d9342ce53531bdc9ac62bc8052cd5bcda90e58328a458faae362db6134d",
+        "rust": "8ebcb18451d70daa7fdf4556b69ee88ba4a85f26d3c8e67a786b7fa21d26c2bd",
+        "xmage": "dbd30108486a0ba9ea0732fe20aa4853f9a89af90d0377d5d4d7f46e3a058700"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "adventure": {
+          "payment": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stack": {
+            "blue": true,
+            "creature": false,
+            "instant": true,
+            "mana_value": 2,
+            "name": "Petty Theft",
+            "subtypes": [
+              "Adventure"
+            ]
+          },
+          "target": "Goblin Piker"
+        },
+        "departed": {
+          "face": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "playable": [
+            false,
+            false
+          ],
+          "target_zone": "Graveyard",
+          "zone": "Graveyard"
+        },
+        "initial": {
+          "hand": {
+            "blue": true,
+            "creature": true,
+            "instant": false,
+            "mana_value": 3,
+            "name": "Brazen Borrower",
+            "subtypes": [
+              "Faerie",
+              "Rogue"
+            ]
+          },
+          "payable": [
+            false,
+            true
+          ],
+          "targets": [
+            "Goblin Piker",
+            "Tormod's Crypt"
+          ]
+        }
+      }
+    }
+  }
+}
