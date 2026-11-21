@@ -7,7 +7,10 @@ pub use zones::{
     ReplacementId, ReplacementOption, ReplacementPlayer, ReplacementPrompt, ZoneCost,
 };
 mod artifacts;
-pub use artifacts::{ArtifactAbility, ArtifactActivationPrompt};
+pub use artifacts::{
+    ArtifactAbility, ArtifactActivationPrompt, ArtifactReturnPrompt, ArtifactReturnSource,
+    ExileLink,
+};
 mod channel;
 pub use channel::{ChannelAbility, ChannelActivationPrompt, ChannelEffect};
 mod sacrifice;
@@ -204,6 +207,9 @@ pub enum Effect {
         draw: usize,
     },
     ExileTargetGraveyard,
+    ExileLinkedGraveyardCard {
+        link: ExileLink,
+    },
     /// A targeted source ability; control changes preserve battlefield identity.
     GainControlOfSource,
     /// Gain control of a battlefield permanent indefinitely. Any listed type qualifies.
@@ -986,6 +992,14 @@ pub enum Action {
         source: ObjectId,
         target: Player,
     },
+    ActivateArtifactExile {
+        source: ObjectId,
+        card: ObjectId,
+    },
+    ActivateArtifactReturn {
+        source: ObjectId,
+        payment: [u16; 6],
+    },
     ActivateSacrifice {
         source: ObjectId,
         sacrifice: ObjectId,
@@ -1092,6 +1106,8 @@ pub struct PriorityPrompt {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub fortify_sources: Vec<ObjectId>,
     pub artifact_ability_sources: Vec<ObjectId>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub artifact_return_sources: Vec<ArtifactReturnSource>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub tap_ability_sources: Vec<ObjectId>,
     pub actor: Player,
@@ -1576,6 +1592,7 @@ impl<'a> Game<'a> {
             equip_sources: vec![],
             fortify_sources: vec![],
             artifact_ability_sources: vec![],
+            artifact_return_sources: vec![],
             tap_ability_sources: vec![],
             actor,
             mana_sources: vec![],
@@ -1648,9 +1665,23 @@ impl<'a> Game<'a> {
             ) {
                 if self
                     .artifact_activation_prompt(actor, *id)
-                    .is_ok_and(|p| !p.targets.is_empty())
+                    .is_ok_and(|p| p.has_targets())
                 {
                     prompt.artifact_ability_sources.push(*id);
+                }
+                if matches!(
+                    self.definitions[&object.card],
+                    Definition::Artifact {
+                        ability: Some(ArtifactAbility::LinkedExile { .. }),
+                        ..
+                    }
+                ) && let Ok(activation) =
+                    self.artifact_return_prompt_for_payment(actor, *id, staged)
+                {
+                    prompt.artifact_return_sources.push(ArtifactReturnSource {
+                        source: *id,
+                        creature_count: activation.creatures.len(),
+                    });
                 }
                 if self
                     .spell_cast_prompt_for_payment(actor, *id, staged)
@@ -1891,6 +1922,12 @@ impl<'a> Game<'a> {
             )?,
             Action::ActivateArtifact { source, target } => {
                 artifacts::activate(self.definitions, s, actor, *source, *target)?
+            }
+            Action::ActivateArtifactExile { source, card } => {
+                artifacts::activate_exile(self.definitions, s, actor, *source, *card)?
+            }
+            Action::ActivateArtifactReturn { source, payment } => {
+                artifacts::activate_return(self.definitions, s, actor, *source, payment)?
             }
             Action::ActivateSacrifice {
                 source,
@@ -2226,6 +2263,12 @@ impl<'a> Game<'a> {
                                             s,
                                             Some(player),
                                         )?;
+                                    }
+                                    Effect::ExileLinkedGraveyardCard { link } => {
+                                        let Target::Object(card) = target else {
+                                            unreachable!()
+                                        };
+                                        artifacts::exile(self.definitions, s, card, link)?;
                                     }
                                     Effect::GainControlOfSource => {
                                         let Target::Player(player) = target else {
@@ -2836,6 +2879,8 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
                 && !types.is_disjoint(&continuous::types(definitions, &s.state, id)))
         }
         Effect::SearchGraveyardCardName => named_search::legal_target(definitions, s, target),
+        Effect::ExileLinkedGraveyardCard { .. } => matches!(target, Target::Object(id)
+            if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && o.is_card())),
         Effect::TargetPlayerDiscard { .. }
         | Effect::LookAndDelayedDraw { .. }
         | Effect::LookAtRandomHandCardAndDelayedDraw { .. }

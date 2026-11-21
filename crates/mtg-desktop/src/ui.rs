@@ -1023,7 +1023,9 @@ fn action_label(action: &Action) -> &'static str {
         Action::OrderTriggers { .. } => "ordered triggers",
         Action::ChooseTriggerTarget { .. } => "chose a trigger target",
         Action::TapForMana { .. } | Action::TapLand { .. } => "added mana",
-        Action::ActivateTapAbility { .. } => "activated an ability",
+        Action::ActivateTapAbility { .. }
+        | Action::ActivateArtifactExile { .. }
+        | Action::ActivateArtifactReturn { .. } => "activated an ability",
         Action::ActivateChannel { .. } => "activated Channel",
         Action::CastPaid { .. }
         | Action::Cast { .. }

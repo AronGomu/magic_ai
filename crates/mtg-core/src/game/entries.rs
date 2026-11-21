@@ -42,6 +42,36 @@ pub enum TokenCreationReplacement {
     Skip,
 }
 
+/// A resolving effect that puts cards onto the battlefield with counters and
+/// changes their characteristics as they enter (CR 611.2e).
+pub(super) struct EntryModification {
+    pub source: ObjectId,
+    pub controller: Player,
+    pub counter: crate::CounterKind,
+    pub changes: Vec<layers::Change>,
+}
+
+impl EntryModification {
+    pub(super) fn add_counter(&self, state: &mut State, id: ObjectId) -> Result<(), Error> {
+        state
+            .add_permanent_counters(id, self.counter, 1)
+            .map_err(|_| Error::Capacity)
+    }
+
+    pub(super) fn install(&self, state: &mut State, entered: &[ObjectId]) -> Result<(), Error> {
+        if !entered.is_empty() {
+            continuous::install_fixed(
+                state,
+                self.source,
+                entered.iter().copied().collect(),
+                self.changes.clone(),
+                continuous::Duration::Indefinite,
+            )?;
+        }
+        Ok(())
+    }
+}
+
 pub(super) fn enter_battlefield(
     defs: &Definitions,
     s: &mut Snapshot,
@@ -55,14 +85,14 @@ pub(super) fn enter_played_face(
     s: &mut Snapshot,
     entry: Entry,
 ) -> Result<(), Error> {
-    commit_entries(defs, s, vec![entry], &BTreeMap::new())?;
+    commit_entries(defs, s, vec![entry], &BTreeMap::new(), None)?;
     Ok(())
 }
 
 pub(super) fn needs_name(defs: &Definitions, s: &Snapshot, entry: &Entry) -> Result<bool, Error> {
     // CR 614.12 evaluates the printed replacement on the prospective permanent.
     Ok(defs[entry.card()].chooses_card_name()
-        && continuous::entering(defs, s, entry)?.printed_abilities)
+        && continuous::entering(defs, s, entry, None)?.printed_abilities)
 }
 
 /// Exile the original permanent, then move the physical card back face up.
@@ -89,7 +119,7 @@ pub(super) fn exile_and_return_transformed(
         return Ok(());
     };
     let entry = Entry::new(Some(id), back.into(), object.owner, object.owner);
-    commit_entries(defs, s, vec![entry], &BTreeMap::new())?;
+    commit_entries(defs, s, vec![entry], &BTreeMap::new(), None)?;
     Ok(())
 }
 
@@ -110,7 +140,7 @@ pub(super) fn enter_attached(
         object.controller,
     );
     entry.attached_to = Some(target);
-    commit_entries(defs, s, vec![entry], &BTreeMap::new())?;
+    commit_entries(defs, s, vec![entry], &BTreeMap::new(), None)?;
     Ok(())
 }
 
@@ -121,7 +151,17 @@ pub(super) fn enter_batch(
     s: &mut Snapshot,
     ids: &[ObjectId],
 ) -> Result<Vec<ObjectId>, Error> {
-    enter_batch_with_names(defs, s, ids, &BTreeMap::new())
+    enter_cards(defs, s, ids, &BTreeMap::new(), None)
+}
+
+pub(super) fn enter_modified_batch(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    ids: &[ObjectId],
+    modification: &EntryModification,
+) -> Result<(), Error> {
+    enter_cards(defs, s, ids, &BTreeMap::new(), Some(modification))?;
+    Ok(())
 }
 
 pub(super) fn enter_named(
@@ -130,15 +170,16 @@ pub(super) fn enter_named(
     id: ObjectId,
     name: String,
 ) -> Result<(), Error> {
-    enter_batch_with_names(defs, s, &[id], &BTreeMap::from([(id, name)]))?;
+    enter_cards(defs, s, &[id], &BTreeMap::from([(id, name)]), None)?;
     Ok(())
 }
 
-fn enter_batch_with_names(
+fn enter_cards(
     defs: &Definitions,
     s: &mut Snapshot,
     ids: &[ObjectId],
     names: &BTreeMap<ObjectId, String>,
+    modification: Option<&EntryModification>,
 ) -> Result<Vec<ObjectId>, Error> {
     let mut seen = BTreeSet::new();
     let mut entries = Vec::with_capacity(ids.len());
@@ -167,7 +208,10 @@ fn enter_batch_with_names(
                 "Aura entry without a spell target".into(),
             ));
         }
-        let entry = Entry::from_object(object);
+        let mut entry = Entry::from_object(object);
+        if let Some(modification) = modification {
+            entry.controller = modification.controller;
+        }
         if needs_name(defs, s, &entry)? && !names.get(id).is_some_and(|n| defs.can_name_card(n)) {
             return Err(Error::Choice);
         }
@@ -176,7 +220,7 @@ fn enter_batch_with_names(
     if entries.is_empty() {
         return Ok(vec![]);
     }
-    commit_entries(defs, s, entries, names)
+    commit_entries(defs, s, entries, names, modification)
 }
 
 pub(super) fn create_tokens(
@@ -220,7 +264,7 @@ fn create_tokens_with_status(
             entry
         })
         .collect();
-    commit_entries(defs, s, entries, &BTreeMap::new())
+    commit_entries(defs, s, entries, &BTreeMap::new(), None)
 }
 
 /// CR 614.5, 614.16 and 616.1g. Apply each effect once to the entire creation
@@ -281,8 +325,9 @@ fn commit_entries(
     s: &mut Snapshot,
     mut entries: Vec<replacements::Entry>,
     names: &BTreeMap<ObjectId, String>,
+    modification: Option<&EntryModification>,
 ) -> Result<Vec<ObjectId>, Error> {
-    let sacrifices = replacements::plan(defs, s, &mut entries)?;
+    let sacrifices = replacements::plan(defs, s, &mut entries, modification)?;
     if entries.iter().any(|entry| {
         !entry.exiled
             && entry.attached_to.is_some()
@@ -352,10 +397,16 @@ fn commit_entries(
         s.state
             .add_permanent_counters(id, crate::CounterKind::PlusOnePlusOne, entry.counters)
             .map_err(|_| Error::Capacity)?;
+        if let Some(modification) = modification {
+            modification.add_counter(&mut s.state, id)?;
+        }
         damageable::initialize(defs, &mut s.state, id)?;
         siege::initialize_protector(defs, s, id);
         moved.push(id);
         entered.push(id);
+    }
+    if let Some(modification) = modification {
+        modification.install(&mut s.state, &entered)?;
     }
     detect_batch(defs, s, &entered)?;
     if exiled_card {

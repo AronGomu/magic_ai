@@ -1,0 +1,44 @@
+[
+  {
+    "name": "mixed-batch-from-exile",
+    "exiles": [
+      {"turn": 2, "target": "Ornithopter"},
+      {"turn": 3, "target": "Delver of Secrets"},
+      {"turn": 5, "target": "Ponder"}
+    ],
+    "cage": true,
+    "return_turn": 7,
+    "returned": ["Delver of Secrets", "Ornithopter"]
+  },
+  {
+    "name": "target-exiled-in-response",
+    "exiles": [{"turn": 1, "target": "Ornithopter"}],
+    "response": "crypt",
+    "return_turn": 3,
+    "returned": []
+  },
+  {
+    "name": "source-destroyed-in-response",
+    "exiles": [{"turn": 1, "target": "Ornithopter"}],
+    "response": "destroy",
+    "returned": []
+  },
+  {
+    "name": "source-recast",
+    "exiles": [
+      {"turn": 1, "target": "Ornithopter"},
+      {"turn": 3, "target": "Delver of Secrets"}
+    ],
+    "response": "bounce",
+    "recast_turn": 3,
+    "return_turn": 5,
+    "returned": ["Delver of Secrets"]
+  },
+  {
+    "name": "countered-return",
+    "exiles": [{"turn": 1, "target": "Ornithopter"}],
+    "response": "stifle",
+    "return_turn": 3,
+    "returned": []
+  }
+]

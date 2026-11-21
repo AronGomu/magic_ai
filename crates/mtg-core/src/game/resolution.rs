@@ -103,6 +103,12 @@ pub enum Instruction {
         count: usize,
     },
     ExileAllGraveyards,
+    ReturnLinkedCreatures {
+        link: ExileLink,
+        add_subtype: String,
+        base_stats: [i16; 2],
+        counter: crate::CounterKind,
+    },
     Amass {
         subtype: String,
         amount: u16,
@@ -882,6 +888,7 @@ impl<'a> Game<'a> {
                 uncopied_face: o.uncopied_face.clone(),
                 copies_back_face: o.copies_back_face,
                 permanent_copy: o.permanent_copy,
+                exiled_with: o.exiled_with,
                 card: o.card.clone(),
                 owner: o.owner,
                 controller: o.controller,
@@ -1549,6 +1556,24 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::ExileAllGraveyards) => {
                 zones::exile_graveyard_cards(defs, s, None)?;
+                None
+            }
+            Some(Instruction::ReturnLinkedCreatures {
+                link,
+                add_subtype,
+                base_stats: [power, toughness],
+                counter,
+            }) => {
+                let modification = entries::EntryModification {
+                    source: link.source,
+                    controller: actor,
+                    counter,
+                    changes: vec![
+                        layers::Change::AddCreatureSubtype(add_subtype),
+                        layers::Change::BaseStats(i32::from(power), i32::from(toughness)),
+                    ],
+                };
+                artifacts::return_creatures(defs, s, link, &modification)?;
                 None
             }
             Some(Instruction::Damage { target, amount }) => {

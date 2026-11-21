@@ -1826,6 +1826,121 @@ fn artifact_form_submits_a_player_target_for_tormods_crypt() {
 }
 
 #[test]
+fn ghost_vacuum_forms_distinguish_graveyards_and_announce_the_sacrifice_cost() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let source = ObjectId(1);
+    for actor in [Player::One, Player::Two] {
+        let other = actor.opponent();
+        let make = |card: &str, owner, zone| SetupObject {
+            card: card.into(),
+            owner,
+            zone,
+        };
+        let mut objects = vec![
+            make("Ghost Vacuum", actor, Zone::Battlefield),
+            make("Delver of Secrets", actor, Zone::Graveyard),
+            make("Delver of Secrets", other, Zone::Graveyard),
+            make("Delver of Secrets", other, Zone::Hand),
+        ];
+        objects.extend(std::iter::repeat_n(
+            make("Island", actor, Zone::Battlefield),
+            6,
+        ));
+        let mut case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: "Ghost Vacuum activation forms".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "Ghost Vacuum forms v1".into(),
+                file: file!().into(),
+                method: "ghost_vacuum_forms_distinguish_graveyards_and_announce_the_sacrifice_cost"
+                    .into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects,
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![Decision {
+                actor,
+                action: Action::ActivateArtifactExile {
+                    source,
+                    card: ObjectId(3),
+                },
+            }],
+            assertions: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            0,
+            |game, actor| {
+                let prompt = game.artifact_activation_prompt(actor, source).unwrap();
+                assert_eq!(
+                    prompt.graveyard_targets.as_deref(),
+                    Some(&[ObjectId(2), ObjectId(3)][..])
+                );
+                Prompt::ArtifactActivation(prompt)
+            },
+            |h| {
+                h.get_by_label("Choose a card in a graveyard");
+                let (mine, theirs) = if actor == Player::One { (1, 2) } else { (2, 1) };
+                h.get_by_role_and_label(
+                    Role::RadioButton,
+                    &format!("Delver of Secrets (#2) — Player {mine}'s graveyard"),
+                );
+                click(
+                    h,
+                    Role::RadioButton,
+                    &format!("Delver of Secrets (#3) — Player {theirs}'s graveyard"),
+                );
+                click(h, Role::Button, "Tap to exile the selected card");
+            },
+            true,
+        );
+        case.decisions = (5..=10)
+            .map(|id| Decision {
+                actor,
+                action: Action::TapLand {
+                    source: ObjectId(id),
+                    mana: Mana::Blue,
+                },
+            })
+            .collect();
+        case.decisions.push(Decision {
+            actor,
+            action: Action::ActivateArtifactReturn {
+                source,
+                payment: [0, 6, 0, 0, 0, 0],
+            },
+        });
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            6,
+            |game, actor| {
+                let prompt = game
+                    .artifact_return_prompt_for_payment(actor, source, true)
+                    .unwrap();
+                assert_eq!(prompt.cost.generic, 6);
+                Prompt::ArtifactReturn(prompt)
+            },
+            |h| {
+                h.get_by_label("No linked creature cards in exile");
+                click(h, Role::Button, "Tap and sacrifice");
+            },
+            true,
+        );
+    }
+}
+
+#[test]
 fn urzas_bauble_form_and_replay_show_the_look_only_to_its_actor() {
     use mtg_desktop::replay::{Content, GamePrompt, Replay};
     use mtg_replay::rules::{Expected, execute};

@@ -43,6 +43,7 @@ pub enum CounterKind {
     PlusOnePlusOne,
     Loyalty,
     Defense,
+    Flying,
 }
 /// Player counters with implemented rules; these are independent of objects.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -85,6 +86,9 @@ pub struct Object {
     /// The effect and immediate template that supplied the copied values.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub permanent_copy: Option<game::PermanentCopyProvenance>,
+    /// The pair of abilities that exiled this exact object identity.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub exiled_with: Option<game::ExileLink>,
     /// The physical split card represented by this half on the stack.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     split_card: Option<String>,
@@ -123,6 +127,8 @@ pub struct PublicObject {
     /// The effect and immediate template that supplied the copied values.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub permanent_copy: Option<game::PermanentCopyProvenance>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub exiled_with: Option<game::ExileLink>,
     pub card: String,
     pub owner: Player,
     pub controller: Player,
@@ -259,6 +265,7 @@ impl State {
                 uncopied_face: None,
                 copies_back_face: false,
                 permanent_copy: None,
+                exiled_with: None,
                 split_card: None,
                 card,
                 owner,
@@ -298,6 +305,8 @@ impl State {
         }
         object.copies_back_face = false;
         object.permanent_copy = None;
+        object.exiled_with = None;
+        self.layers.clear_flying_counter(id);
         if let Some(front) = self.transformed_fronts.remove(&id) {
             if object.zone == Zone::Stack && zone == Zone::Battlefield {
                 self.transformed_fronts.insert(new_id, front);
@@ -350,7 +359,7 @@ impl State {
         kind: CounterKind,
         amount: u16,
     ) -> Result<(), RuleError> {
-        let object = self.objects.get_mut(&id).ok_or(RuleError::UnknownObject)?;
+        let object = self.objects.get(&id).ok_or(RuleError::UnknownObject)?;
         let count = object
             .counters
             .get(&kind)
@@ -359,7 +368,14 @@ impl State {
             .checked_add(amount)
             .ok_or(RuleError::CounterCapacity)?;
         if amount > 0 {
-            object.counters.insert(kind, count);
+            if kind == CounterKind::Flying {
+                self.layers.stamp_flying_counter(id)?;
+            }
+            self.objects
+                .get_mut(&id)
+                .unwrap()
+                .counters
+                .insert(kind, count);
         }
         Ok(())
     }
@@ -388,6 +404,7 @@ impl State {
                 uncopied_face: object.uncopied_face.clone(),
                 copies_back_face: object.copies_back_face,
                 permanent_copy: object.permanent_copy,
+                exiled_with: object.exiled_with,
                 card: object.card.clone(),
                 owner: object.owner,
                 controller: object.controller,

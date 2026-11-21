@@ -1,29 +1,96 @@
-//! Supported artifact tap-and-sacrifice abilities with player targets.
+//! Artifact tap abilities, including paired abilities that use linked exile.
 use super::*;
+use crate::CounterKind;
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ArtifactAbility {
-    LookAndDelayedDraw { look: usize, draw: usize },
-    LookAtRandomHandCardAndDelayedDraw { draw: usize },
+    LookAndDelayedDraw {
+        look: usize,
+        draw: usize,
+    },
+    LookAtRandomHandCardAndDelayedDraw {
+        draw: usize,
+    },
     ExileTargetGraveyard,
+    LinkedExile {
+        return_cost: ManaCost,
+        add_subtype: String,
+        base_stats: [i16; 2],
+        counter: CounterKind,
+    },
 }
 
 impl ArtifactAbility {
-    fn effect(&self) -> Effect {
-        match *self {
+    fn player_effect(&self) -> Option<Effect> {
+        Some(match *self {
             Self::LookAndDelayedDraw { look, draw } => Effect::LookAndDelayedDraw { look, draw },
             Self::LookAtRandomHandCardAndDelayedDraw { draw } => {
                 Effect::LookAtRandomHandCardAndDelayedDraw { draw }
             }
             Self::ExileTargetGraveyard => Effect::ExileTargetGraveyard,
+            Self::LinkedExile { .. } => return None,
+        })
+    }
+}
+
+/// The battlefield identity and, for acquired abilities, the copy effect
+/// that supplied the pair (CR 607.2a, 607.5). Stack copies keep this link.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ExileLink {
+    pub source: ObjectId,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub copy: Option<PermanentCopyProvenance>,
+}
+
+impl ExileLink {
+    fn of(source: &crate::Object) -> Self {
+        Self {
+            source: source.id,
+            copy: source.permanent_copy,
         }
     }
 }
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ArtifactActivationPrompt {
     pub actor: Player,
     pub source: ObjectId,
     pub targets: Vec<Player>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub graveyard_targets: Option<Vec<ObjectId>>,
 }
+
+impl ArtifactActivationPrompt {
+    pub(super) fn has_targets(&self) -> bool {
+        !self.targets.is_empty()
+            || self
+                .graveyard_targets
+                .as_ref()
+                .is_some_and(|ids| !ids.is_empty())
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ArtifactReturnSource {
+    pub source: ObjectId,
+    pub creature_count: usize,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ArtifactReturnPrompt {
+    pub actor: Player,
+    pub source: ObjectId,
+    pub creatures: Vec<ObjectId>,
+    pub cost: ManaCost,
+}
+
+fn can_tap(defs: &Definitions, s: &Snapshot, actor: Player, source: &crate::Object) -> bool {
+    source.zone == Zone::Battlefield
+        && source.controller == actor
+        && !source.tapped
+        && continuous::tap_ready(defs, s, source.id)
+}
+
 fn ability<'a>(
     defs: &'a Definitions,
     s: &Snapshot,
@@ -33,12 +100,9 @@ fn ability<'a>(
     if s.turn.is_none() {
         return Err(Error::Timing);
     }
-    let object = s.state.objects.get(&source).ok_or(Error::Object)?;
-    if object.zone != Zone::Battlefield
-        || object.controller != actor
-        || object.tapped
-        || !continuous::tap_ready(defs, s, source)
-    {
+    // An invalid battlefield source must not confirm a guessed hidden identity.
+    let object = s.state.objects.get(&source).ok_or(Error::IllegalObject)?;
+    if !can_tap(defs, s, actor, object) {
         return Err(Error::IllegalObject);
     }
     let Definition::Artifact {
@@ -51,6 +115,7 @@ fn ability<'a>(
     prohibitions::check_nonmana_activation(defs, s, source)?;
     Ok(ability)
 }
+
 impl Game<'_> {
     pub fn artifact_activation_prompt(
         &self,
@@ -58,27 +123,72 @@ impl Game<'_> {
         source: ObjectId,
     ) -> Result<ArtifactActivationPrompt, Error> {
         self.require_priority(actor)?;
-        let effect = ability(self.definitions, &self.snapshot, actor, source)?.effect();
-        let targeting_source =
-            targeting::Source::ability(self.definitions, &self.snapshot, actor, source);
-        Ok(ArtifactActivationPrompt {
+        let defs = self.definitions;
+        let s = &self.snapshot;
+        let ability = ability(defs, s, actor, source)?;
+        let targeting_source = targeting::Source::ability(defs, s, actor, source);
+        let mut prompt = ArtifactActivationPrompt {
             actor,
             source,
-            targets: [Player::One, Player::Two]
+            targets: vec![],
+            graveyard_targets: None,
+        };
+        if let Some(effect) = ability.player_effect() {
+            prompt.targets = [Player::One, Player::Two]
                 .into_iter()
-                .filter(|p| {
-                    spell_target(
-                        self.definitions,
-                        &self.snapshot,
-                        &targeting_source,
-                        &effect,
-                        Target::Player(*p),
-                    )
-                })
-                .collect(),
+                .filter(|&p| spell_target(defs, s, &targeting_source, &effect, Target::Player(p)))
+                .collect();
+        } else {
+            let effect = Effect::ExileLinkedGraveyardCard {
+                link: ExileLink::of(&s.state.objects[&source]),
+            };
+            prompt.graveyard_targets = Some(
+                s.state
+                    .objects
+                    .values()
+                    .filter(|object| object.zone == Zone::Graveyard)
+                    .map(|object| object.id)
+                    .filter(|&id| {
+                        spell_target(defs, s, &targeting_source, &effect, Target::Object(id))
+                    })
+                    .collect(),
+            );
+        }
+        Ok(prompt)
+    }
+
+    pub fn artifact_return_prompt_for_payment(
+        &self,
+        actor: Player,
+        source: ObjectId,
+        staged: bool,
+    ) -> Result<ArtifactReturnPrompt, Error> {
+        self.require_priority(actor)?;
+        let s = &self.snapshot;
+        let ArtifactAbility::LinkedExile { return_cost, .. } =
+            ability(self.definitions, s, actor, source)?
+        else {
+            return Err(Error::IllegalObject);
+        };
+        if !turns::sorcery_timing(s, actor) {
+            return Err(Error::Timing);
+        }
+        if !staged && !can_pay(return_cost, &s.mana[actor.index()]) {
+            return Err(Error::Payment);
+        }
+        Ok(ArtifactReturnPrompt {
+            actor,
+            source,
+            creatures: linked_creatures(
+                self.definitions,
+                s,
+                ExileLink::of(&s.state.objects[&source]),
+            ),
+            cost: return_cost.clone(),
         })
     }
 }
+
 pub(super) fn activate(
     defs: &Definitions,
     s: &mut Snapshot,
@@ -86,36 +196,173 @@ pub(super) fn activate(
     source: ObjectId,
     target: Player,
 ) -> Result<(), Error> {
-    let effect = ability(defs, s, actor, source)?.effect();
+    let effect = ability(defs, s, actor, source)?
+        .player_effect()
+        .ok_or(Error::IllegalObject)?;
+    activate_targeted(defs, s, actor, source, Target::Player(target), effect, true)
+}
+
+pub(super) fn activate_exile(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    source: ObjectId,
+    card: ObjectId,
+) -> Result<(), Error> {
+    if !matches!(
+        ability(defs, s, actor, source)?,
+        ArtifactAbility::LinkedExile { .. }
+    ) {
+        return Err(Error::IllegalObject);
+    }
+    let effect = Effect::ExileLinkedGraveyardCard {
+        link: ExileLink::of(&s.state.objects[&source]),
+    };
+    activate_targeted(defs, s, actor, source, Target::Object(card), effect, false)
+}
+
+fn activate_targeted(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    source: ObjectId,
+    target: Target,
+    effect: Effect,
+    sacrifice: bool,
+) -> Result<(), Error> {
     if !spell_target(
         defs,
         s,
         &targeting::Source::ability(defs, s, actor, source),
         &effect,
-        Target::Player(target),
+        target,
     ) {
         return Err(Error::Target);
     }
     let source_card = s.state.objects[&source].card.clone();
-    // A noncreature artifact may pay a tap cost on the turn it enters.
-    s.state.objects.get_mut(&source).unwrap().tapped = true;
+    tap(s, source);
+    if sacrifice {
+        zones::move_cost(defs, s, source, ZoneCost::Sacrifice)?;
+    }
+    push(
+        s,
+        actor,
+        SpellKind::TargetedAbility {
+            source,
+            source_card,
+            target,
+            effect,
+        },
+    )
+}
+
+pub(super) fn activate_return(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    actor: Player,
+    source: ObjectId,
+    payment: &[u16; 6],
+) -> Result<(), Error> {
+    let ArtifactAbility::LinkedExile {
+        return_cost,
+        add_subtype,
+        base_stats,
+        counter,
+    } = ability(defs, s, actor, source)?
+    else {
+        return Err(Error::IllegalObject);
+    };
+    if !turns::sorcery_timing(s, actor) {
+        return Err(Error::Timing);
+    }
+    let object = &s.state.objects[&source];
+    let kind = SpellKind::Ability {
+        source,
+        source_card: object.card.clone(),
+        instructions: vec![Instruction::ReturnLinkedCreatures {
+            link: ExileLink::of(object),
+            add_subtype: add_subtype.clone(),
+            base_stats: *base_stats,
+            counter: *counter,
+        }],
+    };
+    mana_payment::prepare(defs, s, actor, return_cost, payment, |s| {
+        if s.state
+            .objects
+            .get(&source)
+            .is_some_and(|object| can_tap(defs, s, actor, object))
+        {
+            Ok(())
+        } else {
+            Err(Error::IllegalObject)
+        }
+    })?;
+    mana_payment::deduct(s, actor, payment);
+    push(s, actor, kind)?;
+    tap(s, source);
     zones::move_cost(defs, s, source, ZoneCost::Sacrifice)?;
+    state_based_actions(defs, s)?;
+    Ok(())
+}
+
+fn tap(s: &mut Snapshot, source: ObjectId) {
+    s.state.objects.get_mut(&source).unwrap().tapped = true;
+}
+
+fn push(s: &mut Snapshot, actor: Player, kind: SpellKind) -> Result<(), Error> {
     let object = ObjectId(s.state.next_id);
     s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
     s.stack.push(Spell {
         cost_choice: None,
         object,
         controller: actor,
-        kind: SpellKind::TargetedAbility {
-            source,
-            source_card,
-            target: Target::Player(target),
-            effect,
-        },
+        kind,
     });
     s.passes = 0;
     Ok(())
 }
+
+pub(super) fn exile(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    card: ObjectId,
+    link: ExileLink,
+) -> Result<(), Error> {
+    let exiled = zones::move_object(defs, s, card, Zone::Exile)?;
+    let object = s.state.objects.get_mut(&exiled).unwrap();
+    if object.zone == Zone::Exile {
+        object.exiled_with = Some(link);
+    }
+    Ok(())
+}
+
+fn linked_creatures(defs: &Definitions, s: &Snapshot, link: ExileLink) -> Vec<ObjectId> {
+    s.state
+        .objects
+        .values()
+        .filter(|o| {
+            o.zone == Zone::Exile
+                && o.is_card()
+                && o.exiled_with == Some(link)
+                && continuous::types(defs, &s.state, o.id).contains(&CardType::Creature)
+        })
+        .map(|o| o.id)
+        .collect()
+}
+
+pub(super) fn return_creatures(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    link: ExileLink,
+    modification: &entries::EntryModification,
+) -> Result<(), Error> {
+    let cards = linked_creatures(defs, s, link);
+    entries::enter_modified_batch(defs, s, &cards, modification)
+}
+
+#[cfg(test)]
+#[path = "artifacts/linked_exile_tests.rs"]
+mod linked_exile_tests;
 
 #[cfg(test)]
 mod tests {

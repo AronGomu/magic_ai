@@ -22,6 +22,7 @@ pub enum Prompt<'a> {
     Equip(&'a EquipPrompt),
     Fortify(&'a FortifyPrompt),
     ArtifactActivation(&'a ArtifactActivationPrompt),
+    ArtifactReturn(&'a ArtifactReturnPrompt),
     SacrificeActivation(&'a SacrificeActivationPrompt),
     ChannelActivation(&'a ChannelActivationPrompt),
     Triggers(&'a TriggerPrompt),
@@ -47,6 +48,7 @@ pub enum Choice {
     EquipSource(ObjectId),
     FortifySource(ObjectId),
     ArtifactSource(ObjectId),
+    ArtifactReturnSource(ObjectId),
     SacrificeSource(ObjectId),
     ChannelSource(ObjectId),
     Action(Action),
@@ -1558,6 +1560,31 @@ impl ControlledPolicy {
                 if p.actor != view.state.actor || p.actor != view.state.priority {
                     return Err("activation prompt does not match actor observation".into());
                 }
+                if let Some(targets) = &p.graveyard_targets {
+                    budget.spend(
+                        targets.len() as u64 * (1 + view.state.public_objects.len() as u64),
+                    )?;
+                    let card = view
+                        .state
+                        .public_objects
+                        .iter()
+                        .filter(|o| o.zone == mtg_core::Zone::Graveyard && targets.contains(&o.id))
+                        .max_by_key(|o| {
+                            (
+                                view.characteristics
+                                    .get(&o.id)
+                                    .is_some_and(|c| c.types.contains(&CardType::Creature)),
+                                o.owner != p.actor,
+                                view.mana_values.get(&o.id).copied().unwrap_or_default(),
+                                std::cmp::Reverse(o.id),
+                            )
+                        })
+                        .ok_or("no legal graveyard card in the observation")?;
+                    return Ok(Choice::Action(Action::ActivateArtifactExile {
+                        source: p.source,
+                        card: card.id,
+                    }));
+                }
                 let target = p
                     .targets
                     .iter()
@@ -1567,6 +1594,20 @@ impl ControlledPolicy {
                 Action::ActivateArtifact {
                     source: p.source,
                     target: *target,
+                }
+            }
+            Prompt::ArtifactReturn(p) => {
+                budget.spend(1)?;
+                if p.actor != view.state.actor || p.actor != view.state.priority {
+                    return Err("activation prompt does not match actor observation".into());
+                }
+                if p.creatures.is_empty() {
+                    Action::Pass
+                } else {
+                    Action::ActivateArtifactReturn {
+                        source: p.source,
+                        payment: allocate(&p.cost, view.mana[p.actor.index()], budget)?,
+                    }
                 }
             }
             Prompt::Replacement(p) => {
@@ -1730,7 +1771,17 @@ impl ControlledPolicy {
                 if view.state.actor != p.actor || view.state.priority != p.actor {
                     return Err("priority prompt does not match actor observation".into());
                 }
-                if let Some(source) = p.artifact_ability_sources.first() {
+                budget.spend(p.artifact_return_sources.len() as u64)?;
+                if let Some(option) = p
+                    .artifact_return_sources
+                    .iter()
+                    .find(|option| option.creature_count > 0)
+                {
+                    return Ok(Choice::ArtifactReturnSource(option.source));
+                }
+                if funding != FundingMode::Announce
+                    && let Some(source) = p.artifact_ability_sources.first()
+                {
                     return Ok(Choice::ArtifactSource(*source));
                 }
                 if let Some(land) = p.lands.first() {
