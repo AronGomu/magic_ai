@@ -1,0 +1,297 @@
+{
+  "agreement_count": 20,
+  "qualification_granted": false,
+  "scope": "Authored paired-seat checkpoints",
+  "windows": {
+    "attack_and_third_draw-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "after_attack_clues": 1,
+          "after_draw_front": 0,
+          "after_draw_hand": 3,
+          "after_draw_loyalty": 2,
+          "after_payment_clues": 0,
+          "after_two_front": 1
+        },
+        "rust": {
+          "after_attack_clues": 1,
+          "after_draw_front": 0,
+          "after_draw_hand": 3,
+          "after_draw_loyalty": 2,
+          "after_payment_clues": 0,
+          "after_two_front": 1
+        },
+        "xmage": {
+          "after_attack_clues": 1,
+          "after_draw_front": 0,
+          "after_draw_hand": 3,
+          "after_draw_loyalty": 2,
+          "after_payment_clues": 0,
+          "after_two_front": 1
+        }
+      }
+    },
+    "attack_and_third_draw-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "after_attack_clues": 1,
+          "after_draw_front": 0,
+          "after_draw_hand": 3,
+          "after_draw_loyalty": 2,
+          "after_payment_clues": 0,
+          "after_two_front": 1
+        },
+        "rust": {
+          "after_attack_clues": 1,
+          "after_draw_front": 0,
+          "after_draw_hand": 3,
+          "after_draw_loyalty": 2,
+          "after_payment_clues": 0,
+          "after_two_front": 1
+        },
+        "xmage": {
+          "after_attack_clues": 1,
+          "after_draw_front": 0,
+          "after_draw_hand": 3,
+          "after_draw_loyalty": 2,
+          "after_payment_clues": 0,
+          "after_two_front": 1
+        }
+      }
+    },
+    "minus_seven-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "after_library": 5,
+          "before_library": 11,
+          "drawn": 6,
+          "emblem": true,
+          "hand_after_cleanup": 12,
+          "loyalty": 1
+        },
+        "rust": {
+          "after_library": 5,
+          "before_library": 11,
+          "drawn": 6,
+          "emblem": true,
+          "hand_after_cleanup": 12,
+          "loyalty": 1
+        },
+        "xmage": {
+          "after_library": 5,
+          "before_library": 11,
+          "drawn": 6,
+          "emblem": true,
+          "hand_after_cleanup": 12,
+          "loyalty": 1
+        }
+      }
+    },
+    "minus_seven-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "after_library": 5,
+          "before_library": 11,
+          "drawn": 6,
+          "emblem": true,
+          "hand_after_cleanup": 12,
+          "loyalty": 1
+        },
+        "rust": {
+          "after_library": 5,
+          "before_library": 11,
+          "drawn": 6,
+          "emblem": true,
+          "hand_after_cleanup": 12,
+          "loyalty": 1
+        },
+        "xmage": {
+          "after_library": 5,
+          "before_library": 11,
+          "drawn": 6,
+          "emblem": true,
+          "hand_after_cleanup": 12,
+          "loyalty": 1
+        }
+      }
+    },
+    "minus_three_green-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "after_payment_loyalty": 1,
+          "after_resolution_opponent_life": 17,
+          "after_resolution_returned": true
+        },
+        "rust": {
+          "after_payment_loyalty": 1,
+          "after_resolution_opponent_life": 17,
+          "after_resolution_returned": true
+        },
+        "xmage": {
+          "after_payment_loyalty": 1,
+          "after_resolution_opponent_life": 17,
+          "after_resolution_returned": true
+        }
+      }
+    },
+    "minus_three_green-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "after_payment_loyalty": 1,
+          "after_resolution_opponent_life": 17,
+          "after_resolution_returned": true
+        },
+        "rust": {
+          "after_payment_loyalty": 1,
+          "after_resolution_opponent_life": 17,
+          "after_resolution_returned": true
+        },
+        "xmage": {
+          "after_payment_loyalty": 1,
+          "after_resolution_opponent_life": 17,
+          "after_resolution_returned": true
+        }
+      }
+    },
+    "minus_three_other-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "after_payment_loyalty": 1,
+          "after_resolution_opponent_life": 20,
+          "after_resolution_returned": true
+        },
+        "rust": {
+          "after_payment_loyalty": 1,
+          "after_resolution_opponent_life": 20,
+          "after_resolution_returned": true
+        },
+        "xmage": {
+          "after_payment_loyalty": 1,
+          "after_resolution_opponent_life": 20,
+          "after_resolution_returned": true
+        }
+      }
+    },
+    "minus_three_other-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "after_payment_loyalty": 1,
+          "after_resolution_opponent_life": 20,
+          "after_resolution_returned": true
+        },
+        "rust": {
+          "after_payment_loyalty": 1,
+          "after_resolution_opponent_life": 20,
+          "after_resolution_returned": true
+        },
+        "xmage": {
+          "after_payment_loyalty": 1,
+          "after_resolution_opponent_life": 20,
+          "after_resolution_returned": true
+        }
+      }
+    },
+    "plus_two-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "after_combat_life": 18,
+          "after_combat_loyalty": 3,
+          "after_payment_loyalty": 4,
+          "after_triggers_power": [
+            1,
+            2
+          ]
+        },
+        "rust": {
+          "after_combat_life": 18,
+          "after_combat_loyalty": 3,
+          "after_payment_loyalty": 4,
+          "after_triggers_power": [
+            1,
+            2
+          ]
+        },
+        "xmage": {
+          "after_combat_life": 18,
+          "after_combat_loyalty": 3,
+          "after_payment_loyalty": 4,
+          "after_triggers_power": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "plus_two-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "after_combat_life": 18,
+          "after_combat_loyalty": 3,
+          "after_payment_loyalty": 4,
+          "after_triggers_power": [
+            1,
+            2
+          ]
+        },
+        "rust": {
+          "after_combat_life": 18,
+          "after_combat_loyalty": 3,
+          "after_payment_loyalty": 4,
+          "after_triggers_power": [
+            1,
+            2
+          ]
+        },
+        "xmage": {
+          "after_combat_life": 18,
+          "after_combat_loyalty": 3,
+          "after_payment_loyalty": 4,
+          "after_triggers_power": [
+            1,
+            2
+          ]
+        }
+      }
+    }
+  }
+}

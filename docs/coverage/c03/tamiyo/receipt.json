@@ -1,0 +1,288 @@
+{
+  "base_commit": "d7a255fbf63640809806742eb43729acc854c3df",
+  "comparison_sha256": "e33006813baa9f22da498bbd95161f7b11abc0fe4af9c08e52ac9effe22076ab",
+  "generator_and_archive_guards": {
+    "guards/c03-verify.log": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367",
+    "guards/historical-artifacts.log": "4c4283abc58ba1d93432fe201b513902f0e25160246cfd1294fcf4a2b8037fd4",
+    "guards/python-tests.log": "6b6d2fc6c61e37b03059bb343cfe15c562fd1107b45c6dea4b788c9424ea3e74",
+    "guards/s02-verify.log": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+  },
+  "identity_audit_sha256": "0475f45d548b3dddca58e66c06942028e177188a51f9aa20e3424be72f0f48c3",
+  "implementation_commit": "438c5d0e8d01dfe2e220b795789fde52f6e36364",
+  "implementation_inputs_sha256": {
+    "crates/mtg-cards/src/combat_family.rs": "c744fc199ba7e09d99bac77efe82a4661cca659803bf08e10ae836de7132a701",
+    "crates/mtg-cards/src/interaction_family.rs": "c7214e3841344c6245eb29b9c9b17989452b412e22d6ce80ed9df46c0cc17173",
+    "crates/mtg-cards/src/lib.rs": "29ddd5c27257114464eebd412647fef25fd81f5ce6f807e50dc80a6eeee94ec9",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "075a17ce03add35c132f8428f5c5a3d08f2233df0435b44752168034ad40b24d",
+    "crates/mtg-cards/src/tamiyo_family.rs": "98597544ce0386a28a1c0280f9a57d4472eab32c0a6cc4b9ee950a2f971264e6",
+    "crates/mtg-cards/tests/family_registration.rs": "84b372ba776650d94960dd7c496c446cad7ca35fc1d6f2466eab73bbb18168cc",
+    "crates/mtg-core/src/game.rs": "d4014c1f0405ff1b0147168e032db27a1c1f8f0aaf30c91a18f47ed74b531f89",
+    "crates/mtg-core/src/game/casting.rs": "c13e628c2d81078ee10f9f3d76ef19d73c0e2fa4189652b9323e7c824c4de030",
+    "crates/mtg-core/src/game/characteristics.rs": "9b45ce4c205be669ccf4ba61f7f63e8f7518adcf5052c51700cd0978c973270c",
+    "crates/mtg-core/src/game/combat.rs": "e1bd9f84270689bfce3afccfa5dea4fc501cf877ad154b11f6cb203f4b4bdb26",
+    "crates/mtg-core/src/game/combat_triggers.rs": "d0cf6bf9e7ca235363f9740a054ba892eaf72f16db9ddf08e0d59669df6706ed",
+    "crates/mtg-core/src/game/continuous.rs": "5dcc4154f28fad825ef15d0a2e412e4a28aceb0f27da31394feee70c9591cbf1",
+    "crates/mtg-core/src/game/damageable.rs": "77006d43320605ca2a88a788c8f1450f1059145483e743680edd353cdbabb18a",
+    "crates/mtg-core/src/game/definitions.rs": "3adb40a0558e1ada5f89831db7613c2d16c70767a85d302347a0f8f6ee15b355",
+    "crates/mtg-core/src/game/draws.rs": "70d90c507f09bb1606ad792b066a0c97223eeb038262a4b99420c7f39ad45aba",
+    "crates/mtg-core/src/game/draws/tests.rs": "b9e8e0654923de610a66b315bec550c51534e2c2938a1901431f7fe43a58cfe1",
+    "crates/mtg-core/src/game/entries.rs": "5d8dd7804ba47a20b89d3bfb44abf1fb59a17e958c0b6b846501c7903c1549c8",
+    "crates/mtg-core/src/game/equipment.rs": "d565e64e0b60eafc777952c469a4f163812013c319ddec99a31bc1fcbec52b3b",
+    "crates/mtg-core/src/game/loyalty.rs": "9085d1ddc676acecc3e98d6040817d296448689da98b35aada3f01c4ce2eb809",
+    "crates/mtg-core/src/game/permanent_copy.rs": "d43409ece670c2a64ef4d90d7fcd07a2e66b8cd081e7f4032a12914093e43255",
+    "crates/mtg-core/src/game/prevention.rs": "63e74aabdb9bd539ebb2869dc257aa3e58b6688ae7c3b675c1baf1cc74a30825",
+    "crates/mtg-core/src/game/resolution.rs": "8750f5b58087e3722170d11d7eb0dad6d224cf30f4269701c641f965fc0b9d77",
+    "crates/mtg-core/src/game/triggers.rs": "164ef550d39594fc0d9de62495f38fb1646644410e49ab01b318bae6e8f4c774",
+    "crates/mtg-core/src/game/turns.rs": "932d5c679cb4cb985c8bdb34e16a1aff221f561584a1fb80e7cf1f9d334d003b",
+    "crates/mtg-desktop/src/decisions.rs": "051d5b20f3c57d89c333a85f4228ce25d81ef5582d6548d900da94a735f05f2d",
+    "crates/mtg-desktop/src/ui.rs": "bfa9484685be0a5877ad761fcab329024a8211d1c1285e6cbedb8e512720f279",
+    "crates/mtg-policy/src/controlled.rs": "740de1d48958951916dc4da5107923ceae63ea027f4430a4091412ce04f95559",
+    "crates/mtg-policy/src/decisions.rs": "e25d2ae6d69df60a22e194b3b8372bfb8c4b6f25753d8af6fdf0b47972b11c70",
+    "crates/mtg-replay/tests/m05_mechanics.rs": "8183359d21be5b45b3e5c1b2b9213df221cd2e8b07eea17c7f0516d12f49af98",
+    "crates/mtg-runner/src/matches.rs": "8ff899691f1c7af7c58304e264441134a65f36e1a8f173366bb5d1f9360ea26c",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "2c41a7bdc643aa7e80bf81cc8c7c50df5db5919f74f67958624836bab45f11a7",
+    "crates/mtg-runner/src/session/tamiyo_tests.rs": "e06f635e7cc90e874b159ff6daaf96f845e4bd40eeb6b9c15be1ae4b3a9e5552",
+    "crates/mtg-runner/tests/draws.rs": "909132dcd42b3da9f6731ec5517db9b470f49e5417542d92756b3c9ef7da4c3e",
+    "crates/mtg-runner/tests/m08_watchers.rs": "4b70bbc075485e4e8522c6219d4b789058730035d66898d67cf492cc29a3c1e8",
+    "fixtures/tamiyo/windows.json": "edf8b9059f82de85c5c84401ad335c1b2321c32d40d9d60c971dcfed73187c2f",
+    "tools/audit_coverage_reconcile.py": "404b7076fd04b0c744d0182ea343edc4958d2273eae056ff1a45fa195bb7512e",
+    "tools/tamiyo/compare.py": "62993344cc3c69108da000ff7efea60377975653a81f384fa0916885067e6164",
+    "tools/tamiyo/forge/MagicAiTamiyoTest.java": "b48714cc2c0a79b94dd739936a2b5682b142c672ec636579aad7282e37d09fbd",
+    "tools/tamiyo/run-native.sh": "c32f0fea4f946411056a9680b603d80ae977716afc57e8b440943e45c59b1fbd",
+    "tools/tamiyo/xmage/MagicAiTamiyoTest.java": "60e4d6e5c51ba7b9c1478a6ee1ffe086aa5199cc62ae4b552a7f37228bfedf44",
+    "tools/test_coverage_index.py": "bcbbf38a26b830d38969eb59b176b0c19da8e204d41ce4fe9a17d6dc8c3aebce"
+  },
+  "implementation_tree": "a49792a6b073ec2bdd0810b6c5a9d66767ded7db",
+  "matching_native_comparisons": 20,
+  "native": {
+    "forge": {
+      "compiled_adapter_classes": {
+        "./MagicAiTamiyoTest$1.class": "06abf2b701ed5bbfbc5eaa1a379af9b2f8d64c8a71425b81ce73f2bf0f2af501",
+        "./MagicAiTamiyoTest.class": "0aba864177088f400378db26ac218dab73f24db2cec0136917a6b5bb6fedb75c"
+      },
+      "project_adapter_and_fixture_sha256_at_run": {
+        "fixtures/tamiyo/windows.json": "edf8b9059f82de85c5c84401ad335c1b2321c32d40d9d60c971dcfed73187c2f",
+        "tools/tamiyo/forge/MagicAiTamiyoTest.java": "b48714cc2c0a79b94dd739936a2b5682b142c672ec636579aad7282e37d09fbd",
+        "tools/tamiyo/run-native.sh": "c32f0fea4f946411056a9680b603d80ae977716afc57e8b440943e45c59b1fbd"
+      },
+      "raw_path": "forge-attempt-2",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "selectors": "MagicAiTamiyoTest",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "suites": {
+        "forge.ai.simulation.MagicAiTamiyoTest": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 10
+        }
+      },
+      "unchanged_pinned_source_sha256": {
+        "forge-gui/res/cardsfolder/t/tamiyo_inquisitive_student_tamiyo_seasoned_scholar.txt": "9a7954a540dc5c5cf871ae8fcd30dbc8e6bc009d90ab1b59c4f7a37925477a3a",
+        "forge-gui/res/tokenscripts/c_a_clue_draw.txt": "7e488f15f37b34513ff910a292e210e587be30adac35fabff606d3180f81426b"
+      }
+    },
+    "xmage": {
+      "compiled_adapter_classes": {
+        "./MagicAiTamiyoTest.class": "9267a56c1f09b3657d2a2227feba9fc45af308ad790c6e83862463370375556f"
+      },
+      "project_adapter_and_fixture_sha256_at_run": {
+        "fixtures/tamiyo/windows.json": "edf8b9059f82de85c5c84401ad335c1b2321c32d40d9d60c971dcfed73187c2f",
+        "tools/tamiyo/run-native.sh": "c32f0fea4f946411056a9680b603d80ae977716afc57e8b440943e45c59b1fbd",
+        "tools/tamiyo/xmage/MagicAiTamiyoTest.java": "60e4d6e5c51ba7b9c1478a6ee1ffe086aa5199cc62ae4b552a7f37228bfedf44"
+      },
+      "raw_path": "xmage-attempt-3",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "selectors": "MagicAiTamiyoTest,TamiyoInquisitiveStudentTest,EtherealValkyrieTest#testTransformingDoubleFacedCard,CardUtilTest#cantPlayTDFCBackSide",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "suites": {
+        "org.mage.test.cards.single.khc.EtherealValkyrieTest": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "org.mage.test.cards.single.mh3.TamiyoInquisitiveStudentTest": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 6
+        },
+        "org.mage.test.magicai.MagicAiTamiyoTest": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 10
+        },
+        "org.mage.test.utils.CardUtilTest": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        }
+      },
+      "unchanged_pinned_source_sha256": {
+        "Mage.Sets/src/mage/cards/t/TamiyoInquisitiveStudent.java": "2aa0c7de14ecae40cb527ddc67776dfb4628d80d18109ca41bb99ba82a3852c3",
+        "Mage.Tests/src/test/java/org/mage/test/cards/single/khc/EtherealValkyrieTest.java": "5f802fe8ee15b0037fb98d84b897be786650005f7fb571bef614d5f610cc9a16",
+        "Mage.Tests/src/test/java/org/mage/test/cards/single/mh3/TamiyoInquisitiveStudentTest.java": "6cbabc18edd08737e003998119ad044b42a3c3d8ae4664730e653828ce786419",
+        "Mage.Tests/src/test/java/org/mage/test/utils/CardUtilTest.java": "206df9c47e685fa0459e525ccff4b2613ed40ad5fc642a700dad7399d272de32",
+        "Mage/src/main/java/mage/abilities/token/ClueAbility.java": "ade27801ef45e9379e70fa7a5a8528f847e9df65d86410f562818e94b1e908b6",
+        "Mage/src/main/java/mage/game/command/emblems/TamiyoSeasonedScholarEmblem.java": "5f9430c59001bbc7b3fad67c7dd650892e46647662a884e9ffb9bcd2e7e3df45",
+        "Mage/src/main/java/mage/game/permanent/token/ClueArtifactToken.java": "711939b0212d808576d149e8c95b0007df2e003c29095ddb26c4cdce94a3ddd8"
+      }
+    }
+  },
+  "native_source_binding": "The native runs occurred during implementation. The runner, each Java adapter, and the fixture match their exact committed bytes.",
+  "paired_seat_windows": 10,
+  "qualification_granted": false,
+  "raw_archive_sha256": "336c1b477c26dbbe4698f5d1c4d77c94a586f29da144618820ef489e3dcebabb",
+  "rust_checks": {
+    "clippy.log": {
+      "result": [],
+      "sha256": "33127214db972f01c9f183beff3576b48a7665b1e8153f14feb5e25295d5bb98"
+    },
+    "core-cards-policy-replay.log": {
+      "result": [
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s",
+        "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+        "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s",
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 319 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s",
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s",
+        "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.23s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.14s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.48s",
+        "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.45s",
+        "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.22s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.62s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.28s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.07s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ],
+      "sha256": "178b210571f85b179dca260808c913a32a186f1d628204466666460c877905eb"
+    },
+    "decision-forms.log": {
+      "result": [
+        "test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s"
+      ],
+      "sha256": "f0fcc3afb1b53fe00ead2fff07bfe28fe05bf1d0c2bbe637180db634aa127787"
+    },
+    "egui-color-choice.log": {
+      "result": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.06s"
+      ],
+      "sha256": "efe033f97e63d5232b545291df9416abe9b369ae3b1a861dcf039c9df3b9894a"
+    },
+    "fmt.log": {
+      "result": [],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lock.log": {
+      "result": [],
+      "sha256": "d80f60ce9b91d784f501dfada4e3f6f642231fe35e36a418c11c109240931735"
+    },
+    "runner-integrations.log": {
+      "result": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+        "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s"
+      ],
+      "sha256": "39affcb407b608a2ecb52126e83db794c2adde63913cf9dc6b442e2be0a369b1"
+    },
+    "runner-lib.log": {
+      "result": [
+        "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 42.83s"
+      ],
+      "sha256": "1e0ff6481393b7f2ed4cfcee3de4cc1d612688202fb8c987bc32c6c7db82c410"
+    }
+  },
+  "rust_projections_sha256": {
+    "attack_and_third_draw-One.json": "748053c3aa9db5a8388f16f837c6b247950f45dd49960b9134d4a32c71335719",
+    "attack_and_third_draw-Two.json": "748053c3aa9db5a8388f16f837c6b247950f45dd49960b9134d4a32c71335719",
+    "minus_seven-One.json": "e0a9dc859bf71c4e48301e23f43219cd90f26306ce60b76fb3a4c2f2b6f12f28",
+    "minus_seven-Two.json": "e0a9dc859bf71c4e48301e23f43219cd90f26306ce60b76fb3a4c2f2b6f12f28",
+    "minus_three_green-One.json": "2991a0dbe4ab72a049d4ac68b83d6818699bbf1c5a6a7bc4d6ca807e8728b772",
+    "minus_three_green-Two.json": "2991a0dbe4ab72a049d4ac68b83d6818699bbf1c5a6a7bc4d6ca807e8728b772",
+    "minus_three_other-One.json": "68713cbb4f8f77649ff7fe53fa9cf5eeaf113f83425c1cfabc2e153c2f6671c9",
+    "minus_three_other-Two.json": "68713cbb4f8f77649ff7fe53fa9cf5eeaf113f83425c1cfabc2e153c2f6671c9",
+    "plus_two-One.json": "8c5f52d4f8360a30301be988afaae951dfd1b495118d656cb3559e4f30a8bc85",
+    "plus_two-Two.json": "8c5f52d4f8360a30301be988afaae951dfd1b495118d656cb3559e4f30a8bc85"
+  },
+  "rust_recordings_sha256": {
+    "attack_and_third_draw-One.json": "7474bf46996032ba140ffd01b0544cd85057ee5e06c5431e4810d62d8b325101",
+    "attack_and_third_draw-Two.json": "c03ade1ee4ea70cff63a5d967f496a34e293706fa969b6b944c1f059ba16e746",
+    "minus_seven-One.json": "d5f61c3df49433253fe607b77bf5e36155b0d3f9329fde41604edf00acfd8bf8",
+    "minus_seven-Two.json": "3e5dce42253a82a730329cd00be41fdcfbdc3aa71e524bd971be5a66e3c159a9",
+    "minus_three_bot-One.json": "238831d8ad6e3261d41a00f388b88a7355b30e93050f11ceb2dc79a4e8e9f667",
+    "minus_three_bot-Two.json": "e9683797632f467bb9f9260d0c17a8cb0e95c79355967beebce74f5f39e5ef4d",
+    "minus_three_green-One.json": "282ab0f6fc61714b1c53ddbc10efa736d4d87ec787f200c0d2c81ae649075671",
+    "minus_three_green-Two.json": "5b1e0a6505429ea2c43a4cc797788a576a2f2e944b490ed79bac4f098d25fdc5",
+    "minus_three_other-One.json": "c1bf2367b3c0bbf24079d801d45222efb3f41a7911b4cf0d92f05457fab7e71d",
+    "minus_three_other-Two.json": "9d2ae9b35a7fb726409ed9330f5f0699b06a5a09677f459c1ba9acee39f4c416",
+    "minus_three_target_removed-One.json": "2bc9974177ada87142fe6b589893c2b2b08c28441d5805b4065ed7e65c1a4a96",
+    "minus_three_target_removed-Two.json": "c43c5abf21e399e2d41780d0c9e612ecdd37fa57a1154d7959ea4023ef7509df",
+    "ordinary_front_cast-One.json": "ba5fa4acc6744e472cc8b50b4f8738dbaa6ea720de93dba51de88b27942a94c4",
+    "ordinary_front_cast-Two.json": "3a85b43ef7b9c040c7a123c5bc3cf4eb52ff48018a93f7150ee40369f8c66979",
+    "plus_two-One.json": "b11684e8a3e7f9053006a356603a760f8dc9291f7ece9247274a8b9cba054d72",
+    "plus_two-Two.json": "596e06ba1d19bbdc3bb3af0520a77b2f1c49b1adfa53d1cc42fa08941d7f94bb",
+    "plus_two_source_removed-One.json": "bf98e4514e15700285e4de7be43e1501cfbdd589b74d327e72fb6d7da841d30b",
+    "plus_two_source_removed-Two.json": "8b40a83de06c923a6d1b6566c11fc365e097b1c28ad89449a041bfce0ec93914",
+    "prohibited_draws-One.json": "e49746e6c8b4731c3bc684806b942fa61c87496e55c8a22f3b2e769d90bb0ee7",
+    "prohibited_draws-Two.json": "7eb8dd07be1a4b8f62482fa506608c039ec9a612d91e477bee90475ca0177d7b",
+    "transform_owner_return-One.json": "2bbbf257c36ece877cd1357a2afa07412738d58af7310497e7c82486312b8dc7",
+    "transform_owner_return-Two.json": "90004cbd3c1a436f9c02e8229939212a6f8f5a454c64fe794e060288c14e0d09",
+    "transform_source_removed-One.json": "fb9756ea16b0d86ae704ad43eb44db35fef2985be0a311ef019c40231c5aa7c2",
+    "transform_source_removed-Two.json": "2bd7098fd93931cd6ce349924b0b20c36bcaa6c38ec390ac76abe727104703d6"
+  },
+  "test_isolation": {
+    "build_lock": "Git-common magic-ai-serial-build.lock",
+    "cargo_environment": "Host display and session endpoints were unset. Decision form input stayed in the in-memory egui AccessKit harness.",
+    "host_desktop_input": false,
+    "native_environment": "Separate extracted pinned sources and JVM homes. AWT headless, host display and session endpoints unset."
+  }
+}

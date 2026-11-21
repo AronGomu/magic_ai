@@ -1,0 +1,251 @@
+{
+  "backlog_sha256": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+  "base_commit": "d7a255fbf63640809806742eb43729acc854c3df",
+  "complete_definition_variants_before_after": [
+    23,
+    23
+  ],
+  "frozen_variants": 1595,
+  "identities": {
+    "1ed9e351-0000-4b75-8ecb-d15bd88df68a": {
+      "deck_limit_exception": false,
+      "deck_selected": true,
+      "faces": [
+        {
+          "colors": [
+            "U"
+          ],
+          "mana_cost": "{U}",
+          "name": "Tamiyo, Inquisitive Student",
+          "oracle_text": "Flying\nWhenever Tamiyo attacks, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nWhen you draw your third card in a turn, exile Tamiyo, then return her to the battlefield transformed under her owner's control.",
+          "power": "0",
+          "toughness": "3",
+          "type_line": "Legendary Creature — Moonfolk Wizard"
+        },
+        {
+          "color_indicator": [
+            "G",
+            "U"
+          ],
+          "colors": [
+            "G",
+            "U"
+          ],
+          "loyalty": "2",
+          "mana_cost": "",
+          "name": "Tamiyo, Seasoned Scholar",
+          "oracle_text": "+2: Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -1/-0 until end of turn.\n−3: Return target instant or sorcery card from your graveyard to your hand. If it's a green card, add one mana of any color.\n−7: Draw cards equal to half the number of cards in your library, rounded up. You get an emblem with \"You have no maximum hand size.\"",
+          "type_line": "Legendary Planeswalker — Tamiyo"
+        }
+      ],
+      "generated_dependencies": [
+        "496e1083-c792-40a4-adf4-fec1d559cd5e"
+      ],
+      "keywords": [
+        "Flying",
+        "Investigate",
+        "Transform"
+      ],
+      "oracle_definition": {
+        "cmc": 1.0,
+        "color_identity": [
+          "G",
+          "U"
+        ],
+        "keywords": [
+          "Flying",
+          "Investigate",
+          "Transform"
+        ],
+        "layout": "transform",
+        "name": "Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar",
+        "type_line": "Legendary Creature — Moonfolk Wizard // Legendary Planeswalker — Tamiyo"
+      },
+      "oracle_identity": "1ed9e351-0000-4b75-8ecb-d15bd88df68a",
+      "oracle_source_binding": {
+        "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+        "object_sha256": "46b575359ebb567242532dd6393653b9a74a094bfe3fa56d32bbf064ed28071e",
+        "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+        "uri": "https://api.scryfall.com/cards/2a717b98-cdac-416d-bf6c-f6b6638e65d1"
+      },
+      "paragraphs": [
+        {
+          "ability_kind": "activated_or_loyalty",
+          "exception_review": null,
+          "face": 1,
+          "oracle_text": "+2: Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -1/-0 until end of turn.",
+          "paragraph_id": "f96cfb3690e5c2bf5c78b42ceb08e241110bac0a8426e6e3c42572f249bb8d66",
+          "quoted_nested_effects": [],
+          "review_status": "reviewed_inventory_not_qualification",
+          "reviewed_families": [
+            "combat-life-damage-and-counters",
+            "continuous-replacement-and-prohibition",
+            "definitions-and-characteristics",
+            "triggers-activation-and-linkage",
+            "turn-control-random-and-game-end"
+          ]
+        },
+        {
+          "ability_kind": "keyword_ability_expansion_bound_to_rules",
+          "exception_review": null,
+          "face": 0,
+          "oracle_text": "Flying",
+          "paragraph_id": "75a4c2fe3b9e4d3cd2bd3d7787c7c138adf405fad5c27011227787947baf9b14",
+          "quoted_nested_effects": [],
+          "review_status": "reviewed_inventory_not_qualification",
+          "reviewed_families": [
+            "combat-life-damage-and-counters",
+            "definitions-and-characteristics"
+          ]
+        },
+        {
+          "ability_kind": "triggered",
+          "exception_review": null,
+          "face": 0,
+          "oracle_text": "When you draw your third card in a turn, exile Tamiyo, then return her to the battlefield transformed under her owner's control.",
+          "paragraph_id": "c6452eac1b15a4df73e56dc12996503b243eb08f0a526d8ca52a6064ca633005",
+          "quoted_nested_effects": [],
+          "review_status": "reviewed_inventory_not_qualification",
+          "reviewed_families": [
+            "definitions-and-characteristics",
+            "triggers-activation-and-linkage",
+            "turn-control-random-and-game-end",
+            "zones-library-and-decisions"
+          ]
+        },
+        {
+          "ability_kind": "triggered",
+          "exception_review": null,
+          "face": 0,
+          "oracle_text": "Whenever Tamiyo attacks, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+          "paragraph_id": "af1a25b272d51d3916bb7987c21dcfb9ed348621cacdbddda30af5aaa2145f91",
+          "quoted_nested_effects": [
+            "{2}, Sacrifice this token: Draw a card."
+          ],
+          "review_status": "reviewed_inventory_not_qualification",
+          "reviewed_families": [
+            "combat-life-damage-and-counters",
+            "costs-permissions-and-mana",
+            "definitions-and-characteristics",
+            "generated-copy-faces-and-outside",
+            "triggers-activation-and-linkage",
+            "zones-library-and-decisions"
+          ]
+        },
+        {
+          "ability_kind": "activated_or_loyalty",
+          "exception_review": null,
+          "face": 1,
+          "oracle_text": "−3: Return target instant or sorcery card from your graveyard to your hand. If it's a green card, add one mana of any color.",
+          "paragraph_id": "5c53326fede6dcc0f53866c72894ecae0a54f160a7c2155d0c96973522cf0202",
+          "quoted_nested_effects": [],
+          "review_status": "reviewed_inventory_not_qualification",
+          "reviewed_families": [
+            "costs-permissions-and-mana",
+            "definitions-and-characteristics",
+            "triggers-activation-and-linkage",
+            "zones-library-and-decisions"
+          ]
+        },
+        {
+          "ability_kind": "activated_or_loyalty",
+          "exception_review": null,
+          "face": 1,
+          "oracle_text": "−7: Draw cards equal to half the number of cards in your library, rounded up. You get an emblem with \"You have no maximum hand size.\"",
+          "paragraph_id": "37462aecd2d80ea8fdc1aab1dbb6e8917ba62ab67a0e3585330dcbea157a2238",
+          "quoted_nested_effects": [
+            "You have no maximum hand size."
+          ],
+          "review_status": "reviewed_inventory_not_qualification",
+          "reviewed_families": [
+            "continuous-replacement-and-prohibition",
+            "definitions-and-characteristics",
+            "generated-copy-faces-and-outside",
+            "triggers-activation-and-linkage",
+            "zones-library-and-decisions"
+          ]
+        }
+      ],
+      "runtime_definitions": [
+        "Tamiyo, Inquisitive Student",
+        "Tamiyo, Seasoned Scholar"
+      ]
+    },
+    "496e1083-c792-40a4-adf4-fec1d559cd5e": {
+      "deck_limit_exception": false,
+      "deck_selected": false,
+      "faces": [
+        {
+          "cmc": 0.0,
+          "color_identity": [],
+          "colors": [],
+          "keywords": [],
+          "layout": "token",
+          "mana_cost": "",
+          "name": "Clue",
+          "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+          "type_line": "Token Artifact — Clue"
+        }
+      ],
+      "generated_dependencies": [],
+      "keywords": [],
+      "oracle_definition": {
+        "cmc": 0.0,
+        "color_identity": [],
+        "colors": [],
+        "keywords": [],
+        "layout": "token",
+        "mana_cost": "",
+        "name": "Clue",
+        "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+        "type_line": "Token Artifact — Clue"
+      },
+      "oracle_identity": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+      "oracle_source_binding": {
+        "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+        "object_sha256": "12b1d9c2d90a0919cf89322da5e13004d13f56558620c6a513c729e97413c285",
+        "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+        "uri": "https://api.scryfall.com/cards/306c8271-ddfc-45a4-bd23-bf31212f813d"
+      },
+      "paragraphs": [
+        {
+          "ability_kind": "activated_or_loyalty",
+          "exception_review": null,
+          "face": 0,
+          "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+          "paragraph_id": "ce79e5e772df42f65aebbba5ccd4df9fc0260931c83f5cb6e25a199c30cfb8fe",
+          "quoted_nested_effects": [],
+          "review_status": "reviewed_inventory_not_qualification",
+          "reviewed_families": [
+            "costs-permissions-and-mana",
+            "definitions-and-characteristics",
+            "generated-copy-faces-and-outside",
+            "triggers-activation-and-linkage",
+            "zones-library-and-decisions"
+          ]
+        }
+      ],
+      "runtime_definitions": [
+        "Clue Token"
+      ]
+    }
+  },
+  "new_definition_complete_variants": [],
+  "pool_sha256": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+  "qualification_granted": false,
+  "registry_source_path": "crates/mtg-cards/src/tamiyo_family.rs",
+  "registry_source_sha256": "98597544ce0386a28a1c0280f9a57d4472eab32c0a6cc4b9ee950a2f971264e6",
+  "rules_source": {
+    "path": "data/rules/MagicCompRules-20261106.txt",
+    "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+  },
+  "scope": "Frozen Oracle identity and definition-only A01 delta",
+  "selected_definitions_before_after": [
+    88,
+    89
+  ],
+  "selected_identities": 745,
+  "variants_using_tamiyo": 292,
+  "variants_using_tamiyo_in_main_deck": 287,
+  "variants_using_tamiyo_in_sideboard": 6
+}
