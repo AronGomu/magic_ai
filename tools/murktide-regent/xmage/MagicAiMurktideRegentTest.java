@@ -121,7 +121,10 @@ public final class MagicAiMurktideRegentTest extends CardTestPlayerBase {
     private int regentTriggers(Game game, UUID source) {
         int count = 0;
         for (StackObject item : game.getStack()) {
-            if (item instanceof StackAbility && REGENT.equals(item.getName())) {
+            Card card = game.getCard(item.getSourceId());
+            if (item instanceof StackAbility
+                    && ((StackAbility) item).getStackAbility() instanceof TriggeredAbility
+                    && card != null && REGENT.equals(card.getName())) {
                 assertEquals(source, item.getSourceId());
                 count++;
             }
@@ -139,6 +142,10 @@ public final class MagicAiMurktideRegentTest extends CardTestPlayerBase {
                         .filter(permanent -> REGENT.equals(permanent.getName())).findFirst()
                         .orElseThrow(AssertionError::new).getId();
             }
+        }
+        if (requiresSixDelves()) {
+            captureTaxAvailability(game);
+            return;
         }
         for (StackObject item : game.getStack()) {
             if (!(item instanceof Spell) || !entrant.equals(item.getSourceId())) continue;
@@ -169,6 +176,25 @@ public final class MagicAiMurktideRegentTest extends CardTestPlayerBase {
         if (row.has("sweep")) sweepTriggers = Math.max(sweepTriggers, regentTriggers(game, entrant));
     }
 
+    private boolean requiresSixDelves() {
+        return row.getAsJsonArray("delve").size() == 6;
+    }
+
+    private void captureTaxAvailability(Game game) {
+        int blue = game.getPlayer(a.getId()).getManaPool().getBlue();
+        if (blue != row.get("islands").getAsInt() || result.has("cast_unavailable")) return;
+        boolean offered = a.getPlayable(game, true).stream()
+                .anyMatch(ability -> entrant.equals(ability.getSourceId()));
+        assertFalse("the pinned playable list checks delve before the generic increase", offered);
+        assertEquals(Zone.HAND, game.getState().getZone(entrant));
+        assertTrue(game.getStack().isEmpty());
+        JsonObject refused = new JsonObject();
+        refused.addProperty("available_blue", blue);
+        refused.addProperty("mana_value", game.getCard(entrant).getManaValue());
+        refused.add("zones", zones(game));
+        result.add("cast_unavailable", refused);
+    }
+
     @Test public void murktide() throws Exception {
         a = mirrored ? playerB : playerA;
         b = mirrored ? playerA : playerB;
@@ -193,11 +219,13 @@ public final class MagicAiMurktideRegentTest extends CardTestPlayerBase {
 
         disableManaAutoPayment(a);
         activateManaAbility(1, MAIN, a, "{T}: Add {U}", islands);
-        castSpell(1, MAIN, a, REGENT);
-        setChoice(a, "Blue", islands);
-        if (row.getAsJsonArray("delve").size() > 0) {
-            setChoice(a, "Exile up to");
-            row.getAsJsonArray("delve").forEach(card -> setChoice(a, card.getAsString()));
+        if (!requiresSixDelves()) {
+            castSpell(1, MAIN, a, REGENT);
+            setChoice(a, "Blue", islands);
+            if (row.getAsJsonArray("delve").size() > 0) {
+                setChoice(a, "Exile up to");
+                row.getAsJsonArray("delve").forEach(card -> setChoice(a, card.getAsString()));
+            }
         }
         if (row.has("sweep")) {
             waitStackResolved(1, MAIN, a);
@@ -209,6 +237,12 @@ public final class MagicAiMurktideRegentTest extends CardTestPlayerBase {
         execute();
 
         Game game = currentGame;
+        if (requiresSixDelves()) {
+            assertTrue(result.has("cast_unavailable"));
+            assertEquals(Zone.HAND, game.getState().getZone(entrant));
+            writeProjection();
+            return;
+        }
         int entryCounters = row.get("entry_counters").getAsInt();
         assertEquals(watcher == null ? 0 : entryCounters, castTriggers);
         assertEquals(entryCounters, result.getAsJsonObject("entry").get("counters").getAsInt());
@@ -223,6 +257,10 @@ public final class MagicAiMurktideRegentTest extends CardTestPlayerBase {
             result.add("sweep", sweep);
         }
         assertTrue(game.getStack().isEmpty());
+        writeProjection();
+    }
+
+    private void writeProjection() throws Exception {
         Files.write(Paths.get(System.getProperty("magicai.murktide.output"),
                 name + (mirrored ? "-Two.json" : "-One.json")), JSON.toJson(result).getBytes(StandardCharsets.UTF_8));
     }
