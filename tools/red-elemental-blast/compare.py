@@ -45,7 +45,7 @@ def main():
     total = 2 * len(names)
     report = {"matches": matches, "total": total, "unexpected_files": unexpected, "cases": cases}
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-    print(f"{matches}/{total} Red Elemental Blast native comparisons match")
+    print(f"{matches}/{total} Elemental Blast native comparisons match")
     return int(matches != total or any(unexpected.values()))
 
 

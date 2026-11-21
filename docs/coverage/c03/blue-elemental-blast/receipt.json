@@ -1,0 +1,349 @@
+{
+  "base_commit": "1838324125dff33e5482960b3bed1dbacb51f302",
+  "comparison": {
+    "matches": 68,
+    "total": 68,
+    "unexpected_files": {
+      "forge": [],
+      "rust": [],
+      "xmage": []
+    }
+  },
+  "evidence_sha256": {
+    "comparison.json": "8bb556c752bdcc5eb22e7ca21daee242a2b473dae7b4b7b7d2bbf69b5406ad2d",
+    "identity-a01.json": "f2f835d5de473dee3d8fdc7291b5feb54d354693360cdc07cf82321237eacaef",
+    "raw.tar.gz": "dda81ac1d685b4d7e874b730ff4cce47fc411026c1a932b369256981222965f3"
+  },
+  "execution": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "desktop": "In-memory egui AccessKit harness, using application-local events and no display server.",
+    "display_session_env_unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "native": "AWT headless Java, separate temporary Java homes and offline pinned engine archives.",
+    "runner_finish_lock": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Acquired:2026-11-21T12:24:48Z",
+      "Released:2026-11-21T12:24:53Z"
+    ],
+    "rust_lock": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Acquired:2026-11-21T12:07:27Z",
+      "Released:2026-11-21T12:24:06Z"
+    ],
+    "rust_source": [
+      "bc72ce7e082bfc6e5b69897103df696a05753325",
+      "76af90765df796458d223228303d90e5fc306fc9"
+    ],
+    "rustc": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ]
+  },
+  "frozen_checks": {
+    "freeze_result": "Verified reviewed selected-pool freeze; parent acceptance pending",
+    "generated_block_equality": "A01 generated block, selected ticket tree, C03 backlog, and S02 frozen files match base bytes.",
+    "generated_files_verified": 846,
+    "historical_gap_audits": [
+      "4845845bec9a74eeeaf5d5e2490a62081a020642cd39eea6290901aa981afe4c  artifacts/a01-registry-gap-0vPRbn/gaps.json",
+      "11a95fedb1ad389b17b0bd915fc210f6b7003cc1448f64ee5dcd7479c952e855  artifacts/a01-registry-current-iP65lO/gaps.json"
+    ],
+    "python_tests_passed": 23
+  },
+  "implementation_commit": "bc72ce7e082bfc6e5b69897103df696a05753325",
+  "native": {
+    "forge": {
+      "adapter_inputs_sha256": [
+        "95948c35f89c23ea348da7a63ba0d9c4e440b2993367d66dbca0ac5a635450b4  tools/red-elemental-blast/run-native.sh",
+        "2aed291de3b8ae3549efadf356513753ef0173ac2e9ce4a0f2564fe9f913d9df  tools/red-elemental-blast/forge/MagicAiRedElementalBlastTest.java",
+        "b8b7fc8899941e1d5f567989d024967d10572bd86c57898f762759f2060aeb5f  /home/aron/.t3/worktrees/Magic_AI/t3-7a210ff5-849d86eba12c45e4/artifacts/blue-elemental-blast.VxfFR4/forge/input.json"
+      ],
+      "adapter_log_sha256": "dd59b257e5cfc372ff592ea7eb1f02ba67589455ca954848e0770abbd3a7749e",
+      "adapter_report_sha256": "78274798b5a146b926fceb86220f597e6e406387b4cfd69904e40e5695cb4b3e",
+      "cards_check_log_sha256": "95a71579b1ad8949c5001640bb0ede39d3bf9a8ab7af4d094366b7e5da1594e1",
+      "checksums": [
+        "96bf26303466eab70d98ab52926787950744f458d3e617fbf0484cb44b135559  forge-gui/res/cardsfolder/b/blue_elemental_blast.txt",
+        "484ef87315027825f5feb42cdc6b70205e97efe5b7003036fdaf3b92e593af5e  forge-gui/res/cardsfolder/h/hydroblast.txt",
+        "11b2d43aeba3109de2ac873372c2a0085368a2445187262a9da7925a29b6d1c1  forge-gui/res/cardsfolder/p/painters_servant.txt"
+      ],
+      "direct_original_test_source_matches": 0,
+      "engine_commit": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Acquired:2026-11-21T12:24:06Z",
+        "Released:2026-11-21T12:24:48Z"
+      ],
+      "project_commit": "12f29bf65410d040aea060af40bda47ea022a834",
+      "project_tree": "2f2ca72d4c781404d9785754fb800854da9e099e",
+      "skipped": 0,
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "tests": 34
+    },
+    "forge-first": {
+      "adapter_inputs_sha256": [
+        "95948c35f89c23ea348da7a63ba0d9c4e440b2993367d66dbca0ac5a635450b4  tools/red-elemental-blast/run-native.sh",
+        "9894551f02c5d05a13c407c55480072f50c070c2fcdc41348d55a9eda79ea5a7  tools/red-elemental-blast/forge/MagicAiRedElementalBlastTest.java",
+        "b8b7fc8899941e1d5f567989d024967d10572bd86c57898f762759f2060aeb5f  /home/aron/.t3/worktrees/Magic_AI/t3-7a210ff5-849d86eba12c45e4/artifacts/blue-elemental-blast.VxfFR4/forge/input.json"
+      ],
+      "adapter_log_sha256": "2ea0334d4f3fe6b06de21ba4c3cb36057bf709716fe6f1c8a7d5597c93942d49",
+      "adapter_report_sha256": "acb69645959a0af4d1a46bba9f064e6ce0aee71aa5796efafc792af76be06977",
+      "cards_check_log_sha256": "95a71579b1ad8949c5001640bb0ede39d3bf9a8ab7af4d094366b7e5da1594e1",
+      "checksums": [
+        "96bf26303466eab70d98ab52926787950744f458d3e617fbf0484cb44b135559  forge-gui/res/cardsfolder/b/blue_elemental_blast.txt",
+        "484ef87315027825f5feb42cdc6b70205e97efe5b7003036fdaf3b92e593af5e  forge-gui/res/cardsfolder/h/hydroblast.txt",
+        "11b2d43aeba3109de2ac873372c2a0085368a2445187262a9da7925a29b6d1c1  forge-gui/res/cardsfolder/p/painters_servant.txt"
+      ],
+      "direct_original_test_source_matches": 0,
+      "engine_commit": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "errors": 0,
+      "exit": 1,
+      "failures": 2,
+      "lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Acquired:2026-11-21T12:06:23Z",
+        "Released:2026-11-21T12:07:27Z"
+      ],
+      "project_commit": "bc72ce7e082bfc6e5b69897103df696a05753325",
+      "project_tree": "76af90765df796458d223228303d90e5fc306fc9",
+      "skipped": 0,
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "tests": 34
+    },
+    "xmage": {
+      "adapter_inputs_sha256": [
+        "95948c35f89c23ea348da7a63ba0d9c4e440b2993367d66dbca0ac5a635450b4  tools/red-elemental-blast/run-native.sh",
+        "2698451b474ec42c3687ccf59f73b74c02ddb893d94808c0a1e84c286ab4d85d  tools/red-elemental-blast/xmage/MagicAiRedElementalBlastTest.java",
+        "b8b7fc8899941e1d5f567989d024967d10572bd86c57898f762759f2060aeb5f  /home/aron/.t3/worktrees/Magic_AI/t3-7a210ff5-849d86eba12c45e4/artifacts/blue-elemental-blast.VxfFR4/xmage/input.json"
+      ],
+      "adapter_log_sha256": "b76022b6f368d8945779129b964cd6c5271328f35c5cb63d4b55c0267f79592b",
+      "adapter_report_sha256": "b61a409836cea9a174a01b1093c256d7e16bab095cacd36dbee5c7b0bb25f83d",
+      "cards_check_log_sha256": "8a464d154319091fc03b6fc86ff5588e33f658addae53c6237c3450a322740a7",
+      "checksums": [
+        "4d1b5cbe0c2913069bc32a8663b28055480b35c87d89b3385ee992022752a96f  Mage.Sets/src/mage/cards/b/BlueElementalBlast.java",
+        "4677c3fc3595041447746d3e2eb6a189f85c7f8e07cca53cda4c61e2b01f7519  Mage.Sets/src/mage/cards/h/Hydroblast.java",
+        "cf344dca324b35db506e8e84920796832b7ea7d5ead0ae5b6be7f1aa2720d5a1  Mage.Sets/src/mage/cards/p/PaintersServant.java"
+      ],
+      "direct_original_test_source_matches": 0,
+      "engine_commit": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Acquired:2026-11-21T12:03:13Z",
+        "Released:2026-11-21T12:06:23Z"
+      ],
+      "project_commit": "bc72ce7e082bfc6e5b69897103df696a05753325",
+      "project_tree": "76af90765df796458d223228303d90e5fc306fc9",
+      "skipped": 0,
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "tests": 34
+    }
+  },
+  "qualification_granted": false,
+  "regressions": {
+    "clippy": {
+      "command": "cargo clippy --locked --offline -j 2 --workspace --all-targets --features mtg-desktop/gui-tests -- -D warnings",
+      "exit": 0,
+      "log_sha256": "365070b389318439be972ebe675ef8f35ca174cd827f1f062be230fa993995a3"
+    },
+    "desktop-forms": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-desktop --features gui-tests --test decision_forms",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "4f9d58df881b1ca94c2308237801295fac2c6c55969024c557aad66284e0d8e6",
+      "passed": 23
+    },
+    "desktop-replay": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-desktop --test replay hidden_resolution_choices_require_the_actor_or_explicit_inspection",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "840d03ea9bd29119cb73aeec48a5a4a6ce080191f72f4c3ad0d20d1230d100c7",
+      "passed": 1
+    },
+    "engine": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-core -p mtg-cards -p mtg-policy -p mtg-replay",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "cd067fe9003afc53e238552356dc50fdba9c9fc1b0d3b0b8c8d8359aba3d3e1f",
+      "passed": 620
+    },
+    "fmt-check": {
+      "command": "cargo fmt --all --check",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runner-full": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "fe552c8c45f9eabd17076b17da3c5ecedaf04c891fe01a02eb46f1df026b486e",
+      "passed": 110
+    },
+    "runner-repeat": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib blue_elemental_blast",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "53cd0aa82d29fb81d227f11d37d1645ce62520043e5aecf61775213a9142c778",
+      "passed": 3
+    },
+    "session-atomicity": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --test session human_waits_and_invalid_actions_queries_and_revisions_are_atomic -- --exact",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "15861bf7c56dc66d406eeb23fe82a927557f5741879d5de39ff0dc374deddbe8",
+      "passed": 1
+    },
+    "supplier": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --test supplier",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "2db595e300b47a5521cc7bc35986850969920daf2ce48d29e30df2ea301967bf",
+      "passed": 7
+    }
+  },
+  "repetition": [
+    "34 byte-identical files in rust-2 and rust-3",
+    "44 byte-identical files in recordings-2 and recordings-3",
+    "34 byte-identical files in rust-1 and rust-2",
+    "44 byte-identical files in recordings-1 and recordings-2",
+    "30 Red Elemental Blast projections match the historical archive byte-for-byte",
+    "Historical Red archive SHA-256: 6e74d4f4986a42ef11688496e39e5d809be911dc891dc34ae68e82a12e0bdc4c"
+  ],
+  "runner_integration_attempt": {
+    "command": "cargo test --locked --offline -j 2 -p mtg-runner --test modals --test featured_modals --test session --test decision_contract --test m07_session --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+    "disposition": "Stopped the optional broad Session integration executable after the focused featured-modal replay completed. The Forge rerun was queued behind the serial lock.",
+    "exit": 101,
+    "failed": 0,
+    "ignored": 0,
+    "log_sha256": "9bc426ab4d42e93d04be2e0fbb8662449a28d3df1471201b3052689977ce9759",
+    "passed": 34
+  },
+  "rust_projections_sha256": {
+    "counter-loses-red-One.json": "a0c7f39634dc06a236a5ac39830615cd789797df01754460b24633e5a14575ac",
+    "counter-loses-red-Two.json": "a0c7f39634dc06a236a5ac39830615cd789797df01754460b24633e5a14575ac",
+    "counter-no-red-One.json": "86a90a408ceb8cb9df837e021533afe7997a28e1e0fccd82741acb88bb533148",
+    "counter-no-red-Two.json": "86a90a408ceb8cb9df837e021533afe7997a28e1e0fccd82741acb88bb533148",
+    "counter-own-red-One.json": "b8460abb699e722faf32a9442e8232fa3f94a5e01bd35e52e938fb5f579f17e0",
+    "counter-own-red-Two.json": "b8460abb699e722faf32a9442e8232fa3f94a5e01bd35e52e938fb5f579f17e0",
+    "counter-red-One.json": "9b250bec89d5aa7c033f829959ab97fb69b9d75a0ca04edbb801c496edc74726",
+    "counter-red-Two.json": "9b250bec89d5aa7c033f829959ab97fb69b9d75a0ca04edbb801c496edc74726",
+    "counter-target-leaves-One.json": "fce1139a1de7bcd8b5a144f3d12cda8380e4572be0045f934ccc5f4672e65cbc",
+    "counter-target-leaves-Two.json": "fce1139a1de7bcd8b5a144f3d12cda8380e4572be0045f934ccc5f4672e65cbc",
+    "counter-with-painter-One.json": "b4deee66c8dc857c45b7a782d3b6d939c4192e4bf920590386e5d7de98034e34",
+    "counter-with-painter-Two.json": "b4deee66c8dc857c45b7a782d3b6d939c4192e4bf920590386e5d7de98034e34",
+    "destroy-loses-red-One.json": "5332f20f70cc62ba4ab0cae363ad92d2d4510ecde161ed66a47b7048e4dc8402",
+    "destroy-loses-red-Two.json": "5332f20f70cc62ba4ab0cae363ad92d2d4510ecde161ed66a47b7048e4dc8402",
+    "destroy-multicolor-One.json": "3dd6279c8ddd7cf9a188d76bc56d4b31537a7a87ddf5eaa8c623c159b7795ed0",
+    "destroy-multicolor-Two.json": "3dd6279c8ddd7cf9a188d76bc56d4b31537a7a87ddf5eaa8c623c159b7795ed0",
+    "destroy-no-red-One.json": "14d93c8a83b159f163b1ef8b44651dbba52fde30ef55e55f31a82dd4d98751ad",
+    "destroy-no-red-Two.json": "14d93c8a83b159f163b1ef8b44651dbba52fde30ef55e55f31a82dd4d98751ad",
+    "destroy-own-red-One.json": "8de1cca7b63b65b3873284faf644fab332836e1d9dd1ace040a65f7c9d0b3c94",
+    "destroy-own-red-Two.json": "8de1cca7b63b65b3873284faf644fab332836e1d9dd1ace040a65f7c9d0b3c94",
+    "destroy-red-One.json": "f34bb6ec4152d6b1eb20ee4b7f44159b02cf03920eb4fbb8e3ea237e0f3cb5cc",
+    "destroy-red-Two.json": "f34bb6ec4152d6b1eb20ee4b7f44159b02cf03920eb4fbb8e3ea237e0f3cb5cc",
+    "destroy-target-leaves-One.json": "a3d88b2d81e7d9a227fe0566f4ae186bf8e12a9e5008d31f7d92500b66c2557c",
+    "destroy-target-leaves-Two.json": "a3d88b2d81e7d9a227fe0566f4ae186bf8e12a9e5008d31f7d92500b66c2557c",
+    "destroy-with-painter-One.json": "db28925937f98cef5e4465cfa73f64a9ab9a707c01b108bc37e0ff6a33fd0932",
+    "destroy-with-painter-Two.json": "db28925937f98cef5e4465cfa73f64a9ab9a707c01b108bc37e0ff6a33fd0932",
+    "hydro-counter-loses-red-One.json": "344f8824deecc3c42b8d8fbd9f748dd53b32f13e07634c00d1d7c29ef1ca1991",
+    "hydro-counter-loses-red-Two.json": "344f8824deecc3c42b8d8fbd9f748dd53b32f13e07634c00d1d7c29ef1ca1991",
+    "hydro-counter-nonred-One.json": "98af7a894d2ae04efae165d3b229fd4f86b35ed5cae1e249b1e45cda9efe5ad9",
+    "hydro-counter-nonred-Two.json": "98af7a894d2ae04efae165d3b229fd4f86b35ed5cae1e249b1e45cda9efe5ad9",
+    "hydro-destroy-loses-red-One.json": "73740d63a5f0fcf2c82bef26d8e71f242765b1137a45375234d5512ac10fcdd2",
+    "hydro-destroy-loses-red-Two.json": "73740d63a5f0fcf2c82bef26d8e71f242765b1137a45375234d5512ac10fcdd2",
+    "hydro-destroy-nonred-One.json": "bffc44d7e5184aec1e69607a7b9fa4f80a2c6c15a13216731da5531447b6d08a",
+    "hydro-destroy-nonred-Two.json": "bffc44d7e5184aec1e69607a7b9fa4f80a2c6c15a13216731da5531447b6d08a"
+  },
+  "rust_recordings_sha256": {
+    "bot-counter-no-red-One.json": "be3391cb00e7f1967549b4f5dc8c53a2a41918209260aa699ca95eeb53fd2072",
+    "bot-counter-no-red-Two.json": "80cb6b7f2cc39455ad974fc2a82e21c82aa77316d987078d9a23edaf5c4aeab8",
+    "bot-counter-red-One.json": "559566177d5fd29bb1155262ce5f5ea8991daf98d80ad65017506f4f141abaa3",
+    "bot-counter-red-Two.json": "5d5bec2cdc7c20ee4ebaf495059c60abc3f8a12ee8f7ec09d8a860e9d8e9b548",
+    "bot-destroy-no-red-One.json": "7386ce0cf360869e95aeaade787d9cb1ae336b44100724f04c3434bd138a19f1",
+    "bot-destroy-no-red-Two.json": "261c1a6cf6f1a598938453ccf1aab72fe19599f1c5d9a6abb8c7d95d22eabaad",
+    "bot-destroy-red-One.json": "af46470b2ebd560f114a3411d85664a172f1b4f8eb978c34371d389e9c6e7127",
+    "bot-destroy-red-Two.json": "e5f65a0b69628f0cf0afd5105d0891530a5424a466213100052101e476ba83aa",
+    "counter-loses-red-One.json": "b9b5caae2cab4d9d7c7f8d6ba500913cb68eddbbd6b99807d357c754e910a6fd",
+    "counter-loses-red-Two.json": "b948944607a148befea5b259df07facf1133d43876b3c91104c82cc5ab45f876",
+    "counter-no-red-One.json": "12a9e4d19d31af12e88770cef26b32deb3c39ee4c559fe92f71904db0136f57a",
+    "counter-no-red-Two.json": "fc7e5cdc2b4530adad23e220853a98406701eec3ef9fea7ea004732f914efb05",
+    "counter-own-red-One.json": "901e569eeb55a6992f12c598fbd4ac888be84197ba14022b7a5d0044e21928f4",
+    "counter-own-red-Two.json": "8116981a9fad8707ef1424d80f4688e8d314be5a72f76d7277e8c6908476dd79",
+    "counter-red-One.json": "1fbf6da3d5ca591fc79b65a4d8d927608af99e5a4e5bb3353d9867593fd989fd",
+    "counter-red-Two.json": "dcbd7ecf114b7641cf3f70262700db46b788c2b038fb43ba23f25ecdbf3fc671",
+    "counter-target-leaves-One.json": "023b0b343992d2027534362d47ce9399a4d234df5a15a80bc82d75b8cd4520ac",
+    "counter-target-leaves-Two.json": "1960bcdc2f58e17b1d3c20a6627f2aed93b1d1b0a23a8ea604ea91729ef6ca25",
+    "counter-with-painter-One.json": "47dd53f6541c49c5a030c64f6aa8e9618066b04d49d57f039a5fe9ae7a293555",
+    "counter-with-painter-Two.json": "a1f3720f074801f7ebcec912779dc46051d93c92f9966ab17283ccc7f41f0bc4",
+    "destroy-loses-red-One.json": "0c2290259f41da45c8c0bf65f940ea8a408cf9addcd8fb2ba350513020b4d12d",
+    "destroy-loses-red-Two.json": "767365ee98f9911311f9e07b85d0ad05280d177f5fec84b2beebb22ccf2e0689",
+    "destroy-multicolor-One.json": "0e59c120d4d84042e509055b8631ac8681db6a55e0cff3f32018c0c2073891be",
+    "destroy-multicolor-Two.json": "b450e80d1c6b504df641e63448568b183f9e3380c14e60c745a8978434288a66",
+    "destroy-no-red-One.json": "04aeeb1f0f270fdec733458d75715a7d482f250965e351a0eefa71d7126cce9c",
+    "destroy-no-red-Two.json": "7ff2ee0f2d78a51318da6956c1d1a8f29ca2c93efab38552e8cc952e80f0ab3b",
+    "destroy-own-red-One.json": "0f602d90ac79a31c9446157c1d70118cab692941d7e18c957f8c8b7f7ce6fcbf",
+    "destroy-own-red-Two.json": "0875854a0a27cf6582999804e57c713ebee2ad1e6826cf26c81dd809df15c80b",
+    "destroy-red-One.json": "f1a7f10c03e9582dab1cc3e9a99eb1d3a218eed8fa874988088dd52ee4427c98",
+    "destroy-red-Two.json": "cb47b82ff2a055465321ee0ac0805a4b3bf098470e3e053f3e4f80fc023311b5",
+    "destroy-target-leaves-One.json": "a51b9bc7f14b3b246251fdceee33db03cd8c1714d313f7e40072f8294274a96f",
+    "destroy-target-leaves-Two.json": "531168e6b430ebc45e4c4e2d0e8275ad1c33ea3a28254211ff7a9f67a2ed1275",
+    "destroy-with-painter-One.json": "d432fe6ef3422299013c5e59ca3b62130a6658ebb5d9593f9b4eb03bdcbc5a9c",
+    "destroy-with-painter-Two.json": "8f31e21c6b8d94de7fc9a31743698e7fd3c6f6fdde51993d98596ca10803863d",
+    "hydro-counter-loses-red-One.json": "80d9820d3747b92b15cc82b5021f58db69ef683cb045d21f33205699b75339e8",
+    "hydro-counter-loses-red-Two.json": "05b0fe208e5f936468d7719219da7d1932af785fedf9a873ddfe43b09c0ad994",
+    "hydro-counter-nonred-One.json": "ec57c9e7faa8143d95a1417150d33fc69bddc857346f85aa0ee61d66d24d33fe",
+    "hydro-counter-nonred-Two.json": "a461685fc9a57c9dd47592e2048644235b7c0698c62946786b9fac5ac914e6af",
+    "hydro-destroy-loses-red-One.json": "b8823125ef599cb470c8464c5e15812aaf467a1b3ac22c4c3dfea5c5e067d75e",
+    "hydro-destroy-loses-red-Two.json": "4d4a6baadbe56cfe287bde4fa170c0f01ab6d26cb719117e8dfbdde92d6e39e0",
+    "hydro-destroy-nonred-One.json": "9f3a2f6f0d99d3c4a89b26b50935d70c4735073bf47db3130612ac714c38f953",
+    "hydro-destroy-nonred-Two.json": "706b8ef5d46c2d10ba950a6ea1654677bf3c8e977581e24915b71eb4f4617e33",
+    "red-source-ability-One.json": "01188176e25093f3b38a260b354c47af46d43ab5648b0dcbd0316a1ff366f7a2",
+    "red-source-ability-Two.json": "c073c69340cf02f07e5c27b6e660ae202d92e5669b9dde45b5938d842f67eb00"
+  },
+  "source_commit": "12f29bf65410d040aea060af40bda47ea022a834",
+  "source_tree": "2f2ca72d4c781404d9785754fb800854da9e099e",
+  "sources_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "960da6fbbb206e26da8efec38045f93a82d9ab52dcdc65ce2d0dc493e1add1f6",
+    "crates/mtg-cards/tests/family_registration.rs": "c08ff5b57350ca1ec397dd3f91045b2b43e19be68d1ced02f716aa9a2fe66c41",
+    "crates/mtg-core/src/game.rs": "03b9451c1a891d39a49b8a2c5ed877fc72d034b42923fedd9cb40a731ca74d62",
+    "crates/mtg-core/src/game/casting.rs": "6a8d6d7e97ed0cee4760012ae7548b751f591d74479b0004c9e1eefe19251bd6",
+    "crates/mtg-core/src/game/countering.rs": "79aa504b5e8adf7115ab093a5618e0a6f262ff27b2c60779ee9b728bac6ca59e",
+    "crates/mtg-core/src/game/destruction.rs": "50943d2597630f9353710b578b7680ced1e78c7970f905a1a31f495aa517facf",
+    "crates/mtg-core/src/game/mana_payment.rs": "0f7f9a1d53ba76a7efaf01398af7cb4acc8df3d8652d546b55f77db05e26a96a",
+    "crates/mtg-desktop/src/decisions.rs": "b264b6815e2efbf8dc1de0af85dd14d64c3b93a75296bc30237791f39ba82c01",
+    "crates/mtg-desktop/tests/decision_forms.rs": "fbea015061a386efc836c198349d3095a86894f16b36105cbe36f2fb907f496c",
+    "crates/mtg-policy/src/controlled.rs": "3265231292ee5f7dd050c762101db05491d4f9a646b10653698c54742e74e03c",
+    "crates/mtg-runner/src/session/red_elemental_blast_tests.rs": "39e104a7289b475cb6478f29b6e7936b767dcc579735fce8e305af176dbe2810",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "2a27bf9648db16d26ac1a0a154554a972433087b8a5ce278e885f458460b5c46",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "fixtures/blue-elemental-blast/windows.json": "b8b7fc8899941e1d5f567989d024967d10572bd86c57898f762759f2060aeb5f",
+    "fixtures/red-elemental-blast/windows.json": "1c00c760498d38a832ca6a4087493cc47c333634ccab223be0d6b48378558928",
+    "tools/red-elemental-blast/compare.py": "4509ca51f0f4d0398c9716b98891bc430f25e6914477f2f705f74ca64e146859",
+    "tools/red-elemental-blast/forge/MagicAiRedElementalBlastTest.java": "2aed291de3b8ae3549efadf356513753ef0173ac2e9ce4a0f2564fe9f913d9df",
+    "tools/red-elemental-blast/run-native.sh": "95948c35f89c23ea348da7a63ba0d9c4e440b2993367d66dbca0ac5a635450b4",
+    "tools/red-elemental-blast/xmage/MagicAiRedElementalBlastTest.java": "2698451b474ec42c3687ccf59f73b74c02ddb893d94808c0a1e84c286ab4d85d",
+    "tools/test_coverage_index.py": "0af4296ac203b9b92a81e80c455210e47d6542ccb79e59704fd94f3025a97695"
+  }
+}

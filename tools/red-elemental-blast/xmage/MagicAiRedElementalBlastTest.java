@@ -36,9 +36,14 @@ import static org.junit.Assert.*;
 public class MagicAiRedElementalBlastTest extends CardTestPlayerBase {
     private static final Gson JSON = new Gson();
     private static final PhaseStep MAIN = PhaseStep.PRECOMBAT_MAIN;
-    private static final String BLAST = "Red Elemental Blast";
+    private static final boolean BLUE_BLAST = "blue".equals(System.getProperty("magicai.blast.element"));
+    private static final String BLAST = BLUE_BLAST ? "Blue Elemental Blast" : "Red Elemental Blast";
+    private static final String LAND = BLUE_BLAST ? "Island" : "Mountain";
+    private static final String TARGET_COLOR = BLUE_BLAST ? "Red" : "Blue";
+    private static final String TARGET_COLOR_FIELD = "target_" + (BLUE_BLAST ? "red" : "blue");
     private static final String PAINTER = "Painter's Servant";
     private static final String TALENT = "Stormchaser's Talent";
+    private static final String CHANNELER = "Dragon's Rage Channeler";
 
     private final JsonObject window;
     private final boolean mirrored;
@@ -168,6 +173,7 @@ public class MagicAiRedElementalBlastTest extends CardTestPlayerBase {
     }
 
     private boolean responseResolved(Game game) {
+        if (flag("counterspell")) return currentTarget(game, mode, targetId) == null;
         if (!window.has("exile")) return true;
         String name = window.get("exile").getAsString();
         return game.getExile().getCardsOwned(game, opponent.getId()).stream().anyMatch(
@@ -193,7 +199,7 @@ public class MagicAiRedElementalBlastTest extends CardTestPlayerBase {
         assertEquals(targetId, target.getFirstTarget());
         MageObject current = currentTarget(game, mode, targetId);
         boolean present = current != null && game.getState().getZoneChangeCounter(targetCardId) == targetStamp;
-        boolean blue = present && current.getColor(game).isBlue();
+        boolean targetHasColor = present && (BLUE_BLAST ? current.getColor(game).isRed() : current.getColor(game).isBlue());
         if (!result.has("cast")) {
             assertEquals(mode, chosenMode);
             assertTrue(present);
@@ -202,18 +208,18 @@ public class MagicAiRedElementalBlastTest extends CardTestPlayerBase {
             JsonObject cast = new JsonObject();
             cast.addProperty("mode", chosenMode);
             cast.addProperty("target", current.getName());
-            cast.addProperty("target_blue", blue);
+            cast.addProperty(TARGET_COLOR_FIELD, targetHasColor);
             cast.addProperty("mana_paid", top.getStackAbility().getManaCostsToPay().getPayment().count());
             cast.addProperty("stack_size", game.getStack().size());
             result.add("cast", cast);
         }
         if (!result.has("before_resolution") && responseResolved(game)) {
-            assertEquals(present && (!BLAST.equals(blast) || blue),
+            assertEquals(present && (!BLAST.equals(blast) || targetHasColor),
                     !target.hasChangedZones(targetId, game)
                             && target.stillLegalTarget(caster.getId(), targetId, ability, game));
             JsonObject before = new JsonObject();
             before.addProperty("target_present", present);
-            before.addProperty("target_blue", blue);
+            before.addProperty(TARGET_COLOR_FIELD, targetHasColor);
             before.addProperty("stack_size", game.getStack().size());
             result.add("before_resolution", before);
         }
@@ -257,15 +263,16 @@ public class MagicAiRedElementalBlastTest extends CardTestPlayerBase {
         addCard(Zone.LIBRARY, opponent, "Plains", blastTurn);
         addCard(Zone.HAND, caster, blast);
         addCard(Zone.HAND, opponent, "Swamp");
-        addCard(Zone.BATTLEFIELD, caster, "Mountain");
+        addCard(Zone.BATTLEFIELD, caster, LAND);
         addCard(counter ? Zone.HAND : Zone.BATTLEFIELD, owner, targetName);
         if (counter && TALENT.equals(targetName)) addCard(Zone.BATTLEFIELD, owner, "Island");
+        if (counter && CHANNELER.equals(targetName)) addCard(Zone.BATTLEFIELD, owner, "Mountain");
         if (window.has("alternate_target")) addCard(Zone.BATTLEFIELD, owner, window.get("alternate_target").getAsString());
         if (flag("painter")) {
             addCard(Zone.HAND, opponent, PAINTER);
             addCard(Zone.BATTLEFIELD, opponent, "Plains", 2);
             castSpell(1, MAIN, opponent, PAINTER);
-            setChoice(opponent, "Blue");
+            setChoice(opponent, TARGET_COLOR);
         }
         if (counter) castSpell(blastTurn, MAIN, owner, targetName);
         if (!flag("blocked")) {
@@ -276,6 +283,11 @@ public class MagicAiRedElementalBlastTest extends CardTestPlayerBase {
             addCard(Zone.HAND, opponent, "Swords to Plowshares");
             addCard(Zone.BATTLEFIELD, opponent, "Plains");
             castSpell(blastTurn, MAIN, opponent, "Swords to Plowshares", window.get("exile").getAsString(), blast);
+        }
+        if (flag("counterspell")) {
+            addCard(Zone.HAND, opponent, "Counterspell");
+            addCard(Zone.BATTLEFIELD, opponent, "Island", 2);
+            castSpell(blastTurn, MAIN, opponent, "Counterspell", targetName, blast);
         }
         setStrictChooseMode(true);
         setStopAt(blastTurn, PhaseStep.BEGIN_COMBAT);
@@ -294,7 +306,7 @@ public class MagicAiRedElementalBlastTest extends CardTestPlayerBase {
         assertEquals(zone, game.getState().getZone(targetCardId));
         assertEquals(!counter && zone == Zone.BATTLEFIELD,
                 targetStamp == game.getState().getZoneChangeCounter(targetCardId));
-        assertEquals(cast, permanent(game, "Mountain", caster).isTapped());
+        assertEquals(cast, permanent(game, LAND, caster).isTapped());
         result.add("final", board(game));
         String name = window.get("name").getAsString() + (mirrored ? "-Two.json" : "-One.json");
         Files.write(Paths.get(System.getProperty("magicai.blast.output"), name),

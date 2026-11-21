@@ -1,0 +1,351 @@
+{
+  "cases": {
+    "counter-loses-red-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-loses-red-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-no-red-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-no-red-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-own-red-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-own-red-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-red-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-red-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-target-leaves-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-target-leaves-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-with-painter-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-with-painter-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-loses-red-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-loses-red-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-multicolor-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-multicolor-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-no-red-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-no-red-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-own-red-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-own-red-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-red-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-red-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-target-leaves-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-target-leaves-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-with-painter-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-with-painter-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "hydro-counter-loses-red-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "hydro-counter-loses-red-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "hydro-counter-nonred-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "hydro-counter-nonred-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "hydro-destroy-loses-red-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "hydro-destroy-loses-red-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "hydro-destroy-nonred-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "hydro-destroy-nonred-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    }
+  },
+  "matches": 68,
+  "total": 68,
+  "unexpected_files": {
+    "forge": [],
+    "rust": [],
+    "xmage": []
+  }
+}

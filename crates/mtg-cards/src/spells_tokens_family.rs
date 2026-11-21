@@ -63,20 +63,25 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 ],
             },
         );
-        defs.insert(
-            "Red Elemental Blast".into(),
-            Definition::ModalSpell {
-                cost: ManaCost {
-                    required: [0, 0, 0, 1, 0, 0],
-                    ..Default::default()
+        for (name, required, color) in [
+            ("Red Elemental Blast", [0, 0, 0, 1, 0, 0], Color::Blue),
+            ("Blue Elemental Blast", [0, 1, 0, 0, 0, 0], Color::Red),
+        ] {
+            defs.insert(
+                name.into(),
+                Definition::ModalSpell {
+                    cost: ManaCost {
+                        required,
+                        ..Default::default()
+                    },
+                    timing: SpellTiming::Instant,
+                    modes: vec![
+                        Effect::CounterSpellOfColor { color },
+                        Effect::DestroyPermanentOfColor { color },
+                    ],
                 },
-                timing: SpellTiming::Instant,
-                modes: vec![
-                    Effect::CounterSpellOfColor { color: Color::Blue },
-                    Effect::DestroyPermanentOfColor { color: Color::Blue },
-                ],
-            },
-        );
+            );
+        }
         defs.insert(
             "Force of Will".into(),
             Definition::AlternativeInstant {
