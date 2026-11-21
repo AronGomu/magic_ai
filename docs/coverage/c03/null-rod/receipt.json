@@ -1,0 +1,163 @@
+{
+  "base_commit": "159fcc54c950d27f7fb7fc56284d922fc2022b38",
+  "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+  "cargo_lock_sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+  "comparisons_matching_rust": 8,
+  "files_sha256": {
+    "comparison.json": "9341a8bc2f690a0048277f0d0aba8c654f444707a052221aff2f472687b1bff7",
+    "identity-a01.json": "c6516bc4980eade03c222677e487d8be7934cc4ca5cb936cfe5456fdb4866f38",
+    "raw.tar.gz": "11948f17ea7288a4dcbf9eb63d1aea7eae02ebadde4571259cf2ffb91563cce3"
+  },
+  "implementation_commit": "75f3d27829a783788a05ebf668818d5035ceeb5e",
+  "implementation_tree": "6ca6b99aa3476bf971a608f21d1bb17cf98ec8a0",
+  "isolation": {
+    "host_endpoints_unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "native": "Headless JVMs with isolated versioned source, Maven cache, profile and scratch directories.",
+    "rust": "Session and engine actions. Desktop regression uses a blank egui harness and application-local input."
+  },
+  "native": {
+    "forge": {
+      "adapter_commit": "75f3d27829a783788a05ebf668818d5035ceeb5e",
+      "adapter_sha256": "1434ee7db9991d2b660b48326e3c116f4bf015628dfefe2d93f65139e14f6d72",
+      "adapter_tree": "6ca6b99aa3476bf971a608f21d1bb17cf98ec8a0",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "case_count": 4,
+      "compiled_adapter_sha256": {
+        "./MagicAiNullRodTest.class": "29663c67c3b6cffc876b920c7f7ea6fe60306a90513888be76ee60140e0eed93"
+      },
+      "maven_report_sha256": "8ab4dbed51cbb4ed2cce885b89505f25777d6cdb489048aa5d764f0f7e147ecc",
+      "original_mentions": 5,
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "sources_sha256": {
+        "forge-ai/src/main/java/forge/ai/ComputerUtilMana.java": "e477968522a7f5f10c40e95debdf74787ab103ee3aa3d16949dca20332273260",
+        "forge-game/src/main/java/forge/game/staticability/StaticAbilityCantBeCast.java": "60c3aed9c191920f8bad88e5dd5fee47af0c97fcd1e183506306135b4da9b382",
+        "forge-gui/res/cardsfolder/l/lotus_petal.txt": "7c9c88c388e9bb6b9a677c7b5d3a87387af9bbee727eff8ec4355452414fe4fc",
+        "forge-gui/res/cardsfolder/m/mycosynth_lattice.txt": "21cfa230469c8c0d42e93d4b262fb2059d3828f85b7547cb1d7169dbff8fa372",
+        "forge-gui/res/cardsfolder/n/null_rod.txt": "2508446c996c04c4229b133141f76af86f6a19db8bcf7322281942e08c10e695",
+        "forge-gui/res/cardsfolder/t/tormods_crypt.txt": "c3aace5bb9f743e347e79c557d947cf13c56bcdf72fe63420f6eef714d5542c0",
+        "forge-gui/res/cardsfolder/w/wasteland.txt": "60c558303c1fb015a6c72a4066f72a581d7a9ca1d05859da475a79f310993933"
+      }
+    },
+    "xmage": {
+      "adapter_commit": "ba0ad64ba02f43319a39336eac33e00ce94c9a6c",
+      "adapter_sha256": "0b204dbb1d31063e1bea5ee1b86c70bf08257b121d5e98f4e0daaf16c74dfb60",
+      "adapter_tree": "7383950bef0997274439e0c85e7703e8a36a2281",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "case_count": 4,
+      "compiled_adapter_sha256": {
+        "./MagicAiNullRodTest.class": "898a2f54c30cef26b0b316654a68d193d20eedf647a9a0a61e29db7d88491d9b"
+      },
+      "maven_report_sha256": "32fd0db07a495602fd3ee5f6e05c3d895c603c6324bd7d68a76e11ce01ae9516",
+      "original_mentions": 0,
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "sources_sha256": {
+        "Mage.Sets/src/mage/cards/l/LotusPetal.java": "02cb83daaa154c3309f5893e51197864c11e47197384ba8bb007a44e918ddf2a",
+        "Mage.Sets/src/mage/cards/m/MycosynthLattice.java": "1d2a05958cf11a6bea890795f0a9fa67a181242f2796ec6ea2e31b82b0399d20",
+        "Mage.Sets/src/mage/cards/n/NullRod.java": "347478569ea8c31a897378c19349d8e5389fc29f9aa60e037a350f1fa55ea59c",
+        "Mage.Sets/src/mage/cards/t/TormodsCrypt.java": "670b7edd334a74d23067afc46909222db4ed2c3b53c6ffffc5e80de94de53eaf",
+        "Mage.Sets/src/mage/cards/w/Wasteland.java": "e23214a02b35da5a10485a466eab511a3969e2a192343ad6ef3c1d64b4ac1838",
+        "Mage/src/main/java/mage/game/permanent/PermanentImpl.java": "3521b2ebc90cb79443cca31e164a0bc2f1dd3119210a62d1e6ad81e11a4d4a46",
+        "Mage/src/main/java/mage/players/PlayerImpl.java": "b55972f2c7ff3caf033c662c36d1d61b0b4060af94e1c6c80ee6118403628286"
+      }
+    }
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "bed88495c9cb63a075fc5ea5c5a6172262826dd1d1db55d48a7a87f94fedb005",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/73ac9f52-e6ff-4e6f-9733-fe24a5fb4b4e"
+  },
+  "projection_count": 4,
+  "qualification_granted": false,
+  "recordings_reproduced_byte_for_byte": true,
+  "regressions": {
+    "a01_generated_block_sha256": "22beb68a51a914e08ba6c6fb0e631ceedeae76e97c81cb6d8d48f791639a8988",
+    "clippy_warnings_denied": "passed",
+    "desktop_in_memory": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 36
+    },
+    "flute": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 2
+    },
+    "formatting": "passed",
+    "frozen_pool_verified": true,
+    "generated_c03_files_verified": 846,
+    "historical_runtime_inputs_verified": 94,
+    "python_passed": 35,
+    "workspace_partial": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 804
+    },
+    "workspace_stop": "Optional broader runner integrations interrupted to free the shared lock for pinned native checks."
+  },
+  "replays": {
+    "cast-and-departure-One": {
+      "checkpoints": 14,
+      "content_hash": "d51861bfbc141a3ca473a6228d0643319d8450b4fdc1f89d44d632af29577d91",
+      "engine_source_hash": "1c02d8e334d850ac3003fd13d67f88a30de912784ca17adefbcd7f85ad6b0c25",
+      "schema": 60,
+      "sha256": "04b4d77b1ef31fa813d7ae160469b5466cc0066d41351f5af3ba6b6bf03ef2f8"
+    },
+    "cast-and-departure-Two": {
+      "checkpoints": 14,
+      "content_hash": "d51861bfbc141a3ca473a6228d0643319d8450b4fdc1f89d44d632af29577d91",
+      "engine_source_hash": "1c02d8e334d850ac3003fd13d67f88a30de912784ca17adefbcd7f85ad6b0c25",
+      "schema": 60,
+      "sha256": "27378e3718fc71c7c3db807fa71b315d8b36be2e7f4a9ad17732017d49a21f4f"
+    },
+    "current-artifact-type-One": {
+      "checkpoints": 5,
+      "content_hash": "d51861bfbc141a3ca473a6228d0643319d8450b4fdc1f89d44d632af29577d91",
+      "engine_source_hash": "1c02d8e334d850ac3003fd13d67f88a30de912784ca17adefbcd7f85ad6b0c25",
+      "schema": 60,
+      "sha256": "2ecf904138f68cf3c77cbf01a23881296455a1ad9383e8557fde71f0d6cf70c3"
+    },
+    "current-artifact-type-Two": {
+      "checkpoints": 5,
+      "content_hash": "d51861bfbc141a3ca473a6228d0643319d8450b4fdc1f89d44d632af29577d91",
+      "engine_source_hash": "1c02d8e334d850ac3003fd13d67f88a30de912784ca17adefbcd7f85ad6b0c25",
+      "schema": 60,
+      "sha256": "f3c230a0d96492ce839cf6a1a442569c3a31c8a065f9b6a2a280a545398d0049"
+    },
+    "equipment-trigger-One": {
+      "checkpoints": 10,
+      "content_hash": "28b02593e425cf5db35dcc7db955af8cc1620535168ae4878db9dda241fa5686",
+      "engine_source_hash": "1c02d8e334d850ac3003fd13d67f88a30de912784ca17adefbcd7f85ad6b0c25",
+      "schema": 60,
+      "sha256": "e72ecfa8288152daacd87a492e2483ffdad8ff5ea64b618129e65dc8424d3acd"
+    },
+    "equipment-trigger-Two": {
+      "checkpoints": 10,
+      "content_hash": "28b02593e425cf5db35dcc7db955af8cc1620535168ae4878db9dda241fa5686",
+      "engine_source_hash": "1c02d8e334d850ac3003fd13d67f88a30de912784ca17adefbcd7f85ad6b0c25",
+      "schema": 60,
+      "sha256": "eb24a04b117a2575757ffeffc8814e56ccc40fb6a8e96611f493ac3f3049021a"
+    }
+  },
+  "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "trial_dispositions": {
+    "forge-first": "Forge preserves its timestamp on hand-to-stack movement. The harness checks the distinct stack card instance instead.",
+    "forge-second": "The Forge stack card reference could reflect its post-resolution stamp. The harness captures the numeric timestamp before resolution.",
+    "regression-python-retry.log": "The historical verifier also required archived review references. The final run resolves those files from the primary checkout.",
+    "regression-python.log": "The fresh worktree lacked ignored historical artifacts.",
+    "rust-retry.log": "Adding a creature target did not change the bot funding choice. The final case uses the same legal target with an explicit staged action.",
+    "rust.log": "The generalist passed instead of paying for Bolt. The final case uses a staged human Bolt and verifies the bot crypt activation.",
+    "xmage-final": "The Crypt worked. The strict choice harness needed a Red selection when Bolt paid with Petal.",
+    "xmage-first": "The harness needed Java 8 syntax for the pinned Maven test module.",
+    "xmage-second": "The ambiguous tap-and-sacrifice prefix also matched Petal. The harness selects the Crypt by alias.",
+    "xmage-third": "Aliases are unique across the XMage test harness. The final run aliases the caster’s Crypt."
+  },
+  "windows_sha256": "94605d7b2a1776e9619a32737dbaa3b73880ae6471049d16c33c7f1bbf814e21"
+}

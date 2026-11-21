@@ -1,0 +1,297 @@
+{
+  "affected_variant_gap_changes": {
+    "1 to 0": 9,
+    "10 to 9": 28,
+    "11 to 10": 13,
+    "12 to 11": 7,
+    "13 to 12": 10,
+    "14 to 13": 10,
+    "15 to 14": 10,
+    "16 to 15": 22,
+    "17 to 16": 19,
+    "18 to 17": 26,
+    "19 to 18": 9,
+    "2 to 1": 4,
+    "20 to 19": 7,
+    "21 to 20": 4,
+    "22 to 21": 1,
+    "24 to 23": 2,
+    "25 to 24": 1,
+    "26 to 25": 1,
+    "27 to 26": 1,
+    "3 to 2": 1,
+    "7 to 6": 3,
+    "8 to 7": 29,
+    "9 to 8": 40
+  },
+  "affected_variants_by_zone": {
+    "main": 0,
+    "sideboard": 257
+  },
+  "base_commit": "159fcc54c950d27f7fb7fc56284d922fc2022b38",
+  "definition_complete_variants_before_after": [
+    81,
+    90
+  ],
+  "faces": [
+    {
+      "cmc": 2.0,
+      "color_identity": [],
+      "colors": [],
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Null Rod",
+      "oracle_text": "Activated abilities of artifacts can't be activated.",
+      "type_line": "Artifact"
+    }
+  ],
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/interaction_family.rs": "5f5b2d85b44ec723ae57816413efe48ee45ac7ed9064fed32e5ab0e745bf54e5",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b"
+  },
+  "name": "Null Rod",
+  "oracle_id": "2f83ca86-e23d-40f7-8085-6928d8cfef9b",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "bed88495c9cb63a075fc5ea5c5a6172262826dd1d1db55d48a7a87f94fedb005",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/73ac9f52-e6ff-4e6f-9733-fe24a5fb4b4e"
+  },
+  "paragraphs": [
+    {
+      "face": 0,
+      "oracle_text": "Activated abilities of artifacts can't be activated.",
+      "paragraph_id": "66d992dd5f45e130be329593a636a892cb13a88f6052c0c429747428d8e5cdb6"
+    }
+  ],
+  "qualification_granted": false,
+  "scope": "Oracle identity definition presence in both main decks and sideboards",
+  "selected_definitions_before_after": [
+    96,
+    97
+  ],
+  "selected_identities": 745,
+  "sole_gap_variants": {
+    "1e25a4194e6417fbadfedfd87c37e961490d183ec4a8a72c6b8a6d586c3e6fcd": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "2f83ca86-e23d-40f7-8085-6928d8cfef9b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "47a62c0a3c0e9cd2810bb2261f01af5c296508ec2c1e404d2870756ac6a73828": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "2f83ca86-e23d-40f7-8085-6928d8cfef9b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "4fc48ee10b11139a2c521bbea75addf6cc700d989f2c0ca31fd7c12cb1cafae6": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "2f83ca86-e23d-40f7-8085-6928d8cfef9b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "7ff209435ce149da20f745c5bca271ae95f6220a571f153c598604c0c6347ce5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "2f83ca86-e23d-40f7-8085-6928d8cfef9b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "a505cfb526d8dfcb5fda0aafe36fe1dd2902d92abe14614d591b326aa57451e3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "2f83ca86-e23d-40f7-8085-6928d8cfef9b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "bea42b4ecbc802cf3535a1b183306d4b3dad83ab8c5b3617ee60bd0a68c15137": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "2f83ca86-e23d-40f7-8085-6928d8cfef9b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "c21a5e17d3193f3d783e095f3cddabeac1453e7b555d7203127877bb574c806f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "2f83ca86-e23d-40f7-8085-6928d8cfef9b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "ddbbb8990ed5f3fd676939958ac72b7ae716d50eb117e054760f9699f9f39ac3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "2f83ca86-e23d-40f7-8085-6928d8cfef9b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "f3d03c35d8d8455bdba5e02c35bb93ad9a66be702442b5cf7be88f039e4832ad": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "2f83ca86-e23d-40f7-8085-6928d8cfef9b"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    }
+  },
+  "variant_counts_by_missing_identities_before_after": [
+    {
+      "0": 81,
+      "1": 31,
+      "2": 11,
+      "3": 6,
+      "4": 2,
+      "5": 2,
+      "6": 12,
+      "7": 50,
+      "8": 74,
+      "9": 99,
+      "10": 90,
+      "11": 85,
+      "12": 83,
+      "13": 94,
+      "14": 106,
+      "15": 90,
+      "16": 75,
+      "17": 52,
+      "18": 35,
+      "19": 37,
+      "20": 30,
+      "21": 29,
+      "22": 24,
+      "23": 50,
+      "24": 94,
+      "25": 89,
+      "26": 75,
+      "27": 50,
+      "28": 25,
+      "29": 8,
+      "30": 4,
+      "31": 1,
+      "57": 1
+    },
+    {
+      "0": 90,
+      "1": 26,
+      "2": 8,
+      "3": 5,
+      "4": 2,
+      "5": 2,
+      "6": 15,
+      "7": 76,
+      "8": 85,
+      "9": 87,
+      "10": 75,
+      "11": 79,
+      "12": 86,
+      "13": 94,
+      "14": 106,
+      "15": 102,
+      "16": 72,
+      "17": 59,
+      "18": 18,
+      "19": 35,
+      "20": 27,
+      "21": 26,
+      "22": 23,
+      "23": 52,
+      "24": 93,
+      "25": 89,
+      "26": 75,
+      "27": 49,
+      "28": 25,
+      "29": 8,
+      "30": 4,
+      "31": 1,
+      "57": 1
+    }
+  ]
+}

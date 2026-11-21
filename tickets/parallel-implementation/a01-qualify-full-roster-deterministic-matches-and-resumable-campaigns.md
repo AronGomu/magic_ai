@@ -79,6 +79,13 @@ sideboard definitions. Production admission and campaign qualification
 remain open.
 [Brazen Borrower validation receipt](../../docs/coverage/c03/brazen-borrower/REPORT.md)
 
+Null Rod supplies the final registry definition for nine frozen variants at
+`159fcc54`. Each has one sideboard copy. The source audit finds 97 of 745
+selected identities and 90 of 1,595 variants with every main-deck and sideboard
+definition present. Independent card review, production deck admission, and
+campaign qualification remain open.
+[Null Rod validation receipt](../../docs/coverage/c03/null-rod/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen
