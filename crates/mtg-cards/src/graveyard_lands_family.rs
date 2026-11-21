@@ -295,9 +295,26 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                             choice: LookChoice::Surveil,
                         }],
                     }],
+                    enters_tapped_unless: None,
+                    untapped_triggers: vec![],
                 },
             );
         }
+        defs.insert(
+            "Mystic Sanctuary".into(),
+            Definition::TriggeredLand {
+                types: [Island].into(),
+                enters_tapped: false,
+                enter_triggers: vec![],
+                enters_tapped_unless: Some(LandTypeCount {
+                    types: [Island].into(),
+                    minimum: 3,
+                }),
+                untapped_triggers: vec![EntryTrigger::Targeted(
+                    Effect::MayPutOwnGraveyardSpellOnLibraryTop,
+                )],
+            },
+        );
 
         for (name, types) in [
             ("Flooded Strand", [Plains, Island]),

@@ -64,6 +64,8 @@ mod suppression_tests {
                                     types: BTreeSet::new(),
                                     enters_tapped: false,
                                     enter_triggers: vec![trigger],
+                                    enters_tapped_unless: None,
+                                    untapped_triggers: vec![],
                                 },
                                 _ => unreachable!(),
                             };
@@ -953,6 +955,8 @@ mod tests {
                         };
                         triggers
                     ],
+                    enters_tapped_unless: None,
+                    untapped_triggers: vec![],
                 },
             ),
             ("plain".into(), Definition::BasicLand { mana: Mana::White }),

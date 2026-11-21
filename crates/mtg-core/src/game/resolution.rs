@@ -85,6 +85,9 @@ pub enum Instruction {
     },
     Radiation,
     MayReturnSourceFromGraveyard,
+    MayPutGraveyardCardOnLibraryTop {
+        target: ObjectId,
+    },
     ChooseExiledForFreePlay {
         counter: crate::CounterKind,
     },
@@ -292,6 +295,9 @@ pub enum ResolutionChoice {
     ReturnSourceToHand {
         return_card: bool,
     },
+    PutGraveyardCardOnLibraryTop {
+        put_card: bool,
+    },
     ExilePlayPermission {
         card: ObjectId,
     },
@@ -394,6 +400,10 @@ pub enum ResolutionPrompt {
     ReturnSourceToHand {
         actor: Player,
         source: ObjectId,
+    },
+    MayPutGraveyardCardOnLibraryTop {
+        actor: Player,
+        target: ObjectId,
     },
     ExilePlayPermission {
         actor: Player,
@@ -550,7 +560,8 @@ impl ResolutionPrompt {
             | Self::ChooseManaColor { actor } => *actor,
             Self::Devour(prompt) => prompt.actor,
             Self::CastCardCopy(prompt) => prompt.actor,
-            Self::ReturnSourceToHand { actor, .. } => *actor,
+            Self::ReturnSourceToHand { actor, .. }
+            | Self::MayPutGraveyardCardOnLibraryTop { actor, .. } => *actor,
             Self::ExilePlayPermission { actor, .. } => *actor,
             Self::Amass { actor, .. } | Self::SearchNameAndExile { actor, .. } => *actor,
             Self::NameCard { actor, .. } => *actor,
@@ -599,6 +610,9 @@ enum Pending {
     },
     ReturnSourceToHand {
         source: ObjectId,
+    },
+    MayPutGraveyardCardOnLibraryTop {
+        target: ObjectId,
     },
     ExilePlayPermission {
         counter: crate::CounterKind,
@@ -886,6 +900,12 @@ impl<'a> Game<'a> {
                 actor,
                 source: *source,
             },
+            Pending::MayPutGraveyardCardOnLibraryTop { target } => {
+                ResolutionPrompt::MayPutGraveyardCardOnLibraryTop {
+                    actor,
+                    target: *target,
+                }
+            }
             Pending::ExilePlayPermission { counter } => ResolutionPrompt::ExilePlayPermission {
                 actor,
                 cards: permissions::candidates(&self.snapshot, actor, *counter)
@@ -1508,6 +1528,9 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                         .is_some_and(|o| o.zone == Zone::Graveyard)
                 })
                 .map(|source| Pending::ReturnSourceToHand { source }),
+            Some(Instruction::MayPutGraveyardCardOnLibraryTop { target }) => {
+                Some(Pending::MayPutGraveyardCardOnLibraryTop { target })
+            }
             Some(Instruction::ChooseExiledForFreePlay { counter }) => {
                 s.turn.as_ref().ok_or(Error::Timing)?;
                 (!permissions::candidates(s, actor, counter).is_empty())
@@ -2120,6 +2143,14 @@ pub(super) fn choose(
             }
             if *return_card {
                 zones::move_object(defs, s, *source, Zone::Hand)?;
+            }
+        }
+        (
+            Pending::MayPutGraveyardCardOnLibraryTop { target },
+            ResolutionChoice::PutGraveyardCardOnLibraryTop { put_card },
+        ) => {
+            if *put_card {
+                zones::move_to_library_top(defs, s, *target)?;
             }
         }
         (

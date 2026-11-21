@@ -692,15 +692,25 @@ pub(super) fn current(defs: &Definitions, state: &State, id: ObjectId) -> Option
         .remove(&id)
 }
 
+pub(super) struct EntryCharacteristics {
+    pub types: BTreeSet<CardType>,
+    pub printed_abilities: bool,
+    pub controller: Player,
+}
+
 /// Evaluate only one newcomer in the pre-event battlefield. A fresh identity
 /// discards effects on the object in its previous zone.
 pub(super) fn entering(
     defs: &Definitions,
     s: &Snapshot,
     entry: &entries::Entry,
-) -> Result<(BTreeSet<CardType>, bool), Error> {
+) -> Result<EntryCharacteristics, Error> {
     if defs.continuous_effects(entry.card()).is_empty() && !active(defs, &s.state) {
-        return Ok((defs[entry.card()].card_types(), true));
+        return Ok(EntryCharacteristics {
+            types: defs[entry.card()].card_types(),
+            printed_abilities: true,
+            controller: entry.controller,
+        });
     }
     let mut projected = s.clone();
     let id = match entry.source {
@@ -713,7 +723,11 @@ pub(super) fn entering(
     entry.apply(&mut projected.state, id);
     refresh(defs, &mut projected)?;
     let value = evaluate_state(defs, &projected.state)?.remove(&id).unwrap();
-    Ok((value.types, value.abilities.contains("printed")))
+    Ok(EntryCharacteristics {
+        types: value.types,
+        printed_abilities: value.abilities.contains("printed"),
+        controller: value.controller,
+    })
 }
 
 pub(super) fn printed_abilities(defs: &Definitions, state: &State, id: ObjectId) -> bool {

@@ -25,6 +25,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Meltdown",
         "Meditate",
         "Murktide Regent",
+        "Mystic Sanctuary",
         "Notion Thief",
         "Null Rod",
         "Obstinate Familiar",

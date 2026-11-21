@@ -93,7 +93,8 @@ pub use equipment::{EquipPrompt, FortifyPrompt};
 pub use mana_payment::{ManaPaymentPrompt, ManaUse};
 mod lands;
 pub use lands::{
-    ActivationPrompt, BasicLandType, LandActivationCost, TapAbility, TapAbilityPrompt,
+    ActivationPrompt, BasicLandType, LandActivationCost, LandTypeCount, TapAbility,
+    TapAbilityPrompt,
 };
 mod opening;
 mod payments;
@@ -233,6 +234,8 @@ pub enum Effect {
     ReturnOwnGraveyardSpellWithMana {
         color: Color,
     },
+    /// Target an instant or sorcery card in the ability controller's graveyard.
+    MayPutOwnGraveyardSpellOnLibraryTop,
     ReturnLegendaryCreature,
     PutCreatureOnLibraryTop,
     Equip,
@@ -505,6 +508,10 @@ pub enum Definition {
         types: BTreeSet<BasicLandType>,
         enters_tapped: bool,
         enter_triggers: Vec<TriggeredAbility>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        enters_tapped_unless: Option<LandTypeCount>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        untapped_triggers: Vec<EntryTrigger>,
     },
     AlternativeInstant {
         cost: ManaCost,
@@ -2474,6 +2481,19 @@ impl<'a> Game<'a> {
                                         };
                                         zones::move_to_library_top(self.definitions, s, id)?;
                                     }
+                                    Effect::MayPutOwnGraveyardSpellOnLibraryTop => {
+                                        let Target::Object(target) = target else {
+                                            unreachable!()
+                                        };
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![Instruction::MayPutGraveyardCardOnLibraryTop {
+                                                target,
+                                            }],
+                                        );
+                                    }
                                     Effect::ExileCreatureAndGainLife => {
                                         let Target::Object(id) = target else {
                                             unreachable!()
@@ -2719,7 +2739,11 @@ fn spell_target(
                 damageable::is_type(definitions, &s.state, id, CardType::Creature)
                     && s.state.objects[&id].controller != source.controller
             }
-            (Effect::ReturnOwnGraveyardSpellWithMana { .. }, Target::Object(id)) => {
+            (
+                Effect::ReturnOwnGraveyardSpellWithMana { .. }
+                | Effect::MayPutOwnGraveyardSpellOnLibraryTop,
+                Target::Object(id),
+            ) => {
                 s.state
                     .objects
                     .get(&id)
@@ -2801,8 +2825,13 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         Effect::ReturnLegendaryCreature => matches!(target, Target::Object(id)
             if creature_stats(definitions, &s.state, id).is_some()
             && s.state.objects.get(&id).is_some_and(|o| continuous::current(definitions,&s.state,id).map(|v|v.supertypes.contains("Legendary")).unwrap_or_else(||definitions.is_legendary(&o.card)))),
-        Effect::ReturnGraveyardSpell | Effect::ReturnOwnGraveyardSpellWithMana { .. } => {
-            matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && !o.token && !o.spell_copy && !o.card_copy && continuous::types(definitions,&s.state,o.id).iter().any(|t| matches!(t, CardType::Instant | CardType::Sorcery))))
+        Effect::ReturnGraveyardSpell
+        | Effect::ReturnOwnGraveyardSpellWithMana { .. }
+        | Effect::MayPutOwnGraveyardSpellOnLibraryTop => {
+            matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| {
+                o.zone == Zone::Graveyard && o.is_card()
+                    && characteristics::is_instant_or_sorcery(definitions, &s.state, id)
+            }))
         }
         Effect::Damage { .. }
         | Effect::DamageEachTarget { .. }

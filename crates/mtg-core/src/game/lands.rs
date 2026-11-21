@@ -48,6 +48,13 @@ impl BasicLandType {
     }
 }
 
+/// Minimum number of other lands with any of these current basic land subtypes.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LandTypeCount {
+    pub types: BTreeSet<BasicLandType>,
+    pub minimum: u16,
+}
+
 /// Land subtype names in CR 205.3i. Other subtype families survive CR 305.7.
 pub(super) fn is_land_subtype(name: &str) -> bool {
     BasicLandType::ALL.iter().any(|t| t.subtype() == name)

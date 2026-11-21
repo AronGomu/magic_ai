@@ -195,6 +195,8 @@ fn static_setting_suppresses_land_abilities_and_entry_text_until_its_source_leav
             enter_triggers: vec![TriggeredAbility {
                 instructions: vec![Instruction::EachOpponentLosesLife { amount: 1 }],
             }],
+            enters_tapped_unless: None,
+            untapped_triggers: vec![],
         },
     );
     defs.insert(

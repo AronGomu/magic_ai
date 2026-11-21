@@ -61,7 +61,8 @@ pub(super) fn enter_played_face(
 
 pub(super) fn needs_name(defs: &Definitions, s: &Snapshot, entry: &Entry) -> Result<bool, Error> {
     // CR 614.12 evaluates the printed replacement on the prospective permanent.
-    Ok(defs[entry.card()].chooses_card_name() && continuous::entering(defs, s, entry)?.1)
+    Ok(defs[entry.card()].chooses_card_name()
+        && continuous::entering(defs, s, entry)?.printed_abilities)
 }
 
 /// Exile the original permanent, then move the physical card back face up.
@@ -427,7 +428,8 @@ fn detect_batch(defs: &Definitions, s: &mut Snapshot, entered: &[ObjectId]) -> R
         let Some(counts) = trigger_counts(defs, s, &types) else {
             continue;
         };
-        let own = match &defs[&object.card] {
+        let definition = &defs[&object.card];
+        let mut own = match definition {
             Definition::Siege { enter_triggers, .. }
             | Definition::TriggeredLand { enter_triggers, .. }
             | Definition::Artifact { enter_triggers, .. }
@@ -440,6 +442,13 @@ fn detect_batch(defs: &Definitions, s: &mut Snapshot, entered: &[ObjectId]) -> R
             | Definition::TokenCreature { abilities, .. } => abilities.enter_triggers.clone(),
             _ => vec![],
         };
+        if let Definition::TriggeredLand {
+            untapped_triggers, ..
+        } = definition
+            && !object.tapped
+        {
+            own.extend(untapped_triggers.iter().cloned());
+        }
         for trigger in own
             .into_iter()
             .filter(|_| continuous::printed_abilities(defs, &s.state, *id))
