@@ -355,7 +355,7 @@ fn window(defs: &Definitions, w: &Window, actor: Player) {
                 blocker: body,
                 attacker: flier,
             };
-            assert_eq!(blocks.legal_pairs, [legal.clone()]);
+            assert_eq!(blocks.legal_pairs.as_slice(), std::slice::from_ref(&legal));
             game.reject(
                 actor,
                 game.0.revision,
