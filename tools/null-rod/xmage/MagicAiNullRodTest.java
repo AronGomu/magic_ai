@@ -184,6 +184,7 @@ public class MagicAiNullRodTest extends CardTestPlayerBase {
         activateAbility(1, AFTER, actor, "@crypt {T}, Sacrifice", opponent);
         waitStackResolved(1, AFTER, actor);
         castSpell(1, AFTER, actor, BOLT, "Grizzly Bears");
+        setChoice(actor, "Red");
         setStopAt(1, PhaseStep.DECLARE_ATTACKERS);
         execute();
 
