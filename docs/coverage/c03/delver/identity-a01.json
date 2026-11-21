@@ -1,0 +1,588 @@
+{
+  "affected_main_deck_variants": 75,
+  "affected_sideboard_variants": 0,
+  "affected_variant_gap_changes": {
+    "1 to 0": 27,
+    "2 to 1": 22,
+    "3 to 2": 16,
+    "4 to 3": 8,
+    "5 to 4": 2
+  },
+  "base_commit": "fc924b775c51aa52a930e2da662a23479f3c4bec",
+  "definition_complete_variants_before_after": [
+    43,
+    70
+  ],
+  "definition_sha256": "405db753de246a582d6e1031976f0929269b0055bce6f661dd04f853308c80c3",
+  "faces": [
+    {
+      "colors": [
+        "U"
+      ],
+      "mana_cost": "{U}",
+      "name": "Delver of Secrets",
+      "oracle_text": "At the beginning of your upkeep, look at the top card of your library. You may reveal that card. If an instant or sorcery card is revealed this way, transform this creature.",
+      "power": "1",
+      "toughness": "1",
+      "type_line": "Creature — Human Wizard"
+    },
+    {
+      "color_indicator": [
+        "U"
+      ],
+      "colors": [
+        "U"
+      ],
+      "mana_cost": "",
+      "name": "Insectile Aberration",
+      "oracle_text": "Flying",
+      "power": "3",
+      "toughness": "2",
+      "type_line": "Creature — Human Insect"
+    }
+  ],
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b"
+  },
+  "name": "Delver of Secrets // Insectile Aberration",
+  "oracle_id": "edd531b9-f615-4399-8c8c-1c5e18c4acbf",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "405db753de246a582d6e1031976f0929269b0055bce6f661dd04f853308c80c3",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/6904ea20-e504-47da-95a0-08739fdde260"
+  },
+  "paragraphs": [
+    {
+      "face": 0,
+      "oracle_text": "At the beginning of your upkeep, look at the top card of your library. You may reveal that card. If an instant or sorcery card is revealed this way, transform this creature.",
+      "paragraph_id": "4e31a06f1ef4092854183aefc6905e2f2e78439932d720d23524450321c12bc4"
+    },
+    {
+      "face": 1,
+      "oracle_text": "Flying",
+      "paragraph_id": "75a4c2fe3b9e4d3cd2bd3d7787c7c138adf405fad5c27011227787947baf9b14"
+    }
+  ],
+  "qualification_granted": false,
+  "rules_source": {
+    "path": "data/rules/MagicCompRules-20261106.txt",
+    "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+  },
+  "scope": "Oracle identity definition presence in both main decks and sideboards",
+  "selected_definitions_before_after": [
+    94,
+    95
+  ],
+  "selected_identities": 745,
+  "sole_gap_variants": {
+    "07cdb168931bfe5e9d58e30159cb121a6f0738bb9e801be333ab0f5a51958ae2": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "205a5a46b6d064c9afd4371a0524311b780e871cbe9b9ff7613f42430976a27a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "21fc218460b6778c2fd4c931376c03aa827d79e1f5099a5fddc5df0c755c1bae": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "24f67a598f15c148abf6e1fb243b4313ed4135ffed8df0685fb4c3ee9e088269": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "28872c16bb5547672170121f7ca32fee8772c72edda7b2453840e96bb501b60a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "32b10b0c853c477cb5857bd3a7b1e655425244aceecb7936dc670a50343f8e50": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "439a80dc72de685bc2d1548dfc4da38f822fe0fe55f3ddfd832923a557af8477": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "46ab7a135fe4a25f274d0fd5406078cbae4431a5dcacd9addf6dd7e2e48a2f8a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "5d0ee81bf7efe8253bd9235456bce5d5f604c445849625434d171b08e8ba32c4": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "5ddcf398770eb3556d776637550f94b51857fc67a1c5281e18c9d4f59ee47e96": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "6890502e95544ff8bcef8c99202aa9ec54d42c4df07bd0092f2c01435c181338": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "69e93cc523662f630d9e6ec8a0b1c05ca762e693ab411e560dc11d3aba001ad2": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "850643047ae57d2b6311d2bd54f5390df8455300ee9d785c85287b236ac7bbbc": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "87808798f7d4ce19e15014e7743ff9466ed0c396edc75bf2999b0be7f08c2212": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "966550dd1bb358136f9f430e118e216dfb37afbd460d046ef2eb095a27b58ff2": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "98c64660cfa149aa6e9ec6084929c462be8a0537183e56bc1c0c42ceea7ae394": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "a72a42fd9c9ceb4fe48b15d7e17c9aaeaa4ea16b7df423daf4859bb945a64308": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "a7fec06eceb0d71eb46de7a407ce47274c446fc4415e52e5d4479a0ca6357f07": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "cde4037df33bdbb478ffe17df26a973e93ed88096cc4b55eb52c5fcbdef30348": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "d024965fe668a665fe9759d813122d69394b5a8462fdb27f16b419b4ff8d1e44": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "d546656b64eeb4a40ef939525a71aa3ebc01f11a3d9834f2a8a7748113584c2c": {
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "da02e3ab0de423e55715d523a40821cfa4f64eeb85a4ca4918088eac2562080e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "daefb1d41b67ee9b1beb6fec769837f5a4529bb926fa51b7bf87cd6713db9066": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "dc13531700a10051b533a6f9f743aa569ac6426829f8dbf02b5b775da478b845": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "e40e829cd1471d22eb3bd33c852ef9440ca25a8c25fe6d4d5a13f393fd5de0f2": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "eba9dbba1d3563d6860335270e2fff00d0fd7be0107bf42236c985fab8e972e8": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "ecc1b6e0ba7362c5139795ca057d805c6321b40cc59ea5167b7b09160752fe4e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    }
+  },
+  "variant_counts_by_missing_identities_before_after": [
+    {
+      "0": 43,
+      "1": 30,
+      "2": 27,
+      "3": 18,
+      "4": 9,
+      "5": 4,
+      "6": 3,
+      "7": 20,
+      "8": 63,
+      "9": 86,
+      "10": 129,
+      "11": 100,
+      "12": 91,
+      "13": 92,
+      "14": 105,
+      "15": 93,
+      "16": 78,
+      "17": 51,
+      "18": 36,
+      "19": 36,
+      "20": 31,
+      "21": 29,
+      "22": 24,
+      "23": 50,
+      "24": 94,
+      "25": 89,
+      "26": 75,
+      "27": 50,
+      "28": 25,
+      "29": 8,
+      "30": 4,
+      "31": 1,
+      "57": 1
+    },
+    {
+      "0": 70,
+      "1": 25,
+      "2": 21,
+      "3": 10,
+      "4": 3,
+      "5": 2,
+      "6": 3,
+      "7": 20,
+      "8": 63,
+      "9": 86,
+      "10": 129,
+      "11": 100,
+      "12": 91,
+      "13": 92,
+      "14": 105,
+      "15": 93,
+      "16": 78,
+      "17": 51,
+      "18": 36,
+      "19": 36,
+      "20": 31,
+      "21": 29,
+      "22": 24,
+      "23": 50,
+      "24": 94,
+      "25": 89,
+      "26": 75,
+      "27": 50,
+      "28": 25,
+      "29": 8,
+      "30": 4,
+      "31": 1,
+      "57": 1
+    }
+  ]
+}

@@ -65,6 +65,13 @@ definition-complete variants. Whole-card review, production admission, and
 campaign qualification remain open.
 [Blue Elemental Blast validation receipt](../../docs/coverage/c03/blue-elemental-blast/REPORT.md)
 
+Delver of Secrets // Insectile Aberration supplies the final registry
+definition for 27 frozen variants. From `fc924b77`, the source audit
+adds the 95th of 745 selected definitions and brings 70 of 1,595 variants
+to complete main-deck and sideboard definitions. Whole-card review,
+production deck admission, and campaign qualification remain open.
+[Delver validation receipt](../../docs/coverage/c03/delver/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen

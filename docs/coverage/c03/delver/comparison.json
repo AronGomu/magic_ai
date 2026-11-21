@@ -1,0 +1,746 @@
+{
+  "agreement_count": 28,
+  "fixture_sha256": "d985b2888f688eb50b37ee12572225894b287f6437b0e2930743e5696e1ebcd8",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "empty-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "fb0262bb7ac3436292e759ac42af93ad5c20739e64affc47cdf6d90a7b7b2e79",
+        "rust": "3989e5a4e3021c6fc372409a8a559d867c5f516bcabe9951669d90e88be5d9a2",
+        "xmage": "fb0262bb7ac3436292e759ac42af93ad5c20739e64affc47cdf6d90a7b7b2e79"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "blue": true,
+          "flying": false,
+          "human": true,
+          "insect": false,
+          "mana_value": 1,
+          "name": "Delver of Secrets",
+          "power": 1,
+          "same_object": true,
+          "toughness": 1,
+          "wizard": true
+        },
+        "look": null,
+        "resolution": {
+          "library": [],
+          "permanent": {
+            "blue": true,
+            "flying": false,
+            "human": true,
+            "insect": false,
+            "mana_value": 1,
+            "name": "Delver of Secrets",
+            "power": 1,
+            "same_object": true,
+            "toughness": 1,
+            "wizard": true
+          },
+          "revealed": [],
+          "stack_count": 0
+        },
+        "upkeep": {
+          "stack_count": 1,
+          "trigger_controller": "owner"
+        }
+      }
+    },
+    "empty-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "fb0262bb7ac3436292e759ac42af93ad5c20739e64affc47cdf6d90a7b7b2e79",
+        "rust": "3989e5a4e3021c6fc372409a8a559d867c5f516bcabe9951669d90e88be5d9a2",
+        "xmage": "fb0262bb7ac3436292e759ac42af93ad5c20739e64affc47cdf6d90a7b7b2e79"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "blue": true,
+          "flying": false,
+          "human": true,
+          "insect": false,
+          "mana_value": 1,
+          "name": "Delver of Secrets",
+          "power": 1,
+          "same_object": true,
+          "toughness": 1,
+          "wizard": true
+        },
+        "look": null,
+        "resolution": {
+          "library": [],
+          "permanent": {
+            "blue": true,
+            "flying": false,
+            "human": true,
+            "insect": false,
+            "mana_value": 1,
+            "name": "Delver of Secrets",
+            "power": 1,
+            "same_object": true,
+            "toughness": 1,
+            "wizard": true
+          },
+          "revealed": [],
+          "stack_count": 0
+        },
+        "upkeep": {
+          "stack_count": 1,
+          "trigger_controller": "owner"
+        }
+      }
+    },
+    "instant-decline-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "2650125cd7a3ec0a998caa956c3e671a60be543aae194a34d405e0ab1e231b74",
+        "rust": "43c6fa21413eeeb4f345606df76ef15f306c1a41adb175ea08ed06c736fbe386",
+        "xmage": "2650125cd7a3ec0a998caa956c3e671a60be543aae194a34d405e0ab1e231b74"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "blue": true,
+          "flying": false,
+          "human": true,
+          "insect": false,
+          "mana_value": 1,
+          "name": "Delver of Secrets",
+          "power": 1,
+          "same_object": true,
+          "toughness": 1,
+          "wizard": true
+        },
+        "look": {
+          "card": "Lightning Bolt",
+          "reveal": false
+        },
+        "resolution": {
+          "library": [
+            "Lightning Bolt",
+            "Island"
+          ],
+          "permanent": {
+            "blue": true,
+            "flying": false,
+            "human": true,
+            "insect": false,
+            "mana_value": 1,
+            "name": "Delver of Secrets",
+            "power": 1,
+            "same_object": true,
+            "toughness": 1,
+            "wizard": true
+          },
+          "revealed": [],
+          "stack_count": 0
+        },
+        "upkeep": {
+          "stack_count": 1,
+          "trigger_controller": "owner"
+        }
+      }
+    },
+    "instant-decline-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "2650125cd7a3ec0a998caa956c3e671a60be543aae194a34d405e0ab1e231b74",
+        "rust": "43c6fa21413eeeb4f345606df76ef15f306c1a41adb175ea08ed06c736fbe386",
+        "xmage": "2650125cd7a3ec0a998caa956c3e671a60be543aae194a34d405e0ab1e231b74"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "blue": true,
+          "flying": false,
+          "human": true,
+          "insect": false,
+          "mana_value": 1,
+          "name": "Delver of Secrets",
+          "power": 1,
+          "same_object": true,
+          "toughness": 1,
+          "wizard": true
+        },
+        "look": {
+          "card": "Lightning Bolt",
+          "reveal": false
+        },
+        "resolution": {
+          "library": [
+            "Lightning Bolt",
+            "Island"
+          ],
+          "permanent": {
+            "blue": true,
+            "flying": false,
+            "human": true,
+            "insect": false,
+            "mana_value": 1,
+            "name": "Delver of Secrets",
+            "power": 1,
+            "same_object": true,
+            "toughness": 1,
+            "wizard": true
+          },
+          "revealed": [],
+          "stack_count": 0
+        },
+        "upkeep": {
+          "stack_count": 1,
+          "trigger_controller": "owner"
+        }
+      }
+    },
+    "instant-reveal-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "af7f0622e7db0c9245b38629b7398e0ce8640d713e4b71be6a8ab4f4cd68e8ca",
+        "rust": "de9aecf11218abcb8b70ff25999da67fa3ef6d0a1cf31f3cfdc153c0da803943",
+        "xmage": "af7f0622e7db0c9245b38629b7398e0ce8640d713e4b71be6a8ab4f4cd68e8ca"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "blue": true,
+          "flying": false,
+          "human": true,
+          "insect": false,
+          "mana_value": 1,
+          "name": "Delver of Secrets",
+          "power": 1,
+          "same_object": true,
+          "toughness": 1,
+          "wizard": true
+        },
+        "look": {
+          "card": "Lightning Bolt",
+          "reveal": true
+        },
+        "resolution": {
+          "library": [
+            "Lightning Bolt",
+            "Island"
+          ],
+          "permanent": {
+            "blue": true,
+            "flying": true,
+            "human": true,
+            "insect": true,
+            "mana_value": 1,
+            "name": "Insectile Aberration",
+            "power": 3,
+            "same_object": true,
+            "toughness": 2,
+            "wizard": false
+          },
+          "revealed": [
+            "Lightning Bolt"
+          ],
+          "stack_count": 0
+        },
+        "upkeep": {
+          "stack_count": 1,
+          "trigger_controller": "owner"
+        }
+      }
+    },
+    "instant-reveal-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "af7f0622e7db0c9245b38629b7398e0ce8640d713e4b71be6a8ab4f4cd68e8ca",
+        "rust": "de9aecf11218abcb8b70ff25999da67fa3ef6d0a1cf31f3cfdc153c0da803943",
+        "xmage": "af7f0622e7db0c9245b38629b7398e0ce8640d713e4b71be6a8ab4f4cd68e8ca"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "blue": true,
+          "flying": false,
+          "human": true,
+          "insect": false,
+          "mana_value": 1,
+          "name": "Delver of Secrets",
+          "power": 1,
+          "same_object": true,
+          "toughness": 1,
+          "wizard": true
+        },
+        "look": {
+          "card": "Lightning Bolt",
+          "reveal": true
+        },
+        "resolution": {
+          "library": [
+            "Lightning Bolt",
+            "Island"
+          ],
+          "permanent": {
+            "blue": true,
+            "flying": true,
+            "human": true,
+            "insect": true,
+            "mana_value": 1,
+            "name": "Insectile Aberration",
+            "power": 3,
+            "same_object": true,
+            "toughness": 2,
+            "wizard": false
+          },
+          "revealed": [
+            "Lightning Bolt"
+          ],
+          "stack_count": 0
+        },
+        "upkeep": {
+          "stack_count": 1,
+          "trigger_controller": "owner"
+        }
+      }
+    },
+    "land-decline-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "ea0d7a295a17c305dc2bf8bf29fcb0599dd838d12d44932f87dddbbcdc99a0d3",
+        "rust": "8dd6551c9087f09ea3009412868b5766bfe2c2f60692ff003a9649393f6e27b1",
+        "xmage": "ea0d7a295a17c305dc2bf8bf29fcb0599dd838d12d44932f87dddbbcdc99a0d3"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "blue": true,
+          "flying": false,
+          "human": true,
+          "insect": false,
+          "mana_value": 1,
+          "name": "Delver of Secrets",
+          "power": 1,
+          "same_object": true,
+          "toughness": 1,
+          "wizard": true
+        },
+        "look": {
+          "card": "Forest",
+          "reveal": false
+        },
+        "resolution": {
+          "library": [
+            "Forest",
+            "Island"
+          ],
+          "permanent": {
+            "blue": true,
+            "flying": false,
+            "human": true,
+            "insect": false,
+            "mana_value": 1,
+            "name": "Delver of Secrets",
+            "power": 1,
+            "same_object": true,
+            "toughness": 1,
+            "wizard": true
+          },
+          "revealed": [],
+          "stack_count": 0
+        },
+        "upkeep": {
+          "stack_count": 1,
+          "trigger_controller": "owner"
+        }
+      }
+    },
+    "land-decline-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "ea0d7a295a17c305dc2bf8bf29fcb0599dd838d12d44932f87dddbbcdc99a0d3",
+        "rust": "8dd6551c9087f09ea3009412868b5766bfe2c2f60692ff003a9649393f6e27b1",
+        "xmage": "ea0d7a295a17c305dc2bf8bf29fcb0599dd838d12d44932f87dddbbcdc99a0d3"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "blue": true,
+          "flying": false,
+          "human": true,
+          "insect": false,
+          "mana_value": 1,
+          "name": "Delver of Secrets",
+          "power": 1,
+          "same_object": true,
+          "toughness": 1,
+          "wizard": true
+        },
+        "look": {
+          "card": "Forest",
+          "reveal": false
+        },
+        "resolution": {
+          "library": [
+            "Forest",
+            "Island"
+          ],
+          "permanent": {
+            "blue": true,
+            "flying": false,
+            "human": true,
+            "insect": false,
+            "mana_value": 1,
+            "name": "Delver of Secrets",
+            "power": 1,
+            "same_object": true,
+            "toughness": 1,
+            "wizard": true
+          },
+          "revealed": [],
+          "stack_count": 0
+        },
+        "upkeep": {
+          "stack_count": 1,
+          "trigger_controller": "owner"
+        }
+      }
+    },
+    "land-reveal-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "386806078455ec0e13c2c2740757d9b1db139e727b4548a46a27726c982e6873",
+        "rust": "eecf9dffb8f381306f8be40c4c73542f27c4640644fff915f3d4c64949909652",
+        "xmage": "386806078455ec0e13c2c2740757d9b1db139e727b4548a46a27726c982e6873"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "blue": true,
+          "flying": false,
+          "human": true,
+          "insect": false,
+          "mana_value": 1,
+          "name": "Delver of Secrets",
+          "power": 1,
+          "same_object": true,
+          "toughness": 1,
+          "wizard": true
+        },
+        "look": {
+          "card": "Forest",
+          "reveal": true
+        },
+        "resolution": {
+          "library": [
+            "Forest",
+            "Island"
+          ],
+          "permanent": {
+            "blue": true,
+            "flying": false,
+            "human": true,
+            "insect": false,
+            "mana_value": 1,
+            "name": "Delver of Secrets",
+            "power": 1,
+            "same_object": true,
+            "toughness": 1,
+            "wizard": true
+          },
+          "revealed": [
+            "Forest"
+          ],
+          "stack_count": 0
+        },
+        "upkeep": {
+          "stack_count": 1,
+          "trigger_controller": "owner"
+        }
+      }
+    },
+    "land-reveal-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "386806078455ec0e13c2c2740757d9b1db139e727b4548a46a27726c982e6873",
+        "rust": "eecf9dffb8f381306f8be40c4c73542f27c4640644fff915f3d4c64949909652",
+        "xmage": "386806078455ec0e13c2c2740757d9b1db139e727b4548a46a27726c982e6873"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "blue": true,
+          "flying": false,
+          "human": true,
+          "insect": false,
+          "mana_value": 1,
+          "name": "Delver of Secrets",
+          "power": 1,
+          "same_object": true,
+          "toughness": 1,
+          "wizard": true
+        },
+        "look": {
+          "card": "Forest",
+          "reveal": true
+        },
+        "resolution": {
+          "library": [
+            "Forest",
+            "Island"
+          ],
+          "permanent": {
+            "blue": true,
+            "flying": false,
+            "human": true,
+            "insect": false,
+            "mana_value": 1,
+            "name": "Delver of Secrets",
+            "power": 1,
+            "same_object": true,
+            "toughness": 1,
+            "wizard": true
+          },
+          "revealed": [
+            "Forest"
+          ],
+          "stack_count": 0
+        },
+        "upkeep": {
+          "stack_count": 1,
+          "trigger_controller": "owner"
+        }
+      }
+    },
+    "removed-source-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "c08ca8b6a8f9ca0f28d6ab76e524c4be54c2a368e1d48f4eec7b4871af7ebe25",
+        "rust": "f2e2f869d040a79d61515db1652c6d78e4f308804e8fc5446e64b16607f78a00",
+        "xmage": "c08ca8b6a8f9ca0f28d6ab76e524c4be54c2a368e1d48f4eec7b4871af7ebe25"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "blue": true,
+          "flying": false,
+          "human": true,
+          "insect": false,
+          "mana_value": 1,
+          "name": "Delver of Secrets",
+          "power": 1,
+          "same_object": true,
+          "toughness": 1,
+          "wizard": true
+        },
+        "look": {
+          "card": "Preordain",
+          "reveal": true
+        },
+        "resolution": {
+          "library": [
+            "Preordain",
+            "Island"
+          ],
+          "permanent": null,
+          "revealed": [
+            "Preordain"
+          ],
+          "stack_count": 0
+        },
+        "upkeep": {
+          "stack_count": 1,
+          "trigger_controller": "owner"
+        }
+      }
+    },
+    "removed-source-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "c08ca8b6a8f9ca0f28d6ab76e524c4be54c2a368e1d48f4eec7b4871af7ebe25",
+        "rust": "f2e2f869d040a79d61515db1652c6d78e4f308804e8fc5446e64b16607f78a00",
+        "xmage": "c08ca8b6a8f9ca0f28d6ab76e524c4be54c2a368e1d48f4eec7b4871af7ebe25"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "blue": true,
+          "flying": false,
+          "human": true,
+          "insect": false,
+          "mana_value": 1,
+          "name": "Delver of Secrets",
+          "power": 1,
+          "same_object": true,
+          "toughness": 1,
+          "wizard": true
+        },
+        "look": {
+          "card": "Preordain",
+          "reveal": true
+        },
+        "resolution": {
+          "library": [
+            "Preordain",
+            "Island"
+          ],
+          "permanent": null,
+          "revealed": [
+            "Preordain"
+          ],
+          "stack_count": 0
+        },
+        "upkeep": {
+          "stack_count": 1,
+          "trigger_controller": "owner"
+        }
+      }
+    },
+    "sorcery-reveal-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e92e08498d013853c1ca52301a53c25d0572429afe3c1f71a9299f334c7555fa",
+        "rust": "b7a5ff4e0d4ef4a7381b9d6af9480de9d13c3c63c2aa92bb8ca0dec73b8c49e7",
+        "xmage": "e92e08498d013853c1ca52301a53c25d0572429afe3c1f71a9299f334c7555fa"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "blue": true,
+          "flying": false,
+          "human": true,
+          "insect": false,
+          "mana_value": 1,
+          "name": "Delver of Secrets",
+          "power": 1,
+          "same_object": true,
+          "toughness": 1,
+          "wizard": true
+        },
+        "look": {
+          "card": "Preordain",
+          "reveal": true
+        },
+        "resolution": {
+          "library": [
+            "Preordain",
+            "Island"
+          ],
+          "permanent": {
+            "blue": true,
+            "flying": true,
+            "human": true,
+            "insect": true,
+            "mana_value": 1,
+            "name": "Insectile Aberration",
+            "power": 3,
+            "same_object": true,
+            "toughness": 2,
+            "wizard": false
+          },
+          "revealed": [
+            "Preordain"
+          ],
+          "stack_count": 0
+        },
+        "upkeep": {
+          "stack_count": 1,
+          "trigger_controller": "owner"
+        }
+      }
+    },
+    "sorcery-reveal-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e92e08498d013853c1ca52301a53c25d0572429afe3c1f71a9299f334c7555fa",
+        "rust": "b7a5ff4e0d4ef4a7381b9d6af9480de9d13c3c63c2aa92bb8ca0dec73b8c49e7",
+        "xmage": "e92e08498d013853c1ca52301a53c25d0572429afe3c1f71a9299f334c7555fa"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "blue": true,
+          "flying": false,
+          "human": true,
+          "insect": false,
+          "mana_value": 1,
+          "name": "Delver of Secrets",
+          "power": 1,
+          "same_object": true,
+          "toughness": 1,
+          "wizard": true
+        },
+        "look": {
+          "card": "Preordain",
+          "reveal": true
+        },
+        "resolution": {
+          "library": [
+            "Preordain",
+            "Island"
+          ],
+          "permanent": {
+            "blue": true,
+            "flying": true,
+            "human": true,
+            "insect": true,
+            "mana_value": 1,
+            "name": "Insectile Aberration",
+            "power": 3,
+            "same_object": true,
+            "toughness": 2,
+            "wizard": false
+          },
+          "revealed": [
+            "Preordain"
+          ],
+          "stack_count": 0
+        },
+        "upkeep": {
+          "stack_count": 1,
+          "trigger_controller": "owner"
+        }
+      }
+    }
+  }
+}
