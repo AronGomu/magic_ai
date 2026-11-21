@@ -1341,7 +1341,8 @@ fn murktide_funding_form_selects_public_graveyard_cards_in_both_seats() {
         h.run();
         assert!(h.state().output.is_none());
         for i in 2..=3 {
-            h.get_by_role_and_label(Role::Button, format!("Island (#{i}): Add Blue"))
+            let label = format!("Island (#{i}): Add Blue");
+            h.get_by_role_and_label(Role::Button, &label)
                 .click_accesskit();
             h.run();
             let Some(Intent::Query(Query::ManaPayment { action, abilities })) =
