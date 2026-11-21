@@ -254,6 +254,12 @@ pub enum Effect {
         surveil: usize,
         draw: usize,
     },
+    DamageEachCreatureAndPlaneswalker {
+        amount: u16,
+    },
+    DestroyArtifactsWithManaValueAtMost {
+        maximum: u32,
+    },
     /// Damage to a creature or planeswalker; players and battles are excluded.
     DamageToCreatureOrPlaneswalker {
         amount: DamageAmount,
@@ -2354,7 +2360,9 @@ impl<'a> Game<'a> {
                                             u32::from(amount),
                                         )?;
                                     }
-                                    Effect::SurveilThenDraw { .. } => {
+                                    Effect::SurveilThenDraw { .. }
+                                    | Effect::DamageEachCreatureAndPlaneswalker { .. }
+                                    | Effect::DestroyArtifactsWithManaValueAtMost { .. } => {
                                         unreachable!("untargeted mode")
                                     }
                                     Effect::DestroyOpponentPermanentThenMaySearchLand => {
@@ -2802,7 +2810,9 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::ReturnOpponentNonlandPermanentWithGift { .. }
         | Effect::ReturnOpponentCreature
         | Effect::ReturnOpponentSpellOrNonlandPermanent
-        | Effect::SurveilThenDraw { .. } => false,
+        | Effect::SurveilThenDraw { .. }
+        | Effect::DamageEachCreatureAndPlaneswalker { .. }
+        | Effect::DestroyArtifactsWithManaValueAtMost { .. } => false,
         Effect::Fortify => matches!(target, Target::Object(id)
             if attachments::Kind::Fortification.recipient(definitions, s, id)),
         Effect::ChangeCharacteristics { target_type, .. } => {

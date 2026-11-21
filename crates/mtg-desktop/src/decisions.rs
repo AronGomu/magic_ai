@@ -1658,6 +1658,12 @@ fn effect_name(effect: &Effect) -> String {
         Effect::DestroyIfColor { color } => format!("Destroy a {color:?} permanent"),
         Effect::DestroyArtifact => "Destroy an artifact".into(),
         Effect::DamageCreature { amount } => format!("Deal {amount} damage to a creature"),
+        Effect::DamageEachCreatureAndPlaneswalker { amount } => {
+            format!("Deal {amount} damage to each creature and each planeswalker")
+        }
+        Effect::DestroyArtifactsWithManaValueAtMost { maximum } => {
+            format!("Destroy all artifacts with mana value {maximum} or less")
+        }
         Effect::DamageEachTarget {
             amount,
             maximum_targets: 2,

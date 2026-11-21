@@ -95,6 +95,9 @@ pub enum Instruction {
         life_per_destroyed: u16,
     },
     DestroyArtifactsWithManaValueAtMostX,
+    DestroyArtifactsWithManaValueAtMost {
+        maximum: u32,
+    },
     /// Mill as many as possible; an empty library does not cause a failed draw.
     Mill {
         count: usize,
@@ -111,6 +114,10 @@ pub enum Instruction {
     },
     /// Damage all current creatures in a single event, with no targets (CR 120.4).
     DamageEachCreature {
+        amount: u16,
+    },
+    /// Damage all current creatures and planeswalkers in a single event.
+    DamageEachCreatureAndPlaneswalker {
         amount: u16,
     },
     /// Include only creatures with the specified flying status at resolution.
@@ -1907,11 +1914,21 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 None
             }
             Some(Instruction::DamageEachCreature { amount }) => {
-                damage_each_creature(defs, s, amount, None)?;
+                damage_each_permanent(defs, s, amount, &[CardType::Creature], None)?;
+                None
+            }
+            Some(Instruction::DamageEachCreatureAndPlaneswalker { amount }) => {
+                damage_each_permanent(
+                    defs,
+                    s,
+                    amount,
+                    &[CardType::Creature, CardType::Planeswalker],
+                    None,
+                )?;
                 None
             }
             Some(Instruction::DamageEachCreatureByFlying { amount, flying }) => {
-                damage_each_creature(defs, s, amount, Some(flying))?;
+                damage_each_permanent(defs, s, amount, &[CardType::Creature], Some(flying))?;
                 None
             }
             Some(Instruction::CreateTokens { token, count }) => {
@@ -1951,6 +1968,10 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     .announced_x()
                     .ok_or(Error::Choice)?;
                 destruction::artifacts_up_to_mana_value(defs, s, u32::from(x))?;
+                None
+            }
+            Some(Instruction::DestroyArtifactsWithManaValueAtMost { maximum }) => {
+                destruction::artifacts_up_to_mana_value(defs, s, maximum)?;
                 None
             }
             Some(Instruction::Draw { count }) => {
@@ -2051,10 +2072,11 @@ fn unique(ids: &[ObjectId]) -> BTreeSet<ObjectId> {
     ids.iter().copied().collect()
 }
 
-fn damage_each_creature(
+fn damage_each_permanent(
     defs: &Definitions,
     s: &mut Snapshot,
     amount: u16,
+    types: &[CardType],
     flying: Option<bool>,
 ) -> Result<(), Error> {
     let source = prevention::Source::spell(defs, s, &s.resolving.as_ref().unwrap().spell);
@@ -2063,8 +2085,11 @@ fn damage_each_creature(
         .objects
         .values()
         .filter(|o| {
-            o.zone == Zone::Battlefield
-                && continuous::types(defs, &s.state, o.id).contains(&CardType::Creature)
+            if o.zone != Zone::Battlefield {
+                return false;
+            }
+            let current_types = continuous::types(defs, &s.state, o.id);
+            types.iter().any(|t| current_types.contains(t))
                 && flying.is_none_or(|required| {
                     characteristics::has_keyword(defs, &s.state, o.id, Keyword::Flying) == required
                 })

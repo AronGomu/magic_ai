@@ -1,0 +1,45 @@
+[
+  {
+    "name": "damage-mixed",
+    "mode": 0,
+    "caster_battlefield": ["Craw Wurm", "Jace Beleren", "Torpor Orb"],
+    "opponent_battlefield": ["Chandra, Torch of Defiance", "Darksteel Myr", "Invisible Stalker", "Burrenton Forge-Tender"]
+  },
+  {
+    "name": "damage-simultaneous",
+    "mode": 0,
+    "caster_battlefield": ["Grizzly Bears"],
+    "opponent_battlefield": ["Grizzly Bears", "Zulaport Cutthroat"]
+  },
+  {
+    "name": "damage-copy",
+    "mode": 0,
+    "twincast": true,
+    "caster_battlefield": ["Craw Wurm", "Chandra, Torch of Defiance"],
+    "opponent_battlefield": ["Grizzly Bears", "Darksteel Myr"]
+  },
+  {
+    "name": "damage-empty",
+    "mode": 0,
+    "caster_battlefield": [],
+    "opponent_battlefield": []
+  },
+  {
+    "name": "artifacts-mixed",
+    "mode": 1,
+    "caster_battlefield": ["Tormod's Crypt", "Ornithopter", "Darksteel Myr", "Jace Beleren"],
+    "opponent_battlefield": ["Mishra's Bauble", "Guardian Automaton", "Ensnaring Bridge", "Grizzly Bears", "Engineered Explosives"]
+  },
+  {
+    "name": "artifacts-exile",
+    "mode": 1,
+    "caster_battlefield": ["Ornithopter"],
+    "opponent_battlefield": ["Rest in Peace", "Torpor Orb"]
+  },
+  {
+    "name": "artifacts-empty",
+    "mode": 1,
+    "caster_battlefield": [],
+    "opponent_battlefield": []
+  }
+]

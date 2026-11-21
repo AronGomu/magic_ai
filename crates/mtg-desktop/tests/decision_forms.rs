@@ -978,6 +978,88 @@ fn blue_elemental_blast_form_announces_and_funds_both_modes_in_both_seats() {
 }
 
 #[test]
+fn brotherhoods_end_forms_offer_both_modes_without_target_inputs() {
+    use mtg_runner::session::Query;
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    for actor in [Player::One, Player::Two] {
+        let game = Game::with_turns(
+            &defs,
+            &Setup {
+                active: actor,
+                life: [20; 2],
+                objects: vec![SetupObject {
+                    card: "Brotherhood's End".into(),
+                    owner: actor,
+                    zone: Zone::Hand,
+                }],
+            },
+        )
+        .unwrap();
+        let spell = ObjectId(1);
+        let panel = |prompt: Prompt| {
+            Harness::builder()
+                .with_size([600.0, 850.0])
+                .with_context_setup(configure)
+                .build_ui_state(
+                    |ui, state: &mut FormState| {
+                        if let Some(intent) =
+                            state.form.show_staged(ui, &state.frame, &state.prompt)
+                        {
+                            state.output = Some(intent);
+                        }
+                    },
+                    FormState {
+                        form: Form::default(),
+                        frame: Frame {
+                            revision: 0,
+                            status: Status::Decision {
+                                actor,
+                                control: Control::Human,
+                            },
+                            match_view: session.observe(actor).unwrap().match_view,
+                            game: Some(game.observe(actor)),
+                            prompt: Some(prompt.clone()),
+                        },
+                        prompt,
+                        output: None,
+                    },
+                )
+        };
+        for (mode, label) in [
+            "Deal 3 damage to each creature and each planeswalker",
+            "Destroy all artifacts with mana value 3 or less",
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let mut menu = panel(Prompt::Modal(
+                game.modal_prompt_for_payment(actor, spell, true).unwrap(),
+            ));
+            click(&mut menu, Role::Button, label);
+            assert!(matches!(menu.state().output,
+                Some(Intent::Query(Query::ModeCast { spell: selected, mode: chosen }))
+                    if selected == spell && chosen == mode));
+            let cast = game
+                .mode_cast_prompt_for_payment(actor, spell, mode, true)
+                .unwrap();
+            let mut form = panel(Prompt::ModeCast { mode, cast });
+            click(&mut form, Role::Button, "Continue to payment");
+            assert!(matches!(&form.state().output,
+            Some(Intent::Query(Query::ManaPayment { action, abilities }))
+                if abilities.is_empty() && **action == Action::CastModeWithTargets {
+                    spell, mode, targets: vec![], payment: [0; 6],
+                }));
+        }
+    }
+}
+
+#[test]
 fn mystic_sanctuary_forms_announce_a_target_then_offer_both_resolution_choices() {
     let defs = mtg_cards::turn_scenario_definitions();
     for owner in [Player::One, Player::Two] {
