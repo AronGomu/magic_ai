@@ -1,0 +1,972 @@
+{
+  "source_revision": "0055c589",
+  "basis": "Source registry membership, frozen admission disposition and coverage audit",
+  "variants": {
+    "02adffefa79805e384a9e3048bafbd18f5765c2fa98e252c7ae316cda6f34e09": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "1573f7f9-672c-421a-b1ac-3d0d8aea59ca",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "97326cad-b13c-4e52-82ce-850a39e5ff08",
+        "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+        "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57"
+      ]
+    },
+    "0a23b45249ccbc0a8de3e4bf98bdead5adc252b191b41563451ed9d11e4e099e": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "59119143-c0fa-49dd-adf0-e2fd3029c48b",
+        "5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "8fd85a54-f0c7-4e9f-a4b4-b9b513b98d95",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84"
+      ]
+    },
+    "10a7b3138f78c7353dc2815ce42273d4a21d504bef64916c39be6f8e81cd0058": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "59119143-c0fa-49dd-adf0-e2fd3029c48b",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "6587a463-a108-4854-b6d1-944e89b8c8a4",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "753cb2b2-24ce-484f-a2d0-be6fd2c67ebd",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "97326cad-b13c-4e52-82ce-850a39e5ff08",
+        "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84"
+      ]
+    },
+    "1f19b4d774998a5cd03faf2ded8d1027d5f9289f62782f6cb2d7caf0b7f91ea6": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "59119143-c0fa-49dd-adf0-e2fd3029c48b",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "7f06c098-6482-4bf3-a9a1-110d6d5b5703",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "97326cad-b13c-4e52-82ce-850a39e5ff08",
+        "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+        "f9db72dc-9a5b-48a4-a86e-7464d9a2166a",
+        "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57"
+      ]
+    },
+    "2b9106e05df64bd8002799964be28fdcb37aafdb4509ce8392dd5f0025482245": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "17dbbca3-ac1c-4d4e-9618-3e66ac3ccd24",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+        "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57"
+      ]
+    },
+    "33bd4496d0a32addea2b12775db19210a867fc9f8deb5f55447558dd2529ad88": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "59119143-c0fa-49dd-adf0-e2fd3029c48b",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "7f06c098-6482-4bf3-a9a1-110d6d5b5703",
+        "8fd85a54-f0c7-4e9f-a4b4-b9b513b98d95",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "97326cad-b13c-4e52-82ce-850a39e5ff08",
+        "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+        "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57"
+      ]
+    },
+    "3bc9be3b7b891a6d23c83f05133f5147429da2bdfeacea84779a981a4074936f": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "1573f7f9-672c-421a-b1ac-3d0d8aea59ca",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "59119143-c0fa-49dd-adf0-e2fd3029c48b",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+        "f9db72dc-9a5b-48a4-a86e-7464d9a2166a",
+        "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57"
+      ]
+    },
+    "458c9f9e7712e9f7a70f4008d0c1599f861aac1e03e6933753bcda4c9cf9e46c": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "1573f7f9-672c-421a-b1ac-3d0d8aea59ca",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "8fd85a54-f0c7-4e9f-a4b4-b9b513b98d95",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e4bcd4ea-e7cd-4471-8f3b-18bb51d3d70c",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84"
+      ]
+    },
+    "6773d8d64cac04791a09c5cfb76196c4aba343f4f7dab421893e99266d8ce582": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "1573f7f9-672c-421a-b1ac-3d0d8aea59ca",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "8fd85a54-f0c7-4e9f-a4b4-b9b513b98d95",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+        "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57"
+      ]
+    },
+    "685918e7479e55b04970557a185626339077eeeedb60429c5c711232e30692b2": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "6587a463-a108-4854-b6d1-944e89b8c8a4",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "7f06c098-6482-4bf3-a9a1-110d6d5b5703",
+        "8fd85a54-f0c7-4e9f-a4b4-b9b513b98d95",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84"
+      ]
+    },
+    "7936e330fd19a228ef503408f7f0a9209e32aae85ce31962f036ec4bbe23c87a": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "c87db803-3490-41bc-af7a-78f99bcd77c8",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84"
+      ]
+    },
+    "8e22d24b84a735da54768ef70a36631de6080ea831719c45a9ed0a6779332544": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "59119143-c0fa-49dd-adf0-e2fd3029c48b",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "7f06c098-6482-4bf3-a9a1-110d6d5b5703",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "97326cad-b13c-4e52-82ce-850a39e5ff08",
+        "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c5acf2a5-40f4-433d-a74d-1cb56c521464",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+        "f9db72dc-9a5b-48a4-a86e-7464d9a2166a"
+      ]
+    },
+    "ab1e131f083b57ee2f6a78b6b09e302cfa118fffdaca9fdfbe5a9cbf78fa21bc": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "59119143-c0fa-49dd-adf0-e2fd3029c48b",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+        "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57"
+      ]
+    },
+    "b60f4ad5a881347c320ab54c529ad65f44123a9aaa9bee96b2572cb8e906e858": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "1573f7f9-672c-421a-b1ac-3d0d8aea59ca",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "99427ebe-c00d-4206-84ca-9764f6e952c6",
+        "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+        "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57"
+      ]
+    },
+    "c0f5850ace5d0c07664b9f0c6a60343c7ed60aad93c65fb6bce5525c49ee6fc0": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "59119143-c0fa-49dd-adf0-e2fd3029c48b",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+        "f9db72dc-9a5b-48a4-a86e-7464d9a2166a",
+        "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57"
+      ]
+    },
+    "cf6032a6cbf47ac48726c2221406f1ff16f6f924380ff439bf6d904b60d24739": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "59119143-c0fa-49dd-adf0-e2fd3029c48b",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "753cb2b2-24ce-484f-a2d0-be6fd2c67ebd",
+        "7f06c098-6482-4bf3-a9a1-110d6d5b5703",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+        "f9db72dc-9a5b-48a4-a86e-7464d9a2166a"
+      ]
+    },
+    "d4520a632ad2a20ab80a14aaaa23264fecd2927636c8183809bd08be8e46fa73": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "59119143-c0fa-49dd-adf0-e2fd3029c48b",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+        "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57"
+      ]
+    },
+    "d87744b2078f538ae7080c166b84e00978e56183054f24ae55d9fef904f9b51f": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "59119143-c0fa-49dd-adf0-e2fd3029c48b",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "7f06c098-6482-4bf3-a9a1-110d6d5b5703",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "97326cad-b13c-4e52-82ce-850a39e5ff08",
+        "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+        "f9db72dc-9a5b-48a4-a86e-7464d9a2166a",
+        "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57"
+      ]
+    },
+    "deb76c393d59fe29f1fc5e3d6bdf7c0e8308b57d872336977739d0298fd936bb": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "09dd85aa-47bc-4713-a9b9-8b52ff2285ed",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "1573f7f9-672c-421a-b1ac-3d0d8aea59ca",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "99427ebe-c00d-4206-84ca-9764f6e952c6",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84"
+      ]
+    },
+    "f696da12e07ee3ebf8ee15fbe9b2c46974d907f697ec92a0334fc1c30ab9c52a": {
+      "scope_accepted": true,
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "oracle_ids": [
+        "00c1788d-c52f-4839-9cd8-11fb86c418b6",
+        "02090581-61aa-4348-ad57-451be8ee91c2",
+        "09a70ae8-3859-4a09-901d-dce063fa3b5f",
+        "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "16c39265-72d9-4c86-a961-8dd38ff9adcd",
+        "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+        "4457ed35-7c10-48c8-9776-456485fdf070",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "59119143-c0fa-49dd-adf0-e2fd3029c48b",
+        "63afc3d1-7653-476e-838f-fc18d4a62a21",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "b23cba46-6ed2-442d-bc39-7c4933f6b083",
+        "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad",
+        "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "ca9f660b-e07d-4f42-a46e-abd0ca72510c",
+        "cb027150-848c-4a66-88ad-e20222304dd8",
+        "d001febc-d511-4e65-a631-91dc9415056b",
+        "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e",
+        "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
+        "e9da499c-fa43-4e94-8395-5c030ff39502",
+        "ecc435e2-deb1-420a-a79f-01dd08747314",
+        "ef86989d-ce80-4e55-aece-7d11710eeffa",
+        "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+        "f9db72dc-9a5b-48a4-a86e-7464d9a2166a",
+        "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57"
+      ]
+    }
+  },
+  "identities": {
+    "00c1788d-c52f-4839-9cd8-11fb86c418b6": {
+      "name": "Stormchaser's Talent",
+      "whole_card_or_deck_certified": false
+    },
+    "02090581-61aa-4348-ad57-451be8ee91c2": {
+      "name": "Ponder",
+      "whole_card_or_deck_certified": false
+    },
+    "09a70ae8-3859-4a09-901d-dce063fa3b5f": {
+      "name": "Wasteland",
+      "whole_card_or_deck_certified": false
+    },
+    "09dd85aa-47bc-4713-a9b9-8b52ff2285ed": {
+      "name": "Misty Rainforest",
+      "whole_card_or_deck_certified": false
+    },
+    "0c016ccc-a341-4b76-87ba-69c639d2746d": {
+      "name": "Dragon's Rage Channeler",
+      "whole_card_or_deck_certified": false
+    },
+    "1573f7f9-672c-421a-b1ac-3d0d8aea59ca": {
+      "name": "Tormod's Crypt",
+      "whole_card_or_deck_certified": false
+    },
+    "16c39265-72d9-4c86-a961-8dd38ff9adcd": {
+      "name": "Consign to Memory",
+      "whole_card_or_deck_certified": false
+    },
+    "17dbbca3-ac1c-4d4e-9618-3e66ac3ccd24": {
+      "name": "Urza's Bauble",
+      "whole_card_or_deck_certified": false
+    },
+    "36cd2364-d113-47d1-b2c4-b088d9eb88dd": {
+      "name": "Brainstorm",
+      "whole_card_or_deck_certified": false
+    },
+    "4457ed35-7c10-48c8-9776-456485fdf070": {
+      "name": "Lightning Bolt",
+      "whole_card_or_deck_certified": false
+    },
+    "46b1a169-bc32-47bf-b379-fa0c3d13878f": {
+      "name": "Cori-Steel Cutter",
+      "whole_card_or_deck_certified": false
+    },
+    "59119143-c0fa-49dd-adf0-e2fd3029c48b": {
+      "name": "Karakas",
+      "whole_card_or_deck_certified": false
+    },
+    "5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0": {
+      "name": "Snow-Covered Island",
+      "whole_card_or_deck_certified": false
+    },
+    "63afc3d1-7653-476e-838f-fc18d4a62a21": {
+      "name": "Mishra's Bauble",
+      "whole_card_or_deck_certified": false
+    },
+    "6587a463-a108-4854-b6d1-944e89b8c8a4": {
+      "name": "Wooded Foothills",
+      "whole_card_or_deck_certified": false
+    },
+    "70486bee-6ee7-41ea-b834-8caf4699302b": {
+      "name": "Daze",
+      "whole_card_or_deck_certified": false
+    },
+    "753cb2b2-24ce-484f-a2d0-be6fd2c67ebd": {
+      "name": "Grafdigger's Cage",
+      "whole_card_or_deck_certified": false
+    },
+    "7f06c098-6482-4bf3-a9a1-110d6d5b5703": {
+      "name": "Gilded Drake",
+      "whole_card_or_deck_certified": false
+    },
+    "8fd85a54-f0c7-4e9f-a4b4-b9b513b98d95": {
+      "name": "Meltdown",
+      "whole_card_or_deck_certified": false
+    },
+    "956381ba-6d37-4a8a-846c-bad79222dbee": {
+      "name": "Force of Will",
+      "whole_card_or_deck_certified": false
+    },
+    "97326cad-b13c-4e52-82ce-850a39e5ff08": {
+      "name": "Torpor Orb",
+      "whole_card_or_deck_certified": false
+    },
+    "99427ebe-c00d-4206-84ca-9764f6e952c6": {
+      "name": "Submerge",
+      "whole_card_or_deck_certified": false
+    },
+    "a3fb7228-e76b-4e96-a40e-20b5fed75685": {
+      "name": "Mountain",
+      "whole_card_or_deck_certified": false
+    },
+    "ac2173f9-f223-440a-9231-fd98762bdc6f": {
+      "name": "Force of Negation",
+      "whole_card_or_deck_certified": false
+    },
+    "acd881eb-f3b4-4174-9fc2-e3c7c213886b": {
+      "name": "Boomerang Basics",
+      "whole_card_or_deck_certified": false
+    },
+    "b23cba46-6ed2-442d-bc39-7c4933f6b083": {
+      "name": "Unholy Heat",
+      "whole_card_or_deck_certified": false
+    },
+    "b2c6aa39-2d2a-459c-a555-fb48ba993373": {
+      "name": "Island",
+      "whole_card_or_deck_certified": false
+    },
+    "b94c0336-2ca8-4bb1-bb1f-e9babd1826ad": {
+      "name": "Hydroblast",
+      "whole_card_or_deck_certified": false
+    },
+    "c5acf2a5-40f4-433d-a74d-1cb56c521464": {
+      "name": "Arid Mesa",
+      "whole_card_or_deck_certified": false
+    },
+    "c718911c-c955-4eb9-9e16-be4bd49a4e4e": {
+      "name": "Volcanic Island",
+      "whole_card_or_deck_certified": false
+    },
+    "c87db803-3490-41bc-af7a-78f99bcd77c8": {
+      "name": "Fire Magic",
+      "whole_card_or_deck_certified": false
+    },
+    "ca9f660b-e07d-4f42-a46e-abd0ca72510c": {
+      "name": "Snow-Covered Mountain",
+      "whole_card_or_deck_certified": false
+    },
+    "cb027150-848c-4a66-88ad-e20222304dd8": {
+      "name": "Scalding Tarn",
+      "whole_card_or_deck_certified": false
+    },
+    "d001febc-d511-4e65-a631-91dc9415056b": {
+      "name": "Pyrokinesis",
+      "whole_card_or_deck_certified": false
+    },
+    "d2bcff58-7a8a-46ef-b6b3-39501d4c8e6e": {
+      "name": "Thundering Falls",
+      "whole_card_or_deck_certified": false
+    },
+    "e4bcd4ea-e7cd-4471-8f3b-18bb51d3d70c": {
+      "name": "Pyroclasm",
+      "whole_card_or_deck_certified": false
+    },
+    "e7194bca-0cf4-4a86-8b84-d2f9219a08b3": {
+      "name": "Flow State",
+      "whole_card_or_deck_certified": false
+    },
+    "e9da499c-fa43-4e94-8395-5c030ff39502": {
+      "name": "Price of Progress",
+      "whole_card_or_deck_certified": false
+    },
+    "ecc435e2-deb1-420a-a79f-01dd08747314": {
+      "name": "Pyroblast",
+      "whole_card_or_deck_certified": false
+    },
+    "ef86989d-ce80-4e55-aece-7d11710eeffa": {
+      "name": "Polluted Delta",
+      "whole_card_or_deck_certified": false
+    },
+    "f3c7af78-a77d-4134-82a2-a5ce84285a84": {
+      "name": "Flooded Strand",
+      "whole_card_or_deck_certified": false
+    },
+    "f9db72dc-9a5b-48a4-a86e-7464d9a2166a": {
+      "name": "Abrade",
+      "whole_card_or_deck_certified": false
+    },
+    "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57": {
+      "name": "Bloodstained Mire",
+      "whole_card_or_deck_certified": false
+    }
+  }
+}

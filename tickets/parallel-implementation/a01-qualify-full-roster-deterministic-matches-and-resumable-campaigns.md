@@ -102,6 +102,13 @@ for 20 of 1,595 variants. 3 variants are one definition away. Whole-card
 qualification and production admission remain open.
 [Submerge validation receipt](../../docs/coverage/c03/submerge/REPORT.md)
 
+At `0055c589`, all 20 variants with complete registry definitions pass
+frozen scope checks. None is admitted for play. Their combined main decks and
+sideboards use 43 Oracle identities, and the coverage audit certifies none
+of those identities for whole-card or deck play. The
+[admission checkpoint](../../docs/coverage/c03/definition-complete-admission.json)
+lists each variant, its card identities, and its frozen rejection reasons.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 
