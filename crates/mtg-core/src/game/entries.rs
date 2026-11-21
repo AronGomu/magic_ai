@@ -50,6 +50,11 @@ pub(super) fn enter_battlefield(
     Ok(enter_batch(defs, s, &[id])?.into_iter().next())
 }
 
+pub(super) fn needs_name(defs: &Definitions, s: &Snapshot, entry: &Entry) -> Result<bool, Error> {
+    // CR 614.12 evaluates the printed replacement on the prospective permanent.
+    Ok(defs[entry.card()].chooses_card_name() && continuous::entering(defs, s, entry)?.1)
+}
+
 /// Exile the original permanent, then move the physical card back face up.
 /// Tokens and one-faced cards copying a front face cannot return this way.
 pub(super) fn exile_and_return_transformed(
@@ -144,17 +149,11 @@ fn enter_batch_with_names(
                 "Aura entry without a spell target".into(),
             ));
         }
-        if defs[&object.card].chooses_card_name()
-            && !names.get(id).is_some_and(|n| defs.can_name_card(n))
-        {
+        let entry = Entry::from_object(object);
+        if needs_name(defs, s, &entry)? && !names.get(id).is_some_and(|n| defs.can_name_card(n)) {
             return Err(Error::Choice);
         }
-        entries.push(replacements::Entry::new(
-            Some(*id),
-            object.card.clone(),
-            object.owner,
-            object.controller,
-        ));
+        entries.push(entry);
     }
     if entries.is_empty() {
         return Ok(vec![]);

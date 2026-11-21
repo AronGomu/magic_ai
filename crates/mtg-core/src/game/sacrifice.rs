@@ -35,7 +35,7 @@ fn ability<'a>(
     if o.zone != Zone::Battlefield || o.controller != actor {
         return Err(Error::IllegalObject);
     }
-    named::require_nonmana_activation(defs, s, source)?;
+    prohibitions::check_nonmana_activation(defs, s, source)?;
     let ability = defs
         .sacrifice_ability(&o.card)
         .ok_or(Error::IllegalObject)?;

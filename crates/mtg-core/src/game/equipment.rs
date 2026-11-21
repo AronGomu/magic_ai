@@ -114,7 +114,7 @@ fn activation_cost<'a>(
         (Kind::Fortification, Definition::Fortification { fortify_cost, .. }) => fortify_cost,
         _ => return Err(Error::IllegalObject),
     };
-    named::require_nonmana_activation(defs, s, source)?;
+    prohibitions::check_nonmana_activation(defs, s, source)?;
     Ok(cost)
 }
 pub(super) fn activate(

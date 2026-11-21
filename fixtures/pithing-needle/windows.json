@@ -1,0 +1,65 @@
+[
+  {
+    "name": "mixed-karakas",
+    "chosen": "Karakas",
+    "actor": [
+      {"card": "Pithing Needle", "zone": "Hand"},
+      {"card": "Forest", "zone": "Battlefield"},
+      {"card": "Karakas", "zone": "Battlefield"}
+    ],
+    "opponent": [
+      {"card": "Karakas", "zone": "Battlefield"},
+      {"card": "Forest", "zone": "Battlefield"},
+      {"card": "Tamiyo, Inquisitive Student", "zone": "Battlefield"},
+      {"card": "Torpor Orb", "zone": "Battlefield"},
+      {"card": "Disenchant", "zone": "Hand"}
+    ]
+  },
+  {
+    "name": "hand-channel",
+    "chosen": "Boseiju, Who Endures",
+    "actor": [
+      {"card": "Pithing Needle", "zone": "Hand"},
+      {"card": "Forest", "zone": "Battlefield", "count": 3},
+      {"card": "Boseiju, Who Endures", "zone": "Hand"},
+      {"card": "Tormod's Crypt", "zone": "Battlefield"}
+    ],
+    "opponent": [
+      {"card": "Boseiju, Who Endures", "zone": "Hand"},
+      {"card": "Forest", "zone": "Battlefield", "count": 2},
+      {"card": "Lotus Petal", "zone": "Battlefield"},
+      {"card": "Plains", "zone": "Battlefield"},
+      {"card": "Island", "zone": "Battlefield"},
+      {"card": "Disenchant", "zone": "Hand"}
+    ]
+  },
+  {
+    "name": "named-static",
+    "chosen": "Blood Moon",
+    "actor": [
+      {"card": "Pithing Needle", "zone": "Hand"},
+      {"card": "Blood Moon", "zone": "Hand"},
+      {"card": "Mountain", "zone": "Battlefield", "count": 4},
+      {"card": "Volcanic Island", "zone": "Battlefield"}
+    ],
+    "opponent": [
+      {"card": "Wasteland", "zone": "Battlefield"}
+    ]
+  },
+  {
+    "name": "current-face",
+    "chosen": "Tamiyo, Seasoned Scholar",
+    "actor": [
+      {"card": "Pithing Needle", "zone": "Hand"},
+      {"card": "Meditate", "zone": "Hand"},
+      {"card": "Tamiyo, Inquisitive Student", "zone": "Battlefield"},
+      {"card": "Island", "zone": "Battlefield", "count": 4},
+      {"card": "Island", "zone": "Library", "count": 5}
+    ],
+    "opponent": [
+      {"card": "Disenchant", "zone": "Hand"},
+      {"card": "Plains", "zone": "Battlefield"},
+      {"card": "Forest", "zone": "Battlefield"}
+    ]
+  }
+]

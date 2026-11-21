@@ -17,6 +17,15 @@ pub(in crate::game) struct Entry {
 }
 
 impl Entry {
+    pub fn from_object(object: &crate::Object) -> Self {
+        Self::new(
+            Some(object.id),
+            object.card.clone(),
+            object.owner,
+            object.controller,
+        )
+    }
+
     pub fn new(source: Option<ObjectId>, face: String, owner: Player, controller: Player) -> Self {
         Self {
             source,

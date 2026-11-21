@@ -48,7 +48,7 @@ fn ability<'a>(
     else {
         return Err(Error::IllegalObject);
     };
-    named::require_nonmana_activation(defs, s, source)?;
+    prohibitions::check_nonmana_activation(defs, s, source)?;
     Ok(ability)
 }
 impl Game<'_> {

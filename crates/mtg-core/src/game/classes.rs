@@ -31,7 +31,7 @@ fn next_level<'a>(
     let Definition::Class { levels, .. } = &defs[&o.card] else {
         return Err(Error::IllegalObject);
     };
-    named::require_nonmana_activation(defs, s, source)?;
+    prohibitions::check_nonmana_activation(defs, s, source)?;
     let current = o.class_level.max(1);
     let level = levels
         .get(usize::from(current - 1))
