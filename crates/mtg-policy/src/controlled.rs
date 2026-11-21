@@ -337,6 +337,9 @@ impl ControlledPolicy {
         effect: &Effect,
         budget: &mut WorkBudget,
     ) -> Result<Vec<Target>, String> {
+        if matches!(effect, Effect::SurveilThenDraw { .. }) {
+            return Ok(vec![]);
+        }
         let mut targets = vec![];
         for object in &view.state.public_objects {
             budget.spend(1)?;
@@ -373,13 +376,47 @@ impl ControlledPolicy {
                     budget.spend(view.creatures.len() as u64)?;
                     view.creatures.iter().any(|c| c.object == object.id)
                 }
+                Effect::DamageEachTarget { amount, .. } => {
+                    budget.spend(view.creatures.len() as u64)?;
+                    object.zone == mtg_core::Zone::Battlefield
+                        && view.creatures.iter().any(|c| {
+                            c.object == object.id
+                                && i64::from(c.toughness) - i64::from(c.damage)
+                                    <= i64::from(*amount)
+                        })
+                }
+                Effect::ReturnNonlandPermanent => {
+                    object.zone == mtg_core::Zone::Battlefield
+                        && view
+                            .characteristics
+                            .get(&object.id)
+                            .is_some_and(|c| !c.types.contains(&CardType::Land))
+                }
                 _ => false,
             };
             if useful {
                 targets.push(Target::Object(object.id));
             }
         }
+        if let Effect::DamageEachTarget { amount, .. } = effect
+            && view.state.life[view.state.actor.opponent().index()] <= i32::from(*amount)
+        {
+            targets.insert(0, Target::Player(view.state.actor.opponent()));
+        }
         Ok(targets)
+    }
+
+    fn useful_mode(
+        &self,
+        view: &View,
+        effect: &Effect,
+        budget: &mut WorkBudget,
+    ) -> Result<bool, String> {
+        if let Effect::SurveilThenDraw { draw, .. } = effect {
+            Ok(view.state.library_sizes[view.state.actor.index()] >= *draw)
+        } else {
+            Ok(!self.modal_targets(view, effect, budget)?.is_empty())
+        }
     }
     fn useful_modes(
         &self,
@@ -392,7 +429,7 @@ impl ControlledPolicy {
         };
         for effect in modes {
             budget.spend(1)?;
-            if !self.modal_targets(view, effect, budget)?.is_empty() {
+            if self.useful_mode(view, effect, budget)? {
                 return Ok(true);
             }
         }
@@ -1084,14 +1121,23 @@ impl ControlledPolicy {
                 if p.actor != view.state.actor || p.actor != view.state.priority {
                     return Err("modal prompt does not match actor observation".into());
                 }
+                let mut fallback = None;
                 for mode in &p.modes {
                     budget.spend(1)?;
-                    if !self.modal_targets(view, &mode.effect, budget)?.is_empty() {
-                        return Ok(Choice::ModeCast {
+                    if self.useful_mode(view, &mode.effect, budget)? {
+                        let choice = Choice::ModeCast {
                             spell: p.spell,
                             mode: mode.index,
-                        });
+                        };
+                        if matches!(mode.effect, Effect::SurveilThenDraw { .. }) {
+                            fallback = Some(choice);
+                        } else {
+                            return Ok(choice);
+                        }
                     }
+                }
+                if let Some(choice) = fallback {
+                    return Ok(choice);
                 }
                 Action::Pass
             }
@@ -1108,19 +1154,33 @@ impl ControlledPolicy {
                     .get(&card.card)
                     .and_then(|m| m.get(mode))
                     .ok_or("invalid mode prompt")?;
-                let desired = self.modal_targets(view, effect, budget)?;
+                let mut desired = self.modal_targets(view, effect, budget)?;
+                if matches!(effect, Effect::DamageEachTarget { .. }) {
+                    let opponent = Target::Player(cast.actor.opponent());
+                    if !desired.contains(&opponent) {
+                        desired.push(opponent);
+                    }
+                }
                 budget.spend(cast.targets.len() as u64 * desired.len() as u64)?;
-                let mut filtered = cast.clone();
-                filtered.targets.retain(|t| desired.contains(t));
-                if filtered.targets.is_empty() {
+                let targets = if matches!(effect, Effect::DamageEachTarget { .. }) {
+                    desired.retain(|target| cast.targets.contains(target));
+                    desired.truncate(cast.target_count.maximum);
+                    desired
+                } else {
+                    let mut filtered = cast.clone();
+                    filtered.targets.retain(|t| desired.contains(t));
+                    if filtered.targets.is_empty() {
+                        vec![]
+                    } else {
+                        vec![DamagePolicy::target(view, &filtered, budget)?]
+                    }
+                };
+                if !cast.target_count.allows(targets.len()) {
                     Action::Pass
                 } else {
-                    Action::CastMode {
-                        spell: cast.spell,
-                        mode,
-                        target: DamagePolicy::target(view, &filtered, budget)?,
-                        payment: allocate(&cast.cost, cast.available, budget)?,
-                    }
+                    let payment = allocate(&cast.cost, cast.available, budget)?;
+                    cast.mode_action(mode, &targets, payment)
+                        .ok_or("invalid target count")?
                 }
             }
             Prompt::TriggerTarget(p) => {

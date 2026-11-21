@@ -1081,15 +1081,16 @@ cargo test -p mtg-runner --test modals
 
 `PriorityPrompt.modal_spells` offers payable modal spells with a legal mode.
 `Game::modal_prompt` supplies the legal printed mode indices and effects.
-`Game::mode_cast_prompt` supplies targets and payment for one selected mode.
-`Action::CastMode` commits the spell, mode, target and payment atomically;
-`SpellKind::Modal` preserves the selected mode on the stack. These APIs currently
-represent choosing exactly one targeted effect. Multiple modes, repeated modes,
-escalate costs and non-targeted modal instructions remain unimplemented.
+`Game::mode_cast_prompt` supplies targets, the target count and payment for one
+selected mode. `Action::CastMode` commits an ordinary one-target mode.
+`Action::CastModeWithTargets` commits Prismari Charm's targetless or variable-target
+mode through the same casting and payment path. The stack preserves the mode and
+all announced targets. Choosing multiple or repeated modes and paying escalate
+costs remain outside this path.
 
 The pinned rules require choosing modes during casting (601.2b, 700.2a), and
-choosing targets only for those modes (700.2c). A mode without a legal target is
-not offered. Pyroblast and Hydroblast's pinned Oracle text permits any spell for
+choosing targets only for those modes (700.2c). A targeted mode requires enough
+legal candidates. Pyroblast and Hydroblast's pinned Oracle text permits any spell for
 the counter mode and any permanent for the destroy mode; color is a condition
 on the effect at resolution. The engine therefore accepts wrong-color targets
 and leaves them unaffected. Abrade targets a creature for damage or an artifact

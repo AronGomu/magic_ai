@@ -206,6 +206,15 @@ impl TurnPolicy {
                     targets: vec![None; assignments.len()],
                 }
             }
+            ResolutionPrompt::CopyModalTargets { original, .. } => {
+                let SpellKind::ModalDamage { targets, .. } = &original.kind else {
+                    return Err("modal copy prompt requires announced targets".into());
+                };
+                budget.spend(targets.len() as u64)?;
+                ResolutionChoice::CopyModalTargets {
+                    targets: vec![None; targets.len()],
+                }
+            }
             ResolutionPrompt::Attach { .. } => ResolutionChoice::Attach { attach: true },
             ResolutionPrompt::AttachCreatedToken { creatures, .. } => {
                 ResolutionChoice::AttachCreatedToken {

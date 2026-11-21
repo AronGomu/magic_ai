@@ -1,0 +1,14 @@
+[
+  {"name":"surveil-keep-one","mode":0,"top":["Mountain"]},
+  {"name":"surveil-reorder","mode":0,"top":["Mountain","Ponder"]},
+  {"name":"surveil-bin-both","mode":0,"top":[]},
+  {"name":"damage-one-player","mode":1,"targets":["Opponent"]},
+  {"name":"damage-two-kinds","mode":1,"permanents":["Gilded Drake","Urza's Bauble"],"targets":["Caster","Gilded Drake"]},
+  {"name":"damage-both-players","mode":1,"targets":["Caster","Opponent"]},
+  {"name":"damage-two-deaths","mode":1,"permanents":["Dragon's Rage Channeler","Orcish Bowmasters"],"targets":["Dragon's Rage Channeler","Orcish Bowmasters"]},
+  {"name":"damage-partial","mode":1,"permanents":["Gilded Drake"],"targets":["Gilded Drake","Opponent"],"bolt":"Gilded Drake"},
+  {"name":"damage-all-lost","mode":1,"permanents":["Gilded Drake"],"targets":["Gilded Drake"],"bolt":"Gilded Drake"},
+  {"name":"bounce-own","mode":2,"permanents":["Gilded Drake"],"own_permanents":true,"targets":["Gilded Drake"]},
+  {"name":"bounce-opponent-artifact","mode":2,"permanents":["Urza's Bauble"],"targets":["Urza's Bauble"]},
+  {"name":"bounce-target-lost","mode":2,"permanents":["Gilded Drake","Urza's Bauble"],"targets":["Gilded Drake"],"bolt":"Gilded Drake"}
+]

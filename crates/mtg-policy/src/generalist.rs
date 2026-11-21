@@ -309,8 +309,17 @@ impl DecisionPolicy for GeneralistPolicy {
             ResolutionPrompt::Surveil { cards, .. } => {
                 let need = self.needs_land(view, budget)?;
                 budget.spend(cards.len() as u64)?;
-                let (keep, bin): (Vec<_>, Vec<_>) =
+                let (mut keep, mut bin): (Vec<_>, Vec<_>) =
                     cards.iter().partition(|o| self.land(&o.card) == need);
+                if let Some(SpellKind::ModalInstructions { instructions, .. }) =
+                    view.stack.last().map(|spell| &spell.kind)
+                    && let Some(Instruction::Draw { count }) = instructions.last()
+                {
+                    let remaining = view.state.library_sizes[view.state.actor.index()]
+                        .saturating_sub(bin.len());
+                    let keep_for_draw = count.saturating_sub(remaining).min(bin.len());
+                    keep.extend(bin.drain(..keep_for_draw));
+                }
                 ResolutionChoice::Surveil {
                     graveyard: bin.iter().map(|o| o.id).collect(),
                     top: keep.iter().map(|o| o.id).collect(),

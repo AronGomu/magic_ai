@@ -87,7 +87,9 @@ pub struct Form {
     selected: Vec<ObjectId>,
     order: Option<Vec<ObjectId>>,
     target: Option<Target>,
+    mode_targets: Vec<Target>,
     copy_targets: Vec<Option<ObjectId>>,
+    modal_copy_targets: Vec<Option<Target>>,
     alternative: Option<ObjectId>,
     use_alternative: bool,
     life_symbols: [u16; 5],
@@ -192,6 +194,12 @@ fn target_name(names: &BTreeMap<ObjectId, String>, target: Target) -> String {
     match target {
         Target::Player(p) => player(p).into(),
         Target::Object(id) => name(names, id),
+    }
+}
+fn target_label(names: &BTreeMap<ObjectId, String>, target: Target) -> String {
+    match target {
+        Target::Player(p) => player(p).into(),
+        Target::Object(id) => format!("{} (#{})", name(names, id), id.0),
     }
 }
 fn damage_label(names: &BTreeMap<ObjectId, String>, damage: &DamageEvent) -> String {
@@ -521,6 +529,7 @@ impl Form {
             | Action::CastPaid { spell, .. }
             | Action::CastAlternative { spell, .. }
             | Action::CastMode { spell, .. }
+            | Action::CastModeWithTargets { spell, .. }
             | Action::CastTiered { spell, .. }
             | Action::CastReplicate { spell, .. }
             | Action::CastDividedDamage { spell, .. } => {
@@ -568,13 +577,20 @@ impl Form {
                     ui.label(format!("{} damage to {}", a.amount, name(&names, a.target)));
                 }
             }
+            Action::CastModeWithTargets { targets, .. } => {
+                for &target in targets {
+                    ui.label(format!("Target: {}", target_label(&names, target)));
+                }
+            }
             _ => {}
         }
         match announcement {
             Action::CastSpellWithX { x, .. } => {
                 ui.label(format!("X = {x}"));
             }
-            Action::CastMode { mode, .. } | Action::CastTiered { mode, .. } => {
+            Action::CastMode { mode, .. }
+            | Action::CastModeWithTargets { mode, .. }
+            | Action::CastTiered { mode, .. } => {
                 ui.label(format!("Mode {}", mode + 1));
             }
             Action::CastReplicate { times, .. } => {
@@ -975,6 +991,42 @@ impl Form {
                     "Continue to payment"
                 };
                 announce_payment(ui, label, cost, Some(action))
+            }
+            Prompt::ModeCast { mode, cast: p } if p.target_count != TargetCount::default() => {
+                ui.heading(format!("Cast {}", name(&names, p.spell)));
+                self.mode_targets
+                    .retain(|target| p.targets.contains(target));
+                if p.target_count.maximum > 0 {
+                    ui.label(format!(
+                        "Choose {}–{} targets",
+                        p.target_count.minimum, p.target_count.maximum
+                    ));
+                    for (index, &target) in p.targets.iter().enumerate() {
+                        let mut checked = self.mode_targets.contains(&target);
+                        let enabled = checked || self.mode_targets.len() < p.target_count.maximum;
+                        let choice = ui.push_id(index, |ui| {
+                            ui.add_enabled(
+                                enabled,
+                                egui::Checkbox::new(&mut checked, target_label(&names, target)),
+                            )
+                        });
+                        if choice.inner.changed() {
+                            if checked {
+                                self.mode_targets.push(target);
+                            } else {
+                                self.mode_targets.retain(|&t| t != target);
+                            }
+                        }
+                    }
+                }
+                let payment = if matches!(cast_form, CastForm::Pooled) {
+                    self.mana(ui, &p.cost, p.available)
+                } else {
+                    Some([0; 6])
+                };
+                let action =
+                    payment.and_then(|payment| p.mode_action(*mode, &self.mode_targets, payment));
+                cast_form.finish(ui, "Cast spell", Some(p.cost.clone()), action)
             }
             Prompt::TargetedCast(p) | Prompt::ModeCast { cast: p, .. } => {
                 ui.heading(format!("Cast {}", name(&names, p.spell)));
@@ -1515,6 +1567,23 @@ fn effect_name(effect: &Effect) -> String {
         Effect::DestroyIfColor { color } => format!("Destroy a {color:?} permanent"),
         Effect::DestroyArtifact => "Destroy an artifact".into(),
         Effect::DamageCreature { amount } => format!("Deal {amount} damage to a creature"),
+        Effect::DamageEachTarget {
+            amount,
+            maximum_targets: 2,
+        } => format!("Deal {amount} damage to each of one or two targets"),
+        Effect::DamageEachTarget {
+            amount,
+            maximum_targets,
+        } => format!("Deal {amount} damage to each of 1–{maximum_targets} targets"),
+        Effect::SurveilThenDraw { surveil, draw: 1 } => {
+            format!("Surveil {surveil}, then draw a card")
+        }
+        Effect::SurveilThenDraw { surveil, draw } => {
+            format!("Surveil {surveil}, then draw {draw} cards")
+        }
+        Effect::ReturnNonlandPermanent => {
+            "Return target nonland permanent to its owner's hand".into()
+        }
         _ => format!("{effect:?}"),
     }
 }
@@ -1726,6 +1795,43 @@ impl Form {
                 }
                 valid.then(|| ResolutionChoice::CopyDividedTargets {
                     targets: self.copy_targets.clone(),
+                })
+            }
+            ResolutionPrompt::CopyModalTargets {
+                original,
+                candidates,
+                ..
+            } => {
+                let SpellKind::ModalDamage { targets, .. } = &original.kind else {
+                    return None;
+                };
+                ui.heading("Choose targets for the copy");
+                self.modal_copy_targets.resize(targets.len(), None);
+                let mut chosen = BTreeSet::new();
+                let mut valid = true;
+                for (index, (&original, target)) in
+                    targets.iter().zip(&mut self.modal_copy_targets).enumerate()
+                {
+                    egui::ComboBox::from_id_salt(("modal-copy-target", index))
+                        .selected_text(target_label(names, target.unwrap_or(original)))
+                        .show_ui(ui, |ui| {
+                            ui.selectable_value(target, None, "Keep the original target");
+                            for &candidate in candidates {
+                                ui.selectable_value(
+                                    target,
+                                    Some(candidate),
+                                    target_label(names, candidate),
+                                );
+                            }
+                        });
+                    valid &= target.is_none_or(|t| candidates.contains(&t))
+                        && chosen.insert(target.unwrap_or(original));
+                }
+                if !valid {
+                    ui.label("Choose distinct targets for the copy.");
+                }
+                valid.then(|| ResolutionChoice::CopyModalTargets {
+                    targets: self.modal_copy_targets.clone(),
                 })
             }
             ResolutionPrompt::Attach {

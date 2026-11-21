@@ -43,6 +43,27 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             );
         }
         defs.insert(
+            "Prismari Charm".into(),
+            Definition::ModalSpell {
+                cost: ManaCost {
+                    required: [0, 1, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                modes: vec![
+                    Effect::SurveilThenDraw {
+                        surveil: 2,
+                        draw: 1,
+                    },
+                    Effect::DamageEachTarget {
+                        amount: 1,
+                        maximum_targets: 2,
+                    },
+                    Effect::ReturnNonlandPermanent,
+                ],
+            },
+        );
+        defs.insert(
             "Red Elemental Blast".into(),
             Definition::ModalSpell {
                 cost: ManaCost {

@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 130)
+        self.assertEqual(report['counts']['turn_definitions'], 131)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         'a5dad118e95da035a33e7788f1336e07fea0fdfe367715d605e15c37ddc132e8')
+                         '35c93abdd27abff6b11c4750323f09b738c25f9c0b95cefdfc3f7b99fa06bd76')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family'):
             self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
@@ -67,6 +67,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertEqual(blast['oracle_id'], 'bb329a5c-b9f9-4973-a53f-090024146325')
         self.assertEqual(blast['bulk_oracle_matches'], [blast['oracle_id']])
         self.assertFalse(blast['whole_card_or_deck_certified'])
+        charm = cards['Prismari Charm']
+        self.assertTrue(charm['definition_registered'])
+        self.assertEqual(charm['oracle_id'], 'c3c25a2c-f71c-4cb7-9117-0bcda9248bfd')
+        self.assertFalse(charm['whole_card_or_deck_certified'])
         regent = cards['Murktide Regent']
         self.assertTrue(regent['definition_registered'])
         self.assertEqual(regent['oracle_id'], '7f993ac7-c2cd-413c-a106-2c051a77ebf6')

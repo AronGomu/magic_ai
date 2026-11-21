@@ -149,6 +149,12 @@ With Murktide Regent and both Tamiyo faces integrated, 90 of 745
 selected identities have registry definitions. 23 of 1,595 frozen variants
 have complete main-deck and sideboard definitions.
 
+Prismari Charm closes the final registry gap in six frozen variants.
+The merged registry covers 91 of 745 selected identities and all
+main-deck and sideboard definitions in 29 of 1,595 variants. Production
+admission and qualification remain open.
+[Prismari Charm validation receipt](../../docs/coverage/c03/prismari-charm/REPORT.md)
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 
