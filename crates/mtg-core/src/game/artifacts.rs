@@ -100,8 +100,7 @@ fn ability<'a>(
     if s.turn.is_none() {
         return Err(Error::Timing);
     }
-    // An invalid battlefield source must not confirm a guessed hidden identity.
-    let object = s.state.objects.get(&source).ok_or(Error::IllegalObject)?;
+    let object = s.state.objects.get(&source).ok_or(Error::Object)?;
     if !can_tap(defs, s, actor, object) {
         return Err(Error::IllegalObject);
     }
@@ -114,6 +113,14 @@ fn ability<'a>(
     };
     prohibitions::check_nonmana_activation(defs, s, source)?;
     Ok(ability)
+}
+
+fn linked_source_error(error: Error) -> Error {
+    // The linked activation must not confirm a guessed hidden identity.
+    match error {
+        Error::Object => Error::IllegalObject,
+        other => other,
+    }
 }
 
 impl Game<'_> {
@@ -166,7 +173,7 @@ impl Game<'_> {
         self.require_priority(actor)?;
         let s = &self.snapshot;
         let ArtifactAbility::LinkedExile { return_cost, .. } =
-            ability(self.definitions, s, actor, source)?
+            ability(self.definitions, s, actor, source).map_err(linked_source_error)?
         else {
             return Err(Error::IllegalObject);
         };
@@ -210,7 +217,7 @@ pub(super) fn activate_exile(
     card: ObjectId,
 ) -> Result<(), Error> {
     if !matches!(
-        ability(defs, s, actor, source)?,
+        ability(defs, s, actor, source).map_err(linked_source_error)?,
         ArtifactAbility::LinkedExile { .. }
     ) {
         return Err(Error::IllegalObject);
@@ -268,7 +275,7 @@ pub(super) fn activate_return(
         add_subtype,
         base_stats,
         counter,
-    } = ability(defs, s, actor, source)?
+    } = ability(defs, s, actor, source).map_err(linked_source_error)?
     else {
         return Err(Error::IllegalObject);
     };

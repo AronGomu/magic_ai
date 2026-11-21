@@ -308,7 +308,13 @@ impl<'a> Session<'a> {
             ),
             Query::ArtifactActivation(id) => Prompt::ArtifactActivation(
                 game.artifact_activation_prompt(actor, id)
-                    .map_err(|e| e.to_string())?,
+                    .map_err(|error| {
+                        match error {
+                            Error::Object => Error::IllegalObject,
+                            other => other,
+                        }
+                        .to_string()
+                    })?,
             ),
             Query::ArtifactReturn(id) => Prompt::ArtifactReturn(
                 game.artifact_return_prompt_for_payment(actor, id, staged)
