@@ -674,6 +674,23 @@ pub(super) fn move_to_graveyard(
     )
 }
 
+pub(super) fn move_resolved_adventure(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    id: ObjectId,
+    controller: Player,
+) -> Result<(), Error> {
+    plan_and_move(
+        defs,
+        s,
+        &[id],
+        Zone::Graveyard,
+        &BTreeSet::new(),
+        MovePurpose::ResolvedAdventure(controller),
+    )?;
+    Ok(())
+}
+
 pub(super) fn move_drawn_card(
     defs: &Definitions,
     s: &mut Snapshot,
@@ -727,6 +744,15 @@ enum MovePurpose {
     Cost(ZoneCost),
     Draw,
     Entry,
+    ResolvedAdventure(Player),
+}
+
+fn stack_replacement(source: ObjectId) -> ReplacementId {
+    ReplacementId {
+        source,
+        ability: 0,
+        temporary: true,
+    }
 }
 
 fn plan_and_move(
@@ -754,6 +780,7 @@ fn plan_and_move(
     let mut regenerated = BTreeMap::new();
     let mut destinations = vec![destination; ids.len()];
     let mut counters = vec![None; ids.len()];
+    let mut adventured = BTreeMap::new();
     if matches!(destination, Zone::Graveyard | Zone::Hand) {
         let mut order: Vec<_> = (0..ids.len()).collect();
         order.sort_by_key(|i| affected(&s.state.objects[&ids[*i]]) != s.active);
@@ -775,7 +802,7 @@ fn plan_and_move(
                 destination,
             };
             let effects = match destination {
-                Zone::Graveyard => graveyard_options(defs, s, object),
+                Zone::Graveyard => graveyard_options(defs, s, object, purpose),
                 Zone::Hand if purpose != MovePurpose::Draw =>
                     static_replacements(defs, s)
                         .filter(|(source, _, rule)| matches!(rule,
@@ -794,8 +821,17 @@ fn plan_and_move(
                 continue;
             };
             if destination == Zone::Graveyard {
-                let source = &s.state.objects[&chosen.source];
-                counters[index] = defs.graveyard_replacements(&source.card)[chosen.ability].counter;
+                if let MovePurpose::ResolvedAdventure(controller) = purpose
+                    && chosen == stack_replacement(id)
+                    && s.state.adventure_fronts.contains_key(&id)
+                {
+                    adventured.insert(id, controller);
+                }
+                if !chosen.temporary {
+                    let source = &s.state.objects[&chosen.source];
+                    counters[index] =
+                        defs.graveyard_replacements(&source.card)[chosen.ability].counter;
+                }
             }
             // The changed destination no longer matches either supported rule.
             destinations[index] = Zone::Exile;
@@ -865,6 +901,10 @@ fn plan_and_move(
         }
         s.exile_play_permissions.retain(|p| p.card != *id);
         s.adventure_permissions.remove(id);
+        s.spell_graveyard_exile.remove(id);
+        if let Some(&controller) = adventured.get(id) {
+            s.adventure_permissions.insert(fresh, controller);
+        }
         s.exile_triggers_used.remove(id);
         s.tap_unready.remove(id);
         s.damage.remove(id);
@@ -893,8 +933,23 @@ fn graveyard_options(
     defs: &Definitions,
     s: &Snapshot,
     object: &crate::Object,
+    purpose: MovePurpose,
 ) -> Vec<ReplacementOption> {
     let mut effects = vec![];
+    if matches!(purpose, MovePurpose::ResolvedAdventure(_)) {
+        effects.push(option(
+            stack_replacement(object.id),
+            &object.card,
+            "Exile as an Adventure with permission to play the card",
+        ));
+    }
+    if let Some(exile) = s.spell_graveyard_exile.get(&object.id) {
+        effects.push(option(
+            stack_replacement(exile.source),
+            &exile.source_card,
+            "Exile the spell cast from the graveyard",
+        ));
+    }
     for source in s.state.objects.values().filter(|o| {
         o.zone == Zone::Battlefield
             && !defs.graveyard_replacements(&o.card).is_empty()

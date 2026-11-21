@@ -23,6 +23,7 @@ impl SpellCostPlayer {
 pub enum GenericCostChange {
     Increase(u16),
     Reduce(u16),
+    ReduceOutsideHand(u16),
     IncreaseRequired {
         mana: Mana,
         amount: u16,
@@ -48,6 +49,8 @@ pub struct SpellCostModifiers {
     required_increase: [u64; 6],
     #[serde(default, skip_serializing_if = "zero")]
     noncreature_increase: u64,
+    #[serde(default, skip_serializing_if = "zero")]
+    outside_hand_reduction: u64,
 }
 
 /// The X choices before funding, limited by casting permission and cost capacity.
@@ -78,6 +81,7 @@ impl SpellCostModifiers {
             && self.reduce == 0
             && !self.has_required_increase()
             && self.noncreature_increase == 0
+            && self.outside_hand_reduction == 0
     }
 
     pub(super) fn generic(self, base: u64) -> Result<u16, Error> {
@@ -149,6 +153,15 @@ impl SpellCostModifiers {
         self
     }
 
+    /// Apply reductions that depend on the card's zone before announcement.
+    pub fn for_cast_origin(mut self, origin: Zone) -> Self {
+        if origin != Zone::Hand {
+            self.reduce = self.reduce.saturating_add(self.outside_hand_reduction);
+        }
+        self.outside_hand_reduction = 0;
+        self
+    }
+
     /// Apply the observed spell cost modifiers and any matching public name taxes.
     pub fn spell_cost(
         self,
@@ -197,6 +210,9 @@ pub(super) fn modifiers(defs: &Definitions, s: &Snapshot, actor: Player) -> Spel
                 StaticAbility::ModifySpellCost { change, .. } => match change {
                     GenericCostChange::Increase(n) => modifiers.increase += u64::from(n),
                     GenericCostChange::Reduce(n) => modifiers.reduce += u64::from(n),
+                    GenericCostChange::ReduceOutsideHand(n) => {
+                        modifiers.outside_hand_reduction += u64::from(n);
+                    }
                     GenericCostChange::IncreaseRequired { mana, amount } => {
                         modifiers.required_increase[mana.index()] += u64::from(amount);
                     }
@@ -260,8 +276,10 @@ pub(super) fn for_alternate_characteristics(
     card: ObjectId,
     face: AlternateCharacteristics<'_>,
 ) -> Result<SpellCostModifiers, Error> {
-    let modifiers =
-        modifiers(defs, s, actor).with_named_tax(face.name(), &named::restrictions(defs, s));
+    let origin = s.state.objects.get(&card).ok_or(Error::Object)?.zone;
+    let modifiers = modifiers(defs, s, actor)
+        .for_cast_origin(origin)
+        .with_named_tax(face.name(), &named::restrictions(defs, s));
     select_spell_type(defs, s, actor, card, Some(face), modifiers)
 }
 
@@ -271,10 +289,23 @@ pub(super) fn for_spell(
     actor: Player,
     spell: ObjectId,
 ) -> Result<SpellCostModifiers, Error> {
+    let origin = s.state.objects.get(&spell).ok_or(Error::Object)?.zone;
+    for_spell_from_zone(defs, s, actor, spell, origin)
+}
+
+pub(super) fn for_spell_from_zone(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    spell: ObjectId,
+    origin: Zone,
+) -> Result<SpellCostModifiers, Error> {
     let object = s.state.objects.get(&spell).ok_or(Error::Object)?;
     let current = continuous::current(defs, &s.state, spell);
     let name = current.as_ref().map_or(object.card.as_str(), |v| &v.name);
-    let modifiers = modifiers(defs, s, actor).with_named_tax(name, &named::restrictions(defs, s));
+    let modifiers = modifiers(defs, s, actor)
+        .for_cast_origin(origin)
+        .with_named_tax(name, &named::restrictions(defs, s));
     select_spell_type(defs, s, actor, spell, None, modifiers)
 }
 
@@ -300,6 +331,17 @@ fn select_spell_type(
     if modifiers.noncreature_increase == 0 {
         return Ok(modifiers);
     }
+    let types = announced_types(defs, s, actor, spell, alternate)?;
+    Ok(modifiers.for_spell_type(types.contains(&CardType::Creature)))
+}
+
+pub(super) fn announced_types(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    spell: ObjectId,
+    alternate: Option<AlternateCharacteristics<'_>>,
+) -> Result<BTreeSet<CardType>, Error> {
     let card = &s.state.objects[&spell];
     let types = if !continuous::active(defs, &s.state) {
         alternate
@@ -318,5 +360,5 @@ fn select_spell_type(
             .unwrap()
             .types
     };
-    Ok(modifiers.for_spell_type(types.contains(&CardType::Creature)))
+    Ok(types)
 }

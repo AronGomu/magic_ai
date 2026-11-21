@@ -72,7 +72,7 @@ pub enum Intent {
 enum CastForm {
     Pooled,
     Staged,
-    Copy,
+    DuringResolution(&'static str),
 }
 
 impl CastForm {
@@ -96,7 +96,7 @@ impl CastForm {
                 };
                 announce_payment(ui, label, &cost, action)
             }
-            Self::Copy => announce_payment(ui, "Cast copy", &cost?, action),
+            Self::DuringResolution(label) => announce_payment(ui, label, &cost?, action),
         }
     }
 }
@@ -123,6 +123,7 @@ pub struct Form {
     x: u16,
     loyalty_choices: BTreeMap<(ObjectId, usize), (u16, Option<Target>)>,
     mode: Option<usize>,
+    graveyard_cast: Option<usize>,
     amounts: BTreeMap<(ObjectId, usize), u32>,
     blocks: BTreeMap<ObjectId, Option<ObjectId>>,
     attack_destinations: BTreeMap<ObjectId, Target>,
@@ -564,7 +565,13 @@ impl Form {
         staged: &[ManaUse],
     ) -> Option<Intent> {
         let names = public_and_hand_names(frame);
-        let heading = match announcement {
+        let displayed = match announcement {
+            Action::Resolve {
+                choice: ResolutionChoice::CastFromGraveyard { cast: Some(cast) },
+            } => cast.as_ref(),
+            _ => announcement,
+        };
+        let heading = match displayed {
             Action::CastSplit { half, .. } => format!("Fund the cast of {half}"),
             Action::CastCreature { spell, .. }
             | Action::CastCreatureWithDelve { spell, .. }
@@ -611,7 +618,7 @@ impl Form {
             _ => "Fund payment".into(),
         };
         ui.heading(heading);
-        match announcement {
+        match displayed {
             Action::Cast { target, .. }
             | Action::CastPaid { target, .. }
             | Action::CastWithGift { target, .. }
@@ -636,10 +643,10 @@ impl Form {
             }
             _ => {}
         }
-        if let Action::CastWithGift { recipient, .. } = announcement {
+        if let Action::CastWithGift { recipient, .. } = displayed {
             ui.label(format!("Gift promised to {}", player(*recipient)));
         }
-        match announcement {
+        match displayed {
             Action::CastSpellWithX { x, .. } => {
                 ui.label(format!("X = {x}"));
             }
@@ -1268,7 +1275,10 @@ impl Form {
                 ui.heading(format!("Cast {}", name(&names, p.spell)));
                 announce_payment(
                     ui,
-                    "Cast spell",
+                    match cast_form {
+                        CastForm::DuringResolution(label) => label,
+                        _ => "Cast spell",
+                    },
                     &p.cost,
                     Some(Action::CastCreature {
                         spell: p.spell,
@@ -1848,7 +1858,43 @@ impl Form {
                 )
             }
             Prompt::Resolution(ResolutionPrompt::CastCardCopy(p)) => {
-                self.card_copy(ui, frame, p, &names)
+                ui.heading(format!("Cast a copy of {}?", name(&names, p.original)));
+                let resolve = |cast| Action::Resolve {
+                    choice: ResolutionChoice::CastCardCopy { cast },
+                };
+                if let Some(intent) = submit(ui, "Decline cast", Some(resolve(None))) {
+                    return Some(intent);
+                }
+                self.resolution_cast(ui, frame, p.options.as_ref()?, "Cast copy", resolve)
+            }
+            Prompt::Resolution(ResolutionPrompt::CastFromGraveyard { spells, .. }) => {
+                ui.heading("Cast a spell from your graveyard?");
+                let resolve = |cast| Action::Resolve {
+                    choice: ResolutionChoice::CastFromGraveyard { cast },
+                };
+                if let Some(intent) = submit(ui, "Decline cast", Some(resolve(None))) {
+                    return Some(intent);
+                }
+                for (index, offer) in spells.iter().enumerate() {
+                    let title = match &offer.options {
+                        ResolutionCastOptions::Targeted(p) => p.adventure.as_deref(),
+                        ResolutionCastOptions::Untargeted(p) => p.adventure.as_deref(),
+                        _ => None,
+                    };
+                    let title = title.map_or_else(|| name(&names, offer.card), str::to_owned);
+                    if ui
+                        .selectable_label(self.graveyard_cast == Some(index), title)
+                        .clicked()
+                        && self.graveyard_cast != Some(index)
+                    {
+                        *self = Self {
+                            graveyard_cast: Some(index),
+                            ..Self::default()
+                        };
+                    }
+                }
+                let offer = spells.get(self.graveyard_cast?)?;
+                self.resolution_cast(ui, frame, &offer.options, "Cast from graveyard", resolve)
             }
             Prompt::Resolution(p) => {
                 if let ResolutionPrompt::PayLife { target, .. } = p {
@@ -1921,24 +1967,19 @@ fn effect_name(effect: &Effect) -> String {
 }
 
 impl Form {
-    fn card_copy(
+    fn resolution_cast(
         &mut self,
         ui: &mut Ui,
         frame: &Frame,
-        p: &CardCopyCastPrompt,
-        names: &BTreeMap<ObjectId, String>,
+        options: &ResolutionCastOptions,
+        label: &'static str,
+        resolve: impl Fn(Option<Box<Action>>) -> Action,
     ) -> Option<Intent> {
-        ui.heading(format!("Cast a copy of {}?", name(names, p.original)));
-        let resolve = |cast| Action::Resolve {
-            choice: ResolutionChoice::CastCardCopy { cast },
-        };
-        if let Some(intent) = submit(ui, "Decline cast", Some(resolve(None))) {
-            return Some(intent);
-        }
-        let prompt = match p.options.as_ref()? {
-            CardCopyOptions::Targeted(cast) => Prompt::TargetedCast(cast.clone()),
-            CardCopyOptions::DividedDamage(cast) => Prompt::DividedDamage(cast.clone()),
-            CardCopyOptions::Modal(modes) => {
+        let prompt = match options {
+            ResolutionCastOptions::Targeted(cast) => Prompt::TargetedCast(cast.clone()),
+            ResolutionCastOptions::DividedDamage(cast) => Prompt::DividedDamage(cast.clone()),
+            ResolutionCastOptions::Creature(cast) => Prompt::CreatureCast(cast.clone()),
+            ResolutionCastOptions::Modal(modes) => {
                 for (mode, _) in modes {
                     ui.radio_value(&mut self.mode, Some(mode.index), effect_name(&mode.effect));
                 }
@@ -1949,27 +1990,17 @@ impl Form {
                     cast: cast.clone(),
                 }
             }
-            CardCopyOptions::Tiered(cast) => {
+            ResolutionCastOptions::Tiered(cast) => {
                 let (cost, action) = self.tiered_announcement(ui, cast)?;
-                return announce_payment(
-                    ui,
-                    "Cast copy",
-                    cost,
-                    Some(resolve(Some(Box::new(action)))),
-                );
+                return announce_payment(ui, label, cost, Some(resolve(Some(Box::new(action)))));
             }
-            CardCopyOptions::Split(cast) => Prompt::SplitCast(cast.clone()),
-            CardCopyOptions::Untargeted(cast) => {
+            ResolutionCastOptions::Split(cast) => Prompt::SplitCast(cast.clone()),
+            ResolutionCastOptions::Untargeted(cast) => {
                 let (cost, action) = self.untargeted_announcement(ui, cast)?;
-                return announce_payment(
-                    ui,
-                    "Cast copy",
-                    &cost,
-                    Some(resolve(Some(Box::new(action)))),
-                );
+                return announce_payment(ui, label, &cost, Some(resolve(Some(Box::new(action)))));
             }
         };
-        match self.show_with_cast_funding(ui, frame, &prompt, CastForm::Copy) {
+        match self.show_with_cast_funding(ui, frame, &prompt, CastForm::DuringResolution(label)) {
             Some(Intent::Submit(Response::Game(action))) => Some(Intent::Submit(Response::Game(
                 resolve(Some(Box::new(action))),
             ))),
@@ -1990,7 +2021,9 @@ impl Form {
         names: &BTreeMap<ObjectId, String>,
     ) -> Option<Intent> {
         let action = match p {
-            ResolutionPrompt::CastCardCopy(_) => unreachable!("rendered by the cast form"),
+            ResolutionPrompt::CastCardCopy(_) | ResolutionPrompt::CastFromGraveyard { .. } => {
+                unreachable!("rendered by the cast form")
+            }
             ResolutionPrompt::ChooseManaColor { .. } => {
                 ui.heading("Choose a color of mana");
                 for color in Color::ALL {

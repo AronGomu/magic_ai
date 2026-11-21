@@ -213,11 +213,11 @@ pub(super) fn cast(
     // roll back the entire choice, including exile identity and the permission.
     let object = casting::move_to_stack(defs, s, actor, card)?;
     s.state.set_back_face(object, back_face);
-    casting::pay_cost(
+    casting::pay_cost_from(
         defs,
         s,
         actor,
-        object,
+        (object, Zone::Exile),
         &ManaCost::default(),
         None,
         &CastPayment::Mana(*payment),

@@ -31,6 +31,7 @@ pub enum Prompt<'a> {
     Turn(&'a TurnPrompt),
     SiegeCast(&'a SiegeCastPrompt),
     Resolution(&'a ResolutionPrompt),
+    ResolutionCast(&'a ResolutionCastOptions),
     Priority(&'a PriorityPrompt),
     Mana(&'a ManaPrompt),
     Activation(&'a ActivationPrompt),
@@ -92,6 +93,33 @@ fn exile_lookup_work(view: &View) -> u64 {
 }
 fn playable_lookup_work(view: &View) -> u64 {
     view.state.own_hand.len() as u64 + exile_lookup_work(view)
+}
+
+fn cast_actor(view: &View, actor: mtg_core::Player) -> bool {
+    view.state.actor == actor
+        && view
+            .resolving
+            .as_ref()
+            .map_or(view.state.priority, |r| r.decision_actor)
+            == actor
+}
+
+fn casting_card<'a>(
+    view: &'a View,
+    spell: ObjectId,
+    budget: &mut WorkBudget,
+) -> Result<Option<&'a PublicObject>, String> {
+    if view.resolving.is_some() {
+        budget.spend(view.state.public_objects.len() as u64)?;
+        Ok(view.state.public_objects.iter().find(|object| {
+            object.id == spell
+                && object.zone == mtg_core::Zone::Graveyard
+                && object.owner == view.state.actor
+        }))
+    } else {
+        budget.spend(playable_lookup_work(view))?;
+        Ok(playable_cards(view).find(|object| object.id == spell))
+    }
 }
 
 fn vehicle_action(
@@ -631,6 +659,7 @@ impl ControlledPolicy {
                 budget.spend(view.named_card_restrictions.len() as u64)?;
                 costs.push(
                     view.spell_cost_modifiers
+                        .for_cast_origin(card.zone)
                         .for_spell_type(
                             view.characteristics
                                 .get(&card.id)
@@ -1103,8 +1132,39 @@ impl ControlledPolicy {
             }
         };
         let action = match prompt {
+            Prompt::ResolutionCast(options) => {
+                if view.resolving.as_ref().map(|r| r.decision_actor) != Some(view.state.actor) {
+                    return Err("cast permission does not match the resolving actor".into());
+                }
+                let prompt = match options {
+                    ResolutionCastOptions::Targeted(p) => Prompt::TargetedCast(p),
+                    ResolutionCastOptions::Tiered(p) => Prompt::TieredCast(p),
+                    ResolutionCastOptions::Split(p) => Prompt::SplitCast(p),
+                    ResolutionCastOptions::DividedDamage(p) => Prompt::DividedDamage(p),
+                    ResolutionCastOptions::Untargeted(p) => Prompt::SpellCast(p),
+                    ResolutionCastOptions::Creature(p) => Prompt::CreatureCast(p),
+                    ResolutionCastOptions::Modal(modes) => {
+                        for (mode, cast) in modes {
+                            budget.spend(1)?;
+                            if self.useful_mode(view, &mode.effect, budget)? {
+                                let next = Prompt::ModeCast {
+                                    mode: mode.index,
+                                    cast,
+                                };
+                                let choice =
+                                    self.choose_with_funding(view, next, funding, budget)?;
+                                if choice != Choice::Action(Action::Pass) {
+                                    return Ok(choice);
+                                }
+                            }
+                        }
+                        return Ok(Choice::Action(Action::Pass));
+                    }
+                };
+                return self.choose_with_funding(view, prompt, funding, budget);
+            }
             Prompt::DividedDamage(p) => {
-                if p.actor != view.state.actor || p.actor != view.state.priority {
+                if !cast_actor(view, p.actor) {
                     return Err("divided-damage prompt does not match actor observation".into());
                 }
                 budget.spend(
@@ -1224,13 +1284,11 @@ impl ControlledPolicy {
                 Action::Pass
             }
             Prompt::ModeCast { mode, cast } => {
-                if cast.actor != view.state.actor || cast.actor != view.state.priority {
+                if !cast_actor(view, cast.actor) {
                     return Err("modal target prompt does not match actor observation".into());
                 }
-                budget.spend(playable_lookup_work(view))?;
-                let card = playable_cards(view)
-                    .find(|o| o.id == cast.spell)
-                    .ok_or("modal spell missing from own hand")?;
+                let card = casting_card(view, cast.spell, budget)?
+                    .ok_or("modal spell missing from the actor observation")?;
                 let effect = self
                     .modes
                     .get(&card.card)
@@ -1387,15 +1445,12 @@ impl ControlledPolicy {
                     p.targets.len() as u64
                         * (1 + view.stack.len() as u64 + view.state.public_objects.len() as u64),
                 )?;
-                budget.spend(
-                    playable_lookup_work(view)
-                        + p.targets.len() as u64 * view.state.public_objects.len() as u64,
-                )?;
-                let spell_name = p.adventure.as_deref().or_else(|| {
-                    playable_cards(view)
-                        .find(|o| o.id == p.spell)
-                        .map(|o| o.card.as_str())
-                });
+                budget.spend(p.targets.len() as u64 * view.state.public_objects.len() as u64)?;
+                let card = casting_card(view, p.spell, budget)?;
+                let spell_name = p
+                    .adventure
+                    .as_deref()
+                    .or_else(|| card.map(|o| o.card.as_str()));
                 if spell_name.is_some_and(|name| self.auras.contains(name)) {
                     return Ok(Choice::Action(targeted_action(view, p, funding, budget)?));
                 }
@@ -1479,7 +1534,7 @@ impl ControlledPolicy {
                 }
             }
             Prompt::TieredCast(p) => {
-                if p.actor != view.state.actor || p.actor != view.state.priority {
+                if !cast_actor(view, p.actor) {
                     return Err("tiered cast prompt does not match actor observation".into());
                 }
                 let Some(option) = useful_tier(view, p, budget)? else {
@@ -1492,7 +1547,7 @@ impl ControlledPolicy {
                 }
             }
             Prompt::SplitCast(p) => {
-                if p.actor != view.state.actor || p.actor != view.state.priority {
+                if !cast_actor(view, p.actor) {
                     return Err("split cast prompt does not match actor observation".into());
                 }
                 let Some(half) = useful_split_half(view, p, budget)? else {
@@ -1506,13 +1561,11 @@ impl ControlledPolicy {
             }
             Prompt::CreatureCast(p) | Prompt::SpellCast(p) => {
                 budget.spend(1)?;
-                if view.state.actor != p.actor || view.state.priority != p.actor {
+                if !cast_actor(view, p.actor) {
                     return Err("cast prompt does not match actor observation".into());
                 }
                 if let Some(variable) = p.x {
-                    budget.spend(playable_lookup_work(view))?;
-                    let card = playable_cards(view)
-                        .find(|o| o.id == p.spell)
+                    let card = casting_card(view, p.spell, budget)?
                         .ok_or("variable-cost spell absent from actor observation")?;
                     let x = if self.artifact_sweeps.contains(&card.card) {
                         let Some(x) = Self::opposing_artifact_threshold(view, budget)?

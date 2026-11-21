@@ -2,6 +2,8 @@
 use super::*;
 use mtg_core::{ObjectId as Id, Zone, Zone::*};
 
+#[path = "bilbo_tests.rs"]
+mod bilbo;
 #[path = "boseiju_tests.rs"]
 mod boseiju;
 #[path = "brazen_borrower_tests.rs"]

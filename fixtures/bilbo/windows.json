@@ -1,0 +1,13 @@
+[
+  {"name":"artifact","card":"Unlicensed Hearse","land":"Island"},
+  {"name":"artifact-countered","card":"Unlicensed Hearse","land":"Island","counter":true},
+  {"name":"artifact-creature","card":"Ornithopter"},
+  {"name":"sorcery","card":"Pyroclasm","land":"Mountain"},
+  {"name":"instant","card":"Lightning Bolt","land":"Mountain"},
+  {"name":"instant-countered","card":"Lightning Bolt","land":"Mountain","counter":true},
+  {"name":"decline","card":"Lightning Bolt","land":"Mountain","decline":true},
+  {"name":"cage","card":"Lightning Bolt","land":"Mountain","cage":true},
+  {"name":"adventure","card":"Brazen Borrower","land":"Island"},
+  {"name":"adventure-bilbo-replacement","card":"Brazen Borrower","land":"Island","bilbo_replacement":true},
+  {"name":"adventure-countered","card":"Brazen Borrower","land":"Island","counter":true}
+]

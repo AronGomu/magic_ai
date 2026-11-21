@@ -1,4 +1,5 @@
 //! Strict text-deck ingestion and evidence-aware card support. No network access.
+mod bilbo_family;
 mod brazen_borrower_family;
 mod cantrip_family;
 mod chandra_family;
@@ -271,6 +272,7 @@ pub fn turn_scenario_definitions() -> mtg_core::game::Definitions {
             brazen_borrower_family::family(),
             cantrip_family(),
             chandra_family::family(),
+            bilbo_family::family(),
             graveyard_lands_family::family(),
             spells_tokens_family::family(),
             interaction_family::family(),

@@ -1,0 +1,1588 @@
+{
+  "a01_generated_block_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+  "affected_variants": {
+    "03cff6005dd008dd0bb699d947067133c6eb84751d13372736e6e61d15ce9b1e": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Sheoldred's Edict",
+        "Snuff Out"
+      ]
+    },
+    "04ecad83fe6a26dd9d674427290f76712219a6b8ecbb108f9747874387d8a08d": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Sheoldred's Edict",
+        "Snuff Out"
+      ]
+    },
+    "0a44bcba8aaf5630fc171155b47b20d1eb9fa66cf9b7bd751dcdf9eeeba9d21c": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Bloodchief's Thirst",
+        "Glistening Deluge",
+        "Kaito, Bane of Nightmares",
+        "Moonshadow",
+        "Nethergoyf",
+        "Snuff Out"
+      ]
+    },
+    "1108a8e7ecf4ed6e0f84413fa126455e36aa5edc5868bc239bec813a10e489fb": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "128e512685848ca1a9b2cf636fcdd554a1b78a1e234bf7249e6b57f73dbddf25": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Sheoldred's Edict",
+        "Snuff Out"
+      ]
+    },
+    "12d0f319dc67839d739c4b925c0acabd2806eefc3d3bd970ee351f2b7490268e": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Snuff Out",
+        "Toxic Deluge"
+      ]
+    },
+    "13a0d9a7a06874138bcdb0db3a8becb4764c24c70ab6b4036ef783de72ea6de6": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Nihil Spellbomb",
+        "Sheoldred's Edict",
+        "Snuff Out",
+        "Strategic Betrayal"
+      ]
+    },
+    "14613de09a0f07a5c1e2888d21244115c06104f7b04d568d332b1dd2bd21b47d": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "1e07e9475b17aa2e2313071572e05f2192a251a0fd93d99651ec326d37046f8a": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "1f973dd0f6673edf3386e313152850c3b3466f76f9f63954cab7ab0cb900bf4a": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "29d870f0cd4f08ca444eb257a9aa1e092cf31a9fcd51d1f539cf43a8aef63d8e": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "2a823c48cd783d901d03baf5b0c787cd9a447a8f03c62daf7560f8e8d646c1c4": {
+      "archetypes": [
+        "Izzet Delver"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": []
+    },
+    "2bd250b134a532b0d6bf099dd21470afc54686e7919cd36772d885d148f5692f": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "2d2c33eb974c62c3c607974ac000fb327d428d45e3efad36d476b57262716f87": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Glistening Deluge",
+        "Kaito, Bane of Nightmares",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out",
+        "Toxic Deluge"
+      ]
+    },
+    "2fbe90fb637c17d440e7d724a8719e37dc194fb19585b3699b8fb69f259f20ef": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Bitter Triumph",
+        "Harbinger of the Seas",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Nethergoyf",
+        "Sheoldred's Edict",
+        "Toxic Deluge"
+      ]
+    },
+    "307cf2e8045a9289415a5ba0c594d4e35a7712a28602988539f55c2668f347fb": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Bloodchief's Thirst",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "34a26c1bbd2bc9b42a2ba818e4ecf90084468dd2dae3b105c0aa02825ac7f55b": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out",
+        "Watery Grave"
+      ]
+    },
+    "388b2fcf3738057b326dfc12343f879b5a4a9e9b8febf14d0210f5914f4a4d1f": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Bloodchief's Thirst",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out",
+        "Toxic Deluge"
+      ]
+    },
+    "39638f15e844a87fe243392b1a89b7233519c3a634a6ba0e4fdfa0149155cd3b": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Engineered Explosives",
+        "Kaito, Bane of Nightmares",
+        "Liliana's Defeat",
+        "Massacre",
+        "Mystical Dispute",
+        "Nethergoyf",
+        "Snuff Out",
+        "Watery Grave"
+      ]
+    },
+    "3fb8d3d79d4991c64be56adbb3ab86eb1a4ac5d0c3f65a03fa4b5c7bc4943567": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Nihil Spellbomb",
+        "Sheoldred's Edict"
+      ]
+    },
+    "498d7139ea0c2287677e0bede39255608da02c487a6c993096b0944b88437d55": {
+      "archetypes": [
+        "Jeskai Control"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Back to Basics",
+        "Erode",
+        "Forth Eorlingas!",
+        "Lavinia, Azorius Renegade",
+        "Prismatic Ending",
+        "Prismatic Vista",
+        "Sailors' Bane",
+        "Supreme Verdict",
+        "Teferi, Time Raveler",
+        "Wrath of the Skies"
+      ]
+    },
+    "4c5e3848f1e5653abe6eca6fece4c684d33ade6e6069e56e9cb99d7a380d3a42": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "4e663303fc79a395585940ded940c532ed2d8edf3fa8384f408b67de0752c9b4": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out",
+        "Toxic Deluge"
+      ]
+    },
+    "4f393a3efd6e1e5ee70618bce009a95cd80a52776d6bd46982392fcc8c1ecb93": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Bloodchief's Thirst",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "50f1299d6f58f3146e5b500f09fa098b8acfb8403d7c9bd5fe7f9821c386e7c5": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Nihil Spellbomb",
+        "Snuff Out",
+        "Strategic Betrayal"
+      ]
+    },
+    "51297c7b2f4e2ce744fda28d846154ad8b96d2c00fecae123b30e0a833b9ceea": {
+      "archetypes": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Bitter Triumph",
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Duress",
+        "Edge of Autumn",
+        "Lion's Eye Diamond",
+        "Long Goodbye",
+        "Street Wraith",
+        "Thassa's Oracle",
+        "Unearth"
+      ]
+    },
+    "5284a65cc6dc5a40c910723658f350227cd03bf1ce1b39dfb9ba16c50128e0dc": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out",
+        "Toxic Deluge"
+      ]
+    },
+    "56142e110fca785b43d5a37acf18b0db0be8ff54f36b571c9178c8d2c00d7fa9": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "56e148cfe79a977748c80da0e9de95a5147beefa06c392b4ac14faa0bbb2b71d": {
+      "archetypes": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Edge of Autumn",
+        "Lion's Eye Diamond",
+        "Street Wraith",
+        "Thassa's Oracle",
+        "Unearth"
+      ]
+    },
+    "59885b770a35e2d4a7194b6857cf877123b9b9369e3fc173d622ce0d8e5fa140": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Dark Matter Manipulator",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out",
+        "Watery Grave"
+      ]
+    },
+    "5a8ea44207cefa1ea78ed137e10f72adc42ddc39930d979c5539afaefd26ad6b": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "602873608cbd54ebe84532d1d177f4a17b6e441331a2825711f76ca205e6e168": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "6413a026f5a91120a13012a242a0fa8dad01d081294442d5cdbd4092f30ff4f2": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Massacre",
+        "Moonshadow",
+        "Shoot the Sheriff"
+      ]
+    },
+    "6aae94c3bab39eb1409cd7d35f7bcf022d6f54e62b1f234fc9e6b1dc72a67ed7": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb"
+      ]
+    },
+    "6c5ca99959dd6221a77e3a375ccf3c63bc9031ff4771623f1b6165838970b168": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snow-Covered Swamp",
+        "Snuff Out"
+      ]
+    },
+    "6df81a515fd93d75eb19316bbdd5aaf540c0ad3f71824413234bf5021a9d5f54": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out",
+        "Toxic Deluge"
+      ]
+    },
+    "6f100a7b0bc04b16231ee6fc210935e620183da4e53a485215882927c6cbccd5": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Engineered Explosives",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Nethergoyf",
+        "Snuff Out"
+      ]
+    },
+    "702adab79701868a1b9a646eb248d248124b7707fe4389e2941658315d1a4522": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "7234b0748d196747918b1a3915220329184191389fe4c0896e32a669c76b184f": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "7a51f96948fb0068a5a270603487f35af827f7e58cf87469468dd84797f4be17": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "8141c6e9b460ab75919d51b2249ead6462917196ddd04c4745d9efb69dab4d1f": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Engineered Explosives",
+        "Kaito, Bane of Nightmares",
+        "Liliana's Defeat",
+        "Massacre",
+        "Mystical Dispute",
+        "Nethergoyf",
+        "Snuff Out"
+      ]
+    },
+    "8cfa0e0b5ad25b25e946cf4a8d7563c1f7525ad285a7fc7129fa91a03d480130": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb"
+      ]
+    },
+    "8e674b38897010369d9a3a6e7b059ed7ac74989f2a46dee4cc130fe0361c0186": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "90713bed4dc8274eace1ba4d4ead55b4f01269bf71874d0d544ab2e37232153e": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Bloodchief's Thirst",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "944986ce913f5da4bf2877557a471e198d9afe6ed14592eea06f3149a6c54d2c": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Sheoldred's Edict",
+        "Snuff Out"
+      ]
+    },
+    "992b734f029c6b01204b9ae1364c7f9a632ae2b5ba5be2f57074312b9e796cf4": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snow-Covered Swamp",
+        "Snuff Out"
+      ]
+    },
+    "9d99994e115415a3fcb44db7a80dcce22fdde0404827e55f7f39dee124f16be7": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Snuff Out",
+        "Sudden Edict",
+        "Toxic Deluge"
+      ]
+    },
+    "a4bff264a45f6d4620c96a50c3567e0021215d1b20c6672e9a36fbfb5c31d94e": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Bloodchief's Thirst",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "a53549620dfdf32cb34e26d1b9753fc70fb1b52b82ac114101e6eec58ed087cc": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Engineered Explosives",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Nihil Spellbomb",
+        "Sheoldred's Edict",
+        "Snuff Out"
+      ]
+    },
+    "a85c6c45d7e4df482d98e33a8c1b233499ccbb273f51daf1c08e6406fc006f97": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "b0ea8d935b2de70268a73731ec414c8d560eb7b648151845fbfb17720e9dff7f": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "b284bc08fd87be9cab0b81c2243344a78afa345d639150115b874fa7be9dc85b": {
+      "archetypes": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Edge of Autumn",
+        "Lion's Eye Diamond",
+        "Long Goodbye",
+        "Street Wraith",
+        "Thassa's Oracle",
+        "Unearth",
+        "Voice of Victory"
+      ]
+    },
+    "ba3d9608415d42c8470718201faa2e225275a07ebc70f8fe2881c378c2a92c44": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "c0c300bf3014c31bee67007881d689911e97b42fa835becdb9c65cd717bdc1fb": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Dismember",
+        "Faerie Macabre",
+        "Harbinger of the Seas",
+        "Kaito, Bane of Nightmares",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snow-Covered Swamp",
+        "Toxic Deluge"
+      ]
+    },
+    "c15822a65b76e744b322daaab9d9cada5a817bdba14c2531dac2e359676875aa": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "c20ba7378d9904879c7c54fc7fcf64911582a23dab9460b7aa27039e9b9144c0": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Dread of Night",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Snuff Out"
+      ]
+    },
+    "c25ba0890b01435d834e4f46f5fe6dbd071e30b8ce744e89566e51856f77912c": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "c65dbd92337a80cd0aee3055172fbc91fedbf2171f26f7411be038f0b2fe8730": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Bloodchief's Thirst",
+        "Feed the Swarm",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "c99e2ef63e1ca12cb62cea6976c3b172867368969276d374daea9d3681079544": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Bitter Triumph",
+        "Duress",
+        "Harbinger of the Seas",
+        "Nihil Spellbomb",
+        "Snuff Out",
+        "Sphere of Annihilation"
+      ]
+    },
+    "d4dc22d657f910fde1f67aa75d9087bce0c70da8e055053ce2c2834badb2e0a7": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out",
+        "Toxic Deluge"
+      ]
+    },
+    "d7325bceb0b7c12d01efcd6e303cb6eedee2f5612dcf4ac923635544ea23b360": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "d83431019c883382a736c5915dc3f7c2ae482cc72c738e431583e9ee9e0c3b47": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Bloodchief's Thirst",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out",
+        "Toxic Deluge"
+      ]
+    },
+    "d9ac183dee8c63b6e3ebc8d32bbf72691709239d2d8c4a9a14e9ad4489b2ab0d": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Dress Down",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Nihil Spellbomb",
+        "Sheoldred's Edict",
+        "Snuff Out",
+        "Toxic Deluge"
+      ]
+    },
+    "e163cf04df83543639c130e299f2d8e6edab1b6ae0c09be0d984bd73ac6ee71d": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Bloodchief's Thirst",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out",
+        "Watery Grave"
+      ]
+    },
+    "e2b66c357a2071d21c8e2ab6d689437ac2c3e04e74575860db8ec2b49861bc84": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out",
+        "Toxic Deluge"
+      ]
+    },
+    "e2c1951d45566e6a0be7350bd73f166a80bc5f1e083abaf2224866e45adce15b": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Harbinger of the Seas",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Sheoldred's Edict",
+        "Snuff Out",
+        "Toxic Deluge"
+      ]
+    },
+    "ed09e4b867f7cfe460a6dc55e06a6aebcc40a1ddaf763b959c4d7b84dd6a7d8e": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb"
+      ]
+    },
+    "f109f0febc01cb92c54a312b68677f941def0089c869bc3f8e59be082ef86688": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Abhorrent Oculus",
+        "Chart a Course",
+        "Engineered Explosives",
+        "Invasive Surgery",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Most Decrepit Old Bird // Speak Secrets",
+        "Nihil Spellbomb",
+        "Reanimate",
+        "Sheoldred's Edict",
+        "Snuff Out",
+        "Unearth"
+      ]
+    },
+    "f16a625a5b65ed0b6922cee4a7a27fe171bf8505fb6ac52046e133b68d9fa299": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "f721356e0ba1b671c671292104a5cefb17b7966494d707f4610317c58dd7e63f": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Bloodchief's Thirst",
+        "Duress",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Nihil Spellbomb",
+        "Snuff Out",
+        "Toxic Deluge"
+      ]
+    },
+    "f76658486eb2433dee98e0e38a54007cdf8d6cb90c7a15dcb164ec61d12e9875": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Engineered Explosives",
+        "Kaito, Bane of Nightmares",
+        "Long Goodbye",
+        "Nihil Spellbomb",
+        "Sheoldred's Edict"
+      ]
+    },
+    "fc2476c957f5d089af755a0e49eb9d57e8ba0f7a42a0b9f2cd115468f0ec480d": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Kaito, Bane of Nightmares",
+        "Massacre",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snuff Out"
+      ]
+    },
+    "fd0e093020a5a57bea667383fe9688bf7570cc085d0066b39f335b672a449dc2": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_missing_definitions": [
+        "Barrowgoyf",
+        "Bloodchief's Thirst",
+        "Moonshadow",
+        "Nethergoyf",
+        "Nihil Spellbomb",
+        "Snow-Covered Swamp",
+        "Snuff Out"
+      ]
+    }
+  },
+  "base_commit": "c45c9275b03889ec372d3b62404435cac8da3e66",
+  "definition_complete_variants_before_after": [
+    124,
+    125
+  ],
+  "face": {
+    "cmc": 2.0,
+    "color_identity": [
+      "U"
+    ],
+    "colors": [
+      "U"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{1}{U}",
+    "name": "Bilbo, Thief in the Night",
+    "oracle_text": "Spells you cast from anywhere other than your hand cost {1} less to cast.\nWhenever Bilbo attacks, you may cast an artifact, instant, or sorcery spell from your graveyard. If an instant or sorcery spell cast this way would be put into your graveyard, exile it instead.",
+    "power": "2",
+    "toughness": "2",
+    "type_line": "Legendary Creature — Halfling Rogue"
+  },
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "f322886d5a87ffc835131ba476b6c9317127bcb3a084d8d22e59af0fcfacc50e",
+    "crates/mtg-cards/src/damage_family.rs": "c1f22731e66b8c9900cc8ed1f899e8c78ad3163970bd6c635a54c0fea21b2e4c",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "571ee041c6b09b66a17d0461e61a1b50a7068e45da0b1f3fef45ab8512c0670e",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "83624246383f43789fad72acdda43f3356d31e4c916f24222ef4ba8cbfd8e456",
+    "crates/mtg-cards/src/lib.rs": "a7982292270e4d0eca2f8634f674d0fa5274b91ed5961ee087d91c02ae996ebc",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a733ece1043960689df7036b33b3b0747e42a119631b29e5345e19a7bbe7a7ba",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "tickets/parallel-implementation/a01-qualify-full-roster-deterministic-matches-and-resumable-campaigns.md": "f1ed01a251402210d68a10b3185b87441b500fc56df05f80faaddfd29e58adf3",
+    "tickets/parallel-implementation/selected/card-72a9a85d-7cfc-4b3c-82db-9d35be6c0982.md": "1fea6cf7f37e1d472cc9146862b850d5e812874c2ec6d0aaafe826a6946dbd73"
+  },
+  "name": "Bilbo, Thief in the Night",
+  "newly_definition_complete_variant": "2a823c48cd783d901d03baf5b0c787cd9a447a8f03c62daf7560f8e8d646c1c4",
+  "one_missing_definition_variants_before_after": [
+    1,
+    0
+  ],
+  "oracle_id": "72a9a85d-7cfc-4b3c-82db-9d35be6c0982",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "98cfab758a90b2eae856be2595469a6978294f1e12e27aa51943e3136a0763dc",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/484c7f83-8339-4ae1-8350-68ce1f7d05a3"
+  },
+  "paragraphs": [
+    {
+      "face": 0,
+      "oracle_text": "Spells you cast from anywhere other than your hand cost {1} less to cast.",
+      "paragraph_id": "0491bc474a0d53bd75ba8d37795ab90c26eba0ea756ac358469160c89829e790"
+    },
+    {
+      "face": 0,
+      "oracle_text": "Whenever Bilbo attacks, you may cast an artifact, instant, or sorcery spell from your graveyard. If an instant or sorcery spell cast this way would be put into your graveyard, exile it instead.",
+      "paragraph_id": "c61948df7d587caa71caa071023d275f66119eca40518187124506c39cccaf9c"
+    }
+  ],
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "101.2": "a740a6798b9adcfd6a8678c6f7b9d9c3af2024a6cf1a6cbf8f8ec9fd75ede82d",
+    "113.7a": "6eafae30a8edc3e7edf339f3ddde24448548b1168c84306e00b01ad4028ffe3d",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "400.7h": "49a3ec7f94611ebaf1a58d691a270a3a6ffea2f4ec0c27ba8dc0d3a4eadaf4fb",
+    "508.1m": "7ab8b7aa19db08c2bef5735ff94b4be6e92d33b76f4067f3ec6ef0d9cc3693eb",
+    "601.2a": "794572517487b69d9a61c04e331719c8dab511b88efbcc763585786a4535aa6b",
+    "601.2e": "5018bdf165a44b908061d10b22018f6e9d5772fa60fbcd97dbc22f428cceec1e",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "601.3e": "6fb6d87d4cec6002b5b3d8c9aee8aee1bb13d07c9a29873ff0fdb8f474700966",
+    "603.2": "c0184814400f63762969161c2d9ce7ddd04d0fc737a825ccc5abd93501b9aaeb",
+    "608.2b": "86d54f6f6f03d52decaea9892ce74f682fcfa43a93e612930b3a2564a3c4c542",
+    "608.2g": "9c30fdc3192508603ecd722ed960ebdc30a1fbb56e4d9b94515dda13dbbcdcec",
+    "614.1a": "ca07410f64122ff201f66199c6564534ebce6d09ed63d6a0e73c78995ce96fc4",
+    "616.1e": "021980b779444767fe724eba727c13e46ca086185a21f29213f318c2e5528ccb",
+    "701.5a": "e12d8d9147e97f5409dad2038d5e9db0e3c63b14414d8ee8e6586bdb4ff77de7",
+    "716.3d": "407c1d6912b34cf6a7fd0817fd4b7fe94a36a2fdcf9f3c619d14f42ab4752121"
+  },
+  "selected_definitions_before_after": [
+    112,
+    113
+  ],
+  "selected_identities": 745,
+  "variant_counts_by_missing_identities_before_after": [
+    {
+      "0": 124,
+      "1": 1,
+      "2": 4,
+      "4": 2,
+      "5": 7,
+      "6": 57,
+      "7": 73,
+      "8": 105,
+      "9": 86,
+      "10": 87,
+      "11": 115,
+      "12": 94,
+      "13": 94,
+      "14": 78,
+      "15": 66,
+      "16": 57,
+      "17": 41,
+      "18": 34,
+      "19": 36,
+      "20": 29,
+      "21": 29,
+      "22": 50,
+      "23": 77,
+      "24": 101,
+      "25": 79,
+      "26": 38,
+      "27": 22,
+      "28": 7,
+      "31": 1,
+      "56": 1
+    },
+    {
+      "0": 125,
+      "2": 4,
+      "4": 3,
+      "5": 8,
+      "6": 65,
+      "7": 93,
+      "8": 94,
+      "9": 71,
+      "10": 86,
+      "11": 112,
+      "12": 96,
+      "13": 93,
+      "14": 77,
+      "15": 66,
+      "16": 57,
+      "17": 41,
+      "18": 34,
+      "19": 36,
+      "20": 29,
+      "21": 29,
+      "22": 50,
+      "23": 77,
+      "24": 101,
+      "25": 79,
+      "26": 38,
+      "27": 22,
+      "28": 7,
+      "31": 1,
+      "56": 1
+    }
+  ]
+}

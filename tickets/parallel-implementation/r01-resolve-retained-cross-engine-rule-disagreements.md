@@ -80,3 +80,11 @@ Islands make Sanctuary's own tapped-entry effect inapplicable. Rust applies
 Root Maze directly. All three enter Sanctuary tapped and omit its trigger.
 The prompt difference remains open for disposition.
 [Validation and comparison](../../docs/coverage/c03/mystic-sanctuary/REPORT.md)
+
+## Bilbo and Adventure eligibility
+
+Six authored comparisons differ because pinned XMage filters Brazen
+Borrower by its graveyard card types before offering Petty Theft.
+Rust and pinned Forge offer the Adventure. The discrepancy remains
+open for disposition.
+[Validation and comparison](../../docs/coverage/c03/bilbo/REPORT.md)

@@ -175,13 +175,14 @@ pub(super) fn cast(
     let (printed, instructions) = half_terms(defs, s, actor, spell, half)?;
     let free = permissions::free(s, actor, spell);
     let base = permissions::mana_cost(s, actor, spell, printed);
+    let origin = s.state.objects[&spell].zone;
     let object = casting::move_to_stack(defs, s, actor, spell)?;
     s.state.set_split_half(object, half);
-    casting::pay_cost(
+    casting::pay_cost_from(
         defs,
         s,
         actor,
-        object,
+        (object, origin),
         &base,
         None,
         &CastPayment::Mana(*payment),
