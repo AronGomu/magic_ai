@@ -273,6 +273,199 @@ fn borrower_form_labels_and_funds_the_targeted_adventure_in_both_seats() {
 }
 
 #[test]
+fn chain_lightning_payment_and_optional_copy_forms_route_to_the_payer() {
+    use mtg_runner::session::Query;
+
+    struct ChainForm {
+        base: FormState,
+        funding: Option<(Action, Vec<ManaUse>)>,
+    }
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    for caster in [Player::One, Player::Two] {
+        let payer = caster.opponent();
+        let objects = [
+            ("Chain Lightning", caster, Zone::Hand),
+            ("Mountain", caster, Zone::Battlefield),
+            ("Mountain", payer, Zone::Battlefield),
+            ("Mountain", payer, Zone::Battlefield),
+        ]
+        .map(|(card, owner, zone)| SetupObject {
+            card: card.into(),
+            owner,
+            zone,
+        })
+        .into();
+        let mut game = Game::with_turns(
+            &defs,
+            &Setup {
+                active: caster,
+                life: [20; 2],
+                objects,
+            },
+        )
+        .unwrap();
+        game.act(
+            caster,
+            &Action::TapLand {
+                source: ObjectId(2),
+                mana: Mana::Red,
+            },
+        )
+        .unwrap();
+        game.act(
+            caster,
+            &Action::Cast {
+                spell: ObjectId(1),
+                target: Target::Player(payer),
+                payment: [0, 0, 0, 1, 0, 0],
+            },
+        )
+        .unwrap();
+        game.act(caster, &Action::Pass).unwrap();
+        game.act(payer, &Action::Pass).unwrap();
+        let resolution =
+            |game: &Game<'_>| Prompt::Resolution(game.resolution_prompt(payer).unwrap().unwrap());
+        let mut h = Harness::builder()
+            .with_size([600.0, 900.0])
+            .with_context_setup(configure)
+            .build_ui_state(
+                |ui, state: &mut ChainForm| {
+                    let base = &mut state.base;
+                    let intent = match (&base.prompt, &state.funding) {
+                        (Prompt::ManaPayment(prompt), Some((action, uses))) => base
+                            .form
+                            .show_payment(ui, &base.frame, prompt, action, uses),
+                        _ => base.form.show_staged(ui, &base.frame, &base.prompt),
+                    };
+                    if intent.is_some() {
+                        base.output = intent;
+                    }
+                },
+                ChainForm {
+                    base: FormState {
+                        form: Form::default(),
+                        frame: Frame {
+                            revision: 0,
+                            status: Status::Decision {
+                                actor: payer,
+                                control: Control::Human,
+                            },
+                            match_view: session.observe(payer).unwrap().match_view,
+                            game: Some(game.observe(payer)),
+                            prompt: None,
+                        },
+                        prompt: resolution(&game),
+                        output: None,
+                    },
+                    funding: None,
+                },
+            );
+        h.run();
+        h.get_by_label("Pay mana for the option to copy");
+        h.get_by_role_and_label(Role::Button, "Decline payment")
+            .click_accesskit();
+        h.run();
+        assert!(matches!(
+            h.state_mut().base.output.take(),
+            Some(Intent::Submit(Response::Game(Action::Resolve {
+                choice: ResolutionChoice::PayMana { payment: None },
+            })))
+        ));
+
+        let before = game.snapshot().clone();
+        for label in [
+            "Pay mana",
+            "Mountain (#3): Add Red",
+            "Mountain (#4): Add Red",
+        ] {
+            h.get_by_role_and_label(Role::Button, label)
+                .click_accesskit();
+            h.run();
+            let state = h.state_mut();
+            let Some(Intent::Query(Query::ManaPayment { action, abilities })) =
+                state.base.output.take()
+            else {
+                panic!("expected a payment query from {label}");
+            };
+            assert_eq!(
+                *action,
+                Action::Resolve {
+                    choice: ResolutionChoice::PayMana {
+                        payment: Some([0; 6])
+                    },
+                }
+            );
+            state.base.prompt = Prompt::ManaPayment(
+                game.mana_payment_prompt(payer, &action, &abilities)
+                    .unwrap(),
+            );
+            state.funding = Some((*action, abilities));
+            state.base.form.reset_payment();
+            h.run();
+        }
+        assert_eq!(game.snapshot(), &before);
+        h.get_by_role_and_label(Role::Button, "Confirm payment")
+            .click_accesskit();
+        h.run();
+        let Some(Intent::Submit(Response::Game(action))) = h.state_mut().base.output.take() else {
+            panic!("expected confirmed resolution payment");
+        };
+        game.act(payer, &action).unwrap();
+        assert_eq!(game.observe(payer).mana[payer.index()], [0; 6]);
+
+        let state = h.state_mut();
+        state.base.frame.revision += 1;
+        state.base.frame.game = Some(game.observe(payer));
+        state.base.prompt = resolution(&game);
+        h.run();
+        h.get_by_role_and_label(Role::RadioButton, "Keep the original target");
+        h.get_by_role_and_label(Role::Button, "Decline copy")
+            .click_accesskit();
+        h.run();
+        assert!(matches!(
+            h.state_mut().base.output.take(),
+            Some(Intent::Submit(Response::Game(Action::Resolve {
+                choice: ResolutionChoice::DeclineCopy
+            })))
+        ));
+
+        let caster_label = if caster == Player::One {
+            "Player 1"
+        } else {
+            "Player 2"
+        };
+        h.get_by_role_and_label(Role::RadioButton, caster_label)
+            .click_accesskit();
+        h.run();
+        h.get_by_role_and_label(Role::Button, "Confirm copy target")
+            .click_accesskit();
+        h.run();
+        let Some(Intent::Submit(Response::Game(action))) = h.state_mut().base.output.take() else {
+            panic!("expected independently targeted copy");
+        };
+        assert_eq!(
+            action,
+            Action::Resolve {
+                choice: ResolutionChoice::CopyTarget {
+                    target: Some(Target::Player(caster))
+                },
+            }
+        );
+        game.act(payer, &action).unwrap();
+        let view = game.observe(caster);
+        assert!(view.resolving.is_none());
+        assert_eq!(view.stack.len(), 1);
+        assert_eq!(view.stack[0].controller, payer);
+    }
+}
+
+#[test]
 fn delver_form_submits_reveal_or_decline_in_both_seats() {
     let defs = mtg_cards::turn_scenario_definitions();
     let base: Case =

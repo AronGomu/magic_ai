@@ -1,0 +1,386 @@
+{
+  "agreement_count": 16,
+  "fixture_sha256": "0cf21570cf09de6873f62eca6d2817d3705c85a2834a1aedfa16c76fcc57b7e2",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "chain-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "2c65261b6164a1862d14d8e704486c766f6b9e5cc3d9b7f8f3495fef10992f7a",
+        "rust": "ce8d47ceca076605636449a106040f48ea0c471384439f6189b4253d8bed3b8d",
+        "xmage": "2c65261b6164a1862d14d8e704486c766f6b9e5cc3d9b7f8f3495fef10992f7a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "copies": [
+          {
+            "controller": "opponent",
+            "life": [
+              20,
+              17
+            ],
+            "target": "actor"
+          },
+          {
+            "controller": "actor",
+            "life": [
+              17,
+              17
+            ],
+            "target": "opponent"
+          }
+        ],
+        "final": {
+          "bear_exile": 0,
+          "bear_graveyard": 0,
+          "life": [
+            17,
+            14
+          ],
+          "original_graveyard": 1,
+          "stack_size": 0,
+          "tapped_mountains": [
+            3,
+            2
+          ]
+        },
+        "payments": [
+          {
+            "damage_on_target": null,
+            "life": [
+              20,
+              17
+            ],
+            "payer": "opponent"
+          },
+          {
+            "damage_on_target": null,
+            "life": [
+              17,
+              17
+            ],
+            "payer": "actor"
+          },
+          {
+            "damage_on_target": null,
+            "life": [
+              17,
+              14
+            ],
+            "payer": "opponent"
+          }
+        ]
+      }
+    },
+    "chain-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "2c65261b6164a1862d14d8e704486c766f6b9e5cc3d9b7f8f3495fef10992f7a",
+        "rust": "ce8d47ceca076605636449a106040f48ea0c471384439f6189b4253d8bed3b8d",
+        "xmage": "2c65261b6164a1862d14d8e704486c766f6b9e5cc3d9b7f8f3495fef10992f7a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "copies": [
+          {
+            "controller": "opponent",
+            "life": [
+              20,
+              17
+            ],
+            "target": "actor"
+          },
+          {
+            "controller": "actor",
+            "life": [
+              17,
+              17
+            ],
+            "target": "opponent"
+          }
+        ],
+        "final": {
+          "bear_exile": 0,
+          "bear_graveyard": 0,
+          "life": [
+            17,
+            14
+          ],
+          "original_graveyard": 1,
+          "stack_size": 0,
+          "tapped_mountains": [
+            3,
+            2
+          ]
+        },
+        "payments": [
+          {
+            "damage_on_target": null,
+            "life": [
+              20,
+              17
+            ],
+            "payer": "opponent"
+          },
+          {
+            "damage_on_target": null,
+            "life": [
+              17,
+              17
+            ],
+            "payer": "actor"
+          },
+          {
+            "damage_on_target": null,
+            "life": [
+              17,
+              14
+            ],
+            "payer": "opponent"
+          }
+        ]
+      }
+    },
+    "decline-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "68ed05be1c30924e8180b95cc5672354e35b9c770043a386590e311bf4aecdda",
+        "rust": "ee82e0e98f5d3f44473bb5b659393ae49be1cab6928884ff4f6d27d8f23c2b29",
+        "xmage": "68ed05be1c30924e8180b95cc5672354e35b9c770043a386590e311bf4aecdda"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "copies": [],
+        "final": {
+          "bear_exile": 0,
+          "bear_graveyard": 0,
+          "life": [
+            20,
+            17
+          ],
+          "original_graveyard": 1,
+          "stack_size": 0,
+          "tapped_mountains": [
+            1,
+            0
+          ]
+        },
+        "payments": [
+          {
+            "damage_on_target": null,
+            "life": [
+              20,
+              17
+            ],
+            "payer": "opponent"
+          }
+        ]
+      }
+    },
+    "decline-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "68ed05be1c30924e8180b95cc5672354e35b9c770043a386590e311bf4aecdda",
+        "rust": "ee82e0e98f5d3f44473bb5b659393ae49be1cab6928884ff4f6d27d8f23c2b29",
+        "xmage": "68ed05be1c30924e8180b95cc5672354e35b9c770043a386590e311bf4aecdda"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "copies": [],
+        "final": {
+          "bear_exile": 0,
+          "bear_graveyard": 0,
+          "life": [
+            20,
+            17
+          ],
+          "original_graveyard": 1,
+          "stack_size": 0,
+          "tapped_mountains": [
+            1,
+            0
+          ]
+        },
+        "payments": [
+          {
+            "damage_on_target": null,
+            "life": [
+              20,
+              17
+            ],
+            "payer": "opponent"
+          }
+        ]
+      }
+    },
+    "illegal-original-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "a4beaeae2bd365c40daed0e8b3ec407a7b7190c4b8c029fe45fbda795c962adc",
+        "rust": "838de4ad65321de0f0c60118e23b6af235ca7e701258a2b87271ac64ffa0efd7",
+        "xmage": "a4beaeae2bd365c40daed0e8b3ec407a7b7190c4b8c029fe45fbda795c962adc"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "copies": [],
+        "final": {
+          "bear_exile": 1,
+          "bear_graveyard": 0,
+          "life": [
+            20,
+            22
+          ],
+          "original_graveyard": 1,
+          "stack_size": 0,
+          "tapped_mountains": [
+            1,
+            0
+          ]
+        },
+        "payments": []
+      }
+    },
+    "illegal-original-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "a4beaeae2bd365c40daed0e8b3ec407a7b7190c4b8c029fe45fbda795c962adc",
+        "rust": "838de4ad65321de0f0c60118e23b6af235ca7e701258a2b87271ac64ffa0efd7",
+        "xmage": "a4beaeae2bd365c40daed0e8b3ec407a7b7190c4b8c029fe45fbda795c962adc"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "copies": [],
+        "final": {
+          "bear_exile": 1,
+          "bear_graveyard": 0,
+          "life": [
+            20,
+            22
+          ],
+          "original_graveyard": 1,
+          "stack_size": 0,
+          "tapped_mountains": [
+            1,
+            0
+          ]
+        },
+        "payments": []
+      }
+    },
+    "lethal-permanent-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "1ead7f53198b7e07acc91047efba7cad923fb528b47dd62421a883d8ff3cae7d",
+        "rust": "987a37a68e47a7146831f7d235d98cc90b630d4adb23e0319786ea5f99ca7c3d",
+        "xmage": "1ead7f53198b7e07acc91047efba7cad923fb528b47dd62421a883d8ff3cae7d"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "copies": [
+          {
+            "controller": "opponent",
+            "life": [
+              20,
+              20
+            ],
+            "target": "Grizzly Bears"
+          }
+        ],
+        "final": {
+          "bear_exile": 0,
+          "bear_graveyard": 1,
+          "life": [
+            20,
+            20
+          ],
+          "original_graveyard": 1,
+          "stack_size": 0,
+          "tapped_mountains": [
+            1,
+            2
+          ]
+        },
+        "payments": [
+          {
+            "damage_on_target": 3,
+            "life": [
+              20,
+              20
+            ],
+            "payer": "opponent"
+          }
+        ]
+      }
+    },
+    "lethal-permanent-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "1ead7f53198b7e07acc91047efba7cad923fb528b47dd62421a883d8ff3cae7d",
+        "rust": "987a37a68e47a7146831f7d235d98cc90b630d4adb23e0319786ea5f99ca7c3d",
+        "xmage": "1ead7f53198b7e07acc91047efba7cad923fb528b47dd62421a883d8ff3cae7d"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "copies": [
+          {
+            "controller": "opponent",
+            "life": [
+              20,
+              20
+            ],
+            "target": "Grizzly Bears"
+          }
+        ],
+        "final": {
+          "bear_exile": 0,
+          "bear_graveyard": 1,
+          "life": [
+            20,
+            20
+          ],
+          "original_graveyard": 1,
+          "stack_size": 0,
+          "tapped_mountains": [
+            1,
+            2
+          ]
+        },
+        "payments": [
+          {
+            "damage_on_target": 3,
+            "life": [
+              20,
+              20
+            ],
+            "payer": "opponent"
+          }
+        ]
+      }
+    }
+  }
+}

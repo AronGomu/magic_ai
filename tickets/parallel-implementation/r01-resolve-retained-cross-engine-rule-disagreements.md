@@ -47,3 +47,12 @@ allow the player to pay the taxed generic cost by delving six cards.
 The pinned XMage build omits the legal cast from its ordinary action
 menu. The comparison and reproduction are in the
 [Murktide Regent report](../../docs/coverage/c03/murktide-regent/REPORT.md).
+
+## Chain Lightning copy after payment
+
+Rust offers a separate opportunity to decline the copy after paying
+{R}{R}. Both pinned references create the copy automatically after
+payment. The authored shared comparison covers paths where the player
+makes the copy or declines payment. The additional Rust decline path
+and the native difference remain open for whole-card review.
+[Chain Lightning validation](../../docs/coverage/c03/chain-lightning/REPORT.md)

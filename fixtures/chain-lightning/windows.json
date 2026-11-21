@@ -1,0 +1,22 @@
+[
+  {
+    "name": "decline",
+    "actor": [{"card": "Chain Lightning", "zone": "Hand"}, {"card": "Mountain", "zone": "Battlefield"}],
+    "opponent": [{"card": "Mountain", "zone": "Battlefield", "count": 2}]
+  },
+  {
+    "name": "chain",
+    "actor": [{"card": "Chain Lightning", "zone": "Hand"}, {"card": "Mountain", "zone": "Battlefield", "count": 3}],
+    "opponent": [{"card": "Mountain", "zone": "Battlefield", "count": 2}, {"card": "Island", "zone": "Battlefield"}]
+  },
+  {
+    "name": "lethal-permanent",
+    "actor": [{"card": "Chain Lightning", "zone": "Hand"}, {"card": "Mountain", "zone": "Battlefield"}],
+    "opponent": [{"card": "Grizzly Bears", "zone": "Battlefield"}, {"card": "Mountain", "zone": "Battlefield", "count": 2}]
+  },
+  {
+    "name": "illegal-original",
+    "actor": [{"card": "Chain Lightning", "zone": "Hand"}, {"card": "Mountain", "zone": "Battlefield"}],
+    "opponent": [{"card": "Grizzly Bears", "zone": "Battlefield"}, {"card": "Mountain", "zone": "Battlefield", "count": 2}, {"card": "Plains", "zone": "Battlefield"}, {"card": "Swords to Plowshares", "zone": "Hand"}]
+  }
+]

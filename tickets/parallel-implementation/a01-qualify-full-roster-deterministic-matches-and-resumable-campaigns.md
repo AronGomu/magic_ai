@@ -86,6 +86,11 @@ definition present. Independent card review, production deck admission, and
 campaign qualification remain open.
 [Null Rod validation receipt](../../docs/coverage/c03/null-rod/REPORT.md)
 
+Chain Lightning supplies the final registry definition for seven frozen variants
+at `86b5fa4d`. The controlled registry now covers 98 of 745 selected identities
+and 97 of 1,595 variants have all main-deck and sideboard definitions.
+[Chain Lightning validation receipt](../../docs/coverage/c03/chain-lightning/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen

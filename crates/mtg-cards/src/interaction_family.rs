@@ -11,6 +11,25 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
     FAMILY.get_or_init(|| {
         let mut defs = Definitions::default();
         defs.insert(
+            "Chain Lightning".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                effect: Effect::DamageThen {
+                    amount: 3,
+                    instructions: vec![Instruction::TargetMayPayToCopySpell {
+                        cost: ManaCost {
+                            required: [0, 0, 0, 2, 0, 0],
+                            ..Default::default()
+                        },
+                    }],
+                },
+            },
+        );
+        defs.insert(
             "Unable to Scream".into(),
             Definition::Aura {
                 cost: ManaCost {

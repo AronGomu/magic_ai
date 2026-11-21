@@ -172,7 +172,9 @@ fn verify_toll_recordings(toll: Toll) {
                 );
             } else {
                 assert!(matches!(&pending.resolution_prompt,
-                    Some(ResolutionPrompt::PayMana { actor: payer, target, cost, available, mana_sources })
+                    Some(ResolutionPrompt::PayMana {
+                        actor: payer, target, cost, available, mana_sources, may_copy_spell: false,
+                    })
                         if *payer == actor && *target == ObjectId(6)
                             && cost.generic == u16::from(toll == Toll::Generic)
                             && cost.required == if toll == Toll::Colorless { COLORLESS } else { [0; 6] }

@@ -1,0 +1,248 @@
+{
+  "affected_variant_gap_changes": {
+    "1 to 0": 7,
+    "2 to 1": 5,
+    "3 to 2": 3
+  },
+  "affected_variants_by_zone": {
+    "main": 15,
+    "sideboard": 0
+  },
+  "base_commit": "86b5fa4d46b5df74623181599eb5ad16d7791c08",
+  "definition_complete_variants_before_after": [
+    90,
+    97
+  ],
+  "faces": [
+    {
+      "cmc": 1.0,
+      "color_identity": [
+        "R"
+      ],
+      "colors": [
+        "R"
+      ],
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{R}",
+      "name": "Chain Lightning",
+      "oracle_text": "Chain Lightning deals 3 damage to any target. Then that player or that permanent's controller may pay {R}{R}. If the player does, they may copy this spell and may choose a new target for that copy.",
+      "type_line": "Sorcery"
+    }
+  ],
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/interaction_family.rs": "3ff53eb428a4066843b91932bc596f76d4d9b360c79165305ef201ed213d867c",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b"
+  },
+  "name": "Chain Lightning",
+  "oracle_id": "8785f42f-87b9-4a0a-89ce-ea423649ba9c",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "1dc279911819df3cf72aed3c2d4224d8758213c391b1fee8b391928b8e867d5c",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/2105a0d9-ea2e-4ffc-be08-424b5617205d"
+  },
+  "paragraphs": [
+    {
+      "face": 0,
+      "oracle_text": "Chain Lightning deals 3 damage to any target. Then that player or that permanent's controller may pay {R}{R}. If the player does, they may copy this spell and may choose a new target for that copy.",
+      "paragraph_id": "4f9751002664a01fc100123314788da67ddc96ce612f7c82716c51de32efcca7"
+    }
+  ],
+  "qualification_granted": false,
+  "selected_definitions_before_after": [
+    97,
+    98
+  ],
+  "selected_identities": 745,
+  "sole_gap_variants": {
+    "07a6d6969752538ac50f74709b2a923910a31ff71840a025605642c6bac6a65a": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "8785f42f-87b9-4a0a-89ce-ea423649ba9c"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "2cd5de254c7bcfc45bd7f7a980c419f9ce1d1c6105d143b955066479340460dc": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "8785f42f-87b9-4a0a-89ce-ea423649ba9c"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "69498302f11d088dad7bec91219c1d9d726fa4a662cd00b6a01f6573e78b3864": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "8785f42f-87b9-4a0a-89ce-ea423649ba9c"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "8fb62ebc24e9cad59c1124ba4cf884ae74b97820ab1233678935c96b19a41d89": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "8785f42f-87b9-4a0a-89ce-ea423649ba9c"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "caccee5696f3bbaf18bf20559316813d8b471320d403a3d0be77ecb55e14460b": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "8785f42f-87b9-4a0a-89ce-ea423649ba9c"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "cc5bd1a9f5d3f7619b37bf78671591094229937ba7d9b574634bf2327414d9a5": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "8785f42f-87b9-4a0a-89ce-ea423649ba9c"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "e4d3fc5787fc89066565d2d4a25c0780fbbfbfe06be3e317bf52a84407362d12": {
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "8785f42f-87b9-4a0a-89ce-ea423649ba9c"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    }
+  },
+  "variant_counts_by_missing_identities_before_after": [
+    {
+      "0": 90,
+      "1": 26,
+      "2": 8,
+      "3": 5,
+      "4": 2,
+      "5": 2,
+      "6": 15,
+      "7": 76,
+      "8": 85,
+      "9": 87,
+      "10": 75,
+      "11": 79,
+      "12": 86,
+      "13": 94,
+      "14": 106,
+      "15": 102,
+      "16": 72,
+      "17": 59,
+      "18": 18,
+      "19": 35,
+      "20": 27,
+      "21": 26,
+      "22": 23,
+      "23": 52,
+      "24": 93,
+      "25": 89,
+      "26": 75,
+      "27": 49,
+      "28": 25,
+      "29": 8,
+      "30": 4,
+      "31": 1,
+      "57": 1
+    },
+    {
+      "0": 97,
+      "1": 24,
+      "2": 6,
+      "3": 2,
+      "4": 2,
+      "5": 2,
+      "6": 15,
+      "7": 76,
+      "8": 85,
+      "9": 87,
+      "10": 75,
+      "11": 79,
+      "12": 86,
+      "13": 94,
+      "14": 106,
+      "15": 102,
+      "16": 72,
+      "17": 59,
+      "18": 18,
+      "19": 35,
+      "20": 27,
+      "21": 26,
+      "22": 23,
+      "23": 52,
+      "24": 93,
+      "25": 89,
+      "26": 75,
+      "27": 49,
+      "28": 25,
+      "29": 8,
+      "30": 4,
+      "31": 1,
+      "57": 1
+    }
+  ]
+}
