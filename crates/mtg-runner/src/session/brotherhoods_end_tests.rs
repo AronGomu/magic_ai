@@ -91,6 +91,7 @@ fn companions() -> Definitions {
         defs.insert(
             name.into(),
             Definition::Planeswalker {
+                subtype: None,
                 cost: ManaCost {
                     generic,
                     required,

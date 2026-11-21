@@ -25,6 +25,7 @@ fn defs() -> Definitions {
         (
             "walker".into(),
             Definition::Planeswalker {
+                subtype: None,
                 cost: ManaCost::default(),
                 loyalty: 3,
                 static_abilities: Default::default(),

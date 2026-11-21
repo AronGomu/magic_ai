@@ -10,6 +10,8 @@ mod brazen_borrower;
 mod brotherhoods_end;
 #[path = "chain_lightning_tests.rs"]
 mod chain_lightning;
+#[path = "chandra_tests.rs"]
+mod chandra;
 #[path = "counterbalance_tests.rs"]
 mod counterbalance;
 #[path = "damping_sphere_tests.rs"]

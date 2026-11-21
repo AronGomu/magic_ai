@@ -5,6 +5,7 @@ pub fn veil_original_definitions() -> Definitions {
     d.insert(
         "Liliana Vess".into(),
         Definition::Planeswalker {
+            subtype: None,
             cost: ManaCost {
                 generic: 3,
                 required: [0, 0, 2, 0, 0, 0],
@@ -19,11 +20,13 @@ pub fn veil_original_definitions() -> Definitions {
         "Liliana Vess",
         vec![
             LoyaltyAbility {
+                variable: None,
                 delta: 1,
                 effect: Some(Effect::TargetPlayerDiscard { count: 1 }),
                 instructions: vec![],
             },
             LoyaltyAbility {
+                variable: None,
                 delta: -2,
                 effect: None,
                 instructions: vec![Instruction::SearchLibraryShuffleTop],

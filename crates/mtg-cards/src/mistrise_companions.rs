@@ -18,6 +18,7 @@ pub fn mistrise_original_definitions() -> Definitions {
     defs.insert(
         narset.into(),
         Definition::Planeswalker {
+            subtype: None,
             cost: blue_cost(1, 2),
             loyalty: 5,
             static_abilities: [StaticAbility::LimitDrawsPerTurn {
@@ -31,6 +32,7 @@ pub fn mistrise_original_definitions() -> Definitions {
     defs.set_loyalty_abilities(
         narset,
         vec![LoyaltyAbility {
+            variable: None,
             delta: -2,
             effect: None,
             instructions: vec![Instruction::Look {

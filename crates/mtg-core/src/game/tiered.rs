@@ -42,7 +42,7 @@ impl Game<'_> {
     ) -> Result<TieredCastPrompt, Error> {
         let s = &self.snapshot;
         let (base, modifiers, modes) = terms(self.definitions, s, actor, spell)?;
-        let available = s.mana[actor.index()];
+        let available = mana_payment::Scope::NoncreatureSpell.available(s, actor);
         let modes: Vec<_> = modes
             .iter()
             .enumerate()
@@ -109,7 +109,7 @@ pub(super) fn cast(
     let selected = modes.get(mode).ok_or(Error::Mode)?;
     let cost = modifiers.apply_with_additional_generic(&base, selected.additional_generic)?;
     let cost_choice = permissions::free(s, actor, spell).then_some(CastCostChoice::WithoutManaCost);
-    mana_payment::spend(defs, s, actor, &cost, payment)?;
+    mana_payment::Scope::NoncreatureSpell.spend(defs, s, actor, &cost, payment)?;
     let object = casting::move_to_stack(defs, s, actor, spell)?;
     targeting::stack(
         s,

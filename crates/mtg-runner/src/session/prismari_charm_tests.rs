@@ -437,7 +437,7 @@ fn run_window(defs: &Definitions, w: &Window, caster: Player) {
     g.pair();
 
     if let Some(top) = &w.top {
-        let Some(Prompt::Resolution(ResolutionPrompt::Surveil { actor, cards })) =
+        let Some(Prompt::Resolution(ResolutionPrompt::Surveil { actor, cards, .. })) =
             g.0.observe(caster).unwrap().prompt
         else {
             panic!("expected private surveil prompt")
@@ -732,6 +732,7 @@ fn prismari_charm_damage_reaches_planeswalkers_and_battles() {
     defs.insert(
         "Walker fixture".into(),
         Definition::Planeswalker {
+            subtype: None,
             cost: ManaCost::default(),
             loyalty: 2,
             static_abilities: Default::default(),
@@ -886,6 +887,7 @@ fn prismari_charm_copies_keep_mode_and_target_count() {
                     let Some(Prompt::Resolution(ResolutionPrompt::Surveil {
                         actor: choosing,
                         cards,
+                        ..
                     })) = g.0.observe(actor).unwrap().prompt
                     else {
                         panic!("expected copied or original surveil");
@@ -966,7 +968,7 @@ fn prismari_charm_surveils_on_the_opponents_turn_with_graveyard_replacement() {
         assert!(p.mana_payable);
         g.act(p.mode_action(0, &[], COST).unwrap());
         g.pair();
-        let Some(Prompt::Resolution(ResolutionPrompt::Surveil { actor, cards })) =
+        let Some(Prompt::Resolution(ResolutionPrompt::Surveil { actor, cards, .. })) =
             g.0.observe(caster).unwrap().prompt
         else {
             panic!("expected off-turn surveil");

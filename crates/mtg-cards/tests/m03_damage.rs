@@ -18,6 +18,7 @@ fn bolt_and_heat_use_real_target_types_and_resolution_time_delirium() {
         defs.insert(
             "walker".into(),
             Definition::Planeswalker {
+                subtype: None,
                 cost: ManaCost::default(),
                 loyalty: 7,
                 static_abilities: Default::default(),

@@ -443,6 +443,16 @@ pub(super) fn spell_cast(
         0
     };
     let mut detected = vec![];
+    for emblem in &s.emblems {
+        if emblem.player == actor && emblem.ability == EmblemAbility::DrawOnSpellCast {
+            detected.push((
+                emblem.object,
+                "Draw-on-cast emblem".into(),
+                emblem.player,
+                vec![Instruction::Draw { count: 1 }],
+            ));
+        }
+    }
     for source in s
         .state
         .objects

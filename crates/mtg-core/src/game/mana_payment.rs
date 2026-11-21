@@ -1,6 +1,122 @@
 //! Announce first, then fund a locked mana cost inside the normal action transaction.
 use super::*;
 
+#[derive(Clone, Copy)]
+pub(super) enum Scope {
+    Unrestricted,
+    NoncreatureSpell,
+}
+
+impl Scope {
+    pub(super) fn for_spell(defs: &Definitions, s: &Snapshot, spell: ObjectId) -> Self {
+        if continuous::types(defs, &s.state, spell).contains(&CardType::Creature) {
+            Self::Unrestricted
+        } else {
+            Self::NoncreatureSpell
+        }
+    }
+
+    pub(super) fn available(self, s: &Snapshot, actor: Player) -> [u16; 6] {
+        let mut available = s.mana[actor.index()];
+        if let Self::NoncreatureSpell = self {
+            for (pool, restricted) in available
+                .iter_mut()
+                .zip(s.noncreature_spell_mana[actor.index()])
+            {
+                *pool = pool.saturating_add(restricted);
+            }
+        }
+        available
+    }
+
+    pub(super) fn deduct(self, s: &mut Snapshot, actor: Player, payment: &[u16; 6]) {
+        let mut unrestricted = *payment;
+        if let Self::NoncreatureSpell = self {
+            // Spend the restricted units first; the allocation already specifies the colors.
+            for (spent, pool) in unrestricted
+                .iter_mut()
+                .zip(&mut s.noncreature_spell_mana[actor.index()])
+            {
+                let used = (*spent).min(*pool);
+                *spent -= used;
+                *pool -= used;
+            }
+        }
+        deduct(s, actor, &unrestricted);
+    }
+
+    pub(super) fn spend(
+        self,
+        defs: &Definitions,
+        s: &mut Snapshot,
+        actor: Player,
+        cost: &ManaCost,
+        payment: &[u16; 6],
+    ) -> Result<(), Error> {
+        self.prepare(defs, s, actor, cost, payment, |_| Ok(()))?;
+        self.deduct(s, actor, payment);
+        Ok(())
+    }
+
+    pub(super) fn prepare<T>(
+        self,
+        defs: &Definitions,
+        s: &mut Snapshot,
+        actor: Player,
+        cost: &ManaCost,
+        payment: &[u16; 6],
+        check_nonmana: impl FnOnce(&Snapshot) -> Result<T, Error>,
+    ) -> Result<T, Error> {
+        let is_preview = fund(defs, s, actor, cost)?;
+        if !is_preview {
+            validate_payment(cost, payment, &self.available(s, actor))?;
+        }
+        let nonmana = check_nonmana(s)?;
+        if is_preview {
+            return Err(self.preview(defs, s, actor, cost.clone(), None));
+        }
+        Ok(nonmana)
+    }
+
+    pub(super) fn preview(
+        self,
+        defs: &Definitions,
+        s: &Snapshot,
+        actor: Player,
+        cost: ManaCost,
+        delve: Option<DelvePrompt>,
+    ) -> Error {
+        Error::ManaPaymentPreview(Box::new(ManaPaymentPrompt {
+            adventure: None,
+            actor,
+            cost,
+            available: self.available(s, actor),
+            mana_sources: sources(defs, s, actor),
+            delve,
+        }))
+    }
+}
+
+pub(super) fn add_restricted(
+    s: &mut Snapshot,
+    actor: Player,
+    mana: Mana,
+    amount: u16,
+) -> Result<(), Error> {
+    let pool = &mut s.noncreature_spell_mana[actor.index()][mana.index()];
+    *pool = pool.checked_add(amount).ok_or(Error::Capacity)?;
+    Ok(())
+}
+
+pub(super) fn empty_pools(pools: &[[u16; 6]; 2]) -> bool {
+    *pools == [[0; 6]; 2]
+}
+
+pub(super) fn empty(s: &mut Snapshot) {
+    s.mana = [[0; 6]; 2];
+    s.noncreature_spell_mana = [[0; 6]; 2];
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ManaUse {
     pub source: ObjectId,
@@ -301,9 +417,7 @@ pub(super) fn spend(
     cost: &ManaCost,
     payment: &[u16; 6],
 ) -> Result<(), Error> {
-    prepare(defs, s, actor, cost, payment, |_| Ok(()))?;
-    deduct(s, actor, payment);
-    Ok(())
+    Scope::Unrestricted.spend(defs, s, actor, cost, payment)
 }
 
 /// Validate the declared costs and return the checked nonmana payment.
@@ -315,15 +429,7 @@ pub(super) fn prepare<T>(
     payment: &[u16; 6],
     check_nonmana: impl FnOnce(&Snapshot) -> Result<T, Error>,
 ) -> Result<T, Error> {
-    let is_preview = fund(defs, s, actor, cost)?;
-    if !is_preview {
-        validate_payment(cost, payment, &s.mana[actor.index()])?;
-    }
-    let nonmana = check_nonmana(s)?;
-    if is_preview {
-        return Err(preview(defs, s, actor, cost.clone(), None));
-    }
-    Ok(nonmana)
+    Scope::Unrestricted.prepare(defs, s, actor, cost, payment, check_nonmana)
 }
 
 /// Run the mana-ability step for the locked total before spending costs.
@@ -361,23 +467,6 @@ pub(super) fn fund(
         continuous::refresh(defs, s)?;
     }
     Ok(funding.preview)
-}
-
-pub(super) fn preview(
-    defs: &Definitions,
-    s: &Snapshot,
-    actor: Player,
-    cost: ManaCost,
-    delve: Option<DelvePrompt>,
-) -> Error {
-    Error::ManaPaymentPreview(Box::new(ManaPaymentPrompt {
-        adventure: None,
-        actor,
-        cost,
-        available: s.mana[actor.index()],
-        mana_sources: sources(defs, s, actor),
-        delve,
-    }))
 }
 
 pub(super) fn deduct(s: &mut Snapshot, actor: Player, payment: &[u16; 6]) {

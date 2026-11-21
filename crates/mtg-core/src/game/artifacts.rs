@@ -541,7 +541,7 @@ mod tests {
             .objects
             .get_mut(&ObjectId(1))
             .unwrap()
-            .tapped = false;
+            .untap();
         for next in [u64::MAX - 1, u64::MAX] {
             g.snapshot.state.next_id = next;
             let before = g.snapshot().clone();

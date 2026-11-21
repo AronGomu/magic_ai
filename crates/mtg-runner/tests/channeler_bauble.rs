@@ -226,6 +226,7 @@ impl Script<'_> {
         let Some(ResolutionPrompt::Surveil {
             actor: viewer,
             cards,
+            ..
         }) = self.game.resolution_prompt(actor).unwrap()
         else {
             panic!("surveil prompt")

@@ -8,6 +8,7 @@ const RED: [u16; 6] = [0, 0, 0, 1, 0, 0];
 
 fn definitions() -> Definitions {
     let walker = Definition::Planeswalker {
+        subtype: None,
         cost: ManaCost::default(),
         loyalty: 3,
         static_abilities: Default::default(),

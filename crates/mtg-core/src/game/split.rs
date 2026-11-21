@@ -77,7 +77,7 @@ impl Game<'_> {
     ) -> Result<SplitCastPrompt, Error> {
         let defs = self.definitions;
         let s = &self.snapshot;
-        let available = s.mana[actor.index()];
+        let available = mana_payment::Scope::NoncreatureSpell.available(s, actor);
         let mut halves = Vec::new();
         let mut failure = Error::Timing;
         for name in split_halves(defs, s, actor, spell)? {

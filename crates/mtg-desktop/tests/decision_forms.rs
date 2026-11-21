@@ -3887,3 +3887,112 @@ fn mockingbird_forms_announce_x_fund_and_choose_or_decline_in_both_seats() {
         }
     }
 }
+
+#[test]
+fn chandra_form_announces_zero_or_positive_loyalty_x_and_surveys_privately() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        let object = |card: &str, owner, zone| SetupObject {
+            card: card.into(),
+            owner,
+            zone,
+        };
+        let mut case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: "Chandra loyalty and surveil forms".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "Chandra forms v1".into(),
+                file: file!().into(),
+                method: "chandra_form_announces_zero_or_positive_loyalty_x_and_surveys_privately"
+                    .into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20, 20],
+                objects: vec![
+                    object("Chandra, Chill of Compliance", actor, Zone::Battlefield),
+                    object("Ornithopter", opponent, Zone::Battlefield),
+                    object("Island", opponent, Zone::Battlefield),
+                    object("Preordain", actor, Zone::Library),
+                ],
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions: vec![],
+            assertions: vec![],
+        };
+        for x in [0, 2] {
+            case.decisions = vec![Decision {
+                actor,
+                action: Action::ActivateLoyaltyWithX {
+                    source: ObjectId(1),
+                    ability: 2,
+                    target: Target::Object(ObjectId(2)),
+                    x,
+                },
+            }];
+            exercise_case(
+                &case.name,
+                &case,
+                &defs,
+                0,
+                |g, p| Prompt::Priority(g.priority_prompt_for_payment(p, true).unwrap()),
+                |h| {
+                    h.get_by_role_and_label(Role::SpinButton, "Choose X")
+                        .set_value_accesskit(f64::from(x));
+                    h.run();
+                    click(h, Role::RadioButton, "Ornithopter");
+                    click(h, Role::Button, "Activate loyalty ability");
+                },
+                true,
+            );
+        }
+        case.decisions = vec![
+            Decision {
+                actor,
+                action: Action::ActivateLoyalty {
+                    source: ObjectId(1),
+                    ability: 0,
+                    target: None,
+                },
+            },
+            Decision {
+                actor,
+                action: Action::Pass,
+            },
+            Decision {
+                actor: opponent,
+                action: Action::Pass,
+            },
+            Decision {
+                actor,
+                action: Action::Resolve {
+                    choice: ResolutionChoice::Surveil {
+                        graveyard: vec![ObjectId(4)],
+                        top: vec![],
+                    },
+                },
+            },
+        ];
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            3,
+            |g, p| {
+                assert!(g.resolution_prompt(p.opponent()).is_err());
+                Prompt::Resolution(g.resolution_prompt(p).unwrap().unwrap())
+            },
+            |h| {
+                h.get_by_label("Preordain goes to your hand if put into your graveyard this way.");
+                click(h, Role::CheckBox, "Preordain");
+                click(h, Role::Button, "Confirm choice");
+            },
+            true,
+        );
+    }
+}

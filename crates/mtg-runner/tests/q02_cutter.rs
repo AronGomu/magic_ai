@@ -477,7 +477,7 @@ fn order_cast_triggers(s: &mut Script<'_>, sources: &[Id]) {
 
 fn surveil_keep(s: &mut Script<'_>) {
     s.pair();
-    let Some(ResolutionPrompt::Surveil { actor, cards }) =
+    let Some(ResolutionPrompt::Surveil { actor, cards, .. }) =
         s.game.resolution_prompt(s.caster).unwrap()
     else {
         panic!("expected Channeler surveil")

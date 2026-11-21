@@ -246,6 +246,14 @@ impl Definitions {
                 "targeted loyalty instructions must use the targeted effect".into(),
             ));
         }
+        if abilities.iter().any(|a| {
+            a.variable.is_some()
+                && (a.delta != 0 || a.effect.is_some() || !a.instructions.is_empty())
+        }) {
+            return Err(Error::Unsupported(
+                "variable loyalty effects specify their own cost and effect".into(),
+            ));
+        }
         self.loyalty_abilities.insert(name.into(), abilities);
         Ok(())
     }

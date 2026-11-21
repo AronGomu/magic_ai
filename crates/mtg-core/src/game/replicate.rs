@@ -145,7 +145,7 @@ pub(super) fn cast(
     let base = permissions::mana_cost(s, actor, id, cost);
     let modifiers = spell_costs::for_spell(defs, s, actor, id)?;
     let total = adjusted_cost(&base, base.generic, replicate, times, modifiers)?;
-    mana_payment::spend(defs, s, actor, &total, payment)?;
+    mana_payment::Scope::NoncreatureSpell.spend(defs, s, actor, &total, payment)?;
     let object = casting::move_to_stack(defs, s, actor, id)?;
     let spell = Spell {
         cost_choice,

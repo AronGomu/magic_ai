@@ -59,6 +59,10 @@ pub enum Instruction {
         power: i16,
     },
     AddManaOfAnyColor,
+    AddNoncreatureSpellMana {
+        mana: Mana,
+        amount: u16,
+    },
     DrawHalfLibraryRoundedUp,
     GetEmblem {
         ability: EmblemAbility,
@@ -287,6 +291,9 @@ pub enum LookChoice {
         excluded_types: BTreeSet<CardType>,
     },
     Surveil,
+    SurveilAndRecover {
+        excluded_types: BTreeSet<CardType>,
+    },
     Scry,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -512,6 +519,8 @@ pub enum ResolutionPrompt {
     Surveil {
         actor: Player,
         cards: Vec<PublicObject>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        recoverable: Vec<ObjectId>,
     },
     Scry {
         actor: Player,
@@ -832,7 +841,12 @@ impl<'a> Game<'a> {
         let s = &self.snapshot;
         let (def, adventure) = spell_definition(defs, s, actor, spell)?;
         let printed = def.mana_cost().expect("castable spell has a cost");
-        let available = s.mana[actor.index()];
+        let scope = if adventure.is_some() {
+            mana_payment::Scope::NoncreatureSpell
+        } else {
+            mana_payment::Scope::for_spell(defs, s, spell)
+        };
+        let available = scope.available(s, actor);
         let (cost, x) = if def.has_variable_mana_cost() {
             let (cost, x) = spell_costs::for_variable_spell(defs, s, actor, spell, printed)?;
             (cost, Some(x))
@@ -1136,10 +1150,20 @@ impl<'a> Game<'a> {
             },
             Pending::Look {
                 cards,
-                choice: LookChoice::Surveil,
+                choice: choice @ (LookChoice::Surveil | LookChoice::SurveilAndRecover { .. }),
             } => ResolutionPrompt::Surveil {
                 actor,
                 cards: cards.iter().map(public).collect(),
+                recoverable: match choice {
+                    LookChoice::SurveilAndRecover { excluded_types } => cards
+                        .iter()
+                        .copied()
+                        .filter(|id| {
+                            can_keep(self.definitions, &self.snapshot, *id, excluded_types)
+                        })
+                        .collect(),
+                    _ => vec![],
+                },
             },
             Pending::Look {
                 cards,
@@ -1291,7 +1315,7 @@ pub(super) fn cast(
         let free = permissions::free(s, actor, id);
         let (cost, variable) = spell_costs::for_variable_spell(defs, s, actor, id, printed)?;
         let total = variable.total(&cost, x)?;
-        mana_payment::spend(defs, s, actor, &total, payment)?;
+        mana_payment::Scope::for_spell(defs, s, id).spend(defs, s, actor, &total, payment)?;
         (
             casting::move_to_stack(defs, s, actor, id)?,
             free.then_some(CastCostChoice::WithoutManaCost),
@@ -1484,6 +1508,10 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 None
             }
             Some(Instruction::AddManaOfAnyColor) => Some(Pending::ChooseManaColor),
+            Some(Instruction::AddNoncreatureSpellMana { mana, amount }) => {
+                mana_payment::add_restricted(s, actor, mana, amount)?;
+                None
+            }
             Some(Instruction::DrawHalfLibraryRoundedUp) => {
                 let turn = s.turn.as_ref().ok_or(Error::Timing)?;
                 let count = turn.libraries[actor.index()].len().div_ceil(2);
@@ -2607,7 +2635,7 @@ pub(super) fn choose(
         (
             Pending::Look {
                 cards,
-                choice: LookChoice::Surveil,
+                choice: look @ (LookChoice::Surveil | LookChoice::SurveilAndRecover { .. }),
             },
             ResolutionChoice::Surveil { graveyard, top },
         ) => {
@@ -2615,13 +2643,32 @@ pub(super) fn choose(
             if all.len() != cards.len() || unique(&all) != unique(cards) {
                 return Err(Error::Choice);
             }
+            let excluded_types = match look {
+                LookChoice::SurveilAndRecover { excluded_types } => Some(excluded_types.clone()),
+                _ => None,
+            };
             let library = &mut s.turn.as_mut().unwrap().libraries[actor.index()];
             for _ in 0..cards.len() {
                 library.pop_front();
             }
-            zones::move_batch(defs, s, graveyard, Zone::Graveyard)?;
+            let moved = zones::move_batch(defs, s, graveyard, Zone::Graveyard)?;
             for id in top.iter().rev() {
                 s.turn.as_mut().unwrap().libraries[actor.index()].push_front(*id);
+            }
+            if let Some(excluded_types) = excluded_types {
+                let recovered: Vec<_> = moved
+                    .into_iter()
+                    .filter(|id| {
+                        let card = &s.state.objects[id];
+                        card.zone == Zone::Graveyard
+                            && card.owner == actor
+                            && can_keep(defs, s, *id, &excluded_types)
+                    })
+                    .collect();
+                // The destination is private, but the cards came from a public zone.
+                s.revealed_cards
+                    .extend(recovered.iter().map(|id| s.state.objects[id].card.clone()));
+                zones::move_batch(defs, s, &recovered, Zone::Hand)?;
             }
         }
         (Pending::Shuffle, ResolutionChoice::Shuffle { shuffle }) => {
@@ -2926,13 +2973,18 @@ pub(super) fn siege_prompt(defs: &Definitions, s: &Snapshot) -> Option<SiegeCast
     .apply(&ManaCost::default())
     .ok()?;
     let mana_sources = mana_payment::sources(defs, s, actor);
+    let scope = if defs[back_face].card_types().contains(&CardType::Creature) {
+        mana_payment::Scope::Unrestricted
+    } else {
+        mana_payment::Scope::NoncreatureSpell
+    };
     Some(SiegeCastPrompt {
         actor,
         card: *card,
         front_face: o.card.clone(),
         back_face: back_face.clone(),
         cost,
-        available: s.mana[actor.index()],
+        available: scope.available(s, actor),
         mana_sources,
     })
 }

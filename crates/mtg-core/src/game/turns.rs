@@ -912,6 +912,7 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     s.loyalty_used.clear();
     s.exile_triggers_used.clear();
     s.cast_colors_this_turn = Default::default();
+    mana_payment::empty(s);
     let turn = s.turn.as_mut().unwrap();
     s.active = turn.schedule.next_player(s.active);
     s.attack_debuffs
@@ -919,7 +920,6 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
     s.state.permanent_left_battlefield_this_turn = [false; 2];
     s.state.priority = s.active;
     s.passes = 0;
-    s.mana = [[0; 6]; 2];
     turn.number = turn.number.checked_add(1).ok_or(Error::Capacity)?;
     turn.lands_played = 0;
     turn.spells_cast = [0; 2];
@@ -933,7 +933,7 @@ fn finish_cleanup(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
         .values_mut()
         .filter(|o| o.zone == Zone::Battlefield && o.controller == s.active)
     {
-        object.tapped = false;
+        object.untap();
         turn.ready.insert(object.id);
         s.tap_unready.remove(&object.id);
     }

@@ -8,6 +8,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Brotherhood's End",
         "Brazen Borrower",
         "Chain Lightning",
+        "Chandra, Chill of Compliance",
         "Counterbalance",
         "Flusterstorm",
         "Damping Sphere",

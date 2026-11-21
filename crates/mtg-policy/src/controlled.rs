@@ -500,6 +500,16 @@ impl ControlledPolicy {
         }
         Ok(false)
     }
+    fn loyalty_ability(
+        &self,
+        view: &View,
+        source: ObjectId,
+        index: usize,
+    ) -> Option<&LoyaltyAbility> {
+        let current = view.characteristics.get(&source)?;
+        self.loyalty_abilities.get(&current.name)?.get(index)
+    }
+
     fn useful_untargeted(
         &self,
         view: &View,
@@ -1874,6 +1884,23 @@ impl ControlledPolicy {
                 if view.state.actor != p.actor || view.state.priority != p.actor {
                     return Err("priority prompt does not match actor observation".into());
                 }
+                let draw_emblem = Instruction::GetEmblem {
+                    ability: EmblemAbility::DrawOnSpellCast,
+                };
+                for action in &p.loyalty_actions {
+                    let Action::ActivateLoyalty {
+                        source, ability, ..
+                    } = action
+                    else {
+                        continue;
+                    };
+                    if self
+                        .loyalty_ability(view, *source, *ability)
+                        .is_some_and(|ability| ability.instructions.contains(&draw_emblem))
+                    {
+                        return Ok(Choice::Action(action.clone()));
+                    }
+                }
                 budget.spend(p.artifact_return_sources.len() as u64)?;
                 if let Some(option) = p
                     .artifact_return_sources
@@ -2029,12 +2056,7 @@ impl ControlledPolicy {
                     else {
                         continue;
                     };
-                    let Some(ability) = view
-                        .characteristics
-                        .get(source)
-                        .and_then(|current| self.loyalty_abilities.get(&current.name))
-                        .and_then(|abilities| abilities.get(*ability))
-                    else {
+                    let Some(ability) = self.loyalty_ability(view, *source, *ability) else {
                         continue;
                     };
                     if ability
@@ -2064,6 +2086,35 @@ impl ControlledPolicy {
                 }
                 if let Some(action) = recovery {
                     return Ok(Choice::Action(action.clone()));
+                }
+                for option in &p.variable_loyalty {
+                    if option.maximum_x < 2 {
+                        continue;
+                    }
+                    budget.spend((option.targets.len() as u64).saturating_mul(
+                        view.state.public_objects.len() as u64 + view.creatures.len() as u64,
+                    ))?;
+                    let target = option.targets.iter().copied().find(|target| {
+                        let Target::Object(id) = target else {
+                            return false;
+                        };
+                        view.state.public_objects.iter().any(|object| {
+                            object.id == *id
+                                && object.controller == p.actor.opponent()
+                                && !object.tapped
+                        }) && view
+                            .creatures
+                            .iter()
+                            .any(|creature| creature.object == *id && creature.power >= 2)
+                    });
+                    if let Some(target) = target {
+                        return Ok(Choice::Action(Action::ActivateLoyaltyWithX {
+                            source: option.source,
+                            ability: option.ability,
+                            target,
+                            x: (option.maximum_x - 1).min(2),
+                        }));
+                    }
                 }
                 // An untargeted library ability is useful while the library is
                 // nonempty. Conserve own cards; discard only an opponent's card.

@@ -66,7 +66,7 @@ pub use characteristics::{
 };
 mod classes;
 mod loyalty;
-pub use loyalty::LoyaltyAbility;
+pub use loyalty::{LoyaltyAbility, VariableLoyaltyAction, VariableLoyaltyEffect};
 mod combat;
 mod combat_triggers;
 mod radiation;
@@ -218,6 +218,9 @@ pub enum Effect {
     GainControlOfPermanent {
         types: BTreeSet<CardType>,
         untap: bool,
+    },
+    TapArtifactOrCreatureAndStun {
+        counters: u16,
     },
     DamageThen {
         amount: u16,
@@ -377,6 +380,8 @@ pub enum Definition {
         loyalty: u16,
         #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
         static_abilities: BTreeSet<StaticAbility>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        subtype: Option<String>,
     },
     /// The noncastable back face of a physical transforming card.
     PlaneswalkerBackFace {
@@ -618,6 +623,10 @@ impl Spell {
         match self.kind {
             SpellKind::Instructions { x, .. } => x,
             SpellKind::VariableCreature { x, .. } => Some(x),
+            SpellKind::TargetedAbility {
+                effect: Effect::TapArtifactOrCreatureAndStun { counters },
+                ..
+            } => Some(counters),
             _ => None,
         }
     }
@@ -757,6 +766,7 @@ pub struct Emblem {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum EmblemAbility {
     NoMaximumHandSize,
+    DrawOnSpellCast,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -817,6 +827,8 @@ pub struct Snapshot {
     state: State,
     active: Player,
     mana: [[u16; 6]; 2],
+    #[serde(default, skip_serializing_if = "mana_payment::empty_pools")]
+    noncreature_spell_mana: [[u16; 6]; 2],
     stack: Vec<Spell>,
     waiting_triggers: Vec<Spell>,
     ordered_triggers: std::collections::VecDeque<Spell>,
@@ -900,6 +912,8 @@ pub struct View {
     pub delayed_triggers: Vec<DelayedTrigger>,
     pub state: Observation,
     pub mana: [[u16; 6]; 2],
+    #[serde(default, skip_serializing_if = "mana_payment::empty_pools")]
+    pub noncreature_spell_mana: [[u16; 6]; 2],
     pub stack: Vec<Spell>,
     pub creatures: Vec<CreatureState>,
     pub progress: Progress,
@@ -928,6 +942,12 @@ pub enum Action {
         source: ObjectId,
         ability: usize,
         target: Option<Target>,
+    },
+    ActivateLoyaltyWithX {
+        source: ObjectId,
+        ability: usize,
+        target: Target,
+        x: u16,
     },
     /// The momentary optional cast during a Siege defeat trigger's resolution.
     ResolveSiege {
@@ -1134,6 +1154,8 @@ pub enum Action {
 pub struct PriorityPrompt {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub loyalty_actions: Vec<Action>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub variable_loyalty: Vec<VariableLoyaltyAction>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub sacrifice_ability_sources: Vec<ObjectId>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -1506,6 +1528,7 @@ impl<'a> Game<'a> {
                 state,
                 active: setup.active,
                 mana: [[0; 6]; 2],
+                noncreature_spell_mana: [[0; 6]; 2],
                 stack: vec![],
                 waiting_triggers: vec![],
                 ordered_triggers: Default::default(),
@@ -1579,6 +1602,7 @@ impl<'a> Game<'a> {
             delayed_triggers: self.snapshot.delayed_triggers.clone(),
             state: self.snapshot.state.observe(actor),
             mana: self.snapshot.mana,
+            noncreature_spell_mana: self.snapshot.noncreature_spell_mana,
             stack: self.snapshot.stack.clone(),
             creatures: self
                 .snapshot
@@ -1626,8 +1650,11 @@ impl<'a> Game<'a> {
         staged: bool,
     ) -> Result<PriorityPrompt, Error> {
         self.require_priority(actor)?;
+        let (loyalty_actions, variable_loyalty) =
+            loyalty::actions(self.definitions, &self.snapshot, actor);
         let mut prompt = PriorityPrompt {
-            loyalty_actions: loyalty::actions(self.definitions, &self.snapshot, actor),
+            loyalty_actions,
+            variable_loyalty,
             sacrifice_ability_sources: vec![],
             channel_sources: vec![],
             class_sources: vec![],
@@ -1941,7 +1968,21 @@ impl<'a> Game<'a> {
                 source,
                 ability,
                 target,
-            } => loyalty::activate(self.definitions, s, actor, *source, *ability, *target)?,
+            } => loyalty::activate(self.definitions, s, actor, *source, *ability, *target, None)?,
+            Action::ActivateLoyaltyWithX {
+                source,
+                ability,
+                target,
+                x,
+            } => loyalty::activate(
+                self.definitions,
+                s,
+                actor,
+                *source,
+                *ability,
+                Some(*target),
+                Some(*x),
+            )?,
             Action::ChooseReplacement { .. }
             | Action::ConfirmReplacement { .. }
             | Action::ChooseEntryCopy { .. }
@@ -2388,8 +2429,17 @@ impl<'a> Game<'a> {
                                             return Err(Error::Capacity);
                                         }
                                         if untap {
-                                            s.state.objects.get_mut(&id).unwrap().tapped = false;
+                                            s.state.objects.get_mut(&id).unwrap().untap();
                                         }
+                                    }
+                                    Effect::TapArtifactOrCreatureAndStun { counters } => {
+                                        let Target::Object(id) = target else {
+                                            return Err(Error::Target);
+                                        };
+                                        s.state.objects.get_mut(&id).unwrap().tapped = true;
+                                        s.state
+                                            .add_counters(id, crate::CounterKind::Stun, counters)
+                                            .map_err(|_| Error::Capacity)?;
                                     }
                                     Effect::ExchangeControlOrSacrificeSource => {
                                         return Err(Error::Unsupported(
@@ -2784,7 +2834,7 @@ impl<'a> Game<'a> {
                     state_based_actions(self.definitions, s)?;
                     s.state.priority = s.active;
                 } else {
-                    s.mana = [[0; 6]; 2];
+                    mana_payment::empty(s);
                     if s.turn.is_some() {
                         turns::advance(self.definitions, s)?;
                     } else {
@@ -2967,6 +3017,9 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
                 .is_some_and(|o| o.zone == Zone::Battlefield)
                 && !types.is_disjoint(&continuous::types(definitions, &s.state, id)))
         }
+        Effect::TapArtifactOrCreatureAndStun { .. } => matches!(target, Target::Object(id)
+            if damageable::is_type(definitions, &s.state, id, CardType::Artifact)
+                || damageable::is_type(definitions, &s.state, id, CardType::Creature)),
         Effect::SearchGraveyardCardName => named_search::legal_target(definitions, s, target),
         Effect::ExileLinkedGraveyardCard { .. } => matches!(target, Target::Object(id)
             if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && o.is_card())),

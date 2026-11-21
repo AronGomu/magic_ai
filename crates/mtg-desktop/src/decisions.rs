@@ -121,6 +121,7 @@ pub struct Form {
     payment_for: Option<ManaCost>,
     repetitions: u16,
     x: u16,
+    loyalty_choices: BTreeMap<(ObjectId, usize), (u16, Option<Target>)>,
     mode: Option<usize>,
     amounts: BTreeMap<(ObjectId, usize), u32>,
     blocks: BTreeMap<ObjectId, Option<ObjectId>>,
@@ -934,6 +935,37 @@ impl Form {
                     );
                     if let Some(intent) = submit(ui, &description, Some(action.clone())) {
                         return Some(intent);
+                    }
+                }
+                for option in &p.variable_loyalty {
+                    let key = (option.source, option.ability);
+                    let (x, chosen) = self.loyalty_choices.entry(key).or_default();
+                    let intent = ui
+                        .push_id((option.source.0, option.ability), |ui| {
+                            ui.label(format!(
+                                "{} ability {} (−X)",
+                                name(&names, option.source),
+                                option.ability + 1
+                            ));
+                            *x = (*x).min(option.maximum_x);
+                            count_input(ui, "Choose X", x, option.maximum_x);
+                            target(ui, chosen, &option.targets, &names);
+                            submit(
+                                ui,
+                                "Activate loyalty ability",
+                                chosen.filter(|t| option.targets.contains(t)).map(|target| {
+                                    Action::ActivateLoyaltyWithX {
+                                        source: option.source,
+                                        ability: option.ability,
+                                        target,
+                                        x: *x,
+                                    }
+                                }),
+                            )
+                        })
+                        .inner;
+                    if intent.is_some() {
+                        return intent;
                     }
                 }
                 ui.heading("Your priority");
@@ -2359,9 +2391,17 @@ impl Form {
                         .map(|id| ResolutionChoice::Discard { card: Some(id) })
                 }
             }
-            ResolutionPrompt::Surveil { cards, .. } => {
+            ResolutionPrompt::Surveil {
+                cards, recoverable, ..
+            } => {
                 ui.heading("Surveil");
                 ui.label("Select cards for your graveyard.");
+                for id in recoverable {
+                    ui.label(format!(
+                        "{} goes to your hand if put into your graveyard this way.",
+                        name(names, *id)
+                    ));
+                }
                 let ids: Vec<_> = cards.iter().map(|c| c.id).collect();
                 select(ui, &mut self.selected, &ids, names);
                 let remaining: Vec<_> = ids

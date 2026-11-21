@@ -172,6 +172,13 @@ impl Source {
                         qualities: last_known.qualities.clone(),
                         is_ability: true,
                     }
+                } else if s.emblems.iter().any(|emblem| emblem.object == *source) {
+                    Self {
+                        controller: spell.controller,
+                        object: None,
+                        qualities: SourceQualities::default(),
+                        is_ability: true,
+                    }
                 } else {
                     Self {
                         is_ability: true,

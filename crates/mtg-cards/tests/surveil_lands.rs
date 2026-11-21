@@ -96,7 +96,7 @@ fn surveil_is_private_optional_and_rejects_bad_partitions_atomically() {
                 .iter()
                 .any(|o| o.card == "Lightning Bolt")
         );
-        let ResolutionPrompt::Surveil { actor, cards } =
+        let ResolutionPrompt::Surveil { actor, cards, .. } =
             game.resolution_prompt(A).unwrap().unwrap()
         else {
             panic!()
