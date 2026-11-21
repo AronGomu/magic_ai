@@ -1,0 +1,260 @@
+{
+  "base_commit": "189766bb4f882ecc91c1328a4afffb2e9b0e25c0",
+  "evidence_sha256": {
+    "comparison.json": "81edb9f136ed2a4bd5d52dee9548a420ecbb397c824efe3e7242dfca18e81c53",
+    "identity-a01.json": "37412fa72e36a48cb78cecd95fcf7a6e5749b4278c4f7960368551cb9eedfc20",
+    "raw.tar.gz": "3918b780eda0d0e56bb825978cb889d68fec4f113466ee523d2b4f9f56ffd022"
+  },
+  "implementation_commit": "a9a8bd587b260bf5da7a3c5e05cefa894f563ff3",
+  "implementation_tree": "5f89ec1151ab408600580d049072d93cfdb557f8",
+  "native": {
+    "forge": {
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "passed": 10,
+      "raw_directory": "forge-retry",
+      "reports": {
+        "forge.ai.MagicAiFlusterstormTest": {
+          "report": "TEST-forge.ai.MagicAiFlusterstormTest.xml",
+          "sha256": "947e709a5c1bdcf38705388d7d9b106d0e61fe7cd8da7186a63bcec80f28f9f4",
+          "tests": 10
+        }
+      },
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "selectors": "MagicAiFlusterstormTest",
+      "sha256_files": {
+        "adapter.log": "cec42be07bccaab1c1d9d2d237a10386c2ca4bdb3c00e7596b2193582783cb22",
+        "build-lock.log": "3f6bc0e57941c8d10000119f7b382c7645e42a3aff42a437537d70fb32db519a",
+        "originals.log": "694440ef0428fce8e0a44f79c3a2b243f9f61d128689512f9c8f2fd42604b2a0",
+        "sources-check.log": "4d549ed057eb1527ebef183cfadfd6d3d7268e7ed59419719fa5ac9f38181156",
+        "sources.sha256": "110923f4ed895c2fe581d849e9873918fe77d5e108352804d344d5e3468fea5e"
+      }
+    },
+    "xmage": {
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "passed": 20,
+      "raw_directory": "xmage-retry",
+      "reports": {
+        "org.mage.test.cards.abilities.keywords.StormTest": {
+          "report": "TEST-org.mage.test.cards.abilities.keywords.StormTest.xml",
+          "sha256": "cb62555004e5fef11bda49f763e07fab01406a3f498fd873fcdf5848d98c6296",
+          "tests": 9
+        },
+        "org.mage.test.cards.single.cmd.FlusterstormTest": {
+          "report": "TEST-org.mage.test.cards.single.cmd.FlusterstormTest.xml",
+          "sha256": "a4a65aef8258431e2bb440947ff1f3b1680694610f5cfb412d3b7f0daddccdf3",
+          "tests": 1
+        },
+        "org.mage.test.magicai.MagicAiFlusterstormTest": {
+          "report": "TEST-org.mage.test.magicai.MagicAiFlusterstormTest.xml",
+          "sha256": "90de8fe5b9f52e96a7fda0e419d8563e9b9a28dfb8c4723fa6655c7e6337b951",
+          "tests": 10
+        }
+      },
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "selectors": "MagicAiFlusterstormTest,FlusterstormTest,StormTest",
+      "sha256_files": {
+        "adapter.log": "9dc6d2bc4ee4838c53677e63c193a44b8a12329c0611c01927983bc478b25bf3",
+        "build-lock.log": "310dd630ca1d02363d46c42b32f7f05f6939a02baedd0c45896defdbba559a51",
+        "originals.log": "72d24a2745db2c05f560d39fdf5308eb5451696de59cdbdf27b9e49a8cbf310b",
+        "sources-check.log": "f777068d3e9516a3f30f93cf722c18c60ba3547de4176e38498a0430b9d4cb0a",
+        "sources.sha256": "113aee14be8d367939a527165fc01a786ec53b3860e24eba0c7e0f1c9983660c"
+      }
+    }
+  },
+  "native_projection_comparison": {
+    "agreement": 20,
+    "possible": 20,
+    "unresolved": []
+  },
+  "oracle_id": "86bf58f2-7f25-4e10-b797-25e0e8e67769",
+  "qualification_granted": false,
+  "regressions": {
+    "a01_generated_block_sha256": "22beb68a51a914e08ba6c6fb0e631ceedeae76e97c81cb6d8d48f791639a8988",
+    "clippy": "cargo clippy --locked --offline -j 2 --workspace --exclude mtg-desktop --all-targets -- -D warnings",
+    "desktop_forms": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-desktop --features gui-tests --test decision_forms",
+      "passed": 29
+    },
+    "format": "cargo fmt --all --check",
+    "frozen_pool_verified": true,
+    "generated_c03_files_verified": 846,
+    "historical_runtime_inputs_verified": 94,
+    "python_passed": 35,
+    "runner_focused": {
+      "m02_session_full_match": "stopped while in progress",
+      "passed": 32,
+      "suites": [
+        "decision_contract",
+        "m07_workflows",
+        "m08_watchers",
+        "m09_stack_copy",
+        "m09_ability_copy",
+        "m09_card_copy",
+        "q02_cutter",
+        "replicate"
+      ],
+      "test_threads": 2
+    },
+    "workspace_attempt": {
+      "command": "cargo test --workspace --exclude mtg-desktop --locked --offline -j 2 --no-fail-fast",
+      "completed_target_passes": 850,
+      "exit": 143,
+      "stopped_during": "featured_development_session_checks_human_modal_queries_against_bot_replay"
+    }
+  },
+  "retained_attempts": {
+    "forge/adapter.log": "Adapter compiled after moving it to Forge’s package for the copy-target test seam.",
+    "xmage/adapter.log": "Two retargeting runs lacked the scripted printed-cost selection for Daze. The final run supplies that choice."
+  },
+  "rust": {
+    "checkpoints": 210,
+    "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib flusterstorm",
+    "paired_projections": 10,
+    "recordings": {
+      "copy-and-original-paid-One.json": {
+        "checkpoints": 15,
+        "content_hash": "00b4e2c84a5bf7f3876b453e399edfaa34d96b7b7714ae6220fda31b969cc46c",
+        "engine_source_hash": "cef59cab4b1771c24830f15c0439e9e0a3f9b9dddd4de2c7ae6cc637d6544c2b",
+        "schema": 60,
+        "sha256": "e03feeb4bb26deeed2afc1ad51d12aaafe8cd27af09344306176c9a6cf3db280"
+      },
+      "copy-and-original-paid-Two.json": {
+        "checkpoints": 15,
+        "content_hash": "00b4e2c84a5bf7f3876b453e399edfaa34d96b7b7714ae6220fda31b969cc46c",
+        "engine_source_hash": "cef59cab4b1771c24830f15c0439e9e0a3f9b9dddd4de2c7ae6cc637d6544c2b",
+        "schema": 60,
+        "sha256": "0c8abd70f36562505799940337c7c231e45bff08c406d3e5d4829140dd05a57e"
+      },
+      "copy-paid-original-declined-One.json": {
+        "checkpoints": 13,
+        "content_hash": "00b4e2c84a5bf7f3876b453e399edfaa34d96b7b7714ae6220fda31b969cc46c",
+        "engine_source_hash": "cef59cab4b1771c24830f15c0439e9e0a3f9b9dddd4de2c7ae6cc637d6544c2b",
+        "schema": 60,
+        "sha256": "99e15cb7b551e9ec1d7700d697164eafe8ddb06dedb2a883fa198a50e0c3bcd2"
+      },
+      "copy-paid-original-declined-Two.json": {
+        "checkpoints": 13,
+        "content_hash": "00b4e2c84a5bf7f3876b453e399edfaa34d96b7b7714ae6220fda31b969cc46c",
+        "engine_source_hash": "cef59cab4b1771c24830f15c0439e9e0a3f9b9dddd4de2c7ae6cc637d6544c2b",
+        "schema": 60,
+        "sha256": "10eae5a66df8a4532dc861587bc3ac1d193de45eb06d3ad55dc07221116af371"
+      },
+      "independent-retarget-One.json": {
+        "checkpoints": 17,
+        "content_hash": "00b4e2c84a5bf7f3876b453e399edfaa34d96b7b7714ae6220fda31b969cc46c",
+        "engine_source_hash": "cef59cab4b1771c24830f15c0439e9e0a3f9b9dddd4de2c7ae6cc637d6544c2b",
+        "schema": 60,
+        "sha256": "11a26145ce78ece915ff6f008ee5e22fd5714869305a615670d807e367d49ad9"
+      },
+      "independent-retarget-Two.json": {
+        "checkpoints": 17,
+        "content_hash": "00b4e2c84a5bf7f3876b453e399edfaa34d96b7b7714ae6220fda31b969cc46c",
+        "engine_source_hash": "cef59cab4b1771c24830f15c0439e9e0a3f9b9dddd4de2c7ae6cc637d6544c2b",
+        "schema": 60,
+        "sha256": "d514caf49ed9d4ea1344f65864df67be64c426ec1b3fab6d8260a1e77f96b08f"
+      },
+      "later-cast-One.json": {
+        "checkpoints": 23,
+        "content_hash": "00b4e2c84a5bf7f3876b453e399edfaa34d96b7b7714ae6220fda31b969cc46c",
+        "engine_source_hash": "cef59cab4b1771c24830f15c0439e9e0a3f9b9dddd4de2c7ae6cc637d6544c2b",
+        "schema": 60,
+        "sha256": "3ebb585411db70c61dae9d63057509c4fe14498008fe051ab7dc76c0ef37918a"
+      },
+      "later-cast-Two.json": {
+        "checkpoints": 23,
+        "content_hash": "00b4e2c84a5bf7f3876b453e399edfaa34d96b7b7714ae6220fda31b969cc46c",
+        "engine_source_hash": "cef59cab4b1771c24830f15c0439e9e0a3f9b9dddd4de2c7ae6cc637d6544c2b",
+        "schema": 60,
+        "sha256": "2f3a01d7a392dfc27b48fc8d34bb18cb0604b4bb456973dd9839e3eb0947e1e5"
+      },
+      "original-countered-One.json": {
+        "checkpoints": 14,
+        "content_hash": "00b4e2c84a5bf7f3876b453e399edfaa34d96b7b7714ae6220fda31b969cc46c",
+        "engine_source_hash": "cef59cab4b1771c24830f15c0439e9e0a3f9b9dddd4de2c7ae6cc637d6544c2b",
+        "schema": 60,
+        "sha256": "97191c15c85a3ba9566534e7c89742849d1d49d380422673762d34525a02fa1d"
+      },
+      "original-countered-Two.json": {
+        "checkpoints": 14,
+        "content_hash": "00b4e2c84a5bf7f3876b453e399edfaa34d96b7b7714ae6220fda31b969cc46c",
+        "engine_source_hash": "cef59cab4b1771c24830f15c0439e9e0a3f9b9dddd4de2c7ae6cc637d6544c2b",
+        "schema": 60,
+        "sha256": "766d9a0bd88d9e73f6398b9af54fd9f0195c9f99f93d8fcf260672efd5a8f30d"
+      },
+      "testThatFlusterstormGoesToGraveyard-One.json": {
+        "checkpoints": 12,
+        "content_hash": "84acd4cb056551b29f371085dee2e9bf2f94fbb8fd8d97a69884c0070fec06b9",
+        "engine_source_hash": "cef59cab4b1771c24830f15c0439e9e0a3f9b9dddd4de2c7ae6cc637d6544c2b",
+        "schema": 60,
+        "sha256": "382dd353e9fdb6172b5d9b71113a3499b8846e7608751a2b70626a3bceb76828"
+      },
+      "testThatFlusterstormGoesToGraveyard-Two.json": {
+        "checkpoints": 12,
+        "content_hash": "84acd4cb056551b29f371085dee2e9bf2f94fbb8fd8d97a69884c0070fec06b9",
+        "engine_source_hash": "cef59cab4b1771c24830f15c0439e9e0a3f9b9dddd4de2c7ae6cc637d6544c2b",
+        "schema": 60,
+        "sha256": "94a1dcda37f8f4e47a72ffb58f532fc9889a4d11a0dac3c36539aa49824ddc38"
+      },
+      "trigger-countered-One.json": {
+        "checkpoints": 11,
+        "content_hash": "00b4e2c84a5bf7f3876b453e399edfaa34d96b7b7714ae6220fda31b969cc46c",
+        "engine_source_hash": "cef59cab4b1771c24830f15c0439e9e0a3f9b9dddd4de2c7ae6cc637d6544c2b",
+        "schema": 60,
+        "sha256": "5ef11a8ca44923cb928d83121d50ca36150581f49bbadebb72c314f492f0026a"
+      },
+      "trigger-countered-Two.json": {
+        "checkpoints": 11,
+        "content_hash": "00b4e2c84a5bf7f3876b453e399edfaa34d96b7b7714ae6220fda31b969cc46c",
+        "engine_source_hash": "cef59cab4b1771c24830f15c0439e9e0a3f9b9dddd4de2c7ae6cc637d6544c2b",
+        "schema": 60,
+        "sha256": "f6e6ae321e03281897755f05ca1971664826dd4c8b2b4af4d1f4dda836e9e04a"
+      }
+    },
+    "repeat_byte_identical": true,
+    "rules_cli_verified": 12,
+    "session_replay_verified": 14
+  },
+  "source_files_sha256": {
+    "crates/mtg-cards/src/interaction_family.rs": "f36c7d5c645df9e7f381f9fb3399dbb078707c1303aca1dc3e91cfc664eeb2bd",
+    "crates/mtg-cards/tests/family_registration.rs": "2c3c0e25b39db896f5ad05dbd3e552eb56106974141cd9cb5f6208daed7e0c4f",
+    "crates/mtg-core/src/game.rs": "09fbc3cf0b83f92e1077210e0d74eb9c74878bb6ba5e64ff73e6c33d50c07c32",
+    "crates/mtg-core/src/game/card_copy.rs": "9d6b9b4dbb3ba5aeeb8414d382592240e789b325c75d0ad18fd193dbd32259c2",
+    "crates/mtg-core/src/game/casting.rs": "990536c5c846b843d081359d3c32b815c089e7aba2517e1c8338bcb0e3e38237",
+    "crates/mtg-core/src/game/characteristics.rs": "c714b5e5c4326e6a52790140ca63bd40651368de14bde9e318051e203ba645c1",
+    "crates/mtg-core/src/game/opening.rs": "2a0370a4448207404a760200b4851e0b5e175279a8aa3825231d43884f67fe51",
+    "crates/mtg-core/src/game/replicate.rs": "f980577ea0df3933e32d583f1790b6ebdb6fc65ae7738803a73a7e50002a8b72",
+    "crates/mtg-core/src/game/resolution.rs": "b288d21dba6f8294c9e56ce73e46560fef3428a030332884fe5daf1b2ede830a",
+    "crates/mtg-core/src/game/triggers.rs": "c4cbccb835549b55bcac5b27fa7aeebcf116db0531c4e4a573380a142259e7cb",
+    "crates/mtg-policy/src/controlled.rs": "a5c5505ed3e5eb3c965628df2772c9ed7365c474c29aa23c667da3a1d4ef1d32",
+    "crates/mtg-runner/src/session/flusterstorm_tests.rs": "74700176ee0731033ffbc0582d82c4e28a6b11fbf5e2c570601480e093c0146c",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "9c2f2a6f5f1fe13a12c5a077e8f00032ab692b42a016f4f6172f0dd90e165d2b",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "50edf036529859700cfddc72533027140f1ef1d3c03f070375a8ce86b48982eb",
+    "fixtures/flusterstorm/windows.json": "c4fbef6eedfbaae05594bcc3a85b582980a123dbc3c925a3d47d424305543a3c",
+    "tools/flusterstorm/audit.py": "c84e82ac4e69bcb812642e2787cb4d76fd7847fd97093dd34cc7583758eb7293",
+    "tools/flusterstorm/forge/MagicAiFlusterstormTest.java": "2de66ba631cea8acfb88979fb5dc49cfa303a4dc07474eed2819cdc120f6f280",
+    "tools/flusterstorm/run-native.sh": "e111e08af212caf8cc6894516c96e941e01c61eb94a029f018d4017099416fef",
+    "tools/flusterstorm/xmage/MagicAiFlusterstormTest.java": "edc0c4db2b6c4d13b2c932c92710ed80f97a49d0abc79ef1475f45a8dd5c0692",
+    "tools/test_coverage_index.py": "abb01177795e08366ffd6eaf487be36a790e12f1658a66b64130d30d68adf08b"
+  },
+  "validated_at_utc": "2026-11-21T17:15:53+00:00",
+  "validation_environment": {
+    "build_lock": "git-common-dir/magic-ai-serial-build.lock",
+    "cargo_profile": {
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0"
+    },
+    "desktop_input": "application-local AccessKit events in egui_kittest",
+    "headless": true,
+    "native_input": "scripted player decisions inside headless JVMs",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "unset_endpoints": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ]
+  }
+}
