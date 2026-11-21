@@ -281,6 +281,8 @@ pub enum StaticAbility {
         max: u16,
     },
     IncreaseNoncreatureSpellCost(u16),
+    /// Replace two or more mana from a land tapped for mana with one colorless mana.
+    ReplaceMultipleLandManaWithColorless,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum EntryTrigger {

@@ -8,6 +8,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Brazen Borrower",
         "Chain Lightning",
         "Counterbalance",
+        "Damping Sphere",
         "Delver of Secrets",
         "Insectile Aberration",
         "Tormod's Crypt",

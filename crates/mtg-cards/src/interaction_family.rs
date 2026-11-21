@@ -11,6 +11,26 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
     FAMILY.get_or_init(|| {
         let mut defs = Definitions::default();
         defs.insert(
+            "Damping Sphere".into(),
+            Definition::Artifact {
+                cost: ManaCost {
+                    generic: 2,
+                    ..Default::default()
+                },
+                mana_ability: None,
+                enter_triggers: vec![],
+                static_abilities: [
+                    StaticAbility::ReplaceMultipleLandManaWithColorless,
+                    StaticAbility::ModifySpellCost {
+                        player: SpellCostPlayer::Any,
+                        change: GenericCostChange::IncreasePerPriorSpell(1),
+                    },
+                ]
+                .into(),
+                ability: None,
+            },
+        );
+        defs.insert(
             "Counterbalance".into(),
             Definition::Enchantment {
                 cost: ManaCost {
