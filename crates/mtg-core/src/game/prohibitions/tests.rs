@@ -106,10 +106,17 @@ fn cast_ban_reads_both_exact_origins_and_current_battlefield_sources() {
             Zone::Library,
         ] {
             let g = game(&defs, owner.opponent(), &[(CAGE, owner, zone)]);
-            for origin in [Zone::Graveyard, Zone::Library, Zone::Exile, Zone::Hand] {
+            for (origin, banned) in [
+                (Zone::Graveyard, true),
+                (Zone::Library, true),
+                (Zone::Exile, false),
+                (Zone::Hand, false),
+                (Zone::Battlefield, false),
+                (Zone::Stack, false),
+            ] {
                 assert_eq!(
                     check_cast(&defs, &g.snapshot, origin),
-                    if zone == Zone::Battlefield && restricted_origin(origin) {
+                    if zone == Zone::Battlefield && banned {
                         Err(Error::IllegalObject)
                     } else {
                         Ok(())
