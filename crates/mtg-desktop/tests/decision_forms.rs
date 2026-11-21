@@ -273,6 +273,153 @@ fn borrower_form_labels_and_funds_the_targeted_adventure_in_both_seats() {
 }
 
 #[test]
+fn pithing_needle_cast_and_name_forms_keep_the_named_mana_ability() {
+    use mtg_runner::session::Query;
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        let setup = Setup {
+            active: actor,
+            life: [20; 2],
+            objects: [
+                ("Pithing Needle", actor, Zone::Hand),
+                ("Forest", actor, Zone::Battlefield),
+                ("Karakas", actor, Zone::Battlefield),
+                ("Tamiyo, Inquisitive Student", opponent, Zone::Battlefield),
+            ]
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .into(),
+        };
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        let frame = Frame {
+            revision: 0,
+            status: Status::Decision {
+                actor,
+                control: Control::Human,
+            },
+            match_view: session.observe(actor).unwrap().match_view,
+            game: Some(game.observe(actor)),
+            prompt: None,
+        };
+        let mut h = Harness::builder()
+            .with_size([600.0, 900.0])
+            .with_context_setup(configure)
+            .build_ui_state(
+                |ui, (s, funding): &mut (FormState, Option<(Action, Vec<ManaUse>)>)| {
+                    let intent = match (&s.prompt, funding) {
+                        (Prompt::ManaPayment(prompt), Some((action, uses))) => {
+                            s.form.show_payment(ui, &s.frame, prompt, action, uses)
+                        }
+                        _ => s.form.show_staged(ui, &s.frame, &s.prompt),
+                    };
+                    if intent.is_some() {
+                        s.output = intent;
+                    }
+                },
+                (
+                    FormState {
+                        form: Form::default(),
+                        frame,
+                        prompt: Prompt::Priority(
+                            game.priority_prompt_for_payment(actor, true).unwrap(),
+                        ),
+                        output: None,
+                    },
+                    None,
+                ),
+            );
+        h.run();
+        h.get_by_role_and_label(Role::Button, "Activate: Karakas");
+        h.get_by_role_and_label(Role::Button, "Cast: Pithing Needle")
+            .click_accesskit();
+        h.run();
+        let Some(Intent::Query(Query::SpellCast(card))) = h.state_mut().0.output.take() else {
+            panic!("expected Pithing Needle cast form");
+        };
+        h.state_mut().0.prompt = Prompt::SpellCast(
+            game.spell_cast_prompt_for_payment(actor, card, true)
+                .unwrap(),
+        );
+        h.run();
+        let before = game.snapshot().clone();
+        for label in ["Cast spell", "Forest (#2): Add Green"] {
+            h.get_by_role_and_label(Role::Button, label)
+                .click_accesskit();
+            h.run();
+            let (s, funding) = h.state_mut();
+            let Some(Intent::Query(Query::ManaPayment { action, abilities })) = s.output.take()
+            else {
+                panic!("expected a funding query from {label}");
+            };
+            s.prompt = Prompt::ManaPayment(
+                game.mana_payment_prompt(actor, &action, &abilities)
+                    .unwrap(),
+            );
+            *funding = Some((*action, abilities));
+            s.form.reset_payment();
+            h.run();
+        }
+        assert_eq!(game.snapshot(), &before);
+        h.get_by_role_and_label(Role::Button, "Confirm payment")
+            .click_accesskit();
+        h.run();
+        let Some(Intent::Submit(Response::Game(action))) = h.state_mut().0.output.take() else {
+            panic!("expected funded Pithing Needle");
+        };
+        game.act(actor, &action).unwrap();
+        game.act(actor, &Action::Pass).unwrap();
+        game.act(opponent, &Action::Pass).unwrap();
+        assert!(game.resolution_prompt(opponent).is_err());
+        let s = &mut h.state_mut().0;
+        s.frame.revision += 1;
+        s.frame.game = Some(game.observe(actor));
+        s.prompt = Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap());
+        h.run();
+        h.get_by_role_and_label(Role::TextInput, "Card name")
+            .focus();
+        h.run();
+        h.get_by_role_and_label(Role::TextInput, "Card name")
+            .type_text("Karakas");
+        h.run();
+        h.get_by_role_and_label(Role::Button, "Confirm choice")
+            .click_accesskit();
+        h.run();
+        let Some(Intent::Submit(Response::Game(action))) = h.state_mut().0.output.take() else {
+            panic!("expected a submitted card name");
+        };
+        assert_eq!(
+            action,
+            Action::Resolve {
+                choice: ResolutionChoice::NameCard {
+                    name: "Karakas".into()
+                }
+            }
+        );
+        game.act(actor, &action).unwrap();
+        let s = &mut h.state_mut().0;
+        s.frame.revision += 1;
+        s.frame.game = Some(game.observe(actor));
+        s.prompt = Prompt::Priority(game.priority_prompt_for_payment(actor, true).unwrap());
+        h.run();
+        h.get_by_role_and_label(Role::Button, "Mana: Karakas");
+        assert!(
+            h.query_by_role_and_label(Role::Button, "Activate: Karakas")
+                .is_none()
+        );
+    }
+}
+
+#[test]
 fn chain_lightning_payment_and_optional_copy_forms_route_to_the_payer() {
     use mtg_runner::session::Query;
 

@@ -62,7 +62,7 @@ fn validate<'a>(
     if s.loyalty_used.contains(&source) {
         return Err(Error::Timing);
     }
-    named::require_nonmana_activation(defs, s, source)?;
+    prohibitions::check_nonmana_activation(defs, s, source)?;
     let a = defs
         .loyalty_abilities(&o.card)
         .get(index)

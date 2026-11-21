@@ -44,7 +44,7 @@ fn ability<'a>(
     }
     let card = hand_source(s, actor, source)?;
     let ability = defs.channel_ability(card).ok_or(Error::IllegalObject)?;
-    named::require_nonmana_activation(defs, s, source)?;
+    prohibitions::check_nonmana_activation(defs, s, source)?;
     Ok(ability)
 }
 

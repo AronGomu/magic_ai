@@ -180,7 +180,7 @@ fn tap_ability<'a>(
     let Definition::UtilityLand { tap_ability, .. } = &defs[&s.state.objects[&source].card] else {
         return Err(Error::IllegalObject);
     };
-    named::require_nonmana_activation(defs, s, source)?;
+    prohibitions::check_nonmana_activation(defs, s, source)?;
     Ok(tap_ability)
 }
 
@@ -237,7 +237,7 @@ fn activation_effect<'a>(
     let Definition::ActivatedLand { effect, .. } = &defs[&object.card] else {
         return Err(Error::IllegalObject);
     };
-    named::require_nonmana_activation(defs, s, source)?;
+    prohibitions::check_nonmana_activation(defs, s, source)?;
     Ok(effect)
 }
 
@@ -304,7 +304,7 @@ pub(super) fn fetch_types<'a>(
     let Definition::FetchLand { types } = &defs[&object.card] else {
         return Err(Error::IllegalObject);
     };
-    named::require_nonmana_activation(defs, s, source)?;
+    prohibitions::check_nonmana_activation(defs, s, source)?;
     if !life::can_pay(defs, s, actor, 1) {
         return Err(Error::Payment);
     }

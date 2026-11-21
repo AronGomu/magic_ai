@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 140)
+        self.assertEqual(report['counts']['turn_definitions'], 141)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '5fa8e6c19999427bcff6fa4260d2cdd8eacda9004dcefd16c39fd81e70823125')
+                         'a20f36caf64b6d7aed32bcc6d5698a71741adbf412b7e4b27750ca6b2cc99dcb')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family'):
@@ -44,6 +44,10 @@ class CoverageIndexTests(unittest.TestCase):
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        needle = cards['Pithing Needle']
+        self.assertTrue(needle['definition_registered'])
+        self.assertEqual(needle['oracle_id'], 'a188fe7e-68de-4c7c-806c-bfe8fc7b44bf')
+        self.assertFalse(needle['whole_card_or_deck_certified'])
         chain = cards['Chain Lightning']
         self.assertTrue(chain['definition_registered'])
         self.assertEqual(chain['oracle_id'], '8785f42f-87b9-4a0a-89ce-ea423649ba9c')

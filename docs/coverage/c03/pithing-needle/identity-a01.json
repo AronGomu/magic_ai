@@ -1,0 +1,235 @@
+{
+  "affected_variant_gap_changes": {
+    "1 to 0": 5,
+    "12 to 11": 3,
+    "14 to 13": 2,
+    "15 to 14": 1,
+    "16 to 15": 2,
+    "19 to 18": 11,
+    "2 to 1": 1,
+    "20 to 19": 5,
+    "21 to 20": 6,
+    "22 to 21": 8,
+    "23 to 22": 14,
+    "24 to 23": 43,
+    "25 to 24": 57,
+    "26 to 25": 61,
+    "27 to 26": 41,
+    "28 to 27": 24,
+    "29 to 28": 8,
+    "3 to 2": 1,
+    "30 to 29": 4,
+    "57 to 56": 1,
+    "9 to 8": 1
+  },
+  "affected_variants_by_zone": {
+    "main": 211,
+    "sideboard": 106
+  },
+  "base_commit": "ca0db981db2dda6f28767c54caf0064639836c3d",
+  "definition_complete_variants_before_after": [
+    97,
+    102
+  ],
+  "faces": [
+    {
+      "cmc": 1.0,
+      "color_identity": [],
+      "colors": [],
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}",
+      "name": "Pithing Needle",
+      "oracle_text": "As this artifact enters, choose a card name.\nActivated abilities of sources with the chosen name can't be activated unless they're mana abilities.",
+      "type_line": "Artifact"
+    }
+  ],
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/interaction_family.rs": "0d312bbb3fd7551214e642b9e7e4f8c5b318be18e4d3c552143f15b330036187",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b"
+  },
+  "name": "Pithing Needle",
+  "oracle_id": "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf",
+  "oracle_object_hash": "15807f6998f39322474e944ef28088f2c167da02e691d277b40bd19bcf18a0a2",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "15807f6998f39322474e944ef28088f2c167da02e691d277b40bd19bcf18a0a2",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/776899f8-e977-42b7-8b54-6f726a349e3c"
+  },
+  "paragraphs": [
+    {
+      "face": 0,
+      "oracle_text": "Activated abilities of sources with the chosen name can't be activated unless they're mana abilities.",
+      "paragraph_id": "b1b5409831376c6b476cbeabb4325eab0fe493ac950b7bf8eb85f53f1826f191"
+    },
+    {
+      "face": 0,
+      "oracle_text": "As this artifact enters, choose a card name.",
+      "paragraph_id": "8031acc5e231f3ee5ca82486b8c49062700656c5841288b11c7d700cdcc29b59"
+    }
+  ],
+  "qualification_granted": false,
+  "selected_definitions_before_after": [
+    98,
+    99
+  ],
+  "selected_identities": 745,
+  "sole_gap_variants": {
+    "0eeba46056a1659059cdfebcbeaf8dcbf0fbf4004f86fcf4e97890a2d4bddf31": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "61300709d994b752f4ce96486812f2218991ba13e18a46f66796b4c4ba92ff88": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "9d945ff51dfb37d51ac3c1cd3d0f6fc17943385b69b82e811625d22fa9164cbc": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "f848021e733422e23fb20a1d85fd3ecd02eac5357032b827b3e79956f6a646d4": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    },
+    "fc5560f7bc08e9860664607abe6140284c4c51e88f0f30618b98c3d1a345c710": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after_registration": [],
+      "missing_at_base": [
+        "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf"
+      ],
+      "play_accepted": false,
+      "play_errors": [
+        "unsupported_or_unqualified",
+        "whole_card_and_deck_qualification_pending_A01"
+      ],
+      "scope_accepted": true
+    }
+  },
+  "variant_counts_by_missing_identities_before_after": [
+    {
+      "0": 97,
+      "1": 24,
+      "2": 6,
+      "3": 2,
+      "4": 2,
+      "5": 2,
+      "6": 15,
+      "7": 76,
+      "8": 85,
+      "9": 87,
+      "10": 75,
+      "11": 79,
+      "12": 86,
+      "13": 94,
+      "14": 106,
+      "15": 102,
+      "16": 72,
+      "17": 59,
+      "18": 18,
+      "19": 35,
+      "20": 27,
+      "21": 26,
+      "22": 23,
+      "23": 52,
+      "24": 93,
+      "25": 89,
+      "26": 75,
+      "27": 49,
+      "28": 25,
+      "29": 8,
+      "30": 4,
+      "31": 1,
+      "57": 1
+    },
+    {
+      "0": 102,
+      "1": 20,
+      "2": 6,
+      "3": 1,
+      "4": 2,
+      "5": 2,
+      "6": 15,
+      "7": 76,
+      "8": 86,
+      "9": 86,
+      "10": 75,
+      "11": 82,
+      "12": 83,
+      "13": 96,
+      "14": 105,
+      "15": 103,
+      "16": 70,
+      "17": 59,
+      "18": 29,
+      "19": 29,
+      "20": 28,
+      "21": 28,
+      "22": 29,
+      "23": 81,
+      "24": 107,
+      "25": 93,
+      "26": 55,
+      "27": 32,
+      "28": 9,
+      "29": 4,
+      "31": 1,
+      "56": 1
+    }
+  ]
+}

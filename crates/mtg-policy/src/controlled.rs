@@ -5,7 +5,7 @@ use crate::{
     opening::{LandCountPolicy, OpeningPolicy},
     rules::{DamagePolicy, RulesPolicy, first_alternative_payment, payment},
 };
-use mtg_core::{ObjectId, game::*};
+use mtg_core::{ObjectId, PublicObject, game::*};
 
 /// The host obtains the next requested prompt from the authoritative engine.
 /// No Game, Snapshot, library order or random tape enters this interface.
@@ -594,7 +594,7 @@ impl ControlledPolicy {
             budget.spend(1 + view.named_card_restrictions.len() as u64)?;
             if source.controller != actor
                 || source.zone != mtg_core::Zone::Battlefield
-                || nonmana_activation_restricted(&source.card, &view.named_card_restrictions)
+                || named_activation_restricted(view, source)
             {
                 continue;
             }
@@ -638,12 +638,7 @@ impl ControlledPolicy {
             .public_objects
             .iter()
             .filter(|o| o.zone == mtg_core::Zone::Battlefield && o.controller == actor)
-            .filter(|o| {
-                !mtg_core::game::nonmana_activation_restricted(
-                    &o.card,
-                    &view.named_card_restrictions,
-                )
-            })
+            .filter(|o| !named_activation_restricted(view, o))
             .find_map(|o| {
                 self.class_costs
                     .get(&o.card)
@@ -688,12 +683,7 @@ impl ControlledPolicy {
                     && o.zone == mtg_core::Zone::Battlefield
                     && o.attached_to.is_none()
             })
-            .filter(|o| {
-                !mtg_core::game::nonmana_activation_restricted(
-                    &o.card,
-                    &view.named_card_restrictions,
-                )
-            })
+            .filter(|o| !named_activation_restricted(view, o))
             .filter_map(|o| self.attachment_costs.get(&o.card))
             .find_map(|(recipient, cost)| match recipient {
                 CardType::Land if has_land => Some(cost),
@@ -1975,6 +1965,14 @@ impl ControlledPolicy {
         };
         Ok(Choice::Action(action))
     }
+}
+
+fn named_activation_restricted(view: &View, source: &PublicObject) -> bool {
+    let name = view
+        .characteristics
+        .get(&source.id)
+        .map_or(source.card.as_str(), |current| current.name.as_str());
+    nonmana_activation_restricted(name, &view.named_card_restrictions)
 }
 
 fn useful_split_half<'a>(

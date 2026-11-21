@@ -35,6 +35,26 @@ pub(super) fn check_activation(
     Ok(current)
 }
 
+pub(super) fn check_nonmana_activation(
+    defs: &Definitions,
+    s: &Snapshot,
+    source: ObjectId,
+) -> Result<(), Error> {
+    let object = s.state.objects.get(&source).ok_or(Error::Object)?;
+    let current = check_activation(defs, s, object)?;
+    let name = current
+        .as_ref()
+        .map_or(s.state.faces(object).effective, |value| &value.name);
+    if current
+        .as_ref()
+        .is_some_and(|value| !value.abilities.contains("printed"))
+        || named::blocks_nonmana_activation(defs, s, name)
+    {
+        return Err(Error::IllegalObject);
+    }
+    Ok(())
+}
+
 pub(super) fn blocks_creature_entry(
     defs: &Definitions,
     s: &Snapshot,

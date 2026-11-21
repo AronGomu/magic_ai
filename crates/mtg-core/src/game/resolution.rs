@@ -1531,7 +1531,8 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 if !matches!(spell.kind, SpellKind::Creature | SpellKind::Permanent) {
                     return Err(Error::IllegalObject);
                 }
-                if defs[&s.state.objects[&spell.object].card].chooses_card_name() {
+                let entry = entries::Entry::from_object(&s.state.objects[&spell.object]);
+                if entries::needs_name(defs, s, &entry)? {
                     Some(Pending::NameCard {
                         source: spell.object,
                     })

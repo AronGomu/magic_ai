@@ -38,6 +38,8 @@ mod negation_pitch_color;
 mod negation_windows;
 #[path = "null_rod_tests.rs"]
 mod null_rod;
+#[path = "pithing_needle_tests.rs"]
+mod pithing_needle;
 #[path = "preordain_tests.rs"]
 mod preordain;
 #[path = "prismari_charm_tests.rs"]
