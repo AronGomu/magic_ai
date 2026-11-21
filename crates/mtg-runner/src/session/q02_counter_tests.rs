@@ -28,6 +28,8 @@ mod negation_gates;
 mod negation_pitch_color;
 #[path = "q02_negation_windows.rs"]
 mod negation_windows;
+#[path = "pyroclasm_tests.rs"]
+mod pyroclasm;
 #[path = "q02_replicate_divided_tests.rs"]
 mod replicate_divided;
 #[path = "tormods_crypt_tests.rs"]

@@ -1,0 +1,28 @@
+[
+  {
+    "name": "mixed",
+    "caster_battlefield": ["Grizzly Bears", "Centaur Courser"],
+    "opponent_battlefield": ["Invisible Stalker", "Darksteel Myr", "Burrenton Forge-Tender", "Torpor Orb"]
+  },
+  {
+    "name": "simultaneous",
+    "caster_battlefield": ["Grizzly Bears"],
+    "opponent_battlefield": ["Zulaport Cutthroat", "Grizzly Bears"]
+  },
+  {
+    "name": "twincast",
+    "twincast": true,
+    "caster_battlefield": ["Craw Wurm"],
+    "opponent_battlefield": ["Grizzly Bears", "Darksteel Myr"]
+  },
+  {
+    "name": "empty",
+    "caster_battlefield": [],
+    "opponent_battlefield": []
+  },
+  {
+    "name": "exile",
+    "caster_battlefield": ["Grizzly Bears"],
+    "opponent_battlefield": ["Rest in Peace", "Grizzly Bears", "Craw Wurm"]
+  }
+]

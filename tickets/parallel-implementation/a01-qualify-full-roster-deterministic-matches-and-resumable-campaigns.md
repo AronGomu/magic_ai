@@ -86,6 +86,16 @@ all registry definitions at this checkpoint. Snow-source mana provenance,
 deck admission, and campaign qualification remain open.
 [Snow-Covered Island validation receipt](../../docs/coverage/c03/snow-covered-island/REPORT.md)
 
+The controlled registry includes Pyroclasm with ordinary staged payment,
+spell copying, and simultaneous creature damage in both seat orders.
+The source audit now finds definitions for 84 of 745 selected identities
+and complete main and sideboard definitions for 18 of 1,595 variants.
+One Izzet Delver variant gained its last definition. The other variant
+that lacked Pyroclasm and Volatile Stormdrake now lacks only Volatile
+Stormdrake. Five variants lack one definition. Independent whole-card
+review, deck admission, and campaign qualification remain open.
+[Pyroclasm validation receipt](../../docs/coverage/c03/pyroclasm/REPORT.md)
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 

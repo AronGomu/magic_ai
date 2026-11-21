@@ -52,6 +52,18 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Pyroclasm".into(),
+            Definition::Spell {
+                cost: ManaCost {
+                    generic: 1,
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                timing: SpellTiming::Sorcery,
+                instructions: vec![Instruction::DamageEachCreature { amount: 2 }],
+            },
+        );
+        defs.insert(
             "Time Walk".into(),
             Definition::Spell {
                 cost: ManaCost {

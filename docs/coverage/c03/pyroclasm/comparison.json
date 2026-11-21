@@ -1,0 +1,102 @@
+{
+  "empty-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "empty-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "exile-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "exile-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "mixed-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "mixed-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "simultaneous-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "simultaneous-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "twincast-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "twincast-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  }
+}

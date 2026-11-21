@@ -32,17 +32,22 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 121)
+        self.assertEqual(report['counts']['turn_definitions'], 122)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '80ad49ca1f2f048bdb5811b077cd68bb28978cba0dda2a188d99da83bdc58107')
+                         'c912de0a3cbc45ab3d9c6cd22287eaeb18f2dd2dc85a56729c5dff433249587a')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family'):
             self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        pyroclasm = cards['Pyroclasm']
+        self.assertTrue(pyroclasm['definition_registered'])
+        self.assertEqual(pyroclasm['oracle_id'], 'e4bcd4ea-e7cd-4471-8f3b-18bb51d3d70c')
+        self.assertEqual(pyroclasm['bulk_oracle_matches'], [pyroclasm['oracle_id']])
+        self.assertFalse(pyroclasm['whole_card_or_deck_certified'])
         for name, oracle_id in (('Snow-Covered Island', '5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0'),
                                 ('Snow-Covered Mountain', 'ca9f660b-e07d-4f42-a46e-abd0ca72510c')):
             snow = cards[name]
