@@ -146,6 +146,9 @@ impl TurnPolicy {
             return Err("resolution prompt does not match actor observation".into());
         }
         let choice = match prompt {
+            ResolutionPrompt::ChooseManaColor { .. } => {
+                ResolutionChoice::ChooseManaColor { color: Color::Blue }
+            }
             ResolutionPrompt::DiscardHand { cards, count, .. } => ResolutionChoice::DiscardCards {
                 cards: cards.iter().take(*count).map(|o| o.id).collect(),
             },

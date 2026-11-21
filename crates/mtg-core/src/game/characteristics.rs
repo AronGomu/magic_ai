@@ -235,6 +235,12 @@ impl Definition {
     pub fn card_types(&self) -> BTreeSet<CardType> {
         card_types(self)
     }
+    pub fn is_token(&self) -> bool {
+        matches!(
+            self,
+            Self::TokenCreature { .. } | Self::TokenArtifact { .. }
+        )
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -293,6 +299,8 @@ pub struct ConditionalCreatureEffect {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub struct CreatureAbilities {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub attack_triggers: Vec<TriggeredAbility>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub draw_watchers: Vec<DrawWatcher>,
     #[serde(default)]
     pub entry_watchers: Vec<EntryWatcher>,
@@ -311,13 +319,16 @@ pub struct CreatureAbilities {
 
 pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
     match def {
-        Definition::Planeswalker { .. } => [CardType::Planeswalker].into(),
+        Definition::Planeswalker { .. } | Definition::PlaneswalkerBackFace { .. } => {
+            [CardType::Planeswalker].into()
+        }
         Definition::NonSiegeBattle { .. } | Definition::Siege { .. } => [CardType::Battle].into(),
         Definition::Class { .. } | Definition::Aura { .. } | Definition::Enchantment { .. } => {
             [CardType::Enchantment].into()
         }
         Definition::Equipment { .. }
         | Definition::Fortification { .. }
+        | Definition::TokenArtifact { .. }
         | Definition::Artifact { .. } => [CardType::Artifact].into(),
         Definition::BasicLand { .. }
         | Definition::ManaLand { .. }
@@ -637,6 +648,7 @@ mod tests {
                     },
                     keywords: BTreeSet::new(),
                     abilities: CreatureAbilities {
+                        attack_triggers: vec![],
                         draw_watchers: vec![],
                         your_turn_exile_trigger: None,
                         entry_watchers: vec![],

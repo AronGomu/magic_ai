@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 127)
+        self.assertEqual(report['counts']['turn_definitions'], 130)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         'b620503aea2c64648164161d132c9e2a846a187fa1caecbc8081f5361d549af8')
+                         'a5dad118e95da035a33e7788f1336e07fea0fdfe367715d605e15c37ddc132e8')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family'):
             self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
@@ -72,6 +72,13 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertEqual(regent['oracle_id'], '7f993ac7-c2cd-413c-a106-2c051a77ebf6')
         self.assertEqual(regent['bulk_oracle_matches'], [regent['oracle_id']])
         self.assertFalse(regent['whole_card_or_deck_certified'])
+        tamiyo = cards['Tamiyo, Inquisitive Student']
+        self.assertTrue(tamiyo['definition_registered'])
+        self.assertEqual(tamiyo['oracle_id'], '1ed9e351-0000-4b75-8ecb-d15bd88df68a')
+        self.assertFalse(tamiyo['whole_card_or_deck_certified'])
+        for name in ('Tamiyo, Seasoned Scholar', 'Clue Token'):
+            self.assertTrue(cards[name]['definition_registered'])
+            self.assertFalse(cards[name]['candidate_membership'])
         for name, oracle_id in (('Snow-Covered Island', '5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0'),
                                 ('Snow-Covered Mountain', 'ca9f660b-e07d-4f42-a46e-abd0ca72510c')):
             snow = cards[name]

@@ -321,7 +321,19 @@ pub(super) fn delay(
     instructions: Vec<Instruction>,
 ) -> Result<(), Error> {
     let created_turn = s.turn.as_ref().ok_or(Error::Timing)?.number;
-    let (source, source_card) = match &spell.kind {
+    let (source, source_card) = origin(s, spell)?;
+    s.delayed_triggers.push(DelayedTrigger {
+        source,
+        source_card,
+        controller: spell.controller,
+        created_turn,
+        instructions,
+    });
+    Ok(())
+}
+
+pub(super) fn origin(s: &Snapshot, spell: &Spell) -> Result<(ObjectId, String), Error> {
+    Ok(match &spell.kind {
         SpellKind::PendingTargetedTrigger {
             source,
             source_card,
@@ -356,15 +368,7 @@ pub(super) fn delay(
                 .card
                 .clone(),
         ),
-    };
-    s.delayed_triggers.push(DelayedTrigger {
-        source,
-        source_card,
-        controller: spell.controller,
-        created_turn,
-        instructions,
-    });
-    Ok(())
+    })
 }
 pub(super) fn upkeep(s: &mut Snapshot) -> Result<(), Error> {
     let number = s.turn.as_ref().ok_or(Error::Timing)?.number;
@@ -1070,6 +1074,7 @@ mod cast_tests {
             },
             keywords: BTreeSet::new(),
             abilities: CreatureAbilities {
+                attack_triggers: vec![],
                 draw_watchers: vec![],
                 your_turn_exile_trigger: None,
                 entry_watchers: vec![],

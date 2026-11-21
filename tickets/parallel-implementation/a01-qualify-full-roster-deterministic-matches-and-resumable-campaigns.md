@@ -41,6 +41,11 @@ within two definitions. Twenty-three of 1,595 variants have complete main
 and sideboard definitions. Deck admission and campaign qualification remain open.
 [Murktide Regent validation receipt](../../docs/coverage/c03/murktide-regent/REPORT.md)
 
+Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar adds one selected
+identity at the `d7a255fb` checkpoint. The definition audit rises to 89 of
+745 selected identities across 23 of 1,595 definition-complete variants.
+[Tamiyo validation receipt](../../docs/coverage/c03/tamiyo/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen
@@ -139,6 +144,10 @@ leaves card qualification and production admission open.
 After integrating Red Elemental Blast, the source audit finds definitions
 for 88 of 745 selected identities and complete main-deck and sideboard
 definitions for 23 of 1,595 frozen variants.
+
+With Murktide Regent and both Tamiyo faces integrated, 90 of 745
+selected identities have registry definitions. 23 of 1,595 frozen variants
+have complete main-deck and sideboard definitions.
 
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites

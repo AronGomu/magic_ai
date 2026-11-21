@@ -9,6 +9,21 @@ pub enum Color {
     Red,
     Green,
 }
+impl Color {
+    pub const ALL: [Self; 5] = [Self::White, Self::Blue, Self::Black, Self::Red, Self::Green];
+}
+
+impl From<Color> for Mana {
+    fn from(color: Color) -> Self {
+        match color {
+            Color::White => Self::White,
+            Color::Blue => Self::Blue,
+            Color::Black => Self::Black,
+            Color::Red => Self::Red,
+            Color::Green => Self::Green,
+        }
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum AlternativeCost {
     PayLifeAndExile {

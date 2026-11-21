@@ -180,6 +180,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
     // Compare the historical P02B projection, excluding subsequent registrations.
     let mut turns = mtg_cards::turn_scenario_definitions();
     for card in [
+        "Clue Token",
         "Boseiju, Who Endures",
         "Tormod's Crypt",
         "Veil of Summer",
@@ -200,6 +201,8 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
         "Snow-Covered Mountain",
         "Spirit of the Labyrinth",
         "Submerge",
+        "Tamiyo, Inquisitive Student",
+        "Tamiyo, Seasoned Scholar",
         "Time Walk",
         "Unable to Scream",
         "Urza's Bauble",
@@ -228,7 +231,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
 fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
     let turns = mtg_cards::turn_scenario_definitions();
     let damage = mtg_cards::damage_scenario_definitions();
-    assert_eq!(turns.len(), 128);
+    assert_eq!(turns.len(), 131);
     assert!(turns.contains_key("Veil of Summer"));
     assert_eq!(
         turns.nameable_cards().collect::<Vec<_>>(),

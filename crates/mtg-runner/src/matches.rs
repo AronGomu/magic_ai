@@ -109,8 +109,11 @@ impl<'a> Match<'a> {
                     | Some(
                         Definition::CreatureFixture { .. }
                         | Definition::GraveyardFixture { .. }
-                        | Definition::TokenCreature { .. },
+                        | Definition::PlaneswalkerBackFace { .. },
                     ) => return Err(format!("{name}: no supported game definition")),
+                    Some(definition) if definition.is_token() => {
+                        return Err(format!("{name}: no supported game definition"));
+                    }
                     _ => {}
                 }
             }

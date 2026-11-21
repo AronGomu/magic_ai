@@ -219,6 +219,7 @@ fn targeted_action(
 
 pub struct ControlledPolicy {
     sacrifice_abilities: std::collections::BTreeMap<String, SacrificeAbility>,
+    loyalty_abilities: std::collections::BTreeMap<String, Vec<LoyaltyAbility>>,
     subtypes: std::collections::BTreeMap<String, std::collections::BTreeSet<String>>,
     graveyard_exile: std::collections::BTreeSet<String>,
     conditional_removal: std::collections::BTreeMap<String, (u32, u32)>,
@@ -669,6 +670,13 @@ impl ControlledPolicy {
                     definitions
                         .sacrifice_ability(name)
                         .map(|a| (name.clone(), a.clone()))
+                })
+                .collect(),
+            loyalty_abilities: definitions
+                .keys()
+                .filter_map(|name| {
+                    let abilities = definitions.loyalty_abilities(name);
+                    (!abilities.is_empty()).then(|| (name.clone(), abilities.to_vec()))
                 })
                 .collect(),
             subtypes: definitions
@@ -1759,6 +1767,50 @@ impl ControlledPolicy {
                         }
                     }
                     return Ok(Choice::SacrificeSource(*source));
+                }
+                let mut recovery = None;
+                for action in &p.loyalty_actions {
+                    let Action::ActivateLoyalty {
+                        source, ability, ..
+                    } = action
+                    else {
+                        continue;
+                    };
+                    let Some(ability) = view
+                        .characteristics
+                        .get(source)
+                        .and_then(|current| self.loyalty_abilities.get(&current.name))
+                        .and_then(|abilities| abilities.get(*ability))
+                    else {
+                        continue;
+                    };
+                    if ability
+                        .instructions
+                        .contains(&Instruction::DrawHalfLibraryRoundedUp)
+                    {
+                        return Ok(Choice::Action(action.clone()));
+                    }
+                    if matches!(
+                        ability.effect,
+                        Some(Effect::ReturnOwnGraveyardSpellWithMana { .. })
+                    ) {
+                        budget.spend(view.state.public_objects.len() as u64)?;
+                        let can_spare = view.state.public_objects.iter().any(|object| {
+                            object.id == *source
+                                && object
+                                    .counters
+                                    .get(&mtg_core::CounterKind::Loyalty)
+                                    .is_some_and(|count| {
+                                        i32::from(*count) + i32::from(ability.delta) > 0
+                                    })
+                        });
+                        if can_spare && recovery.is_none() {
+                            recovery = Some(action);
+                        }
+                    }
+                }
+                if let Some(action) = recovery {
+                    return Ok(Choice::Action(action.clone()));
                 }
                 // An untargeted library ability is useful while the library is
                 // nonempty. Conserve own cards; discard only an opponent's card.

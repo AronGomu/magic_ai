@@ -1589,6 +1589,21 @@ impl Form {
     ) -> Option<Intent> {
         let action = match p {
             ResolutionPrompt::CastCardCopy(_) => unreachable!("rendered by the cast form"),
+            ResolutionPrompt::ChooseManaColor { .. } => {
+                ui.heading("Choose a color of mana");
+                for color in Color::ALL {
+                    if let Some(intent) = submit(
+                        ui,
+                        &format!("{color:?}"),
+                        Some(Action::Resolve {
+                            choice: ResolutionChoice::ChooseManaColor { color },
+                        }),
+                    ) {
+                        return Some(intent);
+                    }
+                }
+                return None;
+            }
             ResolutionPrompt::Devour(p) => {
                 ui.heading(format!("Devour — {}", p.card));
                 ui.label(format!("Sacrifice any number of your creatures. This permanent enters with {} +1/+1 counters for each creature sacrificed. Leave the selection empty to decline.", p.multiplier));
@@ -2292,6 +2307,36 @@ fn reconcile(order: &mut Vec<ObjectId>, candidates: &[ObjectId]) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(feature = "gui-tests")]
+    #[test]
+    fn human_mana_color_choice_submits_the_selected_color() {
+        use egui_kittest::{Harness, kittest::Queryable};
+        for color in Color::ALL {
+            let prompt = ResolutionPrompt::ChooseManaColor { actor: Player::One };
+            let mut h = Harness::builder().build_ui_state(
+                move |ui, state: &mut (Form, Option<Intent>)| {
+                    if let Some(intent) = state.0.resolution(ui, &prompt, &BTreeMap::new()) {
+                        state.1 = Some(intent);
+                    }
+                },
+                (Form::default(), None),
+            );
+            h.run();
+            assert!(h.state().1.is_none());
+            h.get_by_label(&format!("{color:?}")).click();
+            h.run();
+            let Some(Intent::Submit(Response::Game(action))) = h.state_mut().1.take() else {
+                panic!("no mana color submission");
+            };
+            assert_eq!(
+                action,
+                Action::Resolve {
+                    choice: ResolutionChoice::ChooseManaColor { color },
+                }
+            );
+        }
+    }
+
     #[test]
     fn sourceless_radiation_has_a_human_readable_name() {
         assert_eq!(

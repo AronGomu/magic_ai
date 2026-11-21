@@ -37,6 +37,16 @@ pub enum Instruction {
         battle: ObjectId,
         back_face: String,
     },
+    ExileSourceAndReturnTransformed,
+    /// Trigger for each creature that attacks the controller or their planeswalkers.
+    DebuffAttacksUntilNextTurn {
+        power: i16,
+    },
+    AddManaOfAnyColor,
+    DrawHalfLibraryRoundedUp,
+    GetEmblem {
+        ability: EmblemAbility,
+    },
     /// A rules change for the resolving controller, including future spells/copies.
     SpellsCantBeCounteredUntilEndOfTurn,
     NextSpellCantBeCounteredThisTurn,
@@ -227,6 +237,9 @@ pub enum LookChoice {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ResolutionChoice {
+    ChooseManaColor {
+        color: Color,
+    },
     RevealAndKeep {
         card: Option<ObjectId>,
     },
@@ -315,6 +328,9 @@ pub enum ResolutionChoice {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ResolutionPrompt {
+    ChooseManaColor {
+        actor: Player,
+    },
     DiscardHand {
         actor: Player,
         cards: Vec<PublicObject>,
@@ -454,7 +470,9 @@ pub enum ResolutionPrompt {
 impl ResolutionPrompt {
     pub fn actor(&self) -> Player {
         match self {
-            Self::DiscardHand { actor, .. } | Self::SearchLibrary { actor, .. } => *actor,
+            Self::DiscardHand { actor, .. }
+            | Self::SearchLibrary { actor, .. }
+            | Self::ChooseManaColor { actor } => *actor,
             Self::Devour(prompt) => prompt.actor,
             Self::CastCardCopy(prompt) => prompt.actor,
             Self::ReturnSourceToHand { actor, .. } => *actor,
@@ -490,6 +508,7 @@ pub struct ResolutionView {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 enum Pending {
+    ChooseManaColor,
     DiscardHand {
         player: Player,
         count: usize,
@@ -756,6 +775,7 @@ impl<'a> Game<'a> {
             }
         };
         Ok(Some(match r.pending.as_ref().ok_or(Error::Choice)? {
+            Pending::ChooseManaColor => ResolutionPrompt::ChooseManaColor { actor },
             Pending::SiegeCast { .. } => return Ok(None),
             Pending::CastCardCopy {
                 original,
@@ -1230,6 +1250,34 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::SiegeDefeat { battle, back_face }) => {
                 siege::exile(defs, s, battle)?.map(|card| Pending::SiegeCast { card, back_face })
+            }
+            Some(Instruction::ExileSourceAndReturnTransformed) => {
+                let spell = &s.resolving.as_ref().unwrap().spell;
+                let source = spell.kind.source().unwrap_or(spell.object);
+                entries::exile_and_return_transformed(defs, s, source)?;
+                None
+            }
+            Some(Instruction::DebuffAttacksUntilNextTurn { power }) => {
+                let spell = s.resolving.as_ref().unwrap().spell.clone();
+                combat_triggers::delay_debuff(s, &spell, power)?;
+                None
+            }
+            Some(Instruction::AddManaOfAnyColor) => Some(Pending::ChooseManaColor),
+            Some(Instruction::DrawHalfLibraryRoundedUp) => {
+                let turn = s.turn.as_ref().ok_or(Error::Timing)?;
+                let count = turn.libraries[actor.index()].len().div_ceil(2);
+                draw_cards(defs, s, actor, count)?;
+                None
+            }
+            Some(Instruction::GetEmblem { ability }) => {
+                let object = ObjectId(s.state.next_id);
+                s.state.next_id = s.state.next_id.checked_add(1).ok_or(Error::Capacity)?;
+                s.emblems.push(Emblem {
+                    object,
+                    player: actor,
+                    ability,
+                });
+                None
             }
             Some(Instruction::DiscardHand { player, count }) => {
                 let count = count.min(hand(s, player).len());
@@ -1797,6 +1845,10 @@ pub(super) fn choose(
         return Err(Error::Priority);
     }
     match (r.pending.as_ref().ok_or(Error::Choice)?, choice) {
+        (Pending::ChooseManaColor, ResolutionChoice::ChooseManaColor { color }) => {
+            let pool = &mut s.mana[actor.index()][Mana::from(*color).index()];
+            *pool = pool.checked_add(1).ok_or(Error::Capacity)?;
+        }
         (Pending::DiscardHand { count, .. }, ResolutionChoice::DiscardCards { cards }) => {
             if cards.len() != *count
                 || unique(cards).len() != cards.len()

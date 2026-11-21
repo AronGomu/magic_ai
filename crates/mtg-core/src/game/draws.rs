@@ -140,12 +140,13 @@ pub(super) fn pop_library_top(s: &mut Snapshot, player: Player) -> Result<Option
     Ok(id)
 }
 
-/// One ability per successful card drawn. Optional triggers and intervening-if
-/// conditions are outside this watcher.
+/// Watches successful draws, either all matching draws or one ordinal per turn.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DrawWatcher {
     pub player: DrawPlayer,
     pub except_first_in_own_draw_step: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub draw_number: Option<u32>,
     pub ability: EntryTrigger,
 }
 
@@ -157,6 +158,7 @@ pub(super) fn card_drawn(
     let turn = s.turn.as_mut().ok_or(Error::Timing)?;
     let count = &mut turn.draws_this_turn[player.index()];
     *count = count.checked_add(1).ok_or(Error::Capacity)?;
+    let draw_number = *count;
     let first_in_own_draw_step = if turn.step == Step::Draw {
         let count = &mut turn.draws_this_draw_step[player.index()];
         *count = count.checked_add(1).ok_or(Error::Capacity)?;
@@ -171,6 +173,9 @@ pub(super) fn card_drawn(
         for watcher in defs.draw_watchers(&source.card) {
             if watcher.player.matches(player, source.controller)
                 && !(watcher.except_first_in_own_draw_step && first_in_own_draw_step)
+                && watcher
+                    .draw_number
+                    .is_none_or(|number| number == draw_number)
             {
                 detected.push((
                     source.id,

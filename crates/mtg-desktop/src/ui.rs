@@ -616,6 +616,12 @@ pub(crate) fn player_area(
                     "Library {} · Hand {}",
                     view.state.library_sizes[index], view.state.hand_sizes[index]
                 ));
+                if view.emblems.iter().any(|emblem| {
+                    emblem.player == actor
+                        && emblem.ability == mtg_core::game::EmblemAbility::NoMaximumHandSize
+                }) {
+                    ui.label("Emblem · No maximum hand size");
+                }
                 for (zone, name) in [(Zone::Graveyard, "graveyard"), (Zone::Exile, "exile")] {
                     let count = view
                         .state

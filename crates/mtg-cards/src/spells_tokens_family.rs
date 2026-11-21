@@ -142,6 +142,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 subtypes: ["Monk".into()].into(),
                 keywords: Default::default(),
                 abilities: mtg_core::game::CreatureAbilities {
+                    attack_triggers: vec![],
                     draw_watchers: vec![],
                     your_turn_exile_trigger: None,
                     entry_watchers: vec![],

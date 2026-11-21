@@ -56,6 +56,7 @@ pub(super) fn template(
                 Definition::Creature { .. }
                     | Definition::CreatureFixture { .. }
                     | Definition::TokenCreature { .. }
+                    | Definition::TokenArtifact { .. }
                     | Definition::Artifact { .. }
                     | Definition::Enchantment { .. }
                     | Definition::Equipment { .. }

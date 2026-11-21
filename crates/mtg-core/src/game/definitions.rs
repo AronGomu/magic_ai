@@ -61,6 +61,33 @@ impl std::ops::Deref for Definitions {
     }
 }
 impl Definitions {
+    pub(super) fn invalid_planeswalker_back_face(&self) -> Option<&str> {
+        let mut fronts = BTreeSet::new();
+        self.cards.iter().find_map(|(name, def)| {
+            let Definition::PlaneswalkerBackFace { front_face, .. } = def else {
+                return None;
+            };
+            (!matches!(
+                self.cards.get(front_face),
+                Some(Definition::Creature { .. })
+            ) || !fronts.insert(front_face))
+            .then_some(name.as_str())
+        })
+    }
+
+    /// Select the back face from the physical card, after copy values are gone.
+    pub(super) fn transformed_back_face(&self, front: &str) -> Option<&str> {
+        if let Definition::Siege { back_face, .. } = &self[front] {
+            return Some(back_face);
+        }
+        self.cards.iter().find_map(|(name, def)| match def {
+            Definition::PlaneswalkerBackFace { front_face, .. } if front_face == front => {
+                Some(name.as_str())
+            }
+            _ => None,
+        })
+    }
+
     /// Pair a creature with its printed untargeted instant or sorcery Adventure.
     /// The spell name is reserved for the alternative characteristics.
     pub fn set_adventure(&mut self, card: &str, spell: &str) -> Result<(), Error> {
@@ -175,7 +202,10 @@ impl Definitions {
         name: &str,
         abilities: Vec<LoyaltyAbility>,
     ) -> Result<(), Error> {
-        if !matches!(self.cards.get(name), Some(Definition::Planeswalker { .. })) {
+        if !matches!(
+            self.cards.get(name),
+            Some(Definition::Planeswalker { .. } | Definition::PlaneswalkerBackFace { .. })
+        ) {
             return Err(Error::IllegalObject);
         }
         if abilities
@@ -268,6 +298,9 @@ impl Definitions {
             nameable_cards,
         } = source;
         if let Some(card) = source.invalid_adventure() {
+            return Err(card.into());
+        }
+        if let Some(card) = source.invalid_planeswalker_back_face() {
             return Err(card.into());
         }
         for name in continuous_effects
@@ -857,6 +890,7 @@ mod tests {
             draw: vec![DrawWatcher {
                 player: DrawPlayer::You,
                 except_first_in_own_draw_step: true,
+                draw_number: None,
                 ability: EntryTrigger::Instructions(vec![Instruction::GainLife { amount: 1 }]),
             }],
             ..Default::default()

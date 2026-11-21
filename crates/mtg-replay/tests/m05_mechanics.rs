@@ -414,6 +414,7 @@ fn draw_replacement_routes_through_mill_journal_and_replaces_an_empty_draw() {
                 draw_watchers: vec![DrawWatcher {
                     player: DrawPlayer::Any,
                     except_first_in_own_draw_step: false,
+                    draw_number: None,
                     ability: EntryTrigger::Instructions(vec![Instruction::GainLife { amount: 1 }]),
                 }],
                 ..Default::default()

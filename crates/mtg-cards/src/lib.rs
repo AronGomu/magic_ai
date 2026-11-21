@@ -8,6 +8,7 @@ mod mistrise_companions;
 mod negation_companions;
 pub mod registration;
 mod spells_tokens_family;
+mod tamiyo_family;
 mod veil_companions;
 mod veil_family;
 pub use cantrip_family::cantrip_family;
@@ -274,6 +275,7 @@ pub fn turn_scenario_definitions() -> mtg_core::game::Definitions {
             dauthi::family(),
             mill_watchers::family(),
             devour::family(),
+            tamiyo_family::family(),
         ],
     )
     .expect("disjoint turn families");
