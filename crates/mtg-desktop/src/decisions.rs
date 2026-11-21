@@ -1191,7 +1191,7 @@ impl Form {
                 });
                 cast_form.finish(ui, "Cast spell", cost, action)
             }
-            Prompt::CreatureCast(p) => {
+            Prompt::CreatureCast(p) if p.x.is_none() => {
                 ui.heading(format!("Cast {}", name(&names, p.spell)));
                 announce_payment(
                     ui,
@@ -1203,7 +1203,7 @@ impl Form {
                     }),
                 )
             }
-            Prompt::SpellCast(p) => {
+            Prompt::CreatureCast(p) | Prompt::SpellCast(p) => {
                 let title = p.adventure.clone().unwrap_or_else(|| name(&names, p.spell));
                 ui.heading(format!("Cast {title}"));
                 let (cost, action) = self.untargeted_announcement(ui, p)?;
@@ -1455,12 +1455,16 @@ impl Form {
                 if let ReplacementEvent::EntryCopy {
                     entry_copy,
                     entry_object,
+                    maximum_mana_value,
                     ..
                 } = &p.event
                 {
                     ui.heading("Choose an entry copy");
                     if let Some(name) = entry_object.as_ref().and_then(|id| names.get(id)) {
                         ui.label(format!("{name} is entering the battlefield"));
+                    }
+                    if let Some(maximum) = maximum_mana_value {
+                        ui.label(format!("Mana value {maximum} or less"));
                     }
                     for &id in entry_copy {
                         let name = names.get(&id).map(String::as_str).unwrap_or("Permanent");

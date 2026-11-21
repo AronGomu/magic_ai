@@ -231,6 +231,7 @@ fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
         "Damping Sphere",
         "Delver of Secrets",
         "Ghost Vacuum",
+        "Mockingbird",
         "Tormod's Crypt",
         "Fracturing Gust",
         "Dauthi Voidwalker",

@@ -110,7 +110,7 @@ mod permanent_copy;
 mod replicate;
 mod resolution;
 mod stack_copy;
-pub use permanent_copy::{PermanentCopyEffect, PermanentCopyProvenance};
+pub use permanent_copy::{PermanentCopyAdditions, PermanentCopyEffect, PermanentCopyProvenance};
 pub use replicate::{ReplicatePrompt, total_cost as replicate_total_cost};
 mod triggers;
 mod turns;
@@ -608,6 +608,7 @@ impl Spell {
     pub fn announced_x(&self) -> Option<u16> {
         match self.kind {
             SpellKind::Instructions { x, .. } => x,
+            SpellKind::VariableCreature { x, .. } => Some(x),
             _ => None,
         }
     }
@@ -677,6 +678,11 @@ pub enum SpellKind {
         effect: Effect,
     },
     Creature,
+    VariableCreature {
+        x: u16,
+        /// Total units of mana consumed by the successful cast transaction.
+        mana_spent: u32,
+    },
     Permanent,
     Instructions {
         instructions: Vec<Instruction>,
@@ -685,6 +691,13 @@ pub enum SpellKind {
     },
 }
 impl SpellKind {
+    fn is_permanent_spell(&self) -> bool {
+        matches!(
+            self,
+            Self::Creature | Self::VariableCreature { .. } | Self::Permanent
+        )
+    }
+
     fn source(&self) -> Option<ObjectId> {
         match self {
             Self::PendingTargetedTrigger { source, .. }
@@ -2665,7 +2678,9 @@ impl<'a> Game<'a> {
                             }
                             zones::move_object(self.definitions, s, spell.object, Zone::Graveyard)?;
                         }
-                        SpellKind::Creature | SpellKind::Permanent => {
+                        SpellKind::Creature
+                        | SpellKind::VariableCreature { .. }
+                        | SpellKind::Permanent => {
                             return resolution::begin(
                                 self.definitions,
                                 s,

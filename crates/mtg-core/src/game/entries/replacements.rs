@@ -75,7 +75,11 @@ impl Entry {
 
 enum Change {
     Controller(Player),
-    Copy(Vec<ObjectId>),
+    Copy {
+        candidates: Vec<ObjectId>,
+        maximum_mana_value: Option<u32>,
+        additions: PermanentCopyAdditions,
+    },
     BackFace(String),
     Tapped,
     PayLifeOrTap(u16),
@@ -88,7 +92,7 @@ impl Change {
     fn priority(&self) -> u8 {
         match self {
             Self::Controller(_) => 0,
-            Self::Copy(_) => 1,
+            Self::Copy { .. } => 1,
             Self::BackFace(_) => 2,
             Self::Tapped
             | Self::PayLifeOrTap(_)
@@ -171,20 +175,28 @@ pub(super) fn plan(
             .unwrap();
         match change {
             Change::Controller(controller) => entry.controller = controller,
-            Change::Copy(entry_copy) => {
+            Change::Copy {
+                candidates,
+                maximum_mana_value,
+                additions,
+            } => {
                 let event = ReplacementEvent::EntryCopy {
-                    entry_copy,
+                    entry_copy: candidates,
                     entry_object: entry.source,
                     entry_index: index,
+                    maximum_mana_value,
                 };
                 if let Some(template) =
                     zones::choose_entry_copy(s, entry.controller, event, option)?
                 {
-                    entry.copy = Some(permanent_copy::CopiedPermanent::capture(
-                        &s.state,
-                        template,
-                        PermanentCopyEffect::Entry(chosen),
-                    ));
+                    entry.copy = Some(
+                        permanent_copy::CopiedPermanent::capture(
+                            &s.state,
+                            template,
+                            PermanentCopyEffect::Entry(chosen),
+                        )
+                        .with_additions(defs, additions),
+                    );
                 }
             }
             Change::BackFace(face) => entry.face = face,
@@ -277,6 +289,7 @@ fn options(
                 rule,
                 StaticAbility::Devour { .. }
                     | StaticAbility::MayEnterAsCopy { .. }
+                    | StaticAbility::MayEnterAsCopyWithinManaSpent { .. }
                     | StaticAbility::EnterWithCountersForDelvedSpells
             )
         })
@@ -292,13 +305,13 @@ fn options(
         ref source_card,
         controller: source_controller,
         id,
-        rule,
+        ref rule,
     } in external
     {
         if entry.applied.contains(&entry.effect_key(id)) {
             continue;
         }
-        let (description, change) = match rule {
+        let (description, change) = match *rule {
             StaticAbility::ControlOpponentCreatureEntry
                 if creature && entry.controller != source_controller =>
             {
@@ -320,7 +333,11 @@ fn options(
                 }
                 (
                     format!("May copy a {template_type:?}"),
-                    Change::Copy(candidates),
+                    Change::Copy {
+                        candidates,
+                        maximum_mana_value: None,
+                        additions: Default::default(),
+                    },
                 )
             }
             StaticAbility::PermanentsEnterBackFaceUp { controller }
@@ -421,7 +438,50 @@ fn options(
                 }
                 (
                     format!("May copy a {template_type:?}"),
-                    Change::Copy(candidates),
+                    Change::Copy {
+                        candidates,
+                        maximum_mana_value: None,
+                        additions: Default::default(),
+                    },
+                )
+            }
+            StaticAbility::MayEnterAsCopyWithinManaSpent {
+                template_type,
+                ref additions,
+            } => {
+                // CR 400.7d. Look up payment on the spell becoming this permanent.
+                // A token or a card put directly onto the battlefield has no payment.
+                let maximum = entry
+                    .source
+                    .and_then(|id| s.stack.iter().find(|spell| spell.object == id))
+                    .and_then(|spell| match spell.kind {
+                        SpellKind::VariableCreature { mana_spent, .. } => Some(mana_spent),
+                        _ => None,
+                    })
+                    .unwrap_or(0);
+                let candidates: Vec<_> = s
+                    .state
+                    .objects
+                    .values()
+                    .filter(|object| {
+                        object.zone == Zone::Battlefield
+                            && !sacrifices.contains(&object.id)
+                            && s.mana_value(defs, object) <= maximum
+                            && continuous::types(defs, &s.state, object.id).contains(&template_type)
+                            && !s.state.faces(object).definition(defs).chooses_card_name()
+                    })
+                    .map(|object| object.id)
+                    .collect();
+                if candidates.is_empty() {
+                    continue;
+                }
+                (
+                    format!("May copy a {template_type:?} with mana value {maximum} or less"),
+                    Change::Copy {
+                        candidates,
+                        maximum_mana_value: Some(maximum),
+                        additions: additions.clone(),
+                    },
                 )
             }
             StaticAbility::Devour { multiplier } => {

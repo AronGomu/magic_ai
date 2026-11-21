@@ -822,8 +822,8 @@ impl<'a> Game<'a> {
         let (def, adventure) = spell_definition(defs, s, actor, spell)?;
         let printed = def.mana_cost().expect("castable spell has a cost");
         let available = s.mana[actor.index()];
-        let (cost, x) = if matches!(def, Definition::VariableSpell { .. }) {
-            let (cost, x) = variable_spell_cost(defs, s, actor, spell, printed)?;
+        let (cost, x) = if def.has_variable_mana_cost() {
+            let (cost, x) = spell_costs::for_variable_spell(defs, s, actor, spell, printed)?;
             (cost, Some(x))
         } else if let Some(name) = adventure {
             let cost = spell_costs::for_alternate_characteristics(
@@ -1223,6 +1223,9 @@ fn spell_definition<'a>(
         &defs[&o.card]
     };
     match definition {
+        Definition::Creature { .. } if definition.has_variable_mana_cost() => {
+            Ok((turns::creature_definition(defs, s, actor, id)?, None))
+        }
         Definition::Spell { timing, .. } | Definition::VariableSpell { timing, .. } => {
             if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, id) {
                 return Err(Error::Timing);
@@ -1246,17 +1249,6 @@ fn spell_definition<'a>(
     }
 }
 
-fn variable_spell_cost(
-    defs: &Definitions,
-    s: &Snapshot,
-    actor: Player,
-    id: ObjectId,
-    printed: &ManaCost,
-) -> Result<(ManaCost, XCost), Error> {
-    let base = permissions::mana_cost(s, actor, id, printed).mana_payment_cost([0; 5])?;
-    spell_costs::for_spell(defs, s, actor, id)?.variable(&base, permissions::free(s, actor, id))
-}
-
 pub(super) fn cast(
     defs: &Definitions,
     s: &mut Snapshot,
@@ -1267,12 +1259,12 @@ pub(super) fn cast(
 ) -> Result<(), Error> {
     let (definition, adventure) = spell_definition(defs, s, actor, id)?;
     let printed = definition.mana_cost().expect("castable spell has a cost");
-    if x.is_some() != matches!(definition, Definition::VariableSpell { .. }) {
+    if x.is_some() != definition.has_variable_mana_cost() {
         return Err(Error::Choice);
     }
     let (object, cost_choice) = if let Some(x) = x {
         let free = permissions::free(s, actor, id);
-        let (cost, variable) = variable_spell_cost(defs, s, actor, id, printed)?;
+        let (cost, variable) = spell_costs::for_variable_spell(defs, s, actor, id, printed)?;
         let total = variable.total(&cost, x)?;
         mana_payment::spend(defs, s, actor, &total, payment)?;
         (
@@ -1310,6 +1302,10 @@ pub(super) fn cast(
             | Definition::VariableSpell { instructions, .. } => SpellKind::Instructions {
                 instructions: instructions.clone(),
                 x,
+            },
+            Definition::Creature { .. } => SpellKind::VariableCreature {
+                x: x.expect("variable creature requires X"),
+                mana_spent: payment.iter().copied().map(u32::from).sum(),
             },
             _ => SpellKind::Permanent,
         },
@@ -1613,7 +1609,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::EnterPermanent) => {
                 let spell = &s.resolving.as_ref().unwrap().spell;
-                if !matches!(spell.kind, SpellKind::Creature | SpellKind::Permanent) {
+                if !spell.kind.is_permanent_spell() {
                     return Err(Error::IllegalObject);
                 }
                 let entry = entries::Entry::from_object(&s.state.objects[&spell.object]);
@@ -2052,9 +2048,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             None => {
                 let r = s.resolving.take().unwrap();
                 s.stack.retain(|item| item.object != r.spell.object);
-                if !r.spell.kind.is_ability()
-                    && !matches!(r.spell.kind, SpellKind::Creature | SpellKind::Permanent)
-                {
+                if !r.spell.kind.is_ability() && !r.spell.kind.is_permanent_spell() {
                     move_resolved_spell(defs, s, &r.spell)?;
                 }
                 state_based_actions(defs, s)?;

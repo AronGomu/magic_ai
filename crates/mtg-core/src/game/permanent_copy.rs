@@ -16,10 +16,24 @@ pub enum PermanentCopyEffect {
     Ability { source: ObjectId, ability: ObjectId },
 }
 
+/// Changes that become part of a copy's own copiable values (CR 707.9a–b).
+#[derive(Debug, Clone, Default, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub struct PermanentCopyAdditions {
+    pub creature_subtypes: BTreeSet<String>,
+    pub keywords: BTreeSet<Keyword>,
+}
+
+impl PermanentCopyAdditions {
+    pub(crate) fn is_empty(&self) -> bool {
+        self.creature_subtypes.is_empty() && self.keywords.is_empty()
+    }
+}
+
 pub(super) struct CopiedPermanent {
     pub(super) name: String,
     back: bool,
     provenance: PermanentCopyProvenance,
+    additions: PermanentCopyAdditions,
 }
 
 impl CopiedPermanent {
@@ -29,7 +43,24 @@ impl CopiedPermanent {
             name: faces.effective.into(),
             back: faces.effective_back_face(),
             provenance: PermanentCopyProvenance { template, effect },
+            additions: state.objects[&template].copy_additions.clone(),
         }
+    }
+
+    pub(super) fn with_additions(
+        mut self,
+        defs: &Definitions,
+        additions: PermanentCopyAdditions,
+    ) -> Self {
+        // The template may be a creature due to a noncopiable animation.
+        let types = defs[&self.name].card_types();
+        if types.contains(&CardType::Creature) || types.contains(&CardType::Kindred) {
+            self.additions
+                .creature_subtypes
+                .extend(additions.creature_subtypes);
+        }
+        self.additions.keywords.extend(additions.keywords);
+        self
     }
 
     pub(super) fn apply(&self, object: &mut Object) {
@@ -39,6 +70,7 @@ impl CopiedPermanent {
         object.card.clone_from(&self.name);
         object.copies_back_face = self.back;
         object.permanent_copy = Some(self.provenance);
+        object.copy_additions.clone_from(&self.additions);
     }
 }
 

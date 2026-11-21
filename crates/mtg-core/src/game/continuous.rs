@@ -417,7 +417,9 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
             if let Some(keywords) = def.printed_creature_keywords() {
                 abilities.extend(keywords.iter().map(|k| format!("{k:?}")));
             }
+            abilities.extend(o.copy_additions.keywords.iter().map(|k| format!("{k:?}")));
             let mut subtypes = defs.creature_subtypes(faces.effective);
+            subtypes.extend(o.copy_additions.creature_subtypes.iter().cloned());
             match def {
                 Definition::TokenArtifact { subtypes: printed } => subtypes.extend(printed.clone()),
                 Definition::PlaneswalkerBackFace { subtype, .. } => {
@@ -824,7 +826,7 @@ pub(super) fn battlefield_static_abilities<'a>(
         .flat_map(|(object, abilities)| {
             abilities
                 .iter()
-                .copied()
+                .cloned()
                 .enumerate()
                 .map(move |(index, ability)| (object, index, ability))
         })

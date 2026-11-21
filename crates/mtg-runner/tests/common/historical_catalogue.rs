@@ -26,6 +26,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Into the Flood Maw",
         "Lazotep Plating",
         "Meltdown",
+        "Mockingbird",
         "Meditate",
         "Murktide Regent",
         "Mystic Sanctuary",

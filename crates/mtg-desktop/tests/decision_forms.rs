@@ -3558,3 +3558,196 @@ fn hexing_squelcher_forms_announce_the_creature_and_offer_ward_life_choices() {
         }
     }
 }
+
+#[test]
+fn mockingbird_forms_announce_x_fund_and_choose_or_decline_in_both_seats() {
+    use egui_kittest::kittest::NodeT;
+    use mtg_runner::session::Query;
+
+    type FundingForm = (FormState, Option<(Action, Vec<ManaUse>)>);
+    fn click(h: &mut Harness<'_, FundingForm>, label: &str) {
+        h.get_by_role_and_label(Role::Button, label)
+            .click_accesskit();
+        h.run();
+    }
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        for template in [None, Some(ObjectId(4))] {
+            let setup = Setup {
+                active: actor,
+                life: [20; 2],
+                objects: [
+                    ("Mockingbird", actor, Zone::Hand),
+                    ("Island", actor, Zone::Battlefield),
+                    ("Island", actor, Zone::Battlefield),
+                    ("Dauthi Voidwalker", opponent, Zone::Battlefield),
+                    ("Ornithopter", actor, Zone::Battlefield),
+                    ("Brazen Borrower", opponent, Zone::Battlefield),
+                    ("Delver of Secrets", opponent, Zone::Hand),
+                ]
+                .into_iter()
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .collect(),
+            };
+            let mut game = Game::with_turns(&defs, &setup).unwrap();
+            let frame = |game: &Game<'_>| Frame {
+                revision: 0,
+                status: Status::Decision {
+                    actor,
+                    control: Control::Human,
+                },
+                match_view: session.observe(actor).unwrap().match_view,
+                game: Some(game.observe(actor)),
+                prompt: None,
+            };
+            let mut h = Harness::builder()
+                .with_size([600.0, 900.0])
+                .with_context_setup(configure)
+                .build_ui_state(
+                    |ui, (state, funding): &mut FundingForm| {
+                        let intent = match (&state.prompt, funding) {
+                            (Prompt::ManaPayment(prompt), Some((action, uses))) => state
+                                .form
+                                .show_payment(ui, &state.frame, prompt, action, uses),
+                            _ => state.form.show_staged(ui, &state.frame, &state.prompt),
+                        };
+                        if intent.is_some() {
+                            state.output = intent;
+                        }
+                    },
+                    (
+                        FormState {
+                            form: Form::default(),
+                            frame: frame(&game),
+                            prompt: Prompt::Priority(
+                                game.priority_prompt_for_payment(actor, true).unwrap(),
+                            ),
+                            output: None,
+                        },
+                        None,
+                    ),
+                );
+            h.run();
+            click(&mut h, "Cast creature: Mockingbird");
+            let Some(Intent::Query(Query::CreatureCast(spell))) = h.state_mut().0.output.take()
+            else {
+                panic!("expected creature announcement");
+            };
+            h.state_mut().0.prompt = Prompt::CreatureCast(
+                game.creature_cast_prompt_for_payment(actor, spell, true)
+                    .unwrap(),
+            );
+            h.run();
+            h.get_by_role_and_label(Role::SpinButton, "Choose X")
+                .set_value_accesskit(1.0);
+            h.run();
+
+            let initial = game.snapshot().clone();
+            for (label, available) in [
+                ("Continue to payment", 0),
+                ("Island (#2): Add Blue", 1),
+                ("Island (#3): Add Blue", 2),
+            ] {
+                click(&mut h, label);
+                let (state, funding) = h.state_mut();
+                let Some(Intent::Query(Query::ManaPayment { action, abilities })) =
+                    state.output.take()
+                else {
+                    panic!("expected staged funding");
+                };
+                assert_eq!(
+                    *action,
+                    Action::CastSpellWithX {
+                        spell,
+                        x: 1,
+                        payment: [0; 6]
+                    }
+                );
+                let payment = game
+                    .mana_payment_prompt(actor, &action, &abilities)
+                    .unwrap();
+                assert_eq!(payment.cost.generic, 1);
+                assert_eq!(payment.available[1], available);
+                state.prompt = Prompt::ManaPayment(payment);
+                state.form.reset_payment();
+                *funding = Some((*action, abilities));
+                h.run();
+                assert_eq!(
+                    h.get_by_role_and_label(Role::Button, "Confirm payment")
+                        .accesskit_node()
+                        .is_disabled(),
+                    available < 2
+                );
+            }
+            assert_eq!(game.snapshot(), &initial);
+            click(&mut h, "Confirm payment");
+            let Some(Intent::Submit(Response::Game(funded))) = h.state_mut().0.output.take() else {
+                panic!("expected funded creature cast");
+            };
+            game.act(actor, &funded).unwrap();
+            game.act(actor, &Action::Pass).unwrap();
+            game.act(opponent, &Action::Pass).unwrap();
+            assert_eq!(game.replacement_prompt(opponent), Err(Error::Priority));
+            let (state, funding) = h.state_mut();
+            state.frame = frame(&game);
+            state.prompt = Prompt::Replacement(game.replacement_prompt(actor).unwrap().unwrap());
+            *funding = None;
+            h.run();
+            h.get_by_label("Mana value 2 or less");
+            h.get_by_role_and_label(Role::Button, "Copy Ornithopter #5");
+            assert!(
+                h.query_by_role_and_label(Role::Button, "Copy Brazen Borrower #6")
+                    .is_none()
+            );
+            assert!(
+                h.query_by_role_and_label(Role::Button, "Copy Delver of Secrets #7")
+                    .is_none()
+            );
+            click(
+                &mut h,
+                if template.is_some() {
+                    "Copy Dauthi Voidwalker #4"
+                } else {
+                    "Enter without copying"
+                },
+            );
+            let Some(Intent::Submit(Response::Game(choice))) = h.state_mut().0.output.take() else {
+                panic!("expected copy choice");
+            };
+            assert_eq!(choice, Action::ChooseEntryCopy { template });
+            game.act(actor, &choice).unwrap();
+            let view = game.observe(actor);
+            let entered = view
+                .state
+                .public_objects
+                .iter()
+                .find(|card| {
+                    card.zone == Zone::Battlefield
+                        && card.owner == actor
+                        && card.card
+                            == if template.is_some() {
+                                "Dauthi Voidwalker"
+                            } else {
+                                "Mockingbird"
+                            }
+                })
+                .unwrap();
+            assert!(
+                view.characteristics[&entered.id]
+                    .abilities
+                    .contains("Flying")
+            );
+            assert_eq!(entered.permanent_copy.map(|copy| copy.template), template);
+        }
+    }
+}

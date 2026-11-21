@@ -36,6 +36,8 @@ mod into_the_flood_maw;
 mod meltdown;
 #[path = "q02_mistrise_originals.rs"]
 mod mistrise_originals;
+#[path = "mockingbird_tests.rs"]
+mod mockingbird;
 #[path = "murktide_regent_tests.rs"]
 mod murktide_regent;
 #[path = "mystic_sanctuary_tests.rs"]
