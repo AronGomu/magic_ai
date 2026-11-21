@@ -5,6 +5,7 @@ import com.google.gson.JsonParser;
 import forge.ai.AITest;
 import forge.ai.ComputerUtil;
 import forge.card.MagicColor;
+import forge.card.mana.ManaAtom;
 import forge.game.Game;
 import forge.game.card.Card;
 import forge.game.phase.PhaseType;
@@ -51,9 +52,13 @@ public class MagicAiDampingSphereTest extends AITest {
         ability.setActivatingPlayer(player);
         assertTrue(ComputerUtil.playNoStack(player, ability, game, false));
         settle(game);
+        var pool = player.getManaPool();
+        int red = pool.getAmountOfColor(MagicColor.RED);
+        int colorless = pool.getAmountOfColor((byte) ManaAtom.COLORLESS);
+        assertEquals(pool.totalMana(), red + colorless);
         return Map.of(
-                "red", player.getManaPool().getAmountOfColor(MagicColor.RED),
-                "colorless", player.getManaPool().getAmountOfColor(MagicColor.COLORLESS),
+                "red", red,
+                "colorless", colorless,
                 "life", player.getLife(),
                 "tapped", source.isTapped(),
                 "stack_size", game.getStack().size());
