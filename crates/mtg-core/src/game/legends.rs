@@ -137,7 +137,12 @@ pub(super) fn state_based_actions(
             .map(|o| o.id)
             .collect();
         for id in expired {
-            s.state.objects.remove(&id);
+            let object = s.state.objects.remove(&id).unwrap();
+            if object.zone == Zone::Library
+                && let Some(turn) = &mut s.turn
+            {
+                turn.libraries[object.owner.index()].retain(|card| *card != id);
+            }
             changed = true;
         }
         let detach = attachments::state_based_changes(defs, s, &mut dying);

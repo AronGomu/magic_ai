@@ -85,7 +85,12 @@ impl RulesPolicy for DamagePolicy {
         budget: &mut WorkBudget,
     ) -> Result<Action, String> {
         let target = Self::target(view, prompt, budget)?;
-        if !prompt.mana_payable {
+        if !prompt.mana_payable
+            || matches!(
+                prompt.alternative,
+                Some(mtg_core::game::AlternativePrompt::WithoutManaCost)
+            )
+        {
             budget.spend(1)?;
             if prompt.phyrexian.is_some() {
                 budget.spend(if prompt.cost.has_hybrid() { 1024 } else { 18 })?;
@@ -102,19 +107,12 @@ impl RulesPolicy for DamagePolicy {
                     },
                 });
             }
-            use mtg_core::game::{AlternativePayment, AlternativePrompt};
-            let alternative = match prompt
-                .alternative
-                .as_ref()
-                .ok_or("no payable cast option")?
-            {
-                AlternativePrompt::ReturnLand { candidates } => AlternativePayment::ReturnLand {
-                    land: *candidates.first().ok_or("no return-land candidate")?,
-                },
-                AlternativePrompt::ExileCard { candidates, .. } => AlternativePayment::ExileCard {
-                    card: *candidates.first().ok_or("no exile candidate")?,
-                },
-            };
+            let alternative = first_alternative_payment(
+                prompt
+                    .alternative
+                    .as_ref()
+                    .ok_or("no payable cast option")?,
+            )?;
             if !prompt.alternative_mana.is_zero() {
                 return Ok(Action::CastPaid {
                     spell: prompt.spell,
@@ -138,6 +136,21 @@ impl RulesPolicy for DamagePolicy {
             payment,
         })
     }
+}
+
+pub(crate) fn first_alternative_payment(
+    prompt: &mtg_core::game::AlternativePrompt,
+) -> Result<mtg_core::game::AlternativePayment, String> {
+    use mtg_core::game::{AlternativePayment, AlternativePrompt};
+    Ok(match prompt {
+        AlternativePrompt::ReturnLand { candidates } => AlternativePayment::ReturnLand {
+            land: *candidates.first().ok_or("no return-land candidate")?,
+        },
+        AlternativePrompt::ExileCard { candidates, .. } => AlternativePayment::ExileCard {
+            card: *candidates.first().ok_or("no exile candidate")?,
+        },
+        AlternativePrompt::WithoutManaCost => AlternativePayment::WithoutManaCost,
+    })
 }
 
 pub(crate) fn payment(

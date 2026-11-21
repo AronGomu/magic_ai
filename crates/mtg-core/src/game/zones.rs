@@ -546,6 +546,19 @@ pub(super) fn move_object(
     Ok(move_batch(defs, s, &[id], destination)?[0])
 }
 
+pub(super) fn move_to_library_top(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    id: ObjectId,
+) -> Result<(), Error> {
+    let fresh = move_object(defs, s, id, Zone::Library)?;
+    if let Some(turn) = &mut s.turn {
+        let owner = s.state.objects[&fresh].owner;
+        turn.libraries[owner.index()].push_front(fresh);
+    }
+    Ok(())
+}
+
 pub(super) fn move_cost(
     defs: &Definitions,
     s: &mut Snapshot,

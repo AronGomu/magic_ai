@@ -89,6 +89,21 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Submerge".into(),
+            Definition::AlternativeInstant {
+                cost: ManaCost {
+                    required: [0, 1, 0, 0, 0, 0],
+                    generic: 4,
+                    ..Default::default()
+                },
+                effect: Effect::PutCreatureOnLibraryTop,
+                alternative: AlternativeCost::WithoutManaCostIfLandTypes {
+                    you_control: BasicLandType::Island,
+                    opponent_controls: BasicLandType::Forest,
+                },
+            },
+        );
+        defs.insert(
             "Boomerang Basics".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {

@@ -1,0 +1,69 @@
+[
+  {
+    "name": "ordinary",
+    "caster_lands": ["Island", "Island", "Island", "Island", "Island"],
+    "opponent_lands": ["Mountain"],
+    "alternative": false,
+    "payment": "ordinary",
+    "target": "Grizzly Bears"
+  },
+  {
+    "name": "ordinary-with-alternative",
+    "caster_lands": ["Island", "Island", "Island", "Island", "Island"],
+    "opponent_lands": ["Forest"],
+    "alternative": true,
+    "payment": "ordinary",
+    "target": "Grizzly Bears"
+  },
+  {
+    "name": "alternate-dual-lands-off-turn",
+    "caster_lands": ["Volcanic Island"],
+    "opponent_lands": ["Taiga"],
+    "alternative": true,
+    "payment": "alternative",
+    "target": "Craw Wurm",
+    "off_turn": true
+  },
+  {
+    "name": "missing-island",
+    "caster_lands": ["Mountain"],
+    "opponent_lands": ["Forest"],
+    "alternative": false,
+    "payment": "blocked",
+    "target": "Grizzly Bears"
+  },
+  {
+    "name": "missing-forest",
+    "caster_lands": ["Island"],
+    "opponent_lands": ["Mountain"],
+    "alternative": false,
+    "payment": "blocked",
+    "target": "Grizzly Bears"
+  },
+  {
+    "name": "reversed-controllers",
+    "caster_lands": ["Forest"],
+    "opponent_lands": ["Island"],
+    "alternative": false,
+    "payment": "blocked",
+    "target": "Grizzly Bears"
+  },
+  {
+    "name": "target-dies-in-response",
+    "caster_lands": ["Island"],
+    "opponent_lands": ["Forest", "Mountain"],
+    "alternative": true,
+    "payment": "alternative",
+    "target": "Grizzly Bears",
+    "bolt_response": true
+  },
+  {
+    "name": "target-owned-by-other-player",
+    "caster_lands": ["Island", "Island", "Island", "Island", "Island"],
+    "opponent_lands": ["Forest"],
+    "alternative": true,
+    "payment": "alternative",
+    "target": "Grizzly Bears",
+    "gain_control": true
+  }
+]

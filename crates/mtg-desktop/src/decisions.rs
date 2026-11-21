@@ -421,29 +421,35 @@ impl Form {
         }
         if self.use_alternative {
             let alternative = alternative?;
-            let candidates = match alternative {
+            let mut select = |ui: &mut Ui, candidates: &[ObjectId]| {
+                for id in candidates {
+                    ui.push_id(id.0, |ui| {
+                        ui.radio_value(&mut self.alternative, Some(*id), name(names, *id))
+                    });
+                }
+                self.alternative.filter(|id| candidates.contains(id))
+            };
+            let alternative = match alternative {
                 AlternativePrompt::ExileCard { life, candidates } => {
                     if *life == 0 {
                         ui.label("Exile a card from your hand");
                     } else {
                         ui.label(format!("Pay {life} life and exile a card from your hand"));
                     }
-                    candidates
+                    AlternativePayment::ExileCard {
+                        card: select(ui, candidates)?,
+                    }
                 }
                 AlternativePrompt::ReturnLand { candidates } => {
                     ui.label("Return a land you control to its owner's hand");
-                    candidates
+                    AlternativePayment::ReturnLand {
+                        land: select(ui, candidates)?,
+                    }
                 }
-            };
-            for id in candidates {
-                ui.push_id(id.0, |ui| {
-                    ui.radio_value(&mut self.alternative, Some(*id), name(names, *id))
-                });
-            }
-            let id = self.alternative.filter(|id| candidates.contains(id))?;
-            let alternative = match alternative {
-                AlternativePrompt::ExileCard { .. } => AlternativePayment::ExileCard { card: id },
-                AlternativePrompt::ReturnLand { .. } => AlternativePayment::ReturnLand { land: id },
+                AlternativePrompt::WithoutManaCost => {
+                    ui.label("Cast without paying the mana cost");
+                    AlternativePayment::WithoutManaCost
+                }
             };
             if additional.is_zero() {
                 Some(CastPayment::Alternative(alternative))
@@ -591,6 +597,9 @@ impl Form {
                 }
                 AlternativePayment::ReturnLand { land } => {
                     ui.label(format!("Alternative cost: return {}", name(&names, *land)));
+                }
+                AlternativePayment::WithoutManaCost => {
+                    ui.label("Alternative cost: cast without paying the mana cost");
                 }
             },
             Action::CastPaid {

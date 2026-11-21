@@ -11,14 +11,26 @@ pub enum Color {
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum AlternativeCost {
-    PayLifeAndExile { life: u16, color: Color },
-    ExileOnOpponentsTurn { color: Color },
-    ReturnLand { land_type: BasicLandType },
+    PayLifeAndExile {
+        life: u16,
+        color: Color,
+    },
+    ExileOnOpponentsTurn {
+        color: Color,
+    },
+    ReturnLand {
+        land_type: BasicLandType,
+    },
+    WithoutManaCostIfLandTypes {
+        you_control: BasicLandType,
+        opponent_controls: BasicLandType,
+    },
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum AlternativePayment {
     ExileCard { card: ObjectId },
     ReturnLand { land: ObjectId },
+    WithoutManaCost,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CastPayment {
@@ -55,6 +67,7 @@ pub enum AlternativePrompt {
     ReturnLand {
         candidates: Vec<ObjectId>,
     },
+    WithoutManaCost,
 }
 fn definition<'a>(
     defs: &'a Definitions,
@@ -164,6 +177,21 @@ pub(super) fn alternative_prompt(
                 .map(|o| o.id)
                 .collect();
             (!candidates.is_empty()).then_some(AlternativePrompt::ReturnLand { candidates })
+        }
+        AlternativeCost::WithoutManaCostIfLandTypes {
+            you_control,
+            opponent_controls,
+        } => {
+            let controls = |player, land_type| {
+                let types = BTreeSet::from([land_type]);
+                s.state.objects.values().any(|o| {
+                    o.zone == Zone::Battlefield
+                        && o.controller == player
+                        && lands::matches_current(defs, &s.state, o.id, &types)
+                })
+            };
+            (controls(actor, *you_control) && controls(actor.opponent(), *opponent_controls))
+                .then_some(AlternativePrompt::WithoutManaCost)
         }
     }
 }
@@ -537,22 +565,35 @@ pub(super) fn pay_cost(
     };
     let life_paid = life_symbols.into_iter().map(u32::from).sum::<u32>() * 2;
     let total = spell_costs::for_spell(defs, s, actor, spell)?.apply(&base)?;
+    let waive_mana = matches!(alternative, Some(AlternativePayment::WithoutManaCost));
+    // Eligibility to choose the alternative is checked before funding. Costs
+    // paid later (including mana abilities) can change which lands are controlled.
+    if waive_mana
+        && alternative_cost.and_then(|cost| alternative_prompt(defs, s, actor, spell, cost))
+            != Some(AlternativePrompt::WithoutManaCost)
+    {
+        return Err(Error::Payment);
+    }
     let check = |s: &Snapshot| {
         if !life::can_pay(defs, s, actor, life_paid) {
             return Err(Error::Payment);
         }
         match alternative {
+            Some(AlternativePayment::WithoutManaCost) | None => Ok(None),
             Some(payment) => {
-                let movement = alternative_move(defs, s, actor, spell, alternative_cost, payment)?;
-                Ok(Some((payment, movement)))
+                alternative_move(defs, s, actor, spell, alternative_cost, payment).map(Some)
             }
-            None => Ok(None),
         }
     };
-    let alternative = mana_payment::prepare(defs, s, actor, &total, mana, check)?;
-    let cost_choice = if let Some((payment, (object, purpose, life_paid))) = alternative {
-        life::pay(defs, s, actor, life_paid)?;
-        zones::move_cost(defs, s, object, purpose)?;
+    let movement = mana_payment::prepare(defs, s, actor, &total, mana, check)?;
+    let cost_choice = if let Some(payment) = alternative {
+        let life_paid = if let Some((object, purpose, life_paid)) = movement {
+            life::pay(defs, s, actor, life_paid)?;
+            zones::move_cost(defs, s, object, purpose)?;
+            life_paid
+        } else {
+            0
+        };
         Some(CastCostChoice::Alternative {
             payment: payment.clone(),
             life_paid,

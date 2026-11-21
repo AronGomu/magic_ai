@@ -30,6 +30,8 @@ mod negation_pitch_color;
 mod negation_windows;
 #[path = "q02_replicate_divided_tests.rs"]
 mod replicate_divided;
+#[path = "submerge_tests.rs"]
+mod submerge;
 #[path = "tormods_crypt_tests.rs"]
 mod tormods_crypt;
 #[path = "urzas_bauble_tests.rs"]
