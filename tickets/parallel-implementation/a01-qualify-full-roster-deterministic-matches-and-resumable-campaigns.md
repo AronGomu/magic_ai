@@ -46,6 +46,13 @@ identity at the `d7a255fb` checkpoint. The definition audit rises to 89 of
 745 selected identities across 23 of 1,595 definition-complete variants.
 [Tamiyo validation receipt](../../docs/coverage/c03/tamiyo/REPORT.md)
 
+At the `44f8a100` checkpoint, Rough // Tumble adds one controlled
+definition across 63 frozen sideboards. The source audit rises from 90
+to 91 of 745 selected identities, with 23 of 1,595 variants still
+definition-complete. Both halves agree with pinned Forge and XMage in
+paired-seat play. Whole-card qualification and campaign acceptance remain open.
+[Rough // Tumble validation receipt](../../docs/coverage/c03/rough-tumble/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen

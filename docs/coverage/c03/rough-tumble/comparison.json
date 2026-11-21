@@ -1,0 +1,2591 @@
+{
+  "agreement_count": 28,
+  "qualification_granted": false,
+  "scope": "Authored paired-seat checkpoints",
+  "windows": {
+    "rough-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Craw Wurm",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Burrenton Forge-Tender",
+                "Giant Spider"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Grizzly Bears",
+                "Rough // Tumble"
+              ],
+              [
+                "Invisible Stalker"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {
+                "Craw Wurm": 2
+              },
+              {
+                "Giant Spider": 2
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "rust": {
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Craw Wurm",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Burrenton Forge-Tender",
+                "Giant Spider"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Grizzly Bears",
+                "Rough // Tumble"
+              ],
+              [
+                "Invisible Stalker"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {
+                "Craw Wurm": 2
+              },
+              {
+                "Giant Spider": 2
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "xmage": {
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Craw Wurm",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Burrenton Forge-Tender",
+                "Giant Spider"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Grizzly Bears",
+                "Rough // Tumble"
+              ],
+              [
+                "Invisible Stalker"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {
+                "Craw Wurm": 2
+              },
+              {
+                "Giant Spider": 2
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        }
+      }
+    },
+    "rough-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Craw Wurm",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Burrenton Forge-Tender",
+                "Giant Spider"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Grizzly Bears",
+                "Rough // Tumble"
+              ],
+              [
+                "Invisible Stalker"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {
+                "Craw Wurm": 2
+              },
+              {
+                "Giant Spider": 2
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "rust": {
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Craw Wurm",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Burrenton Forge-Tender",
+                "Giant Spider"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Grizzly Bears",
+                "Rough // Tumble"
+              ],
+              [
+                "Invisible Stalker"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {
+                "Craw Wurm": 2
+              },
+              {
+                "Giant Spider": 2
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "xmage": {
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Craw Wurm",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Burrenton Forge-Tender",
+                "Giant Spider"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Grizzly Bears",
+                "Rough // Tumble"
+              ],
+              [
+                "Invisible Stalker"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {
+                "Craw Wurm": 2
+              },
+              {
+                "Giant Spider": 2
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        }
+      }
+    },
+    "rough-gains-flying-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "after_response_flying": true,
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Island"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Invisible Stalker",
+                "Jump"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {
+                "Giant Spider": 2
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "rust": {
+          "after_response_flying": true,
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Island"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Invisible Stalker",
+                "Jump"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {
+                "Giant Spider": 2
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "xmage": {
+          "after_response_flying": true,
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Island"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Invisible Stalker",
+                "Jump"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {
+                "Giant Spider": 2
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        }
+      }
+    },
+    "rough-gains-flying-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "after_response_flying": true,
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Island"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Invisible Stalker",
+                "Jump"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {
+                "Giant Spider": 2
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "rust": {
+          "after_response_flying": true,
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Island"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Invisible Stalker",
+                "Jump"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {
+                "Giant Spider": 2
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "xmage": {
+          "after_response_flying": true,
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Island"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Invisible Stalker",
+                "Jump"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {
+                "Giant Spider": 2
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        }
+      }
+    },
+    "rough-simultaneous-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "after_damage": {
+            "death_triggers": 2,
+            "public": {
+              "battlefield": [
+                [
+                  "Island",
+                  "Mountain"
+                ],
+                []
+              ],
+              "exile": [
+                [],
+                []
+              ],
+              "graveyard": [
+                [
+                  "Grizzly Bears",
+                  "Rough // Tumble"
+                ],
+                [
+                  "Grizzly Bears",
+                  "Zulaport Cutthroat"
+                ]
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "marked": [
+                {},
+                {}
+              ]
+            }
+          },
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Mountain"
+              ],
+              []
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Grizzly Bears",
+                "Rough // Tumble"
+              ],
+              [
+                "Grizzly Bears",
+                "Zulaport Cutthroat"
+              ]
+            ],
+            "life": [
+              18,
+              22
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "rust": {
+          "after_damage": {
+            "death_triggers": 2,
+            "public": {
+              "battlefield": [
+                [
+                  "Island",
+                  "Mountain"
+                ],
+                []
+              ],
+              "exile": [
+                [],
+                []
+              ],
+              "graveyard": [
+                [
+                  "Grizzly Bears",
+                  "Rough // Tumble"
+                ],
+                [
+                  "Grizzly Bears",
+                  "Zulaport Cutthroat"
+                ]
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "marked": [
+                {},
+                {}
+              ]
+            }
+          },
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Mountain"
+              ],
+              []
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Grizzly Bears",
+                "Rough // Tumble"
+              ],
+              [
+                "Grizzly Bears",
+                "Zulaport Cutthroat"
+              ]
+            ],
+            "life": [
+              18,
+              22
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "xmage": {
+          "after_damage": {
+            "death_triggers": 2,
+            "public": {
+              "battlefield": [
+                [
+                  "Island",
+                  "Mountain"
+                ],
+                []
+              ],
+              "exile": [
+                [],
+                []
+              ],
+              "graveyard": [
+                [
+                  "Grizzly Bears",
+                  "Rough // Tumble"
+                ],
+                [
+                  "Grizzly Bears",
+                  "Zulaport Cutthroat"
+                ]
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "marked": [
+                {},
+                {}
+              ]
+            }
+          },
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Mountain"
+              ],
+              []
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Grizzly Bears",
+                "Rough // Tumble"
+              ],
+              [
+                "Grizzly Bears",
+                "Zulaport Cutthroat"
+              ]
+            ],
+            "life": [
+              18,
+              22
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        }
+      }
+    },
+    "rough-simultaneous-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "after_damage": {
+            "death_triggers": 2,
+            "public": {
+              "battlefield": [
+                [
+                  "Island",
+                  "Mountain"
+                ],
+                []
+              ],
+              "exile": [
+                [],
+                []
+              ],
+              "graveyard": [
+                [
+                  "Grizzly Bears",
+                  "Rough // Tumble"
+                ],
+                [
+                  "Grizzly Bears",
+                  "Zulaport Cutthroat"
+                ]
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "marked": [
+                {},
+                {}
+              ]
+            }
+          },
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Mountain"
+              ],
+              []
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Grizzly Bears",
+                "Rough // Tumble"
+              ],
+              [
+                "Grizzly Bears",
+                "Zulaport Cutthroat"
+              ]
+            ],
+            "life": [
+              18,
+              22
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "rust": {
+          "after_damage": {
+            "death_triggers": 2,
+            "public": {
+              "battlefield": [
+                [
+                  "Island",
+                  "Mountain"
+                ],
+                []
+              ],
+              "exile": [
+                [],
+                []
+              ],
+              "graveyard": [
+                [
+                  "Grizzly Bears",
+                  "Rough // Tumble"
+                ],
+                [
+                  "Grizzly Bears",
+                  "Zulaport Cutthroat"
+                ]
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "marked": [
+                {},
+                {}
+              ]
+            }
+          },
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Mountain"
+              ],
+              []
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Grizzly Bears",
+                "Rough // Tumble"
+              ],
+              [
+                "Grizzly Bears",
+                "Zulaport Cutthroat"
+              ]
+            ],
+            "life": [
+              18,
+              22
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "xmage": {
+          "after_damage": {
+            "death_triggers": 2,
+            "public": {
+              "battlefield": [
+                [
+                  "Island",
+                  "Mountain"
+                ],
+                []
+              ],
+              "exile": [
+                [],
+                []
+              ],
+              "graveyard": [
+                [
+                  "Grizzly Bears",
+                  "Rough // Tumble"
+                ],
+                [
+                  "Grizzly Bears",
+                  "Zulaport Cutthroat"
+                ]
+              ],
+              "life": [
+                20,
+                20
+              ],
+              "marked": [
+                {},
+                {}
+              ]
+            }
+          },
+          "cast": {
+            "mana_paid": 2,
+            "mana_value": 2,
+            "name": "Rough",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Mountain"
+              ],
+              []
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Grizzly Bears",
+                "Rough // Tumble"
+              ],
+              [
+                "Grizzly Bears",
+                "Zulaport Cutthroat"
+              ]
+            ],
+            "life": [
+              18,
+              22
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        }
+      }
+    },
+    "tumble-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Windreader Sphinx"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Murktide Regent"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {
+                "Windreader Sphinx": 6
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "rust": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Windreader Sphinx"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Murktide Regent"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {
+                "Windreader Sphinx": 6
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "xmage": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Windreader Sphinx"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Murktide Regent"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {
+                "Windreader Sphinx": 6
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        }
+      }
+    },
+    "tumble-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Windreader Sphinx"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Murktide Regent"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {
+                "Windreader Sphinx": 6
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "rust": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Windreader Sphinx"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Murktide Regent"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {
+                "Windreader Sphinx": 6
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "xmage": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Grizzly Bears",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Windreader Sphinx"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Murktide Regent"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {
+                "Windreader Sphinx": 6
+              }
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        }
+      }
+    },
+    "tumble-countered-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Island",
+                "Island",
+                "Murktide Regent"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Counterspell"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "rust": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Island",
+                "Island",
+                "Murktide Regent"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Counterspell"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "xmage": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Island",
+                "Island",
+                "Murktide Regent"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Counterspell"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        }
+      }
+    },
+    "tumble-countered-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Island",
+                "Island",
+                "Murktide Regent"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Counterspell"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "rust": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Island",
+                "Island",
+                "Murktide Regent"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Counterspell"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "xmage": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Island",
+                "Island",
+                "Murktide Regent"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Counterspell"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        }
+      }
+    },
+    "tumble-exiled-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Rest in Peace"
+              ]
+            ],
+            "exile": [
+              [
+                "Rough // Tumble"
+              ],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "rust": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Rest in Peace"
+              ]
+            ],
+            "exile": [
+              [
+                "Rough // Tumble"
+              ],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "xmage": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Rest in Peace"
+              ]
+            ],
+            "exile": [
+              [
+                "Rough // Tumble"
+              ],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        }
+      }
+    },
+    "tumble-exiled-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Rest in Peace"
+              ]
+            ],
+            "exile": [
+              [
+                "Rough // Tumble"
+              ],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "rust": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Rest in Peace"
+              ]
+            ],
+            "exile": [
+              [
+                "Rough // Tumble"
+              ],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "xmage": {
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain"
+              ],
+              [
+                "Giant Spider",
+                "Rest in Peace"
+              ]
+            ],
+            "exile": [
+              [
+                "Rough // Tumble"
+              ],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        }
+      }
+    },
+    "tumble-loses-flying-One": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "after_response_flying": false,
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Giant Spider",
+                "Island",
+                "Island"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Murktide Regent",
+                "Ovinize"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "rust": {
+          "after_response_flying": false,
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Giant Spider",
+                "Island",
+                "Island"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Murktide Regent",
+                "Ovinize"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "xmage": {
+          "after_response_flying": false,
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Giant Spider",
+                "Island",
+                "Island"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Murktide Regent",
+                "Ovinize"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        }
+      }
+    },
+    "tumble-loses-flying-Two": {
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "projections": {
+        "forge": {
+          "after_response_flying": false,
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Giant Spider",
+                "Island",
+                "Island"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Murktide Regent",
+                "Ovinize"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "rust": {
+          "after_response_flying": false,
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Giant Spider",
+                "Island",
+                "Island"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Murktide Regent",
+                "Ovinize"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        },
+        "xmage": {
+          "after_response_flying": false,
+          "cast": {
+            "mana_paid": 6,
+            "mana_value": 6,
+            "name": "Tumble",
+            "targets": 0
+          },
+          "departed": {
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          },
+          "final": {
+            "battlefield": [
+              [
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Island",
+                "Mountain",
+                "Tamiyo, Inquisitive Student"
+              ],
+              [
+                "Giant Spider",
+                "Island",
+                "Island"
+              ]
+            ],
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Rough // Tumble"
+              ],
+              [
+                "Murktide Regent",
+                "Ovinize"
+              ]
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "marked": [
+              {},
+              {}
+            ]
+          },
+          "hand": {
+            "count": 1,
+            "mana_value": 8,
+            "name": "Rough // Tumble"
+          }
+        }
+      }
+    }
+  }
+}
