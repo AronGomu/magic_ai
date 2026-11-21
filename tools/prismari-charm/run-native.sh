@@ -25,12 +25,15 @@ deps=${PRISMARI_REFERENCE_DEPS:-$(dirname "$common")/.tmp}
 reference="$deps/references/$engine"
 lock="$common/magic-ai-serial-build.lock"
 mkdir "$out"
-git rev-parse HEAD 'HEAD^{tree}' >"$out/project.revision"
+project=$(git rev-parse HEAD)
+git rev-parse "$project" "$project^{tree}" >"$out/project.revision"
 git status --porcelain --untracked-files=all -- Cargo.toml Cargo.lock crates data \
     fixtures/prismari-charm tools/prismari-charm >"$out/project-source.status"
 test ! -s "$out/project-source.status"
-cp fixtures/prismari-charm/windows.json "$out/input.json"
-sha256sum "$0" "tools/prismari-charm/$engine/$class.java" "$out/input.json" >"$out/inputs.sha256"
+git show "$project:fixtures/prismari-charm/windows.json" >"$out/input.json"
+git show "$project:tools/prismari-charm/$engine/$class.java" >"$out/adapter.java"
+(cd "$out" && sha256sum input.json adapter.java) >"$out/inputs.sha256"
+git show "$project:tools/prismari-charm/run-native.sh" | sha256sum >"$out/runner.sha256"
 pin=$(python3 -c 'import json,sys; print(json.load(open("data/reference-engines.json"))[sys.argv[1]]["revision"])' "$engine")
 printf '%s\n' "$pin" >"$out/revision"
 status=0
@@ -61,7 +64,7 @@ tar -xf "$scratch/source.tar" -C "$scratch/source"
 (cd "$scratch/source" && sha256sum "${cards[@]}") >"$out/cards.sha256"
 adapter="$scratch/source/$module/src/test/java/${package//./\/}/$class.java"
 test ! -e "$adapter"
-install -D -m 644 "tools/prismari-charm/$engine/$class.java" "$adapter"
+install -D -m 644 "$out/adapter.java" "$adapter"
 
 maven="$deps/toolchains/apache-maven-3.9.11/bin/mvn"
 java -version >"$out/java.version" 2>&1

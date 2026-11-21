@@ -13,6 +13,7 @@ import mage.constants.PhaseStep;
 import mage.constants.RangeOfInfluence;
 import mage.constants.Zone;
 import mage.game.Game;
+import mage.game.permanent.Permanent;
 import mage.game.stack.Spell;
 import mage.target.Target;
 import mage.target.TargetCard;
@@ -106,7 +107,7 @@ public class MagicAiPrismariCharmTest extends CardTestPlayerBase {
         }
 
         @Override public boolean chooseTarget(Outcome outcome, Target target, Ability source, Game game) {
-            if (!charmId.equals(source.getSourceId())) return super.chooseTarget(outcome, target, source, game);
+            if (charmId == null || !charmId.equals(source.getSourceId())) return super.chooseTarget(outcome, target, source, game);
             int index = target.getTargets().size();
             if (index == selectedNames.size()) return false;
             String name = selectedNames.get(index);
@@ -118,7 +119,7 @@ public class MagicAiPrismariCharmTest extends CardTestPlayerBase {
         }
 
         @Override public boolean chooseTarget(Outcome outcome, Cards cards, TargetCard target, Ability source, Game game) {
-            if (!charmId.equals(source.getSourceId())) return super.chooseTarget(outcome, cards, target, source, game);
+            if (charmId == null || !charmId.equals(source.getSourceId())) return super.chooseTarget(outcome, cards, target, source, game);
             assertEquals(0, mode);
             assertEquals(caster.getId(), getId());
             assertFalse(result.has("surveil"));
@@ -143,7 +144,7 @@ public class MagicAiPrismariCharmTest extends CardTestPlayerBase {
         }
 
         @Override public boolean choose(Outcome outcome, Cards cards, TargetCard target, Ability source, Game game) {
-            if (!charmId.equals(source.getSourceId())) return super.choose(outcome, cards, target, source, game);
+            if (charmId == null || !charmId.equals(source.getSourceId())) return super.choose(outcome, cards, target, source, game);
             assertEquals(0, mode);
             assertTrue(result.has("surveil"));
             // The native library chooser moves the first selected card first, leaving the last selection on top.
@@ -245,7 +246,7 @@ public class MagicAiPrismariCharmTest extends CardTestPlayerBase {
         List<Integer> libraries = new ArrayList<>();
         for (TestPlayer seat : Arrays.asList(caster, opponent)) {
             mage.players.Player player = game.getPlayer(seat.getId());
-            var permanents = game.getBattlefield().getAllActivePermanents().stream()
+            List<Permanent> permanents = game.getBattlefield().getAllActivePermanents().stream()
                     .filter(card -> card.getOwnerId().equals(seat.getId())).collect(Collectors.toList());
             battlefield.add(permanents.stream().map(Card::getName).sorted().collect(Collectors.toList()));
             damage.add(permanents.stream().filter(card -> card.getDamage() > 0)
