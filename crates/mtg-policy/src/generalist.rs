@@ -283,6 +283,23 @@ impl DecisionPolicy for GeneralistPolicy {
                     cards: self.rank(cards, need, budget)?,
                 }
             }
+            ResolutionPrompt::Scry { cards, .. } => {
+                let need_land = self.needs_land(view, budget)?;
+                let ranked = self.rank(cards, need_land, budget)?;
+                let keep = if cards.len() == view.state.library_sizes[view.state.actor.index()] {
+                    cards.len()
+                } else {
+                    budget.spend(cards.len() as u64)?;
+                    cards
+                        .iter()
+                        .filter(|card| self.land(&card.card) == need_land)
+                        .count()
+                };
+                ResolutionChoice::Scry {
+                    top: ranked[..keep].to_vec(),
+                    bottom: ranked[keep..].to_vec(),
+                }
+            }
             ResolutionPrompt::HandToTop {
                 candidates, count, ..
             } => {

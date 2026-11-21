@@ -247,6 +247,7 @@ pub enum LookChoice {
         excluded_types: BTreeSet<CardType>,
     },
     Surveil,
+    Scry,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ResolutionChoice {
@@ -311,6 +312,12 @@ pub enum ResolutionChoice {
         graveyard: Vec<ObjectId>,
         /// Remaining cards in top-first order.
         top: Vec<ObjectId>,
+    },
+    Scry {
+        /// New top cards in draw order.
+        top: Vec<ObjectId>,
+        /// New bottom cards in draw order.
+        bottom: Vec<ObjectId>,
     },
     PayMana {
         payment: Option<[u16; 6]>,
@@ -434,6 +441,10 @@ pub enum ResolutionPrompt {
         actor: Player,
         cards: Vec<PublicObject>,
     },
+    Scry {
+        actor: Player,
+        cards: Vec<PublicObject>,
+    },
     PayMana {
         actor: Player,
         target: ObjectId,
@@ -510,6 +521,7 @@ impl ResolutionPrompt {
             Self::LookAtLibrary { actor, .. }
             | Self::LookAtRandomHandCard { actor, .. }
             | Self::Surveil { actor, .. }
+            | Self::Scry { actor, .. }
             | Self::PayMana { actor, .. }
             | Self::PayLife { actor, .. }
             | Self::PayEnergy { actor, .. }
@@ -999,6 +1011,13 @@ impl<'a> Game<'a> {
                 cards,
                 choice: LookChoice::Surveil,
             } => ResolutionPrompt::Surveil {
+                actor,
+                cards: cards.iter().map(public).collect(),
+            },
+            Pending::Look {
+                cards,
+                choice: LookChoice::Scry,
+            } => ResolutionPrompt::Scry {
                 actor,
                 cards: cards.iter().map(public).collect(),
             },
@@ -2228,6 +2247,24 @@ pub(super) fn choose(
             }
             shuffle_cards(s.game_random.as_mut(), &mut bottom)?;
             s.turn.as_mut().unwrap().libraries[actor.index()].extend(bottom);
+        }
+        (
+            Pending::Look {
+                cards,
+                choice: LookChoice::Scry,
+            },
+            ResolutionChoice::Scry { top, bottom },
+        ) => {
+            let selected: BTreeSet<_> = top.iter().chain(bottom).copied().collect();
+            if top.len() + bottom.len() != cards.len() || selected != unique(cards) {
+                return Err(Error::Choice);
+            }
+            let library = &mut s.turn.as_mut().unwrap().libraries[actor.index()];
+            library.drain(..cards.len());
+            for id in top.iter().rev() {
+                library.push_front(*id);
+            }
+            library.extend(bottom);
         }
         (
             Pending::Look {

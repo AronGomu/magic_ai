@@ -2,7 +2,7 @@
 use crate::registration::DefinitionFamily;
 use mtg_core::game::{Definition, Instruction, LookChoice, ManaCost, SpellTiming};
 
-/// Immutable definitions for the three existing blue selection spells.
+/// Immutable definitions for blue selection spells.
 /// Does not grant admission.
 pub fn cantrip_family() -> &'static DefinitionFamily {
     static FAMILY: std::sync::OnceLock<DefinitionFamily> = std::sync::OnceLock::new();
@@ -29,6 +29,18 @@ pub fn cantrip_family() -> &'static DefinitionFamily {
                             choice: LookChoice::OrderTop,
                         },
                         Instruction::MayShuffle,
+                        Instruction::Draw { count: 1 },
+                    ],
+                ),
+                (
+                    "Preordain",
+                    0,
+                    SpellTiming::Sorcery,
+                    vec![
+                        Instruction::Look {
+                            count: 2,
+                            choice: LookChoice::Scry,
+                        },
                         Instruction::Draw { count: 1 },
                     ],
                 ),

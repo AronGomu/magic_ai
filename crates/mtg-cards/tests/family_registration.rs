@@ -1,6 +1,9 @@
 use mtg_cards::{cantrip_family, registration::*};
 use mtg_core::game::{Definition, Definitions, Mana};
 
+#[path = "../../mtg-runner/tests/common/historical_catalogue.rs"]
+mod historical_catalogue;
+
 fn family(id: &str, names: &[&str]) -> DefinitionFamily {
     DefinitionFamily::new(
         id,
@@ -102,7 +105,7 @@ fn representative_family_reassembles_exact_legacy_content_without_promoting_admi
         serde_json::to_vec(&legacy).unwrap()
     );
     assert!(register_families(&mut composed, &[cantrip_family()]).is_err());
-    for card in ["Brainstorm", "Ponder", "Stock Up"] {
+    for card in ["Brainstorm", "Ponder", "Preordain", "Stock Up"] {
         let deck = mtg_cards::Deck::parse(&format!("56 Island\n4 {card}")).unwrap();
         assert!(
             deck.validate_for_play(&mtg_cards::Catalog::default())
@@ -177,48 +180,11 @@ fn printed_snow_round_trips_and_follows_the_registered_definition() {
 fn contracted_catalogues_preserve_accepted_p02b_bytes() {
     use sha2::{Digest, Sha256};
 
-    // Compare the historical P02B projection, excluding subsequent registrations.
-    let mut turns = mtg_cards::turn_scenario_definitions();
-    for card in [
-        "Clue Token",
-        "Boseiju, Who Endures",
-        "Tormod's Crypt",
-        "Veil of Summer",
-        "Disenchant",
-        "Eon Hub",
-        "Fire Magic",
-        "Grafdigger's Cage",
-        "Invoke the Winds",
-        "Lazotep Plating",
-        "Meltdown",
-        "Meditate",
-        "Murktide Regent",
-        "Notion Thief",
-        "Obstinate Familiar",
-        "Prismari Charm",
-        "Pyroclasm",
-        "Red Elemental Blast",
-        "Rough // Tumble",
-        "Rough",
-        "Snow-Covered Island",
-        "Snow-Covered Mountain",
-        "Spirit of the Labyrinth",
-        "Submerge",
-        "Tamiyo, Inquisitive Student",
-        "Tamiyo, Seasoned Scholar",
-        "Time Walk",
-        "Tumble",
-        "Unable to Scream",
-        "Urza's Bauble",
-        "Volatile Stormdrake",
-    ] {
-        assert!(turns.remove(card).is_some());
-    }
     // Accepted P02B full serialization, including every auxiliary metadata field.
     // Source identity changes independently; these are content hashes only.
     for (definitions, expected) in [
         (
-            turns,
+            historical_catalogue::before_veil_and_later_registrations(),
             "c41a79d689af229b521e21555cb23c16ae1d8c1fc7f57c91639282fd791a02f3",
         ),
         (
@@ -235,7 +201,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
 fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
     let turns = mtg_cards::turn_scenario_definitions();
     let damage = mtg_cards::damage_scenario_definitions();
-    assert_eq!(turns.len(), 135);
+    assert_eq!(turns.len(), 136);
     assert!(turns.contains_key("Veil of Summer"));
     assert_eq!(
         turns.nameable_cards().collect::<Vec<_>>(),
@@ -272,6 +238,7 @@ fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
         "Murktide Regent",
         "Notion Thief",
         "Obstinate Familiar",
+        "Preordain",
         "Prismari Charm",
         "Red Elemental Blast",
         "Spirit of the Labyrinth",

@@ -145,9 +145,10 @@ fn navigation_preserves_opening_history_and_distinguishes_end_from_game_result()
 #[test]
 fn hidden_resolution_choices_require_the_actor_or_explicit_inspection() {
     let defs = turn_scenario_definitions();
-    for file in [
-        "fixtures/cantrips/brainstormReturn.json",
-        "fixtures/cantrips/ponderExplicitShuffle.json",
+    for (file, expected) in [
+        ("fixtures/cantrips/brainstormReturn.json", 1),
+        ("fixtures/cantrips/ponderExplicitShuffle.json", 2),
+        ("fixtures/preordain/replay.json", 1),
     ] {
         let record = scenario(file);
         let mut replay = Replay::game(record.clone(), &defs).unwrap();
@@ -199,7 +200,7 @@ fn hidden_resolution_choices_require_the_actor_or_explicit_inspection() {
             assert!(frame.previous_decision.unwrap().action.is_none());
             checked += 1;
         }
-        assert_eq!(checked, if file.contains("brainstorm") { 1 } else { 2 });
+        assert_eq!(checked, expected, "{file}");
     }
 }
 

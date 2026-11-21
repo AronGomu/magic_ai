@@ -1,0 +1,71 @@
+{
+  "affected_main_deck_variants": 54,
+  "affected_sideboard_variants": 0,
+  "affected_variant_gap_changes": {
+    "11 to 10": 4,
+    "13 to 12": 2,
+    "14 to 13": 1,
+    "15 to 14": 1,
+    "16 to 15": 1,
+    "2 to 1": 17,
+    "3 to 2": 14,
+    "4 to 3": 8,
+    "5 to 4": 4,
+    "6 to 5": 1,
+    "8 to 7": 1
+  },
+  "base_commit": "3f57a9f3d0e19ec2ffb0d79e85ff70dcf540586e",
+  "c03_backlog_sha256": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+  "closest_affected_variant_gaps_before_after": [
+    2,
+    1
+  ],
+  "definition_complete_variants_before_after": [
+    42,
+    42
+  ],
+  "definition_sha256": "1e58cdc068913b819ae7b4968fcf8d8a80698acf86f4802c29f5548ec192c92d",
+  "face": {
+    "cmc": 1.0,
+    "color_identity": [
+      "U"
+    ],
+    "colors": [
+      "U"
+    ],
+    "keywords": [
+      "Scry"
+    ],
+    "layout": "normal",
+    "mana_cost": "{U}",
+    "name": "Preordain",
+    "oracle_text": "Scry 2, then draw a card. (To scry 2, look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+    "type_line": "Sorcery"
+  },
+  "frozen_pool_sha256": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+  "frozen_variants": 1595,
+  "oracle_id": "ac641490-ca14-48d7-8cc4-b69ce984befa",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "1e58cdc068913b819ae7b4968fcf8d8a80698acf86f4802c29f5548ec192c92d",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/dd29a0e5-c1de-4e8a-8866-715e9f9cde1f"
+  },
+  "paragraph_id": "6a8ca45387333f89c488c09773e6ba22e6d443f71652839a294ca53c154ea9a1",
+  "qualification_granted": false,
+  "registry_source": {
+    "path": "crates/mtg-cards/src/cantrip_family.rs",
+    "sha256": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c"
+  },
+  "rules_source": {
+    "path": "data/rules/MagicCompRules-20261106.txt",
+    "scry": "701.22",
+    "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+  },
+  "scope": "Source registration matched by Oracle ID at the current A01 checkpoint",
+  "selected_definitions_before_after": [
+    92,
+    93
+  ],
+  "selected_identities": 745
+}
