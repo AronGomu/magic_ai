@@ -85,6 +85,7 @@ pub(super) fn permits_retarget(
 pub(super) fn can_retarget(kind: &SpellKind) -> bool {
     single_target(kind).is_some()
         || matches!(kind, SpellKind::DividedCreatureDamage { assignments } if !assignments.is_empty())
+        || matches!(kind, SpellKind::ModalDamage { targets, .. } if !targets.is_empty())
 }
 
 pub(super) fn divided_candidates(
@@ -119,6 +120,7 @@ pub(super) enum NewTargets<'a> {
     Keep,
     Single(Target),
     Divided(&'a [Option<ObjectId>]),
+    Modal(&'a [Option<Target>]),
 }
 
 pub(super) fn copy_single(
@@ -188,6 +190,29 @@ pub(super) fn place(
                 }
             }
         }
+        (
+            SpellKind::ModalDamage {
+                targets, amount, ..
+            },
+            NewTargets::Modal(replacements),
+        ) => {
+            if targets.len() != replacements.len() {
+                return Err(Error::Choice);
+            }
+            let effect = Effect::Damage { amount: *amount };
+            let mut seen = BTreeSet::new();
+            for (target, replacement) in targets.iter_mut().zip(replacements) {
+                if let Some(new) = replacement {
+                    if !spell_target(defs, s, &source, &effect, *new) {
+                        return Err(Error::Target);
+                    }
+                    *target = *new;
+                }
+                if !seen.insert(*target) {
+                    return Err(Error::Target);
+                }
+            }
+        }
         _ => return Err(Error::Choice),
     }
 
@@ -196,7 +221,9 @@ pub(super) fn place(
             .iter()
             .map(|assignment| Target::Object(assignment.target))
             .collect(),
+        SpellKind::ModalDamage { targets, .. } => targets.clone(),
         SpellKind::Instructions { .. }
+        | SpellKind::ModalInstructions { .. }
         | SpellKind::Tiered { .. }
         | SpellKind::Ability { .. }
         | SpellKind::TriggeredAbility { .. }

@@ -234,6 +234,16 @@ pub enum Effect {
     Damage {
         amount: u16,
     },
+    /// A modal spell deals the same damage to each of its chosen targets.
+    DamageEachTarget {
+        amount: u16,
+        maximum_targets: usize,
+    },
+    /// An untargeted modal effect.
+    SurveilThenDraw {
+        surveil: usize,
+        draw: usize,
+    },
     /// Damage to a creature or planeswalker; players and battles are excluded.
     DamageToCreatureOrPlaneswalker {
         amount: DamageAmount,
@@ -273,6 +283,7 @@ pub enum Effect {
         kind: DamageReplacementKind,
     },
     ExileCreatureAndGainLife,
+    ReturnNonlandPermanent,
     ReturnNonlandPermanentAndDrawIfControlled,
     CounterUnlessPay {
         amount: u16,
@@ -301,7 +312,7 @@ pub enum Stats {
         toughness_offset: i16,
     },
 }
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum Target {
     Player(Player),
     Object(ObjectId),
@@ -533,6 +544,15 @@ pub enum SpellKind {
         mode: usize,
         target: Target,
         effect: Effect,
+    },
+    ModalInstructions {
+        mode: usize,
+        instructions: Vec<Instruction>,
+    },
+    ModalDamage {
+        mode: usize,
+        targets: Vec<Target>,
+        amount: u16,
     },
     Tiered {
         mode: usize,
@@ -810,6 +830,12 @@ pub enum Action {
         target: Target,
         payment: [u16; 6],
     },
+    CastModeWithTargets {
+        spell: ObjectId,
+        mode: usize,
+        targets: Vec<Target>,
+        payment: [u16; 6],
+    },
     CastTiered {
         spell: ObjectId,
         mode: usize,
@@ -974,8 +1000,59 @@ pub struct CastPrompt {
     pub actor: Player,
     pub spell: ObjectId,
     pub targets: Vec<Target>,
+    #[serde(default, skip_serializing_if = "TargetCount::is_one")]
+    pub target_count: TargetCount,
     pub cost: ManaCost,
     pub available: [u16; 6],
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TargetCount {
+    pub minimum: usize,
+    pub maximum: usize,
+}
+impl Default for TargetCount {
+    fn default() -> Self {
+        Self {
+            minimum: 1,
+            maximum: 1,
+        }
+    }
+}
+impl TargetCount {
+    fn is_one(&self) -> bool {
+        *self == Self::default()
+    }
+
+    pub fn allows(self, count: usize) -> bool {
+        (self.minimum..=self.maximum).contains(&count)
+    }
+}
+impl CastPrompt {
+    pub fn mode_action(
+        &self,
+        mode: usize,
+        targets: &[Target],
+        payment: [u16; 6],
+    ) -> Option<Action> {
+        if !self.target_count.allows(targets.len()) {
+            return None;
+        }
+        Some(if self.target_count.is_one() {
+            Action::CastMode {
+                spell: self.spell,
+                mode,
+                target: targets[0],
+                payment,
+            }
+        } else {
+            Action::CastModeWithTargets {
+                spell: self.spell,
+                mode,
+                targets: targets.to_vec(),
+                payment,
+            }
+        })
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ModeOption {
@@ -1616,6 +1693,7 @@ impl<'a> Game<'a> {
             | Action::CastReplicate { .. }
             | Action::CastDividedDamage { .. }
             | Action::CastMode { .. }
+            | Action::CastModeWithTargets { .. }
             | Action::CastTiered { .. }
             | Action::CastAlternative { .. }
             | Action::CastSpell { .. }
@@ -2029,7 +2107,9 @@ impl<'a> Game<'a> {
                                     Effect::CounterUnlessPay { .. } => {
                                         unreachable!("handled by resumable resolution")
                                     }
-                                    Effect::Damage { amount } => {
+                                    Effect::Damage { amount }
+                                    | Effect::DamageEachTarget { amount, .. }
+                                    | Effect::DamageCreature { amount } => {
                                         deal_damage(
                                             self.definitions,
                                             s,
@@ -2042,18 +2122,8 @@ impl<'a> Game<'a> {
                                             u32::from(amount),
                                         )?;
                                     }
-                                    Effect::DamageCreature { amount } => {
-                                        deal_damage(
-                                            self.definitions,
-                                            s,
-                                            &prevention::Source::spell(
-                                                self.definitions,
-                                                s,
-                                                &resolving_spell,
-                                            ),
-                                            target,
-                                            u32::from(amount),
-                                        )?;
+                                    Effect::SurveilThenDraw { .. } => {
+                                        unreachable!("untargeted mode")
                                     }
                                     Effect::DestroyOpponentPermanentThenMaySearchLand => {
                                         let Target::Object(id) = target else {
@@ -2129,18 +2199,19 @@ impl<'a> Game<'a> {
                                             u32::from(damage),
                                         )?;
                                     }
-                                    Effect::ReturnNonlandPermanentAndDrawIfControlled => {
+                                    Effect::ReturnNonlandPermanent
+                                    | Effect::ReturnNonlandPermanentAndDrawIfControlled
+                                    | Effect::ReturnLegendaryCreature => {
                                         let Target::Object(id) = target else {
                                             unreachable!()
                                         };
                                         // Check controller while the target is still a permanent.
                                         // The zone change resets it to its owner (CR 400.7, 608.2h).
-                                        let controlled =
-                                            s.state.objects[&id].controller == spell.controller;
+                                        let draw = effect
+                                            == Effect::ReturnNonlandPermanentAndDrawIfControlled
+                                            && s.state.objects[&id].controller == spell.controller;
                                         zones::move_object(self.definitions, s, id, Zone::Hand)?;
-                                        s.damage.remove(&id);
-                                        s.deathtouch_damage.remove(&id);
-                                        if controlled {
+                                        if draw {
                                             resolution::draw_cards(
                                                 self.definitions,
                                                 s,
@@ -2148,14 +2219,6 @@ impl<'a> Game<'a> {
                                                 1,
                                             )?;
                                         }
-                                    }
-                                    Effect::ReturnLegendaryCreature => {
-                                        let Target::Object(id) = target else {
-                                            unreachable!()
-                                        };
-                                        zones::move_object(self.definitions, s, id, Zone::Hand)?;
-                                        s.damage.remove(&id);
-                                        s.deathtouch_damage.remove(&id);
                                     }
                                     Effect::PutCreatureOnLibraryTop => {
                                         let Target::Object(id) = target else {
@@ -2238,6 +2301,33 @@ impl<'a> Game<'a> {
                             )?;
                             zones::move_object(self.definitions, s, spell.object, Zone::Graveyard)?;
                         }
+                        SpellKind::ModalDamage {
+                            targets, amount, ..
+                        } => {
+                            let source =
+                                prevention::Source::spell(self.definitions, s, &resolving_spell);
+                            let events: Vec<_> = targets
+                                .into_iter()
+                                .filter(|&target| {
+                                    spell_target(
+                                        self.definitions,
+                                        s,
+                                        &targeting_source,
+                                        &Effect::Damage { amount },
+                                        target,
+                                    )
+                                })
+                                .map(|target| prevention::Damage {
+                                    source: &source,
+                                    target,
+                                    amount: u32::from(amount),
+                                })
+                                .collect();
+                            if !events.is_empty() {
+                                deal_damage_batch(self.definitions, s, &events)?;
+                            }
+                            zones::move_object(self.definitions, s, spell.object, Zone::Graveyard)?;
+                        }
                         SpellKind::Creature | SpellKind::Permanent => {
                             return resolution::begin(
                                 self.definitions,
@@ -2250,6 +2340,9 @@ impl<'a> Game<'a> {
                             ref instructions, ..
                         }
                         | SpellKind::Tiered {
+                            ref instructions, ..
+                        }
+                        | SpellKind::ModalInstructions {
                             ref instructions, ..
                         }
                         | SpellKind::TriggeredAbility {
@@ -2392,7 +2485,8 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         }
         Effect::Enchant
         | Effect::DestroyOpponentPermanentThenMaySearchLand
-        | Effect::ExchangeControlForEnergy { .. } => false,
+        | Effect::ExchangeControlForEnergy { .. }
+        | Effect::SurveilThenDraw { .. } => false,
         Effect::Fortify => matches!(target, Target::Object(id)
             if attachments::Kind::Fortification.recipient(definitions, s, id)),
         Effect::ChangeCharacteristics { target_type, .. } => {
@@ -2419,6 +2513,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             matches!(target, Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Graveyard && !o.token && !o.spell_copy && !o.card_copy && continuous::types(definitions,&s.state,o.id).iter().any(|t| matches!(t, CardType::Instant | CardType::Sorcery))))
         }
         Effect::Damage { .. }
+        | Effect::DamageEachTarget { .. }
         | Effect::DamageThen { .. }
         | Effect::ReplaceDamageUntilEndOfTurn { .. } => legal_target(definitions, &s.state, target),
         Effect::DamageToCreatureOrPlaneswalker { .. } => matches!(target, Target::Object(id)
@@ -2434,9 +2529,11 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
             matches!(target, Target::Object(id)
             if creature_stats(definitions, &s.state, id).is_some())
         }
-        Effect::ReturnNonlandPermanentAndDrawIfControlled => matches!(target,Target::Object(id)
+        Effect::ReturnNonlandPermanent | Effect::ReturnNonlandPermanentAndDrawIfControlled => {
+            matches!(target,Target::Object(id)
             if s.state.objects.get(&id).is_some_and(|o|o.zone==Zone::Battlefield
-                && !continuous::types(definitions,&s.state,o.id).contains(&CardType::Land))),
+                && !continuous::types(definitions,&s.state,o.id).contains(&CardType::Land)))
+        }
         Effect::DestroyPermanent { .. } | Effect::RegeneratePermanent => matches!(target,
             Target::Object(id) if s.state.objects.get(&id).is_some_and(|o| o.zone == Zone::Battlefield)),
         Effect::DestroyNonbasicLand => matches!(target, Target::Object(id)

@@ -239,17 +239,16 @@ impl Game<'_> {
         if !staged && !can_pay(&cost, &self.snapshot.mana[actor.index()]) {
             return Err(Error::Payment);
         }
+        let source = targeting::Source::spell(self.definitions, &self.snapshot, actor, spell);
         let modes = modes
             .iter()
             .enumerate()
-            .filter(|(_, e)| {
-                !legal_targets(
-                    self.definitions,
-                    &self.snapshot,
-                    &targeting::Source::spell(self.definitions, &self.snapshot, actor, spell),
-                    e,
-                )
-                .is_empty()
+            .filter(|(_, effect)| {
+                let count = modal_target_count(effect);
+                count.minimum == 0
+                    || (count.minimum <= count.maximum
+                        && legal_targets(self.definitions, &self.snapshot, &source, effect).len()
+                            >= count.minimum)
             })
             .map(|(index, effect)| ModeOption {
                 index,
@@ -297,6 +296,17 @@ impl Game<'_> {
         if !staged && !mana_payable {
             return Err(Error::Payment);
         }
+        let target_count = modal_target_count(effect);
+        let targets = if target_count.maximum == 0 {
+            vec![]
+        } else {
+            legal_targets(
+                self.definitions,
+                &self.snapshot,
+                &targeting::Source::spell(self.definitions, &self.snapshot, actor, spell),
+                effect,
+            )
+        };
         Ok(CastPrompt {
             phyrexian: None,
             alternative_mana: ManaCost::default(),
@@ -307,12 +317,8 @@ impl Game<'_> {
             available,
             mana_payable,
             alternative: None,
-            targets: legal_targets(
-                self.definitions,
-                &self.snapshot,
-                &targeting::Source::spell(self.definitions, &self.snapshot, actor, spell),
-                effect,
-            ),
+            targets,
+            target_count,
         })
     }
     pub fn cast_prompt(&self, actor: Player, spell: ObjectId) -> Result<CastPrompt, Error> {
@@ -389,6 +395,7 @@ impl Game<'_> {
             actor,
             spell,
             targets,
+            target_count: TargetCount::default(),
             cost: cost.clone(),
             available,
             mana_payable,
@@ -417,27 +424,66 @@ fn modal_definition<'a>(
     }
     Ok((cost, modes))
 }
+
+fn modal_target_count(effect: &Effect) -> TargetCount {
+    match effect {
+        Effect::SurveilThenDraw { .. } => TargetCount {
+            minimum: 0,
+            maximum: 0,
+        },
+        Effect::DamageEachTarget {
+            maximum_targets, ..
+        } => TargetCount {
+            minimum: 1,
+            maximum: *maximum_targets,
+        },
+        _ => TargetCount::default(),
+    }
+}
+
 pub(super) fn cast_mode(
     defs: &Definitions,
     s: &mut Snapshot,
     actor: Player,
     spell: ObjectId,
     mode: usize,
-    target: Target,
+    targets: &[Target],
     payment: &[u16; 6],
 ) -> Result<(), Error> {
     let (cost, modes) = modal_definition(defs, s, actor, spell)?;
     let effect = modes.get(mode).ok_or(Error::Mode)?;
-    if !spell_target(
-        defs,
-        s,
-        &targeting::Source::spell(defs, s, actor, spell),
-        effect,
-        target,
-    ) {
+    let source = targeting::Source::spell(defs, s, actor, spell);
+    let mut seen = BTreeSet::new();
+    if !modal_target_count(effect).allows(targets.len())
+        || targets
+            .iter()
+            .any(|&target| !seen.insert(target) || !spell_target(defs, s, &source, effect, target))
+    {
         return Err(Error::Target);
     }
-    let wards = targeting::wards(defs, s, actor, [target]);
+    let kind = match effect {
+        Effect::SurveilThenDraw { surveil, draw } => SpellKind::ModalInstructions {
+            mode,
+            instructions: vec![
+                Instruction::Look {
+                    count: *surveil,
+                    choice: LookChoice::Surveil,
+                },
+                Instruction::Draw { count: *draw },
+            ],
+        },
+        Effect::DamageEachTarget { amount, .. } => SpellKind::ModalDamage {
+            mode,
+            targets: targets.to_vec(),
+            amount: *amount,
+        },
+        _ => SpellKind::Modal {
+            mode,
+            target: targets[0],
+            effect: effect.clone(),
+        },
+    };
+    let wards = targeting::wards(defs, s, actor, targets.iter().copied());
     let cost_choice = pay_cost(
         defs,
         s,
@@ -454,11 +500,7 @@ pub(super) fn cast_mode(
             cost_choice,
             object,
             controller: actor,
-            kind: SpellKind::Modal {
-                mode,
-                target,
-                effect: effect.clone(),
-            },
+            kind,
         },
         wards,
     )?;
@@ -670,7 +712,21 @@ pub(super) fn announce(
             mode,
             target,
             payment,
-        } => cast_mode(defs, s, actor, *spell, *mode, *target, payment),
+        } => cast_mode(
+            defs,
+            s,
+            actor,
+            *spell,
+            *mode,
+            std::slice::from_ref(target),
+            payment,
+        ),
+        Action::CastModeWithTargets {
+            spell,
+            mode,
+            targets,
+            payment,
+        } => cast_mode(defs, s, actor, *spell, *mode, targets, payment),
         Action::CastTiered {
             spell,
             mode,

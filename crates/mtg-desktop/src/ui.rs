@@ -1020,6 +1020,7 @@ fn action_label(action: &Action) -> &'static str {
         | Action::CastSpell { .. }
         | Action::CastSpellWithX { .. }
         | Action::CastMode { .. }
+        | Action::CastModeWithTargets { .. }
         | Action::CastTiered { .. }
         | Action::CastDividedDamage { .. }
         | Action::CastReplicate { .. } => "cast a spell",

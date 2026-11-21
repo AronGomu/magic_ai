@@ -271,6 +271,9 @@ pub enum ResolutionChoice {
     CopyDividedTargets {
         targets: Vec<Option<ObjectId>>,
     },
+    CopyModalTargets {
+        targets: Vec<Option<Target>>,
+    },
     Attach {
         attach: bool,
     },
@@ -372,6 +375,12 @@ pub enum ResolutionPrompt {
         remaining: u16,
         candidates: Vec<ObjectId>,
     },
+    CopyModalTargets {
+        actor: Player,
+        original: Box<Spell>,
+        remaining: u16,
+        candidates: Vec<Target>,
+    },
     Attach {
         actor: Player,
         equipment: ObjectId,
@@ -464,6 +473,7 @@ impl ResolutionPrompt {
             Self::RevealHandDiscardNonland { actor, .. } => *actor,
             Self::CopyTarget { actor, .. }
             | Self::CopyDividedTargets { actor, .. }
+            | Self::CopyModalTargets { actor, .. }
             | Self::Attach { actor, .. }
             | Self::AttachCreatedToken { actor, .. } => *actor,
             Self::LookAtLibrary { actor, .. }
@@ -969,6 +979,18 @@ impl<'a> Game<'a> {
                             self.definitions,
                             &self.snapshot,
                             &source,
+                        ),
+                    }
+                } else if let SpellKind::ModalDamage { amount, .. } = original.kind {
+                    ResolutionPrompt::CopyModalTargets {
+                        actor,
+                        original: original.clone(),
+                        remaining: *remaining,
+                        candidates: casting::legal_targets(
+                            self.definitions,
+                            &self.snapshot,
+                            &source,
+                            &Effect::Damage { amount },
                         ),
                     }
                 } else {
@@ -1702,7 +1724,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 (count > 0).then_some(Pending::HandToTop { count })
             }
             Some(Instruction::Look { count, choice }) => {
-                let cards: Vec<_> = s.turn.as_ref().unwrap().libraries[actor.index()]
+                let cards: Vec<_> = s.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()]
                     .iter()
                     .take(count)
                     .copied()
@@ -1924,7 +1946,8 @@ pub(super) fn choose(
                 remaining,
             },
             choice @ (ResolutionChoice::CopyTarget { .. }
-            | ResolutionChoice::CopyDividedTargets { .. }),
+            | ResolutionChoice::CopyDividedTargets { .. }
+            | ResolutionChoice::CopyModalTargets { .. }),
         ) => {
             let (original, card, remaining) = (original.clone(), card.clone(), *remaining);
             match choice {
@@ -1939,6 +1962,16 @@ pub(super) fn choose(
                         &original,
                         &card,
                         stack_copy::NewTargets::Divided(targets),
+                    )?;
+                }
+                ResolutionChoice::CopyModalTargets { targets } => {
+                    stack_copy::place(
+                        defs,
+                        s,
+                        actor,
+                        &original,
+                        &card,
+                        stack_copy::NewTargets::Modal(targets),
                     )?;
                 }
                 _ => unreachable!(),

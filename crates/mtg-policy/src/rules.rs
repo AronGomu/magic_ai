@@ -374,6 +374,7 @@ mod tests {
             actor: Player::One,
             spell: ObjectId(2),
             targets: vec![Target::Player(Player::Two)],
+            target_count: Default::default(),
             cost: ManaCost {
                 hybrid: [0; 10],
                 phyrexian: [0; 5],
