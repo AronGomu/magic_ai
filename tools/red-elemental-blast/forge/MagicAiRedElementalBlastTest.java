@@ -234,11 +234,14 @@ public class MagicAiRedElementalBlastTest extends AITest {
                 assertTrue(game.getCardState(selectedCard).isInZone(ZoneType.Graveyard));
             }
             assertSame(game.getStack().peekAbility(), stackBlast);
-            var current = game.getCardState(selectedCard);
-            boolean present = current.isInZone(counter ? ZoneType.Stack : ZoneType.Battlefield)
+            var instance = counter ? game.getStack().getInstanceMatchingSpellAbilityID(stackTarget) : null;
+            var current = instance != null
+                    ? instance.getSpellAbility().getHostCard() : game.getCardState(selectedCard);
+            boolean present = (counter ? instance != null : current.isInZone(ZoneType.Battlefield))
                     && current.getGameTimestamp() == targetStamp;
+            GameObject currentTarget = instance != null ? instance.getSpellAbility() : current;
             boolean targetHasColor = present && hasTargetColor(current);
-            assertEquals(stackBlast.getSubAbility().canTarget(selected, true),
+            assertEquals(present && stackBlast.getSubAbility().canTarget(currentTarget, true),
                     present && (!blastName.equals(BLAST) || targetHasColor));
             var beforeResolution = new JsonObject();
             beforeResolution.addProperty("target_present", present);
