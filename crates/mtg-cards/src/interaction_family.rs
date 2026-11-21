@@ -11,6 +11,26 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
     FAMILY.get_or_init(|| {
         let mut defs = Definitions::default();
         defs.insert(
+            "Sink into Stupor".into(),
+            Definition::TargetedSpell {
+                cost: ManaCost {
+                    required: [0, 2, 0, 0, 0, 0],
+                    generic: 1,
+                    ..Default::default()
+                },
+                timing: SpellTiming::Instant,
+                effect: Effect::ReturnOpponentSpellOrNonlandPermanent,
+            },
+        );
+        defs.insert(
+            "Soporific Springs".into(),
+            Definition::ModalLandFace {
+                front_face: "Sink into Stupor".into(),
+                mana: Mana::Blue,
+                life_for_untapped: 3,
+            },
+        );
+        defs.insert(
             "Chain Lightning".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {

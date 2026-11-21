@@ -2377,3 +2377,185 @@ fn split_form_edits_the_half_before_funding_in_both_seats() {
         );
     }
 }
+
+#[test]
+fn sink_into_stupor_cast_funding_and_soporific_springs_entry_forms() {
+    use mtg_runner::session::Query;
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    for actor in [Player::One, Player::Two] {
+        let setup = Setup {
+            active: actor,
+            life: [20; 2],
+            objects: vec![
+                ("Sink into Stupor", actor, Zone::Hand),
+                ("Island", actor, Zone::Battlefield),
+                ("Island", actor, Zone::Battlefield),
+                ("Island", actor, Zone::Battlefield),
+                ("Goblin Piker", actor.opponent(), Zone::Battlefield),
+                ("Forest", actor.opponent(), Zone::Battlefield),
+            ]
+            .into_iter()
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .collect(),
+        };
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        let frame = Frame {
+            revision: 0,
+            status: Status::Decision {
+                actor,
+                control: Control::Human,
+            },
+            match_view: session.observe(actor).unwrap().match_view,
+            game: Some(game.observe(actor)),
+            prompt: None,
+        };
+        let mut h = Harness::builder()
+            .with_size([600.0, 900.0])
+            .with_context_setup(configure)
+            .build_ui_state(
+                |ui, (s, funding): &mut (FormState, Option<(Action, Vec<ManaUse>)>)| {
+                    let intent = match (&s.prompt, funding) {
+                        (Prompt::ManaPayment(prompt), Some((action, uses))) => {
+                            s.form.show_payment(ui, &s.frame, prompt, action, uses)
+                        }
+                        _ => s.form.show_staged(ui, &s.frame, &s.prompt),
+                    };
+                    if intent.is_some() {
+                        s.output = intent;
+                    }
+                },
+                (
+                    FormState {
+                        form: Form::default(),
+                        frame,
+                        prompt: Prompt::Priority(
+                            game.priority_prompt_for_payment(actor, true).unwrap(),
+                        ),
+                        output: None,
+                    },
+                    None,
+                ),
+            );
+        h.run();
+        h.get_by_role_and_label(Role::Button, "Play Soporific Springs");
+        h.get_by_role_and_label(Role::Button, "Cast: Sink into Stupor")
+            .click_accesskit();
+        h.run();
+        let Some(Intent::Query(Query::TargetedCast(card))) = h.state_mut().0.output.take() else {
+            panic!("expected cast query");
+        };
+        h.state_mut().0.prompt =
+            Prompt::TargetedCast(game.cast_prompt_for_payment(actor, card, true).unwrap());
+        h.run();
+        assert!(
+            h.query_by_role_and_label(Role::RadioButton, "Forest")
+                .is_none()
+        );
+        h.get_by_role_and_label(Role::RadioButton, "Goblin Piker")
+            .click_accesskit();
+        h.run();
+        let before = game.snapshot().clone();
+        for label in [
+            "Continue to payment",
+            "Island (#2): Add Blue",
+            "Island (#3): Add Blue",
+            "Island (#4): Add Blue",
+        ] {
+            h.get_by_role_and_label(Role::Button, label)
+                .click_accesskit();
+            h.run();
+            let (s, funding) = h.state_mut();
+            let Some(Intent::Query(Query::ManaPayment { action, abilities })) = s.output.take()
+            else {
+                panic!("expected payment query from {label}");
+            };
+            s.prompt = Prompt::ManaPayment(
+                game.mana_payment_prompt(actor, &action, &abilities)
+                    .unwrap(),
+            );
+            *funding = Some((*action, abilities));
+            s.form.reset_payment();
+            h.run();
+        }
+        assert_eq!(game.snapshot(), &before);
+        h.get_by_role_and_label(Role::Button, "Confirm payment")
+            .click_accesskit();
+        h.run();
+        let Some(Intent::Submit(Response::Game(action))) = h.state_mut().0.output.take() else {
+            panic!("expected funded Sink into Stupor");
+        };
+        game.act(actor, &action).unwrap();
+        let view = game.observe(actor.opponent());
+        let spell = view.stack.last().unwrap().object;
+        assert_eq!(view.characteristics[&spell].name, "Sink into Stupor");
+        assert_eq!(view.mana_values[&spell], 3);
+
+        // Restart the same prepared position and use the land face.
+        game = Game::with_turns(&defs, &setup).unwrap();
+        let (s, funding) = h.state_mut();
+        s.form = Form::default();
+        s.frame.revision += 1;
+        s.frame.game = Some(game.observe(actor));
+        s.prompt = Prompt::Priority(game.priority_prompt_for_payment(actor, true).unwrap());
+        *funding = None;
+        h.run();
+        h.get_by_role_and_label(Role::Button, "Play Soporific Springs")
+            .click_accesskit();
+        h.run();
+        let Some(Intent::Submit(Response::Game(action))) = h.state_mut().0.output.take() else {
+            panic!("expected land play");
+        };
+        assert_eq!(action, Action::PlayLand { land: card });
+        game.act(actor, &action).unwrap();
+        assert!(game.replacement_prompt(actor.opponent()).is_err());
+        let s = &mut h.state_mut().0;
+        s.frame.revision += 1;
+        s.frame.game = Some(game.observe(actor));
+        s.prompt = Prompt::Replacement(game.replacement_prompt(actor).unwrap().unwrap());
+        h.run();
+        h.get_by_role_and_label(Role::Button, "Pay 3 life");
+        h.get_by_role_and_label(Role::Button, "Enter tapped");
+        let pay = actor == Player::One;
+        h.get_by_role_and_label(
+            Role::Button,
+            if pay { "Pay 3 life" } else { "Enter tapped" },
+        )
+        .click_accesskit();
+        h.run();
+        let Some(Intent::Submit(Response::Game(action))) = h.state_mut().0.output.take() else {
+            panic!("expected land entry choice");
+        };
+        assert!(matches!(action, Action::ConfirmReplacement { accept, .. } if accept == pay));
+        game.act(actor, &action).unwrap();
+        let view = game.observe(actor);
+        let land = view
+            .state
+            .public_objects
+            .iter()
+            .find(|o| o.card == "Soporific Springs")
+            .unwrap();
+        assert_eq!(land.tapped, !pay);
+        assert_eq!(view.state.life[actor.index()], if pay { 17 } else { 20 });
+        assert_eq!(view.turn.unwrap().lands_played, 1);
+        let s = &mut h.state_mut().0;
+        s.frame.revision += 1;
+        s.frame.game = Some(game.observe(actor));
+        s.prompt = Prompt::Priority(game.priority_prompt_for_payment(actor, true).unwrap());
+        h.run();
+        assert_eq!(
+            h.query_by_role_and_label(Role::Button, "Mana: Soporific Springs")
+                .is_some(),
+            pay,
+        );
+    }
+}

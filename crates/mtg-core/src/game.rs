@@ -292,6 +292,7 @@ pub enum Effect {
     ExileCreatureAndGainLife,
     ReturnNonlandPermanent,
     ReturnOpponentNonlandPermanent,
+    ReturnOpponentSpellOrNonlandPermanent,
     ReturnNonlandPermanentAndDrawIfControlled,
     CounterUnlessPay {
         amount: u16,
@@ -367,6 +368,12 @@ pub enum Definition {
     },
     ManaLand {
         ability: ManaAbility,
+    },
+    /// The playable land face of a modal double-faced card with a spell front.
+    ModalLandFace {
+        front_face: String,
+        mana: Mana,
+        life_for_untapped: u16,
     },
     /// A nonbasic land with a printed mana ability and a mana-paid tap ability.
     UtilityLand {
@@ -1056,6 +1063,9 @@ pub struct PriorityPrompt {
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub adventure_spells: BTreeMap<ObjectId, String>,
     pub lands: Vec<ObjectId>,
+    /// Land plays that use a different face from the physical card's front.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub land_faces: BTreeMap<ObjectId, String>,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CastPrompt {
@@ -1207,6 +1217,11 @@ impl<'a> Game<'a> {
                 "invalid linked back face: {card}"
             )));
         }
+        if let Some(card) = definitions.invalid_modal_land_face() {
+            return Err(Error::Unsupported(format!(
+                "invalid modal land face: {card}"
+            )));
+        }
         if let Some(card) = definitions.invalid_adventure() {
             return Err(Error::Unsupported(format!("invalid Adventure for {card}")));
         }
@@ -1228,7 +1243,9 @@ impl<'a> Game<'a> {
             }
             if matches!(
                 definitions[&entry.card],
-                Definition::PlaneswalkerBackFace { .. } | Definition::CreatureBackFace { .. }
+                Definition::PlaneswalkerBackFace { .. }
+                    | Definition::CreatureBackFace { .. }
+                    | Definition::ModalLandFace { .. }
             ) {
                 return Err(Error::Unsupported(
                     "setup requires the physical front face".into(),
@@ -1471,8 +1488,17 @@ impl<'a> Game<'a> {
             untargeted_spells: vec![],
             adventure_spells: BTreeMap::new(),
             lands: vec![],
+            land_faces: BTreeMap::new(),
         };
         for (id, object) in &self.snapshot.state.objects {
+            if let Ok(face) =
+                turns::land_face_for_play(self.definitions, &self.snapshot, actor, object)
+            {
+                prompt.lands.push(*id);
+                if face != object.card {
+                    prompt.land_faces.insert(*id, face.into());
+                }
+            }
             if object.zone == Zone::Hand
                 && object.owner == actor
                 && self.definitions.channel_ability(&object.card).is_some()
@@ -1627,18 +1653,6 @@ impl<'a> Game<'a> {
                         .is_ok() =>
                 {
                     prompt.untargeted_spells.push(*id);
-                }
-                Definition::BasicLand { .. }
-                | Definition::ManaLand { .. }
-                | Definition::UtilityLand { .. }
-                | Definition::TypedLand { .. }
-                | Definition::TriggeredLand { .. }
-                | Definition::FetchLand { .. }
-                | Definition::ActivatedLand { .. }
-                    if permissions::has_play_origin(&self.snapshot, actor, object)
-                        && turns::can_play_land(&self.snapshot, actor) =>
-                {
-                    prompt.lands.push(*id);
                 }
                 _ => {}
             }
@@ -2357,17 +2371,18 @@ impl<'a> Game<'a> {
                                     }
                                     Effect::ReturnNonlandPermanent
                                     | Effect::ReturnOpponentNonlandPermanent
+                                    | Effect::ReturnOpponentSpellOrNonlandPermanent
                                     | Effect::ReturnNonlandPermanentAndDrawIfControlled
                                     | Effect::ReturnLegendaryCreature => {
                                         let Target::Object(id) = target else {
                                             unreachable!()
                                         };
-                                        // Check controller while the target is still a permanent.
-                                        // The zone change resets it to its owner (CR 400.7, 608.2h).
+                                        // The draw clause uses the permanent's controller before
+                                        // the zone change resets it to its owner.
                                         let draw = effect
                                             == Effect::ReturnNonlandPermanentAndDrawIfControlled
                                             && s.state.objects[&id].controller == spell.controller;
-                                        zones::move_object(self.definitions, s, id, Zone::Hand)?;
+                                        zones::return_to_hand(self.definitions, s, id)?;
                                         if draw {
                                             resolution::draw_cards(
                                                 self.definitions,
@@ -2635,9 +2650,20 @@ fn spell_target(
                     .is_some_and(|o| o.owner == source.controller)
                     && effect_target(definitions, s, effect, target)
             }
-            (Effect::ReturnOpponentNonlandPermanent, Target::Object(id)) => {
-                nonland_permanent(definitions, s, id)
-                    && s.state.objects[&id].controller != source.controller
+            (
+                Effect::ReturnOpponentNonlandPermanent
+                | Effect::ReturnOpponentSpellOrNonlandPermanent,
+                Target::Object(id),
+            ) => {
+                (nonland_permanent(definitions, s, id)
+                    && s.state.objects[&id].controller != source.controller)
+                    || (*effect == Effect::ReturnOpponentSpellOrNonlandPermanent
+                        && source.object != Some(id)
+                        && s.stack.iter().any(|spell| {
+                            spell.object == id
+                                && !spell.kind.is_ability()
+                                && spell.controller != source.controller
+                        }))
             }
             _ => effect_target(definitions, s, effect, target),
         }
@@ -2668,6 +2694,7 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::DestroyOpponentPermanentThenMaySearchLand
         | Effect::ExchangeControlForEnergy { .. }
         | Effect::ReturnOpponentNonlandPermanent
+        | Effect::ReturnOpponentSpellOrNonlandPermanent
         | Effect::SurveilThenDraw { .. } => false,
         Effect::Fortify => matches!(target, Target::Object(id)
             if attachments::Kind::Fortification.recipient(definitions, s, id)),

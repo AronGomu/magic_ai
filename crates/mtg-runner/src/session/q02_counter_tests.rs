@@ -52,6 +52,8 @@ mod red_elemental_blast;
 mod replicate_divided;
 #[path = "rough_tumble_tests.rs"]
 mod rough_tumble;
+#[path = "sink_into_stupor_tests.rs"]
+mod sink_into_stupor;
 #[path = "submerge_tests.rs"]
 mod submerge;
 #[path = "tamiyo_tests.rs"]

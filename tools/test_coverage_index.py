@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 141)
+        self.assertEqual(report['counts']['turn_definitions'], 143)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         'a20f36caf64b6d7aed32bcc6d5698a71741adbf412b7e4b27750ca6b2cc99dcb')
+                         '9f6b117b119af8e16156c65863be79772332537ae63028e43bc04da5508912e4')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family'):
@@ -44,6 +44,10 @@ class CoverageIndexTests(unittest.TestCase):
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        stupor = cards['Sink into Stupor']
+        self.assertTrue(stupor['definition_registered'])
+        self.assertEqual(stupor['oracle_id'], 'bcc6eece-75ea-494c-b33a-d4477d504e0b')
+        self.assertFalse(stupor['whole_card_or_deck_certified'])
         needle = cards['Pithing Needle']
         self.assertTrue(needle['definition_registered'])
         self.assertEqual(needle['oracle_id'], 'a188fe7e-68de-4c7c-806c-bfe8fc7b44bf')
@@ -116,7 +120,8 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertEqual(split['oracle_id'], '5e2bf834-7f92-4da5-beac-0dad817dc233')
         self.assertFalse(split['whole_card_or_deck_certified'])
         self.assertTrue({'Rough', 'Tumble'}.isdisjoint(registered))
-        for name in ('Insectile Aberration', 'Tamiyo, Seasoned Scholar', 'Clue Token', 'Petty Theft'):
+        for name in ('Insectile Aberration', 'Tamiyo, Seasoned Scholar', 'Clue Token', 'Petty Theft',
+                     'Soporific Springs'):
             self.assertTrue(cards[name]['definition_registered'])
             self.assertFalse(cards[name]['candidate_membership'])
         for name, oracle_id in (('Snow-Covered Island', '5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0'),

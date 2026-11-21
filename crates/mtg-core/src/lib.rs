@@ -79,7 +79,7 @@ pub struct Object {
     /// the effective definition while the copy lasts.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub uncopied_face: Option<String>,
-    /// The copied values come from a nonmodal back face (CR 202.3b).
+    /// The copied values come from a back face.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub copies_back_face: bool,
     /// The effect and immediate template that supplied the copied values.
@@ -117,7 +117,7 @@ pub struct PublicObject {
     pub id: ObjectId,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub uncopied_face: Option<String>,
-    /// The copied values come from a nonmodal back face (CR 202.3b).
+    /// The copied values come from a back face.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub copies_back_face: bool,
     /// The effect and immediate template that supplied the copied values.
@@ -153,6 +153,7 @@ pub struct State {
     #[serde(default)]
     permanent_left_battlefield_this_turn: [bool; 2],
     objects: BTreeMap<ObjectId, Object>,
+    /// The physical front of each card with its back face up.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     transformed_fronts: BTreeMap<ObjectId, String>,
     /// Represented creature card for each physical card cast as an Adventure.

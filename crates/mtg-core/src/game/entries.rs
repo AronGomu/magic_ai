@@ -50,6 +50,15 @@ pub(super) fn enter_battlefield(
     Ok(enter_batch(defs, s, &[id])?.into_iter().next())
 }
 
+pub(super) fn enter_played_face(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    entry: Entry,
+) -> Result<(), Error> {
+    commit_entries(defs, s, vec![entry], &BTreeMap::new())?;
+    Ok(())
+}
+
 pub(super) fn needs_name(defs: &Definitions, s: &Snapshot, entry: &Entry) -> Result<bool, Error> {
     // CR 614.12 evaluates the printed replacement on the prospective permanent.
     Ok(defs[entry.card()].chooses_card_name() && continuous::entering(defs, s, entry)?.1)
@@ -142,6 +151,14 @@ fn enter_batch_with_names(
             return Err(Error::IllegalObject);
         }
         if prohibitions::blocks_creature_entry(defs, s, object) {
+            continue;
+        }
+        // CR 712.11. Putting the card onto the battlefield does not play its
+        // land face. The spell front remains in its zone (or leaves the stack).
+        if defs.modal_land_face(&object.card).is_some() {
+            if object.zone == Zone::Stack {
+                zones::move_object(defs, s, *id, Zone::Graveyard)?;
+            }
             continue;
         }
         if matches!(defs[&object.card], Definition::Aura { .. }) {

@@ -78,6 +78,7 @@ enum Change {
     Copy(Vec<ObjectId>),
     BackFace(String),
     Tapped,
+    PayLifeOrTap(u16),
     Exile,
     Devour(DevourPrompt),
     Counters(u16),
@@ -89,7 +90,11 @@ impl Change {
             Self::Controller(_) => 0,
             Self::Copy(_) => 1,
             Self::BackFace(_) => 2,
-            Self::Tapped | Self::Exile | Self::Devour(_) | Self::Counters(_) => 3,
+            Self::Tapped
+            | Self::PayLifeOrTap(_)
+            | Self::Exile
+            | Self::Devour(_)
+            | Self::Counters(_) => 3,
         }
     }
 }
@@ -107,6 +112,7 @@ pub(super) fn plan(
     entries: &mut [Entry],
 ) -> Result<Vec<ObjectId>, Error> {
     let mut sacrifices = vec![];
+    let mut life_payments = [0u32; 2];
     let external: Vec<_> = zones::static_replacements(defs, s)
         .filter(|(_, _, rule)| {
             matches!(
@@ -182,6 +188,23 @@ pub(super) fn plan(
             }
             Change::BackFace(face) => entry.face = face,
             Change::Tapped => entry.tapped = true,
+            Change::PayLifeOrTap(amount) => {
+                let payment = &mut life_payments[entry.controller.index()];
+                let total = payment
+                    .checked_add(u32::from(amount))
+                    .ok_or(Error::Capacity)?;
+                let event = ReplacementEvent::EntryLife {
+                    entry_life: amount,
+                    entry_index: index,
+                };
+                if life::can_pay(defs, s, entry.controller, total)
+                    && zones::confirm(s, entry.controller, event, option)?
+                {
+                    *payment = total;
+                } else {
+                    entry.tapped = true;
+                }
+            }
             Change::Exile => {
                 entry.exiled = true;
                 entry.done = true;
@@ -194,6 +217,9 @@ pub(super) fn plan(
                 entry.counters = entry.counters.checked_add(count).ok_or(Error::Capacity)?;
             }
         }
+    }
+    for player in [Player::One, Player::Two] {
+        life::pay(defs, s, player, life_payments[player.index()])?;
     }
     Ok(sacrifices)
 }
@@ -216,6 +242,12 @@ fn options(
 ) -> Result<Vec<(ReplacementOption, Change)>, Error> {
     let card = entry.card();
     let definition = &defs[card];
+    let life_for_untapped = match *definition {
+        Definition::ModalLandFace {
+            life_for_untapped, ..
+        } => Some(life_for_untapped),
+        _ => None,
+    };
     let intrinsically_tapped = match definition {
         Definition::TriggeredLand {
             enters_tapped: true,
@@ -235,6 +267,7 @@ fn options(
     let intrinsic_abilities = definition.static_abilities().into_iter().flatten();
     if external.is_empty()
         && !intrinsically_tapped
+        && life_for_untapped.is_none()
         && !intrinsic_abilities.clone().any(|rule| {
             matches!(
                 rule,
@@ -337,6 +370,19 @@ fn options(
             choices.push((
                 zones::option(id, source_card, "Enter tapped"),
                 Change::Tapped,
+            ));
+        }
+    }
+    if let Some(amount) = life_for_untapped {
+        let id = intrinsic(0);
+        if !entry.applied.contains(&entry.effect_key(id)) {
+            choices.push((
+                zones::option(
+                    id,
+                    source_card,
+                    format!("Enter tapped unless you pay {amount} life"),
+                ),
+                Change::PayLifeOrTap(amount),
             ));
         }
     }

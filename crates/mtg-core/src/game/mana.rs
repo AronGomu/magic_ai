@@ -52,6 +52,7 @@ impl Definition {
             Self::ManaLand { ability } => return Some(ability.clone()),
             Self::Artifact { mana_ability, .. } => return mana_ability.clone(),
             Self::BasicLand { mana }
+            | Self::ModalLandFace { mana, .. }
             | Self::ActivatedLand { mana, .. }
             | Self::UtilityLand { mana, .. } => vec![*mana],
             Self::TypedLand { types } | Self::TriggeredLand { types, .. } => {

@@ -913,9 +913,14 @@ impl Form {
                     return Some(intent);
                 }
                 for id in &p.lands {
+                    let face = p
+                        .land_faces
+                        .get(id)
+                        .cloned()
+                        .unwrap_or_else(|| name(&names, *id));
                     if let Some(intent) = submit(
                         ui,
-                        &format!("Play {}", name(&names, *id)),
+                        &format!("Play {face}"),
                         Some(Action::PlayLand { land: *id }),
                     ) {
                         return Some(intent);
@@ -1419,10 +1424,10 @@ impl Form {
                         }),
                     );
                 }
-                ui.heading(if p.confirm {
-                    "Apply the optional replacement?"
-                } else {
-                    "Choose a replacement effect"
+                ui.heading(match (&p.event, p.confirm) {
+                    (ReplacementEvent::EntryLife { .. }, _) => "Choose how the land enters",
+                    (_, true) => "Apply the optional replacement?",
+                    _ => "Choose a replacement effect",
                 });
                 match &p.event {
                     ReplacementEvent::Zone {
@@ -1444,6 +1449,7 @@ impl Form {
                     ReplacementEvent::DamageShield { .. } | ReplacementEvent::EntryCopy { .. } => {
                         unreachable!()
                     }
+                    ReplacementEvent::EntryLife { .. } => {}
                     ReplacementEvent::Draw { .. } => {
                         ui.label("You would draw a card");
                     }
@@ -1473,9 +1479,15 @@ impl Form {
                     };
                     let description = effect.description.as_deref().unwrap_or("Exile instead");
                     ui.label(format!("{}: {description}", effect.source_card));
+                    let (accept, decline) = match &p.event {
+                        ReplacementEvent::EntryLife { entry_life, .. } => {
+                            (format!("Pay {entry_life} life"), "Enter tapped")
+                        }
+                        _ => ("Accept replacement".into(), "Decline replacement"),
+                    };
                     if let Some(intent) = submit(
                         ui,
-                        "Accept replacement",
+                        &accept,
                         Some(Action::ConfirmReplacement {
                             effect: effect.id,
                             accept: true,
@@ -1485,7 +1497,7 @@ impl Form {
                     }
                     return submit(
                         ui,
-                        "Decline replacement",
+                        decline,
                         Some(Action::ConfirmReplacement {
                             effect: effect.id,
                             accept: false,
