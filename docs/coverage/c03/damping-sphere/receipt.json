@@ -1,0 +1,236 @@
+{
+  "base_commit": "189766bb4f882ecc91c1328a4afffb2e9b0e25c0",
+  "build_environment": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "headless": "Native Maven java.awt.headless=true in isolated scratch directories. Cargo desktop decision forms use the in-memory egui/AccessKit harness. DISPLAY, WAYLAND_DISPLAY, WAYLAND_SOCKET, XAUTHORITY, DBUS_SESSION_BUS_ADDRESS and XDG_RUNTIME_DIR unset. No host window, focus, input or workspace interaction.",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "serialization": "Git-common magic-ai-serial-build.lock, exclusive flock for every Cargo and native run"
+  },
+  "engine_source_hash": "2152978936a39e59d1ef20f0cbbd700c21c0519835032281c41b1343d778da30",
+  "evidence_sha256": {
+    "comparison.json": "be0596bdac33b9b8dc50bd58b8641345e024009f69efbb100ec169029e60c526",
+    "identity-a01.json": "98cef733e3e8e800defab2fa3ca3f15cfd4663b4b75837a67f2c7766fb2f05de",
+    "raw.tar.gz": "9209acb022158efaea17779b28e9fcc58687c95cc95963b85a4ab1261bd5a6f6"
+  },
+  "native": {
+    "forge": {
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "cases": {
+        "forge.ai.simulation.MagicAiDampingSphereTest#manaAndSpellCosts[no-sphere, 0, 0](1)": "passed",
+        "forge.ai.simulation.MagicAiDampingSphereTest#manaAndSpellCosts[no-sphere, 0, 1](2)": "passed",
+        "forge.ai.simulation.MagicAiDampingSphereTest#manaAndSpellCosts[one-sphere, 1, 0](3)": "passed",
+        "forge.ai.simulation.MagicAiDampingSphereTest#manaAndSpellCosts[one-sphere, 1, 1](4)": "passed",
+        "forge.ai.simulation.MagicAiDampingSphereTest#manaAndSpellCosts[two-spheres, 2, 0](5)": "passed",
+        "forge.ai.simulation.MagicAiDampingSphereTest#manaAndSpellCosts[two-spheres, 2, 1](6)": "passed"
+      },
+      "compiled_adapter_sha256": {
+        "./MagicAiDampingSphereTest.class": "90ef94deea0a9a3f9edc4acd43558d3fe8e50c4a9181070c05ded1f315ffc24f"
+      },
+      "direct_original_hits": [],
+      "exit": 0,
+      "input_sha256": {
+        "adapter.java": "357de5d4ae0ba57540b03c4f10b43fdd47391d7480dddb6faa9354674e12c48b",
+        "input.json": "6aaa1a5ce52e00df811ca084842b3b64e87e4606743da0b59087f37ecb465753"
+      },
+      "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "pinned_sources_sha256": {
+        "forge-game/src/main/java/forge/game/ability/effects/ManaEffect.java": "eb30cb4fe03f672bccca13884138d6fdf889f76c4a2c3c8b1a211aa62a4edc86",
+        "forge-game/src/main/java/forge/game/ability/effects/ReplaceManaEffect.java": "29cb57c72770576cfcdf31980bcf2cf47344d135d04998a3abda3b535bf2064c",
+        "forge-game/src/main/java/forge/game/cost/CostAdjustment.java": "22b605c9be1020e833e6caf6c545a4345d6450165575d7bffa5eb8135e21fd37",
+        "forge-game/src/main/java/forge/game/replacement/ReplaceProduceMana.java": "186117f5ff9dc26ccc29efce6bfb816099c7f2576338ae28f4f170dde38a7d0d",
+        "forge-gui/res/cardsfolder/a/ancient_tomb.txt": "7591bc4675784a85cd2badccbcb282f12db586875850082df99b235867e5ac24",
+        "forge-gui/res/cardsfolder/d/damping_sphere.txt": "a6971ab4c6be1eee79cdc492669fb04db08355c7a28326ce976e1bcdd951560e",
+        "forge-gui/res/cardsfolder/l/lightning_bolt.txt": "330ba48b8090d1b2312f9404d71612cd3bbf49b960974b99ebf5c0804bb4711e",
+        "forge-gui/res/cardsfolder/m/mountain.txt": "d421d9639d7b7f2a8c4ed04fa2fa8526cbc768733a92b0a1a453535ee99a3799",
+        "forge-gui/res/cardsfolder/s/sol_ring.txt": "c96e86daad1367bceefc198abcbb3dd36129c893377ec0471d68041446478356"
+      },
+      "project_head": "5e79bb08629b46b3caf91228e9c4c3ddf0187e5b",
+      "project_tree": "710590d8375cb2ad06718bb49abae37377c35b83",
+      "selectors": "MagicAiDampingSphereTest"
+    },
+    "xmage": {
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "cases": {
+        "org.mage.test.cards.mana.EldraziTempleTest#TestUseOfUnconditionalMana": "passed",
+        "org.mage.test.cards.mana.EldraziTempleTest#TestWithDampingSphere": "passed",
+        "org.mage.test.cards.mana.EldraziTempleTest#TestWithoutDampingSphere": "passed",
+        "org.mage.test.magicai.MagicAiDampingSphereTest#manaAndSpellCosts[no-sphere, mirrored=false]": "passed",
+        "org.mage.test.magicai.MagicAiDampingSphereTest#manaAndSpellCosts[no-sphere, mirrored=true]": "passed",
+        "org.mage.test.magicai.MagicAiDampingSphereTest#manaAndSpellCosts[one-sphere, mirrored=false]": "passed",
+        "org.mage.test.magicai.MagicAiDampingSphereTest#manaAndSpellCosts[one-sphere, mirrored=true]": "passed",
+        "org.mage.test.magicai.MagicAiDampingSphereTest#manaAndSpellCosts[two-spheres, mirrored=false]": "passed",
+        "org.mage.test.magicai.MagicAiDampingSphereTest#manaAndSpellCosts[two-spheres, mirrored=true]": "passed",
+        "org.mage.test.utils.ManaOptionsTest#testDampingSphere": "passed",
+        "org.mage.test.utils.ManaOptionsTest#testNykthos4b": "passed"
+      },
+      "compiled_adapter_sha256": {
+        "./MagicAiDampingSphereTest.class": "8c4cd6e8d2273a810b99334d9a4c643177c4beb0cfb8dd7bafa248bde7a6994d"
+      },
+      "direct_original_hits": [
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/mana/EldraziTempleTest.java:16:    public void TestWithoutDampingSphere() {",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/mana/EldraziTempleTest.java:27:        // addCard(Zone.BATTLEFIELD, playerB, \"Damping Sphere\", 1);",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/mana/EldraziTempleTest.java:38:     * Damping Sphere vs Eldrazi",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/mana/EldraziTempleTest.java:42:     * reading of Damping Sphere (If a land is tapped for two or more mana, it",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/mana/EldraziTempleTest.java:48:    public void TestWithDampingSphere() {",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/mana/EldraziTempleTest.java:59:        addCard(Zone.BATTLEFIELD, playerB, \"Damping Sphere\", 1);",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/cards/mana/EldraziTempleTest.java:60:        checkPlayableAbility(\"Damping Sphere effective\", 1, PhaseStep.PRECOMBAT_MAIN, playerA, \"Cast Barrage Tyrant\", false);",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/utils/ManaOptionsTest.java:232:        addCard(Zone.BATTLEFIELD, playerA, \"Damping Sphere\", 1);",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/utils/ManaOptionsTest.java:457:    public void testDampingSphere() {",
+        "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8:Mage.Tests/src/test/java/org/mage/test/utils/ManaOptionsTest.java:460:        addCard(Zone.BATTLEFIELD, playerA, \"Damping Sphere\", 1);"
+      ],
+      "exit": 0,
+      "input_sha256": {
+        "adapter.java": "00cac8075609834d6cf5a485a13cbac3f41dae36620a0eb50a1e97f899eecfc6",
+        "input.json": "6aaa1a5ce52e00df811ca084842b3b64e87e4606743da0b59087f37ecb465753"
+      },
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "pinned_sources_sha256": {
+        "Mage.Sets/src/mage/cards/a/AncientTomb.java": "808abed291878f56b5ac71bf5d16bceed77b1cdcf5cba2dd86387e09c2ed7a7c",
+        "Mage.Sets/src/mage/cards/d/DampingSphere.java": "4cfa2bfa5fcd55698cbff28a156518f01feaa6ce17cae725c4a57b659b64a54d",
+        "Mage.Sets/src/mage/cards/e/EldraziTemple.java": "aa55f60d76b42b1fa3cb3c99cd61275dc5c0f0538cb5b5aae2b5d03d8828a9d7",
+        "Mage.Sets/src/mage/cards/l/LightningBolt.java": "95c838633c635c52a4f2ff67e68f77e8866f0ea6ae987463d85ab81dc5e9b05a",
+        "Mage.Sets/src/mage/cards/n/NykthosShrineToNyx.java": "3c1c2aad768dc754c4e9c023dd58c50b01d863db65b07d2d439058fde0ca1502",
+        "Mage.Sets/src/mage/cards/s/SolRing.java": "ada7abf1345d215211023819a09f3c7ffa6e36a23b7415cb487b7921e70c0b19",
+        "Mage.Tests/src/test/java/org/mage/test/cards/mana/EldraziTempleTest.java": "65c6c054010ea6869dd8d2d2b7ba9283f72ee0c6e40bac7ce87e20b1e9458aaa",
+        "Mage.Tests/src/test/java/org/mage/test/utils/ManaOptionsTest.java": "451d3bc6dab77cbfb52d73200fd75de2038daf680bcf5e4a05670eff0c8f0c6c",
+        "Mage/src/main/java/mage/abilities/mana/ManaAbility.java": "db9c7c30cfbd2bc07e69b4841dcab7958b48104390d0d79d43627436b43affb4",
+        "Mage/src/main/java/mage/cards/basiclands/Mountain.java": "be959d0f5a3db621a31d32104ae445a033cd10907a237a4f8630b3457df13a73",
+        "Mage/src/main/java/mage/watchers/common/CastSpellLastTurnWatcher.java": "065a8c406c463e6b5a4fc410b932eb1784fd05f2964afc8e64c81664a518a7ce"
+      },
+      "project_head": "33c9abd0ac30f75ed111a394e8b28eb3cb99b909",
+      "project_tree": "9144e309c64e64f29170c6311073f5d8b9c4c355",
+      "selectors": "MagicAiDampingSphereTest,EldraziTempleTest,ManaOptionsTest#testDampingSphere+testNykthos4b"
+    }
+  },
+  "native_comparison": {
+    "agreements": 12,
+    "qualifies_card": false,
+    "total": 12,
+    "unresolved": []
+  },
+  "oracle_id": "fd50d76c-7654-47b9-a5b6-d075874e4357",
+  "oracle_object_sha256": "fa1a27245ee7d4890ce1cdee0c49b461872ade9fce8c6c82e67ac402e03f8b65",
+  "qualification_granted": false,
+  "recording_schema": 60,
+  "regressions": {
+    "a01_generated_block_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+    "cargo": {
+      "core-final": {
+        "command": "cargo test --locked --offline -j 2 -p mtg-core -p mtg-cards -p mtg-policy -p mtg-replay",
+        "failed": 0,
+        "ignored": 0,
+        "passed": 626
+      },
+      "desktop": {
+        "command": "cargo test --locked --offline -j 2 -p mtg-desktop --features gui-tests --lib --test decision_forms --test replay",
+        "failed": 0,
+        "ignored": 8,
+        "passed": 57
+      },
+      "runner-final": {
+        "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib --test mana --test decision_contract --test m02_session --test m08_watchers --test m09_stack_copy --test m09_card_copy --test q02_cutter --test featured_modals",
+        "failed": 0,
+        "ignored": 0,
+        "passed": 175
+      }
+    },
+    "clippy_exit": 0,
+    "current_rust_source_inventory_sha256": "bc5fe2ca45c50ec636cf07ae6a83206c7e691d7934ba1f7fea2340e595d67578",
+    "format_exit": 0,
+    "python_passed": 50,
+    "verified_C03_files": 846,
+    "verified_frozen_source_inputs": 228,
+    "verified_historical_runtime_inputs": 94
+  },
+  "remaining_gates": [
+    "Independent C03 card review and disposition or translation of applicable exact upstream originals, including restricted and costed mana sources.",
+    "Card-specific bot funding and live desktop acceptance.",
+    "Production admission and reviewed deck and sideboard plans.",
+    "A01 paired full-roster campaigns, complete matches, worker-count and resume trace equivalence, and required R01/R02/B02 clearance."
+  ],
+  "retained_attempts": {
+    "c03-initial.log": "The new worktree lacked a read-only link to a historical A01 audit referenced by generated publication. The refreshed check used the historical bytes.",
+    "coverage-historical-initial.log": "Compatibility verification required read-only links to additional prior evidence. The refreshed check verified the stored evidence without modifying it.",
+    "forge": "The initial adapter used the colorless card constant as a mana-pool lookup key and reported zero colorless mana. In the final adapter the lookup uses ManaAtom.COLORLESS and checks the pool total.",
+    "xmage": "The initial adapter used Java syntax or library APIs newer than the pinned Java 8 target.",
+    "xmage-final": "The next adapter cast the callback player to the wrong wrapper type and did not script XMage’s choice between identical Sphere replacement effects. The five unchanged originals passed in this attempt."
+  },
+  "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "rust_commit": "e8813f8deb28afc67fdce34d254fe4f161340add",
+  "rust_replay": {
+    "identical_repeats": true,
+    "projections": {
+      "no-sphere-One.json": "946b15b5f4524885b1951b50755d8620ddd06f020d742c435316e47d8267a0a6",
+      "no-sphere-Two.json": "946b15b5f4524885b1951b50755d8620ddd06f020d742c435316e47d8267a0a6",
+      "one-sphere-One.json": "b11b0a62722dee10ad9697f8b52469637a9b4362002749336d90e8382d87884b",
+      "one-sphere-Two.json": "b11b0a62722dee10ad9697f8b52469637a9b4362002749336d90e8382d87884b",
+      "two-spheres-One.json": "21ecfc9301649b877b6a85ba8047f119a556dfa8cc4ff2b85544f159bfda3b94",
+      "two-spheres-Two.json": "21ecfc9301649b877b6a85ba8047f119a556dfa8cc4ff2b85544f159bfda3b94"
+    },
+    "recordings": {
+      "cast-versus-copy-One.json": {
+        "checkpoints": 18,
+        "content_hash": "0cc407f25ede3206059f583fcfa16ce233be0e5816bb92333ca56e78f6f49567",
+        "decisions": 17,
+        "sha256": "095ae16cb3a1a14e7100be145f76d82d09721f749d2cf8776644b87953220e7d"
+      },
+      "cast-versus-copy-Two.json": {
+        "checkpoints": 18,
+        "content_hash": "0cc407f25ede3206059f583fcfa16ce233be0e5816bb92333ca56e78f6f49567",
+        "decisions": 17,
+        "sha256": "d38265e98c56ab067889ae8fa30758a9ec64a56f37f9e98c9166712b68a43973"
+      },
+      "entry-and-departure-One.json": {
+        "checkpoints": 15,
+        "content_hash": "0560ce7bdb650448f3ccc1b1776a7bbf2c87fd0ffc27b8996804a8dc52a4cd5d",
+        "decisions": 14,
+        "sha256": "72f367849b501844dcc3e0396942241968283b6197203b74cf1793ec8ac01172"
+      },
+      "entry-and-departure-Two.json": {
+        "checkpoints": 15,
+        "content_hash": "0560ce7bdb650448f3ccc1b1776a7bbf2c87fd0ffc27b8996804a8dc52a4cd5d",
+        "decisions": 14,
+        "sha256": "bc49c915c5d98d8990ceedbd97d43a86a5f625ad2016fd5fe83776c061d4cbec"
+      },
+      "no-sphere-One.json": {
+        "checkpoints": 27,
+        "content_hash": "09380d8d0430c3c604f27b1c7c35ff74c6e8d3a7c1bee8ff904e60ae8cb55d0b",
+        "decisions": 26,
+        "sha256": "292134b075d1835ff85241ba2c01da48da21c120716227f11de3ef4b1b359263"
+      },
+      "no-sphere-Two.json": {
+        "checkpoints": 27,
+        "content_hash": "09380d8d0430c3c604f27b1c7c35ff74c6e8d3a7c1bee8ff904e60ae8cb55d0b",
+        "decisions": 26,
+        "sha256": "013bc95e63a5203893d35847034f079f7ac494393eca6f5b0a4c2446c307635a"
+      },
+      "one-sphere-One.json": {
+        "checkpoints": 27,
+        "content_hash": "09380d8d0430c3c604f27b1c7c35ff74c6e8d3a7c1bee8ff904e60ae8cb55d0b",
+        "decisions": 26,
+        "sha256": "2d75d964fcda2165c5a83ea365e77db93b151052cf531ce53e0d5707e4fc953a"
+      },
+      "one-sphere-Two.json": {
+        "checkpoints": 27,
+        "content_hash": "09380d8d0430c3c604f27b1c7c35ff74c6e8d3a7c1bee8ff904e60ae8cb55d0b",
+        "decisions": 26,
+        "sha256": "9585322b7ff27430368f5128a8f03c777bd649fed5f72f013d31bafce75debd0"
+      },
+      "two-spheres-One.json": {
+        "checkpoints": 27,
+        "content_hash": "09380d8d0430c3c604f27b1c7c35ff74c6e8d3a7c1bee8ff904e60ae8cb55d0b",
+        "decisions": 26,
+        "sha256": "f8c60d2f91600ec42a78d3631e513c8f225fe7c2f3807c211248b5f601b75569"
+      },
+      "two-spheres-Two.json": {
+        "checkpoints": 27,
+        "content_hash": "09380d8d0430c3c604f27b1c7c35ff74c6e8d3a7c1bee8ff904e60ae8cb55d0b",
+        "decisions": 26,
+        "sha256": "a199391c5c6b5e07f696f98e8ed84ccebacb6f2af857186e76b0b7dd95371a98"
+      }
+    },
+    "total_checkpoints": 228
+  },
+  "rust_tree": "2c37d9e3431dae787bac21a2ff576f984b4a281c",
+  "validated_at_utc": "2026-11-21T17:26:43.676921+00:00"
+}

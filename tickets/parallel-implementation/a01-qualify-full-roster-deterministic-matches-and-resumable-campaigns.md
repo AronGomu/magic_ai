@@ -112,6 +112,13 @@ The paired validation retains Forge and XMage rules differences for R01.
 Production admission and campaign qualification remain open.
 [Counterbalance validation receipt](../../docs/coverage/c03/counterbalance/REPORT.md)
 
+Damping Sphere supplies the final registry definition for two frozen Izzet
+Delver variants at `189766bb`. Each has one sideboard copy. The controlled
+registry now covers 102 of 745 identities and 112 of 1,595 frozen variants
+have all main and sideboard definitions. Production admission and campaign
+qualification remain open.
+[Damping Sphere validation receipt](../../docs/coverage/c03/damping-sphere/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen
