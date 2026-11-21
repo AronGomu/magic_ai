@@ -132,11 +132,10 @@ fn announce(spell: Id, payment: [u16; 6]) -> Action {
 }
 
 fn funding(g: &Fixture<'_>, actor: Player) -> Vec<ManaUse> {
-    let mut uses = sources(g, actor, "Island", Mana::Blue);
-    uses.truncate(1);
-    uses.extend(sources(g, actor, "Mountain", Mana::Red));
-    assert_eq!(uses.len(), 2);
-    uses
+    vec![
+        sources(g, actor, "Mountain", Mana::Red)[0],
+        sources(g, actor, "Island", Mana::Blue)[0],
+    ]
 }
 
 fn staged_frame(g: &Fixture<'_>, actor: Player) -> Frame {
