@@ -3,7 +3,7 @@ use crate::replay::{Content, GameFrame, GamePrompt, Inspection, Position, Replay
 use eframe::egui::{self, Color32, RichText, Ui};
 use mtg_core::{
     ObjectId, Player, PublicObject, Zone,
-    game::{Action, Progress, SpellKind, Step, View},
+    game::{Action, Effect, Progress, SpellKind, Step, View},
 };
 use mtg_policy::match_play;
 use mtg_runner::matches::Phase;
@@ -869,6 +869,12 @@ pub(crate) fn details(
                             if let SpellKind::Tiered { name, .. } = &spell.kind {
                                 ui.label(name);
                             }
+                            if let SpellKind::Targeted {
+                                effect: Effect::ReturnOpponentNonlandPermanentWithGift { recipient, .. },
+                                ..
+                            } = &spell.kind {
+                                ui.label(format!("Gift promised to {}", player(*recipient)));
+                            }
                             if view.uncounterable_spells.contains(&spell.object)
                                 || view.uncounterable_players.contains(&spell.controller)
                             {
@@ -1021,6 +1027,7 @@ fn action_label(action: &Action) -> &'static str {
         Action::ActivateChannel { .. } => "activated Channel",
         Action::CastPaid { .. }
         | Action::Cast { .. }
+        | Action::CastWithGift { .. }
         | Action::CastAlternative { .. }
         | Action::CastCreature { .. }
         | Action::CastCreatureWithDelve { .. }

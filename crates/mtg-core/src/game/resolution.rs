@@ -134,6 +134,13 @@ pub enum Instruction {
         token: String,
         count: u16,
     },
+    CreateTappedToken {
+        recipient: Player,
+        token: String,
+    },
+    ReturnPermanentToHand {
+        target: ObjectId,
+    },
     CopyReplicatedSpell {
         original: Box<Spell>,
         card: String,
@@ -1886,6 +1893,22 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::CreateTokens { token, count }) => {
                 entries::create_tokens(defs, s, actor, token, count)?;
+                None
+            }
+            Some(Instruction::CreateTappedToken { recipient, token }) => {
+                entries::create_tapped_token(defs, s, recipient, token)?;
+                None
+            }
+            Some(Instruction::ReturnPermanentToHand { target }) => {
+                // Target legality was checked before starting resolution. If an
+                // earlier instruction moved it, its old identity is gone.
+                if s.state
+                    .objects
+                    .get(&target)
+                    .is_some_and(|o| o.zone == Zone::Battlefield)
+                {
+                    zones::return_to_hand(defs, s, target)?;
+                }
                 None
             }
             Some(Instruction::GainLife { amount }) => {

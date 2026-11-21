@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 147)
+        self.assertEqual(report['counts']['turn_definitions'], 149)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '746ee9fdbcc1ec0048c3c44007d0f47c04138a34634c90f94a2bf6e7b30ac0a6')
+                         '0ed4f87cbf920927df8ad38b1a6d63168ca81ad5e63041fbb39f5e8c0f693eb6')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family'):
@@ -44,6 +44,12 @@ class CoverageIndexTests(unittest.TestCase):
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        maw = cards['Into the Flood Maw']
+        self.assertTrue(maw['definition_registered'])
+        self.assertEqual(maw['oracle_id'], '8cb36a67-9206-4665-a03f-64f52ba559c4')
+        self.assertFalse(maw['whole_card_or_deck_certified'])
+        self.assertTrue(cards['Fish Token']['definition_registered'])
+        self.assertFalse(cards['Fish Token']['candidate_membership'])
         pierce = cards['Spell Pierce']
         self.assertTrue(pierce['definition_registered'])
         self.assertEqual(pierce['oracle_id'], 'd64b0848-0193-4025-ba62-63ecd8fb9f50')

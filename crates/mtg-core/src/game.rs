@@ -292,6 +292,12 @@ pub enum Effect {
     ExileCreatureAndGainLife,
     ReturnNonlandPermanent,
     ReturnOpponentNonlandPermanent,
+    ReturnOpponentCreature,
+    /// The recipient chosen as an additional cost is inherited by spell copies.
+    ReturnOpponentNonlandPermanentWithGift {
+        recipient: Player,
+        tapped_token: String,
+    },
     ReturnOpponentSpellOrNonlandPermanent,
     ReturnNonlandPermanentAndDrawIfControlled,
     CounterUnlessPay {
@@ -472,6 +478,12 @@ pub enum Definition {
         cost: ManaCost,
         timing: SpellTiming,
         effect: Effect,
+    },
+    /// Bounce an opposing creature, or an opposing nonland permanent if a token was promised.
+    GiftBounceSpell {
+        cost: ManaCost,
+        timing: SpellTiming,
+        tapped_token: String,
     },
     /// A targeted instant or sorcery with one printed instance of storm.
     TargetedStormSpell {
@@ -887,6 +899,12 @@ pub enum Action {
         target: Target,
         payment: CastPayment,
     },
+    CastWithGift {
+        spell: ObjectId,
+        recipient: Player,
+        target: Target,
+        payment: CastPayment,
+    },
     KeepLegend {
         object: ObjectId,
     },
@@ -1082,6 +1100,8 @@ pub struct PriorityPrompt {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CastPrompt {
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gift: Option<Box<GiftPrompt>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub adventure: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub phyrexian: Option<PhyrexianPrompt>,
@@ -1093,11 +1113,18 @@ pub struct CastPrompt {
     pub alternative: Option<AlternativePrompt>,
     pub actor: Player,
     pub spell: ObjectId,
+    /// Targets when no gift is promised.
     pub targets: Vec<Target>,
     #[serde(default, skip_serializing_if = "TargetCount::is_one")]
     pub target_count: TargetCount,
     pub cost: ManaCost,
     pub available: [u16; 6],
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct GiftPrompt {
+    pub recipient: Player,
+    pub tapped_token: String,
+    pub targets: Vec<Target>,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct TargetCount {
@@ -1122,6 +1149,44 @@ impl TargetCount {
     }
 }
 impl CastPrompt {
+    pub fn has_targets(&self) -> bool {
+        !self.targets.is_empty() || self.gift.as_ref().is_some_and(|p| !p.targets.is_empty())
+    }
+
+    pub fn targeted_action(
+        &self,
+        target: Target,
+        recipient: Option<Player>,
+        payment: CastPayment,
+    ) -> Action {
+        let spell = self.spell;
+        if let Some(recipient) = recipient {
+            return Action::CastWithGift {
+                spell,
+                recipient,
+                target,
+                payment,
+            };
+        }
+        match payment {
+            CastPayment::Mana(payment) => Action::Cast {
+                spell,
+                target,
+                payment,
+            },
+            CastPayment::Alternative(alternative) => Action::CastAlternative {
+                spell,
+                target,
+                alternative,
+            },
+            payment => Action::CastPaid {
+                spell,
+                target,
+                payment,
+            },
+        }
+    }
+
     pub fn mode_action(
         &self,
         mode: usize,
@@ -1601,10 +1666,11 @@ impl<'a> Game<'a> {
                 | Definition::Instant { .. }
                 | Definition::AlternativeInstant { .. }
                 | Definition::TargetedSpell { .. }
+                | Definition::GiftBounceSpell { .. }
                 | Definition::Aura { .. }
                     if self
                         .cast_prompt_in_window(actor, *id, staged)
-                        .is_ok_and(|p| !p.targets.is_empty()) =>
+                        .is_ok_and(|p| p.has_targets()) =>
                 {
                     prompt.spells.push(*id);
                 }
@@ -1836,6 +1902,7 @@ impl<'a> Game<'a> {
             }
             Action::CastPaid { .. }
             | Action::Cast { .. }
+            | Action::CastWithGift { .. }
             | Action::CastReplicate { .. }
             | Action::CastDividedDamage { .. }
             | Action::CastMode { .. }
@@ -2357,8 +2424,29 @@ impl<'a> Game<'a> {
                                             u32::from(damage),
                                         )?;
                                     }
+                                    Effect::ReturnOpponentNonlandPermanentWithGift {
+                                        recipient,
+                                        tapped_token,
+                                    } => {
+                                        let Target::Object(target) = target else {
+                                            unreachable!()
+                                        };
+                                        return resolution::begin(
+                                            self.definitions,
+                                            s,
+                                            resolving_spell,
+                                            vec![
+                                                Instruction::CreateTappedToken {
+                                                    recipient,
+                                                    token: tapped_token,
+                                                },
+                                                Instruction::ReturnPermanentToHand { target },
+                                            ],
+                                        );
+                                    }
                                     Effect::ReturnNonlandPermanent
                                     | Effect::ReturnOpponentNonlandPermanent
+                                    | Effect::ReturnOpponentCreature
                                     | Effect::ReturnOpponentSpellOrNonlandPermanent
                                     | Effect::ReturnNonlandPermanentAndDrawIfControlled
                                     | Effect::ReturnLegendaryCreature => {
@@ -2638,8 +2726,13 @@ fn spell_target(
                     .is_some_and(|o| o.owner == source.controller)
                     && effect_target(definitions, s, effect, target)
             }
+            (Effect::ReturnOpponentCreature, Target::Object(id)) => {
+                damageable::is_type(definitions, &s.state, id, CardType::Creature)
+                    && s.state.objects[&id].controller != source.controller
+            }
             (
                 Effect::ReturnOpponentNonlandPermanent
+                | Effect::ReturnOpponentNonlandPermanentWithGift { .. }
                 | Effect::ReturnOpponentSpellOrNonlandPermanent,
                 Target::Object(id),
             ) => {
@@ -2682,6 +2775,8 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::DestroyOpponentPermanentThenMaySearchLand
         | Effect::ExchangeControlForEnergy { .. }
         | Effect::ReturnOpponentNonlandPermanent
+        | Effect::ReturnOpponentNonlandPermanentWithGift { .. }
+        | Effect::ReturnOpponentCreature
         | Effect::ReturnOpponentSpellOrNonlandPermanent
         | Effect::SurveilThenDraw { .. } => false,
         Effect::Fortify => matches!(target, Target::Object(id)

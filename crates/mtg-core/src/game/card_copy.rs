@@ -50,6 +50,7 @@ pub(super) fn template<'a>(
                 Definition::Instant { .. }
                     | Definition::AlternativeInstant { .. }
                     | Definition::TargetedSpell { .. }
+                    | Definition::GiftBounceSpell { .. }
                     | Definition::TargetedStormSpell { .. }
                     | Definition::ReplicateSpell { .. }
                     | Definition::ModalSpell { .. }
@@ -129,7 +130,7 @@ pub(super) fn prompt(
         _ => game
             .cast_prompt_in_window(actor, copy, true)
             .ok()
-            .filter(|p| !p.targets.is_empty())
+            .filter(CastPrompt::has_targets)
             .map(CardCopyOptions::Targeted),
     };
     CardCopyCastPrompt {
@@ -151,6 +152,7 @@ pub(super) fn cast(
     match cast {
         Action::Cast { spell, .. }
         | Action::CastPaid { spell, .. }
+        | Action::CastWithGift { spell, .. }
         | Action::CastAlternative { spell, .. }
         | Action::CastMode { spell, .. }
         | Action::CastModeWithTargets { spell, .. }

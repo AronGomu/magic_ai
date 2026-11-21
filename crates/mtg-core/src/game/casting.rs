@@ -93,6 +93,7 @@ pub enum AlternativePrompt {
 struct TargetedCast<'a> {
     cost: &'a ManaCost,
     effect: &'a Effect,
+    tapped_gift_token: Option<&'a str>,
     alternative: Option<&'a AlternativeCost>,
     adventure: Option<&'a str>,
 }
@@ -139,6 +140,7 @@ fn definition<'a>(
         permissions::require_cast_origin(defs, s, actor, spell)?;
         &o.card
     };
+    let mut tapped_gift_token = None;
     let (cost, effect, alternative) = match &defs[name] {
         Definition::ReplicateSpell {
             cost,
@@ -161,6 +163,17 @@ fn definition<'a>(
             }
             (cost, effect, None)
         }
+        Definition::GiftBounceSpell {
+            cost,
+            timing,
+            tapped_token,
+        } => {
+            if *timing == SpellTiming::Sorcery && !permissions::sorcery_timing(s, actor, spell) {
+                return Err(Error::Timing);
+            }
+            tapped_gift_token = Some(tapped_token.as_str());
+            (cost, &Effect::ReturnOpponentCreature, None)
+        }
         Definition::Aura { cost, .. } => {
             if !turns::sorcery_timing(s, actor) {
                 return Err(Error::Timing);
@@ -182,6 +195,7 @@ fn definition<'a>(
     Ok(TargetedCast {
         cost,
         effect,
+        tapped_gift_token,
         alternative,
         adventure,
     })
@@ -381,6 +395,7 @@ impl Game<'_> {
             )
         };
         Ok(CastPrompt {
+            gift: None,
             adventure: None,
             phyrexian: None,
             alternative_mana: ManaCost::default(),
@@ -458,8 +473,17 @@ impl Game<'_> {
         if !staged && !mana_payable && alternative.is_none() && phyrexian.is_none() {
             return Err(Error::Payment);
         }
-        let targets = legal_targets(defs, s, &cast.source(defs, s, actor, spell)?, cast.effect);
+        let source = cast.source(defs, s, actor, spell)?;
+        let targets = legal_targets(defs, s, &source, cast.effect);
+        let gift = cast.tapped_gift_token.map(|token| {
+            Box::new(GiftPrompt {
+                recipient: actor.opponent(),
+                tapped_token: token.to_owned(),
+                targets: legal_targets(defs, s, &source, &Effect::ReturnOpponentNonlandPermanent),
+            })
+        });
         Ok(CastPrompt {
+            gift,
             adventure: cast.adventure.map(str::to_owned),
             phyrexian,
             alternative_mana,
@@ -603,7 +627,7 @@ pub(super) fn cast(
         (None, Some(cost)) => CastPayment::Alternative(cost.clone()),
         _ => return Err(Error::Payment),
     };
-    cast_paid(defs, s, actor, spell, target, &payment)
+    cast_paid(defs, s, actor, spell, target, &payment, None)
 }
 
 pub(super) fn cast_paid(
@@ -613,22 +637,37 @@ pub(super) fn cast_paid(
     spell: ObjectId,
     target: Target,
     payment: &CastPayment,
+    recipient: Option<Player>,
 ) -> Result<(), Error> {
-    if matches!(
-        s.state.objects.get(&spell).map(|o| &defs[&o.card]),
-        Some(Definition::ReplicateSpell { .. })
-    ) {
+    if recipient.is_none()
+        && matches!(
+            s.state.objects.get(&spell).map(|o| &defs[&o.card]),
+            Some(Definition::ReplicateSpell { .. })
+        )
+    {
         let CastPayment::Mana(mana) = payment else {
             return Err(Error::Payment);
         };
         return replicate::cast(defs, s, actor, spell, target, 0, mana);
     }
     let cast = definition(defs, s, actor, spell)?;
+    let effect = if let Some(recipient) = recipient {
+        let tapped_token = cast.tapped_gift_token.ok_or(Error::Choice)?;
+        if recipient != actor.opponent() {
+            return Err(Error::Choice);
+        }
+        Effect::ReturnOpponentNonlandPermanentWithGift {
+            recipient,
+            tapped_token: tapped_token.to_owned(),
+        }
+    } else {
+        cast.effect.clone()
+    };
     if !spell_target(
         defs,
         s,
         &cast.source(defs, s, actor, spell)?,
-        cast.effect,
+        &effect,
         target,
     ) {
         return Err(Error::Target);
@@ -646,10 +685,7 @@ pub(super) fn cast_paid(
             cost_choice,
             object,
             controller: actor,
-            kind: SpellKind::Targeted {
-                target,
-                effect: cast.effect.clone(),
-            },
+            kind: SpellKind::Targeted { target, effect },
         },
         wards,
     )?;
@@ -808,7 +844,13 @@ pub(super) fn announce(
             spell,
             target,
             payment,
-        } => cast_paid(defs, s, actor, *spell, *target, payment),
+        } => cast_paid(defs, s, actor, *spell, *target, payment, None),
+        Action::CastWithGift {
+            spell,
+            recipient,
+            target,
+            payment,
+        } => cast_paid(defs, s, actor, *spell, *target, payment, Some(*recipient)),
         Action::Cast {
             spell,
             target,

@@ -24,6 +24,8 @@ mod fire_magic;
 mod flusterstorm;
 #[path = "grafdiggers_cage_tests.rs"]
 mod grafdiggers_cage;
+#[path = "into_the_flood_maw_tests.rs"]
+mod into_the_flood_maw;
 #[path = "meltdown_tests.rs"]
 mod meltdown;
 #[path = "q02_mistrise_originals.rs"]

@@ -109,6 +109,7 @@ pub struct Form {
     selected: Vec<ObjectId>,
     order: Option<Vec<ObjectId>>,
     target: Option<Target>,
+    promise_gift: Option<bool>,
     mode_targets: Vec<Target>,
     copy_targets: Vec<Option<ObjectId>>,
     modal_copy_targets: Vec<Option<Target>>,
@@ -553,6 +554,7 @@ impl Form {
             | Action::CastSpellWithX { spell, .. }
             | Action::Cast { spell, .. }
             | Action::CastPaid { spell, .. }
+            | Action::CastWithGift { spell, .. }
             | Action::CastAlternative { spell, .. }
             | Action::CastMode { spell, .. }
             | Action::CastModeWithTargets { spell, .. }
@@ -593,6 +595,7 @@ impl Form {
         match announcement {
             Action::Cast { target, .. }
             | Action::CastPaid { target, .. }
+            | Action::CastWithGift { target, .. }
             | Action::CastAlternative { target, .. }
             | Action::CastMode { target, .. }
             | Action::CastReplicate { target, .. }
@@ -613,6 +616,9 @@ impl Form {
                 }
             }
             _ => {}
+        }
+        if let Action::CastWithGift { recipient, .. } = announcement {
+            ui.label(format!("Gift promised to {}", player(*recipient)));
         }
         match announcement {
             Action::CastSpellWithX { x, .. } => {
@@ -650,6 +656,10 @@ impl Form {
                 }
             },
             Action::CastPaid {
+                payment: CastPayment::Phyrexian { life_symbols, .. },
+                ..
+            }
+            | Action::CastWithGift {
                 payment: CastPayment::Phyrexian { life_symbols, .. },
                 ..
             }
@@ -1092,7 +1102,37 @@ impl Form {
                     .as_deref()
                     .map_or_else(|| name(&names, p.spell), str::to_owned);
                 ui.heading(format!("Cast {title}"));
-                target(ui, &mut self.target, &p.targets, &names);
+                let (targets, recipient) = if let Some(gift) = &p.gift {
+                    let previous = self.promise_gift;
+                    ui.add_enabled_ui(!p.targets.is_empty(), |ui| {
+                        ui.radio_value(&mut self.promise_gift, Some(false), "Decline gift");
+                    });
+                    ui.add_enabled_ui(!gift.targets.is_empty(), |ui| {
+                        ui.radio_value(
+                            &mut self.promise_gift,
+                            Some(true),
+                            format!(
+                                "Promise {} a tapped {}",
+                                player(gift.recipient),
+                                gift.tapped_token.trim_end_matches(" Token")
+                            ),
+                        );
+                    });
+                    if previous != self.promise_gift {
+                        self.target = None;
+                    }
+                    if self.promise_gift? {
+                        (&gift.targets, Some(gift.recipient))
+                    } else {
+                        (&p.targets, None)
+                    }
+                } else {
+                    (&p.targets, None)
+                };
+                if self.target.is_some_and(|target| !targets.contains(&target)) {
+                    self.target = None;
+                }
+                target(ui, &mut self.target, targets, &names);
                 let cost = if let Some(replicate) = &p.replicate {
                     count_input(
                         ui,
@@ -1117,45 +1157,27 @@ impl Form {
                     &names,
                 );
                 let cost = cast_payment_cost(&cost, &p.alternative_mana, payment.as_ref());
-                let action = self
-                    .target
-                    .zip(payment)
-                    .map(|(target, payment)| match payment {
-                        payment @ (CastPayment::AlternativeAndMana { .. }
-                        | CastPayment::Phyrexian { .. }) => Action::CastPaid {
-                            spell: p.spell,
-                            target,
-                            payment,
-                        },
-                        CastPayment::Alternative(alternative) => Action::CastAlternative {
-                            spell: p.spell,
-                            target,
-                            alternative,
-                        },
-                        CastPayment::Mana(payment) => {
-                            if let Prompt::ModeCast { mode, .. } = prompt {
-                                Action::CastMode {
-                                    spell: p.spell,
-                                    mode: *mode,
-                                    target,
-                                    payment,
-                                }
-                            } else if p.replicate.is_some() && self.repetitions > 0 {
-                                Action::CastReplicate {
-                                    spell: p.spell,
-                                    target,
-                                    times: self.repetitions,
-                                    payment,
-                                }
-                            } else {
-                                Action::Cast {
-                                    spell: p.spell,
-                                    target,
-                                    payment,
-                                }
-                            }
+                let action = self.target.zip(payment).map(|(target, payment)| {
+                    if let CastPayment::Mana(mana) = payment {
+                        if let Prompt::ModeCast { mode, .. } = prompt {
+                            return Action::CastMode {
+                                spell: p.spell,
+                                mode: *mode,
+                                target,
+                                payment: mana,
+                            };
                         }
-                    });
+                        if p.replicate.is_some() && self.repetitions > 0 {
+                            return Action::CastReplicate {
+                                spell: p.spell,
+                                target,
+                                times: self.repetitions,
+                                payment: mana,
+                            };
+                        }
+                    }
+                    p.targeted_action(target, recipient, payment)
+                });
                 cast_form.finish(ui, "Cast spell", cost, action)
             }
             Prompt::CreatureCast(p) => {

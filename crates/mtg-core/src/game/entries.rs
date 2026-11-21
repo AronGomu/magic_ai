@@ -185,6 +185,26 @@ pub(super) fn create_tokens(
     card: String,
     count: u16,
 ) -> Result<Vec<ObjectId>, Error> {
+    create_tokens_with_status(defs, s, creator, card, count, false)
+}
+
+pub(super) fn create_tapped_token(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    creator: Player,
+    card: String,
+) -> Result<Vec<ObjectId>, Error> {
+    create_tokens_with_status(defs, s, creator, card, 1, true)
+}
+
+fn create_tokens_with_status(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    creator: Player,
+    card: String,
+    count: u16,
+    tapped: bool,
+) -> Result<Vec<ObjectId>, Error> {
     if !defs.get(&card).is_some_and(Definition::is_token) {
         return Err(Error::Unsupported(card));
     }
@@ -193,7 +213,11 @@ pub(super) fn create_tokens(
         return Ok(vec![]);
     }
     let entries = (0..count)
-        .map(|_| replacements::Entry::new(None, card.clone(), creator, creator))
+        .map(|_| {
+            let mut entry = Entry::new(None, card.clone(), creator, creator);
+            entry.tapped = tapped;
+            entry
+        })
         .collect();
     commit_entries(defs, s, entries, &BTreeMap::new())
 }

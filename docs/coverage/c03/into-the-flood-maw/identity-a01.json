@@ -1,0 +1,224 @@
+{
+  "a01_generated_block_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+  "affected_variant_copy_counts": {
+    "main": {
+      "0": 15
+    },
+    "sideboard": {
+      "1": 11,
+      "2": 3,
+      "3": 1
+    }
+  },
+  "affected_variant_count": 15,
+  "base_commit": "50309586d75a909b5381c5f5d9426293ac5242b7",
+  "completed_variants": {
+    "113f4c5e8232e657dc29ef9471674f62c55081e1beaaf345a5d569c0ac2d68d5": {
+      "archetypes": [
+        "Izzet Delver"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false
+    }
+  },
+  "definition_complete_variants_before_after": [
+    115,
+    116
+  ],
+  "frozen_variants": 1595,
+  "gift_rule_paragraphs_sha256": "4945a7054771a4d18e548ea8c30f38741bd4858026eb5ef66082a2157338b80c",
+  "gift_rules": [
+    "702.174.",
+    "702.174a",
+    "702.174b",
+    "702.174c",
+    "702.174d",
+    "702.174e",
+    "702.174f",
+    "702.174g",
+    "702.174h",
+    "702.174i",
+    "702.174j",
+    "702.174k",
+    "702.174m"
+  ],
+  "identities": {
+    "8cb36a67-9206-4665-a03f-64f52ba559c4": {
+      "face": {
+        "cmc": 1.0,
+        "color_identity": [
+          "U"
+        ],
+        "colors": [
+          "U"
+        ],
+        "keywords": [
+          "Gift"
+        ],
+        "layout": "normal",
+        "mana_cost": "{U}",
+        "name": "Into the Flood Maw",
+        "oracle_text": "Gift a tapped Fish (You may promise an opponent a gift as you cast this spell. If you do, they create a tapped 1/1 blue Fish creature token before its other effects.)\nReturn target creature an opponent controls to its owner's hand. If the gift was promised, instead return target nonland permanent an opponent controls to its owner's hand.",
+        "type_line": "Instant"
+      },
+      "frozen_keyword_rule_bindings": {
+        "Gift": {
+          "fallback": "Exact Oracle text and reviewed family primitives; source ability-word labels do not define separate rules",
+          "headings": []
+        }
+      },
+      "oracle_source_binding": {
+        "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+        "object_sha256": "4274589c3b99976b20a435fe73a3e9399a009870e91b393fe9392a5f80f2ed46",
+        "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+        "uri": "https://api.scryfall.com/cards/50b9575a-53d9-4df7-b86c-cda021107d3f"
+      },
+      "paragraphs": [
+        {
+          "face": 0,
+          "oracle_text": "Gift a tapped Fish (You may promise an opponent a gift as you cast this spell. If you do, they create a tapped 1/1 blue Fish creature token before its other effects.)",
+          "paragraph_id": "9dc82c50ddfa7d21e5da336a6eb037b3cdf1ccfdc1273129c7c24089af5ed6a0"
+        },
+        {
+          "face": 0,
+          "oracle_text": "Return target creature an opponent controls to its owner's hand. If the gift was promised, instead return target nonland permanent an opponent controls to its owner's hand.",
+          "paragraph_id": "f92c9793287286be52813a8a73751000a19556623d9f86bd6a8c171495954cd2"
+        }
+      ],
+      "runtime_name": "Into the Flood Maw",
+      "selected_playable": true
+    },
+    "bdb03306-355c-41e5-96bc-f60483e59b2a": {
+      "face": {
+        "cmc": 0.0,
+        "color_identity": [
+          "U"
+        ],
+        "colors": [
+          "U"
+        ],
+        "keywords": [],
+        "layout": "token",
+        "mana_cost": "",
+        "name": "Fish",
+        "oracle_text": "",
+        "power": "1",
+        "toughness": "1",
+        "type_line": "Token Creature — Fish"
+      },
+      "frozen_keyword_rule_bindings": {},
+      "oracle_source_binding": {
+        "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+        "object_sha256": "530014107210d22e19088a8bc13a6e40e51bb51d2b0512f3ee3cc6edd8a5d23c",
+        "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+        "uri": "https://api.scryfall.com/cards/44057462-40b7-4709-afac-2ce03d53d525"
+      },
+      "paragraphs": [],
+      "runtime_name": "Fish Token",
+      "selected_playable": false
+    }
+  },
+  "inputs_sha256": {
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/combat_family.rs": "e4837e8a8b9a309ef478fb5ae099c046ceddb4999078903e55c0e174fb3477b7",
+    "crates/mtg-cards/src/damage_family.rs": "c1f22731e66b8c9900cc8ed1f899e8c78ad3163970bd6c635a54c0fea21b2e4c",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "12ae46440e369d672b07a125139cfe213e6d0ec5f997b6b8f50fd31923d70e4c",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "ff428301461ff470fed3a5750f8db8204d72821d6dacf3af69fed8e218c3e71a",
+    "crates/mtg-cards/src/lib.rs": "9beb52f7a57d1553099f6f8a32fbf272b88b992cd38ff7fd448e3a83f983502a",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a733ece1043960689df7036b33b3b0747e42a119631b29e5345e19a7bbe7a7ba",
+    "crates/mtg-cards/src/tamiyo_family.rs": "98597544ce0386a28a1c0280f9a57d4472eab32c0a6cc4b9ee950a2f971264e6",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b"
+  },
+  "qualification_granted": false,
+  "selected_definitions_before_after": [
+    104,
+    105
+  ],
+  "selected_identities": 745,
+  "variant_counts_by_missing_identities_before_after": [
+    {
+      "0": 115,
+      "1": 8,
+      "2": 6,
+      "4": 2,
+      "5": 2,
+      "6": 21,
+      "7": 82,
+      "8": 99,
+      "9": 85,
+      "10": 70,
+      "11": 101,
+      "12": 109,
+      "13": 105,
+      "14": 81,
+      "15": 77,
+      "16": 63,
+      "17": 60,
+      "18": 23,
+      "19": 31,
+      "20": 41,
+      "21": 38,
+      "22": 47,
+      "23": 78,
+      "24": 101,
+      "25": 80,
+      "26": 39,
+      "27": 21,
+      "28": 7,
+      "29": 1,
+      "31": 1,
+      "56": 1
+    },
+    {
+      "0": 116,
+      "1": 7,
+      "2": 6,
+      "4": 2,
+      "5": 2,
+      "6": 21,
+      "7": 86,
+      "8": 95,
+      "9": 85,
+      "10": 70,
+      "11": 104,
+      "12": 107,
+      "13": 105,
+      "14": 81,
+      "15": 78,
+      "16": 63,
+      "17": 58,
+      "18": 23,
+      "19": 31,
+      "20": 41,
+      "21": 38,
+      "22": 47,
+      "23": 78,
+      "24": 101,
+      "25": 80,
+      "26": 39,
+      "27": 21,
+      "28": 7,
+      "29": 1,
+      "31": 1,
+      "56": 1
+    }
+  ]
+}
