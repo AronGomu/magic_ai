@@ -6,6 +6,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Boseiju, Who Endures",
         "Blue Elemental Blast",
         "Brazen Borrower",
+        "Chain Lightning",
         "Delver of Secrets",
         "Insectile Aberration",
         "Tormod's Crypt",

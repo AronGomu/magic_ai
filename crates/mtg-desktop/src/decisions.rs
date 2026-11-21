@@ -1800,11 +1800,13 @@ impl Form {
                     None
                 }
             }
-            ResolutionPrompt::CopyTarget { targets, .. } => {
+            ResolutionPrompt::CopyTarget {
+                targets, optional, ..
+            } => {
                 ui.heading("Choose the copy's target");
                 ui.radio_value(&mut self.target, None, "Keep the original target");
                 target(ui, &mut self.target, targets, names);
-                return submit(
+                let copy = submit(
                     ui,
                     "Confirm copy target",
                     Some(Action::Resolve {
@@ -1813,6 +1815,19 @@ impl Form {
                         },
                     }),
                 );
+                return if *optional {
+                    copy.or_else(|| {
+                        submit(
+                            ui,
+                            "Decline copy",
+                            Some(Action::Resolve {
+                                choice: ResolutionChoice::DeclineCopy,
+                            }),
+                        )
+                    })
+                } else {
+                    copy
+                };
             }
             ResolutionPrompt::CopyDividedTargets {
                 original,
@@ -2112,8 +2127,16 @@ impl Form {
                     }),
                 );
             }
-            ResolutionPrompt::PayMana { cost, .. } => {
-                ui.heading("Pay to prevent the counter");
+            ResolutionPrompt::PayMana {
+                cost,
+                may_copy_spell,
+                ..
+            } => {
+                ui.heading(if *may_copy_spell {
+                    "Pay mana for the option to copy"
+                } else {
+                    "Pay to prevent the counter"
+                });
                 if let Some(intent) = announce_payment(
                     ui,
                     "Pay mana",

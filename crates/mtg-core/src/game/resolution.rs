@@ -150,6 +150,10 @@ pub enum Instruction {
         count: u16,
         may_choose_new_targets: bool,
     },
+    /// The resolving spell's single target (or its controller) may pay to copy it.
+    TargetMayPayToCopySpell {
+        cost: ManaCost,
+    },
     /// Count on resolution, then damage both players before any SBA/priority.
     DamageEachPlayerForNonbasicLands {
         amount_per_land: u16,
@@ -297,6 +301,7 @@ pub enum ResolutionChoice {
     CopyTarget {
         target: Option<Target>,
     },
+    DeclineCopy,
     /// One entry per original allocation, in order. None keeps that target.
     CopyDividedTargets {
         targets: Vec<Option<ObjectId>>,
@@ -409,6 +414,9 @@ pub enum ResolutionPrompt {
         original: Box<Spell>,
         remaining: u16,
         targets: Vec<Target>,
+        /// The actor may decline to create the copy.
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        optional: bool,
     },
     CastCardCopy(Box<CardCopyCastPrompt>),
     CopyDividedTargets {
@@ -462,6 +470,9 @@ pub enum ResolutionPrompt {
         cost: ManaCost,
         available: [u16; 6],
         mana_sources: Vec<ManaPrompt>,
+        /// Whether payment opens the optional spell-copy choice.
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        may_copy_spell: bool,
     },
     PayLife {
         actor: Player,
@@ -595,6 +606,8 @@ enum Pending {
         original: Box<Spell>,
         card: String,
         remaining: u16,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        optional_chooser: Option<Player>,
     },
     Attach {
         equipment: ObjectId,
@@ -619,6 +632,8 @@ enum Pending {
         actor: Player,
         target: ObjectId,
         cost: ManaCost,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        may_copy_spell: bool,
     },
     PayLife {
         actor: Player,
@@ -662,6 +677,10 @@ impl Resolution {
         match &self.pending {
             Some(Pending::DiscardHand { player, .. }) => *player,
             Some(Pending::PayMana { actor, .. } | Pending::PayLife { actor, .. }) => *actor,
+            Some(Pending::CopyTarget {
+                optional_chooser: Some(actor),
+                ..
+            }) => *actor,
             Some(Pending::MaySearchLand { player, .. }) => *player,
             Some(Pending::SearchLand { searcher, .. }) => self
                 .search_chooser
@@ -707,6 +726,7 @@ fn ward_payment(s: &Snapshot, target: ObjectId, actor: Player, cost: WardCost) -
                     generic,
                     ..Default::default()
                 },
+                may_copy_spell: false,
             },
             WardCost::Life(amount) => Pending::PayLife {
                 actor,
@@ -946,12 +966,18 @@ impl<'a> Game<'a> {
                 )
                 .is_some(),
             },
-            Pending::PayMana { target, cost, .. } => ResolutionPrompt::PayMana {
+            Pending::PayMana {
+                target,
+                cost,
+                may_copy_spell,
+                ..
+            } => ResolutionPrompt::PayMana {
                 actor,
                 target: *target,
                 cost: cost.clone(),
                 available: self.snapshot.mana[actor.index()],
                 mana_sources: mana_payment::sources(self.definitions, &self.snapshot, actor),
+                may_copy_spell: *may_copy_spell,
             },
             Pending::PayLife { target, amount, .. } => ResolutionPrompt::PayLife {
                 actor,
@@ -1052,6 +1078,7 @@ impl<'a> Game<'a> {
                 original,
                 remaining,
                 card,
+                optional_chooser,
             } => {
                 let source =
                     stack_copy::source(self.definitions, &self.snapshot, actor, original, card);
@@ -1102,6 +1129,7 @@ impl<'a> Game<'a> {
                             )
                         })
                         .collect(),
+                        optional: optional_chooser.is_some(),
                     }
                 }
             }
@@ -1550,6 +1578,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                         original,
                         card,
                         remaining: count,
+                        optional_chooser: None,
                     })
                 }
             }
@@ -1591,6 +1620,7 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                         original: Box::new(original.clone()),
                         card: card.into(),
                         remaining: count,
+                        optional_chooser: None,
                     })
                 } else {
                     let (original, card) = (original.clone(), card.to_owned());
@@ -1752,7 +1782,25 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                         generic: amount,
                         ..Default::default()
                     },
+                    may_copy_spell: false,
                 }),
+            Some(Instruction::TargetMayPayToCopySpell { cost }) => {
+                let object = s.resolving.as_ref().unwrap().spell.object;
+                let (spell, _) =
+                    stack_copy::instant_or_sorcery(defs, s, object).ok_or(Error::Choice)?;
+                let (_, target) = stack_copy::single_target(&spell.kind).ok_or(Error::Choice)?;
+                // Follow the original target even if the damage was prevented or redirected.
+                let payer = match target {
+                    Target::Player(player) => player,
+                    Target::Object(id) => s.state.objects.get(&id).ok_or(Error::Target)?.controller,
+                };
+                Some(Pending::PayMana {
+                    actor: payer,
+                    target: object,
+                    cost,
+                    may_copy_spell: true,
+                })
+            }
             Some(Instruction::Ward {
                 target,
                 payer,
@@ -1969,6 +2017,7 @@ pub(super) fn choose(
     if r.actor() != actor {
         return Err(Error::Priority);
     }
+    let mut next_pending = None;
     match (r.pending.as_ref().ok_or(Error::Choice)?, choice) {
         (Pending::ChooseManaColor, ResolutionChoice::ChooseManaColor { color }) => {
             let pool = &mut s.mana[actor.index()][Mana::from(*color).index()];
@@ -2100,12 +2149,18 @@ pub(super) fn choose(
                 original,
                 card,
                 remaining,
+                optional_chooser,
             },
             choice @ (ResolutionChoice::CopyTarget { .. }
             | ResolutionChoice::CopyDividedTargets { .. }
             | ResolutionChoice::CopyModalTargets { .. }),
         ) => {
-            let (original, card, remaining) = (original.clone(), card.clone(), *remaining);
+            let (original, card, remaining, optional_chooser) = (
+                original.clone(),
+                card.clone(),
+                *remaining,
+                *optional_chooser,
+            );
             match choice {
                 ResolutionChoice::CopyTarget { target } => {
                     stack_copy::copy_single(defs, s, actor, &original, &card, *target)?;
@@ -2133,14 +2188,21 @@ pub(super) fn choose(
                 _ => unreachable!(),
             }
             if remaining > 1 {
-                s.resolving.as_mut().unwrap().pending = Some(Pending::CopyTarget {
+                next_pending = Some(Pending::CopyTarget {
                     original,
                     card,
                     remaining: remaining - 1,
+                    optional_chooser,
                 });
-                return Ok(());
             }
         }
+        (
+            Pending::CopyTarget {
+                optional_chooser: Some(_),
+                ..
+            },
+            ResolutionChoice::DeclineCopy,
+        ) => {}
         (Pending::CastCardCopy { copy, .. }, ResolutionChoice::CastCardCopy { cast }) => {
             if let Some(cast) = cast {
                 card_copy::cast(defs, s, actor, *copy, cast)?;
@@ -2167,11 +2229,29 @@ pub(super) fn choose(
             // or finish the pending choice (CR 605.3a).
             return Ok(());
         }
-        (Pending::PayMana { target, cost, .. }, ResolutionChoice::PayMana { payment }) => {
+        (
+            Pending::PayMana {
+                target,
+                cost,
+                may_copy_spell,
+                ..
+            },
+            ResolutionChoice::PayMana { payment },
+        ) => {
             if let Some(payment) = payment {
-                let cost = cost.clone();
+                let (cost, target, may_copy_spell) = (cost.clone(), *target, *may_copy_spell);
                 mana_payment::spend(defs, s, actor, &cost, payment)?;
-            } else {
+                if may_copy_spell {
+                    let (original, card) =
+                        stack_copy::instant_or_sorcery(defs, s, target).ok_or(Error::Choice)?;
+                    next_pending = Some(Pending::CopyTarget {
+                        original: Box::new(original.clone()),
+                        card: card.into(),
+                        remaining: 1,
+                        optional_chooser: Some(actor),
+                    });
+                }
+            } else if !may_copy_spell {
                 counter_target(defs, s, Target::Object(*target), &Effect::Counter)?;
             }
         }
@@ -2354,8 +2434,13 @@ pub(super) fn choose(
     if s.resolution_funding_probe {
         return Err(Error::FundingPaymentValidated);
     }
-    s.resolving.as_mut().unwrap().pending = None;
-    advance(defs, s)
+    let r = s.resolving.as_mut().unwrap();
+    r.pending = next_pending;
+    if r.pending.is_some() {
+        Ok(())
+    } else {
+        advance(defs, s)
+    }
 }
 
 pub(super) fn shuffle_library(s: &mut Snapshot, actor: Player) -> Result<(), Error> {

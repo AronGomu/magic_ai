@@ -196,6 +196,21 @@ impl TurnPolicy {
                 ResolutionChoice::CopyTarget { target }
             }
             ResolutionPrompt::CastCardCopy(_) => ResolutionChoice::CastCardCopy { cast: None },
+            ResolutionPrompt::CopyTarget {
+                optional: true,
+                targets,
+                ..
+            } => {
+                budget.spend(targets.len() as u64)?;
+                let opponent = Target::Player(view.state.actor.opponent());
+                if targets.contains(&opponent) {
+                    ResolutionChoice::CopyTarget {
+                        target: Some(opponent),
+                    }
+                } else {
+                    ResolutionChoice::DeclineCopy
+                }
+            }
             ResolutionPrompt::CopyTarget { .. } => ResolutionChoice::CopyTarget { target: None },
             ResolutionPrompt::CopyDividedTargets { original, .. } => {
                 let SpellKind::DividedCreatureDamage { assignments } = &original.kind else {
