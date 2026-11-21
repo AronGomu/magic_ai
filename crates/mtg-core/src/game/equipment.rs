@@ -205,6 +205,7 @@ mod tests {
                             },
                         }],
                         conditional: None,
+                        ..Default::default()
                     },
                 },
             ),

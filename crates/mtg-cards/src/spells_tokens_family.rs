@@ -157,6 +157,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                         },
                     }],
                     conditional: None,
+                    ..Default::default()
                 },
             },
         );

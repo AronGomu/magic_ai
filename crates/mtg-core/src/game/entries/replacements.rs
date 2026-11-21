@@ -71,6 +71,7 @@ enum Change {
     Tapped,
     Exile,
     Devour(DevourPrompt),
+    Counters(u16),
 }
 
 impl Change {
@@ -79,7 +80,7 @@ impl Change {
             Self::Controller(_) => 0,
             Self::Copy(_) => 1,
             Self::BackFace(_) => 2,
-            Self::Tapped | Self::Exile | Self::Devour(_) => 3,
+            Self::Tapped | Self::Exile | Self::Devour(_) | Self::Counters(_) => 3,
         }
     }
 }
@@ -180,6 +181,9 @@ pub(super) fn plan(
                 let count = devour::choose(s, prompt, &mut sacrifices)?;
                 entry.counters = entry.counters.checked_add(count).ok_or(Error::Capacity)?;
             }
+            Change::Counters(count) => {
+                entry.counters = entry.counters.checked_add(count).ok_or(Error::Capacity)?;
+            }
         }
     }
     Ok(sacrifices)
@@ -225,7 +229,9 @@ fn options(
         && !intrinsic_abilities.clone().any(|rule| {
             matches!(
                 rule,
-                StaticAbility::Devour { .. } | StaticAbility::MayEnterAsCopy { .. }
+                StaticAbility::Devour { .. }
+                    | StaticAbility::MayEnterAsCopy { .. }
+                    | StaticAbility::EnterWithCountersForDelvedSpells
             )
         })
     {
@@ -355,6 +361,18 @@ fn options(
                         multiplier,
                         candidates,
                     }),
+                )
+            }
+            StaticAbility::EnterWithCountersForDelvedSpells => {
+                let count = entry
+                    .source
+                    .map_or(0, |spell| delve::entry_counters(defs, s, spell));
+                if count == 0 {
+                    continue;
+                }
+                (
+                    format!("Enter with {count} +1/+1 counters"),
+                    Change::Counters(count),
                 )
             }
             _ => continue,

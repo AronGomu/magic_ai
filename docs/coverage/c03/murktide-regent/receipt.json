@@ -1,0 +1,366 @@
+{
+  "base_commit": "d7a255fbf63640809806742eb43729acc854c3df",
+  "cargo_lock_sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+  "changed_source_sha256": {
+    "crates/mtg-cards/src/combat_family.rs": "09297129e37d24eec042e24da49228420def2b9753a0c944127723598521078f",
+    "crates/mtg-cards/src/interaction_family.rs": "f56e14385293c98c310930ce4af029665bceb6d3b54c4d4d0a7f2e93e7801571",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "2ac55838acf1d5027b82aaf9f2bea510d33d2a38c784361cfd2357dd62c3235b",
+    "crates/mtg-cards/tests/family_registration.rs": "e3d412b39654a6de34ff3d2badf1d55655bc061e803cec2009607cdf15159892",
+    "crates/mtg-core/src/game.rs": "702208cde5b13a54607ef49d191c9c789c67280d11e8f1352befd2fe4477d790",
+    "crates/mtg-core/src/game/casting.rs": "6d2f72e8e876c7968b63e99b7b20ea4549e3e68574a1393aaf85d62ef1abcaed",
+    "crates/mtg-core/src/game/characteristics.rs": "a827fef43bfc114e3ffa12e2cb683ad8023e4b83b2b7c198fdeb9a1cd6c6048f",
+    "crates/mtg-core/src/game/delve.rs": "af58a8369b44bad47f4b13733dec4a3da827fe8c350f4b28e22c006f0b4f649f",
+    "crates/mtg-core/src/game/delve/tests.rs": "8d72cca8f6c8087b8f65434f610c4dfa7804cf1bb603cca4309d4910c7c153b1",
+    "crates/mtg-core/src/game/entries/replacements.rs": "107f1217406dfd7e3c6fd5ed5f96d9fc597080c37d1f508e78194a6dea9a060e",
+    "crates/mtg-core/src/game/equipment.rs": "7f547851bcf7b0e8e2d7f98f8514e26e2968766bd5e97c24f88d08d2fc29b88f",
+    "crates/mtg-core/src/game/mana_payment.rs": "ff0e1d88519edbaca37a75677ab75fa2ed0aa18febbf93850c22034744e7d0e0",
+    "crates/mtg-core/src/game/resolution.rs": "fe09c27cc24e568535c0acae967d956a269b6649bbee493a027d35083285a5b0",
+    "crates/mtg-core/src/game/triggers.rs": "0840f54ab33ee2b4d3711cb0c0d6e10d81f7bb794675df29f11eed04a44ce905",
+    "crates/mtg-core/src/game/turns.rs": "02e38747be576b24587f9e12d3a2fdf59630403e6a159b15976d3ea217014b2f",
+    "crates/mtg-core/src/game/zones.rs": "42ca66c16b9c6da7a10b63a9eb868b9345c033e1973e2b91ee3397d515b896c6",
+    "crates/mtg-core/src/lib.rs": "fed37bd934b6f3521ef4d17fed1f2eb792bb374f1d111eddf30dd4180e47e0ad",
+    "crates/mtg-desktop/src/decisions.rs": "1f9188aae4ec8799095410fdb4871ed871d697844f876103713ccd011d31f352",
+    "crates/mtg-desktop/src/play.rs": "02fb68fb6ba892a24407c4163f05ea51496b8b91d1082c49005feb3256a16cf9",
+    "crates/mtg-desktop/src/ui.rs": "f9e4085340c7bae3d816e3877582a74a017a7b8661d43e44a37a2281322e6203",
+    "crates/mtg-desktop/tests/decision_forms.rs": "d26c51d78a0edc3bbd14c835d860834a620cbb2fd41876f79bc606735e429f63",
+    "crates/mtg-policy/src/controlled.rs": "d2d5168b10a8da7b6c10f9c8a840aa28dfa536746f8d2c6cfa4df1ecada2a8ea",
+    "crates/mtg-policy/src/generalist.rs": "31b31b97c6d9b0a19be4d7fd02a1226e16c7e3cf08025e65cb82dcee19fb77f5",
+    "crates/mtg-replay/src/rules.rs": "5c57804f09e9ae89a68c9b170370b6001b4d8dccd5447ca99b25ef07c3408aa6",
+    "crates/mtg-runner/src/funding.rs": "edda2615ad2d815a78645006dc99a6b46198851106a2ec1971cfe393a8b94eda",
+    "crates/mtg-runner/src/session/murktide_regent_tests.rs": "fc935b2d576fc891a25f5cf4795b5e4d478c8156992f93aa4b42ea25a93301a2",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "dbdd21f107d74ebc8059098fa78d6986e2ee85c39065ccaf131fbe0b7626c991",
+    "fixtures/murktide-regent/windows.json": "13eb78e526075f675b9f7fed381e1a525d147d7cfd7c73c350908f38911bf2aa",
+    "tools/murktide-regent/compare.py": "1d40ca71e97243b49bbf5af90b6483723286144ce590dad8df3c6788c2c54022",
+    "tools/murktide-regent/forge/MagicAiMurktideRegentTest.java": "69d06bc13435da61821a975d497a3dc8b77b64984a7777ac24223da5165db0f3",
+    "tools/murktide-regent/run-native.sh": "f3bf8cec11efda13713330031a4ef44fa0f4eb367a1ee248c8f7e09c7394823f",
+    "tools/murktide-regent/xmage/MagicAiMurktideRegentTest.java": "fc19c5992d84170c8b41faf3944a00638f2ee3de7174dba7476a5d6f9527dbf4",
+    "tools/test_coverage_index.py": "69f146cdb9d67497fbb991eb0e696bf674cf73dd8297b9203c4c3d2af2ff0673"
+  },
+  "commands": {
+    "c03": "python3 tools/generate_c03_backlog.py --verify",
+    "clippy": "cargo clippy --locked --offline -j 2 --workspace --all-targets --features mtg-desktop/gui-tests -- -D warnings",
+    "comparison": "python3 tools/murktide-regent/compare.py fixtures/murktide-regent/windows.json RUST FORGE XMAGE OUTPUT",
+    "coverage": "PYTHONPATH=tools python3 -m unittest tools/test_coverage_index.py tools/test_c03_backlog.py",
+    "desktop": "cargo test --locked --offline -j 2 -p mtg-desktop --features gui-tests --test decision_forms --test m07_targeted",
+    "format": "cargo fmt --all --check",
+    "native": "tools/murktide-regent/run-native.sh ENGINE NEW_OUTPUT",
+    "rust_hosts": "cargo test --locked --offline -j 2 -p mtg-runner --test m07_session --test m07_workflows --test decision_contract --test self_play",
+    "rust_murktide": "cargo test --locked --offline -j 2 -p mtg-runner --lib murktide",
+    "rust_rules": "cargo test --locked --offline -j 2 -p mtg-core -p mtg-cards -p mtg-policy -p mtg-replay",
+    "rust_sessions": "cargo test --locked --offline -j 2 -p mtg-runner --lib",
+    "s02": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen"
+  },
+  "comparison": {
+    "matches": 18,
+    "total": 20
+  },
+  "comparison_exit_status": 1,
+  "comparison_sha256": "ba3c8222016ecb12ca3beb7685f15ee28f6e4b4da960de36042c79bd74951133",
+  "focus": {
+    "build_lock": "$(git rev-parse --path-format=absolute --git-common-dir)/magic-ai-serial-build.lock",
+    "desktop": "Application-local egui AccessKit test harness and headless worker.",
+    "host_display_or_input_used": false,
+    "native": "Pinned source archives and isolated Maven repositories and JVM homes.",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ]
+  },
+  "identity_a01_sha256": "14f294e2037359129e0e2d18de96bd3f14c9eff0955370779c282c1e4cabc3a3",
+  "initial_implementation_commit": "d4da7ce403fa24369808e1c1c16ab3169e7c68cb",
+  "native": {
+    "forge": {
+      "adapter_results": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 10
+      },
+      "compiled_adapter_sha256": [
+        "4d28c30b1c73050a0c5ec27eaf8ff2a96018744fff803883c754d93966156eb0  ./MagicAiMurktideRegentTest$1.class",
+        "100440fe5eb2f62761f21ad544270e45a16d679c00087c51d93c1de7cfbe1341  ./MagicAiMurktideRegentTest.class"
+      ],
+      "exit_status": 0,
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+        "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+        "Default locale: en, platform encoding: UTF-8",
+        "OS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\""
+      ],
+      "originals_inventory_hits": 3,
+      "project_commit_and_tree": [
+        "d4da7ce403fa24369808e1c1c16ab3169e7c68cb",
+        "77ba4b15196acfde08c9e7fb231d51a83ed56fc3"
+      ],
+      "project_inputs": [
+        "f3bf8cec11efda13713330031a4ef44fa0f4eb367a1ee248c8f7e09c7394823f  tools/murktide-regent/run-native.sh",
+        "69d06bc13435da61821a975d497a3dc8b77b64984a7777ac24223da5165db0f3  tools/murktide-regent/forge/MagicAiMurktideRegentTest.java",
+        "13eb78e526075f675b9f7fed381e1a525d147d7cfd7c73c350908f38911bf2aa  /tmp/magic-ai-murktide.azU0qw/forge/input.json"
+      ],
+      "projection_count": 10,
+      "reference_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "reference_inputs": [
+        "690524f3804aca14c0c7d45b70837e9794d0164bff1ab8685863efb317ace8af  forge-gui/res/cardsfolder/m/murktide_regent.txt",
+        "c3aace5bb9f743e347e79c557d947cf13c56bcdf72fe63420f6eef714d5542c0  forge-gui/res/cardsfolder/t/tormods_crypt.txt",
+        "644a16e430e06b58d56ad27d2576e9846a26e87854f64b1bff39fe203948faf6  forge-gui/res/cardsfolder/t/torpor_orb.txt",
+        "e4cdf027b35f1bbc7d6e3607db50504ec2a930befada0e5c4303286eb116f72b  forge-gui/res/cardsfolder/s/sphere_of_resistance.txt",
+        "0a540ad3492e50049cb9ca6a5cef02a53a432741590a46286669e1b975d00367  forge-gui/res/cardsfolder/h/helm_of_awakening.txt"
+      ],
+      "reference_inputs_verified": true,
+      "reference_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "upstream_originals": {}
+    },
+    "xmage": {
+      "adapter_results": {
+        "errors": 0,
+        "failures": 6,
+        "skipped": 0,
+        "tests": 10
+      },
+      "compiled_adapter_sha256": [],
+      "exit_status": 1,
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+        "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+        "Default locale: en, platform encoding: UTF-8",
+        "OS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\""
+      ],
+      "originals_inventory_hits": 2,
+      "project_commit_and_tree": [
+        "d4da7ce403fa24369808e1c1c16ab3169e7c68cb",
+        "77ba4b15196acfde08c9e7fb231d51a83ed56fc3"
+      ],
+      "project_inputs": [
+        "f3bf8cec11efda13713330031a4ef44fa0f4eb367a1ee248c8f7e09c7394823f  tools/murktide-regent/run-native.sh",
+        "7bfa47a376e2bf75a7edc10032a864ccb06ae633d568d998df75406f18678b9c  tools/murktide-regent/xmage/MagicAiMurktideRegentTest.java",
+        "13eb78e526075f675b9f7fed381e1a525d147d7cfd7c73c350908f38911bf2aa  /tmp/magic-ai-murktide.azU0qw/xmage/input.json"
+      ],
+      "projection_count": 4,
+      "reference_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "reference_inputs": [
+        "a6f46a4a74d94a446ce15172a4edf0aabd373547a95ae2c496a4e06d0facca43  Mage.Sets/src/mage/cards/m/MurktideRegent.java",
+        "670b7edd334a74d23067afc46909222db4ed2c3b53c6ffffc5e80de94de53eaf  Mage.Sets/src/mage/cards/t/TormodsCrypt.java",
+        "a6711b01e959916ec8095b308f1af1476a6f5b4222a2e4d9c8aafc0a0792a36a  Mage.Sets/src/mage/cards/t/TorporOrb.java",
+        "1ec1161c7ebe09f83692702cd18793ec67951d132055fde180df5587bf9d5ccd  Mage.Sets/src/mage/cards/s/SphereOfResistance.java",
+        "4bcd04b0f5c72b2f18de94589985aaee237f87a864843448db2499d6e4fe2659  Mage.Sets/src/mage/cards/h/HelmOfAwakening.java",
+        "5e344a223f3bcdaaa8625438ce3071be6daa3977e332625dd057922180dd82dc  Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/DelveTest.java",
+        "f6c4f66dd73a2c210940e753c7c6e863b9bf4c8ea303978d6c6a1d08b2b0d9f5  Mage.Tests/src/test/java/org/mage/test/cards/cost/modification/PayDelveFromCommandZoneTest.java"
+      ],
+      "reference_inputs_verified": true,
+      "reference_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "upstream_originals": {
+        "TEST-org.mage.test.cards.abilities.keywords.DelveTest.xml": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 4
+        },
+        "TEST-org.mage.test.cards.cost.modification.PayDelveFromCommandZoneTest.xml": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        }
+      }
+    },
+    "xmage-retry": {
+      "adapter_results": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 10
+      },
+      "compiled_adapter_sha256": [
+        "b95beabe235ffc98990442eaae0f07b7d9addc2683786627ff34ae25686482e4  ./MagicAiMurktideRegentTest$Observer.class",
+        "aa3635e30a4823ff271ba433cd3dee29b9032ef8f33dad6f20fa795e0cf63977  ./MagicAiMurktideRegentTest.class"
+      ],
+      "exit_status": 0,
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+        "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+        "Default locale: en, platform encoding: UTF-8",
+        "OS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\""
+      ],
+      "originals_inventory_hits": 2,
+      "project_commit_and_tree": [
+        "3160a8065774f6a81374eb3cc00f778516d7bca3",
+        "9d84119d77218d34526a6fd99634743170125e1a"
+      ],
+      "project_inputs": [
+        "f3bf8cec11efda13713330031a4ef44fa0f4eb367a1ee248c8f7e09c7394823f  tools/murktide-regent/run-native.sh",
+        "fc19c5992d84170c8b41faf3944a00638f2ee3de7174dba7476a5d6f9527dbf4  tools/murktide-regent/xmage/MagicAiMurktideRegentTest.java",
+        "13eb78e526075f675b9f7fed381e1a525d147d7cfd7c73c350908f38911bf2aa  /tmp/magic-ai-murktide.azU0qw/xmage-retry/input.json"
+      ],
+      "projection_count": 10,
+      "reference_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "reference_inputs": [
+        "a6f46a4a74d94a446ce15172a4edf0aabd373547a95ae2c496a4e06d0facca43  Mage.Sets/src/mage/cards/m/MurktideRegent.java",
+        "670b7edd334a74d23067afc46909222db4ed2c3b53c6ffffc5e80de94de53eaf  Mage.Sets/src/mage/cards/t/TormodsCrypt.java",
+        "a6711b01e959916ec8095b308f1af1476a6f5b4222a2e4d9c8aafc0a0792a36a  Mage.Sets/src/mage/cards/t/TorporOrb.java",
+        "1ec1161c7ebe09f83692702cd18793ec67951d132055fde180df5587bf9d5ccd  Mage.Sets/src/mage/cards/s/SphereOfResistance.java",
+        "4bcd04b0f5c72b2f18de94589985aaee237f87a864843448db2499d6e4fe2659  Mage.Sets/src/mage/cards/h/HelmOfAwakening.java",
+        "5e344a223f3bcdaaa8625438ce3071be6daa3977e332625dd057922180dd82dc  Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/DelveTest.java",
+        "f6c4f66dd73a2c210940e753c7c6e863b9bf4c8ea303978d6c6a1d08b2b0d9f5  Mage.Tests/src/test/java/org/mage/test/cards/cost/modification/PayDelveFromCommandZoneTest.java"
+      ],
+      "reference_inputs_verified": true,
+      "reference_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "upstream_originals": {
+        "TEST-org.mage.test.cards.abilities.keywords.DelveTest.xml": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 4
+        },
+        "TEST-org.mage.test.cards.cost.modification.PayDelveFromCommandZoneTest.xml": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        }
+      }
+    }
+  },
+  "qualification_granted": false,
+  "raw_archive_sha256": "53f0d8b9283f788023978e4498a4cf5310134983f9d97f215e3ffca478d741b7",
+  "remaining_discrepancy": {
+    "evidence": [
+      "comparison.json",
+      "raw.tar.gz:xmage/adapter.log",
+      "raw.tar.gz:xmage-retry/projection/"
+    ],
+    "forge_and_rust": "Two blue mana plus six graveyard cards are payable after Sphere of Resistance.",
+    "owner": "R01 and C03",
+    "window": "generic-tax, both seats",
+    "xmage": "With two blue mana and all six cards still in the graveyard, playable casts omit Murktide Regent."
+  },
+  "remaining_gates": [
+    "Native discrepancy adjudication and independent whole-card review",
+    "Permanent spell-copy, broader casting permission and linked-exile native test coverage",
+    "Packaged and manual desktop acceptance",
+    "Production admission and full-roster campaign qualification"
+  ],
+  "rust": {
+    "cargo": [
+      "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)"
+    ],
+    "fixture_projections": 10,
+    "profiles": {
+      "dev_debug_info": 0,
+      "incremental": false,
+      "test_debug_info": 0
+    },
+    "recordings": {
+      "count": 16,
+      "engine_source_hash": "bba11ff5b6b1aa6d67382d14d7b9fc570a9910c4860a9fa8cf9e150061aa6737",
+      "fixtures_by_definition_content_hash": {
+        "64d953c2defd2dbb1c234c8ae49131cf4db0cd5c4ce5ad7c5dde97c4dc8bbeea": [
+          "full-existing-regent-One.json",
+          "full-existing-regent-Two.json",
+          "generic-tax-One.json",
+          "generic-tax-Two.json",
+          "mana-only-One.json",
+          "mana-only-Two.json",
+          "mixed-own-sweep-One.json",
+          "mixed-own-sweep-Two.json",
+          "reducer-with-torpor-orb-One.json",
+          "reducer-with-torpor-orb-Two.json"
+        ],
+        "7430f089019e935ea08ceae5694f4dab351ce064d8435f418ff5ab2ed7ded157": [
+          "bot-and-invalid-One.json",
+          "bot-and-invalid-Two.json",
+          "flying-combat-One.json",
+          "flying-combat-Two.json"
+        ],
+        "fa792910a051fa4093a14d6b6f4ccb578b0470139c7453dfc490dbc4ede919ac": [
+          "sacrifice-funding-One.json",
+          "sacrifice-funding-Two.json"
+        ]
+      },
+      "raw_sha256": {
+        "bot-and-invalid-One.json": "a09eb3aacda2778f5e93fb53ce9fa4fa880f9ffe2fa72323fa9ecd61db9fa1d4",
+        "bot-and-invalid-Two.json": "73c5af5a3c1d86e29e239f67c8a7545e7d4792e74c4a9488482f87f9cb546af9",
+        "flying-combat-One.json": "cb95fdc0f16d9419d108733d495f10ea0fae92aea8b8bbb3b181918608dbbaa0",
+        "flying-combat-Two.json": "062b0eeee0809fbbc9fd6276e57ada4fc62c303c11befa6a2fc8fe7c0e0fdc25",
+        "full-existing-regent-One.json": "7e682eda21dcf706c1b914a5a5269bbe6be783bd73d766a7d6d011c26d4059fe",
+        "full-existing-regent-Two.json": "04f65f2709cd8e66622dc4efc48f996d09929882b1b5ae621859b4d7e8e68ec5",
+        "generic-tax-One.json": "c0c98d86210f645536a956b539abc09efeaa2ce519485aaea5f1507c7ee83a8f",
+        "generic-tax-Two.json": "67713a4ce500ac4f90afcd2c1865aedf2caf68ffe5a238ddecdba9b7dd91393d",
+        "mana-only-One.json": "def64b7a2603eb8e6da76597a7e610fc4d0cb1472ad87b0377a391858967ef52",
+        "mana-only-Two.json": "9138c902776b1519e44d777841b7db8e889d88810536e4fcb0a9152829bdbdbd",
+        "mixed-own-sweep-One.json": "eaa80578be56343197a88e13ac2bde306bdcca2be85677c0c32f76b6aeeae8a6",
+        "mixed-own-sweep-Two.json": "60effdf68b03f0339fb861f671f6e052a937cd9820b76c4f126332e643b31303",
+        "reducer-with-torpor-orb-One.json": "0a27d5dc2458dea7530329493e0a9fb1ac4cff9481c2741f7b3105f5e9368581",
+        "reducer-with-torpor-orb-Two.json": "55ddde556e77b4d1c5819a4aaa8d276eb8e794839f7cb63c15cfec9b0adac62c",
+        "sacrifice-funding-One.json": "41db1c24c04280fe7523871a6fd7aeff4faf6c1a86bdd4b80226171635acf4e0",
+        "sacrifice-funding-Two.json": "0f6cd871a96f8e34af920fbdc2658919c93dc09737b1f811186adb207eb681ee"
+      }
+    },
+    "repeat_outputs_identical": true,
+    "results_by_log": {
+      "desktop-forms-retry": {
+        "failed": 0,
+        "ignored": 8,
+        "passed": 29
+      },
+      "rust-hosts": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 32
+      },
+      "rust-murktide": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      "rust-repeat": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      "rust-rules-retry": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 619
+      },
+      "rust-sessions": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 87
+      }
+    },
+    "rustc": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ]
+  },
+  "scope": "C03 Murktide Regent controlled implementation and A01 source registry impact",
+  "verified_code_commit": "7f76081b0acbcb40cdac6ea1cc7cbf3accd4b6f5",
+  "verified_code_tree": "015c3d153e7df54b06a03340fecb9cc59db081fe"
+}

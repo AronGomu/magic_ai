@@ -565,19 +565,28 @@ pub(super) fn move_cost(
     id: ObjectId,
     cost: ZoneCost,
 ) -> Result<ObjectId, Error> {
+    Ok(move_cost_batch(defs, s, &[id], cost)?[0])
+}
+
+pub(super) fn move_cost_batch(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    ids: &[ObjectId],
+    cost: ZoneCost,
+) -> Result<Vec<ObjectId>, Error> {
     let destination = match cost {
         ZoneCost::Sacrifice | ZoneCost::Discard => Zone::Graveyard,
         ZoneCost::Exile => Zone::Exile,
         ZoneCost::ReturnToHand => Zone::Hand,
     };
-    Ok(plan_and_move(
+    plan_and_move(
         defs,
         s,
-        &[id],
+        ids,
         destination,
         &BTreeSet::new(),
         MovePurpose::Cost(cost),
-    )?[0])
+    )
 }
 
 /// All affected objects see the same pre-event battlefield. Decisions are APNAP;
@@ -673,11 +682,7 @@ pub(super) fn move_entry(
 }
 
 pub(super) fn is_card_moving_to_exile(object: &crate::Object, destination: Zone) -> bool {
-    destination == Zone::Exile
-        && object.zone != Zone::Exile
-        && !object.token
-        && !object.spell_copy
-        && !object.card_copy
+    destination == Zone::Exile && object.zone != Zone::Exile && object.is_card()
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -771,10 +776,12 @@ fn plan_and_move(
         .next_id
         .checked_add(u64::try_from(movers.len()).map_err(|_| Error::Capacity)?)
         .ok_or(Error::Capacity)?;
-    // Leaves-the-battlefield triggers see the pre-event state (CR 603.10a).
+    // Leaves-the-battlefield and graveyard-departure triggers see the
+    // pre-event state (CR 603.10a), using the actual movers after replacement.
     let (mover_ids, destinations): (Vec<_>, Vec<_>) =
         movers.iter().map(|(movement, _)| *movement).unzip();
     let death_triggers = deaths::collect(defs, s, &mover_ids, &destinations);
+    let graveyard_triggers = triggers::graveyard_departures(defs, s, &mover_ids);
     // Capture all simultaneous departures against the same pre-move state.
     let departed = mover_ids
         .iter()
@@ -830,6 +837,9 @@ fn plan_and_move(
         continuous::refresh(defs, s)?;
     }
     for trigger in death_triggers {
+        trigger.queue(s)?;
+    }
+    for trigger in graveyard_triggers {
         trigger.queue(s)?;
     }
     if exiled_card && purpose != MovePurpose::Entry {

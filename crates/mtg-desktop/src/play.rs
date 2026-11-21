@@ -331,14 +331,13 @@ impl PlayApp {
                             revision: frame.revision,
                         });
                     }
-                    if self
+                    let (prior, form) = self
                         .payment_form
-                        .as_ref()
-                        .is_none_or(|(prior, _)| prior != payment)
-                    {
-                        self.payment_form = Some((payment.clone(), Form::default()));
+                        .get_or_insert_with(|| (payment.clone(), Form::default()));
+                    if prior != payment {
+                        *prior = payment.clone();
+                        form.reset_payment();
                     }
-                    let (_, form) = self.payment_form.as_mut().unwrap();
                     form.show_payment(ui, frame, payment, &draft.action, &draft.abilities)
                 }
                 _ => {

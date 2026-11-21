@@ -514,6 +514,7 @@ impl Form {
         let names = public_and_hand_names(frame);
         let heading = match announcement {
             Action::CastCreature { spell, .. }
+            | Action::CastCreatureWithDelve { spell, .. }
             | Action::CastSpell { spell, .. }
             | Action::CastSpellWithX { spell, .. }
             | Action::Cast { spell, .. }
@@ -621,6 +622,10 @@ impl Form {
                 abilities,
             })
         };
+        if let Some(delve) = &prompt.delve {
+            self.selected
+                .retain(|id| delve.candidates.iter().any(|c| c.object == *id));
+        }
         for choice in staged {
             ui.label(format!(
                 "{} (#{}): {:?} staged",
@@ -654,14 +659,59 @@ impl Form {
                 }
             }
         }
+        let mut announced = announcement.clone();
+        let mut cost = prompt.cost.clone();
+        if let Some(delve) = &prompt.delve {
+            if !delve.candidates.is_empty() {
+                ui.label(format!(
+                    "Delve: exile up to {} cards from your graveyard",
+                    cost.generic
+                ));
+            }
+            for candidate in &delve.candidates {
+                let id = candidate.object;
+                let mut checked = self.selected.contains(&id);
+                let enabled = checked || self.selected.len() < usize::from(cost.generic);
+                let kind = if candidate.instant_or_sorcery {
+                    " · instant or sorcery"
+                } else {
+                    ""
+                };
+                let label = format!("{} (#{}){kind}", candidate.card, id.0);
+                if ui
+                    .push_id(("delve", id.0), |ui| {
+                        ui.add_enabled(enabled, egui::Checkbox::new(&mut checked, label))
+                    })
+                    .inner
+                    .changed()
+                {
+                    if checked {
+                        self.selected.push(id);
+                    } else {
+                        self.selected.retain(|&card| card != id);
+                    }
+                }
+            }
+            cost = delve.remaining_cost(&cost, &self.selected).ok()?;
+            announced = announced.with_delve_exiles(self.selected.clone())?;
+        }
         let action = self
-            .mana(ui, &prompt.cost, prompt.available)
-            .and_then(|allocation| announcement.clone().with_mana_allocation(allocation))
+            .mana(ui, &cost, prompt.available)
+            .and_then(|allocation| announced.with_mana_allocation(allocation))
             .map(|action| Action::PayWithManaAbilities {
                 action: Box::new(action),
                 abilities: staged.to_vec(),
             });
         submit(ui, "Confirm payment", action)
+    }
+
+    /// Keep chosen graveyard cards while reprojecting staged mana sources.
+    pub fn reset_payment(&mut self) {
+        let selected = std::mem::take(&mut self.selected);
+        *self = Self {
+            selected,
+            ..Self::default()
+        };
     }
 
     pub fn show(&mut self, ui: &mut Ui, frame: &Frame, prompt: &Prompt) -> Option<Intent> {

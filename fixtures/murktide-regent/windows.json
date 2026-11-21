@@ -1,0 +1,47 @@
+[
+  {
+    "name": "mana-only",
+    "graveyard": ["Lightning Bolt", "Ponder"],
+    "delve": [],
+    "islands": 7,
+    "entry_counters": 0
+  },
+  {
+    "name": "mixed-own-sweep",
+    "graveyard": ["Lightning Bolt", "Ponder", "Mountain", "Pyroclasm", "Daze", "Forest"],
+    "delve": ["Lightning Bolt", "Ponder", "Mountain"],
+    "islands": 4,
+    "entry_counters": 2,
+    "sweep": "caster",
+    "sweep_triggers": 2
+  },
+  {
+    "name": "full-existing-regent",
+    "graveyard": ["Lightning Bolt", "Ponder", "Daze", "Mountain", "Forest", "Swamp"],
+    "delve": ["Lightning Bolt", "Ponder", "Daze", "Mountain", "Forest"],
+    "islands": 2,
+    "entry_counters": 3,
+    "watcher": true,
+    "sweep": "opponent",
+    "sweep_triggers": 0
+  },
+  {
+    "name": "generic-tax",
+    "graveyard": ["Lightning Bolt", "Ponder", "Daze", "Mountain", "Forest", "Swamp"],
+    "delve": ["Lightning Bolt", "Ponder", "Daze", "Mountain", "Forest", "Swamp"],
+    "islands": 2,
+    "entry_counters": 3,
+    "cost_effect": "Sphere of Resistance",
+    "generic": 6
+  },
+  {
+    "name": "reducer-with-torpor-orb",
+    "graveyard": ["Lightning Bolt", "Ponder", "Daze", "Mountain", "Forest"],
+    "delve": ["Lightning Bolt", "Ponder", "Daze", "Mountain"],
+    "islands": 2,
+    "entry_counters": 3,
+    "cost_effect": "Helm of Awakening",
+    "generic": 4,
+    "torpor_orb": true
+  }
+]

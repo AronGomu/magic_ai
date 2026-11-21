@@ -213,6 +213,8 @@ pub enum StaticAbility {
     Devour {
         multiplier: u16,
     },
+    Delve,
+    EnterWithCountersForDelvedSpells,
     CantBlock,
     PlayersCantGainLife,
     PlayersCantPayLife,
@@ -467,6 +469,70 @@ pub(super) fn queue(
     let trigger = new_trigger(s, source, source_card, controller, instructions)?;
     s.waiting_triggers.push(trigger);
     Ok(())
+}
+
+pub(super) struct GraveyardDeparture<'a> {
+    source: ObjectId,
+    card: String,
+    controller: Player,
+    ability: &'a TriggeredAbility,
+    count: usize,
+}
+
+impl GraveyardDeparture<'_> {
+    pub(super) fn queue(self, s: &mut Snapshot) -> Result<(), Error> {
+        for _ in 0..self.count {
+            queue(
+                s,
+                self.source,
+                self.card.clone(),
+                self.controller,
+                self.ability.instructions.clone(),
+            )?;
+        }
+        Ok(())
+    }
+}
+
+/// These abilities look back at each card leaving a graveyard (CR 603.10a).
+pub(super) fn graveyard_departures<'a>(
+    defs: &'a Definitions,
+    s: &Snapshot,
+    movers: &[ObjectId],
+) -> Vec<GraveyardDeparture<'a>> {
+    let mut counts = [0; 2];
+    for &id in movers {
+        let card = &s.state.objects[&id];
+        if card.zone == Zone::Graveyard
+            && card.is_card()
+            && characteristics::is_instant_or_sorcery(defs, &s.state, id)
+        {
+            counts[card.owner.index()] += 1;
+        }
+    }
+    if counts == [0; 2] {
+        return vec![];
+    }
+    s.state
+        .objects
+        .values()
+        .filter(|source| source.zone == Zone::Battlefield && counts[source.controller.index()] > 0)
+        .filter_map(|source| {
+            let (Definition::Creature { abilities, .. }
+            | Definition::TokenCreature { abilities, .. }) = s.state.faces(source).definition(defs)
+            else {
+                return None;
+            };
+            let ability = abilities.your_graveyard_spell_departure.as_ref()?;
+            continuous::printed_abilities(defs, &s.state, source.id).then(|| GraveyardDeparture {
+                source: source.id,
+                card: source.card.clone(),
+                controller: source.controller,
+                ability,
+                count: counts[source.controller.index()],
+            })
+        })
+        .collect()
 }
 
 /// Once each turn, a post-event battlefield ability can watch a batch that
@@ -1016,6 +1082,7 @@ mod cast_tests {
                     },
                 }],
                 conditional: None,
+                ..Default::default()
             },
         }
     }

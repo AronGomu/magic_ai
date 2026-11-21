@@ -70,3 +70,11 @@ proposal; no retro change was applied.
 ## Parent acceptance — 2026-11-17
 
 Accepted and merged after reviewing actor-view-only policy selection, bounded work, shared host dispatch, source identity coverage and real Worker/export tests. Parent verified stage receipt and current-source hashes and independently reran one frozen CLI case: two identical complete runs, both human seats with inspection on/off, and all seven replay/parity commands passed. The worker retains four complete seed/chooser cases and 28 CLI commands under their exact receipts; parent does not claim an independent rerun of all four. Complete evidence preserved at `artifacts/b01-completed-20261117/`; the independent case remains in worker `artifacts/b01-parent-cli/`. Acceptance is bounded supported-engine policy behavior only; no card/deck qualification, manual human session or full uninterrupted workspace pass is promoted. Historical pending-review notes remain unchanged.
+
+## Interrupted seeded cases rerun
+
+At `d7a255fb`, both seed-17 seat assignments and seed 7 with seat Two
+choosing first passed their full headless Session checks. The test
+binary ran directly after a serialized build. See the
+[build log](../../artifacts/b01-d7a255fb-CHPZBC/build.log) and
+[test log](../../artifacts/b01-d7a255fb-CHPZBC/tests.log).

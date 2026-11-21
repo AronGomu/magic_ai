@@ -1231,3 +1231,161 @@ fn submerge_form_casts_without_choosing_a_land_in_both_seats() {
         }
     }
 }
+
+#[test]
+fn murktide_funding_form_selects_public_graveyard_cards_in_both_seats() {
+    use mtg_runner::session::Query;
+
+    struct PaymentState {
+        form: Form,
+        frame: Frame,
+        prompt: ManaPaymentPrompt,
+        announcement: Action,
+        abilities: Vec<ManaUse>,
+        output: Option<Intent>,
+    }
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    for actor in [Player::One, Player::Two] {
+        let opponent = actor.opponent();
+        let objects = [
+            ("Murktide Regent", actor, Zone::Hand),
+            ("Island", actor, Zone::Battlefield),
+            ("Island", actor, Zone::Battlefield),
+            ("Lightning Bolt", actor, Zone::Graveyard),
+            ("Ponder", actor, Zone::Graveyard),
+            ("Daze", actor, Zone::Graveyard),
+            ("Forest", actor, Zone::Graveyard),
+            ("Swamp", actor, Zone::Graveyard),
+            ("Mountain", actor, Zone::Graveyard),
+            ("Brainstorm", opponent, Zone::Graveyard),
+            ("Pyroclasm", opponent, Zone::Hand),
+        ]
+        .into_iter()
+        .map(|(card, owner, zone)| SetupObject {
+            card: card.into(),
+            owner,
+            zone,
+        })
+        .collect();
+        let setup = Setup {
+            active: actor,
+            life: [20; 2],
+            objects,
+        };
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        let announcement = Action::CastCreature {
+            spell: ObjectId(1),
+            payment: [0; 6],
+        };
+        let before = game.snapshot().clone();
+        let mut h = Harness::builder()
+            .with_size([650.0, 950.0])
+            .with_context_setup(configure)
+            .build_ui_state(
+                |ui, s: &mut PaymentState| {
+                    if let Some(intent) =
+                        s.form
+                            .show_payment(ui, &s.frame, &s.prompt, &s.announcement, &s.abilities)
+                    {
+                        s.output = Some(intent);
+                    }
+                },
+                PaymentState {
+                    form: Form::default(),
+                    frame: Frame {
+                        revision: 0,
+                        status: Status::Decision {
+                            actor,
+                            control: Control::Human,
+                        },
+                        match_view: session.observe(actor).unwrap().match_view,
+                        game: Some(game.observe(actor)),
+                        prompt: None,
+                    },
+                    prompt: game.mana_payment_prompt(actor, &announcement, &[]).unwrap(),
+                    announcement: announcement.clone(),
+                    abilities: vec![],
+                    output: None,
+                },
+            );
+        h.run();
+        for card in [
+            "Lightning Bolt (#4) · instant or sorcery",
+            "Ponder (#5) · instant or sorcery",
+            "Daze (#6) · instant or sorcery",
+            "Forest (#7)",
+            "Swamp (#8)",
+        ] {
+            h.get_by_role_and_label(Role::CheckBox, card)
+                .click_accesskit();
+            h.run();
+        }
+        assert!(
+            h.query_by_role_and_label(Role::CheckBox, "Brainstorm (#10) · instant or sorcery")
+                .is_none()
+        );
+        assert!(
+            h.query_by_role_and_label(Role::CheckBox, "Pyroclasm (#11) · instant or sorcery")
+                .is_none()
+        );
+        h.get_by_role_and_label(Role::CheckBox, "Mountain (#9)")
+            .click_accesskit();
+        h.get_by_role_and_label(Role::Button, "Confirm payment")
+            .click_accesskit();
+        h.run();
+        assert!(h.state().output.is_none());
+        for i in 2..=3 {
+            let label = format!("Island (#{i}): Add Blue");
+            h.get_by_role_and_label(Role::Button, &label)
+                .click_accesskit();
+            h.run();
+            let Some(Intent::Query(Query::ManaPayment { action, abilities })) =
+                h.state_mut().output.take()
+            else {
+                panic!("expected mana ability preview");
+            };
+            assert_eq!(*action, announcement);
+            let prompt = game
+                .mana_payment_prompt(actor, &action, &abilities)
+                .unwrap();
+            h.state_mut().prompt = prompt;
+            h.state_mut().abilities = abilities;
+            h.state_mut().form.reset_payment();
+            h.run();
+        }
+        assert_eq!(game.snapshot(), &before);
+        h.get_by_role_and_label(Role::Button, "Confirm payment")
+            .click_accesskit();
+        h.run();
+        let Some(Intent::Submit(Response::Game(action))) = h.state_mut().output.take() else {
+            panic!("expected paid Delve action");
+        };
+        assert_eq!(
+            action,
+            Action::PayWithManaAbilities {
+                action: Box::new(Action::CastCreatureWithDelve {
+                    spell: ObjectId(1),
+                    exile: (4..=8).map(ObjectId).collect(),
+                    payment: [0, 2, 0, 0, 0, 0],
+                }),
+                abilities: (2..=3)
+                    .map(|id| ManaUse {
+                        source: ObjectId(id),
+                        mana: Mana::Blue
+                    })
+                    .collect(),
+            }
+        );
+        game.act(actor, &action).unwrap();
+        assert!(matches!(
+            game.observe(actor).stack[0].cost_choice,
+            Some(CastCostChoice::Delve { .. })
+        ));
+    }
+}

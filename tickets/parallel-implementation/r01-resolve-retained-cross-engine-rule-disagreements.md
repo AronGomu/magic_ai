@@ -39,3 +39,11 @@ the difference to the pinned exchange paths and records the CR 701.12b
 interpretation. Reconciliation remains open.
 [Validation report](../../docs/coverage/c03/volatile-stormdrake/REPORT.md) ·
 [Exact comparison](../../docs/coverage/c03/volatile-stormdrake/comparison.json)
+
+## Murktide Regent under Sphere of Resistance
+
+The paired-seat traces retain two XMage differences. Rust and Forge
+allow the player to pay the taxed generic cost by delving six cards.
+The pinned XMage build omits the legal cast from its ordinary action
+menu. The comparison and reproduction are in the
+[Murktide Regent report](../../docs/coverage/c03/murktide-regent/REPORT.md).

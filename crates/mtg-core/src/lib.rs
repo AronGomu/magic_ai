@@ -91,6 +91,11 @@ pub struct Object {
     pub zone: Zone,
     pub tapped: bool,
 }
+impl Object {
+    pub(crate) fn is_card(&self) -> bool {
+        !self.token && !self.spell_copy && !self.card_copy
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PublicObject {
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]

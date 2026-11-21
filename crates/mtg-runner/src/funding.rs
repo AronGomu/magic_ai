@@ -3,7 +3,7 @@
 use mtg_core::game::*;
 use mtg_policy::{
     WorkBudget,
-    controlled::{Choice, Prompt},
+    controlled::{Choice, Prompt, choose_delve_payment},
     generalist::DecisionPolicy,
 };
 
@@ -274,14 +274,37 @@ fn search(
             Err(Error::IllegalObject | Error::Payment | Error::Unsupported(_)) => continue,
             Err(error) => return Err(error.to_string()),
         };
-        let cost = reservation.map_or(&prompt.cost, |reserve| &reserve.total);
+        let cost = if let Some(delve) = &prompt.delve {
+            match choose_delve_payment(delve, &prompt.cost, prompt.available, budget) {
+                Ok(Some(chosen)) => {
+                    let action = action
+                        .clone()
+                        .with_delve_exiles(chosen.exile)
+                        .and_then(|action| action.with_mana_allocation(chosen.mana))
+                        .ok_or("announced action cannot pay with delve")?;
+                    return Ok(Some(Action::PayWithManaAbilities {
+                        action: Box::new(action),
+                        abilities,
+                    }));
+                }
+                Ok(None) => delve.minimum_cost(&prompt.cost),
+                Err(error) if error == WorkBudget::EXHAUSTED => break,
+                Err(error) => return Err(error),
+            }
+        } else {
+            reservation
+                .map_or(&prompt.cost, |reserve| &reserve.total)
+                .clone()
+        };
         if budget
             .spend(if cost.has_hybrid() { 1024 } else { 6 })
             .is_err()
         {
             break;
         }
-        if let Some(payment) = cost.mana_payment(prompt.available) {
+        if prompt.delve.is_none()
+            && let Some(payment) = cost.mana_payment(prompt.available)
+        {
             let payment = reservation.map_or(payment, |reserve| reserve.activation_payment);
             let action = action
                 .clone()

@@ -305,6 +305,8 @@ pub struct CreatureAbilities {
     /// Triggers the first time one or more cards move to exile on your turn.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub your_turn_exile_trigger: Option<TriggeredAbility>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub your_graveyard_spell_departure: Option<TriggeredAbility>,
 }
 
 pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
@@ -372,6 +374,11 @@ pub(super) fn graveyard_types(
         })
         .flat_map(|o| continuous::types(defs, state, o.id))
         .collect()
+}
+pub(super) fn is_instant_or_sorcery(defs: &Definitions, state: &State, id: ObjectId) -> bool {
+    continuous::types(defs, state, id)
+        .iter()
+        .any(|kind| matches!(kind, CardType::Instant | CardType::Sorcery))
 }
 fn modifier<'a>(
     defs: &'a Definitions,
@@ -643,6 +650,7 @@ mod tests {
                             keywords: [Keyword::Flying].into(),
                             attacks_if_able: true,
                         }),
+                        ..Default::default()
                     },
                 },
             ),

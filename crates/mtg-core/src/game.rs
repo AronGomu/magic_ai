@@ -69,10 +69,12 @@ pub use combat_triggers::{CombatDamageAmount, CombatDamagePlayerAbility};
 pub use radiation::PlayerTriggeredAbility;
 mod control;
 mod deaths;
+mod delve;
 mod devour;
 mod draws;
 mod mills;
 pub use deaths::{DeathSubject, DeathWatcher};
+pub use delve::{DelveCandidate, DelvePrompt};
 pub use devour::DevourPrompt;
 pub use mills::{MillAbility, MillPlayer, MillSourceZone, MillWatcher};
 mod entries;
@@ -902,6 +904,11 @@ pub enum Action {
         spell: ObjectId,
         payment: [u16; 6],
     },
+    CastCreatureWithDelve {
+        spell: ObjectId,
+        exile: Vec<ObjectId>,
+        payment: [u16; 6],
+    },
     PlayLand {
         land: ObjectId,
     },
@@ -999,6 +1006,8 @@ pub struct CostPrompt {
     /// If present, choose X before payment. `cost` is the total at X = 0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub x: Option<XCost>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub delve: Option<DelvePrompt>,
 }
 pub type CreatureCastPrompt = CostPrompt;
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
@@ -1624,7 +1633,25 @@ impl<'a> Game<'a> {
             }
             Action::PlayLand { land } => turns::play_land(self.definitions, s, actor, *land)?,
             Action::CastCreature { spell, payment } => {
-                turns::cast_creature(self.definitions, s, actor, *spell, payment)?
+                turns::cast_creature(self.definitions, s, actor, *spell, &[], payment)?
+            }
+            Action::CastCreatureWithDelve {
+                spell,
+                exile,
+                payment,
+            } => {
+                if exile.is_empty() {
+                    return Err(Error::Payment);
+                }
+                turns::cast_creature(self.definitions, s, actor, *spell, exile, payment).map_err(
+                    |error| {
+                        if error == Error::Object {
+                            Error::IllegalObject
+                        } else {
+                            error
+                        }
+                    },
+                )?
             }
             Action::Pass => {
                 s.passes += 1;

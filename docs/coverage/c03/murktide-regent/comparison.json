@@ -1,0 +1,251 @@
+{
+  "cases": {
+    "full-existing-regent-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "full-existing-regent-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "generic-tax-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {
+          "cast": {
+            "rust": {
+              "mana_spent": 2,
+              "mana_value": 7,
+              "regent_triggers": 0,
+              "zones": {
+                "exile": [
+                  [
+                    "Brainstorm",
+                    "Daze",
+                    "Forest",
+                    "Lightning Bolt",
+                    "Mountain",
+                    "Ponder",
+                    "Swamp"
+                  ],
+                  []
+                ],
+                "graveyard": [
+                  [],
+                  [
+                    "Forest",
+                    "Ponder"
+                  ]
+                ]
+              }
+            },
+            "xmage": null
+          },
+          "cast_unavailable": {
+            "rust": null,
+            "xmage": {
+              "available_blue": 2,
+              "mana_value": 7,
+              "zones": {
+                "exile": [
+                  [
+                    "Brainstorm"
+                  ],
+                  []
+                ],
+                "graveyard": [
+                  [
+                    "Daze",
+                    "Forest",
+                    "Lightning Bolt",
+                    "Mountain",
+                    "Ponder",
+                    "Swamp"
+                  ],
+                  [
+                    "Forest",
+                    "Ponder"
+                  ]
+                ]
+              }
+            }
+          },
+          "entry": {
+            "rust": {
+              "counters": 3,
+              "flying": true,
+              "size": [
+                6,
+                6
+              ]
+            },
+            "xmage": null
+          }
+        },
+        "status": "different"
+      }
+    },
+    "generic-tax-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {
+          "cast": {
+            "rust": {
+              "mana_spent": 2,
+              "mana_value": 7,
+              "regent_triggers": 0,
+              "zones": {
+                "exile": [
+                  [
+                    "Brainstorm",
+                    "Daze",
+                    "Forest",
+                    "Lightning Bolt",
+                    "Mountain",
+                    "Ponder",
+                    "Swamp"
+                  ],
+                  []
+                ],
+                "graveyard": [
+                  [],
+                  [
+                    "Forest",
+                    "Ponder"
+                  ]
+                ]
+              }
+            },
+            "xmage": null
+          },
+          "cast_unavailable": {
+            "rust": null,
+            "xmage": {
+              "available_blue": 2,
+              "mana_value": 7,
+              "zones": {
+                "exile": [
+                  [
+                    "Brainstorm"
+                  ],
+                  []
+                ],
+                "graveyard": [
+                  [
+                    "Daze",
+                    "Forest",
+                    "Lightning Bolt",
+                    "Mountain",
+                    "Ponder",
+                    "Swamp"
+                  ],
+                  [
+                    "Forest",
+                    "Ponder"
+                  ]
+                ]
+              }
+            }
+          },
+          "entry": {
+            "rust": {
+              "counters": 3,
+              "flying": true,
+              "size": [
+                6,
+                6
+              ]
+            },
+            "xmage": null
+          }
+        },
+        "status": "different"
+      }
+    },
+    "mana-only-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "mana-only-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "mixed-own-sweep-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "mixed-own-sweep-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "reducer-with-torpor-orb-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "reducer-with-torpor-orb-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    }
+  },
+  "matches": 18,
+  "total": 20,
+  "unexpected_files": {
+    "forge": [],
+    "rust": [],
+    "xmage": []
+  }
+}

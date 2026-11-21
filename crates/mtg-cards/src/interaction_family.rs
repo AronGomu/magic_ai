@@ -283,6 +283,38 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Murktide Regent".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                cost: ManaCost {
+                    generic: 5,
+                    required: [0, 2, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 3,
+                    toughness: 3,
+                },
+                keywords: [Keyword::Flying].into(),
+                abilities: CreatureAbilities {
+                    static_abilities: [
+                        StaticAbility::Delve,
+                        StaticAbility::EnterWithCountersForDelvedSpells,
+                    ]
+                    .into(),
+                    your_graveyard_spell_departure: Some(TriggeredAbility {
+                        instructions: vec![Instruction::PutCountersOnSource {
+                            kind: mtg_core::CounterKind::PlusOnePlusOne,
+                            amount: 1,
+                        }],
+                    }),
+                    ..Default::default()
+                },
+            },
+        );
+        defs.set_creature_subtypes("Murktide Regent", ["Dragon".into()])
+            .unwrap();
+        defs.insert(
             "Volatile Stormdrake".into(),
             Definition::Creature {
                 additional_types: Default::default(),
