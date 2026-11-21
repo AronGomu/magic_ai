@@ -1,0 +1,168 @@
+{
+  "agreement_count": 8,
+  "fixture_sha256": "94605d7b2a1776e9619a32737dbaa3b73880ae6471049d16c33c7f1bbf814e21",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "cast-and-departure-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "07e2dd31166545798daee2d2e366b69bca98628f50e1ed1276c3d1d88bf207ce",
+        "rust": "266a432b652512b6bbff664af7b1073fa4f00ea239afd4829ca7eac1f47727b6",
+        "xmage": "07e2dd31166545798daee2d2e366b69bca98628f50e1ed1276c3d1d88bf207ce"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "battlefield": {
+          "basic_mana": true,
+          "crypt_activation": false,
+          "petal_mana": false
+        },
+        "battlefield_opponent": {
+          "basic_mana": true,
+          "crypt_activation": false,
+          "petal_mana": false
+        },
+        "effects": {
+          "creature_destroyed": true,
+          "crypt_paid": true,
+          "grave_exiled": true,
+          "petal_paid": true,
+          "rod_graveyard": true
+        },
+        "hand": {
+          "basic_mana": true,
+          "crypt_activation": true,
+          "petal_mana": true
+        },
+        "removed": {
+          "basic_mana": true,
+          "crypt_activation": true,
+          "petal_mana": true
+        },
+        "stack": {
+          "artifact": true,
+          "available": {
+            "basic_mana": true,
+            "crypt_activation": true,
+            "petal_mana": true
+          },
+          "colorless": true,
+          "mana_paid": 2,
+          "mana_value": 2
+        }
+      }
+    },
+    "cast-and-departure-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "07e2dd31166545798daee2d2e366b69bca98628f50e1ed1276c3d1d88bf207ce",
+        "rust": "266a432b652512b6bbff664af7b1073fa4f00ea239afd4829ca7eac1f47727b6",
+        "xmage": "07e2dd31166545798daee2d2e366b69bca98628f50e1ed1276c3d1d88bf207ce"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "battlefield": {
+          "basic_mana": true,
+          "crypt_activation": false,
+          "petal_mana": false
+        },
+        "battlefield_opponent": {
+          "basic_mana": true,
+          "crypt_activation": false,
+          "petal_mana": false
+        },
+        "effects": {
+          "creature_destroyed": true,
+          "crypt_paid": true,
+          "grave_exiled": true,
+          "petal_paid": true,
+          "rod_graveyard": true
+        },
+        "hand": {
+          "basic_mana": true,
+          "crypt_activation": true,
+          "petal_mana": true
+        },
+        "removed": {
+          "basic_mana": true,
+          "crypt_activation": true,
+          "petal_mana": true
+        },
+        "stack": {
+          "artifact": true,
+          "available": {
+            "basic_mana": true,
+            "crypt_activation": true,
+            "petal_mana": true
+          },
+          "colorless": true,
+          "mana_paid": 2,
+          "mana_value": 2
+        }
+      }
+    },
+    "current-artifact-type-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "6499e0ba1420df184d3ae023af93dd0f5d285ae854cab8839edadd53f1fbbed5",
+        "rust": "a9632278d4bec25ce1fbfc2a757a99b08ea015bf6dfa6ec44f0343f66371c7c9",
+        "xmage": "6499e0ba1420df184d3ae023af93dd0f5d285ae854cab8839edadd53f1fbbed5"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "before_lattice": {
+          "island_is_artifact": false,
+          "island_mana": true,
+          "wasteland_activation": true,
+          "wasteland_is_artifact": false,
+          "wasteland_mana": true
+        },
+        "with_lattice": {
+          "island_is_artifact": true,
+          "island_mana": false,
+          "wasteland_activation": false,
+          "wasteland_is_artifact": true,
+          "wasteland_mana": false
+        }
+      }
+    },
+    "current-artifact-type-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "6499e0ba1420df184d3ae023af93dd0f5d285ae854cab8839edadd53f1fbbed5",
+        "rust": "a9632278d4bec25ce1fbfc2a757a99b08ea015bf6dfa6ec44f0343f66371c7c9",
+        "xmage": "6499e0ba1420df184d3ae023af93dd0f5d285ae854cab8839edadd53f1fbbed5"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "before_lattice": {
+          "island_is_artifact": false,
+          "island_mana": true,
+          "wasteland_activation": true,
+          "wasteland_is_artifact": false,
+          "wasteland_mana": true
+        },
+        "with_lattice": {
+          "island_is_artifact": true,
+          "island_mana": false,
+          "wasteland_activation": false,
+          "wasteland_is_artifact": true,
+          "wasteland_mana": false
+        }
+      }
+    }
+  }
+}

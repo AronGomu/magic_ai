@@ -86,7 +86,8 @@ pub(super) fn require_nonmana_activation(
     source: ObjectId,
 ) -> Result<(), Error> {
     let object = s.state.objects.get(&source).ok_or(Error::Object)?;
-    if !continuous::printed_abilities(defs, &s.state, source)
+    let current = prohibitions::check_activation(defs, s, object)?;
+    if current.is_some_and(|value| !value.abilities.contains("printed"))
         || nonmana_activation_restricted(&object.card, &restrictions(defs, s))
     {
         return Err(Error::IllegalObject);

@@ -54,6 +54,19 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Null Rod".into(),
+            Definition::Artifact {
+                cost: ManaCost {
+                    generic: 2,
+                    ..Default::default()
+                },
+                mana_ability: None,
+                enter_triggers: vec![],
+                static_abilities: [StaticAbility::CantActivateArtifactAbilities].into(),
+                ability: None,
+            },
+        );
+        defs.insert(
             "Meltdown".into(),
             Definition::VariableSpell {
                 cost: ManaCost {

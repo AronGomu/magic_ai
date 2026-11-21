@@ -292,3 +292,103 @@ fn origin_type_effect_counts_and_ability_suppression_removes_both_bans() {
         Err(Error::IllegalObject)
     );
 }
+
+#[test]
+fn artifact_activation_uses_current_types_and_each_rod_stops_with_its_ability() {
+    let rod = "Rod";
+    let vault = "Vault";
+    let a = Player::One;
+    let b = a.opponent();
+    let mut defs = definitions();
+    defs.insert(
+        rod.into(),
+        artifact([StaticAbility::CantActivateArtifactAbilities]),
+    );
+    defs.insert(
+        vault.into(),
+        Definition::Artifact {
+            cost: ManaCost::default(),
+            mana_ability: Some(ManaAbility {
+                amount: 1,
+                choices: vec![Mana::Colorless],
+                cost: ManaActivationCost::Tap,
+                damage_controller: 0,
+            }),
+            enter_triggers: vec![],
+            static_abilities: Default::default(),
+            ability: Some(ArtifactAbility::ExileTargetGraveyard),
+        },
+    );
+    let mut g = game(
+        &defs,
+        a,
+        &[
+            (rod, b, Zone::Battlefield),
+            (rod, a, Zone::Battlefield),
+            (vault, a, Zone::Battlefield),
+            (vault, a, Zone::Battlefield),
+            (ARTIFACT, b, Zone::Battlefield),
+            (CREATURE, b, Zone::Graveyard),
+        ],
+    );
+    let [first, second, source, spare, suppressor] = [1, 2, 3, 4, 5].map(ObjectId);
+    // A tapped Rod has the same prohibition.
+    g.snapshot.state.objects.get_mut(&first).unwrap().tapped = true;
+    g.snapshot.state.objects.get_mut(&second).unwrap().tapped = true;
+    assert_eq!(g.mana_prompt(a, source), Err(Error::IllegalObject));
+    assert_eq!(
+        g.artifact_activation_prompt(a, source),
+        Err(Error::IllegalObject)
+    );
+    continuous::install(
+        &defs,
+        &mut g.snapshot,
+        second,
+        a,
+        continuous::Selection::Object(source),
+        vec![layers::Change::Types {
+            add: [CardType::Enchantment].into(),
+            remove: [CardType::Artifact].into(),
+        }],
+        continuous::Duration::UntilSourceLeaves,
+    )
+    .unwrap();
+    assert!(g.mana_prompt(a, source).is_ok());
+    assert!(g.artifact_activation_prompt(a, source).is_ok());
+    continuous::install(
+        &defs,
+        &mut g.snapshot,
+        suppressor,
+        b,
+        continuous::Selection::Object(first),
+        vec![layers::Change::RemoveAbilities],
+        continuous::Duration::UntilSourceLeaves,
+    )
+    .unwrap();
+    assert_eq!(g.mana_prompt(a, spare), Err(Error::IllegalObject));
+    zones::move_object(&defs, &mut g.snapshot, second, Zone::Graveyard).unwrap();
+    assert!(continuous::types(&defs, &g.snapshot.state, source).contains(&CardType::Artifact));
+    assert!(g.mana_prompt(a, source).is_ok());
+
+    g.act(a, &Action::ActivateArtifact { source, target: b })
+        .unwrap();
+    zones::move_object(&defs, &mut g.snapshot, suppressor, Zone::Graveyard).unwrap();
+    assert_eq!(
+        g.artifact_activation_prompt(a, spare),
+        Err(Error::IllegalObject)
+    );
+    assert_eq!(g.mana_prompt(a, spare), Err(Error::IllegalObject));
+    g.act(a, &Action::Pass).unwrap();
+    g.act(b, &Action::Pass).unwrap();
+    assert!(g.snapshot.stack.is_empty());
+    assert!(
+        g.snapshot
+            .state
+            .objects
+            .values()
+            .any(|object| object.card == CREATURE && object.zone == Zone::Exile)
+    );
+    zones::move_object(&defs, &mut g.snapshot, first, Zone::Graveyard).unwrap();
+    assert!(g.artifact_activation_prompt(a, spare).is_ok());
+    assert!(g.mana_prompt(a, spare).is_ok());
+}

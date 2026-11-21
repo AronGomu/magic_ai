@@ -1,0 +1,35 @@
+[
+  {
+    "name": "cast-and-departure",
+    "actor": [
+      {"card": "Null Rod", "zone": "Hand"},
+      {"card": "Lightning Bolt", "zone": "Hand"},
+      {"card": "Forest", "zone": "Battlefield", "count": 2},
+      {"card": "Island", "zone": "Battlefield"},
+      {"card": "Lotus Petal", "zone": "Battlefield"},
+      {"card": "Tormod's Crypt", "zone": "Battlefield"}
+    ],
+    "opponent": [
+      {"card": "Disenchant", "zone": "Hand"},
+      {"card": "Plains", "zone": "Battlefield"},
+      {"card": "Forest", "zone": "Battlefield"},
+      {"card": "Lotus Petal", "zone": "Battlefield"},
+      {"card": "Tormod's Crypt", "zone": "Battlefield"},
+      {"card": "Grizzly Bears", "zone": "Battlefield"},
+      {"card": "Ponder", "zone": "Graveyard"}
+    ]
+  },
+  {
+    "name": "current-artifact-type",
+    "actor": [
+      {"card": "Mycosynth Lattice", "zone": "Hand"},
+      {"card": "Forest", "zone": "Battlefield", "count": 6},
+      {"card": "Island", "zone": "Battlefield"},
+      {"card": "Wasteland", "zone": "Battlefield"}
+    ],
+    "opponent": [
+      {"card": "Null Rod", "zone": "Battlefield"},
+      {"card": "Ancient Tomb", "zone": "Battlefield"}
+    ]
+  }
+]

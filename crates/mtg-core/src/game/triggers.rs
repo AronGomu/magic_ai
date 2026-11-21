@@ -238,6 +238,7 @@ pub enum StaticAbility {
     },
     CreatureCardsCantEnterFromGraveyardsOrLibraries,
     CantCastFromGraveyardsOrLibraries,
+    CantActivateArtifactAbilities,
     SuppressCreatureEntryTriggers,
     SuppressArtifactAndCreatureEntryTriggers,
     /// Players skip their upkeep steps while this battlefield ability applies.
