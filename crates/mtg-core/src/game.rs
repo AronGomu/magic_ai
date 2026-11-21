@@ -122,8 +122,8 @@ pub use resolution::{
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 pub use triggers::{
-    CastFilter, CastTrigger, DelayedTrigger, EntryTrigger, StaticAbility, TriggerPrompt,
-    TriggerTargetPrompt, TriggeredAbility,
+    CastAbility, CastFilter, CastTrigger, DelayedTrigger, EntryTrigger, StaticAbility,
+    TriggerPrompt, TriggerTargetPrompt, TriggeredAbility,
 };
 pub use turns::{DiscardPrompt, Step, TurnEffect, TurnPrompt, TurnSchedule, TurnView};
 

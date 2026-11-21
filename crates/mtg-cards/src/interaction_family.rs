@@ -11,6 +11,21 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
     FAMILY.get_or_init(|| {
         let mut defs = Definitions::default();
         defs.insert(
+            "Counterbalance".into(),
+            Definition::Enchantment {
+                cost: ManaCost {
+                    required: [0, 2, 0, 0, 0, 0],
+                    ..Default::default()
+                },
+                static_abilities: Default::default(),
+                enter_triggers: vec![],
+                cast_triggers: vec![CastTrigger {
+                    filter: CastFilter::OpponentSpell,
+                    ability: CastAbility::MayRevealTopToCounterSpell,
+                }],
+            },
+        );
+        defs.insert(
             "Sink into Stupor".into(),
             Definition::TargetedSpell {
                 cost: ManaCost {
@@ -660,7 +675,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 }],
                 cast_triggers: vec![mtg_core::game::CastTrigger {
                     filter: mtg_core::game::CastFilter::ManaValueAtLeast { minimum: 5 },
-                    ability: mtg_core::game::TriggeredAbility {
+                    ability: mtg_core::game::CastAbility::Instructions {
                         instructions: vec![Instruction::Draw { count: 1 }],
                     },
                 }],

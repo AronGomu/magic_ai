@@ -913,7 +913,7 @@ fn a_single_token_instruction_can_attach_to_any_eligible_result_or_decline() {
                 keywords: Default::default(),
                 cast_triggers: vec![CastTrigger {
                     filter: CastFilter::SecondSpell,
-                    ability: TriggeredAbility {
+                    ability: CastAbility::Instructions {
                         instructions: vec![Instruction::CreateToken {
                             token: "Threadling".into(),
                             may_attach_source: true,

@@ -8,6 +8,8 @@ mod boseiju;
 mod brazen_borrower;
 #[path = "chain_lightning_tests.rs"]
 mod chain_lightning;
+#[path = "counterbalance_tests.rs"]
+mod counterbalance;
 #[path = "q02_daze_windows.rs"]
 mod daze_windows;
 #[path = "delver_tests.rs"]

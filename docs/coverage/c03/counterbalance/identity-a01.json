@@ -1,0 +1,231 @@
+{
+  "a01_generated_block_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+  "affected_variants": {
+    "2582768d21907e1d6982a5fa712c6706182bef1f7f95708086d4825d19f69f8d": {
+      "archetypes": [
+        "Izzet Delver"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [],
+      "missing_before": [
+        "088dfd02-c0e0-41d1-9923-efe023fb2ad1"
+      ],
+      "play_accepted": false
+    },
+    "2babeb3f829c2688806e2027140bdcd26de07e09d0a983c3e197e51d6f1fcff5": {
+      "archetypes": [
+        "Izzet Delver"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_after": [
+        "17039058-822d-409f-938c-b727a366ba63",
+        "a3f3a5b5-b931-4961-828c-501a33e5a0a0"
+      ],
+      "missing_before": [
+        "088dfd02-c0e0-41d1-9923-efe023fb2ad1",
+        "17039058-822d-409f-938c-b727a366ba63",
+        "a3f3a5b5-b931-4961-828c-501a33e5a0a0"
+      ],
+      "play_accepted": false
+    },
+    "4df0486c751d0aa0dbb965d767617eda512d322fdbeb40f4a75eed2ca0ea7e88": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "ce1866e9-28de-4bcc-9999-11958e6c13a6",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ],
+      "missing_before": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "088dfd02-c0e0-41d1-9923-efe023fb2ad1",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "ce1866e9-28de-4bcc-9999-11958e6c13a6",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ],
+      "play_accepted": false
+    },
+    "d310893ef7c34172a30f547eeb990a2fd295dd06cdb6cda298ddf82003965490": {
+      "archetypes": [
+        "Izzet Delver"
+      ],
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "missing_after": [],
+      "missing_before": [
+        "088dfd02-c0e0-41d1-9923-efe023fb2ad1"
+      ],
+      "play_accepted": false
+    },
+    "f0c536bb0b09c9cfb6a42add3c683fb8c0a8f530be07a77fa6a5f1b0d7094e73": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_after": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "ce1866e9-28de-4bcc-9999-11958e6c13a6",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ],
+      "missing_before": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "088dfd02-c0e0-41d1-9923-efe023fb2ad1",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "ce1866e9-28de-4bcc-9999-11958e6c13a6",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ],
+      "play_accepted": false
+    }
+  },
+  "base_commit": "77eda227c3a919a48a27ba640f065898c4d14f50",
+  "definition_complete_variants_before_after": [
+    108,
+    110
+  ],
+  "faces": [
+    {
+      "cmc": 2.0,
+      "color_identity": [
+        "U"
+      ],
+      "colors": [
+        "U"
+      ],
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{U}{U}",
+      "name": "Counterbalance",
+      "oracle_text": "Whenever an opponent casts a spell, you may reveal the top card of your library. If you do, counter that spell if it has the same mana value as the revealed card.",
+      "type_line": "Enchantment"
+    }
+  ],
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/interaction_family.rs": "099a37cd30540b5baa461467bfa8fb3efc87331aac0d259ca66b0fcc8464b240",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b"
+  },
+  "name": "Counterbalance",
+  "oracle_id": "088dfd02-c0e0-41d1-9923-efe023fb2ad1",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "57020534237d537217a600b88cdb3ee49293f68b206e21f2f65522698419a02f",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/c329ff2b-0331-4934-a8df-870dd7bf402b"
+  },
+  "paragraphs": [
+    {
+      "face": 0,
+      "oracle_text": "Whenever an opponent casts a spell, you may reveal the top card of your library. If you do, counter that spell if it has the same mana value as the revealed card.",
+      "paragraph_id": "07f49f2a68fab54306decb93e77ced535efa5e76096d726c2ab49e102d99220a"
+    }
+  ],
+  "qualification_granted": false,
+  "selected_definitions_before_after": [
+    100,
+    101
+  ],
+  "selected_identities": 745,
+  "variant_counts_by_missing_identities_before_after": [
+    {
+      "0": 108,
+      "1": 14,
+      "2": 6,
+      "3": 1,
+      "4": 2,
+      "5": 2,
+      "6": 15,
+      "7": 77,
+      "8": 88,
+      "9": 85,
+      "10": 76,
+      "11": 82,
+      "12": 84,
+      "13": 95,
+      "14": 112,
+      "15": 94,
+      "16": 69,
+      "17": 68,
+      "18": 23,
+      "19": 31,
+      "20": 26,
+      "21": 31,
+      "22": 31,
+      "23": 80,
+      "24": 104,
+      "25": 90,
+      "26": 54,
+      "27": 32,
+      "28": 9,
+      "29": 4,
+      "31": 1,
+      "56": 1
+    },
+    {
+      "0": 110,
+      "1": 12,
+      "2": 7,
+      "4": 2,
+      "5": 2,
+      "6": 17,
+      "7": 75,
+      "8": 88,
+      "9": 85,
+      "10": 76,
+      "11": 82,
+      "12": 84,
+      "13": 95,
+      "14": 112,
+      "15": 94,
+      "16": 69,
+      "17": 68,
+      "18": 23,
+      "19": 31,
+      "20": 26,
+      "21": 31,
+      "22": 31,
+      "23": 80,
+      "24": 104,
+      "25": 90,
+      "26": 54,
+      "27": 32,
+      "28": 9,
+      "29": 4,
+      "31": 1,
+      "56": 1
+    }
+  ]
+}

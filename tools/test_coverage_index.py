@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 143)
+        self.assertEqual(report['counts']['turn_definitions'], 144)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '9f6b117b119af8e16156c65863be79772332537ae63028e43bc04da5508912e4')
+                         '339b2a2d855c60129997dfa9de711e0a4ac9426bd2243fc0d477cae6c3c1510f')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family'):
@@ -44,6 +44,10 @@ class CoverageIndexTests(unittest.TestCase):
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        balance = cards['Counterbalance']
+        self.assertTrue(balance['definition_registered'])
+        self.assertEqual(balance['oracle_id'], '088dfd02-c0e0-41d1-9923-efe023fb2ad1')
+        self.assertFalse(balance['whole_card_or_deck_certified'])
         stupor = cards['Sink into Stupor']
         self.assertTrue(stupor['definition_registered'])
         self.assertEqual(stupor['oracle_id'], 'bcc6eece-75ea-494c-b33a-d4477d504e0b')

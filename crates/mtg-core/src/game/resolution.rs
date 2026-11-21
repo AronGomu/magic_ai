@@ -49,6 +49,10 @@ pub enum Instruction {
     /// Privately look at the controller's top card. Optionally reveal it;
     /// an instant or sorcery turns the source's physical back face up.
     LookAtTopMayRevealAndTransformSource,
+    /// Reveal without looking first, then compare to the linked stack spell.
+    MayRevealTopToCounterSpell {
+        spell: ObjectId,
+    },
     /// Trigger for each creature that attacks the controller or their planeswalkers.
     DebuffAttacksUntilNextTurn {
         power: i16,
@@ -456,6 +460,10 @@ pub enum ResolutionPrompt {
         card: PublicObject,
         would_transform: bool,
     },
+    MayRevealTopToCounterSpell {
+        actor: Player,
+        spell: ObjectId,
+    },
     Surveil {
         actor: Player,
         cards: Vec<PublicObject>,
@@ -543,6 +551,7 @@ impl ResolutionPrompt {
             Self::LookAtLibrary { actor, .. }
             | Self::LookAtRandomHandCard { actor, .. }
             | Self::RevealTop { actor, .. }
+            | Self::MayRevealTopToCounterSpell { actor, .. }
             | Self::Surveil { actor, .. }
             | Self::Scry { actor, .. }
             | Self::PayMana { actor, .. }
@@ -627,6 +636,9 @@ enum Pending {
     },
     RevealTop {
         card: ObjectId,
+    },
+    MayRevealTopToCounterSpell {
+        spell: ObjectId,
     },
     PayMana {
         actor: Player,
@@ -966,6 +978,12 @@ impl<'a> Game<'a> {
                 )
                 .is_some(),
             },
+            Pending::MayRevealTopToCounterSpell { spell } => {
+                ResolutionPrompt::MayRevealTopToCounterSpell {
+                    actor,
+                    spell: *spell,
+                }
+            }
             Pending::PayMana {
                 target,
                 cost,
@@ -1896,6 +1914,10 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     .front()
                     .map(|&card| Pending::RevealTop { card })
             }
+            Some(Instruction::MayRevealTopToCounterSpell { spell }) => {
+                (!s.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()].is_empty())
+                    .then_some(Pending::MayRevealTopToCounterSpell { spell })
+            }
             Some(Instruction::SearchLand { types }) => {
                 if library_search::limit(defs, s, actor) == 0 {
                     None
@@ -2218,6 +2240,23 @@ pub(super) fn choose(
                 s.revealed_cards.push(s.state.objects[card].card.clone());
                 if let Some((source, back)) = reveal_transform(defs, s, &r.spell, *card) {
                     s.state.set_back_face(source, back);
+                }
+            }
+        }
+        (Pending::MayRevealTopToCounterSpell { spell }, ResolutionChoice::RevealTop { reveal }) => {
+            if *reveal {
+                let card = s.turn.as_ref().ok_or(Error::Timing)?.libraries[actor.index()]
+                    .front()
+                    .and_then(|id| s.state.objects.get(id))
+                    .ok_or(Error::Object)?;
+                s.revealed_cards.push(card.card.clone());
+                // The reveal is independent of whether the linked spell is still there.
+                if s.stack
+                    .iter()
+                    .any(|item| item.object == *spell && !item.kind.is_ability())
+                    && s.mana_value(defs, &s.state.objects[spell]) == s.mana_value(defs, card)
+                {
+                    counter_target(defs, s, Target::Object(*spell), &Effect::Counter)?;
                 }
             }
         }

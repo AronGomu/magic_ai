@@ -64,3 +64,11 @@ Soporific Springs enters untapped and produces red mana. Pinned XMage
 offers the three-life choice and enters tapped if the player declines.
 The two seat-specific differences remain open for disposition.
 [Validation and comparison](../../docs/coverage/c03/sink-into-stupor/REPORT.md)
+
+## Counterbalance reveal and linked-spell handling
+
+The paired-seat comparisons retain ten differences involving empty-library
+prompts, Forge countering without a reveal, and XMage skipping a second
+reveal after the linked spell leaves the stack. The cases remain open
+for disposition.
+[Validation and comparison](../../docs/coverage/c03/counterbalance/REPORT.md)

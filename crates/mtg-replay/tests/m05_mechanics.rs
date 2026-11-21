@@ -1978,7 +1978,7 @@ fn transformed_and_copied_back_faces_use_object_mana_value() {
                 cast_triggers: [5, 6]
                     .map(|minimum| CastTrigger {
                         filter: CastFilter::ManaValueAtLeast { minimum },
-                        ability: TriggeredAbility {
+                        ability: CastAbility::Instructions {
                             instructions: vec![Instruction::GainLife { amount: 2 }],
                         },
                     })

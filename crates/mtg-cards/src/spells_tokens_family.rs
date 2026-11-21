@@ -176,7 +176,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                     enter_triggers: vec![],
                     cast_triggers: vec![mtg_core::game::CastTrigger {
                         filter: mtg_core::game::CastFilter::NoncreatureSpell,
-                        ability: mtg_core::game::TriggeredAbility {
+                        ability: mtg_core::game::CastAbility::Instructions {
                             instructions: vec![Instruction::BoostSourceUntilEndOfTurn {
                                 power: 1,
                                 toughness: 1,
@@ -234,7 +234,9 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                         on_gain: None,
                         cast_triggers: vec![mtg_core::game::CastTrigger {
                             filter: mtg_core::game::CastFilter::InstantOrSorcery,
-                            ability: otter_trigger,
+                            ability: mtg_core::game::CastAbility::Instructions {
+                                instructions: otter_trigger.instructions,
+                            },
                         }],
                     },
                 ],
@@ -260,7 +262,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 keywords: [Keyword::Trample, Keyword::Haste].into(),
                 cast_triggers: vec![mtg_core::game::CastTrigger {
                     filter: mtg_core::game::CastFilter::SecondSpell,
-                    ability: mtg_core::game::TriggeredAbility {
+                    ability: mtg_core::game::CastAbility::Instructions {
                         instructions: vec![Instruction::CreateToken {
                             token: "Monk Token".into(),
                             may_attach_source: true,

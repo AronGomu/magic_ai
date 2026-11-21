@@ -1,0 +1,1487 @@
+{
+  "agreement_count": 50,
+  "fixture_sha256": "d34ae3c8b080a004c1c9a952ffad0f7141420da6646e4cfeee168ec20e867187",
+  "qualification_granted": false,
+  "unresolved": [
+    "empty-library-One/forge",
+    "empty-library-One/xmage",
+    "empty-library-Two/forge",
+    "empty-library-Two/xmage",
+    "empty-library-zero-One/forge",
+    "empty-library-zero-One/xmage",
+    "empty-library-zero-Two/forge",
+    "empty-library-zero-Two/xmage",
+    "two-triggers-One/xmage",
+    "two-triggers-Two/xmage"
+  ],
+  "windows": {
+    "decline-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "d42861c997c16b7cf0e97952354206d0e882765913003b963b009612e22ae843",
+        "rust": "a3c35e8d4da4474418e2b1c8af72b9605b58efedbf56840dbf49f6d4dbe1d6e3",
+        "xmage": "d42861c997c16b7cf0e97952354206d0e882765913003b963b009612e22ae843"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": false,
+            "revealed": [],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": false,
+          "library_size": 1,
+          "life": [
+            20,
+            17
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "decline-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "d42861c997c16b7cf0e97952354206d0e882765913003b963b009612e22ae843",
+        "rust": "a3c35e8d4da4474418e2b1c8af72b9605b58efedbf56840dbf49f6d4dbe1d6e3",
+        "xmage": "d42861c997c16b7cf0e97952354206d0e882765913003b963b009612e22ae843"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": false,
+            "revealed": [],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": false,
+          "library_size": 1,
+          "life": [
+            20,
+            17
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "empty-library-One": {
+      "differences": {
+        "forge": {
+          "cast": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "name": "Lightning Bolt",
+            "triggers": 1,
+            "x": null
+          },
+          "choices": [
+            {
+              "reveal": false,
+              "revealed": [],
+              "spell_on_stack": true
+            }
+          ],
+          "settled": {
+            "countered": false,
+            "library_size": 0,
+            "life": [
+              20,
+              17
+            ],
+            "petal_on_board": 0,
+            "spell_zone": "Graveyard"
+          }
+        },
+        "xmage": {
+          "cast": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "name": "Lightning Bolt",
+            "triggers": 1,
+            "x": null
+          },
+          "choices": [
+            {
+              "reveal": false,
+              "revealed": [],
+              "spell_on_stack": true
+            }
+          ],
+          "settled": {
+            "countered": false,
+            "library_size": 0,
+            "life": [
+              20,
+              17
+            ],
+            "petal_on_board": 0,
+            "spell_zone": "Graveyard"
+          }
+        }
+      },
+      "inputs_sha256": {
+        "forge": "86eb141b30d5b925a4505d2262094c58cc4135d95e3e5c3437574f2362f41b56",
+        "rust": "2b8e9095d33b2d193c284816390e281203c9dbb62fa640b23eda9034066310df",
+        "xmage": "86eb141b30d5b925a4505d2262094c58cc4135d95e3e5c3437574f2362f41b56"
+      },
+      "matches_rust": {
+        "forge": false,
+        "xmage": false
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [],
+        "settled": {
+          "countered": false,
+          "library_size": 0,
+          "life": [
+            20,
+            17
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "empty-library-Two": {
+      "differences": {
+        "forge": {
+          "cast": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "name": "Lightning Bolt",
+            "triggers": 1,
+            "x": null
+          },
+          "choices": [
+            {
+              "reveal": false,
+              "revealed": [],
+              "spell_on_stack": true
+            }
+          ],
+          "settled": {
+            "countered": false,
+            "library_size": 0,
+            "life": [
+              20,
+              17
+            ],
+            "petal_on_board": 0,
+            "spell_zone": "Graveyard"
+          }
+        },
+        "xmage": {
+          "cast": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "name": "Lightning Bolt",
+            "triggers": 1,
+            "x": null
+          },
+          "choices": [
+            {
+              "reveal": false,
+              "revealed": [],
+              "spell_on_stack": true
+            }
+          ],
+          "settled": {
+            "countered": false,
+            "library_size": 0,
+            "life": [
+              20,
+              17
+            ],
+            "petal_on_board": 0,
+            "spell_zone": "Graveyard"
+          }
+        }
+      },
+      "inputs_sha256": {
+        "forge": "86eb141b30d5b925a4505d2262094c58cc4135d95e3e5c3437574f2362f41b56",
+        "rust": "2b8e9095d33b2d193c284816390e281203c9dbb62fa640b23eda9034066310df",
+        "xmage": "86eb141b30d5b925a4505d2262094c58cc4135d95e3e5c3437574f2362f41b56"
+      },
+      "matches_rust": {
+        "forge": false,
+        "xmage": false
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [],
+        "settled": {
+          "countered": false,
+          "library_size": 0,
+          "life": [
+            20,
+            17
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "empty-library-zero-One": {
+      "differences": {
+        "forge": {
+          "cast": {
+            "mana_paid": 0,
+            "mana_value": 0,
+            "name": "Lotus Petal",
+            "triggers": 1,
+            "x": null
+          },
+          "choices": [
+            {
+              "reveal": true,
+              "revealed": [],
+              "spell_on_stack": true
+            }
+          ],
+          "settled": {
+            "countered": true,
+            "library_size": 0,
+            "life": [
+              20,
+              20
+            ],
+            "petal_on_board": 0,
+            "spell_zone": "Graveyard"
+          }
+        },
+        "xmage": {
+          "cast": {
+            "mana_paid": 0,
+            "mana_value": 0,
+            "name": "Lotus Petal",
+            "triggers": 1,
+            "x": null
+          },
+          "choices": [
+            {
+              "reveal": true,
+              "revealed": [],
+              "spell_on_stack": true
+            }
+          ],
+          "settled": {
+            "countered": false,
+            "library_size": 0,
+            "life": [
+              20,
+              20
+            ],
+            "petal_on_board": 0,
+            "spell_zone": "Battlefield"
+          }
+        }
+      },
+      "inputs_sha256": {
+        "forge": "3f2c1f5218517dba504f72e83e439f403e339d498b1994244d612b196ead8820",
+        "rust": "0bb76d111c525ab4d9886cbaae4144290fa8a5d32bdbf951188339d44bd73bb4",
+        "xmage": "7cccdcc38ba8c137cafeac5c97eff71ca1de0975e35a028a746be961b4f47bed"
+      },
+      "matches_rust": {
+        "forge": false,
+        "xmage": false
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 0,
+          "mana_value": 0,
+          "name": "Lotus Petal",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [],
+        "settled": {
+          "countered": false,
+          "library_size": 0,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Battlefield"
+        }
+      }
+    },
+    "empty-library-zero-Two": {
+      "differences": {
+        "forge": {
+          "cast": {
+            "mana_paid": 0,
+            "mana_value": 0,
+            "name": "Lotus Petal",
+            "triggers": 1,
+            "x": null
+          },
+          "choices": [
+            {
+              "reveal": true,
+              "revealed": [],
+              "spell_on_stack": true
+            }
+          ],
+          "settled": {
+            "countered": true,
+            "library_size": 0,
+            "life": [
+              20,
+              20
+            ],
+            "petal_on_board": 0,
+            "spell_zone": "Graveyard"
+          }
+        },
+        "xmage": {
+          "cast": {
+            "mana_paid": 0,
+            "mana_value": 0,
+            "name": "Lotus Petal",
+            "triggers": 1,
+            "x": null
+          },
+          "choices": [
+            {
+              "reveal": true,
+              "revealed": [],
+              "spell_on_stack": true
+            }
+          ],
+          "settled": {
+            "countered": false,
+            "library_size": 0,
+            "life": [
+              20,
+              20
+            ],
+            "petal_on_board": 0,
+            "spell_zone": "Battlefield"
+          }
+        }
+      },
+      "inputs_sha256": {
+        "forge": "3f2c1f5218517dba504f72e83e439f403e339d498b1994244d612b196ead8820",
+        "rust": "0bb76d111c525ab4d9886cbaae4144290fa8a5d32bdbf951188339d44bd73bb4",
+        "xmage": "7cccdcc38ba8c137cafeac5c97eff71ca1de0975e35a028a746be961b4f47bed"
+      },
+      "matches_rust": {
+        "forge": false,
+        "xmage": false
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 0,
+          "mana_value": 0,
+          "name": "Lotus Petal",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [],
+        "settled": {
+          "countered": false,
+          "library_size": 0,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Battlefield"
+        }
+      }
+    },
+    "first-trigger-declines-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b0c313912225290724a0641b306029071cd249a1c10078ba1ac59de0aa85af20",
+        "rust": "923102ee1a7789efda67d8ac0eda0a5feaec2e3a187fe60aef875ea6b0747f3d",
+        "xmage": "b0c313912225290724a0641b306029071cd249a1c10078ba1ac59de0aa85af20"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "triggers": 2,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": false,
+            "revealed": [],
+            "spell_on_stack": true
+          },
+          {
+            "reveal": true,
+            "revealed": [
+              "Preordain"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": true,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "first-trigger-declines-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b0c313912225290724a0641b306029071cd249a1c10078ba1ac59de0aa85af20",
+        "rust": "923102ee1a7789efda67d8ac0eda0a5feaec2e3a187fe60aef875ea6b0747f3d",
+        "xmage": "b0c313912225290724a0641b306029071cd249a1c10078ba1ac59de0aa85af20"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "triggers": 2,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": false,
+            "revealed": [],
+            "spell_on_stack": true
+          },
+          {
+            "reveal": true,
+            "revealed": [
+              "Preordain"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": true,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "match-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e7e0a991e70ece3362e30cf6392e007f804570163cf44110a633355dea5d40f8",
+        "rust": "d52f0a1b86ac121f37257888ba286940165f45d992d5bbadd62cd0b03c204bed",
+        "xmage": "e7e0a991e70ece3362e30cf6392e007f804570163cf44110a633355dea5d40f8"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Preordain"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": true,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "match-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "e7e0a991e70ece3362e30cf6392e007f804570163cf44110a633355dea5d40f8",
+        "rust": "d52f0a1b86ac121f37257888ba286940165f45d992d5bbadd62cd0b03c204bed",
+        "xmage": "e7e0a991e70ece3362e30cf6392e007f804570163cf44110a633355dea5d40f8"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Preordain"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": true,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "miss-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "60a5218efd11a28e9aaceeebb75b9199a24ec4e1d300981cf941bcea88c754a6",
+        "rust": "0f556c7f3ef917d1419494003b11235c4b6680d0e20a58bc4238c23fc835bcec",
+        "xmage": "60a5218efd11a28e9aaceeebb75b9199a24ec4e1d300981cf941bcea88c754a6"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Grizzly Bears"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": false,
+          "library_size": 1,
+          "life": [
+            20,
+            17
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "miss-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "60a5218efd11a28e9aaceeebb75b9199a24ec4e1d300981cf941bcea88c754a6",
+        "rust": "0f556c7f3ef917d1419494003b11235c4b6680d0e20a58bc4238c23fc835bcec",
+        "xmage": "60a5218efd11a28e9aaceeebb75b9199a24ec4e1d300981cf941bcea88c754a6"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Grizzly Bears"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": false,
+          "library_size": 1,
+          "life": [
+            20,
+            17
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "split-card-miss-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "5706dfb236f283fa64b4a3029575c7a515f63fa2f5825149baf68ed22746a6d4",
+        "rust": "11b865482c6ca39d4e1de75480e9690dcf4c50bd6a479e0f095dcc4907a546be",
+        "xmage": "5706dfb236f283fa64b4a3029575c7a515f63fa2f5825149baf68ed22746a6d4"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 2,
+          "mana_value": 2,
+          "name": "Rough",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Rough // Tumble"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": false,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "split-card-miss-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "5706dfb236f283fa64b4a3029575c7a515f63fa2f5825149baf68ed22746a6d4",
+        "rust": "11b865482c6ca39d4e1de75480e9690dcf4c50bd6a479e0f095dcc4907a546be",
+        "xmage": "5706dfb236f283fa64b4a3029575c7a515f63fa2f5825149baf68ed22746a6d4"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 2,
+          "mana_value": 2,
+          "name": "Rough",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Rough // Tumble"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": false,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "split-card-total-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "5612ec6ce24e040f757d773ecf843a3024eafc37427c37d9c94bbfa0180c6a58",
+        "rust": "5e28f0de9813c01b76128f41cf1176cbe7b9aa1fcc51180b6562478e9a335eb8",
+        "xmage": "5612ec6ce24e040f757d773ecf843a3024eafc37427c37d9c94bbfa0180c6a58"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 8,
+          "mana_value": 8,
+          "name": "Meltdown",
+          "triggers": 1,
+          "x": 7
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Rough // Tumble"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": true,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 1,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "split-card-total-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "5612ec6ce24e040f757d773ecf843a3024eafc37427c37d9c94bbfa0180c6a58",
+        "rust": "5e28f0de9813c01b76128f41cf1176cbe7b9aa1fcc51180b6562478e9a335eb8",
+        "xmage": "5612ec6ce24e040f757d773ecf843a3024eafc37427c37d9c94bbfa0180c6a58"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 8,
+          "mana_value": 8,
+          "name": "Meltdown",
+          "triggers": 1,
+          "x": 7
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Rough // Tumble"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": true,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 1,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "split-first-half-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4aea522a7bf85004781c6e8422505245f9508181c2afbe126451359e893a00c6",
+        "rust": "8b73061fb892a4fe782d9f85752a3752a06b9fd8ba322444d909cbf00c078497",
+        "xmage": "4aea522a7bf85004781c6e8422505245f9508181c2afbe126451359e893a00c6"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 2,
+          "mana_value": 2,
+          "name": "Rough",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Grizzly Bears"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": true,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "split-first-half-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4aea522a7bf85004781c6e8422505245f9508181c2afbe126451359e893a00c6",
+        "rust": "8b73061fb892a4fe782d9f85752a3752a06b9fd8ba322444d909cbf00c078497",
+        "xmage": "4aea522a7bf85004781c6e8422505245f9508181c2afbe126451359e893a00c6"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 2,
+          "mana_value": 2,
+          "name": "Rough",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Grizzly Bears"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": true,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "split-second-half-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "40c815cd616e2ff3910fb8248dc7fde5d7a846a4e7382155d449552691ccf56b",
+        "rust": "cd99c7f6b4a93501cbcbb508fa577ed35c036d339b41771e0537531840bba86e",
+        "xmage": "40c815cd616e2ff3910fb8248dc7fde5d7a846a4e7382155d449552691ccf56b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 6,
+          "mana_value": 6,
+          "name": "Tumble",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Craw Wurm"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": true,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "split-second-half-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "40c815cd616e2ff3910fb8248dc7fde5d7a846a4e7382155d449552691ccf56b",
+        "rust": "cd99c7f6b4a93501cbcbb508fa577ed35c036d339b41771e0537531840bba86e",
+        "xmage": "40c815cd616e2ff3910fb8248dc7fde5d7a846a4e7382155d449552691ccf56b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 6,
+          "mana_value": 6,
+          "name": "Tumble",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Craw Wurm"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": true,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "two-triggers-One": {
+      "differences": {
+        "xmage": {
+          "cast": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "name": "Lightning Bolt",
+            "triggers": 2,
+            "x": null
+          },
+          "choices": [
+            {
+              "reveal": true,
+              "revealed": [
+                "Preordain"
+              ],
+              "spell_on_stack": true
+            },
+            {
+              "reveal": true,
+              "revealed": [],
+              "spell_on_stack": false
+            }
+          ],
+          "settled": {
+            "countered": true,
+            "library_size": 1,
+            "life": [
+              20,
+              20
+            ],
+            "petal_on_board": 0,
+            "spell_zone": "Graveyard"
+          }
+        }
+      },
+      "inputs_sha256": {
+        "forge": "05321694eea49153ba0f99562f1cc1c32c3eb3878b83c1b298726a491698ad20",
+        "rust": "d9a4b80d1424eaf40f01ca2482bd3ad4f08e40d2d9cee65ff1db255e6db094cd",
+        "xmage": "397d8f05160fffd8c0f7a2575310c8ea6b6cb376a78b0925b5043926dd904fe3"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": false
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "triggers": 2,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Preordain"
+            ],
+            "spell_on_stack": true
+          },
+          {
+            "reveal": true,
+            "revealed": [
+              "Preordain"
+            ],
+            "spell_on_stack": false
+          }
+        ],
+        "settled": {
+          "countered": true,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "two-triggers-Two": {
+      "differences": {
+        "xmage": {
+          "cast": {
+            "mana_paid": 1,
+            "mana_value": 1,
+            "name": "Lightning Bolt",
+            "triggers": 2,
+            "x": null
+          },
+          "choices": [
+            {
+              "reveal": true,
+              "revealed": [
+                "Preordain"
+              ],
+              "spell_on_stack": true
+            },
+            {
+              "reveal": true,
+              "revealed": [],
+              "spell_on_stack": false
+            }
+          ],
+          "settled": {
+            "countered": true,
+            "library_size": 1,
+            "life": [
+              20,
+              20
+            ],
+            "petal_on_board": 0,
+            "spell_zone": "Graveyard"
+          }
+        }
+      },
+      "inputs_sha256": {
+        "forge": "05321694eea49153ba0f99562f1cc1c32c3eb3878b83c1b298726a491698ad20",
+        "rust": "d9a4b80d1424eaf40f01ca2482bd3ad4f08e40d2d9cee65ff1db255e6db094cd",
+        "xmage": "397d8f05160fffd8c0f7a2575310c8ea6b6cb376a78b0925b5043926dd904fe3"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": false
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "triggers": 2,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Preordain"
+            ],
+            "spell_on_stack": true
+          },
+          {
+            "reveal": true,
+            "revealed": [
+              "Preordain"
+            ],
+            "spell_on_stack": false
+          }
+        ],
+        "settled": {
+          "countered": true,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "uncounterable-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "8bc9695cac8af80d5d7bfc0a6b7760de7e6c6e15db6733df0c3c9438feee2818",
+        "rust": "9d060e278391b96b5d5e95ddecf8d0fe08cbea21abe1cd25a157a8998208ca49",
+        "xmage": "8bc9695cac8af80d5d7bfc0a6b7760de7e6c6e15db6733df0c3c9438feee2818"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Preordain"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": false,
+          "library_size": 1,
+          "life": [
+            20,
+            17
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "uncounterable-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "8bc9695cac8af80d5d7bfc0a6b7760de7e6c6e15db6733df0c3c9438feee2818",
+        "rust": "9d060e278391b96b5d5e95ddecf8d0fe08cbea21abe1cd25a157a8998208ca49",
+        "xmage": "8bc9695cac8af80d5d7bfc0a6b7760de7e6c6e15db6733df0c3c9438feee2818"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 1,
+          "mana_value": 1,
+          "name": "Lightning Bolt",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Preordain"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": false,
+          "library_size": 1,
+          "life": [
+            20,
+            17
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "x-in-library-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "7a43e4f0afab677dd9570c1a552444fcd0a10ad20fcefdf37ce9c2abfc30cbe9",
+        "rust": "338005b3b25116fb72de1f2be231c8530c3efbb316f95b7d069a8381afb2309f",
+        "xmage": "7a43e4f0afab677dd9570c1a552444fcd0a10ad20fcefdf37ce9c2abfc30cbe9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 2,
+          "mana_value": 2,
+          "name": "Meltdown",
+          "triggers": 1,
+          "x": 1
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Meltdown"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": false,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "x-in-library-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "7a43e4f0afab677dd9570c1a552444fcd0a10ad20fcefdf37ce9c2abfc30cbe9",
+        "rust": "338005b3b25116fb72de1f2be231c8530c3efbb316f95b7d069a8381afb2309f",
+        "xmage": "7a43e4f0afab677dd9570c1a552444fcd0a10ad20fcefdf37ce9c2abfc30cbe9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 2,
+          "mana_value": 2,
+          "name": "Meltdown",
+          "triggers": 1,
+          "x": 1
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Meltdown"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": false,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "x-on-stack-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "ec88ea260721c9733ac476abbbcea255df5a231fe4fb1d490f9935a08f6c74ff",
+        "rust": "3fe99c70b5b3a9b65261afbfa603a43bbdb4445920d78ceb2b61be76db0b020e",
+        "xmage": "ec88ea260721c9733ac476abbbcea255df5a231fe4fb1d490f9935a08f6c74ff"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 2,
+          "mana_value": 2,
+          "name": "Meltdown",
+          "triggers": 1,
+          "x": 1
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Grizzly Bears"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": true,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 1,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "x-on-stack-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "ec88ea260721c9733ac476abbbcea255df5a231fe4fb1d490f9935a08f6c74ff",
+        "rust": "3fe99c70b5b3a9b65261afbfa603a43bbdb4445920d78ceb2b61be76db0b020e",
+        "xmage": "ec88ea260721c9733ac476abbbcea255df5a231fe4fb1d490f9935a08f6c74ff"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 2,
+          "mana_value": 2,
+          "name": "Meltdown",
+          "triggers": 1,
+          "x": 1
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Grizzly Bears"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": true,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 1,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "zero-mana-value-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4d989c5f04ede19ba9821ccf4108934778c5621b8019be1ddf1769932117d6f6",
+        "rust": "3d3718822087bdd462e64964eeb6fcd8855809dbaf7866f2e3736bc797df491d",
+        "xmage": "4d989c5f04ede19ba9821ccf4108934778c5621b8019be1ddf1769932117d6f6"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 0,
+          "mana_value": 0,
+          "name": "Lotus Petal",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Island"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": true,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    },
+    "zero-mana-value-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4d989c5f04ede19ba9821ccf4108934778c5621b8019be1ddf1769932117d6f6",
+        "rust": "3d3718822087bdd462e64964eeb6fcd8855809dbaf7866f2e3736bc797df491d",
+        "xmage": "4d989c5f04ede19ba9821ccf4108934778c5621b8019be1ddf1769932117d6f6"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "mana_paid": 0,
+          "mana_value": 0,
+          "name": "Lotus Petal",
+          "triggers": 1,
+          "x": null
+        },
+        "choices": [
+          {
+            "reveal": true,
+            "revealed": [
+              "Island"
+            ],
+            "spell_on_stack": true
+          }
+        ],
+        "settled": {
+          "countered": true,
+          "library_size": 1,
+          "life": [
+            20,
+            20
+          ],
+          "petal_on_board": 0,
+          "spell_zone": "Graveyard"
+        }
+      }
+    }
+  }
+}

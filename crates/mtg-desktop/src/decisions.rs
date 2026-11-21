@@ -2139,6 +2139,28 @@ impl Form {
                     }),
                 );
             }
+            ResolutionPrompt::MayRevealTopToCounterSpell { spell, .. } => {
+                ui.heading("Reveal the top card of your library?");
+                if let Some(spell_name) = names.get(spell) {
+                    ui.label(format!("Spell · {spell_name}"));
+                }
+                if let Some(intent) = submit(
+                    ui,
+                    "Reveal top card",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::RevealTop { reveal: true },
+                    }),
+                ) {
+                    return Some(intent);
+                }
+                return submit(
+                    ui,
+                    "Decline reveal",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::RevealTop { reveal: false },
+                    }),
+                );
+            }
             ResolutionPrompt::PayMana {
                 cost,
                 may_copy_spell,
