@@ -50,36 +50,6 @@ fn definitions() -> Definitions {
         )
         .is_none()
     );
-    // External companion only. These scenarios use its battlefield draw replacement.
-    assert!(
-        defs.insert(
-            "Notion Thief".into(),
-            Definition::Creature {
-                additional_types: Default::default(),
-                cost: ManaCost {
-                    generic: 2,
-                    required: [0, 1, 1, 0, 0, 0],
-                    ..Default::default()
-                },
-                stats: Stats::Fixed {
-                    power: 3,
-                    toughness: 1
-                },
-                keywords: [Keyword::Flash].into(),
-                abilities: CreatureAbilities {
-                    static_abilities: [StaticAbility::ReplaceDraw {
-                        player: DrawPlayer::Opponent,
-                        replacement: DrawReplacement::DrawForController {
-                            except_first_in_own_draw_step: true,
-                        },
-                    }]
-                    .into(),
-                    ..Default::default()
-                },
-            },
-        )
-        .is_none()
-    );
     defs
 }
 
