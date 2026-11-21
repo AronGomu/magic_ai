@@ -63,6 +63,15 @@ The controlled registry includes Fire Magic with staged tier selection,
 simultaneous creature damage, paired-seat replay, and pinned Forge and
 XMage comparisons. [Fire Magic validation receipt](../../docs/coverage/c03/fire-magic/REPORT.md)
 
+At `75f3501e`, the same Oracle-ID source audit found definitions for 81 of
+745 selected identities. Of the 1,595 registered variants, 15 had every main
+and sideboard identity present. Six were one definition away. Submerge
+accounts for two, and Pyroclasm, Snow-Covered Island, Snow-Covered Mountain,
+and Unable to Scream account for one each. A further variant lacks both
+Pyroclasm and Volatile Stormdrake. The [current per-variant audit](../../artifacts/a01-registry-current-iP65lO/gaps.json)
+records each missing identity. This is a definition-presence check. Production
+admission and campaign qualification remain open.
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 
