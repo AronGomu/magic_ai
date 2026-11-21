@@ -51,6 +51,10 @@ The controlled registry includes Meltdown with staged X selection, both-seat
 Session replay, and matching pinned Forge and XMage checkpoints. Independent
 qualification remains open. [Meltdown validation receipt](../../docs/coverage/c03/meltdown/REPORT.md)
 
+The controlled registry includes Grafdigger's Cage with shared casting and
+battlefield entry restrictions. Its prepared Session and pinned native
+results are recorded in the [Cage validation receipt](../../docs/coverage/c03/grafdiggers-cage/REPORT.md).
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 

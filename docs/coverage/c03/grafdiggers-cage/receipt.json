@@ -1,0 +1,322 @@
+{
+  "base_revision": "2ea54429f6f4fe098de23746a426b345bcdaff0e",
+  "comparison_sha256": "f42a44da11d8f464d326b6b12bd5cf181e46148d96e6789e3158fdab94de8356",
+  "configuration_sha256": {
+    "AGENTS.md": "4ede388d7f9e4f1454fbfdd351ecb94495abdf971eb2eb890db5e18f9f09244e",
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "docs/TEST_FOCUS_POLICY.md": "6cf3d0780991f04245a79d79ffa92f09088e029f62f7121d95fa2ada1cd68d15",
+    "tools/grafdiggers-cage/compare.py": "63bb7f92facbf1ffe41a0c9160001aeacae006f9dee2ef8124ac3329b873f64e",
+    "tools/grafdiggers-cage/run-native.sh": "3b3d6a5b54f47615d1823825c270a24147a9cc2d42689fd762b298c23af35a37"
+  },
+  "isolation": {
+    "build_lock": "$(git rev-parse --path-format=absolute --git-common-dir)/magic-ai-serial-build.lock",
+    "display": "No display server or desktop workspace used",
+    "input": "Session and engine test calls",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ]
+  },
+  "oracle": {
+    "definition_sha256": "1a04bb276088c5c5fcc17d50deb29cee74f875ec2e85a3b2d8ea85f485607319",
+    "face": {
+      "cmc": 1.0,
+      "color_identity": [],
+      "colors": [],
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}",
+      "name": "Grafdigger's Cage",
+      "oracle_text": "Creature cards in graveyards and libraries can't enter the battlefield.\nPlayers can't cast spells from graveyards or libraries.",
+      "type_line": "Artifact"
+    },
+    "id": "753cb2b2-24ce-484f-a2d0-be6fd2c67ebd",
+    "paragraphs": [
+      "8ef247f39f41e7366edd8b9eace32168f348a75bdf23d5b5f6a2daff297bf51c",
+      "dc75bda808f6cb1bb7f64e0458ad3abf2da74332ae7efec310f707793bb32d1e"
+    ],
+    "source_binding": {
+      "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "object_sha256": "1a04bb276088c5c5fcc17d50deb29cee74f875ec2e85a3b2d8ea85f485607319",
+      "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+      "uri": "https://api.scryfall.com/cards/0a135e09-b534-4836-9a10-3a9a4a9f8c53"
+    }
+  },
+  "preservation": {
+    "a01_generated_suffix_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+    "c03_tests_passed": 13,
+    "c03_verify": {
+      "cards": 745,
+      "deck_gates": 20,
+      "generated_files": 846,
+      "mechanics": 8,
+      "new_cards": 712,
+      "objects": 67,
+      "qualification_granted": false,
+      "reused_card_owners": 33,
+      "variants": 1595
+    },
+    "historical_registry_gap_input_sha256": "4845845bec9a74eeeaf5d5e2490a62081a020642cd39eea6290901aa981afe4c",
+    "selected_ticket_sha256": "af3e9bde1bbb11866cb0c69383d439062a6e3325e72d10d1021e79b11a6f84d0"
+  },
+  "qualification_granted": false,
+  "raw_archive_sha256": "8c26f92fa23f6f4416884fbef472ca9e1c64726c015ae82300bea405e7080ed2",
+  "references": {
+    "forge": {
+      "adapter_classes_sha256": [
+        "e0d8321b409abbdb9f2c5841ae6e1b4a14fe6868c81ebc7729bd0a43e2fd4199  ./MagicAiGrafdiggersCageTest.class"
+      ],
+      "adapter_sha256": "6831275c23e796ab1095c114d51b01bc85682cd4ed0e1ddc8a31fe7b74194f39",
+      "adapter_tested_project_revision": "6c83ce847ce3f8c66e8ae2ac4cbc052a6186145a",
+      "archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "build_lock": [
+        "Acquired:2026-11-21T06:25:40Z",
+        "Released:2026-11-21T06:26:15Z"
+      ],
+      "headless_java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+        "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+        "Default locale: en, platform encoding: UTF-8",
+        "OS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\""
+      ],
+      "original_inventory_sha256": "8c60b022600b253b6e2ad4b2d9edfc05b8409312030f01419771db16224adcd2",
+      "printed_definition_sha256": "8177cb67ab3142367a9ec30a6e4b425eb91b17eef6c9dca68c6b1b9f18649ee4  forge-gui/res/cardsfolder/g/grafdiggers_cage.txt",
+      "projections": {
+        "origins-One.json": "e6c67147695b095261b471fd97a8c0dd304a0e7d5953f5073740d2f2c107a080",
+        "origins-Two.json": "e6c67147695b095261b471fd97a8c0dd304a0e7d5953f5073740d2f2c107a080"
+      },
+      "raw_directory": "forge-attempt-2",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source": "https://github.com/Card-Forge/forge",
+      "test_suites": {
+        "forge.ai.simulation.MagicAiGrafdiggersCageTest": {
+          "errors": 0,
+          "failures": 0,
+          "report_sha256": "ae53772ef70b3ea8116d7aab42aa75aea375c5445f3788870ed2abe78d32e326",
+          "skipped": 0,
+          "tests": 2
+        }
+      }
+    },
+    "xmage": {
+      "adapter_classes_sha256": [
+        "c41fd1efa1a131bc19170da31c2075647c470fdbe0445d5170f328e364e38d2f  ./MagicAiGrafdiggersCageTest.class"
+      ],
+      "adapter_sha256": "19a2ec4d9967b384be2d9289462cb3e5d6f18db2c10be2d4b32dc13a851c1098",
+      "adapter_tested_project_revision": "56a5f9424fe669c4d8e6476311411e9b2a11f9db",
+      "archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "build_lock": [
+        "Acquired:2026-11-21T06:28:25Z",
+        "Released:2026-11-21T06:29:48Z"
+      ],
+      "headless_java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": [
+        "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+        "Maven home: /home/aron/Projects/Magic_AI/.tmp/toolchains/apache-maven-3.9.11",
+        "Java version: 27, vendor: Arch Linux, runtime: /usr/lib/jvm/java-27-openjdk",
+        "Default locale: en, platform encoding: UTF-8",
+        "OS name: \"linux\", version: \"7.2.15-1-omarchy\", arch: \"amd64\", family: \"unix\""
+      ],
+      "original_inventory_sha256": "bf47f6ceed7944ffc97ea9eda6a9d21ace711db1a0c713b52515ebe55e0f1f53",
+      "original_test_source_sha256": "be1dbb0b75d025dfc784d6be1c21a283de9e04de5c07e1004a0263194714cf26  Mage.Tests/src/test/java/org/mage/test/cards/single/dka/GrafdiggersCageTest.java",
+      "printed_definition_sha256": "c71a8595b54ad567e55d27ada93fb1330f4859bfccf647b7965e970c1cea1988  Mage.Sets/src/mage/cards/g/GrafdiggersCage.java",
+      "projections": {
+        "library-entry-One.json": "b2368d31bee29d8b027a3e38a4b30710e6c1e63786ef44f38b3a1430b76ade36",
+        "library-entry-Two.json": "b2368d31bee29d8b027a3e38a4b30710e6c1e63786ef44f38b3a1430b76ade36",
+        "origins-One.json": "7c27ad114eb8dbb7b0c3eaad6dd0bd84cda4564a8e5323d7342e895dcab71e83",
+        "origins-Two.json": "7c27ad114eb8dbb7b0c3eaad6dd0bd84cda4564a8e5323d7342e895dcab71e83"
+      },
+      "raw_directory": "xmage-attempt-3",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source": "https://github.com/magefree/mage",
+      "test_suites": {
+        "org.mage.test.cards.single.dka.GrafdiggersCageTest": {
+          "errors": 0,
+          "failures": 0,
+          "report_sha256": "874323e4ffbd097c8cd1be2f078a3f6b1054b1129db5bddfe338f60820f2001c",
+          "skipped": 0,
+          "tests": 3
+        },
+        "org.mage.test.magicai.MagicAiGrafdiggersCageTest": {
+          "errors": 0,
+          "failures": 0,
+          "report_sha256": "14107aeddc3b1e7d18723b4aff1ac3f0d62e46ec7902d5b7a7cbe7a37678233f",
+          "skipped": 0,
+          "tests": 4
+        }
+      }
+    }
+  },
+  "rules": {
+    "path": "data/rules/MagicCompRules-20261106.txt",
+    "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+  },
+  "rust": {
+    "build_lock": [
+      "Acquired:2026-11-21T06:29:53Z",
+      "Released:2026-11-21T06:30:42Z"
+    ],
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "commands": [
+      "cargo fmt --all -- --check ",
+      "cargo test --locked --offline -p mtg-core -p mtg-cards ",
+      "cargo test --locked --offline -p mtg-runner --lib grafdiggers_cage ",
+      "cargo test --locked --offline -p mtg-runner --test m09_card_copy --test m09_stack_copy --test entry --test featured_fetch --test decision_contract --test private_library ",
+      "cargo clippy --locked --offline -p mtg-core -p mtg-cards -p mtg-runner --all-targets -- -D warnings"
+    ],
+    "privacy_audit": {
+      "checkpoints": 188,
+      "observer_frames": 376,
+      "opponent_hand_id_leaks": 0,
+      "unmoved_library_id_leaks": 0
+    },
+    "recordings": {
+      "library-entry-One.json": {
+        "checkpoints": 9,
+        "decisions": 8,
+        "definitions_hash": "3541317a011715c1685183f6f57d01aeb2867b3810c69303144f280033a56701",
+        "engine_source_hash": "07ac05de02b5c4a02b1a73c55a14871f8994e993958e0ee125ad9eaa62bef6c3",
+        "random_outcomes": [
+          0,
+          0,
+          0
+        ],
+        "sha256": "2cbaaa3fcc5548006f91cd68f9ae1ea0e9e7c1b3f9afb6ccb4be992bf73fb5f5"
+      },
+      "library-entry-Two.json": {
+        "checkpoints": 9,
+        "decisions": 8,
+        "definitions_hash": "3541317a011715c1685183f6f57d01aeb2867b3810c69303144f280033a56701",
+        "engine_source_hash": "07ac05de02b5c4a02b1a73c55a14871f8994e993958e0ee125ad9eaa62bef6c3",
+        "random_outcomes": [
+          0,
+          0,
+          0
+        ],
+        "sha256": "32b2505c01bd14227cf3d1bb6107ccfa42f7b439b409745c46ad74415b0b5a30"
+      },
+      "opposing-cage-One.json": {
+        "checkpoints": 36,
+        "decisions": 35,
+        "definitions_hash": "afb2418cd1ccec0e7cf72d1fcd47ea8d0450d2ee16c9404af509ee192e4d052c",
+        "engine_source_hash": "07ac05de02b5c4a02b1a73c55a14871f8994e993958e0ee125ad9eaa62bef6c3",
+        "random_outcomes": [],
+        "sha256": "d8fbb72eff7e122aa1346a69ac46b14f673d28be8ae21c723b1b72ed1a22214c"
+      },
+      "opposing-cage-Two.json": {
+        "checkpoints": 36,
+        "decisions": 35,
+        "definitions_hash": "afb2418cd1ccec0e7cf72d1fcd47ea8d0450d2ee16c9404af509ee192e4d052c",
+        "engine_source_hash": "07ac05de02b5c4a02b1a73c55a14871f8994e993958e0ee125ad9eaa62bef6c3",
+        "random_outcomes": [],
+        "sha256": "e61ffd1725d6c71a042a8745162d7c9e97b3e46f25e5ac611ae201f899536059"
+      },
+      "printed-cage-and-stack-copy-One.json": {
+        "checkpoints": 13,
+        "decisions": 12,
+        "definitions_hash": "c2fad3838b3d4fe28a400a675f0b96dde7a1b9afa893e0686ebc28fb33e7a6ef",
+        "engine_source_hash": "07ac05de02b5c4a02b1a73c55a14871f8994e993958e0ee125ad9eaa62bef6c3",
+        "random_outcomes": [],
+        "sha256": "40083775e61bea150e80bc7b152c8824916dd0a20555e8e4bbfa63a17eec2b1b"
+      },
+      "printed-cage-and-stack-copy-Two.json": {
+        "checkpoints": 13,
+        "decisions": 12,
+        "definitions_hash": "c2fad3838b3d4fe28a400a675f0b96dde7a1b9afa893e0686ebc28fb33e7a6ef",
+        "engine_source_hash": "07ac05de02b5c4a02b1a73c55a14871f8994e993958e0ee125ad9eaa62bef6c3",
+        "random_outcomes": [],
+        "sha256": "d7b526b3919e00558d526819560623b6082f606198919927ee8ae5df0ad2ee58"
+      },
+      "self-cage-One.json": {
+        "checkpoints": 36,
+        "decisions": 35,
+        "definitions_hash": "afb2418cd1ccec0e7cf72d1fcd47ea8d0450d2ee16c9404af509ee192e4d052c",
+        "engine_source_hash": "07ac05de02b5c4a02b1a73c55a14871f8994e993958e0ee125ad9eaa62bef6c3",
+        "random_outcomes": [],
+        "sha256": "4f0fa6413bc62447e57acccde32c96e85e35df700561eba7455890b6b6b70457"
+      },
+      "self-cage-Two.json": {
+        "checkpoints": 36,
+        "decisions": 35,
+        "definitions_hash": "afb2418cd1ccec0e7cf72d1fcd47ea8d0450d2ee16c9404af509ee192e4d052c",
+        "engine_source_hash": "07ac05de02b5c4a02b1a73c55a14871f8994e993958e0ee125ad9eaa62bef6c3",
+        "random_outcomes": [],
+        "sha256": "eccd6caa01883e33f637c635d8d250529edf7b3a017e665899f002289e8967e7"
+      }
+    },
+    "test_binaries_sha256": [
+      "c0fd571689cf18e8c5ad27cb4295368346b65888098f673919acb442de844c65  target/debug/deps/bauble-789b87657227754d",
+      "004f9fb80a26841beeae1c44cffed0a4ecebc021a0b92ff342ea8c4c139a4a51  target/debug/deps/boomerang_basics-3d837a83075e8259",
+      "2ad749c16e1ba55d7d037bb2d30f0a378091ff9d0940ae3fb9544bda87dc10bb  target/debug/deps/cantrips-4350e28ec23e1f26",
+      "14e116df5c81d7e0385590d543292d18abe133039576d8495bf47a7214a1565f  target/debug/deps/channeler-97555b5197b4bc8d",
+      "a8f81c0e8e0f46e6df02d0ff05cb0408936120558b5d1d898ce7212ce7f55f0e  target/debug/deps/control-c649fa531372c498",
+      "8f691b17ad9b3d3f6860feafc94bee6383e8773d311bd71447aeaace7b049a93  target/debug/deps/cutter-132c4f442ab9210e",
+      "6061da3febb83a2c55f3b9500b2eb2ff4d5bdd866a1270e260e8e1f5d541082d  target/debug/deps/damage-625ce571175b227f",
+      "102f6710c186e458c41f3635b62c921058ef65d06668581cf17e80a1970109ed  target/debug/deps/daze-67105765bbd223c2",
+      "60318c59d457ff9e251729f2c66d2bd40192034c0e60c364854c22e0bd35b9ee  target/debug/deps/decision_contract-6b97033eaa825ebf",
+      "b1b70be8802c41e482c856d7faf6709a206930910f90e9108b3e2c9cf2d556c0  target/debug/deps/divided-84cb1ba8365ae045",
+      "56f53ff426acd8a2dbb1d20b0956cd8594763a841c66683835c9b71d0183a374  target/debug/deps/entry-fc2cdc04dc22ec6b",
+      "da3ffd649404c676916be9a75948dbe14819a0d00d2a9df4e862e0b5d9da3593  target/debug/deps/family_registration-918976633cda945f",
+      "a9721703aca2aaf367dd8524e5e0ff7cf707e59b92e91df536dbba197ed2c408  target/debug/deps/featured_fetch-e74bab77973c7386",
+      "3eff234291995f86d48f054243d31669dc7505ba0b06a85f8e1510d982550a41  target/debug/deps/fetchlands-1079690c97a84f5f",
+      "561699c66dcd625136b57cd7ed5d703c64e961684df2ad242f5178c9f8582f69  target/debug/deps/flow_state-f230fe6661e21003",
+      "10969c5f13b0098b3f3333311cabb8b9e6d622eb9a52eb9a76b5e5c9b8c4fee2  target/debug/deps/force_of_negation-b1a1507b34f4e532",
+      "810101f361bf44b426d26666782a1ebea475aab6d2ee4108cdcd5ba69769b519  target/debug/deps/force_of_will-7bd299e1a37cac00",
+      "4547a243e35e3fd88035320e91a5cb652dd6cc9cbd5bdf005707334af72a6791  target/debug/deps/karakas-955297cd2772ce45",
+      "ae1e0f2035a7b3b2c5038034a409eb5ac804aa8b3ea809aaf346ea93c5786f50  target/debug/deps/lands-10e5ec63efa4b5c0",
+      "27969cd74b0fcae1b92ca67a3fcbabad42360fdf86e35dca86dbe3f59f3ffeaa  target/debug/deps/m03_damage-61f9e4020f5e4031",
+      "857a391d8b20c28723b24eb3f84fdd3ba9e121aa32c06aacfc4b21a014672354  target/debug/deps/m09_card_copy-b9af86e1a24fd0b3",
+      "a98d88e075831d64f316b6afa2eb84f3db7348230267392e34e39083561849b5  target/debug/deps/m09_stack_copy-b6bc2d7b1cfc1acd",
+      "a375f9896c0d241a40c61fb13c4ba596e9f32878ffc7d286822774544b5b742e  target/debug/deps/modals-7bbc47c5d147ac5f",
+      "1c29f29e2daff5b33a53ebe151dfc8f40bd9abf08d8048c2b8bdf4ecb71b9b6c  target/debug/deps/mtg_cards-d5ff07cadeb3a536",
+      "92515d891c06a73f5b154dec1429bc43a8c1818161eba67c60fd109746485e47  target/debug/deps/mtg_core-b775c07fa3f8c8c8",
+      "045e310e55dec403e5dc37ed98c0fdffcb618b49f31023db995983f2d8938533  target/debug/deps/mtg_runner-f73a2baf3c5a23d7",
+      "11408efaea6abc725592ad02225cc5bb52150ea70e059b065b675c3ecf635b0d  target/debug/deps/opening-b9bfdf892ef49af1",
+      "e18da3988135a649c4fc0a60e40197c9d9b61cd2bdd86c3e082e43d1feaf5eab  target/debug/deps/price-4381c0562a7ac549",
+      "45b551d1316105a798905ea586c40a98b13df9e3e1f11e27f847625dba39f1bf  target/debug/deps/private_library-142d1945805517b5",
+      "1955cdfbcbe9ba10e95537eab8fa1f9d0ddf0a0dc123b0e8941039cca04157b2  target/debug/deps/removal-af7e197bcae1e287",
+      "c93635324141db5cce34bb12973837230e4266b41f9066a6eb2b8f0e301f5126  target/debug/deps/replicate-e9334fc7d2b16a1f",
+      "1316435f603d1e4bde27fe320479efb3b8dbba64391b09fb66a9977ffbc77d7a  target/debug/deps/sideboarding-ea410856ccf80e23",
+      "c9e9fc2cde26e11e0034cfea96b859cfa4359e0a679b8ed2420479e01a0d2f66  target/debug/deps/surgical-f8c1bc7d676115af",
+      "ab87d70371e519b7bb4e6976340c99a78c583a87650dfd29143570ddc11a8492  target/debug/deps/surveil_lands-f5587be532cee174",
+      "32d5ad1281827f36d136f5c6d22b07bd98a897c2d0a49b3c8bbc0672f0a2205b  target/debug/deps/talent-68ad9180006dff8b",
+      "9a47ac2ff68f877f60ee364b61ae0640a5e2c8ba52c39f39cc6e9b3f8344d132  target/debug/deps/trigger_payment-cb6be8f353f571fb",
+      "ce9bde911fa8abdf0db333097f337cb705f8a4799eaf0359183999dc92621a79  target/debug/deps/turns-afbcfca69fcdb67b",
+      "75161e51e43e7222cb55fd39370bed5ecd9c24612181ae6712745528411bf076  target/debug/deps/unholy_heat-20bb1a33f5185436",
+      "78d26528e9ce8023eab09beb2d65597e91fe7d917a48eeadb9d5fa6d2efea80a  target/debug/deps/veil-5f3cdc4f1497bb7e",
+      "f89e98c6fd23f681cd4ebe96c94e3dc079d4da3e0fdcbd0011eb3f639a6b5b79  target/debug/deps/veil_loyalty-b4ba9901c8d78b60",
+      "a847de6f63439c42bd6097a2d106076110ddd6f532ef6eb89de56247053fca9f  target/debug/deps/wasteland-2dee3341e71d35e0"
+    ],
+    "test_counts": {
+      "core-cards": 529,
+      "regression": 37,
+      "session": 3
+    },
+    "toolchain": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ]
+  },
+  "tested_rust_revision": "9d09066bab3be0e5fc14f87c395336cde036b9f6",
+  "tested_rust_tree": "08dce52bde56ddecebbacba184c63f44e9790ce3"
+}
