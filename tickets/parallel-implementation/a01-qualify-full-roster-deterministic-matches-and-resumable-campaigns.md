@@ -59,6 +59,10 @@ Urza's Bauble now has a controlled definition with private random hand
 looks and next-turn upkeep draws. The paired-seat replay and native
 information differences are recorded in the [Urza's Bauble validation receipt](../../docs/coverage/c03/urzas-bauble/REPORT.md).
 
+The controlled registry includes Fire Magic with staged tier selection,
+simultaneous creature damage, paired-seat replay, and pinned Forge and
+XMage comparisons. [Fire Magic validation receipt](../../docs/coverage/c03/fire-magic/REPORT.md)
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 

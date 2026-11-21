@@ -1,0 +1,333 @@
+{
+  "comparison": {
+    "matched": 20,
+    "role_relative_windows": 10,
+    "sha256": "148a4383d12479b20ed25e254009341833bbf21ec4dbfe7c69ec0b77f587297b"
+  },
+  "isolation": {
+    "desktop_input": "in-memory egui and AccessKit",
+    "lock": "Git-common magic-ai-serial-build.lock",
+    "native_input": "headless AWT with isolated source, Maven cache and Java profiles",
+    "session_input": "in-process decisions",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "used_host_focus_or_input": false
+  },
+  "oracle": {
+    "backlog_sha256": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "face": {
+      "cmc": 1.0,
+      "color_identity": [
+        "R"
+      ],
+      "colors": [
+        "R"
+      ],
+      "keywords": [
+        "Fire",
+        "Firaga",
+        "Fira",
+        "Tiered"
+      ],
+      "layout": "normal",
+      "mana_cost": "{R}",
+      "name": "Fire Magic",
+      "oracle_text": "Tiered (Choose one additional cost.)\n• Fire — {0} — Fire Magic deals 1 damage to each creature.\n• Fira — {2} — Fire Magic deals 2 damage to each creature.\n• Firaga — {5} — Fire Magic deals 3 damage to each creature.",
+      "type_line": "Instant"
+    },
+    "frozen_variant_count": 17,
+    "oracle_id": "c87db803-3490-41bc-af7a-78f99bcd77c8",
+    "paragraphs": [
+      "a6a7156efe0a7071ff22e686198b1f7353b35e56691458948d992542682e0d7c",
+      "889e1256c43227a655ef8b28522878e49f7501019563695fed4b3153536152fd",
+      "e33a69651db67ee26cb31085f50afab558c1d600b95d543ffe111d8866d015a0",
+      "0fedae07815507f0f8ac7e19eb5b9a6e6ab61973f6e4ac4a4562d6ce2a87214e"
+    ],
+    "pool_sha256": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "semantic_references": [],
+    "source": {
+      "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "object_sha256": "9c95e1a021061d841b5e8586fb8fdeb13d6009c425e79f8a3bd8b16d33354c9b",
+      "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+      "uri": "https://api.scryfall.com/cards/415ff6a5-61ef-4b37-ae08-e44476300d4a"
+    }
+  },
+  "preservation": {
+    "c03_tests": 13,
+    "generated_block_sha256": "22beb68a51a914e08ba6c6fb0e631ceedeae76e97c81cb6d8d48f791639a8988",
+    "generated_counts": {
+      "cards": 745,
+      "deck_gates": 20,
+      "generated_files": 846,
+      "mechanics": 8,
+      "new_cards": 712,
+      "objects": 67,
+      "qualification_granted": false,
+      "reused_card_owners": 33,
+      "variants": 1595
+    },
+    "historical_path_diff_empty": true,
+    "selected_ticket_sha256": "201b7dbc9e6c2f80dcd040c6fe8080a6044d0ca63d88eec6178adf3e3d563107"
+  },
+  "qualification_granted": false,
+  "raw_archive_sha256": "8e506b4a509b835110b34e17838dad453442341fefe22c1eb483f402d0406992",
+  "references": {
+    "forge": {
+      "build_lock": [
+        "Acquired:2026-11-21T07:17:32Z",
+        "Released:2026-11-21T07:18:07Z"
+      ],
+      "compiled_classes_sha256": [
+        "facfa2b44a01f19cbebc45d1f3ea1461da4128db79666eb049a39d964e6d5d39  ./MagicAiFireMagicTest.class"
+      ],
+      "inputs_sha256": [
+        "cba667f4a9a2fb2dd699f31200ae706e85f5ac227e1adcb49e2522c5144f5c96  tools/fire-magic/run-native.sh",
+        "30a89df916233093dbb2d40a711108ceea295e008877f6d83787ffb924950ae8  tools/fire-magic/forge/MagicAiFireMagicTest.java",
+        "1610dc350ff211b030ba912f271529c5e5eda88e2a024652bf6387682672265b  /home/aron/.t3/worktrees/Magic_AI/t3-e7386e44-9454a22ae2a19a0a/.tmp/fire-magic.MOoS1I/forge-final/input.json"
+      ],
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "original_source_inventory_hits": 0,
+      "original_source_inventory_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "printed_definition_sha256": "c620578422e802fa78d5d0715ea72070a26aac6a40a3bdef83038072207d6886  forge-gui/res/cardsfolder/f/fire_magic.txt",
+      "project_revision": "1378adf357b21b58bc41473bc525c50c7c69fb62",
+      "raw_directory": "forge-final",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source": "https://github.com/Card-Forge/forge",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "test_report_sha256": "1f2fdc2d84d9205521a262821dff992cdba18b0735a4315e2b6f6ede5974468e",
+      "tests_passed": 10
+    },
+    "xmage": {
+      "build_lock": [
+        "Acquired:2026-11-21T07:18:09Z",
+        "Released:2026-11-21T07:19:36Z"
+      ],
+      "compiled_classes_sha256": [
+        "09665bb5b9573db58617fcf3bb033e0155e35e21b65774343c43f8b344c75d55  ./MagicAiFireMagicTest$Observer.class",
+        "afd50bdce25cf4b956752a31d61379f2a848f1bb0f56bd528d0b3cd07b167027  ./MagicAiFireMagicTest.class"
+      ],
+      "inputs_sha256": [
+        "cba667f4a9a2fb2dd699f31200ae706e85f5ac227e1adcb49e2522c5144f5c96  tools/fire-magic/run-native.sh",
+        "6fbf8391e3b7fa49efc96263f4feee61d303eed1fd8f78fec9d5061a2b7627f1  tools/fire-magic/xmage/MagicAiFireMagicTest.java",
+        "1610dc350ff211b030ba912f271529c5e5eda88e2a024652bf6387682672265b  /home/aron/.t3/worktrees/Magic_AI/t3-e7386e44-9454a22ae2a19a0a/.tmp/fire-magic.MOoS1I/xmage-final/input.json"
+      ],
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "original_source_inventory_hits": 0,
+      "original_source_inventory_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "printed_definition_sha256": "4924f57c9e755d50e3bd6b28823c437e53ea58806da114b3f1d799e8e37a5edc  Mage.Sets/src/mage/cards/f/FireMagic.java",
+      "project_revision": "1378adf357b21b58bc41473bc525c50c7c69fb62",
+      "raw_directory": "xmage-final",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source": "https://github.com/magefree/mage",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "test_report_sha256": "16517cd802ad21a58350c9addad9ebb3bdab736feee6e6827324b5243817df69",
+      "tests_passed": 10
+    }
+  },
+  "remaining": [
+    "Independent card and mechanic review, broader selected-pool interactions and native parity for Rust-only windows.",
+    "Both live worker-to-desktop seat orders with the card under P03.",
+    "Qualified deck admission, representative full matches and sideboarding, worker-count parity and resumed campaigns under A01."
+  ],
+  "replay": {
+    "all_random_tapes_empty": true,
+    "engine_source_hash": "1f0d5cbc98f76d85b7c02c6dac43e29ec6bbf9320a7635526b76c062a1e66fe7",
+    "focused_repeat_byte_identical": true,
+    "observations_checked": 240,
+    "recordings": {
+      "bot-off-turn-One.json": "3d8018e1704d9f3281153cee304d6e35ba386c51bfb1745030c8a33da832a512",
+      "bot-off-turn-Two.json": "be39425673baf405db94338d728321fb1885c0ef91d7636129dc686e42ccca93",
+      "empty-One.json": "35569b49517c4b8d0e69fbd8d1d1daded9da55bc92551aa5629953b2f6d1a6a2",
+      "empty-Two.json": "4b7cb8808c55fb6b6460911c2f3a1fa3b26b521171d89ab895ad6ceb31715344",
+      "fira-exile-One.json": "2de3de8b4f50adadf7029729436e74f4096c84eeb5ec32aab68853a582f182fa",
+      "fira-exile-Two.json": "b37348b8bfd78417e245ac04e22fa17b62e788d33c323df1a9df12c3fdddfc21",
+      "fira-reduced-One.json": "8bacb21ee2049cc07a37a0b985d353eca01b4a662b02301bb0df5c719f24ccb1",
+      "fira-reduced-Two.json": "5b4083432a4a26bfc50bd68070851339ad063e7fc04570f53572a1d4053997dc",
+      "firaga-twincast-One.json": "8e7a1695212c599d08a76837f58ba033fe5933bc78c5318751108d7b1356cde8",
+      "firaga-twincast-Two.json": "96b8a5b2e820369c8971907490ad87fd5108f67f10a81e539fbea39567750aa7",
+      "fire-One.json": "c22c37dcc11542f1e1194f65543fd8ce1c07d69c7ce333708c905c4116335507",
+      "fire-Two.json": "c52f066ae240276c13f30b09efe1eb36e0e741f49c374e72a1e5df3ed549fe33",
+      "free-card-copy-One.json": "b818a8276a1149abd64f9bf75501b5c0e1698aeb243c5b733da34132530e6cf0",
+      "free-card-copy-Two.json": "8f037f0d57effd03ccfb0d412da7f748e64a1d719f3c2fd93e7145a6d84b4d4c",
+      "journal-One.json": "2b4a27604785ac70cbdd181093137cc58098efb73738552493aeac8336d0a4ff",
+      "journal-Two.json": "5c5c4080319514b276ebdfee87243d3bfe5f6f74e4709f1a0073bba3a0f2a5a7",
+      "locked-tax-One.json": "eb62c07520830fa6e1b6c164cb8e7d56adb72325dc4511ba5afea7b2d2f75e24",
+      "locked-tax-Two.json": "3fc914eff54de317817b80999646fd69bca4fc40cd757f090315cd31539afcf9",
+      "new-creatures-One.json": "929acf7211a137f56b5e51577523b0c355898e92de9dd9695717d3dd206ccdea",
+      "new-creatures-Two.json": "a4466f3ef0a97ceea596b4133e68c4dc742a9ca74cd32c51d7283ac2a45626e2"
+    }
+  },
+  "rust": {
+    "build_lock": [
+      "rust-unit Acquired:2026-11-21T07:16:53Z",
+      "rust-unit Released:2026-11-21T07:17:32Z",
+      "card-registration Acquired:2026-11-21T07:18:07Z",
+      "card-registration Released:2026-11-21T07:18:09Z",
+      "runner-integration Acquired:2026-11-21T07:19:36Z",
+      "runner-integration Released:2026-11-21T07:23:13Z",
+      "replay-integration Acquired:2026-11-21T07:23:13Z",
+      "replay-integration Released:2026-11-21T07:23:19Z",
+      "desktop-forms Acquired:2026-11-21T07:23:19Z",
+      "desktop-forms Released:2026-11-21T07:24:35Z",
+      "clippy Acquired:2026-11-21T07:24:35Z",
+      "clippy Released:2026-11-21T07:25:17Z",
+      "focused-final Acquired:2026-11-21T07:25:53Z",
+      "focused-final Released:2026-11-21T07:26:09Z"
+    ],
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "clippy_exit": 0,
+    "extended_session_suite": {
+      "completed": [
+        "human_waits_and_invalid_actions_queries_and_revisions_are_atomic",
+        "b01_featured_work_exhaustion_is_a_latched_incident_without_a_result",
+        "deterministic_limits_latch_technical_failures_without_a_match_recording",
+        "both_human_seats_finish_matches_with_mulligans_sideboarding_and_identical_bot_choices",
+        "featured_human_match_preserves_staged_choices_and_inspection_cannot_change_bot_play",
+        "featured_bounce_and_flow_choices_round_trip_for_each_human_seat",
+        "featured_private_library_choices_round_trip_for_each_human_seat",
+        "b01_seed_7_one"
+      ],
+      "interrupted": [
+        "b01_seed_17_one",
+        "b01_seed_17_two",
+        "b01_seed_7_two"
+      ]
+    },
+    "formatting_log_empty": true,
+    "retained_attempts": [
+      "focused-first.log",
+      "focused-retry.log",
+      "clippy-first.log",
+      "session-sweep-disposition.log"
+    ],
+    "test_suites": {
+      "card-registration": {
+        "binaries_sha256": {
+          "damage-625ce571175b227f": "3d36c91c68adb98e4a5a304a69e50d3df24ec7fade9008fd76cf578ef9d0aa0d",
+          "family_registration-918976633cda945f": "d563a7a650e8f177c3ca6aa66405a1e8db7abc3e6ddb33369d7a874b5ff8103d",
+          "m03_damage-61f9e4020f5e4031": "95743b18dc8ddfb2432ce21c5d9127b1aab84a2f44a1f9391f75da8b04d44034",
+          "modals-7bbc47c5d147ac5f": "73930c399ed1c35c0d0d5a19dde6525291c5bcf23d6b343ad392f4614e0c92f7"
+        },
+        "exit": 0,
+        "passed": 21,
+        "test_groups": 4
+      },
+      "desktop-forms": {
+        "binaries_sha256": {
+          "decision_forms-a60f36741fada69d": "a03615c2cfb53a47b2f5ce1826b261b7d821a1c1f0c71e3cd6afbb146e2af262"
+        },
+        "exit": 0,
+        "passed": 17,
+        "test_groups": 1
+      },
+      "focused-final": {
+        "binaries_sha256": {
+          "mtg_runner-f73a2baf3c5a23d7": "d1bdc44e91c4b53a95e04e6d383354d4fb330a0b9e261f71a2947720087d789c"
+        },
+        "exit": 0,
+        "passed": 6,
+        "test_groups": 1
+      },
+      "replay-integration": {
+        "binaries_sha256": {
+          "m03_damage-201096616dfb1930": "64b2fa5937cff3bda0c3a892b55e538acfcc1859d8d2913fe8f5e62c03d45421",
+          "m05_prevention-ef941b9db1baafd5": "bbfd0962c073fde72abefeffbca4d3cfeeccb3128ba8f57e3a7f9545e943de19",
+          "m07_cost_modifiers-85277a664d349c4f": "74367dab1c1ef5502bfaf78a61689f4f97be0b7677a42205970efa689df13daf",
+          "m07_payment-db60879f1fe154ab": "274055e2485f7a690ad166b6b5cb37eec3746ec8b5495e413f67b5e76d2bb97b"
+        },
+        "exit": 0,
+        "passed": 8,
+        "test_groups": 4
+      },
+      "runner-integration": {
+        "binaries_sha256": {
+          "m09_ability_copy-b659e18768341e7d": "a4805b52bf89f20bcbda8dbeccddfbf2418e9753f858a497232e42f9cea2f138",
+          "m09_card_copy-b9af86e1a24fd0b3": "29205d1916878e251360e12c50138b5ebffb3203b81204ce7327e5283a1058fd",
+          "m09_stack_copy-b6bc2d7b1cfc1acd": "9c9d392a005a63620a7b70f3d098461c46988d75db4ab8d5f83209a05e1f94cc",
+          "modals-f829b81735b5e090": "bd913cd27a96ed9b77bc63dbae84ecd195413514b709f307a899f182652404b3",
+          "session-699b10ee9cf3d05e": "9c6e6e638447938be137147a1ff5d4d9ca847de81fa5356fdbbb1f26e44d254f"
+        },
+        "exit": 101,
+        "passed": 22,
+        "test_groups": 4
+      },
+      "rust-unit": {
+        "binaries_sha256": {
+          "mtg_core-b775c07fa3f8c8c8": "56ed13b38b783be53f90e846e8d9897ecf4915b677bfe4a91df810101a712318",
+          "mtg_policy-3dfcd63fcc1e2adf": "8cfdfb8e533fd6f5a8ac74951042ceeb0d0b491af0a5a6df1ad794fd879bc866",
+          "mtg_replay-5dfec62e367b3d60": "075860b08230ce4bd56b72814c5b2a8d1e788ed3324e0c7ac733c978e6fb1beb",
+          "mtg_runner-f73a2baf3c5a23d7": "b0f57d9a075e334f3530ab96cb2dbc875163518ca5050084fe26495df67d713a"
+        },
+        "exit": 0,
+        "passed": 424,
+        "test_groups": 4
+      }
+    },
+    "toolchain": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ]
+  },
+  "schema": 1,
+  "source": {
+    "base_revision": "e6f60542fdc4b3aa028e08b43d453d48326a174d",
+    "focused_and_lint_repeat_diff_sha256": "bc09f691205f98eff7b085ecbfc8843dde90de903d505084257819e79733d2cf",
+    "focused_and_lint_repeat_revision": "ad155b0f625233d034e69a627833a540b6a77b5e",
+    "focused_and_lint_repeat_tree": "03c3cd67d4b41e61da258514d70423c819b09bae",
+    "implementation_revision": "89b6efc10b00e204c715c99867b45c85305cc003",
+    "input_pins": [
+      {
+        "path": "Cargo.lock",
+        "sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f"
+      },
+      {
+        "path": "data/reference-engines.json",
+        "sha256": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9"
+      },
+      {
+        "path": "fixtures/fire-magic/windows.json",
+        "sha256": "1610dc350ff211b030ba912f271529c5e5eda88e2a024652bf6387682672265b"
+      },
+      {
+        "path": "tools/fire-magic/compare.py",
+        "sha256": "765d9e027626db8af94aa2742c78031abd33bb86f554d1719777a768909324f0"
+      },
+      {
+        "path": "crates/mtg-core/src/game/tiered.rs",
+        "sha256": "7587e5d54648edec0fa5c3ec928e5078d2d818b78099c2e16eb91fd4730c89e3"
+      },
+      {
+        "path": "crates/mtg-runner/src/session/fire_magic_tests.rs",
+        "sha256": "61cbd2136267f1a7f4b34135166cd0fb6b3ea5500f7f222722303d27fa6fcf93"
+      },
+      {
+        "path": "crates/mtg-desktop/tests/decision_forms.rs",
+        "sha256": "a6432bbcebde96913f4dde3bd865bf5c87f577e0a5525caec67005e9f1427e96"
+      }
+    ],
+    "validated_revision": "1378adf357b21b58bc41473bc525c50c7c69fb62",
+    "validated_tree": "bcd8fe3e791c2876d29c09629158252a5a35c810"
+  }
+}

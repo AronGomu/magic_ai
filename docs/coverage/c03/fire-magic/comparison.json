@@ -1,0 +1,102 @@
+{
+  "empty-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "empty-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "fira-exile-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "fira-exile-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "fira-reduced-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "fira-reduced-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "firaga-twincast-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "firaga-twincast-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "fire-One": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  },
+  "fire-Two": {
+    "forge": {
+      "differences": {},
+      "status": "match"
+    },
+    "xmage": {
+      "differences": {},
+      "status": "match"
+    }
+  }
+}
