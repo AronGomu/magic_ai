@@ -8,7 +8,6 @@ use serde_json::{Value, json};
 use std::{collections::BTreeSet, path::Path};
 
 const CARD: &str = "Submerge";
-const WINDOWS: &str = "fixtures/submerge/windows.json";
 const WURM: &str = "Craw Wurm";
 const BEARS: &str = "Grizzly Bears";
 const INVOKE: &str = "Invoke the Winds";
@@ -400,10 +399,8 @@ fn run_window(defs: &Definitions, window: &Window, caster: Player) {
                 funded.available,
             )
         } else {
-            let action = waived(target);
-            let permitted = funding(&g, caster, &action, &[]);
-            assert!(permitted.cost.is_zero());
-            (action, permitted.available)
+            assert!(prompt.alternative_mana.is_zero());
+            (waived(target), prompt.available)
         };
         g.act(action);
         let cast_view = g.view(caster);
