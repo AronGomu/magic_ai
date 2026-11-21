@@ -1389,3 +1389,98 @@ fn murktide_funding_form_selects_public_graveyard_cards_in_both_seats() {
         ));
     }
 }
+
+#[test]
+fn split_form_edits_the_half_before_funding_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    for (actor, half, amount, label) in [
+        (
+            Player::One,
+            "Rough",
+            2,
+            "Rough · 2 damage to each creature without flying",
+        ),
+        (
+            Player::Two,
+            "Tumble",
+            6,
+            "Tumble · 6 damage to each creature with flying",
+        ),
+    ] {
+        let spell = ObjectId(1);
+        let mut objects = vec![SetupObject {
+            card: "Rough // Tumble".into(),
+            owner: actor,
+            zone: Zone::Hand,
+        }];
+        objects.extend((0..amount).map(|_| SetupObject {
+            card: "Mountain".into(),
+            owner: actor,
+            zone: Zone::Battlefield,
+        }));
+        let mut decisions: Vec<_> = (2..=u64::from(amount) + 1)
+            .map(|id| Decision {
+                actor,
+                action: Action::TapForMana {
+                    source: ObjectId(id),
+                },
+            })
+            .collect();
+        decisions.push(Decision {
+            actor,
+            action: Action::CastSplit {
+                spell,
+                half: half.into(),
+                payment: [0, 0, 0, amount, 0, 0],
+            },
+        });
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: format!("split-form-{actor:?}"),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "Rough // Tumble form v1".into(),
+                file: file!().into(),
+                method: "split_form_edits_the_half_before_funding_in_both_seats".into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects,
+            }),
+            opening: None,
+            random_outcomes: vec![],
+            decisions,
+            assertions: vec![],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            usize::from(amount),
+            |game, actor| {
+                Prompt::SplitCast(game.split_prompt_for_payment(actor, spell, true).unwrap())
+            },
+            |h| {
+                assert!(h.state().output.is_none());
+                click(
+                    h,
+                    Role::RadioButton,
+                    "Tumble · 6 damage to each creature with flying",
+                );
+                click(
+                    h,
+                    Role::RadioButton,
+                    "Rough · 2 damage to each creature without flying",
+                );
+                click(h, Role::RadioButton, label);
+                let cost = format!("Cost: {} generic · W 0 U 0 B 0 R 1 G 0 C 0", amount - 1);
+                assert!(h.query_by_role_and_label(Role::Label, &cost).is_some());
+                click(h, Role::Button, "Continue to payment");
+            },
+            true,
+        );
+    }
+}

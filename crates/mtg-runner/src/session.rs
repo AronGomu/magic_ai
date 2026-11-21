@@ -43,6 +43,7 @@ pub enum Prompt {
     Modal(ModalPrompt),
     ModeCast { mode: usize, cast: CastPrompt },
     TieredCast(TieredCastPrompt),
+    SplitCast(SplitCastPrompt),
     DividedDamage(DividedDamagePrompt),
     ClassLevel(ClassLevelPrompt),
     Equip(EquipPrompt),
@@ -64,6 +65,7 @@ pub enum Query {
     SiegeCast,
     Modal(ObjectId),
     TieredCast(ObjectId),
+    SplitCast(ObjectId),
     ModeCast {
         spell: ObjectId,
         mode: usize,
@@ -262,6 +264,10 @@ impl<'a> Session<'a> {
             ),
             Query::TieredCast(id) => Prompt::TieredCast(
                 game.tiered_prompt_for_payment(actor, id, staged)
+                    .map_err(cast_error)?,
+            ),
+            Query::SplitCast(id) => Prompt::SplitCast(
+                game.split_prompt_for_payment(actor, id, staged)
                     .map_err(cast_error)?,
             ),
             Query::ModeCast { spell, mode } => Prompt::ModeCast {

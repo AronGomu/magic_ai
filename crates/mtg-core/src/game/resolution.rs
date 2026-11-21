@@ -9,6 +9,14 @@ pub enum SpellTiming {
     Instant,
     Sorcery,
 }
+impl SpellTiming {
+    pub(super) fn card_type(self) -> CardType {
+        match self {
+            Self::Instant => CardType::Instant,
+            Self::Sorcery => CardType::Sorcery,
+        }
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Instruction {
     /// Fixed source identity; prevention lasts through this turn's cleanup.
@@ -94,6 +102,11 @@ pub enum Instruction {
     /// Damage all current creatures in a single event, with no targets (CR 120.4).
     DamageEachCreature {
         amount: u16,
+    },
+    /// Include only creatures with the specified flying status at resolution.
+    DamageEachCreatureByFlying {
+        amount: u16,
+        flying: bool,
     },
     SearchNameAndExile {
         player: Player,
@@ -827,7 +840,13 @@ impl<'a> Game<'a> {
                     actor,
                     player: *player,
                     name: name.clone(),
-                    candidates: named_search::matching(&self.snapshot, name, &cards).collect(),
+                    candidates: named_search::matching(
+                        self.definitions,
+                        &self.snapshot,
+                        name,
+                        &cards,
+                    )
+                    .collect(),
                     cards: cards.iter().map(public).collect(),
                 }
             }
@@ -1722,23 +1741,11 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                 None
             }
             Some(Instruction::DamageEachCreature { amount }) => {
-                let source =
-                    prevention::Source::spell(defs, s, &s.resolving.as_ref().unwrap().spell);
-                let events: Vec<_> = s
-                    .state
-                    .objects
-                    .values()
-                    .filter(|o| {
-                        o.zone == Zone::Battlefield
-                            && continuous::types(defs, &s.state, o.id).contains(&CardType::Creature)
-                    })
-                    .map(|o| prevention::Damage {
-                        source: &source,
-                        target: Target::Object(o.id),
-                        amount: u32::from(amount),
-                    })
-                    .collect();
-                deal_damage_batch(defs, s, &events)?;
+                damage_each_creature(defs, s, amount, None)?;
+                None
+            }
+            Some(Instruction::DamageEachCreatureByFlying { amount, flying }) => {
+                damage_each_creature(defs, s, amount, Some(flying))?;
                 None
             }
             Some(Instruction::CreateTokens { token, count }) => {
@@ -1842,6 +1849,33 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
 }
 fn unique(ids: &[ObjectId]) -> BTreeSet<ObjectId> {
     ids.iter().copied().collect()
+}
+
+fn damage_each_creature(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    amount: u16,
+    flying: Option<bool>,
+) -> Result<(), Error> {
+    let source = prevention::Source::spell(defs, s, &s.resolving.as_ref().unwrap().spell);
+    let events: Vec<_> = s
+        .state
+        .objects
+        .values()
+        .filter(|o| {
+            o.zone == Zone::Battlefield
+                && continuous::types(defs, &s.state, o.id).contains(&CardType::Creature)
+                && flying.is_none_or(|required| {
+                    characteristics::has_keyword(defs, &s.state, o.id, Keyword::Flying) == required
+                })
+        })
+        .map(|o| prevention::Damage {
+            source: &source,
+            target: Target::Object(o.id),
+            amount: u32::from(amount),
+        })
+        .collect();
+    deal_damage_batch(defs, s, &events).map(|_| ())
 }
 
 fn can_keep(

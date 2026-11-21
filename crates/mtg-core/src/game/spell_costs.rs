@@ -203,12 +203,13 @@ pub(super) fn modifiers(defs: &Definitions, s: &Snapshot, actor: Player) -> Spel
 pub(super) enum AlternateCharacteristics<'a> {
     Back(&'a str),
     Adventure(&'a str),
+    Split(&'a str),
 }
 
 impl<'a> AlternateCharacteristics<'a> {
     fn name(self) -> &'a str {
         match self {
-            Self::Back(name) | Self::Adventure(name) => name,
+            Self::Back(name) | Self::Adventure(name) | Self::Split(name) => name,
         }
     }
 
@@ -216,6 +217,7 @@ impl<'a> AlternateCharacteristics<'a> {
         match self {
             Self::Back(name) => state.set_back_face(spell, name),
             Self::Adventure(name) => state.set_adventure_spell(spell, name),
+            Self::Split(name) => state.set_split_half(spell, name),
         }
     }
 }

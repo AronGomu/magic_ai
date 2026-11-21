@@ -1,0 +1,654 @@
+{
+  "affected_variant_counts_by_remaining_gap": {
+    "1": 15,
+    "2": 12,
+    "3": 18,
+    "4": 15,
+    "5": 2,
+    "6": 1
+  },
+  "affected_variants": {
+    "07a6d6969752538ac50f74709b2a923910a31ff71840a025605642c6bac6a65a": {
+      "main": 0,
+      "remaining_unregistered": [
+        "8785f42f-87b9-4a0a-89ce-ea423649ba9c",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "07cdb168931bfe5e9d58e30159cb121a6f0738bb9e801be333ab0f5a51958ae2": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "0b736ad56418d225a6dc213ff173b560b951ef321998fad05326e9cc88d008c8": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 2
+    },
+    "0eeba46056a1659059cdfebcbeaf8dcbf0fbf4004f86fcf4e97890a2d4bddf31": {
+      "main": 0,
+      "remaining_unregistered": [
+        "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 2
+    },
+    "19c4c12d50b4ba1e859428f95605e2d79150cbebd077a1e8f9ce8e499d9f0f93": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b"
+      ],
+      "sideboard": 2
+    },
+    "1b20e49a7b89c135befd6bd073490e6895a1b24ef07d8cb3a4783af2a5054d07": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "sideboard": 1
+    },
+    "1e25a4194e6417fbadfedfd87c37e961490d183ec4a8a72c6b8a6d586c3e6fcd": {
+      "main": 0,
+      "remaining_unregistered": [
+        "2f83ca86-e23d-40f7-8085-6928d8cfef9b",
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "1fdb838058b600e84646f62a9142de6206096762e79f70244163011256072e77": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "205a5a46b6d064c9afd4371a0524311b780e871cbe9b9ff7613f42430976a27a": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "21b83afd7b78d7d4b9dc7bdf1a8efe06bf98a2d9a576f28e41bb5c8850d82336": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "sideboard": 1
+    },
+    "21fc218460b6778c2fd4c931376c03aa827d79e1f5099a5fddc5df0c755c1bae": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "24f67a598f15c148abf6e1fb243b4313ed4135ffed8df0685fb4c3ee9e088269": {
+      "main": 0,
+      "remaining_unregistered": [
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 2
+    },
+    "2819ffb870ec8af78a7d4dc746452d77987de0c3cc2513d83895dfba91c9d4e9": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "2876c96bdc7c2c53990b155a6c2bacce659574aef95f25d7d98b17e02e5bf4cb": {
+      "main": 0,
+      "remaining_unregistered": [
+        "86bf58f2-7f25-4e10-b797-25e0e8e67769",
+        "8785f42f-87b9-4a0a-89ce-ea423649ba9c",
+        "c3dfa1e2-6785-49a0-a194-fb842a8eb63c",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 2
+    },
+    "28872c16bb5547672170121f7ca32fee8772c72edda7b2453840e96bb501b60a": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "2ed176cecf0d0a3fa522a7c0fc2c5324a305b75d5c3aaa11e4d95e1f4e2a35f3": {
+      "main": 0,
+      "remaining_unregistered": [
+        "bcc6eece-75ea-494c-b33a-d4477d504e0b",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "3202a88c18842ef7fb736c9df511f4af69280afd517f64cd3d94a723e9b862b7": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "sideboard": 1
+    },
+    "32b10b0c853c477cb5857bd3a7b1e655425244aceecb7936dc670a50343f8e50": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "394de0cf4cffe0612c35a5134f121520f46e7aabfbd7d810640075bcb5ec1c00": {
+      "main": 0,
+      "remaining_unregistered": [
+        "8785f42f-87b9-4a0a-89ce-ea423649ba9c",
+        "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf",
+        "bcc6eece-75ea-494c-b33a-d4477d504e0b",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 2
+    },
+    "3fe2f49661135255d52daa532edd7f93c8e6cffb453e8ca334914716ce469092": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "sideboard": 1
+    },
+    "47a62c0a3c0e9cd2810bb2261f01af5c296508ec2c1e404d2870756ac6a73828": {
+      "main": 0,
+      "remaining_unregistered": [
+        "2f83ca86-e23d-40f7-8085-6928d8cfef9b",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "sideboard": 1
+    },
+    "4fc48ee10b11139a2c521bbea75addf6cc700d989f2c0ca31fd7c12cb1cafae6": {
+      "main": 0,
+      "remaining_unregistered": [
+        "2f83ca86-e23d-40f7-8085-6928d8cfef9b",
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "54e141a4c95224ab9ca5f4c894a4c1da401332366cd496574a6a01bd80720a63": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 2
+    },
+    "5d0ee81bf7efe8253bd9235456bce5d5f604c445849625434d171b08e8ba32c4": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 2
+    },
+    "5ddcf398770eb3556d776637550f94b51857fc67a1c5281e18c9d4f59ee47e96": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "601014451ebc503a46e0ecf1a09fec6282566347a3c865faf59b4e45ec0f3785": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "bcc6eece-75ea-494c-b33a-d4477d504e0b",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 2
+    },
+    "6079993abbcec44849b63b4d4ea78958452a7b4938b8b2b55a3fe2db45df50f7": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "61300709d994b752f4ce96486812f2218991ba13e18a46f66796b4c4ba92ff88": {
+      "main": 0,
+      "remaining_unregistered": [
+        "8785f42f-87b9-4a0a-89ce-ea423649ba9c",
+        "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 2
+    },
+    "6917ec5c2cb5f467f0586687385e150efcdf18a1dba4e659520f2a0d9d627fa9": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf",
+        "fd50d76c-7654-47b9-a5b6-d075874e4357"
+      ],
+      "sideboard": 1
+    },
+    "6cfc39a2f20054857d91373bef39801594f5c22b25f3761da95ad50fc62f549f": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "sideboard": 1
+    },
+    "8c5e3cb1c44bd391da300bb8ce6e476d27f0b7263b566ef2a8b98d071416d734": {
+      "main": 0,
+      "remaining_unregistered": [
+        "1b5e6560-ff2e-4475-96cb-63f64c8a86db",
+        "8785f42f-87b9-4a0a-89ce-ea423649ba9c",
+        "94fac5fe-97d5-4c12-a80c-8efff9d853ae",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "8f841edb773490aca82de817caa98ebc5d82886ad8076a56bdfe492b99920f92": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "sideboard": 1
+    },
+    "8fb62ebc24e9cad59c1124ba4cf884ae74b97820ab1233678935c96b19a41d89": {
+      "main": 0,
+      "remaining_unregistered": [
+        "8785f42f-87b9-4a0a-89ce-ea423649ba9c",
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b"
+      ],
+      "sideboard": 2
+    },
+    "95b7880b5938a8a9d55afab766bb356ec66215987463f664df89004afce2e551": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "sideboard": 1
+    },
+    "966550dd1bb358136f9f430e118e216dfb37afbd460d046ef2eb095a27b58ff2": {
+      "main": 0,
+      "remaining_unregistered": [
+        "65e1558c-6b09-4ddc-b520-f19f4fb972af",
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "98c64660cfa149aa6e9ec6084929c462be8a0537183e56bc1c0c42ceea7ae394": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "9bb318f3bd31c3f46125df0fc03727aa91bcbf5046b945726b0119e5ad7afa27": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "9c8665e59644758a6f6ce78dd553383edc73f25d66c0fe237168e839a8da439b": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "sideboard": 1
+    },
+    "9d945ff51dfb37d51ac3c1cd3d0f6fc17943385b69b82e811625d22fa9164cbc": {
+      "main": 0,
+      "remaining_unregistered": [
+        "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "a266ad1fe24266ab3b7b569c8c5c913ea0680d9ca11f976d0b141b5a72b35f92": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "sideboard": 1
+    },
+    "a72a42fd9c9ceb4fe48b15d7e17c9aaeaa4ea16b7df423daf4859bb945a64308": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 2
+    },
+    "a7fec06eceb0d71eb46de7a407ce47274c446fc4415e52e5d4479a0ca6357f07": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 2
+    },
+    "aa59dc5215eafe15a9e1831600d774d44d900152a0f84527ef2897d5bde33626": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf",
+        "fd50d76c-7654-47b9-a5b6-d075874e4357"
+      ],
+      "sideboard": 2
+    },
+    "afbeaa9c12778140051d5ef1f78c89142aef1201f0b0b220a6b4f28a7be1c831": {
+      "main": 0,
+      "remaining_unregistered": [
+        "bcc6eece-75ea-494c-b33a-d4477d504e0b",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "b59df40d44c636aaa38603263af253612d28b9ef4b2929d0c6cd00e4cce4fad6": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "sideboard": 1
+    },
+    "c21a5e17d3193f3d783e095f3cddabeac1453e7b555d7203127877bb574c806f": {
+      "main": 0,
+      "remaining_unregistered": [
+        "2f83ca86-e23d-40f7-8085-6928d8cfef9b",
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "c535ff44d7adabd2b021ead3416ef1ee32621c57a0d03003a559f370169fb1ff": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "sideboard": 1
+    },
+    "cc5bd1a9f5d3f7619b37bf78671591094229937ba7d9b574634bf2327414d9a5": {
+      "main": 0,
+      "remaining_unregistered": [
+        "8785f42f-87b9-4a0a-89ce-ea423649ba9c",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "cde4037df33bdbb478ffe17df26a973e93ed88096cc4b55eb52c5fcbdef30348": {
+      "main": 0,
+      "remaining_unregistered": [
+        "65e1558c-6b09-4ddc-b520-f19f4fb972af",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 2
+    },
+    "d024965fe668a665fe9759d813122d69394b5a8462fdb27f16b419b4ff8d1e44": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "d47834a34f3330476a81643e08301b70c3020efb98bc2ac3d54051176b307122": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "c7b044c3-3cfa-407e-bf20-2875e8e04b7b",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 2
+    },
+    "d546656b64eeb4a40ef939525a71aa3ebc01f11a3d9834f2a8a7748113584c2c": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "da02e3ab0de423e55715d523a40821cfa4f64eeb85a4ca4918088eac2562080e": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "dc13531700a10051b533a6f9f743aa569ac6426829f8dbf02b5b775da478b845": {
+      "main": 0,
+      "remaining_unregistered": [
+        "65e1558c-6b09-4ddc-b520-f19f4fb972af",
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "dd8d46ab607e5773fee2b987f1369a2b243f63b5e55004a0921718e8825122d2": {
+      "main": 0,
+      "remaining_unregistered": [
+        "17b60106-a4c7-410a-8ac3-ec8e74e29a7c",
+        "65e1558c-6b09-4ddc-b520-f19f4fb972af",
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "c640654c-487e-4a2c-aced-126ed835b78f",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "ddbbb8990ed5f3fd676939958ac72b7ae716d50eb117e054760f9699f9f39ac3": {
+      "main": 0,
+      "remaining_unregistered": [
+        "2f83ca86-e23d-40f7-8085-6928d8cfef9b",
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "e40e829cd1471d22eb3bd33c852ef9440ca25a8c25fe6d4d5a13f393fd5de0f2": {
+      "main": 0,
+      "remaining_unregistered": [
+        "ac641490-ca14-48d7-8cc4-b69ce984befa",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "e99b622644eec82d25f80eb683e91820da30b206e557ec240d8f2440b4face55": {
+      "main": 0,
+      "remaining_unregistered": [
+        "17039058-822d-409f-938c-b727a366ba63",
+        "95fd897e-9086-42c4-8e0d-61bb02333c5f"
+      ],
+      "sideboard": 1
+    },
+    "ecc1b6e0ba7362c5139795ca057d805c6321b40cc59ea5167b7b09160752fe4e": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 1
+    },
+    "f2ccbf3ede9f4a4e76e3c0f9f82d8d63a4b5656ad28d40b86db696f1a2c73559": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "sideboard": 1
+    },
+    "f848021e733422e23fb20a1d85fd3ecd02eac5357032b827b3e79956f6a646d4": {
+      "main": 0,
+      "remaining_unregistered": [
+        "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf",
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 2
+    },
+    "fc5560f7bc08e9860664607abe6140284c4c51e88f0f30618b98c3d1a345c710": {
+      "main": 0,
+      "remaining_unregistered": [
+        "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf",
+        "edd531b9-f615-4399-8c8c-1c5e18c4acbf"
+      ],
+      "sideboard": 2
+    },
+    "fe697b2bccf9197033b97bd18388961198bbd3e898546aed512aa47c5d50b48a": {
+      "main": 0,
+      "remaining_unregistered": [
+        "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd"
+      ],
+      "sideboard": 1
+    }
+  },
+  "base_commit": "44f8a100fa4111c25665ac72487f6eaf0a80d9cc",
+  "complete_definition_variants_before_after": [
+    23,
+    23
+  ],
+  "frozen_variants": 1595,
+  "identity": {
+    "deck_limit_exception": false,
+    "faces": [
+      {
+        "mana_cost": "{1}{R}",
+        "name": "Rough",
+        "oracle_text": "Rough deals 2 damage to each creature without flying.",
+        "type_line": "Sorcery"
+      },
+      {
+        "mana_cost": "{5}{R}",
+        "name": "Tumble",
+        "oracle_text": "Tumble deals 6 damage to each creature with flying.",
+        "type_line": "Sorcery"
+      }
+    ],
+    "oracle_definition": {
+      "cmc": 8.0,
+      "color_identity": [
+        "R"
+      ],
+      "colors": [
+        "R"
+      ],
+      "keywords": [],
+      "layout": "split",
+      "mana_cost": "{1}{R} // {5}{R}",
+      "name": "Rough // Tumble",
+      "type_line": "Sorcery // Sorcery"
+    },
+    "oracle_id": "5e2bf834-7f92-4da5-beac-0dad817dc233",
+    "oracle_source_binding": {
+      "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "object_sha256": "8e78ef9df8e4a36af8dcdba3fad1deee7e7a057d6275eb47828618688f186028",
+      "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+      "uri": "https://api.scryfall.com/cards/ea0cdb87-030a-4696-a16f-c971cdced3ca"
+    },
+    "paragraphs": [
+      {
+        "ability_kind": "spell_resolution_instruction",
+        "exception_review": null,
+        "face": 0,
+        "oracle_text": "Rough deals 2 damage to each creature without flying.",
+        "paragraph_id": "6bc1c9611c23ef7c892fe0b9b5fbe402b0aba8d3e4d30f3bf3a9f3f9c11bd5a9",
+        "quoted_nested_effects": [],
+        "review_status": "reviewed_inventory_not_qualification",
+        "reviewed_families": [
+          "combat-life-damage-and-counters",
+          "definitions-and-characteristics"
+        ]
+      },
+      {
+        "ability_kind": "spell_resolution_instruction",
+        "exception_review": null,
+        "face": 1,
+        "oracle_text": "Tumble deals 6 damage to each creature with flying.",
+        "paragraph_id": "d842792f7dbfa6714cf7628715550e3620d8b744577d66f796965f49b57a6ded",
+        "quoted_nested_effects": [],
+        "review_status": "reviewed_inventory_not_qualification",
+        "reviewed_families": [
+          "combat-life-damage-and-counters",
+          "definitions-and-characteristics"
+        ]
+      }
+    ]
+  },
+  "input_sha256": {
+    "crates/mtg-cards/src/interaction_family.rs": "7398c57a0f2d57ea48ade88a5c30a43adf77675ad35c805585e15bcee18cc3bd",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "tools/audit_coverage_reconcile.py": "404b7076fd04b0c744d0182ea343edc4958d2273eae056ff1a45fa195bb7512e"
+  },
+  "new_definition_complete_variants": [],
+  "physical_registry_definition": "Rough // Tumble",
+  "qualification_granted": false,
+  "scope": "Frozen Oracle identity and definition-only A01 delta",
+  "selected_definitions_before_after": [
+    90,
+    91
+  ],
+  "selected_identities": 745,
+  "stack_only_definitions": [
+    "Rough",
+    "Tumble"
+  ],
+  "variants_using_rough_tumble": 63,
+  "variants_using_rough_tumble_in_main_deck": 0,
+  "variants_using_rough_tumble_in_sideboard": 63
+}

@@ -5,7 +5,8 @@ use mtg_core::{
     game::{
         Action, ActivationPrompt, CastPrompt, ChannelActivationPrompt, CostPrompt, CreatureState,
         Definitions, Game, LegendPrompt, OpeningPrompt, OpeningSetup, PriorityPrompt, Progress,
-        ResolutionPrompt, Setup, Step, TriggerPrompt, TriggerTargetPrompt, TurnPrompt, View,
+        ResolutionPrompt, Setup, SplitCastPrompt, Step, TriggerPrompt, TriggerTargetPrompt,
+        TurnPrompt, View,
     },
 };
 use serde::{Deserialize, Serialize};
@@ -82,6 +83,8 @@ pub struct Checkpoint {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub adventure_cast_prompts: Vec<CostPrompt>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub split_cast_prompts: Vec<SplitCastPrompt>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub fortify_prompts: Vec<mtg_core::game::FortifyPrompt>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub legend_prompt: Option<LegendPrompt>,
@@ -128,6 +131,7 @@ pub fn engine_source_hash() -> String {
             include_str!("../../mtg-core/src/game/casting.rs"),
             include_str!("../../mtg-core/src/game/delve.rs"),
             include_str!("../../mtg-core/src/game/tiered.rs"),
+            include_str!("../../mtg-core/src/game/split.rs"),
             include_str!("../../mtg-core/src/game/targeting.rs"),
             include_str!("../../mtg-core/src/game/countering.rs"),
             include_str!("../../mtg-core/src/game/qualification.rs"),
@@ -332,6 +336,19 @@ fn checkpoint(game: &Game<'_>) -> Result<Checkpoint, String> {
         })
         .transpose()?
         .unwrap_or_default();
+    let split_cast_prompts = priority_prompt
+        .as_ref()
+        .map(|p| {
+            p.split_spells
+                .iter()
+                .map(|spell| {
+                    game.split_prompt_for_payment(p.actor, *spell, false)
+                        .map_err(|e| e.to_string())
+                })
+                .collect::<Result<Vec<_>, _>>()
+        })
+        .transpose()?
+        .unwrap_or_default();
     let activation_prompts = priority_prompt
         .as_ref()
         .map(|p| {
@@ -381,6 +398,7 @@ fn checkpoint(game: &Game<'_>) -> Result<Checkpoint, String> {
         priority_prompt,
         cast_prompts,
         adventure_cast_prompts,
+        split_cast_prompts,
         fortify_prompts,
         legend_prompt,
         activation_prompts,

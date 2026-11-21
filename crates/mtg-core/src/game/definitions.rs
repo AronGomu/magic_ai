@@ -303,6 +303,9 @@ impl Definitions {
         if let Some(card) = source.invalid_planeswalker_back_face() {
             return Err(card.into());
         }
+        if let Some(card) = split::invalid_definition(source) {
+            return Err(card.into());
+        }
         for name in continuous_effects
             .keys()
             .chain(color_indicators.keys())
@@ -723,6 +726,18 @@ impl Definitions {
     }
     pub fn nameable_cards(&self) -> impl Iterator<Item = &str> {
         self.nameable_cards.iter().map(String::as_str)
+    }
+    /// The actual names of this characteristic definition (CR 709.4a).
+    pub fn names<'a>(&'a self, key: &'a str) -> impl Iterator<Item = &'a str> {
+        match self.get(key) {
+            Some(Definition::SplitSpell {
+                halves: [left, right],
+                ..
+            }) => [Some(left.as_str()), Some(right.as_str())],
+            _ => [Some(key), None],
+        }
+        .into_iter()
+        .flatten()
     }
     pub fn insert(&mut self, name: String, definition: Definition) -> Option<Definition> {
         self.continuous_effects.remove(&name);

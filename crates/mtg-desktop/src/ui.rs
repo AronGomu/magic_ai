@@ -1029,6 +1029,7 @@ fn action_label(action: &Action) -> &'static str {
         | Action::CastMode { .. }
         | Action::CastModeWithTargets { .. }
         | Action::CastTiered { .. }
+        | Action::CastSplit { .. }
         | Action::CastDividedDamage { .. }
         | Action::CastReplicate { .. } => "cast a spell",
         _ => "made a game decision",

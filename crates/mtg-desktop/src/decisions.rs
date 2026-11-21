@@ -41,6 +41,28 @@ fn mana_label(p: &ManaPrompt, mana: Mana) -> String {
     label
 }
 
+fn show_mana_cost(ui: &mut Ui, cost: &ManaCost) {
+    ui.label(format!(
+        "Cost: {} generic · W {} U {} B {} R {} G {} C {}",
+        cost.generic,
+        cost.required[0],
+        cost.required[1],
+        cost.required[2],
+        cost.required[3],
+        cost.required[4],
+        cost.required[5]
+    ));
+    for (count, (a, b)) in cost.hybrid.into_iter().zip(HYBRID_COLORS) {
+        if count > 0 {
+            let colors = ["W", "U", "B", "R", "G"];
+            ui.label(format!(
+                "{count} × {}/{} (either color per symbol)",
+                colors[a], colors[b]
+            ));
+        }
+    }
+}
+
 #[derive(Debug, Clone)]
 pub enum Intent {
     Query(Query),
@@ -346,6 +368,26 @@ impl Form {
         ))
     }
 
+    fn split_selection<'a>(
+        &mut self,
+        ui: &mut Ui,
+        prompt: &'a SplitCastPrompt,
+    ) -> Option<&'a SplitCastOption> {
+        for (index, half) in prompt.halves.iter().enumerate() {
+            let mut label = half.name.clone();
+            if let [Instruction::DamageEachCreatureByFlying { amount, flying }] =
+                half.instructions.as_slice()
+            {
+                let qualifier = if *flying { "with" } else { "without" };
+                label.push_str(&format!(
+                    " · {amount} damage to each creature {qualifier} flying"
+                ));
+            }
+            ui.radio_value(&mut self.mode, Some(index), label);
+        }
+        prompt.halves.get(self.mode?)
+    }
+
     fn mana(&mut self, ui: &mut Ui, cost: &ManaCost, available: [u16; 6]) -> Option<[u16; 6]> {
         let cost = cost.mana_payment_cost([0; 5]).ok()?;
         let cost = &cost;
@@ -362,25 +404,7 @@ impl Form {
             }
             self.payment_for = Some(cost.clone());
         }
-        ui.label(format!(
-            "Cost: {} generic · W {} U {} B {} R {} G {} C {}",
-            cost.generic,
-            cost.required[0],
-            cost.required[1],
-            cost.required[2],
-            cost.required[3],
-            cost.required[4],
-            cost.required[5]
-        ));
-        for (count, (a, b)) in cost.hybrid.into_iter().zip(mtg_core::game::HYBRID_COLORS) {
-            if count > 0 {
-                let colors = ["W", "U", "B", "R", "G"];
-                ui.label(format!(
-                    "{count} × {}/{} (either color per symbol)",
-                    colors[a], colors[b]
-                ));
-            }
-        }
+        show_mana_cost(ui, cost);
         ui.label("Choose mana to spend from your pool");
         for (i, label) in ["White", "Blue", "Black", "Red", "Green", "Colorless"]
             .iter()
@@ -521,6 +545,7 @@ impl Form {
     ) -> Option<Intent> {
         let names = public_and_hand_names(frame);
         let heading = match announcement {
+            Action::CastSplit { half, .. } => format!("Fund the cast of {half}"),
             Action::CastCreature { spell, .. }
             | Action::CastCreatureWithDelve { spell, .. }
             | Action::CastSpell { spell, .. }
@@ -908,6 +933,7 @@ impl Form {
                     ("Cast", &p.untargeted_spells, Query::SpellCast),
                     ("Choose mode", &p.modal_spells, Query::Modal),
                     ("Choose mode", &p.tiered_spells, Query::TieredCast),
+                    ("Choose half", &p.split_spells, Query::SplitCast),
                     (
                         "Divide damage",
                         &p.divided_damage_spells,
@@ -1027,6 +1053,27 @@ impl Form {
                 let action =
                     payment.and_then(|payment| p.mode_action(*mode, &self.mode_targets, payment));
                 cast_form.finish(ui, "Cast spell", Some(p.cost.clone()), action)
+            }
+            Prompt::SplitCast(p) => {
+                ui.heading(format!("Cast {}", name(&names, p.spell)));
+                let half = self.split_selection(ui, p)?;
+                let payment = match cast_form {
+                    CastForm::Pooled => self.mana(ui, &half.cost, p.available),
+                    _ => {
+                        show_mana_cost(ui, &half.cost);
+                        Some([0; 6])
+                    }
+                };
+                cast_form.finish(
+                    ui,
+                    "Cast spell",
+                    Some(half.cost.clone()),
+                    payment.map(|payment| Action::CastSplit {
+                        spell: p.spell,
+                        half: half.name.clone(),
+                        payment,
+                    }),
+                )
             }
             Prompt::TargetedCast(p) | Prompt::ModeCast { cast: p, .. } => {
                 ui.heading(format!("Cast {}", name(&names, p.spell)));
@@ -1626,6 +1673,7 @@ impl Form {
                     Some(resolve(Some(Box::new(action)))),
                 );
             }
+            CardCopyOptions::Split(cast) => Prompt::SplitCast(cast.clone()),
             CardCopyOptions::Untargeted(cast) => {
                 let (cost, action) = self.untargeted_announcement(ui, cast)?;
                 return announce_payment(

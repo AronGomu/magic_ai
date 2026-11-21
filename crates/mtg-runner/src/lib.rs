@@ -119,6 +119,14 @@ fn finish_choice(
             ),
             budget,
         )?,
+        Choice::SplitCast(id) => choose(
+            Prompt::SplitCast(
+                &game
+                    .split_prompt_for_payment(actor, id, announce)
+                    .map_err(|e| e.to_string())?,
+            ),
+            budget,
+        )?,
         Choice::ClassSource(id) => choose(
             Prompt::ClassLevel(
                 &game
