@@ -1,0 +1,300 @@
+{
+  "artifacts_sha256": {
+    "comparison.json": "7aac0d35cd6eccc225a1461165d37aad94e61c4291b1a51726d76df937060e3f",
+    "identity-a01.json": "9d8f7328be4b0bacc31a0bab7d038d2a8bf5034889f0ff46f253d91837bad077",
+    "native-replacement-order.json": "aa256056fa458f6acff8c919a7ebd8088003c54d3a9d968d4534bf3ae1f9cae5",
+    "raw.tar.gz": "5ee07d07fc5f6616aa157204fa04f9d6ccf8ea84e635ba775260f749a609315c"
+  },
+  "base_commit": "1de1d411d01eb6b49b63ff36dcbda0aeea86f761",
+  "build_sources_sha256": {
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "852116b59dafb031344056be897fe1fb29e5f78c6b6d8bd057f1c53a0fa13d0f",
+    "crates/mtg-cards/tests/family_registration.rs": "21378d0d67a3d58828b37e2850b87bf9797715bfaf1e903fb0d18a7cf9ee8286",
+    "crates/mtg-core/src/game.rs": "e2209febae59247daa498e11e3e98b207a58fce91aafbef5a3d0ce6c7559343f",
+    "crates/mtg-core/src/game/continuous.rs": "30f09881abb0612de50923726ce7332ae296b84d05bf2273f3538c920ba343d0",
+    "crates/mtg-core/src/game/entries.rs": "df2d56fa9901605306b9d4124d001d058d3f9fba628330ce7ce19fdb2b6341a8",
+    "crates/mtg-core/src/game/entries/replacements.rs": "ceb549657627d3b645e15fecbd7dd95400dd40851a27ad13b6dcda6c6d7fc4c7",
+    "crates/mtg-core/src/game/entries/tests.rs": "7286c267a0b7d76f5390602f8dd9a959fa1ab563f22d3660b595f2db8f67a9a3",
+    "crates/mtg-core/src/game/lands.rs": "e60853e3a856406eaca42148d3492d9e73635cfe89541527c5b34dec657b538f",
+    "crates/mtg-core/src/game/resolution.rs": "6af2045b62265d4b15f4249784247c627fbb26184ec4f2239bb02bdebf8b93ce",
+    "crates/mtg-core/src/game/triggers.rs": "f7c3a839a1e10bd562572a550fffde1b3bd59266c1ea3658d0bd344465cbc550",
+    "crates/mtg-desktop/src/decisions.rs": "18c715e8188244c79053881b8e0884de0bf88ca1c877caaf412f66b4f3b771d6",
+    "crates/mtg-desktop/tests/decision_forms.rs": "27bb9a597c745f91b896515b3c0334a7bce2d2c46dcb7757ae92e3097d331087",
+    "crates/mtg-policy/src/decisions.rs": "d2be70f083c4bb22dddb13c21dc49f06c0d13115f229e1907391a94fee02f4d4",
+    "crates/mtg-replay/tests/m06_land_subtypes.rs": "d8cb90a513f573a1af61d6538c0e851879159f6a83ebf7b67dee54fded3391e6",
+    "crates/mtg-runner/src/session/mystic_sanctuary_tests.rs": "7fde5e3f39213dc00c4203065ff018430b30742cad52dc2f9f10175960f4f394",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "c33cd7a39cb99dbb775a07ea90d2d61bc57ee1a2484eeeae08eecf20a24736fc",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "3f156f9b34ad536c35c20624b24ebedcc9a05127c16e87cdd7b235f4441b252c",
+    "crates/mtg-runner/tests/common/m02.rs": "a45ef8269aea8463770948091ef62b79f14b1e87e99937290ec3f26986e90011",
+    "crates/mtg-runner/tests/m05_mechanics.rs": "8e792ec23227765115ef59cbbf234a3d3aec225ddfffd09517e95476e3537af8",
+    "crates/mtg-runner/tests/m09_ability_copy.rs": "45571aefafcb6fd0dbf66309a5f2b80bd60f77e8eccbe2e10ff65cad6c4f8c47",
+    "fixtures/mystic-sanctuary/windows.json": "342670b6760d38f410b45842e877dd3a8f251b14c810e498b151989c1a660fb5",
+    "tools/mystic-sanctuary/audit.py": "59d14adcdd29c5b1ce677273003b7dc1cecb87fe5de76f52b22d44c850659cf1",
+    "tools/mystic-sanctuary/forge/MagicAiMysticSanctuaryTest.java": "f397b72e7ad8ade95f48d6e5cb6492c9788841fe4e9eb72543c065255370abfb",
+    "tools/mystic-sanctuary/run-native.sh": "655fe5d1067400c52ed5e0b5df15c16b0bd76b74fc614dcbc307468c0e2f9b18",
+    "tools/mystic-sanctuary/xmage/MagicAiMysticSanctuaryTest.java": "5969cdb77ee35cd522e06780bdfaf4d043bbed8a90c27ad48d8eac656159fb52",
+    "tools/test_coverage_index.py": "e8290044eb522a54ad9bc69b5c3d428e35b11927958b2e914548a5170e392eae"
+  },
+  "cargo_lock_sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+  "focus_policy": {
+    "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+    "desktop": "Fresh in-memory egui harness for each form, with local AccessKit actions and no desktop window.",
+    "host_display_and_session_endpoints_unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "native": "Headless JVMs, isolated archive builds and Java homes, no native UI input.",
+    "rust_lock_intervals": [
+      [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-21T18:42:42Z",
+        "Acquired:2026-11-21T18:44:01Z",
+        "Released:2026-11-21T18:50:30Z"
+      ],
+      [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-21T18:46:25Z",
+        "Acquired:2026-11-21T18:52:38Z",
+        "Released:2026-11-21T18:52:57Z"
+      ],
+      [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-21T18:50:43Z",
+        "Acquired:2026-11-21T18:52:57Z",
+        "Released:2026-11-21T18:54:03Z"
+      ]
+    ]
+  },
+  "implementation_commit": "73dd3f9cc1b4624fcd03e1940803eacc2229a53f",
+  "implementation_tree": "8e1780d7f82fc61fdc720af1a8c9c052b063d114",
+  "native": {
+    "forge": {
+      "adapter_log_sha256": "dfbf2d4130d8647599cefed3c880961c31a080826b2cfb9a7016a0211fd14549",
+      "adapter_sha256": "f397b72e7ad8ade95f48d6e5cb6492c9788841fe4e9eb72543c065255370abfb",
+      "cases_passed": 14,
+      "command": "tools/mystic-sanctuary/run-native.sh forge RUN/forge",
+      "compiled_class_manifest_sha256": "e99ca6dd17ad4f69aa921b4bb4a3a2096a4aa6ed138c442018aec64b5c2773cd",
+      "git_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "java": "openjdk version \"27\" 2026-09-15",
+      "junit_sha256": {
+        "TEST-forge.ai.MagicAiMysticSanctuaryTest.xml": "bf9ea5e0fb5237fd402d4525ac661bb1bb52c045a27e3bbafd971279891d48b0"
+      },
+      "lock_interval": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-21T18:45:49Z",
+        "Acquired:2026-11-21T18:52:00Z",
+        "Released:2026-11-21T18:52:38Z"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "native_source_hashes": {
+        "forge-game/src/main/java/forge/game/trigger/WrappedAbility.java": "c5f98634accdd2672a57833f9467047d30f901a093bd40ebf9ebaf53b81396d4",
+        "forge-game/src/main/java/forge/game/zone/MagicStack.java": "6c870844ea744567acc952c79c9bb19deee114af3b125d68646ec0078300d5da",
+        "forge-gui/res/cardsfolder/f/flooded_strand.txt": "8f7ace5f0eb307d318c8953de57017a1b0dca7b17ced1dc076ff8560282b8d9c",
+        "forge-gui/res/cardsfolder/m/mystic_sanctuary.txt": "e48806a4fd966453cad01656a80db488c7a223e01d7ea8ee5eb45daf16596a12",
+        "forge-gui/res/cardsfolder/r/root_maze.txt": "baefcf93075b42434fe7e690165676cbe0619ce7a1a01ad60219bb0f45f2a373",
+        "forge-gui/res/cardsfolder/t/tormods_crypt.txt": "c3aace5bb9f743e347e79c557d947cf13c56bcdf72fe63420f6eef714d5542c0"
+      },
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "runner_sha256": "655fe5d1067400c52ed5e0b5df15c16b0bd76b74fc614dcbc307468c0e2f9b18",
+      "sanctuary_named_original_tests_found": 0,
+      "source_verification_log_sha256": "411a3f969280c251e7d9c786062b78cf2d06a0076ee562e80789e96d7f43ac80"
+    },
+    "xmage": {
+      "adapter_log_sha256": "0670d9c7d3337463b76f36cdaeb09d2df2a9cf8573f6e2764fac531a8bd86a1f",
+      "adapter_sha256": "5969cdb77ee35cd522e06780bdfaf4d043bbed8a90c27ad48d8eac656159fb52",
+      "cases_passed": 14,
+      "command": "tools/mystic-sanctuary/run-native.sh xmage RUN/xmage",
+      "compiled_class_manifest_sha256": "4528fd8e1b61a08b1ff3234597a54021969759d947425744ce62c1ca465ee91a",
+      "git_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "java": "openjdk version \"27\" 2026-09-15",
+      "junit_sha256": {
+        "TEST-org.mage.test.magicai.MagicAiMysticSanctuaryTest.xml": "a899f1c043eb67b05ad39a55833ac541e3b50e1efc24e97b62cf02cbe10a095d"
+      },
+      "lock_interval": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-21T18:45:49Z",
+        "Acquired:2026-11-21T18:50:30Z",
+        "Released:2026-11-21T18:52:00Z"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "native_source_hashes": {
+        "Mage.Sets/src/mage/cards/f/FloodedStrand.java": "43c7e8e23621978279daef2a7d10a6697753a4bd309192baf3a8a652f1c1475e",
+        "Mage.Sets/src/mage/cards/m/MysticSanctuary.java": "58f12f1e19e1b03a437a3409dd7a409697fb21f0bbef8a0b14df8855afe32b4b",
+        "Mage.Sets/src/mage/cards/r/RootMaze.java": "38b76ee458da8af8a681edd0035e799a6c374e662cd359ef983310ba7997033e",
+        "Mage.Sets/src/mage/cards/t/TormodsCrypt.java": "670b7edd334a74d23067afc46909222db4ed2c3b53c6ffffc5e80de94de53eaf",
+        "Mage/src/main/java/mage/abilities/TriggeredAbilityImpl.java": "ea4e038dc20943c16d4669c91682a439a853356db25e804489f1635bf8afed66",
+        "Mage/src/main/java/mage/abilities/common/EntersBattlefieldTappedUnlessAbility.java": "389f076d5e9c21e7e868cef5ed4d35d7a346a8a33bccaf9516e09843c1fad1f6",
+        "Mage/src/main/java/mage/abilities/common/EntersBattlefieldUntappedTriggeredAbility.java": "270ce47ca34e1f14d4ef65f3ef6cfd0b070d75676ad41244f02fd8b250c19e63",
+        "Mage/src/main/java/mage/game/stack/StackAbility.java": "b0f26eb28c42e2e5ea7aaac45cdb926a2ccd77cf5e7feff09961b8d4d4db0d23"
+      },
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "runner_sha256": "655fe5d1067400c52ed5e0b5df15c16b0bd76b74fc614dcbc307468c0e2f9b18",
+      "sanctuary_named_original_tests_found": 0,
+      "source_verification_log_sha256": "8487b08b199133864cfd0562613e3cfcc9694cde113ee95ed35e523f642d261b"
+    }
+  },
+  "preserved_intermediate_failures": {
+    "c03-second.log": "The generated guard found another omitted A01 artifact link.",
+    "c03.log": "The prepared worktree needed read-only links to historical A01 audit artifacts.",
+    "historical-second.log": "The Supplier review referenced an additional historical death-events receipt.",
+    "historical.log": "The prepared worktree needed read-only links to the original archived files.",
+    "xmage-first/adapter.log": "The authored adapter was revised to compile with the pinned test module Java 8 release target.",
+    "xmage-second/adapter.log": "The authored adapter had queued an unused fetch target skip and needed an explicit Root Maze replacement-order choice."
+  },
+  "qualification_granted": false,
+  "remaining": [
+    "Independent C03 review and full upstream applicability review",
+    "Resolve the recorded native replacement-order presentation difference in R01 before promotion",
+    "Live desktop acceptance",
+    "Production deck admission and A01 campaign qualification"
+  ],
+  "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "rust": {
+    "build_profile_env": {
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0"
+    },
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "rust_replay": {
+    "both_seats": true,
+    "byte_identical_repeat": true,
+    "checkpoints": 528,
+    "cli_sha256": "990e5fe9f9572912c81c0e4ddeeb0ebbaf827727991a92d03574c74a06bd490a",
+    "cli_verified_controlled_catalogue_recordings": 12,
+    "engine_source_hash": [
+      "6f55b8f1ca09b357c1cd599c14ad92787d642de64a3c1f0f377c5532fcee09b7"
+    ],
+    "projections_sha256": {
+      "fetch-sorcery-One.json": "e3c59b93ebfd6c9f66e752c32c31e3505c12030b1a940b91e8ee48f7a2a01721",
+      "fetch-sorcery-Two.json": "f1ced32d8b97e8f6e34abe16c4afb69d84e40a47f649cf29e013bb5a27325719",
+      "forced-tapped-One.json": "39c680334c179bb98d7c0dcae5b73d80b9cf899fec4e1591b6feb19cab17585b",
+      "forced-tapped-Two.json": "a03189f73769a33039fe94312881200d3aec09bfa182f73c8ceb24ed2553bab7",
+      "more-than-three-decline-One.json": "428b2987fa6118978289029cbfcd3394ecc511e52284d885067252b30b2677b5",
+      "more-than-three-decline-Two.json": "4513a7636c1fbe16bd4815b00c2cf7ff634427add4db21e55caec237a45a2c65",
+      "no-legal-target-One.json": "659bdeceb26377190753b91d31d0b67b262144bea9e0561dff159cf8b048152a",
+      "no-legal-target-Two.json": "1ad62ffae2a880786bcafc04a863c875235ab60b637bcd7d779cbd368186ddec",
+      "target-exiled-One.json": "6a2787bda84270947fc50432c80b310f6031d1713dd4eaeb6ac7fa35e881012a",
+      "target-exiled-Two.json": "e5ae72d6f951c248699fa28e91a787f8be64abd27594a1c09d5b9860af94de9a",
+      "three-islands-instant-One.json": "a3b6eb85b2f6898cbd82687a862288e7ecb6e7044b095397c92ee61063a28328",
+      "three-islands-instant-Two.json": "d3aa4870c3836260bb45066e51e7778dc62afb1a0856a59687d49e1ad3ca1c2b",
+      "two-islands-One.json": "39c680334c179bb98d7c0dcae5b73d80b9cf899fec4e1591b6feb19cab17585b",
+      "two-islands-Two.json": "a03189f73769a33039fe94312881200d3aec09bfa182f73c8ceb24ed2553bab7"
+    },
+    "recordings": 26,
+    "recordings_sha256": {
+      "fetch-sorcery-One.json": "18cc541e18fc93dabe6712583e6a4eb68ff7bc95403c0a0a229cca37f4a9e0fc",
+      "fetch-sorcery-Two.json": "8f41af53bd1aaa8df5d28a4b9fd3f23fc846f3fd7998c1be7a0dc522c6ecb31f",
+      "forced-tapped-One.json": "574cbca08290004e072c841542c422a3c369bac61d7bc70719952f3a9bc5350e",
+      "forced-tapped-Two.json": "82ec2f3d4445469e70dbc08f3ec105f84123fc2d0ae1fa706c290e7e48c4600e",
+      "gained-island-type-counts-One.json": "e87a2ec2934d69a350e0208cb7bad0cd8bed1803bfcfd1763ece6ba1146c7104",
+      "gained-island-type-counts-Two.json": "4cf3ad5f0abca012ff652ee5b9bb6bc4e11bbd31ad065c055ba22ba2e2e2fe9e",
+      "incoming-ability-loss-One.json": "ef9b9ee1587918779b1b50ff5a66023800c584ecb041fe3c23778904b10e8e46",
+      "incoming-ability-loss-Two.json": "33ccbe4f2bf61c4572c317e1e7eef472da5382ba39012a7ac09ce001741ab9fd",
+      "incoming-control-One.json": "b3ad82629526c549e892f5635082ec1f2ab02aa3611719b3a51593a9d291c778",
+      "incoming-control-Two.json": "bda9fc26810bf0f71b9939b69326134bb6711d128dacc2165f52251635d309b5",
+      "lost-island-excluded-One.json": "e458d9a9d8b9e21291108f8d84900354d86ae27a618d5f76e34b7638c7b4914e",
+      "lost-island-excluded-Two.json": "5cb0aaadd91095f6018510d5389a8053376796b91d5a7dfb073041eef7abe189",
+      "lost-island-type-excluded-One.json": "eaaa7e6ebce93baaaae64a19d35df8e89683bc072257f5455cda098082e2cb29",
+      "lost-island-type-excluded-Two.json": "9ae8af35b40d485de73cd8069a412e753001765a9d3da11290287e862c418474",
+      "more-than-three-decline-One.json": "9d347e7a4357c9e89652135a21cb9a6d64f9bb01320ae694d626e64dcd29763d",
+      "more-than-three-decline-Two.json": "59759b70bd9724bb82b6ede7a92c6fbf7d83da294d92c2f0198bc741a0e83ded",
+      "no-legal-target-One.json": "2c702d4852211184d0dc942b36aca2dbcd000b0773241aae794c5d7ec5893edd",
+      "no-legal-target-Two.json": "0be95236a9571613367f6b7fe4c8928e0163339aca523919825319c08a4022ea",
+      "stolen-island-counts-One.json": "4feaf4db800fd40a75f4f132f669049b93d58be893ac2f78d60b7cf9361504cc",
+      "stolen-island-counts-Two.json": "8ab22eaafbfc520518cfe615d7941c8514328688f1483173f59722fc3deb1c30",
+      "target-exiled-One.json": "20dbf28fa52fcf5e52cb62a47500194bc9c55cc055ad9b7e8e5fc58379f6dfe1",
+      "target-exiled-Two.json": "acda799c53371540fcd43453d6123b292198f226c08fc34914fc7facfde7d57b",
+      "three-islands-instant-One.json": "fc1b16a0aad181aab2ddc34dc13685561ced26603e2a98dc81efce485279898c",
+      "three-islands-instant-Two.json": "80a9b544b155956bee10d3473428e132d7eea8364ca040a1afa18847411912e1",
+      "two-islands-One.json": "84fcec8e1e3baa4d416b5ed1168a11439cb670a55aa5bd33924aa6c06ee2bbaf",
+      "two-islands-Two.json": "eb1115215db3aa028e1f003834f710b1ac64fe663168132fcc018c1508d64d3a"
+    }
+  },
+  "scope": "Definition registration, authored paired controlled play, and replay evidence.",
+  "shared_native_checkpoints_matched": 28,
+  "verification": {
+    "build_cli": {
+      "command": "cargo build --locked --offline -j 2 -p mtg-runner",
+      "exit": 0,
+      "log_sha256": "af1d2cf35aacaf94dd1c8a40bb1eb81981171b00ae7b6668106f5acb3a38e60c"
+    },
+    "c03": {
+      "command": "python3 tools/generate_c03_backlog.py --verify",
+      "exit": 0,
+      "generated_files_verified": 846,
+      "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+    },
+    "clippy": {
+      "command": "cargo clippy --locked --offline -j 2 --workspace --all-targets --features mtg-desktop/gui-tests -- -D warnings",
+      "exit": 0,
+      "log_sha256": "03ef91f26cef0cae6d0bd976744dc1b391ccc813caa7c83ffb4f51414c19a15b"
+    },
+    "format": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen_pool": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen --audit-current RUN/frozen-current.json",
+      "exit": 0,
+      "historical_sources_verified": 228,
+      "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+    },
+    "historical_coverage": {
+      "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+      "exit": 0,
+      "historical_sources_verified": 94,
+      "log_sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb"
+    },
+    "offscreen_forms": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-desktop --features gui-tests --test decision_forms",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "4fd4d32d161f8c6e85aedade0f76d5eb92c78cb25279d2b90a88b07a091e072e",
+      "passed": 32
+    },
+    "python": {
+      "command": "PYTHONPATH=tools python3 -m unittest tools.test_coverage_index tools.test_c03_backlog tools.test_selected_pool_freeze tools.test_selected_pool_sources",
+      "exit": 0,
+      "log_sha256": "e5f2558cabf5bc07cb3ec2a524bf586f0d2d7488113e5d60632ed7da43eb28c1",
+      "passed": 38
+    },
+    "runner_cli": {
+      "command": "target/debug/mtg-runner rules-verify RECORDING (12 controlled-catalogue recordings)",
+      "exit": 0,
+      "log_sha256": "8a5b820198297b4e965605ef389289195de27175122eb0a0666847dd43eccdd1"
+    },
+    "session": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib mystic_sanctuary",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "aea2d21f943df124598ba8b0700f5cc109e847134ac24ccc5b6f4d027e56d4a3",
+      "passed": 3
+    },
+    "session_repeat": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib mystic_sanctuary",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "797f24eb8aa5889e95e7f39fede92e72c006b354041a7f050a2cd4b1c45707d8",
+      "passed": 3
+    },
+    "workspace_regression_sample": {
+      "command": "cargo test --locked --offline -j 2 --workspace --exclude mtg-desktop",
+      "exit": 143,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "b27cd2fc26baf92b0c6d68a6e8f95b46f00c85f2627c5a4547c3fe06e3422768",
+      "passed": 871,
+      "status": "Stopped during the additional runner integration sweep after the unit suites passed to release the shared build lock."
+    }
+  }
+}

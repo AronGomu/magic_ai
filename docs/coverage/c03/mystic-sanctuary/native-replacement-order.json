@@ -1,0 +1,41 @@
+{
+  "choice_when_offered": "Root Maze",
+  "disposition": "Retained for R01 decision review. The shared state and target projections agree.",
+  "outcome": "All three engines put Mystic Sanctuary onto the battlefield tapped without an entry trigger.",
+  "qualification_granted": false,
+  "reference_logs": {
+    "forge": {
+      "archive_path": "forge/reports/TEST-forge.ai.MagicAiMysticSanctuaryTest.xml",
+      "sha256": "bf9ea5e0fb5237fd402d4525ac661bb1bb52c045a27e3bbafd971279891d48b0"
+    },
+    "xmage": {
+      "archive_path": "xmage/reports/TEST-org.mage.test.magicai.MagicAiMysticSanctuaryTest.xml",
+      "sha256": "a899f1c043eb67b05ad39a55833ac541e3b50e1efc24e97b62cf02cbe10a095d"
+    }
+  },
+  "scope": "Ordering prompts with Root Maze and three other Islands. An empty list means no order choice was presented.",
+  "windows": {
+    "forced-tapped-One": {
+      "forge": [
+        "Mystic Sanctuary",
+        "Root Maze"
+      ],
+      "rust": [],
+      "xmage": [
+        "Mystic Sanctuary",
+        "Root Maze"
+      ]
+    },
+    "forced-tapped-Two": {
+      "forge": [
+        "Mystic Sanctuary",
+        "Root Maze"
+      ],
+      "rust": [],
+      "xmage": [
+        "Mystic Sanctuary",
+        "Root Maze"
+      ]
+    }
+  }
+}

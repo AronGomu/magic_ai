@@ -1,0 +1,546 @@
+{
+  "agreement_count": 28,
+  "fixture_sha256": "342670b6760d38f410b45842e877dd3a8f251b14c810e498b151989c1a660fb5",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "fetch-sorcery-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "222820fd8079abb9afaaabd3bf8730ea7cca205d246ad8a8abef3a125bcc503f",
+        "rust": "e3c59b93ebfd6c9f66e752c32c31e3505c12030b1a940b91e8ee48f7a2a01721",
+        "xmage": "222820fd8079abb9afaaabd3bf8730ea7cca205d246ad8a8abef3a125bcc503f"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced_target": "Ponder",
+        "entry": {
+          "controller": "One",
+          "island": true,
+          "lands_played": 0,
+          "tapped": false
+        },
+        "final": {
+          "controller_exile": [],
+          "controller_graveyard": [
+            "Brainstorm",
+            "Flooded Strand",
+            "Grizzly Bears"
+          ],
+          "controller_life": 19,
+          "library_top": "Ponder",
+          "opponent_graveyard": [
+            "Lightning Bolt"
+          ],
+          "stack_size": 0
+        },
+        "put_card": true,
+        "target_candidates": [
+          "Brainstorm",
+          "Ponder"
+        ]
+      }
+    },
+    "fetch-sorcery-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "b0a0eda0e2d9bd4eba940817dad6c7efadab15b78a69600a2f71f91f01694863",
+        "rust": "f1ced32d8b97e8f6e34abe16c4afb69d84e40a47f649cf29e013bb5a27325719",
+        "xmage": "b0a0eda0e2d9bd4eba940817dad6c7efadab15b78a69600a2f71f91f01694863"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced_target": "Ponder",
+        "entry": {
+          "controller": "Two",
+          "island": true,
+          "lands_played": 0,
+          "tapped": false
+        },
+        "final": {
+          "controller_exile": [],
+          "controller_graveyard": [
+            "Brainstorm",
+            "Flooded Strand",
+            "Grizzly Bears"
+          ],
+          "controller_life": 19,
+          "library_top": "Ponder",
+          "opponent_graveyard": [
+            "Lightning Bolt"
+          ],
+          "stack_size": 0
+        },
+        "put_card": true,
+        "target_candidates": [
+          "Brainstorm",
+          "Ponder"
+        ]
+      }
+    },
+    "forced-tapped-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "62ebb6d7f94837b98079d7d277825b1be2ceef323a989f381772e5e904c9112f",
+        "rust": "39c680334c179bb98d7c0dcae5b73d80b9cf899fec4e1591b6feb19cab17585b",
+        "xmage": "62ebb6d7f94837b98079d7d277825b1be2ceef323a989f381772e5e904c9112f"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced_target": null,
+        "entry": {
+          "controller": "One",
+          "island": true,
+          "lands_played": 1,
+          "tapped": true
+        },
+        "final": {
+          "controller_exile": [],
+          "controller_graveyard": [
+            "Brainstorm",
+            "Grizzly Bears",
+            "Ponder"
+          ],
+          "controller_life": 20,
+          "library_top": "Mountain",
+          "opponent_graveyard": [
+            "Lightning Bolt"
+          ],
+          "stack_size": 0
+        },
+        "put_card": null,
+        "target_candidates": []
+      }
+    },
+    "forced-tapped-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "3b147bc688b416d231995ce18008b49ff64eece0545b8c14a057cef0ad0df071",
+        "rust": "a03189f73769a33039fe94312881200d3aec09bfa182f73c8ceb24ed2553bab7",
+        "xmage": "3b147bc688b416d231995ce18008b49ff64eece0545b8c14a057cef0ad0df071"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced_target": null,
+        "entry": {
+          "controller": "Two",
+          "island": true,
+          "lands_played": 1,
+          "tapped": true
+        },
+        "final": {
+          "controller_exile": [],
+          "controller_graveyard": [
+            "Brainstorm",
+            "Grizzly Bears",
+            "Ponder"
+          ],
+          "controller_life": 20,
+          "library_top": "Mountain",
+          "opponent_graveyard": [
+            "Lightning Bolt"
+          ],
+          "stack_size": 0
+        },
+        "put_card": null,
+        "target_candidates": []
+      }
+    },
+    "more-than-three-decline-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "7517eda5c1d1cff8d2588d228c93a2d25f7b3ee8d1f69728ad854d49eeb2474f",
+        "rust": "428b2987fa6118978289029cbfcd3394ecc511e52284d885067252b30b2677b5",
+        "xmage": "7517eda5c1d1cff8d2588d228c93a2d25f7b3ee8d1f69728ad854d49eeb2474f"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced_target": "Ponder",
+        "entry": {
+          "controller": "One",
+          "island": true,
+          "lands_played": 1,
+          "tapped": false
+        },
+        "final": {
+          "controller_exile": [],
+          "controller_graveyard": [
+            "Brainstorm",
+            "Grizzly Bears",
+            "Ponder"
+          ],
+          "controller_life": 20,
+          "library_top": "Mountain",
+          "opponent_graveyard": [
+            "Lightning Bolt"
+          ],
+          "stack_size": 0
+        },
+        "put_card": false,
+        "target_candidates": [
+          "Brainstorm",
+          "Ponder"
+        ]
+      }
+    },
+    "more-than-three-decline-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "60c47d1b1e001554ccdba2a5733884a406fa901295dbdebe5d16af56506b4b21",
+        "rust": "4513a7636c1fbe16bd4815b00c2cf7ff634427add4db21e55caec237a45a2c65",
+        "xmage": "60c47d1b1e001554ccdba2a5733884a406fa901295dbdebe5d16af56506b4b21"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced_target": "Ponder",
+        "entry": {
+          "controller": "Two",
+          "island": true,
+          "lands_played": 1,
+          "tapped": false
+        },
+        "final": {
+          "controller_exile": [],
+          "controller_graveyard": [
+            "Brainstorm",
+            "Grizzly Bears",
+            "Ponder"
+          ],
+          "controller_life": 20,
+          "library_top": "Mountain",
+          "opponent_graveyard": [
+            "Lightning Bolt"
+          ],
+          "stack_size": 0
+        },
+        "put_card": false,
+        "target_candidates": [
+          "Brainstorm",
+          "Ponder"
+        ]
+      }
+    },
+    "no-legal-target-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "1264577b7315ea3ae81a2daa9f26b7ae032049dd18448db8bdd77abae306fd0b",
+        "rust": "659bdeceb26377190753b91d31d0b67b262144bea9e0561dff159cf8b048152a",
+        "xmage": "1264577b7315ea3ae81a2daa9f26b7ae032049dd18448db8bdd77abae306fd0b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced_target": null,
+        "entry": {
+          "controller": "One",
+          "island": true,
+          "lands_played": 1,
+          "tapped": false
+        },
+        "final": {
+          "controller_exile": [],
+          "controller_graveyard": [
+            "Grizzly Bears"
+          ],
+          "controller_life": 20,
+          "library_top": "Mountain",
+          "opponent_graveyard": [
+            "Lightning Bolt"
+          ],
+          "stack_size": 0
+        },
+        "put_card": null,
+        "target_candidates": []
+      }
+    },
+    "no-legal-target-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "7ccb20a24f58eb4f8489c1a66f38f87b3be266b5cefb0253e63aa6f8e79e6033",
+        "rust": "1ad62ffae2a880786bcafc04a863c875235ab60b637bcd7d779cbd368186ddec",
+        "xmage": "7ccb20a24f58eb4f8489c1a66f38f87b3be266b5cefb0253e63aa6f8e79e6033"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced_target": null,
+        "entry": {
+          "controller": "Two",
+          "island": true,
+          "lands_played": 1,
+          "tapped": false
+        },
+        "final": {
+          "controller_exile": [],
+          "controller_graveyard": [
+            "Grizzly Bears"
+          ],
+          "controller_life": 20,
+          "library_top": "Mountain",
+          "opponent_graveyard": [
+            "Lightning Bolt"
+          ],
+          "stack_size": 0
+        },
+        "put_card": null,
+        "target_candidates": []
+      }
+    },
+    "target-exiled-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "25c8db14b9170716d30df04b998b161d891399b890cb3d89ee341e4267a1cc28",
+        "rust": "6a2787bda84270947fc50432c80b310f6031d1713dd4eaeb6ac7fa35e881012a",
+        "xmage": "25c8db14b9170716d30df04b998b161d891399b890cb3d89ee341e4267a1cc28"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced_target": "Brainstorm",
+        "entry": {
+          "controller": "One",
+          "island": true,
+          "lands_played": 1,
+          "tapped": false
+        },
+        "final": {
+          "controller_exile": [
+            "Brainstorm",
+            "Grizzly Bears",
+            "Ponder"
+          ],
+          "controller_graveyard": [],
+          "controller_life": 20,
+          "library_top": "Mountain",
+          "opponent_graveyard": [
+            "Lightning Bolt",
+            "Tormod's Crypt"
+          ],
+          "stack_size": 0
+        },
+        "put_card": null,
+        "target_candidates": [
+          "Brainstorm",
+          "Ponder"
+        ]
+      }
+    },
+    "target-exiled-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "a6cc1f54424cdac95a458b523a90e86b652705c6d284d95cc5276901c901881c",
+        "rust": "e5ae72d6f951c248699fa28e91a787f8be64abd27594a1c09d5b9860af94de9a",
+        "xmage": "a6cc1f54424cdac95a458b523a90e86b652705c6d284d95cc5276901c901881c"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced_target": "Brainstorm",
+        "entry": {
+          "controller": "Two",
+          "island": true,
+          "lands_played": 1,
+          "tapped": false
+        },
+        "final": {
+          "controller_exile": [
+            "Brainstorm",
+            "Grizzly Bears",
+            "Ponder"
+          ],
+          "controller_graveyard": [],
+          "controller_life": 20,
+          "library_top": "Mountain",
+          "opponent_graveyard": [
+            "Lightning Bolt",
+            "Tormod's Crypt"
+          ],
+          "stack_size": 0
+        },
+        "put_card": null,
+        "target_candidates": [
+          "Brainstorm",
+          "Ponder"
+        ]
+      }
+    },
+    "three-islands-instant-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "761aea8d6e89553c3b4648faab9e28425b2deae5934fec86ff088f0654892a1c",
+        "rust": "a3b6eb85b2f6898cbd82687a862288e7ecb6e7044b095397c92ee61063a28328",
+        "xmage": "761aea8d6e89553c3b4648faab9e28425b2deae5934fec86ff088f0654892a1c"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced_target": "Brainstorm",
+        "entry": {
+          "controller": "One",
+          "island": true,
+          "lands_played": 1,
+          "tapped": false
+        },
+        "final": {
+          "controller_exile": [],
+          "controller_graveyard": [
+            "Grizzly Bears",
+            "Ponder"
+          ],
+          "controller_life": 20,
+          "library_top": "Brainstorm",
+          "opponent_graveyard": [
+            "Lightning Bolt"
+          ],
+          "stack_size": 0
+        },
+        "put_card": true,
+        "target_candidates": [
+          "Brainstorm",
+          "Ponder"
+        ]
+      }
+    },
+    "three-islands-instant-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "0973eec8c49ba59d893a075f204e67edcaa2e466ab26c50da8a8efbbf0414563",
+        "rust": "d3aa4870c3836260bb45066e51e7778dc62afb1a0856a59687d49e1ad3ca1c2b",
+        "xmage": "0973eec8c49ba59d893a075f204e67edcaa2e466ab26c50da8a8efbbf0414563"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced_target": "Brainstorm",
+        "entry": {
+          "controller": "Two",
+          "island": true,
+          "lands_played": 1,
+          "tapped": false
+        },
+        "final": {
+          "controller_exile": [],
+          "controller_graveyard": [
+            "Grizzly Bears",
+            "Ponder"
+          ],
+          "controller_life": 20,
+          "library_top": "Brainstorm",
+          "opponent_graveyard": [
+            "Lightning Bolt"
+          ],
+          "stack_size": 0
+        },
+        "put_card": true,
+        "target_candidates": [
+          "Brainstorm",
+          "Ponder"
+        ]
+      }
+    },
+    "two-islands-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "62ebb6d7f94837b98079d7d277825b1be2ceef323a989f381772e5e904c9112f",
+        "rust": "39c680334c179bb98d7c0dcae5b73d80b9cf899fec4e1591b6feb19cab17585b",
+        "xmage": "62ebb6d7f94837b98079d7d277825b1be2ceef323a989f381772e5e904c9112f"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced_target": null,
+        "entry": {
+          "controller": "One",
+          "island": true,
+          "lands_played": 1,
+          "tapped": true
+        },
+        "final": {
+          "controller_exile": [],
+          "controller_graveyard": [
+            "Brainstorm",
+            "Grizzly Bears",
+            "Ponder"
+          ],
+          "controller_life": 20,
+          "library_top": "Mountain",
+          "opponent_graveyard": [
+            "Lightning Bolt"
+          ],
+          "stack_size": 0
+        },
+        "put_card": null,
+        "target_candidates": []
+      }
+    },
+    "two-islands-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "3b147bc688b416d231995ce18008b49ff64eece0545b8c14a057cef0ad0df071",
+        "rust": "a03189f73769a33039fe94312881200d3aec09bfa182f73c8ceb24ed2553bab7",
+        "xmage": "3b147bc688b416d231995ce18008b49ff64eece0545b8c14a057cef0ad0df071"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "announced_target": null,
+        "entry": {
+          "controller": "Two",
+          "island": true,
+          "lands_played": 1,
+          "tapped": true
+        },
+        "final": {
+          "controller_exile": [],
+          "controller_graveyard": [
+            "Brainstorm",
+            "Grizzly Bears",
+            "Ponder"
+          ],
+          "controller_life": 20,
+          "library_top": "Mountain",
+          "opponent_graveyard": [
+            "Lightning Bolt"
+          ],
+          "stack_size": 0
+        },
+        "put_card": null,
+        "target_candidates": []
+      }
+    }
+  }
+}
