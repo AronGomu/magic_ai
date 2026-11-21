@@ -32,18 +32,25 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 157)
-        # Pin the exact live catalogue membership, independently of historical receipts.
+        self.assertEqual(report['counts']['turn_definitions'], 158)
+        # The live catalogue adds Forager to the previously accepted membership.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
-        self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
+        self.assertIn('Ethereal Forager', registered)
+        before_forager = [name for name in registered if name != 'Ethereal Forager']
+        self.assertEqual(hashlib.sha256(json.dumps(before_forager, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
                          'd4bf434b59e6ad7463a1663e3ca12a762676edc163f53a10d0dea886bb82f3ed')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
-                       'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family'):
+                       'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
+                       'ethereal_forager_family'):
             self.assertIn(f'crates/mtg-cards/src/{module}.rs', report['inputs'])
 
         self.assertEqual(report['counts']['reviews'], 68)
         cards = {r['name']: r for r in report['cards']}
+        forager = cards['Ethereal Forager']
+        self.assertTrue(forager['definition_registered'])
+        self.assertEqual(forager['oracle_id'], 'a3f3a5b5-b931-4961-828c-501a33e5a0a0')
+        self.assertFalse(forager['whole_card_or_deck_certified'])
         bilbo = cards['Bilbo, Thief in the Night']
         self.assertTrue(bilbo['definition_registered'])
         self.assertEqual(bilbo['oracle_id'], '72a9a85d-7cfc-4b3c-82db-9d35be6c0982')

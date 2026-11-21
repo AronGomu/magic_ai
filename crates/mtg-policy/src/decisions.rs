@@ -164,6 +164,15 @@ impl TurnPolicy {
             ResolutionPrompt::ReturnSourceToHand { .. } => {
                 ResolutionChoice::ReturnSourceToHand { return_card: true }
             }
+            ResolutionPrompt::ReturnLinkedCardToHand { actor, cards } => {
+                budget.spend(cards.len() as u64)?;
+                ResolutionChoice::ReturnLinkedCardToHand {
+                    card: cards
+                        .iter()
+                        .find(|card| card.owner == *actor)
+                        .map(|card| card.id),
+                }
+            }
             ResolutionPrompt::MayPutGraveyardCardOnLibraryTop { .. } => {
                 ResolutionChoice::PutGraveyardCardOnLibraryTop { put_card: true }
             }

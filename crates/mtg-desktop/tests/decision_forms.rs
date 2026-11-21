@@ -4173,3 +4173,156 @@ fn bilbo_form_funds_a_graveyard_adventure_in_both_seats() {
         assert_eq!(game.observe(actor).adventure_permissions.len(), 1);
     }
 }
+
+#[test]
+fn ethereal_forager_attack_form_returns_or_declines_in_both_seats() {
+    fn decide(game: &mut Game<'_>, decisions: &mut Vec<Decision>, action: Action) {
+        let actor = game.decision_actor().unwrap();
+        game.act(actor, &action).unwrap();
+        decisions.push(Decision { actor, action });
+    }
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let setup = Setup {
+            active: actor,
+            life: [20; 2],
+            objects: [
+                ("Ethereal Forager", actor, Zone::Hand),
+                ("Lightning Bolt", actor, Zone::Graveyard),
+                ("Ponder", actor, Zone::Graveyard),
+                ("Forest", actor, Zone::Graveyard),
+                ("Mountain", actor, Zone::Graveyard),
+                ("Island", actor, Zone::Battlefield),
+                ("Island", actor, Zone::Battlefield),
+                ("Ponder", actor, Zone::Exile),
+                ("Swamp", actor, Zone::Library),
+                ("Swamp", actor.opponent(), Zone::Library),
+                ("Brainstorm", actor.opponent(), Zone::Hand),
+            ]
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .into(),
+        };
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        let mut decisions = vec![];
+        decide(
+            &mut game,
+            &mut decisions,
+            Action::PayWithManaAbilities {
+                action: Box::new(Action::CastCreatureWithDelve {
+                    spell: ObjectId(1),
+                    exile: (2..=5).map(ObjectId).collect(),
+                    payment: [0, 2, 0, 0, 0, 0],
+                }),
+                abilities: (6..=7)
+                    .map(|id| ManaUse {
+                        source: ObjectId(id),
+                        mana: Mana::Blue,
+                    })
+                    .collect(),
+            },
+        );
+        let source = loop {
+            let seat = game.decision_actor().unwrap();
+            let turn = game.observe(seat).turn.unwrap();
+            assert!(turn.number <= 3);
+            let action = match game.turn_prompt(seat).unwrap() {
+                Some(TurnPrompt::Attackers(prompt)) if turn.number == 3 => {
+                    assert_eq!(seat, actor);
+                    break prompt.candidates[0];
+                }
+                Some(TurnPrompt::Attackers(_)) => Action::DeclareAttackers { attackers: vec![] },
+                _ => Action::Pass,
+            };
+            decide(&mut game, &mut decisions, action);
+        };
+        decide(
+            &mut game,
+            &mut decisions,
+            Action::DeclareAttackers {
+                attackers: vec![source],
+            },
+        );
+        for _ in 0..2 {
+            decide(&mut game, &mut decisions, Action::Pass);
+        }
+        let Some(ResolutionPrompt::ReturnLinkedCardToHand { cards, .. }) =
+            game.resolution_prompt(actor).unwrap()
+        else {
+            panic!("expected linked exile offer");
+        };
+        let labels: Vec<_> = cards
+            .iter()
+            .map(|card| format!("{} #{}", card.card, card.id.0))
+            .collect();
+        let excluded: Vec<_> = game
+            .observe(actor)
+            .state
+            .public_objects
+            .into_iter()
+            .filter(|card| {
+                card.zone == Zone::Exile && !cards.iter().any(|offer| offer.id == card.id)
+            })
+            .map(|card| format!("{} #{}", card.card, card.id.0))
+            .chain(["Brainstorm #11".into()])
+            .collect();
+        for card in [None, Some(cards[1].id)] {
+            let choice_index = decisions.len();
+            let mut decisions = decisions.clone();
+            decisions.push(Decision {
+                actor,
+                action: Action::Resolve {
+                    choice: ResolutionChoice::ReturnLinkedCardToHand { card },
+                },
+            });
+            let case = Case {
+                schema: 5,
+                name: "Ethereal Forager attack".into(),
+                source: Source {
+                    engine: "project-original".into(),
+                    revision: "C03 v1".into(),
+                    file: file!().into(),
+                    method: "ethereal_forager_attack_form_returns_or_declines_in_both_seats".into(),
+                    license: "project".into(),
+                },
+                flow: Flow::Turns,
+                setup: Some(setup.clone()),
+                opening: None,
+                random_outcomes: vec![],
+                decisions,
+                assertions: vec![],
+            };
+            exercise_case(
+                &case.name,
+                &case,
+                &defs,
+                choice_index,
+                |game, seat| Prompt::Resolution(game.resolution_prompt(seat).unwrap().unwrap()),
+                |h| {
+                    for label in &labels {
+                        h.get_by_role_and_label(Role::RadioButton, label);
+                    }
+                    for absent in &excluded {
+                        assert!(
+                            h.query_by_role_and_label(Role::RadioButton, absent)
+                                .is_none()
+                        );
+                    }
+                    click(h, Role::Button, "Return to owner's hand");
+                    assert!(h.state().output.is_none());
+                    if card.is_some() {
+                        click(h, Role::RadioButton, &labels[1]);
+                        click(h, Role::Button, "Return to owner's hand");
+                    } else {
+                        click(h, Role::Button, "Leave all cards in exile");
+                    }
+                },
+                true,
+            );
+        }
+    }
+}

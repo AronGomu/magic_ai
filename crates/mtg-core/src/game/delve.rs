@@ -111,15 +111,9 @@ pub(super) fn cast(
 
 /// CR 400.7d and 607.2q link this entry to the cards exiled by this spell.
 pub(super) fn entry_counters(defs: &Definitions, s: &Snapshot, spell: ObjectId) -> u16 {
-    let Some(r) = s.resolving.as_ref().filter(|r| r.spell.object == spell) else {
-        return 0;
-    };
-    let Some(CastCostChoice::Delve { exiled, .. }) = &r.spell.cost_choice else {
-        return 0;
-    };
     // A later departure from exile breaks the link, even if the same
     // physical card is subsequently exiled under a fresh identity.
-    exiled
+    exiled_for_spell(s.resolving.as_ref(), spell)
         .iter()
         .filter(|id| {
             s.state
@@ -129,6 +123,55 @@ pub(super) fn entry_counters(defs: &Definitions, s: &Snapshot, spell: ObjectId) 
                 && characteristics::is_instant_or_sorcery(defs, &s.state, **id)
         })
         .count() as u16
+}
+
+fn exiled_for_spell(resolving: Option<&resolution::Resolution>, spell: ObjectId) -> &[ObjectId] {
+    match resolving
+        .filter(|r| r.spell.object == spell)
+        .and_then(|r| r.spell.cost_choice.as_ref())
+    {
+        Some(CastCostChoice::Delve { exiled, .. }) => exiled,
+        _ => &[],
+    }
+}
+
+pub(super) fn link_to_permanent(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    spell: ObjectId,
+    id: ObjectId,
+) {
+    let exiled = exiled_for_spell(s.resolving.as_ref(), spell);
+    if exiled.is_empty() {
+        return;
+    }
+    let object = &s.state.objects[&id];
+    let Definition::Creature { abilities, .. } = &defs[&object.card] else {
+        return;
+    };
+    let links_to_delve = abilities.attack_triggers.iter().any(|ability| {
+        ability.instructions.iter().any(|instruction| {
+            matches!(
+                instruction,
+                Instruction::MayReturnLinkedInstantOrSorcery { link: None }
+            )
+        })
+    });
+    // An acquired pair of abilities belongs to its copy effect (CR 607.5).
+    if object.permanent_copy.is_some() || !links_to_delve {
+        return;
+    }
+    let link = ExileLink::of(object);
+    for id in exiled {
+        if let Some(card) = s
+            .state
+            .objects
+            .get_mut(id)
+            .filter(|card| card.zone == Zone::Exile)
+        {
+            card.exiled_with = Some(link);
+        }
+    }
 }
 
 #[cfg(test)]

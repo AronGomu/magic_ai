@@ -2069,6 +2069,37 @@ impl Form {
                 );
                 return yes.or(no);
             }
+            ResolutionPrompt::ReturnLinkedCardToHand { cards, .. } => {
+                ui.heading("Return an exiled instant or sorcery?");
+                for card in cards {
+                    ui.push_id(card.id.0, |ui| {
+                        ui.radio_value(
+                            &mut self.selected,
+                            vec![card.id],
+                            format!("{} #{}", card.card, card.id.0),
+                        );
+                    });
+                }
+                if let Some(intent) = submit(
+                    ui,
+                    "Return to owner's hand",
+                    self.selected
+                        .first()
+                        .filter(|&&id| cards.iter().any(|card| card.id == id))
+                        .map(|&card| Action::Resolve {
+                            choice: ResolutionChoice::ReturnLinkedCardToHand { card: Some(card) },
+                        }),
+                ) {
+                    return Some(intent);
+                }
+                return submit(
+                    ui,
+                    "Leave all cards in exile",
+                    Some(Action::Resolve {
+                        choice: ResolutionChoice::ReturnLinkedCardToHand { card: None },
+                    }),
+                );
+            }
             ResolutionPrompt::MayPutGraveyardCardOnLibraryTop { target, .. } => {
                 ui.heading("Put a card on top of your library?");
                 ui.label(format!("{} is in your graveyard.", name(names, *target)));
