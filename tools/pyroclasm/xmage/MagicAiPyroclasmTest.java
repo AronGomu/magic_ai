@@ -12,6 +12,8 @@ import mage.game.Game;
 import mage.game.permanent.Permanent;
 import mage.game.stack.Spell;
 import mage.game.stack.StackAbility;
+import mage.game.stack.StackObject;
+import mage.players.Player;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -98,7 +100,7 @@ public class MagicAiPyroclasmTest extends CardTestPlayerBase {
         List<Map<String, Integer>> markedByOwner = new ArrayList<>();
         List<Integer> life = new ArrayList<>();
         for (TestPlayer seat : Arrays.asList(caster, opponent)) {
-            var player = game.getPlayer(seat.getId());
+            Player player = game.getPlayer(seat.getId());
             List<Permanent> permanents = game.getBattlefield().getAllActivePermanents().stream()
                     .filter(card -> card.getOwnerId().equals(player.getId())).collect(Collectors.toList());
             battlefield.add(permanents.stream().map(Card::getName).sorted().collect(Collectors.toList()));
@@ -140,11 +142,11 @@ public class MagicAiPyroclasmTest extends CardTestPlayerBase {
             assertTrue(hand.getCardType(game).contains(CardType.SORCERY));
             assertEquals(2, hand.getManaValue());
         }
-        var top = game.getStack().getFirstOrNull();
+        StackObject top = game.getStack().getFirstOrNull();
         if (name.equals("simultaneous") && result.has("cast") && !result.has("after_damage")
                 && top instanceof StackAbility) {
             assertEquals(2, game.getStack().size());
-            for (var object : game.getStack()) {
+            for (StackObject object : game.getStack()) {
                 assertTrue(object instanceof StackAbility && ((StackAbility) object).isTriggeredAbility());
                 assertEquals(opponent.getId(), object.getControllerId());
                 assertEquals(ZULAPORT, game.getCard(object.getSourceId()).getName());
