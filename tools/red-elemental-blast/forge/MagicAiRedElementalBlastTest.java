@@ -7,7 +7,6 @@ import forge.ai.AITest;
 import forge.ai.ComputerUtil;
 import forge.ai.PlayerControllerAi;
 import forge.card.ColorSet;
-import forge.card.MagicColor;
 import forge.game.Game;
 import forge.game.GameEntity;
 import forge.game.GameObject;
@@ -102,9 +101,13 @@ public class MagicAiRedElementalBlastTest extends AITest {
         int[] chosenMode = {-1};
         for (var player : List.of(caster, opponent)) {
             player.dangerouslySetController(new PlayerControllerAi(game, player, player.getLobbyPlayer()) {
-                @Override public byte chooseColor(String message, SpellAbility source, ColorSet colors) {
+                @Override public ColorSet chooseColors(String message, SpellAbility source,
+                        int min, int max, ColorSet options) {
                     assertEquals(source.getHostCard().getName(), PAINTER);
-                    return MagicColor.BLUE;
+                    assertEquals(min, 1);
+                    assertEquals(max, 1);
+                    assertTrue(options.hasBlue());
+                    return ColorSet.fromNames("blue");
                 }
                 @Override public List<AbilitySub> chooseModeForAbility(SpellAbility source,
                         List<AbilitySub> possible, int min, int max, boolean repeat) {
@@ -158,8 +161,17 @@ public class MagicAiRedElementalBlastTest extends AITest {
         choices.forEach(choice -> choice.setActivatingPlayer(caster));
         var available = CharmEffect.makePossibleOptions(printed).stream().map(choices::indexOf).toList();
         assertEquals(available.contains(mode), !blocked);
-        var candidates = choices.stream().map(choice -> choice.getTargetRestrictions()
-                .getAllCandidates(choice).stream().map(GameEntity::getName).sorted().toList()).toList();
+        var spells = new ArrayList<String>();
+        for (var item : game.getStack()) {
+            if (choices.get(0).canTargetSpellAbility(item.getSpellAbility())) {
+                spells.add(item.getSourceCard().getName());
+            }
+        }
+        spells.sort(String::compareTo);
+        var destroy = choices.get(1);
+        var permanents = destroy.getTargetRestrictions().getAllCandidates(destroy)
+                .stream().map(GameEntity::getName).sorted().toList();
+        var candidates = List.of(spells, permanents);
         assertEquals(candidates.get(mode).contains(targetName), !blocked);
         var result = new JsonObject();
         var initial = new JsonObject();
