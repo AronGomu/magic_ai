@@ -176,7 +176,7 @@ public class MagicAiSnowCoveredIslandTest extends AITest {
         long battlefieldTimestamp = snowIsland.getGameTimestamp();
         var alternatives = GameActionUtil.getAlternativeCosts(daze.getFirstSpellAbility(), caster, true);
         assertEquals(alternatives.size(), 1);
-        var answer = alternatives.getFirst();
+        var answer = alternatives.get(0);
         answer.setActivatingPlayer(caster);
         var returnCost = answer.getPayCosts().getCostParts().stream()
                 .filter(CostReturn.class::isInstance).map(CostReturn.class::cast).findFirst().orElseThrow();
