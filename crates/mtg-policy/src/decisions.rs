@@ -209,7 +209,8 @@ impl TurnPolicy {
                     creature: Some(*creatures.first().ok_or("no eligible created token")?),
                 }
             }
-            ResolutionPrompt::LookAtLibrary { .. } => ResolutionChoice::AcknowledgeLook,
+            ResolutionPrompt::LookAtLibrary { .. }
+            | ResolutionPrompt::LookAtRandomHandCard { .. } => ResolutionChoice::AcknowledgeLook,
             ResolutionPrompt::SearchNameAndExile {
                 actor,
                 player,

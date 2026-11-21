@@ -167,6 +167,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
         "Obstinate Familiar",
         "Spirit of the Labyrinth",
         "Time Walk",
+        "Urza's Bauble",
     ] {
         assert!(turns.remove(card).is_some());
     }
@@ -191,7 +192,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
 fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
     let turns = mtg_cards::turn_scenario_definitions();
     let damage = mtg_cards::damage_scenario_definitions();
-    assert_eq!(turns.len(), 118);
+    assert_eq!(turns.len(), 119);
     assert!(turns.contains_key("Veil of Summer"));
     assert_eq!(
         turns.nameable_cards().collect::<Vec<_>>(),
@@ -228,6 +229,7 @@ fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
         "Obstinate Familiar",
         "Spirit of the Labyrinth",
         "Time Walk",
+        "Urza's Bauble",
     ] {
         assert!(turns.contains_key(card));
         let deck = mtg_cards::Deck::parse(&format!("56 Island\n4 {card}")).unwrap();

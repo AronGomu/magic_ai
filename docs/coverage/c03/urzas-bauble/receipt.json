@@ -1,0 +1,375 @@
+{
+  "base_revision": "8d8d303c899767699a66b29adfbb98a27390f884",
+  "comparison": {
+    "matched_state_windows": 6,
+    "sha256": "1dc4ddc3ed8aa5ec747c81a35d4fb5fcf0f258edcf5f8a68885150f2f6e174dc",
+    "windows_with_native_delivery_differences": 4
+  },
+  "input_pins": [
+    {
+      "path": "Cargo.lock",
+      "sha256": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f"
+    },
+    {
+      "path": "fixtures/urzas-bauble/windows.json",
+      "sha256": "7a1f6a3a5797ff86b1670067188816c0808bd43028059436983922ad6874331a"
+    },
+    {
+      "path": "data/reference-engines.json",
+      "sha256": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9"
+    }
+  ],
+  "isolation": {
+    "desktop_input": "in-memory egui and AccessKit",
+    "lock": "Git-common magic-ai-serial-build.lock",
+    "native_input": "AWT headless, isolated reference sources, Maven and Java profiles",
+    "rust_input": "in-process rules, Session and replay decisions",
+    "unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "used_host_focus_or_input": false
+  },
+  "oracle": {
+    "definition_sha256": "b03717a3c6be1b635f44e0cd62817bf6055831b078093dee0dc1c20b74092c02",
+    "identity": "17dbbca3-ac1c-4d4e-9618-3e66ac3ccd24",
+    "paragraph_id": "8578368c888554882b6d18a964720f8ab12c23e7e1a8fcecbfdb3a57d6fb165d",
+    "selected_ticket": {
+      "path": "tickets/parallel-implementation/selected/card-17dbbca3-ac1c-4d4e-9618-3e66ac3ccd24.md",
+      "sha256": "f7b3bf3261354ea51c1eb3c07cc1c490b6ee09915d6b23d9747ff9b9f4ff4e0d"
+    },
+    "source": {
+      "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+      "object_sha256": "b03717a3c6be1b635f44e0cd62817bf6055831b078093dee0dc1c20b74092c02",
+      "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+      "uri": "https://api.scryfall.com/cards/29175e6b-a2ab-4373-8093-cb372aa8c7d0"
+    }
+  },
+  "preservation": {
+    "c03_tests_passed": 13,
+    "generated_block_sha256": "22beb68a51a914e08ba6c6fb0e631ceedeae76e97c81cb6d8d48f791639a8988",
+    "generated_counts": {
+      "cards": 745,
+      "deck_gates": 20,
+      "generated_files": 846,
+      "mechanics": 8,
+      "new_cards": 712,
+      "objects": 67,
+      "qualification_granted": false,
+      "reused_card_owners": 33,
+      "variants": 1595
+    },
+    "historical_paths_diff_empty": true,
+    "live_registry_guard": "118 matched audit definitions and Urza only added to the pinned membership",
+    "live_registry_tests_passed": 4
+  },
+  "qualification_granted": false,
+  "raw_archive_sha256": "c5600d77393381fbf1c03a381438b154677198155c7cc7372688af4f4157d01a",
+  "references": {
+    "forge": {
+      "build_lock": [
+        "Acquired:2026-11-21T06:53:45Z",
+        "Released:2026-11-21T06:54:19Z"
+      ],
+      "compiled_classes_sha256": [
+        "4d8e0fa35d7c88d00f080dadd6a24b16a164b9fea54ae58aadfc3b82f8dd78e5  ./MagicAiUrzasBaubleTest$LookTrace.class",
+        "976a0ce55da91bbd9d824bdbad75428f1f5afc958c059415e2a96b71ca449592  ./MagicAiUrzasBaubleTest$TapTrace.class",
+        "1fbe0359d036ca217749c4396dc698e971440a0da90de7b9b70c33230a761af8  ./MagicAiUrzasBaubleTest.class"
+      ],
+      "inputs_sha256": [
+        "c9c4ffcf0573ef241b11d3e6ba2bf0e958896d3a509b2c8f117cb3c5cc028e2f  tools/urzas-bauble/run-native.sh",
+        "af3a70f9711bae809d868e6461a0542e320b4c3ad21029dc9387799d549f83b9  tools/urzas-bauble/forge/MagicAiUrzasBaubleTest.java",
+        "7a1f6a3a5797ff86b1670067188816c0808bd43028059436983922ad6874331a  fixtures/urzas-bauble/windows.json"
+      ],
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "original_source_inventory_hits": 5,
+      "original_source_inventory_sha256": "f456d74e8b36540309fd7da30810530b2397b5c83d29632f101ae963b193bed8",
+      "printed_definition_and_original_sha256": [
+        "5bfdbd10b85f02a3d1a13a5800b1c079c2374d4b59d1a0b60920b39288d789ce  forge-gui/res/cardsfolder/u/urzas_bauble.txt",
+        "5d23b85edf2f94daba1858d56c8d09ba7000b8a19a740829b548eff390c35bc7  forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloVintageMetaTest.java"
+      ],
+      "project_revision": "fc70e7177fed82d8a1625a127f8b61975abde707",
+      "raw_directory": "forge-final",
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source": "https://github.com/Card-Forge/forge",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "test_classes": {
+        "forge.ai.FlatMonteCarloVintageMetaTest": 15,
+        "forge.ai.simulation.MagicAiUrzasBaubleTest": 6
+      },
+      "test_report_sha256": "d62a2f0e1a56fd70976974c0b87f27244d47caf3f40525437059a6e5ea1b58d6"
+    },
+    "xmage": {
+      "build_lock": [
+        "Acquired:2026-11-21T06:54:19Z",
+        "Released:2026-11-21T06:55:37Z"
+      ],
+      "compiled_classes_sha256": [
+        "193ec6edd63b74f5d1c343b846b9f50a06c3333ded254190e53742e88cd03352  ./MagicAiUrzasBaubleTest$Observer.class",
+        "a8d6320e45ef31efe945df9e89e438fd7b3b6430efff72cdf9b2ff501acb0352  ./MagicAiUrzasBaubleTest$TapTrace.class",
+        "d04045723c24b2cb4f1d2bbfe121a5e163c07bf3ff6768b1316a2d73c7012639  ./MagicAiUrzasBaubleTest.class"
+      ],
+      "inputs_sha256": [
+        "c9c4ffcf0573ef241b11d3e6ba2bf0e958896d3a509b2c8f117cb3c5cc028e2f  tools/urzas-bauble/run-native.sh",
+        "b2afc922f209ef75cdda47706786fcc25d3d4862d2caa34b14f2413e80891338  tools/urzas-bauble/xmage/MagicAiUrzasBaubleTest.java",
+        "7a1f6a3a5797ff86b1670067188816c0808bd43028059436983922ad6874331a  fixtures/urzas-bauble/windows.json"
+      ],
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "original_source_inventory_hits": 0,
+      "original_source_inventory_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "printed_definition_and_original_sha256": [
+        "56102be5dda1902140592156a8dd0229955ff8365be99f9096ac93c70fedbc4d  Mage.Sets/src/mage/cards/u/UrzasBauble.java"
+      ],
+      "project_revision": "fc70e7177fed82d8a1625a127f8b61975abde707",
+      "raw_directory": "xmage-final",
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source": "https://github.com/magefree/mage",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "test_classes": {
+        "org.mage.test.magicai.MagicAiUrzasBaubleTest": 6
+      },
+      "test_report_sha256": "b56f68fa721987137db3ed77240560c3c6883bb256ff1db58376afa4d7cb67aa"
+    }
+  },
+  "retained_failed_attempts": [
+    {
+      "cause": "wide run stopped at duplicate Notion Thief in bounce_and_flow",
+      "log_sha256": "c314922cd42d1497046d5c761c7ab193f843d27b3c31b9e98a412df0d0db369b",
+      "path": "rust-1"
+    },
+    {
+      "cause": "initial base archive lacked the M03 definitions fixture",
+      "log_sha256": "efc23d79e9b0dd7eb27de847993d87e7d6454bfdecf5c9c16a57f6a491706b60",
+      "path": "base-check"
+    },
+    {
+      "cause": "duplicate Notion Thief reproduced at the base revision",
+      "log_sha256": "18e91052fa581487945a649003c1c656dc0fb222a85be8d13c039fa5af41fa53",
+      "path": "base-check-2"
+    },
+    {
+      "cause": "Java 8 adapter compilation rejected local variable type inference",
+      "log_sha256": "83ac8dcd01afc858353da6df33ece91e8f4df570c76bc6e66e7eef6e449fdcd3",
+      "path": "xmage-1"
+    }
+  ],
+  "rules": {
+    "path": "data/rules/MagicCompRules-20261106.txt",
+    "sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829"
+  },
+  "rust": {
+    "build_lock": [
+      "Acquired:2026-11-21T06:56:18Z",
+      "Released:2026-11-21T06:59:48Z"
+    ],
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "clippy_exit": 0,
+    "desktop_form_tests": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 16
+    },
+    "desktop_test_binary": {
+      "file": "decision_forms-a60f36741fada69d",
+      "sha256": "8eded54e30152e205eb640800991fc63ebe1838f7e70cea4e901722a0022bbb8"
+    },
+    "fmt_exit": 0,
+    "raw_directory": "rust-2",
+    "recordings": {
+      "empty-One.json": {
+        "checkpoints": 39,
+        "private_hand_look_checkpoints": [],
+        "recorded_random_outcomes": 0,
+        "sha256": "aa0bee493058ffbcba435a10f658f33551bbb3632076d0a0cc501a07baaa4eaa"
+      },
+      "empty-Two.json": {
+        "checkpoints": 39,
+        "private_hand_look_checkpoints": [],
+        "recorded_random_outcomes": 0,
+        "sha256": "d6c4037ce8df7beaeb1026ec56227ce6b95868f9a4a782b5fece15981c704004"
+      },
+      "hand-changes-false-One.json": {
+        "checkpoints": 25,
+        "private_hand_look_checkpoints": [],
+        "recorded_random_outcomes": 0,
+        "sha256": "3d3a2c682bf661f478c7db8c5f48d368b0a183d26ef429a4a2797772130d30cf"
+      },
+      "hand-changes-false-Two.json": {
+        "checkpoints": 25,
+        "private_hand_look_checkpoints": [],
+        "recorded_random_outcomes": 0,
+        "sha256": "94d992704f4f83523ce3556e46cfbbcac3fb61ab619aceeecf0cb268e8f8144b"
+      },
+      "hand-changes-true-One.json": {
+        "checkpoints": 26,
+        "private_hand_look_checkpoints": [
+          9
+        ],
+        "recorded_random_outcomes": 0,
+        "sha256": "d6396d6ac5d3a4e36eedc564475b85bdf49f733b7c59912da3cdac9ac83e1873"
+      },
+      "hand-changes-true-Two.json": {
+        "checkpoints": 26,
+        "private_hand_look_checkpoints": [
+          9
+        ],
+        "recorded_random_outcomes": 0,
+        "sha256": "8788dd0b851806ccf22853412178e2ca7fe7f1c1712a02f932726ec64210979d"
+      },
+      "opponent-One.json": {
+        "checkpoints": 40,
+        "private_hand_look_checkpoints": [
+          6
+        ],
+        "recorded_random_outcomes": 1,
+        "sha256": "459339b90e8651d9fe4cf6e05565a021755e6701cf4c1191894e8fdcf88d96ed"
+      },
+      "opponent-Two.json": {
+        "checkpoints": 40,
+        "private_hand_look_checkpoints": [
+          6
+        ],
+        "recorded_random_outcomes": 1,
+        "sha256": "34e0d3e424eabd7c0488a6ad9af253d941ab7b9819f95b1da69c581a4ff6af52"
+      },
+      "protected-before-One.json": {
+        "checkpoints": 7,
+        "private_hand_look_checkpoints": [],
+        "recorded_random_outcomes": 0,
+        "sha256": "feb05e1853ac937983ec0a870f959461a956542751f8c3762729e3ce55cad74d"
+      },
+      "protected-before-Two.json": {
+        "checkpoints": 7,
+        "private_hand_look_checkpoints": [],
+        "recorded_random_outcomes": 0,
+        "sha256": "54a3f6181007e026047488b4c0c4edf649e0925512fcec2d3d1df4a727a2047b"
+      },
+      "protected-on-stack-One.json": {
+        "checkpoints": 10,
+        "private_hand_look_checkpoints": [],
+        "recorded_random_outcomes": 0,
+        "sha256": "ba39b884cefece4a6df8a5185556783c778a547bb87ce44d6bcdfb4c645599dd"
+      },
+      "protected-on-stack-Two.json": {
+        "checkpoints": 10,
+        "private_hand_look_checkpoints": [],
+        "recorded_random_outcomes": 0,
+        "sha256": "576d234b530a119f99d75ebe651eed5344f1893b016d1eea7500a27c7beb596c"
+      },
+      "replacement-One.json": {
+        "checkpoints": 19,
+        "private_hand_look_checkpoints": [],
+        "recorded_random_outcomes": 0,
+        "sha256": "a43ceca3e7d54f1b7e0f7b43423edc41aaa6738e4a18a0b82024b44ee1b25d70"
+      },
+      "replacement-Two.json": {
+        "checkpoints": 19,
+        "private_hand_look_checkpoints": [],
+        "recorded_random_outcomes": 0,
+        "sha256": "53222c4e16708a51142dd191c985f521d1fc429a7cca008d1fe326017387457e"
+      },
+      "seeded-One-human-play.json": {
+        "checkpoints": 27,
+        "private_hand_look_checkpoints": [
+          10
+        ],
+        "recorded_random_outcomes": 13,
+        "sha256": "e8b1688353f686ad9146be0b7e1f2405af41e4ffb2c09715d8fa221901bdcbea"
+      },
+      "seeded-Two-human-play.json": {
+        "checkpoints": 27,
+        "private_hand_look_checkpoints": [
+          10
+        ],
+        "recorded_random_outcomes": 13,
+        "sha256": "8ceeead3b309cdee7db02cdfe1524f96693a2d534048fa83979b178a6fb34f17"
+      },
+      "self-One.json": {
+        "checkpoints": 40,
+        "private_hand_look_checkpoints": [
+          6
+        ],
+        "recorded_random_outcomes": 0,
+        "sha256": "0218657228800fb85dc9c0c7b4eb76888bff959d2cccc01e4c48eb536ec7b6e2"
+      },
+      "self-Two.json": {
+        "checkpoints": 40,
+        "private_hand_look_checkpoints": [
+          6
+        ],
+        "recorded_random_outcomes": 0,
+        "sha256": "d337ced264bd19c87d29c8c39bcdd7c8f15bdc364b179f77e6b6bcc70c8dd64f"
+      },
+      "stifle-activation-One.json": {
+        "checkpoints": 7,
+        "private_hand_look_checkpoints": [],
+        "recorded_random_outcomes": 0,
+        "sha256": "342824ff9a76a769ad7fa7604f756059b8ecc56ceeea8a403bc4c46b6511baf5"
+      },
+      "stifle-activation-Two.json": {
+        "checkpoints": 7,
+        "private_hand_look_checkpoints": [],
+        "recorded_random_outcomes": 0,
+        "sha256": "a7bd41eb6c31bc92c35add812a049245d0093d5c1d4be2757410a01d9f2109ed"
+      },
+      "stifle-upkeep-One.json": {
+        "checkpoints": 22,
+        "private_hand_look_checkpoints": [
+          3
+        ],
+        "recorded_random_outcomes": 1,
+        "sha256": "a9751e53120e54a05d8214cdb1e3fd7ce3322cbd3cfd648e83d774feced47a33"
+      },
+      "stifle-upkeep-Two.json": {
+        "checkpoints": 22,
+        "private_hand_look_checkpoints": [
+          3
+        ],
+        "recorded_random_outcomes": 1,
+        "sha256": "0ac4e2ac59f58fe42da2bad0c2ba6096fc4c338b3f5466be8f4c5db7d8be92fb"
+      },
+      "stolen-extra-turn-One.json": {
+        "checkpoints": 32,
+        "private_hand_look_checkpoints": [],
+        "recorded_random_outcomes": 0,
+        "sha256": "1d9d66a5752eba363ffeb4f531ea71714931b8a828aa957ff24a0b958d43ffb4"
+      },
+      "stolen-extra-turn-Two.json": {
+        "checkpoints": 32,
+        "private_hand_look_checkpoints": [],
+        "recorded_random_outcomes": 0,
+        "sha256": "8ec91e5dc529e14f9c3c26849ca2da929399885f0ba6fc83be8aeb54419ade8a"
+      }
+    },
+    "runner_cli": "ef49b2ecc5ea90a847cf32a5ba89c4be561a032556321cfca3ca7aa6132826e7",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "session_test_binary": {
+      "file": "mtg_runner-f73a2baf3c5a23d7",
+      "sha256": "f9a66622c35ee428e1a7fa8e52d0f393ce391b41066b7e93d6bbeb53e0c83817"
+    },
+    "strict_replays": 24,
+    "tests": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 694
+    },
+    "verified_checkpoints": 588,
+    "verified_observer_views": 1176
+  },
+  "tested_rust_revision": "57f606370eafec15382b8fb34e737d0e11894758",
+  "tested_rust_tree": "38af4f6a1451e790b04a8bf0dffa5d34630b6f2b"
+}

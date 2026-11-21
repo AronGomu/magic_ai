@@ -144,6 +144,9 @@ pub enum Instruction {
         player: Player,
         count: usize,
     },
+    LookAtRandomHandCard {
+        player: Player,
+    },
     /// One trigger at the first upkeep that actually begins in a later turn.
     NextTurnUpkeep {
         instructions: Vec<Instruction>,
@@ -373,6 +376,11 @@ pub enum ResolutionPrompt {
         player: Player,
         cards: Vec<PublicObject>,
     },
+    LookAtRandomHandCard {
+        actor: Player,
+        player: Player,
+        card: PublicObject,
+    },
     Surveil {
         actor: Player,
         cards: Vec<PublicObject>,
@@ -442,6 +450,7 @@ impl ResolutionPrompt {
             | Self::Attach { actor, .. }
             | Self::AttachCreatedToken { actor, .. } => *actor,
             Self::LookAtLibrary { actor, .. }
+            | Self::LookAtRandomHandCard { actor, .. }
             | Self::Surveil { actor, .. }
             | Self::PayMana { actor, .. }
             | Self::PayLife { actor, .. }
@@ -514,6 +523,10 @@ enum Pending {
     LookAtLibrary {
         player: Player,
         cards: Vec<ObjectId>,
+    },
+    LookAtRandomHandCard {
+        player: Player,
+        card: ObjectId,
     },
     PayMana {
         actor: Player,
@@ -816,6 +829,13 @@ impl<'a> Game<'a> {
                 player: *player,
                 cards: cards.iter().map(public).collect(),
             },
+            Pending::LookAtRandomHandCard { player, card } => {
+                ResolutionPrompt::LookAtRandomHandCard {
+                    actor,
+                    player: *player,
+                    card: public(card),
+                }
+            }
             Pending::PayMana { target, cost, .. } => ResolutionPrompt::PayMana {
                 actor,
                 target: *target,
@@ -1487,6 +1507,18 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
                     .collect();
                 (!cards.is_empty()).then_some(Pending::LookAtLibrary { player, cards })
             }
+            Some(Instruction::LookAtRandomHandCard { player }) => {
+                // The hand is in object-ID order. Empty and singleton hands need no random outcome.
+                let cards = hand(s, player);
+                let index = if cards.len() > 1 {
+                    choose_index(s.game_random.as_mut(), cards.len())?
+                } else {
+                    0
+                };
+                cards
+                    .get(index)
+                    .map(|&card| Pending::LookAtRandomHandCard { player, card })
+            }
             Some(Instruction::NextTurnUpkeep { instructions }) => {
                 let spell = s.resolving.as_ref().unwrap().spell.clone();
                 triggers::delay(s, &spell, instructions)?;
@@ -1859,7 +1891,10 @@ pub(super) fn choose(
                 card_copy::cast(defs, s, actor, *copy, cast)?;
             }
         }
-        (Pending::LookAtLibrary { .. }, ResolutionChoice::AcknowledgeLook) => {}
+        (
+            Pending::LookAtLibrary { .. } | Pending::LookAtRandomHandCard { .. },
+            ResolutionChoice::AcknowledgeLook,
+        ) => {}
         (
             Pending::PayMana { .. } | Pending::SiegeCast { .. },
             ResolutionChoice::TapMana { source, mana },
@@ -2038,15 +2073,18 @@ pub(super) fn shuffle_library(s: &mut Snapshot, actor: Player) -> Result<(), Err
 
 fn shuffle_cards(mut random: Option<&mut RandomTape>, cards: &mut [ObjectId]) -> Result<(), Error> {
     for i in (1..cards.len()).rev() {
-        let random = random
-            .as_deref_mut()
-            .ok_or_else(|| Error::Random("no tape supplied".into()))?;
-        let j = random
-            .choose((i + 1) as u64)
-            .map_err(|e| Error::Random(e.into()))? as usize;
+        let j = choose_index(random.as_deref_mut(), i + 1)?;
         cards.swap(i, j);
     }
     Ok(())
+}
+
+fn choose_index(random: Option<&mut RandomTape>, bound: usize) -> Result<usize, Error> {
+    let random = random.ok_or_else(|| Error::Random("no tape supplied".into()))?;
+    random
+        .choose(bound as u64)
+        .map(|index| index as usize)
+        .map_err(|e| Error::Random(e.into()))
 }
 
 #[cfg(test)]

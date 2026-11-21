@@ -3,6 +3,7 @@ use super::*;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ArtifactAbility {
     LookAndDelayedDraw { look: usize, draw: usize },
+    LookAtRandomHandCardAndDelayedDraw { draw: usize },
     ExileTargetGraveyard,
 }
 
@@ -10,6 +11,9 @@ impl ArtifactAbility {
     fn effect(&self) -> Effect {
         match *self {
             Self::LookAndDelayedDraw { look, draw } => Effect::LookAndDelayedDraw { look, draw },
+            Self::LookAtRandomHandCardAndDelayedDraw { draw } => {
+                Effect::LookAtRandomHandCardAndDelayedDraw { draw }
+            }
             Self::ExileTargetGraveyard => Effect::ExileTargetGraveyard,
         }
     }

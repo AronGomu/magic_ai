@@ -1,0 +1,11 @@
+{
+  "activator_hand": ["Mountain"],
+  "opponent_hand": ["Ponder", "Forest", "Swamp"],
+  "upkeep_draw": "Island",
+  "opponent_draw": "Plains",
+  "windows": [
+    {"name": "opponent", "target": "Opponent", "outcomes": [1]},
+    {"name": "self", "target": "Activator"},
+    {"name": "empty", "target": "Opponent", "empty_opponent": true}
+  ]
+}

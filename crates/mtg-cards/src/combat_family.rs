@@ -19,6 +19,16 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Urza's Bauble".into(),
+            Definition::Artifact {
+                mana_ability: None,
+                enter_triggers: vec![],
+                static_abilities: Default::default(),
+                cost: ManaCost::default(),
+                ability: Some(ArtifactAbility::LookAtRandomHandCardAndDelayedDraw { draw: 1 }),
+            },
+        );
+        defs.insert(
             "Unholy Heat".into(),
             Definition::Instant {
                 cost: ManaCost {

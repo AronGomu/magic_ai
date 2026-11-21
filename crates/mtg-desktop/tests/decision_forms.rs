@@ -549,6 +549,109 @@ fn artifact_form_submits_a_player_target_for_tormods_crypt() {
 }
 
 #[test]
+fn urzas_bauble_form_and_replay_show_the_look_only_to_its_actor() {
+    use mtg_desktop::replay::{Content, GamePrompt, Replay};
+    use mtg_replay::rules::{Expected, execute};
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    for actor in [Player::One, Player::Two] {
+        let other = actor.opponent();
+        let source = ObjectId(1);
+        let mut hand_sizes = [0; 2];
+        hand_sizes[other.index()] = 2;
+        let case = Case {
+            schema: 5,
+            flow: Flow::Turns,
+            name: "Urza's Bauble private form".into(),
+            source: Source {
+                engine: "project-original".into(),
+                revision: "Urza's Bauble form v1".into(),
+                file: file!().into(),
+                method: "urzas_bauble_form_and_replay_show_the_look_only_to_its_actor".into(),
+                license: "project".into(),
+            },
+            setup: Some(Setup {
+                active: actor,
+                life: [20; 2],
+                objects: [
+                    ("Urza's Bauble", actor, Zone::Battlefield),
+                    ("Ponder", other, Zone::Hand),
+                    ("Forest", other, Zone::Hand),
+                ]
+                .map(|(card, owner, zone)| SetupObject {
+                    card: card.into(),
+                    owner,
+                    zone,
+                })
+                .to_vec(),
+            }),
+            opening: None,
+            random_outcomes: vec![1],
+            decisions: [
+                (
+                    actor,
+                    Action::ActivateArtifact {
+                        source,
+                        target: other,
+                    },
+                ),
+                (actor, Action::Pass),
+                (other, Action::Pass),
+                (
+                    actor,
+                    Action::Resolve {
+                        choice: ResolutionChoice::AcknowledgeLook,
+                    },
+                ),
+            ]
+            .map(|(actor, action)| Decision { actor, action })
+            .to_vec(),
+            assertions: vec![Expected {
+                checkpoint: 4,
+                life: [20; 2],
+                stack_size: 0,
+                progress: Progress::Active,
+                step: Some(Step::PrecombatMain),
+                creatures: None,
+                hand_sizes: Some(hand_sizes),
+                library_sizes: Some([0; 2]),
+            }],
+        };
+        exercise_case(
+            &case.name,
+            &case,
+            &defs,
+            3,
+            |game, actor| Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap()),
+            |h| {
+                h.get_by_label("Forest");
+                assert!(h.query_by_label("Ponder").is_none());
+                assert!(h.query_all_by_role(Role::RadioButton).next().is_none());
+                click(h, Role::Button, "Confirm choice");
+            },
+            false,
+        );
+        let record = execute(&case, &defs).unwrap();
+        let mut replay = Replay::game(record, &defs).unwrap();
+        replay.seek_game(1, 3).unwrap();
+        replay.set_perspective(actor);
+        let Content::Game(frame) = replay.frame().content else {
+            panic!("expected game frame")
+        };
+        assert!(matches!(frame.prompt, Some(GamePrompt::Resolution(
+            ResolutionPrompt::LookAtRandomHandCard { card, .. }
+        )) if card.card == "Forest"));
+        replay.set_perspective(other);
+        let Content::Game(frame) = replay.frame().content else {
+            panic!("expected game frame")
+        };
+        assert_eq!(frame.decision_actor, Some(actor));
+        assert!(frame.prompt.is_none());
+        assert!(frame.next_decision.unwrap().action.is_none());
+    }
+}
+
+#[test]
 fn channel_forms_announce_payment_and_keep_search_opt_in_separate() {
     use Player::{One as A, Two as B};
     use Zone::{Battlefield, Hand, Library};

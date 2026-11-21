@@ -55,6 +55,10 @@ The controlled registry includes Grafdigger's Cage with shared casting and
 battlefield entry restrictions. Its prepared Session and pinned native
 results are recorded in the [Cage validation receipt](../../docs/coverage/c03/grafdiggers-cage/REPORT.md).
 
+Urza's Bauble now has a controlled definition with private random hand
+looks and next-turn upkeep draws. The paired-seat replay and native
+information differences are recorded in the [Urza's Bauble validation receipt](../../docs/coverage/c03/urzas-bauble/REPORT.md).
+
 <!-- C03 generated dependencies: begin -->
 ## C03 discovered release prerequisites
 

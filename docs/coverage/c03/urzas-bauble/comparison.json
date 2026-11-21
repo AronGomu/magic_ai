@@ -1,0 +1,376 @@
+{
+  "empty-One": {
+    "delivery": {
+      "forge": {
+        "Activator": [],
+        "Opponent": []
+      },
+      "rust": {
+        "Activator": [],
+        "Opponent": []
+      },
+      "xmage": {
+        "Activator": [],
+        "Opponent": []
+      }
+    },
+    "delivery_differences": [],
+    "matched_checkpoints": {
+      "activation": {
+        "hand_sizes": [
+          1,
+          0
+        ],
+        "mana_paid": 0,
+        "source_zone": "Graveyard",
+        "target": "Opponent"
+      },
+      "after_look": {
+        "hand_sizes": [
+          1,
+          0
+        ]
+      },
+      "legal_targets": [
+        "Activator",
+        "Opponent"
+      ],
+      "next_upkeep_stack": 0,
+      "upkeep": {
+        "active": "Opponent",
+        "controller": "Activator",
+        "drawn": "Island",
+        "hand_sizes_after": [
+          2,
+          0
+        ],
+        "hand_sizes_before": [
+          1,
+          0
+        ],
+        "turn": 2
+      }
+    },
+    "xmage_owner_notifications": []
+  },
+  "empty-Two": {
+    "delivery": {
+      "forge": {
+        "Activator": [],
+        "Opponent": []
+      },
+      "rust": {
+        "Activator": [],
+        "Opponent": []
+      },
+      "xmage": {
+        "Activator": [],
+        "Opponent": []
+      }
+    },
+    "delivery_differences": [],
+    "matched_checkpoints": {
+      "activation": {
+        "hand_sizes": [
+          1,
+          0
+        ],
+        "mana_paid": 0,
+        "source_zone": "Graveyard",
+        "target": "Opponent"
+      },
+      "after_look": {
+        "hand_sizes": [
+          1,
+          0
+        ]
+      },
+      "legal_targets": [
+        "Activator",
+        "Opponent"
+      ],
+      "next_upkeep_stack": 0,
+      "upkeep": {
+        "active": "Opponent",
+        "controller": "Activator",
+        "drawn": "Island",
+        "hand_sizes_after": [
+          2,
+          0
+        ],
+        "hand_sizes_before": [
+          1,
+          0
+        ],
+        "turn": 2
+      }
+    },
+    "xmage_owner_notifications": []
+  },
+  "opponent-One": {
+    "delivery": {
+      "forge": {
+        "Activator": [
+          "Swamp"
+        ],
+        "Opponent": [
+          "Swamp"
+        ]
+      },
+      "rust": {
+        "Activator": [
+          "Forest"
+        ],
+        "Opponent": []
+      },
+      "xmage": {
+        "Activator": [
+          "Forest"
+        ],
+        "Opponent": []
+      }
+    },
+    "delivery_differences": [
+      "Forge also sends the looked-at card to the nonactivating seat",
+      "XMage privately tells the targeted opponent which card was seen"
+    ],
+    "matched_checkpoints": {
+      "activation": {
+        "hand_sizes": [
+          1,
+          3
+        ],
+        "mana_paid": 0,
+        "source_zone": "Graveyard",
+        "target": "Opponent"
+      },
+      "after_look": {
+        "hand_sizes": [
+          1,
+          3
+        ]
+      },
+      "legal_targets": [
+        "Activator",
+        "Opponent"
+      ],
+      "next_upkeep_stack": 0,
+      "upkeep": {
+        "active": "Opponent",
+        "controller": "Activator",
+        "drawn": "Island",
+        "hand_sizes_after": [
+          2,
+          3
+        ],
+        "hand_sizes_before": [
+          1,
+          3
+        ],
+        "turn": 2
+      }
+    },
+    "xmage_owner_notifications": [
+      "Opponent"
+    ]
+  },
+  "opponent-Two": {
+    "delivery": {
+      "forge": {
+        "Activator": [
+          "Forest"
+        ],
+        "Opponent": [
+          "Forest"
+        ]
+      },
+      "rust": {
+        "Activator": [
+          "Forest"
+        ],
+        "Opponent": []
+      },
+      "xmage": {
+        "Activator": [
+          "Swamp"
+        ],
+        "Opponent": []
+      }
+    },
+    "delivery_differences": [
+      "Forge also sends the looked-at card to the nonactivating seat",
+      "XMage privately tells the targeted opponent which card was seen"
+    ],
+    "matched_checkpoints": {
+      "activation": {
+        "hand_sizes": [
+          1,
+          3
+        ],
+        "mana_paid": 0,
+        "source_zone": "Graveyard",
+        "target": "Opponent"
+      },
+      "after_look": {
+        "hand_sizes": [
+          1,
+          3
+        ]
+      },
+      "legal_targets": [
+        "Activator",
+        "Opponent"
+      ],
+      "next_upkeep_stack": 0,
+      "upkeep": {
+        "active": "Opponent",
+        "controller": "Activator",
+        "drawn": "Island",
+        "hand_sizes_after": [
+          2,
+          3
+        ],
+        "hand_sizes_before": [
+          1,
+          3
+        ],
+        "turn": 2
+      }
+    },
+    "xmage_owner_notifications": [
+      "Opponent"
+    ]
+  },
+  "self-One": {
+    "delivery": {
+      "forge": {
+        "Activator": [
+          "Mountain"
+        ],
+        "Opponent": [
+          "Mountain"
+        ]
+      },
+      "rust": {
+        "Activator": [
+          "Mountain"
+        ],
+        "Opponent": []
+      },
+      "xmage": {
+        "Activator": [
+          "Mountain"
+        ],
+        "Opponent": []
+      }
+    },
+    "delivery_differences": [
+      "Forge also sends the looked-at card to the nonactivating seat"
+    ],
+    "matched_checkpoints": {
+      "activation": {
+        "hand_sizes": [
+          1,
+          3
+        ],
+        "mana_paid": 0,
+        "source_zone": "Graveyard",
+        "target": "Activator"
+      },
+      "after_look": {
+        "hand_sizes": [
+          1,
+          3
+        ]
+      },
+      "legal_targets": [
+        "Activator",
+        "Opponent"
+      ],
+      "next_upkeep_stack": 0,
+      "upkeep": {
+        "active": "Opponent",
+        "controller": "Activator",
+        "drawn": "Island",
+        "hand_sizes_after": [
+          2,
+          3
+        ],
+        "hand_sizes_before": [
+          1,
+          3
+        ],
+        "turn": 2
+      }
+    },
+    "xmage_owner_notifications": [
+      "Activator"
+    ]
+  },
+  "self-Two": {
+    "delivery": {
+      "forge": {
+        "Activator": [
+          "Mountain"
+        ],
+        "Opponent": [
+          "Mountain"
+        ]
+      },
+      "rust": {
+        "Activator": [
+          "Mountain"
+        ],
+        "Opponent": []
+      },
+      "xmage": {
+        "Activator": [
+          "Mountain"
+        ],
+        "Opponent": []
+      }
+    },
+    "delivery_differences": [
+      "Forge also sends the looked-at card to the nonactivating seat"
+    ],
+    "matched_checkpoints": {
+      "activation": {
+        "hand_sizes": [
+          1,
+          3
+        ],
+        "mana_paid": 0,
+        "source_zone": "Graveyard",
+        "target": "Activator"
+      },
+      "after_look": {
+        "hand_sizes": [
+          1,
+          3
+        ]
+      },
+      "legal_targets": [
+        "Activator",
+        "Opponent"
+      ],
+      "next_upkeep_stack": 0,
+      "upkeep": {
+        "active": "Opponent",
+        "controller": "Activator",
+        "drawn": "Island",
+        "hand_sizes_after": [
+          2,
+          3
+        ],
+        "hand_sizes_before": [
+          1,
+          3
+        ],
+        "turn": 2
+      }
+    },
+    "xmage_owner_notifications": [
+      "Activator"
+    ]
+  }
+}
