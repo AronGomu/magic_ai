@@ -1,3 +1,6 @@
+#[path = "common/historical_catalogue.rs"]
+mod historical_catalogue;
+
 use mtg_core::game::*;
 #[path = "common/devour.rs"]
 mod scenarios;
@@ -129,10 +132,7 @@ fn policy_declines_devour_with_public_prompt_and_bounded_work() {
 
 #[test]
 fn devour_catalogue_delta_preserves_all_previous_definitions() {
-    let mut defs = mtg_cards::turn_scenario_definitions();
-    defs.remove("Boseiju, Who Endures").unwrap();
-    // Exclude the later Veil registration from this frozen historical projection.
-    defs.remove("Veil of Summer").unwrap();
+    let mut defs = historical_catalogue::before_veil_and_later_registrations();
     assert_eq!(defs.death_watchers("Zulaport Cutthroat").len(), 1);
     defs.remove("Zulaport Cutthroat").unwrap();
     defs.remove("Gluttonous Slime").unwrap();

@@ -1,4 +1,7 @@
 //! Real-card acceptance for death events and bounded, replacement-aware milling.
+#[path = "common/historical_catalogue.rs"]
+mod historical_catalogue;
+
 use Player::{One as A, Two as B};
 use mtg_core::{ObjectId, Player, Zone, game::*};
 const SUPPLIER: &str = "Stitcher's Supplier";
@@ -7,10 +10,7 @@ mod scenarios;
 
 #[test]
 fn supplier_catalogue_delta_preserves_all_prior_definitions() {
-    let mut defs = mtg_cards::turn_scenario_definitions();
-    defs.remove("Boseiju, Who Endures").unwrap();
-    // Exclude the later Veil registration from this frozen historical projection.
-    defs.remove("Veil of Summer").unwrap();
+    let mut defs = historical_catalogue::before_veil_and_later_registrations();
     // Remove the later devour catalogue additions before the historical hash.
     defs.remove("Zulaport Cutthroat").unwrap();
     defs.remove("Gluttonous Slime").unwrap();

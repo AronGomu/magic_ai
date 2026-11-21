@@ -1,3 +1,6 @@
+#[path = "common/historical_catalogue.rs"]
+mod historical_catalogue;
+
 use Player::{One as A, Two as B};
 use mtg_core::{ObjectId, Player, Zone, game::*};
 const MONS: &str = "Pashalik Mons";
@@ -114,10 +117,7 @@ fn self_and_token_sacrifice_stack_death_damage_before_independent_token_creation
 
 #[test]
 fn pashalik_catalogue_addition_preserves_prior_content() {
-    let mut defs = mtg_cards::turn_scenario_definitions();
-    defs.remove("Boseiju, Who Endures").unwrap();
-    // Exclude the later Veil registration from this frozen historical projection.
-    defs.remove("Veil of Summer").unwrap();
+    let mut defs = historical_catalogue::before_veil_and_later_registrations();
     // Remove the later devour catalogue additions before the historical hash.
     defs.remove("Zulaport Cutthroat").unwrap();
     defs.remove("Gluttonous Slime").unwrap();

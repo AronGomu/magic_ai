@@ -1,3 +1,6 @@
+#[path = "common/historical_catalogue.rs"]
+mod historical_catalogue;
+
 use mtg_core::{PlayerCounterKind::Rad, game::*};
 #[path = "common/radiation.rs"]
 mod scenarios;
@@ -46,10 +49,7 @@ fn radiation_cases_replay_and_reject_public_counter_and_source_less_trigger_tamp
 
 #[test]
 fn radiation_metadata_is_the_only_catalogue_delta() {
-    let mut defs = mtg_cards::turn_scenario_definitions();
-    defs.remove("Boseiju, Who Endures").unwrap();
-    // Exclude the later Veil registration from this frozen historical projection.
-    defs.remove("Veil of Summer").unwrap();
+    let mut defs = historical_catalogue::before_veil_and_later_registrations();
     // Remove the later devour catalogue additions before the historical hash.
     defs.remove("Zulaport Cutthroat").unwrap();
     defs.remove("Gluttonous Slime").unwrap();
