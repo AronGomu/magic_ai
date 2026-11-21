@@ -193,7 +193,7 @@ public class MagicAiSubmergeTest extends CardTestPlayerBase {
             result.add("cast", cast);
         } else if (flag("bolt_response") && !result.has("after_response")
                 && game.getState().getZone(targetId) == Zone.GRAVEYARD) {
-            result.add("after_response", board(game, caster, opponent));
+            result.add("after_response", board(game));
         }
     }
 
