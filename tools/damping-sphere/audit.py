@@ -55,16 +55,21 @@ def audit():
     after = set(definitions.values()) & selected
     before = after - {IDENTITY}
     gaps = [Counter(), Counter()]
-    affected = {}
+    affected = set()
+    completed = {}
     for key, variant in pool['variants'].items():
         ids = set(variant['main']) | set(variant['sideboard'])
         missing_before, missing_after = ids - before, ids - after
         gaps[0][len(missing_before)] += 1
         gaps[1][len(missing_after)] += 1
         if IDENTITY in ids:
+            affected.add(key)
             status = admission[key]
             assert status['scope_accepted'] and not status['play_accepted']
-            affected[key] = {
+            if missing_after:
+                continue
+            assert missing_before == {IDENTITY}
+            completed[key] = {
                 'archetypes': sorted(name for name, deck in backlog['decks'].items()
                                      if key in deck['variants']),
                 'copies': {zone: variant[zone].get(IDENTITY, 0) for zone in ('main', 'sideboard')},
@@ -73,7 +78,7 @@ def audit():
                 'play_accepted': status['play_accepted'],
             }
     assert sorted(affected) == identity['source_list_usage']
-    assert sum(not row['missing_after'] for row in affected.values()) == 2
+    assert len(completed) == 2
     return {
         'base_commit': BASE,
         'oracle_id': IDENTITY,
@@ -88,7 +93,8 @@ def audit():
         'frozen_variants': len(pool['variants']),
         'definition_complete_variants_before_after': [counts[0] for counts in gaps],
         'variant_counts_by_missing_identities_before_after': gaps,
-        'affected_variants': affected,
+        'affected_variant_count': len(affected),
+        'completed_variants': completed,
         'qualification_granted': False,
     }
 
