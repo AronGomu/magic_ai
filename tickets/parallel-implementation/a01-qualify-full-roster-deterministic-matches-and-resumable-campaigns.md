@@ -27,6 +27,10 @@ The [CARD11 Adventure comparison](../../docs/coverage/q02/card11-adventure/REPOR
 adds evidence for one upstream interaction in both Session seat orders.
 Roster and campaign acceptance remain open.
 
+Red Elemental Blast supplies the last registry definition for one frozen
+Izzet Delver variant with a sideboard copy.
+[Red Elemental Blast validation receipt](../../docs/coverage/c03/red-elemental-blast/REPORT.md)
+
 ## Registry coverage checkpoint
 
 A source audit at `c85608c2` found definitions for 75 of the 745 frozen

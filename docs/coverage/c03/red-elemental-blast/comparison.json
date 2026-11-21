@@ -1,0 +1,311 @@
+{
+  "cases": {
+    "counter-blue-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-blue-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-loses-blue-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-loses-blue-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-no-blue-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-no-blue-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-own-blue-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-own-blue-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-with-painter-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "counter-with-painter-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-blue-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-blue-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-loses-blue-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-loses-blue-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-no-blue-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-no-blue-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-own-blue-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-own-blue-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-target-leaves-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-target-leaves-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-with-painter-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "destroy-with-painter-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "pyro-counter-loses-blue-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "pyro-counter-loses-blue-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "pyro-counter-nonblue-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "pyro-counter-nonblue-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "pyro-destroy-loses-blue-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "pyro-destroy-loses-blue-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "pyro-destroy-nonblue-One": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    },
+    "pyro-destroy-nonblue-Two": {
+      "forge": {
+        "differences": {},
+        "status": "match"
+      },
+      "xmage": {
+        "differences": {},
+        "status": "match"
+      }
+    }
+  },
+  "matches": 60,
+  "total": 60,
+  "unexpected_files": {
+    "forge": [],
+    "rust": [],
+    "xmage": []
+  }
+}
