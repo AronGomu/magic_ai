@@ -679,7 +679,7 @@ impl Form {
                 };
                 let label = format!("{} (#{}){kind}", candidate.card, id.0);
                 if ui
-                    .push_id(("delve", id), |ui| {
+                    .push_id(("delve", id.0), |ui| {
                         ui.add_enabled(enabled, egui::Checkbox::new(&mut checked, label))
                     })
                     .inner
