@@ -346,6 +346,12 @@ pub enum Definition {
         loyalty: u16,
         subtype: String,
     },
+    /// A noncastable creature face of a physical transforming card.
+    CreatureBackFace {
+        front_face: String,
+        stats: Stats,
+        keywords: BTreeSet<Keyword>,
+    },
     /// An untyped battle (not a substitute for a Siege card).
     NonSiegeBattle {
         cost: ManaCost,
@@ -1193,9 +1199,9 @@ pub struct Game<'a> {
 impl<'a> Game<'a> {
     pub fn new(definitions: &'a Definitions, setup: &Setup) -> Result<Self, Error> {
         siege::validate_definitions(definitions)?;
-        if let Some(card) = definitions.invalid_planeswalker_back_face() {
+        if let Some(card) = definitions.invalid_linked_back_face() {
             return Err(Error::Unsupported(format!(
-                "invalid planeswalker back face: {card}"
+                "invalid linked back face: {card}"
             )));
         }
         if let Some(card) = definitions.invalid_adventure() {
@@ -1219,7 +1225,7 @@ impl<'a> Game<'a> {
             }
             if matches!(
                 definitions[&entry.card],
-                Definition::PlaneswalkerBackFace { .. }
+                Definition::PlaneswalkerBackFace { .. } | Definition::CreatureBackFace { .. }
             ) {
                 return Err(Error::Unsupported(
                     "setup requires the physical front face".into(),

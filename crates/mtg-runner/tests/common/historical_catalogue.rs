@@ -5,6 +5,8 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Clue Token",
         "Boseiju, Who Endures",
         "Blue Elemental Blast",
+        "Delver of Secrets",
+        "Insectile Aberration",
         "Tormod's Crypt",
         "Veil of Summer",
         "Disenchant",

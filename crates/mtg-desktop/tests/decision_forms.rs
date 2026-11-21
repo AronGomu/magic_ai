@@ -52,6 +52,9 @@ fn exercise_case(
         Flow::Turns => {
             Game::with_turns_and_random(defs, case.setup.as_ref().unwrap(), &case.random_outcomes)
         }
+        Flow::BeginningTurns => {
+            Game::with_beginning_turns(defs, case.setup.as_ref().unwrap(), &case.random_outcomes)
+        }
         Flow::Opening => Game::start(defs, case.opening.as_ref().unwrap()),
         _ => unreachable!(),
     }
@@ -122,6 +125,56 @@ fn exercise_case(
 fn click(h: &mut Harness<'_, FormState>, role: Role, label: &str) {
     h.get_by_role_and_label(role, label).click_accesskit();
     h.run();
+}
+
+#[test]
+fn delver_form_submits_reveal_or_decline_in_both_seats() {
+    let defs = mtg_cards::turn_scenario_definitions();
+    let base: Case =
+        serde_json::from_str(include_str!("../../../fixtures/delver/replay.json")).unwrap();
+    for seat in [Player::One, Player::Two] {
+        for (card, reveal, label) in [
+            ("Preordain", true, "Reveal and transform"),
+            ("Preordain", false, "Keep private"),
+            ("Island", true, "Reveal card"),
+            ("Island", false, "Keep private"),
+        ] {
+            let mut case = base.clone();
+            let setup = case.setup.as_mut().unwrap();
+            setup.active = seat;
+            for object in &mut setup.objects {
+                object.owner = seat;
+            }
+            setup.objects[1].card = card.into();
+            if seat == Player::Two {
+                for decision in &mut case.decisions {
+                    decision.actor = decision.actor.opponent();
+                }
+            }
+            case.decisions[3].action = Action::Resolve {
+                choice: ResolutionChoice::RevealTop { reveal },
+            };
+            exercise_case(
+                "Delver upkeep",
+                &case,
+                &defs,
+                3,
+                |game, actor| {
+                    assert_eq!(
+                        game.resolution_prompt(actor.opponent()),
+                        Err(Error::Priority)
+                    );
+                    Prompt::Resolution(game.resolution_prompt(actor).unwrap().unwrap())
+                },
+                |h| {
+                    h.get_by_label(card);
+                    assert!(h.query_by_label("Forest").is_none());
+                    click(h, Role::Button, label);
+                },
+                true,
+            );
+        }
+    }
 }
 
 #[test]

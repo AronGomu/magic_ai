@@ -366,9 +366,7 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
             if def.has_flash() {
                 abilities.insert("Flash".into());
             }
-            if let Definition::Creature { keywords, .. }
-            | Definition::TokenCreature { keywords, .. } = def
-            {
+            if let Some(keywords) = def.printed_creature_keywords() {
                 abilities.extend(keywords.iter().map(|k| format!("{k:?}")));
             }
             let mut subtypes = defs.creature_subtypes(faces.effective);
@@ -429,37 +427,32 @@ fn base(defs: &Definitions, state: &State) -> BTreeMap<ObjectId, Characteristics
                     subtypes,
                     colors: faces.copiable_colors(defs),
                     abilities,
-                    stats: match def {
-                        Definition::Creature { stats, .. }
-                        | Definition::TokenCreature { stats, .. }
-                        | Definition::CreatureFixture { stats } => Some(match stats {
-                            Stats::Fixed { power, toughness } => {
-                                (i32::from(*power), i32::from(*toughness))
-                            }
-                            Stats::GraveyardCardTypes {
-                                power_offset,
-                                toughness_offset,
-                            } => {
-                                let n = state
-                                    .objects
-                                    .values()
-                                    .filter(|o| {
-                                        o.zone == Zone::Graveyard
-                                            && !o.token
-                                            && !o.spell_copy
-                                            && !o.card_copy
-                                    })
-                                    .flat_map(|o| state.faces(o).definition(defs).card_types())
-                                    .collect::<BTreeSet<_>>()
-                                    .len() as i32;
-                                (
-                                    n + i32::from(*power_offset),
-                                    n + i32::from(*toughness_offset),
-                                )
-                            }
-                        }),
-                        _ => None,
-                    },
+                    stats: def.printed_creature_stats().map(|stats| match stats {
+                        Stats::Fixed { power, toughness } => {
+                            (i32::from(*power), i32::from(*toughness))
+                        }
+                        Stats::GraveyardCardTypes {
+                            power_offset,
+                            toughness_offset,
+                        } => {
+                            let n = state
+                                .objects
+                                .values()
+                                .filter(|o| {
+                                    o.zone == Zone::Graveyard
+                                        && !o.token
+                                        && !o.spell_copy
+                                        && !o.card_copy
+                                })
+                                .flat_map(|o| state.faces(o).definition(defs).card_types())
+                                .collect::<BTreeSet<_>>()
+                                .len() as i32;
+                            (
+                                n + i32::from(*power_offset),
+                                n + i32::from(*toughness_offset),
+                            )
+                        }
+                    }),
                 },
             )
         })
@@ -563,13 +556,7 @@ pub(super) fn evaluate_state(
     for object in state.objects.values() {
         let id = object.id;
         let def = state.faces(object).definition(defs);
-        let stats = match def {
-            Definition::Creature { stats, .. }
-            | Definition::TokenCreature { stats, .. }
-            | Definition::CreatureFixture { stats } => Some(stats),
-            _ => None,
-        };
-        if let Some(stats) = stats {
+        if let Some(stats) = def.printed_creature_stats() {
             base.get_mut(&id).unwrap().stats = Some(match stats {
                 Stats::Fixed { power, toughness } => (i32::from(*power), i32::from(*toughness)),
                 Stats::GraveyardCardTypes {

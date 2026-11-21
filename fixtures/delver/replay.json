@@ -1,0 +1,31 @@
+{
+  "schema": 5,
+  "flow": "BeginningTurns",
+  "name": "Delver's first upkeep",
+  "source": {
+    "engine": "project-original",
+    "revision": "C03 Delver windows v1",
+    "file": "fixtures/delver/replay.json",
+    "method": "private look followed by public reveal",
+    "license": "project"
+  },
+  "setup": {
+    "active": "One",
+    "life": [20, 20],
+    "objects": [
+      {"card": "Delver of Secrets", "owner": "One", "zone": "Battlefield"},
+      {"card": "Preordain", "owner": "One", "zone": "Library"},
+      {"card": "Forest", "owner": "One", "zone": "Library"}
+    ]
+  },
+  "decisions": [
+    {"actor": "One", "action": {"OrderTriggers": {"abilities": [4]}}},
+    {"actor": "One", "action": "Pass"},
+    {"actor": "Two", "action": "Pass"},
+    {"actor": "One", "action": {"Resolve": {"choice": {"RevealTop": {"reveal": true}}}}}
+  ],
+  "assertions": [
+    {"checkpoint": 1, "life": [20, 20], "stack_size": 1, "progress": "Active", "step": "Upkeep"},
+    {"checkpoint": 4, "life": [20, 20], "stack_size": 0, "progress": "Active", "step": "Upkeep"}
+  ]
+}

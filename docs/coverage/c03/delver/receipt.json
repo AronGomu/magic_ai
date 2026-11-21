@@ -1,0 +1,299 @@
+{
+  "base_commit": "fc924b775c51aa52a930e2da662a23479f3c4bec",
+  "comparison": {
+    "exact": 28,
+    "unresolved": [],
+    "windows": 14
+  },
+  "evidence_sha256": {
+    "comparison.json": "4ebcd911b2887a2193707256262b0cec3e843f3119946a39acc4f75bc2bd938f",
+    "identity-a01.json": "69ad38d28262569ce01378ef472cf607f2008483a730b202f43b829d64f36708",
+    "raw.tar.gz": "06636aa5d97d6db54653b4e2bcd881df7855300e31dbebb79b89016b60022e1c"
+  },
+  "execution": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "desktop_surface": "In-memory egui/AccessKit harness with application-local clicks. The replay diagnostic uses the CLI.",
+    "display_environment_removed": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "headless": true,
+    "native_surface": "Headless JVMs with isolated Java homes, Maven cache copies and scratch source trees.",
+    "policy": "docs/TEST_FOCUS_POLICY.md",
+    "replay_engine_source_hash": "584d0c21798f0aed8526d2dfb9162a5ef73b5f92276a056efba3623d5a0af27c",
+    "replay_schema": 60,
+    "rustc": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.3"
+    ],
+    "serialization": "flock via magic-ai-serial-build.lock in the Git common directory"
+  },
+  "first_attempts": [
+    "Rust compile errors from a missed renamed validator and test enum/argument mistakes.",
+    "An early privacy assertion searched the full fixture frame, including its unrelated deck metadata.",
+    "The initial first-upkeep fixture change altered an existing ordering contract. The fixture now submits the existing ordering decision.",
+    "Early combat harness runs omitted one or both required damage assignments.",
+    "The first native adapters used API names or Java syntax unavailable at their pinned revisions.",
+    "The first S02 verification command omitted its required frozen directory argument.",
+    "The existing bounce/Flow State integration used a duplicate Delver fixture. The final suite uses the registry definition and matches its native projections."
+  ],
+  "frozen_checks": {
+    "c03-final": {
+      "exit": 0,
+      "log_sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+    },
+    "freeze-final": {
+      "exit": 0,
+      "log_sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+    },
+    "frozen-diff": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "generated-a01": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "python": {
+      "exit": 0,
+      "log_sha256": "bbbac345fefd9cbc816d4b6e07417bdc4d150862eede3708dc86d545bd263be8"
+    }
+  },
+  "historical_gap_audits": [
+    "4845845bec9a74eeeaf5d5e2490a62081a020642cd39eea6290901aa981afe4c  artifacts/a01-registry-gap-0vPRbn/gaps.json",
+    "11a95fedb1ad389b17b0bd915fc210f6b7003cc1448f64ee5dcd7479c952e855  artifacts/a01-registry-current-iP65lO/gaps.json"
+  ],
+  "integration_commit": "2f44734dc9c15163ef181fe5f4ca83607c3214af",
+  "integration_only_paths": [
+    "crates/mtg-runner/tests/bounce_and_flow.rs"
+  ],
+  "integration_tree": "d0bc4f3d351651e573aa876cf4262565cfc5f7e8",
+  "native": {
+    "forge": {
+      "adapter_sha256": "56d755bea805c6d25267bf630b807741468df0aec2c7030f37daa48b9980f569",
+      "compiled_classes_sha256": "002fe505568dc46b59c9d6438dfc2efd7ef34ab2968c3246c5f1e07d915f10b1",
+      "exit": 0,
+      "java_version_sha256": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+      "maven_log_sha256": "79f1d39f912f51e414c3d46d749d70f324addcc3cee01a8e2de9310b0d0bcfb0",
+      "maven_version_sha256": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+      "original_inventory_sha256": "08baa7201eb18d7292819fd89727467c4089b6a9097837dd2f93490ac4873851",
+      "pinned_sources_sha256": {
+        "forge-game/src/main/java/forge/game/ability/effects/PeekAndRevealEffect.java": "6bf561f421633c2d76b662e3d55d5f7aa3d05225098591656f5df0f5ae694ea0",
+        "forge-game/src/main/java/forge/game/ability/effects/SetStateEffect.java": "29d426ecb00c79723efebd3436008f16beb7b163868c59593de98de84d50ccb0",
+        "forge-gui-desktop/src/test/java/forge/ai/StickerApplyTest.java": "538f8ec482c07c81eb47eeec02e23a854286000a6b4ce6afbb1fc470d5f4b380",
+        "forge-gui/res/cardsfolder/d/delver_of_secrets_insectile_aberration.txt": "f2b6dee32bcf9b9864b99856ec92a224992b746464bbbfb40e69dbd6567ac753"
+      },
+      "projection_count": 14,
+      "reports": {
+        "TEST-TestSuite.xml": {
+          "errors": 0,
+          "failures": 0,
+          "sha256": "8a103b4c92f9471abea1ef1848774396c5bf2caeff2481f5c6bdb948fb3ee6d5",
+          "skipped": 0,
+          "tests": 15
+        }
+      },
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "selectors": "MagicAiDelverTest,StickerApplyTest#testNameStickerFollowsTransformAndFaceDown",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78"
+    },
+    "xmage": {
+      "adapter_sha256": "224d8bd9bac83b9f01d2dced477f54f202d2899eebecc29bb82a9cd8d5a3a543",
+      "compiled_classes_sha256": "e51fe2cd6f33db573b01c447fa60fecedc6c5647f244fd2253e1e682343c9971",
+      "exit": 0,
+      "java_version_sha256": "f0dac3382d0120e4f4e3463bada25a7c4a3469444b58bbc315c3bf7ee4187ba7",
+      "maven_log_sha256": "e272fb952da91ed6fe26b74ab5ea31d461c145d74656ec263d9ca74a9cfb0d0b",
+      "maven_version_sha256": "dd3774608718bfb49676ea3e251d1642b8c0b7affe5d0d6f3f41f483fdbe101a",
+      "original_inventory_sha256": "23e76348ed72f0451e1384d66507e27b083e961051ca0ccb362a6ad9e8769f68",
+      "pinned_sources_sha256": {
+        "Mage.Sets/src/mage/cards/d/DelverOfSecrets.java": "bbc458f30793cc0f4b06e690284a2f2e3318a83ca1592d8b0bdaf1e8815fd0c0",
+        "Mage.Tests/src/test/java/org/mage/test/cards/abilities/keywords/TransformTest.java": "a141c42f1c633e826da938efab634841bfe2b6e900eb52208b77daeab252cae9",
+        "Mage.Tests/src/test/java/org/mage/test/cards/single/soi/NightSideCMCTest.java": "04a6154914566df57ef5657a704d45da19ab78227bce3407350cf87553daa361",
+        "Mage/src/main/java/mage/players/PlayerImpl.java": "b55972f2c7ff3caf033c662c36d1d61b0b4060af94e1c6c80ee6118403628286"
+      },
+      "projection_count": 14,
+      "reports": {
+        "TEST-org.mage.test.cards.abilities.keywords.TransformTest.xml": {
+          "errors": 0,
+          "failures": 0,
+          "sha256": "cc972aa1ef4e3f7dd933fbfb29cf91cb677b1974eb1ae4212bf1ff42ea34e408",
+          "skipped": 0,
+          "tests": 1
+        },
+        "TEST-org.mage.test.cards.single.soi.NightSideCMCTest.xml": {
+          "errors": 0,
+          "failures": 0,
+          "sha256": "aa3be592be6d576b4f1cf3968828eea9d6baa2dcf8c3946f91fc867b3bbc0844",
+          "skipped": 0,
+          "tests": 2
+        },
+        "TEST-org.mage.test.magicai.MagicAiDelverTest.xml": {
+          "errors": 0,
+          "failures": 0,
+          "sha256": "9f37c7f612686bd2e838028946f891da15ac0b1e0a9effdd942c5c5c95dbe82f",
+          "skipped": 0,
+          "tests": 14
+        }
+      },
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "selectors": "MagicAiDelverTest,NightSideCMCTest,TransformTest#testMoonmistDelver",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d"
+    }
+  },
+  "open_gates": [
+    "Independent whole-card review and outstanding upstream cross-card dispositions",
+    "Production deck admission and live desktop acceptance",
+    "A01 full-roster paired match, sideboarding, worker-count and resume equivalence"
+  ],
+  "qualification_granted": false,
+  "regressions": {
+    "clippy-final": {
+      "command": "cargo clippy --locked --offline -j 2 --workspace --all-targets --features mtg-desktop/gui-tests -- -D warnings",
+      "exit": 0,
+      "log_sha256": "60752725ea6f194f20ebc7150276eef9d351f09c52a8c6e784e05f6a10ca45df"
+    },
+    "desktop": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "5919912415e73bb49d798a8a086146e8a5ca7aa227170905dbda924919ab34e8",
+      "passed": 34
+    },
+    "engine": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-core -p mtg-cards -p mtg-policy -p mtg-replay",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "531ac31756ab3f25ae85a7756f60fe36f89935868fd1ddfb908600bc3f72fee8",
+      "passed": 621
+    },
+    "fmt-final": {
+      "command": "cargo fmt --all --check",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runner": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "ddbac628395bf094705d3d330407508a94f5ce5e063f53cec010fa031cf6efc0",
+      "passed": 113
+    },
+    "runner-integration-final": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --test bounce_and_flow --test bauble_schedule --test m08_turn_schedule --test decision_contract --test supplier",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "6d66eb9586359981e7d21e4a2d3ab478160ea5fcb2c9d41b08763123de6e5148",
+      "passed": 17
+    },
+    "runner-repeat": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib delver",
+      "exit": 0,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "dccf5e4b569a9bd9891e7ad3678a3c769ba0ae35add76faa4aa01d8d592508c5",
+      "passed": 3
+    }
+  },
+  "repetition": {
+    "projections": {
+      "byte_identical": true,
+      "count": 14,
+      "exit": 0
+    },
+    "recordings": {
+      "byte_identical": true,
+      "count": 22,
+      "exit": 0
+    }
+  },
+  "rust_projections_sha256": {
+    "empty-One.json": "3989e5a4e3021c6fc372409a8a559d867c5f516bcabe9951669d90e88be5d9a2",
+    "empty-Two.json": "3989e5a4e3021c6fc372409a8a559d867c5f516bcabe9951669d90e88be5d9a2",
+    "instant-decline-One.json": "43c6fa21413eeeb4f345606df76ef15f306c1a41adb175ea08ed06c736fbe386",
+    "instant-decline-Two.json": "43c6fa21413eeeb4f345606df76ef15f306c1a41adb175ea08ed06c736fbe386",
+    "instant-reveal-One.json": "de9aecf11218abcb8b70ff25999da67fa3ef6d0a1cf31f3cfdc153c0da803943",
+    "instant-reveal-Two.json": "de9aecf11218abcb8b70ff25999da67fa3ef6d0a1cf31f3cfdc153c0da803943",
+    "land-decline-One.json": "8dd6551c9087f09ea3009412868b5766bfe2c2f60692ff003a9649393f6e27b1",
+    "land-decline-Two.json": "8dd6551c9087f09ea3009412868b5766bfe2c2f60692ff003a9649393f6e27b1",
+    "land-reveal-One.json": "eecf9dffb8f381306f8be40c4c73542f27c4640644fff915f3d4c64949909652",
+    "land-reveal-Two.json": "eecf9dffb8f381306f8be40c4c73542f27c4640644fff915f3d4c64949909652",
+    "removed-source-One.json": "f2e2f869d040a79d61515db1652c6d78e4f308804e8fc5446e64b16607f78a00",
+    "removed-source-Two.json": "f2e2f869d040a79d61515db1652c6d78e4f308804e8fc5446e64b16607f78a00",
+    "sorcery-reveal-One.json": "b7a5ff4e0d4ef4a7381b9d6af9480de9d13c3c63c2aa92bb8ca0dec73b8c49e7",
+    "sorcery-reveal-Two.json": "b7a5ff4e0d4ef4a7381b9d6af9480de9d13c3c63c2aa92bb8ca0dec73b8c49e7"
+  },
+  "rust_recordings_sha256": {
+    "bot-and-combat-instant-reveal-One.json": "567ac7f81aed637b523ef0e5a7cc7a5d2435c76f12b751c24d3c50783d9014a0",
+    "bot-and-combat-instant-reveal-Two.json": "cae46e8b59873730d1dc2b30ac22baa66aeeba26d541384af3c6bd783b785c73",
+    "bot-and-combat-land-decline-One.json": "747bc5039258db55fd94fc70784b8f9aec70ab998a7bf9e5fae49cb987f89d38",
+    "bot-and-combat-land-decline-Two.json": "209c81f7ed8a5642e4d3a19d5d9fa6b9044150a19ef92a8ad08ce28545073f84",
+    "countered-trigger-One.json": "2178fba15c10049bb3e2473a817d21566af43f15f5678d8a2b99684df6ec788d",
+    "countered-trigger-Two.json": "3c82cccfa1bbfd9932fe94b7d2a3ae284e5984f3ca61a87dd5e108cb56a9e651",
+    "empty-One.json": "efc2bb76e917134de4aa2a8f063c1cdebe4311f21cff7df7fe5d169addd985a5",
+    "empty-Two.json": "b6c138b834a6beb2d264ae2d45cf6a33ba8023560e5c4231af8174b37f90080d",
+    "instant-decline-One.json": "bde55651382da0d250e374e4ec9358dcb47e23f386b97948df4d2c16a39cb6e3",
+    "instant-decline-Two.json": "6aaf66e5e611d9b9d38f4ab07db214122a840d5e79e4cf0d9143b05a1ca04624",
+    "instant-reveal-One.json": "66fe7a59aad99db3810b9b05b878ae1790b462a0dd92d70c324529031121eda8",
+    "instant-reveal-Two.json": "c587885f36907175bca2aeb71cb616b1bf1e13ec87d443892d5037c18c0db7d0",
+    "land-decline-One.json": "d63fd2930c374c2005761b7fbb518b94132a5502456e8bb3ab76222bad689899",
+    "land-decline-Two.json": "467ea25bae44cac1e13e7c57dd6a60330ede8fbe3cfbef3c9073615c100fc7aa",
+    "land-reveal-One.json": "236c398ca8daa7d59b203339333671f87f0303fc57f006bdfa121b76a96e92a9",
+    "land-reveal-Two.json": "b31826a2a2c4011e1c9a3356493600996e6d3f69496b0defc490c66b7a6af546",
+    "removed-source-One.json": "8201e152abfe2f157b7a6dc3965759b8e8ed37259cbbd17dd0887ed5b2b58e67",
+    "removed-source-Two.json": "e11645f17225f304129e35cbad660505c755a9e1a64dcaadfc639a9f8b1c7999",
+    "skipped-upkeep-One.json": "bdc34baa1bcd17ec6cdc5abc6f2f29111af6af7458b576b52efa6b53685bce75",
+    "skipped-upkeep-Two.json": "b1b482007563a254be7117ec1fbf9df216485912a6be4a0ea9911df8b3a0b1b7",
+    "sorcery-reveal-One.json": "c5cf22ee39b57dd9643a1f5c75937fceba661c8defd2bfa1776e509ef0239311",
+    "sorcery-reveal-Two.json": "d6d04dde919863b0a36c8108b6c4a3c44308669ea11eeb1d8c0a92f4e43d0914"
+  },
+  "source_commit": "eae7b23d000a91f4f83a6a0c428c6f97c25f2ee4",
+  "source_tree": "fc0e1de0095b050ec169f891cce9fb259d1dc393",
+  "sources_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/lib.rs": "ffcb1e2922c3ee50192594aba272ba753ec94c5351267635c2a7524311d1ca0c",
+    "crates/mtg-cards/tests/family_registration.rs": "f81992d2cf7bfd674338b3b9a7f7d3fde81e55ffe82cffa1f857a3c742a00bf6",
+    "crates/mtg-core/src/game.rs": "98fbb5f3965bdad1fe027e64f23fcd5909fee85d467f33ce71fecab6528db493",
+    "crates/mtg-core/src/game/characteristics.rs": "94b8afd5ef579a7f620ee09712777fbfa7fe1eb02efa6429f0db9c82df8e4ae6",
+    "crates/mtg-core/src/game/continuous.rs": "d1e6ffbcd5338fd8392d790807f636afd967fd2623a71fbaf59e24c4d9a046ca",
+    "crates/mtg-core/src/game/definitions.rs": "812e3ab5326bb5dc6a897dc7e67e16002707dff3445a97897506ba98685f5e1f",
+    "crates/mtg-core/src/game/phase_triggers.rs": "aca0c91ed4e7974bac60ccbbb790107affcfd42b79ae593cd52bdf58eb1dc03e",
+    "crates/mtg-core/src/game/phase_triggers/tests.rs": "886505bb9cf3f894b2e4d2086c98d36184e5787bb083b211144ac46db251e6d9",
+    "crates/mtg-core/src/game/resolution.rs": "d3e3d83bfeb57d7a8277ebbc788da999b7a6319be8cac4ffcd0d600f4f93ba11",
+    "crates/mtg-desktop/src/decisions.rs": "4231d8fce6dcda7017e2d7fe2b6e0f2634c93ecd57a73a2c996b7031e7aafc1e",
+    "crates/mtg-desktop/tests/decision_forms.rs": "08871964cd84e52a4c1d38907e2258fb6ecc1ab2524273feb36c5d419321ae0f",
+    "crates/mtg-desktop/tests/replay.rs": "e062f3e55ad47fadba564d944eabdc888f7791e885c94f56d826ed3fe4e1dfb8",
+    "crates/mtg-policy/src/decisions.rs": "f651c29035e05703b622b7b1649ba7f641aa8a5b9f706007abbf6f28bc85be53",
+    "crates/mtg-runner/src/matches.rs": "06af8ea8a745ba3dfe87c41df5f8f730c597e73383c4ee48044a3883e270e46c",
+    "crates/mtg-runner/src/session/delver_tests.rs": "98a761944042bc35ff8df1f6b37e7cfc39c5bca0549c3847eda327c2c1be7ece",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "ab2a2ca00b50998aee63a1221a1c06e5c81272f6f29ffb1accade960f9673c05",
+    "crates/mtg-runner/tests/bounce_and_flow.rs": "28f1ba89ad6aca74463fb603ab9d2a467b3a99bf94267b2283c30af16bfc71ff",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "b6f037508576b68685949185704e841917b4472b292bc9c6092f88cb50dbda6f",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "docs/TEST_FOCUS_POLICY.md": "6cf3d0780991f04245a79d79ffa92f09088e029f62f7121d95fa2ada1cd68d15",
+    "fixtures/delver/replay.json": "12348899b5a747479a6c3dbde39bfc7447c61b91cd2d6f63d6884437b3e5f6ba",
+    "fixtures/delver/windows.json": "d985b2888f688eb50b37ee12572225894b287f6437b0e2930743e5696e1ebcd8",
+    "tools/audit_coverage_reconcile.py": "aa783bc5bad12ba51c967b0b7064391f8f91cf126be087c4a61be7ac6df772aa",
+    "tools/delver/audit.py": "d564a7040d4eaa2971df76c1ef7722a84cb3bc9878876e4a279ca0bec5809c53",
+    "tools/delver/compare.py": "8165c62df11c20a3866636d29453981bb0c6538f87f5a4039dacc743fce5bb6a",
+    "tools/delver/forge/MagicAiDelverTest.java": "56d755bea805c6d25267bf630b807741468df0aec2c7030f37daa48b9980f569",
+    "tools/delver/run-native.sh": "94cf0665c55375ceb7e794088ba28a6f0489bb6afd76116349abd4471b9ba750",
+    "tools/delver/xmage/MagicAiDelverTest.java": "224d8bd9bac83b9f01d2dced477f54f202d2899eebecc29bb82a9cd8d5a3a543",
+    "tools/test_coverage_index.py": "ce88685f8d792f3382b7bbe4b0956f944066dfa80df7c0a12ae5034037e345fc"
+  }
+}

@@ -15,6 +15,7 @@ pub enum PhaseAbility {
     },
     /// Targets the sole opponent in the supported two-player game.
     RandomOpponentGainsControl,
+    Instructions(Vec<Instruction>),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -68,6 +69,9 @@ pub(super) fn detect(defs: &Definitions, s: &mut Snapshot, event: PhaseEvent) ->
                         effect: Effect::GainControlOfSource,
                     },
                 });
+            }
+            PhaseAbility::Instructions(instructions) => {
+                triggers::queue(s, source, source_card, controller, instructions)?;
             }
         }
     }
