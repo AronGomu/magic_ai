@@ -1,0 +1,352 @@
+{
+  "base": "ca0db981db2dda6f28767c54caf0064639836c3d",
+  "build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+  "evidence_sha256": {
+    "comparison.json": "c61374cf4342455465c9d3625050c39ad615c88452ea1e991bb83036c83d2364",
+    "identity-a01.json": "11f4cdf3347e298729e284212c49289ab8e93cf565c81e5dc99674d3f373b612",
+    "raw.tar.gz": "8056db174b05e44354a2fcf2e2ec15c735b968c6102f4eaf9de9bbd605775fa5"
+  },
+  "implementation_commit": "1692b998827306389abe13f80e5322eedeaa3c64",
+  "implementation_tree": "fd560a12d0a47ced5075bf1f184b23a8a0f67e5a",
+  "isolation": {
+    "desktop_forms": "Empty in-memory egui/AccessKit harness with app-local input.",
+    "display": "Headless. No host or nested desktop session was launched.",
+    "host_endpoints_unset": [
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "WAYLAND_SOCKET",
+      "XAUTHORITY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "XDG_RUNTIME_DIR"
+    ],
+    "native_engines": "Pinned offline source archives, scratch Maven and Java directories, and headless AWT with scripted engine choices."
+  },
+  "nameable_catalogue_sha256": "a8a05f947d0374278095e7da558a5083db477e78570b9d8e3224e3b5b1649371",
+  "native": {
+    "forge": {
+      "adapter_commit": "1692b998827306389abe13f80e5322eedeaa3c64",
+      "adapter_sha256": "45e299eb69b8c1d790b826b94166a19d3c063f80b45e0fb86ba2527bd6d06952",
+      "compiled_classes_sha256": {
+        "./MagicAiPithingNeedleTest$1.class": "2f8663daa18d258cf295617bd445e86a7e62dde02c1e9ef00a1b37e6c44a30cc",
+        "./MagicAiPithingNeedleTest$2.class": "714867545e71a95a8bef83a85ae947da2d678b5ffe7fe0d785209c12fabdf99d",
+        "./MagicAiPithingNeedleTest.class": "1df6ff06d0bf72b0e32ca9a2453e43c09ef05b14546bb30ecaa2e65a45722fed"
+      },
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "original_inventory_matches": 274,
+      "reports": {
+        "adapter-reports/TEST-forge.ai.simulation.MagicAiPithingNeedleTest.xml": {
+          "cases": [
+            "needle[{\"name\":\"mixed-karakas\",\"chosen\":\"Karakas\",\"actor\":[{\"card\":\"Pithing Needle\",\"zone\":\"Hand\"},{\"card\":\"Forest\",\"zone\":\"Battlefield\"},{\"card\":\"Karakas\",\"zone\":\"Battlefield\"}],\"opponent\":[{\"card\":\"Karakas\",\"zone\":\"Battlefield\"},{\"card\":\"Forest\",\"zone\":\"Battlefield\"},{\"card\":\"Tamiyo, Inquisitive Student\",\"zone\":\"Battlefield\"},{\"card\":\"Torpor Orb\",\"zone\":\"Battlefield\"},{\"card\":\"Disenchant\",\"zone\":\"Hand\"}]}, 0](1)",
+            "needle[{\"name\":\"mixed-karakas\",\"chosen\":\"Karakas\",\"actor\":[{\"card\":\"Pithing Needle\",\"zone\":\"Hand\"},{\"card\":\"Forest\",\"zone\":\"Battlefield\"},{\"card\":\"Karakas\",\"zone\":\"Battlefield\"}],\"opponent\":[{\"card\":\"Karakas\",\"zone\":\"Battlefield\"},{\"card\":\"Forest\",\"zone\":\"Battlefield\"},{\"card\":\"Tamiyo, Inquisitive Student\",\"zone\":\"Battlefield\"},{\"card\":\"Torpor Orb\",\"zone\":\"Battlefield\"},{\"card\":\"Disenchant\",\"zone\":\"Hand\"}]}, 1](2)",
+            "needle[{\"name\":\"hand-channel\",\"chosen\":\"Boseiju, Who Endures\",\"actor\":[{\"card\":\"Pithing Needle\",\"zone\":\"Hand\"},{\"card\":\"Forest\",\"zone\":\"Battlefield\",\"count\":3},{\"card\":\"Boseiju, Who Endures\",\"zone\":\"Hand\"},{\"card\":\"Tormod's Crypt\",\"zone\":\"Battlefield\"}],\"opponent\":[{\"card\":\"Boseiju, Who Endures\",\"zone\":\"Hand\"},{\"card\":\"Forest\",\"zone\":\"Battlefield\",\"count\":2},{\"card\":\"Lotus Petal\",\"zone\":\"Battlefield\"},{\"card\":\"Plains\",\"zone\":\"Battlefield\"},{\"card\":\"Island\",\"zone\":\"Battlefield\"},{\"card\":\"Disenchant\",\"zone\":\"Hand\"}]}, 0](3)",
+            "needle[{\"name\":\"hand-channel\",\"chosen\":\"Boseiju, Who Endures\",\"actor\":[{\"card\":\"Pithing Needle\",\"zone\":\"Hand\"},{\"card\":\"Forest\",\"zone\":\"Battlefield\",\"count\":3},{\"card\":\"Boseiju, Who Endures\",\"zone\":\"Hand\"},{\"card\":\"Tormod's Crypt\",\"zone\":\"Battlefield\"}],\"opponent\":[{\"card\":\"Boseiju, Who Endures\",\"zone\":\"Hand\"},{\"card\":\"Forest\",\"zone\":\"Battlefield\",\"count\":2},{\"card\":\"Lotus Petal\",\"zone\":\"Battlefield\"},{\"card\":\"Plains\",\"zone\":\"Battlefield\"},{\"card\":\"Island\",\"zone\":\"Battlefield\"},{\"card\":\"Disenchant\",\"zone\":\"Hand\"}]}, 1](4)",
+            "needle[{\"name\":\"named-static\",\"chosen\":\"Blood Moon\",\"actor\":[{\"card\":\"Pithing Needle\",\"zone\":\"Hand\"},{\"card\":\"Blood Moon\",\"zone\":\"Hand\"},{\"card\":\"Mountain\",\"zone\":\"Battlefield\",\"count\":4},{\"card\":\"Volcanic Island\",\"zone\":\"Battlefield\"}],\"opponent\":[{\"card\":\"Wasteland\",\"zone\":\"Battlefield\"}]}, 0](5)",
+            "needle[{\"name\":\"named-static\",\"chosen\":\"Blood Moon\",\"actor\":[{\"card\":\"Pithing Needle\",\"zone\":\"Hand\"},{\"card\":\"Blood Moon\",\"zone\":\"Hand\"},{\"card\":\"Mountain\",\"zone\":\"Battlefield\",\"count\":4},{\"card\":\"Volcanic Island\",\"zone\":\"Battlefield\"}],\"opponent\":[{\"card\":\"Wasteland\",\"zone\":\"Battlefield\"}]}, 1](6)",
+            "needle[{\"name\":\"current-face\",\"chosen\":\"Tamiyo, Seasoned Scholar\",\"actor\":[{\"card\":\"Pithing Needle\",\"zone\":\"Hand\"},{\"card\":\"Meditate\",\"zone\":\"Hand\"},{\"card\":\"Tamiyo, Inquisitive Student\",\"zone\":\"Battlefield\"},{\"card\":\"Island\",\"zone\":\"Battlefield\",\"count\":4},{\"card\":\"Island\",\"zone\":\"Library\",\"count\":5}],\"opponent\":[{\"card\":\"Disenchant\",\"zone\":\"Hand\"},{\"card\":\"Plains\",\"zone\":\"Battlefield\"},{\"card\":\"Forest\",\"zone\":\"Battlefield\"}]}, 0](7)",
+            "needle[{\"name\":\"current-face\",\"chosen\":\"Tamiyo, Seasoned Scholar\",\"actor\":[{\"card\":\"Pithing Needle\",\"zone\":\"Hand\"},{\"card\":\"Meditate\",\"zone\":\"Hand\"},{\"card\":\"Tamiyo, Inquisitive Student\",\"zone\":\"Battlefield\"},{\"card\":\"Island\",\"zone\":\"Battlefield\",\"count\":4},{\"card\":\"Island\",\"zone\":\"Library\",\"count\":5}],\"opponent\":[{\"card\":\"Disenchant\",\"zone\":\"Hand\"},{\"card\":\"Plains\",\"zone\":\"Battlefield\"},{\"card\":\"Forest\",\"zone\":\"Battlefield\"}]}, 1](8)"
+          ],
+          "errors": 0,
+          "failures": 0,
+          "sha256": "27cb3ae81b59a4efdfc706159918aea169442c66c5e118972acaf975cec02fff",
+          "skipped": 0,
+          "tests": 8
+        },
+        "original-4261-reports/TEST-forge.ai.AiReportScenarioTest.xml": {
+          "cases": [
+            "aiBehavesAsReported[#4261 name-a-card lock piece against a Sol Ring (should play Pithing Needle) [EXACT]](1)"
+          ],
+          "errors": 0,
+          "failures": 0,
+          "sha256": "174d6c427cfea6ee5aa6a2485daecb165012b8e928df8e43c41114f7764f79cd",
+          "skipped": 0,
+          "tests": 1
+        },
+        "original-4300-reports/TEST-forge.ai.AiReportScenarioTest.xml": {
+          "cases": [
+            "aiBehavesAsReported[#4300 stealing the player's Pithing Needle that names its own card (should NOT play Steal Artifact) [APPROX]](1)"
+          ],
+          "errors": 0,
+          "failures": 0,
+          "sha256": "4dfcc0a8e847d0fa7d92a29532e5fed742592a9d28d1065ec4986d99114c2c8f",
+          "skipped": 0,
+          "tests": 1
+        },
+        "original-5896-reports/TEST-forge.ai.AiReportScenarioTest.xml": {
+          "cases": [
+            "aiBehavesAsReported[#5896 a second Pithing Needle names a different card than the first [APPROX]](1)"
+          ],
+          "errors": 0,
+          "failures": 0,
+          "sha256": "ac75ac17a916880ab64512ff3b94e3c838e8848b6b197099cbe52fbcb3a62751",
+          "skipped": 0,
+          "tests": 1
+        },
+        "originals-reports/TEST-forge.ai.simulation.SpellAbilityPickerSimulationTest.xml": {
+          "cases": [
+            "testPithingNeedlePreventsAbilitiesFromBeingChosen"
+          ],
+          "errors": 0,
+          "failures": 0,
+          "sha256": "1c09640b784a2e628e853bee9773f915b4288a45f7e207b203b3694afa834ead",
+          "skipped": 0,
+          "tests": 1
+        }
+      },
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "sources_sha256": {
+        "forge-game/src/main/java/forge/game/staticability/StaticAbilityCantBeCast.java": "60c3aed9c191920f8bad88e5dd5fee47af0c97fcd1e183506306135b4da9b382",
+        "forge-gui-desktop/src/test/java/forge/ai/AiReportScenarioTest.java": "12bc8d6d738cc2e34684944f53ff8a350124f3c97556e41fcfa02c8a7752f266",
+        "forge-gui-desktop/src/test/java/forge/ai/simulation/SpellAbilityPickerSimulationTest.java": "b886c35c1cfdc7519a465389bac244fc8e53cf5e3613b2dfd9cf0e0feeacbc1e",
+        "forge-gui/res/cardsfolder/b/blood_moon.txt": "715bdb371170d82137743a947e6413cc97634471b02db76b0cf1bca8e8187fd3",
+        "forge-gui/res/cardsfolder/b/boseiju_who_endures.txt": "b5ae918d758c60d4ea6c8789ce24a0ae32ed7111db3c6bba43fbac5fdf05cf0a",
+        "forge-gui/res/cardsfolder/d/disenchant.txt": "a46f71802d9836b440229cb6d9eb3c9897ba058cd22e364d81bf9bb20dc0d209",
+        "forge-gui/res/cardsfolder/k/karakas.txt": "8bb2de86afbc5cff456f36c30b5b6039c6824b73ad9230532bcfa2063011fc1a",
+        "forge-gui/res/cardsfolder/l/lotus_petal.txt": "7c9c88c388e9bb6b9a677c7b5d3a87387af9bbee727eff8ec4355452414fe4fc",
+        "forge-gui/res/cardsfolder/m/meditate.txt": "0f35818f6bd7b7bd8ae028a340d80cbcaa2e28cb733f94a57c64b4ba96348321",
+        "forge-gui/res/cardsfolder/p/pithing_needle.txt": "ba7dcb11c9e8a64b4e4d2ebc1ab94cde91752d4baa170669fe7fe3bf5680153a",
+        "forge-gui/res/cardsfolder/t/tamiyo_inquisitive_student_tamiyo_seasoned_scholar.txt": "9a7954a540dc5c5cf871ae8fcd30dbc8e6bc009d90ab1b59c4f7a37925477a3a",
+        "forge-gui/res/cardsfolder/t/torpor_orb.txt": "644a16e430e06b58d56ad27d2576e9846a26e87854f64b1bff39fe203948faf6",
+        "forge-gui/res/cardsfolder/w/wasteland.txt": "60c558303c1fb015a6c72a4066f72a581d7a9ca1d05859da475a79f310993933"
+      }
+    },
+    "xmage": {
+      "adapter_commit": "1692b998827306389abe13f80e5322eedeaa3c64",
+      "adapter_sha256": "0e78c9a197eabbec834038d2f56182efc9a3394d3ba93b55cd39d5f9b023d786",
+      "compiled_classes_sha256": {
+        "./MagicAiPithingNeedleTest.class": "eae2a487b406472eb76bc5975fa0ee9cd68fadf63085d76dca6cdfe05e03c156"
+      },
+      "java": "openjdk version \"27\" 2026-09-15",
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "original_inventory_matches": 1004,
+      "reports": {
+        "adapter-reports/TEST-org.mage.test.magicai.MagicAiPithingNeedleTest.xml": {
+          "cases": [
+            "needle[mixed-karakas, seat 0]",
+            "needle[mixed-karakas, seat 1]",
+            "needle[hand-channel, seat 0]",
+            "needle[hand-channel, seat 1]",
+            "needle[named-static, seat 0]",
+            "needle[named-static, seat 1]",
+            "needle[current-face, seat 0]",
+            "needle[current-face, seat 1]"
+          ],
+          "errors": 0,
+          "failures": 0,
+          "sha256": "b9b2e3df4836cc65d548f7e7c79264784a5b14bc78d04020bf75ebc318880f93",
+          "skipped": 0,
+          "tests": 8
+        },
+        "originals-reports/TEST-org.mage.test.cards.abilities.enters.BloodMoonTest.xml": {
+          "cases": [
+            "testBloodMoonBeforePithingNeedle",
+            "testBloodMoonAfterPithingNeedle"
+          ],
+          "errors": 0,
+          "failures": 0,
+          "sha256": "63db01e1a7ef12c149e885a5fd816e054fdf47192cd80877eeb77866b06f4e13",
+          "skipped": 0,
+          "tests": 2
+        },
+        "originals-reports/TEST-org.mage.test.cards.cost.splitcards.RoomCardTest.xml": {
+          "cases": [
+            "testPithingNeedleActivatedAbility"
+          ],
+          "errors": 0,
+          "failures": 0,
+          "sha256": "1078112c50156469c38e4bab3ce1c93a17afd877c1a57e5d327704d810df08d6",
+          "skipped": 0,
+          "tests": 1
+        },
+        "originals-reports/TEST-org.mage.test.cards.single.e10.PithingNeedleTest.xml": {
+          "cases": [
+            "TestPithingNeedle"
+          ],
+          "errors": 0,
+          "failures": 0,
+          "sha256": "f5c224e11673a56b16fdc45d082dc89167477806e35f7015a776963aac1f2858",
+          "skipped": 0,
+          "tests": 1
+        },
+        "originals-reports/TEST-org.mage.test.multiplayer.PlayerLeftGameRange1Test.xml": {
+          "cases": [
+            "TestPithingNeedle"
+          ],
+          "errors": 0,
+          "failures": 0,
+          "sha256": "68c3f47796e8665d6b45dc828038fd9f1f9f58e726e59a009f4aa9166917a144",
+          "skipped": 0,
+          "tests": 1
+        }
+      },
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "sources_sha256": {
+        "Mage.Sets/src/mage/cards/b/BloodMoon.java": "bb2ee5d76abdca282dff175a47d0d7db6ff46bef80de9ec2ecb742668ad43ed0",
+        "Mage.Sets/src/mage/cards/b/BoseijuWhoEndures.java": "fd96e1869c946d60b515633b76499161b9468c79b46f421f46794bc41795b074",
+        "Mage.Sets/src/mage/cards/d/Disenchant.java": "e362c9373fc1c7f097e974b4e5c61011f73af35ff4d10f1c365423fcc08c235f",
+        "Mage.Sets/src/mage/cards/k/Karakas.java": "62e7db81700377737c8b89ff62fb328ab25a50b363b715573753c2d885cd9789",
+        "Mage.Sets/src/mage/cards/l/LotusPetal.java": "02cb83daaa154c3309f5893e51197864c11e47197384ba8bb007a44e918ddf2a",
+        "Mage.Sets/src/mage/cards/m/Meditate.java": "1580c8fe4eddcaa6a5538f2e8d006d72694ba7ec8718555a6c871eaafabb3125",
+        "Mage.Sets/src/mage/cards/p/PithingNeedle.java": "f3ce94c2e8ab1fd37225ce72d067f71cf8d0a09c28aa9a30b7b4c39a853d924d",
+        "Mage.Sets/src/mage/cards/t/TamiyoInquisitiveStudent.java": "2aa0c7de14ecae40cb527ddc67776dfb4628d80d18109ca41bb99ba82a3852c3",
+        "Mage.Sets/src/mage/cards/t/TorporOrb.java": "a6711b01e959916ec8095b308f1af1476a6f5b4222a2e4d9c8aafc0a0792a36a",
+        "Mage.Sets/src/mage/cards/w/Wasteland.java": "e23214a02b35da5a10485a466eab511a3969e2a192343ad6ef3c1d64b4ac1838",
+        "Mage.Tests/src/test/java/org/mage/test/cards/abilities/enters/BloodMoonTest.java": "a6a4f85429a70392e44d156ee92ea193561f228cc38c07d25633d1f3e8a8d23b",
+        "Mage.Tests/src/test/java/org/mage/test/cards/cost/splitcards/RoomCardTest.java": "beca2d4ff1f3254954a86d575c7d2d927beba18f9c7c9b784599c19895018d76",
+        "Mage.Tests/src/test/java/org/mage/test/cards/single/e10/PithingNeedleTest.java": "e5ce993c607a60ef54c2820f9e4f8d3c2b0fe3cf73aef5cdf11997f069c11303",
+        "Mage.Tests/src/test/java/org/mage/test/multiplayer/PlayerLeftGameRange1Test.java": "f0ed4c42d9b56e9a49b01d32dcd9c6aca5ed2a798703ee2b619b15d21b01cc3b",
+        "Mage/src/main/java/mage/abilities/effects/common/ChooseACardNameEffect.java": "33f32c237aec9329b59275757fadc7b1a4b63f898c44999e9169de81e30a3561"
+      }
+    }
+  },
+  "native_agreements": 16,
+  "open_gates": [
+    "Independent whole-card review and remaining shared interactions.",
+    "Live desktop acceptance.",
+    "Production deck admission.",
+    "A01 full-roster campaign matches, sideboarding, worker parity and resume equivalence."
+  ],
+  "oracle_id": "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "15807f6998f39322474e944ef28088f2c167da02e691d277b40bd19bcf18a0a2",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/776899f8-e977-42b7-8b54-6f726a349e3c"
+  },
+  "original_case_dispositions": {
+    "forge": {
+      "AiReportScenarioTest#4261": "Native pass. Original AI casting choice with a planeswalker activation target in setup. The paired Session evidence contains an actual funded cast and bot naming decision.",
+      "AiReportScenarioTest#4300": "Native pass. Original AI evaluates stealing Needle. Rust's paired scenarios verify a restriction applies to both players.",
+      "AiReportScenarioTest#5896": "Native pass. Original second-copy AI name selection. Rust verifies naming, departure and independent choice on re-entry.",
+      "SpellAbilityPickerSimulationTest#testPithingNeedlePreventsAbilitiesFromBeingChosen": "Native pass. The original compares a mismatched name with Goblin Bombardment and checks the AI candidate list. The paired Rust and native windows exercise the equivalent name gate with registered battlefield and hand abilities.",
+      "deck_inputs": "Other Forge mentions are decks used by unrelated AI, rollout and goldfish tests."
+    },
+    "xmage": {
+      "BloodMoonTest#testBloodMoonBeforePithingNeedle+testBloodMoonAfterPithingNeedle": "Native pass. The authored Blood Moon window covers the latter ordering as a normalized Rust, Forge and XMage comparison using Wasteland.",
+      "PithingNeedleTest#TestPithingNeedle": "Native pass. Multiplayer range of influence remains outside the two-seat runtime.",
+      "PlayerLeftGameRange1Test#TestPithingNeedle": "Native pass. Multiplayer departure and range of influence remain outside the two-seat runtime.",
+      "RoomCardTest#testPithingNeedleActivatedAbility": "Native pass. Room unlocks and Room-specific dual names remain outside the Rust runtime."
+    }
+  },
+  "paired_windows": 8,
+  "qualification_granted": false,
+  "reference_pins_sha256": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+  "regressions": {
+    "a01_generated_block_sha256": "22beb68a51a914e08ba6c6fb0e631ceedeae76e97c81cb6d8d48f791639a8988",
+    "clippy_warnings_denied": "passed",
+    "desktop_headless": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+      "ignored": 0,
+      "passed": 38
+    },
+    "engine_cards_policy_replay": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-core -p mtg-cards -p mtg-policy -p mtg-replay",
+      "ignored": 0,
+      "passed": 624
+    },
+    "formatting": "passed",
+    "frozen_pool_verified": true,
+    "generated_c03_files_verified": 846,
+    "historical_runtime_inputs_verified": 94,
+    "python_passed": 79,
+    "runner_library": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --lib",
+      "ignored": 0,
+      "passed": 125
+    },
+    "runner_targeted_integrations": {
+      "command": "cargo test --locked --offline -j 2 -p mtg-runner --test flute --test karakas --test entry --test mana --test m07_workflows --test m09_permanent_copy --test featured_lands --test q02_orb_talent --test decision_contract --test policy_routing",
+      "ignored": 0,
+      "passed": 44
+    }
+  },
+  "replays": {
+    "current-face-One": {
+      "checkpoints": 17,
+      "content_hash": "86b938691b6529ad640ae5319271995e7784313518012a24a775db7d1111aca2",
+      "engine_source_hash": "5085abf1ca9e303bb86d44620548be96ecb723696d01821ca28358c8fa0b8ec3",
+      "schema": 60,
+      "sha256": "dd88acc5b07d612f5e244c1a1c9fff8589e13a39ecd60d3b4c55b43073f27568"
+    },
+    "current-face-Two": {
+      "checkpoints": 17,
+      "content_hash": "86b938691b6529ad640ae5319271995e7784313518012a24a775db7d1111aca2",
+      "engine_source_hash": "5085abf1ca9e303bb86d44620548be96ecb723696d01821ca28358c8fa0b8ec3",
+      "schema": 60,
+      "sha256": "d4f0ef51d9e2364cc7af1667b2e574924f6e666e4858745ebd16c2256e019b9f"
+    },
+    "hand-channel-One": {
+      "checkpoints": 13,
+      "content_hash": "86b938691b6529ad640ae5319271995e7784313518012a24a775db7d1111aca2",
+      "engine_source_hash": "5085abf1ca9e303bb86d44620548be96ecb723696d01821ca28358c8fa0b8ec3",
+      "schema": 60,
+      "sha256": "6d2bd7113ca4751fd8603d3acdaa818a232ff6f74eab04321f8a834fb34322ad"
+    },
+    "hand-channel-Two": {
+      "checkpoints": 13,
+      "content_hash": "86b938691b6529ad640ae5319271995e7784313518012a24a775db7d1111aca2",
+      "engine_source_hash": "5085abf1ca9e303bb86d44620548be96ecb723696d01821ca28358c8fa0b8ec3",
+      "schema": 60,
+      "sha256": "913bb9d8d5797e4dc137215633976161a8f913368eb21bf9072d24575a62256e"
+    },
+    "mixed-karakas-One": {
+      "checkpoints": 12,
+      "content_hash": "86b938691b6529ad640ae5319271995e7784313518012a24a775db7d1111aca2",
+      "engine_source_hash": "5085abf1ca9e303bb86d44620548be96ecb723696d01821ca28358c8fa0b8ec3",
+      "schema": 60,
+      "sha256": "4575481737cc5423046c123c17dedad5a8396bc9f0cf24514111496557b48c7f"
+    },
+    "mixed-karakas-Two": {
+      "checkpoints": 12,
+      "content_hash": "86b938691b6529ad640ae5319271995e7784313518012a24a775db7d1111aca2",
+      "engine_source_hash": "5085abf1ca9e303bb86d44620548be96ecb723696d01821ca28358c8fa0b8ec3",
+      "schema": 60,
+      "sha256": "bf71809eb398b2e3a9c9a19b7ea3ed443d091afe682b8028b7c386dd797e2efd"
+    },
+    "named-static-One": {
+      "checkpoints": 9,
+      "content_hash": "86b938691b6529ad640ae5319271995e7784313518012a24a775db7d1111aca2",
+      "engine_source_hash": "5085abf1ca9e303bb86d44620548be96ecb723696d01821ca28358c8fa0b8ec3",
+      "schema": 60,
+      "sha256": "060be85f82e085ba3bffc71168b75f34ee5c09d99a2d515d23be0e1f28ac3df0"
+    },
+    "named-static-Two": {
+      "checkpoints": 9,
+      "content_hash": "86b938691b6529ad640ae5319271995e7784313518012a24a775db7d1111aca2",
+      "engine_source_hash": "5085abf1ca9e303bb86d44620548be96ecb723696d01821ca28358c8fa0b8ec3",
+      "schema": 60,
+      "sha256": "f110ddcf9d9fd14446d1c8e2ec8cf416d5760dc8cf333cc3d70f34cbcda41194"
+    },
+    "reenter-with-new-name-One": {
+      "checkpoints": 12,
+      "content_hash": "953527d5798a4cffcec058fd5435637549b8cb42f1488364aa91dfae2028d1ba",
+      "engine_source_hash": "5085abf1ca9e303bb86d44620548be96ecb723696d01821ca28358c8fa0b8ec3",
+      "schema": 60,
+      "sha256": "cd354ec085b0257e5b1bce28a3084e1bbbf917c85c32518c868dd399139d1ebc"
+    },
+    "reenter-with-new-name-Two": {
+      "checkpoints": 12,
+      "content_hash": "953527d5798a4cffcec058fd5435637549b8cb42f1488364aa91dfae2028d1ba",
+      "engine_source_hash": "5085abf1ca9e303bb86d44620548be96ecb723696d01821ca28358c8fa0b8ec3",
+      "schema": 60,
+      "sha256": "021336a8160e1e56925768f6615415db280498eae74e5201ac31ba7fd8555184"
+    }
+  },
+  "replays_and_projections_reproduced_byte_for_byte": true,
+  "rules_sha256": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+  "rust_toolchain": [
+    "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)",
+    "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)"
+  ],
+  "trial_dispositions": {
+    "engine-regression.log": "An initial core test passed a borrowed slice to the continuous-effect installer. The final test uses its owned vector contract.",
+    "forge-initial, forge-timestamp": "Forge's native hand-to-stack card representation uses a distinct object with the same timestamp in this fixture. The corrected adapter checks hand absence and the separate stack object, and keeps the subsequent timestamp checks.",
+    "python.log, python-rerun.log, python-final.log": "The fresh worktree lacked ignored historical evidence inputs. The final run reads the primary checkout's archived originals and verifies their existing hashes.",
+    "runner-integration.log": "The optional broader Session integration sweep was interrupted at the full-match cases to run the relevant bounded integration suite and release the common build lock.",
+    "xmage-initial": "The initial authored adapter used syntax above the pinned Java 8 source level. The corrected adapter uses Java 8 source and APIs.",
+    "xmage-java8": "XMage represents Tamiyo's back face with its own identifier, and its playable list exposes play-land special actions through the ActivatedAbility interface. The corrected adapter checks the underlying physical card and asks whether the playable item is an activated ability."
+  },
+  "windows_sha256": "67025fa3c098ba2d13c204688bb432c4460b44ef05f8abcbf597f0a9d91f9d60"
+}

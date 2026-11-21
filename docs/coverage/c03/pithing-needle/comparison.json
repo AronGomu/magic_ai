@@ -1,0 +1,256 @@
+{
+  "agreement_count": 16,
+  "fixture_sha256": "67025fa3c098ba2d13c204688bb432c4460b44ef05f8abcbf597f0a9d91f9d60",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "current-face-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "917251c0ace40663881434d2fdd533d32bc0a696567436b48c72caeff56b27a1",
+        "rust": "3546311776c1c40b4221b36697920182c3b68037a52204dc2fc8999e7102c007",
+        "xmage": "917251c0ace40663881434d2fdd533d32bc0a696567436b48c72caeff56b27a1"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "chosen": "Tamiyo, Seasoned Scholar",
+        "loyalty_after_activation": 4,
+        "loyalty_blocked": true,
+        "loyalty_restored": true,
+        "stack": {
+          "artifact": true,
+          "colorless": true,
+          "mana_paid": 1,
+          "mana_value": 1
+        },
+        "transformed": "Tamiyo, Seasoned Scholar"
+      }
+    },
+    "current-face-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "917251c0ace40663881434d2fdd533d32bc0a696567436b48c72caeff56b27a1",
+        "rust": "3546311776c1c40b4221b36697920182c3b68037a52204dc2fc8999e7102c007",
+        "xmage": "917251c0ace40663881434d2fdd533d32bc0a696567436b48c72caeff56b27a1"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "chosen": "Tamiyo, Seasoned Scholar",
+        "loyalty_after_activation": 4,
+        "loyalty_blocked": true,
+        "loyalty_restored": true,
+        "stack": {
+          "artifact": true,
+          "colorless": true,
+          "mana_paid": 1,
+          "mana_value": 1
+        },
+        "transformed": "Tamiyo, Seasoned Scholar"
+      }
+    },
+    "hand-channel-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "40c4dd8ed0618fcc83fd4ee028ded032d74664b5e56ea82d6c2a51f217494ae8",
+        "rust": "0b53ebed44b3cbc9e187aa172ccd31ea38683f50e0d511acf8f3a8d2024a9699",
+        "xmage": "860ef3905e01933a89210491658bde5d72ab63c8fc0196d1300acfe06be42ec8"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "before": true,
+        "chosen": "Boseiju, Who Endures",
+        "discarded": true,
+        "locked": [
+          false,
+          false
+        ],
+        "on_stack": true,
+        "petal_destroyed": true,
+        "restored": true,
+        "stack": {
+          "artifact": true,
+          "colorless": true,
+          "mana_paid": 1,
+          "mana_value": 1
+        }
+      }
+    },
+    "hand-channel-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "40c4dd8ed0618fcc83fd4ee028ded032d74664b5e56ea82d6c2a51f217494ae8",
+        "rust": "0b53ebed44b3cbc9e187aa172ccd31ea38683f50e0d511acf8f3a8d2024a9699",
+        "xmage": "860ef3905e01933a89210491658bde5d72ab63c8fc0196d1300acfe06be42ec8"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "before": true,
+        "chosen": "Boseiju, Who Endures",
+        "discarded": true,
+        "locked": [
+          false,
+          false
+        ],
+        "on_stack": true,
+        "petal_destroyed": true,
+        "restored": true,
+        "stack": {
+          "artifact": true,
+          "colorless": true,
+          "mana_paid": 1,
+          "mana_value": 1
+        }
+      }
+    },
+    "mixed-karakas-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "56e17e112de7395188c02a63281a041d3a2461e0c42e7f14229925ab6025adfe",
+        "rust": "e7681e1535c8f9e22692e79b251381007861a5f870ece3e1ebfeabcda3b06277",
+        "xmage": "62d07145d5fe4ebfab9f5ce111e907fc1c648369cd49e1babb72ab36bf8d481b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "before": {
+          "bounce": true,
+          "mana": true
+        },
+        "bounced": true,
+        "chosen": "Karakas",
+        "funded_with_named_land": true,
+        "locked": [
+          {
+            "bounce": false,
+            "mana": true
+          },
+          {
+            "bounce": false,
+            "mana": true
+          }
+        ],
+        "on_stack": {
+          "bounce": true,
+          "mana": true
+        },
+        "restored": {
+          "bounce": true,
+          "mana": true
+        },
+        "stack": {
+          "artifact": true,
+          "colorless": true,
+          "mana_paid": 1,
+          "mana_value": 1
+        }
+      }
+    },
+    "mixed-karakas-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "56e17e112de7395188c02a63281a041d3a2461e0c42e7f14229925ab6025adfe",
+        "rust": "e7681e1535c8f9e22692e79b251381007861a5f870ece3e1ebfeabcda3b06277",
+        "xmage": "62d07145d5fe4ebfab9f5ce111e907fc1c648369cd49e1babb72ab36bf8d481b"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "before": {
+          "bounce": true,
+          "mana": true
+        },
+        "bounced": true,
+        "chosen": "Karakas",
+        "funded_with_named_land": true,
+        "locked": [
+          {
+            "bounce": false,
+            "mana": true
+          },
+          {
+            "bounce": false,
+            "mana": true
+          }
+        ],
+        "on_stack": {
+          "bounce": true,
+          "mana": true
+        },
+        "restored": {
+          "bounce": true,
+          "mana": true
+        },
+        "stack": {
+          "artifact": true,
+          "colorless": true,
+          "mana_paid": 1,
+          "mana_value": 1
+        }
+      }
+    },
+    "named-static-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "0b9dce029d31e426771ecfa313aa82ea9c3cfb8c4b3e4cf1694b4053511dd0da",
+        "rust": "588d96f83105b16319f2d332091649344b9fc8113fe0689455e1d4e69ae2290c",
+        "xmage": "0b9dce029d31e426771ecfa313aa82ea9c3cfb8c4b3e4cf1694b4053511dd0da"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "chosen": "Blood Moon",
+        "named_spell_paid": 3,
+        "named_static_active": true,
+        "stack": {
+          "artifact": true,
+          "colorless": true,
+          "mana_paid": 1,
+          "mana_value": 1
+        },
+        "wasteland_red_mana": true
+      }
+    },
+    "named-static-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "0b9dce029d31e426771ecfa313aa82ea9c3cfb8c4b3e4cf1694b4053511dd0da",
+        "rust": "588d96f83105b16319f2d332091649344b9fc8113fe0689455e1d4e69ae2290c",
+        "xmage": "0b9dce029d31e426771ecfa313aa82ea9c3cfb8c4b3e4cf1694b4053511dd0da"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "chosen": "Blood Moon",
+        "named_spell_paid": 3,
+        "named_static_active": true,
+        "stack": {
+          "artifact": true,
+          "colorless": true,
+          "mana_paid": 1,
+          "mana_value": 1
+        },
+        "wasteland_red_mana": true
+      }
+    }
+  }
+}
