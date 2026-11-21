@@ -225,7 +225,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
 fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
     let turns = mtg_cards::turn_scenario_definitions();
     let damage = mtg_cards::damage_scenario_definitions();
-    assert_eq!(turns.len(), 124);
+    assert_eq!(turns.len(), 125);
     assert!(turns.contains_key("Veil of Summer"));
     assert_eq!(
         turns.nameable_cards().collect::<Vec<_>>(),
