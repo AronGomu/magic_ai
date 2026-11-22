@@ -248,6 +248,19 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             },
         );
         defs.insert(
+            "Cursed Totem".into(),
+            Definition::Artifact {
+                cost: ManaCost {
+                    generic: 2,
+                    ..Default::default()
+                },
+                mana_ability: None,
+                enter_triggers: vec![],
+                static_abilities: [StaticAbility::CantActivateCreatureAbilities].into(),
+                ability: None,
+            },
+        );
+        defs.insert(
             "Pithing Needle".into(),
             Definition::Artifact {
                 cost: ManaCost {

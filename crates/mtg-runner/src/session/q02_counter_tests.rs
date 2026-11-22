@@ -18,6 +18,8 @@ mod chain_lightning;
 mod chandra;
 #[path = "counterbalance_tests.rs"]
 mod counterbalance;
+#[path = "cursed_totem_tests.rs"]
+mod cursed_totem;
 #[path = "damping_sphere_tests.rs"]
 mod damping_sphere;
 #[path = "q02_daze_windows.rs"]

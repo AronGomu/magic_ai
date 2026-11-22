@@ -16,21 +16,28 @@ pub(super) fn check_activation(
     source: &crate::Object,
 ) -> Result<Option<layers::Characteristics>, Error> {
     let current = continuous::current(defs, &s.state, source.id);
-    // CR 109.2: "artifacts" here refers to permanents with that current type.
-    if source.zone == Zone::Battlefield
-        && current.as_ref().map_or_else(
-            || {
-                s.state
-                    .faces(source)
-                    .definition(defs)
-                    .card_types()
-                    .contains(&CardType::Artifact)
-            },
-            |value| value.types.contains(&CardType::Artifact),
-        )
-        && active(defs, s, StaticAbility::CantActivateArtifactAbilities)
-    {
-        return Err(Error::IllegalObject);
+    // CR 109.2: these type restrictions apply to battlefield permanents only.
+    if source.zone == Zone::Battlefield {
+        let printed_types;
+        let types = if let Some(value) = &current {
+            &value.types
+        } else {
+            printed_types = s.state.faces(source).definition(defs).card_types();
+            &printed_types
+        };
+        let artifact = types.contains(&CardType::Artifact);
+        let creature = types.contains(&CardType::Creature);
+        if (artifact || creature)
+            && continuous::battlefield_static_abilities(defs, &s.state).any(|(_, _, ability)| {
+                match ability {
+                    StaticAbility::CantActivateArtifactAbilities => artifact,
+                    StaticAbility::CantActivateCreatureAbilities => creature,
+                    _ => false,
+                }
+            })
+        {
+            return Err(Error::IllegalObject);
+        }
     }
     Ok(current)
 }
