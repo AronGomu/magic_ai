@@ -21,7 +21,8 @@ date -u +Queued:%FT%TZ >>"$out/build-lock.log"
 exec 9>>"$lock"
 flock -x 9
 date -u +Acquired:%FT%TZ >>"$out/build-lock.log"
-scratch=$(mktemp -d "$(dirname "$out")/wail-rust.XXXXXX")
+# Desktop worker tests include an IPC socket below TMPDIR. Keep its absolute path short.
+scratch=$(mktemp -d /var/tmp/wail-rust.XXXXXX)
 cleanup() {
     local status=$?
     printf '%s\n' "$status" >"$out/exit"
