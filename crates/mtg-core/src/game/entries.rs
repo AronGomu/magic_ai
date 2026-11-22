@@ -397,9 +397,11 @@ fn commit_entries(
         {
             s.tap_unready.insert(id);
         }
-        s.state
-            .add_permanent_counters(id, crate::CounterKind::PlusOnePlusOne, entry.counters)
-            .map_err(|_| Error::Capacity)?;
+        for (kind, count) in entry.counters {
+            s.state
+                .add_permanent_counters(id, kind, count)
+                .map_err(|_| Error::Capacity)?;
+        }
         if let Some(modification) = modification {
             modification.add_counter(&mut s.state, id)?;
         }

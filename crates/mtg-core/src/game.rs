@@ -532,6 +532,11 @@ pub enum Definition {
         static_abilities: BTreeSet<StaticAbility>,
         ability: Option<ArtifactAbility>,
     },
+    /// An artifact with one player-chosen {X} in addition to its fixed cost.
+    VariableArtifact {
+        cost: ManaCost,
+        static_abilities: BTreeSet<StaticAbility>,
+    },
     TriggeredLand {
         types: BTreeSet<BasicLandType>,
         enters_tapped: bool,
@@ -628,7 +633,9 @@ impl Spell {
     pub fn announced_x(&self) -> Option<u16> {
         match self.kind {
             SpellKind::Instructions { x, .. } => x,
-            SpellKind::VariableCreature { x, .. } => Some(x),
+            SpellKind::VariableCreature { x, .. } | SpellKind::VariableArtifact { x, .. } => {
+                Some(x)
+            }
             SpellKind::TargetedAbility {
                 effect: Effect::TapArtifactOrCreatureAndStun { counters },
                 ..
@@ -712,6 +719,11 @@ pub enum SpellKind {
         /// Total units of mana consumed by the successful cast transaction.
         mana_spent: u32,
     },
+    VariableArtifact {
+        x: u16,
+        /// Distinct colors consumed by the successful cast transaction.
+        colors_spent: BTreeSet<Color>,
+    },
     Permanent,
     Instructions {
         instructions: Vec<Instruction>,
@@ -723,7 +735,10 @@ impl SpellKind {
     fn is_permanent_spell(&self) -> bool {
         matches!(
             self,
-            Self::Creature | Self::VariableCreature { .. } | Self::Permanent
+            Self::Creature
+                | Self::VariableCreature { .. }
+                | Self::VariableArtifact { .. }
+                | Self::Permanent
         )
     }
 
@@ -1475,6 +1490,7 @@ impl<'a> Game<'a> {
                         | Definition::Equipment { .. }
                         | Definition::Fortification { .. }
                         | Definition::Artifact { .. }
+                        | Definition::VariableArtifact { .. }
                         | Definition::Vehicle { .. }
                         | Definition::ManaLand { .. }
                         | Definition::UtilityLand { .. }
@@ -1747,6 +1763,7 @@ impl<'a> Game<'a> {
             if matches!(
                 self.definitions[&object.card],
                 Definition::Artifact { .. }
+                    | Definition::VariableArtifact { .. }
                     | Definition::Vehicle { .. }
                     | Definition::Planeswalker { .. }
                     | Definition::NonSiegeBattle { .. }
@@ -2817,6 +2834,7 @@ impl<'a> Game<'a> {
                         }
                         SpellKind::Creature
                         | SpellKind::VariableCreature { .. }
+                        | SpellKind::VariableArtifact { .. }
                         | SpellKind::Permanent => {
                             return resolution::begin(
                                 self.definitions,

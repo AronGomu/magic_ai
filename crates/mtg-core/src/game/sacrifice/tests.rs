@@ -1,6 +1,149 @@
 use super::*;
 use Player::{One as A, Two as B};
 
+#[test]
+fn counter_sweep_uses_current_types_and_the_source_count_at_departure() {
+    use crate::CounterKind::{Charge, PlusOnePlusOne};
+    let artifact = |generic| Definition::Artifact {
+        cost: ManaCost {
+            generic,
+            ..Default::default()
+        },
+        mana_ability: None,
+        enter_triggers: vec![],
+        static_abilities: BTreeSet::new(),
+        ability: None,
+    };
+    let mut defs = Definitions::from([
+        (
+            "source".into(),
+            Definition::VariableArtifact {
+                cost: ManaCost::default(),
+                static_abilities: [StaticAbility::Sunburst].into(),
+            },
+        ),
+        ("ordinary".into(), artifact(2)),
+        ("animated land".into(), artifact(2)),
+        (
+            "indestructible".into(),
+            Definition::Creature {
+                additional_types: BTreeSet::new(),
+                abilities: CreatureAbilities::default(),
+                cost: ManaCost {
+                    generic: 2,
+                    ..Default::default()
+                },
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+                keywords: [Keyword::Indestructible].into(),
+            },
+        ),
+    ]);
+    defs.set_sacrifice_ability(
+        "source",
+        SacrificeAbility {
+            tap: false,
+            sacrifice_source: true,
+            cost: ManaCost {
+                generic: 2,
+                ..Default::default()
+            },
+            subtype: String::new(),
+            instructions: vec![
+                Instruction::DestroyNonlandsWithManaValueEqualToSourceCounters {
+                    counter: Charge,
+                    last_known: None,
+                },
+            ],
+        },
+    )
+    .unwrap();
+    defs.set_continuous_effects(
+        "animated land",
+        vec![continuous::StaticEffect {
+            selection: continuous::Selection::Source,
+            changes: vec![layers::Change::Types {
+                add: [CardType::Land].into(),
+                remove: BTreeSet::new(),
+            }],
+        }],
+    )
+    .unwrap();
+    for actor in [A, B] {
+        let setup = Setup {
+            active: actor,
+            life: [20; 2],
+            objects: [
+                ("source", actor, Zone::Graveyard),
+                ("ordinary", actor.opponent(), Zone::Battlefield),
+                ("animated land", actor, Zone::Battlefield),
+                ("indestructible", actor.opponent(), Zone::Battlefield),
+            ]
+            .into_iter()
+            .map(|(card, owner, zone)| SetupObject {
+                card: card.into(),
+                owner,
+                zone,
+            })
+            .collect(),
+        };
+        let mut g = Game::with_turns(&defs, &setup).unwrap();
+        let before_entry = ObjectId(1);
+        let source = entries::enter_battlefield(&defs, &mut g.snapshot, before_entry)
+            .unwrap()
+            .unwrap();
+        assert_ne!(source, before_entry);
+        assert!(g.snapshot.state.objects[&source].counters.is_empty());
+        // A later counter change determines the sweep. Other counter kinds and
+        // whether the source is tapped are immaterial to this activation.
+        g.snapshot
+            .state
+            .add_permanent_counters(source, Charge, 2)
+            .unwrap();
+        g.snapshot
+            .state
+            .add_permanent_counters(source, PlusOnePlusOne, 1)
+            .unwrap();
+        g.snapshot.state.objects.get_mut(&source).unwrap().tapped = true;
+        let payment = [0, 0, 0, 0, 0, 2];
+        g.snapshot.mana[actor.index()] = payment;
+        let action = Action::ActivateSacrifice {
+            source,
+            sacrifice: source,
+            payment,
+        };
+        g.act(actor, &action).unwrap();
+        assert!(!g.snapshot.state.objects.contains_key(&source));
+        let dead = g
+            .snapshot
+            .state
+            .objects
+            .values()
+            .find(|object| object.card == "source" && object.zone == Zone::Graveyard)
+            .unwrap();
+        assert!(dead.counters.is_empty());
+        let dead = dead.id;
+        let returned = entries::enter_battlefield(&defs, &mut g.snapshot, dead)
+            .unwrap()
+            .unwrap();
+        assert!(g.snapshot.state.objects[&returned].counters.is_empty());
+        g.act(actor, &Action::Pass).unwrap();
+        g.act(actor.opponent(), &Action::Pass).unwrap();
+        assert!(
+            g.snapshot
+                .state
+                .objects
+                .values()
+                .any(|o| o.card == "ordinary" && o.zone == Zone::Graveyard)
+        );
+        for survivor in [ObjectId(3), ObjectId(4), returned] {
+            assert_eq!(g.snapshot.state.objects[&survivor].zone, Zone::Battlefield);
+        }
+    }
+}
+
 fn defs() -> Definitions {
     let mut defs = Definitions::from([
         ("source".into(), Definition::BasicLand { mana: Mana::Red }),

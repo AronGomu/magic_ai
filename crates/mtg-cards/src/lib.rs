@@ -6,6 +6,7 @@ mod chandra_family;
 mod combat_family;
 mod damage_family;
 mod delver_family;
+mod engineered_explosives_family;
 mod ethereal_forager_family;
 mod graveyard_lands_family;
 mod interaction_family;
@@ -274,6 +275,7 @@ pub fn turn_scenario_definitions() -> mtg_core::game::Definitions {
             cantrip_family(),
             chandra_family::family(),
             bilbo_family::family(),
+            engineered_explosives_family::family(),
             ethereal_forager_family::family(),
             graveyard_lands_family::family(),
             spells_tokens_family::family(),

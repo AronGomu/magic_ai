@@ -16,6 +16,9 @@ impl Definition {
             Self::Artifact {
                 static_abilities, ..
             }
+            | Self::VariableArtifact {
+                static_abilities, ..
+            }
             | Self::Enchantment {
                 static_abilities, ..
             }

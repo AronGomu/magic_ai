@@ -31,7 +31,7 @@ fn ability<'a>(
     if s.turn.is_none() {
         return Err(Error::Timing);
     }
-    let o = s.state.objects.get(&source).ok_or(Error::Object)?;
+    let o = s.state.objects.get(&source).ok_or(Error::IllegalObject)?;
     if o.zone != Zone::Battlefield || o.controller != actor {
         return Err(Error::IllegalObject);
     }
@@ -118,7 +118,7 @@ pub(super) fn activate(
     sacrifice: ObjectId,
     payment: &[u16; 6],
 ) -> Result<(), Error> {
-    let a = ability(defs, s, actor, source)?.clone();
+    let mut a = ability(defs, s, actor, source)?.clone();
     let source_card = s.state.objects[&source].card.clone();
     mana_payment::prepare(defs, s, actor, &a.cost, payment, |s| {
         if !candidates(defs, s, actor, source, &a).contains(&sacrifice)
@@ -142,6 +142,23 @@ pub(super) fn activate(
     mana_payment::deduct(s, actor, payment);
     if a.tap {
         s.state.objects.get_mut(&source).unwrap().tapped = true;
+    }
+    for instruction in &mut a.instructions {
+        if let Instruction::DestroyNonlandsWithManaValueEqualToSourceCounters {
+            counter,
+            last_known,
+        } = instruction
+        {
+            // CR 608.2h: the sacrifice removes this exact identity. Copying
+            // the ability preserves the pre-departure count even if the card returns.
+            *last_known = Some(
+                s.state.objects[&source]
+                    .counters
+                    .get(counter)
+                    .copied()
+                    .unwrap_or(0),
+            );
+        }
     }
     s.stack.push(Spell {
         cost_choice: None,

@@ -108,6 +108,12 @@ pub enum Instruction {
     DestroyArtifactsWithManaValueAtMost {
         maximum: u32,
     },
+    /// Bound to the source's counter total when it is sacrificed as a cost.
+    DestroyNonlandsWithManaValueEqualToSourceCounters {
+        counter: crate::CounterKind,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        last_known: Option<u16>,
+    },
     /// Mill as many as possible; an empty library does not cause a failed draw.
     Mill {
         count: usize,
@@ -1346,6 +1352,7 @@ fn spell_definition<'a>(
         | Definition::Equipment { .. }
         | Definition::Fortification { .. }
         | Definition::Artifact { .. }
+        | Definition::VariableArtifact { .. }
         | Definition::Vehicle { .. } => {
             if !permissions::sorcery_timing(s, actor, id) && !definition.has_flash() {
                 return Err(Error::Timing);
@@ -1413,6 +1420,13 @@ pub(super) fn cast(
             Definition::Creature { .. } => SpellKind::VariableCreature {
                 x: x.expect("variable creature requires X"),
                 mana_spent: payment.iter().copied().map(u32::from).sum(),
+            },
+            Definition::VariableArtifact { .. } => SpellKind::VariableArtifact {
+                x: x.expect("variable artifact requires X"),
+                colors_spent: Color::ALL
+                    .into_iter()
+                    .filter(|&color| payment[Mana::from(color).index()] != 0)
+                    .collect(),
             },
             _ => SpellKind::Permanent,
         },
@@ -2135,6 +2149,14 @@ fn advance(defs: &Definitions, s: &mut Snapshot) -> Result<(), Error> {
             }
             Some(Instruction::DestroyArtifactsWithManaValueAtMost { maximum }) => {
                 destruction::artifacts_up_to_mana_value(defs, s, maximum)?;
+                None
+            }
+            Some(Instruction::DestroyNonlandsWithManaValueEqualToSourceCounters {
+                last_known,
+                ..
+            }) => {
+                let value = u32::from(last_known.ok_or(Error::Choice)?);
+                destruction::nonlands_with_mana_value(defs, s, value)?;
                 None
             }
             Some(Instruction::Draw { count }) => {

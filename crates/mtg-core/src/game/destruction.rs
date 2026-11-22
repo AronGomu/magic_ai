@@ -164,5 +164,25 @@ pub(super) fn artifacts_up_to_mana_value(
     Ok(())
 }
 
+pub(super) fn nonlands_with_mana_value(
+    defs: &Definitions,
+    s: &mut Snapshot,
+    value: u32,
+) -> Result<(), Error> {
+    let ids: Vec<_> = s
+        .state
+        .objects
+        .values()
+        .filter(|o| {
+            o.zone == Zone::Battlefield
+                && s.mana_value(defs, o) == value
+                && !continuous::types(defs, &s.state, o.id).contains(&CardType::Land)
+        })
+        .map(|o| o.id)
+        .collect();
+    destroy(defs, s, &ids)?;
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests;
