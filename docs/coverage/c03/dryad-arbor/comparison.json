@@ -1,0 +1,619 @@
+{
+  "fixture_sha256": "12db0a33ce1c7226ec25fbb45ab6e8ddeb9be955ebabb78deddd25b1ef1648c8",
+  "native": {
+    "forge": {
+      "adapter_sha256": "45c92e204849d798c9a472b603da37ebd1fd2ad2d646bd7257379f8a3ceb363e",
+      "authored": [
+        {
+          "case": "forge.ai.simulation.MagicAiDryadArborTest#fetch[{\"land\":\"Dryad Arbor\",\"second_land\":\"Forest\",\"fetch\":\"Misty Rainforest\",\"library\":[\"Dryad Arbor\",\"Forest\",\"Mountain\"],\"attacker\":\"Dragon's Rage Channeler\",\"setters\":[\"Blood Moon\",\"Harbinger of the Seas\"],\"removal\":[\"Lightning Bolt\",\"Disenchant\"]}, 0](1)",
+          "skipped": false
+        },
+        {
+          "case": "forge.ai.simulation.MagicAiDryadArborTest#fetch[{\"land\":\"Dryad Arbor\",\"second_land\":\"Forest\",\"fetch\":\"Misty Rainforest\",\"library\":[\"Dryad Arbor\",\"Forest\",\"Mountain\"],\"attacker\":\"Dragon's Rage Channeler\",\"setters\":[\"Blood Moon\",\"Harbinger of the Seas\"],\"removal\":[\"Lightning Bolt\",\"Disenchant\"]}, 1](2)",
+          "skipped": false
+        },
+        {
+          "case": "forge.ai.simulation.MagicAiDryadArborTest#layers[{\"land\":\"Dryad Arbor\",\"second_land\":\"Forest\",\"fetch\":\"Misty Rainforest\",\"library\":[\"Dryad Arbor\",\"Forest\",\"Mountain\"],\"attacker\":\"Dragon's Rage Channeler\",\"setters\":[\"Blood Moon\",\"Harbinger of the Seas\"],\"removal\":[\"Lightning Bolt\",\"Disenchant\"]}, 0](1)",
+          "skipped": false
+        },
+        {
+          "case": "forge.ai.simulation.MagicAiDryadArborTest#layers[{\"land\":\"Dryad Arbor\",\"second_land\":\"Forest\",\"fetch\":\"Misty Rainforest\",\"library\":[\"Dryad Arbor\",\"Forest\",\"Mountain\"],\"attacker\":\"Dragon's Rage Channeler\",\"setters\":[\"Blood Moon\",\"Harbinger of the Seas\"],\"removal\":[\"Lightning Bolt\",\"Disenchant\"]}, 1](2)",
+          "skipped": false
+        },
+        {
+          "case": "forge.ai.simulation.MagicAiDryadArborTest#play[{\"land\":\"Dryad Arbor\",\"second_land\":\"Forest\",\"fetch\":\"Misty Rainforest\",\"library\":[\"Dryad Arbor\",\"Forest\",\"Mountain\"],\"attacker\":\"Dragon's Rage Channeler\",\"setters\":[\"Blood Moon\",\"Harbinger of the Seas\"],\"removal\":[\"Lightning Bolt\",\"Disenchant\"]}, 0](1)",
+          "skipped": false
+        },
+        {
+          "case": "forge.ai.simulation.MagicAiDryadArborTest#play[{\"land\":\"Dryad Arbor\",\"second_land\":\"Forest\",\"fetch\":\"Misty Rainforest\",\"library\":[\"Dryad Arbor\",\"Forest\",\"Mountain\"],\"attacker\":\"Dragon's Rage Channeler\",\"setters\":[\"Blood Moon\",\"Harbinger of the Seas\"],\"removal\":[\"Lightning Bolt\",\"Disenchant\"]}, 1](2)",
+          "skipped": false
+        }
+      ],
+      "original_search_sha256": "12bfd0952cfc2d97babbdf400d583cfbf7d669e8c3441cc47aa6a731ceea43ff",
+      "originals": [
+        {
+          "case": "forge.ai.simulation.GameSimulationTest#testBludgeonBrawlFortificationDryad",
+          "skipped": false
+        },
+        {
+          "case": "forge.ai.simulation.GameSimulationTest#testManifest3",
+          "skipped": false
+        },
+        {
+          "case": "forge.ai.simulation.GameSimulationTest#testTeysaKarlovGitrogMonster",
+          "skipped": false
+        },
+        {
+          "case": "forge.ai.simulation.GameSimulationTest#testTeysaKarlovGitrogMonsterGitrogDies",
+          "skipped": false
+        },
+        {
+          "case": "forge.ai.simulation.GameSimulationTest#testTeysaKarlovGitrogMonsterTeysaDies",
+          "skipped": false
+        }
+      ],
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0"
+    },
+    "xmage": {
+      "adapter_sha256": "680ece717f5cb46f51bf00342ec475ae0652a0a56e35ad6416e1c9e3c189f64c",
+      "authored": [
+        {
+          "case": "org.mage.test.magicai.MagicAiDryadArborTest#fetch[seat=0]",
+          "skipped": false
+        },
+        {
+          "case": "org.mage.test.magicai.MagicAiDryadArborTest#fetch[seat=1]",
+          "skipped": false
+        },
+        {
+          "case": "org.mage.test.magicai.MagicAiDryadArborTest#layers[seat=0]",
+          "skipped": false
+        },
+        {
+          "case": "org.mage.test.magicai.MagicAiDryadArborTest#layers[seat=1]",
+          "skipped": false
+        },
+        {
+          "case": "org.mage.test.magicai.MagicAiDryadArborTest#play[seat=0]",
+          "skipped": false
+        },
+        {
+          "case": "org.mage.test.magicai.MagicAiDryadArborTest#play[seat=1]",
+          "skipped": false
+        }
+      ],
+      "original_search_sha256": "cdeb805429984b83cc2bc13bbd5faae27bdce75f86e5e62d61cc846282b63e12",
+      "originals": [
+        {
+          "case": "org.mage.test.cards.asthough.CastFromLibraryTest#testVizierOfTheMenagerieWithDryadArbor",
+          "skipped": false
+        },
+        {
+          "case": "org.mage.test.cards.continuous.BecomesCreatureAttachedTest#test_AttachToLandWithColorAdd",
+          "skipped": false
+        },
+        {
+          "case": "org.mage.test.cards.continuous.BecomesCreatureAttachedTest#test_AttachToLandWithColorReplace",
+          "skipped": false
+        },
+        {
+          "case": "org.mage.test.cards.continuous.BecomesCreatureAttachedTest#test_CreatureLandWithColor",
+          "skipped": false
+        },
+        {
+          "case": "org.mage.test.cards.continuous.BecomesCreatureEffectTest#testBecomesCreatureAllEffect",
+          "skipped": false
+        },
+        {
+          "case": "org.mage.test.cards.continuous.BecomesCreatureEffectTest#testBecomesCreatureAttachedEffect",
+          "skipped": false
+        },
+        {
+          "case": "org.mage.test.cards.single.dom.MuldrothaTheGravetideTest#test_DryadArbor_CantBePlayedAsCreature",
+          "skipped": false
+        },
+        {
+          "case": "org.mage.test.cards.single.dom.MuldrothaTheGravetideTest#test_DryadArbor_PlayedAsLand",
+          "skipped": false
+        },
+        {
+          "case": "org.mage.test.cards.single.soi.TheGitrogMonsterTest#controlChange",
+          "skipped": false
+        }
+      ],
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8"
+    }
+  },
+  "windows": {
+    "fetch-One": {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "activation_life": 19,
+        "activation_stack": 1,
+        "attacker_died": true,
+        "block_legal": true,
+        "candidates": [
+          "Dryad Arbor",
+          "Forest"
+        ],
+        "combat_life": 19,
+        "entry": {
+          "basic": false,
+          "green": true,
+          "mana_value": 0,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Dryad",
+            "Forest"
+          ],
+          "types": [
+            "Creature",
+            "Land"
+          ]
+        },
+        "entry_stack": 0,
+        "entry_tapped": false,
+        "fresh_mana": [],
+        "goyf_stats": [
+          2,
+          3
+        ],
+        "graveyard": {
+          "basic": false,
+          "green": true,
+          "mana_value": 0,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Dryad",
+            "Forest"
+          ],
+          "types": [
+            "Creature",
+            "Land"
+          ]
+        },
+        "lands_played": 0,
+        "selected": "Dryad Arbor"
+      }
+    },
+    "fetch-Two": {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "activation_life": 19,
+        "activation_stack": 1,
+        "attacker_died": true,
+        "block_legal": true,
+        "candidates": [
+          "Dryad Arbor",
+          "Forest"
+        ],
+        "combat_life": 19,
+        "entry": {
+          "basic": false,
+          "green": true,
+          "mana_value": 0,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Dryad",
+            "Forest"
+          ],
+          "types": [
+            "Creature",
+            "Land"
+          ]
+        },
+        "entry_stack": 0,
+        "entry_tapped": false,
+        "fresh_mana": [],
+        "goyf_stats": [
+          2,
+          3
+        ],
+        "graveyard": {
+          "basic": false,
+          "green": true,
+          "mana_value": 0,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Dryad",
+            "Forest"
+          ],
+          "types": [
+            "Creature",
+            "Land"
+          ]
+        },
+        "lands_played": 0,
+        "selected": "Dryad Arbor"
+      }
+    },
+    "layers-One": {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_bolt": {
+          "arbor": {
+            "basic": false,
+            "green": true,
+            "mana_value": 0,
+            "stats": [
+              1,
+              1
+            ],
+            "subtypes": [
+              "Dryad",
+              "Mountain"
+            ],
+            "types": [
+              "Creature",
+              "Land"
+            ]
+          },
+          "mana": [
+            "Red"
+          ]
+        },
+        "before": {
+          "arbor": {
+            "basic": false,
+            "green": true,
+            "mana_value": 0,
+            "stats": [
+              1,
+              1
+            ],
+            "subtypes": [
+              "Dryad",
+              "Forest"
+            ],
+            "types": [
+              "Creature",
+              "Land"
+            ]
+          },
+          "mana": [
+            "Green"
+          ]
+        },
+        "island": {
+          "arbor": {
+            "basic": false,
+            "green": true,
+            "mana_value": 0,
+            "stats": [
+              1,
+              1
+            ],
+            "subtypes": [
+              "Dryad",
+              "Island"
+            ],
+            "types": [
+              "Creature",
+              "Land"
+            ]
+          },
+          "mana": [
+            "Blue"
+          ]
+        },
+        "mountain": {
+          "arbor": {
+            "basic": false,
+            "green": true,
+            "mana_value": 0,
+            "stats": [
+              1,
+              1
+            ],
+            "subtypes": [
+              "Dryad",
+              "Mountain"
+            ],
+            "types": [
+              "Creature",
+              "Land"
+            ]
+          },
+          "mana": [
+            "Red"
+          ]
+        },
+        "restored": {
+          "arbor": {
+            "basic": false,
+            "green": true,
+            "mana_value": 0,
+            "stats": [
+              1,
+              1
+            ],
+            "subtypes": [
+              "Dryad",
+              "Forest"
+            ],
+            "types": [
+              "Creature",
+              "Land"
+            ]
+          },
+          "mana": [
+            "Green"
+          ]
+        }
+      }
+    },
+    "layers-Two": {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_bolt": {
+          "arbor": {
+            "basic": false,
+            "green": true,
+            "mana_value": 0,
+            "stats": [
+              1,
+              1
+            ],
+            "subtypes": [
+              "Dryad",
+              "Mountain"
+            ],
+            "types": [
+              "Creature",
+              "Land"
+            ]
+          },
+          "mana": [
+            "Red"
+          ]
+        },
+        "before": {
+          "arbor": {
+            "basic": false,
+            "green": true,
+            "mana_value": 0,
+            "stats": [
+              1,
+              1
+            ],
+            "subtypes": [
+              "Dryad",
+              "Forest"
+            ],
+            "types": [
+              "Creature",
+              "Land"
+            ]
+          },
+          "mana": [
+            "Green"
+          ]
+        },
+        "island": {
+          "arbor": {
+            "basic": false,
+            "green": true,
+            "mana_value": 0,
+            "stats": [
+              1,
+              1
+            ],
+            "subtypes": [
+              "Dryad",
+              "Island"
+            ],
+            "types": [
+              "Creature",
+              "Land"
+            ]
+          },
+          "mana": [
+            "Blue"
+          ]
+        },
+        "mountain": {
+          "arbor": {
+            "basic": false,
+            "green": true,
+            "mana_value": 0,
+            "stats": [
+              1,
+              1
+            ],
+            "subtypes": [
+              "Dryad",
+              "Mountain"
+            ],
+            "types": [
+              "Creature",
+              "Land"
+            ]
+          },
+          "mana": [
+            "Red"
+          ]
+        },
+        "restored": {
+          "arbor": {
+            "basic": false,
+            "green": true,
+            "mana_value": 0,
+            "stats": [
+              1,
+              1
+            ],
+            "subtypes": [
+              "Dryad",
+              "Forest"
+            ],
+            "types": [
+              "Creature",
+              "Land"
+            ]
+          },
+          "mana": [
+            "Green"
+          ]
+        }
+      }
+    },
+    "play-One": {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast_offered": false,
+        "entry": {
+          "basic": false,
+          "green": true,
+          "mana_value": 0,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Dryad",
+            "Forest"
+          ],
+          "types": [
+            "Creature",
+            "Land"
+          ]
+        },
+        "entry_stack": 0,
+        "entry_tapped": false,
+        "fresh_attack": false,
+        "fresh_mana": [],
+        "hand": {
+          "basic": false,
+          "green": true,
+          "mana_value": 0,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Dryad",
+            "Forest"
+          ],
+          "types": [
+            "Creature",
+            "Land"
+          ]
+        },
+        "lands_played": 1,
+        "mana_stack": 0,
+        "paid_green": 1,
+        "ready_attack": true,
+        "ready_mana": [
+          "Green"
+        ],
+        "tapped": true
+      }
+    },
+    "play-Two": {
+      "differences": {
+        "forge": {},
+        "xmage": {}
+      },
+      "matches": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast_offered": false,
+        "entry": {
+          "basic": false,
+          "green": true,
+          "mana_value": 0,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Dryad",
+            "Forest"
+          ],
+          "types": [
+            "Creature",
+            "Land"
+          ]
+        },
+        "entry_stack": 0,
+        "entry_tapped": false,
+        "fresh_attack": false,
+        "fresh_mana": [],
+        "hand": {
+          "basic": false,
+          "green": true,
+          "mana_value": 0,
+          "stats": [
+            1,
+            1
+          ],
+          "subtypes": [
+            "Dryad",
+            "Forest"
+          ],
+          "types": [
+            "Creature",
+            "Land"
+          ]
+        },
+        "lands_played": 1,
+        "mana_stack": 0,
+        "paid_green": 1,
+        "ready_attack": true,
+        "ready_mana": [
+          "Green"
+        ],
+        "tapped": true
+      }
+    }
+  }
+}
