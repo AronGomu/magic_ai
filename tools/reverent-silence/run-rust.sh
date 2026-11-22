@@ -83,7 +83,8 @@ capture replay-readers python3 "$scope/verify-replays.py" "$out" "$CARGO_TARGET_
 
 base_tree="$scratch/base"
 mkdir "$base_tree"
-git archive "$base" Cargo.toml Cargo.lock crates data/oracle/nameable-card-names.json | tar -x -C "$base_tree"
+git archive "$base" Cargo.toml Cargo.lock crates \
+    data/oracle/{nameable,land-only}-card-names.json | tar -x -C "$base_tree"
 capture catalogue-current-build cargo build --offline --locked -p mtg-cards
 capture catalogue-base-build env "CARGO_TARGET_DIR=$base_tree/target" cargo build \
     --offline --locked --manifest-path "$base_tree/Cargo.toml" -p mtg-cards
