@@ -62,6 +62,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Shoot the Sheriff",
         "Snow-Covered Island",
         "Snow-Covered Mountain",
+        "Snow-Covered Swamp",
         "Snuff Out",
         "Soul-Guide Lantern",
         "Spell Pierce",

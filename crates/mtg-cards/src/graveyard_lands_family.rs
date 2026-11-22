@@ -310,6 +310,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         for (name, mana) in [
             ("Snow-Covered Island", Mana::Blue),
             ("Snow-Covered Mountain", Mana::Red),
+            ("Snow-Covered Swamp", Mana::Black),
         ] {
             defs.insert(name.into(), Definition::BasicLand { mana });
             defs.mark_snow(name).expect("registered Snow basic");

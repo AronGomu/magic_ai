@@ -1,0 +1,35 @@
+{
+  "snuff_out": [
+    {
+      "name": "snuff-own-swamp",
+      "caster": [["Snow-Covered Swamp", "Battlefield"]],
+      "opponent": [["Grizzly Bears", "Battlefield"], ["Child of Night", "Battlefield"]],
+      "target": "Grizzly Bears", "payment": "Life", "alternative": true, "off_turn": true,
+      "targets": ["Grizzly Bears"], "end_zone": "Graveyard"
+    },
+    {
+      "name": "snuff-opposing-swamp",
+      "caster": [["Snow-Covered Swamp", "Graveyard"], ["Snow-Covered Island", "Battlefield"]],
+      "opponent": [["Snow-Covered Swamp", "Battlefield"], ["Grizzly Bears", "Battlefield"]],
+      "target": "Grizzly Bears", "payment": "Blocked", "alternative": false, "off_turn": true,
+      "targets": ["Grizzly Bears"], "end_zone": "Battlefield"
+    }
+  ],
+  "massacre": [
+    {
+      "name": "massacre-swamp-and-plains",
+      "caster_lands": ["Snow-Covered Swamp"], "opponent_lands": ["Plains"],
+      "alternative": true, "payment": "waived"
+    },
+    {
+      "name": "massacre-no-plains",
+      "caster_lands": ["Snow-Covered Swamp", "Plains"], "opponent_lands": ["Island"],
+      "alternative": false, "payment": "blocked"
+    },
+    {
+      "name": "massacre-opposing-swamp",
+      "caster_lands": ["Snow-Covered Island"], "opponent_lands": ["Snow-Covered Swamp", "Plains"],
+      "alternative": false, "payment": "blocked"
+    }
+  ]
+}

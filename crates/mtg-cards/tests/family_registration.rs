@@ -160,6 +160,7 @@ fn printed_snow_round_trips_and_follows_the_registered_definition() {
     for (name, plain, mana) in [
         ("Snow-Covered Island", "Island", Mana::Blue),
         ("Snow-Covered Mountain", "Mountain", Mana::Red),
+        ("Snow-Covered Swamp", "Swamp", Mana::Black),
     ] {
         assert_eq!(defs[name], Definition::BasicLand { mana });
         assert!(defs.is_snow(name));
@@ -201,7 +202,7 @@ fn contracted_catalogues_preserve_accepted_p02b_bytes() {
 fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
     let turns = mtg_cards::turn_scenario_definitions();
     let damage = mtg_cards::damage_scenario_definitions();
-    assert_eq!(turns.len(), 179);
+    assert_eq!(turns.len(), 180);
     assert!(turns.contains_key("Veil of Summer"));
     assert!(turns["Mystic Sanctuary"].is_nonbasic_land());
     assert_eq!(
