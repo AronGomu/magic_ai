@@ -93,6 +93,27 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 }],
             },
         );
+        defs.insert(
+            "Blood Moon".into(),
+            Definition::Enchantment {
+                cost: ManaCost {
+                    generic: 2,
+                    required: [0, 0, 0, 1, 0, 0],
+                    ..Default::default()
+                },
+                static_abilities: Default::default(),
+                enter_triggers: vec![],
+                cast_triggers: vec![],
+            },
+        );
+        defs.set_continuous_effects(
+            "Blood Moon",
+            vec![StaticEffect {
+                selection: Selection::NonbasicLands,
+                changes: vec![Change::SetBasicLandTypes([BasicLandType::Mountain].into())],
+            }],
+        )
+        .expect("valid nonbasic land subtype effect");
         let ward = WardCost::Life(2);
         let squelcher = "Hexing Squelcher";
         defs.insert(

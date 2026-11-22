@@ -1,15 +1,10 @@
 //! Ordinary Session decisions, information boundaries and replay for both faces.
 use super::*;
-use mtg_core::game::{
-    continuous::{Selection, StaticEffect},
-    layers::Change,
-};
 use serde_json::{Value, json};
 
 const FRONT: &str = "Sink into Stupor";
 const BACK: &str = "Soporific Springs";
 const BEARS: &str = "Grizzly Bears";
-const MOON: &str = "Blood Moon";
 const BOLT: &str = "Lightning Bolt";
 const TWINCAST: &str = "Twincast";
 const WINDS: &str = "Invoke the Winds";
@@ -47,27 +42,6 @@ fn definitions() -> Definitions {
             },
         },
     );
-    defs.insert(
-        MOON.into(),
-        Definition::Enchantment {
-            cost: ManaCost {
-                generic: 2,
-                required: RED,
-                ..Default::default()
-            },
-            static_abilities: Default::default(),
-            cast_triggers: vec![],
-            enter_triggers: vec![],
-        },
-    );
-    defs.set_continuous_effects(
-        MOON,
-        vec![StaticEffect {
-            selection: Selection::NonbasicLands,
-            changes: vec![Change::SetBasicLandTypes([BasicLandType::Mountain].into())],
-        }],
-    )
-    .unwrap();
     defs
 }
 

@@ -1,0 +1,387 @@
+{
+  "affected_variants": {
+    "0629b7f7ab5d58661cd00a3e5737221ebd823de74ed4254c79e602e0a5868d8a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        11,
+        10
+      ],
+      "play_accepted": false
+    },
+    "0e1da33772bdd47b23e628c5deb61410a04a6c03a0e1e89e7077e954f4aaefdf": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_definitions": [
+        15,
+        14
+      ],
+      "play_accepted": false
+    },
+    "22d3dfa812d6c89edd490ff1a993763a5ac2691f42a1afb60ffea0a5a1e3b222": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false
+    },
+    "3804b74168bcecdd438cddfb661530bb601fc69f5c981c954b8e80a50b804116": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        11,
+        10
+      ],
+      "play_accepted": false
+    },
+    "51cd4907c356b56667e5ccef50b83784c2a8f533456edafcd8b15bd7072b5657": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        13,
+        12
+      ],
+      "play_accepted": false
+    },
+    "677c53ab6a90ba09329b2cb822deb4539bd001472173dc9a103828f0997a9d90": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        11,
+        10
+      ],
+      "play_accepted": false
+    },
+    "69259fc75da7613781d6dcaa8dcee08a83efe621aace1e1338c224b7ab7a9b77": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        13,
+        12
+      ],
+      "play_accepted": false
+    },
+    "6e5958d801c225b73de79f5e3864291e76023d0ee6270c7fcd409bdd050c0e12": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        17,
+        16
+      ],
+      "play_accepted": false
+    },
+    "6f2c63e71912535b9b251704ab889fc9e8c42dd65a1381c18091b02ace44cb10": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        11,
+        10
+      ],
+      "play_accepted": false
+    },
+    "7c2097efc42dc5fbc49fbc66fa40270d9a042a5d810fa5281405f914a4662444": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        10,
+        9
+      ],
+      "play_accepted": false
+    },
+    "805c8f4a801d06bf2caa36bbc113dad233572a1258ed6b56eb416228fcac6caf": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        16,
+        15
+      ],
+      "play_accepted": false
+    },
+    "8b449c0f8513b46fe472bf3733ce525143e55f1fd9efcf668ad8e1d99c778ad6": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        19,
+        18
+      ],
+      "play_accepted": false
+    },
+    "8c5e3cb1c44bd391da300bb8ce6e476d27f0b7263b566ef2a8b98d071416d734": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        2,
+        1
+      ],
+      "play_accepted": false
+    },
+    "984ae669c6f82a474f0db33b3d596e7c61e52fd2f2bff0848f25657751916725": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        11,
+        10
+      ],
+      "play_accepted": false
+    },
+    "b15b1b3b256a36f220e070cff283cc4e1c23295a46b0ea6e431738096310085f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        11,
+        10
+      ],
+      "play_accepted": false
+    },
+    "b1f13cfe18fe959010002fc78d43dfc5ccc92e7ace0823c1ada5383cc2d7abb1": {
+      "copies": {
+        "main": 1,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        18,
+        17
+      ],
+      "play_accepted": false
+    },
+    "b8cc3d548705367fee3faba521d394a90e65d1f75b92b596964ffdc89d369c61": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "c7ca1d6912723607beec6dfbbd4d4656955ae08b9f0bf9090ab7e544273fdf3d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        11,
+        10
+      ],
+      "play_accepted": false
+    },
+    "d4519603b8e6692b4a75b388fbd2a5462fbdc9e4265a8669ff8932e8646cd3ad": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false
+    },
+    "e20e823f13ec5a750216ce6339b358c07b6b020435b71d3fc5076063e1a7c6d6": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        12,
+        11
+      ],
+      "play_accepted": false
+    },
+    "ebada4120cff24803be898c906df480c80eac907a67459d1a8c35cd0607cdb67": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        17,
+        16
+      ],
+      "play_accepted": false
+    }
+  },
+  "base_commit": "13046579c7a3213311100575ce4ec1398b4f001b",
+  "clause": {
+    "face": 0,
+    "oracle_text": "Nonbasic lands are Mountains.",
+    "paragraph_id": "13388a24375e310d94bd6ec736454a9e4ff10f9bae6f8a5ebdb08ad5d35299b4"
+  },
+  "definition_complete_variants": [
+    127,
+    127
+  ],
+  "face": {
+    "cmc": 3.0,
+    "color_identity": [
+      "R"
+    ],
+    "colors": [
+      "R"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{2}{R}",
+    "name": "Blood Moon",
+    "oracle_text": "Nonbasic lands are Mountains.",
+    "type_line": "Enchantment"
+  },
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "f322886d5a87ffc835131ba476b6c9317127bcb3a084d8d22e59af0fcfacc50e",
+    "crates/mtg-cards/src/damage_family.rs": "c1f22731e66b8c9900cc8ed1f899e8c78ad3163970bd6c635a54c0fea21b2e4c",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "8431c95d85a3598e0ca449cb181e5698c87592082f0b7e2efca9e409f9928083",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "42605eb8b193871d8efcc83d6498222d46facb966aa81df3bbf27f8237228456",
+    "crates/mtg-cards/src/lib.rs": "39e2608cd71bf12e2803a806e0017e2c2a2e14787f31c80c9b3a23865784b0e6",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a733ece1043960689df7036b33b3b0747e42a119631b29e5345e19a7bbe7a7ba",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "tickets/parallel-implementation/selected/card-94fac5fe-97d5-4c12-a80c-8efff9d853ae.md": "29b74687c8d50b63ecf4c8788710e6d545d6b70c7a7396e6737cc87237366389"
+  },
+  "name": "Blood Moon",
+  "oracle_id": "94fac5fe-97d5-4c12-a80c-8efff9d853ae",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "a14bec4eefb0c07cb02acb25abe10ebd095fec94f6386a0d0f1d2d738ddebe7f",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/d072e9ca-aae7-45dc-8025-3ce590bae63f"
+  },
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "117.1a": "b73e2f586678e67a16702af4db195e7ad1dd4360a0f5663a660cbd6ac1ddc1c4",
+    "305.6": "d090745c828f704a26a01190b840f6b25df153980a3793825886d59cf399a0e9",
+    "305.7": "3732d69b3e76433c44012b7115887183536ee53426116aebc2ce50145425db52",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "604.2": "b3a8b1f572fdab69174cb7484f73761d9f497af0f96271a41b45702352847dd4",
+    "613.1d": "a35adc2c8389013ba540687337d2dacf287d5328957c3951a39964c09cb7bf03",
+    "614.12": "cc739285bc1258828527fe3c9a2a621e24cb216fdc8e5d86f7aee934a907bbdb"
+  },
+  "selected_definitions": [
+    116,
+    117
+  ],
+  "selected_identities": 745,
+  "stages": [
+    "base",
+    "with_blood_moon"
+  ],
+  "variant_counts_by_missing_identities": [
+    {
+      "0": 127,
+      "2": 2,
+      "4": 3,
+      "5": 13,
+      "6": 75,
+      "7": 90,
+      "8": 92,
+      "9": 68,
+      "10": 85,
+      "11": 110,
+      "12": 94,
+      "13": 95,
+      "14": 74,
+      "15": 65,
+      "16": 57,
+      "17": 41,
+      "18": 35,
+      "19": 35,
+      "20": 33,
+      "21": 28,
+      "22": 52,
+      "23": 74,
+      "24": 99,
+      "25": 80,
+      "26": 40,
+      "27": 21,
+      "28": 5,
+      "31": 1,
+      "56": 1
+    },
+    {
+      "0": 127,
+      "1": 1,
+      "2": 1,
+      "4": 3,
+      "5": 13,
+      "6": 75,
+      "7": 91,
+      "8": 93,
+      "9": 67,
+      "10": 91,
+      "11": 104,
+      "12": 95,
+      "13": 93,
+      "14": 75,
+      "15": 65,
+      "16": 58,
+      "17": 40,
+      "18": 35,
+      "19": 34,
+      "20": 33,
+      "21": 28,
+      "22": 52,
+      "23": 74,
+      "24": 99,
+      "25": 80,
+      "26": 40,
+      "27": 21,
+      "28": 5,
+      "31": 1,
+      "56": 1
+    }
+  ]
+}

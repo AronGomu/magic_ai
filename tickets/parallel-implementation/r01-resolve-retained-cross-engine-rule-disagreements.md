@@ -103,3 +103,21 @@ Pinned XMage offers no linked cards after Forager leaves the battlefield
 in response to its attack trigger. Rust and pinned Forge retain the
 choice in both seats. The two differences remain open for disposition.
 [Validation and comparison](../../docs/coverage/c03/ethereal-forager/REPORT.md)
+
+## Registered Blood Moon entry and restoration
+
+Casting the registered Blood Moon reproduces both prior life-choice
+differences. In each seat, pinned XMage offers 2 life for Steam Vents
+and 3 life for Soporific Springs. Declining preserves life and leaves the
+entrant tapped. The paired below-threshold Mystic Sanctuary windows
+also enter tapped in XMage, with no life choice. Rust and pinned Forge
+enter all three untapped as Mountains, skip their printed entry text
+and offer red mana. With three other Islands, all three engines enter
+Sanctuary untapped under Blood Moon and omit its trigger.
+
+The six XMage differences are confined to the first entry checkpoints.
+Subtypes, ability restoration and fresh entry after removal agree in
+the authored comparisons. The pinned-reference disposition remains open
+under CR 305.7 and 614.12.
+[Validation](../../docs/coverage/c03/blood-moon/REPORT.md) ·
+[Exact differences](../../docs/coverage/c03/blood-moon/comparison.json)
