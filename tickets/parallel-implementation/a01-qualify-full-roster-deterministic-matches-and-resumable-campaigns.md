@@ -23,6 +23,13 @@ Execution lane: Integration. Status: proposed; implementation and qualification 
 
 ## Validation receipts
 
+Reverent Silence supplies the last definition for eleven frozen Hogaak Tempo
+variants from base `9ffe615f`. The compiled catalogue covers 145 of 745
+selected identities and brings the definition-complete roster to 318 of 1,595
+variants. Whole-card qualification, production admission, and campaign
+qualification remain open.
+[Reverent Silence validation](../../docs/coverage/c03/reverent-silence/REPORT.md)
+
 Cabal Therapy supplies the last definition for 14 frozen Hogaak Tempo variants
 on base `5420fe08`. The registry covers 142 of 745 selected identities, with
 every main-deck and sideboard definition present for 291 of 1,595 variants.

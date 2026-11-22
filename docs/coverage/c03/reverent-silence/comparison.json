@@ -1,0 +1,73 @@
+{
+  "forge": {
+    "authored_windows": 24,
+    "differences": {},
+    "exact_matches": [
+      "basic-forest-One",
+      "basic-forest-Two",
+      "blood-moon-One",
+      "blood-moon-Two",
+      "countered-One",
+      "countered-Two",
+      "dryad-arbor-One",
+      "dryad-arbor-Two",
+      "life-prohibited-One",
+      "life-prohibited-Two",
+      "no-enchantments-One",
+      "no-enchantments-Two",
+      "off-turn-One",
+      "off-turn-Two",
+      "opponent-forest-One",
+      "opponent-forest-Two",
+      "ordinary-through-prohibition-One",
+      "ordinary-through-prohibition-Two",
+      "ordinary-with-forest-One",
+      "ordinary-with-forest-Two",
+      "simultaneous-leyline-One",
+      "simultaneous-leyline-Two",
+      "tapped-dual-One",
+      "tapped-dual-Two"
+    ],
+    "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+    "unchanged_originals_passed": []
+  },
+  "xmage": {
+    "authored_windows": 24,
+    "differences": {},
+    "exact_matches": [
+      "basic-forest-One",
+      "basic-forest-Two",
+      "blood-moon-One",
+      "blood-moon-Two",
+      "countered-One",
+      "countered-Two",
+      "dryad-arbor-One",
+      "dryad-arbor-Two",
+      "life-prohibited-One",
+      "life-prohibited-Two",
+      "no-enchantments-One",
+      "no-enchantments-Two",
+      "off-turn-One",
+      "off-turn-Two",
+      "opponent-forest-One",
+      "opponent-forest-Two",
+      "ordinary-through-prohibition-One",
+      "ordinary-through-prohibition-Two",
+      "ordinary-with-forest-One",
+      "ordinary-with-forest-Two",
+      "simultaneous-leyline-One",
+      "simultaneous-leyline-Two",
+      "tapped-dual-One",
+      "tapped-dual-Two"
+    ],
+    "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+    "unchanged_originals_passed": [
+      "org.mage.test.cards.cost.alternate.UseAlternateSourceCostsTest#test_Not_Playable_WithOpponentGainingLive",
+      "org.mage.test.cards.cost.alternate.UseAlternateSourceCostsTest#test_Playable_WithOpponentGainingLive",
+      "org.mage.test.cards.single.shm.FracturingGustTest#testWithIndestructible",
+      "org.mage.test.cards.single.shm.FracturingGustTest#testWithRestInPeace",
+      "org.mage.test.cards.single.shm.FracturingGustTest#testWithStaticAbility",
+      "org.mage.test.cards.single.shm.FracturingGustTest#testWithTriggerdAbility"
+    ]
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "archived_sha256": {
+    "comparison.json": "8dc6035306af8a2865378c7a5df98359b4f1b9f1fddc3202f58ce6a0009392cd",
+    "identity-a01.json": "dec9e93c2557e7fa79ef70461b756747ab9c9112daae0ba1b865308644460003",
+    "raw.tar.gz": "27a3a06ba5076ad3e6fa6b53e63e378958e718282cf66eedc3658f9143c00bf0"
+  },
+  "base_commit": "9ffe615f6b810ba2275311f10cb1a8df84f1550a",
+  "build_lock": {
+    "forge": {
+      "Acquired": "2026-11-22T18:30:40Z",
+      "Queued": "2026-11-22T18:23:16Z",
+      "Released": "2026-11-22T18:31:16Z",
+      "path": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock"
+    },
+    "rust": {
+      "Acquired": "2026-11-22T18:24:16Z",
+      "Queued": "2026-11-22T18:23:08Z",
+      "Released": "2026-11-22T18:30:40Z",
+      "path": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock"
+    },
+    "xmage": {
+      "Acquired": "2026-11-22T18:31:16Z",
+      "Queued": "2026-11-22T18:31:16Z",
+      "Released": "2026-11-22T18:32:47Z",
+      "path": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock"
+    }
+  },
+  "native": {
+    "forge": {
+      "adapter_sha256": "8e24e009690614f81e63b883f8087e7668bed4ec331162463ef054a4f6a37b4c",
+      "authored_cases": 24,
+      "direct_originals_found": 0,
+      "engine_files_verified_after_execution": [
+        "forge-gui/res/cardsfolder/r/reverent_silence.txt: OK",
+        "forge-game/src/main/java/forge/game/GameActionUtil.java: OK",
+        "forge-game/src/main/java/forge/game/ability/effects/DestroyAllEffect.java: OK",
+        "forge-game/src/main/java/forge/game/cost/CostGainLife.java: OK"
+      ],
+      "exact_matches": 24,
+      "input_sha256": "a4ea9792cca246e4706bfd5f500ce76cdce4fd6d3bef9b22c013bdfb0b4aa05f",
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "reference_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "reference_revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "selectors": "MagicAiReverentSilenceTest",
+      "unchanged_originals_passed": []
+    },
+    "xmage": {
+      "adapter_sha256": "7c04472b9e9ef00c915cbf8c9b4f1c04a26b75c36189e37254a684fced337581",
+      "authored_cases": 24,
+      "direct_originals_found": 0,
+      "engine_files_verified_after_execution": [
+        "Mage.Sets/src/mage/cards/r/ReverentSilence.java: OK",
+        "Mage/src/main/java/mage/abilities/costs/AlternativeCostSourceAbility.java: OK",
+        "Mage/src/main/java/mage/abilities/costs/common/GainLifePlayersCost.java: OK",
+        "Mage/src/main/java/mage/abilities/effects/common/DestroyAllEffect.java: OK",
+        "Mage.Tests/src/test/java/org/mage/test/cards/cost/alternate/UseAlternateSourceCostsTest.java: OK",
+        "Mage.Tests/src/test/java/org/mage/test/cards/single/shm/FracturingGustTest.java: OK"
+      ],
+      "exact_matches": 24,
+      "input_sha256": "a4ea9792cca246e4706bfd5f500ce76cdce4fd6d3bef9b22c013bdfb0b4aa05f",
+      "java": [
+        "openjdk version \"27\" 2026-09-15",
+        "OpenJDK Runtime Environment (build 27)",
+        "OpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+      ],
+      "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+      "reference_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "reference_revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "selectors": "MagicAiReverentSilenceTest,UseAlternateSourceCostsTest#test_Playable_WithOpponentGainingLive+test_Not_Playable_WithOpponentGainingLive,FracturingGustTest",
+      "unchanged_originals_passed": [
+        "org.mage.test.cards.cost.alternate.UseAlternateSourceCostsTest#test_Not_Playable_WithOpponentGainingLive",
+        "org.mage.test.cards.cost.alternate.UseAlternateSourceCostsTest#test_Playable_WithOpponentGainingLive",
+        "org.mage.test.cards.single.shm.FracturingGustTest#testWithIndestructible",
+        "org.mage.test.cards.single.shm.FracturingGustTest#testWithRestInPeace",
+        "org.mage.test.cards.single.shm.FracturingGustTest#testWithStaticAbility",
+        "org.mage.test.cards.single.shm.FracturingGustTest#testWithTriggerdAbility"
+      ]
+    }
+  },
+  "preserved_attempts": {
+    "early": "Missing desktop funding label arm and an invalid zero-mana test preview.",
+    "forge-attempt": "Checkstyle rejected the unused import.",
+    "forge-draft": "Pinned Forge Java level does not have List.getFirst.",
+    "forge-draft2": "Incorrect assumption about Forge hand-to-stack timestamps.",
+    "rust": "Initial base archive omitted the land-only card names catalogue.",
+    "xmage-draft": "The alternative menu capitalizes the first word of the cost."
+  },
+  "qualification_granted": false,
+  "repeat_byte_identical": {
+    "projections": 24,
+    "recordings": 24
+  },
+  "replay_readers": {
+    "desktop_inspections_verified": 24,
+    "desktop_perspectives_verified": 160,
+    "engine_source_hash": "48dbf3cbeadcf230cbc10cb01bab00ac3fc1f63453b35968b6723ecc68859fcd",
+    "runner_checkpoints_verified": 80,
+    "runner_recordings_verified": 24,
+    "stock_definitions_content_hash": "8ea6068ae69cfaf90b2788f01aa00ea18939e750d1eb9e3358562bf3a27da698",
+    "tampered_payloads_rejected_by_both_readers": [
+      "life-cost-omitted",
+      "altered-opponent-life"
+    ]
+  },
+  "rust_binary_sha256": {
+    "mtg-desktop": "6fe34d6e0adcf82563fd8244f7ddd5a70558cab6e1909379f7c267db9e147fa3",
+    "mtg-runner": "e58cb9c1c33dd3925a02d049850ab0b91834d3e65cbbf3f122500bf7e159a6d3"
+  },
+  "rust_commands": {
+    "binaries": {
+      "command": "cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins",
+      "exit": 0,
+      "tests": []
+    },
+    "cards-policy-replay": {
+      "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+      "exit": 0,
+      "tests": [
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s",
+        "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+        "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s",
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.03s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.36s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.57s",
+        "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.88s",
+        "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.25s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.18s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.46s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.66s",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s"
+      ]
+    },
+    "catalogue-base": {
+      "command": "catalogue /var/tmp/silence-rust.wsEbe1/base/target /var/tmp/silence-rust.wsEbe1/base-catalogue /var/tmp/silence.GEyZ30/rust-final/base-catalogue.txt",
+      "exit": 0,
+      "tests": []
+    },
+    "catalogue-base-build": {
+      "command": "env CARGO_TARGET_DIR=/var/tmp/silence-rust.wsEbe1/base/target cargo build --offline --locked --manifest-path /var/tmp/silence-rust.wsEbe1/base/Cargo.toml -p mtg-cards",
+      "exit": 0,
+      "tests": []
+    },
+    "catalogue-current": {
+      "command": "catalogue /home/aron/Projects/Magic_AI/target /var/tmp/silence-rust.wsEbe1/current-catalogue /var/tmp/silence.GEyZ30/rust-final/current-catalogue.txt",
+      "exit": 0,
+      "tests": []
+    },
+    "catalogue-current-build": {
+      "command": "cargo build --offline --locked -p mtg-cards",
+      "exit": 0,
+      "tests": []
+    },
+    "clippy": {
+      "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+      "exit": 0,
+      "tests": []
+    },
+    "coverage": {
+      "command": "env PYTHONPATH=/home/aron/.t3/worktrees/Magic_AI/t3-74185040-07a1a505efeeaa6a/tools python3 -m unittest test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+      "exit": 0,
+      "tests": []
+    },
+    "desktop": {
+      "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+      "exit": 0,
+      "tests": [
+        "test result: ok. 59 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.17s",
+        "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 35.43s"
+      ]
+    },
+    "focused": {
+      "command": "focused /var/tmp/silence.GEyZ30/rust-final",
+      "exit": 0,
+      "tests": [
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 330 filtered out; finished in 12.02s"
+      ]
+    },
+    "formatting": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "tests": []
+    },
+    "frozen-diff": {
+      "command": "git diff --exit-code 9ffe615f6b810ba2275311f10cb1a8df84f1550a -- data docs/coverage docs/baselines docs/r01 tickets/parallel-implementation/selected :\\(exclude\\)docs/coverage/c03/reverent-silence/\\*\\*",
+      "exit": 0,
+      "tests": []
+    },
+    "frozen-pool": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+      "exit": 0,
+      "tests": []
+    },
+    "generated-c03": {
+      "command": "python3 tools/generate_c03_backlog.py --verify",
+      "exit": 0,
+      "tests": []
+    },
+    "historical-replays": {
+      "command": "cargo test --offline --locked -p mtg-runner --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+      "exit": 0,
+      "tests": [
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.21s",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.74s",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.20s",
+        "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.81s",
+        "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.93s",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.95s",
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.10s"
+      ]
+    },
+    "identity": {
+      "command": "python3 tools/reverent-silence/audit.py identity /var/tmp/silence.GEyZ30/rust-final/base-catalogue.txt /var/tmp/silence.GEyZ30/rust-final/current-catalogue.txt /var/tmp/silence.GEyZ30/rust-final/identity-a01.json",
+      "exit": 0,
+      "tests": []
+    },
+    "libraries": {
+      "command": "cargo test --offline --locked --workspace --lib",
+      "exit": 0,
+      "tests": [
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 353 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s",
+        "test result: ok. 7 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 2.22s",
+        "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.01s",
+        "test result: ok. 333 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 138.99s"
+      ]
+    },
+    "preserved-coverage": {
+      "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+      "exit": 0,
+      "tests": []
+    },
+    "repeat": {
+      "command": "focused /var/tmp/silence.GEyZ30/rust-final/repeat",
+      "exit": 0,
+      "tests": [
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 330 filtered out; finished in 12.02s"
+      ]
+    },
+    "replay-readers": {
+      "command": "python3 tools/reverent-silence/verify-replays.py /var/tmp/silence.GEyZ30/rust-final /home/aron/Projects/Magic_AI/target/debug",
+      "exit": 0,
+      "tests": []
+    }
+  },
+  "rust_toolchain": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  },
+  "test_focus": {
+    "display": "All host display and session endpoints cleared. Short private XDG_RUNTIME_DIR and TMPDIR.",
+    "host_focus_workspace_input_touched": false,
+    "input": "Offscreen egui AccessKit actions local to fresh test contexts. Headless JVM and CLI readers.",
+    "live_desktop_acceptance_granted": false,
+    "policy": "docs/TEST_FOCUS_POLICY.md"
+  },
+  "validation_source": {
+    "changed_files_sha256": {
+      "crates/mtg-cards/src/spells_tokens_family.rs": "2d56ec2e24ce4df44743f168f87995b076e1b73792aa29b240ce25c5f37f834d",
+      "crates/mtg-cards/tests/family_registration.rs": "0122464847ec018fd8bd4f0cc08685c750b35cdf74a7d3aa6221f829f64bae31",
+      "crates/mtg-core/src/game/casting.rs": "216d62adf00b59dc4aa8fd63d4d174080664559ab02bb78a0d372edcf5bc508d",
+      "crates/mtg-core/src/game/destruction.rs": "f77e67ef9a532c357a7b58553f448f4e00f593f33fb6d429c5fab446b1e33aa2",
+      "crates/mtg-core/src/game/life.rs": "da26f7aaa31c6b619e704b4ae9441c4c187c5f6db53927588a71fc3c6a86273c",
+      "crates/mtg-core/src/game/resolution.rs": "b1deb99bcb659e9be80d6727bd93a4a0d65a32f9098cb9c3cf6b2d0b0f28b7ff",
+      "crates/mtg-desktop/src/decisions.rs": "7222dc94790e514d71e4869487eb82151a63e2728ecbd94dd60c0aa235bf87c6",
+      "crates/mtg-desktop/tests/decision_forms.rs": "05339b330a456e3c3d8a18c1ab2af2a14ede35cd1502c032bc03bfc997f8017f",
+      "crates/mtg-policy/src/rules.rs": "88f7757277c3287a27cbedd6f7329c2d956f0a1fcd73aba149c107e2593af4df",
+      "crates/mtg-runner/src/session/q02_counter_tests.rs": "a6fc9f130ee0392622c63ad08a08f77ae9efe7404478560749422abae82e4574",
+      "crates/mtg-runner/src/session/reverent_silence_tests.rs": "550121fed147128b2a50fcef338b1665f426301a1b11972daf85cc5792f61414",
+      "crates/mtg-runner/tests/common/historical_catalogue.rs": "7aa3553bfba829cfddac2265ab879f72ee3421f64175f14b2fd2103bf9ce67a6",
+      "fixtures/reverent-silence/windows.json": "a4ea9792cca246e4706bfd5f500ce76cdce4fd6d3bef9b22c013bdfb0b4aa05f",
+      "tools/reverent-silence/audit.py": "159e9fccec946e33af80b313d960306aaaf4f4063a1168cae7df85fabad864d8",
+      "tools/reverent-silence/forge/MagicAiReverentSilenceTest.java": "8e24e009690614f81e63b883f8087e7668bed4ec331162463ef054a4f6a37b4c",
+      "tools/reverent-silence/run-native.sh": "ec4d0abbf3d26f48d6fc610973f11cda2133bb1f113b866ea97958e602c78361",
+      "tools/reverent-silence/run-rust.sh": "6b506aec2b81431731020817656e55f3625963a08e0fd2dd6ed68381172e538e",
+      "tools/reverent-silence/verify-replays.py": "531164354da338058ae90140a40c0fdc1a412f8001884838027e6938dba31e7b",
+      "tools/reverent-silence/xmage/MagicAiReverentSilenceTest.java": "7c04472b9e9ef00c915cbf8c9b4f1c04a26b75c36189e37254a684fced337581",
+      "tools/test_coverage_index.py": "280239cada2c0a2bf147e009c97bc3dfab78f8ec410f52a6ec85f18b686c4c27"
+    },
+    "commit": "9d74f335ddf3be58d18be1673ac65c94dbb794e3",
+    "scoped_worktree_clean": true,
+    "tree": "75bfd0794ddd1fcc29812a1863c21049a514e9c9"
+  }
+}
