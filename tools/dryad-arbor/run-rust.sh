@@ -21,9 +21,15 @@ exec 9>>"$lock"
 flock -x 9
 date -u +Acquired:%FT%TZ >>"$out/build-lock.log"
 scratch=$(mktemp -d "$(dirname "$out")/arbor-rust.XXXXXX")
+historical_links=()
 cleanup() {
     local status=$?
     printf '%s\n' "$status" >"$out/exit"
+    for link in "${historical_links[@]}"; do
+        if [[ -L "$link" && "$(readlink "$link")" == "$primary/$link" ]]; then
+            rm -- "$link"
+        fi
+    done
     rm -rf -- "$scratch"
     flock -u 9
     date -u +Released:%FT%TZ >>"$out/build-lock.log"
@@ -95,12 +101,18 @@ capture historical-replays cargo test --offline --locked -p mtg-runner \
 capture desktop cargo test --offline --locked -p mtg-desktop --features gui-tests \
     --test decision_forms --test replay
 capture clippy cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings
+
+# These read-only guards resolve historical artifacts and sources relative to the checkout.
+for link in artifacts .tmp; do
+    if [[ ! -e "$link" && ! -L "$link" && -d "$primary/$link" ]]; then
+        ln -s -- "$primary/$link" "$link"
+        historical_links+=("$link")
+    fi
+done
 capture coverage env PYTHONPATH="$root/tools" python3 -m unittest \
     test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze
 capture frozen-pool python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen
 capture generated-c03 python3 tools/generate_c03_backlog.py --verify
 capture preserved-files git diff --exit-code "$base" -- data docs/coverage/c03/backlog.json \
     docs/coverage/c03/REPORT.md tickets/parallel-implementation
-if [[ -d "$primary/artifacts/checkpoint-archives" ]]; then
-    capture historical-coverage python3 "$primary/tools/verify_coverage_reconcile.py" --mode historical
-fi
+capture historical-coverage python3 tools/verify_coverage_reconcile.py --mode historical
