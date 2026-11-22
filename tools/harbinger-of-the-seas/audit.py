@@ -170,21 +170,38 @@ def xmage_entry_difference(window):
     }
 
 
+def project_commit(directory):
+    assert (directory / 'project-source.status').read_text() == ''
+    commit, tree = (directory / 'project.revision').read_text().splitlines()
+    recorded_tree = subprocess.check_output(
+        ['git', 'rev-parse', f'{commit}^{{tree}}'], cwd=ROOT, text=True,
+    ).strip()
+    assert recorded_tree == tree
+    return commit
+
+
 def compare(rust, forge, xmage):
     windows = read(WINDOWS)
     names = {f"{row['name']}-{seat}" for row in windows for seat in SEATS}
     pins = read(ENGINES)
     roots = {'rust': rust / 'projections', 'forge': forge / 'projection', 'xmage': xmage / 'projection'}
     revisions = {}
+    source_commits = {}
     assert (rust / 'exit').read_text().strip() == '0'
-    assert (rust / 'project-source.status').read_text() == ''
+    source_commits['rust'] = project_commit(rust)
     for engine, directory in [('forge', forge), ('xmage', xmage)]:
         revision = (directory / 'revision').read_text().strip()
         assert revision == pins[engine]['revision']
         assert (directory / 'exit').read_text().strip() == '0'
         assert (directory / 'input.json').read_bytes() == (ROOT / WINDOWS).read_bytes()
-        assert (directory / 'project-source.status').read_text() == ''
-        assert (directory / 'project.revision').read_text() == (rust / 'project.revision').read_text()
+        source_commits[engine] = project_commit(directory)
+        # A Rust-only fix can reuse a pristine native run with identical inputs.
+        scope = 'tools/harbinger-of-the-seas'
+        subprocess.run(
+            ['git', 'diff', '--quiet', source_commits[engine], source_commits['rust'], '--',
+             WINDOWS, ENGINES, f'{scope}/run-native.sh', f'{scope}/{engine}'],
+            cwd=ROOT, check=True,
+        )
         revisions[engine] = revision
     for directory in roots.values():
         assert {file.stem for file in directory.glob('*.json')} == names
@@ -212,6 +229,7 @@ def compare(rust, forge, xmage):
         assert mirrored[0] == mirrored[1], window['name']
     return {
         'fixture_sha256': sha(ROOT / WINDOWS),
+        'project_source_commits': source_commits,
         'reference_revisions': revisions,
         'windows_with_seats': len(names),
         'exact_matches': matches,

@@ -148,11 +148,7 @@ fn cast_source(
                     spell: hand,
                     payment: [0, 1, 0, 1, 1, 0],
                 },
-                vec![
-                    funding[0].clone(),
-                    use_mana(mountains[1].0, Mana::Red),
-                    funding[2].clone(),
-                ],
+                vec![funding[0], use_mana(mountains[1].0, Mana::Red), funding[2]],
             ),
         );
         assert_eq!(
