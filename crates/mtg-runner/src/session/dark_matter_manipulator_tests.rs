@@ -485,7 +485,10 @@ fn dark_matter_manipulator_tracks_copies_and_ability_loss() {
             object("Island", actor, Battlefield),
             object("Plains", actor, Battlefield),
             object("Forest", actor, Battlefield),
+            object("Island", actor, Library),
+            object("Mountain", actor, Library),
         ]);
+        objects.extend(std::iter::repeat_with(|| object("Forest", actor, Graveyard)).take(4));
         let mut g = fixture(&defs, actor, &name, objects);
         let spell = announce(&mut g, actor, false);
         let id = enter(&mut g, actor, spell);
@@ -522,6 +525,8 @@ fn dark_matter_manipulator_tracks_copies_and_ability_loss() {
         );
         g.pair();
         assert_eq!(g.view(actor).state.library_sizes[actor.index()], 0);
+        stats(&g, id, actor, (5, 2));
+        stats(&g, copy, actor, (5, 2));
 
         g.act(targeted(
             &g,
@@ -533,7 +538,7 @@ fn dark_matter_manipulator_tracks_copies_and_ability_loss() {
         ));
         g.pair();
         stats(&g, id, actor, (0, 2));
-        stats(&g, copy, actor, (3, 2));
+        stats(&g, copy, actor, (5, 2));
         let aura = find(&g.view(actor), "Unable to Scream", actor, Battlefield).id;
         g.act(targeted(
             &g,
@@ -544,10 +549,10 @@ fn dark_matter_manipulator_tracks_copies_and_ability_loss() {
             &[("Plains", Mana::White), ("Forest", Mana::Green)],
         ));
         g.pair();
-        stats(&g, id, actor, (3, 2));
+        stats(&g, id, actor, (5, 2));
         assert!(g.view(actor).stack.is_empty());
 
-        stats(&g, copy, actor, (3, 2));
+        stats(&g, copy, actor, (5, 2));
         replay(&g, &name);
     }
 }

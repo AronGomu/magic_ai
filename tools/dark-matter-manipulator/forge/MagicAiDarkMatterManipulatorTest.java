@@ -13,7 +13,7 @@ import forge.game.card.CounterType;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.spellability.SpellAbility;
-import forge.game.spellability.WrappedAbility;
+import forge.game.trigger.WrappedAbility;
 import forge.game.zone.ZoneType;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -130,7 +130,7 @@ public class MagicAiDarkMatterManipulatorTest extends AITest {
         var stacked = play(a, spell(hand), ability -> {});
         assertTrue(stacked.isSpell() && stacked.getTargets().isEmpty());
         assertEquals(stacked.getPayingMana().size(), 1);
-        assertEquals(stacked.getPayingMana().getFirst().getColor(), MagicColor.BLACK);
+        assertEquals(stacked.getPayingMana().get(0).getColor(), MagicColor.BLACK);
         assertFalse(island.isTapped());
         var onStack = stacked.getHostCard();
         assertTrue(onStack.isInZone(ZoneType.Stack));
