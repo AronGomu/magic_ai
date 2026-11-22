@@ -1,0 +1,424 @@
+{
+  "affected_variants": {
+    "06a4e57fbb0a8db2f0fb740fed388c34d22bca04f05b6fed2e78b9aacf794b62": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        25,
+        24
+      ],
+      "play_accepted": false
+    },
+    "2d69f0516d03abea8812f899e9d2d56e9e584c2558384537cb11c7d9294aafb3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        26,
+        25
+      ],
+      "play_accepted": false
+    },
+    "2e3cf06304ecf1f48429ff31bf1e644421c3bd730135a9d4156bb207dc92d00c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        24,
+        23
+      ],
+      "play_accepted": false
+    },
+    "33544470993de290a0db9c61088887fbfe7ead516e04c67663d2f3b9edc6939b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        24,
+        23
+      ],
+      "play_accepted": false
+    },
+    "4584e53af3bb6ecb9a15e85dc3c7535bf5d31ec67b7e21ba6d3fe200cb5ae2ae": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        25,
+        24
+      ],
+      "play_accepted": false
+    },
+    "5a84e26011d5157815db11e51030d7f7d08beb0fca273d7a7116d1754201974d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        24,
+        23
+      ],
+      "play_accepted": false
+    },
+    "60fe87248ece066227d8b488162d973a092033c00a058b203d973ac421ff4ce7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 3
+      },
+      "missing_definitions": [
+        24,
+        23
+      ],
+      "play_accepted": false
+    },
+    "66f9156c4715e4a77935837f6c933d0d6b3b3375db6dda431281f2096f9d8605": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        15,
+        14
+      ],
+      "play_accepted": false
+    },
+    "804130e5574d5ff3aceb2ff17e4093bbe0969105a3e513aa652ca3724d742909": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        26,
+        25
+      ],
+      "play_accepted": false
+    },
+    "82d0a8c39b12d01cee64bfb83db329675a7f37b0483dd76ff1e6e0117f2b5ef2": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        26,
+        25
+      ],
+      "play_accepted": false
+    },
+    "892859abfd1434cae289961f56cdf23312a29da4791dfd2c872a7ed4d83b2e9a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        27,
+        26
+      ],
+      "play_accepted": false
+    },
+    "93aaace1fa1048f9f56741e34adc5ecf4ca221418d1cd3f0d63fbef88b80cc37": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        28,
+        27
+      ],
+      "play_accepted": false
+    },
+    "9ab3020e54c071e277a07ca0dedfb52dd505d2e1376c311aeefc5bd3f509e3b7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        27,
+        26
+      ],
+      "play_accepted": false
+    },
+    "ab8f58263c0b8a3343372616da553da7d42d7e1e730696939591f143fcfbbe14": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        28,
+        27
+      ],
+      "play_accepted": false
+    },
+    "b3b10aa0a0bdb626ec1fa2bae1db214afba7ea7ccd09987663c7ca5af1133a14": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        17,
+        16
+      ],
+      "play_accepted": false
+    },
+    "b4b459d6ff76ee75a50c01d377aa8da473d1141fd95c8491b1685b110ed8cd40": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        24,
+        23
+      ],
+      "play_accepted": false
+    },
+    "b5452bc85315f57b3346455b8304ae4a0ca299511b0bde3e5b99eec4be418b6e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        24,
+        23
+      ],
+      "play_accepted": false
+    },
+    "bb33a141b531b14830a910ba231459df52c0251c57f2a4b7acaabccb9bd5d62c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        25,
+        24
+      ],
+      "play_accepted": false
+    },
+    "d2df95675155ae7c07caa963c7a254f6c90387be286ad947a1764d84b36c92c5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        25,
+        24
+      ],
+      "play_accepted": false
+    },
+    "dd23c3ab20b80c3f71d5e5d1a511d9696006e2112cb52a3ea4bc5c0a01ebafd5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        24,
+        23
+      ],
+      "play_accepted": false
+    },
+    "e2d3adfd033b2657899b7aa82e20087e29d3c03f08e7aea7196dd7109ad1a69a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        2,
+        1
+      ],
+      "play_accepted": false
+    },
+    "f30fc3ac7c35a32fe3eb7def617597386ddc197c5f0b70b3d4cec63a98c00d06": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        25,
+        24
+      ],
+      "play_accepted": false
+    },
+    "f5f476f998b885b8ce7587fb5f72146f7fb94ecfb02607da3c4ae5bd4a822d8e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        13,
+        12
+      ],
+      "play_accepted": false
+    },
+    "f7eeef60f3fc219cf8155d8666cde3466f915a658cd6afad09b23541e5b18c49": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        25,
+        24
+      ],
+      "play_accepted": false
+    }
+  },
+  "base_commit": "cd185eb28b0d1d1abccbd31ebf7272a230c9d66b",
+  "clause": {
+    "face": 0,
+    "oracle_text": "Activated abilities of creatures can't be activated.",
+    "paragraph_id": "a56bde6f7237670fc0810b389ae8b9608ff251b7aa3189b06e081c334bc63fbd"
+  },
+  "definition_complete_variants": [
+    127,
+    127
+  ],
+  "definition_sha256": "a06b09c1708053a2478ca67525bf41eeef9029c4a4949fe0259c99d5f67ba882",
+  "face": {
+    "cmc": 2.0,
+    "color_identity": [],
+    "colors": [],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{2}",
+    "name": "Cursed Totem",
+    "oracle_text": "Activated abilities of creatures can't be activated.",
+    "type_line": "Artifact"
+  },
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "f322886d5a87ffc835131ba476b6c9317127bcb3a084d8d22e59af0fcfacc50e",
+    "crates/mtg-cards/src/damage_family.rs": "c1f22731e66b8c9900cc8ed1f899e8c78ad3163970bd6c635a54c0fea21b2e4c",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "8431c95d85a3598e0ca449cb181e5698c87592082f0b7e2efca9e409f9928083",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "bd23810e02067a5a59c0ab5ca01d40a35f3ad6a3f40160ea2153713e0f501107",
+    "crates/mtg-cards/src/lib.rs": "39e2608cd71bf12e2803a806e0017e2c2a2e14787f31c80c9b3a23865784b0e6",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a733ece1043960689df7036b33b3b0747e42a119631b29e5345e19a7bbe7a7ba",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "tickets/parallel-implementation/selected/card-6225a704-430a-4f56-ad87-0e8d87f285f5.md": "0ccf06ff77d466d39778c7ec0e5b92cfa677bef60ee92b603cc20031531341a9"
+  },
+  "name": "Cursed Totem",
+  "oracle_id": "6225a704-430a-4f56-ad87-0e8d87f285f5",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "a06b09c1708053a2478ca67525bf41eeef9029c4a4949fe0259c99d5f67ba882",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/5dde91a9-7d2d-4a7b-861a-3d1c16ec79d9"
+  },
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "101.2": "a740a6798b9adcfd6a8678c6f7b9d9c3af2024a6cf1a6cbf8f8ec9fd75ede82d",
+    "109.2": "e1a6a1c75087e3ee5a76a2f94f3588421f2bd26030340aeca4bfedddc251a112",
+    "113.3b": "aba20a1703dab20a866a7abff611f306e00520fffad25238ef0f4b12d50ac603",
+    "113.6": "49530741e8ee137490154b0167913649d6fcfc47561f2b4287f42c816de1f72f",
+    "113.7a": "6eafae30a8edc3e7edf339f3ddde24448548b1168c84306e00b01ad4028ffe3d",
+    "301.2": "136fc534b74a70299ad9f7849dc1e4cf1ff3513e1c341315891c16795c495e02",
+    "302.6": "c432b8106e4836fc5d2797943fb8bd6354596ca7a01add481e41986e8bad5a1a",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "514.2": "4040f2df1c5ddc1560dc3f47f47651d9884c06e4c1999e9b52564f40d28c2ac0",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "602.2": "3274ecd59dfa8c89f87e943323f2137fbb5d6ba4e7049e1cfbfbe51a7cc1ebfe",
+    "602.5": "d28d950e3755f1898967eb63b1230d65531459c73aa6c69b57bee3ce1511a0d2",
+    "605.3": "7727aab49f9e6b26f0dd7a93d79585a85566931539f9c873cc14546a9a3a68f7",
+    "611.3b": "1607ec73232b8652647581ed3cfcb6abfbd68793d3ad2c42d4f5bb06419f335a",
+    "613.1d": "a35adc2c8389013ba540687337d2dacf287d5328957c3951a39964c09cb7bf03",
+    "702.122a": "92ee1099bf6f8657222170ffab307032fe9b175eeaa870085ac70b88a9f63085",
+    "734.1": "2ae9e792e4106f420029775edc9e1c90658f3a5c60da10790ba4ae8708b6285b"
+  },
+  "selected_definitions": [
+    117,
+    118
+  ],
+  "selected_identities": 745,
+  "stages": [
+    "base",
+    "with_cursed_totem"
+  ],
+  "variant_counts_by_missing_identities": [
+    {
+      "0": 127,
+      "1": 1,
+      "2": 1,
+      "4": 3,
+      "5": 13,
+      "6": 75,
+      "7": 91,
+      "8": 93,
+      "9": 67,
+      "10": 91,
+      "11": 104,
+      "12": 95,
+      "13": 93,
+      "14": 75,
+      "15": 65,
+      "16": 58,
+      "17": 40,
+      "18": 35,
+      "19": 34,
+      "20": 33,
+      "21": 28,
+      "22": 52,
+      "23": 74,
+      "24": 99,
+      "25": 80,
+      "26": 40,
+      "27": 21,
+      "28": 5,
+      "31": 1,
+      "56": 1
+    },
+    {
+      "0": 127,
+      "1": 2,
+      "4": 3,
+      "5": 13,
+      "6": 75,
+      "7": 91,
+      "8": 93,
+      "9": 67,
+      "10": 91,
+      "11": 104,
+      "12": 96,
+      "13": 92,
+      "14": 76,
+      "15": 64,
+      "16": 59,
+      "17": 39,
+      "18": 35,
+      "19": 34,
+      "20": 33,
+      "21": 28,
+      "22": 52,
+      "23": 81,
+      "24": 98,
+      "25": 77,
+      "26": 39,
+      "27": 21,
+      "28": 3,
+      "31": 1,
+      "56": 1
+    }
+  ]
+}

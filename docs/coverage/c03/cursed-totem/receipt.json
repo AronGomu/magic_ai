@@ -1,0 +1,168 @@
+{
+  "base_commit": "cd185eb28b0d1d1abccbd31ebf7272a230c9d66b",
+  "build_inputs_sha256": {
+    "Cargo.lock": "bf03abd458cbb0aa783a0857e77c0fa8edf2fe994c63efbe60485f850a56a82f",
+    "Cargo.toml": "df706dadda9738d0d886d6a3e609bd9ffd8223a53f879a7be615f014a7c79dc2",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9"
+  },
+  "files_sha256": {
+    "comparison.json": "52f7e2949e012d615032b98c4ead649a9fb60cbc6c663f4eed028e24e9750d7c",
+    "identity-a01.json": "a57992a3efa67dd661231cbf673cb9417231a803053ca18e292459e3724ea368",
+    "raw.tar.gz": "55649369175552eccb85aa73747c7cf269dbb66400003ec74a601abff25ea0c2"
+  },
+  "implementation_commit": "10d698cbb989aa5c7d76bc44da1f801b219351e6",
+  "implementation_sources_sha256": {
+    "crates/mtg-cards/src/interaction_family.rs": "bd23810e02067a5a59c0ab5ca01d40a35f3ad6a3f40160ea2153713e0f501107",
+    "crates/mtg-cards/tests/family_registration.rs": "948099a1e89b8278fe4d00a71b88bd916cab0a5facb88029cdcea0070a6fba35",
+    "crates/mtg-core/src/game/prohibitions.rs": "b272ffb5f45909afcf4cebda23953cb27f4f02c3a31b2ce99b3cd4e1b41b013e",
+    "crates/mtg-core/src/game/prohibitions/tests.rs": "e5009ea118649c81b8e4bf82433c18ae066b3c1b18d7598d26eed10ed814bfaa",
+    "crates/mtg-core/src/game/triggers.rs": "19fc59aa03e65f56844e800656f8a9e18d09f9468ad15c3e02ff65ff87f33379",
+    "crates/mtg-runner/src/session/cursed_totem_tests.rs": "41d8ee2803dc2a64e9e17067b8b1c6f0d637cfc35cf2044c491f5282b4246fc0",
+    "crates/mtg-runner/src/session/q02_counter_tests.rs": "5f52a4d4f5c230a8aaa649d1c0c2b045037457fa56265de099f0e042caf022fe",
+    "crates/mtg-runner/tests/common/historical_catalogue.rs": "48d1afd86b6fb7322f436eed175af7ce2fa4501c32363877fa6fa78a7ed2fe75",
+    "fixtures/cursed-totem/windows.json": "d796b9bc2dec8337a13e6d0b5e6ef701269e4fc28c34ec82085bbfa659e92d4f",
+    "tools/cursed-totem/audit.py": "a49a5b1e800d66d837de6c71a04641e35ca43791318c63f2a5e50c2d1469828c",
+    "tools/cursed-totem/forge/MagicAiCursedTotemTest.java": "0835d8976473fa9dbdb7bee1a6893592f4e4e47cd2830b9a7278004bfc1aa8ed",
+    "tools/cursed-totem/run-native.sh": "827ed5cc9785dc3b2f0bd1c701e577efb7df1d952b7e9b1a988bcb291b0ff0fc",
+    "tools/cursed-totem/xmage/MagicAiCursedTotemTest.java": "ba0a0f0fcb7765db07aa604a57d6ec8d1025b20fcf43b0d77ccb6b81638b5153",
+    "tools/test_coverage_index.py": "b61d8bb8c82c14e189c458128ac54d98c9c5d8df968ccfc2125786e320fbfae2"
+  },
+  "implementation_tree": "7d3efb5c488040381b76d0d0c666760326d4dde0",
+  "native": {
+    "forge": {
+      "adapter_sha256": "0835d8976473fa9dbdb7bee1a6893592f4e4e47cd2830b9a7278004bfc1aa8ed",
+      "authored_passed": 4,
+      "input_sha256": "d796b9bc2dec8337a13e6d0b5e6ef701269e4fc28c34ec82085bbfa659e92d4f",
+      "original_tests_naming_cursed_totem": 0,
+      "pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "projection_matches": 4,
+      "raw_directory": "forge-fourth",
+      "related_originals_passed": [],
+      "reports_sha256": {
+        "TEST-forge.ai.simulation.MagicAiCursedTotemTest.xml": "acec815aa1c6abb984a4e4c6b5ed7177d99cf12a6f3ca797dda50d04e6da3eee"
+      },
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78"
+    },
+    "xmage": {
+      "adapter_sha256": "ba0a0f0fcb7765db07aa604a57d6ec8d1025b20fcf43b0d77ccb6b81638b5153",
+      "authored_passed": 4,
+      "input_sha256": "d796b9bc2dec8337a13e6d0b5e6ef701269e4fc28c34ec82085bbfa659e92d4f",
+      "original_tests_naming_cursed_totem": 0,
+      "pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "projection_matches": 4,
+      "raw_directory": "xmage-third",
+      "related_originals_passed": [
+        "crewBasicTest",
+        "testExileOneCardFromGraveyard",
+        "testExileTwoCardsFromGraveyard"
+      ],
+      "reports_sha256": {
+        "TEST-org.mage.test.cards.abilities.keywords.CrewTest.xml": "524bb2729ef1d02d46952a8ff46468e5f6971ac426baab8ed5d6da2ca1243fd9",
+        "TEST-org.mage.test.cards.single.snc.UnlicensedHearseTest.xml": "e32d4fe033ccb6b969126ea7183473ef10a22b929bc1e5ad816bea477eed1635",
+        "TEST-org.mage.test.magicai.MagicAiCursedTotemTest.xml": "abfc1ba7dee2712f41ccc769c39116db3844df1c5dfcda737a2e91192cab2318"
+      },
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d"
+    }
+  },
+  "qualification_granted": false,
+  "replay": {
+    "checkpoints": 156,
+    "cli": {
+      "blocked_activations_rejected": 4,
+      "desktop_perspectives_verified": 24,
+      "inspections_verified": 2,
+      "rules_verified": 2
+    },
+    "cli_binaries_sha256": {
+      "target/debug/mtg-desktop": "d735aea4dc6bce216a7e156e8c8d60cefc68ed757ecd500756c95722152b111f",
+      "target/debug/mtg-runner": "44a23af76353f9c6e65ac976120f95d85dbb4fd34e2faba9a1679b7c38f42485"
+    },
+    "engine_and_catalogue_pins": {
+      "cast-and-departure-One.json": {
+        "content_hash": "fae3f6906eaa807b8e3b103ac15ed66b390a2a082541dc4878aede5d0372a665",
+        "engine_source_hash": "09d8b668b6b87eb51865fd74701bba5f451b29bd981e94b1c69720ba239f05e6"
+      },
+      "cast-and-departure-Two.json": {
+        "content_hash": "fae3f6906eaa807b8e3b103ac15ed66b390a2a082541dc4878aede5d0372a665",
+        "engine_source_hash": "09d8b668b6b87eb51865fd74701bba5f451b29bd981e94b1c69720ba239f05e6"
+      },
+      "current-creature-type-One.json": {
+        "content_hash": "9b87ffe3464111f38bf5581ccb12032f8be10f141182aac99159fc4e2a2ef8f2",
+        "engine_source_hash": "09d8b668b6b87eb51865fd74701bba5f451b29bd981e94b1c69720ba239f05e6"
+      },
+      "current-creature-type-Two.json": {
+        "content_hash": "9b87ffe3464111f38bf5581ccb12032f8be10f141182aac99159fc4e2a2ef8f2",
+        "engine_source_hash": "09d8b668b6b87eb51865fd74701bba5f451b29bd981e94b1c69720ba239f05e6"
+      }
+    },
+    "recordings": {
+      "cast-and-departure-One.json": {
+        "checkpoints": 20,
+        "sha256": "1d4ebd81860d452add24b5b3093cba311b465f9b97d1bf4f57bbb5ab59b45a38"
+      },
+      "cast-and-departure-Two.json": {
+        "checkpoints": 20,
+        "sha256": "1e5dac254a49efc71967e6cdb8243fb76cc9b52989e5f296d3cd763e72f3005c"
+      },
+      "current-creature-type-One.json": {
+        "checkpoints": 58,
+        "sha256": "c11b6b99b2d883a7805eea89341945ef4e8be6f6bcf132ca6d82c1f8f4d1eb99"
+      },
+      "current-creature-type-Two.json": {
+        "checkpoints": 58,
+        "sha256": "26c85ceb4f051c3ec3ccf56c93baccea03c6f9381cdac22bbad3cb1016ddc7e3"
+      }
+    },
+    "repeat_bytes_identical": true,
+    "same_state_illegal_replay_insertions_rejected": 12
+  },
+  "test_focus": {
+    "build_lock": "Exclusive Git-common magic-ai-serial-build.lock",
+    "display": "Host display, compositor and session bus endpoints unset. Private XDG paths.",
+    "input": "In-process Session decisions, headless CLI and native test driver calls, and in-memory egui_kittest events.",
+    "native_build": "Disposable pinned source and offline Maven cache copies with headless JVMs and private Java user homes",
+    "policy": "docs/TEST_FOCUS_POLICY.md"
+  },
+  "validation": {
+    "cards_and_replay": {
+      "ignored": 0,
+      "log_sha256": "25bec33caac146f8c3d0c6df834870f78bf8f5caaa52f9e7fac934b8e73d3963",
+      "passed": 258
+    },
+    "clippy_all_targets_warnings_denied": "passed",
+    "desktop_in_memory_forms": {
+      "ignored": 0,
+      "log_sha256": "086d7260a5e5caa3066e0e700039115c188445f18c2e021019e2c1164eff5508",
+      "passed": 41
+    },
+    "desktop_replay": {
+      "ignored": 0,
+      "log_sha256": "491c285cd97bb3313dcebd95e03bd1517c3a18438dafc782d19935f39c0b7cfe",
+      "passed": 11
+    },
+    "frozen_s02_verified": true,
+    "generated_a01_sha256": "be9234e04cf33125cbb4cb64b80a6ef13693a4b39473e2717e2e59ea83814950",
+    "generated_c03_files_verified": 846,
+    "historical_a01_audits": [
+      "artifacts/a01-registry-gap-0vPRbn/gaps.json: OK",
+      "artifacts/a01-registry-current-iP65lO/gaps.json: OK"
+    ],
+    "historical_catalogue_runner": {
+      "ignored": 0,
+      "log_sha256": "1573bded66de51cc93f66dbf67bd607607ce43564f7aff59215ab0c714161a41",
+      "passed": 27
+    },
+    "historical_sources_verified": 94,
+    "python_tests_passed": 35,
+    "reference_source_preservation": [
+      "forge 75a77f431f84c32dda05c43a44980acbaef872f0 tracked files match pin",
+      "xmage 688ee53a9a2dc4646bf0588cd900f2ab91ca45e8 tracked files match pin"
+    ],
+    "rustfmt": "passed",
+    "workspace_libraries": {
+      "ignored": 8,
+      "log_sha256": "ac11f27d81abc35d746d04587d440548b5e8c36fff85dd0df386a1235f3ad553",
+      "passed": 607
+    }
+  }
+}

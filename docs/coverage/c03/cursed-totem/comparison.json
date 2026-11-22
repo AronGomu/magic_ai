@@ -1,0 +1,258 @@
+{
+  "agreement_count": 8,
+  "fixture_sha256": "d796b9bc2dec8337a13e6d0b5e6ef701269e4fc28c34ec82085bbfa659e92d4f",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "cast-and-departure-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "00ee283bfa177d6f2a3e4985f92c6e32e72e0b3f054ca610f0e2f09281c2d4fc",
+        "rust": "9b2599e7c2ac8a27cc42d87d96add11fe469c9ba49659289bd8f2f11687a84ad",
+        "xmage": "5416c629da5f33676dc6c22a39a5ccedda25c566bf20dcb35396b428da164fa6"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "battlefield": {
+          "basic_mana": true,
+          "dryad_mana": false,
+          "pashalik_activation": false,
+          "petal_mana": true
+        },
+        "battlefield_opponent": {
+          "basic_mana": true,
+          "dryad_mana": false,
+          "pashalik_activation": false,
+          "petal_mana": true
+        },
+        "hand": {
+          "basic_mana": true,
+          "dryad_mana": true,
+          "pashalik_activation": true,
+          "petal_mana": true
+        },
+        "removed": {
+          "basic_mana": true,
+          "dryad_mana": true,
+          "pashalik_activation": true,
+          "petal_mana": false
+        },
+        "restored_mana": 1,
+        "stack": {
+          "artifact": true,
+          "available": {
+            "basic_mana": true,
+            "dryad_mana": true,
+            "pashalik_activation": true,
+            "petal_mana": true
+          },
+          "colorless": true,
+          "mana_paid": 2,
+          "mana_value": 2
+        },
+        "trigger": {
+          "creature_entered": true,
+          "milled": 3,
+          "petal_sacrificed": true
+        }
+      }
+    },
+    "cast-and-departure-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "00ee283bfa177d6f2a3e4985f92c6e32e72e0b3f054ca610f0e2f09281c2d4fc",
+        "rust": "9b2599e7c2ac8a27cc42d87d96add11fe469c9ba49659289bd8f2f11687a84ad",
+        "xmage": "5416c629da5f33676dc6c22a39a5ccedda25c566bf20dcb35396b428da164fa6"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "battlefield": {
+          "basic_mana": true,
+          "dryad_mana": false,
+          "pashalik_activation": false,
+          "petal_mana": true
+        },
+        "battlefield_opponent": {
+          "basic_mana": true,
+          "dryad_mana": false,
+          "pashalik_activation": false,
+          "petal_mana": true
+        },
+        "hand": {
+          "basic_mana": true,
+          "dryad_mana": true,
+          "pashalik_activation": true,
+          "petal_mana": true
+        },
+        "removed": {
+          "basic_mana": true,
+          "dryad_mana": true,
+          "pashalik_activation": true,
+          "petal_mana": false
+        },
+        "restored_mana": 1,
+        "stack": {
+          "artifact": true,
+          "available": {
+            "basic_mana": true,
+            "dryad_mana": true,
+            "pashalik_activation": true,
+            "petal_mana": true
+          },
+          "colorless": true,
+          "mana_paid": 2,
+          "mana_value": 2
+        },
+        "trigger": {
+          "creature_entered": true,
+          "milled": 3,
+          "petal_sacrificed": true
+        }
+      }
+    },
+    "current-creature-type-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "3aa6cf69e39e07443a16f9cba3bd4d644bee2a5c5867c33d58d58135f96c6595",
+        "rust": "3398a1743226f06db23a4b3fcaf01d971e0cabcc069e234949737389294f8e6b",
+        "xmage": "3aa6cf69e39e07443a16f9cba3bd4d644bee2a5c5867c33d58d58135f96c6595"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_cleanup": {
+          "artifact": true,
+          "creature": false,
+          "crew_legal": true,
+          "exile_legal": true,
+          "exiled_targets": 2,
+          "power": 0,
+          "ready_pilots": 1,
+          "stack_size": 0,
+          "tapped": false
+        },
+        "before_crew": {
+          "artifact": true,
+          "creature": false,
+          "crew_legal": true,
+          "exile_legal": true,
+          "exiled_targets": 2,
+          "power": 0,
+          "ready_pilots": 2,
+          "stack_size": 0,
+          "tapped": false
+        },
+        "crew_on_stack": {
+          "artifact": true,
+          "creature": false,
+          "crew_legal": true,
+          "exile_legal": true,
+          "exiled_targets": 2,
+          "power": 0,
+          "ready_pilots": 1,
+          "stack_size": 1,
+          "tapped": false
+        },
+        "crewed": {
+          "artifact": true,
+          "creature": true,
+          "crew_legal": false,
+          "exile_legal": false,
+          "exiled_targets": 2,
+          "power": 2,
+          "ready_pilots": 1,
+          "stack_size": 0,
+          "tapped": false
+        },
+        "initial": {
+          "artifact": true,
+          "creature": false,
+          "crew_legal": true,
+          "exile_legal": true,
+          "exiled_targets": 0,
+          "power": 0,
+          "ready_pilots": 2,
+          "stack_size": 0,
+          "tapped": false
+        }
+      }
+    },
+    "current-creature-type-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "3aa6cf69e39e07443a16f9cba3bd4d644bee2a5c5867c33d58d58135f96c6595",
+        "rust": "3398a1743226f06db23a4b3fcaf01d971e0cabcc069e234949737389294f8e6b",
+        "xmage": "3aa6cf69e39e07443a16f9cba3bd4d644bee2a5c5867c33d58d58135f96c6595"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_cleanup": {
+          "artifact": true,
+          "creature": false,
+          "crew_legal": true,
+          "exile_legal": true,
+          "exiled_targets": 2,
+          "power": 0,
+          "ready_pilots": 1,
+          "stack_size": 0,
+          "tapped": false
+        },
+        "before_crew": {
+          "artifact": true,
+          "creature": false,
+          "crew_legal": true,
+          "exile_legal": true,
+          "exiled_targets": 2,
+          "power": 0,
+          "ready_pilots": 2,
+          "stack_size": 0,
+          "tapped": false
+        },
+        "crew_on_stack": {
+          "artifact": true,
+          "creature": false,
+          "crew_legal": true,
+          "exile_legal": true,
+          "exiled_targets": 2,
+          "power": 0,
+          "ready_pilots": 1,
+          "stack_size": 1,
+          "tapped": false
+        },
+        "crewed": {
+          "artifact": true,
+          "creature": true,
+          "crew_legal": false,
+          "exile_legal": false,
+          "exiled_targets": 2,
+          "power": 2,
+          "ready_pilots": 1,
+          "stack_size": 0,
+          "tapped": false
+        },
+        "initial": {
+          "artifact": true,
+          "creature": false,
+          "crew_legal": true,
+          "exile_legal": true,
+          "exiled_targets": 0,
+          "power": 0,
+          "ready_pilots": 2,
+          "stack_size": 0,
+          "tapped": false
+        }
+      }
+    }
+  }
+}
