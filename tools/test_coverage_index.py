@@ -120,6 +120,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(harbinger['definition_registered'])
         self.assertEqual(harbinger['bulk_oracle_matches'], ['84910453-e5dc-4bff-8554-86a5f4ab2746'])
         self.assertFalse(harbinger['whole_card_or_deck_certified'])
+        hogaak = cards['Hogaak, Arisen Necropolis']
+        self.assertTrue(hogaak['definition_registered'])
+        self.assertEqual(hogaak['bulk_oracle_matches'], ['97acd977-164d-49d5-b3a1-72e0d75c9016'])
+        self.assertFalse(hogaak['whole_card_or_deck_certified'])
         lantern = cards['Soul-Guide Lantern']
         self.assertTrue(lantern['definition_registered'])
         self.assertEqual(lantern['oracle_id'], '1b5e6560-ff2e-4475-96cb-63f64c8a86db')

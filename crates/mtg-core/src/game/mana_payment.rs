@@ -101,6 +101,7 @@ impl Scope {
             available: self.available(s, actor),
             mana_sources: sources(defs, s, actor),
             life: None,
+            convoke: None,
             delve: None,
             escape: None,
         }
@@ -145,12 +146,39 @@ pub struct ManaPaymentPrompt {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub adventure: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub convoke: Option<ConvokePrompt>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delve: Option<DelvePrompt>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub escape: Option<EscapePrompt>,
 }
 
 impl Action {
+    /// Fill the selected taps and exiles for a creature that forbids spending mana.
+    pub fn with_convoke_payment(
+        self,
+        creatures: Vec<ObjectId>,
+        exile: Vec<ObjectId>,
+    ) -> Option<Self> {
+        match self {
+            Self::CastCreature { spell, payment } if payment == [0; 6] => {
+                Some(Self::CastCreatureWithConvoke {
+                    spell,
+                    creatures,
+                    exile,
+                })
+            }
+            Self::Resolve {
+                choice: ResolutionChoice::CastFromGraveyard { cast: Some(cast) },
+            } => Some(Self::Resolve {
+                choice: ResolutionChoice::CastFromGraveyard {
+                    cast: Some(Box::new(cast.with_convoke_payment(creatures, exile)?)),
+                },
+            }),
+            _ => None,
+        }
+    }
+
     /// Fill the allocation without changing any announcement choices.
     pub fn with_mana_allocation(mut self, allocation: [u16; 6]) -> Option<Self> {
         let payment = match &mut self {
@@ -326,6 +354,7 @@ fn check_window(game: &Game<'_>, actor: Player, action: &Action) -> Result<(), E
         | Action::CastAlternative { .. }
         | Action::CastCreature { .. }
         | Action::CastCreatureWithDelve { .. }
+        | Action::CastCreatureWithConvoke { .. }
         | Action::CastCreatureWithEscape { .. }
         | Action::CastSpell { .. }
         | Action::CastSpellPaid { .. }
@@ -512,6 +541,15 @@ pub(super) fn fund(
         continuous::refresh(defs, s)?;
     }
     Ok(funding.preview)
+}
+
+/// A zero cost has no mana-ability step, but a payment query can still preview it.
+pub(super) fn fund_zero(s: &mut Snapshot) -> Result<bool, Error> {
+    match s.mana_payment.take() {
+        Some(funding) if funding.abilities.is_empty() => Ok(funding.preview),
+        Some(_) => Err(Error::Payment),
+        None => Ok(false),
+    }
 }
 
 pub(super) fn deduct(s: &mut Snapshot, actor: Player, payment: &[u16; 6]) {

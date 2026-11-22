@@ -77,12 +77,15 @@ pub use radiation::PlayerTriggeredAbility;
 mod control;
 mod crew;
 pub use crew::{CrewCandidate, CrewPrompt, CrewSource};
+mod convoke;
+mod creature_payment;
 mod deaths;
 mod delve;
 mod devour;
 mod draws;
 mod escape;
 mod mills;
+pub use convoke::{ConvokeCandidate, ConvokePrompt};
 pub use deaths::{DeathSubject, DeathWatcher};
 pub use delve::{DelveCandidate, DelvePrompt};
 pub use devour::DevourPrompt;
@@ -1241,6 +1244,11 @@ pub enum Action {
         exile: Vec<ObjectId>,
         payment: [u16; 6],
     },
+    CastCreatureWithConvoke {
+        spell: ObjectId,
+        creatures: Vec<ObjectId>,
+        exile: Vec<ObjectId>,
+    },
     CastCreatureWithEscape {
         spell: ObjectId,
         exile: Vec<ObjectId>,
@@ -1464,6 +1472,8 @@ pub struct CostPrompt {
     /// If present, choose X before payment. `cost` is the mana total at X = 0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub x: Option<XCost>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub convoke: Option<ConvokePrompt>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub delve: Option<DelvePrompt>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -2261,31 +2271,13 @@ impl<'a> Game<'a> {
             | Action::CastAlternative { .. }
             | Action::CastSpell { .. }
             | Action::CastSpellPaid { .. }
-            | Action::CastSpellWithX { .. } => {
+            | Action::CastSpellWithX { .. }
+            | Action::CastCreature { .. }
+            | Action::CastCreatureWithDelve { .. }
+            | Action::CastCreatureWithConvoke { .. } => {
                 casting::announce(self.definitions, s, actor, action)?
             }
             Action::PlayLand { land } => turns::play_land(self.definitions, s, actor, *land)?,
-            Action::CastCreature { spell, payment } => {
-                turns::cast_creature(self.definitions, s, actor, *spell, &[], payment)?
-            }
-            Action::CastCreatureWithDelve {
-                spell,
-                exile,
-                payment,
-            } => {
-                if exile.is_empty() {
-                    return Err(Error::Payment);
-                }
-                turns::cast_creature(self.definitions, s, actor, *spell, exile, payment).map_err(
-                    |error| {
-                        if error == Error::Object {
-                            Error::IllegalObject
-                        } else {
-                            error
-                        }
-                    },
-                )?
-            }
             Action::CastCreatureWithEscape {
                 spell,
                 exile,

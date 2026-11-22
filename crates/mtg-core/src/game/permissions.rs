@@ -41,12 +41,31 @@ pub(super) fn require_cast_origin(
     } else {
         (object.zone == Zone::Exile && s.adventure_permissions.get(&card) == Some(&actor))
             || has_play_origin(s, actor, object)
+            || from_own_graveyard(defs, s, actor, object)
             || graveyard_cast::permits(defs, s, actor, card, None)?
     };
     if !permitted {
         return Err(Error::IllegalObject);
     }
     prohibitions::check_cast(defs, s, object.zone)
+}
+
+pub(super) fn from_own_graveyard(
+    defs: &Definitions,
+    s: &Snapshot,
+    actor: Player,
+    object: &crate::Object,
+) -> bool {
+    s.resolving.is_none()
+        && object.zone == Zone::Graveyard
+        && object.owner == actor
+        && object.is_card()
+        && s.state
+            .faces(object)
+            .definition(defs)
+            .static_abilities()
+            .is_some_and(|abilities| abilities.contains(&StaticAbility::CastFromOwnGraveyard))
+        && continuous::printed_abilities(defs, &s.state, object.id)
 }
 
 /// CR 716.3d grants the normal cast only. An independent permission such as

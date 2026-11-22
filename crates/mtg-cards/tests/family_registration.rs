@@ -241,6 +241,7 @@ fn contracted_turn_composition_excludes_damage_fixtures_and_preserves_naming() {
         "Ghost Vacuum",
         "Glistening Deluge",
         "Harbinger of the Seas",
+        "Hogaak, Arisen Necropolis",
         "Mockingbird",
         "Moonshadow",
         "Nethergoyf",

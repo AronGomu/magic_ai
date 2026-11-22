@@ -50,38 +50,43 @@ impl Matching {
     // Edmonds–Karp on 18 vertices, independent of numeric capacities. Residual
     // paths reassign earlier hybrid choices when a later symbol needs a color.
     fn fill(&mut self) -> u32 {
-        let mut total = 0;
-        loop {
-            let mut parent = [N; N];
-            parent[SOURCE] = SOURCE;
-            let mut queue = std::collections::VecDeque::from([SOURCE]);
-            while let Some(from) = queue.pop_front() {
-                for (to, previous) in parent.iter_mut().enumerate() {
-                    if *previous == N && self.residual[from][to] > 0 {
-                        *previous = from;
-                        queue.push_back(to);
-                    }
+        match_payment(&mut self.residual, SINK)
+    }
+}
+
+/// Fill a payment network rooted at 0, leaving the matching in its residual edges.
+pub(super) fn match_payment<const N: usize>(residual: &mut [[u32; N]; N], sink: usize) -> u32 {
+    let mut total = 0;
+    loop {
+        let mut parent = [N; N];
+        parent[SOURCE] = SOURCE;
+        let mut queue = std::collections::VecDeque::from([SOURCE]);
+        while let Some(from) = queue.pop_front() {
+            for (to, previous) in parent.iter_mut().enumerate() {
+                if *previous == N && residual[from][to] > 0 {
+                    *previous = from;
+                    queue.push_back(to);
                 }
             }
-            if parent[SINK] == N {
-                return total;
-            }
-            let mut amount = u32::MAX;
-            let mut to = SINK;
-            while to != SOURCE {
-                let from = parent[to];
-                amount = amount.min(self.residual[from][to]);
-                to = from;
-            }
-            let mut to = SINK;
-            while to != SOURCE {
-                let from = parent[to];
-                self.residual[from][to] -= amount;
-                self.residual[to][from] += amount;
-                to = from;
-            }
-            total += amount;
         }
+        if parent[sink] == N {
+            return total;
+        }
+        let mut amount = u32::MAX;
+        let mut to = sink;
+        while to != SOURCE {
+            let from = parent[to];
+            amount = amount.min(residual[from][to]);
+            to = from;
+        }
+        let mut to = sink;
+        while to != SOURCE {
+            let from = parent[to];
+            residual[from][to] -= amount;
+            residual[to][from] += amount;
+            to = from;
+        }
+        total += amount;
     }
 }
 

@@ -126,6 +126,7 @@ pub(super) fn cast(
         | Action::CastSpellWithX { spell, .. }
         | Action::CastCreature { spell, .. }
         | Action::CastCreatureWithDelve { spell, .. }
+        | Action::CastCreatureWithConvoke { spell, .. }
             if in_window(s, actor, *spell) =>
         {
             *spell
