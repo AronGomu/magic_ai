@@ -1,12 +1,37 @@
-//! Ordinary Session decisions and replay for Steam Vents in both seats.
+//! Ordinary Session decisions and replay for shock lands in both seats.
 use super::*;
 use serde_json::{Value, json};
 use std::path::PathBuf;
 
-const VENTS: &str = "Steam Vents";
 const MOON: &str = "Blood Moon";
 const NO_PAYMENT: &str = "Angel of Jubilation";
-const WINDOWS: &str = "fixtures/steam-vents/windows.json";
+
+struct ShockLand {
+    name: &'static str,
+    subtypes: [&'static str; 2],
+    mana: [Mana; 2],
+    fixture: &'static str,
+    windows: &'static str,
+    evidence_prefix: &'static str,
+}
+
+const STEAM_VENTS: ShockLand = ShockLand {
+    name: "Steam Vents",
+    subtypes: ["Island", "Mountain"],
+    mana: [Mana::Blue, Mana::Red],
+    fixture: "fixtures/steam-vents/windows.json",
+    windows: include_str!("../../../../fixtures/steam-vents/windows.json"),
+    evidence_prefix: "VENTS",
+};
+
+const WATERY_GRAVE: ShockLand = ShockLand {
+    name: "Watery Grave",
+    subtypes: ["Island", "Swamp"],
+    mana: [Mana::Blue, Mana::Black],
+    fixture: "fixtures/watery-grave/windows.json",
+    windows: include_str!("../../../../fixtures/watery-grave/windows.json"),
+    evidence_prefix: "WATERY_GRAVE",
+};
 
 #[derive(Deserialize)]
 struct Input {
@@ -50,6 +75,7 @@ fn add_payment_prohibition(defs: &mut Definitions) {
 
 fn make_game<'a>(
     defs: &'a Definitions,
+    land: &ShockLand,
     library: &[String],
     w: &Window,
     actor: Player,
@@ -61,12 +87,12 @@ fn make_game<'a>(
         objects.extend(library.iter().map(|name| object(name, actor, Library)));
         objects
     } else {
-        vec![object(VENTS, actor, Hand)]
+        vec![object(land.name, actor, Hand)]
     };
     objects.extend([
         object("Island", actor, Hand),
         object("Lightning Bolt", opponent, Hand),
-        object(VENTS, opponent, Library),
+        object(land.name, opponent, Library),
     ]);
     if w.blood_moon {
         objects.push(object(MOON, opponent, Battlefield));
@@ -86,8 +112,8 @@ fn make_game<'a>(
             name: name.clone(),
             source: rules::Source {
                 engine: "project-original".into(),
-                revision: "C03 Steam Vents v1".into(),
-                file: WINDOWS.into(),
+                revision: format!("C03 {} v1", land.name),
+                file: land.fixture.into(),
                 method: name,
                 license: "project".into(),
             },
@@ -127,6 +153,7 @@ fn search(card: Id) -> Action {
 
 fn find_and_enter(
     g: &mut Fixture<'_>,
+    land: &ShockLand,
     w: &Window,
     actor: Player,
     library: &[String],
@@ -168,14 +195,18 @@ fn find_and_enter(
     assert_eq!(chooser, actor);
     let mut candidates: Vec<_> = cards.iter().map(|card| card.card.as_str()).collect();
     candidates.sort_unstable();
-    let expected: &[_] = match w.fetch.as_deref().unwrap() {
-        "Flooded Strand" => &["Island", "Plains", VENTS],
-        "Bloodstained Mire" => &["Mountain", VENTS],
-        "Scalding Tarn" => &["Island", "Mountain", VENTS],
-        name => panic!("missing expected search candidates for {name}"),
+    let expected = match w.fetch.as_deref().unwrap() {
+        "Flooded Strand" => vec!["Island", "Plains", land.name],
+        "Bloodstained Mire" if land.subtypes.contains(&"Swamp") => {
+            vec!["Mountain", "Swamp", land.name]
+        }
+        "Bloodstained Mire" => vec!["Mountain", land.name],
+        "Scalding Tarn" => vec!["Island", "Mountain", land.name],
+        "Polluted Delta" => vec!["Island", "Swamp", land.name],
+        fetch => panic!("missing expected search candidates for {fetch}"),
     };
     assert_eq!(candidates, expected);
-    let selected = cards.iter().find(|card| card.card == VENTS).unwrap().id;
+    let selected = cards.iter().find(|card| card.card == land.name).unwrap().id;
     let opponent = g.0.observe(actor.opponent()).unwrap();
     assert!(opponent.prompt.is_none());
     assert!(cards.iter().all(|card| {
@@ -191,27 +222,33 @@ fn find_and_enter(
     g.reject(
         actor,
         g.0.revision,
-        search(Id(library.len() as u64 + 4)), // The other library's Steam Vents.
+        search(Id(library.len() as u64 + 4)), // The other library's copy.
     );
     g.act(search(selected));
     (
         selected,
         activation,
-        json!({"candidates": candidates, "selected": VENTS}),
+        json!({"candidates": candidates, "selected": land.name}),
     )
 }
 
-fn play_and_check(g: &mut Fixture<'_>, w: &Window, actor: Player, library: &[String]) -> Value {
+fn play_and_check(
+    g: &mut Fixture<'_>,
+    land: &ShockLand,
+    w: &Window,
+    actor: Player,
+    library: &[String],
+) -> Value {
     let from_fetch = w.fetch.is_some();
     let opponent = actor.opponent();
     let (source, activation, search) = if from_fetch {
-        find_and_enter(g, w, actor, library)
+        find_and_enter(g, land, w, actor, library)
     } else {
         let source = Id(1);
         let view = g.view(actor);
         assert_eq!(
             view.characteristics[&source].subtypes,
-            ["Island".into(), "Mountain".into()].into()
+            land.subtypes.map(String::from).into()
         );
         assert_eq!(view.mana_values[&source], 0);
         assert!(!g.view(opponent).characteristics.contains_key(&source));
@@ -241,12 +278,22 @@ fn play_and_check(g: &mut Fixture<'_>, w: &Window, actor: Player, library: &[Str
         assert_eq!(option.id.source, source);
         assert_eq!(
             option.source_card,
-            if from_fetch { "Entering card" } else { VENTS }
+            if from_fetch {
+                "Entering card"
+            } else {
+                land.name
+            }
         );
         let pending = g.view(actor);
         assert_eq!(pending.turn.unwrap().lands_played, 0);
         assert_eq!(pending.stack.len(), usize::from(from_fetch));
-        assert!(!pending.state.public_objects.iter().any(|o| o.card == VENTS));
+        assert!(
+            !pending
+                .state
+                .public_objects
+                .iter()
+                .any(|o| o.card == land.name)
+        );
         assert!(!g.view(opponent).characteristics.contains_key(&source));
         assert!(g.game().recorded_random_outcomes().is_empty());
         let confirm = Action::ConfirmReplacement {
@@ -285,7 +332,7 @@ fn play_and_check(g: &mut Fixture<'_>, w: &Window, actor: Player, library: &[Str
         .state
         .public_objects
         .iter()
-        .find(|o| o.card == VENTS && o.zone == Battlefield)
+        .find(|o| o.card == land.name && o.zone == Battlefield)
         .unwrap();
     assert_ne!(entered.id, source);
     assert_eq!((entered.owner, entered.controller), (actor, actor));
@@ -295,7 +342,7 @@ fn play_and_check(g: &mut Fixture<'_>, w: &Window, actor: Player, library: &[Str
     let subtypes: &[_] = if w.blood_moon {
         &["Mountain"]
     } else {
-        &["Island", "Mountain"]
+        &land.subtypes
     };
     assert_eq!(
         characteristics
@@ -331,7 +378,7 @@ fn play_and_check(g: &mut Fixture<'_>, w: &Window, actor: Player, library: &[Str
         let mut expected: Vec<_> = library
             .iter()
             .map(String::as_str)
-            .filter(|card| *card != VENTS)
+            .filter(|card| *card != land.name)
             .collect();
         expected.rotate_left(1);
         assert_eq!(actual, expected);
@@ -369,21 +416,34 @@ fn play_and_check(g: &mut Fixture<'_>, w: &Window, actor: Player, library: &[Str
         );
         if let Some(mana) = w.mana {
             let prompt = g.game().mana_prompt(actor, entered.id).unwrap();
-            mana_choices = prompt.choices;
             assert_eq!(
-                mana_choices,
+                prompt.choices,
                 if w.blood_moon {
                     vec![Mana::Red]
                 } else {
-                    vec![Mana::Blue, Mana::Red]
+                    land.mana.to_vec()
                 }
             );
+            mana_choices = prompt
+                .choices
+                .iter()
+                .map(|mana| format!("{mana:?}"))
+                .collect();
+            mana_choices.sort_unstable();
             assert_eq!(prompt.amount, 1);
             tap(g, entered.id.0, mana);
             let after = g.view(actor);
             assert!(after.stack.is_empty());
+            assert!(
+                after
+                    .state
+                    .public_objects
+                    .iter()
+                    .any(|o| o.id == entered.id && o.tapped)
+            );
             assert_eq!(after.mana[actor.index()].iter().sum::<u16>(), 1);
             assert_eq!(after.mana[actor.index()][mana.index()], 1);
+            assert!(g.game().mana_prompt(actor, entered.id).is_err());
         } else {
             g.reject(
                 actor,
@@ -417,7 +477,7 @@ fn play_and_check(g: &mut Fixture<'_>, w: &Window, actor: Player, library: &[Str
     })
 }
 
-fn record(g: &Fixture<'_>, projection: Option<Value>) {
+fn record(land: &ShockLand, g: &Fixture<'_>, projection: Option<Value>) {
     let active = g.0.game.as_ref().unwrap();
     let defs = g.0.definitions;
     let recording = active.log.finish_prepared(&active.game, defs).unwrap();
@@ -441,13 +501,16 @@ fn record(g: &Fixture<'_>, projection: Option<Value>) {
     rules::verify(&decoded, defs).unwrap();
     assert_eq!(rules::execute(&recording.case, defs).unwrap(), decoded);
     for (variable, data) in [
-        ("VENTS_RECORDINGS", Some(bytes)),
+        ("RECORDINGS", Some(bytes)),
         (
-            "VENTS_PROJECTIONS",
+            "PROJECTIONS",
             projection.map(|row| serde_json::to_vec_pretty(&row).unwrap()),
         ),
     ] {
-        if let (Some(dir), Some(data)) = (std::env::var_os(variable), data) {
+        if let (Some(dir), Some(data)) = (
+            std::env::var_os(format!("{}_{variable}", land.evidence_prefix)),
+            data,
+        ) {
             std::fs::write(
                 PathBuf::from(dir).join(format!("{}.json", recording.case.name)),
                 data,
@@ -457,32 +520,50 @@ fn record(g: &Fixture<'_>, projection: Option<Value>) {
     }
 }
 
-fn input() -> Input {
-    serde_json::from_str(include_str!(
-        "../../../../fixtures/steam-vents/windows.json"
-    ))
-    .unwrap()
+#[test]
+fn printed_play_fetch_and_mana_windows_replay_in_both_seats() {
+    printed_windows(&STEAM_VENTS);
 }
 
 #[test]
-fn printed_play_fetch_and_mana_windows_replay_in_both_seats() {
+fn watery_grave_play_fetch_and_mana_replay_in_both_seats() {
+    printed_windows(&WATERY_GRAVE);
+}
+
+fn printed_windows(land: &ShockLand) {
     let defs = mtg_cards::turn_scenario_definitions();
-    let input = input();
+    if let Some(path) = std::env::var_os(format!("{}_CATALOGUE", land.evidence_prefix)) {
+        std::fs::write(
+            path,
+            serde_json::to_vec(&defs.keys().collect::<Vec<_>>()).unwrap(),
+        )
+        .unwrap();
+    }
+    let input: Input = serde_json::from_str(land.windows).unwrap();
     for w in &input.windows {
         for actor in [Player::One, Player::Two] {
-            let mut g = make_game(&defs, &input.library, w, actor, false);
-            let projection = play_and_check(&mut g, w, actor, &input.library);
-            record(&g, Some(projection));
+            let mut g = make_game(&defs, land, &input.library, w, actor, false);
+            let projection = play_and_check(&mut g, land, w, actor, &input.library);
+            record(land, &g, Some(projection));
         }
     }
 }
 
 #[test]
 fn exact_life_can_be_paid_on_either_route_and_a_prohibition_cannot() {
+    payment_boundaries(&STEAM_VENTS);
+}
+
+#[test]
+fn watery_grave_exact_life_and_payment_prohibition() {
+    payment_boundaries(&WATERY_GRAVE);
+}
+
+fn payment_boundaries(land: &ShockLand) {
     let defs = mtg_cards::turn_scenario_definitions();
     let mut restricted_defs = defs.clone();
     add_payment_prohibition(&mut restricted_defs);
-    let input = input();
+    let input: Input = serde_json::from_str(land.windows).unwrap();
     let windows = [
         (
             Window {
@@ -521,9 +602,9 @@ fn exact_life_can_be_paid_on_either_route_and_a_prohibition_cannot() {
     for (w, prohibit) in windows {
         let definitions = if prohibit { &restricted_defs } else { &defs };
         for actor in [Player::One, Player::Two] {
-            let mut g = make_game(definitions, &input.library, &w, actor, prohibit);
-            play_and_check(&mut g, &w, actor, &input.library);
-            record(&g, None);
+            let mut g = make_game(definitions, land, &input.library, &w, actor, prohibit);
+            play_and_check(&mut g, land, &w, actor, &input.library);
+            record(land, &g, None);
         }
     }
 }

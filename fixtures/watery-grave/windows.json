@@ -1,0 +1,15 @@
+{
+  "land": "Watery Grave",
+  "library": ["Watery Grave", "Ponder", "Island", "Swamp", "Mountain", "Plains", "Forest"],
+  "windows": [
+    {"name": "play-pay-blue", "life": 20, "pay": true, "mana": "Blue"},
+    {"name": "play-pay-black", "life": 20, "pay": true, "mana": "Black"},
+    {"name": "play-decline", "life": 20, "pay": false},
+    {"name": "play-unpayable", "life": 1},
+    {"name": "play-blood-moon", "life": 20, "blood_moon": true, "mana": "Red"},
+    {"name": "fetch-island-pay", "life": 20, "fetch": "Flooded Strand", "pay": true, "mana": "Blue"},
+    {"name": "fetch-swamp-pay", "life": 20, "fetch": "Bloodstained Mire", "pay": true, "mana": "Black"},
+    {"name": "fetch-decline", "life": 20, "fetch": "Polluted Delta", "pay": false},
+    {"name": "fetch-unpayable", "life": 2, "fetch": "Scalding Tarn"}
+  ]
+}

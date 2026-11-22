@@ -1,4 +1,4 @@
-"""Compare complete paired Steam Vents windows and retain exact native rule divergences."""
+"""Compare complete paired shock land windows and retain exact native rule divergences."""
 import argparse
 import copy
 import json
@@ -6,7 +6,8 @@ from pathlib import Path
 
 
 def compare(fixture, directories):
-    rows = json.loads(fixture.read_bytes())['windows']
+    source = json.loads(fixture.read_bytes())
+    rows = source['windows']
     cases = {f"{row['name']}-{seat}": row for row in rows for seat in ('One', 'Two')}
     assert len(cases) == 2 * len(rows)
     for engine, directory in directories.items():
@@ -36,7 +37,7 @@ def compare(fixture, directories):
                     disposition = 'pinned_xmage_applies_the_printed_entry_replacement_under_blood_moon'
             differences.setdefault(name, {})[engine] = disposition
     return {
-        'scope': __doc__,
+        'scope': f"Compare complete paired {source.get('land', 'Steam Vents')} windows and retain exact native rule divergences.",
         'agreements': matches,
         'comparisons_per_engine': len(cases),
         'differences': differences,
