@@ -456,21 +456,20 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
         }
     }
 }
+pub(super) fn graveyard_cards(
+    state: &State,
+    owner: Option<Player>,
+) -> impl Iterator<Item = &crate::Object> {
+    state.objects.values().filter(move |o| {
+        o.zone == Zone::Graveyard && o.is_card() && owner.is_none_or(|p| p == o.owner)
+    })
+}
 pub(super) fn graveyard_types(
     defs: &Definitions,
     state: &State,
     owner: Option<Player>,
 ) -> BTreeSet<CardType> {
-    state
-        .objects
-        .values()
-        .filter(|o| {
-            !o.token
-                && !o.spell_copy
-                && !o.card_copy
-                && o.zone == Zone::Graveyard
-                && owner.is_none_or(|p| p == o.owner)
-        })
+    graveyard_cards(state, owner)
         .flat_map(|o| continuous::types(defs, state, o.id))
         .collect()
 }
@@ -522,8 +521,10 @@ pub(super) fn creature_stats(
         Stats::GraveyardCardTypes {
             power_offset,
             toughness_offset,
+            controller_only,
         } => {
-            let count = graveyard_types(defs, state, None).len() as i32;
+            let owner = controller_only.then_some(object.controller);
+            let count = graveyard_types(defs, state, owner).len() as i32;
             (
                 count + i32::from(*power_offset),
                 count + i32::from(*toughness_offset),

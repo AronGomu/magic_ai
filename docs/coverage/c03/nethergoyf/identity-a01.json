@@ -1,0 +1,1397 @@
+{
+  "affected_variants": {
+    "03cff6005dd008dd0bb699d947067133c6eb84751d13372736e6e61d15ce9b1e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "04ecad83fe6a26dd9d674427290f76712219a6b8ecbb108f9747874387d8a08d": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "076ba6f3fa5d0edd9f8b9e4464d84ed2414eff9b5cee4de4084cdbb8afea3034": {
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "0a44bcba8aaf5630fc171155b47b20d1eb9fa66cf9b7bd751dcdf9eeeba9d21c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "0a8b0f7a91ea6b22bb599b5f6545e77a2253afb9ccdb6aa171dc8550d053daee": {
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "0fde0a5b2d7b4fbc9d4c941543aabbf209fef0eebbd9da994f3ea09e0e20e707": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "1108a8e7ecf4ed6e0f84413fa126455e36aa5edc5868bc239bec813a10e489fb": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "128e512685848ca1a9b2cf636fcdd554a1b78a1e234bf7249e6b57f73dbddf25": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "12d0f319dc67839d739c4b925c0acabd2806eefc3d3bd970ee351f2b7490268e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "14613de09a0f07a5c1e2888d21244115c06104f7b04d568d332b1dd2bd21b47d": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "1e07e9475b17aa2e2313071572e05f2192a251a0fd93d99651ec326d37046f8a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "1f973dd0f6673edf3386e313152850c3b3466f76f9f63954cab7ab0cb900bf4a": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "21f120e493380e361b8dcb2636a27c53260733e8895bad55b73197ad5cf3e10d": {
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "287b9ecd357f2d7c6ec7b354e648a5d5d238f0989667659c49fe953b4eacc685": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 8,
+        "with_both_hypothetical": 6,
+        "with_kaito_only_hypothetical": 7,
+        "with_nethergoyf": 7
+      },
+      "play_accepted": false
+    },
+    "29d870f0cd4f08ca444eb257a9aa1e092cf31a9fcd51d1f539cf43a8aef63d8e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "2bd250b134a532b0d6bf099dd21470afc54686e7919cd36772d885d148f5692f": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "2c9ef2f6fbdae87fc496c087116a46120a8da7db67b18109c5010428d241ca47": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_both_hypothetical": 1,
+        "with_kaito_only_hypothetical": 2,
+        "with_nethergoyf": 2
+      },
+      "play_accepted": false
+    },
+    "2d2c33eb974c62c3c607974ac000fb327d428d45e3efad36d476b57262716f87": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_both_hypothetical": 4,
+        "with_kaito_only_hypothetical": 5,
+        "with_nethergoyf": 5
+      },
+      "play_accepted": false
+    },
+    "2fbe90fb637c17d440e7d724a8719e37dc194fb19585b3699b8fb69f259f20ef": {
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_both_hypothetical": 4,
+        "with_kaito_only_hypothetical": 5,
+        "with_nethergoyf": 5
+      },
+      "play_accepted": false
+    },
+    "307cf2e8045a9289415a5ba0c594d4e35a7712a28602988539f55c2668f347fb": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "34a26c1bbd2bc9b42a2ba818e4ecf90084468dd2dae3b105c0aa02825ac7f55b": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "353f828acc47144a1804366a504452140b3c78ca767768b11791f63a33fee7c2": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "388b2fcf3738057b326dfc12343f879b5a4a9e9b8febf14d0210f5914f4a4d1f": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_both_hypothetical": 4,
+        "with_kaito_only_hypothetical": 5,
+        "with_nethergoyf": 5
+      },
+      "play_accepted": false
+    },
+    "39638f15e844a87fe243392b1a89b7233519c3a634a6ba0e4fdfa0149155cd3b": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_both_hypothetical": 4,
+        "with_kaito_only_hypothetical": 5,
+        "with_nethergoyf": 5
+      },
+      "play_accepted": false
+    },
+    "40faeeffbeb9f697b889f0910d3c1ce20ea9509eab6585091d40d989ffc06ce7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 7,
+        "with_both_hypothetical": 5,
+        "with_kaito_only_hypothetical": 6,
+        "with_nethergoyf": 6
+      },
+      "play_accepted": false
+    },
+    "486bcccdc2a38c58394b7680972b7c5412c476338f3a607a86584d77088dc365": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "4af824b3202c361d7cfbf0882e8ea9a000a5f996d427e4acff434266228716eb": {
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_both_hypothetical": 1,
+        "with_kaito_only_hypothetical": 2,
+        "with_nethergoyf": 2
+      },
+      "play_accepted": false
+    },
+    "4c5e3848f1e5653abe6eca6fece4c684d33ade6e6069e56e9cb99d7a380d3a42": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "4cbfd5b6b792897569c8b9bfd447b0301786e85c09360de3849d028546b0243c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "4df0486c751d0aa0dbb965d767617eda512d322fdbeb40f4a75eed2ca0ea7e88": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "4e663303fc79a395585940ded940c532ed2d8edf3fa8384f408b67de0752c9b4": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "4f393a3efd6e1e5ee70618bce009a95cd80a52776d6bd46982392fcc8c1ecb93": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "5284a65cc6dc5a40c910723658f350227cd03bf1ce1b39dfb9ba16c50128e0dc": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "56142e110fca785b43d5a37acf18b0db0be8ff54f36b571c9178c8d2c00d7fa9": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "59885b770a35e2d4a7194b6857cf877123b9b9369e3fc173d622ce0d8e5fa140": {
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_both_hypothetical": 4,
+        "with_kaito_only_hypothetical": 5,
+        "with_nethergoyf": 5
+      },
+      "play_accepted": false
+    },
+    "5a8ea44207cefa1ea78ed137e10f72adc42ddc39930d979c5539afaefd26ad6b": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "5d2840d1fa80ef1245c8700948c0c51e8e4ad42491825212620d74a2e43da026": {
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "602873608cbd54ebe84532d1d177f4a17b6e441331a2825711f76ca205e6e168": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "6aae94c3bab39eb1409cd7d35f7bcf022d6f54e62b1f234fc9e6b1dc72a67ed7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_both_hypothetical": 1,
+        "with_kaito_only_hypothetical": 2,
+        "with_nethergoyf": 2
+      },
+      "play_accepted": false
+    },
+    "6c5ca99959dd6221a77e3a375ccf3c63bc9031ff4771623f1b6165838970b168": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "6df81a515fd93d75eb19316bbdd5aaf540c0ad3f71824413234bf5021a9d5f54": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "6f100a7b0bc04b16231ee6fc210935e620183da4e53a485215882927c6cbccd5": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_both_hypothetical": 1,
+        "with_kaito_only_hypothetical": 2,
+        "with_nethergoyf": 2
+      },
+      "play_accepted": false
+    },
+    "702adab79701868a1b9a646eb248d248124b7707fe4389e2941658315d1a4522": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "7234b0748d196747918b1a3915220329184191389fe4c0896e32a669c76b184f": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "7a51f96948fb0068a5a270603487f35af827f7e58cf87469468dd84797f4be17": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "7e2cdaee448a1df442f485214a78c3b38059668e196f86a7d89590fe777e76ba": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 2,
+        "with_both_hypothetical": 0,
+        "with_kaito_only_hypothetical": 1,
+        "with_nethergoyf": 1
+      },
+      "play_accepted": false
+    },
+    "8141c6e9b460ab75919d51b2249ead6462917196ddd04c4745d9efb69dab4d1f": {
+      "copies": {
+        "main": 2,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "8376575caecd56d5d4bc6f7b6ab674a5504cfd47a28b36b9ef73a8f91bb0437b": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 9,
+        "with_both_hypothetical": 7,
+        "with_kaito_only_hypothetical": 8,
+        "with_nethergoyf": 8
+      },
+      "play_accepted": false
+    },
+    "874c3b38ed3e531d80cee1173c118a8f7c9e17ba13e5895601d3e67ee45e8760": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "8cfa0e0b5ad25b25e946cf4a8d7563c1f7525ad285a7fc7129fa91a03d480130": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_both_hypothetical": 1,
+        "with_kaito_only_hypothetical": 2,
+        "with_nethergoyf": 2
+      },
+      "play_accepted": false
+    },
+    "8e674b38897010369d9a3a6e7b059ed7ac74989f2a46dee4cc130fe0361c0186": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "90713bed4dc8274eace1ba4d4ead55b4f01269bf71874d0d544ab2e37232153e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "9193a141b8f251ad57ea4f30800d0d5f87cc5a05e24a52ab96661b10650bedbb": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "944986ce913f5da4bf2877557a471e198d9afe6ed14592eea06f3149a6c54d2c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "96b5fbf3991b2f1c5134d504781a5df0065d645b0ef2736621b5b1c68df98295": {
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "981558d373f640a060819bebf7049c9e3cd89cd04a4ff3d0ae5d15b8ffc6ec19": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_both_hypothetical": 4,
+        "with_kaito_only_hypothetical": 5,
+        "with_nethergoyf": 5
+      },
+      "play_accepted": false
+    },
+    "992b734f029c6b01204b9ae1364c7f9a632ae2b5ba5be2f57074312b9e796cf4": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "9d99994e115415a3fcb44db7a80dcce22fdde0404827e55f7f39dee124f16be7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "a2fb77a07be99a09d064937a7de06c13704858d6c9429d224d715454ed26b28f": {
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "a4bff264a45f6d4620c96a50c3567e0021215d1b20c6672e9a36fbfb5c31d94e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "a85c6c45d7e4df482d98e33a8c1b233499ccbb273f51daf1c08e6406fc006f97": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "aa3ba238bf4af3f452ea3cd311f8b8f245c46451f83f769501fc9b735c17cee0": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "b0ea8d935b2de70268a73731ec414c8d560eb7b648151845fbfb17720e9dff7f": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "b11a293f4a7871afb0a60433becb4539e4951aaa5e466692897dac910903ebb5": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_both_hypothetical": 1,
+        "with_kaito_only_hypothetical": 2,
+        "with_nethergoyf": 2
+      },
+      "play_accepted": false
+    },
+    "b130c6711e3bd0988cb72131d06e452fff371b602cceae38c36773b70d436d74": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 8,
+        "with_both_hypothetical": 6,
+        "with_kaito_only_hypothetical": 7,
+        "with_nethergoyf": 7
+      },
+      "play_accepted": false
+    },
+    "ba3d9608415d42c8470718201faa2e225275a07ebc70f8fe2881c378c2a92c44": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "c0c300bf3014c31bee67007881d689911e97b42fa835becdb9c65cd717bdc1fb": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 8,
+        "with_both_hypothetical": 6,
+        "with_kaito_only_hypothetical": 7,
+        "with_nethergoyf": 7
+      },
+      "play_accepted": false
+    },
+    "c15822a65b76e744b322daaab9d9cada5a817bdba14c2531dac2e359676875aa": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "c20ba7378d9904879c7c54fc7fcf64911582a23dab9460b7aa27039e9b9144c0": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "c25ba0890b01435d834e4f46f5fe6dbd071e30b8ce744e89566e51856f77912c": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "c65dbd92337a80cd0aee3055172fbc91fedbf2171f26f7411be038f0b2fe8730": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_both_hypothetical": 4,
+        "with_kaito_only_hypothetical": 5,
+        "with_nethergoyf": 5
+      },
+      "play_accepted": false
+    },
+    "d4dc22d657f910fde1f67aa75d9087bce0c70da8e055053ce2c2834badb2e0a7": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "d7325bceb0b7c12d01efcd6e303cb6eedee2f5612dcf4ac923635544ea23b360": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "d83431019c883382a736c5915dc3f7c2ae482cc72c738e431583e9ee9e0c3b47": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_both_hypothetical": 4,
+        "with_kaito_only_hypothetical": 5,
+        "with_nethergoyf": 5
+      },
+      "play_accepted": false
+    },
+    "dac151a60ecfe8c50eff52bd207bfa27c5acccadabe0afc1409364c6e69b4be4": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_both_hypothetical": 4,
+        "with_kaito_only_hypothetical": 5,
+        "with_nethergoyf": 5
+      },
+      "play_accepted": false
+    },
+    "e143138b9909cfe5038830957fbfa3b81553051db23e44dd8fccd4dc6aa70079": {
+      "copies": {
+        "main": 3,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "e163cf04df83543639c130e299f2d8e6edab1b6ae0c09be0d984bd73ac6ee71d": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_both_hypothetical": 4,
+        "with_kaito_only_hypothetical": 5,
+        "with_nethergoyf": 5
+      },
+      "play_accepted": false
+    },
+    "e2b66c357a2071d21c8e2ab6d689437ac2c3e04e74575860db8ec2b49861bc84": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 3,
+        "with_kaito_only_hypothetical": 4,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    },
+    "e2c1951d45566e6a0be7350bd73f166a80bc5f1e083abaf2224866e45adce15b": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 6,
+        "with_both_hypothetical": 5,
+        "with_kaito_only_hypothetical": 6,
+        "with_nethergoyf": 5
+      },
+      "play_accepted": false
+    },
+    "ed09e4b867f7cfe460a6dc55e06a6aebcc40a1ddaf763b959c4d7b84dd6a7d8e": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 3,
+        "with_both_hypothetical": 1,
+        "with_kaito_only_hypothetical": 2,
+        "with_nethergoyf": 2
+      },
+      "play_accepted": false
+    },
+    "f0c536bb0b09c9cfb6a42add3c683fb8c0a8f530be07a77fa6a5f1b0d7094e73": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "f16a625a5b65ed0b6922cee4a7a27fe171bf8505fb6ac52046e133b68d9fa299": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "fc2476c957f5d089af755a0e49eb9d57e8ba0f7a42a0b9f2cd115468f0ec480d": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 4,
+        "with_both_hypothetical": 2,
+        "with_kaito_only_hypothetical": 3,
+        "with_nethergoyf": 3
+      },
+      "play_accepted": false
+    },
+    "fd0e093020a5a57bea667383fe9688bf7570cc085d0066b39f335b672a449dc2": {
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "missing_definition_counts": {
+        "base": 5,
+        "with_both_hypothetical": 4,
+        "with_kaito_only_hypothetical": 5,
+        "with_nethergoyf": 4
+      },
+      "play_accepted": false
+    }
+  },
+  "base_commit": "c93762ece372e5b2806e0ad2c490ae7ea256d3c4",
+  "catalogue_sha256": "dc911c88d85bb2bb82e8d58d919a11aa4cd1f1064044241a574108924cc57ce7",
+  "clauses": [
+    {
+      "face": 0,
+      "oracle_text": "Escape—{2}{B}, Exile any number of other cards from your graveyard with four or more card types among them. (You may cast this card from your graveyard for its escape cost.)",
+      "paragraph_id": "a7db07a6b0dbc07bee21dc1b156564deaca3bf5c7207b2a36cc5a8c193174fa4"
+    },
+    {
+      "face": 0,
+      "oracle_text": "Nethergoyf's power is equal to the number of card types among cards in your graveyard and its toughness is equal to that number plus 1.",
+      "paragraph_id": "595f5d0b3a68f2f22a9f1adbf66a426c88251504159f867f79e0f71df8a0f370"
+    }
+  ],
+  "compiled_names_missing_from_source_scanner": [
+    "Rough",
+    "Tumble",
+    "Veil of Summer"
+  ],
+  "compiled_turn_definitions": [
+    170,
+    171
+  ],
+  "copies_by_zone": {
+    "main": 322,
+    "sideboard": 0
+  },
+  "definition_basis": "Compiled turn catalogue matched to the canonical or front-face frozen name",
+  "definition_complete_variants": {
+    "base": 129,
+    "with_both_hypothetical": 130,
+    "with_kaito_only_hypothetical": 129,
+    "with_nethergoyf": 129
+  },
+  "face": {
+    "cmc": 1.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [
+      "Escape"
+    ],
+    "layout": "normal",
+    "mana_cost": "{B}",
+    "name": "Nethergoyf",
+    "oracle_text": "Nethergoyf's power is equal to the number of card types among cards in your graveyard and its toughness is equal to that number plus 1.\nEscape—{2}{B}, Exile any number of other cards from your graveyard with four or more card types among them. (You may cast this card from your graveyard for its escape cost.)",
+    "power": "*",
+    "toughness": "1+*",
+    "type_line": "Creature — Lhurgoyf"
+  },
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "ce105966a7c111df507fbe416a5ddb4ba3b5b2ad87a79ee853795d905648faca",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "8431c95d85a3598e0ca449cb181e5698c87592082f0b7e2efca9e409f9928083",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "0f377f18b0eccdd7f9709c56345a21b1d01c32237b6128f5cd3396d5f5ea76f2",
+    "crates/mtg-cards/src/lib.rs": "045abeb6532032b14f92652f7a55a636083d09876866d249a2d82a4694ab8a4c",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a6269d8e0f11ba725127dc188748d9bcc40dd8651c8040474c9a5a65f97a0b1c",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "tickets/parallel-implementation/selected/card-040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9.md": "5ce1fadb5ece326ac83e9fb735c8b1657f24ef44d185e4adead11391e616c84d",
+    "tickets/parallel-implementation/selected/card-fa43077b-5d8b-4fb1-8dda-2a9185e6715e.md": "8072049ffbdb66fb99141e1143d8921a768e565f86d15947e66d5e6a9eb3b65d"
+  },
+  "joint_variant_gap": {
+    "7e2cdaee448a1df442f485214a78c3b38059668e196f86a7d89590fe777e76ba": {
+      "archetypes": [
+        "Dimir Tempo"
+      ],
+      "copy_counts": {
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9": {
+          "main": 4,
+          "sideboard": 0
+        },
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e": {
+          "main": 2,
+          "sideboard": 0
+        }
+      },
+      "missing_definitions": {
+        "base": [
+          "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+          "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+        ],
+        "with_both_hypothetical": [],
+        "with_kaito_only_hypothetical": [
+          "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9"
+        ],
+        "with_nethergoyf": [
+          "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+        ]
+      },
+      "play_accepted": false
+    }
+  },
+  "keyword_rule_bindings": {
+    "Escape": {
+      "fallback": "Exact Oracle text and reviewed family primitives; source ability-word labels do not define separate rules",
+      "headings": []
+    }
+  },
+  "name": "Nethergoyf",
+  "oracle_id": "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "2802b36d63e0591aa65ba1f6610d1f193b43dd0a1b5d4a1b7fa5fa613e875031",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/3ee3945e-5089-4751-b7b3-5961c39d2a33"
+  },
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "109.5": "dd0562cfb8a971a40de86bf6d8d1a093f156d02a65b95fce995c4166e5ae3c8f",
+    "113.6a": "151d39350c1acdccf296994ade136bb5f60e00f4fdad2f96cf7ebc172f678426",
+    "115.1a": "df411e629794d1c56c50f0bdf2cb6838844513f818e0ea444e1122a2568c4a9a",
+    "118.9c": "3f41795d46456dfcc03accd263447db298db7afec3487601dd32d4914445a044",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "205.2a": "d8b1aeb6ec6f41f4ef085ae3e58f7c220ac26a278ab04d960f8979c763017578",
+    "205.2b": "fa75dcc135bbab7cb76e200765e13ae5555f8165023311ef148753bdeb428f5a",
+    "205.2c": "52488f7282c0925540109228f5e62ccb984487a8a88f197b4041541b6051c86a",
+    "302.1": "8f1cb7e141db38134f5a18f36a56b9d70404b08087dece3d218d53f3f052d5e5",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2a": "794572517487b69d9a61c04e331719c8dab511b88efbcc763585786a4535aa6b",
+    "601.2b": "b29d06932bab059464552b9ff28166320206bd0def60de3639b155e1798308b2",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "601.2i": "483c59e2092745af49cee6e5aa79339b165456084f22b33164dd4a24f6caa596",
+    "604.3": "134c0f3ac398bd4096d14e134b6f1bafeccb6c1282d8db91ddde16681b1a20d9",
+    "611.3a": "987b63118f7f6cd61d8ab0284eb115ec3345449ca5409e561b3467ab50a0df14",
+    "613.1d": "a35adc2c8389013ba540687337d2dacf287d5328957c3951a39964c09cb7bf03",
+    "613.1g": "0ba2af7cbb65cd8d04dc440435a225c4a659fd61c79a366497d4f920a3eb4b33",
+    "702.138a": "a3db94004dfeb40abe122490d689283788354c8735c580e75f0b201ba1ed8e7c",
+    "702.138b": "b452921c2897e4bf2d1c8f0d82386fddd626ecf9878bdade0cce3b38a27aed63",
+    "702.138c": "1a967aca62e1d468c6d236e481ed7da38080e58644332239a12a8d9d5157622b",
+    "702.138d": "a716a48da1e1c23e1fa218662cadb186b22d1d410057dc9335c2476683cb1136"
+  },
+  "selected_definitions": {
+    "base": 124,
+    "with_both_hypothetical": 126,
+    "with_kaito_only_hypothetical": 125,
+    "with_nethergoyf": 125
+  },
+  "selected_identities": 745,
+  "source_scanner_definitions": 168,
+  "variant_counts_by_missing_identities": {
+    "base": {
+      "0": 129,
+      "1": 1,
+      "2": 1,
+      "3": 11,
+      "4": 89,
+      "5": 70,
+      "6": 47,
+      "7": 26,
+      "8": 65,
+      "9": 71,
+      "10": 108,
+      "11": 95,
+      "12": 92,
+      "13": 78,
+      "14": 63,
+      "15": 58,
+      "16": 54,
+      "17": 48,
+      "18": 35,
+      "19": 28,
+      "20": 33,
+      "21": 28,
+      "22": 62,
+      "23": 83,
+      "24": 90,
+      "25": 80,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    },
+    "with_both_hypothetical": {
+      "0": 130,
+      "1": 8,
+      "2": 32,
+      "3": 82,
+      "4": 51,
+      "5": 39,
+      "6": 20,
+      "7": 22,
+      "8": 58,
+      "9": 71,
+      "10": 107,
+      "11": 94,
+      "12": 91,
+      "13": 78,
+      "14": 63,
+      "15": 58,
+      "16": 54,
+      "17": 48,
+      "18": 35,
+      "19": 28,
+      "20": 33,
+      "21": 28,
+      "22": 63,
+      "23": 82,
+      "24": 90,
+      "25": 80,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    },
+    "with_kaito_only_hypothetical": {
+      "0": 129,
+      "1": 2,
+      "2": 9,
+      "3": 83,
+      "4": 69,
+      "5": 48,
+      "6": 19,
+      "7": 24,
+      "8": 59,
+      "9": 71,
+      "10": 107,
+      "11": 94,
+      "12": 91,
+      "13": 78,
+      "14": 63,
+      "15": 58,
+      "16": 54,
+      "17": 48,
+      "18": 35,
+      "19": 28,
+      "20": 33,
+      "21": 28,
+      "22": 63,
+      "23": 82,
+      "24": 90,
+      "25": 80,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    },
+    "with_nethergoyf": {
+      "0": 129,
+      "1": 2,
+      "2": 7,
+      "3": 38,
+      "4": 81,
+      "5": 55,
+      "6": 37,
+      "7": 28,
+      "8": 63,
+      "9": 70,
+      "10": 108,
+      "11": 95,
+      "12": 92,
+      "13": 78,
+      "14": 63,
+      "15": 58,
+      "16": 54,
+      "17": 48,
+      "18": 35,
+      "19": 28,
+      "20": 33,
+      "21": 28,
+      "22": 62,
+      "23": 83,
+      "24": 90,
+      "25": 80,
+      "26": 33,
+      "27": 14,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    }
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "hand",
+    "origin": "Hand",
+    "swamps": 1,
+    "graveyard": ["Lotus Petal", "Ponder", "Ponder"],
+    "exile": []
+  },
+  {
+    "name": "four-types",
+    "origin": "Graveyard",
+    "swamps": 3,
+    "graveyard": ["Karn, Argent Defender", "Swamp", "Brainstorm", "Ponder"],
+    "exile": ["Karn, Argent Defender", "Swamp", "Brainstorm"]
+  },
+  {
+    "name": "extra-cards",
+    "origin": "Graveyard",
+    "swamps": 3,
+    "graveyard": ["Karn, Argent Defender", "Swamp", "Brainstorm", "Delver of Secrets", "Ponder", "Lotus Petal"],
+    "exile": ["Karn, Argent Defender", "Swamp", "Brainstorm", "Delver of Secrets", "Lotus Petal"]
+  },
+  {
+    "name": "three-other-types",
+    "origin": "Graveyard",
+    "swamps": 3,
+    "graveyard": ["Lotus Petal", "Brainstorm", "Swamp", "Swamp"]
+  },
+  {
+    "name": "cage",
+    "origin": "Graveyard",
+    "swamps": 3,
+    "graveyard": ["Karn, Argent Defender", "Swamp", "Brainstorm", "Ponder"],
+    "opponent_permanent": "Grafdigger's Cage"
+  },
+  {
+    "name": "countered",
+    "origin": "Graveyard",
+    "swamps": 3,
+    "graveyard": ["Karn, Argent Defender", "Swamp", "Brainstorm"],
+    "exile": ["Karn, Argent Defender", "Swamp", "Brainstorm"],
+    "counter": true
+  }
+]

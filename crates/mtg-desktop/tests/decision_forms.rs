@@ -4809,6 +4809,205 @@ fn ethereal_forager_attack_form_returns_or_declines_in_both_seats() {
 }
 
 #[test]
+fn nethergoyf_escape_form_uses_current_types_and_staged_mana_in_both_seats() {
+    use mtg_runner::session::Query;
+
+    struct EscapeForm {
+        base: FormState,
+        funding: Option<(Action, Vec<ManaUse>)>,
+    }
+
+    let defs = mtg_cards::turn_scenario_definitions();
+    let config = serde_json::from_str(include_str!(
+        "../../../fixtures/matches/forest-creatures.json"
+    ))
+    .unwrap();
+    let session = Session::development(config, &defs, [Control::Human; 2]).unwrap();
+    for actor in [Player::One, Player::Two] {
+        let objects = [
+            ("Nethergoyf", actor, Zone::Graveyard),
+            ("Swamp", actor, Zone::Battlefield),
+            ("Swamp", actor, Zone::Battlefield),
+            ("Lotus Petal", actor, Zone::Battlefield),
+            ("Grizzly Bears", actor, Zone::Graveyard),
+            ("Forest", actor, Zone::Graveyard),
+            ("Brainstorm", actor, Zone::Graveyard),
+            ("Ponder", actor.opponent(), Zone::Graveyard),
+            ("Island", actor.opponent(), Zone::Hand),
+        ]
+        .into_iter()
+        .map(|(card, owner, zone)| SetupObject {
+            card: card.into(),
+            owner,
+            zone,
+        })
+        .collect();
+        let setup = Setup {
+            active: actor,
+            life: [20; 2],
+            objects,
+        };
+        let mut game = Game::with_turns(&defs, &setup).unwrap();
+        let before = game.snapshot().clone();
+        let priority = Prompt::Priority(game.priority_prompt_for_payment(actor, true).unwrap());
+        let mut harness = Harness::builder()
+            .with_size([640.0, 950.0])
+            .with_context_setup(configure)
+            .build_ui_state(
+                |ui, state: &mut EscapeForm| {
+                    let base = &mut state.base;
+                    let intent = match (&base.prompt, &state.funding) {
+                        (Prompt::ManaPayment(prompt), Some((action, uses))) => base
+                            .form
+                            .show_payment(ui, &base.frame, prompt, action, uses),
+                        _ => base.form.show_staged(ui, &base.frame, &base.prompt),
+                    };
+                    if let Some(intent) = intent {
+                        base.output = Some(intent);
+                    }
+                },
+                EscapeForm {
+                    base: FormState {
+                        form: Form::default(),
+                        frame: Frame {
+                            revision: 0,
+                            status: Status::Decision {
+                                actor,
+                                control: Control::Human,
+                            },
+                            match_view: session.observe(actor).unwrap().match_view,
+                            game: Some(game.observe(actor)),
+                            prompt: None,
+                        },
+                        prompt: priority,
+                        output: None,
+                    },
+                    funding: None,
+                },
+            );
+        let spell = ObjectId(1);
+        harness.run();
+        harness
+            .get_by_role_and_label(Role::Button, "Escape: Nethergoyf")
+            .click_accesskit();
+        harness.run();
+        assert!(matches!(
+            harness.state_mut().base.output.take(),
+            Some(Intent::Query(Query::CreatureCast(id))) if id == spell
+        ));
+        harness.state_mut().base.prompt = Prompt::CreatureCast(
+            game.creature_cast_prompt_for_payment(actor, spell, true)
+                .unwrap(),
+        );
+        harness.run();
+
+        let announcement = Action::CastCreatureWithEscape {
+            spell,
+            exile: vec![],
+            payment: [0; 6],
+        };
+        let update = |h: &mut Harness<'_, EscapeForm>, button| {
+            h.get_by_role_and_label(Role::Button, button)
+                .click_accesskit();
+            h.run();
+            let state = h.state_mut();
+            let Some(Intent::Query(Query::ManaPayment { action, abilities })) =
+                state.base.output.take()
+            else {
+                panic!("expected a payment query from {button}");
+            };
+            assert_eq!(*action, announcement);
+            let prompt = game
+                .mana_payment_prompt(actor, &action, &abilities)
+                .unwrap();
+            let petal = prompt
+                .escape
+                .as_ref()
+                .unwrap()
+                .candidates
+                .iter()
+                .find(|card| card.card == "Lotus Petal")
+                .map(|card| card.object);
+            state.base.prompt = Prompt::ManaPayment(prompt);
+            state.funding = Some((*action, abilities));
+            state.base.form.reset_payment();
+            h.run();
+            petal
+        };
+        assert_eq!(update(&mut harness, "Choose escape payment"), None);
+        for excluded in [
+            "Nethergoyf (#1) · Creature",
+            "Ponder (#8) · Sorcery",
+            "Island (#9) · Land",
+        ] {
+            assert!(
+                harness
+                    .query_by_role_and_label(Role::CheckBox, excluded)
+                    .is_none()
+            );
+        }
+        for label in [
+            "Grizzly Bears (#5) · Creature",
+            "Forest (#6) · Land",
+            "Brainstorm (#7) · Instant",
+        ] {
+            harness
+                .get_by_role_and_label(Role::CheckBox, label)
+                .click_accesskit();
+            harness.run();
+        }
+        assert_eq!(update(&mut harness, "Swamp (#2): Add Black"), None);
+        assert_eq!(update(&mut harness, "Swamp (#3): Add Black"), None);
+        let petal = update(
+            &mut harness,
+            "Lotus Petal (#4): Add Black (tap and sacrifice)",
+        )
+        .unwrap();
+        harness.get_by_label("3 different card types selected");
+        harness
+            .get_by_role_and_label(Role::Button, "Confirm payment")
+            .click_accesskit();
+        harness.run();
+        assert!(harness.state().base.output.is_none());
+        harness
+            .get_by_role_and_label(
+                Role::CheckBox,
+                &format!("Lotus Petal (#{}) · Artifact", petal.0),
+            )
+            .click_accesskit();
+        harness.run();
+        harness.get_by_label("4 different card types selected");
+        assert_eq!(game.snapshot(), &before);
+        harness
+            .get_by_role_and_label(Role::Button, "Confirm payment")
+            .click_accesskit();
+        harness.run();
+        let state = harness.state_mut();
+        let Some(Intent::Submit(Response::Game(action))) = state.base.output.take() else {
+            panic!("expected the completed escape payment");
+        };
+        assert_eq!(
+            action,
+            Action::PayWithManaAbilities {
+                action: Box::new(Action::CastCreatureWithEscape {
+                    spell,
+                    exile: vec![ObjectId(5), ObjectId(6), ObjectId(7), petal],
+                    payment: [0, 0, 3, 0, 0, 0],
+                }),
+                abilities: state.funding.take().unwrap().1,
+            }
+        );
+        game.act(actor, &action).unwrap();
+        let other_view = game.observe(actor.opponent());
+        assert!(matches!(
+            other_view.stack[0].cost_choice,
+            Some(CastCostChoice::Escape { .. })
+        ));
+        assert!(!other_view.characteristics.contains_key(&petal));
+    }
+}
+
+#[test]
 fn barrowgoyf_forms_offer_both_optional_choices_in_both_seats() {
     let defs = mtg_cards::turn_scenario_definitions();
     for actor in [Player::One, Player::Two] {

@@ -237,6 +237,7 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
                 stats: Stats::GraveyardCardTypes {
                     power_offset: 0,
                     toughness_offset: 1,
+                    controller_only: false,
                 },
                 keywords: [Keyword::Deathtouch, Keyword::Lifelink].into(),
             },
@@ -250,6 +251,36 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
             }],
         )
         .unwrap();
+        defs.insert(
+            "Nethergoyf".into(),
+            Definition::Creature {
+                additional_types: Default::default(),
+                abilities: CreatureAbilities {
+                    static_abilities: [StaticAbility::Escape {
+                        cost: ManaCost {
+                            generic: 2,
+                            required: [0, 0, 1, 0, 0, 0],
+                            ..Default::default()
+                        },
+                        minimum_card_types: 4,
+                    }]
+                    .into(),
+                    ..Default::default()
+                },
+                cost: ManaCost {
+                    required: [0, 0, 1, 0, 0, 0],
+                    ..Default::default()
+                },
+                stats: Stats::GraveyardCardTypes {
+                    power_offset: 0,
+                    toughness_offset: 1,
+                    controller_only: true,
+                },
+                keywords: Default::default(),
+            },
+        );
+        defs.set_creature_subtypes("Nethergoyf", ["Lhurgoyf".into()])
+            .unwrap();
         defs.insert(
             "Mockingbird".into(),
             Definition::Creature {

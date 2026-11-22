@@ -1,0 +1,984 @@
+{
+  "agreement_count": 24,
+  "fixture_sha256": "847d4bd91da51c34db8a42774d7ed4aba0cf33d750bd8fc1f0faba7e19b647e9",
+  "qualification_granted": false,
+  "unresolved": [],
+  "windows": {
+    "cage-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "6558baabd92455983752efd1f834b5114946cffb915f0f9fc5069a855a694397",
+        "rust": "cceb8d569e279a4c60cbf5b3e214f04362e458c06d72a892e83e4e2821e8b939",
+        "xmage": "d6349eaeb09b004213449e9b494e60b48593ae845d110762a62d851fea97d74e"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "before": {
+          "exile": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brainstorm",
+              "Karn, Argent Defender",
+              "Nethergoyf",
+              "Ponder",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            5,
+            6
+          ],
+          "swamps_tapped": 0,
+          "zone": "Graveyard"
+        },
+        "playable": false
+      }
+    },
+    "cage-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "6558baabd92455983752efd1f834b5114946cffb915f0f9fc5069a855a694397",
+        "rust": "cceb8d569e279a4c60cbf5b3e214f04362e458c06d72a892e83e4e2821e8b939",
+        "xmage": "d6349eaeb09b004213449e9b494e60b48593ae845d110762a62d851fea97d74e"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "before": {
+          "exile": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brainstorm",
+              "Karn, Argent Defender",
+              "Nethergoyf",
+              "Ponder",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            5,
+            6
+          ],
+          "swamps_tapped": 0,
+          "zone": "Graveyard"
+        },
+        "playable": false
+      }
+    },
+    "countered-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4992c92453fe9d813f1fc8dabb06a4f918333e452bbd13c5f5b1587cbf752772",
+        "rust": "453bc875ffca7fd93b66bca42d88ffe19ca246005843407b5e094da4dd2c7103",
+        "xmage": "ab194da4fd15ebde296eb5dd0634e7a2fed3e8d521fc041bf1f0041affa57125"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Brainstorm",
+              "Brainstorm",
+              "Karn, Argent Defender",
+              "Swamp"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Nethergoyf"
+            ],
+            [
+              "Counterspell",
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            1,
+            2
+          ],
+          "swamps_tapped": 3,
+          "zone": "Graveyard"
+        },
+        "before": {
+          "exile": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brainstorm",
+              "Karn, Argent Defender",
+              "Nethergoyf",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            4,
+            5
+          ],
+          "swamps_tapped": 0,
+          "zone": "Graveyard"
+        },
+        "cast": {
+          "exile": [
+            [
+              "Brainstorm",
+              "Brainstorm",
+              "Karn, Argent Defender",
+              "Swamp"
+            ],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 1,
+          "stats": [
+            0,
+            1
+          ],
+          "swamps_tapped": 3,
+          "zone": "Stack"
+        },
+        "playable": true
+      }
+    },
+    "countered-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4992c92453fe9d813f1fc8dabb06a4f918333e452bbd13c5f5b1587cbf752772",
+        "rust": "453bc875ffca7fd93b66bca42d88ffe19ca246005843407b5e094da4dd2c7103",
+        "xmage": "ab194da4fd15ebde296eb5dd0634e7a2fed3e8d521fc041bf1f0041affa57125"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Brainstorm",
+              "Brainstorm",
+              "Karn, Argent Defender",
+              "Swamp"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Nethergoyf"
+            ],
+            [
+              "Counterspell",
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            1,
+            2
+          ],
+          "swamps_tapped": 3,
+          "zone": "Graveyard"
+        },
+        "before": {
+          "exile": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brainstorm",
+              "Karn, Argent Defender",
+              "Nethergoyf",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            4,
+            5
+          ],
+          "swamps_tapped": 0,
+          "zone": "Graveyard"
+        },
+        "cast": {
+          "exile": [
+            [
+              "Brainstorm",
+              "Brainstorm",
+              "Karn, Argent Defender",
+              "Swamp"
+            ],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 1,
+          "stats": [
+            0,
+            1
+          ],
+          "swamps_tapped": 3,
+          "zone": "Stack"
+        },
+        "playable": true
+      }
+    },
+    "extra-cards-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "2c873f449f84c723db4f2f8e2d28f5e273b710c82e9d005d5576da00d432f77a",
+        "rust": "507f8e5b08a7795a3f6985d9f4608495aa893e122a10ab6cc68cd42469e61eba",
+        "xmage": "7a32d88fb0110990ec6034c4b1eb08b8175c6cb201c6c5852c9c64c0f0e96d3d"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Brainstorm",
+              "Brainstorm",
+              "Delver of Secrets",
+              "Karn, Argent Defender",
+              "Lotus Petal",
+              "Swamp"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            1,
+            2
+          ],
+          "swamps_tapped": 3,
+          "zone": "Battlefield"
+        },
+        "before": {
+          "exile": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brainstorm",
+              "Delver of Secrets",
+              "Karn, Argent Defender",
+              "Lotus Petal",
+              "Nethergoyf",
+              "Ponder",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            5,
+            6
+          ],
+          "swamps_tapped": 0,
+          "zone": "Graveyard"
+        },
+        "cast": {
+          "exile": [
+            [
+              "Brainstorm",
+              "Brainstorm",
+              "Delver of Secrets",
+              "Karn, Argent Defender",
+              "Lotus Petal",
+              "Swamp"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 1,
+          "stats": [
+            1,
+            2
+          ],
+          "swamps_tapped": 3,
+          "zone": "Stack"
+        },
+        "playable": true
+      }
+    },
+    "extra-cards-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "2c873f449f84c723db4f2f8e2d28f5e273b710c82e9d005d5576da00d432f77a",
+        "rust": "507f8e5b08a7795a3f6985d9f4608495aa893e122a10ab6cc68cd42469e61eba",
+        "xmage": "7a32d88fb0110990ec6034c4b1eb08b8175c6cb201c6c5852c9c64c0f0e96d3d"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Brainstorm",
+              "Brainstorm",
+              "Delver of Secrets",
+              "Karn, Argent Defender",
+              "Lotus Petal",
+              "Swamp"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            1,
+            2
+          ],
+          "swamps_tapped": 3,
+          "zone": "Battlefield"
+        },
+        "before": {
+          "exile": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brainstorm",
+              "Delver of Secrets",
+              "Karn, Argent Defender",
+              "Lotus Petal",
+              "Nethergoyf",
+              "Ponder",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            5,
+            6
+          ],
+          "swamps_tapped": 0,
+          "zone": "Graveyard"
+        },
+        "cast": {
+          "exile": [
+            [
+              "Brainstorm",
+              "Brainstorm",
+              "Delver of Secrets",
+              "Karn, Argent Defender",
+              "Lotus Petal",
+              "Swamp"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 1,
+          "stats": [
+            1,
+            2
+          ],
+          "swamps_tapped": 3,
+          "zone": "Stack"
+        },
+        "playable": true
+      }
+    },
+    "four-types-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "f6992654ab6f57caa63dd78bd6664be032ee99c6e6375f97fe434c085f441871",
+        "rust": "089679aacdd61688c3c3d2698b0ea941b300ec9e80e097b593a9699dfcb8d1a1",
+        "xmage": "cd4065087e54d78a36a697c566afd441548681a5cb5ec2b184885308d6f4c1ab"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Brainstorm",
+              "Brainstorm",
+              "Karn, Argent Defender",
+              "Swamp"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            1,
+            2
+          ],
+          "swamps_tapped": 3,
+          "zone": "Battlefield"
+        },
+        "before": {
+          "exile": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brainstorm",
+              "Karn, Argent Defender",
+              "Nethergoyf",
+              "Ponder",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            5,
+            6
+          ],
+          "swamps_tapped": 0,
+          "zone": "Graveyard"
+        },
+        "cast": {
+          "exile": [
+            [
+              "Brainstorm",
+              "Brainstorm",
+              "Karn, Argent Defender",
+              "Swamp"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 1,
+          "stats": [
+            1,
+            2
+          ],
+          "swamps_tapped": 3,
+          "zone": "Stack"
+        },
+        "playable": true
+      }
+    },
+    "four-types-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "f6992654ab6f57caa63dd78bd6664be032ee99c6e6375f97fe434c085f441871",
+        "rust": "089679aacdd61688c3c3d2698b0ea941b300ec9e80e097b593a9699dfcb8d1a1",
+        "xmage": "cd4065087e54d78a36a697c566afd441548681a5cb5ec2b184885308d6f4c1ab"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Brainstorm",
+              "Brainstorm",
+              "Karn, Argent Defender",
+              "Swamp"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            1,
+            2
+          ],
+          "swamps_tapped": 3,
+          "zone": "Battlefield"
+        },
+        "before": {
+          "exile": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brainstorm",
+              "Karn, Argent Defender",
+              "Nethergoyf",
+              "Ponder",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            5,
+            6
+          ],
+          "swamps_tapped": 0,
+          "zone": "Graveyard"
+        },
+        "cast": {
+          "exile": [
+            [
+              "Brainstorm",
+              "Brainstorm",
+              "Karn, Argent Defender",
+              "Swamp"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 1,
+          "stats": [
+            1,
+            2
+          ],
+          "swamps_tapped": 3,
+          "zone": "Stack"
+        },
+        "playable": true
+      }
+    },
+    "hand-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "cca47972b6e743223bfb9c13eaf90744c9421bbb956d9909d5166db67a04a50e",
+        "rust": "8962b9ba4b4fb32f786ee419d9f3dbf68c2800a42d1f51fdd8b7f0d7f8e27638",
+        "xmage": "10edc618e05007d0a854a3f2942aee458ce0ad465fc520acaf56f6aa55b50d58"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Lotus Petal",
+              "Ponder",
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ],
+          "swamps_tapped": 1,
+          "zone": "Battlefield"
+        },
+        "before": {
+          "exile": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Lotus Petal",
+              "Ponder",
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ],
+          "swamps_tapped": 0,
+          "zone": "Hand"
+        },
+        "cast": {
+          "exile": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Lotus Petal",
+              "Ponder",
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 1,
+          "stats": [
+            2,
+            3
+          ],
+          "swamps_tapped": 1,
+          "zone": "Stack"
+        },
+        "playable": true
+      }
+    },
+    "hand-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "cca47972b6e743223bfb9c13eaf90744c9421bbb956d9909d5166db67a04a50e",
+        "rust": "8962b9ba4b4fb32f786ee419d9f3dbf68c2800a42d1f51fdd8b7f0d7f8e27638",
+        "xmage": "10edc618e05007d0a854a3f2942aee458ce0ad465fc520acaf56f6aa55b50d58"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after": {
+          "exile": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Lotus Petal",
+              "Ponder",
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ],
+          "swamps_tapped": 1,
+          "zone": "Battlefield"
+        },
+        "before": {
+          "exile": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Lotus Petal",
+              "Ponder",
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            2,
+            3
+          ],
+          "swamps_tapped": 0,
+          "zone": "Hand"
+        },
+        "cast": {
+          "exile": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Lotus Petal",
+              "Ponder",
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 1,
+          "stats": [
+            2,
+            3
+          ],
+          "swamps_tapped": 1,
+          "zone": "Stack"
+        },
+        "playable": true
+      }
+    },
+    "three-other-types-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "9d58baea04e05e7f5da78e0f5887fea081c1a9f518805f20ba965432cdc35c87",
+        "rust": "c87d7f931c850da8c1ea62e682899908647c675a12d17d1dd1261d274db0ddc9",
+        "xmage": "41991ee30f690c6e90b124c5db246d8581ad123defb8405de23b80ca1d111b99"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "before": {
+          "exile": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brainstorm",
+              "Lotus Petal",
+              "Nethergoyf",
+              "Swamp",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            4,
+            5
+          ],
+          "swamps_tapped": 0,
+          "zone": "Graveyard"
+        },
+        "playable": false
+      }
+    },
+    "three-other-types-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "9d58baea04e05e7f5da78e0f5887fea081c1a9f518805f20ba965432cdc35c87",
+        "rust": "c87d7f931c850da8c1ea62e682899908647c675a12d17d1dd1261d274db0ddc9",
+        "xmage": "41991ee30f690c6e90b124c5db246d8581ad123defb8405de23b80ca1d111b99"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "before": {
+          "exile": [
+            [
+              "Brainstorm"
+            ],
+            []
+          ],
+          "graveyard": [
+            [
+              "Brainstorm",
+              "Lotus Petal",
+              "Nethergoyf",
+              "Swamp",
+              "Swamp"
+            ],
+            [
+              "Grizzly Bears",
+              "Lightning Bolt"
+            ]
+          ],
+          "mana_value": 1,
+          "stack": 0,
+          "stats": [
+            4,
+            5
+          ],
+          "swamps_tapped": 0,
+          "zone": "Graveyard"
+        },
+        "playable": false
+      }
+    }
+  }
+}

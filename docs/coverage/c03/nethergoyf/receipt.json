@@ -1,0 +1,260 @@
+{
+  "base_commit": "c93762ece372e5b2806e0ad2c490ae7ea256d3c4",
+  "checks": {
+    "cards-replay": {
+      "archive_log": "logs/cards-replay.log",
+      "ignored": 0,
+      "passed": 258,
+      "sha256": "fbb36423397751a123698a8faf1023aa3629e1956cdc0a3ae4d8d482105d30e2",
+      "status": "passed"
+    },
+    "cli-build": {
+      "archive_log": "logs/cli-build.log",
+      "ignored": 0,
+      "passed": 0,
+      "sha256": "b6849abdeae361230e64d70da5514836d0bf155a4b53ce9aeb65315742295007",
+      "status": "passed"
+    },
+    "clippy": {
+      "archive_log": "logs/clippy.log",
+      "ignored": 0,
+      "passed": 0,
+      "sha256": "bc8d1703b89e4e99786e37a360f9a205a5bbad84adfd890a837068fa49e75ca8",
+      "status": "passed"
+    },
+    "coverage-tests": {
+      "archive_log": "logs/coverage-tests.log",
+      "ignored": 0,
+      "passed": 23,
+      "sha256": "46ffba72b861f5f4f06a93202a50d63111d7f6e77a1377b309343bf8ee535561",
+      "status": "passed"
+    },
+    "desktop-forms": {
+      "archive_log": "logs/desktop-forms.log",
+      "ignored": 0,
+      "passed": 45,
+      "sha256": "c67b0f3561f051f48b7b45cd9f601e54d126a448dd2044f61db8487710a8a007",
+      "status": "passed"
+    },
+    "desktop-headless": {
+      "archive_log": "logs/desktop-headless.log",
+      "ignored": 0,
+      "passed": 12,
+      "sha256": "f9c1858c17d564548567a3fae9f917a7ca7dd69957b10f7b03d3b98fc139e573",
+      "status": "passed"
+    },
+    "fmt": {
+      "archive_log": "logs/fmt.log",
+      "ignored": 0,
+      "passed": 0,
+      "sha256": "154ac777edaa81b10a0ce176bc9268e7395a3a4afee9aad5e717b67262bcc614",
+      "status": "passed"
+    },
+    "frozen-pool": {
+      "archive_log": "logs/frozen-pool.log",
+      "ignored": 0,
+      "passed": 0,
+      "sha256": "bae5a0ae019981be07b88249e298e4e638f626cab9559be855d6141db426bd1f",
+      "status": "passed"
+    },
+    "generated-c03": {
+      "archive_log": "logs/generated-c03.log",
+      "ignored": 0,
+      "passed": 0,
+      "sha256": "4a77189baf6a9a8f794fe52b000bd2b1a45809ba74a43a23c9538e6e21054e3d",
+      "status": "passed"
+    },
+    "historical-catalogue": {
+      "archive_log": "logs/historical-catalogue.log",
+      "ignored": 0,
+      "passed": 27,
+      "sha256": "850a233c90b0c494a0702f53d08bd3abc4e85ae6a937acf525aa3baa284f23e5",
+      "status": "passed"
+    },
+    "historical-coverage": {
+      "archive_log": "logs/historical-coverage.log",
+      "ignored": 0,
+      "passed": 0,
+      "sha256": "88d7c93842174d2961d6bd94db81e30e4609a5aa3c93f15ac78f143453fab084",
+      "status": "passed"
+    },
+    "rust-final": {
+      "archive_log": "logs/rust-final.log",
+      "ignored": 0,
+      "passed": 6,
+      "sha256": "d4cafde61dea5d32aff89cea9ec5a9ba60b1049109cc997c4f0d6c8ddad69094",
+      "status": "passed"
+    },
+    "rust-repeat": {
+      "archive_log": "logs/rust-repeat.log",
+      "ignored": 0,
+      "passed": 6,
+      "sha256": "9d79ef72f94015f56de04a32849b13d4753dfb12546bf93c613c0d33a18d815d",
+      "status": "passed"
+    },
+    "workspace-libraries": {
+      "archive_log": "logs/workspace-libraries.log",
+      "ignored": 8,
+      "passed": 636,
+      "sha256": "c08a601055a08b7d210d87f55c49da483a4ccf3cf37b6b824b91a31eedccff06",
+      "status": "passed"
+    }
+  },
+  "common_serial_build_lock": "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+  "comparison_sha256": "fa1786a625a17ad87ab91ccec3c5a4eb4cd23f7fb725d0dd89cb8ba395dc5b6b",
+  "frozen_generated_files_verified": 846,
+  "historical_a01_inputs_manifest_sha256": "9eca79091b0dbfbca2807f1136698345523ed0ed15cfdabfc3433ebba00e4d50",
+  "historical_inputs_manifest_sha256": "35a78e9019632f1f56f15194ae79a583c3293ff0a7cc38dea63546573b9afeda",
+  "historical_sources_verified": 94,
+  "identity_a01_sha256": "eda64688b717887c4ae7f1b8bb93e1bac48f3c7b77d49aeea5d33862f9c2a2ed",
+  "implementation_commit": "e22a350644841b3b6a2271ed73ffd7a99ff8ac96",
+  "implementation_source_manifest_sha256": "980a7d11bde42d9956cbe5fd494d20ed6a0d62c0829749855ba44c9f6a56400a",
+  "implementation_tree": "221d0f19b23a54b6be057544428f38d234764281",
+  "kaito_at_merge_preview": {
+    "basis": "Name union from the tested checkout, Kaito source, and main source audit without a combined build",
+    "kaito_head": "e2359efad58f908e3696d3c1e69cadee254ab128",
+    "nethergoyf_and_kaito": {
+      "compiled_turn_definitions_expected": 172,
+      "source_scanner_definitions_expected": 169,
+      "source_scanner_membership_sha256_expected": "8cf6396b03e9c7f82853aa1524d2f52fc8e8535cfea55245710678a97ee75449"
+    },
+    "nethergoyf_and_kaito_with_sheriff": {
+      "compiled_turn_definitions_expected": 173,
+      "source_scanner_definitions_expected": 170,
+      "source_scanner_membership_sha256_expected": "1184bd8c2906e3f329b2f191ca39ea5f0e2aefccaba8e4b52558bdf2cc5715ad"
+    }
+  },
+  "main_at_merge_preview": {
+    "basis": "Name union from the tested checkout and main source scan without a combined build",
+    "compiled_turn_definitions_expected": 172,
+    "definition_complete_variants_expected": 130,
+    "joint_variant_play_accepted": false,
+    "main": "8dac6276390dc1a73d17e2b618de2fba64629ecb",
+    "source_scanner_definitions_expected": 169,
+    "source_scanner_membership_sha256_expected": "98f2ac94538eab1af11b3dbbb0c51fa2c9ae61ecc1149502a0cec3d4de0be048",
+    "with_kaito_definition_complete_variants_expected": 131
+  },
+  "native": {
+    "forge": {
+      "adapter_sha256": "1f6d1a0b3ddf5d2a0c2a172dbfd10eff82d5bff013d2914e341b20018bf3ba6f",
+      "archive_dir": "forge-final",
+      "authored_cases_passed": 12,
+      "compiled_adapter_manifest_sha256": "120c494c19c1c2171f7261d0bbb0bb863c26c56c063329a6716653c6b117a642",
+      "original_cases_passed": [],
+      "projection_matches": 12,
+      "revision": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78  -",
+      "source_manifest_sha256": "10d646d33b3a502efcc52820e84d1829518357eba6e3de5030d0abd95bceeac8"
+    },
+    "xmage": {
+      "adapter_sha256": "8938925b14d551aec49e23b325ecfdcdcfd2ea738be022a2b90405ce2dfe5f13",
+      "archive_dir": "xmage-final",
+      "authored_cases_passed": 12,
+      "compiled_adapter_manifest_sha256": "232881e897d7fc21fb2a74660634648dc0d12d0beee16dc97f3db9e5e6e9d85b",
+      "original_cases_passed": [
+        "test_AI_CantEscape_Without4TypesInGraveyard",
+        "test_AI_DynamicGameType",
+        "test_AI_Escape_MoreCardsThanNeeded",
+        "test_AI_Escape_Two_DualTypes",
+        "test_CantEscape_Without4TypesInGraveyard",
+        "test_DynamicGameType",
+        "test_Escape_MoreCardsThanNeeded",
+        "test_Escape_Two_DualTypes"
+      ],
+      "projection_matches": 12,
+      "revision": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d  -",
+      "source_manifest_sha256": "28504f6f4a4130102b9494bc21692fb3b66481d91b927be37d2bbc2b06d778f3"
+    }
+  },
+  "native_agreements": 24,
+  "native_comparisons": 24,
+  "qualification_granted": false,
+  "raw_archive_sha256": "9975a75cfc290c4d4d828384254cdfd5589b23a5d19873a328ffdf7b9751a2c9",
+  "remaining": [
+    {
+      "missing": "Independent whole-card review and exact-original Rust dependency coverage",
+      "owner": "C03"
+    },
+    {
+      "missing": "Manual live desktop acceptance",
+      "owner": "A02"
+    },
+    {
+      "missing": "Combined-head validation, production admission, full paired matches and sideboarding, worker-count parity and resumed-trace equivalence",
+      "owner": "A01/B02"
+    }
+  ],
+  "replay": {
+    "binaries_sha256_manifest": "cli/binaries.sha256",
+    "compiled_catalogue_content_hash": "44c62c0e92c14bc87b39f0b9092b8d2229d21dcf507e9a5654eb791a5f7371b8",
+    "desktop_frame_manifest_sha256": "9ea26f847c912883b3677a49ce825266fc96a7afc44a0095e62401712eed8a41",
+    "desktop_perspectives_verified": 248,
+    "engine_source_hash": "6d7efb5dec2727da1d81deb14e4a49d67dfe6887bb9034cb252190d50518375b",
+    "inspections_verified": 22,
+    "recording_sha256": {
+      "nethergoyf-cage-One-human-play.json": "c9dc03607e58d36597135d49d35b6b6f4bb07c0d0c5376fef3f07245288ce533",
+      "nethergoyf-cage-Two-human-play.json": "8b1db8ebaf825cfdb2331eca9f2eeb9406434c4025f746eb19b80a5430f4e5a3",
+      "nethergoyf-controller-One-human-play.json": "36b6e14ac3b77ff78c657b3e980978bd8110ce384656c1ab978b78743ba21471",
+      "nethergoyf-controller-Two-human-play.json": "647e254482e66ea33e4aed8884b1c0441aee682c2e46556bea5bde1fcc18ea9c",
+      "nethergoyf-countered-One-human-play.json": "52cdc163226c36382a5a164d2620fc3c22fe95550e4c6764544439cd378d2dfc",
+      "nethergoyf-countered-Two-human-play.json": "112788d1b6eba412bd9128a416eae167e99ff23d274ec0a1cbdadc2fe969bf83",
+      "nethergoyf-extra-cards-One-human-play.json": "e8961dab7643e1f5f23177b724cf9459228773d5d93e457acaf24114bcb7a5e6",
+      "nethergoyf-extra-cards-Two-human-play.json": "a8950f9c1b941353e37f8326b3e8a3a7eb3112d2b6039e8a90094cb44f05b469",
+      "nethergoyf-four-types-One-human-play.json": "2a14277fb273690d15b60945ba5b58917356c4f15625ec0c23f70112630c3774",
+      "nethergoyf-four-types-Two-human-play.json": "cc9326f1e02f44f1d268ca9a33fb66f231280f47f6d280be66e670e857ad9e22",
+      "nethergoyf-funding-bot-One-human-play.json": "8871cbd80acba3e1bb79339494f393cbe748ebf50aee4f7498a82297ebd8eba5",
+      "nethergoyf-funding-bot-Two-human-play.json": "610f9eb75cc1457294aaa2e2f58b70d7b669058df9ec0172485a6e2074955694",
+      "nethergoyf-funding-replacement-One-human-play.json": "a3af7fdfde0ef2ef63fff1473c5a56fcf3dba78ba0b8cb0e2e8722a655364fc1",
+      "nethergoyf-funding-replacement-Two-human-play.json": "a1de89eec924751771cb57af00b4423fc55f52073d1aad694637051ad3845f4e",
+      "nethergoyf-hand-One-human-play.json": "2d490e8a31ae104883034ab961fc9f6b61c6f245e87d10bb513fa772b97971bd",
+      "nethergoyf-hand-Two-human-play.json": "fd064f510d31a27e9a21b52e5738fb0483d7cc79ae71b1742f0062fd04e8e372",
+      "nethergoyf-opponent-turn-One-human-play.json": "889e0cf7879b8332e38f9ea77eb4411728e53f1d87aeb1d0f92e054b1bfc6374",
+      "nethergoyf-opponent-turn-Two-human-play.json": "4341bccf6ae22010e455f9fcd308e85bb3c13edfb092994f51f75baae9a45b46",
+      "nethergoyf-retry-One-human-play.json": "b27f6c37796db22d986c88706209b9a4dbe3f4126b3028ae7f1cd5583289ee18",
+      "nethergoyf-retry-Two-human-play.json": "3a644ecf840b308dc6bc0f056cc31855aa17d13621e044106206f1476bd70c9f",
+      "nethergoyf-three-other-types-One-human-play.json": "db4299c92a1dd8110f45ab582255f919e8e399aad9ac6a19cfc5c85236a80311",
+      "nethergoyf-three-other-types-Two-human-play.json": "39d93026afbd73c1f81936ad37786dfa71d55420a57d83b837c1269b7aad9ece"
+    },
+    "repeated_projections_byte_identical": true,
+    "repeated_recordings_byte_identical": true,
+    "runner_checkpoints_verified": 420,
+    "runner_recordings_verified": 22,
+    "rust_projection_sha256": {
+      "cage-One.json": "cceb8d569e279a4c60cbf5b3e214f04362e458c06d72a892e83e4e2821e8b939",
+      "cage-Two.json": "cceb8d569e279a4c60cbf5b3e214f04362e458c06d72a892e83e4e2821e8b939",
+      "countered-One.json": "453bc875ffca7fd93b66bca42d88ffe19ca246005843407b5e094da4dd2c7103",
+      "countered-Two.json": "453bc875ffca7fd93b66bca42d88ffe19ca246005843407b5e094da4dd2c7103",
+      "extra-cards-One.json": "507f8e5b08a7795a3f6985d9f4608495aa893e122a10ab6cc68cd42469e61eba",
+      "extra-cards-Two.json": "507f8e5b08a7795a3f6985d9f4608495aa893e122a10ab6cc68cd42469e61eba",
+      "four-types-One.json": "089679aacdd61688c3c3d2698b0ea941b300ec9e80e097b593a9699dfcb8d1a1",
+      "four-types-Two.json": "089679aacdd61688c3c3d2698b0ea941b300ec9e80e097b593a9699dfcb8d1a1",
+      "hand-One.json": "8962b9ba4b4fb32f786ee419d9f3dbf68c2800a42d1f51fdd8b7f0d7f8e27638",
+      "hand-Two.json": "8962b9ba4b4fb32f786ee419d9f3dbf68c2800a42d1f51fdd8b7f0d7f8e27638",
+      "three-other-types-One.json": "c87d7f931c850da8c1ea62e682899908647c675a12d17d1dd1261d274db0ddc9",
+      "three-other-types-Two.json": "c87d7f931c850da8c1ea62e682899908647c675a12d17d1dd1261d274db0ddc9"
+    },
+    "synthetic_type_fixture_recording_sha256": {
+      "nethergoyf-layer-funding-false-One-human-play.json": "c7a3c39b1b55d64a69f5602a2c5f41f39372de086917f0775ec2354a1db4ff67",
+      "nethergoyf-layer-funding-false-Two-human-play.json": "6ca761a61eff2973595d76f1e0929e74e3fab3fa1c9f65a4a010329fcc459327",
+      "nethergoyf-layer-funding-true-One-human-play.json": "1f6dea540ff9399a73c260957064cf441024f0c1073aa9bf4e6de1da739c4489",
+      "nethergoyf-layer-funding-true-Two-human-play.json": "28db5f410dd3304ad25a14085a561f58b36b7f859aa27a0d379c47075a3022a2"
+    },
+    "tampered_payloads_rejected": 8
+  },
+  "retained_disagreements": [],
+  "schema": 1,
+  "test_focus": {
+    "desktop_forms": "In-memory egui harness with application-local AccessKit clicks",
+    "host_focus_workspace_or_global_input_used": false,
+    "manual_desktop_acceptance": "open",
+    "native": "Private Java home and tmp, AWT headless, host graphical endpoints and bus unset",
+    "rust_and_cli": "Private XDG runtime, config, cache, and data directories with host display and session bus variables unset"
+  },
+  "tools": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27) (Arch Linux rust 1:1.99.1-1)",
+    "java": "openjdk version \"27\" 2026-09-15",
+    "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Arch Linux rust 1:1.99.1-1)"
+  }
+}

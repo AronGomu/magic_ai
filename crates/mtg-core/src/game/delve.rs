@@ -89,7 +89,9 @@ pub(super) fn cast(
         None => return Err(Error::Payment),
     };
     if preview {
-        return Err(scope.preview(defs, s, actor, cost, prompt.filter(|_| exile.is_empty())));
+        let mut payment_prompt = scope.payment_prompt(defs, s, actor, cost);
+        payment_prompt.delve = prompt.filter(|_| exile.is_empty());
+        return Err(Error::ManaPaymentPreview(Box::new(payment_prompt)));
     }
     validate_payment(&cost, payment, &scope.available(s, actor))?;
     let exiled = if exile.is_empty() {

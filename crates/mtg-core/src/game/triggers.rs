@@ -220,6 +220,12 @@ pub enum StaticAbility {
         multiplier: u16,
     },
     Delve,
+    /// Cast from your graveyard by paying mana and exiling other cards that
+    /// together have at least this many different card types.
+    Escape {
+        cost: ManaCost,
+        minimum_card_types: usize,
+    },
     EnterWithCountersForDelvedSpells,
     CantBlock,
     BlocksOnlyFlying,

@@ -3,7 +3,7 @@
 use mtg_core::game::*;
 use mtg_policy::{
     WorkBudget,
-    controlled::{Choice, Prompt, choose_delve_payment},
+    controlled::{Choice, Prompt, choose_delve_payment, choose_escape_exiles},
     generalist::DecisionPolicy,
 };
 
@@ -377,6 +377,16 @@ fn search(
             Err(Error::IllegalObject | Error::Payment | Error::Unsupported(_)) => continue,
             Err(error) => return Err(error.to_string()),
         };
+        let escape_exiles = if let Some(escape) = &prompt.escape {
+            match choose_escape_exiles(escape, budget) {
+                Ok(cards) => cards,
+                Err(error) if error == WorkBudget::EXHAUSTED => break,
+                Err(error) => return Err(error),
+            }
+        } else {
+            None
+        };
+        let escape_needs_cards = prompt.escape.is_some() && escape_exiles.is_none();
         let cost = if let Some(delve) = &prompt.delve {
             match choose_delve_payment(delve, &prompt.cost, prompt.available, budget) {
                 Ok(Some(chosen)) => {
@@ -406,11 +416,17 @@ fn search(
             break;
         }
         if prompt.delve.is_none()
+            && !escape_needs_cards
             && let Some(payment) = cost.mana_payment(prompt.available)
         {
             let payment = reservation.map_or(payment, |reserve| reserve.activation_payment);
+            let mut action = action.clone();
+            if let Some(cards) = escape_exiles {
+                action = action
+                    .with_escape_exiles(cards)
+                    .ok_or("announced action cannot pay an escape cost")?;
+            }
             let action = action
-                .clone()
                 .with_mana_allocation(payment)
                 .ok_or("announced action lacks a mana allocation")?;
             return Ok(Some(Action::PayWithManaAbilities {
@@ -422,14 +438,15 @@ fn search(
             continue;
         }
 
-        // Leave destructive or damaging sources to human choice. Fill fixed
-        // deficits first, then try permitted colors in engine source order.
+        // Escape can use a card sacrificed during funding. Otherwise leave
+        // destructive sources to human choice. Always avoid damage here.
         // Two source passes, with at most six unique color choices each.
         if budget.spend(8 * prompt.mana_sources.len() as u64).is_err() {
             break;
         }
         let usable = |source: &&ManaPrompt| {
-            source.cost == ManaActivationCost::Tap && source.damage_controller == 0
+            (source.cost == ManaActivationCost::Tap || escape_needs_cards)
+                && source.damage_controller == 0
         };
         let potential = prompt.available.into_iter().map(u64::from).sum::<u64>()
             + prompt
@@ -456,10 +473,20 @@ fn search(
             .iter()
             .zip(prompt.available)
             .any(|(&required, available)| required > available);
-        for source in prompt.mana_sources.iter().filter(usable) {
+        let sacrifice = |source: &&ManaPrompt| {
+            escape_needs_cards && source.cost == ManaActivationCost::TapSacrifice
+        };
+        let sources = prompt.mana_sources.iter().filter(usable);
+        for source in sources
+            .clone()
+            .filter(sacrifice)
+            .chain(sources.filter(|s| !sacrifice(s)))
+        {
             for &mana in &source.choices {
                 let color = mana.index();
-                if (!missing_fixed || prompt.available[color] < cost.required[color])
+                if (sacrifice(&source)
+                    || !missing_fixed
+                    || prompt.available[color] < cost.required[color])
                     && candidates.len() < room
                 {
                     candidates.push(ManaUse {

@@ -74,6 +74,8 @@ mod negation_gates;
 mod negation_pitch_color;
 #[path = "q02_negation_windows.rs"]
 mod negation_windows;
+#[path = "nethergoyf_tests.rs"]
+mod nethergoyf;
 #[path = "null_rod_tests.rs"]
 mod null_rod;
 #[path = "pithing_needle_tests.rs"]

@@ -584,6 +584,9 @@ impl Form {
         };
         let heading = match displayed {
             Action::CastSplit { half, .. } => format!("Fund the cast of {half}"),
+            Action::CastCreatureWithEscape { spell, .. } => {
+                format!("Pay the escape cost for {}", name(&names, *spell))
+            }
             Action::CastCreature { spell, .. }
             | Action::CastCreatureWithDelve { spell, .. }
             | Action::CastSpell { spell, .. }
@@ -799,6 +802,42 @@ impl Form {
             }
             cost = delve.remaining_cost(&cost, &self.selected).ok()?;
             announced = announced.with_delve_exiles(self.selected.clone())?;
+        }
+        if let Some(escape) = &prompt.escape {
+            self.selected
+                .retain(|id| escape.candidates.iter().any(|card| card.object == *id));
+            ui.label(format!(
+                "Exile cards with at least {} different card types among them",
+                escape.minimum_card_types
+            ));
+            for card in &escape.candidates {
+                let id = card.object;
+                let types = card
+                    .types
+                    .iter()
+                    .map(|kind| format!("{kind:?}"))
+                    .collect::<Vec<_>>()
+                    .join(", ");
+                let label = format!("{} (#{}) · {types}", card.card, id.0);
+                let mut checked = self.selected.contains(&id);
+                if ui
+                    .push_id(("escape", id.0), |ui| ui.checkbox(&mut checked, label))
+                    .inner
+                    .changed()
+                {
+                    if checked {
+                        self.selected.push(id);
+                    } else {
+                        self.selected.retain(|&candidate| candidate != id);
+                    }
+                }
+            }
+            let count = escape.selected_types(&self.selected).ok()?.len();
+            ui.label(format!("{count} different card types selected"));
+            if count < escape.minimum_card_types {
+                return submit(ui, "Confirm payment", None);
+            }
+            announced = announced.with_escape_exiles(self.selected.clone())?;
         }
         let action = self
             .mana(ui, &cost, prompt.available)
@@ -1093,6 +1132,16 @@ impl Form {
                 for (group, ids, query) in groups {
                     for id in *ids {
                         let query = query(*id);
+                        let group = if matches!(query, Query::CreatureCast(_))
+                            && frame.game.as_ref().is_some_and(|view| {
+                                view.characteristics
+                                    .get(id)
+                                    .is_some_and(|card| card.zone == mtg_core::Zone::Graveyard)
+                            }) {
+                            "Escape"
+                        } else {
+                            group
+                        };
                         let label = if matches!(query, Query::TargetedCast(_) | Query::SpellCast(_))
                         {
                             p.adventure_spells.get(id)
@@ -1293,6 +1342,20 @@ impl Form {
                     p.targeted_action(target, recipient, payment)
                 });
                 cast_form.finish(ui, "Cast spell", cost, action)
+            }
+            Prompt::CreatureCast(p) if p.escape.is_some() => {
+                ui.heading(format!("Escape {}", name(&names, p.spell)));
+                if ui.button("Choose escape payment").clicked() {
+                    return Some(Intent::Query(Query::ManaPayment {
+                        action: Box::new(Action::CastCreatureWithEscape {
+                            spell: p.spell,
+                            exile: vec![],
+                            payment: [0; 6],
+                        }),
+                        abilities: vec![],
+                    }));
+                }
+                None
             }
             Prompt::CreatureCast(p) if p.x.is_none() => {
                 ui.heading(format!("Cast {}", name(&names, p.spell)));

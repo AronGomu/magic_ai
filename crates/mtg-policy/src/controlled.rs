@@ -212,6 +212,30 @@ pub fn choose_delve_payment(
     }))
 }
 
+/// Choose cards that add the most uncovered types, breaking ties in prompt order.
+pub fn choose_escape_exiles(
+    escape: &EscapePrompt,
+    budget: &mut WorkBudget,
+) -> Result<Option<Vec<ObjectId>>, String> {
+    let mut covered = std::collections::BTreeSet::new();
+    let mut exile = Vec::new();
+    while covered.len() < escape.minimum_card_types {
+        budget.spend(1 + 9 * escape.candidates.len() as u64)?;
+        let best = escape
+            .candidates
+            .iter()
+            .rev()
+            .map(|card| (card.types.difference(&covered).count(), card))
+            .max_by_key(|&(adds, _)| adds);
+        let Some((1.., card)) = best else {
+            return Ok(None);
+        };
+        covered.extend(&card.types);
+        exile.push(card.object);
+    }
+    Ok(Some(exile))
+}
+
 fn announce_cast_payment(
     cost: &ManaCost,
     available: [u16; 6],
@@ -1669,6 +1693,20 @@ impl ControlledPolicy {
                     Action::CastSpellWithX {
                         spell: p.spell,
                         x,
+                        payment,
+                    }
+                } else if let Some(escape) = &p.escape {
+                    let (exile, payment) = if funding == FundingMode::Announce {
+                        (vec![], [0; 6])
+                    } else {
+                        let Some(cards) = choose_escape_exiles(escape, budget)? else {
+                            return Ok(Choice::Action(Action::Pass));
+                        };
+                        (cards, allocate(&p.cost, p.available, budget)?)
+                    };
+                    Action::CastCreatureWithEscape {
+                        spell: p.spell,
+                        exile,
                         payment,
                     }
                 } else if matches!(prompt, Prompt::CreatureCast(_)) {
