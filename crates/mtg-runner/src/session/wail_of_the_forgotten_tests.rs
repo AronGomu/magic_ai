@@ -1059,7 +1059,7 @@ fn wail_card_copy_can_announce_descend_modes_in_a_cast_permission_window() {
             },
         };
         g.reject(actor, g.0.revision, choices(original));
-        g.bot(&choices(prompt.copy));
+        g.act(choices(prompt.copy));
         assert!(matches!(
             g.view(actor).stack[0].kind,
             SpellKind::Modes { .. }
