@@ -1,0 +1,4323 @@
+{
+  "affected_variant_counts_by_prior_missing_identities": {
+    "4": 2,
+    "5": 7,
+    "6": 56,
+    "7": 62,
+    "8": 42,
+    "9": 15,
+    "10": 3,
+    "11": 1,
+    "14": 5,
+    "15": 4,
+    "16": 1,
+    "17": 3,
+    "18": 4
+  },
+  "affected_variants": {
+    "002451d10e4a8ece7bc482164e5f5790fa5c622a06e739cc550f45d9031ea287": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "0223d1d1e9cfa7010120ae22b9c5ee64fb24ccbf0ed8baa56308441b8f3e9d94": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "028959c6859c687edfc4711a6808238a4ba472277b1909bdfc6872f8ead39a81": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "030b5408-f216-43e4-8593-f78d22821876",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "03cff6005dd008dd0bb699d947067133c6eb84751d13372736e6e61d15ce9b1e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "045bd9bfc9ddd093384b98b8fc811bb20898fbb7863530615857a5b34c7d2b3b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "04ecad83fe6a26dd9d674427290f76712219a6b8ecbb108f9747874387d8a08d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "055aff193f28e226fa9454e77cbf4ccefdd9a4c59cdc55e159410cd3de066da5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "076ba6f3fa5d0edd9f8b9e4464d84ed2414eff9b5cee4de4084cdbb8afea3034": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "2bb2eda7-3b38-4c56-870f-c3218a1056f5",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "083c407c82f4d30423a2fa410af80be3ef0c169fc836119fa3e8d770f27c6c61": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "09a4ea1f99c56676b287d48943512b84350edc2e7c40312c5a6faebefc0345bf": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "0a8b0f7a91ea6b22bb599b5f6545e77a2253afb9ccdb6aa171dc8550d053daee": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "0b000f6bc330f2417bf4ff334c40f6c667035788cfee24f12126fdb87ec34a36": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "2038138e-2e52-41e4-90fc-443fa054c5c0",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "37688720-03de-4eca-a82d-a0afe8d58adc",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "ed1e5d24-c8a8-48fe-a88f-1003ad432477",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "0d53c0c58445fc355f0d59209f3cf5523bf826236622a668717247125f341021": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "0fde0a5b2d7b4fbc9d4c941543aabbf209fef0eebbd9da994f3ea09e0e20e707": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "1108a8e7ecf4ed6e0f84413fa126455e36aa5edc5868bc239bec813a10e489fb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "128e512685848ca1a9b2cf636fcdd554a1b78a1e234bf7249e6b57f73dbddf25": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614"
+      ]
+    },
+    "12d0f319dc67839d739c4b925c0acabd2806eefc3d3bd970ee351f2b7490268e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "13a0d9a7a06874138bcdb0db3a8becb4764c24c70ab6b4036ef783de72ea6de6": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "0127c13f-7b0f-44c3-8b35-97f306c5f239",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "13f0310f07446a1f3c091788622708786a57d4ee3daa48b7b98b16e5ef21d01d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "161a1cdaf48779a19f98869a34f7bb07984bc683dba6c80193a597bd4ac14082": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "030b5408-f216-43e4-8593-f78d22821876",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "d8239a86-7184-4005-ba1e-2dddcd756c47",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "1ba0894ff9c55001da1dbd6931c3a783cb850cc2e0f878ef3ee55f98518882f5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        5,
+        4
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ]
+    },
+    "1bf128b625bee91cb87c258eac271bfa463e40999982789d42106e7a32ed006e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "1ca60252216d1c3d7468bfcc0d38d3db1ccfcd4f295de57c72c86d5466d2299e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "1e07e9475b17aa2e2313071572e05f2192a251a0fd93d99651ec326d37046f8a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "1e09fa20e7b859d0584499187b2ed9ec43b451af1dfedf54912554af4ed2ad01": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "1e2ce2261dca5589e61c02481a3024c9d358ce6b23c701deaa8de5c97756d545": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        15,
+        14
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "1a3a274d-41da-47db-ad41-5720f36a7963",
+        "1ebf2142-f171-40cd-8143-15f50084b707",
+        "22a78443-db21-4656-b38a-e3e3186fd94b",
+        "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "9843d8a6-bcbf-40c2-8c41-316e97db9c62",
+        "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+        "aa1a6646-c1e6-4bff-9092-43ee3e137914",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c0d8fef4-65f4-4769-982d-b397d2b7e977",
+        "f759d112-76db-4091-a22b-b9f19ab6fa5f"
+      ]
+    },
+    "1f973dd0f6673edf3386e313152850c3b3466f76f9f63954cab7ab0cb900bf4a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "21dcee856067c5dcc00580c925e7ff8942d4cb1a245adfbe867ccf380a4e4671": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ]
+    },
+    "21f120e493380e361b8dcb2636a27c53260733e8895bad55b73197ad5cf3e10d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "250d1011ebd97eb9e4a7cc4a4dc4aaf87b6a43af6570f104c1e49a86233f94ae": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "21efa6f2-3e7c-4576-b5a3-0b75b2843442",
+        "2ffc6372-f63b-4f32-8dd0-2d7938aeb412",
+        "58582fac-4c42-4a1c-9ab1-4a892b500da4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "8291543f-d086-48aa-b2b7-5481ca8c9198",
+        "8a76a9b9-3127-45fe-b20f-a8f643276281",
+        "ac10d218-f9a6-4058-9cda-a15ca1b0b7b5",
+        "b49642f6-20bd-468d-9dac-e578f9ac3091"
+      ]
+    },
+    "25c3256d6674c9ed2a8395bb42f266a451e44ac263be5293ed705f126edefb0f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        5,
+        4
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "2734658b233bc69a82a651a749a7612c6da4f75115881ef855bad2e805ea6e88": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        10,
+        9
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "48712d36-5c13-4ded-87a4-68106da4a5cd",
+        "5825997b-10d7-4a36-972c-a80ddd90b8ed",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "27736bd805c27c753b2db9b23d17f74be63101db983b64ab2792f436c7033ad1": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "286585315ae1edb0d7ef70ba9a6eabace0f92d6b6e723bfaac6b7a419cbb6b22": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "84910453-e5dc-4bff-8554-86a5f4ab2746",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "29d870f0cd4f08ca444eb257a9aa1e092cf31a9fcd51d1f539cf43a8aef63d8e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "2bd250b134a532b0d6bf099dd21470afc54686e7919cd36772d885d148f5692f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "2c9ef2f6fbdae87fc496c087116a46120a8da7db67b18109c5010428d241ca47": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "2fbe90fb637c17d440e7d724a8719e37dc194fb19585b3699b8fb69f259f20ef": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "84910453-e5dc-4bff-8554-86a5f4ab2746",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "3023c5c9bb59b984ca2a52984b5e97f6bb043fceab57e67fe1ba60e3cce1fea0": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "0f264e5b-264e-4e97-9a8d-8ae1d6a286ce",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "307cf2e8045a9289415a5ba0c594d4e35a7712a28602988539f55c2668f347fb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "4236851b-5366-43a1-bde4-f525b4fbcbce",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614"
+      ]
+    },
+    "311ff846aaee306ccb372e0acfa635d1afe2899ab4cb35c8251673e0bc50a558": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "343aea509b3cb3fa4fe5171a6c2c0425ee35f6753ba28ab52a6bbc93e31de48c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "34a26c1bbd2bc9b42a2ba818e4ecf90084468dd2dae3b105c0aa02825ac7f55b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "352085adfc36883ef3fbea100cd975e0f2318042e47d38d458c4e71f3a208916": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        18,
+        17
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "13a884b5-8970-4d71-9082-a8b6c8db9a01",
+        "2167ac25-d042-4b48-b770-8b94acc1a965",
+        "21fa2442-6eac-4dce-a9cc-76f0053fdb8f",
+        "23d3e5fe-3f82-44cf-91a1-6646a12a0255",
+        "3a59c882-8bb8-49ba-862f-125020dd5bec",
+        "4c6a0c30-b547-4eff-8ff4-0ca25803c076",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "75b73eb2-dafd-43db-9e96-7e1995d9849f",
+        "78db3190-59bc-4033-95bc-32d8ed872b6a",
+        "80433c2c-5196-42e0-b9fa-d7b12783f5fd",
+        "87efff06-b6cb-4a8f-937b-e50e367fd896",
+        "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+        "a54f0869-94c8-42af-9080-166efb9486a4",
+        "cbbe535b-12d6-4e6c-8b26-9220f06a1604",
+        "de2440de-e948-4811-903c-0bbe376ff64d",
+        "ec3d4466-547c-4e02-b1b5-a156ec4637e9",
+        "ee6099b0-fb1f-42f1-b862-7708c6e36d05"
+      ]
+    },
+    "388b2fcf3738057b326dfc12343f879b5a4a9e9b8febf14d0210f5914f4a4d1f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "4236851b-5366-43a1-bde4-f525b4fbcbce",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "39638f15e844a87fe243392b1a89b7233519c3a634a6ba0e4fdfa0149155cd3b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "48390b8d-db41-48a5-9bac-316660ab7252",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "7c8b38b3-b808-4ad8-b4e5-39e216063ff6",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "3adf213f47cf3ff451f1611dc2374bd434d3ce8900baa4f745c0d8d0109b9321": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "3c25790d441bee22863936d0de170755aa77ce4f18848f6746062f87b1fc7218": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "3cb638c5ed22f8bbe4f45a656bc018e7fc382acf08d1bc069c32f22aaaee753c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "3cbecc146fe79ce791f208017f65dce881fb38ffe2868d00d66fe88de6adfc71": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "030b5408-f216-43e4-8593-f78d22821876",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "ca1144c2-49a3-49b4-9085-3094141769ea",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "3cc531df683de4f3df2ebf2eaee522c89e051f1271fb93f1788db2b142df64fa": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "3fb8d3d79d4991c64be56adbb3ab86eb1a4ac5d0c3f65a03fa4b5c7bc4943567": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        5,
+        4
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "40300151fc71ae73a0cace9888dc7bc68e98521a052b189849181c8a48487a80": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "40f91c31d3627e465db322ca7b60ef0c7c2ca73bc4b517f249e3fde1b622ffb5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "40faeeffbeb9f697b889f0910d3c1ce20ea9509eab6585091d40d989ffc06ce7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "4236851b-5366-43a1-bde4-f525b4fbcbce",
+        "944a52d9-bb14-43c5-8d05-2afaf023dc9f",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "eda16b31-33db-4ad2-901a-80fbe6273733",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "4392f5a74bf51b6d0ac1cd29fd318abe1801c5c1cd92cda28d6c1df3e9ea52ee": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "465485f2987aa6319711ef8f92d9c0cd717d05302bcb305e00a8b878db8c1383": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "46711c904870e6a9a23823d4cce91523887621263a35e7be9a3013ae908ce69d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "46d0003482605e79ea515702fdb8708e23d5895525f6fb4ea337f3fddb4ecadd": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b1a0e129-27f0-4a09-b00d-497e18777306",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "486bcccdc2a38c58394b7680972b7c5412c476338f3a607a86584d77088dc365": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "4af824b3202c361d7cfbf0882e8ea9a000a5f996d427e4acff434266228716eb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        5,
+        4
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "4bfbe1ddee9175559e9db5b6143327175d1d1883fcea8c5aea1e5ee679479570": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        17,
+        16
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "1a3a274d-41da-47db-ad41-5720f36a7963",
+        "1ebf2142-f171-40cd-8143-15f50084b707",
+        "22a78443-db21-4656-b38a-e3e3186fd94b",
+        "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "6800d01c-345d-4932-a2a4-8df0fb1902f2",
+        "797bb53d-b111-41fe-95d7-64cb0f833b22",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "9843d8a6-bcbf-40c2-8c41-316e97db9c62",
+        "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+        "aa1a6646-c1e6-4bff-9092-43ee3e137914",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c0d8fef4-65f4-4769-982d-b397d2b7e977",
+        "f759d112-76db-4091-a22b-b9f19ab6fa5f"
+      ]
+    },
+    "4c5e3848f1e5653abe6eca6fece4c684d33ade6e6069e56e9cb99d7a380d3a42": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "4cbfd5b6b792897569c8b9bfd447b0301786e85c09360de3849d028546b0243c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "032b8a0d-491a-4a12-ab9f-689010054d5b",
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "2bb2eda7-3b38-4c56-870f-c3218a1056f5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184"
+      ]
+    },
+    "4df0486c751d0aa0dbb965d767617eda512d322fdbeb40f4a75eed2ca0ea7e88": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "4e30f4bc1ee2b51e21e772d60717c2d5103c9cbba32a7691b48f3ad58cc2684c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "4f8e8baa703d8b0b23c24bc7e1ae4015d2cb0dc6ceb3dfaf28b02d03d6e297b0": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "50315b79bef9141d5f51d65276904cf2571d9038ef8b42473025c5a3cc6b2c23": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        17,
+        16
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "1a3a274d-41da-47db-ad41-5720f36a7963",
+        "22a78443-db21-4656-b38a-e3e3186fd94b",
+        "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+        "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "797bb53d-b111-41fe-95d7-64cb0f833b22",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "9843d8a6-bcbf-40c2-8c41-316e97db9c62",
+        "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+        "aa1a6646-c1e6-4bff-9092-43ee3e137914",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c0d8fef4-65f4-4769-982d-b397d2b7e977",
+        "cae3ec72-436d-4086-9dcb-17b3d92ad5c4",
+        "f759d112-76db-4091-a22b-b9f19ab6fa5f"
+      ]
+    },
+    "50f1299d6f58f3146e5b500f09fa098b8acfb8403d7c9bd5fe7f9821c386e7c5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "0127c13f-7b0f-44c3-8b35-97f306c5f239",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "515f4a956abc26255df5a61e0cdcdf17d0d6d95ee7072fe2b95e4a009bb4d6fa": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "5284a65cc6dc5a40c910723658f350227cd03bf1ce1b39dfb9ba16c50128e0dc": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "56142e110fca785b43d5a37acf18b0db0be8ff54f36b571c9178c8d2c00d7fa9": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "57661339da6904156d46da0d202fc08c14c11e50e42f5d0d6527a4396bfe1eea": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "59885b770a35e2d4a7194b6857cf877123b9b9369e3fc173d622ce0d8e5fa140": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "5a8ea44207cefa1ea78ed137e10f72adc42ddc39930d979c5539afaefd26ad6b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "5aa38e07acd9afd941c9252b32250a2def7864b367d35c4fdcb97267a8b8f539": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "030b5408-f216-43e4-8593-f78d22821876",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ]
+    },
+    "5cae7e21e2c506227ac3dd9ca0ca7978e3c2883932b2e6558adc00901cb8bbef": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "5d2840d1fa80ef1245c8700948c0c51e8e4ad42491825212620d74a2e43da026": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "944a52d9-bb14-43c5-8d05-2afaf023dc9f",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "5d506f7f20810339184a05b8528d4d299357c17dd1947d97105e4d9d1f901e83": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "5e06f900c7407fa3c92ac7235854bccd7025eff3e4faa318d3b597a135f84b60": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "5ed9296258521789d0641a25ec31f0bd5e02116a8395510ab58250d32b8b3cfa": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "ca1144c2-49a3-49b4-9085-3094141769ea",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "602873608cbd54ebe84532d1d177f4a17b6e441331a2825711f76ca205e6e168": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "628d4ecf8a7a0ede3e860c78f50151ceb3781f2808d28385f4fc882413433496": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "6413a026f5a91120a13012a242a0fa8dad01d081294442d5cdbd4092f30ff4f2": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        4,
+        3
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "2038138e-2e52-41e4-90fc-443fa054c5c0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184"
+      ]
+    },
+    "6538014b61d78a551c244c563316703638285b5e5e2a0df5f705b048d1a6dc6b": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "030b5408-f216-43e4-8593-f78d22821876",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "6599800a1762913a22ef9b384a2cd20e3173eea99a402916d044e841e9eb4c7f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "21efa6f2-3e7c-4576-b5a3-0b75b2843442",
+        "2ffc6372-f63b-4f32-8dd0-2d7938aeb412",
+        "58582fac-4c42-4a1c-9ab1-4a892b500da4",
+        "8291543f-d086-48aa-b2b7-5481ca8c9198",
+        "8a76a9b9-3127-45fe-b20f-a8f643276281",
+        "b49642f6-20bd-468d-9dac-e578f9ac3091"
+      ]
+    },
+    "665949c3c0eb36e9e74b6acc0ddb08c02ec0abff50b132e40520ca259791c332": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "6810a89ec0737792b93af7e32ac6f4d8c35b581e058c191eb60ab232bb2ba70a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "030b5408-f216-43e4-8593-f78d22821876",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "69ef08845ff11898720c37bdf3885e4c036bd22ededf1f6a6fd63e023c86c696": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "6aae94c3bab39eb1409cd7d35f7bcf022d6f54e62b1f234fc9e6b1dc72a67ed7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "6c5ca99959dd6221a77e3a375ccf3c63bc9031ff4771623f1b6165838970b168": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "d8239a86-7184-4005-ba1e-2dddcd756c47",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "6df81a515fd93d75eb19316bbdd5aaf540c0ad3f71824413234bf5021a9d5f54": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "6ea243490c4219ab001bf679b65343f3701d239b92002e37846b1777018a547e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "5825997b-10d7-4a36-972c-a80ddd90b8ed",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614"
+      ]
+    },
+    "6ecc3ce314d1dcc63d9018ae9e232ba7517f6d56d57aa10301910cf74b0b3698": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        14,
+        13
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "08aaafc7-5fc0-4c28-a361-2a22536ec080",
+        "0d2fa39a-9cac-4a1f-bb1e-b6162e6d5169",
+        "2588f348-d7a3-46c8-9ace-dca53ed5ef99",
+        "35807c14-4647-482f-9ba1-6d640fd5e8d8",
+        "3ed14ea7-ee62-4604-af3b-deafb00108c3",
+        "6284ef01-d17d-4584-aecb-1b841ae638e5",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "b12cbda1-ac09-49eb-96b3-a4df27bc37ea",
+        "b304ac72-7f40-40de-b8d6-6392909b6029",
+        "b4ce2c8f-a19c-461e-8a2e-0ec2bd3ebca3",
+        "ed7bdb3e-5c51-4547-9266-76a791e0b2b0",
+        "edad60c6-80de-4033-af1b-a703ac332983"
+      ]
+    },
+    "6f100a7b0bc04b16231ee6fc210935e620183da4e53a485215882927c6cbccd5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        5,
+        4
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "702adab79701868a1b9a646eb248d248124b7707fe4389e2941658315d1a4522": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "704a5dfcb7348edbbcae36010da52ef26ac2cd664d6cf45c3e3637805cf74454": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "7234b0748d196747918b1a3915220329184191389fe4c0896e32a669c76b184f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "742a7b2c2a269bffda18df5f72eb3e471b4045cbe8a75fd1c431480ff043a54d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        15,
+        14
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "1a3a274d-41da-47db-ad41-5720f36a7963",
+        "1ebf2142-f171-40cd-8143-15f50084b707",
+        "22a78443-db21-4656-b38a-e3e3186fd94b",
+        "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "797bb53d-b111-41fe-95d7-64cb0f833b22",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "9843d8a6-bcbf-40c2-8c41-316e97db9c62",
+        "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+        "aa1a6646-c1e6-4bff-9092-43ee3e137914",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c0d8fef4-65f4-4769-982d-b397d2b7e977",
+        "f759d112-76db-4091-a22b-b9f19ab6fa5f"
+      ]
+    },
+    "79e46d082f921f759563abde57d75f479af31edf205aec865f3e81fa4acaca45": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        18,
+        17
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "1a3a274d-41da-47db-ad41-5720f36a7963",
+        "1ebf2142-f171-40cd-8143-15f50084b707",
+        "22a78443-db21-4656-b38a-e3e3186fd94b",
+        "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+        "3ea3c681-f0ad-45a2-bc25-2813efd8d560",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "6800d01c-345d-4932-a2a4-8df0fb1902f2",
+        "797bb53d-b111-41fe-95d7-64cb0f833b22",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "9843d8a6-bcbf-40c2-8c41-316e97db9c62",
+        "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+        "aa1a6646-c1e6-4bff-9092-43ee3e137914",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c0d8fef4-65f4-4769-982d-b397d2b7e977",
+        "f759d112-76db-4091-a22b-b9f19ab6fa5f"
+      ]
+    },
+    "7a51f96948fb0068a5a270603487f35af827f7e58cf87469468dd84797f4be17": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "7ad74331f339fefa6578e19479f9dcef772d65794ec4ffa411947d6d0ebb4840": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        14,
+        13
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "1a3a274d-41da-47db-ad41-5720f36a7963",
+        "22a78443-db21-4656-b38a-e3e3186fd94b",
+        "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "9843d8a6-bcbf-40c2-8c41-316e97db9c62",
+        "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+        "aa1a6646-c1e6-4bff-9092-43ee3e137914",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c0d8fef4-65f4-4769-982d-b397d2b7e977",
+        "f759d112-76db-4091-a22b-b9f19ab6fa5f"
+      ]
+    },
+    "7b72b3034e33f577c5087d50812f90310a274f0164935104719c780c7833f6bb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "030b5408-f216-43e4-8593-f78d22821876",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "7c6b7533b4bd6b753d151d50e101acf4647fa84cf3ccf076a2fd6bfaf50e74fd": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "030b5408-f216-43e4-8593-f78d22821876",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "7d06bdd216b72aa12606e4e299dec5156453ae8761f74e979e1e2432f48247a0": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "7e2cdaee448a1df442f485214a78c3b38059668e196f86a7d89590fe777e76ba": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        4,
+        3
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "7eb78a028374a5afe1d7fb185a02456f3d8b68aaeb3de4b178e91d4faf7ba0b7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "8141c6e9b460ab75919d51b2249ead6462917196ddd04c4745d9efb69dab4d1f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "48390b8d-db41-48a5-9bac-316660ab7252",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "7c8b38b3-b808-4ad8-b4e5-39e216063ff6",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "82521690dce5b1ee685753b9d026ba8c1dcd66dd4bc6daea2464f02e7ccb9c44": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        18,
+        17
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "1a3a274d-41da-47db-ad41-5720f36a7963",
+        "22a78443-db21-4656-b38a-e3e3186fd94b",
+        "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+        "3ea3c681-f0ad-45a2-bc25-2813efd8d560",
+        "43985bbc-a0f6-4812-984e-392bc8562633",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "5825997b-10d7-4a36-972c-a80ddd90b8ed",
+        "797bb53d-b111-41fe-95d7-64cb0f833b22",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+        "aa1a6646-c1e6-4bff-9092-43ee3e137914",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c0d8fef4-65f4-4769-982d-b397d2b7e977",
+        "f759d112-76db-4091-a22b-b9f19ab6fa5f",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "86237ec96b2327d8921ef9bf129cfa1cdaafa65a4b83716492b823d7647de252": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        10,
+        9
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "803815c5-12be-48b3-a101-f416c1ef9b7b",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "874c3b38ed3e531d80cee1173c118a8f7c9e17ba13e5895601d3e67ee45e8760": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "886f042b5fbcf27c254b96cad8845dfcc2fc16509fc9527b12513a2d528088f8": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "8cfa0e0b5ad25b25e946cf4a8d7563c1f7525ad285a7fc7129fa91a03d480130": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "8e674b38897010369d9a3a6e7b059ed7ac74989f2a46dee4cc130fe0361c0186": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "8eceef73f675e7fca3b0a6f961646a01521cda985b5f68d89034ceeef846299f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "90713bed4dc8274eace1ba4d4ead55b4f01269bf71874d0d544ab2e37232153e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "4236851b-5366-43a1-bde4-f525b4fbcbce",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "9193a141b8f251ad57ea4f30800d0d5f87cc5a05e24a52ab96661b10650bedbb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "92aeede4d0a4f458f8d2244485ecf4141fa9dc7ed87f03fe4ed3da08022b992d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "944986ce913f5da4bf2877557a471e198d9afe6ed14592eea06f3149a6c54d2c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "944eef7c979587f8ffc6443056f30cd32f93bdfe887b92813571a5b6d7a3bc2c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "94cc92e0df6a0ff453af5e4acd0b12e14976de9799912a158f089b676ca81994": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "96bb75369fcb154b357b0238d09ece2e61f0dc1066e3607fccd59cfbbf207da7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "48390b8d-db41-48a5-9bac-316660ab7252",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "df130616-8efe-42ed-a7f0-b58bef3f11c4",
+        "fd74f8eb-0253-42dd-8277-186d4934da38"
+      ]
+    },
+    "97d02e2217addef18fb1439a3218f1bc3d954e13583549ea88a8d7ce20bceb81": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        14,
+        13
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "1a3a274d-41da-47db-ad41-5720f36a7963",
+        "22a78443-db21-4656-b38a-e3e3186fd94b",
+        "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "9843d8a6-bcbf-40c2-8c41-316e97db9c62",
+        "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+        "aa1a6646-c1e6-4bff-9092-43ee3e137914",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c0d8fef4-65f4-4769-982d-b397d2b7e977",
+        "f759d112-76db-4091-a22b-b9f19ab6fa5f"
+      ]
+    },
+    "992b734f029c6b01204b9ae1364c7f9a632ae2b5ba5be2f57074312b9e796cf4": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "d8239a86-7184-4005-ba1e-2dddcd756c47",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "9a60d25c3c8603781d045eb7233ca7d1ea169a95d577cc5c3e32344326b42b6d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        16,
+        15
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "1de1b591-a73f-4974-b507-8c63e07a0868",
+        "22ba474e-f6e6-450d-a4cf-0739f0b51079",
+        "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+        "42d86827-6459-42fc-86b6-6eb055604c36",
+        "48390b8d-db41-48a5-9bac-316660ab7252",
+        "4c9bcba6-87b5-4fb3-97ee-6fe5b739337d",
+        "5277a68e-1ceb-4b40-8e10-3d0564f5d7be",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "721eb5a2-d7cf-4db0-8013-ef3f596c52a5",
+        "89ca686a-7c72-4d8f-9290-e89635624a83",
+        "90f54959-2c9b-4b8a-84c9-d6893eb43553",
+        "bd7867f4-4f58-49c2-9c24-a124dfdb506d",
+        "d8239a86-7184-4005-ba1e-2dddcd756c47",
+        "ee6099b0-fb1f-42f1-b862-7708c6e36d05",
+        "ef86f861-1fdf-4be0-9497-8adc064af3de"
+      ]
+    },
+    "9a9abe794c0f7ccce768f5fc72d19d723eefc4826112646dad6fad1c8692e242": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "030b5408-f216-43e4-8593-f78d22821876",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "9b458bd8cc2abc379e55b8851e2d33a26481e9d564279fbc139bf041161fc589": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "9be8c788733f84c5a3db60e69e83674431b05f5c630a92d8f386dfd0e8aac3c7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "9c74ea5c02ae79ed644b5121d159623110104e65f4ab2b6303ce46af6c147e4e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "9d99994e115415a3fcb44db7a80dcce22fdde0404827e55f7f39dee124f16be7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "b95f704d-96b9-437e-8c49-aba874139e12",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "9dc482725e04a12c412f90f31434c4a73989932eafbdda5bad874cf396c2bcd4": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "9e134e0b405cc7f1200ea9e50cbc23ec56c2bed23e7001d96c84ebb2555087e9": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "4c9bcba6-87b5-4fb3-97ee-6fe5b739337d",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "9e5a848d62ff0669796d2d78979425063026fe250e019c58496401316e372753": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "a25a4e8d4d9f4bf7dbc3d9048ec22241d69b3ae4a25cc7cf8c1d275f89e10a53": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        15,
+        14
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "1a3a274d-41da-47db-ad41-5720f36a7963",
+        "1ebf2142-f171-40cd-8143-15f50084b707",
+        "22a78443-db21-4656-b38a-e3e3186fd94b",
+        "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "797bb53d-b111-41fe-95d7-64cb0f833b22",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "9843d8a6-bcbf-40c2-8c41-316e97db9c62",
+        "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+        "aa1a6646-c1e6-4bff-9092-43ee3e137914",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c0d8fef4-65f4-4769-982d-b397d2b7e977",
+        "f759d112-76db-4091-a22b-b9f19ab6fa5f"
+      ]
+    },
+    "a2fb77a07be99a09d064937a7de06c13704858d6c9429d224d715454ed26b28f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "a4bff264a45f6d4620c96a50c3567e0021215d1b20c6672e9a36fbfb5c31d94e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "4236851b-5366-43a1-bde4-f525b4fbcbce",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "a53549620dfdf32cb34e26d1b9753fc70fb1b52b82ac114101e6eec58ed087cc": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "a7cb2f8ce72cf7dfcdf22643a5aa642d666daa9b2623f3ff973577a1eeeb603a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "a85c6c45d7e4df482d98e33a8c1b233499ccbb273f51daf1c08e6406fc006f97": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "aa3ba238bf4af3f452ea3cd311f8b8f245c46451f83f769501fc9b735c17cee0": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "84910453-e5dc-4bff-8554-86a5f4ab2746",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "ab723524dbe72a177aec1617f423592cd0f353519d208cfabadedfd7258c454e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "b0ea8d935b2de70268a73731ec414c8d560eb7b648151845fbfb17720e9dff7f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "b106d550608c9bf9724323a45eccda49af30e82a8fb93fd37a14a3873a25ca7a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "b11a293f4a7871afb0a60433becb4539e4951aaa5e466692897dac910903ebb5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        5,
+        4
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "b274748f00f4895e200c9c5af1063e4567ebf8a8e9eb6eeb145018537e557055": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        15,
+        14
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "1a3a274d-41da-47db-ad41-5720f36a7963",
+        "22a78443-db21-4656-b38a-e3e3186fd94b",
+        "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "9843d8a6-bcbf-40c2-8c41-316e97db9c62",
+        "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+        "aa1a6646-c1e6-4bff-9092-43ee3e137914",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c0d8fef4-65f4-4769-982d-b397d2b7e977",
+        "d8239a86-7184-4005-ba1e-2dddcd756c47",
+        "f759d112-76db-4091-a22b-b9f19ab6fa5f"
+      ]
+    },
+    "b323e451266680e5c4a73bde4ae07122df59ad4ee288ad4d31fa7c4bae1931f5": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "b3a2cd85b823f09801ccf4a3b9f85153e39686944c02ce50e0a17e6537b1b9a8": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "12c63a45-7eb2-4262-b571-3358182f5610",
+        "21efa6f2-3e7c-4576-b5a3-0b75b2843442",
+        "58582fac-4c42-4a1c-9ab1-4a892b500da4",
+        "5d86a59a-ba1f-45f7-b829-dca6f9f3e624",
+        "6f8a4998-35c7-4e30-a9e7-7d4ec933238a",
+        "8291543f-d086-48aa-b2b7-5481ca8c9198",
+        "b49642f6-20bd-468d-9dac-e578f9ac3091",
+        "ee302659-59ed-4eef-babe-451b9ccf7f14"
+      ]
+    },
+    "b5a29588e68c94fc5d65dd2d1e56a1eae2f679a78d8c24e2ba8f1dace3e8dde0": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "b5aa9f1d2085767c44ec78ad6f7803dcb4e8a5636c319248b196f2fb49e21e70": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        18,
+        17
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "0f2d038e-6dab-4352-9ba7-ed9e063bb304",
+        "1a3a274d-41da-47db-ad41-5720f36a7963",
+        "1ebf2142-f171-40cd-8143-15f50084b707",
+        "22a78443-db21-4656-b38a-e3e3186fd94b",
+        "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "6800d01c-345d-4932-a2a4-8df0fb1902f2",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "9843d8a6-bcbf-40c2-8c41-316e97db9c62",
+        "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+        "aa1a6646-c1e6-4bff-9092-43ee3e137914",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c0d8fef4-65f4-4769-982d-b397d2b7e977",
+        "cae3ec72-436d-4086-9dcb-17b3d92ad5c4",
+        "f759d112-76db-4091-a22b-b9f19ab6fa5f"
+      ]
+    },
+    "b7ebbfac4a3cbfb4bafb462e0fc0fb11d7550b941bbce70157f4ad3da696ebb6": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "ba25c8636f6ed257e9eb3f6b89718fbc1ee130188113fc06ca8c5c927b7856b2": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "ba3d9608415d42c8470718201faa2e225275a07ebc70f8fe2881c378c2a92c44": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "bca074d4ff103ed27a53f21e1a1f604e46c0537475552a917a810fedc08eb0bc": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "21efa6f2-3e7c-4576-b5a3-0b75b2843442",
+        "2ffc6372-f63b-4f32-8dd0-2d7938aeb412",
+        "58582fac-4c42-4a1c-9ab1-4a892b500da4",
+        "5d86a59a-ba1f-45f7-b829-dca6f9f3e624",
+        "81ba3a33-0e04-4f68-9a42-1dd717733b57",
+        "8291543f-d086-48aa-b2b7-5481ca8c9198",
+        "8a76a9b9-3127-45fe-b20f-a8f643276281",
+        "b49642f6-20bd-468d-9dac-e578f9ac3091"
+      ]
+    },
+    "bd7599fb4ad880ac0db15cc6125eed715e3eff6879eb6eace706cd4ff82bd8c4": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "be5459861f14b5dd1266c97a473bded71964bf92ca29f8abbc34aa372297bd3e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "bf39a466d81c35413857af9f4febff7142dbfb8cf90045448a08c36ad4eaf870": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "d8239a86-7184-4005-ba1e-2dddcd756c47",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "c0e449bd80e2f4bb80929048e569986fdac310d3d90e0365d17f65cdb9cb2e37": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "0f264e5b-264e-4e97-9a8d-8ae1d6a286ce",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ]
+    },
+    "c15822a65b76e744b322daaab9d9cada5a817bdba14c2531dac2e359676875aa": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "c178e730aa734a3aed30c3b10c46c87bbe8c39718210e6ae75c77b523d2a5904": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        14,
+        13
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "1de1b591-a73f-4974-b507-8c63e07a0868",
+        "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+        "42d86827-6459-42fc-86b6-6eb055604c36",
+        "4c9bcba6-87b5-4fb3-97ee-6fe5b739337d",
+        "4e0b647a-6e1a-421b-bca9-8d5e346bda80",
+        "5277a68e-1ceb-4b40-8e10-3d0564f5d7be",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "721eb5a2-d7cf-4db0-8013-ef3f596c52a5",
+        "89ca686a-7c72-4d8f-9290-e89635624a83",
+        "90f54959-2c9b-4b8a-84c9-d6893eb43553",
+        "bd7867f4-4f58-49c2-9c24-a124dfdb506d",
+        "ee6099b0-fb1f-42f1-b862-7708c6e36d05",
+        "fd74f8eb-0253-42dd-8277-186d4934da38"
+      ]
+    },
+    "c1b24ae84a6167bee17fd8182591484dcd26403f2b0926cd81ac9474dc71cc84": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "5825997b-10d7-4a36-972c-a80ddd90b8ed",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ]
+    },
+    "c20ba7378d9904879c7c54fc7fcf64911582a23dab9460b7aa27039e9b9144c0": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b431a73b-cf4c-4154-810f-82b7c6099e66",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "c25ba0890b01435d834e4f46f5fe6dbd071e30b8ce744e89566e51856f77912c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "c27ab44d45145dbf46b4806f56b44dfc39e05bd248d795fb5a461165ae469c7a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "c48ba9e9ca2c78b7cc565697c293446b8135ddaddcf903dc348a80cee6a84234": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "c4a3497f4cd7422774a7cf2c482f290d5e3418d8875d32cdbbdedcb3e512ca09": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        14,
+        13
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "1a3a274d-41da-47db-ad41-5720f36a7963",
+        "22a78443-db21-4656-b38a-e3e3186fd94b",
+        "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "9843d8a6-bcbf-40c2-8c41-316e97db9c62",
+        "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+        "aa1a6646-c1e6-4bff-9092-43ee3e137914",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c0d8fef4-65f4-4769-982d-b397d2b7e977",
+        "f759d112-76db-4091-a22b-b9f19ab6fa5f"
+      ]
+    },
+    "c58ce84d4ebf1fa79d6580e500c95f692405ea4d780d3157aa8ac8b30ad39209": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "030b5408-f216-43e4-8593-f78d22821876",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ]
+    },
+    "c65dbd92337a80cd0aee3055172fbc91fedbf2171f26f7411be038f0b2fe8730": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "4236851b-5366-43a1-bde4-f525b4fbcbce",
+        "5825997b-10d7-4a36-972c-a80ddd90b8ed",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "ca04f35a084126360142454837cd2fd457673381119414ea9a83c35ff5317e49": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "cb51dcdd0785d6da5f34d7182d9288b2023d53859488bbf061ae358c2c335bfc": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "ce28d19f8c6f630584e6e8f91b2d958445598da90f3533f650155abf2fce30bb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "cf708a14e3c8bf75ff3f1e2387629fcb262a230d01fd1424d2f5e70ceeee79ba": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "cfa45f8605e860bca8578a352ec928f7074ee04998b7817679030b35f84c9c42": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "d15920b8e7d5e7259cad5cc807771e61d3802d428cdddf87dc7f16ce0a0eac5a": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "d4dc22d657f910fde1f67aa75d9087bce0c70da8e055053ce2c2834badb2e0a7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "d5676dc2aa8f86ff5e9aff2e4507c7c3ef4798eb513957626d5e7b7ae7e5034e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e670d1c9-5e28-4df8-aad9-d08d19dc74e9",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "d7001cf84350c2b8016d1dc5b8ef9956fe8ca94dd51eab44a3f954ad10a8d653": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "ca1144c2-49a3-49b4-9085-3094141769ea",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "d7325bceb0b7c12d01efcd6e303cb6eedee2f5612dcf4ac923635544ea23b360": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "d83431019c883382a736c5915dc3f7c2ae482cc72c738e431583e9ee9e0c3b47": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "4236851b-5366-43a1-bde4-f525b4fbcbce",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "d9ac183dee8c63b6e3ebc8d32bbf72691709239d2d8c4a9a14e9ad4489b2ab0d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "c1cbbda0-e02b-4b9c-8669-ea87ca629520",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "dac151a60ecfe8c50eff52bd207bfa27c5acccadabe0afc1409364c6e69b4be4": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "df95783debfb5ad168de91787bdc3eee198ac0475573daeff24ab2c535ed05a6": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "df979b6486e582847798138630a5c439e253c3548ff752d11fe30922d4027ab3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "2bb2eda7-3b38-4c56-870f-c3218a1056f5",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "37688720-03de-4eca-a82d-a0afe8d58adc",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "df9a9eac88769f5214626eb8792784f899b41ae404d3bf0e84c17f5ec7f35bc1": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ]
+    },
+    "dfa419becf25d7b1cf07d16536978bd4e7271d67bf4fa8c294cbd640e5efa9d8": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "e143138b9909cfe5038830957fbfa3b81553051db23e44dd8fccd4dc6aa70079": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "e143f2905c12bb016a9db5f98bed339311ed4b07980a96298b9a99a118765a03": {
+      "copies": {
+        "main": 0,
+        "sideboard": 4
+      },
+      "missing_definitions": [
+        10,
+        9
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "04b7362d-0490-4cb0-b5d7-2a7732f659ce",
+        "1f438b8f-fe23-4f3b-ab2e-f6c33676c462",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e9b6a394-691c-425a-9307-76d8edc7375e",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "e163cf04df83543639c130e299f2d8e6edab1b6ae0c09be0d984bd73ac6ee71d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "4236851b-5366-43a1-bde4-f525b4fbcbce",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "e2b66c357a2071d21c8e2ab6d689437ac2c3e04e74575860db8ec2b49861bc84": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "e5fca7bd730a2d5e2ec3fc76b18a9e80cb7f2b44f7f6d761f50aa8e280b6909c": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "e6e4be88626184c9ff2664d603af49d13544208b562ab072ace04659620ed7fb": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "ece67d961500e0fed2494e44cba77fbc4ce29056af922ec04977e5987a26b49e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "ed09e4b867f7cfe460a6dc55e06a6aebcc40a1ddaf763b959c4d7b84dd6a7d8e": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        5,
+        4
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "ed877505ae6291cd2cb4cb739a6370103c386882b9b6edf0cefe73d3a1883af3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        17,
+        16
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "1a3a274d-41da-47db-ad41-5720f36a7963",
+        "22a78443-db21-4656-b38a-e3e3186fd94b",
+        "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+        "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "6800d01c-345d-4932-a2a4-8df0fb1902f2",
+        "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "797bb53d-b111-41fe-95d7-64cb0f833b22",
+        "82563a5f-cae4-4ece-876c-0df245d2dc58",
+        "9843d8a6-bcbf-40c2-8c41-316e97db9c62",
+        "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+        "aa1a6646-c1e6-4bff-9092-43ee3e137914",
+        "abbcb153-0763-44c6-964f-b4ff0eb64257",
+        "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "c0d8fef4-65f4-4769-982d-b397d2b7e977",
+        "f759d112-76db-4091-a22b-b9f19ab6fa5f"
+      ]
+    },
+    "f0b4c8fa3100ccdb6bcfc9b8a5cc41ee30d974a48ba488bf081d4bb48f9023f0": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        9,
+        8
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "255d752a-8251-4e4c-99d6-4a1648de1474",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e",
+        "fc9ec820-4245-4a96-b009-5308a818ca58"
+      ]
+    },
+    "f0c536bb0b09c9cfb6a42add3c683fb8c0a8f530be07a77fa6a5f1b0d7094e73": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "f109f0febc01cb92c54a312b68677f941def0089c869bc3f8e59be082ef86688": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        11,
+        10
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "05878e49-93ad-4144-9c50-a0bb86126c2e",
+        "217062f5-96f1-454c-9507-17f34ef37070",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "34d34f2c-06ff-4acf-8f2f-ff867774b777",
+        "4e0b647a-6e1a-421b-bca9-8d5e346bda80",
+        "545f56c6-b10f-4868-8aa8-ea3154980854",
+        "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+        "b1a0e129-27f0-4a09-b00d-497e18777306",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "f13279a8cf4d93068ed9c5fc56d0f6f3c0d4b8143823af5b83aa66d4923cdbf1": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        6,
+        5
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ]
+    },
+    "f16a625a5b65ed0b6922cee4a7a27fe171bf8505fb6ac52046e133b68d9fa299": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "f721356e0ba1b671c671292104a5cefb17b7966494d707f4610317c58dd7e63f": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        8,
+        7
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+        "4236851b-5366-43a1-bde4-f525b4fbcbce",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "f8a3ae813819b5d62d6bbb2ac4bd90b6d6ccd0b07ddd2feb889db7bad69367e1": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71"
+      ]
+    },
+    "f98a6b5eefc1d6fa9aea7645f1f5888d8bae73238cafe985e55b6b733ceed7b3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "fa43dc388b2d430dc8c4657cf134d4518f2b192d02c330be4b24a0cc5728e5d3": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "ca1144c2-49a3-49b4-9085-3094141769ea",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "fc2476c957f5d089af755a0e49eb9d57e8ba0f7a42a0b9f2cd115468f0ec480d": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "040cbd8a-a9e5-454b-a5ae-9b66bb66b8e9",
+        "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "b713e49f-1b13-42d1-91f2-cc7a579e7614",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "fc391d635e3dfd2eb09fc620f21255d5d5294474147392682d2825eec8c5a3e7": {
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "e996cd67-739c-40f4-b276-0042acf26c71",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    },
+    "ff46767e9d88060c03118a654ddc038e8cddfc0c748edbf3d3dbd9e086b5ca32": {
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "missing_definitions": [
+        7,
+        6
+      ],
+      "play_accepted": false,
+      "remaining_identities": [
+        "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "6a3862f0-8dfc-4ac9-8eb9-faefcad685d4",
+        "74c0164c-130f-4572-9066-626c77f6e2ff",
+        "97acd977-164d-49d5-b3a1-72e0d75c9016",
+        "a3635b3f-839c-4fe5-83a5-7c70e8630184",
+        "fa43077b-5d8b-4fb1-8dda-2a9185e6715e"
+      ]
+    }
+  },
+  "base_commit": "4c4309d4750169890ec1e48eda4231295253a6d9",
+  "catalogue_sha256": "787aa8bc39e539a07c1c824f1a29672c5c468c6b51163633f601ffbe83cbf157",
+  "clauses": [
+    {
+      "face": 0,
+      "oracle_text": "If an opponent controls a Plains and you control a Swamp, you may cast this spell without paying its mana cost.",
+      "paragraph_id": "2aa3e48220e3bca33690ae8c0c90e1be50d4f3c03cf4e6b5df1c51c5419589e8"
+    },
+    {
+      "face": 0,
+      "oracle_text": "All creatures get -2/-2 until end of turn.",
+      "paragraph_id": "95603a231bf59d299b5df1d3ef605ae06a7a557ad73bbeb9d12b472b6d471f4f"
+    }
+  ],
+  "compiled_names_missing_from_source_scanner": [
+    "Rough",
+    "Tumble",
+    "Veil of Summer"
+  ],
+  "compiled_turn_definitions": [
+    166,
+    167
+  ],
+  "copies_by_zone": {
+    "main": 0,
+    "sideboard": 360
+  },
+  "definition_basis": "Compiled turn catalogue matched to the canonical or front-face frozen name",
+  "definition_complete_variants": [
+    128,
+    128
+  ],
+  "face": {
+    "cmc": 4.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{2}{B}{B}",
+    "name": "Massacre",
+    "oracle_text": "If an opponent controls a Plains and you control a Swamp, you may cast this spell without paying its mana cost.\nAll creatures get -2/-2 until end of turn.",
+    "type_line": "Sorcery"
+  },
+  "frozen_variants": 1595,
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "f322886d5a87ffc835131ba476b6c9317127bcb3a084d8d22e59af0fcfacc50e",
+    "crates/mtg-cards/src/damage_family.rs": "c1f22731e66b8c9900cc8ed1f899e8c78ad3163970bd6c635a54c0fea21b2e4c",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "8431c95d85a3598e0ca449cb181e5698c87592082f0b7e2efca9e409f9928083",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "60a59e4f14e4f705c292fbfd2b55329c3d83802dffa7c69354f6a773bb2b6a82",
+    "crates/mtg-cards/src/lib.rs": "045abeb6532032b14f92652f7a55a636083d09876866d249a2d82a4694ab8a4c",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "a6269d8e0f11ba725127dc188748d9bcc40dd8651c8040474c9a5a65f97a0b1c",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "tickets/parallel-implementation/selected/card-ce1866e9-28de-4bcc-9999-11958e6c13a6.md": "67c35cf0423e4c90b072032de7112e8a2fa20b461d920fc6e4b05c73de886cbe"
+  },
+  "largest_affected_gap_group": {
+    "missing_definitions": [
+      6,
+      5
+    ],
+    "remaining_cards": [
+      "Dark Matter Manipulator",
+      "Dryad Arbor",
+      "Hogaak, Arisen Necropolis",
+      "Kaito, Bane of Nightmares",
+      "Moonshadow"
+    ],
+    "variants": [
+      "002451d10e4a8ece7bc482164e5f5790fa5c622a06e739cc550f45d9031ea287",
+      "055aff193f28e226fa9454e77cbf4ccefdd9a4c59cdc55e159410cd3de066da5",
+      "13f0310f07446a1f3c091788622708786a57d4ee3daa48b7b98b16e5ef21d01d",
+      "1ca60252216d1c3d7468bfcc0d38d3db1ccfcd4f295de57c72c86d5466d2299e",
+      "1e09fa20e7b859d0584499187b2ed9ec43b451af1dfedf54912554af4ed2ad01",
+      "27736bd805c27c753b2db9b23d17f74be63101db983b64ab2792f436c7033ad1",
+      "311ff846aaee306ccb372e0acfa635d1afe2899ab4cb35c8251673e0bc50a558",
+      "3adf213f47cf3ff451f1611dc2374bd434d3ce8900baa4f745c0d8d0109b9321",
+      "3cb638c5ed22f8bbe4f45a656bc018e7fc382acf08d1bc069c32f22aaaee753c",
+      "3cc531df683de4f3df2ebf2eaee522c89e051f1271fb93f1788db2b142df64fa",
+      "40300151fc71ae73a0cace9888dc7bc68e98521a052b189849181c8a48487a80",
+      "40f91c31d3627e465db322ca7b60ef0c7c2ca73bc4b517f249e3fde1b622ffb5",
+      "4392f5a74bf51b6d0ac1cd29fd318abe1801c5c1cd92cda28d6c1df3e9ea52ee",
+      "4e30f4bc1ee2b51e21e772d60717c2d5103c9cbba32a7691b48f3ad58cc2684c",
+      "57661339da6904156d46da0d202fc08c14c11e50e42f5d0d6527a4396bfe1eea",
+      "5cae7e21e2c506227ac3dd9ca0ca7978e3c2883932b2e6558adc00901cb8bbef",
+      "5d506f7f20810339184a05b8528d4d299357c17dd1947d97105e4d9d1f901e83",
+      "5e06f900c7407fa3c92ac7235854bccd7025eff3e4faa318d3b597a135f84b60",
+      "628d4ecf8a7a0ede3e860c78f50151ceb3781f2808d28385f4fc882413433496",
+      "7d06bdd216b72aa12606e4e299dec5156453ae8761f74e979e1e2432f48247a0",
+      "7eb78a028374a5afe1d7fb185a02456f3d8b68aaeb3de4b178e91d4faf7ba0b7",
+      "8eceef73f675e7fca3b0a6f961646a01521cda985b5f68d89034ceeef846299f",
+      "92aeede4d0a4f458f8d2244485ecf4141fa9dc7ed87f03fe4ed3da08022b992d",
+      "944eef7c979587f8ffc6443056f30cd32f93bdfe887b92813571a5b6d7a3bc2c",
+      "9b458bd8cc2abc379e55b8851e2d33a26481e9d564279fbc139bf041161fc589",
+      "9dc482725e04a12c412f90f31434c4a73989932eafbdda5bad874cf396c2bcd4",
+      "9e5a848d62ff0669796d2d78979425063026fe250e019c58496401316e372753",
+      "a7cb2f8ce72cf7dfcdf22643a5aa642d666daa9b2623f3ff973577a1eeeb603a",
+      "ab723524dbe72a177aec1617f423592cd0f353519d208cfabadedfd7258c454e",
+      "b106d550608c9bf9724323a45eccda49af30e82a8fb93fd37a14a3873a25ca7a",
+      "b5a29588e68c94fc5d65dd2d1e56a1eae2f679a78d8c24e2ba8f1dace3e8dde0",
+      "b7ebbfac4a3cbfb4bafb462e0fc0fb11d7550b941bbce70157f4ad3da696ebb6",
+      "ba25c8636f6ed257e9eb3f6b89718fbc1ee130188113fc06ca8c5c927b7856b2",
+      "bd7599fb4ad880ac0db15cc6125eed715e3eff6879eb6eace706cd4ff82bd8c4",
+      "be5459861f14b5dd1266c97a473bded71964bf92ca29f8abbc34aa372297bd3e",
+      "c48ba9e9ca2c78b7cc565697c293446b8135ddaddcf903dc348a80cee6a84234",
+      "cb51dcdd0785d6da5f34d7182d9288b2023d53859488bbf061ae358c2c335bfc",
+      "cf708a14e3c8bf75ff3f1e2387629fcb262a230d01fd1424d2f5e70ceeee79ba",
+      "d15920b8e7d5e7259cad5cc807771e61d3802d428cdddf87dc7f16ce0a0eac5a",
+      "df95783debfb5ad168de91787bdc3eee198ac0475573daeff24ab2c535ed05a6",
+      "dfa419becf25d7b1cf07d16536978bd4e7271d67bf4fa8c294cbd640e5efa9d8",
+      "e5fca7bd730a2d5e2ec3fc76b18a9e80cb7f2b44f7f6d761f50aa8e280b6909c"
+    ]
+  },
+  "name": "Massacre",
+  "nearest_affected_variants": [
+    "6413a026f5a91120a13012a242a0fa8dad01d081294442d5cdbd4092f30ff4f2",
+    "7e2cdaee448a1df442f485214a78c3b38059668e196f86a7d89590fe777e76ba"
+  ],
+  "oracle_id": "ce1866e9-28de-4bcc-9999-11958e6c13a6",
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "91c80e519ab7a50f14aeae01df5d411adf73754382f8cd57a235925506de91fb",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/f05f5d93-50d1-4aa6-af05-383a6808345b"
+  },
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "115.1a": "df411e629794d1c56c50f0bdf2cb6838844513f818e0ea444e1122a2568c4a9a",
+    "118.9a": "7d180f17f3a2e0aefa7f632b68c648a2a736670e8d1b3f57cbdaefbff78b37e7",
+    "118.9b": "746e7dd8717cbb9a577995eea626b9b9021f86cfb6f020363976babf39ea9064",
+    "118.9c": "3f41795d46456dfcc03accd263447db298db7afec3487601dd32d4914445a044",
+    "118.9d": "cbd13ff75327a7c370c093c9852532b3c93e22626ffa9b1a07fc1701b8d12647",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "205.3i": "4466319b890f79855f4bf43526da38123b1810526e9e41d043529cdf8a058158",
+    "305.6": "d090745c828f704a26a01190b840f6b25df153980a3793825886d59cf399a0e9",
+    "305.7": "3732d69b3e76433c44012b7115887183536ee53426116aebc2ce50145425db52",
+    "307.1": "d476073b3ea516d800daaad6729a146d2eb2d4a01dd767bfc7e2c370dfe2d725",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "514.2": "4040f2df1c5ddc1560dc3f47f47651d9884c06e4c1999e9b52564f40d28c2ac0",
+    "601.2b": "b29d06932bab059464552b9ff28166320206bd0def60de3639b155e1798308b2",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "608.2c": "44f2057e47f7054f6c4561dbee417fc1df2b984260409fc6564c9dd073551678",
+    "608.2n": "ae9d5b939cbe5569a44fbed371cda067b46f2d278549b77dd04b91dad3f5f16e",
+    "611.2a": "6aa732bca1e81d1cb3bf1ab31da95d71d650c57ca3043eb95302eb58441b69d0",
+    "611.2c": "0497598a342a17385da1d08c2d74ba40f389b2724abbed5e102f86875ea6bea8",
+    "613.4c": "69a916fddbf924278f8e8b9b542b09786e037633ea5a8f3d64ac25c0974a77e3",
+    "704.3": "af9d4c6d9584be2f1672b07a71c2e76d8acde30a005567a7b74c2f21295fc1ae",
+    "704.5f": "452a1331ed845686e664d5dc0b2263998a302a931e4a954698c661fafc7d8bee"
+  },
+  "selected_definitions": [
+    120,
+    121
+  ],
+  "selected_identities": 745,
+  "source_scanner_names_missing_from_compiled": [],
+  "stages": [
+    "base",
+    "with_massacre"
+  ],
+  "variant_counts_by_missing_identities": [
+    {
+      "0": 128,
+      "1": 1,
+      "4": 3,
+      "5": 13,
+      "6": 75,
+      "7": 91,
+      "8": 99,
+      "9": 87,
+      "10": 108,
+      "11": 79,
+      "12": 93,
+      "13": 85,
+      "14": 73,
+      "15": 62,
+      "16": 56,
+      "17": 48,
+      "18": 40,
+      "19": 28,
+      "20": 28,
+      "21": 30,
+      "22": 63,
+      "23": 74,
+      "24": 95,
+      "25": 84,
+      "26": 33,
+      "27": 16,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    },
+    {
+      "0": 128,
+      "1": 1,
+      "3": 2,
+      "4": 8,
+      "5": 62,
+      "6": 81,
+      "7": 71,
+      "8": 72,
+      "9": 75,
+      "10": 106,
+      "11": 78,
+      "12": 93,
+      "13": 90,
+      "14": 72,
+      "15": 59,
+      "16": 58,
+      "17": 49,
+      "18": 36,
+      "19": 28,
+      "20": 28,
+      "21": 30,
+      "22": 63,
+      "23": 74,
+      "24": 95,
+      "25": 84,
+      "26": 33,
+      "27": 16,
+      "28": 1,
+      "31": 1,
+      "56": 1
+    }
+  ]
+}
