@@ -1,0 +1,2439 @@
+{
+  "agreement_count": 42,
+  "fixture_sha256": "a0b50ad77037e76fc4db7c8fa588648b00dbc8785f36a23aab7d7603e923414c",
+  "qualification_granted": false,
+  "unresolved": [
+    "no-additional-cost-One/xmage",
+    "no-additional-cost-Two/xmage"
+  ],
+  "windows": {
+    "discard-and-destroy-into-exile-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "370206aa033bda67a6691f43f0b30c331eb2d06e33a106068a7f1bb549a42582",
+        "rust": "941a735c17c10c3edeeed79b27971ea43e45823af8112717c2ea4144afe6c9d1",
+        "xmage": "370206aa033bda67a6691f43f0b30c331eb2d06e33a106068a7f1bb549a42582"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              1
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 0,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "caster"
+        },
+        "cost_options": [
+          "Discard",
+          "Life"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [
+              "Bitter Triumph",
+              "Grizzly Bears",
+              "Ponder"
+            ],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": false,
+          "target_planeswalker": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Dauthi Voidwalker",
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "discard-and-destroy-into-exile-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "370206aa033bda67a6691f43f0b30c331eb2d06e33a106068a7f1bb549a42582",
+        "rust": "941a735c17c10c3edeeed79b27971ea43e45823af8112717c2ea4144afe6c9d1",
+        "xmage": "370206aa033bda67a6691f43f0b30c331eb2d06e33a106068a7f1bb549a42582"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              1
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 0,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "caster"
+        },
+        "cost_options": [
+          "Discard",
+          "Life"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [
+              "Bitter Triumph",
+              "Grizzly Bears",
+              "Ponder"
+            ],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": false,
+          "target_planeswalker": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Dauthi Voidwalker",
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "discard-at-two-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "6c549103b42ba8c52b37f719051395759e8fdce377bf027cefc53cda816ac532",
+        "rust": "40dcd9a6ab435e19cbd9350814c59c52ed070eb40dc1c0c8e606280a1f0a05ac",
+        "xmage": "6c549103b42ba8c52b37f719051395759e8fdce377bf027cefc53cda816ac532"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              1
+            ],
+            "life": [
+              2,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 0,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Discard"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "life": [
+            2,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph",
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            2,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": false,
+          "target_planeswalker": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "discard-at-two-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "6c549103b42ba8c52b37f719051395759e8fdce377bf027cefc53cda816ac532",
+        "rust": "40dcd9a6ab435e19cbd9350814c59c52ed070eb40dc1c0c8e606280a1f0a05ac",
+        "xmage": "6c549103b42ba8c52b37f719051395759e8fdce377bf027cefc53cda816ac532"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              1
+            ],
+            "life": [
+              2,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 0,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Discard"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "life": [
+            2,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph",
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            2,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": false,
+          "target_planeswalker": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "discard-creature-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "aa8826691c0d4c8a40c9687847979ecaa233d2fd48cf124638552cfb226d657f",
+        "rust": "cd2ff5b2668218abf8bda3d873ead387e2d38398eabca9b98c28c78b7b2561d6",
+        "xmage": "aa8826691c0d4c8a40c9687847979ecaa233d2fd48cf124638552cfb226d657f"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              1
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 0,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Discard",
+          "Life"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph",
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": false,
+          "target_planeswalker": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Chandra, Chill of Compliance",
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "discard-creature-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "aa8826691c0d4c8a40c9687847979ecaa233d2fd48cf124638552cfb226d657f",
+        "rust": "cd2ff5b2668218abf8bda3d873ead387e2d38398eabca9b98c28c78b7b2561d6",
+        "xmage": "aa8826691c0d4c8a40c9687847979ecaa233d2fd48cf124638552cfb226d657f"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              1
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 0,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Discard",
+          "Life"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph",
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": false,
+          "target_planeswalker": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Chandra, Chill of Compliance",
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "indestructible-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "c89b288713fa0aa05e96c42e8f913138703e9956320972947678908f5b39db67",
+        "rust": "c56354e24fb80cbf076c04cd45a5764923aeeadc9fd46c1e3fff40f63db25efb",
+        "xmage": "c89b288713fa0aa05e96c42e8f913138703e9956320972947678908f5b39db67"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              1
+            ],
+            "life": [
+              17,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 3,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Life"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph"
+            ],
+            []
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Darksteel Gargoyle"
+        ]
+      }
+    },
+    "indestructible-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "c89b288713fa0aa05e96c42e8f913138703e9956320972947678908f5b39db67",
+        "rust": "c56354e24fb80cbf076c04cd45a5764923aeeadc9fd46c1e3fff40f63db25efb",
+        "xmage": "c89b288713fa0aa05e96c42e8f913138703e9956320972947678908f5b39db67"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              1
+            ],
+            "life": [
+              17,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 3,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Life"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph"
+            ],
+            []
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Darksteel Gargoyle"
+        ]
+      }
+    },
+    "life-off-turn-planeswalker-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "558b927fd1572f09f7c30d10750b098239b9315cbb965468241fd8e2732aea7a",
+        "rust": "4006b4d5e12db14111d45d9cd63ee8850bfc9a26a31f1fd6f1211b430f602c43",
+        "xmage": "558b927fd1572f09f7c30d10750b098239b9315cbb965468241fd8e2732aea7a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hand_sizes": [
+              1,
+              1
+            ],
+            "life": [
+              17,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": false,
+            "target_planeswalker": true,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 3,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Discard",
+          "Life"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": false,
+          "target_planeswalker": true,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph"
+            ],
+            [
+              "Chandra, Chill of Compliance"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": false,
+          "target_planeswalker": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Chandra, Chill of Compliance"
+        ]
+      }
+    },
+    "life-off-turn-planeswalker-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "558b927fd1572f09f7c30d10750b098239b9315cbb965468241fd8e2732aea7a",
+        "rust": "4006b4d5e12db14111d45d9cd63ee8850bfc9a26a31f1fd6f1211b430f602c43",
+        "xmage": "558b927fd1572f09f7c30d10750b098239b9315cbb965468241fd8e2732aea7a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hand_sizes": [
+              1,
+              1
+            ],
+            "life": [
+              17,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": false,
+            "target_planeswalker": true,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 3,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Discard",
+          "Life"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": false,
+          "target_planeswalker": true,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph"
+            ],
+            [
+              "Chandra, Chill of Compliance"
+            ]
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": false,
+          "target_planeswalker": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Chandra, Chill of Compliance"
+        ]
+      }
+    },
+    "life-prohibited-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "81c78defe5b1499b1f35091b9aa8bc95ecdda9368e1774906324e2f2148d9db3",
+        "rust": "022d37e6040749b3233af0691a9cb8ae8389d28caeb1eac1fd6636c132fe7000",
+        "xmage": "81c78defe5b1499b1f35091b9aa8bc95ecdda9368e1774906324e2f2148d9db3"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              1
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 0,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Discard"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph",
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": false,
+          "target_planeswalker": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Angel of Jubilation",
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "life-prohibited-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "81c78defe5b1499b1f35091b9aa8bc95ecdda9368e1774906324e2f2148d9db3",
+        "rust": "022d37e6040749b3233af0691a9cb8ae8389d28caeb1eac1fd6636c132fe7000",
+        "xmage": "81c78defe5b1499b1f35091b9aa8bc95ecdda9368e1774906324e2f2148d9db3"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              1
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 0,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Discard"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            2,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph",
+              "Ponder"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": false,
+          "target_planeswalker": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Angel of Jubilation",
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "mana-tax-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "f31358f6aae5ac1cb1303872edc49ba91adda4f12ec0f29b6509c9b681107a04",
+        "rust": "a1dcd455d4da8037585aecc8e3deecbe2431469fea34ddf1bc437bc7d84903fe",
+        "xmage": "f31358f6aae5ac1cb1303872edc49ba91adda4f12ec0f29b6509c9b681107a04"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              1
+            ],
+            "life": [
+              17,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 3,
+          "mana_paid": 3,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Life"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": false,
+          "target_planeswalker": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears",
+          "Thalia, Guardian of Thraben"
+        ]
+      }
+    },
+    "mana-tax-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "f31358f6aae5ac1cb1303872edc49ba91adda4f12ec0f29b6509c9b681107a04",
+        "rust": "a1dcd455d4da8037585aecc8e3deecbe2431469fea34ddf1bc437bc7d84903fe",
+        "xmage": "f31358f6aae5ac1cb1303872edc49ba91adda4f12ec0f29b6509c9b681107a04"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              1
+            ],
+            "life": [
+              17,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 3,
+          "mana_paid": 3,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Life"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph"
+            ],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": false,
+          "target_planeswalker": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears",
+          "Thalia, Guardian of Thraben"
+        ]
+      }
+    },
+    "no-additional-cost-One": {
+      "differences": {
+        "xmage": {
+          "cast_offered": true,
+          "cost_options": [],
+          "initial": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hand_sizes": [
+              1,
+              1
+            ],
+            "life": [
+              2,
+              20
+            ],
+            "stack_size": 0,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "settled": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hand_sizes": [
+              1,
+              1
+            ],
+            "life": [
+              2,
+              20
+            ],
+            "stack_size": 0,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          }
+        }
+      },
+      "inputs_sha256": {
+        "forge": "6b032a375833d048829cc083e3cdbec77e3eabe1fc479b5c8c6aef3b45ec12aa",
+        "rust": "a7d6f179c6c304712fa2fd44150d2d9318478a3a857c3ef363be7db935929617",
+        "xmage": "fbc9f0b0d064288c404485c8e4334fcb7fe7ca2be86614acd0c3e5ccceb39a44"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": false
+      },
+      "rust": {
+        "cast_offered": false,
+        "cost_options": [],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            2,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            2,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        }
+      }
+    },
+    "no-additional-cost-Two": {
+      "differences": {
+        "xmage": {
+          "cast_offered": true,
+          "cost_options": [],
+          "initial": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hand_sizes": [
+              1,
+              1
+            ],
+            "life": [
+              2,
+              20
+            ],
+            "stack_size": 0,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "settled": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hand_sizes": [
+              1,
+              1
+            ],
+            "life": [
+              2,
+              20
+            ],
+            "stack_size": 0,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          }
+        }
+      },
+      "inputs_sha256": {
+        "forge": "6b032a375833d048829cc083e3cdbec77e3eabe1fc479b5c8c6aef3b45ec12aa",
+        "rust": "a7d6f179c6c304712fa2fd44150d2d9318478a3a857c3ef363be7db935929617",
+        "xmage": "fbc9f0b0d064288c404485c8e4334fcb7fe7ca2be86614acd0c3e5ccceb39a44"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": false
+      },
+      "rust": {
+        "cast_offered": false,
+        "cost_options": [],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            2,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            1
+          ],
+          "life": [
+            2,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        }
+      }
+    },
+    "regeneration-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "1c67e33d1a793c9a574df27bb9959f020e49305846e896d0ebb55439dcfea56a",
+        "rust": "658a662004d8d1df59a83e566390684cc735de674d1b2dbc98f405a919ac3a12",
+        "xmage": "1c67e33d1a793c9a574df27bb9959f020e49305846e896d0ebb55439dcfea56a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Mending Touch"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 1,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              2
+            ],
+            "life": [
+              17,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 3,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Life"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            2
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph"
+            ],
+            [
+              "Mending Touch"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": true
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "regeneration-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "1c67e33d1a793c9a574df27bb9959f020e49305846e896d0ebb55439dcfea56a",
+        "rust": "658a662004d8d1df59a83e566390684cc735de674d1b2dbc98f405a919ac3a12",
+        "xmage": "1c67e33d1a793c9a574df27bb9959f020e49305846e896d0ebb55439dcfea56a"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            [
+              "Mending Touch"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 1,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              2
+            ],
+            "life": [
+              17,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 3,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Life"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            2
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph"
+            ],
+            [
+              "Mending Touch"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            17,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": true
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "target-departs-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "2c033cc61d4da4f5c6353d48a529714882c440a4799533384e5389ba3d99da2e",
+        "rust": "d64bab3ea2797d48af8b367151ae052500b394ce36209f25b7fd57bc8c7fba66",
+        "xmage": "2c033cc61d4da4f5c6353d48a529714882c440a4799533384e5389ba3d99da2e"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": {
+          "exile": [
+            [],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "graveyard": [
+            [],
+            [
+              "Swords to Plowshares"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            17,
+            22
+          ],
+          "stack_size": 1,
+          "target_creature": false,
+          "target_planeswalker": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              2
+            ],
+            "life": [
+              17,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 3,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Life"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            2
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph"
+            ],
+            [
+              "Swords to Plowshares"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            17,
+            22
+          ],
+          "stack_size": 0,
+          "target_creature": false,
+          "target_planeswalker": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "target-departs-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "2c033cc61d4da4f5c6353d48a529714882c440a4799533384e5389ba3d99da2e",
+        "rust": "d64bab3ea2797d48af8b367151ae052500b394ce36209f25b7fd57bc8c7fba66",
+        "xmage": "2c033cc61d4da4f5c6353d48a529714882c440a4799533384e5389ba3d99da2e"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": {
+          "exile": [
+            [],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "graveyard": [
+            [],
+            [
+              "Swords to Plowshares"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            17,
+            22
+          ],
+          "stack_size": 1,
+          "target_creature": false,
+          "target_planeswalker": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              2
+            ],
+            "life": [
+              17,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 3,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Life"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            1,
+            2
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            [
+              "Grizzly Bears"
+            ]
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph"
+            ],
+            [
+              "Swords to Plowshares"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            1
+          ],
+          "life": [
+            17,
+            22
+          ],
+          "stack_size": 0,
+          "target_creature": false,
+          "target_planeswalker": false,
+          "target_present": false,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "target-gains-hexproof-One": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4aeb3258439323b52021af31d2a1758b964e9eee14ee9892ab58934dad1f8cd9",
+        "rust": "5fdad7d5cf1476aaf28ee8aabff9660e04cccfc38d0e4b65c20acb9c87002c62",
+        "xmage": "4aeb3258439323b52021af31d2a1758b964e9eee14ee9892ab58934dad1f8cd9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Veil of Summer"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            2
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              2
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 0,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Discard",
+          "Life"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            2,
+            2
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph",
+              "Ponder"
+            ],
+            [
+              "Veil of Summer"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            2
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    },
+    "target-gains-hexproof-Two": {
+      "differences": {},
+      "inputs_sha256": {
+        "forge": "4aeb3258439323b52021af31d2a1758b964e9eee14ee9892ab58934dad1f8cd9",
+        "rust": "5fdad7d5cf1476aaf28ee8aabff9660e04cccfc38d0e4b65c20acb9c87002c62",
+        "xmage": "4aeb3258439323b52021af31d2a1758b964e9eee14ee9892ab58934dad1f8cd9"
+      },
+      "matches_rust": {
+        "forge": true,
+        "xmage": true
+      },
+      "rust": {
+        "after_response": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Ponder"
+            ],
+            [
+              "Veil of Summer"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            2
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 1,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "cast": {
+          "black_paid": 1,
+          "board": {
+            "exile": [
+              [],
+              []
+            ],
+            "graveyard": [
+              [
+                "Ponder"
+              ],
+              []
+            ],
+            "hand_sizes": [
+              0,
+              2
+            ],
+            "life": [
+              20,
+              20
+            ],
+            "stack_size": 1,
+            "target_creature": true,
+            "target_planeswalker": false,
+            "target_present": true,
+            "target_tapped": false
+          },
+          "life_paid": 0,
+          "mana_paid": 2,
+          "mana_value": 2,
+          "target_controller": "opponent"
+        },
+        "cost_options": [
+          "Discard",
+          "Life"
+        ],
+        "initial": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [],
+            []
+          ],
+          "hand_sizes": [
+            2,
+            2
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "settled": {
+          "exile": [
+            [],
+            []
+          ],
+          "graveyard": [
+            [
+              "Bitter Triumph",
+              "Ponder"
+            ],
+            [
+              "Veil of Summer"
+            ]
+          ],
+          "hand_sizes": [
+            0,
+            2
+          ],
+          "life": [
+            20,
+            20
+          ],
+          "stack_size": 0,
+          "target_creature": true,
+          "target_planeswalker": false,
+          "target_present": true,
+          "target_tapped": false
+        },
+        "targets": [
+          "Grizzly Bears"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1020 @@
+{
+  "affected_variants": 35,
+  "base_commit": "16c7cb1c71ca044ed1f3bf38941ce572502c44af",
+  "bitter_triumph_variants": {
+    "0b114c62c212b122b1981c8a3ad392a9d790b29060aa6f2d5b9d5eef4e19653f": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Day of Black Sun",
+        "Doomsday",
+        "Duress",
+        "Edge of Autumn",
+        "Lion's Eye Diamond",
+        "Street Wraith",
+        "Thassa's Oracle",
+        "Unearth"
+      ]
+    },
+    "0b64bfffaefd365df8978d9aaf312238b9f047844efcaf876a2d2fd0fff51f6b": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Edge of Autumn",
+        "Lion's Eye Diamond",
+        "Street Wraith",
+        "Thassa's Oracle",
+        "Unearth",
+        "Voice of Victory"
+      ]
+    },
+    "1db8834ac73654a0b22623875bc209e6704b5fdef1b177508cf1648b88f03563": {
+      "archetype": [
+        "Rakdos Reanimator"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Animate Dead",
+        "Archon of Cruelty",
+        "Atraxa, Grand Unifier",
+        "Cabal Therapy",
+        "Collective Brutality",
+        "Dark Ritual",
+        "Faithless Looting",
+        "Griselbrand",
+        "Magus of the Moon",
+        "Raph & Mikey, Troublemakers",
+        "Reanimate",
+        "Shallow Grave",
+        "Show and Tell",
+        "Stronghold Gambit",
+        "Unmask"
+      ]
+    },
+    "262652678037a93d5ea667a35bbe44abc6a3d4a3260cdacfd2ca159700482a85": {
+      "archetype": [
+        "Rakdos Reanimator"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Abrupt Decay",
+        "Animate Dead",
+        "Archon of Cruelty",
+        "Atraxa, Grand Unifier",
+        "Cabal Therapy",
+        "Collective Brutality",
+        "Dark Ritual",
+        "Faithless Looting",
+        "Griselbrand",
+        "Raph & Mikey, Troublemakers",
+        "Reanimate",
+        "Shallow Grave",
+        "Sire of Insanity",
+        "Sire of Seven Deaths",
+        "Stronghold Gambit",
+        "Unmask"
+      ]
+    },
+    "2664554edf9e3193d2174d7c909e18d5628c878cca0ab1557695f06fcae73f2a": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Edge of Autumn",
+        "Jace, Wielder of Mysteries",
+        "Lion's Eye Diamond",
+        "Street Wraith",
+        "Thassa's Oracle",
+        "Unearth",
+        "Voice of Victory"
+      ]
+    },
+    "287b9ecd357f2d7c6ec7b354e648a5d5d238f0989667659c49fe953b4eacc685": {
+      "archetype": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Ashiok, Dream Render",
+        "Mystical Dispute",
+        "Stern Scolding"
+      ]
+    },
+    "2c6ce6cbd860b79d584004c4fd80c257b87dc5e5639749fef75633a7af1d8aa8": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Cling to Dust",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Duress",
+        "Edge of Autumn",
+        "Hide on the Ceiling",
+        "Jace, Wielder of Mysteries",
+        "Lion's Eye Diamond",
+        "Personal Tutor",
+        "Street Wraith",
+        "Thassa's Oracle"
+      ]
+    },
+    "2fbe90fb637c17d440e7d724a8719e37dc194fb19585b3699b8fb69f259f20ef": {
+      "archetype": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Harbinger of the Seas"
+      ]
+    },
+    "359af255a6a913262d2ff42dca61e2ec86be546c968e6ee80768ffa952c7c2ab": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Cling to Dust",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Duress",
+        "Edge of Autumn",
+        "Hide on the Ceiling",
+        "Jace, Wielder of Mysteries",
+        "Lion's Eye Diamond",
+        "Personal Tutor",
+        "Street Wraith",
+        "Thassa's Oracle"
+      ]
+    },
+    "40656215727625a622f6cbac9b4812ebdcb2d3474a197ab4748a0d91df64d522": {
+      "archetype": [
+        "Rakdos Reanimator"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Animate Dead",
+        "Archon of Cruelty",
+        "Atraxa, Grand Unifier",
+        "Cabal Therapy",
+        "Collective Brutality",
+        "Dark Ritual",
+        "Faithless Looting",
+        "Griselbrand",
+        "Magus of the Moon",
+        "Raph & Mikey, Troublemakers",
+        "Reanimate",
+        "Shallow Grave",
+        "Show and Tell",
+        "Stronghold Gambit",
+        "Unmask"
+      ]
+    },
+    "51297c7b2f4e2ce744fda28d846154ad8b96d2c00fecae123b30e0a833b9ceea": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Duress",
+        "Edge of Autumn",
+        "Lion's Eye Diamond",
+        "Long Goodbye",
+        "Street Wraith",
+        "Thassa's Oracle",
+        "Unearth"
+      ]
+    },
+    "59d4bd7aeafa96563f465008576acc1f85d48683d101966332022c9f426fe301": {
+      "archetype": [
+        "Rakdos Reanimator"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Animate Dead",
+        "Archon of Cruelty",
+        "Atraxa, Grand Unifier",
+        "Cabal Therapy",
+        "Dark Ritual",
+        "Faithless Looting",
+        "Griselbrand",
+        "Magus of the Moon",
+        "Raph & Mikey, Troublemakers",
+        "Reanimate",
+        "Shallow Grave",
+        "Show and Tell",
+        "Unmask"
+      ]
+    },
+    "70da44ee177ca902efecbf9bbbf3217cb46a34b87e4e679a8236729c54db3ddd": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Edge of Autumn",
+        "Jace, Wielder of Mysteries",
+        "Lion's Eye Diamond",
+        "Street Wraith",
+        "Thassa's Oracle"
+      ]
+    },
+    "79836e112a827eb1c2aea4721467c5d19be59bc84e9f4f69191bdf2d81fed7c8": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Edge of Autumn",
+        "Jace, Wielder of Mysteries",
+        "Lion's Eye Diamond",
+        "Personal Tutor",
+        "Street Wraith",
+        "Thassa's Oracle"
+      ]
+    },
+    "7ef157df39984984b8b204b22899688c65a50b6b57b3b5b27c101459bdc33903": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Duress",
+        "Edge of Autumn",
+        "Lion's Eye Diamond",
+        "Long Goodbye",
+        "Street Wraith",
+        "Thassa's Oracle",
+        "Unearth",
+        "Voice of Victory"
+      ]
+    },
+    "7fa99b76697f46fa1756e273eabb03be5b4fd558269df03b1c09f83ec1726a6b": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Edge of Autumn",
+        "Jace, Wielder of Mysteries",
+        "Lion's Eye Diamond",
+        "Street Wraith",
+        "Thassa's Oracle"
+      ]
+    },
+    "81c6379c06951592e202317fe54f84dc2d92c358cd6d85607a214b886ae0cf80": {
+      "archetype": [
+        "Rakdos Reanimator"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Animate Dead",
+        "Archon of Cruelty",
+        "Atraxa, Grand Unifier",
+        "Cabal Therapy",
+        "Collective Brutality",
+        "Dark Ritual",
+        "Faithless Looting",
+        "Griselbrand",
+        "Magus of the Moon",
+        "Raph & Mikey, Troublemakers",
+        "Reanimate",
+        "Shallow Grave",
+        "Show and Tell",
+        "Stronghold Gambit",
+        "Unmask"
+      ]
+    },
+    "8376575caecd56d5d4bc6f7b6ab674a5504cfd47a28b36b9ef73a8f91bb0437b": {
+      "archetype": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Ashiok, Dream Render",
+        "Harbinger of the Seas",
+        "Mystical Dispute",
+        "Stern Scolding"
+      ]
+    },
+    "8530c6ac8861ed61f6b046f6848bfbda7e393c2134007499428d2d1f9f9fb267": {
+      "archetype": [
+        "Rakdos Reanimator"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Animate Dead",
+        "Archon of Cruelty",
+        "Atraxa, Grand Unifier",
+        "Cabal Therapy",
+        "Collective Brutality",
+        "Dark Ritual",
+        "Faithless Looting",
+        "Griselbrand",
+        "Magus of the Moon",
+        "Raph & Mikey, Troublemakers",
+        "Reanimate",
+        "Shallow Grave",
+        "Show and Tell",
+        "Stronghold Gambit",
+        "Unmask"
+      ]
+    },
+    "8b58a16d22e2d30f89dbf2aae66e3bf45bcaa88c5786868c8352eea086fa6542": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Duress",
+        "Edge of Autumn",
+        "Jace, Wielder of Mysteries",
+        "Lion's Eye Diamond",
+        "Personal Tutor",
+        "Street Wraith",
+        "Thassa's Oracle",
+        "Voice of Victory"
+      ]
+    },
+    "95c2d4ceed0324f6b27c2994f743f2bef543918802fc48e18b7eaa842a07baf1": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Edge of Autumn",
+        "Lion's Eye Diamond",
+        "Long Goodbye",
+        "Street Wraith",
+        "Thassa's Oracle",
+        "Unearth",
+        "Voice of Victory"
+      ]
+    },
+    "99c8b4715de53b485282ec40170082cb2045c5b81f7a2559c4be52c10983b9c9": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Deep Analysis",
+        "Doomsday",
+        "Duress",
+        "Edge of Autumn",
+        "Jace, Wielder of Mysteries",
+        "Lion's Eye Diamond",
+        "Misdirection",
+        "Personal Tutor",
+        "Street Wraith",
+        "Thassa's Oracle",
+        "Voice of Victory"
+      ]
+    },
+    "a2fb77a07be99a09d064937a7de06c13704858d6c9429d224d715454ed26b28f": {
+      "archetype": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": []
+    },
+    "a5b5738085807997afdf16824378f5d7227b56ac3032a8b46dfa44fe2c87304e": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Duress",
+        "Edge of Autumn",
+        "Jace, Wielder of Mysteries",
+        "Lion's Eye Diamond",
+        "Personal Tutor",
+        "Street Wraith",
+        "Thassa's Oracle",
+        "Unearth",
+        "Voice of Victory"
+      ]
+    },
+    "a7be3c7b437d619fcbc35e144018476ed6f59aa0836f9faf6f1f4ab1d129a651": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Edge of Autumn",
+        "Lion's Eye Diamond",
+        "Street Wraith",
+        "Thassa's Oracle",
+        "Unearth",
+        "Voice of Victory"
+      ]
+    },
+    "aa6533f66a0d82d8dd4c88b44493a76145105a218b582ff3a6c4f989564ac9fb": {
+      "archetype": [
+        "Rakdos Reanimator"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Animate Dead",
+        "Archon of Cruelty",
+        "Atraxa, Grand Unifier",
+        "Cabal Therapy",
+        "Collective Brutality",
+        "Dark Ritual",
+        "Faithless Looting",
+        "Griselbrand",
+        "Magus of the Moon",
+        "Raph & Mikey, Troublemakers",
+        "Reanimate",
+        "Shallow Grave",
+        "Show and Tell",
+        "Stronghold Gambit",
+        "Unmask"
+      ]
+    },
+    "b130c6711e3bd0988cb72131d06e452fff371b602cceae38c36773b70d436d74": {
+      "archetype": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 1,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Ashiok, Dream Render",
+        "Mystical Dispute",
+        "Stern Scolding"
+      ]
+    },
+    "b39e271ac7ae00d1e4e8c896096d9dc1b3ed41c438aace83230de52e45278f9c": {
+      "archetype": [
+        "Rakdos Reanimator"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 2
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Animate Dead",
+        "Archon of Cruelty",
+        "Atraxa, Grand Unifier",
+        "Cabal Therapy",
+        "Collective Brutality",
+        "Dark Ritual",
+        "Faithless Looting",
+        "Griselbrand",
+        "Magus of the Moon",
+        "Raph & Mikey, Troublemakers",
+        "Reanimate",
+        "Shallow Grave",
+        "Show and Tell",
+        "Stronghold Gambit",
+        "Unmask"
+      ]
+    },
+    "c99e2ef63e1ca12cb62cea6976c3b172867368969276d374daea9d3681079544": {
+      "archetype": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Duress",
+        "Harbinger of the Seas",
+        "Sphere of Annihilation"
+      ]
+    },
+    "dac151a60ecfe8c50eff52bd207bfa27c5acccadabe0afc1409364c6e69b4be4": {
+      "archetype": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": []
+    },
+    "e143f2905c12bb016a9db5f98bed339311ed4b07980a96298b9a99a118765a03": {
+      "archetype": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 4,
+        "sideboard": 0
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Bojuka Bog",
+        "Opposition Agent",
+        "Otawara, Soaring City"
+      ]
+    },
+    "ed877505ae6291cd2cb4cb739a6370103c386882b9b6edf0cefe73d3a1883af3": {
+      "archetype": [
+        "Rakdos Reanimator"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Animate Dead",
+        "Archon of Cruelty",
+        "Atraxa, Grand Unifier",
+        "Cabal Therapy",
+        "Collective Brutality",
+        "Dark Ritual",
+        "Faithless Looting",
+        "Griselbrand",
+        "Magus of the Moon",
+        "Raph & Mikey, Troublemakers",
+        "Reanimate",
+        "Shallow Grave",
+        "Show and Tell",
+        "Stronghold Gambit",
+        "Unmask"
+      ]
+    },
+    "ef6702dcc7f09b591de24b06c7e5e26be1efa11648d4142f87cccbeb589ff792": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Deep Analysis",
+        "Doomsday",
+        "Duress",
+        "Edge of Autumn",
+        "Jace, Wielder of Mysteries",
+        "Lion's Eye Diamond",
+        "Personal Tutor",
+        "Street Wraith",
+        "Thassa's Oracle",
+        "Voice of Victory"
+      ]
+    },
+    "f3ccef2b3350b196bf8cff7484dfe6549b5392b090d94072fa457e7cffd6d000": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Doomsday",
+        "Edge of Autumn",
+        "Jace, Wielder of Mysteries",
+        "Lion's Eye Diamond",
+        "Street Wraith",
+        "Thassa's Oracle",
+        "Voice of Victory"
+      ]
+    },
+    "f9cabdafb89e70134835c0809415b20fc6bb8f3df45b58a42bf0643787270cad": {
+      "archetype": [
+        "Doomsday"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": [
+        "Ashiok, Dream Render",
+        "Cavern of Souls",
+        "Consider",
+        "Dark Ritual",
+        "Deep Analysis",
+        "Doomsday",
+        "Edge of Autumn",
+        "Jace, Wielder of Mysteries",
+        "Lion's Eye Diamond",
+        "Quantum Riddler",
+        "Street Wraith",
+        "Thassa's Oracle"
+      ]
+    }
+  },
+  "clauses": [
+    {
+      "ability_kind": "additional_or_alternative_cost_permission",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "As an additional cost to cast this spell, discard a card or pay 3 life.",
+      "paragraph_id": "817ed490c301a35c7353bc5785b1b1c6048d9c87e19a09f7ea1c9d9ca7d43dde",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "combat-life-damage-and-counters",
+        "continuous-replacement-and-prohibition",
+        "costs-permissions-and-mana",
+        "definitions-and-characteristics",
+        "zones-library-and-decisions"
+      ]
+    },
+    {
+      "ability_kind": "spell_resolution_instruction",
+      "exception_review": null,
+      "face": 0,
+      "oracle_text": "Destroy target creature or planeswalker.",
+      "paragraph_id": "2c7b26f4124a864779aae83d4ac3ba28e01ccd382eb3e39fe3d4ed6716c69c97",
+      "quoted_nested_effects": [],
+      "review_status": "reviewed_inventory_not_qualification",
+      "reviewed_families": [
+        "definitions-and-characteristics",
+        "zones-library-and-decisions"
+      ]
+    }
+  ],
+  "compiled_catalogues_sha256": {
+    "base": "97a1129467b5859bffa6dfafcd05c3931eb25933d80188d404e4845f68590cad",
+    "with_bitter_triumph": "d613d44460569f8fc8bec45649d4c9678c04bba1cce787079d41ba14399e468c"
+  },
+  "compiled_names_missing_from_source_scanner": [
+    "Rough",
+    "Tumble",
+    "Veil of Summer"
+  ],
+  "copies_by_zone": {
+    "main": 8,
+    "sideboard": 38
+  },
+  "definition_complete_variants": {
+    "base": 198,
+    "with_bitter_triumph": 200
+  },
+  "face": {
+    "cmc": 2.0,
+    "color_identity": [
+      "B"
+    ],
+    "colors": [
+      "B"
+    ],
+    "keywords": [],
+    "layout": "normal",
+    "mana_cost": "{1}{B}",
+    "name": "Bitter Triumph",
+    "oracle_text": "As an additional cost to cast this spell, discard a card or pay 3 life.\nDestroy target creature or planeswalker.",
+    "type_line": "Instant"
+  },
+  "frozen_variants": 1595,
+  "identity": "776341cb-d2ec-423f-9250-92dc8bd8d503",
+  "inputs_sha256": {
+    "crates/mtg-cards/src/bilbo_family.rs": "7d7f3f30abb6edc44efdebce33d626626b2943ab75765d513ce6a6d8598d7ce9",
+    "crates/mtg-cards/src/brazen_borrower_family.rs": "43502a6311afa6cdbb8bb1dc50b4e0bd104453485db420648552d0eaac6bf6e5",
+    "crates/mtg-cards/src/cantrip_family.rs": "f25a5a151c79bf512a1265dc7bdfd0c3e8b313b1ca33d86fa9efe0bd5fad1f4c",
+    "crates/mtg-cards/src/chandra_family.rs": "b3443bcf3847a30a28252fed800d22bce3b5aba2d9edb4628168702758f89fe8",
+    "crates/mtg-cards/src/combat_family.rs": "ce105966a7c111df507fbe416a5ddb4ba3b5b2ad87a79ee853795d905648faca",
+    "crates/mtg-cards/src/damage_family.rs": "a01c25997d0f7f33f91046591e08186aada58810607b53b315d1301fc8592c3a",
+    "crates/mtg-cards/src/dauthi.rs": "f65ae55e9daf737bc9b8b5422df87297c35f495af72933a854ec20d5f9d7fa6e",
+    "crates/mtg-cards/src/delver_family.rs": "f3284d147209af50523dd0211c5748fcac5fb77b4b9a99b73081b453b3217361",
+    "crates/mtg-cards/src/devour.rs": "79b52b5f709445c95c58cb6c8cfb59616138cebfd04f0dc8ba092e1c806b60a8",
+    "crates/mtg-cards/src/engineered_explosives_family.rs": "40271b8d7936f2eb90a7a1cba3063a159b73463bdaf6f26f3877c3b90eb0972e",
+    "crates/mtg-cards/src/ethereal_forager_family.rs": "255c29c22bcbbbdb2a1699be332f6d32752a2d3a7d055e857daff025ec01dcdd",
+    "crates/mtg-cards/src/graveyard_lands_family.rs": "43cc77fef44630a827de0d75db6e6c24e544c7ccc3b9b7b4c3c868689a7a3027",
+    "crates/mtg-cards/src/gust.rs": "8ec7e44eac501d221a84987b14dec38b70d1ee3a762fe957f088c7d0e28bd0ec",
+    "crates/mtg-cards/src/interaction_family.rs": "175909c54cf0dabf1f9892d934857f607baea85401bd39312d00e716ef6af09f",
+    "crates/mtg-cards/src/kaito_family.rs": "4be6a3c550d286514373d63fc6f4f3f6eec3beee3fc628ecb4cb33ca5955490e",
+    "crates/mtg-cards/src/lib.rs": "e81dab7a6ffb2235644c04d2e2c8554ba31f1a0350992f2556c8d2939fbae5bd",
+    "crates/mtg-cards/src/mill_watchers.rs": "2bcbfa262120df542f3147bc20aad476419648140f3b1f9ce04238363b72a234",
+    "crates/mtg-cards/src/soul_guide_lantern_family.rs": "2b2d73985025feb001a50443ba8d3af14506cf87cee5538f80c5a1e1769a2c48",
+    "crates/mtg-cards/src/spells_tokens_family.rs": "d7a0c300dc2304848228c838bd1b8719108c070288fae7c692115c4220ec280f",
+    "crates/mtg-cards/src/tamiyo_family.rs": "861a1b02c07519be75ac56164799cd565d9a94e134e5d9717285abbb6a254e5f",
+    "data/card-matrix.json": "931ac221c271346c716d2b3dca30941e58a0cc63d3e9ce372561c89615997d78",
+    "data/card-mechanic-reviews.json": "665ce1729a11533be5894afc52684442cd2d971958bb0dbebd150cb659168c23",
+    "data/oracle/bulk-catalog.json": "786ae95c0491fc5f7ca4fbe1bef71e4c94419bdd0c1504e70d5c1344dc6bef32",
+    "data/oracle/oracle-cards-20261114220204.jsonl.gz": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "data/reference-engines.json": "cbdd51bf5d521047d3e797ac4f4af2fb3dd76404c1e181e9d60593481c01fbb9",
+    "data/rules/MagicCompRules-20261106.txt": "524f5195a1e5f54bb13c735edf399ac717a4458e2713f398d1a3e6877186b829",
+    "data/selected-pool/frozen/admission.json": "056efdecf57ca03e52dfefb4100c77df070197c1ffe5d8540df2a7646c74b19b",
+    "data/selected-pool/frozen/pool.json": "1518509729c55dcf65edba97e3452e55fbb26f9305b3bf1642ac38888907bf13",
+    "docs/GRILL_2026_11_14_rust_mtg/legacy-scope/provisional-card-names.txt": "4598b6dddaaef569171064c81b7fb5174bd98d89e04d25bb0871a5d881d5b138",
+    "docs/coverage/c03/backlog.json": "5744a1a79518405009b376b1c7484c9666f768a94f7312bf6f0ded27493eb89b",
+    "fixtures/bitter-triumph/windows.json": "a0b50ad77037e76fc4db7c8fa588648b00dbc8785f36a23aab7d7603e923414c",
+    "tickets/parallel-implementation/selected/card-776341cb-d2ec-423f-9250-92dc8bd8d503.md": "c5d2cdf04030ff19121cc959404dc004aea423654c3c243287e863397195feca"
+  },
+  "literal_source_scanner": {
+    "after": 179,
+    "before": 178,
+    "membership_sha256": "2388faa87f703264226bb73aec61540216055cdaf174f6c33be5f73ea4aca380"
+  },
+  "oracle_source_binding": {
+    "file_sha256": "1fa0d3e98e6b43c6de68c05cbc440a95a64b0ea7b36373b167c8793a97f85c00",
+    "object_sha256": "58290c8de9e28acf19d4fa913253bf37e21b0a5f1c6b73627100a75e0f9f0dd0",
+    "path": "data/oracle/oracle-cards-20261114220204.jsonl.gz",
+    "uri": "https://api.scryfall.com/cards/cfe118f0-f727-41a6-aaaf-9638fe1dad49"
+  },
+  "owner_ticket": "tickets/parallel-implementation/selected/card-776341cb-d2ec-423f-9250-92dc8bd8d503.md",
+  "qualification_granted": false,
+  "rules_paragraphs_sha256": {
+    "115.1a": "df411e629794d1c56c50f0bdf2cb6838844513f818e0ea444e1122a2568c4a9a",
+    "117.1a": "b73e2f586678e67a16702af4db195e7ad1dd4360a0f5663a660cbd6ac1ddc1c4",
+    "118.3": "e605b30bef23a9941eca834824c1deb5b940d75b1879d1349e785c2b91234e7a",
+    "118.3b": "feebbe29b4fbb1b62e5189d5485c878fb03122c2732e48c769b93e4d48a19f3a",
+    "118.8": "fd3bf6c49ac250b7eeba93f7fc4c909b0dbadcc56b8a1cde06738df08613f946",
+    "118.8a": "9bcb8839b72168c46238dc07bc4d24489c0b67c40ad6950c6a3f086ea9c169ae",
+    "118.8d": "92bdf8da92dd9749f56a9d2d6113cce244c2c9aa4dbcc5a75f5b75e963b29efa",
+    "118.9d": "cbd13ff75327a7c370c093c9852532b3c93e22626ffa9b1a07fc1701b8d12647",
+    "202.3": "022c6c08fa56cc251e7993edbccd91343ae1db9f446e375fac785f3e201947c3",
+    "400.7": "cecd4e29bd49598e6b268456385ca119beff77fc43dac8121de5fcdeb5024e98",
+    "601.2a": "794572517487b69d9a61c04e331719c8dab511b88efbcc763585786a4535aa6b",
+    "601.2b": "b29d06932bab059464552b9ff28166320206bd0def60de3639b155e1798308b2",
+    "601.2c": "2e68e453a443fd2bc4ac361f48a844d572a04ff0f7113b5c11220293e848bec4",
+    "601.2f": "0e5bab9baa20723de7bca986f8aad67092fb5cb90121850d21971bc7c6ec7df8",
+    "601.2g": "2e1360bd5e7e13b76ca1eb35e53e1958252a84074b0d270c0d7c697834e5c24e",
+    "601.2h": "2e288961acdbc8a8f9b787d9b9b45585aa0d0abec6c496033750f078cf76727f",
+    "608.2b": "86d54f6f6f03d52decaea9892ce74f682fcfa43a93e612930b3a2564a3c4c542",
+    "613.1d": "a35adc2c8389013ba540687337d2dacf287d5328957c3951a39964c09cb7bf03",
+    "614.6": "75c176bf99c671a8a80bea37c2515e057ac786c7fa0dc72781cda5b908922149",
+    "701.19a": "2869c703bb437ed91d03fb2e2d16f6c2e590bd4f3c2d0fd8753a42096f9f3bb4",
+    "701.8a": "8b1e29d305c15856a6bacedfe2ea33dcaa949fddad656aee3ab38a16131d7b0f",
+    "701.8c": "55e13d2c518ef47679dfc17c55bffaca3aed23e718b2bdcf42d936f5d1f3a7f1",
+    "701.9a": "153d9397b0a136ac57f61150856cc33570d2e57942b73b847583946900671f8c",
+    "702.11d": "45f504c34a509e85f4c71633d826180717788766bf0188ef2694a6436baef983",
+    "702.12b": "3c72b30ca93aaaeda1592032e9e16fdae6d266f09237da5c8d9593311e48243c",
+    "704.5a": "c7194366d1f4f3ea1c396cd4d1699458364938d44a56dcee8600fa009fde87cf",
+    "707.10": "960c6d6e54af22cf24c8b9d5bb0f00811c76589d3a6ef828d015fe31ccc42c14"
+  },
+  "selected_definitions": {
+    "base": 135,
+    "with_bitter_triumph": 136
+  },
+  "selected_identities": 745,
+  "source_commit": "77e195d1e73a1ea674a2195b451b72a08de07036",
+  "turn_definitions": {
+    "base": 181,
+    "with_bitter_triumph": 182
+  },
+  "variant_counts_by_missing_identities": {
+    "base": {
+      "0": 198,
+      "1": 15,
+      "2": 6,
+      "3": 75,
+      "4": 43,
+      "5": 20,
+      "6": 12,
+      "7": 17,
+      "8": 57,
+      "9": 73,
+      "10": 107,
+      "11": 97,
+      "12": 94,
+      "13": 76,
+      "14": 62,
+      "15": 52,
+      "16": 57,
+      "17": 45,
+      "18": 36,
+      "19": 27,
+      "20": 38,
+      "21": 24,
+      "22": 66,
+      "23": 97,
+      "24": 90,
+      "25": 70,
+      "26": 27,
+      "27": 12,
+      "31": 1,
+      "56": 1
+    },
+    "with_bitter_triumph": {
+      "0": 200,
+      "1": 14,
+      "2": 5,
+      "3": 79,
+      "4": 40,
+      "5": 19,
+      "6": 12,
+      "7": 17,
+      "8": 57,
+      "9": 75,
+      "10": 109,
+      "11": 97,
+      "12": 93,
+      "13": 78,
+      "14": 58,
+      "15": 58,
+      "16": 51,
+      "17": 44,
+      "18": 36,
+      "19": 27,
+      "20": 38,
+      "21": 24,
+      "22": 66,
+      "23": 97,
+      "24": 90,
+      "25": 70,
+      "26": 27,
+      "27": 12,
+      "31": 1,
+      "56": 1
+    }
+  },
+  "variants_completed_by_bitter_triumph": {
+    "a2fb77a07be99a09d064937a7de06c13704858d6c9429d224d715454ed26b28f": {
+      "archetype": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": []
+    },
+    "dac151a60ecfe8c50eff52bd207bfa27c5acccadabe0afc1409364c6e69b4be4": {
+      "archetype": [
+        "Dimir Tempo"
+      ],
+      "copies": {
+        "main": 0,
+        "sideboard": 1
+      },
+      "play_accepted": false,
+      "remaining_definition_names": []
+    }
+  }
+}
