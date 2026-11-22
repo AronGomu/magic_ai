@@ -1,0 +1,9 @@
+{
+  "land": "Dryad Arbor",
+  "second_land": "Forest",
+  "fetch": "Misty Rainforest",
+  "library": ["Dryad Arbor", "Forest", "Mountain"],
+  "attacker": "Dragon's Rage Channeler",
+  "setters": ["Blood Moon", "Harbinger of the Seas"],
+  "removal": ["Lightning Bolt", "Disenchant"]
+}

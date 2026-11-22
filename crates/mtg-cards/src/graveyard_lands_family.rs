@@ -357,6 +357,22 @@ pub(super) fn family() -> &'static crate::registration::DefinitionFamily {
         }
 
         use mtg_core::game::BasicLandType::*;
+        let arbor = "Dryad Arbor";
+        defs.insert(
+            arbor.into(),
+            Definition::CreatureLand {
+                types: [Forest].into(),
+                stats: Stats::Fixed {
+                    power: 1,
+                    toughness: 1,
+                },
+            },
+        );
+        defs.set_creature_subtypes(arbor, ["Dryad".into()])
+            .expect("Dryad Arbor is a creature land");
+        defs.set_color_indicator(arbor, [Color::Green].into())
+            .expect("Dryad Arbor has a green color indicator");
+
         for (name, types) in [
             ("Tundra", [Plains, Island]),
             ("Underground Sea", [Island, Swamp]),

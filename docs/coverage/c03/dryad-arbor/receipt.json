@@ -1,0 +1,252 @@
+{
+  "base": "dcc083ca2eb9b8a0380c389406aab8886632aa10",
+  "coverage_guards": {
+    "coverage": {
+      "command": "env PYTHONPATH=/home/aron/.t3/worktrees/Magic_AI/t3-02bf1760-c30313415bbe9cac/tools python3 -m unittest test_coverage_index test_coverage_reconcile test_c03_backlog test_selected_pool_freeze",
+      "exit": 0,
+      "log": "guards/coverage.log",
+      "sha256": "c33e6f93cafdaa1abcd9a92c3b2466afb21ce04e2e37c90d269ff8e2cfa9da77"
+    },
+    "frozen-pool": {
+      "command": "python3 tools/freeze_selected_pool.py --verify data/selected-pool/frozen",
+      "exit": 0,
+      "log": "guards/frozen-pool.log",
+      "sha256": "bdc8cd9729634c8da227111217797615486d5b283bbf364115396f9b884b20d7"
+    },
+    "generated-c03": {
+      "command": "python3 tools/generate_c03_backlog.py --verify",
+      "exit": 0,
+      "log": "guards/generated-c03.log",
+      "sha256": "9a34e4f2ece79c2c6a8fe4970351347b55f08998541645baf53afee2b3753367"
+    },
+    "historical-coverage": {
+      "command": "python3 tools/verify_coverage_reconcile.py --mode historical",
+      "exit": 0,
+      "log": "guards/historical-coverage.log",
+      "sha256": "6aefc63ed127804265f4444669ff14ccc35f6e932d7b0cfa1207b4414165ecdb"
+    },
+    "preserved-files": {
+      "command": "git diff --exit-code dcc083ca -- data docs/coverage/c03/backlog.json docs/coverage/c03/REPORT.md tickets/parallel-implementation",
+      "exit": 0,
+      "log": "guards/preserved-files.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "coverage_result": {
+    "generated_c03_files": 846,
+    "historical_sources": 94,
+    "unit_tests": 35
+  },
+  "files_sha256": {
+    "comparison.json": "8edaf388ac48401af31b687a8af9797a0ca96faf0f339ced979301328157b483",
+    "identity-a01.json": "0d70bd9fdd8a445c7861c2e766a65d58d2ee5e88ad715e3283ab6cc48bd85070",
+    "raw.tar.gz": "c170cdcbcd69f8732ac5b555c8834430e79dfd9450cfc147d8a9c2dd23a03332",
+    "replays.json": "c0e9d70321b4a401da02e2b85f8edac235a1f94f1ab3cafefc47627f21538463"
+  },
+  "final_validation_harness_commit": "fb6aaef00ef5bf64975a1ab9cc50c9816f153920",
+  "guard_rerun_project": {
+    "commit": "8dcdcebf549ec19d92777f5d569d781b7b63bd3b",
+    "tree": "02aa0d6e3e5f23c774f5e3ff2f135461cd218319"
+  },
+  "isolation": {
+    "desktop": "headless diagnostic reader and in-memory egui form tests using application-local AccessKit input",
+    "display": "host display/session variables unset, no test windows",
+    "history_input_paths": [
+      "/home/aron/Projects/Magic_AI/artifacts",
+      "/home/aron/Projects/Magic_AI/.tmp"
+    ],
+    "host_workspace_focus_or_input_used": false,
+    "lock": [
+      "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+      "Queued:2026-11-22T16:29:58Z",
+      "Acquired:2026-11-22T16:32:53Z",
+      "Released:2026-11-22T16:39:03Z"
+    ],
+    "native": "private pinned archives, Maven caches, and headless JVMs"
+  },
+  "native": {
+    "forge": {
+      "authored_passed": 6,
+      "commit": "045c51d48cbc5cff27daa98cb9f06e5733d49074",
+      "lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T16:29:59Z",
+        "Acquired:2026-11-22T16:39:03Z",
+        "Released:2026-11-22T16:39:41Z"
+      ],
+      "log": "forge/adapter.log",
+      "log_sha256": "2356fc139c555c162599fc43f8b2f1776a2e94a8d7c0e2d877205bb854b0dedd",
+      "matched_rust": 6,
+      "original_passed": 5,
+      "reference_pin": "75a77f431f84c32dda05c43a44980acbaef872f0",
+      "selectors": "MagicAiDryadArborTest,GameSimulationTest#testManifest3+testBludgeonBrawlFortificationDryad+testTeysaKarlovGitrogMonster+testTeysaKarlovGitrogMonsterGitrogDies+testTeysaKarlovGitrogMonsterTeysaDies",
+      "source_archive_sha256": "2d21cb9e3412eba8968a0cdf1ae3f6e3a14671a64303543bbe1888c303fcdc78",
+      "tree": "cbf3f59e246c805617b82e8bba2219885ee85009"
+    },
+    "xmage": {
+      "authored_passed": 6,
+      "commit": "fb6aaef00ef5bf64975a1ab9cc50c9816f153920",
+      "lock": [
+        "/home/aron/Projects/Magic_AI/.git/magic-ai-serial-build.lock",
+        "Queued:2026-11-22T16:41:28Z",
+        "Acquired:2026-11-22T16:49:33Z",
+        "Released:2026-11-22T16:51:04Z"
+      ],
+      "log": "xmage-final/adapter.log",
+      "log_sha256": "565d1ae933bd36b6cf506b501c5c807dcfa1a8cff5bdfc28ba95f81c2309ce9a",
+      "matched_rust": 6,
+      "original_passed": 9,
+      "reference_pin": "688ee53a9a2dc4646bf0588cd900f2ab91ca45e8",
+      "selectors": "MagicAiDryadArborTest,CastFromLibraryTest#testVizierOfTheMenagerieWithDryadArbor,BecomesCreatureAttachedTest,BecomesCreatureEffectTest,MuldrothaTheGravetideTest#test_DryadArbor_PlayedAsLand+test_DryadArbor_CantBePlayedAsCreature,TheGitrogMonsterTest#controlChange",
+      "source_archive_sha256": "f0b5b20347efafac1d92ead3274e32fd0d72c0d12f4b4675f5a103887379e53d",
+      "tree": "2bc32571e34e3372539ab3412216036ddc961165"
+    }
+  },
+  "production_deck_admission_granted": false,
+  "replay": {
+    "byte_identical_repeat": true,
+    "desktop_inspection_frames": 6,
+    "desktop_player_frames": 36,
+    "recordings": 6,
+    "runner_checkpoints": 346
+  },
+  "retained_attempts": {
+    "draft-rust.log": "Draft test used unavailable recording accessor and action variant",
+    "draft-rust2.log": "Draft test still used an incorrect resolution action variant",
+    "draft-rust3.log": "Draft search inferred card IDs from an optional seen-field",
+    "draft-rust4.log": "Draft fetch replay had too many filler cards to finish in the test budget",
+    "forge-draft/adapter.log": "Draft adapter imported DelayedReveal from the wrong package",
+    "forge-next/projections": "First layering setup omitted the initial controller untap",
+    "initial-rust.log": "Initial family registration test",
+    "rust/coverage.log": "Isolated checkout lacked relative historical artifact and reference paths",
+    "xmage-draft/adapter.log": "Draft adapter used syntax and file APIs newer than Java 8",
+    "xmage/adapter.log": "The native fetch made one choice and left a second scripted decline unused"
+  },
+  "rust": {
+    "binaries": {
+      "command": "cargo build --offline --locked -p mtg-runner -p mtg-desktop --bins",
+      "exit": 0,
+      "log": "rust/binaries.log",
+      "sha256": "5b6cf402d78c919cbb2e1994e2da190939c19b74af70ef1376727a913e62a861"
+    },
+    "cards-policy-replay": {
+      "command": "cargo test --offline --locked -p mtg-cards -p mtg-policy -p mtg-replay --tests",
+      "exit": 0,
+      "log": "rust/cards-policy-replay.log",
+      "rust_tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 273
+      },
+      "sha256": "bae7a29125d5067db6f158b524f36f29802f0c32e0d2d118046d274556f8e178"
+    },
+    "catalogue-base": {
+      "command": "catalogue /var/tmp/magic-ai-dryad.ZLKaWY/arbor-rust.8EQSqE/base/target /var/tmp/magic-ai-dryad.ZLKaWY/rust/base-catalogue.txt",
+      "exit": 0,
+      "log": "rust/catalogue-base.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalogue-base-build": {
+      "command": "env CARGO_TARGET_DIR=/var/tmp/magic-ai-dryad.ZLKaWY/arbor-rust.8EQSqE/base/target cargo build --offline --locked --manifest-path /var/tmp/magic-ai-dryad.ZLKaWY/arbor-rust.8EQSqE/base/Cargo.toml -p mtg-cards",
+      "exit": 0,
+      "log": "rust/catalogue-base-build.log",
+      "sha256": "77bcc540f6e5420889fc191c3d6f34cdfe40f99a2341ad2c6f090cef1ac0a43f"
+    },
+    "catalogue-current": {
+      "command": "catalogue /home/aron/Projects/Magic_AI/target /var/tmp/magic-ai-dryad.ZLKaWY/rust/current-catalogue.txt",
+      "exit": 0,
+      "log": "rust/catalogue-current.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalogue-current-build": {
+      "command": "cargo build --offline --locked -p mtg-cards",
+      "exit": 0,
+      "log": "rust/catalogue-current-build.log",
+      "sha256": "2634d6bec047c4b96747f1a3f5477692a2fcb9c070b23938b5095ce219b2e697"
+    },
+    "clippy": {
+      "command": "cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings",
+      "exit": 0,
+      "log": "rust/clippy.log",
+      "sha256": "9275ba6e8c72adf54808cb51b1fa83f923735a7439ecaad87e73c9f382730b6a"
+    },
+    "desktop": {
+      "command": "cargo test --offline --locked -p mtg-desktop --features gui-tests --test decision_forms --test replay",
+      "exit": 0,
+      "log": "rust/desktop.log",
+      "rust_tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 66
+      },
+      "sha256": "85a3742a0afed1f4228ff88fad1e3cb7188af915f179d39b51c784d3739c8040"
+    },
+    "focused": {
+      "command": "focused /var/tmp/magic-ai-dryad.ZLKaWY/rust",
+      "exit": 0,
+      "log": "rust/focused.log",
+      "rust_tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      "sha256": "6a11a240e26ed2dbc78c55b9096cc722ef29bd040c1cf95ecc710d762a17551f"
+    },
+    "format": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0,
+      "log": "rust/format.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "historical-replays": {
+      "command": "cargo test --offline --locked -p mtg-runner --test bowmasters --test devour --test gust --test mill_watchers --test pashalik --test radiation --test supplier",
+      "exit": 0,
+      "log": "rust/historical-replays.log",
+      "rust_tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 27
+      },
+      "sha256": "13901ac1cf742915bd757d289c37d895a18966a74cbfc6872147580635668865"
+    },
+    "identity": {
+      "command": "python3 tools/dryad-arbor/audit.py identity /var/tmp/magic-ai-dryad.ZLKaWY/rust/base-catalogue.txt /var/tmp/magic-ai-dryad.ZLKaWY/rust/current-catalogue.txt /var/tmp/magic-ai-dryad.ZLKaWY/rust/identity-a01.json",
+      "exit": 0,
+      "log": "rust/identity.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "libraries": {
+      "command": "cargo test --offline --locked --workspace --lib",
+      "exit": 0,
+      "log": "rust/libraries.log",
+      "rust_tests": {
+        "failed": 0,
+        "ignored": 8,
+        "passed": 705
+      },
+      "sha256": "096628568edeec1d7c4c234ed9989347cdfb910eaf02d9b26a1f3e277b83a10f"
+    },
+    "repeat": {
+      "command": "focused /var/tmp/magic-ai-dryad.ZLKaWY/rust/repeat",
+      "exit": 0,
+      "log": "rust/repeat.log",
+      "rust_tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      "sha256": "a97cd07905d41eecc0b2ff1b3ddd4d15f47d8623c0553c9706926228b59ea168"
+    },
+    "replays": {
+      "command": "python3 tools/dryad-arbor/audit.py replays /var/tmp/magic-ai-dryad.ZLKaWY/rust /home/aron/Projects/Magic_AI/target/debug /var/tmp/magic-ai-dryad.ZLKaWY/rust/replays.json",
+      "exit": 0,
+      "log": "rust/replays.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "rust_project": {
+    "commit": "045c51d48cbc5cff27daa98cb9f06e5733d49074",
+    "tree": "cbf3f59e246c805617b82e8bba2219885ee85009"
+  },
+  "whole_card_qualified": false
+}

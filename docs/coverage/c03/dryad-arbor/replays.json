@@ -1,0 +1,83 @@
+{
+  "desktop_inspection_frames": 6,
+  "desktop_player_frames": 36,
+  "recordings": {
+    "fetch-One-human-play.json": {
+      "checkpoints": 69,
+      "content_hash": "83db69aa3a172eeb46688f169f10f87ac39b9ae42dd9cf186d31d73ed63a7fef",
+      "desktop_frame_indices": [
+        0,
+        34,
+        68
+      ],
+      "engine_source_hash": "db1ed47d7b2908740e0a1c87bca76d503557f98caa20c2cfbf8777c3d49a6a88",
+      "sha256": "46caf8cfb5172088ad9012bf982731bbc72cc71514b25147d6bf47b8fbca42a3"
+    },
+    "fetch-Two-human-play.json": {
+      "checkpoints": 69,
+      "content_hash": "83db69aa3a172eeb46688f169f10f87ac39b9ae42dd9cf186d31d73ed63a7fef",
+      "desktop_frame_indices": [
+        0,
+        34,
+        68
+      ],
+      "engine_source_hash": "db1ed47d7b2908740e0a1c87bca76d503557f98caa20c2cfbf8777c3d49a6a88",
+      "sha256": "6f8cad2304724e5201974416e9c2a2d7d21579dd51799246a32c90ba6e017a46"
+    },
+    "layers-One-human-play.json": {
+      "checkpoints": 52,
+      "content_hash": "83db69aa3a172eeb46688f169f10f87ac39b9ae42dd9cf186d31d73ed63a7fef",
+      "desktop_frame_indices": [
+        0,
+        26,
+        51
+      ],
+      "engine_source_hash": "db1ed47d7b2908740e0a1c87bca76d503557f98caa20c2cfbf8777c3d49a6a88",
+      "sha256": "465567daa8b6a09bd187045fe18bb940ed7c8d2d55801f0d749cdb25654a7472"
+    },
+    "layers-Two-human-play.json": {
+      "checkpoints": 52,
+      "content_hash": "83db69aa3a172eeb46688f169f10f87ac39b9ae42dd9cf186d31d73ed63a7fef",
+      "desktop_frame_indices": [
+        0,
+        26,
+        51
+      ],
+      "engine_source_hash": "db1ed47d7b2908740e0a1c87bca76d503557f98caa20c2cfbf8777c3d49a6a88",
+      "sha256": "74adf54691fc1729dabb1b64bb9917abeb6e79202869767b6fdfd687efde6e2e"
+    },
+    "play-One-human-play.json": {
+      "checkpoints": 52,
+      "content_hash": "83db69aa3a172eeb46688f169f10f87ac39b9ae42dd9cf186d31d73ed63a7fef",
+      "desktop_frame_indices": [
+        0,
+        26,
+        51
+      ],
+      "engine_source_hash": "db1ed47d7b2908740e0a1c87bca76d503557f98caa20c2cfbf8777c3d49a6a88",
+      "sha256": "053f3eba72939b880b11cdc67d6e38f3a8b492afe516d883bd0e2aa4e7a9b4dc"
+    },
+    "play-Two-human-play.json": {
+      "checkpoints": 52,
+      "content_hash": "83db69aa3a172eeb46688f169f10f87ac39b9ae42dd9cf186d31d73ed63a7fef",
+      "desktop_frame_indices": [
+        0,
+        26,
+        51
+      ],
+      "engine_source_hash": "db1ed47d7b2908740e0a1c87bca76d503557f98caa20c2cfbf8777c3d49a6a88",
+      "sha256": "fcf0c5fe119c7b3e22f8572d5f45740a118d275e1394254e4feadfd9d0f85476"
+    }
+  },
+  "runner_checkpoints": 346,
+  "tampered_payloads_rejected_by_both_readers": {
+    "wrong-mana": {
+      "mtg-desktop": 1,
+      "mtg-runner": 1
+    },
+    "wrong-second-seat-observation": {
+      "mtg-desktop": 1,
+      "mtg-runner": 1
+    }
+  }
+}

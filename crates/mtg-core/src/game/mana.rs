@@ -55,9 +55,9 @@ impl Definition {
             | Self::ModalLandFace { mana, .. }
             | Self::ActivatedLand { mana, .. }
             | Self::UtilityLand { mana, .. } => vec![*mana],
-            Self::TypedLand { types, .. } | Self::TriggeredLand { types, .. } => {
-                types.iter().map(|t| t.mana()).collect()
-            }
+            Self::TypedLand { types, .. }
+            | Self::CreatureLand { types, .. }
+            | Self::TriggeredLand { types, .. } => types.iter().map(|t| t.mana()).collect(),
             _ => return None,
         };
         Some(ManaAbility {
@@ -79,7 +79,9 @@ fn current_ability(
     let has_printed = value.abilities.contains("printed");
     let printed_mana_is_intrinsic = matches!(
         definition,
-        Definition::TypedLand { .. } | Definition::TriggeredLand { .. }
+        Definition::TypedLand { .. }
+            | Definition::CreatureLand { .. }
+            | Definition::TriggeredLand { .. }
     ) || matches!(definition, Definition::BasicLand { mana }
         if BasicLandType::ALL.iter().any(|t| t.mana() == *mana)
     );

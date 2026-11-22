@@ -34,6 +34,8 @@ mod dark_matter_manipulator;
 mod daze_windows;
 #[path = "delver_tests.rs"]
 mod delver;
+#[path = "dryad_arbor_tests.rs"]
+mod dryad_arbor;
 #[path = "engineered_explosives_tests.rs"]
 mod engineered_explosives;
 #[path = "ethereal_forager_tests.rs"]
