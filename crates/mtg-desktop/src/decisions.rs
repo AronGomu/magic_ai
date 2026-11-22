@@ -114,6 +114,7 @@ pub struct Form {
     promise_gift: Option<bool>,
     pay_kicker: Option<bool>,
     mode_targets: Vec<Target>,
+    selected_modes: BTreeMap<usize, Vec<Target>>,
     copy_targets: Vec<Option<ObjectId>>,
     modal_copy_targets: Vec<Option<Target>>,
     alternative: Option<ObjectId>,
@@ -169,6 +170,7 @@ fn names(frame: &Frame, prompt: &Prompt) -> BTreeMap<ObjectId, String> {
         | ResolutionPrompt::SearchLand { cards, .. }
         | ResolutionPrompt::RevealAndKeep { cards, .. }
         | ResolutionPrompt::OrderTop { cards, .. }
+        | ResolutionPrompt::KeepOneAndGraveyard { cards, .. }
         | ResolutionPrompt::Keep { cards, .. },
     ) = prompt
     {
@@ -281,6 +283,38 @@ fn target(
         });
     }
 }
+fn select_mode_targets(
+    ui: &mut Ui,
+    selected: &mut Vec<Target>,
+    candidates: &[Target],
+    count: TargetCount,
+    names: &BTreeMap<ObjectId, String>,
+) {
+    selected.retain(|target| candidates.contains(target));
+    match count.maximum {
+        0 => return,
+        1 => ui.label("Choose a target"),
+        maximum => ui.label(format!("Choose {}–{maximum} targets", count.minimum)),
+    };
+    for (index, &target) in candidates.iter().enumerate() {
+        let mut checked = selected.contains(&target);
+        let enabled = checked || selected.len() < count.maximum;
+        let choice = ui.push_id(index, |ui| {
+            ui.add_enabled(
+                enabled,
+                egui::Checkbox::new(&mut checked, target_label(names, target)),
+            )
+        });
+        if choice.inner.changed() {
+            if checked {
+                selected.push(target);
+            } else {
+                selected.retain(|&t| t != target);
+            }
+        }
+    }
+}
+
 fn select(
     ui: &mut Ui,
     selected: &mut Vec<ObjectId>,
@@ -657,6 +691,7 @@ impl Form {
             | Action::CastAlternative { spell, .. }
             | Action::CastMode { spell, .. }
             | Action::CastModeWithTargets { spell, .. }
+            | Action::CastModes { spell, .. }
             | Action::CastTiered { spell, .. }
             | Action::CastReplicate { spell, .. }
             | Action::CastDividedDamage { spell, .. } => {
@@ -718,6 +753,14 @@ impl Form {
             Action::CastModeWithTargets { targets, .. } => {
                 for &target in targets {
                     ui.label(format!("Target: {}", target_label(&names, target)));
+                }
+            }
+            Action::CastModes { modes, .. } => {
+                for mode in modes {
+                    ui.label(format!("Mode {}", mode.index + 1));
+                    for &target in &mode.targets {
+                        ui.label(format!("Target: {}", target_label(&names, target)));
+                    }
                 }
             }
             Action::ActivateNinjutsu { attacker, .. } => {
@@ -1363,6 +1406,65 @@ impl Form {
                 }
                 None
             }
+            Prompt::Modal(p) if p.multiple.is_some() => {
+                let multiple = p.multiple.as_ref().unwrap();
+                ui.heading(format!("Choose 1–{} modes", multiple.maximum));
+                self.selected_modes
+                    .retain(|index, _| multiple.targets.contains_key(index));
+                for mode in &p.modes {
+                    ui.push_id(mode.index, |ui| {
+                        let mut selected = self.selected_modes.contains_key(&mode.index);
+                        let enabled = selected || self.selected_modes.len() < multiple.maximum;
+                        if ui
+                            .add_enabled(
+                                enabled,
+                                egui::Checkbox::new(&mut selected, effect_name(&mode.effect)),
+                            )
+                            .changed()
+                        {
+                            if selected {
+                                self.selected_modes.insert(mode.index, Vec::new());
+                            } else {
+                                self.selected_modes.remove(&mode.index);
+                            }
+                        }
+                        if let Some(targets) = self.selected_modes.get_mut(&mode.index) {
+                            let options = &multiple.targets[&mode.index];
+                            ui.indent("mode-targets", |ui| {
+                                select_mode_targets(
+                                    ui,
+                                    targets,
+                                    &options.candidates,
+                                    options.count,
+                                    &names,
+                                );
+                            });
+                        }
+                    });
+                }
+                let payment = if matches!(cast_form, CastForm::Pooled) {
+                    self.mana(ui, &multiple.cost, multiple.available)
+                } else {
+                    Some([0; 6])
+                };
+                let valid = !self.selected_modes.is_empty()
+                    && self.selected_modes.iter().all(|(index, targets)| {
+                        multiple.targets[index].count.allows(targets.len())
+                    });
+                let action = payment.filter(|_| valid).map(|payment| Action::CastModes {
+                    spell: p.spell,
+                    modes: self
+                        .selected_modes
+                        .iter()
+                        .map(|(&index, targets)| ModeSelection {
+                            index,
+                            targets: targets.clone(),
+                        })
+                        .collect(),
+                    payment,
+                });
+                cast_form.finish(ui, "Cast spell", Some(multiple.cost.clone()), action)
+            }
             Prompt::Modal(p) => {
                 ui.heading("Choose a mode");
                 for mode in &p.modes {
@@ -1387,31 +1489,13 @@ impl Form {
             }
             Prompt::ModeCast { mode, cast: p } if p.target_count != TargetCount::default() => {
                 ui.heading(format!("Cast {}", name(&names, p.spell)));
-                self.mode_targets
-                    .retain(|target| p.targets.contains(target));
-                if p.target_count.maximum > 0 {
-                    ui.label(format!(
-                        "Choose {}–{} targets",
-                        p.target_count.minimum, p.target_count.maximum
-                    ));
-                    for (index, &target) in p.targets.iter().enumerate() {
-                        let mut checked = self.mode_targets.contains(&target);
-                        let enabled = checked || self.mode_targets.len() < p.target_count.maximum;
-                        let choice = ui.push_id(index, |ui| {
-                            ui.add_enabled(
-                                enabled,
-                                egui::Checkbox::new(&mut checked, target_label(&names, target)),
-                            )
-                        });
-                        if choice.inner.changed() {
-                            if checked {
-                                self.mode_targets.push(target);
-                            } else {
-                                self.mode_targets.retain(|&t| t != target);
-                            }
-                        }
-                    }
-                }
+                select_mode_targets(
+                    ui,
+                    &mut self.mode_targets,
+                    &p.targets,
+                    p.target_count,
+                    &names,
+                );
                 let payment = if matches!(cast_form, CastForm::Pooled) {
                     self.mana(ui, &p.cost, p.available)
                 } else {
@@ -2404,6 +2488,15 @@ fn effect_name(effect: &Effect) -> String {
         Effect::ReturnNonlandPermanent => {
             "Return target nonland permanent to its owner's hand".into()
         }
+        Effect::TargetOpponentDiscard { count: 1 } => "Target opponent discards a card".into(),
+        Effect::TargetOpponentDiscard { count } => {
+            format!("Target opponent discards {count} cards")
+        }
+        Effect::LookKeepOneAndGraveyard { count } => {
+            format!(
+                "Look at your top {count} cards. Put one into your hand and the rest into your graveyard"
+            )
+        }
         _ => format!("{effect:?}"),
     }
 }
@@ -2429,6 +2522,7 @@ impl Form {
             ResolutionCastOptions::Targeted(cast) => Prompt::TargetedCast(cast.clone()),
             ResolutionCastOptions::DividedDamage(cast) => Prompt::DividedDamage(cast.clone()),
             ResolutionCastOptions::Creature(cast) => Prompt::CreatureCast(cast.clone()),
+            ResolutionCastOptions::MultipleModes(prompt) => Prompt::Modal(prompt.clone()),
             ResolutionCastOptions::Modal(modes) => {
                 for (mode, _) in modes {
                     ui.radio_value(&mut self.mode, Some(mode.index), effect_name(&mode.effect));
@@ -2810,6 +2904,29 @@ impl Form {
                     ui.label("Choose distinct targets for the copy.");
                 }
                 valid.then(|| ResolutionChoice::CopyModalTargets {
+                    targets: self.modal_copy_targets.clone(),
+                })
+            }
+            ResolutionPrompt::CopyModeTargets { targets, .. } => {
+                ui.heading("Choose targets for the copy");
+                self.modal_copy_targets.resize(targets.len(), None);
+                for (index, (slot, target)) in
+                    targets.iter().zip(&mut self.modal_copy_targets).enumerate()
+                {
+                    egui::ComboBox::from_id_salt(("mode-copy-target", index))
+                        .selected_text(target_label(names, target.unwrap_or(slot.original)))
+                        .show_ui(ui, |ui| {
+                            ui.selectable_value(target, None, "Keep the original target");
+                            for &candidate in &slot.candidates {
+                                ui.selectable_value(
+                                    target,
+                                    Some(candidate),
+                                    target_label(names, candidate),
+                                );
+                            }
+                        });
+                }
+                Some(ResolutionChoice::CopyModalTargets {
                     targets: self.modal_copy_targets.clone(),
                 })
             }
@@ -3278,6 +3395,35 @@ impl Form {
                 (self.selected.len() == *count).then(|| ResolutionChoice::Keep {
                     hand: self.selected.clone(),
                     bottom: order.clone(),
+                })
+            }
+            ResolutionPrompt::KeepOneAndGraveyard { cards, .. } => {
+                ui.heading("Put one card into your hand");
+                for card in cards {
+                    ui.push_id(card.id.0, |ui| {
+                        ui.radio_value(&mut self.target, Some(Target::Object(card.id)), &card.card);
+                    });
+                }
+                let Some(Target::Object(card)) = self
+                    .target
+                    .filter(|target| cards.iter().any(|card| *target == Target::Object(card.id)))
+                else {
+                    return submit(ui, "Confirm choice", None);
+                };
+                let remaining: Vec<_> = cards
+                    .iter()
+                    .map(|c| c.id)
+                    .filter(|id| *id != card)
+                    .collect();
+                let order = self.order.get_or_insert_with(|| remaining.clone());
+                reconcile(order, &remaining);
+                if !order.is_empty() {
+                    ui.label("Cards to graveyard (last card on top)");
+                    reorder(ui, order, names);
+                }
+                Some(ResolutionChoice::KeepOneAndGraveyard {
+                    card,
+                    graveyard: order.clone(),
                 })
             }
             ResolutionPrompt::RevealAndKeep {

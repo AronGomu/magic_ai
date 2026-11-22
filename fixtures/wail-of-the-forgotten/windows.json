@@ -1,0 +1,81 @@
+[
+  {
+    "name": "seven-bounce",
+    "permanent_cards": 7,
+    "modes": [0],
+    "permanent": "Grizzly Bears",
+    "owns_permanent": true,
+    "hand": ["Brainstorm", "Forest"],
+    "library": ["Ponder", "Plains", "Ornithopter", "Swamp"]
+  },
+  {
+    "name": "seven-discard",
+    "permanent_cards": 7,
+    "modes": [1],
+    "hand": ["Brainstorm", "Forest"],
+    "discard": "Forest",
+    "library": ["Ponder", "Plains", "Ornithopter", "Swamp"]
+  },
+  {
+    "name": "seven-look",
+    "permanent_cards": 7,
+    "modes": [2],
+    "hand": ["Brainstorm", "Forest"],
+    "library": ["Ponder", "Plains", "Ornithopter", "Swamp"],
+    "keep": "Plains"
+  },
+  {
+    "name": "eight-all",
+    "permanent_cards": 8,
+    "modes": [0, 1, 2],
+    "permanent": "Grizzly Bears",
+    "hand": ["Brainstorm", "Forest"],
+    "discard": "Grizzly Bears",
+    "library": ["Ponder", "Plains", "Ornithopter", "Swamp"],
+    "keep": "Ponder"
+  },
+  {
+    "name": "eight-partial-illegal",
+    "permanent_cards": 8,
+    "modes": [0, 1, 2],
+    "permanent": "Grizzly Bears",
+    "remove_permanent": true,
+    "hand": ["Brainstorm", "Forest"],
+    "discard": "Forest",
+    "library": ["Ponder", "Plains", "Ornithopter", "Swamp"],
+    "keep": "Ornithopter"
+  },
+  {
+    "name": "eight-all-targets-illegal",
+    "permanent_cards": 8,
+    "modes": [0, 2],
+    "permanent": "Grizzly Bears",
+    "remove_permanent": true,
+    "hand": ["Brainstorm", "Forest"],
+    "library": ["Ponder", "Plains", "Ornithopter", "Swamp"]
+  },
+  {
+    "name": "eight-empty-hand",
+    "permanent_cards": 8,
+    "modes": [1, 2],
+    "hand": [],
+    "library": ["Ornithopter", "Plains"],
+    "keep": "Plains"
+  },
+  {
+    "name": "eight-empty-library",
+    "permanent_cards": 8,
+    "modes": [1, 2],
+    "hand": ["Forest"],
+    "discard": "Forest",
+    "library": []
+  },
+  {
+    "name": "eight-one-library-card",
+    "permanent_cards": 8,
+    "modes": [2],
+    "hand": [],
+    "library": ["Ponder"],
+    "keep": "Ponder"
+  }
+]

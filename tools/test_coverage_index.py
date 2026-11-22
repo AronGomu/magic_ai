@@ -32,11 +32,11 @@ class CoverageIndexTests(unittest.TestCase):
     def test_definition_membership_review_and_qualification_are_independent(self):
         report = build()
         self.assertEqual(report, build())
-        self.assertEqual(report['counts']['turn_definitions'], 184)
+        self.assertEqual(report['counts']['turn_definitions'], 185)
         # Pin the exact live catalogue membership, independently of historical receipts.
         registered = sorted(r['name'] for r in report['cards'] if r['definition_registered'])
         self.assertEqual(hashlib.sha256(json.dumps(registered, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
-                         '8b18f03c894b62dce3bf5a56d3d5d5415261d0e3586466a1bc47bfb8897360fc')
+                         '320e76a4a92545c772fddc6e05c934f844ee6fdac8f4368c7c3419a104c8ce8d')
         for module in ('damage_family', 'cantrip_family', 'graveyard_lands_family',
                        'spells_tokens_family', 'interaction_family', 'combat_family',
                        'delver_family', 'brazen_borrower_family', 'chandra_family', 'bilbo_family',
@@ -132,6 +132,10 @@ class CoverageIndexTests(unittest.TestCase):
         self.assertTrue(hogaak['definition_registered'])
         self.assertEqual(hogaak['bulk_oracle_matches'], ['97acd977-164d-49d5-b3a1-72e0d75c9016'])
         self.assertFalse(hogaak['whole_card_or_deck_certified'])
+        wail = cards['Wail of the Forgotten']
+        self.assertTrue(wail['definition_registered'])
+        self.assertEqual(wail['bulk_oracle_matches'], ['030b5408-f216-43e4-8593-f78d22821876'])
+        self.assertFalse(wail['whole_card_or_deck_certified'])
         lantern = cards['Soul-Guide Lantern']
         self.assertTrue(lantern['definition_registered'])
         self.assertEqual(lantern['oracle_id'], '1b5e6560-ff2e-4475-96cb-63f64c8a86db')

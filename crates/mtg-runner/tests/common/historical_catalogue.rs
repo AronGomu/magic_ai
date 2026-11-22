@@ -84,6 +84,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Unlicensed Hearse",
         "Urza's Bauble",
         "Volatile Stormdrake",
+        "Wail of the Forgotten",
         "Watery Grave",
     ] {
         defs.remove(name).unwrap();

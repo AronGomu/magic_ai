@@ -279,6 +279,14 @@ impl DecisionPolicy for GeneralistPolicy {
                     bottom: ranked[*count..].to_vec(),
                 }
             }
+            ResolutionPrompt::KeepOneAndGraveyard { cards, .. } => {
+                let need = self.needs_land(view, budget)?;
+                let ranked = self.rank(cards, need, budget)?;
+                ResolutionChoice::KeepOneAndGraveyard {
+                    card: ranked[0],
+                    graveyard: ranked[1..].to_vec(),
+                }
+            }
             ResolutionPrompt::OrderTop { cards, .. } => {
                 let need = self.needs_land(view, budget)?;
                 ResolutionChoice::Order {

@@ -216,6 +216,7 @@ impl Definition {
             | Self::ReplicateSpell { cost, .. }
             | Self::DividedCreatureDamage { cost, .. }
             | Self::ModalSpell { cost, .. }
+            | Self::ModalSpellWithCondition { cost, .. }
             | Self::TieredSpell { cost, .. }
             | Self::SplitSpell { cost, .. }
             | Self::SplitSpellHalf { cost, .. }
@@ -445,7 +446,8 @@ pub(super) fn card_types(def: &Definition) -> BTreeSet<CardType> {
         | Definition::TargetedKickerSpell { timing, .. }
         | Definition::GiftBounceSpell { timing, .. }
         | Definition::TargetedStormSpell { timing, .. }
-        | Definition::ModalSpell { timing, .. } => [timing.card_type()].into(),
+        | Definition::ModalSpell { timing, .. }
+        | Definition::ModalSpellWithCondition { timing, .. } => [timing.card_type()].into(),
         Definition::SplitSpell { types, .. } => types.clone(),
         Definition::TokenCreature {
             additional_types, ..

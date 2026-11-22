@@ -213,6 +213,7 @@ impl Action {
             | Self::CastSpellWithX { payment, .. }
             | Self::CastMode { payment, .. }
             | Self::CastModeWithTargets { payment, .. }
+            | Self::CastModes { payment, .. }
             | Self::CastTiered { payment, .. }
             | Self::CastSplit { payment, .. }
             | Self::CastReplicate { payment, .. }
@@ -361,6 +362,7 @@ fn check_window(game: &Game<'_>, actor: Player, action: &Action) -> Result<(), E
         | Action::CastSpellWithX { .. }
         | Action::CastMode { .. }
         | Action::CastModeWithTargets { .. }
+        | Action::CastModes { .. }
         | Action::CastTiered { .. }
         | Action::CastSplit { .. }
         | Action::CastDividedDamage { .. }

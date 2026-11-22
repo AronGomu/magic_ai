@@ -129,6 +129,7 @@ impl<'a> Game<'a> {
                         | Definition::TargetedKickerSpell { .. }
                         | Definition::TargetedStormSpell { .. }
                         | Definition::ModalSpell { .. }
+                        | Definition::ModalSpellWithCondition { .. }
                         | Definition::TieredSpell { .. }
                         | Definition::Planeswalker { .. }
                         | Definition::NonSiegeBattle { .. }

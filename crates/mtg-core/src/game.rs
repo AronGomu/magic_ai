@@ -212,6 +212,9 @@ pub enum Effect {
     TargetPlayerDiscard {
         count: usize,
     },
+    TargetOpponentDiscard {
+        count: usize,
+    },
     LookAndDelayedDraw {
         look: usize,
         draw: usize,
@@ -286,6 +289,9 @@ pub enum Effect {
     SurveilThenDraw {
         surveil: usize,
         draw: usize,
+    },
+    LookKeepOneAndGraveyard {
+        count: usize,
     },
     DamageEachCreatureAndPlaneswalker {
         amount: u16,
@@ -493,6 +499,13 @@ pub enum Definition {
         timing: SpellTiming,
         modes: Vec<Effect>,
     },
+    /// Choose one mode, or any number of distinct modes if the condition holds.
+    ModalSpellWithCondition {
+        cost: ManaCost,
+        timing: SpellTiming,
+        modes: Vec<Effect>,
+        condition: ModeCondition,
+    },
     /// Choose one untargeted mode with a fixed additional generic mana cost.
     TieredSpell {
         cost: ManaCost,
@@ -688,6 +701,24 @@ pub struct SetupObject {
     pub owner: Player,
     pub zone: Zone,
 }
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ModeCondition {
+    PermanentCardsInGraveyard { minimum: usize },
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ModeSelection {
+    pub index: usize,
+    pub targets: Vec<Target>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AnnouncedMode {
+    pub index: usize,
+    pub effect: Effect,
+    pub targets: Vec<Target>,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Setup {
     pub active: Player,
@@ -745,6 +776,9 @@ pub enum SpellKind {
         mode: usize,
         targets: Vec<Target>,
         amount: u16,
+    },
+    Modes {
+        modes: Vec<AnnouncedMode>,
     },
     Tiered {
         mode: usize,
@@ -1115,6 +1149,11 @@ pub enum Action {
         targets: Vec<Target>,
         payment: [u16; 6],
     },
+    CastModes {
+        spell: ObjectId,
+        modes: Vec<ModeSelection>,
+        payment: [u16; 6],
+    },
     CastTiered {
         spell: ObjectId,
         mode: usize,
@@ -1468,6 +1507,20 @@ pub struct ModalPrompt {
     pub actor: Player,
     pub spell: ObjectId,
     pub modes: Vec<ModeOption>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub multiple: Option<MultipleModes>,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MultipleModes {
+    pub maximum: usize,
+    pub cost: ManaCost,
+    pub available: [u16; 6],
+    pub targets: BTreeMap<usize, ModeTargets>,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ModeTargets {
+    pub candidates: Vec<Target>,
+    pub count: TargetCount,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CostPrompt {
@@ -1993,7 +2046,7 @@ impl<'a> Game<'a> {
                 {
                     prompt.divided_damage_spells.push(*id);
                 }
-                Definition::ModalSpell { .. }
+                Definition::ModalSpell { .. } | Definition::ModalSpellWithCondition { .. }
                     if self
                         .modal_prompt_in_window(actor, *id, staged)
                         .is_ok_and(|p| !p.modes.is_empty()) =>
@@ -2276,6 +2329,7 @@ impl<'a> Game<'a> {
             | Action::CastDividedDamage { .. }
             | Action::CastMode { .. }
             | Action::CastModeWithTargets { .. }
+            | Action::CastModes { .. }
             | Action::CastTiered { .. }
             | Action::CastSplit { .. }
             | Action::CastAlternative { .. }
@@ -2512,7 +2566,8 @@ impl<'a> Game<'a> {
                                             vec![instruction],
                                         );
                                     }
-                                    Effect::TargetPlayerDiscard { count } => {
+                                    Effect::TargetPlayerDiscard { count }
+                                    | Effect::TargetOpponentDiscard { count } => {
                                         let Target::Player(player) = target else {
                                             unreachable!()
                                         };
@@ -2761,6 +2816,7 @@ impl<'a> Game<'a> {
                                         )?;
                                     }
                                     Effect::SurveilThenDraw { .. }
+                                    | Effect::LookKeepOneAndGraveyard { .. }
                                     | Effect::DamageEachCreatureAndPlaneswalker { .. }
                                     | Effect::DestroyArtifactsWithManaValueAtMost { .. }
                                     | Effect::EachOpponentSacrifices { .. } => {
@@ -3016,6 +3072,17 @@ impl<'a> Game<'a> {
                             }
                             zones::move_object(self.definitions, s, spell.object, Zone::Graveyard)?;
                         }
+                        SpellKind::Modes { ref modes } => {
+                            if let Some(instructions) = resolution::legal_mode_instructions(
+                                self.definitions,
+                                s,
+                                &targeting_source,
+                                modes,
+                            )? {
+                                return resolution::begin(self.definitions, s, spell, instructions);
+                            }
+                            zones::move_object(self.definitions, s, spell.object, Zone::Graveyard)?;
+                        }
                         SpellKind::Creature
                         | SpellKind::VariableCreature { .. }
                         | SpellKind::VariableArtifact { .. }
@@ -3135,9 +3202,11 @@ fn spell_target(
 ) -> bool {
     targeting::permits(definitions, s, source, target)
         && match (effect, target) {
-            (Effect::TargetOpponentExilesCreatureAndGraveyard, Target::Player(player)) => {
-                player != source.controller
-            }
+            (
+                Effect::TargetOpponentExilesCreatureAndGraveyard
+                | Effect::TargetOpponentDiscard { .. },
+                Target::Player(player),
+            ) => player != source.controller,
             (Effect::CopyPermanentToSource { .. }, Target::Object(target)) => {
                 source
                     .object
@@ -3223,7 +3292,9 @@ fn effect_target(definitions: &Definitions, s: &Snapshot, effect: &Effect, targe
         | Effect::ReturnOpponentCreature
         | Effect::ReturnOpponentSpellOrNonlandPermanent
         | Effect::TargetOpponentExilesCreatureAndGraveyard
+        | Effect::TargetOpponentDiscard { .. }
         | Effect::SurveilThenDraw { .. }
+        | Effect::LookKeepOneAndGraveyard { .. }
         | Effect::DamageEachCreatureAndPlaneswalker { .. }
         | Effect::DestroyArtifactsWithManaValueAtMost { .. }
         | Effect::EachOpponentSacrifices { .. } => false,
