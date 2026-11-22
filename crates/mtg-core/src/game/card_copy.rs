@@ -63,6 +63,7 @@ pub(super) fn template<'a>(
                     | Definition::Spell { .. }
                     | Definition::AlternativeSpell { .. }
                     | Definition::VariableSpell { .. }
+                    | Definition::SpellWithLifeCostX { .. }
             )
         )
         && !defs

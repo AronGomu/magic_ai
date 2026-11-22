@@ -19,6 +19,7 @@ pub fn before_veil_and_later_registrations() -> mtg_core::game::Definitions {
         "Delver of Secrets",
         "Insectile Aberration",
         "Tormod's Crypt",
+        "Toxic Deluge",
         "Veil of Summer",
         "Disenchant",
         "Eon Hub",

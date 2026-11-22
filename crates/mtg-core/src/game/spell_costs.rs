@@ -57,14 +57,28 @@ pub struct SpellCostModifiers {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct XCost {
     pub maximum: u16,
+    /// X is an additional life payment, independent of the mana cost.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub pay_life: bool,
     /// Unused generic reductions after applying the fixed cost and increases.
     discount: u16,
 }
 
 impl XCost {
+    pub(super) fn life(maximum: i32) -> Self {
+        Self {
+            maximum: maximum.clamp(0, i32::from(u16::MAX)) as u16,
+            pay_life: true,
+            discount: 0,
+        }
+    }
+
     pub fn total(self, at_zero: &ManaCost, x: u16) -> Result<ManaCost, Error> {
         if x > self.maximum {
             return Err(Error::Choice);
+        }
+        if self.pay_life {
+            return Ok(at_zero.clone());
         }
         let mut total = at_zero.clone();
         total.generic = total
@@ -126,6 +140,7 @@ impl SpellCostModifiers {
                 cost,
                 XCost {
                     maximum: 0,
+                    pay_life: false,
                     discount: 0,
                 },
             ));
@@ -134,7 +149,14 @@ impl SpellCostModifiers {
         let discount =
             u16::try_from(self.reduce.saturating_sub(before_reductions)).unwrap_or(u16::MAX);
         let maximum = (u16::MAX - cost.generic).saturating_add(discount);
-        Ok((cost, XCost { maximum, discount }))
+        Ok((
+            cost,
+            XCost {
+                maximum,
+                pay_life: false,
+                discount,
+            },
+        ))
     }
 
     fn with_named_tax(mut self, name: &str, restrictions: &[NamedCardRestriction]) -> Self {
