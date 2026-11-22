@@ -132,7 +132,7 @@ fn replay(g: &Fixture<'_>, projection: Option<Value>) {
 
 fn effects(g: &Fixture<'_>, actor: Player) -> Value {
     let view = g.view(actor);
-    let both = |zone, tapped| {
+    let both = |zone: Zone, tapped: bool| {
         [actor, actor.opponent()].map(|owner| {
             let mut names: Vec<_> = view
                 .state
@@ -301,8 +301,8 @@ fn hogaak_requires_exact_eligible_nonmana_payment_and_timing() {
             object(HOGAAK, other, Graveyard),
             object("Grizzly Bears", actor, Battlefield),
             object("Stitcher's Supplier", actor, Battlefield),
-            object("Memnite", actor, Battlefield),
             object("Ornithopter", actor, Battlefield),
+            object("Guardian Automaton", actor, Battlefield),
             object("Grizzly Bears", other, Battlefield),
             object("Ponder", other, Graveyard),
             object("Swamp", actor, Battlefield),
@@ -319,8 +319,8 @@ fn hogaak_requires_exact_eligible_nonmana_payment_and_timing() {
         }
         let bear = id(&g, actor, "Grizzly Bears", Battlefield);
         let supplier = id(&g, actor, "Stitcher's Supplier", Battlefield);
-        let memnite = id(&g, actor, "Memnite", Battlefield);
         let ornithopter = id(&g, actor, "Ornithopter", Battlefield);
+        let automaton = id(&g, actor, "Guardian Automaton", Battlefield);
         let enemy = ids(&g, actor, other, "Grizzly Bears", Battlefield)[0];
         let enemy_card = ids(&g, actor, other, "Ponder", Graveyard)[0];
         let enemy_hogaak = ids(&g, actor, other, HOGAAK, Graveyard)[0];
@@ -330,7 +330,7 @@ fn hogaak_requires_exact_eligible_nonmana_payment_and_timing() {
         for (creatures, exile) in [
             (vec![bear], legal.clone()),
             (vec![bear, bear], legal.clone()),
-            (vec![memnite, ornithopter], legal.clone()),
+            (vec![ornithopter, automaton], legal.clone()),
             (vec![bear, enemy], legal.clone()),
             (vec![bear, supplier], delves.clone()),
             (vec![bear, supplier], vec![legal[0]; 5]),
@@ -342,7 +342,7 @@ fn hogaak_requires_exact_eligible_nonmana_payment_and_timing() {
                 vec![bear, supplier],
                 [vec![enemy_card], legal[..4].to_vec()].concat(),
             ),
-            (vec![bear, supplier, memnite], legal.clone()),
+            (vec![bear, supplier, ornithopter], legal.clone()),
         ] {
             g.reject(
                 actor,
@@ -574,16 +574,16 @@ fn hogaak_can_delve_a_staged_sacrifice_and_convokes_a_new_creature() {
             object(HOGAAK, actor, Graveyard),
             object("Grizzly Bears", actor, Battlefield),
             object("Stitcher's Supplier", actor, Battlefield),
-            object("Memnite", actor, Hand),
+            object("Ornithopter", actor, Hand),
             object("Lotus Petal", actor, Battlefield),
             object("Cursed Totem", actor.opponent(), Battlefield),
         ];
         objects.extend((0..3).map(|_| object("Island", actor, Graveyard)));
         let mut g = fixture(&defs, "staged-sacrifice", actor, objects);
-        let memnite_card = id(&g, actor, "Memnite", Hand);
-        g.act(announce(memnite_card));
+        let ornithopter_card = id(&g, actor, "Ornithopter", Hand);
+        g.act(announce(ornithopter_card));
         g.pair();
-        let memnite = id(&g, actor, "Memnite", Battlefield);
+        let ornithopter = id(&g, actor, "Ornithopter", Battlefield);
         let spell = id(&g, actor, HOGAAK, Graveyard);
         let petal = id(&g, actor, "Lotus Petal", Battlefield);
         assert!(g.game().creature_cast_prompt(actor, spell).is_err());
@@ -599,7 +599,7 @@ fn hogaak_can_delve_a_staged_sacrifice_and_convokes_a_new_creature() {
             convoke
                 .candidates
                 .iter()
-                .any(|c| c.creature == memnite && c.colors.is_empty())
+                .any(|c| c.creature == ornithopter && c.colors.is_empty())
         );
         let delve = payment.delve.unwrap();
         let petal_exile = delve
@@ -628,7 +628,7 @@ fn hogaak_can_delve_a_staged_sacrifice_and_convokes_a_new_creature() {
         assert_eq!(ids(&g, actor, actor, "Lotus Petal", Exile).len(), 1);
         assert_eq!(
             effects(&g, actor)["tapped"][0],
-            json!(["Grizzly Bears", "Memnite", "Stitcher's Supplier"])
+            json!(["Grizzly Bears", "Ornithopter", "Stitcher's Supplier"])
         );
         g.pair();
         assert_eq!(ids(&g, actor, actor, HOGAAK, Battlefield).len(), 1);

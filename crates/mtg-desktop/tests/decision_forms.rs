@@ -3716,7 +3716,7 @@ fn hogaak_form_combines_convoke_and_delve_without_mana_in_both_seats() {
                 ("Hogaak, Arisen Necropolis", actor, Zone::Graveyard),
                 ("Grizzly Bears", actor, Zone::Battlefield),
                 ("Stitcher's Supplier", actor, Zone::Battlefield),
-                ("Memnite", actor, Zone::Battlefield),
+                ("Ornithopter", actor, Zone::Battlefield),
                 ("Forest", actor, Zone::Graveyard),
                 ("Swamp", actor, Zone::Graveyard),
                 ("Mountain", actor, Zone::Graveyard),
@@ -3815,10 +3815,10 @@ fn hogaak_form_combines_convoke_and_delve_without_mana_in_both_seats() {
             click(&mut h, Role::CheckBox, card);
         }
         click(&mut h, Role::CheckBox, "Tap Grizzly Bears (#2) · Green");
-        click(&mut h, Role::CheckBox, "Tap Memnite (#4) · colorless");
+        click(&mut h, Role::CheckBox, "Tap Ornithopter (#4) · colorless");
         click(&mut h, Role::Button, "Confirm payment");
         assert!(h.state().output.is_none());
-        click(&mut h, Role::CheckBox, "Tap Memnite (#4) · colorless");
+        click(&mut h, Role::CheckBox, "Tap Ornithopter (#4) · colorless");
         click(
             &mut h,
             Role::CheckBox,
